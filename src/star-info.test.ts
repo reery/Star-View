@@ -15,7 +15,7 @@ import galaxyObjects from './data/overlays/galaxies/objects.json'
 import starClusterDefinitions from './data/star-cluster-info.json'
 import starClusterObjects from './data/overlays/star-clusters/objects.json'
 import darkCloudDefinitions from './data/dark-cloud-info.json'
-import molecularCloudObjects from './data/overlays/molecular-clouds/objects.json'
+import molecularCloudObjectsRaw from './data/overlays/molecular-clouds/objects.json?raw'
 import legacyStarIds from './data/legacy-star-ids.json'
 import westernCsv from './data/catalogs/western-constellation-stars/stars.csv?raw'
 import nearest1000Csv from './data/catalogs/nearest-1000/stars.csv?raw'
@@ -112,7 +112,7 @@ describe('nebula articles', () => {
 
 describe('dark nebula and molecular cloud articles', () => {
   it('serve sourced articles for catalog objects, shared by the parts of one cloud', () => {
-    const ids = new Set(molecularCloudObjects.objects.map(({ id }) => id))
+    const ids = new Set((JSON.parse(molecularCloudObjectsRaw) as { objects: { id: string }[] }).objects.map(({ id }) => id))
     for (const [id, article] of Object.entries(darkCloudDefinitions.articles)) {
       expect(ids.has(id), id).toBe(true)
       const info = starInfoForId(id)
