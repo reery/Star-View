@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import defaultCsv from './data/stars.csv?raw'
 import nearest100Csv from './data/catalogs/nearest-100/stars.csv?raw'
 import nearest1000Csv from './data/catalogs/nearest-1000/stars.csv?raw'
-import nearest100Provenance from './data/catalogs/nearest-100/provenance.json'
-import nearest1000Provenance from './data/catalogs/nearest-1000/provenance.json'
+import nearest100ProvenanceRaw from './data/catalogs/nearest-100/provenance.json?raw'
+import nearest1000ProvenanceRaw from './data/catalogs/nearest-1000/provenance.json?raw'
 import review from '../catalog-work/shared-enrichment/ez-aquarii-review.json'
 import { parseStarCatalog } from './catalog'
 import { completeCatalogCompanions } from './stellar-companions'
@@ -40,7 +40,8 @@ describe('EZ Aquarii component literature', () => {
       expect(star).toMatchObject({ temperature_k: null, radius_solar: null, age_gyr: null, metallicity_dex: null })
       expect(star.catalog_sources?.some((source) => source.record.temperature_k === 3060
         && source.scope.includes('unresolved system'))).toBe(true)
-      for (const provenance of [nearest100Provenance, nearest1000Provenance]) {
+      for (const raw of [nearest100ProvenanceRaw, nearest1000ProvenanceRaw]) {
+        const provenance = JSON.parse(raw) as { objects: { id: string }[] }
         const object = provenance.objects.find((candidate) => candidate.id === id)!
         const adopted = (object as any).sharedObjectAdoption.sourceSelections.resolvedPhysical.adoptedFields
         expect(adopted.mass_solar).toMatchObject({ uncertainty: [0.0011, 0.0012, 0.0008][index], status: 'measured' })

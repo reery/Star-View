@@ -1,12 +1,14 @@
 import { describe, expect, it, beforeAll, afterAll, vi } from 'vitest'
 import { generatedJsonFetch } from './test-support/generated-json'
 import nearby from './data/nearby-planets.json'
-import stats from './data/object-stats.json'
+import statsRaw from './data/object-stats.json?raw'
 import { extrasolarPhysicalSpecs, extrasolarOrbitalSpecs, type ExtrasolarPlanet } from './exoplanet-properties'
+import { parseObjectStats } from './object-stats'
 import { planetDescriptionForId } from './planet-properties'
 import { loadPlanetarySystem, planetarySystemForStar, planetCountForStar, planetHostId, formatOrbitalDistance } from './planetary-systems'
 
 const extrasolarPlanets = nearby.planets as readonly ExtrasolarPlanet[]
+const stats = parseObjectStats(JSON.parse(statsRaw))
 beforeAll(async () => {
   vi.stubGlobal('fetch', generatedJsonFetch)
   await Promise.all(nearby.systems.map((system) => loadPlanetarySystem(system.hostStarId)))
@@ -19,7 +21,7 @@ describe('nearby exoplanet coverage and scientific qualifications', () => {
     expect(nearby.systems).toHaveLength(258)
     expect(extrasolarPlanets).toHaveLength(433)
     for (const system of nearby.systems) {
-      const hostStats = stats.objects[system.hostStarId as keyof typeof stats.objects]
+      const hostStats = stats[system.hostStarId]!
       expect(system.planets).toHaveLength(hostStats.known_planets!)
       expect(planetarySystemForStar(system.hostStarId)).toBeDefined()
       for (const planet of system.planets) {
