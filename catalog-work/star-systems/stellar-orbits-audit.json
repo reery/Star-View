@@ -20,7 +20,7 @@
     },
     {
       "url": "https://arxiv.org/html/2603.17011",
-      "sha256": "8738f5b0b27407e63e5cfa8dbac0d7399a547a50a17df3b1b83c66128d840176",
+      "sha256": "fe61386ff5366fcc4299a1e14e8a1e7a05195cfec26703d18cf86f1cd1ef52a4",
       "frozenInput": "catalog-work/star-systems/reviewed-constellation-orbits.json",
       "retrievedOn": "2026-10-19"
     }
@@ -33,16 +33,16 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "bd4fe040d59e9d6e95b98c8d09e006711bc914ab66c6bbf5f669c4d9ac212b81"
+      "sha256": "ce1dfe2f9d1a40b28147b9f1f3d3252be953ca93eb87ac726e40385777869190"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "7dafc0f9923f299e208363c309eb8518ed6eec3994428154b6949267c18702b4"
+      "sha256": "52e550aaf3d599159c15e5e7ac180b6b77f677dcfc3f30cbb52676ddc2ec98d2"
     }
   ],
-  "systemsReviewed": 1094,
-  "systemsWithSolutions": 619,
-  "orbitCount": 683,
+  "systemsReviewed": 1643,
+  "systemsWithSolutions": 999,
+  "orbitCount": 1155,
   "reconciled": [
     {
       "systemId": "msc-00084+2905",
@@ -51,6 +51,22 @@
       "adoptedPair": "A,B",
       "reference": "Doc2014h",
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
+    },
+    {
+      "systemId": "msc-00090-5400",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Alz2020b",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-00284-2020",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Hrt2010a",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
       "systemId": "gj-22",
@@ -69,6 +85,14 @@
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
     },
     {
+      "systemId": "msc-00373-2446",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Hrt2010a",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-00567+6043",
       "catalog": "ORB6",
       "sourcePair": "A",
@@ -82,6 +106,46 @@
       "sourcePair": "",
       "adoptedPair": "Aa,Ab",
       "reference": "Knc2004",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-01379-8259",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Tok2016c",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "cns5-gj-9061",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Gln2007",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-02132+4414",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Ren2013",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-02157+2503",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Ba,Bb",
+      "reference": "Mut2010e",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-02157+2503",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Mut2010e",
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
@@ -99,6 +163,14 @@
       "adoptedPair": "A,C",
       "reference": "Ddr2025",
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
+    },
+    {
+      "systemId": "msc-02422+4012",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Bgn2006",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
       "systemId": "msc-02449+1007",
@@ -125,6 +197,62 @@
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
     },
     {
+      "systemId": "msc-03184-2231",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Tok2023a",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-03266+2843",
+      "catalog": "ORB6",
+      "sourcePair": "Aa,Ab",
+      "adoptedPair": "A,B",
+      "reference": "Ptn2011",
+      "evidence": "MSC sys.tsv period of the labelled pair differs over a factor two; only this MSC subsystem has the ORB6 period"
+    },
+    {
+      "systemId": "msc-03272+0944",
+      "catalog": "ORB6",
+      "sourcePair": "Aa,Ab",
+      "adoptedPair": "Aab,Ac",
+      "reference": "Nem2016",
+      "evidence": "MSC sys.tsv period of the labelled pair differs over a factor two; only this MSC subsystem has the ORB6 period"
+    },
+    {
+      "systemId": "cns5-gj-157",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Izm2019",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-04149+4825",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Ald1925",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-04182+5018",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aab,Ac",
+      "reference": "HIP1997d",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-04338+1451",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "HIP1997d",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-04382-1418",
       "catalog": "ORB6",
       "sourcePair": "",
@@ -139,6 +267,38 @@
       "adoptedPair": "Aab,Ac",
       "reference": "Cve2010e",
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
+    },
+    {
+      "systemId": "msc-04518+1339",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Ren2013",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-05133+0252",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Ren2013",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-05245-0224",
+      "catalog": "ORB6",
+      "sourcePair": "Aa,Ab",
+      "adoptedPair": "Aab,Ac",
+      "reference": "Tok2020e",
+      "evidence": "MSC sys.tsv period of the labelled pair differs over a factor two; only this MSC subsystem has the ORB6 period"
+    },
+    {
+      "systemId": "msc-05297-0048",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Gln2006",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
       "systemId": "msc-06024+0939",
@@ -157,11 +317,35 @@
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
+      "systemId": "msc-06098-2246",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Hrt1996a",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-06149+2230",
       "catalog": "ORB6",
       "sourcePair": "",
       "adoptedPair": "A,B",
       "reference": "Izm2019",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-06479+0225",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "HIP1997d",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-07135-4438",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Gln2007",
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
@@ -189,6 +373,46 @@
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
+      "systemId": "msc-07351+3058",
+      "catalog": "ORB6",
+      "sourcePair": "B",
+      "adoptedPair": "Ba,Bb",
+      "reference": "Mut2010d",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-07528-0526",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,ab",
+      "reference": "Hrt1996a",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-09094+2203",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Jnc2005",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-09407-5759",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Tok2015c",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-10161-5954",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Msn2009",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-11182+3132",
       "catalog": "ORB6",
       "sourcePair": "A",
@@ -205,11 +429,91 @@
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
+      "systemId": "cns5-gj-455.1",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,ab",
+      "reference": "Mkr2008",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-12165+3304",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "HIP1997d",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-12199-0040",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Sod1999",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-12301+6912",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Jnc2005",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-12349+2238",
       "catalog": "ORB6",
       "sourcePair": "",
       "adoptedPair": "A,B",
       "reference": "Hrt2014b",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-12570-5435",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Tok2023a",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-14135+5147",
+      "catalog": "ORB6",
+      "sourcePair": "B",
+      "adoptedPair": "Ba,Bb",
+      "reference": "Kiy2017b",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-14180+3531",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa1,Aa2",
+      "reference": "Ren2013",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-14404+2159",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Hor2011b",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-14462-2111",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Msn2023",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-14534+1542",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Hei1998",
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
@@ -229,6 +533,14 @@
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
     },
     {
+      "systemId": "msc-15432+1340",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Ba,Bb",
+      "reference": "Zir2014b",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-16054-1948",
       "catalog": "ORB6",
       "sourcePair": "",
@@ -245,6 +557,30 @@
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
+      "systemId": "msc-16171+5516",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Tam2008",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-16453+5647",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "HIP1997d",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-17096+4047",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Ren2013",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "gj-667",
       "catalog": "ORB6",
       "sourcePair": "AC",
@@ -253,11 +589,59 @@
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
     },
     {
+      "systemId": "msc-17217+3958",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Mut2008",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-17217+3958",
+      "catalog": "ORB6",
+      "sourcePair": "B",
+      "adoptedPair": "Ba,Bb",
+      "reference": "Mut2008",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-17217+3958",
+      "catalog": "ORB6",
+      "sourcePair": "B",
+      "adoptedPair": "Ba,Bb",
+      "reference": "CIA2011c",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-17471+4737",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Lin2012c",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-18232-6130",
       "catalog": "ORB6",
       "sourcePair": "A",
       "adoptedPair": "Aa,Ab",
       "reference": "Jnc2005",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-18339+5221",
+      "catalog": "ORB6",
+      "sourcePair": "B",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Mut2010e",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-19531-1436",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Tok2019c",
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
@@ -277,6 +661,14 @@
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
     },
     {
+      "systemId": "msc-20320+2548",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Alz2005a",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-20375+1436",
       "catalog": "ORB6",
       "sourcePair": "B",
@@ -291,6 +683,38 @@
       "adoptedPair": "Ba,Bb",
       "reference": "Mut2010e",
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-20410+3905",
+      "catalog": "ORB6",
+      "sourcePair": "Aa,Ab",
+      "adoptedPair": "Aab,Ac",
+      "reference": "Ole2003c",
+      "evidence": "MSC sys.tsv period of the labelled pair differs over a factor two; only this MSC subsystem has the ORB6 period"
+    },
+    {
+      "systemId": "msc-21148+3803",
+      "catalog": "ORB6",
+      "sourcePair": "B",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Mut2010e",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-21329+4959",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "McA1993",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-21370+4025",
+      "catalog": "ORB6",
+      "sourcePair": "A,B",
+      "adoptedPair": "Aa,Ab",
+      "reference": "HIP1997d",
+      "evidence": "MSC sys.tsv period of the labelled pair differs over a factor two; only this MSC subsystem has the ORB6 period"
     },
     {
       "systemId": "msc-21446+2539",
@@ -298,6 +722,30 @@
       "sourcePair": "B",
       "adoptedPair": "Ba,Bb",
       "reference": "Mut2008",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-22266+0424",
+      "catalog": "ORB6",
+      "sourcePair": "A",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Gln2007",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-22292+5825",
+      "catalog": "ORB6",
+      "sourcePair": "C",
+      "adoptedPair": "Ca,Cb",
+      "reference": "AST2002b",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-22317-1054",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "HIP1997d",
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
@@ -325,6 +773,30 @@
       "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
     },
     {
+      "systemId": "msc-23087+0208",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "HIP1997d",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-23340+3120",
+      "catalog": "ORB6",
+      "sourcePair": "B",
+      "adoptedPair": "Ba,Bb",
+      "reference": "Mut2010e",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
+      "systemId": "msc-23340+3120",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "A,B",
+      "reference": "Mut2010e",
+      "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
+    },
+    {
       "systemId": "msc-05353-0524",
       "catalog": "MSC",
       "sourcePair": "Aa,Ab",
@@ -341,8 +813,18 @@
       "reference": "Kiy2001"
     },
     {
+      "systemId": "msc-00243+5201",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "gj-22",
       "pair": "B",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-00507+6415",
+      "pair": "",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
@@ -353,6 +835,12 @@
     },
     {
       "systemId": "cns5-gj-9061",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Gln2007"
+    },
+    {
+      "systemId": "msc-01543-4230",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
     },
@@ -362,9 +850,32 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "msc-02157+2503",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mut2010e"
+    },
+    {
+      "systemId": "msc-02225-2349",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-02424+2001",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Msn2023"
+    },
+    {
       "systemId": "cns5-gj-113",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "spectroscopic-hip-13531",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Doc2014f"
     },
     {
       "systemId": "msc-03121-2859",
@@ -372,10 +883,37 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "orb6-03128-0112-a-b",
-      "pair": "Ba,Bb",
+      "systemId": "msc-03184-2231",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-03266+2843",
+      "pair": "Aa1,Aa2",
       "reason": "Unresolved or overlapping component scope",
-      "reference": "Sef2010a"
+      "reference": "Hmm2017b"
+    },
+    {
+      "systemId": "msc-03272+0944",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Nem2016"
+    },
+    {
+      "systemId": "msc-03368+0035",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "spectroscopic-hip-19009",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Msn2018b"
+    },
+    {
+      "systemId": "msc-04275+1113",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "stein-2051",
@@ -383,10 +921,50 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "orb6-05287-6527-aa-ab",
-      "pair": "Ba,Bb",
+      "systemId": "msc-04357+1010",
+      "pair": "Aa",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-04357+1010",
+      "pair": "Ab",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-04389-1207",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-04598-1016",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "sb9-291",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "spectroscopic-hip-24560",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-05297-0048",
+      "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
-      "reference": "Jnn2018"
+      "reference": "Gln2006"
+    },
+    {
+      "systemId": "msc-05297-0048",
+      "pair": "A",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-05413+1632",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "cns5-gj-3376",
@@ -423,10 +1001,20 @@
       "reference": "Jnn2022"
     },
     {
+      "systemId": "msc-06159+0110",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "cns5-gj-231.1",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Tok2018e"
+    },
+    {
+      "systemId": "msc-06197-0749",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "cns5-gj-256",
@@ -439,6 +1027,12 @@
       "pair": "Ca,Cb",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Tok2019c"
+    },
+    {
+      "systemId": "msc-07135-4438",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Gln2007"
     },
     {
       "systemId": "orb6-07277+2127-aa-ab",
@@ -456,6 +1050,12 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "msc-07351+3058",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mut2010d"
+    },
+    {
       "systemId": "cns5-gj-282",
       "pair": "Ia,Ib",
       "reason": "Unresolved or overlapping component scope",
@@ -468,14 +1068,57 @@
       "reference": "Tok2018e"
     },
     {
+      "systemId": "msc-07528-0526",
+      "pair": "Aa,ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Hrt1996a"
+    },
+    {
+      "systemId": "msc-08017+6019",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "orb6-08122+1739-a-b",
+      "pair": "AB,C",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Izm2019"
+    },
+    {
+      "systemId": "orb6-08122+1739-a-b",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "JAA2023"
+    },
+    {
       "systemId": "cns5-gj-2069",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Tok2021c"
     },
     {
+      "systemId": "msc-09077+1040",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-09149+0427",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-09149+0427",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "sb9-564",
       "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-09333-0711",
+      "pair": "A",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
@@ -507,8 +1150,18 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "msc-10386-1653",
+      "pair": "ya",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "msc-10429-6423",
       "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-10534-0215",
+      "pair": "9",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
@@ -524,8 +1177,9 @@
     },
     {
       "systemId": "cns5-gj-455.1",
-      "pair": "A",
-      "reason": "Ambiguous ORB6 pair label"
+      "pair": "Aa,ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mkr2008"
     },
     {
       "systemId": "sb9-1692",
@@ -533,19 +1187,49 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "msc-12351+1823",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "CIA2022e"
+    },
+    {
       "systemId": "msc-12490+6607",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "spectroscopic-cns5-3195",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2019e"
+      "systemId": "msc-13117-2633",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-13229-7209",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "msc-13239+5456",
       "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-13245+1226",
+      "pair": "9",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-14035+1047",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-14135+5147",
+      "pair": "A",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-15014+6012",
+      "pair": "3",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
@@ -560,10 +1244,10 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "orb6-15440+0231-a-b",
-      "pair": "Ba,Bb",
+      "systemId": "orb6-16044-1122-a-b",
+      "pair": "A,C",
       "reason": "Unresolved or overlapping component scope",
-      "reference": "Msn2023"
+      "reference": "Zir2008"
     },
     {
       "systemId": "msc-16073-3645",
@@ -595,10 +1279,26 @@
       "reference": "Rag2009"
     },
     {
+      "systemId": "msc-16419-1955",
+      "pair": "3",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-16453+5647",
+      "pair": "A,B",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "HIP1997d"
+    },
+    {
       "systemId": "sb9-2596",
       "pair": "Fa,Fb",
       "reason": "Unresolved or overlapping component scope",
       "reference": "LeB2017"
+    },
+    {
+      "systemId": "msc-17096+4047",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "gj-666",
@@ -607,10 +1307,42 @@
       "reference": "Tok2025a"
     },
     {
+      "systemId": "msc-17220-2500",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-17226-3555",
+      "pair": "3",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-17263+0736",
+      "pair": "4",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-17390+1320",
+      "pair": "3",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "cns5-gj-692.1",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Duq1996"
+    },
+    {
+      "systemId": "msc-17563-1549",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "WAI2023"
+    },
+    {
+      "systemId": "msc-17563-1549",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "WAI2023"
     },
     {
       "systemId": "orb6-18002+8000-aa-ab",
@@ -619,9 +1351,36 @@
       "reference": "Kis1996"
     },
     {
+      "systemId": "msc-18003+0422",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-18078+2606",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2021c"
+    },
+    {
+      "systemId": "msc-18171-5601",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-18280+0612",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "cns5-gj-719",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-18339+5221",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mut2010e"
     },
     {
       "systemId": "sb9-1072",
@@ -629,8 +1388,53 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "msc-18439-0649",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "orb6-18443+3940-a-b",
+      "pair": "C,D",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Doc2020e"
+    },
+    {
+      "systemId": "orb6-18443+3940-a-b",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Doc2020e"
+    },
+    {
+      "systemId": "spectroscopic-hip-92818",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "MkT1995"
+    },
+    {
       "systemId": "orb6-18570+3254-a-b",
       "pair": "B",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-18582+1722",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "AST2007"
+    },
+    {
+      "systemId": "msc-19070+1104",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-19074+3230",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "MnA2019"
+    },
+    {
+      "systemId": "msc-19155-2515",
+      "pair": "",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
@@ -640,10 +1444,32 @@
       "reference": "Rbr2018"
     },
     {
+      "systemId": "msc-19407-0037",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "CIA2022f"
+    },
+    {
+      "systemId": "msc-19411+1349",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "cns5-gj-765.1",
       "pair": "A,B",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Mrc1999"
+    },
+    {
+      "systemId": "msc-19420+4015",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-19448+2916",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "GaA2025"
     },
     {
       "systemId": "cns5-gj-770",
@@ -652,33 +1478,27 @@
       "reference": "GaA2023"
     },
     {
-      "systemId": "spectroscopic-hip-99675",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Msn2013a"
-    },
-    {
       "systemId": "spectroscopic-hip-99848",
       "pair": "yg",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "msc-20375+1436",
-      "pair": "Ba,Bb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Mut2010e"
-    },
-    {
-      "systemId": "msc-20375+1436",
-      "pair": "Ba,Bb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Mut2010e"
-    },
-    {
-      "systemId": "orb6-20396+0458-a-b",
+      "systemId": "msc-20158+2749",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2017a"
+      "reference": "Cve2009b"
+    },
+    {
+      "systemId": "msc-20375+1436",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mut2010e"
+    },
+    {
+      "systemId": "msc-20375+1436",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mut2010e"
     },
     {
       "systemId": "msc-20396+1555",
@@ -693,6 +1513,12 @@
       "reference": "CIA2021d"
     },
     {
+      "systemId": "msc-20399+1115",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Cvn2011"
+    },
+    {
       "systemId": "spectroscopic-hip-102431",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
@@ -703,6 +1529,11 @@
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "TSN2022a"
+    },
+    {
+      "systemId": "msc-20583+4428",
+      "pair": "4",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "cns5-gj-816.1",
@@ -716,8 +1547,14 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "orb6-21148+3803-a-b",
-      "pair": "B",
+      "systemId": "msc-21148+3803",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mut2010e"
+    },
+    {
+      "systemId": "spectroscopic-hip-105017",
+      "pair": "866",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
@@ -726,10 +1563,21 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "msc-21370+4025",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "HIP1997d"
+    },
+    {
       "systemId": "gj-835",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Sod1999"
+    },
+    {
+      "systemId": "msc-21400-5222",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "sb9-3603",
@@ -766,9 +1614,56 @@
       "reference": "Izm2019"
     },
     {
+      "systemId": "msc-22292+5825",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "AST2002b"
+    },
+    {
+      "systemId": "msc-22292+5825",
+      "pair": "Aa",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "orb6-22300+0426-a-b",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2021b"
+    },
+    {
+      "systemId": "msc-22317-1054",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "HIP1997d"
+    },
+    {
+      "systemId": "msc-23019+4220",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Zhu2010"
+    },
+    {
+      "systemId": "msc-23087+0208",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "HIP1997d"
+    },
+    {
+      "systemId": "msc-23227-1502",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "CIA2022f"
+    },
+    {
       "systemId": "gj-896",
       "pair": "Ab",
       "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "msc-23340+3120",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Mut2010e"
     },
     {
       "systemId": "gamma-cephei",
@@ -777,10 +1672,22 @@
       "reference": "Nhr2007"
     },
     {
+      "systemId": "msc-00046+4206",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 SB1"
+    },
+    {
       "systemId": "gj-4",
       "pair": "AB,F",
       "reason": "Unresolved or overlapping component scope",
       "reference": "VB6_Kiy2001 STT_547AF Gr.5"
+    },
+    {
+      "systemId": "cns5-gj-1006",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2018A&A...619A..32B"
     },
     {
       "systemId": "msc-00567+6043",
@@ -795,10 +1702,81 @@
       "reference": "VB6_Gon2000 BU_1028A Gr.7"
     },
     {
+      "systemId": "msc-01051+1457",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_1654 2001Obs...121..162G"
+    },
+    {
+      "systemId": "cns5-gj-9061",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Gln2007 EZ_Cet Gr.9"
+    },
+    {
+      "systemId": "cns5-gj-9061",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B"
+    },
+    {
+      "systemId": "msc-02128+7941",
+      "pair": "Ba",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "msc-02157+2503",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mut2010e COU_79A Gr.9"
+    },
+    {
       "systemId": "msc-02321-1515",
       "pair": "AA,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "2025AJ....169..124T combined"
+    },
+    {
+      "systemId": "cns5-gj-113",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_2276 2002AJ....124.1144L"
+    },
+    {
+      "systemId": "cns5-gj-113",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_2276 2018A&A...619A..81H"
+    },
+    {
+      "systemId": "cns5-gj-118.2",
+      "pair": "A,B",
+      "reason": "Not a valid bound orbit solution",
+      "reference": "VB6_Hop1967 STF_326AB Gr.7"
+    },
+    {
+      "systemId": "msc-03117+8128",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_152 1961ApJS....6...37A"
+    },
+    {
+      "systemId": "msc-03117+8128",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 SB1"
+    },
+    {
+      "systemId": "msc-03368+0035",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_1523 2001A&A...374..227T"
+    },
+    {
+      "systemId": "cns5-gj-1064",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_2326 2002AJ....124.1144L"
     },
     {
       "systemId": "msc-03579+4001",
@@ -807,9 +1785,139 @@
       "reference": "SB9_2402 1992ApJ...393..666M"
     },
     {
+      "systemId": "msc-04335+7232",
+      "pair": "Aa",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "msc-04357+1010",
+      "pair": "Ba",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "cns5-gj-171.2",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_258 1990SvAL...16..440T"
+    },
+    {
+      "systemId": "cns5-gj-171.2",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2018A&A...619A..81H"
+    },
+    {
       "systemId": "msc-04512+0536",
       "pair": "",
       "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "cns5-gj-186.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B"
+    },
+    {
+      "systemId": "msc-05098+2802",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_1980 2000A&A...354..881D"
+    },
+    {
+      "systemId": "msc-05204-0522",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 SB1 Suspicious"
+    },
+    {
+      "systemId": "msc-05297-0048",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Gln2006  A_850A Gr.9"
+    },
+    {
+      "systemId": "msc-05322+1703",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 SB2"
+    },
+    {
+      "systemId": "cns5-gj-3376",
+      "pair": "A,B",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Circ.205 Josties, Mason"
+    },
+    {
+      "systemId": "cns5-gj-3389",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Tok2022f JNN_50Ba,Bb Gr.2"
+    },
+    {
+      "systemId": "cns5-gj-231.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Hrt2012a CAT_1Aa, Gr.5"
+    },
+    {
+      "systemId": "cns5-gj-231.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_3220 2013AJ....145...41K"
+    },
+    {
+      "systemId": "cns5-gj-231.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2018e IAU#195, combined"
+    },
+    {
+      "systemId": "cns5-gj-233",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_402 1975Obs....95...23G"
+    },
+    {
+      "systemId": "cns5-gj-233",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_402 2018A&A...619A..81H"
+    },
+    {
+      "systemId": "cns5-gj-256",
+      "pair": "A,B",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2025 update Gr.5"
+    },
+    {
+      "systemId": "cns5-gj-264.1",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_SaJ2011 TOK_390Ca, Gr.9"
+    },
+    {
+      "systemId": "cns5-gj-264.1",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Tok2019c TOK_390Ca, Gr.4"
+    },
+    {
+      "systemId": "cns5-gj-264.1",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B"
+    },
+    {
+      "systemId": "msc-07102-1841",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "NSS SB1"
+    },
+    {
+      "systemId": "msc-07135-4438",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Gln2007  HJ_3943A Gr.9"
     },
     {
       "systemId": "msc-07346+3153",
@@ -823,10 +1931,87 @@
       "reason": "MSC does not identify both components"
     },
     {
+      "systemId": "msc-07351+3058",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mut2010d STT_175B Gr.9"
+    },
+    {
+      "systemId": "cns5-gj-282",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2022A&A...663A.144B Bonavita"
+    },
+    {
+      "systemId": "cns5-gj-282",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2021A&A...653A..49B Baroch+"
+    },
+    {
+      "systemId": "cns5-gj-288",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B 23.01y"
+    },
+    {
+      "systemId": "cns5-gj-288",
+      "pair": "AA,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2018e updated Gr.2"
+    },
+    {
+      "systemId": "msc-07528-0526",
+      "pair": "Aa,ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Hrt1996a FIN_325 Gr.2"
+    },
+    {
+      "systemId": "cns5-gj-2069",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "1999A&A...344..897D"
+    },
+    {
+      "systemId": "cns5-gj-2069",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Sgr2000  BEU_12Aa, Gr.8"
+    },
+    {
+      "systemId": "cns5-gj-2069",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2018A&A...619..32B = Del1999"
+    },
+    {
+      "systemId": "cns5-gj-2069",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Circ203 BEU_12Aa,Ab Gr.4"
+    },
+    {
+      "systemId": "cns5-gj-319",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "1988A&A...200..135D Duquennoy"
+    },
+    {
       "systemId": "msc-08592+4803",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "SB9_543 1965ApJS...11..429A"
+    },
+    {
+      "systemId": "msc-09333-0711",
+      "pair": "Aa",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "cns5-gj-392.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 AORB"
     },
     {
       "systemId": "msc-10429-6423",
@@ -839,6 +2024,18 @@
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "2025AJ....170..143T"
+    },
+    {
+      "systemId": "cns5-gj-455.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "NSS SB1"
+    },
+    {
+      "systemId": "cns5-gj-455.1",
+      "pair": "Aa,ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mkr2008  WNO_54A Gr.9"
     },
     {
       "systemId": "msc-12225+2551",
@@ -859,10 +2056,48 @@
       "reference": "VB6"
     },
     {
+      "systemId": "msc-12289+2555",
+      "pair": "Ba",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "msc-12597-0349",
+      "pair": "A",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "msc-13005-3330",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 AORB"
+    },
+    {
+      "systemId": "msc-13099-0532",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "1977RMxAA...3..109B"
+    },
+    {
+      "systemId": "msc-13129-5949",
+      "pair": "Aa1",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "msc-13152-6754",
+      "pair": "Aa",
+      "reason": "MSC does not identify both components"
+    },
+    {
       "systemId": "gj-507",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "1997A&AS..121...71T"
+    },
+    {
+      "systemId": "msc-13226-6059",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2014A&A...567A..35V"
     },
     {
       "systemId": "msc-13239+5456",
@@ -876,10 +2111,57 @@
       "reference": "SB9_766 1972MNRAS.156..165S"
     },
     {
+      "systemId": "cns5-gj-531",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B M2=0.28"
+    },
+    {
+      "systemId": "msc-14089-4328",
+      "pair": "A,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SOAR2025 Gr.3"
+    },
+    {
       "systemId": "orb6-14190-0636-a-b",
       "pair": "Ca,Cb",
       "reason": "Unresolved or overlapping component scope",
       "reference": "VB6_Gon2010 iot_Vir Gr.9"
+    },
+    {
+      "systemId": "msc-15014+6012",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d GC_20233 Gr.9"
+    },
+    {
+      "systemId": "msc-15159-4804",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 ASB1"
+    },
+    {
+      "systemId": "msc-15166-6054",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2026A&A...705A..60Z"
+    },
+    {
+      "systemId": "cns5-gj-586",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6 BAG_25Aa,Ab Gr.2 comb"
+    },
+    {
+      "systemId": "cns5-gj-586",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_1638  2018A&A...619A..81H"
+    },
+    {
+      "systemId": "cns5-gj-586",
+      "pair": "Aa",
+      "reason": "MSC does not identify both components"
     },
     {
       "systemId": "msc-16073-3645",
@@ -888,10 +2170,105 @@
       "reference": "VB6_Gln2007  HJ_4831A Gr.9"
     },
     {
+      "systemId": "cns5-gj-615.2",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_894 2009ApJ...690..394R"
+    },
+    {
+      "systemId": "cns5-gj-615.2",
+      "pair": "Ea,Eb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2019AJ....158..167T"
+    },
+    {
+      "systemId": "msc-16419-1955",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d GC_22453 Gr.9"
+    },
+    {
+      "systemId": "msc-16453+5647",
+      "pair": "A,B",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d MCA_44 Gr.9"
+    },
+    {
+      "systemId": "msc-16453+5647",
+      "pair": "A",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "msc-16453-3848",
+      "pair": "Aa,Av",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok 2023, prelilminary."
+    },
+    {
+      "systemId": "msc-17069-0139",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "NSS AORB"
+    },
+    {
+      "systemId": "msc-17107-4433",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "NSS AORB"
+    },
+    {
       "systemId": "gj-666",
       "pair": "Ba,Bb",
       "reason": "Unresolved or overlapping component scope",
       "reference": "2025AJ....169..124T Gr.3"
+    },
+    {
+      "systemId": "msc-17390+1320",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d GC_23923 Gr.9"
+    },
+    {
+      "systemId": "cns5-gj-694.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2016ApJ...818...34E"
+    },
+    {
+      "systemId": "cns5-gj-692.1",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SOAR2025, comb. Gr.2"
+    },
+    {
+      "systemId": "msc-18078+2606",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Tok2022f CHR_67Aa,Ab Gr.2"
+    },
+    {
+      "systemId": "msc-18250-0135",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2026AJ....171..109T"
+    },
+    {
+      "systemId": "cns5-gj-719",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Hel2012 BY_Dra Gr.8"
+    },
+    {
+      "systemId": "cns5-gj-719",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_1069 2018A&A...619A..81H"
+    },
+    {
+      "systemId": "msc-18339+5221",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mut2010e A_1377B Gr.9"
     },
     {
       "systemId": "msc-18448+3736",
@@ -904,6 +2281,36 @@
       "pair": "Aa1,Aa2",
       "reason": "Unresolved or overlapping component scope",
       "reference": "2022A&A...661A..49J ??"
+    },
+    {
+      "systemId": "msc-19407-0037",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2022AJ....164..184G ???"
+    },
+    {
+      "systemId": "cns5-gj-765.1",
+      "pair": "A,B",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mrc1999 STFA_46AB Gr.4"
+    },
+    {
+      "systemId": "cns5-gj-770",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_1182 1983ApJ...267..682F"
+    },
+    {
+      "systemId": "cns5-gj-781",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2018ApJ...854..145M Mace+"
+    },
+    {
+      "systemId": "msc-20158+2749",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Cve2009b CHR_94Aa, Gr.3"
     },
     {
       "systemId": "msc-20210-1447",
@@ -924,10 +2331,116 @@
       "reference": "VB6_Mut2010e BU_151B Gr.9"
     },
     {
+      "systemId": "msc-20399+1115",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Cvn2011 CVN_17Aa1 Gr.7"
+    },
+    {
+      "systemId": "msc-20399+1115",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "DR3 ASB1"
+    },
+    {
+      "systemId": "msc-20399+1115",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B 3.64y"
+    },
+    {
+      "systemId": "msc-20399+1115",
+      "pair": "Aa",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "msc-20408+1956",
+      "pair": "Ca,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2023e_corr Gr.3"
+    },
+    {
+      "systemId": "cns5-gj-4157",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_3516 2016AJ....152...46W"
+    },
+    {
+      "systemId": "cns5-gj-4157",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B"
+    },
+    {
+      "systemId": "msc-21148+3803",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mut2010e AGC_13B Gr.9"
+    },
+    {
+      "systemId": "msc-21221+1948",
+      "pair": "Ba",
+      "reason": "MSC does not identify both components"
+    },
+    {
+      "systemId": "cns5-gj-828",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B M2=0.28"
+    },
+    {
+      "systemId": "msc-21370+4025",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d 74_Cyg Gr.9"
+    },
+    {
       "systemId": "gj-835",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "VB6_Sod1999 HDS3080Aa, Gr.9"
+    },
+    {
+      "systemId": "msc-22139+3943",
+      "pair": "Aab,Ac",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Tok2019e MCA_70Aa, Gr.4"
+    },
+    {
+      "systemId": "cns5-gj-857",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2023A&A...674A.114B M2=0.63"
+    },
+    {
+      "systemId": "cns5-gj-13234",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2022f_corr Gr.2"
+    },
+    {
+      "systemId": "msc-22292+5825",
+      "pair": "Ca,Cb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_AST2002b STFA_58C Gr.9"
+    },
+    {
+      "systemId": "msc-22317-1054",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d 58_Aqr Gr.9"
+    },
+    {
+      "systemId": "msc-22375+3923",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2019A&A...626A..31S, combined"
+    },
+    {
+      "systemId": "msc-22375+3923",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mann2019 HIP 111685 Gr.2"
     },
     {
       "systemId": "gj-867",
@@ -942,6 +2455,42 @@
       "reference": "2014AJ....147...26D"
     },
     {
+      "systemId": "msc-23019+4220",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "1989PASP..101..258H  Hill ?"
+    },
+    {
+      "systemId": "msc-23019+4220",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Zhu2010 BLA_12Aa, Gr.3 ??"
+    },
+    {
+      "systemId": "msc-23019+4220",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_1415 1982Ap&SS..86..179P"
+    },
+    {
+      "systemId": "msc-23087+0208",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d 5_Psc Gr.9"
+    },
+    {
+      "systemId": "msc-23227-1502",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "2022AJ....164..184G"
+    },
+    {
+      "systemId": "msc-23340+3120",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_Mut2010e BU_720B Gr.9"
+    },
+    {
       "systemId": "gamma-cephei",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
@@ -952,6 +2501,54 @@
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "VB6_Nhr2007 gam_CepAa, Gr.7"
+    },
+    {
+      "systemId": "msc-01051+1457",
+      "pair": "Aa1,Aa2",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9 system 1654, orbit 1; 2001Obs...121..162G"
+    },
+    {
+      "systemId": "msc-01543-4230",
+      "pair": "A,B | Aa,Ab",
+      "reason": "SB9 orbit matches no single MSC subsystem",
+      "reference": "SB9 system 1916"
+    },
+    {
+      "systemId": "msc-03117+8128",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9 system 152, orbit 1; 1961ApJS....6...37A"
+    },
+    {
+      "systemId": "msc-03368+0035",
+      "pair": "Ba,Bb",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9 system 1523, orbit 1; 2001A&A...374..227T"
+    },
+    {
+      "systemId": "msc-05098+2802",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9 system 1980, orbit 1; 2000A&A...354..881D"
+    },
+    {
+      "systemId": "msc-13152-6754",
+      "pair": "",
+      "reason": "SB9 orbit matches no single MSC subsystem",
+      "reference": "SB9 system 755"
+    },
+    {
+      "systemId": "msc-16453+5647",
+      "pair": "",
+      "reason": "SB9 orbit matches no single MSC subsystem",
+      "reference": "SB9 system 920"
+    },
+    {
+      "systemId": "msc-20527-0859",
+      "pair": "",
+      "reason": "SB9 orbit matches no single MSC subsystem",
+      "reference": "SB9 system 1264"
     }
   ],
   "superseded": [
@@ -1085,6 +2682,45 @@
         "secondary": "Ab",
         "axisDerivation": null
       }
+    },
+    {
+      "systemId": "sb9-793",
+      "adoptedReference": "SB9 system 793, orbit 1; 1942ApJ....97..394P; axis Waisberg & Katz 2026",
+      "retainedSolution": {
+        "periodYears": 0.02196851471594798,
+        "semiMajorAxisAu": null,
+        "eccentricity": 0.5,
+        "inclinationDeg": null,
+        "nodeDeg": null,
+        "argumentDeg": 290.0,
+        "periastronEpoch": 29798.46,
+        "epochKind": "JD \u2212 2400000",
+        "grade": null,
+        "catalog": "SB9",
+        "reference": "SB9 system 793, orbit 1; 1942ApJ....97..394P",
+        "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?793",
+        "nodeAmbiguous": false,
+        "argumentComponent": "A",
+        "uncertainties": {
+          "periodDays": null,
+          "eccentricity": null,
+          "argumentDeg": null
+        },
+        "sb9Grade": 2.0,
+        "velocitySemiAmplitudesKms": [
+          110.7,
+          159.4
+        ],
+        "primaryIds": [
+          "hip-68002"
+        ],
+        "secondaryIds": [
+          "sb9-793-b"
+        ],
+        "primary": "A",
+        "secondary": "B",
+        "axisDerivation": null
+      }
     }
   ],
   "unreviewedNameGroups": [],
@@ -1106,6 +2742,15 @@
       "systemIds": [
         "cns5-gj-765.4",
         "cns5-gj-767.1"
+      ]
+    },
+    {
+      "catalog": "MSC",
+      "wdsId": "01158-6853",
+      "designation": "Aa,Ab",
+      "systemIds": [
+        "cns5-gj-55.1",
+        "cns5-gj-55.3"
       ]
     }
   ],
@@ -2795,12 +4440,88 @@
       "name": "Adhara"
     },
     {
+      "systemId": "msc-00304-4813",
+      "name": "HD 2726"
+    },
+    {
+      "systemId": "msc-00455-1253",
+      "name": "18 Cet"
+    },
+    {
+      "systemId": "msc-00462-2231",
+      "name": "HD 4398"
+    },
+    {
+      "systemId": "msc-00486-7455",
+      "name": "Lambda Hyi"
+    },
+    {
       "systemId": "msc-00567+6043",
       "name": "Gamma Cassiopeiae"
     },
     {
+      "systemId": "msc-01038+0122",
+      "name": "26 Cet"
+    },
+    {
+      "systemId": "msc-01051+1457",
+      "name": "72 Psc"
+    },
+    {
+      "systemId": "msc-02094+2556",
+      "name": "14 Ari"
+    },
+    {
+      "systemId": "msc-02371+3253",
+      "name": "HD 16220"
+    },
+    {
+      "systemId": "msc-02472-2229",
+      "name": "HD 17438"
+    },
+    {
+      "systemId": "msc-03009+5221",
+      "name": "HD 18537"
+    },
+    {
+      "systemId": "msc-03093+2046",
+      "name": "HD 19549"
+    },
+    {
+      "systemId": "msc-03117+8128",
+      "name": "HD 18778"
+    },
+    {
+      "systemId": "msc-03284+2248",
+      "name": "66 Ari"
+    },
+    {
+      "systemId": "msc-03428-3719",
+      "name": "h Eri"
+    },
+    {
       "systemId": "msc-03486-3737",
       "name": "f Eri"
+    },
+    {
+      "systemId": "msc-04173+2035",
+      "name": "Omega2 Tau"
+    },
+    {
+      "systemId": "msc-04196+2146",
+      "name": "56 Tau"
+    },
+    {
+      "systemId": "msc-04230+5937",
+      "name": "HD 27402"
+    },
+    {
+      "systemId": "msc-04314-1339",
+      "name": "HD 28763"
+    },
+    {
+      "systemId": "msc-04352-0944",
+      "name": "HD 29173"
     },
     {
       "systemId": "msc-04406-4152",
@@ -2811,48 +4532,296 @@
       "name": "Pi4 Ori"
     },
     {
+      "systemId": "msc-04551+5516",
+      "name": "5 Cam"
+    },
+    {
+      "systemId": "msc-04564-0510",
+      "name": "b Eri"
+    },
+    {
       "systemId": "msc-05123-1152",
       "name": "Iota Lep"
+    },
+    {
+      "systemId": "msc-05193-1831",
+      "name": "HD 34798"
+    },
+    {
+      "systemId": "msc-05194+3359",
+      "name": "18 Aur"
+    },
+    {
+      "systemId": "msc-05204-0522",
+      "name": "HD 34880"
+    },
+    {
+      "systemId": "msc-05293+2509",
+      "name": "118 Tau"
+    },
+    {
+      "systemId": "msc-05297-0048",
+      "name": "HD 36150"
+    },
+    {
+      "systemId": "msc-05350-0600",
+      "name": "HD 36960"
+    },
+    {
+      "systemId": "msc-05354-0450",
+      "name": "c Ori"
+    },
+    {
+      "systemId": "msc-06079-4209",
+      "name": "Pi2 Col"
     },
     {
       "systemId": "msc-06238+0436",
       "name": "Epsilon Mon"
     },
     {
+      "systemId": "msc-06530+3852",
+      "name": "59 Aur"
+    },
+    {
       "systemId": "msc-07038-1538",
       "name": "Muliphein"
+    },
+    {
+      "systemId": "msc-07060-3039",
+      "name": "IL CMa"
+    },
+    {
+      "systemId": "msc-07067-1118",
+      "name": "HD 53974"
+    },
+    {
+      "systemId": "msc-07074-2350",
+      "name": "HD 54309"
     },
     {
       "systemId": "msc-07087-7030",
       "name": "Gamma2 Vol"
     },
     {
+      "systemId": "msc-07102-1841",
+      "name": "HD 54958"
+    },
+    {
       "systemId": "msc-07111+3015",
       "name": "Tau Gem"
+    },
+    {
+      "systemId": "msc-07121-3049",
+      "name": "HD 55568"
+    },
+    {
+      "systemId": "msc-07135-4438",
+      "name": "L02 Pup"
+    },
+    {
+      "systemId": "msc-07223+5954",
+      "name": "47 Cam"
+    },
+    {
+      "systemId": "msc-07354-7417",
+      "name": "CD-73 375"
+    },
+    {
+      "systemId": "msc-07359+4302",
+      "name": "HD 60335"
+    },
+    {
+      "systemId": "msc-07383-2522",
+      "name": "m Pup"
+    },
+    {
+      "systemId": "msc-07431+0011",
+      "name": "HD 62264"
     },
     {
       "systemId": "msc-07444+2424",
       "name": "Kappa Gem"
     },
     {
+      "systemId": "msc-07528-0526",
+      "name": "HD 64235"
+    },
+    {
+      "systemId": "msc-08065-0915",
+      "name": "HD 67159"
+    },
+    {
+      "systemId": "msc-08116-0746",
+      "name": "HD 68312"
+    },
+    {
+      "systemId": "msc-08198-7131",
+      "name": "Kappa1 Vol"
+    },
+    {
+      "systemId": "msc-08255-5144",
+      "name": "HD 71510"
+    },
+    {
+      "systemId": "msc-08264-5248",
+      "name": "HD 71722"
+    },
+    {
+      "systemId": "msc-08265-0359",
+      "name": "2 Hya"
+    },
+    {
+      "systemId": "msc-08423-4806",
+      "name": "HD 74455"
+    },
+    {
       "systemId": "msc-08585+1151",
       "name": "Acubens"
+    },
+    {
+      "systemId": "msc-09099-3022",
+      "name": "Epsilon Pyx"
+    },
+    {
+      "systemId": "msc-09174-7454",
+      "name": "HD 80951AB"
+    },
+    {
+      "systemId": "msc-09205-0933",
+      "name": "27 Hya"
+    },
+    {
+      "systemId": "msc-09207+5116",
+      "name": "37 Lyn"
+    },
+    {
+      "systemId": "msc-09356-1935",
+      "name": "HD 83104"
+    },
+    {
+      "systemId": "msc-09398-1034",
+      "name": "37 Hya"
+    },
+    {
+      "systemId": "msc-09435-5114",
+      "name": "HD 84400"
+    },
+    {
+      "systemId": "msc-10209-5603",
+      "name": "J Vel"
+    },
+    {
+      "systemId": "msc-10230-6654",
+      "name": "L Car"
+    },
+    {
+      "systemId": "msc-10275+4136",
+      "name": "HD 90470"
+    },
+    {
+      "systemId": "msc-10317+5707",
+      "name": "BD+57 1274"
+    },
+    {
+      "systemId": "msc-10332+4026",
+      "name": "HD 91312"
+    },
+    {
+      "systemId": "msc-10409-3545",
+      "name": "HD 92589"
+    },
+    {
+      "systemId": "msc-10443-7052",
+      "name": "HD 93344"
+    },
+    {
+      "systemId": "msc-10550-4215",
+      "name": "KQ Vel"
+    },
+    {
+      "systemId": "msc-11387-1312",
+      "name": "Iota Crt"
+    },
+    {
+      "systemId": "msc-11479+0815",
+      "name": "4 Vir"
+    },
+    {
+      "systemId": "msc-11497-6347",
+      "name": "j Cen"
+    },
+    {
+      "systemId": "msc-11547-6623",
+      "name": "HD 103482"
     },
     {
       "systemId": "msc-12084-5043",
       "name": "Delta Centauri"
     },
     {
+      "systemId": "msc-12360-3952",
+      "name": "HD 109573"
+    },
+    {
       "systemId": "msc-12372-6908",
       "name": "Alpha Muscae"
+    },
+    {
+      "systemId": "msc-12377-2708",
+      "name": "HD 109799"
+    },
+    {
+      "systemId": "msc-12399-3959",
+      "name": "l Cen"
+    },
+    {
+      "systemId": "msc-12399-6631",
+      "name": "HD 110020"
     },
     {
       "systemId": "msc-12560+3819",
       "name": "Cor Caroli"
     },
     {
+      "systemId": "msc-13063-4828",
+      "name": "f Cen"
+    },
+    {
+      "systemId": "msc-13064+2109",
+      "name": "39 Com"
+    },
+    {
+      "systemId": "msc-13152-6754",
+      "name": "Eta Mus"
+    },
+    {
+      "systemId": "msc-13456-2607",
+      "name": "HD 119752"
+    },
+    {
       "systemId": "msc-13496-4228",
       "name": "Mu Cen"
+    },
+    {
+      "systemId": "msc-13521-5249",
+      "name": "N Cen"
+    },
+    {
+      "systemId": "msc-14089-4328",
+      "name": "HD 123445"
+    },
+    {
+      "systemId": "msc-14258-2651",
+      "name": "HD 126400"
+    },
+    {
+      "systemId": "msc-14407+1625",
+      "name": "Pi1 Boo"
+    },
+    {
+      "systemId": "msc-14420-3748",
+      "name": "b Cen"
     },
     {
       "systemId": "msc-14431-0540",
@@ -2863,8 +4832,64 @@
       "name": "Izar"
     },
     {
+      "systemId": "msc-14487-6636",
+      "name": "HD 129954"
+    },
+    {
+      "systemId": "msc-14495+5122",
+      "name": "HD 131040"
+    },
+    {
       "systemId": "msc-14585-4308",
       "name": "Beta Lupi"
+    },
+    {
+      "systemId": "msc-15014+6012",
+      "name": "HD 133388"
+    },
+    {
+      "systemId": "msc-15051-4703",
+      "name": "Pi Lup"
+    },
+    {
+      "systemId": "msc-15131-3605",
+      "name": "HD 134837"
+    },
+    {
+      "systemId": "msc-15159-4804",
+      "name": "HD 135235"
+    },
+    {
+      "systemId": "msc-15210+0043",
+      "name": "6 Ser"
+    },
+    {
+      "systemId": "msc-15210-1533",
+      "name": "Omicron Lib"
+    },
+    {
+      "systemId": "msc-15293-3838",
+      "name": "KQ Lup"
+    },
+    {
+      "systemId": "msc-15365+1607",
+      "name": "Tau5 Ser"
+    },
+    {
+      "systemId": "msc-15419+1828",
+      "name": "Tau7 Ser"
+    },
+    {
+      "systemId": "msc-15503-4524",
+      "name": "HD 141296"
+    },
+    {
+      "systemId": "msc-15569-3358",
+      "name": "Xi1 Lup"
+    },
+    {
+      "systemId": "msc-15571-4810",
+      "name": "HD 142529"
     },
     {
       "systemId": "msc-16001-3824",
@@ -2875,24 +4900,112 @@
       "name": "HD 144415"
     },
     {
+      "systemId": "msc-16090+5756",
+      "name": "HD 145674"
+    },
+    {
+      "systemId": "msc-16138-2425",
+      "name": "HD 145792"
+    },
+    {
       "systemId": "msc-16240+6131",
       "name": "Athebyne"
+    },
+    {
+      "systemId": "msc-16362+5255",
+      "name": "17 Dra"
+    },
+    {
+      "systemId": "msc-16380+5601",
+      "name": "HD 150449"
+    },
+    {
+      "systemId": "msc-16419-1955",
+      "name": "HD 150453"
+    },
+    {
+      "systemId": "msc-16453+5647",
+      "name": "HD 151613"
+    },
+    {
+      "systemId": "msc-16478+0515",
+      "name": "l Her"
+    },
+    {
+      "systemId": "msc-17002-2459",
+      "name": "26 Oph"
+    },
+    {
+      "systemId": "msc-17069-0139",
+      "name": "HD 154660"
+    },
+    {
+      "systemId": "msc-17107-4433",
+      "name": "HD 154948"
     },
     {
       "systemId": "msc-17150+2450",
       "name": "Sarin"
     },
     {
+      "systemId": "msc-17200-0555",
+      "name": "HD 156826"
+    },
+    {
       "systemId": "msc-17237+3709",
       "name": "Rho Her"
+    },
+    {
+      "systemId": "msc-17316-2616",
+      "name": "HD 158704"
     },
     {
       "systemId": "msc-17373-4300",
       "name": "Sargas"
     },
     {
+      "systemId": "msc-17390+1320",
+      "name": "HD 160365"
+    },
+    {
+      "systemId": "msc-18047+2357",
+      "name": "V831 Her"
+    },
+    {
+      "systemId": "msc-18078+2606",
+      "name": "100 Her"
+    },
+    {
+      "systemId": "msc-18210+2852",
+      "name": "t Her"
+    },
+    {
+      "systemId": "msc-18335-5843",
+      "name": "HD 170525"
+    },
+    {
+      "systemId": "msc-18409+3132",
+      "name": "BD+31 3330"
+    },
+    {
       "systemId": "msc-18448+3736",
       "name": "Zeta1 Lyr"
+    },
+    {
+      "systemId": "msc-18454-6452",
+      "name": "HD 172555"
+    },
+    {
+      "systemId": "msc-19090+0604",
+      "name": "19 Aql"
+    },
+    {
+      "systemId": "msc-19407-1618",
+      "name": "e01 Sgr"
+    },
+    {
+      "systemId": "msc-19439+2708",
+      "name": "HD 186519"
     },
     {
       "systemId": "msc-19563+3505",
@@ -2903,8 +5016,64 @@
       "name": "Gamma Sge"
     },
     {
+      "systemId": "msc-20116+6205",
+      "name": "68 Dra"
+    },
+    {
+      "systemId": "msc-20273-1813",
+      "name": "Pi Cap"
+    },
+    {
+      "systemId": "msc-20379-2507",
+      "name": "HD 196385"
+    },
+    {
+      "systemId": "msc-20417-7521",
+      "name": "Mu2 Oct"
+    },
+    {
+      "systemId": "msc-20485-4359",
+      "name": "Iota Mic"
+    },
+    {
+      "systemId": "msc-20556+1234",
+      "name": "16 Del"
+    },
+    {
+      "systemId": "msc-21030-3838",
+      "name": "Zeta Mic"
+    },
+    {
       "systemId": "msc-21129+3014",
       "name": "Zeta Cyg"
+    },
+    {
+      "systemId": "msc-21179+3454",
+      "name": "Upsilon Cyg"
+    },
+    {
+      "systemId": "msc-21193+5837",
+      "name": "HD 203338"
+    },
+    {
+      "systemId": "msc-21370+4025",
+      "name": "74 Cyg"
+    },
+    {
+      "systemId": "msc-21549-7720",
+      "name": "HD 207496"
+    },
+    {
+      "systemId": "msc-22112+5049",
+      "name": "HD 210715"
+    },
+    {
+      "systemId": "msc-22317-1054",
+      "name": "58 Aqr"
+    },
+    {
+      "systemId": "msc-22397-2820",
+      "name": "HD 214599"
     },
     {
       "systemId": "msc-22407-2703",
@@ -2915,12 +5084,172 @@
       "name": "Xi Peg"
     },
     {
+      "systemId": "msc-22504+4157",
+      "name": "14 Lac"
+    },
+    {
+      "systemId": "msc-22525-3253",
+      "name": "Gamma PsA"
+    },
+    {
+      "systemId": "msc-23087+0208",
+      "name": "5 Psc"
+    },
+    {
       "systemId": "msc-23174-5814",
       "name": "Gamma Tuc"
     },
     {
+      "systemId": "msc-23315-0405",
+      "name": "HD 221356"
+    },
+    {
+      "systemId": "msc-23439+3232",
+      "name": "LAWD 93"
+    },
+    {
+      "systemId": "msc-23460+4625",
+      "name": "Psi And"
+    },
+    {
+      "systemId": "msc-23489-2808",
+      "name": "Delta Scl"
+    },
+    {
       "systemId": "spectroscopic-bright-avior",
       "name": "Avior"
+    },
+    {
+      "systemId": "spectroscopic-hip-15357",
+      "name": "HD 20606"
+    },
+    {
+      "systemId": "spectroscopic-hip-50391",
+      "name": "HD 89328"
+    },
+    {
+      "systemId": "spectroscopic-hip-25045",
+      "name": "CD-24 3023"
+    },
+    {
+      "systemId": "spectroscopic-hip-80324",
+      "name": "HD 147553"
+    },
+    {
+      "systemId": "spectroscopic-hip-44599",
+      "name": "G Car"
+    },
+    {
+      "systemId": "spectroscopic-hip-68763",
+      "name": "HD 122837"
+    },
+    {
+      "systemId": "spectroscopic-hip-20049",
+      "name": "Delta Men"
+    },
+    {
+      "systemId": "spectroscopic-hip-112259",
+      "name": "HD 215121"
+    },
+    {
+      "systemId": "spectroscopic-hip-35737",
+      "name": "HD 57708"
+    },
+    {
+      "systemId": "spectroscopic-hip-64033",
+      "name": "HD 113823"
+    },
+    {
+      "systemId": "spectroscopic-hip-15840",
+      "name": "HD 21563"
+    },
+    {
+      "systemId": "spectroscopic-hip-15282",
+      "name": "HD 20283"
+    },
+    {
+      "systemId": "spectroscopic-hip-42795",
+      "name": "45 Cnc"
+    },
+    {
+      "systemId": "spectroscopic-hip-31072",
+      "name": "CD-35 2947"
+    },
+    {
+      "systemId": "spectroscopic-hip-28820",
+      "name": "HD 41162"
+    },
+    {
+      "systemId": "spectroscopic-hip-18173",
+      "name": "HD 24497"
+    },
+    {
+      "systemId": "spectroscopic-hip-96957",
+      "name": "Chi Aql"
+    },
+    {
+      "systemId": "spectroscopic-hip-95372",
+      "name": "2 Cyg"
+    },
+    {
+      "systemId": "spectroscopic-hip-39607",
+      "name": "HD 66684"
+    },
+    {
+      "systemId": "spectroscopic-hip-69122",
+      "name": "V883 Cen"
+    },
+    {
+      "systemId": "spectroscopic-hip-72488",
+      "name": "HD 130529"
+    },
+    {
+      "systemId": "spectroscopic-hip-17587",
+      "name": "HD 23089"
+    },
+    {
+      "systemId": "spectroscopic-hip-27747",
+      "name": "HD 39286"
+    },
+    {
+      "systemId": "spectroscopic-hip-101870",
+      "name": "BD+23 4085"
+    },
+    {
+      "systemId": "spectroscopic-hip-17342",
+      "name": "HD 22764"
+    },
+    {
+      "systemId": "spectroscopic-hip-84311",
+      "name": "V829 Ara"
+    },
+    {
+      "systemId": "spectroscopic-hip-7251",
+      "name": "HD 9353"
+    },
+    {
+      "systemId": "spectroscopic-hip-102949",
+      "name": "T Vul"
+    },
+    {
+      "systemId": "spectroscopic-hip-77058",
+      "name": "T Nor"
+    },
+    {
+      "systemId": "spectroscopic-hip-27588",
+      "name": "BD+01 1148"
+    },
+    {
+      "systemId": "spectroscopic-hip-65970",
+      "name": "V659 Cen"
+    },
+    {
+      "systemId": "spectroscopic-hip-38087",
+      "name": "CD-56 2005"
+    },
+    {
+      "systemId": "spectroscopic-hip-56961",
+      "name": "HD 101545"
     },
     {
       "systemId": "spectroscopic-cns5-3020",
@@ -2939,10 +5268,6 @@
       "name": "SIPS J2255-5713"
     },
     {
-      "systemId": "spectroscopic-cns5-3195",
-      "name": "BD+36 2322"
-    },
-    {
       "systemId": "spectroscopic-cns5-0455",
       "name": "WISE J014656.66+423410.0"
     },
@@ -2957,10 +5282,6 @@
     {
       "systemId": "spectroscopic-cns5-1536",
       "name": "WISE J061135.13-041024.0"
-    },
-    {
-      "systemId": "spectroscopic-cns5-0206",
-      "name": "FF And"
     },
     {
       "systemId": "spectroscopic-cns5-2988",

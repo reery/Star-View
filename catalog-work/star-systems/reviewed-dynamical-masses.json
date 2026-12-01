@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-20",
+  "policy": "Write catalog-work/star-systems/reviewed-dynamical-masses.json: SB9 double-lined orbit + ORB6 inclination.\n\nRule (on top of dynmass.py / dynmass_check.py output):\n- SB9 best orbit with K1 and K2; ORB6 grade 1-5 or 8; sin^3 i known to 5%; two-component system.\n- Kepler check: M1+M2 within 10% of a^3/P^2 from the ORB6 angular axis and the parent parallax.\n- Identity: ORB6 labels equal the system labels, or the A/B system was authored from this SB9 orbit;\n  the primary has no remaining composite spectrum; no component name carries another component letter.\n- Orientation: SB9 star 1/2 matched to components by spectral class when SB9 gives both spectra,\n  otherwise SB9 star 1 is the system's first component (the catalog parent).\n- Plausibility: the brighter (first) star must not be the lighter one when both are on the same branch.\nExisting masses are kept; the dynamical values are recorded as alternatives.\n2026-11-26: the same rule applied to the catalog rows blended with a close companion; HD 158614 A/B adopted, four pairs held.",
+  "inputSha256": {
+    "catalog-work/star-systems/sb9-20240621/Main.dta": "332c192f948082bbcd067f4933fa12f390049e3b79fcbe307189330143c41b52",
+    "catalog-work/star-systems/sb9-20240621/Orbits.dta": "3c2b7817032b07f9511e3d9c2871c1c3c6a249f80aa43d7e90e3842f70188ef5",
+    "catalog-work/star-systems/orb6-20261009.txt": "dbca5302763cbb9d39ec71f016cd46905d8b58e97aeb30a19cf3346043125852"
+  },
+  "objects": {
+    "cns5-1784": {
+      "expectedName": "GJ 268 A",
+      "systemId": "gj-268",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 0.1997,
+          "uncertainty": null,
+          "status": "dynamical",
+          "reference": "SB9 system 434 orbit 1 (1986AJ.....92.1424T) + ORB6 GJ  268 (Sgr2012)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?434",
+          "section": "M sin^3 i from K1=33.1, K2=39.8 km/s, e=0.34, P=10.428 d (SB9 star 1); i=100.39 +/- 0.03 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 434 double-lined orbit and the ORB6 GJ  268 inclination."
+    },
+    "gj-268-b": {
+      "expectedName": "GJ 268 B",
+      "systemId": "gj-268",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 0.1661,
+          "uncertainty": null,
+          "status": "dynamical",
+          "reference": "SB9 system 434 orbit 1 (1986AJ.....92.1424T) + ORB6 GJ  268 (Sgr2012)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?434",
+          "section": "M sin^3 i from K1=33.1, K2=39.8 km/s, e=0.34, P=10.428 d (SB9 star 2); i=100.39 +/- 0.03 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 434 double-lined orbit and the ORB6 GJ  268 inclination."
+    },
+    "hip-37580": {
+      "expectedName": "HD 61859 A",
+      "systemId": "orb6-07427+3400-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.614,
+          "uncertainty": 0.027,
+          "status": "dynamical",
+          "reference": "SB9 system 468 orbit 2 (2008AJ....135..555T) + ORB6 CIA  30 (CIA2022e)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?468",
+          "section": "M sin^3 i from K1=46.6, K2=52.65 km/s, e=0.1948, P=31.49978 d (SB9 star 1); i=94.73 +/- 3.51 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 468 double-lined orbit and the ORB6 CIA  30 inclination."
+    },
+    "orb6-07427+3400-a-b-b": {
+      "expectedName": "HD 61859 B",
+      "systemId": "orb6-07427+3400-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.428,
+          "uncertainty": 0.025,
+          "status": "dynamical",
+          "reference": "SB9 system 468 orbit 2 (2008AJ....135..555T) + ORB6 CIA  30 (CIA2022e)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?468",
+          "section": "M sin^3 i from K1=46.6, K2=52.65 km/s, e=0.1948, P=31.49978 d (SB9 star 2); i=94.73 +/- 3.51 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 468 double-lined orbit and the ORB6 CIA  30 inclination."
+    },
+    "hip-44892": {
+      "expectedName": "75 Cnc A",
+      "systemId": "orb6-09088+2638-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.207,
+          "uncertainty": 0.027,
+          "status": "dynamical",
+          "reference": "SB9 system 556 orbit 2 (1999A&A...346..532D) + ORB6 75 Cnc (Knc2010)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?556",
+          "section": "M sin^3 i from K1=26.82, K2=30.99 km/s, e=0.192, P=19.412 d (SB9 star 1); i=146.88 +/- 0.25 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 556 double-lined orbit and the ORB6 75 Cnc inclination."
+    },
+    "orb6-09088+2638-a-b-b": {
+      "expectedName": "75 Cnc B",
+      "systemId": "orb6-09088+2638-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.045,
+          "uncertainty": 0.023,
+          "status": "dynamical",
+          "reference": "SB9 system 556 orbit 2 (1999A&A...346..532D) + ORB6 75 Cnc (Knc2010)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?556",
+          "section": "M sin^3 i from K1=26.82, K2=30.99 km/s, e=0.192, P=19.412 d (SB9 star 2); i=146.88 +/- 0.25 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 556 double-lined orbit and the ORB6 75 Cnc inclination."
+    },
+    "hip-69226": {
+      "expectedName": "d Boo A",
+      "systemId": "orb6-14104+2506-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.412,
+          "uncertainty": 0.0033,
+          "status": "dynamical",
+          "reference": "SB9 system 804 orbit 3 (2006AJ....131.2652T) + ORB6 12 Boo (Knc2010)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?804",
+          "section": "M sin^3 i from K1=67.286, K2=69.3 km/s, e=0.19268, P=9.6045529 d (SB9 star 1); i=107.95 +/- 0.12 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 804 double-lined orbit and the ORB6 12 Boo inclination."
+    },
+    "orb6-14104+2506-a-b-b": {
+      "expectedName": "d Boo B",
+      "systemId": "orb6-14104+2506-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.371,
+          "uncertainty": 0.0032,
+          "status": "dynamical",
+          "reference": "SB9 system 804 orbit 3 (2006AJ....131.2652T) + ORB6 12 Boo (Knc2010)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?804",
+          "section": "M sin^3 i from K1=67.286, K2=69.3 km/s, e=0.19268, P=9.6045529 d (SB9 star 2); i=107.95 +/- 0.12 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 804 double-lined orbit and the ORB6 12 Boo inclination."
+    },
+    "hip-69974": {
+      "expectedName": "Khambalia A",
+      "systemId": "orb6-14191-1322-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.948,
+          "uncertainty": 0.011,
+          "status": "dynamical",
+          "reference": "SB9 system 811 orbit 4 (2024A&A...684A..74M) + ORB6 lam Vir (Zha2007)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?811",
+          "section": "M sin^3 i from K1=25.58675, K2=27.2292 km/s, e=0.05100685, P=206.708744925 d (SB9 star 1); i=109.86 +/- 0.24 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 811 double-lined orbit and the ORB6 lam Vir inclination."
+    },
+    "orb6-14191-1322-a-b-b": {
+      "expectedName": "Khambalia B",
+      "systemId": "orb6-14191-1322-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.83,
+          "uncertainty": 0.01,
+          "status": "dynamical",
+          "reference": "SB9 system 811 orbit 4 (2024A&A...684A..74M) + ORB6 lam Vir (Zha2007)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?811",
+          "section": "M sin^3 i from K1=25.58675, K2=27.2292 km/s, e=0.05100685, P=206.708744925 d (SB9 star 2); i=109.86 +/- 0.24 deg from ORB6 grade 8; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 811 double-lined orbit and the ORB6 lam Vir inclination."
+    },
+    "hip-92512": {
+      "expectedName": "Omicron Dra Aa",
+      "systemId": "orb6-18512+5923-aa-ab",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 1.345,
+          "uncertainty": 0.027,
+          "status": "dynamical",
+          "reference": "SB9 system 1098 orbit 2 (2015ApJ...809..159R) + ORB6 CIA   8Aa,Ab (CIA2015c)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1098",
+          "section": "M sin^3 i from K1=23.37, K2=31.86 km/s, e=0.154, P=138.46 d (SB9 star 1); i=89.6 +/- 0.3 deg from ORB6 grade 5; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 6%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 1098 double-lined orbit and the ORB6 CIA   8Aa,Ab inclination."
+    },
+    "orb6-18512+5923-aa-ab-ab": {
+      "expectedName": "Omicron Dra Ab",
+      "systemId": "orb6-18512+5923-aa-ab",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 0.9866,
+          "uncertainty": 0.015,
+          "status": "dynamical",
+          "reference": "SB9 system 1098 orbit 2 (2015ApJ...809..159R) + ORB6 CIA   8Aa,Ab (CIA2015c)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1098",
+          "section": "M sin^3 i from K1=23.37, K2=31.86 km/s, e=0.154, P=138.46 d (SB9 star 2); i=89.6 +/- 0.3 deg from ORB6 grade 5; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 6%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 1098 double-lined orbit and the ORB6 CIA   8Aa,Ab inclination."
+    },
+    "hip-109647": {
+      "expectedName": "HD 210763 A",
+      "systemId": "orb6-22127-0443-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.745,
+          "uncertainty": 0.0046,
+          "status": "dynamical",
+          "reference": "SB9 system 1358 orbit 2 (2011AJ....142...69F) + ORB6 GAA  21 (GaA2023)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1358",
+          "section": "M sin^3 i from K1=50.331, K2=58.897 km/s, e=0.62344, P=42.38128 d (SB9 star 1); i=71.0 +/- 0.1 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 1358 double-lined orbit and the ORB6 GAA  21 inclination."
+    },
+    "orb6-22127-0443-a-b-b": {
+      "expectedName": "HD 210763 B",
+      "systemId": "orb6-22127-0443-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.491,
+          "uncertainty": 0.0038,
+          "status": "dynamical",
+          "reference": "SB9 system 1358 orbit 2 (2011AJ....142...69F) + ORB6 GAA  21 (GaA2023)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1358",
+          "section": "M sin^3 i from K1=50.331, K2=58.897 km/s, e=0.62344, P=42.38128 d (SB9 star 2); i=71.0 +/- 0.1 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 1358 double-lined orbit and the ORB6 GAA  21 inclination."
+    },
+    "hip-41214": {
+      "expectedName": "HD 70937 A",
+      "systemId": "orb6-08246-0443-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.547,
+          "uncertainty": 0.046,
+          "status": "dynamical",
+          "reference": "SB9 system 3498 orbit 2 (2018MNRAS.475.1375G) + ORB6 GAA  20 (GaA2023)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?3498",
+          "section": "M sin^3 i from K1=44.37, K2=57.65 km/s, e=0.331, P=27.889 d (SB9 star 1); i=78.6 +/- 0.07 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 9%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 3498 double-lined orbit and the ORB6 GAA  20 inclination."
+    },
+    "orb6-08246-0443-a-b-b": {
+      "expectedName": "HD 70937 B",
+      "systemId": "orb6-08246-0443-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.19,
+          "uncertainty": 0.041,
+          "status": "dynamical",
+          "reference": "SB9 system 3498 orbit 2 (2018MNRAS.475.1375G) + ORB6 GAA  20 (GaA2023)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?3498",
+          "section": "M sin^3 i from K1=44.37, K2=57.65 km/s, e=0.331, P=27.889 d (SB9 star 2); i=78.6 +/- 0.07 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 9%"
+        }
+      },
+      "note": "Dynamical mass from the SB9 3498 double-lined orbit and the ORB6 GAA  20 inclination."
+    },
+    "cns5-4306": {
+      "expectedName": "HD 158614 A",
+      "systemId": "msc-17304-0104",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 0.976,
+          "uncertainty": 0.05,
+          "status": "dynamical",
+          "reference": "SB9 system 969 orbit 2 (2000A&AS..145..215P) + ORB6 STF2173AB (Msn2023)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?969",
+          "section": "M sin^3 i from K1=4.93596, K2=5.31679 km/s, e=0.167773, P=16924.4 d (SB9 star 1); i=99.177 +/- 0.037 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%",
+          "caveat": "Piccotti et al. (2020) Table 5 give 0.973 +/- 0.067 and 0.903 +/- 0.055 Msun from the same SB9 orbit at the orbital parallax. SB9 lists both stars as G8IV-V, so SB9 star 1 is the system's first component; MSC's A is 0.11 mag brighter."
+        }
+      },
+      "note": "Dynamical mass from the SB9 969 double-lined orbit and the ORB6 STF2173AB inclination (2026-11-26 blended-pair batch)."
+    },
+    "orb6-17304-0104-a-b-b": {
+      "expectedName": "HD 158614 B",
+      "systemId": "msc-17304-0104",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 0.906,
+          "uncertainty": 0.045,
+          "status": "dynamical",
+          "reference": "SB9 system 969 orbit 2 (2000A&AS..145..215P) + ORB6 STF2173AB (Msn2023)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?969",
+          "section": "M sin^3 i from K1=4.93596, K2=5.31679 km/s, e=0.167773, P=16924.4 d (SB9 star 2); i=99.177 +/- 0.037 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%",
+          "caveat": "Piccotti et al. (2020) Table 5 give 0.973 +/- 0.067 and 0.903 +/- 0.055 Msun from the same SB9 orbit at the orbital parallax. SB9 lists both stars as G8IV-V, so SB9 star 1 is the system's first component; MSC's A is 0.11 mag brighter."
+        }
+      },
+      "note": "Dynamical mass from the SB9 969 double-lined orbit and the ORB6 STF2173AB inclination (2026-11-26 blended-pair batch)."
+    }
+  },
+  "alternatives": {
+    "bright-sheratan": {
+      "expectedName": "Sheratan A",
+      "currentValue": 1.999,
+      "fields": {
+        "mass_solar": {
+          "value": 1.999,
+          "uncertainty": 0.058,
+          "status": "dynamical",
+          "reference": "SB9 system 98 orbit 2 (2000A&AS..145..215P) + ORB6 MKT   3 (Pbx2000b)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?98",
+          "section": "M sin^3 i from K1=34.0922, K2=66.6244 km/s, e=0.880196, P=106.994 d (SB9 star 1); i=47.5 +/- 0.54 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      }
+    },
+    "orb6-01546+2049-a-b-b": {
+      "expectedName": "Sheratan B",
+      "currentValue": 1.023,
+      "fields": {
+        "mass_solar": {
+          "value": 1.023,
+          "uncertainty": 0.032,
+          "status": "dynamical",
+          "reference": "SB9 system 98 orbit 2 (2000A&AS..145..215P) + ORB6 MKT   3 (Pbx2000b)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?98",
+          "section": "M sin^3 i from K1=34.0922, K2=66.6244 km/s, e=0.880196, P=106.994 d (SB9 star 2); i=47.5 +/- 0.54 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      }
+    },
+    "hip-20894": {
+      "expectedName": "Chamukuy Aa",
+      "currentValue": 2.24,
+      "fields": {
+        "mass_solar": {
+          "value": 2.24,
+          "uncertainty": 0.18,
+          "status": "dynamical",
+          "reference": "SB9 system 248 orbit 3 (1997ApJ...485..167T) + ORB6 MKT  13Aa,Ab (Lmp2011)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?248",
+          "section": "M sin^3 i from K1=33.18, K2=38.0 km/s, e=0.7266, P=140.72816 d (SB9 star 1); i=47.8 +/- 0.1 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      }
+    },
+    "orb6-04287+1552-aa-ab-ab": {
+      "expectedName": "Chamukuy Ab",
+      "currentValue": 1.955,
+      "fields": {
+        "mass_solar": {
+          "value": 1.955,
+          "uncertainty": 0.12,
+          "status": "dynamical",
+          "reference": "SB9 system 248 orbit 3 (1997ApJ...485..167T) + ORB6 MKT  13Aa,Ab (Lmp2011)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?248",
+          "section": "M sin^3 i from K1=33.18, K2=38.0 km/s, e=0.7266, P=140.72816 d (SB9 star 2); i=47.8 +/- 0.1 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      }
+    },
+    "bright-menkalinan": {
+      "expectedName": "Menkalinan Aa",
+      "currentValue": 2.359,
+      "fields": {
+        "mass_solar": {
+          "value": 2.419,
+          "uncertainty": 0.07,
+          "status": "dynamical",
+          "reference": "SB9 system 366 orbit 2 (2000A&AS..145..215P) + ORB6 KOE   1Aa,Ab (MkT1995)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?366",
+          "section": "M sin^3 i from K1=110.246, K2=110.52 km/s, e=2.75266e-06, P=3.96004 d (SB9 star 1); i=76.0 +/- 0.4 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      }
+    },
+    "orb6-05595+4457-aa-ab-ab": {
+      "expectedName": "Menkalinan Ab",
+      "currentValue": 2.293,
+      "fields": {
+        "mass_solar": {
+          "value": 2.413,
+          "uncertainty": 0.057,
+          "status": "dynamical",
+          "reference": "SB9 system 366 orbit 2 (2000A&AS..145..215P) + ORB6 KOE   1Aa,Ab (MkT1995)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?366",
+          "section": "M sin^3 i from K1=110.246, K2=110.52 km/s, e=2.75266e-06, P=3.96004 d (SB9 star 2); i=76.0 +/- 0.4 deg from ORB6 grade 2; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      }
+    },
+    "hip-45184": {
+      "expectedName": "21 Hya A",
+      "currentValue": 1.975,
+      "fields": {
+        "mass_solar": {
+          "value": 1.977,
+          "uncertainty": null,
+          "status": "dynamical",
+          "reference": "SB9 system 560 orbit 1 (1984A&A...130..102A) + ORB6 GAA   7 (GaA2019)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?560",
+          "section": "M sin^3 i from K1=70.1, K2=93.2 km/s, e=0.09, P=7.7505 d (SB9 star 1); i=92.5 +/- 0.26 deg from ORB6 grade 4; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 7%"
+        }
+      }
+    },
+    "orb6-09124-0707-a-b-b": {
+      "expectedName": "21 Hya B",
+      "currentValue": 1.487,
+      "fields": {
+        "mass_solar": {
+          "value": 1.487,
+          "uncertainty": null,
+          "status": "dynamical",
+          "reference": "SB9 system 560 orbit 1 (1984A&A...130..102A) + ORB6 GAA   7 (GaA2019)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?560",
+          "section": "M sin^3 i from K1=70.1, K2=93.2 km/s, e=0.09, P=7.7505 d (SB9 star 2); i=92.5 +/- 0.26 deg from ORB6 grade 4; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 7%"
+        }
+      }
+    },
+    "10pc-0115": {
+      "expectedName": "70 Oph A",
+      "currentValue": 0.8827,
+      "fields": {
+        "mass_solar": {
+          "value": 0.8904,
+          "uncertainty": 0.053,
+          "status": "dynamical",
+          "reference": "SB9 system 1022 orbit 2 (2000A&AS..145..215P) + ORB6 STF2272AB (Izm2019)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1022",
+          "section": "M sin^3 i from K1=3.65766, K2=4.19417 km/s, e=0.499151, P=32280.5 d (SB9 star 1); i=120.892 +/- 0.089 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      }
+    },
+    "10pc-0116": {
+      "expectedName": "70 Oph B",
+      "currentValue": 0.7319,
+      "fields": {
+        "mass_solar": {
+          "value": 0.7765,
+          "uncertainty": 0.039,
+          "status": "dynamical",
+          "reference": "SB9 system 1022 orbit 2 (2000A&AS..145..215P) + ORB6 STF2272AB (Izm2019)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1022",
+          "section": "M sin^3 i from K1=3.65766, K2=4.19417 km/s, e=0.499151, P=32280.5 d (SB9 star 2); i=120.892 +/- 0.089 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 3%"
+        }
+      }
+    },
+    "hip-104858": {
+      "expectedName": "Delta Equ A",
+      "currentValue": 1.197,
+      "fields": {
+        "mass_solar": {
+          "value": 1.198,
+          "uncertainty": 0.027,
+          "status": "dynamical",
+          "reference": "SB9 system 1290 orbit 2 (2000A&AS..145..215P) + ORB6 STT 535AB (Mut2008)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1290",
+          "section": "M sin^3 i from K1=11.7262, K2=12.5243 km/s, e=0.440208, P=2083.11 d (SB9 star 1); i=99.4083 +/- 0.0098 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      }
+    },
+    "hip-104858-component-b": {
+      "expectedName": "Delta Equ B",
+      "currentValue": 1.121,
+      "fields": {
+        "mass_solar": {
+          "value": 1.122,
+          "uncertainty": 0.026,
+          "status": "dynamical",
+          "reference": "SB9 system 1290 orbit 2 (2000A&AS..145..215P) + ORB6 STT 535AB (Mut2008)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1290",
+          "section": "M sin^3 i from K1=11.7262, K2=12.5243 km/s, e=0.440208, P=2083.11 d (SB9 star 2); i=99.4083 +/- 0.0098 deg from ORB6 grade 1; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 4%"
+        }
+      }
+    },
+    "hip-118077": {
+      "expectedName": "V1022 Cas A",
+      "currentValue": 1.626,
+      "fields": {
+        "mass_solar": {
+          "value": 1.626,
+          "uncertainty": 0.0054,
+          "status": "dynamical",
+          "reference": "SB9 system 1466 orbit 2 (2010AJ....139.1579F) + ORB6 CIA  12 (CIA2019b)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1466",
+          "section": "M sin^3 i from K1=71.117, K2=71.905 km/s, e=0.31167, P=12.156168 d (SB9 star 1); i=97.1 +/- 0.5 deg from ORB6 grade 4; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      }
+    },
+    "orb6-23571+5542-a-b-b": {
+      "expectedName": "V1022 Cas B",
+      "currentValue": 1.607,
+      "fields": {
+        "mass_solar": {
+          "value": 1.609,
+          "uncertainty": 0.0054,
+          "status": "dynamical",
+          "reference": "SB9 system 1466 orbit 2 (2010AJ....139.1579F) + ORB6 CIA  12 (CIA2019b)",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1466",
+          "section": "M sin^3 i from K1=71.117, K2=71.905 km/s, e=0.31167, P=12.156168 d (SB9 star 2); i=97.1 +/- 0.5 deg from ORB6 grade 4; uncertainty propagated assuming independent errors; Kepler check with the parent parallax: total within 2%"
+        }
+      }
+    }
+  },
+  "held": [
+    {
+      "systemId": "msc-00084+2905",
+      "name": "Alpheratz",
+      "sb9": "4",
+      "orb6": "MKT  11Aa,Ab",
+      "massSpectroscopic": [
+        3.447,
+        1.752
+      ],
+      "keplerRatio": 0.95,
+      "reason": "ORB6 pair Aa,Ab is not the system's A,B pair"
+    },
+    {
+      "systemId": "orb6-00369+3343-aa-ab",
+      "name": "Pi And",
+      "sb9": "31",
+      "orb6": "MKT   1Aa,Ab",
+      "massSpectroscopic": [
+        29.2,
+        11.814
+      ],
+      "keplerRatio": 3.832,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 283%"
+    },
+    {
+      "systemId": "orb6-00572+2325-aa-ab",
+      "name": "Kui",
+      "sb9": "50",
+      "orb6": "MKT   2Aa,Ab",
+      "massSpectroscopic": [
+        2.596,
+        2.342
+      ],
+      "keplerRatio": 0.881,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 12%"
+    },
+    {
+      "systemId": "orb6-01437+5041-a-b",
+      "name": "Dajiangjunbei",
+      "sb9": "88",
+      "orb6": "CIA   6",
+      "massSpectroscopic": [
+        22.106,
+        3.527
+      ],
+      "keplerRatio": 2.383,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 138%"
+    },
+    {
+      "systemId": "orb6-02095+3459-a-b",
+      "name": "Alaybasan",
+      "sb9": "111",
+      "orb6": "MKT   4",
+      "massSpectroscopic": [
+        3.513,
+        1.371
+      ],
+      "keplerRatio": 1.189,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 19%"
+    },
+    {
+      "systemId": "orb6-02396-1152-a-b",
+      "name": "Epsilon Cet",
+      "sb9": "135",
+      "orb6": "FIN 312",
+      "massSpectroscopic": [
+        1.265,
+        1.328
+      ],
+      "keplerRatio": 1.163,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 16%"
+    },
+    {
+      "systemId": "spectroscopic-hip-14328",
+      "name": "Gamma Per",
+      "sb9": "154",
+      "orb6": "WRH  29Aa,Ab",
+      "massSpectroscopic": [
+        2.526,
+        1.859
+      ],
+      "keplerRatio": 0.883,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 12%"
+    },
+    {
+      "systemId": "orb6-03281+4904-a-b",
+      "name": "HD 21278",
+      "sb9": "170",
+      "orb6": "CIA  67",
+      "massSpectroscopic": [
+        4.034,
+        1.869
+      ],
+      "keplerRatio": 0.701,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 30%"
+    },
+    {
+      "systemId": "orb6-04184+2135-aa-ab",
+      "name": "51 Tau",
+      "sb9": "232",
+      "orb6": "MCA  14Aa,Ab",
+      "massSpectroscopic": [
+        1.721,
+        1.398
+      ],
+      "keplerRatio": 1.196,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 20%"
+    },
+    {
+      "systemId": "spectroscopic-hip-44248",
+      "name": "10 UMa",
+      "sb9": "546",
+      "orb6": "KUI  37AB",
+      "massSpectroscopic": [
+        1.598,
+        1.571
+      ],
+      "keplerRatio": 0.849,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 15%"
+    },
+    {
+      "systemId": "spectroscopic-hip-47508",
+      "name": "Subra",
+      "sb9": "580",
+      "orb6": "HMM   1Aa,Ab",
+      "massSpectroscopic": [
+        2.102,
+        1.856
+      ],
+      "keplerRatio": 0.985,
+      "reason": "The evolved component comes out lighter than its main-sequence companion"
+    },
+    {
+      "systemId": "msc-10279+3642",
+      "name": "Beta LMi",
+      "sb9": "612",
+      "orb6": "HU  879",
+      "massSpectroscopic": [
+        3.402,
+        2.072
+      ],
+      "keplerRatio": 1.435,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 43%"
+    },
+    {
+      "systemId": "spectroscopic-hip-57565",
+      "name": "93 Leo",
+      "sb9": "690",
+      "orb6": "MKT   7Aa,Ab",
+      "massSpectroscopic": [
+        2.163,
+        1.974
+      ],
+      "keplerRatio": 1.041,
+      "reason": "SB9 spectra A7V/G5III-IV do not match the components' F8III/A6III"
+    },
+    {
+      "systemId": "orb6-17038-3809-a-b",
+      "name": "V923 Sco",
+      "sb9": "942",
+      "orb6": "PBL   1",
+      "massSpectroscopic": [
+        1.471,
+        1.418
+      ],
+      "keplerRatio": 1.148,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 15%"
+    },
+    {
+      "systemId": "orb6-17266-0505-aa-ab",
+      "name": "47 Oph",
+      "sb9": "961",
+      "orb6": "MKT  14Aa,Ab",
+      "massSpectroscopic": [
+        1.378,
+        1.291
+      ],
+      "keplerRatio": 0.806,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 19%"
+    },
+    {
+      "systemId": "chi-draconis",
+      "name": "Chi Draconis",
+      "sb9": "1058",
+      "orb6": "LAB   5Aa,Ab",
+      "massSpectroscopic": [
+        1.145,
+        0.803
+      ],
+      "keplerRatio": 1.141,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 14%"
+    },
+    {
+      "systemId": "cns5-gj-719",
+      "name": "BY Dra",
+      "sb9": "1069",
+      "orb6": "BY Dra",
+      "massSpectroscopic": [
+        0.77,
+        0.687
+      ],
+      "keplerRatio": 0.977,
+      "reason": "The orbit's pair is unresolved inside one component (composite primary or a component named for another letter)"
+    },
+    {
+      "systemId": "orb6-19394+3009-a-b",
+      "name": "Phi Cyg",
+      "sb9": "1168",
+      "orb6": "MCA  57",
+      "massSpectroscopic": [
+        2.461,
+        2.378
+      ],
+      "keplerRatio": 0.733,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 27%"
+    },
+    {
+      "systemId": "cns5-gj-770",
+      "name": "HD 188088",
+      "sb9": "1182",
+      "orb6": "GAA  23Aa,Ab",
+      "massSpectroscopic": [
+        0.879,
+        0.863
+      ],
+      "keplerRatio": 0.998,
+      "reason": "ORB6 pair Aa,Ab is not the system's A,B pair"
+    },
+    {
+      "systemId": "msc-20113-0049",
+      "name": "Antinous",
+      "sb9": "1211",
+      "orb6": "MKT  10Aa,Ab",
+      "massSpectroscopic": [
+        3.667,
+        2.938
+      ],
+      "keplerRatio": 1.352,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 35%"
+    },
+    {
+      "systemId": "spectroscopic-hip-104987",
+      "name": "Kitalpha",
+      "sb9": "1291",
+      "orb6": "WRH  35",
+      "massSpectroscopic": [
+        2.202,
+        1.884
+      ],
+      "keplerRatio": 0.858,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 14%"
+    },
+    {
+      "systemId": "orb6-22038+6438-aa-ab",
+      "name": "Xi Cep",
+      "sb9": "1350",
+      "orb6": "MCA  69Aa,Ab",
+      "massSpectroscopic": [
+        0.896,
+        0.323
+      ],
+      "keplerRatio": 0.397,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 60%"
+    },
+    {
+      "systemId": "iota-pegasi",
+      "name": "Iota Pegasi",
+      "sb9": "1354",
+      "orb6": "PTI   1Aa,Ab",
+      "massSpectroscopic": [
+        1.325,
+        0.826
+      ],
+      "keplerRatio": 0.905,
+      "reason": "ORB6 pair Aa,Ab is not the system's A,B pair"
+    },
+    {
+      "systemId": "spectroscopic-hip-87895",
+      "name": "HD 163840",
+      "sb9": "1476",
+      "orb6": "MCA  50",
+      "massSpectroscopic": [
+        1.132,
+        0.742
+      ],
+      "keplerRatio": 0.608,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 39%"
+    },
+    {
+      "systemId": "orb6-08405+1933-aa-ab",
+      "name": "Meleph",
+      "sb9": "1924",
+      "orb6": "CIA  28Aa,Ab",
+      "massSpectroscopic": [
+        3.173,
+        2.481
+      ],
+      "keplerRatio": 1.171,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 17%"
+    },
+    {
+      "systemId": "orb6-06416+3556-a-b",
+      "name": "HD 47703",
+      "sb9": "2636",
+      "orb6": "YSC 129",
+      "massSpectroscopic": [
+        1.352,
+        1.287
+      ],
+      "keplerRatio": 1.668,
+      "reason": "Spectroscopic total differs from Kepler a^3/P^2 with the parallax by 67%"
+    },
+    {
+      "systemId": "orb6-18516+2837-a-b",
+      "name": "HD 174881",
+      "sb9": "3596",
+      "orb6": "PTI   2",
+      "massSpectroscopic": [
+        3.254,
+        3.439
+      ],
+      "keplerRatio": 0.94,
+      "reason": "The first (brighter) component comes out lighter than its companion"
+    },
+    {
+      "systemId": "msc-17217+3958",
+      "name": "V819 Her",
+      "sb9": "1731",
+      "orb6": "MCA  47",
+      "massSpectroscopic": [
+        2.624,
+        1.846
+      ],
+      "keplerRatio": 0.874,
+      "reason": "Three stars: MSC B is the eclipsing pair Ba+Bb, so the spectroscopic secondary mass is a subsystem total; total also differs from Kepler a^3/P^2 with the parallax by 13%"
+    },
+    {
+      "systemId": "msc-19155-2515",
+      "name": "Psi Sgr",
+      "sb9": "1135",
+      "orb6": "B   430",
+      "massSpectroscopic": [
+        3.831,
+        2.776
+      ],
+      "keplerRatio": 1.303,
+      "reason": "Three stars: MSC B is Ba+Bb; spectroscopic total differs from Kepler a^3/P^2 with the parallax by 30% (Piccotti et al. 2020 also find the orbital and Hipparcos parallaxes 3.4 sigma apart)"
+    },
+    {
+      "systemId": "msc-19598-0957",
+      "name": "HD 189340",
+      "sb9": "1477",
+      "orb6": "HO  276AB",
+      "massSpectroscopic": [
+        1.479,
+        1.495
+      ],
+      "keplerRatio": 1.858,
+      "reason": "sin^3 i uncertain by 25% at i = 17.3 +/- 1.5 deg; spectroscopic total differs from Kepler a^3/P^2 with the parallax by 86%"
+    },
+    {
+      "systemId": "msc-00373-2446",
+      "name": "HD 3443",
+      "sb9": "1470",
+      "orb6": "BU  395",
+      "massSpectroscopic": [
+        0.933,
+        0.691
+      ],
+      "keplerRatio": 0.91,
+      "reason": "ORB6 gives no inclination error; SB9's 0.74 mass ratio conflicts with MSC's magnitudes, which make B 0.4 mag brighter than A, so the star 1/2 orientation is unproven"
+    }
+  ]
+}

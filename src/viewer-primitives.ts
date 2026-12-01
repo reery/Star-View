@@ -290,6 +290,11 @@ export class ScreenSpaceGrid<T> {
   }
 }
 
+/** The screen radius in CSS px around the pointer that picks an object: about the largest star core (14 px) for a mouse, more for a finger. */
+export function pointerPickRadius(pointerType?: string): number {
+  return pointerType === 'touch' ? 16 : 8
+}
+
 export function pickProjectedStarAtScreenPoint(
   grid: ScreenSpaceGrid<ProjectedPickable>, viewport: Viewport, pointer: PointerPosition, radius: number,
 ): string | null {

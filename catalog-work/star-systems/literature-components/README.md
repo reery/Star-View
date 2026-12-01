@@ -57,3 +57,25 @@ approves the splits and records three deferred systems;
 disentangling and seismic modelling, arXiv:1405.0924), with the hashes of the arXiv HTML
 versions read on 2026-11-20. `../reviewed-companion-literature.json` adopts the
 Aa1/Aa2 values; see `docs/catalog-sourcing.md`.
+
+# Kappa Peg and V819 Her, 2026-11-26
+
+`kappa-peg-20261126-selected.json` and `v819-her-20261126-selected.json` freeze the mass tables of
+Gardner et al. 2021 (ARMADA I, Table 5), Muterspaugh et al. 2008 (Table 6, after the sign-error
+correction of their 2006 fits) and Akar & Bastürk 2026 (Table 3), with the hashes of the arXiv PDFs
+read on 2026-11-26. `../reviewed-companion-literature.json` adopts one dynamical mass per star; see
+`docs/catalog-sourcing.md`.
+
+# Leepwal, 2026-12-01
+
+`leepwal-20261201-selected.json` freezes the Section 3 results of Waisberg & Katz 2026 (RNAAS 10,
+345; VLTI/GRAVITY resolution of zeta Cen) with the hash of the IOPscience HTML read on 2026-12-01.
+`../reviewed-companion-literature.json` ships its evolutionary masses, temperatures and radii as
+modelled values; see `docs/catalog-sourcing.md`.
+
+# ET UMa, 2026-12-01
+
+`et-uma-20261201-selected.json` freezes the HD 89822 columns of Tables 2-4 and the relevant
+Section 4 statements of Lester et al. 2022 (AJ 164, 228; CHARA visual + double-lined orbit), with
+the hash of the arXiv PDF read on 2026-12-01. `../reviewed-companion-literature.json` adopts each
+star's mass, radius, temperature, luminosity and [M/H]; see `docs/catalog-sourcing.md`.

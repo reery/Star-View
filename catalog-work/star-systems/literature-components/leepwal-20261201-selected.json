@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-01",
+  "object": {
+    "name": "Leepwal",
+    "identifiers": [
+      "zet Cen",
+      "HD 121263",
+      "HIP 68002",
+      "HR 5231",
+      "SB9 793"
+    ],
+    "hierarchy": "Double-lined spectroscopic binary A-B (P = 8.0 d, e = 0.5), SB9 793. No wider companion is reported."
+  },
+  "sources": {
+    "waisberg-katz-2026": {
+      "reference": "Waisberg & Katz 2026, Research Notes of the AAS 10, 345",
+      "title": "Weighing Capella's Third Son: The Masses in Leepwal=Zeta Centauri",
+      "doi": "10.3847/2515-5172/aec2dd",
+      "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+      "retrievedOn": "2026-12-01",
+      "documentSha256": "eb515404bf25b71ffba958c258f1828ae55b59c44d6ec8bdc260e01df7c65d4e",
+      "documentScope": "IOPscience full-text HTML page; the hash covers the page as served, including its dynamic parts.",
+      "observation": "Archival VLTI/GRAVITY, ESO program 102.C-0408(A), 2019 January 13 (MJD 58496.38), ATs K0-G2-D0-J3, largest projected baseline 103.2 m, calibrated against HD 91937 (0.28 mas).",
+      "section3": {
+        "fluxRatio_B_A_K": "51.4% +/- 0.1%",
+        "projectedSeparation": "rho = 2.2 mas <-> 0.26 au; (Delta alpha*, Delta delta) of B relative to A = (-0.153 +/- 0.003, 2.216 +/- 0.005) mas at MJD 58496.38",
+        "fixedAngularDiameters_mas": "theta_A = 0.38, theta_B = 0.29 (from the isochrone fit)",
+        "photometry": "K_J = 3.29 (Johnson et al. 1966; Ducati 2002) -> 2MASS K_s = 3.25; the measured 2MASS K_s is unusable for this star",
+        "absoluteKs": "M_Ks,A = -1.64, M_Ks,B = -0.92 at d = 117 pc",
+        "age": "tau = 16 +/- 2 Myr, coeval Upper Centaurus-Lupus / Lower Centaurus-Crux (Pecaut & Mamajek 2016)",
+        "distance": "p = 8.54 +/- 0.13 mas -> d = 117 +/- 2 pc (van Leeuwen 2007)",
+        "componentA": "M_A = 8.9 +/- 0.2 Msun; T_A ~ 22,100 K; R_A ~ 4.8 Rsun",
+        "componentB": "M_B = 7.0 +/- 0.1 Msun; T_B ~ 20,000 K; R_B ~ 3.7 Rsun",
+        "method": "MIST isochrones (Paxton et al. 2011-2015; Choi et al. 2016; Dotter 2016) at tau = 16 +/- 2 Myr fitted to the individual absolute K_s magnitudes. Predicted system V_T and B_T agree within 0.03 mag with Tycho-2 (V_T = 2.50, B_T = 2.30).",
+        "massRatio": "q ~ 0.79 (isochrone); RV amplitudes of Popper (1943) give q ~ 0.69",
+        "semimajorAxis": "a = 0.20 au <-> 1.7 mas from the isochrone total mass 15.9 Msun and the period; apastron a(1+e) ~ 2.55 mas",
+        "inclination": "Not measured. Minimum masses imply i ~ 90 deg (Maury 1922) or i ~ 60 deg (Popper 1943); Kolaczek-Szymanski et al. (2021) TESS heartbeat i = 28 deg would imply M >~ 100 Msun and is likely biased by gravity darkening. The single separation cannot constrain i because of large, uncertain apsidal precession.",
+        "rocheLobe": "R_L,A ~ 0.40 a (1-e) ~ 8.6 Rsun at periastron; eccentric Roche-lobe overflow expected at the start of the primary's subgiant phase, possibly ending in a merger.",
+        "statusOfMasses": "Evolutionary, not dynamical; further interferometric monitoring should yield the semimajor axis, a dynamical mass and the inclination."
+      }
+    }
+  },
+  "secondarySourcesChecked": {
+    "wikipedia": {
+      "url": "https://en.wikipedia.org/wiki/Zeta_Centauri",
+      "revision": "oldid 1386671789, read 2026-12-01",
+      "finding": "Infobox component masses, radii, temperatures, ages, a = 0.20 au and i ~ 60 deg all cite Waisberg & Katz 2026; a and i are model-dependent inferences there, not fitted orbital elements. Infobox P = 8.02352 d cites Popper 1943 while SB9 793 lists 8.024 d from the same paper; the frozen SB9 value is kept. Infobox K1 = 110.7 +/- 1.9, K2 = 159.4 +/- 2.0 km/s match SB9 793; the uncertainties were not verified against Popper 1943."
+    }
+  }
+}

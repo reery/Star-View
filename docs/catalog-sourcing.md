@@ -164,6 +164,593 @@ in `literature-components/alniyat-20261120-selected.json`.
   Hipparcos (4.68 ± 0.60 mas, 214 pc), which Sh 2-9 also uses.
 - **Not added:** Ab (B7, 0.4″) and B (B9 V, 20″) have no individual records yet.
 
+## Naked-eye batch admission (2026-11-20)
+
+`nakedEyeBatchAdmission` in `spectroscopic-binaries-review.json` sends every naked-eye
+row through the exact-identity companion rules. A row is left out when another catalog
+also provides it, because that catalog's copy stays authoritative. Reviewed
+`nakedEyeParents` and `nakedEyeHeld` rows are also left out. The batch added 111 systems:
+101 from composite spectra and 10 from SB9 orbits.
+
+- **Integrated values move to provenance.** A split primary shows its own component
+  spectrum, while the blended V stays as unresolved photometry. Temperature, luminosity
+  and radius move to `catalog_sources`, as for every split.
+- **ORB6 visual pairs are split only when every component has an individual SIMBAD
+  object.** Components were looked up by exact `WDS J<wds><label>` and `<main id> <label>`
+  identifiers in `naked-eye-components-simbad-20261120.csv`, taken from the IDIA mirror
+  while CDS was down.
+  - Of 820 lookups, 521 had no SIMBAD object and 173 resolved to the unresolved system.
+  - 379 pairs stay held (`held-naked-eye-batch`). A split would mostly blank the primary's
+    card, and most pairs differ by less than 2 mag, so the blended spectrum cannot stand
+    in for A.
+  - 53 pairs are split (106 components). 104 components get their own V, 43 a spectrum,
+    and 37 a temperature.
+  - Gaia DR3 astrophysical parameters of components that Gaia resolves come from
+    `naked-eye-components-gaia-20261120.csv` (ESA archive, 44 sources), under the usual
+    Gaia quality and FLAME rules.
+  - Where the A row has no RV (Lambda Oph, 12 Lyn, y Cen), the shared system motion comes
+    from the first admitted member with full astrometry and RV.
+- **Resolved rows are reused.** Eta Ori's composite B1V+B2: belongs to the integrated
+  WDS AB row `hip-25281`, and its A and B already exist as separate naked-eye rows. Those
+  rows become the components, the AB row is an alias of A, and its measured motion is
+  shared by both.
+- **Ambiguous composites wait for review** in the audit's `compositeReviewQueue`:
+  - 16 Dra is WDS C, and A and B are 17 Dra.
+  - Delta Cep's B7-8 part is probably the WDS C row.
+  - Upsilon1 Pup's B3IVne part is probably Upsilon2 Pup, which is WDS B.
+- **Identity fixes that also guard the existing rules:**
+  - The ORB6 HIP column links a star only to an A-led pair. ORB6 repeats 52 Her's HIP
+    for its faint BC pair.
+  - An SB9 companion spectrum of ":" counts as unclassified. 105 Her is a barium star,
+    and its companion may be a white dwarf.
+
+## DEBCat eclipsing-binary components (2026-11-20)
+
+`reviewed-debcat-components.json` adopts component values from the frozen DEBCat table
+(`literature-components/debcat-20261011.dat`, Southworth 2015) through `apply_literature`.
+
+- **Identity rule:**
+  1. A DEBCat name must match exactly one companion-pool system. Matching uses exact
+     identifier forms only: `V* <name>`, `* <greek abbreviation> <constellation>`, and
+     HD/HIP/KIC/TIC/EPIC.
+  2. That system must have exactly one orbit whose period agrees within 1%.
+  3. That orbit's primary receives DEBCat star 1, and its secondary star 2.
+- **Coverage:** 31 of the 388 DEBCat systems are in Star View catalogs.
+- **Adopted:** 36 components in 18 systems get dynamical masses, light-curve radii,
+  temperatures and luminosities.
+- **Precedence:**
+  - DEBCat values replace only Pecaut-Mamajek temperatures estimated from spectral type
+    (12 components). The previous record is retained under `debcat-before-20261120`.
+  - Castor C, Menkalinan and Thuban keep their primary-paper reviews. Their DEBCat
+    values are recorded under `alternatives` in the plan, not adopted.
+- **Skipped:**
+  - CM Dra: there is no orbit, and the pool B is the white dwarf.
+  - CU Cnc: hierarchical.
+  - V1031 Ori, V906 Sco and VV Ori: the eclipsing pair sits inside one visual component.
+- **Not adopted:** DEBCat's [M/H], because the table does not say whether it was measured
+  or assumed.
+
+## Dynamical masses from SB9 and ORB6 (2026-11-20)
+
+`reviewed-dynamical-masses.json` combines a double-lined SB9 orbit (K1, K2, e, P) with the
+inclination of the ORB6 orbit of the same pair, where the periods agree within 2%. Each
+mass is M sin³i / sin³i. Mixing papers can be inconsistent: Capella came out 33% above its
+reviewed masses. A pair is therefore adopted only when it passes every guard:
+
+- **Orbit quality:**
+  - The SB9 orbit is the best one for that system.
+  - ORB6 grade 1–5 or 8.
+  - sin³i known to 5%.
+  - The system has exactly two components.
+- **Kepler check:** M1 + M2 agrees within 10% with a³/P², computed from the ORB6
+  angular semi-major axis and the parent parallax. This independent total rejects 22 pairs,
+  including Pi And (×3.8), Beta LMi (+43%), Epsilon Cet and Meleph.
+- **Identity:**
+  - The ORB6 labels equal the system labels, or the A/B system was authored from that SB9 orbit.
+  - The primary has no remaining composite spectrum. BY Dra's 6-day pair sits inside A,
+    while the system's second member is the wide BY Dra C.
+  - HD 188088's Aa/Ab orbit passes the Kepler check but belongs inside A, not to A and B.
+- **Orientation and plausibility:**
+  - SB9 stars 1 and 2 are matched to components by spectral class when SB9 gives both spectra.
+  - The more evolved star must be the heavier one. Subra comes out with the giant lighter
+    than its Am companion, so it is held, as is HD 174881.
+
+Result: 16 masses in 8 systems. Uncertainties are propagated from the SB9 and ORB6 errors;
+GJ 268's 1986 orbit gives no errors, so its uncertainty is unknown. 14 components that already
+have masses keep them, and the plan lists the new values as `alternatives`. All of these
+agree within about 6%, among them Sheratan, Chamukuy and Delta Equ exactly. `held` lists the
+27 rejected pairs with their reasons.
+
+## Temperatures of evolved components (2026-11-20)
+
+`scripts/catalog_sources/giant_temperatures.py` runs last in `author-stellar-companions.py`.
+It fills only components with luminosity class I–IV that every earlier source left without
+a temperature: 238 of them on 2026-11-20. Audit: `giantTemperatures` in
+`catalog-companions-audit.json`. The counts below are from the first run; after the MSC
+re-selection (next section) the pass adopts 69, queues 28 for review and models 122.
+
+- **Frozen inputs** (`catalog-work/star-systems/`, SIMBAD IDIA mirror):
+  - `giant-temperatures-combined-simbad-20261120`: SIMBAD objects for the HIP/HD
+    identifiers of the unresolved records the components came from.
+  - `giant-temperatures-combined-atmospheres-20261120`: their `mesFe_H` measurements.
+  - `giant-temperatures-class-reference-20261120`: single, non-variable stars (`*`, `RG*`,
+    `HB*`, `PM*` and similar; classification quality A–C) with exactly the MK classes that
+    were needed. Stored as one median per star (21,703 stars).
+- **Measured (44 components):** the median spectroscopic temperature of the unresolved
+  combined star.
+  - It is adopted only for the component that dominates the combined light:
+    - Δm ≥ 2 to every unresolved sibling;
+    - the primary carries the single combined spectral type; or
+    - a cool F–M giant whose companion is at least two classes hotter.
+  - Measurements more than 25% from the component's class temperature belong to another star
+    in the same object (a white dwarf or a hot companion), so they are dropped.
+  - The retained catalog temperatures are not used, because most are SED fits to the blend.
+- **Review queue (18 components):** the measurement disagrees with the class calibration by
+  more than 10% (the dwarf sequence by more than 15% where the calibration has no class), or
+  the measurements spread by more than 10%. These components get no value, measured or
+  modelled. Examples: 3 Boo B and HD 105151 A, which their A-type companions pull about
+  1,000 K too hot, and the Cepheids Eta Aql, T Mon and SU Cyg.
+- **Modelled (100 components):** the median of the per-star medians for the component's
+  class, shown greyed through `stellar_observations.modelled_values.temperature_k`.
+  - A class qualifies with at least 10 stars and a 16–84% half-width of at most 10%.
+  - A missing class is interpolated only between qualifying neighbours at most one subtype
+    apart.
+  - The calibration agrees with the 44 measured values to 1.9% (median).
+  - Early-A giants and subgiants fail the cut: SIMBAD's A0 III median is a contaminated
+    7,750 K.
+  - O and B classes are never modelled (`hot-star-temperature-review.json`).
+- **Left empty:** 54 O/B components without a dominant measurement, and 22 A–M components
+  without a qualifying class.
+
+## MSC re-selection for naked-eye stars (2026-11-20)
+
+`catalog-companions-msc.json` was re-selected from the same MSC archive
+(`newmsc-20260619.tar.gz`, identical SHA-256) with the same rule: complete MSC systems with
+an exact HIP of any catalog row. Naked-eye rows now count too. The earlier 191 systems are
+verbatim; `reselectionExcludedWds` lists what was left out and why.
+
+- **Added:**
+  - 507 WDS systems, which author 385 new systems (369 naked-eye only) and 1,116 new pool
+    records. No existing system or record changed.
+  - Orbits: 745 → 999 systems with solutions, 809 → 1,142 orbits.
+  - Held ORB6 pairs: 379 → 245 (134 are now inside an MSC hierarchy).
+- **Excluded:**
+  - 82 systems that touch a reviewed or held naked-eye parent; those reviews keep precedence.
+  - 66 whose MSC hierarchy would replace a composite, ORB6 or SB9 system authored on
+    2026-11-20. They were added on 2026-11-26; see the next section.
+  - 2 that would only add orbits to reviewed CNS5 systems (a duplicate GJ 564 orbit, and a
+    grade "5?" 640 kyr orbit for GJ 649.1).
+- **Spectral class conflicts:** for batch-admitted naked-eye rows, MSC's compiled class can
+  contradict the row's SIMBAD MK type.
+  - A conflict is a different class letter or luminosity class, or an MSC I/II class for a
+    SIMBAD type without one. A truncated MSC field is not a conflict.
+  - A measured temperature picks the class it fits; otherwise SIMBAD's type stays.
+  - All 55 conflicts are in `mscSpectralConflicts` for review (72 Psc A keeps F4V((Sr)) over
+    MSC F4II; HD 158704 A keeps B9pHgMn over B9Iab; Bunda A stays K0III against MSC A7V
+    pending review).
+- **GCVS pulsation classes:** an O or B member no longer blocks assigning a Cepheid, Mira,
+  semiregular or RV Tauri class to a system's single evolved component. Delta Cep Aa is a
+  Classical Cepheid again (C is B7IV); VV Cep A gains Semiregular variable.
+- **Parallax of unresolved members:** in the re-selected systems (`reselectedWds`), unresolved
+  members share the source object's own catalog astrometry, with its errors, when that
+  parallax is precise to 10%.
+  - MSC's value is kept when it is binary-aware: `dyn`, `orb`/`ORB`, `bib` or `DR3N`.
+  - It is also kept when the row's parallax is poor (16 Sgr: 0.06 ± 0.32 mas).
+  - 476 records changed; 65 moved by more than 5% (103 Tau: MSC DR2 5.42 mas → EDR3
+    2.11 ± 0.14 mas, which fits its B2V class).
+  - Older systems keep MSC's parallax, because reviewed astrometry and motion depend on it.
+- **Delta Cep Aa:** reviewed override F5Iab: (`catalog-companions-overrides.json`). The B7-8
+  part of SIMBAD's F5Iab:+B7-8 is C, not Ab.
+- **Pinned checksums:** the snapshot hash (it changed again when `reselectedWds` was added) in `famous-cluster-stars/astrometry-review.json` and
+  `motion-review.json` was updated (their MSC branches are verbatim), and with it their
+  entries in `shared-enrichment/source-manifest.json`.
+
+## MSC reconciliation of batch systems (2026-11-26)
+
+The 66 WDS systems held back on 2026-11-20 are now in `catalog-companions-msc.json` (same
+archive and SHA-256, archive order, the 698 earlier systems verbatim) and in `reselectedWds`.
+Their MSC hierarchies replace 33 composite, 25 ORB6 and 8 SB9 systems. MSC has the real WDS
+labels, individual V magnitudes and per-component classes; the batch splits had guessed A/B
+labels and, for 24 primaries, empty cards.
+
+- **Record IDs are kept.** `msc-batch-reconciliation.json` puts each earlier component's ID on
+  the MSC component it is (67 IDs, 7 of them in the published sitemap). Identity, in order:
+  - the same catalog record, or the earlier record's individual SIMBAD object (61 Cet B, Eta Mus B);
+  - the MSC orbit row citing the SB9 system or ORB6 reference, else the MSC subsystem with the
+    same period (2%);
+  - the same WDS label, else the first leaf of that label's MSC branch;
+  - for a composite part, the nearest MSC component of the same spectral class.
+- **Spectral types:** an earlier component spectrum fills an MSC component without one only
+  with reviewed evidence (7, e.g. FF And Ab M1Ve and Eta Mus Ab B7III, both double-lined pairs).
+  MSC's own type is never replaced, except 26 Aur, whose composite A2.5V+F6III lists the giant
+  second: A is G3III and B A2V, as in MSC.
+- **Wrong values retired** (`reviewed-data-retirements.json`, marked `msc-batch-20261126`):
+  - FF Aql Ab "F8Ia" (and its modelled temperature) and Gamma1 Sgr Ab "G2Ib": the single-lined
+    SB9 entries list the Cepheid's own spectral range, not a companion.
+  - Automatic labels that name another WDS component ("HD 29104 B" is MSC Ab) and subtypes or
+    models derived from superseded types.
+- **Kept with scope:** shared parent astrometry and system RV of 42 earlier records, which MSC
+  does not adopt, as `batch-split-before-20261126` catalog sources.
+- **Rule fixes found on the way** (all MSC systems; additive except where noted):
+  - A leaf without an MSC component row joins its exact catalog row (Eta Ori B) instead of a
+    blank duplicate.
+  - `E*` (eclipse-time variation) counts as physical, like `E` (V505 Sgr Aab–Ac).
+  - The hierarchical root outranks a trapezium group with the same primary (Sigma Ori keeps B).
+  - The naked-eye component snapshot fills MSC components by WDS or SIMBAD name; its V never
+    replaces MSC's (e Gem B: SIMBAD 9.05 is too faint for G4V, MSC 7.8 fits).
+  - Definite white dwarfs ("WD", DA4, DC) get the white-dwarf type; "WD?" stays a star.
+  - A row's own type wins over MSC's when it is within one subtype and adds the luminosity
+    class (FF And Aa M1Ve, AB Dor Aa K0V).
+  - Giant temperatures: the combined composite itself can show the hot companion when MSC puts
+    it in another branch; such evidence only adds a clean measurement (12 Mus Aa, V1334 Cyg Aa).
+- **Orbits** (`author-stellar-orbits.py`): in MSC systems an SB9 orbit goes to the MSC pair that
+  cites it or has its period, never just the first two components; 14 orbits drawn on the wrong
+  pair are gone (HD 895's 6-day Ca–Cb orbit was on A–B). An ORB6 pair whose MSC period is off by
+  over a factor two moves to the one subsystem with its period (Eta Ori's 9.4-yr orbit is Aab–Ac;
+  Xi Tau, HD 197226, UX Ari, 74 Cyg). Orbits: 1,142 → 1,155.
+- **Result:** 1,643 systems (unchanged count), 3,843 → 3,907 components; no record removed;
+  preservation passes against the working pool and HEAD.
+- **Blended catalog rows** (rule below): in 116 MSC components (19 here), the catalog row matches
+  MSC's "A" while a close B (< 1") has no component row.
+
+### Catalog rows blended with a close companion (2026-11-26)
+
+`author-stellar-companions.py` treats a catalog row as the light of both stars when it matches an
+MSC leaf whose partner within 1" has no MSC component row and no catalog row of its own.
+
+- **Always withheld:** luminosity and radius, which include the companion's light.
+- **Withheld unless the leaf is at least 2 mag brighter in V** (MSC subsystem magnitudes; an
+  unknown difference counts as not dominant): temperature, [Fe/H], mass and age.
+- **Kept:** a temperature the row estimated from the leaf's own spectral class (J Cen A, Lambda
+  Lup A), spectral type (MSC gives it per component), astrometry, and any value a later reviewed
+  pass adopts for the component (overrides, reviewed literature, physical reviews). A reviewed
+  component can keep a named pair value with `keepsPairValues` (12 Per A's [Fe/H]).
+- **Shown:** the withheld values stay in the row's own catalog source, greyed, and its scope says
+  why, e.g. "Measured on 72 Peg A and B together. B, 0.57″ away and 0.44 mag fainter in V, is not
+  separated in this source, so its light is included." The luminosity, radius and temperature
+  cards show the same scope.
+- **Effect:** 87 records change: luminosity 66, radius 67, temperature 54 withheld and 14 replaced
+  by the component's own class value (Psi Sgr A G8III: 5,682 K with its A9 companion, now
+  4,810 K), [Fe/H] 25, age 3; Alpheratz A takes Piccotti's orbital-parallax mass (3.45 M☉).
+- **Preservation:** per-run snapshot sources (`constellation-motion-before-20261019` and similar)
+  no longer repeat a withheld value; the guard accepts that while another retained source of the
+  record holds it unchanged.
+- **Batch sources checked for component values:** Söderhjelm (1999) mass ratios (5 pairs),
+  Piccotti et al. (2020) (6), Malkov et al. (2012) (system mass sums only), Gaia DR3 NSS (no A–B
+  orbit), SIMBAD component objects (17 pairs, no measurements). Temperature, luminosity, radius
+  and [Fe/H] of individual components come from per-system papers, as for 12 Per.
+- **Batch masses** (`reviewed-dynamical-masses.json`, the 2026-11-20 SB9 + ORB6 rule): HD 158614 A
+  0.976 ± 0.050 and B 0.906 ± 0.045 M☉ (Kepler check within 2%; Piccotti agrees). Held: V819 Her
+  and Psi Sgr (B is a pair, and the Kepler check fails), HD 189340 (i = 17°, sin³i uncertain by 25%),
+  HD 3443 (orientation unproven). Not adopted from Söderhjelm: HD 2475 (mass ratio 1.01 makes the
+  brighter star lighter), HD 84121 (A is a Gaia 3-day double-lined pair), Kappa Peg (B is Ba+Bb;
+  Muterspaugh et al. measured A directly), HD 189340 (his 9.7-yr orbit is superseded by 4.87 yr).
+
+### 12 Per component review (2026-11-26)
+
+Per field, the most accurate published value
+(`literature-components/12-per-20261126-selected.json`, hashed PDFs):
+
+- **Masses:** 1.382 ± 0.019 and 1.240 ± 0.017 M☉, dynamical, from the CHARA orbit of
+  Bagnuolo et al. 2006 (1.3%; supersedes Barlow et al. 1998, 2.7%). They match Kepler's law for
+  our orbit at the Hipparcos parallax to 1%.
+- **Temperature, radius, luminosity:** Barlow, Scarfe & Fekel 1998 Table 4 (6125 ± 80 and
+  5800 ± 70 K; 1.58 ± 0.05 and 1.37 ± 0.04 R☉; L from M_bol 3.47 and 4.00 with the IAU zero
+  point). They replace A's unresolved-pair values (6103 K, 5.37 L☉, 2.07 R☉), which stay as a
+  retained source. Spectroscopic temperatures (Smalley 2002, Leushin 2008) have larger errors.
+- **V:** Barlow's absolute magnitudes plus the orbital distance modulus (5.42 and 5.99; their
+  measured ΔV = 0.57 ± 0.02), replacing MSC's 5.50 and 5.90.
+- **B spectral type:** G1.5 V (Barlow). A keeps SIMBAD's F9 V (Abt 2009).
+- **Age:** 1.12 Gyr from tracks (Leushin & Kuznetsov 2008), model-derived.
+- **[Fe/H]:** A keeps Maldonado et al. 2012's +0.21; no component value with a stated solar zero
+  point exists for B.
+- **System RV:** −23.035 ± 0.042 km/s (Pourbaix 2000, SB9 136 orbit 2) for both stars in
+  `bright-stars/gap-motion-review.json`, so the system now moves.
+- **Not changed:** distance stays at Gaia EDR3 (41.80 ± 0.34 mas). The orbital parallax
+  41.19 ± 0.21 mas is more precise, but catalog distances have no reviewed path for it yet.
+
+### Kappa Peg and V819 Her component masses (2026-11-26)
+
+Both are triples whose B is a close pair, so batch orbits cannot split them. One dynamical mass per
+star, the most precise published (`literature-components/*-20261126-selected.json`, hashed PDFs):
+
+- **Kappa Peg:** A 1.391 ± 0.044, Ba 1.616 ± 0.049, Bb 0.835 ± 0.026 M☉ from the combined
+  CHARA/MIRC-X, PHASES and velocity fit of Gardner et al. (2021, Table 5). Muterspaugh et al.
+  (2008) give 1.533, 1.646 and 0.825 M☉ at 34.57 pc; the combined fit's 33.88 pc lowers A by
+  2.1σ. Gardner's text quotes 0.814 ± 0.046 M☉ for Bb, matching neither table column.
+- **V819 Her:** A 1.954 (+0.072/−0.068) M☉ from the joint astrometry, eclipse-timing and velocity
+  fit of Akar & Baştürk (2026), with no external mass input; Ba 1.469 ± 0.040 and Bb
+  1.090 ± 0.030 M☉ from Muterspaugh et al. (2008), the only individual inner masses. Akar's inner
+  sum (2.721 ± 0.055 M☉) is 1.7σ above Muterspaugh's; with Muterspaugh's mass ratio it would give
+  1.562 and 1.159 M☉, recorded as caveats.
+- **V819 Her components** (Scarfe et al. 1994, Table 6 and Section 4; ADS scans hashed): A is
+  G7 III-IV from KPNO spectra matched to HR 5823 (Van Hamme et al. 1994 give G8 IV-III from
+  colours). It replaces F7V, SIMBAD's unreferenced type of the composite spectrum, which also made
+  A "Main-sequence" and gave it a dwarf class temperature. Temperatures from log Teff, luminosities
+  from M_bol with the IAU zero point (4.74; the paper used 4.71), radii (Ba, Bb from the light
+  curve and orbit; A model-iterated and less accurate), system age 1.5 ± 0.3 Gyr (tracks). A:
+  4,898 ± 135 K, 17.9 L☉, 5.82 R☉; Ba: 6,761 ± 467 K, 7.31 L☉, 1.866 R☉; Bb: 6,166 ± 994 K,
+  1.98 L☉, 1.263 R☉. Ba and Bb's temperatures replace class estimates. Luminosities use Scarfe's
+  68.8 pc; Akar & Baştürk's 71.0 pc would raise them about 6%.
+- **Not changed:** distances (orbital parallaxes have no catalog path yet); Kappa Peg's
+  temperatures, luminosities and radii (no paper derives them per star).
+
+### Leepwal (zeta Cen) modelled components (2026-12-01)
+
+Waisberg & Katz (2026, RNAAS 10, 345) resolved the 8-day SB9 793 pair in one archival
+VLTI/GRAVITY epoch (2019): K-band flux ratio 51.4 ± 0.1%, separation 2.2 mas. MIST isochrones at
+the Sco–Cen age (16 ± 2 Myr) fitted to each star's absolute K give A 8.9 ± 0.2 M☉, ~22,100 K,
+~4.8 R☉ and B 7.0 ± 0.1 M☉, ~20,000 K, ~3.7 R☉ (`literature-components/leepwal-20261201-selected.json`).
+
+- **Shown as modelled:** a reviewed field with `"modelled": true` (mass, temperature, radius) goes to
+  `stellar_observations.mass_model` / `modelled_values`, so the card greys it with the scope as
+  tooltip; a model mass never fills `mass_solar`. Stefan-Boltzmann luminosity is not derived from
+  modelled inputs, which would present a model output as a measurement.
+- **Orbit:** `reviewed-constellation-orbits.json` keeps the SB9 elements and adds the paper's
+  a = 0.20 au (Kepler with the model total mass) flagged by `axisModel`, which greys the axis. The
+  SB9 solution is retained under `superseded` in the orbit audit. Not adopted: Wikipedia's i ≈ 60°,
+  from Popper's (1943) minimum mass; Maury (1922) implies i ≈ 90° and a TESS heartbeat fit 28°. One
+  epoch cannot fix the inclination or node; a dynamical mass needs further interferometry.
+- **View from above:** the system card draws any pair with a positive axis and an eccentricity from
+  above, and uses that view when the sky projection lacks inclination, node or ω convention
+  (Leepwal plus 60 catalog pairs, 57 of them MSC orbits whose ω component is unknown).
+- **Orbit replay tool:** a star without a measured mass may use its published model mass
+  (`mass_model`); the tool greys modelled masses and a modelled axis, with their scope as tooltip,
+  until the reader changes them. This adds Leepwal A–B and 49 Lib Aa–Ab.
+
+### ET UMa components (2026-12-01)
+
+ET UMa (HD 89822) is an 11.6-day double-lined pair that the CHARA Array resolves; the catalog
+already ships its VB+SB2 orbit (ORB6 grade 1, CIA2022e). Lester et al. (2022, AJ 164, 228, Table 3;
+`literature-components/et-uma-20261201-selected.json`, hashed PDF) give each star's own values, which
+fill the blanks left when the naked-eye row was split:
+
+- **A (HgMn):** 2.779 ± 0.153 M☉ dynamical, 3.16 ± 0.11 R☉, 10,260 ± 100 K, 101.0 ± 8.0 L☉,
+  [M/H] +0.11 ± 0.04.
+- **B (Am):** 1.708 ± 0.094 M☉ dynamical, 1.73 ± 0.06 R☉, 7,860 ± 140 K, 9.7 ± 1.0 L☉,
+  [M/H] −0.05 ± 0.07.
+- **Method:** masses from K1, K2 and the interferometric inclination; temperatures and log Z from
+  Doppler tomography against scaled-solar model spectra; radii from SED angular diameters;
+  luminosities by Stefan-Boltzmann. log Z is shown as [M/H], with the caveat that both stars are
+  chemically peculiar, so it is a surface abundance, not a bulk metallicity.
+- **Checks:** the radii follow from the angular diameters at the 101.1 pc orbital distance, although
+  the text names Gaia DR3 (103.8 pc would give 3.25 and 1.78 R☉). Stefan-Boltzmann reproduces A's
+  luminosity (99.7 L☉) and B's within 1σ (10.3 L☉).
+- **Retained:** the composite row (A1:VpSiSrHg, 11,000 K, 2.74 M☉, 102 L☉, [Fe/H] +0.10, V 4.93)
+  stays as the naked-eye source of A; V stays system-scoped.
+- **Not adopted:** the 315 Myr age, the closest track point to a primary that lies off both model
+  grids; a spectral type for either star (the paper classifies neither); individual V (only the
+  6500 Å ratio 0.18 ± 0.07 and the H-band ratio are published).
+- **Not changed:** distance (Bailer-Jones 103.6 pc; the orbital 101.1 ± 2.0 pc agrees within 1.2σ).
+  With the catalog parallax, the orbit's axis in au gives 8% more total mass by Kepler's law than
+  the dynamical sum, which does not depend on distance.
+
+## Subtype labels of split catalog rows (2026-12-01)
+
+A catalog row that becomes several components used to lose its SIMBAD/GCVS labels: each component
+took luminosity classes from its own spectrum, and the row's other labels survived only in the
+retained source record, not on any card (195 components showed no label although their row had some).
+`scripts/catalog_sources/component_subtypes.py` now runs last in `author-stellar-companions.py` and
+places each label of a split row (current rows and retained earlier records):
+
+- **Luminosity classes** (Main-sequence, Giant…): not carried; each component keeps its own.
+- **Pair labels** (spectroscopic binary, eclipsing binary, ellipsoidal, RS CVn): both stars of the
+  innermost pair with evidence for the label, among the stars the row did not resolve. Evidence: an
+  orbit under 10 years, or a spectroscopic orbit (SB9, Gaia NSS, measured velocities) for a
+  spectroscopic binary; else an MSC subsystem code (S1/S2, or E for eclipses). Without such a pair the
+  label stays on the catalogued star and is listed for review.
+- **Spectral-range classes** (Beta Cephei, Delta Scuti, Be star, Alpha² CVn, red giant, Mira…): the
+  one component whose own spectrum fits the class, when every other member's spectrum rules it out or
+  the member is fainter. A spectrum with the right letter but no stage (X Oph A, M0-8e) can still be the
+  source, so the label waits for review.
+- **General classes** (variable, pulsating, eruptive, rotating, irregular, emission-line, young):
+  the component at least 2 mag brighter in V than every other member of the row. A single-lined
+  secondary of unknown V counts as fainter.
+- **Interacting classes** (cataclysmic, X-ray binary, symbiotic) and anything ambiguous: not
+  assigned. They stay in the retained source record and in `subtypeReviewQueue` of
+  `catalog-companions-audit.json`. Each assigned label records its rule and evidence under
+  `componentRecords.<id>.sourceSubtypes`.
+- **Guard:** `catalog:preservation` fails when a split row's label is on no component of its system
+  and not in the review queue (1,197 such labels before this change).
+- **Effect:** 1,558 labels on 1,194 components; only `subtypes` changed. Pair labels on both stars
+  1,310, the dominant component 109, the fitting spectrum 79, the catalogued star only 60. Components
+  without a label although their row had some: 195 → 49. Examples: Pleione Aa (Be star, chemically
+  peculiar, eruptive, irregular), Epsilon Per Aa (Beta Cephei), Algol Aa and Ab (eclipsing), Furud
+  Aa (pulsating; Aa and Ab spectroscopic). Some "Giant" labels give way to the more specific "Red
+  giant". Review queue: 336 entries in 241 systems, such as Spica and Eta Ori (several stars fit
+  Beta Cephei), Mizar and 74 Psc (no dominant star), X Oph (Mira: A has no luminosity class), UX Ari
+  (cataclysmic, probably a SIMBAD misclassification) and Furud's retained "Cepheid variable", which
+  a B2.5V star cannot be.
+
+## Reviewed MSC parallaxes (2026-12-01)
+
+In the older MSC systems, unresolved members take MSC's compiled parallax, without an error.
+For 32 members it differed from the catalog row's own parallax by more than 1σ. Each case was
+checked against Gaia DR3 (with RUWE, for the star and its wide companions), Hipparcos 2007,
+the MSC notes and the literature.
+
+- **The row's own value is often the problem.** 14 of the 32 own values are the bright
+  primary's Gaia DR3 parallax with RUWE 2–9, distorted by the companion (Sigma Cet A 43.38 mas;
+  its companion B 37.19). A wide single companion's DR3 parallax is usually the best distance.
+- **Reviewed values:** `catalog-work/star-systems/reviewed-msc-parallaxes.json`, applied
+  where `author-stellar-companions.py` places unresolved members.
+  - Gaia values are read by `source_id` from `msc-parallax-gaia-20261201.csv`, taken from the
+    ARI Heidelberg mirror (the ESA TAP returned a web page). Hipparcos values come from
+    `naked-eye-stars/hipparcos.csv`.
+  - `mscParallax` stops the build if the MSC snapshot changes under a review.
+- **Replaced (11):**
+  - Albireo A: Hipparcos 7.51 ± 0.33 instead of MSC's DR2 9.95. This agrees with the Aa,Ab
+    orbital parallax of 7.75 ± 1.2 ([Drimmel et al. 2021](https://arxiv.org/abs/2012.01277)).
+    B is very likely unbound, so its parallax is not used.
+  - Rho Her: B's DR3 8.911 ± 0.078. Wasat: B's DR3 53.951 ± 0.045. Nu Cet: B's DR3 8.696 ± 0.021.
+    Sigma Cet: B's DR3 37.188 ± 0.019.
+  - Pleione: its own DR3 7.241 ± 0.126 (RUWE 1.3).
+  - Furud, Epsilon Per and Kaffaljidhma: Hipparcos 2007.
+  - Delta Cep: MSC's 3.36 is the DR2 parallax of companion C (HD 213307); its DR3 value
+    3.454 ± 0.051 is adopted (290 pc).
+- **Kept, with the source's error added (11):** Polaris (B's DR3 7.287 ± 0.018, the distance
+  [Evans et al. 2024](https://arxiv.org/abs/2407.09641) adopt), f Eri, Ashlesha, Mizar, Kappa Cen,
+  Xi Pav, Tania Australis, Delta Cen, Sheliak, Alsephina, and Shaula (112 ± 5 pc,
+  [Tango et al. 2006](https://arxiv.org/abs/astro-ph/0605311)).
+- **Kept as they are (4):** Mintaka (companion C's DR3 2.62 agrees), Theta1 Tau, and Theta1 Ori
+  A and D.
+- **Orbital solutions outrank single-star solutions.** A Gaia DR3 orbital solution
+  (`msc-parallax-gaia-nss-20261201.csv`) or a Hipparcos orbital solution models the
+  star's wobble. Hipparcos marks these with 1997 MultFlag O and 2007 solution type 75; the rows are
+  frozen in `msc-parallax-hipparcos-20261201.csv` from the VizieR IDIA mirror. A single-star
+  solution of the same star does not model the wobble.
+- **Second pass, per star:**
+  - Lambda Mus: the Gaia DR3 orbital solution (474-day period, significance 48) gives
+    24.008 ± 0.063 mas. This replaces the Hipparcos 2007 value adopted in the first pass. The
+    Hipparcos orbital solutions are 3–5σ higher.
+  - Beta Ret: the Hipparcos 2007 orbital solution, 33.49 ± 0.53, for the 5.2-year orbit. Gaia
+    DR3 has no orbital solution for it.
+  - G 202-45: the Hipparcos 2007 orbital solution, 124.12 ± 1.16, for the 3.7-year orbit. It
+    replaces MSC's Gaia DR2 value.
+  - Epsilon Her: Gaia DR3, 19.764 ± 0.155. It agrees with Gaia DR2 and Hipparcos 1997 (20.04);
+    Hipparcos 2007 (21.04) is the outlier. The 4-day orbit is too small to matter.
+  - Fang: Hipparcos 1997, 7.10 ± 0.84 (141 pc). Gaia DR3's 9.67 would put this Upper Sco
+    member 40 pc in front of the association, and the Hipparcos 2007 solution is stochastic. A
+    co-moving Upper Sco star 177″ away has 6.19 mas.
+  - G 237-78: MSC's orbital 103 mas is kept, because Hipparcos does not model its 7.4-year orbit.
+  - Alula Australis A and B: MSC's dynamical 120.6 mas is kept. The catalog row's 114.49 is a
+    Gaia DR2 value for this 2″ binary that DR3 dropped, and Hipparcos has no parallax for it.
+  - Both kept values are listed as `keep` and still guarded against drift.
+- **Orion Belt: robust beats formally precise** (the user's decision).
+  - Alnitak: 387 ± 54 pc. Hummel et al. 2013 ([arXiv:1306.0330](https://arxiv.org/abs/1306.0330))
+    derive an orbital parallax of 3.4 ± 0.2 mas (294 pc), but "regard the photometric distance as
+    more robust than the orbital parallax" and adopt 387 ± 54 pc. MSC's dynamical 3.07 and
+    Hipparcos 2007's 4.43 are not used. The Orion Belt stars around Alnitak in Gaia DR3 lie at
+    2.58–2.72 mas.
+  - Mintaka A and C: 381 pc, from companion C's Gaia DR3 parallax, 2.624 ± 0.054 mas (RUWE 1.11).
+    Oplištilová et al. 2023 ([arXiv:2301.10290](https://arxiv.org/abs/2301.10290)) find that it
+    "constrains the distance of the system to (381 ± 8) pc".
+  - Alnilam: 384 ± 8 pc, the preferred distance of Oplištilová et al. 2025
+    ([arXiv:2507.02276](https://arxiv.org/abs/2507.02276)), the median distance of Orion OB1b.
+    It replaces Hipparcos 2007's 1.65 ± 0.45 mas (606 pc). Alnilam is not in an MSC system, so it
+    uses `landmark-stars/distance-overrides.csv`. The pinned position and motion in
+    `shared-enrichment/reviewed-objects.json` were refreshed from the rebuilt row.
+  - Effect: Alnitak 326 → 387 pc, Mintaka 383 → 381 pc (C 389 → 381 pc), Alnilam 606 → 384 pc.
+    Alnitak leaves the "Nearest O-type stars" top list.
+  - Fix found on the way: the landmark builder appended the retired bright archive's notes
+    whenever they differed from the row's. For a shared reviewed object those archive notes are
+    an older copy of the review's own notes, so Alnilam showed both. They are no longer appended.
+
+## Alnilam physical parameters (2026-12-01)
+
+Alnilam had only a mechanically selected spectroscopic temperature (28,000 K). Its mass,
+23.61 ± 4.35 M☉, was a Hohle et al. 2010 evolutionary-model median, inherited from the
+discarded bright-star catalog and based on the rejected 606 pc Hipparcos distance. It had no
+luminosity or radius. It now uses the self-consistent compromise model of Oplištilová et al.
+2025 ([arXiv:2507.02276](https://arxiv.org/abs/2507.02276), Table 5). That study combines VLTI
+interferometry, spectroscopy and the SED at the adopted 384 pc:
+
+- **Temperature:** 24,985 ± 1,000 K. It agrees with their SED fit (24,880 K) and with Code et
+  al. 1976's angular-diameter and bolometric-flux value (24,820 ± 920 K). The catalogued NLTE
+  values, 24,670–28,000 K, stay as alternatives; the hotter ones do not fit the measured angular
+  diameter and flux at 384 pc.
+- **Luminosity:** 271,000 ± 38,000 L☉, from the observed flux.
+- **Radius:** 27.36 ± 1.5 R☉, the equivalent radius of the rotating star (polar 22.3,
+  equatorial 33.6).
+- **Mass:** none measured; 28.42 ± 2.0 M☉ is shown greyed as a model value
+  (`stellar-observations.json` `mass_model`). In the paper it is a free parameter of the PHOEBE2
+  rotating-star model, tied to the fixed log g and the assumed 384 pc. The paper calls it "not
+  well-constrained" by spectroscopy and "certainly correlated with the distance", its own fits
+  span 20–29 M☉, and the ±2.0 has no stated method. Alnilam is single, so no dynamical mass
+  exists. The shared review withholds `mass_solar`, and the Hohle et al. 2010 evolutionary mass
+  stays retired in the ledger.
+- **Where it lives:** the hot-star review record `* eps Ori`, which keeps the rejected SED fit
+  and records the superseded 28,000 K selection, and the shared object `* eps Ori`, with a
+  `literatureReview` for the mass. The study also rules out the suspected companion.
+- **Brightness in the app:** Alnilam is drawn from M_V −6.23 (V 1.69 at 384 pc, no extinction
+  correction, as for every star). That makes it the most luminous Belt star in V, which is
+  correct. Before the distance review it was drawn at 606 pc, a magnitude too bright.
+
+## Review fixes (2026-12-01)
+
+- **UX Ari:** SIMBAD's `CV*` gave it "Cataclysmic variable". GCVS classifies it RS (RS CVn): a
+  detached, chromospherically active K0IV binary has no accreting white dwarf. New rule in
+  `gcvs_contradicted`: a GCVS RS or BY type rules out a cataclysmic variable. UX Ari is the only
+  star affected. Retired in the ledger.
+- **Furud:** its western-constellation record retained from before the 2026-10-26 temperature
+  review still said "Cepheid variable" (B2.5V; GCVS does not list it). Retired in the ledger, so
+  generation strips it from shipped records.
+- **Bunda (xi Aqr):** SIMBAD adopts Houk & Swift 1999's K0III; nine other classifications
+  (1955–1975) give A6V–A7IV, the colours are B−V 0.17 and V−K 0.44, and both measured
+  temperatures (7,691 K, Erspamer & North 2003; 7,925 K, Zorec & Royer 2012) fit A7V, as does MSC.
+  Shared review `* ksi Aqr`: A7V, 7,925 K (the batch rule's choice, newest within 10% of the
+  median), [Fe/H] −0.03. K0III, the "Giant" label and the K0III-calibrated 4,810 K are retired.
+- **Upsilon1 Pup:** WDS J07183-3644 has only AB at 239″, BC and CD. SIMBAD's composite
+  B2V+B3IVne (Houk 1982) is A + B, and B is Upsilon2 Pup's own record. Shared review
+  `* ups01 Pup`: B2V (Hiltner et al. 1969); the star is not split.
+- **HD 112014 and 31 Cyg:** reviewed `compositeLabels` Ba/Bb (HD 112014 is WDS B; A is HD 112028)
+  and Aa/Ab (31 Cyg carries WDS J20136+4644Aa,Ab; 30 Cyg is D). The optional `componentIds` keeps
+  the earlier record IDs. The Aa/Ab labels let ORB6's interferometric 10.04-yr orbit (Mason 2013)
+  replace the SB9 elements of the same pair.
+- **Spectroscopic-binary label with a visual orbit:** a visual orbit whose period matches the
+  system's SB9 orbit within 5% is spectroscopic evidence for the pair (31 Cyg Ab, 58 Per B,
+  VV Cep B, 51 Tau Ab, HD 172088 B). Short inner SB9 pairs (77 Cyg, 20 Leo, 96 Her) do not label
+  the wide companion.
+- **Shared reviews in the naked-eye catalog:** `author-naked-eye-stars.py` now applies them to
+  its own rows too. Only Bunda and Upsilon1 Pup are affected.
+
+### Held dynamical masses, reviewed (2026-12-01)
+
+None of the five held systems has a robust individual mass, so none is adopted. Kepler totals use
+the adopted orbit and parallax.
+
+- **Psi Sgr:** the total of the three stars is 5.1 M☉ (SOAR 2025 orbit, Gaia EDR3 10.67 mas).
+  The mass ratio conflicts: SB9 (Fekel 1975) makes A heavier (q = 0.72), while the three-star
+  study (IAU Colloquium, A 2.7, Ba 2.1, Bb 1.7 M☉) makes B heavier. The orbital parallax
+  (9.49 ± 0.29 mas, Piccotti et al. 2020) is 2.6σ from Gaia.
+- **HD 189340:** the total is 1.6 M☉ at Hipparcos 45.04 mas, too low for F8V + F7V. Piccotti's
+  parallaxes span 39.6–46.9 mas (the Gaia value differs by 3σ), and SB9's q ≈ 1 contradicts
+  Δm = 1.5 mag.
+- **HD 3443:** the total is 1.80 ± 0.16 M☉ (grade-1 orbit, Hipparcos 64.93 mas). SB9's q = 0.74
+  contradicts Δm = 0.34 mag, and catalogs disagree on which letter is the brighter G star. The
+  Andrade 2019 masses (0.915/0.864) are dynamical-parallax values from a mass–luminosity relation.
+- **HD 2475:** the total is 2.14 M☉ (grade-1 orbit, Hipparcos 31.06 mas) for two near-equal F9
+  dwarfs (Δm 0.17). No spectroscopic orbit gives a mass ratio; Söderhjelm 1999's astrometric
+  ratio makes the brighter star lighter.
+- **HD 84121:** the outer orbit (Tokovinin 2015, 10.63 yr) gives 5.2 M☉ for three stars.
+  Waisberg et al. 2023 (VLTI/GRAVITY) resolve the inner pair in the companion, 1 + (2+3), which
+  matches MSC's A, Ba, Bb (the earlier note put the inner pair in A). Individual masses there
+  are isochrone values that could not be checked against the paper's table.
+
+## Alnitak temperature (2026-12-01)
+
+Alnitak's catalog row and its Aa component showed 17,188 K, 30,119 L☉ and 19.57 R☉. These came
+from the McDonald et al. 2012 zero-reddening broadband SED fit (2012MNRAS.427..343M) to the
+unresolved system, far too cool for an O9.7 supergiant. The hot-star temperature review had
+missed it, because SIMBAD catalogues the spectroscopic measurements under `* zet Ori A`, not
+`* zet Ori`.
+
+- **Catalog row** (`hot-star-temperature-review.json` record `* zet Ori`, applied through
+  `reviewed-objects.json`): 31,000 K (de Burgos et al. 2024, 2024A&A...687A.228D). This is the
+  newest of the two `* zet Ori A` values in the frozen naked-eye mesFe_h snapshot, both within
+  10% of their median; Holgado et al. 2022 gives 30,100 K. The fit's luminosity and radius are
+  withheld.
+- **Aa** (`reviewed-companion-literature.json`): the same 31,000 K, scoped to Aa. `* zet Ori A`
+  is the unresolved Aa+Ab pair, and Ab is 2.2 mag fainter (Hummel et al. 2013, Table 4). The
+  luminosity, 332,814 L☉, follows by Stefan-Boltzmann scaling from Hummel's radius of 20 R☉.
+  B keeps its own 30,450 K.
+- **Retirements:** the fit's three values for `hip-26727` (western and naked-eye) and for
+  `bright-alnitak` (the retired bright-star record retained on Aa). Shipped records strip them.
+  The frozen retired archive and the McDonald snapshot keep them as evidence.
+- **Fix:** the landmark builder refilled missing fields from the retired bright archive, so the
+  withheld luminosity and radius came back. A field that a shared review withholds is no longer
+  refilled. Rebuilding the archive instead would have pulled in unrelated changes it has
+  accumulated since 2026-11-10.
+- **Effect of the second pass:** 11 records in 5 systems changed. The largest moves are Fang
+  103 → 141 pc, Lambda Mus 39.0 → 41.7 pc and Beta Ret 31.3 → 29.9 pc. Motion pins were
+  refreshed for 4 systems.
+- **Effect of the first pass:** 68 records in 22 systems changed. Positions, astrometry, the shared system motion
+  and 25 absolute magnitudes follow the parallax, and 24 orbits' semi-major axes in AU were
+  recomputed. No physical field changed.
+  - Pins in `reviewed-constellation-motion.json` were refreshed for the 20 affected systems.
+    Only the parallax, its error and the astrometry reference changed.
+  - Top lists: Delta Cep at 289.5 pc instead of 297.6 pc.
+
 ## WISE 0855-0714 physical review (2026-11-06)
 
 Reviewed values live in `catalog-work/nearest-100/physical-overrides.json`, which

@@ -2809,36 +2809,6 @@
        }
       },
       {
-       "name": "15 Mon",
-       "distance_pc": 281.7,
-       "constellation": "Monoceros",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-31978",
-        "designation": "HIP 31978"
-       }
-      },
-      {
-       "name": "Alnitak Aa",
-       "distance_pc": 325.7,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "western-constellation-stars",
-        "id": "hip-26727",
-        "designation": "HIP 26727"
-       }
-      },
-      {
-       "name": "Alnitak B",
-       "distance_pc": 325.7,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "western-constellation-stars",
-        "id": "msc-05407-0157-b",
-        "designation": null
-       }
-      },
-      {
        "name": "Naos",
        "distance_pc": 332.2,
        "constellation": "Puppis",
@@ -2846,6 +2816,36 @@
         "catalog": "western-constellation-stars",
         "id": "hip-39429",
         "designation": "HIP 39429"
+       }
+      },
+      {
+       "name": "Theta2 Ori Aa1",
+       "distance_pc": 333.8,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-26235",
+        "designation": "HIP 26235"
+       }
+      },
+      {
+       "name": "Heka A",
+       "distance_pc": 336.7,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-26207",
+        "designation": "HIP 26207"
+       }
+      },
+      {
+       "name": "Regor Ab",
+       "distance_pc": 342.5,
+       "constellation": "Vela",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "msc-08095-4720-ab",
+        "designation": null
        }
       }
      ]
@@ -2987,7 +2987,7 @@
        }
       },
       {
-       "name": "Mu Aqr",
+       "name": "Mu Aqr Aa",
        "distance_pc": 44.23,
        "constellation": "Aquarius",
        "object": {
@@ -3109,7 +3109,7 @@
        }
       },
       {
-       "name": "HD 92740",
+       "name": "HD 92740 A",
        "distance_pc": 2456.0,
        "constellation": "Carina",
        "object": {
@@ -3221,16 +3221,6 @@
        }
       },
       {
-       "name": "Delta Cep",
-       "distance_pc": 281.2,
-       "constellation": "Cepheus",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-110991",
-        "designation": "HIP 110991"
-       }
-      },
-      {
        "name": "Omega Gem",
        "distance_pc": 282.5,
        "constellation": "Gemini",
@@ -3238,6 +3228,16 @@
         "catalog": "naked-eye-stars",
         "id": "hip-33927",
         "designation": "HIP 33927"
+       }
+      },
+      {
+       "name": "Delta Cep Aa",
+       "distance_pc": 289.5,
+       "constellation": "Cepheus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-110991",
+        "designation": "HIP 110991"
        }
       }
      ]

@@ -14,6 +14,7 @@ import subprocess
 from pathlib import Path
 
 from catalog_sources.preservation import catalog_withheld, lost_fields, pool_losses, reviewed_fields, reviewed_record_removal, unretained
+from catalog_sources.component_subtypes import unplaced_labels
 
 ROOT = Path(__file__).resolve().parents[1]
 POOL = "src/data/stellar-companions.json"
@@ -71,6 +72,9 @@ def audit(base):
     pool_errors = pool_losses(old_pool, new_pool, retirements, withheld)
     reviewed += len(pool_losses(old_pool, new_pool, [], withheld)) - len(pool_errors)
     errors.extend(f"{POOL}/{error}" for error in pool_errors)
+    # A split row's labels must reach a component or the review queue; a retained source record alone hides them from the card.
+    queue = json.loads((ROOT / "catalog-work/star-systems/catalog-companions-audit.json").read_text())["subtypeReviewQueue"]
+    errors.extend(f"{POOL}/{error}" for error in unplaced_labels(new_pool, queue))
     return rows, errors, reviewed
 
 

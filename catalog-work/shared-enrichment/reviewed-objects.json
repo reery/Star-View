@@ -7553,9 +7553,12 @@
         "pm_dec_masyr": "2.03",
         "pm_dec_error_masyr": "",
         "radial_velocity_kms": "18.5",
-        "radial_velocity_error_kms": ""
+        "radial_velocity_error_kms": "",
+        "temperature_k": "31000",
+        "luminosity_solar": "",
+        "radius_solar": ""
       },
-      "notes": "Western constellation line-figure star (HIP 26727; Stellarium Ori). SIMBAD identity * zet Ori; SIMBAD compiled Johnson V=1.77; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar.",
+      "notes": "Western constellation line-figure star (HIP 26727; Stellarium Ori). SIMBAD identity * zet Ori; SIMBAD compiled Johnson V=1.77; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar. Reviewed hot-star temperature: 2024A&A...687A.228D, * zet Ori A mesFe_h record 1, 31000 K (Aa-dominated light). SIMBAD mesFe_h records no uncertainty for this value; none is invented. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
       "sourceSelections": {
         "astrometryAndMotion": {
           "source": "western-constellation-stars:hip-26727",
@@ -7583,6 +7586,39 @@
             "radial_velocity_ref"
           ],
           "decision": "Retain the curated nearest-catalog coordinate/motion bundle where available; otherwise use the later Western snapshot. For the eleven reviewed stellar objects with missing CNS5 RV but an existing adopted SIMBAD RV, use the complete Western position/motion bundle to retain full-space motion. Spectroscopic binaries and composite Porrima retain the nearest-catalog RV withholding. Keep positions, velocities, reference epoch, raw measurements, uncertainties and bibliographies together. Withheld individual/system velocities remain withheld."
+        },
+        "physicalTemperatureReview": {
+          "source": "catalog-work/shared-enrichment/hot-star-temperature-review.json",
+          "recordId": "* zet Ori",
+          "fields": [
+            "temperature_k",
+            "luminosity_solar",
+            "radius_solar"
+          ],
+          "decision": "Supersede the unsuitable cool broadband fit with the catalogued spectroscopic consensus; withhold its dependent fields unless separately supported.",
+          "adoptedFields": {
+            "temperature_k": {
+              "value": 31000,
+              "status": "measured",
+              "uncertainty": null,
+              "reference": "2024A&A...687A.228D",
+              "url": "https://ui.adsabs.harvard.edu/abs/2024A%26A...687A.228D",
+              "table": "SIMBAD mesFe_h, frozen 2026-11-03 naked-eye snapshot (catalog-work/naked-eye-stars/spectroscopy.csv)",
+              "sourceRecordId": "* zet Ori A:mesFe_h:1",
+              "method": "Catalogued effective temperature: newest frozen SIMBAD mesFe_h value within 10 percent of the pool median, held by a strict majority of the pool (Gaia DR3 republications excluded)",
+              "caveat": "Catalogued under SIMBAD * zet Ori A, the unresolved Aa+Ab pair (Hummel et al. 2013: V 2.1 and 4.3), so this is the Aa-dominated temperature; SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
+            },
+            "luminosity_solar": {
+              "value": null,
+              "status": "withheld",
+              "reason": "Rejected zero-reddening broadband-fit luminosity; no independently verified component-safe replacement adopted in this temperature review."
+            },
+            "radius_solar": {
+              "value": null,
+              "status": "withheld",
+              "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
+            }
+          }
         }
       }
     },
@@ -8059,12 +8095,12 @@
       "values": {
         "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01",
         "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
-        "x_pc": "-523.685418804",
-        "y_pc": "-246.562369321",
-        "z_pc": "-179.638632724",
-        "vx_kms": "-22.612857",
-        "vy_kms": "-14.985451",
-        "vz_kms": "-5.614509",
+        "x_pc": "-331.807081354",
+        "y_pc": "-156.221917202",
+        "z_pc": "-113.819037694",
+        "vx_kms": "-22.970666",
+        "vy_kms": "-13.564168",
+        "vz_kms": "-6.522196",
         "epoch": "2000.0",
         "constellation": "Orion",
         "ra_deg": "84.05338894077023",
@@ -8078,11 +8114,12 @@
         "pm_dec_error_masyr": "",
         "radial_velocity_kms": "27.3",
         "radial_velocity_error_kms": "",
-        "temperature_k": "28000",
-        "luminosity_solar": "",
-        "radius_solar": ""
+        "temperature_k": "24985",
+        "luminosity_solar": "271000",
+        "radius_solar": "27.36",
+        "mass_solar": ""
       },
-      "notes": "Western constellation line-figure star (HIP 26311; Stellarium Ori). SIMBAD identity * eps Ori; SIMBAD compiled Johnson V=1.69; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, mass_solar, luminosity_solar, radius_solar. Reviewed hot-star temperature: 2024ApJ...971..166M, * eps Ori mesFe_h record 2, 28000 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+      "notes": "Western constellation line-figure star (HIP 26311; Stellarium Ori). SIMBAD identity * eps Ori; SIMBAD compiled Johnson V=1.69; OB-association distance (Opli\u0161tilov\u00e1 et al. 2025, 384 \u00b1 8 pc); absolute V uses no extinction correction. Physical parameters: Opli\u0161tilov\u00e1 et al. 2025 (arXiv:2507.02276, Table 5), VLTI interferometry, spectroscopy and SED at 384 pc: temperature 24985 +/- 1000 K, luminosity 271000 +/- 38000, radius 27.36 +/- 1.5 (equivalent radius of the rotating star), The fitted mass 28.42 +/- 2.0 is shown only as a model value: it is a free parameter of the rotating-star model, tied to the adopted log g and distance. Catalogued spectroscopic temperatures (up to 28000 K) are retained as alternatives; the old broadband SED fit is rejected.",
       "sourceSelections": {
         "astrometryAndMotion": {
           "source": "western-constellation-stars:hip-26311",
@@ -8119,30 +8156,55 @@
             "luminosity_solar",
             "radius_solar"
           ],
-          "decision": "Supersede the unsuitable cool broadband fit with the catalogued spectroscopic consensus; withhold its dependent fields unless separately supported.",
+          "decision": "Supersede the unsuitable cool broadband fit; adopt the dedicated VLTI study's self-consistent temperature, luminosity and radius at the adopted 384 pc distance.",
           "adoptedFields": {
             "temperature_k": {
-              "value": 28000,
+              "value": 24985,
               "status": "measured",
-              "uncertainty": null,
-              "reference": "2024ApJ...971..166M",
-              "url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...971..166M",
-              "table": "SIMBAD mesFe_h, frozen 2026-10-05 literature snapshot",
-              "sourceRecordId": "* eps Ori:mesFe_h:2",
-              "method": "Catalogued effective temperature: newest frozen SIMBAD mesFe_h value within 10 percent of the pool median, held by a strict majority of the pool (Gaia DR3 republications excluded)",
-              "caveat": "SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
+              "uncertainty": 1000,
+              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "url": "https://arxiv.org/html/2507.02276",
+              "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
+              "method": "Compromise of VLTI interferometry, spectroscopy and SED; agrees with the SED fit (24880 K) and the angular-diameter/bolometric-flux value of Code et al. 1976 (24820 +/- 920 K)",
+              "caveat": "Catalogued NLTE spectroscopic temperatures (24670-28000 K, SIMBAD mesFe_h) are retained as alternatives; the hotter ones are inconsistent with the measured angular diameter and flux at 384 pc."
             },
             "luminosity_solar": {
-              "value": null,
-              "status": "withheld",
-              "reason": "Rejected zero-reddening broadband-fit luminosity; no independently verified component-safe replacement adopted in this temperature review."
+              "value": 271000,
+              "status": "derived",
+              "uncertainty": 38000,
+              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "url": "https://arxiv.org/html/2507.02276",
+              "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
+              "method": "Derived in the compromise model from the observed flux (57.8 +/- 4 nW m-2) at 384 pc"
             },
             "radius_solar": {
-              "value": null,
-              "status": "withheld",
-              "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
+              "value": 27.36,
+              "status": "derived",
+              "uncertainty": 1.5,
+              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "url": "https://arxiv.org/html/2507.02276",
+              "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
+              "method": "Equivalent radius of the rotating model (polar 22.29, equatorial 33.61 R_sun); equivalent angular diameter 0.667 +/- 0.035 mas"
             }
           }
+        },
+        "literatureReview": {
+          "source": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "fields": [
+            "mass_solar"
+          ],
+          "adoptedFields": {
+            "mass_solar": {
+              "value": 28.42,
+              "status": "withheld",
+              "uncertainty": 2.0,
+              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "url": "https://arxiv.org/html/2507.02276",
+              "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
+              "method": "Free parameter of the PHOEBE2 rotating-star model fitted to interferometric visibilities, spectra and the SED, with log g fixed at 3.011 and the distance at 384 pc (R_equiv = sqrt(Gm/g)). The paper calls the mass 'not well-constrained' by spectroscopy and 'certainly correlated with the distance'; its own fits span 20.3-28.6 (spherical model 23.5 +/- 0.5), and the +/- 2.0 has no stated method. No dynamical mass exists: the paper rules out the suspected companion."
+            }
+          },
+          "decision": "Retire the Hohle et al. 2010 evolutionary-model median (23.61 +/- 4.35), which rests on the rejected Hipparcos distance. No accurate mass exists, so mass_solar stays empty; the dedicated study's fitted 28.42 is shown greyed as a model value (src/data/stellar-observations.json mass_model)."
         }
       }
     },
@@ -18646,6 +18708,102 @@
               "caveat": "The tabulated bounds are a 95 percent interval (4.62-7.05 Gyr), not a 1-sigma error. Published isochrone ages range from 3.7 to 7.1 Gyr; the 6.3 Gyr chromospheric age (Wright et al. 2004) and the Sun-like inactivity (log R'HK -5.04, same table) agree. The 2.0 +/- 1.1 Gyr of Tsantaki et al. 2013 is the lowest of ten determinations and is not adopted."
             }
           }
+        }
+      }
+    },
+    "* ups01 Pup": {
+      "label": "Upsilon1 Pup",
+      "starIds": [
+        "hip-35363"
+      ],
+      "scope": "Exact named catalog object * ups01 Pup / HIP 35363 / HR 2787 (WDS J07183-3644A); Upsilon2 Pup (WDS B) is a separate record.",
+      "values": {
+        "spectral_type": "B2V"
+      },
+      "notes": "Naked-eye star: SIMBAD compiled Johnson V=4.67 (2002yCat.2237....0D). SIMBAD identity * ups01 Pup; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2018MNRAS.474.5287A). SIMBAD's composite B2V+B3IVne (Houk 1982) is the WDS AB pair: the B3IVne part is Upsilon2 Pup (WDS B, 239 arcsec away, its own record); Upsilon1 Pup keeps its own MK class B2V (Hiltner et al. 1969).",
+      "sourceSelections": {
+        "spectralTypeReview": {
+          "source": "SIMBAD basic/mesSpT via simbad.idia.ac.za, queried 2026-12-01; WDS (B/wds/wds via vizier.idia.ac.za), queried 2026-12-01",
+          "recordId": "* ups01 Pup",
+          "fields": [
+            "spectral_type"
+          ],
+          "decision": "Adopt the star's own MK class instead of the two-star composite, so the composite-spectrum rule does not split one star into duplicates of Upsilon2 Pup.",
+          "adoptedFields": {
+            "spectral_type": {
+              "value": "B2V",
+              "status": "measured",
+              "reference": "1969ApJ...157..313H",
+              "section": "Hiltner, Garrison & Schild 1969, MK slit classification of * ups01 Pup"
+            }
+          },
+          "replacedValue": {
+            "value": "B2V+B3IVne",
+            "reference": "1982MSS...C03....0H",
+            "simbadQuality": "C"
+          },
+          "evidence": "WDS J07183-3644 lists only AB (JC 10, 238.7-241.6 arcsec, mags 4.66 and 5.07, SpType 'B2V+B3IV'), BC (117 arcsec) and CD (3 arcsec); there is no close companion to A. The composite therefore pairs A (B2V) with B = * ups02 Pup (hip-35406), which SIMBAD classifies B3Vne (1969MNRAS.144...31B) and B2IVne (1969ApJ...157..313H). Hiltner et al. 1969 classify ups01 Pup alone as B2V; Arcos et al. 2018 give B1V."
+        }
+      }
+    },
+    "* ksi Aqr": {
+      "label": "Bunda",
+      "starIds": [
+        "hip-106786"
+      ],
+      "scope": "Exact named catalog object * ksi Aqr / HIP 106786 / HR 8264 (MSC 21378-0751 A); the spectroscopic companion B is a separate record.",
+      "values": {
+        "spectral_type": "A7V",
+        "temperature_k": "7925",
+        "metallicity_dex": "-0.03",
+        "metallicity_kind": "[Fe/H]"
+      },
+      "notes": "Naked-eye star: SIMBAD compiled Johnson V=4.69 (2002yCat.2237....0D). SIMBAD identity * ksi Aqr; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed spectral class A7V (Cowley et al. 1969) replaces SIMBAD's adopted K0III (Houk & Swift 1999), which contradicts every other classification, the colours (B-V 0.17, V-K 0.44) and both measured temperatures. Temperature 7925 K (Zorec & Royer 2012); [Fe/H] -0.03 (Erspamer & North 2003, which gives 7691 K).",
+      "sourceSelections": {
+        "spectralTypeReview": {
+          "source": "SIMBAD basic, mesSpT, mesFe_h and flux via simbad.idia.ac.za, queried 2026-12-01; frozen catalog-work/naked-eye-stars/spectroscopy.csv",
+          "recordId": "* ksi Aqr",
+          "fields": [
+            "spectral_type",
+            "temperature_k",
+            "metallicity_dex",
+            "metallicity_kind"
+          ],
+          "decision": "Replace the single contradicted K0III with the consistent A7V, which the MSC hierarchy also gives, and adopt the measured temperature and [Fe/H] that the class-tolerance check had rejected only because of K0III. The temperature follows the batch rule (newest within 10 percent of the median).",
+          "adoptedFields": {
+            "spectral_type": {
+              "value": "A7V",
+              "status": "measured",
+              "reference": "1969AJ.....74..375C",
+              "section": "Cowley et al. 1969, MK classification of bright A stars"
+            },
+            "temperature_k": {
+              "value": 7925,
+              "status": "measured",
+              "reference": "2012A&A...537A.120Z",
+              "sourceRecordId": "* ksi Aqr:mesFe_h:1",
+              "alternatives": [
+                {
+                  "value": 7691,
+                  "reference": "2003A&A...398.1121E",
+                  "sourceRecordId": "* ksi Aqr:mesFe_h:2"
+                }
+              ]
+            },
+            "metallicity_dex": {
+              "value": -0.03,
+              "status": "measured",
+              "quantity": "photospheric [Fe/H]",
+              "reference": "2003A&A...398.1121E",
+              "sourceRecordId": "* ksi Aqr:mesFe_h:2"
+            }
+          },
+          "replacedValue": {
+            "value": "K0III",
+            "reference": "1999MSS...C05....0H",
+            "simbadQuality": "C"
+          },
+          "evidence": "SIMBAD mesSpT: A7V (1955ApJ...121..653S, 1959MtSOM...3....1B, 1962MtSOM...4....1B, 1969AJ.....74..375C, 1975A&AS...19...91L), A6V (1970ApJS...19..281B), A7IV (1957MNRAS.117..449D, 1961CapMi..12....1), A5 (1993yCat.3135....0C); only 1999MSS...C05....0H gives K0III. SIMBAD photometry B 4.86, V 4.69, J 4.35, K 4.252 (B-V 0.17, V-K 0.44: an early-A to F0 dwarf, not a K0 giant at B-V near 1.0). mesFe_h: 7691 K, log g 3.76, [Fe/H] -0.03 (2003A&A...398.1121E); 7925 K (2012A&A...537A.120Z). MSC 2026-06-19 hierarchy 21378-0751 gives A7V for A."
         }
       }
     }

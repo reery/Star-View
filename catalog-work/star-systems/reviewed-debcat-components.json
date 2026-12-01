@@ -1,0 +1,2198 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-20",
+  "policy": "Batch rule over the frozen DEBCat table: exact identifier match of the system, exactly one orbit of the Star View system whose period agrees within 1%, and that orbit's one primary and one secondary member receive DEBCat star 1 and star 2. Values fill blanks; earlier reviewed values are kept. Measured DEBCat values replace only Pecaut-Mamajek spectral-type temperature estimates. [M/H] is not adopted because DEBCat does not say whether it was measured or assumed. DEBCat is a compilation; the original papers take precedence when reviewed.",
+  "retainedCatalogId": "debcat-before-20261120",
+  "inputSha256": {
+    "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe"
+  },
+  "objects": {
+    "hip-108478": {
+      "expectedName": "Kappa1 Ind A",
+      "systemId": "sb9-3603",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.432,
+          "uncertainty": 0.02,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.339,
+          "uncertainty": 0.019,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 6442,
+          "uncertainty": 30,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 6550.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 8.433,
+          "uncertainty": 0.17,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 1: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "BG_Ind",
+        "debcatStar": 1,
+        "debcatPeriodDays": 1.464,
+        "orbitId": "sb9-3603-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 3603, orbit 1; 2010NewA...15....1B",
+        "debcatSpectralTypes": [
+          "F",
+          "F"
+        ]
+      },
+      "note": "Detached eclipsing binary BG Ind (DEBCat star 1); mapped through the SB9 orbit with the same 1.464 d period."
+    },
+    "sb9-3603-b": {
+      "expectedName": "Kappa1 Ind B",
+      "systemId": "sb9-3603",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.315,
+          "uncertainty": 0.025,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.592,
+          "uncertainty": 0.033,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 6823,
+          "uncertainty": 31,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 4.932,
+          "uncertainty": 0.23,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), BG Ind",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row BG_Ind, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "BG_Ind",
+        "debcatStar": 2,
+        "debcatPeriodDays": 1.464,
+        "orbitId": "sb9-3603-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 3603, orbit 1; 2010NewA...15....1B",
+        "debcatSpectralTypes": [
+          "F",
+          "F"
+        ]
+      },
+      "note": "Detached eclipsing binary BG Ind (DEBCat star 2); mapped through the SB9 orbit with the same 1.464 d period."
+    },
+    "hip-118077": {
+      "expectedName": "V1022 Cas A",
+      "systemId": "orb6-23571+5542-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.626,
+          "uncertainty": 0.0011,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.57,
+          "uncertainty": 0.021,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 6353,
+          "uncertainty": 150,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 9.661,
+          "uncertainty": 1.1,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V1022_Cas",
+        "debcatStar": 1,
+        "debcatPeriodDays": 12.156,
+        "orbitId": "orb6-23571+5542-a-b-0",
+        "orbitCatalog": "ORB6",
+        "orbitReference": "CIA2019b",
+        "debcatSpectralTypes": [
+          "F6_V",
+          "F6_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V1022 Cas (DEBCat star 1); mapped through the ORB6 orbit with the same 12.156 d period."
+    },
+    "orb6-23571+5542-a-b-b": {
+      "expectedName": "V1022 Cas B",
+      "systemId": "orb6-23571+5542-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.607,
+          "uncertainty": 0.0011,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.445,
+          "uncertainty": 0.022,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 6427,
+          "uncertainty": 150,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 9.141,
+          "uncertainty": 0.97,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V1022 Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V1022_Cas, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V1022_Cas",
+        "debcatStar": 2,
+        "debcatPeriodDays": 12.156,
+        "orbitId": "orb6-23571+5542-a-b-0",
+        "orbitCatalog": "ORB6",
+        "orbitReference": "CIA2019b",
+        "debcatSpectralTypes": [
+          "F6_V",
+          "F6_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V1022 Cas (DEBCat star 2); mapped through the ORB6 orbit with the same 12.156 d period."
+    },
+    "hip-19571": {
+      "expectedName": "GW Eri A",
+      "systemId": "sb9-221",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.793,
+          "uncertainty": 0.0058,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.828,
+          "uncertainty": 0.016,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 8375,
+          "uncertainty": 77,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 14.09,
+          "uncertainty": 0.58,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "GW_Eri",
+        "debcatStar": 1,
+        "debcatPeriodDays": 3.659,
+        "orbitId": "sb9-221-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 221, orbit 1; 1977PASP...89..185A",
+        "debcatSpectralTypes": [
+          "A4_Vm",
+          "A4_Vm"
+        ]
+      },
+      "note": "Detached eclipsing binary GW Eri (DEBCat star 1); mapped through the SB9 orbit with the same 3.659 d period."
+    },
+    "sb9-221-b": {
+      "expectedName": "GW Eri B",
+      "systemId": "sb9-221",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.777,
+          "uncertainty": 0.0053,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.796,
+          "uncertainty": 0.015,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 8185,
+          "uncertainty": 75,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 13.0,
+          "uncertainty": 0.6,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), GW Eri",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row GW_Eri, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "GW_Eri",
+        "debcatStar": 2,
+        "debcatPeriodDays": 3.659,
+        "orbitId": "sb9-221-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 221, orbit 1; 1977PASP...89..185A",
+        "debcatSpectralTypes": [
+          "A4_Vm",
+          "A4_Vm"
+        ]
+      },
+      "note": "Detached eclipsing binary GW Eri (DEBCat star 2); mapped through the SB9 orbit with the same 3.659 d period."
+    },
+    "hip-42794": {
+      "expectedName": "9 Cha Aa",
+      "systemId": "sb9-539",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 1.858,
+          "uncertainty": 0.016,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.137,
+          "uncertainty": 0.055,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 8054,
+          "uncertainty": 190,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 17.38,
+          "uncertainty": 2.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "RS_Cha",
+        "debcatStar": 1,
+        "debcatPeriodDays": 1.67,
+        "orbitId": "sb9-539-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 539, orbit 1; 1975A&A....44..445A",
+        "debcatSpectralTypes": [
+          "A8_V",
+          "A8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary RS Cha (DEBCat star 1); mapped through the SB9 orbit with the same 1.67 d period."
+    },
+    "sb9-539-ab": {
+      "expectedName": "9 Cha Ab",
+      "systemId": "sb9-539",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 1.821,
+          "uncertainty": 0.018,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.338,
+          "uncertainty": 0.055,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7691,
+          "uncertainty": 180,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 17.38,
+          "uncertainty": 2.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RS Cha",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RS_Cha, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "RS_Cha",
+        "debcatStar": 2,
+        "debcatPeriodDays": 1.67,
+        "orbitId": "sb9-539-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 539, orbit 1; 1975A&A....44..445A",
+        "debcatSpectralTypes": [
+          "A8_V",
+          "A8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary RS Cha (DEBCat star 2); mapped through the SB9 orbit with the same 1.67 d period."
+    },
+    "hip-30651": {
+      "expectedName": "RR Lyn A",
+      "systemId": "sb9-397",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.94,
+          "uncertainty": 0.0067,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.564,
+          "uncertainty": 0.019,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7762,
+          "uncertainty": 210,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 21.58,
+          "uncertainty": 1.7,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "RR_Lyn",
+        "debcatStar": 1,
+        "debcatPeriodDays": 9.945,
+        "orbitId": "sb9-397-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 397, orbit 2; 2006AJ....131.2652T",
+        "debcatSpectralTypes": [
+          "A6_IVm",
+          "F0_Vm:"
+        ]
+      },
+      "note": "Detached eclipsing binary RR Lyn (DEBCat star 1); mapped through the SB9 orbit with the same 9.945 d period."
+    },
+    "sb9-397-b": {
+      "expectedName": "RR Lyn B",
+      "systemId": "sb9-397",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.51,
+          "uncertainty": 0.0031,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.613,
+          "uncertainty": 0.013,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7178,
+          "uncertainty": 200,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 6.237,
+          "uncertainty": 0.7,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), RR Lyn",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row RR_Lyn, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "RR_Lyn",
+        "debcatStar": 2,
+        "debcatPeriodDays": 9.945,
+        "orbitId": "sb9-397-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 397, orbit 2; 2006AJ....131.2652T",
+        "debcatSpectralTypes": [
+          "A6_IVm",
+          "F0_Vm:"
+        ]
+      },
+      "note": "Detached eclipsing binary RR Lyn (DEBCat star 2); mapped through the SB9 orbit with the same 9.945 d period."
+    },
+    "hip-59229": {
+      "expectedName": "V788 Cen A",
+      "systemId": "gaia-6144511953192701440",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.962,
+          "uncertainty": 0.0068,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.733,
+          "uncertainty": 0.01,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7816,
+          "uncertainty": 110,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 25.18,
+          "uncertainty": 1.4,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V788_Cen",
+        "debcatStar": 1,
+        "debcatPeriodDays": 4.966,
+        "orbitId": "gaia-6144511953192701440-0",
+        "orbitCatalog": "Gaia DR3 NSS",
+        "orbitReference": "Gaia DR3 nss_two_body_orbit, SB2, source 6144511953192701440",
+        "debcatSpectralTypes": [
+          "A7_IV",
+          "A9_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V788 Cen (DEBCat star 1); mapped through the Gaia DR3 NSS orbit with the same 4.966 d period."
+    },
+    "gaia-6144511953192701440-b": {
+      "expectedName": "V788 Cen B",
+      "systemId": "gaia-6144511953192701440",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.546,
+          "uncertainty": 0.0036,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.642,
+          "uncertainty": 0.011,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7413,
+          "uncertainty": 120,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 7.311,
+          "uncertainty": 0.49,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V788 Cen",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V788_Cen, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V788_Cen",
+        "debcatStar": 2,
+        "debcatPeriodDays": 4.966,
+        "orbitId": "gaia-6144511953192701440-0",
+        "orbitCatalog": "Gaia DR3 NSS",
+        "orbitReference": "Gaia DR3 nss_two_body_orbit, SB2, source 6144511953192701440",
+        "debcatSpectralTypes": [
+          "A7_IV",
+          "A9_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V788 Cen (DEBCat star 2); mapped through the Gaia DR3 NSS orbit with the same 4.966 d period."
+    },
+    "hip-31173": {
+      "expectedName": "WW Aur A",
+      "systemId": "sb9-406",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.964,
+          "uncertainty": 0.0068,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.927,
+          "uncertainty": 0.011,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7962,
+          "uncertainty": 440,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 13.46,
+          "uncertainty": 2.9,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "WW_Aur",
+        "debcatStar": 1,
+        "debcatPeriodDays": 2.525,
+        "orbitId": "sb9-406-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 406, orbit 1; 1976AnTok..16...22K",
+        "debcatSpectralTypes": [
+          "A4_Vm",
+          "A5_Vm"
+        ]
+      },
+      "note": "Detached eclipsing binary WW Aur (DEBCat star 1); mapped through the SB9 orbit with the same 2.525 d period."
+    },
+    "sb9-406-b": {
+      "expectedName": "WW Aur B",
+      "systemId": "sb9-406",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.814,
+          "uncertainty": 0.0071,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.841,
+          "uncertainty": 0.011,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7674,
+          "uncertainty": 420,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 10.54,
+          "uncertainty": 2.3,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), WW Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row WW_Aur, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "WW_Aur",
+        "debcatStar": 2,
+        "debcatPeriodDays": 2.525,
+        "orbitId": "sb9-406-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 406, orbit 1; 1976AnTok..16...22K",
+        "debcatSpectralTypes": [
+          "A4_Vm",
+          "A5_Vm"
+        ]
+      },
+      "note": "Detached eclipsing binary WW Aur (DEBCat star 2); mapped through the SB9 orbit with the same 2.525 d period."
+    },
+    "hip-45184": {
+      "expectedName": "21 Hya A",
+      "systemId": "orb6-09124-0707-a-b",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 1.975,
+          "uncertainty": 0.028,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.124,
+          "uncertainty": 0.015,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7998,
+          "uncertainty": 200,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 16.63,
+          "uncertainty": 1.7,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "KW_Hya",
+        "debcatStar": 1,
+        "debcatPeriodDays": 7.75,
+        "orbitId": "orb6-09124-0707-a-b-0",
+        "orbitCatalog": "ORB6",
+        "orbitReference": "GaA2019",
+        "debcatSpectralTypes": [
+          "A5_Vm",
+          "F0_V"
+        ]
+      },
+      "note": "Detached eclipsing binary KW Hya (DEBCat star 1); mapped through the ORB6 orbit with the same 7.75 d period."
+    },
+    "orb6-09124-0707-a-b-b": {
+      "expectedName": "21 Hya B",
+      "systemId": "orb6-09124-0707-a-b",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.487,
+          "uncertainty": 0.013,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.439,
+          "uncertainty": 0.022,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 6966,
+          "uncertainty": 210,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 4.365,
+          "uncertainty": 0.54,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), KW Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row KW_Hya, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "KW_Hya",
+        "debcatStar": 2,
+        "debcatPeriodDays": 7.75,
+        "orbitId": "orb6-09124-0707-a-b-0",
+        "orbitCatalog": "ORB6",
+        "orbitReference": "GaA2019",
+        "debcatSpectralTypes": [
+          "A5_Vm",
+          "F0_V"
+        ]
+      },
+      "note": "Detached eclipsing binary KW Hya (DEBCat star 2); mapped through the ORB6 orbit with the same 7.75 d period."
+    },
+    "hip-3572": {
+      "expectedName": "21 Cas Aa",
+      "systemId": "sb9-41",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 2.263,
+          "uncertainty": 0.012,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.525,
+          "uncertainty": 0.011,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 9528,
+          "uncertainty": 110,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 9300.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 46.99,
+          "uncertainty": 2.4,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 1: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "YZ_Cas",
+        "debcatStar": 1,
+        "debcatPeriodDays": 4.467,
+        "orbitId": "sb9-41-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 41, orbit 1; 1981ApJ...251..591L",
+        "debcatSpectralTypes": [
+          "A1_Vm",
+          "F2_V"
+        ]
+      },
+      "note": "Detached eclipsing binary YZ Cas (DEBCat star 1); mapped through the SB9 orbit with the same 4.467 d period."
+    },
+    "sb9-41-ab": {
+      "expectedName": "21 Cas Ab",
+      "systemId": "sb9-41",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 1.325,
+          "uncertainty": 0.007,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.331,
+          "uncertainty": 0.0061,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 6887,
+          "uncertainty": 240,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 3.565,
+          "uncertainty": 0.5,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YZ Cas",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YZ_Cas, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "YZ_Cas",
+        "debcatStar": 2,
+        "debcatPeriodDays": 4.467,
+        "orbitId": "sb9-41-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 41, orbit 1; 1981ApJ...251..591L",
+        "debcatSpectralTypes": [
+          "A1_Vm",
+          "F2_V"
+        ]
+      },
+      "note": "Detached eclipsing binary YZ Cas (DEBCat star 2); mapped through the SB9 orbit with the same 4.467 d period."
+    },
+    "hip-86809": {
+      "expectedName": "V624 Her Aa",
+      "systemId": "sb9-985",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 2.282,
+          "uncertainty": 0.015,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 3.03,
+          "uncertainty": 0.034,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 8147,
+          "uncertainty": 150,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 36.31,
+          "uncertainty": 2.5,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V624_Her",
+        "debcatStar": 1,
+        "debcatPeriodDays": 3.895,
+        "orbitId": "sb9-985-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 985, orbit 1; 1984AJ.....89.1057P",
+        "debcatSpectralTypes": [
+          "A3_Vm",
+          "A7_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V624 Her (DEBCat star 1); mapped through the SB9 orbit with the same 3.895 d period."
+    },
+    "sb9-985-ab": {
+      "expectedName": "V624 Her Ab",
+      "systemId": "sb9-985",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 1.881,
+          "uncertainty": 0.013,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.209,
+          "uncertainty": 0.034,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7943,
+          "uncertainty": 150,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 17.38,
+          "uncertainty": 1.6,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V624 Her",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V624_Her, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V624_Her",
+        "debcatStar": 2,
+        "debcatPeriodDays": 3.895,
+        "orbitId": "sb9-985-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 985, orbit 1; 1984AJ.....89.1057P",
+        "debcatSpectralTypes": [
+          "A3_Vm",
+          "A7_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V624 Her (DEBCat star 2); mapped through the SB9 orbit with the same 3.895 d period."
+    },
+    "hip-25776": {
+      "expectedName": "31 Men A",
+      "systemId": "sb9-362",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 2.487,
+          "uncertainty": 0.025,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.016,
+          "uncertainty": 0.02,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 10400,
+          "uncertainty": 410,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 9700.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 42.66,
+          "uncertainty": 6.9,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 1: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "TZ_Men",
+        "debcatStar": 1,
+        "debcatPeriodDays": 8.57,
+        "orbitId": "sb9-362-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 362, orbit 1; 1987A&A...175...60A",
+        "debcatSpectralTypes": [
+          "A0_V",
+          "A8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary TZ Men (DEBCat star 1); mapped through the SB9 orbit with the same 8.57 d period."
+    },
+    "sb9-362-b": {
+      "expectedName": "31 Men B",
+      "systemId": "sb9-362",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 1.504,
+          "uncertainty": 0.01,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.432,
+          "uncertainty": 0.015,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 7194,
+          "uncertainty": 300,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 4.898,
+          "uncertainty": 0.79,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), TZ Men",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row TZ_Men, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "TZ_Men",
+        "debcatStar": 2,
+        "debcatPeriodDays": 8.57,
+        "orbitId": "sb9-362-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 362, orbit 1; 1987A&A...175...60A",
+        "debcatSpectralTypes": [
+          "A0_V",
+          "A8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary TZ Men (DEBCat star 2); mapped through the SB9 orbit with the same 8.57 d period."
+    },
+    "hip-24740": {
+      "expectedName": "17 Aur A",
+      "systemId": "spectroscopic-hip-24740",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 2.544,
+          "uncertainty": 0.0088,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.843,
+          "uncertainty": 0.0021,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 10940,
+          "uncertainty": 150,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 10700.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 44.06,
+          "uncertainty": 2.4,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 1: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "AR_Aur",
+        "debcatStar": 1,
+        "debcatPeriodDays": 4.135,
+        "orbitId": "spectroscopic-hip-24740-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 311, orbit 1; 1936PASP...48...24W",
+        "debcatSpectralTypes": [
+          "B9_V",
+          "B9.5_V"
+        ]
+      },
+      "note": "Detached eclipsing binary AR Aur (DEBCat star 1); mapped through the SB9 orbit with the same 4.135 d period."
+    },
+    "hip-24740-component-b": {
+      "expectedName": "17 Aur B",
+      "systemId": "spectroscopic-hip-24740",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 2.358,
+          "uncertainty": 0.0087,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.766,
+          "uncertainty": 0.0024,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 10350,
+          "uncertainty": 140,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 2: log Teff with its error column",
+          "replaces": {
+            "value": 10400.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 32.21,
+          "uncertainty": 1.9,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), AR Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row AR_Aur, star 2: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "AR_Aur",
+        "debcatStar": 2,
+        "debcatPeriodDays": 4.135,
+        "orbitId": "spectroscopic-hip-24740-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 311, orbit 1; 1936PASP...48...24W",
+        "debcatSpectralTypes": [
+          "B9_V",
+          "B9.5_V"
+        ]
+      },
+      "note": "Detached eclipsing binary AR Aur (DEBCat star 2); mapped through the SB9 orbit with the same 4.135 d period."
+    },
+    "hip-54255": {
+      "expectedName": "Chi2 Hya A",
+      "systemId": "sb9-653",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 3.613,
+          "uncertainty": 0.079,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 4.384,
+          "uncertainty": 0.039,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 11640,
+          "uncertainty": 270,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 316.2,
+          "uncertainty": 29.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "chi2_Hya",
+        "debcatStar": 1,
+        "debcatPeriodDays": 2.268,
+        "orbitId": "sb9-653-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 653, orbit 1; 1975A&A....44..445A",
+        "debcatSpectralTypes": [
+          "B8_V",
+          "B8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary chi2 Hya (DEBCat star 1); mapped through the SB9 orbit with the same 2.268 d period."
+    },
+    "sb9-653-b": {
+      "expectedName": "Chi2 Hya B",
+      "systemId": "sb9-653",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 2.638,
+          "uncertainty": 0.05,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.165,
+          "uncertainty": 0.043,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 10990,
+          "uncertainty": 250,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 2: log Teff with its error column",
+          "replaces": {
+            "value": 11500.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 61.66,
+          "uncertainty": 5.7,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), chi2 Hya",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row chi2_Hya, star 2: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "chi2_Hya",
+        "debcatStar": 2,
+        "debcatPeriodDays": 2.268,
+        "orbitId": "sb9-653-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 653, orbit 1; 1975A&A....44..445A",
+        "debcatSpectralTypes": [
+          "B8_V",
+          "B8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary chi2 Hya (DEBCat star 2); mapped through the SB9 orbit with the same 2.268 d period."
+    },
+    "hip-5348": {
+      "expectedName": "Wurren Aa",
+      "systemId": "msc-01084-5515",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 3.908,
+          "uncertainty": 0.057,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 2.835,
+          "uncertainty": 0.019,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 14390,
+          "uncertainty": 800,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 14500.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 309.0,
+          "uncertainty": 71.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 1: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "zeta_Phe",
+        "debcatStar": 1,
+        "debcatPeriodDays": 1.67,
+        "orbitId": "msc-01084-5515-1",
+        "orbitCatalog": "MSC",
+        "orbitReference": "SB9_60 1983A&A...118..255A",
+        "debcatSpectralTypes": [
+          "B6_V",
+          "B8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary zeta Phe (DEBCat star 1); mapped through the MSC orbit with the same 1.67 d period."
+    },
+    "msc-01084-5515-ab": {
+      "expectedName": "Wurren Ab",
+      "systemId": "msc-01084-5515",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 2.536,
+          "uncertainty": 0.031,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 1.885,
+          "uncertainty": 0.011,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 11990,
+          "uncertainty": 610,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 66.07,
+          "uncertainty": 14.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), zeta Phe",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row zeta_Phe, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "zeta_Phe",
+        "debcatStar": 2,
+        "debcatPeriodDays": 1.67,
+        "orbitId": "msc-01084-5515-1",
+        "orbitCatalog": "MSC",
+        "orbitReference": "SB9_60 1983A&A...118..255A",
+        "debcatSpectralTypes": [
+          "B6_V",
+          "B8_V"
+        ]
+      },
+      "note": "Detached eclipsing binary zeta Phe (DEBCat star 2); mapped through the MSC orbit with the same 1.67 d period."
+    },
+    "hip-84500": {
+      "expectedName": "U Oph Aa",
+      "systemId": "sb9-956",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 5.09,
+          "uncertainty": 0.06,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), U Oph",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row U_Oph, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 3.44,
+          "uncertainty": 0.01,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), U Oph",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row U_Oph, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 16600,
+          "uncertainty": 190,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), U Oph",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row U_Oph, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 15700.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "U_Oph",
+        "debcatStar": 1,
+        "debcatPeriodDays": 1.678,
+        "orbitId": "sb9-956-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 956, orbit 1; 1960AJ.....65...55P",
+        "debcatSpectralTypes": [
+          "B5_V",
+          "B6_V"
+        ]
+      },
+      "note": "Detached eclipsing binary U Oph (DEBCat star 1); mapped through the SB9 orbit with the same 1.678 d period."
+    },
+    "sb9-956-ab": {
+      "expectedName": "U Oph Ab",
+      "systemId": "sb9-956",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 4.58,
+          "uncertainty": 0.05,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), U Oph",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row U_Oph, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 3.05,
+          "uncertainty": 0.0098,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), U Oph",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row U_Oph, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 15240,
+          "uncertainty": 110,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), U Oph",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row U_Oph, star 2: log Teff with its error column",
+          "replaces": {
+            "value": 15700.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "U_Oph",
+        "debcatStar": 2,
+        "debcatPeriodDays": 1.678,
+        "orbitId": "sb9-956-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 956, orbit 1; 1960AJ.....65...55P",
+        "debcatSpectralTypes": [
+          "B5_V",
+          "B6_V"
+        ]
+      },
+      "note": "Detached eclipsing binary U Oph (DEBCat star 2); mapped through the SB9 orbit with the same 1.678 d period."
+    },
+    "hip-87314": {
+      "expectedName": "V539 Ara Aa",
+      "systemId": "sb9-991",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 6.239,
+          "uncertainty": 0.066,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 4.551,
+          "uncertainty": 0.019,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 18110,
+          "uncertainty": 500,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 20600.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 2004.0,
+          "uncertainty": 220.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 1: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "V539_Ara",
+        "debcatStar": 1,
+        "debcatPeriodDays": 3.169,
+        "orbitId": "sb9-991-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 991, orbit 1; 1983A&A...118..255A",
+        "debcatSpectralTypes": [
+          "B3_V",
+          "B4_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V539 Ara (DEBCat star 1); mapped through the SB9 orbit with the same 3.169 d period."
+    },
+    "sb9-991-ab": {
+      "expectedName": "V539 Ara Ab",
+      "systemId": "sb9-991",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 5.313,
+          "uncertainty": 0.06,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 3.575,
+          "uncertainty": 0.035,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 17100,
+          "uncertainty": 510,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 2: log Teff with its error column",
+          "replaces": {
+            "value": 17000.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        },
+        "luminosity_solar": {
+          "value": 984.0,
+          "uncertainty": 120.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V539 Ara",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V539_Ara, star 2: log L with its error column"
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "V539_Ara",
+        "debcatStar": 2,
+        "debcatPeriodDays": 3.169,
+        "orbitId": "sb9-991-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 991, orbit 1; 1983A&A...118..255A",
+        "debcatSpectralTypes": [
+          "B3_V",
+          "B4_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V539 Ara (DEBCat star 2); mapped through the SB9 orbit with the same 3.169 d period."
+    },
+    "hip-97634": {
+      "expectedName": "V380 Cyg A",
+      "systemId": "spectroscopic-hip-97634",
+      "component": "A",
+      "fields": {
+        "mass_solar": {
+          "value": 11.43,
+          "uncertainty": 0.19,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 15.71,
+          "uncertainty": 0.13,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 21680,
+          "uncertainty": 300,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 1: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 49090.0,
+          "uncertainty": 4600.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 1: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V380_Cyg",
+        "debcatStar": 1,
+        "debcatPeriodDays": 12.426,
+        "orbitId": "spectroscopic-hip-97634-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 1180, orbit 2; 1996ARep...40...46L",
+        "debcatSpectralTypes": [
+          "B1.5_III",
+          "B2_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V380 Cyg (DEBCat star 1); mapped through the SB9 orbit with the same 12.426 d period."
+    },
+    "hip-97634-component-b": {
+      "expectedName": "V380 Cyg B",
+      "systemId": "spectroscopic-hip-97634",
+      "component": "B",
+      "fields": {
+        "mass_solar": {
+          "value": 7.0,
+          "uncertainty": 0.14,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 3.819,
+          "uncertainty": 0.048,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 22700,
+          "uncertainty": 1200,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 2: log Teff with its error column"
+        },
+        "luminosity_solar": {
+          "value": 4227.0,
+          "uncertainty": 370.0,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), V380 Cyg",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row V380_Cyg, star 2: log L with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "V380_Cyg",
+        "debcatStar": 2,
+        "debcatPeriodDays": 12.426,
+        "orbitId": "spectroscopic-hip-97634-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 1180, orbit 2; 1996ARep...40...46L",
+        "debcatSpectralTypes": [
+          "B1.5_III",
+          "B2_V"
+        ]
+      },
+      "note": "Detached eclipsing binary V380 Cyg (DEBCat star 2); mapped through the SB9 orbit with the same 12.426 d period."
+    },
+    "hip-74778": {
+      "expectedName": "Delta Cir Aa",
+      "systemId": "sb9-832",
+      "component": "Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 23.36,
+          "uncertainty": 0.032,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), delta Cir",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row delta_Cir, star 1: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 9.647,
+          "uncertainty": 0.013,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), delta Cir",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row delta_Cir, star 1: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 33730,
+          "uncertainty": 310,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), delta Cir",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row delta_Cir, star 1: log Teff with its error column",
+          "replaces": {
+            "value": 33300.0,
+            "status": "estimated",
+            "reference": "Pecaut-Mamajek 2022.04.16"
+          }
+        }
+      },
+      "retainPreviousRecord": true,
+      "membership": {
+        "debcatSystem": "delta_Cir",
+        "debcatStar": 1,
+        "debcatPeriodDays": 3.902,
+        "orbitId": "sb9-832-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 832, orbit 2; 1993Obs...113..139S",
+        "debcatSpectralTypes": [
+          "O7_IV((f))",
+          "B"
+        ]
+      },
+      "note": "Detached eclipsing binary delta Cir (DEBCat star 1); mapped through the SB9 orbit with the same 3.902 d period."
+    },
+    "sb9-832-ab": {
+      "expectedName": "Delta Cir Ab",
+      "systemId": "sb9-832",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 13.0,
+          "uncertainty": 0.018,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), delta Cir",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row delta_Cir, star 2: log M (dynamical mass) with its error column"
+        },
+        "radius_solar": {
+          "value": 5.4,
+          "uncertainty": 0.0075,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), delta Cir",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row delta_Cir, star 2: log R (light-curve radius) with its error column"
+        },
+        "temperature_k": {
+          "value": 27480,
+          "uncertainty": 1000,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), delta Cir",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row delta_Cir, star 2: log Teff with its error column"
+        }
+      },
+      "membership": {
+        "debcatSystem": "delta_Cir",
+        "debcatStar": 2,
+        "debcatPeriodDays": 3.902,
+        "orbitId": "sb9-832-0",
+        "orbitCatalog": "SB9",
+        "orbitReference": "SB9 system 832, orbit 2; 1993Obs...113..139S",
+        "debcatSpectralTypes": [
+          "O7_IV((f))",
+          "B"
+        ]
+      },
+      "note": "Detached eclipsing binary delta Cir (DEBCat star 2); mapped through the SB9 orbit with the same 3.902 d period."
+    }
+  },
+  "alternatives": {
+    "msc-07346+3153-c": {
+      "expectedName": "Castor Ca",
+      "fields": {
+        "mass_solar": {
+          "value": 0.5974,
+          "uncertainty": 0.0047,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 1: log M (dynamical mass) with its error column",
+          "currentValue": 0.60597
+        },
+        "radius_solar": {
+          "value": 0.6196,
+          "uncertainty": 0.0057,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 1: log R (light-curve radius) with its error column",
+          "currentValue": 0.614
+        },
+        "temperature_k": {
+          "value": 3819,
+          "uncertainty": 97,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 1: log Teff with its error column",
+          "currentValue": 3800
+        },
+        "luminosity_solar": {
+          "value": 0.07345,
+          "uncertainty": 0.0015,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 1: log L with its error column",
+          "currentValue": 0.07082161712
+        }
+      }
+    },
+    "msc-07346+3153-cb": {
+      "expectedName": "Castor Cb",
+      "fields": {
+        "mass_solar": {
+          "value": 0.6009,
+          "uncertainty": 0.0047,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 2: log M (dynamical mass) with its error column",
+          "currentValue": 0.60633
+        },
+        "radius_solar": {
+          "value": 0.6035,
+          "uncertainty": 0.0057,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 2: log R (light-curve radius) with its error column",
+          "currentValue": 0.612
+        },
+        "temperature_k": {
+          "value": 3819,
+          "uncertainty": 97,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 2: log Teff with its error column",
+          "currentValue": 3800
+        },
+        "luminosity_solar": {
+          "value": 0.07345,
+          "uncertainty": 0.0015,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), YY Gem",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row YY_Gem, star 2: log L with its error column",
+          "currentValue": 0.07036098993
+        }
+      }
+    },
+    "bright-menkalinan": {
+      "expectedName": "Menkalinan Aa",
+      "fields": {
+        "mass_solar": {
+          "value": 2.376,
+          "uncertainty": 0.027,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 1: log M (dynamical mass) with its error column",
+          "currentValue": 2.359
+        },
+        "radius_solar": {
+          "value": 2.762,
+          "uncertainty": 0.017,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 1: log R (light-curve radius) with its error column",
+          "currentValue": 2.752
+        },
+        "temperature_k": {
+          "value": 9354,
+          "uncertainty": 190,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 1: log Teff with its error column",
+          "currentValue": 9350
+        },
+        "luminosity_solar": {
+          "value": 52.6,
+          "uncertainty": 4.6,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 1: log L with its error column",
+          "currentValue": 52.14804275603479
+        }
+      }
+    },
+    "orb6-05595+4457-aa-ab-ab": {
+      "expectedName": "Menkalinan Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 2.291,
+          "uncertainty": 0.027,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 2: log M (dynamical mass) with its error column",
+          "currentValue": 2.293
+        },
+        "radius_solar": {
+          "value": 2.568,
+          "uncertainty": 0.017,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 2: log R (light-curve radius) with its error column",
+          "currentValue": 2.622
+        },
+        "temperature_k": {
+          "value": 9204,
+          "uncertainty": 190,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 2: log Teff with its error column",
+          "currentValue": 9327
+        },
+        "luminosity_solar": {
+          "value": 42.66,
+          "uncertainty": 3.7,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), beta Aur",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row beta_Aur, star 2: log L with its error column",
+          "currentValue": 46.87356572779555
+        }
+      }
+    },
+    "hip-68756": {
+      "expectedName": "Thuban A",
+      "fields": {
+        "mass_solar": {
+          "value": 3.186,
+          "uncertainty": 0.044,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 1: log M (dynamical mass) with its error column",
+          "currentValue": 3.186
+        },
+        "radius_solar": {
+          "value": 4.932,
+          "uncertainty": 0.036,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 1: log R (light-curve radius) with its error column",
+          "currentValue": 4.932
+        },
+        "temperature_k": {
+          "value": 10230,
+          "uncertainty": 94,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 1: log Teff with its error column",
+          "currentValue": 10225
+        },
+        "luminosity_solar": {
+          "value": 239.9,
+          "uncertainty": 9.9,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 1: log L with its error column",
+          "currentValue": 239.88329190194898
+        }
+      }
+    },
+    "orb6-14044+6423-a-b-b": {
+      "expectedName": "Thuban B",
+      "fields": {
+        "mass_solar": {
+          "value": 2.431,
+          "uncertainty": 0.019,
+          "status": "dynamical",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 2: log M (dynamical mass) with its error column",
+          "currentValue": 2.431
+        },
+        "radius_solar": {
+          "value": 2.326,
+          "uncertainty": 0.052,
+          "status": "measured",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 2: log R (light-curve radius) with its error column",
+          "currentValue": 2.326
+        },
+        "temperature_k": {
+          "value": 9931,
+          "uncertainty": 320,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 2: log Teff with its error column",
+          "currentValue": 9930
+        },
+        "luminosity_solar": {
+          "value": 46.45,
+          "uncertainty": 6.3,
+          "status": "compiled",
+          "reference": "DEBCat (Southworth 2015, ASP Conf. Ser. 496, 164), alpha Dra",
+          "sourceUrl": "https://www.astro.keele.ac.uk/jkt/debcat/",
+          "section": "debs.dat row alpha_Dra, star 2: log L with its error column",
+          "currentValue": 47.533522594280534
+        }
+      }
+    }
+  },
+  "skipped": [
+    {
+      "debcat": "CM_Dra",
+      "systemId": "cns5-gj-630.1",
+      "reason": "No single orbit with this period and one primary/secondary member"
+    },
+    {
+      "debcat": "CU_Cnc",
+      "systemId": "cns5-gj-2069",
+      "reason": "No single orbit with this period and one primary/secondary member"
+    },
+    {
+      "debcat": "V1031_Ori",
+      "systemId": "orb6-05474-1032-a-b",
+      "reason": "No single orbit with this period and one primary/secondary member"
+    },
+    {
+      "debcat": "V906_Sco",
+      "systemId": "spectroscopic-hip-87616",
+      "reason": "No single orbit with this period and one primary/secondary member"
+    },
+    {
+      "debcat": "VV_Ori",
+      "systemId": "spectroscopic-hip-26063",
+      "reason": "No single orbit with this period and one primary/secondary member"
+    }
+  ]
+}

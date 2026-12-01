@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-26",
+  "object": {
+    "name": "12 Per",
+    "identifiers": [
+      "12 Per",
+      "HD 16739",
+      "HIP 12623",
+      "HR 788",
+      "GJ 105.6",
+      "WDS J02422+4012",
+      "SB9 136"
+    ],
+    "hierarchy": "Double-lined spectroscopic binary (P = 331 d, e = 0.66) resolved by speckle and long-baseline interferometry (53 mas); MSC 02422+4012 A,B (V,S2). No other physical companion."
+  },
+  "sources": {
+    "bagnuolo-2006": {
+      "reference": "Bagnuolo, Taylor, McAlister et al. 2006, AJ 131, 2695",
+      "bibcode": "2006AJ....131.2695B",
+      "doi": "10.1086/501232",
+      "sourceUrl": "https://iopscience.iop.org/article/10.1086/501232/pdf",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "32e62654e686f553e1d0400b7b91a9771f006996e21858a6aaf134c3d2d8bb21",
+      "method": "CHARA separated fringe packets fix a and i of the visual orbit; combined with P, e and the BSF98 velocity amplitudes.",
+      "table1": {
+        "P_days": "330.98209 (a+i fit; fixed from BSF98)",
+        "a_mas": "53.18 +/- 0.15",
+        "i_deg": "128.17 +/- 0.14",
+        "e": "0.65740",
+        "omega_deg": "49.2900 (as printed; BSF98 Table 3 gives omega 269.29 and node 49.29)",
+        "Omega_deg": "269.2900 (as printed)"
+      },
+      "section4": {
+        "intensityRatio_Kprime": "0.72 +/- 0.01",
+        "deltaKprime_mag": "0.409 +/- 0.013",
+        "deltaV_mag": "0.51, converted from the K' ratio with the interpolated BSF98 spectral types F8 V and G1.5 V; no uncertainty given"
+      },
+      "section5": {
+        "orbitalParallax_mas": "41.19 +/- 0.21",
+        "distance_pc": "24.26 +/- 0.12",
+        "massSum_Msun": "2.622 +/- 0.034",
+        "massPrimary_Msun": "1.382 +/- 0.019",
+        "massSecondary_Msun": "1.240 +/- 0.017",
+        "accuracy": "about 1.3%, limited by the spectroscopic velocity amplitudes"
+      }
+    },
+    "barlow-1998": {
+      "reference": "Barlow, Scarfe & Fekel 1998, AJ 115, 2555 (BSF98)",
+      "bibcode": "1998AJ....115.2555B",
+      "doi": "10.1086/300376",
+      "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "499207625034f2c2283c786b94654ba01bb0ee3c3a84230fef38898a57e840c7",
+      "method": "Simultaneous speckle and radial-velocity orbit; spectroscopic magnitude difference from KPNO equivalent widths; temperatures and bolometric corrections interpolated in VandenBerg (1992) solar-metallicity tables, iterated with the gravities.",
+      "table3": {
+        "P_days": "330.9821 +/- 0.0125",
+        "K1_kms": "20.94 +/- 0.10",
+        "K2_kms": "23.34 +/- 0.15",
+        "e": "0.6574 +/- 0.0024",
+        "i_deg": "126.77 +/- 0.56",
+        "gamma_kms": "-22.93 +/- 0.05"
+      },
+      "table4": {
+        "orbitalParallax_arcsec": "0.04224 +/- 0.00056",
+        "distanceModulus_mag": "1.872 +/- 0.029",
+        "mass_Msun": ["1.306 +/- 0.035", "1.172 +/- 0.030"],
+        "absoluteVisualMagnitude": ["3.55 +/- 0.03", "4.12 +/- 0.03"],
+        "absoluteBolometricMagnitude": ["3.47 +/- 0.03", "4.00 +/- 0.04"],
+        "effectiveTemperature_K": ["6125 +/- 80", "5800 +/- 70"],
+        "radius_Rsun": ["1.58 +/- 0.05", "1.37 +/- 0.04"],
+        "logg_cgs": ["4.16 +/- 0.03", "4.24 +/- 0.03"]
+      },
+      "section4": {
+        "spectralTypes": "Best combination HR 7560 (F8 V) + 16 Cyg A (G1.5 V); slightly metal-rich (perhaps [Fe/H] = 0.1)",
+        "deltaV_mag": "0.57 +/- 0.02 (from delta m(6430 A) = 0.533 +/- 0.016 with Johnson colours of F8 V and G2 V)",
+        "vsini_kms": ["6.9", "5.4"],
+        "systemV_mag": "4.91"
+      }
+    },
+    "leushin-2008": {
+      "reference": "Leushin & Kuznetsov 2008, Odessa Astron. Publ. 21, 57",
+      "bibcode": "2008OAP....21...57L",
+      "doi": "10.18524/1810-4215.2008.21.86859",
+      "sourceUrl": "https://oap.onu.edu.ua/article/download/86859/pdf_159/183312",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "91a2bc6e3760a419f86108bc7a60a28fbcd4025ddf8f7381404c58ce922a805c",
+      "method": "Terskol echelle spectra (R = 45,000); Fe ionization balance; luminosities split from the system total with delta m = 0.51.",
+      "section2": {
+        "effectiveTemperature_K": ["6195 +/- 200", "6000 +/- 200"],
+        "smalley2002_K": ["6371 +/- 176", "6000 +/- 143"],
+        "luminosity_Lsun": ["3.17", "1.98"],
+        "radius_Rsun": ["1.55", "1.31"]
+      },
+      "section5": {"logN_Fe": ["7.79 +/- 0.15 (Fe I and Fe II)", "7.73 +/- 0.15 (Fe I), 7.78 +/- 0.15 (Fe II)"]},
+      "section7": {"luminosity_Lsun": ["3.02", "1.86"], "metallicity": "[Fe] >= 0.35 for the system", "age_Gyr": "1.12 from evolutionary tracks; no uncertainty given"},
+      "caveat": "The luminosities differ between Sections 2 and 7 and the solar iron zero point is not stated; only the age is adopted from this paper."
+    },
+    "pourbaix-2000": {
+      "reference": "Pourbaix 2000, A&AS 145, 215, as frozen in SB9 (system 136, orbit 2, grade 5)",
+      "bibcode": "2000A&AS..145..215P",
+      "frozenInput": "catalog-work/star-systems/sb9-20240621/Orbits.dta",
+      "gamma_kms": "-23.0346 +/- 0.042",
+      "K1_kms": "20.9119 +/- 0.089",
+      "K2_kms": "23.7296 +/- 0.087"
+    }
+  }
+}

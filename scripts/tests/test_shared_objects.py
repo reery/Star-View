@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from catalog_sources.shared_objects import adopt_shared_object
+from catalog_sources.shared_objects import adopt_shared_object, reviewed_objects
 
 
 class SharedObjectTests(unittest.TestCase):
@@ -37,7 +37,7 @@ class SharedObjectTests(unittest.TestCase):
 
     def test_hot_star_corrections_replace_bad_models_and_preserve_other_fields(self):
         review = json.loads((Path(__file__).resolve().parents[2] / "catalog-work/shared-enrichment/hot-star-temperature-review.json").read_text())
-        self.assertEqual(len(review["objects"]), 71)
+        self.assertEqual(len(review["objects"]), 72)
         for key, record in review["objects"].items():
             for identifier in record["starIds"]:
                 with self.subTest(identity=key, identifier=identifier):
@@ -53,7 +53,9 @@ class SharedObjectTests(unittest.TestCase):
                             self.assertEqual(float(row[field]), decision["value"])
                     self.assertEqual(row["name"], "catalog display name")
                     self.assertEqual(row["spectral_type"], record["spectralType"])
-                    self.assertEqual(row["mass_solar"], "19.61")
+                    # A shared literature review may adopt or withhold a mass (Alnilam); other fields stay untouched.
+                    shared = reviewed_objects()[identifier][1]["values"]
+                    self.assertEqual(row["mass_solar"], shared.get("mass_solar", "19.61"))
                     self.assertEqual(row["metallicity_dex"], "-0.2")
                     self.assertEqual(provenance["physicalObservations"][0]["value"], float(record["previousValues"][identifier]["temperature_k"]))
                     self.assertEqual(provenance["sharedObjectAdoption"]["sourceSelections"]["physicalTemperatureReview"]["recordId"], key)

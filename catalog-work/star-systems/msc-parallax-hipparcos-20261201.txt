@@ -1,0 +1,4 @@
+Hipparcos rows for the reviewed MSC parallaxes, retrieved 2026-12-01 from the VizieR IDIA mirror (CDS is down):
+https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP,Plx,e_Plx,MultFlag&HIP=55203,62556,80346,17440,83207,78265,26727,57363
+https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=I/311/hip2&-out=HIP,Plx,e_Plx,Sn,So&HIP=55203,62556,80346,17440,83207,78265,26727,57363
+I/239 = Hipparcos 1997 (ESA 1997; MultFlag O = orbital solution, C = component solution). I/311 = Hipparcos 2007 (van Leeuwen 2007; Sn/So solution types).

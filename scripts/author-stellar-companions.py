@@ -19,7 +19,7 @@ from statistics import median
 from urllib.parse import urlencode
 
 from catalog_sources.adapters import eligible_gaia_physical, read_gaia_tap
-from catalog_sources.enrichment import GAIA_REPUBLICATIONS, estimate_temperature, derive_physical, flame_withheld
+from catalog_sources.enrichment import GAIA_REPUBLICATIONS, contradicts_class, estimate_temperature, derive_physical, flame_withheld
 from catalog_sources.ordinary_binaries import orbit_pairs, matching_members
 from catalog_sources.spectroscopic_binaries import FILES as SB9_FILES, best_orbit, sb9_systems
 from catalog_sources.companion_properties import apply_literature, property_coverage
@@ -33,6 +33,8 @@ from catalog_sources.cluster_astrometry import apply_cluster_astrometry, apply_r
 from catalog_sources.precision import calculated_float
 from catalog_sources.izar_review import apply_izar_review
 from catalog_sources.long_baseline_motion import apply_long_baseline_motion
+from catalog_sources.giant_temperatures import apply_giant_temperatures
+from catalog_sources.component_subtypes import apply_component_subtypes
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "catalog-work/star-systems"
@@ -42,6 +44,9 @@ IDENTITIES = ROOT / "src/data/stellar-system-identities.json"
 COMPACT_IDENTITIES = ROOT / "src/data/compact-system-identities.json"
 FIELDS = ("temperature_k", "mass_solar", "luminosity_solar", "radius_solar", "metallicity_dex", "age_gyr")
 COMPOSITE = re.compile(r"\+\s*(?:[OBAFGKM](?:\d|:|$)|D[A-Z]|W[CN])", re.I)
+WDS_LABEL = re.compile(r"WDS J(\d{5}[+-]\d{4})([A-Z][A-Za-z]*)?")
+# MSC parallax codes for orbital, dynamical, literature and Gaia DR3 NSS (binary) solutions.
+MSC_BINARY_PARALLAX = {"dyn", "orb", "ORB", "bib", "DR3N"}
 
 
 def read_json(path):
@@ -78,6 +83,26 @@ def spectrum(value):
     return re.sub(r"\s+", "", value or "") or None
 
 
+def mk_class(value):
+    """Class letter and luminosity class of an MK type; None without a subtype (a bare "OB")."""
+    match = re.match(r"(?:[a-z]{1,2})?([OBAFGKM])\d", value or "")
+    stage = re.search(r"(VI|IV|V|III|II|I)(?![IV])", re.sub(r"^[a-z]*[OBAFGKM][\d.]*", "", value or ""))
+    return (match[1], stage and stage[1]) if match else None
+
+
+def class_conflict(own, msc):
+    """The class letter or luminosity class differs, or MSC claims I/II for a type without one (HD 158704 A, B9pHgMn).
+    A truncated MSC field (K1.5IIIb as "K1.5I") and a bare type ("OB") are no conflict."""
+    own_class, msc_class = mk_class(own), mk_class(msc)
+    if not own_class or not msc_class or own.startswith(msc):
+        return False
+    if own_class[0] != msc_class[0]:
+        return True
+    if own_class[1] and msc_class[1]:
+        return own_class[1] != msc_class[1]
+    return own_class[1] is None and msc_class[1] in ("I", "II")
+
+
 def csv_star(row, identities, stats):
     identity = identities.get(row["id"], {})
     star = {field: number(row.get(field)) for field in (*FIELDS, "absolute_mag", "epoch", "x_pc", "y_pc", "z_pc", "vx_kms", "vy_kms", "vz_kms")}
@@ -97,6 +122,18 @@ def csv_star(row, identities, stats):
     if star["apparent_mag"] is None:
         star["apparent_mag"] = -26.74 if star["id"] == "sun" else calculated_float(star["absolute_mag"] + 5 * math.log10(math.hypot(star["x_pc"], star["y_pc"], star["z_pc"]) / 10)) if star["absolute_mag"] is not None else None
     return star
+
+
+def individual_source(source, label):
+    """An exact component row; SIMBAD may resolve "X A" to the unresolved system X itself."""
+    return bool(source) and bool(re.search(r"\s" + re.escape(label) + r"$", source["main_id"])) and source["otype"] not in {"**", "SB*", "EB*"} \
+        and len(re.split(r"\++(?=\s*(?:[OBAFGKMLTY]|D[A-Z]|W[CN]))", source["sp_type"])) == 1
+
+
+def precise_parallax(astrometry, limit=0.1):
+    astrometry = astrometry or {}
+    parallax, error = astrometry.get("parallax_mas"), astrometry.get("parallax_error_mas")
+    return bool(parallax and error and parallax > 0 and error / parallax <= limit)
 
 
 def place(star, ra, dec, parallax, pmra, pmdec, epoch, reference):
@@ -183,10 +220,19 @@ def build():
     sources = [*sorted((ROOT / "src/data/catalogs").glob("*/stars.csv")),
                ROOT / "catalog-work/famous-cluster-stars/retired-catalog/stars.csv",
                ROOT / "catalog-work/bright-stars/retired-catalog/stars.csv"]
-    for path in [*sorted(sources, key=lambda p: read_json(p.parent / "catalog.json")["id"]), ROOT / "src/data/stars.csv"]:
+    catalog_rows = [(path, read_json(path.parent / "catalog.json")["id"] if path.parent != ROOT / "src/data" else "nearest-neighbors", read_csv(path))
+                    for path in [*sorted(sources, key=lambda p: read_json(p.parent / "catalog.json")["id"]), ROOT / "src/data/stars.csv"]]
+    # Batch admission runs the same exact-identity rules on every other naked-eye row. A row that
+    # another catalog also provides stays with that catalog's copy; held rows wait for review.
+    batch_naked_eye = set()
+    if sb9_review["nakedEyeBatchAdmission"]:
+        provided = {row["id"] for _, catalog_id, rows in catalog_rows if catalog_id != "naked-eye-stars" for row in rows}
+        batch_naked_eye = {row["id"] for _, catalog_id, rows in catalog_rows if catalog_id == "naked-eye-stars" for row in rows
+                           if row["id"] not in provided | naked_eye_parents | set(sb9_review["nakedEyeHeld"])}
+        naked_eye_parents |= batch_naked_eye
+    for path, catalog_id, rows in catalog_rows:
         inputs.append(path)
-        catalog_id = read_json(path.parent / "catalog.json")["id"] if path.parent != ROOT / "src/data" else "nearest-neighbors"
-        for row in read_csv(path):
+        for row in rows:
             if catalog_id == "naked-eye-stars" and row["id"] not in naked_eye_parents:
                 continue
             star = csv_star(row, identities, stats)
@@ -200,26 +246,37 @@ def build():
     for identifier, star in stars.items():
         for name in star["designations"]:
             identity_ids[" ".join(name.split())].add(identifier)
+    wds_rows = collections.defaultdict(lambda: collections.defaultdict(set))
+    for name, ids in identity_ids.items():
+        if match := WDS_LABEL.fullmatch(name):
+            wds_rows[match[1]][match[2] or ""].update(ids)
 
     files = [WORK / f"catalog-companions-{name}.{suffix}" for name, suffix in
              [("msc", "json"), ("cifuentes", "json"), ("simbad", "csv"), ("atmospheres", "csv"), ("gaia", "csv"), ("overrides", "json")]]
     inputs += files
     msc, cifuentes = read_json(files[0]), read_json(files[1])
+    reselected = set(msc.get("reselectedWds", []))
     hierarchy_path = WORK / "reviewed-regor.json"
     hierarchy_review = read_json(hierarchy_path)
     inputs.append(hierarchy_path)
-    simbad_rows, atmosphere_rows = read_csv(files[2]), read_csv(files[3])
-    gaia = {r.identity.gaia_dr3_id: r for r in read_gaia_tap(files[4])}
+    # Exact component identities of batch-admitted naked-eye systems, frozen from the SIMBAD IDIA mirror,
+    # and Gaia DR3 astrophysical parameters of the components Gaia resolves (ESA archive).
+    component_paths = [WORK / f"naked-eye-components-{name}-20261120.{suffix}" for name in ("simbad", "atmospheres", "gaia") for suffix in ("csv", "adql")]
+    inputs += component_paths
+    component_rows = read_csv(component_paths[0])
+    component_sources = {" ".join(r["query_id"].split()): r for r in component_rows}
+    simbad_rows, atmosphere_rows = read_csv(files[2]), read_csv(files[3]) + read_csv(component_paths[2])
+    gaia = {r.identity.gaia_dr3_id: r for path in (component_paths[4], files[4]) for r in read_gaia_tap(path)}
     simbad = {" ".join(r["query_id"].split()): r for r in simbad_rows}
     atmospheres = collections.defaultdict(list)
     for row in atmosphere_rows:
         atmospheres[row["oidref"]].append(row)
     gaia_oids = collections.defaultdict(set)
-    for row in simbad_rows:
+    for row in [*simbad_rows, *component_rows]:
         for name in row["ids"].split("|"):
             if name.startswith("Gaia DR3 "):
                 gaia_oids[name.split()[-1]].add(row["oid"])
-    audit = {"sources": {}, "withheldHierarchies": [], "componentRecords": {}, "remainingCompositeRecords": []}
+    audit = {"sources": {}, "withheldHierarchies": [], "componentRecords": {}, "remainingCompositeRecords": [], "compositeReviewQueue": [], "mscSpectralConflicts": []}
     pool = {}
 
     def enrich(star, source, evidence):
@@ -263,11 +320,16 @@ def build():
                 evidence["absolute_mag"] = {"method": "individual SIMBAD Johnson V and adopted component distance; no extinction correction", "V": star["apparent_mag"]}
         row = {"id": star["id"], "type": star["type"], "notes": star["notes"], "spectral_type": star["spectral_type"] or "", **{field: star[field] for field in FIELDS}}
         for method in (estimate_temperature, derive_physical):
+            previous_notes = row["notes"]
             adopted = method(row)
             for field, observation in adopted.items():
                 if star[field] is None and field not in withheld:
                     star[field] = number(row[field])
                     evidence[field] = observation
+                else:
+                    # A withheld value is not adopted, so neither is its derivation note nor its use as a later input.
+                    row[field] = star[field]
+                    row["notes"] = previous_notes
         star["notes"] = row["notes"] + " Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json."
         audit["componentRecords"][star["id"]] = evidence
         pool[star["id"]] = star
@@ -328,6 +390,46 @@ def build():
     for line in msc["tables"]["sys.tsv"]:
         row = list(map(str.strip, line.split("|")))
         subsystems[row[0]].append(row)
+    # MSC hierarchies that replaced composite/ORB6/SB9 batch systems keep those components' record IDs.
+    reconciliation_path = WORK / "msc-batch-reconciliation.json"
+    inputs.append(reconciliation_path)
+    reconciliation = read_json(reconciliation_path)["systems"]
+    # Reviewed parallaxes of unresolved MSC members: a wide companion's clean Gaia DR3, Hipparcos 2007 or an
+    # orbit-aware literature value where MSC's compiled parallax and the row's own (often perturbed) one disagree.
+    parallax_path = WORK / "reviewed-msc-parallaxes.json"
+    parallax_review = read_json(parallax_path)
+    inputs += [parallax_path, *(ROOT / path for path in parallax_review["frozenInputs"].values())]
+    frozen = {role: read_csv(ROOT / path) for role, path in parallax_review["frozenInputs"].items()}
+    reviewed_sources = {"gaiaDr3": {row["source_id"]: (row["parallax"], row["parallax_error"]) for row in frozen["gaiaDr3"]},
+                        "gaiaDr3Orbit": {row["source_id"]: (row["parallax"], row["parallax_error"]) for row in frozen["gaiaDr3Orbit"]},
+                        "hipparcos2007": {row["HIP"]: (row["Plx"], row["e_Plx"]) for row in frozen["hipparcos2007NakedEye"]},
+                        "hipparcos1997": {}}
+    for row in frozen["hipparcos"]:
+        kind = {"I/239": "hipparcos1997", "I/311": "hipparcos2007"}[row["catalog"]]
+        if row["Plx"] and reviewed_sources[kind].setdefault(row["HIP"], (row["Plx"], row["e_Plx"])) != (row["Plx"], row["e_Plx"]):
+            raise ValueError(f"Frozen Hipparcos rows disagree: HIP {row['HIP']}")
+    source_names = {"gaiaDr3": "Gaia DR3 {}", "gaiaDr3Orbit": "Gaia DR3 orbital solution (nss_two_body_orbit) {}",
+                    "hipparcos2007": "Hipparcos 2007 (van Leeuwen 2007) HIP {}", "hipparcos1997": "Hipparcos 1997 (ESA 1997) HIP {}"}
+
+    def reviewed_parallax(wds, label, record):
+        review = parallax_review["systems"].get(wds, {}).get(label)
+        if not review:
+            return None
+        if number(record[3]) != review["mscParallax"]:
+            raise ValueError(f"MSC parallax of {wds} {label} drifted from the reviewed {review['mscParallax']}")
+        if review["decision"] == "keep":
+            return None
+        if "literature" in (source := review["source"]):
+            return source["literature"]["parallaxMas"], source["literature"]["errorMas"], source["literature"]["reference"]
+        (kind, identifier), = source.items()
+        parallax, error = reviewed_sources[kind][identifier]
+        return float(parallax), float(error), source_names[kind].format(identifier)
+    # A catalog row matching MSC's leaf while a companion within 1" has no row of its own measured both stars' light.
+    # Luminosity and radius always include the companion; temperature, [Fe/H], mass and age are kept only when the
+    # leaf outshines it by 2 mag in V. A reviewed component may keep a named pair value (12 Per A's [Fe/H]).
+    kept_pair_values = {identifier: set(review.get("keepsPairValues", {}))
+                        for identifier, review in read_json(WORK / "reviewed-companion-literature.json")["objects"].items()}
+    blended_scopes = {}
 
     for wds, records in comp.items():
         matches = {}
@@ -343,7 +445,8 @@ def build():
         for row in subsystems[wds]:
             status = row[4]
             root = records.get("A", next(iter(records.values())))
-            physical = "X" not in status and "?" not in status and (bool(re.search(r"(?:^|,)(?:V|v|S[123]|E|o)(?:,|$)", status)) or status.startswith("C") and int(root[20]) >= 3)
+            # E* (eclipse-time variation) detects the outer orbit dynamically, like E (V505 Sgr Aab-Ac).
+            physical = "X" not in status and "?" not in status and (bool(re.search(r"(?:^|,)(?:V|v|S[123]|E\*?|o)(?:,|$)", status)) or status.startswith("C") and int(root[20]) >= 3)
             if not physical:
                 audit["withheldHierarchies"].append({"wds": wds, "primary": row[1], "secondary": row[2], "status": status})
                 continue
@@ -351,7 +454,8 @@ def build():
             if re.fullmatch(r"(?:S1|A)(?:,(?:S1|A|a))*", status) and not row[13] and not float(row[12]) and row[17] == "m" and float(row[16]) < 0.075:
                 continue
             trees[row[3]] = row
-        roots = [label for label in trees if label == "*" or not any(label in (r[1], r[2]) for r in trees.values())]
+        # The hierarchical root (*) outranks a trapezium (t) group that shares its primary (Sigma Ori A-B, not A-C).
+        roots = sorted((label for label in trees if label == "*" or not any(label in (r[1], r[2]) for r in trees.values())), key=lambda label: label != "*")
         if not roots:
             continue
         # Select the connected physical hierarchy containing the catalog landmark.
@@ -383,10 +487,17 @@ def build():
         parent = stars[primary_ids[0]]
         name = re.sub(r" [A-Z][a-z]?$", "", parent["name"])
         system = {"id": f"msc-{wds}", "name": name, "sourceRef": "catalog-companions-msc", "sourceUrl": msc["url"], "components": []}
+        reconciled = reconciliation.get(wds, {})
+        if "sb9Id" in reconciled:
+            system["sb9Id"] = reconciled["sb9Id"]
         for label, ancestry in members:
             same_source = matches.get(label, [])
+            # A leaf without its own MSC component row can still be an exact catalog row (Eta Ori B).
+            exact_rows = not same_source and label not in records and label != primary_label and \
+                sorted(identity_ids.get(f"WDS J{wds}{label}", set()) - reviewed_ids)
+            same_source = exact_rows or same_source
             ids = primary_ids if label == primary_label else same_source
-            identifier = ids[0] if ids else f"msc-{wds}-{label.lower()}"
+            identifier = ids[0] if ids else reconciled.get("componentIds", {}).get(label, f"msc-{wds}-{label.lower()}")
             # An unresolved subsystem record (Zubenelgenubi B) is the same catalog
             # object as its first leaf (Ba); alias it rather than leave a duplicate.
             branch = next((key for key in matches if key not in (label, original_label) and label.startswith(key)), None)
@@ -397,10 +508,17 @@ def build():
             source = simbad.get(f"WDS J{wds}{label}")
             if source is None and label == source_label and int(record[12]):
                 source = simbad.get(f"HD {int(record[12])}")
-            unresolved = label != source_label or existing and COMPOSITE.search(existing["spectral_type"] or "")
+            # The naked-eye component snapshot names the same components, by WDS or SIMBAD name ("* 61 Cet B"); SIMBAD may resolve
+            # them to the whole system. It only fills: its V has no reference, and e Gem B's 9.05 is too faint for G4V where MSC's 7.8 fits.
+            candidate = None if source else next((row for key in (f"WDS J{wds}{label}", " ".join(f"{identities.get(parent['id'], {}).get('simbadId', '')} {label}".split()))
+                                                  if individual_source(row := component_sources.get(key), label)), None)
+            fill_only = bool(candidate)
+            source = source or candidate
+            unresolved = label != source_label and not exact_rows or existing and COMPOSITE.search(existing["spectral_type"] or "")
             star = blank_component(identifier, f"{name} {label}", parent) if unresolved or existing is None else copy.deepcopy(existing)
             star["name"] = f"{name} {label}"
-            star["designations"] = unique([*star["designations"], *(existing["designations"] if existing and label == primary_label else []), f"WDS J{wds}{label}", *(ids if ids else [])])
+            star["designations"] = unique([*star["designations"], *(existing["designations"] if existing and label == primary_label else []), f"WDS J{wds}{label}", *(ids if ids else []),
+                                           *reconciled.get("designations", {}).get(identifier, [])])
             evidence = {"membership": {"source": "MSC 2026-06-19", "wds": wds, "component": label, "subsystem": ancestry[0] if ancestry else None}, "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred."}
             if unresolved:
                 evidence["withheldIntegratedFields"] = {field: existing[field] for field in (*FIELDS, "absolute_mag") if existing and existing[field] is not None}
@@ -408,7 +526,22 @@ def build():
                     retain_unresolved_photometry(star, existing, identities, evidence)
             inherited_spectrum = record[10] if label == source_label and "+" not in record[10] else None
             if not existing or unresolved:
-                place(star, float(record[1]), float(record[2]), number(record[3]) or (parent["raw_astrometry"] or {}).get("parallax_mas"), number(record[5]), number(record[6]), 2000, "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)")
+                # MSC's orbital, dynamical, literature and Gaia NSS parallaxes are binary-aware; in systems re-selected
+                # on 2026-11-20 a plain catalog parallax (DR2, HIP...) yields to the row's own astrometry when that
+                # parallax is precise to 10% (Delta Cep: Gaia 3.555 +/- 0.148 mas, not MSC 3.36). A poor bright-star
+                # Gaia parallax (16 Sgr: 0.06 +/- 0.32 mas) keeps MSC's. Reviewed older systems keep MSC.
+                own_row = next((stars[i] for i in matches.get(source_label, []) if precise_parallax(stars[i]["raw_astrometry"])), None) if wds in reselected else None
+                if reviewed := reviewed_parallax(wds, source_label, record):
+                    place(star, float(record[1]), float(record[2]), reviewed[0], number(record[5]), number(record[6]), 2000,
+                          f"MSC 2026-06-19 position and proper motion; parallax {reviewed[2]}, reviewed {parallax_review['reviewedOn']}; shared parent astrometry for unresolved members (approximate)")
+                    star["raw_astrometry"]["parallax_error_mas"] = reviewed[1]
+                    evidence["reviewedParallax"] = {"parallaxMas": reviewed[0], "errorMas": reviewed[1], "source": reviewed[2], "mscParallax": number(record[3]), "mscCode": record[4]}
+                elif own_row and record[4] not in MSC_BINARY_PARALLAX:
+                    star.update({axis: own_row[axis] for axis in ("x_pc", "y_pc", "z_pc")})
+                    star["raw_astrometry"] = {**own_row["raw_astrometry"], "radial_velocity_kms": None, "radial_velocity_error_kms": None, "radial_velocity_ref": None,
+                                              "astrometry_ref": f"{own_row['raw_astrometry']['astrometry_ref']}; shared parent astrometry for unresolved members (approximate)"}
+                else:
+                    place(star, float(record[1]), float(record[2]), number(record[3]) or (parent["raw_astrometry"] or {}).get("parallax_mas"), number(record[5]), number(record[6]), 2000, "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)")
             if ancestry:
                 branch, side = ancestry
                 inherited_spectrum = branch[11 + side * 2] or inherited_spectrum
@@ -429,10 +562,71 @@ def build():
                     evidence["withheldPhotometry"] = {"V": visual, "reason": "Unresolved parent flux; secondary brightness unavailable"}
             # MSC spectra fill a five-character field (B9.5III becomes B9.5I); the star's own longer spectrum is the untruncated one.
             own = existing and not COMPOSITE.search(existing["spectral_type"] or "") and existing["spectral_type"]
-            star["spectral_type"] = own if own and inherited_spectrum and own.startswith(spectrum(inherited_spectrum)) else spectrum(inherited_spectrum)
+            # A batch or reconciled composite row's first part is SIMBAD's type for its primary (82 Gem A: K0III of K0III+A0IV).
+            simbad_typed = identifier in batch_naked_eye or bool(reconciled)
+            if existing and not own and simbad_typed and label == primary_label and label not in reconciled.get("mscSpectralTypes", {}):
+                own = spectrum(re.split(r"\++(?=\s*(?:[OBAFGKMLTY]|D[A-Z]|W[CN]))", existing["spectral_type"] or "")[0])
+            msc_spectrum = spectrum(inherited_spectrum)
+            # So is an own type within one subtype that has the luminosity class MSC's lacks (FF And Aa: M1Ve, MSC M1e; not H Cen B2IV, MSC B7).
+            own_class, msc_class = mk_class(own), mk_class(msc_spectrum)
+            subtypes = [float(m[1]) for value in (own, msc_spectrum) if (m := re.search(r"[OBAFGKM](\d(?:\.\d)?)", value or ""))]
+            fuller = bool(own_class and msc_class and own_class[0] == msc_class[0] and own_class[1] and not msc_class[1]
+                          and "+" not in own and len(subtypes) == 2 and abs(subtypes[0] - subtypes[1]) <= 1)
+            star["spectral_type"] = own if own and inherited_spectrum and (own.startswith(msc_spectrum) or fuller) else msc_spectrum
+            # Batch-admitted naked-eye rows carry SIMBAD's MK type, which MSC's compiled class can contradict
+            # (72 Psc A is F4V((Sr)), MSC F4II). A measured temperature picks the class it fits (Bunda A: 7,760 K
+            # fits MSC A7V, not SIMBAD K0III); otherwise SIMBAD's type stays. Every conflict is kept for review.
+            if simbad_typed and class_conflict(own, msc_spectrum):
+                measured = star["temperature_k"] if "Estimated temperature from Pecaut-Mamajek" not in star["notes"] else None
+                fitting = [value for value in (own, msc_spectrum) if measured and not contradicts_class(measured, value, 0.15)]
+                star["spectral_type"] = fitting[0] if len(fitting) == 1 else own
+                conflict = {"id": identifier, "name": f"{name} {label}", "simbad": own, "msc": msc_spectrum, "adopted": star["spectral_type"],
+                            "resolvedBy": "measured temperature" if len(fitting) == 1 else "SIMBAD classification"}
+                evidence["spectralTypeConflict"] = conflict
+                audit["mscSpectralConflicts"].append(conflict)
+            # A reviewed earlier component spectrum fills one MSC lacks; a bare "WD" takes its DA type (56 Per Ba).
+            if (carried := reconciled.get("spectralTypes", {}).get(label)) and star["spectral_type"] in (None, "WD"):
+                star["spectral_type"] = carried["value"]
+                evidence["reconciledSpectralType"] = carried
+            if re.match(r"(?:WD|D[A-Z])[^?]*$", star["spectral_type"] or ""):
+                star["type"] = "white_dwarf"
             star["notes"] += f" MSC physical hierarchy {wds}, component {label}. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld."
+            # After the spectral type, which a catalog-row temperature may still choose; before any source fills a withheld field.
+            if existing and not unresolved:
+                for pair in trees.values():
+                    if label not in pair[1:3] or not (separation := number(pair[7])) or pair[8] not in ("m", '"'):
+                        continue
+                    side = pair[1:3].index(label)
+                    other = pair[2 - side]
+                    others = [leaf for leaf, _ in members if leaf.startswith(other)]
+                    separation /= 1000 if pair[8] == "m" else 1
+                    if separation >= 1 or not others or any(leaf in records or identity_ids.get(f"WDS J{wds}{leaf}") for leaf in others):
+                        continue
+                    magnitudes = [number(pair[10]), number(pair[12])]
+                    contrast = magnitudes[1 - side] - magnitudes[side] if None not in magnitudes else None
+                    fields = {"luminosity_solar", "radius_solar"} if contrast is not None and contrast >= 2 else set(FIELDS)
+                    # A class estimate comes from the leaf's own spectral type, not from the pair's light.
+                    if "Estimated temperature from Pecaut-Mamajek" in star["notes"]:
+                        fields.discard("temperature_k")
+                    fields = sorted(field for field in fields - kept_pair_values.get(identifier, set()) if star[field] is not None)
+                    if not fields:
+                        break
+                    evidence["blendedCatalogRow"] = {"companion": other, "separationArcsec": calculated_float(separation), "deltaV": contrast,
+                                                     "withheld": {field: star[field] for field in fields}}
+                    for field in fields:
+                        star[field] = None
+                    if "metallicity_dex" in fields:
+                        star["metallicity_kind"] = None
+                    withheld = re.search(r"Withheld individual fields: ([a-z_, ]+)\.", star["notes"])
+                    listed = unique([*(withheld[1].split(", ") if withheld else []), *fields])
+                    note = "Withheld individual fields: " + ", ".join(listed) + "."
+                    star["notes"] = star["notes"].replace(withheld[0], note) if withheld else f"{star['notes']} {note}"
+                    brightness = "" if contrast is None else f" and {abs(contrast):.2f} mag {'fainter' if contrast > 0 else 'brighter'} in V" if contrast else " and as bright in V"
+                    blended_scopes[identifier] = (f"Measured on {name} {label} and {other} together. {other}, {separation:.2g}″ away{brightness}, "
+                                                  f"is not separated in this source, so its light is included. Not {name} {label}’s own value.")
+                    break
             # Prefer the explicitly named individual measurement to a compiled alternate class.
-            if source and not COMPOSITE.search(source["sp_type"]) and number(source["V"]) is not None:
+            if source and not fill_only and not COMPOSITE.search(source["sp_type"]) and number(source["V"]) is not None:
                 star["absolute_mag"] = None
             enrich(star, source, evidence)
             if wds == hierarchy_review["wdsId"]:
@@ -524,12 +718,44 @@ def build():
             continue
         system = {"id": f"spectroscopic-{identifier}", "name": name, "sourceRef": "catalog-companions-simbad", "sourceUrl": "https://simbad.cds.unistra.fr/simbad/", "compositeSimbadId": main, "components": []}
         # A reviewed hierarchy keeps WDS labels where A/B would name the wrong stars (Alniyat B is a 20" visual companion).
-        labels = sb9_review["compositeLabels"].get(identifier, {}).get("labels") or [chr(65 + index) for index in range(len(parts))]
+        reviewed_labels = sb9_review["compositeLabels"].get(identifier, {})
+        labels = reviewed_labels.get("labels") or [chr(65 + index) for index in range(len(parts))]
         if len(labels) != len(parts):
             raise ValueError(f"Reviewed composite labels drifted: {identifier}")
+        # A batch-admitted parent whose WDS system has other resolved rows must not get blank
+        # A/B duplicates of them: Eta Ori AB is its own A and B rows, while Delta Cep's B7-8
+        # part is the WDS C row. Exact rows are joined; any other overlap waits for review.
+        own = {match[1]: match[2] or "" for name in parent["designations"] if (match := WDS_LABEL.fullmatch(name))}
+        crowded = {root: {label for label, ids in wds_rows[root].items() if label != own_label and ids - {identifier}} for root, own_label in own.items()}
+        if identifier in batch_naked_eye and identifier not in sb9_review["compositeLabels"] and any(crowded.values()):
+            root, own_label = next(iter(own.items()))
+            letters = list(own_label) if len(own) == 1 and len(own_label) == len(parts) else []
+            rows = [wds_rows[root].get(letter, set()) - {identifier} for letter in letters]
+            joined = [next(iter(ids)) for ids in rows] if letters and all(len(ids) == 1 for ids in rows) else []
+            if joined and not reviewed_ids & set(joined) and all(
+                    not stars[row]["spectral_type"] or stars[row]["spectral_type"][0] == part.strip()[0] for row, part in zip(joined, parts)):
+                for index, (label, component_id) in enumerate(zip(letters, joined)):
+                    star = copy.deepcopy(stars[component_id])
+                    star["name"] = f"{name} {label}"
+                    star["spectral_type"] = star["spectral_type"] or spectrum(parts[index])
+                    star["notes"] += f" Resolved WDS {root} {label} row of the composite {parent['spectral_type']} ({parent['name']}, an integrated {own_label} record aliased to A)."
+                    enrich(star, None, {"membership": {"source": "exact WDS component rows of an integrated composite parent", "wds": root,
+                                                       "integratedStarId": identifier, "originalSpectralType": parent["spectral_type"]}})
+                    system["components"].append({"starId": component_id, "label": label, **({"alternateStarIds": [identifier]} if index == 0 else {})})
+                definitions.append(system)
+                reviewed_ids.update([identifier, *joined])
+                continue
+            if not letters or any(label[0] in letters for label in crowded[root]):
+                audit["compositeReviewQueue"].append({"id": identifier, "name": parent["name"], "spectralType": parent["spectral_type"],
+                    "wds": root, "ownLabel": own_label, "otherRows": {label: sorted(wds_rows[root][label] - {identifier}) for label in sorted(crowded[root])},
+                    "status": "Withheld: other resolved rows share this WDS system, so automatic A/B labels could name or duplicate another star."})
+                continue
+            # The parent's own WDS label already names each spectrum (Sigma Ori AB; E is a separate row).
+            labels = letters
         for index, part in enumerate(parts):
             label = labels[index]
-            component_id = identifier if index == 0 else f"{identifier}-component-{label.lower()}"
+            # A relabelled reviewed pair keeps its earlier record IDs (HD 112014 Bb stays hip-62561-component-b).
+            component_id = identifier if index == 0 else reviewed_labels.get("componentIds", {}).get(label) or f"{identifier}-component-{label.lower()}"
             star = blank_component(component_id, f"{name} {label}", parent)
             star["spectral_type"] = spectrum(part)
             star["type"] = "white_dwarf" if part.startswith("D") else "brown_dwarf" if part.startswith(('L', 'T', 'Y')) else "star"
@@ -541,7 +767,8 @@ def build():
                 star.update(confirmed.get("components", {}).get(label, {}))
             if index == 0:
                 retain_unresolved_photometry(star, parent, identities, evidence)
-            enrich(star, simbad.get(f"{main} {label}") if main else None, evidence)
+            source = simbad.get(f"{main} {label}") if main else component_sources.get(" ".join(f"{identities.get(identifier, {}).get('simbadId', '')} {label}".split()))
+            enrich(star, source if main or individual_source(source, label) else None, evidence)
             system["components"].append({"starId": component_id, "label": label})
         definitions.append(system)
         reviewed_ids.add(identifier)
@@ -552,11 +779,17 @@ def build():
     ordinary_path = WORK / 'ordinary-binaries-simbad.csv'
     exclusions_path = WORK / 'ordinary-binaries-review.json'
     inputs += [orbit_path, ordinary_path, WORK / 'ordinary-binaries-simbad.adql', exclusions_path]
-    ordinary_sources = {" ".join(r['query_id'].split()): r for r in read_csv(ordinary_path)}
+    ordinary_sources = {**component_sources, **{" ".join(r['query_id'].split()): r for r in read_csv(ordinary_path)}}
     ordinary_review = read_json(exclusions_path)
     exclusions = ordinary_review['systems']
     audit['ordinaryBinaryCoverage'] = []
     reviewed_ids.update(identifier for s in definitions for c in s['components'] for identifier in [c['starId'], *c.get('alternateStarIds', [])])
+
+    def pair_source(wds, label, parent_id):
+        """The exact WDS component identity, else the parent's SIMBAD name with the component letter."""
+        main = identities.get(parent_id, {}).get('simbadId', '')
+        return ordinary_sources.get(f"WDS J{wds}{label}") or ordinary_sources.get(" ".join(f'{main} {label}'.split()))
+
     for pair in orbit_pairs(stars, identity_ids, orbit_path.read_text().splitlines()):
         review = {key: value for key, value in pair.items() if key != 'sourceLine'}
         groups = matching_members(pair, stars)
@@ -565,6 +798,11 @@ def build():
             review['decision'] = 'covered-reviewed-system'
         elif pair['wds'] in exclusions:
             review.update(decision='withheld-reviewed-exclusion', evidence=exclusions[pair['wds']])
+        elif pair['decision'] == 'detected-visual-pair' and batch_naked_eye & set(review['relevantCatalogIds']) and not (groups and all(
+                individual_source(pair_source(pair['wds'], label, next(iter(groups.values()))[0]), label) for label in pair['labels'])):
+            # Most of these components have no individual SIMBAD object (2026-11-20 snapshot), so a split
+            # would mostly blank a bright star's card. Held until every component has an individual source.
+            review['decision'] = 'held-naked-eye-batch'
         elif pair['decision'] == 'detected-visual-pair':
             if not groups:
                 review['decision'] = 'withheld-unrelated-subsystem'
@@ -590,11 +828,8 @@ def build():
                     if len(classified_parts) == len(pair['labels']) and len(classified_parts) > 1:
                         star['spectral_type'] = spectrum(classified_parts[pair['labels'].index(label)])
                         star['type'] = 'white_dwarf' if star['spectral_type'].startswith('D') else 'brown_dwarf' if star['spectral_type'].startswith(('L', 'T', 'Y')) else 'star'
-                    source = ordinary_sources.get(f"WDS J{pair['wds']}{label}")
-                    if source is None:
-                        main = identities.get(parent['id'], {}).get('simbadId', '')
-                        source = ordinary_sources.get(f'{main} {label}')
-                    individual = source and bool(re.search(r'\s' + re.escape(label) + r'$', source['main_id'])) and source['otype'] not in {'**', 'SB*', 'EB*'} and len(re.split(r'\++(?=\s*(?:[OBAFGKMLTY]|D[A-Z]|W[CN]))', source['sp_type'])) == 1
+                    source = pair_source(pair['wds'], label, parent['id'])
+                    individual = individual_source(source, label)
                     evidence = {'membership': review.copy(), 'withheldIntegratedFields':
                         {field: existing[field] for field in (*FIELDS, 'absolute_mag', 'vx_kms', 'vy_kms', 'vz_kms') if existing and existing[field] is not None}}
                     if existing:
@@ -702,13 +937,18 @@ def build():
     parent_binaries = {identifier: binary for binary in [*sb9_binaries, *gaia_binaries] for identifier in binary['catalogIds']}
     moving_parents = naked_eye_parents | {binary['catalogIds'][0] for binary in gaia_binaries}
     for system in definitions:
-        parent_id = next((c['starId'] for c in system['components'] if c['starId'] in moving_parents), None)
-        if parent_id is None or system['id'] in reviewed_motion:
+        # An integrated alias (Eta Ori AB) holds the measured system motion that its resolved rows lack.
+        members = [identifier for c in system['components'] for identifier in [*c.get('alternateStarIds', []), c['starId']]
+                   if identifier in moving_parents]
+        if not members or system['id'] in reviewed_motion:
             continue
+        parent_id = members[0]
         binary = parent_binaries.get(parent_id)
-        if binary and binary['sb9']:
+        if binary and binary['sb9'] and binary['sb9'] != reconciliation.get(system['id'][4:], {}).get('withheldSb9', {}).get('id'):
             system.setdefault('sb9Id', binary['sb9'])
-        motion = sb9_system_motion(stars[parent_id], best_orbit(binary['orbits']) if binary else None)
+        # Another member's measured astrometry and RV move the system when the first lacks them (Lambda Oph A has no RV, B does).
+        motion = next((motion for identifier in members
+                       if (motion := sb9_system_motion(stars[identifier], best_orbit(binary['orbits']) if binary else None))), None)
         for component in system['components'] if motion else ():
             star = pool[component['starId']]
             if star['vx_kms'] is None:
@@ -743,6 +983,10 @@ def build():
     inputs += apply_literature(ROOT, WORK / "reviewed-constellation-data.json", definitions, pool, audit)
     inputs += apply_literature(ROOT, WORK / "reviewed-component-split-data.json", definitions, pool, audit)
     inputs += apply_literature(ROOT, WORK / "reviewed-white-dwarf-components.json", definitions, pool, audit)
+    # Detached eclipsing binaries from DEBCat, mapped by exact identity and orbital period; earlier reviews keep precedence.
+    inputs += apply_literature(ROOT, WORK / "reviewed-debcat-components.json", definitions, pool, audit)
+    # SB9 double-lined orbits with an ORB6 inclination, checked against Kepler's law with the parallax.
+    inputs += apply_literature(ROOT, WORK / "reviewed-dynamical-masses.json", definitions, pool, audit)
     inputs += apply_cluster_astrometry(ROOT, definitions, pool, audit)
     inputs += apply_literature(ROOT, ROOT / "catalog-work/famous-cluster-stars/physical-review.json", definitions, pool, audit)
     inputs += apply_bright_system_motion(ROOT, definitions, pool, audit,
@@ -765,6 +1009,13 @@ def build():
                          "record": {key: copy.deepcopy(value) for key, value in previous.items() if key != "catalog_sources"}})
         audit["componentRecords"].setdefault(merge["survivorId"], {})["retiredDuplicate"] = {
             "id": merge["retiredId"], "reason": merge["reason"], "evidence": merge["retainedEvidence"]}
+
+    # Earlier batch components whose values MSC does not adopt keep them as a scoped earlier record.
+    for wds, entry in reconciliation.items():
+        for identifier, record in entry.get("retainedPreviousRecords", {}).items():
+            pool[identifier].setdefault("catalog_sources", []).append({"catalog_id": "batch-split-before-20261126", "record": record,
+                "scope": f"Earlier automatic {entry['previousRule']} split {entry['previousSystemId']} (2026-11-20), replaced by MSC {wds}: "
+                         "shared parent astrometry/motion and values whose component identity MSC does not confirm. Not individual measurements of this component."})
 
     # Resolved observations retain their own epoch and uncertainty semantics.
     # A spectroscopic component RV must not complete a different-epoch bulk
@@ -841,8 +1092,10 @@ def build():
 
         evolved = [identifier for identifier in members if EVOLVED_STAGES & stage_labels(identifier)]
         # Every other member must be a known dwarf or have no spectrum; a mixed class (Rasalgethi A, M5Ib-II) could be the variable.
+        # An O or B star cannot be a Cepheid, Mira, semiregular or RV Tauri variable (Delta Cep C is B7IV).
         others_ruled_out = all(pool[identifier]["type"] != "star" or not pool[identifier]["spectral_type"]
-                               or {"Main-sequence", "Subdwarf"} & set(pool[identifier]["subtypes"]) for identifier in members if identifier not in evolved)
+                               or {"Main-sequence", "Subdwarf"} & set(pool[identifier]["subtypes"])
+                               or pool[identifier]["spectral_type"][0] in "OB" for identifier in members if identifier not in evolved)
         if len(entries) != 1 or len(evolved) != 1 or not others_ruled_out:
             continue
         star, entry = pool[evolved[0]], next(iter(entries))
@@ -883,7 +1136,7 @@ def build():
             and not retained_measurement(original[field], pool[identifier].get(field)) for field in fields)
         if not changed and original["notes"] in pool[identifier]["notes"]:
             continue
-        source["scope"] = (f"Original {original['name']} catalog source; "
+        source["scope"] = blended_scopes.get(identifier) or (f"Original {original['name']} catalog source; "
                            "component contributions are not separated here. "
                            "Retained source measurements, not individual component measurements.")
         pool[identifier].setdefault("catalog_sources", []).append(source)
@@ -913,6 +1166,10 @@ def build():
     for identifier, star in pool.items():
         if star.get("catalog_sources"):
             star["catalog_sources"].sort(key=lambda source: (source["record"]["id"] != identifier, source["catalog_id"]))
+    # Last fill: only evolved components that every earlier source left without a temperature.
+    inputs += apply_giant_temperatures(ROOT, definitions, pool, catalog_sources, aliases, audit)
+    # After every spectral type is final: the split rows' labels go to the components they describe.
+    inputs += apply_component_subtypes(ROOT, definitions, pool, catalog_sources, identities, audit)
     for identifier, star in stars.items():
         if COMPOSITE.search(star["spectral_type"] or "") and identifier not in aliases:
             audit["remainingCompositeRecords"].append({"id": identifier, "name": star["name"], "spectralType": star["spectral_type"]})

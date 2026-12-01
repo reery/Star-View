@@ -336,7 +336,8 @@
     "hip-99675",
     "hip-99848"
   ],
-  "nakedEyePolicy": "Naked-eye rows admitted to the companion pool: 49 Lib and Alniyat (sigma Sco, hip-80112, a single-lined grade-1 SB9 entry resolved by the North et al. 2007 interferometric ORB6 orbit) by review, plus every double-lined SB9 system whose exact identity matches one otherwise single naked-eye row and whose SB9 entry is the whole star or its A component.",
+  "nakedEyePolicy": "Naked-eye rows admitted to the companion pool: 49 Lib and Alniyat (sigma Sco, hip-80112, a single-lined grade-1 SB9 entry resolved by the North et al. 2007 interferometric ORB6 orbit) by review, plus every double-lined SB9 system whose exact identity matches one otherwise single naked-eye row and whose SB9 entry is the whole star or its A component. With nakedEyeBatchAdmission (2026-11-20), every other naked-eye row that no other catalog provides runs through the same exact-identity rules: composite spectra and SB9 orbits are authored, while ORB6 visual pairs of these rows are held (held-naked-eye-batch) because SIMBAD resolves too few of their components. A batch composite parent whose WDS system has other resolved rows uses those exact rows when its own WDS label names them, or waits in the audit compositeReviewQueue.",
+  "nakedEyeBatchAdmission": true,
   "nakedEyeHeld": {
     "hip-20284": "HD 27483: SB9 gives an F6V + F6V close pair, while the SIMBAD composite DA3+F6V describes the white dwarf elsewhere in the system. The composite-spectrum rule would make the primary a white dwarf, so it needs a reviewed hierarchy."
   },
@@ -347,6 +348,26 @@
         "Aa2"
       ],
       "evidence": "Alniyat (sigma Sco, WDS J16212-2536) is a quadruple. The composite B1III+B1:V spectrum describes the 33-day spectroscopic pair Aa1 (B1 III, beta Cephei primary) + Aa2 (B1 V), resolved by SUSI interferometry (North et al. 2007, MNRAS 380, 1276, arXiv:0707.0897; ORB6 16212-2536 Aa1,2 'Nor2007'). Ab is the B7 tertiary 0.4 arcsec away and B the B9 visual companion 20 arcsec away (Tkachenko et al. 2014, MNRAS 442, 616, Sect. 1-2), so the automatic A/B labels would name the wrong stars."
+    },
+    "hip-62561": {
+      "labels": [
+        "Ba",
+        "Bb"
+      ],
+      "componentIds": {
+        "Bb": "hip-62561-component-b"
+      },
+      "evidence": "HD 112014 (SB9 743, double-lined A0V+A2V) is WDS J12492+8325B (ADS 8682 B, CCDM J12492+8325B); WDS A of STF 1694 is HD 112028 (hip-62572, WDS J12492+8325A), a separate catalog row. The composite spectrum describes the spectroscopic pair inside B, so the automatic A/B labels would name HD 112028's letter. The Bb record keeps its earlier ID."
+    },
+    "hip-99675": {
+      "labels": [
+        "Aa",
+        "Ab"
+      ],
+      "componentIds": {
+        "Ab": "hip-99675-component-b"
+      },
+      "evidence": "31 Cyg (omicron1 Cyg, SB9 1215, the K Ib + B eclipsing binary V695 Cyg) carries WDS J20136+4644A and WDS J20136+4644Aa,Ab; 30 Cyg (hip-99639) is WDS D of the same system (STF 4050). The composite spectrum is the Aa,Ab pair inside A, so the automatic A/B labels would collide with the WDS B companion. The Ab record keeps its earlier ID."
     }
   }
 }

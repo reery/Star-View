@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-26",
+  "object": {
+    "name": "V819 Her",
+    "identifiers": [
+      "V819 Her",
+      "HD 157482",
+      "HIP 84949",
+      "HR 6469",
+      "WDS J17217+3958",
+      "SB9 1731"
+    ],
+    "hierarchy": "Evolved tertiary A (G7 III-IV) on a 5.5-yr, e = 0.68 orbit around the 2.23-day eclipsing pair Ba-Bb (F2 V + F8 V); MSC 17217+3958."
+  },
+  "sources": {
+    "akar-2026": {
+      "reference": "Akar & Bastürk 2026, MNRAS (accepted 2026 November 01), arXiv:2611.09551",
+      "sourceUrl": "https://arxiv.org/pdf/2611.09551v1",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "4fa189147d85922c5db573c49f883e952d169f18775b6c9d315f102f76419259",
+      "method": "Joint Bayesian fit (PyMC, NUTS) of WDS/PHASES astrometry, eclipse-timing light-travel-time and tertiary velocities; no external mass information. Uncertainties are 16th-84th posterior percentiles.",
+      "table3": {
+        "P3_days": "2016.97 +0.26 -0.27",
+        "e3": "0.6800 +/- 0.0016",
+        "i3_deg": "55.65 +/- 0.20",
+        "a_mas": "73.57 +/- 0.12",
+        "gamma_kms": "-3.358 +/- 0.055",
+        "orbitalParallax_mas": "14.08 +/- 0.13",
+        "massRatio_q3": "0.718 +/- 0.014",
+        "mass_total_Msun": "4.675 +0.125 -0.119",
+        "mass_BaBb_Msun": "2.721 +0.056 -0.054",
+        "mass_A_Msun": "1.954 +0.072 -0.068"
+      },
+      "section4_5": "A flat parallax prior instead of Gaia DR3 gives M3 = 1.945 +/- 0.072; adding the Muterspaugh et al. (2008) inner mass as a measurement shifts M12 by -0.06 and M3 by -0.07 Msun.",
+      "table5": "Muterspaugh et al. (2008): M12 2.560 +/- 0.067, M3 1.799 +/- 0.098, parallax 14.57 +/- 0.19 mas; Scarfe et al. (1994): M12 2.64 +/- 0.08, M3 1.86 +/- 0.09; Ba 1.53 +/- 0.08 and Bb 1.11 +/- 0.02 (note h).",
+      "caveat": "The tertiary mass exceeds that of a G8 main-sequence star, consistent with an evolved star. No component radius, temperature or luminosity is derived."
+    },
+    "muterspaugh-2008": {
+      "reference": "Muterspaugh, Lane, Fekel et al. 2008, AJ 135, 766",
+      "doi": "10.1088/0004-6256/135/3/766",
+      "sourceUrl": "https://arxiv.org/pdf/0710.2126v1",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "b8a93ee0f8c8e1665edeee864c993b4208977ad1a852bbf59ac323f3bc173110",
+      "method": "PHASES astrometry with the Ba-Bb eclipse inclination (80.63 +/- 0.33 deg, van Hamme et al. 1994) as a constraint; sign error of the 2006 analysis corrected.",
+      "table6": {
+        "P_AB_days": "2019.66 +/- 0.35",
+        "i_AB_deg": "56.40 +/- 0.13",
+        "mass_A_Msun": "1.799 +/- 0.098",
+        "mass_BaBb_Msun": "2.560 +/- 0.067",
+        "massRatio_Bb_Ba": "0.742 +/- 0.012",
+        "lumRatio_Bb_Ba": "0.280 +/- 0.037",
+        "distance_pc": "68.65 +/- 0.87",
+        "mass_Ba_Msun": "1.469 +/- 0.040",
+        "mass_Bb_Msun": "1.090 +/- 0.030",
+        "parallax_mas": "14.57 +/- 0.19"
+      }
+    },
+    "scarfe-1994": {
+      "reference": "Scarfe, Barlow, Fekel et al. 1994, AJ 107, 1529",
+      "bibcode": "1994AJ....107.1529S",
+      "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "dcca35bfb6f6bc24d5816da06a85d35a8413b3a3fe29a447254fff8f7476e6ff",
+      "labels": "Primary = evolved star A; secondary = brighter star of the eclipsing pair (Ba); tertiary = fainter eclipsing star (Bb).",
+      "section4": "KPNO spectra: the cool primary lies between G5 IV and G8 III and is matched very closely by HR 5823 (G7 III-IV), which is assigned. The Bright Star Catalogue F9V and similar types are due to the composite spectrum; Strassmeier & Fekel (1990) gave G5 IV + F2 V. Secondary matched by HR 6844 (F2 V), v sin i = 27 +/- 3 km/s; the third star's spectrum is not detected.",
+      "section5": "Orbital parallax 0.0145 +/- 0.0002 arcsec (68.8 +/- 0.9 pc, distance modulus 4.19 +/- 0.03). Absolute magnitudes and colours from the Van Hamme et al. (1994) non-synchronous light fractions, no extinction. Eclipsing-pair radii from the light curve and the orbit; Teff and BC_V from VandenBerg (1992) solar-abundance tables; L/Lsun with Mbol,sun = 4.71. The primary's radius is less accurate: iterated in the same tables with the Stefan-Boltzmann law. Age about (1.5 +/- 0.3) Gyr from Schaller et al. (1992) tracks.",
+      "table6": {
+        "columns": [
+          "Primary (A)",
+          "Secondary (Ba)",
+          "Tertiary (Bb)"
+        ],
+        "mass_Msun": [
+          "1.86 +/- 0.09",
+          "1.53 +/- 0.08",
+          "1.11 +/- 0.02"
+        ],
+        "M_V": [
+          "1.92 +/- 0.04",
+          "2.63 +/- 0.07",
+          "4.08 +/- 0.16"
+        ],
+        "B_V": [
+          "0.91 +/- 0.05",
+          "0.38 +/- 0.08",
+          "0.52 +/- 0.24"
+        ],
+        "radius_Rsun": [
+          "5.82 +/- 0.37",
+          "1.866 +/- 0.024",
+          "1.263 +/- 0.029"
+        ],
+        "logg_SI": [
+          "1.18 +/- 0.06",
+          "2.071 +/- 0.025",
+          "2.280 +/- 0.021"
+        ],
+        "M_bol": [
+          "1.61 +/- 0.06",
+          "2.58 +/- 0.07",
+          "4.00 +/- 0.29"
+        ],
+        "logTeff": [
+          "3.690 +/- 0.012",
+          "3.83 +/- 0.03",
+          "3.79 +/- 0.07"
+        ]
+      }
+    },
+    "van-hamme-1994": {
+      "reference": "Van Hamme, Hall, Hargrove et al. 1994, AJ 107, 1521",
+      "bibcode": "1994AJ....107.1521V",
+      "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1521V",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "eb6fcdb4696aac78f9cf095feede5281ef7a507871ca46f53de6fc5ebac2b31d",
+      "abstract": "Light-curve and colour analysis: F2 V and F8 V for the eclipsing pair and G8 IV-III for the distant companion, which is a spotted variable with an 86-day rotation period.",
+      "section3": "From colours alone G9 IV-III would fit better, or G8 IV-III with 0.02 mag colour excess; Scarfe et al. (1992) put the luminosity class closer to III than IV."
+    }
+  }
+}

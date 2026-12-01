@@ -10,10 +10,12 @@ import math
 import re
 import copy
 
+from .classification import spectral_labels
 from .enrichment import FIELDS, derive_physical, estimate_temperature
 from .precision import calculated_float
 
 PROPERTY_FIELDS = ("spectral_type", *FIELDS, "absolute_mag")
+MODELLED_FIELDS = ("mass_solar", "temperature_k", "radius_solar")
 
 
 def complete_properties(star, evidence):
@@ -21,7 +23,9 @@ def complete_properties(star, evidence):
     match = re.search(r"Withheld individual fields: ([a-z_, ]+)\.", star["notes"])
     withheld = set(match[1].split(", ")) if match else set()
     row = {**star, "spectral_type": star["spectral_type"] or ""}
-    for method in (estimate_temperature, derive_physical):
+    # A value derived from modelled inputs would be shown as a measurement.
+    modelled = (star.get("stellar_observations") or {}).get("modelled_values")
+    for method in (estimate_temperature,) if modelled else (estimate_temperature, derive_physical):
         previous_notes = row["notes"]
         adopted = False
         for field, observation in method(row).items():
@@ -129,12 +133,28 @@ def apply_literature(root, path, systems, pool, audit):
                         (previous_review or {}).get("adopted", {}).get(field) or evidence.get(field))}
                     if field == "temperature_k":
                         star["notes"] = re.sub(r"\s*Estimated temperature from Pecaut-Mamajek 2022\.04\.16 .*?not an object-specific measurement\.", "", star["notes"])
+                    if field == "spectral_type":
+                        # A label only the replaced spectrum implied goes with it (V819 Her A's composite F7V made it main-sequence).
+                        stale = set(spectral_labels({**star, "spectral_type": previous})) - set(spectral_labels({**star, "spectral_type": value}))
+                        star["subtypes"] = [label for label in star["subtypes"] if label not in stale]
             elif star.get(field) is not None:
                 retained[field] = {"value": star[field], "unusedLiterature": observation}
                 continue
             # Keep the apparent/absolute pair consistent with existing photometry.
             if field == "apparent_mag" and star.get("absolute_mag") is not None and "absolute_mag" not in adopted:
                 continue
+            if observation.get("modelled"):
+                # Shown greyed as "Modelled, not measured"; a model mass never fills mass_solar.
+                if field not in MODELLED_FIELDS or observation["status"] != "model-derived" or not observation.get("scope"):
+                    raise ValueError(f"Invalid modelled component value: {identifier}:{field}")
+                display = {"status": "model-derived", "reference": observation["reference"],
+                           "source_url": observation["sourceUrl"], "scope": observation["scope"]}
+                observations = star.setdefault("stellar_observations", {})
+                if field == "mass_solar":
+                    observations["mass_model"] = {"value_solar": value, **display}
+                    adopted[field] = observation
+                    continue
+                observations.setdefault("modelled_values", {})[field] = display
             star[field] = value
             if field == "metallicity_dex":
                 star["metallicity_kind"] = observation["quantity"]

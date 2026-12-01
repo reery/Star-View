@@ -1,0 +1,1767 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-26",
+  "source": "catalog-work/star-systems/catalog-companions-msc.json (Tokovinin MSC, 2026-06-19 archive)",
+  "policy": "MSC physical hierarchies replace the composite, ORB6 and SB9 systems authored for naked-eye rows on 2026-11-20. Each earlier component keeps its record ID on the MSC component it is (componentIds). Identity rules, in order: the same catalog record; the MSC orbit row citing the SB9 system or ORB6 reference, else the MSC subsystem with the same period (2%); the same WDS label, else the first leaf of that label's MSC branch; for a composite part, the nearest MSC component (longest common label with the primary) of the same spectral class, else the nearest one. An earlier spectrum fills an MSC component without one only with the reviewed evidence below; MSC's own type is never replaced.",
+  "systems": {
+    "00352-0336": {
+      "name": "13 Cet",
+      "previousSystemId": "spectroscopic-cns5-0170",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "cns5-0170-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class G (G4V vs MSC G0V)"
+      },
+      "designations": {
+        "cns5-0170-component-b": [
+          "13 Cet B"
+        ]
+      }
+    },
+    "00373-2446": {
+      "name": "HD 3443",
+      "previousSystemId": "spectroscopic-cns5-0180",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "cns5-0180-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class G (G vs MSC G)"
+      },
+      "designations": {
+        "cns5-0180-component-b": [
+          "HD 3443 B"
+        ]
+      }
+    },
+    "00428+3533": {
+      "name": "FF And",
+      "previousSystemId": "spectroscopic-cns5-0206",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab": "cns5-0206-component-b"
+      },
+      "componentEvidence": {
+        "Ab": "R3 nearest MSC leaf; no class-M leaf"
+      },
+      "spectralTypes": {
+        "Ab": {
+          "value": "M1Ve",
+          "previousStarId": "cns5-0206-component-b",
+          "evidence": "MSC Aa,Ab is double-lined (S2, 2.17 d): both M1Ve spectra of the composite are measured."
+        }
+      }
+    },
+    "00490+1656": {
+      "name": "64 Psc",
+      "previousSystemId": "orb6-00490+1656-aa-ab",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ab": "orb6-00490+1656-aa-ab-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 ORB6 Bod1999b: MSC orb.tsv cites it (Aa,Ab)"
+      }
+    },
+    "00507+6415": {
+      "name": "HD 4775",
+      "previousSystemId": "spectroscopic-hip-3951",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ba": "hip-3951-component-b"
+      },
+      "componentEvidence": {
+        "Ba": "R3 nearest MSC leaf; no class-A leaf"
+      },
+      "retainedPreviousRecords": {
+        "hip-3951-component-b": {
+          "id": "hip-3951-component-b",
+          "name": "HD 4775 B",
+          "raw_astrometry": {
+            "ra_deg": 12.68165727142,
+            "dec_deg": 64.2475693184,
+            "parallax_mas": 4.1492,
+            "parallax_error_mas": 0.2155,
+            "pm_ra_cosdec_masyr": 30.488,
+            "pm_ra_error_masyr": 0.013,
+            "pm_dec_masyr": -11.137,
+            "pm_dec_error_masyr": 0.014,
+            "radial_velocity_kms": -2.38,
+            "radial_velocity_error_kms": 0.06,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1997AJ....114.1607M; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "00568+6022": {
+      "name": "HD 5408",
+      "previousSystemId": "spectroscopic-hip-4440",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab1": "hip-4440-component-b",
+        "Ab2": "hip-4440-component-c"
+      },
+      "componentEvidence": {
+        "Ab1": "R3 nearest MSC leaf of class B (B9VHgMn vs MSC B9IV)",
+        "Ab2": "R3 nearest MSC leaf of class A (A1V vs MSC A7V)"
+      },
+      "retainedPreviousRecords": {
+        "hip-4440-component-b": {
+          "id": "hip-4440-component-b",
+          "name": "HD 5408 B",
+          "raw_astrometry": {
+            "ra_deg": 14.195715242155746,
+            "dec_deg": 60.362838668130074,
+            "parallax_mas": 6.06,
+            "parallax_error_mas": 0.41,
+            "pm_ra_cosdec_masyr": 26.13,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -3.79,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": -8.7,
+            "radial_velocity_error_kms": 0.2,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "1992AJ....103.1357C; SB9 systemic velocity"
+          }
+        },
+        "hip-4440-component-c": {
+          "id": "hip-4440-component-c",
+          "name": "HD 5408 C",
+          "raw_astrometry": {
+            "ra_deg": 14.195715242155746,
+            "dec_deg": 60.362838668130074,
+            "parallax_mas": 6.06,
+            "parallax_error_mas": 0.41,
+            "pm_ra_cosdec_masyr": 26.13,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -3.79,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": -8.7,
+            "radial_velocity_error_kms": 0.2,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "1992AJ....103.1357C; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "01456-2503": {
+      "name": "Epsilon Scl",
+      "previousSystemId": "orb6-01456-2503-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-01456-2503-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R0b individual SIMBAD object * eps Scl B"
+      },
+      "retainedPreviousRecords": {
+        "orb6-01456-2503-a-b-b": {
+          "id": "orb6-01456-2503-a-b-b",
+          "name": "Epsilon Scl B",
+          "raw_astrometry": {
+            "ra_deg": 26.41214521475,
+            "dec_deg": -25.05132986162,
+            "epoch": 2000,
+            "parallax_mas": 35.7514,
+            "parallax_error_mas": 0.0313,
+            "pm_ra_cosdec_masyr": 138.593,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -44.2,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": null,
+            "radial_velocity_error_kms": null,
+            "astrometry_ref": "Frozen exact-component SIMBAD astrometry; ICRS J2000",
+            "radial_velocity_ref": null
+          }
+        }
+      }
+    },
+    "02020+7054": {
+      "name": "48 Cas",
+      "previousSystemId": "orb6-02020+7054-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-02020+7054-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R0b individual SIMBAD object * 48 Cas B"
+      },
+      "retainedPreviousRecords": {
+        "orb6-02020+7054-a-b-b": {
+          "id": "orb6-02020+7054-a-b-b",
+          "name": "48 Cas B",
+          "raw_astrometry": {
+            "ra_deg": 30.489551300890835,
+            "dec_deg": 70.90696692312001,
+            "parallax_mas": 28.83,
+            "parallax_error_mas": 0.4891,
+            "pm_ra_cosdec_masyr": -73.998,
+            "pm_ra_error_masyr": 0.023,
+            "pm_dec_masyr": -11.027,
+            "pm_dec_error_masyr": 0.027,
+            "radial_velocity_kms": -5.0,
+            "radial_velocity_error_kms": 5.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1953GCRV..C......0W"
+          }
+        }
+      }
+    },
+    "02038-0020": {
+      "name": "61 Cet",
+      "previousSystemId": "spectroscopic-hip-9631",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-9631-component-b"
+      },
+      "componentEvidence": {
+        "B": "R0b individual SIMBAD object * 61 Cet B"
+      },
+      "designations": {
+        "hip-9631-component-b": [
+          "61 Cet B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-9631": {
+          "id": "hip-9631",
+          "name": "61 Cet A",
+          "stellar_observations": {
+            "modelled_values": {
+              "temperature_k": {
+                "status": "model-derived",
+                "reference": "Star View class calibration from SIMBAD mesFe_H (2026-11-20)",
+                "source_url": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+                "scope": "Median spectroscopic temperature of 139 single SIMBAD stars classified G5III (16\u201384%: 4,874\u20135,399 K), not a measurement of this star."
+              }
+            }
+          }
+        },
+        "hip-9631-component-b": {
+          "id": "hip-9631-component-b",
+          "name": "61 Cet B",
+          "raw_astrometry": {
+            "ra_deg": 30.950681579650002,
+            "dec_deg": -0.34024273416000006,
+            "parallax_mas": 9.6577,
+            "parallax_error_mas": 0.3403,
+            "pm_ra_cosdec_masyr": 83.085,
+            "pm_ra_error_masyr": 0.39081222,
+            "pm_dec_masyr": -45.554,
+            "pm_dec_error_masyr": 0.24865466,
+            "radial_velocity_kms": 22.64,
+            "radial_velocity_error_kms": 0.05,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "1995Obs...115...84G; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "02225-2349": {
+      "name": "Kappa For",
+      "previousSystemId": "orb6-02225-2349-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ba": "orb6-02225-2349-a-b-b"
+      },
+      "componentEvidence": {
+        "Ba": "R1 ORB6 Fek2018: MSC subsystem period matches 9693.74 d (A,B)"
+      }
+    },
+    "02422+4012": {
+      "name": "12 Per",
+      "previousSystemId": "orb6-02422+4012-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-02422+4012-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Bgn2006: MSC orb.tsv cites it (A,B)"
+      }
+    },
+    "03128-0112": {
+      "name": "94 Cet",
+      "previousSystemId": "orb6-03128-0112-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ba": "orb6-03128-0112-a-b-b"
+      },
+      "componentEvidence": {
+        "Ba": "R1 ORB6 Hle1994: MSC orb.tsv cites it (A,B)"
+      }
+    },
+    "04246+3358": {
+      "name": "56 Per",
+      "previousSystemId": "spectroscopic-hip-20591",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ba": "hip-20591-component-b"
+      },
+      "componentEvidence": {
+        "Ba": "R3 nearest MSC leaf of class D (DA vs MSC WD)"
+      },
+      "spectralTypes": {
+        "Ba": {
+          "value": "DA",
+          "previousStarId": "hip-20591-component-b",
+          "evidence": "MSC classifies Ba only as WD; the composite F4IV-V+DA names its DA type."
+        }
+      },
+      "retainedPreviousRecords": {
+        "hip-20591-component-b": {
+          "id": "hip-20591-component-b",
+          "name": "56 Per B",
+          "raw_astrometry": {
+            "ra_deg": 66.15607614245,
+            "dec_deg": 33.95980292675,
+            "parallax_mas": 23.7924,
+            "parallax_error_mas": 0.1141,
+            "pm_ra_cosdec_masyr": 46.034,
+            "pm_ra_error_masyr": 0.15043059,
+            "pm_dec_masyr": -90.467,
+            "pm_dec_error_masyr": 0.09773584,
+            "radial_velocity_kms": -31.8,
+            "radial_velocity_error_kms": 2.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "1953GCRV..C......0W"
+          }
+        }
+      }
+    },
+    "04357+1953": {
+      "name": "HD 29104",
+      "previousSystemId": "spectroscopic-hip-21408",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab": "hip-21408-component-b"
+      },
+      "componentEvidence": {
+        "Ab": "R3 nearest MSC leaf; no class-F leaf"
+      },
+      "spectralTypes": {
+        "Ab": {
+          "value": "F6IV",
+          "previousStarId": "hip-21408-component-b",
+          "evidence": "Ab (S1,A, 487.6 d) is the only companion in the MSC hierarchy of the composite G8III+F6IV."
+        }
+      },
+      "retainedPreviousRecords": {
+        "hip-21408-component-b": {
+          "id": "hip-21408-component-b",
+          "name": "HD 29104 B",
+          "raw_astrometry": {
+            "ra_deg": 68.92735096287,
+            "dec_deg": 19.88178939669,
+            "parallax_mas": 7.9356,
+            "parallax_error_mas": 0.347,
+            "pm_ra_cosdec_masyr": -22.031,
+            "pm_ra_error_masyr": 0.39459103,
+            "pm_dec_masyr": -15.66,
+            "pm_dec_error_masyr": 0.23714185,
+            "radial_velocity_kms": -2.0,
+            "radial_velocity_error_kms": 5.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "1993BICDS..43....5T"
+          }
+        }
+      }
+    },
+    "04518+1339": {
+      "name": "HD 30869",
+      "previousSystemId": "sb9-284",
+      "previousRule": "sb9",
+      "componentIds": {
+        "Ab": "sb9-284-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 SB9 284: MSC orb.tsv cites it (Aa,Ab)"
+      },
+      "sb9Id": "284",
+      "retainedPreviousRecords": {
+        "sb9-284-ab": {
+          "id": "sb9-284-ab",
+          "name": "HD 30869 Ab",
+          "raw_astrometry": {
+            "ra_deg": 72.95830461433,
+            "dec_deg": 13.65513513645,
+            "parallax_mas": 22.6711,
+            "parallax_error_mas": 0.4122,
+            "pm_ra_cosdec_masyr": 100.969,
+            "pm_ra_error_masyr": 0.048,
+            "pm_dec_masyr": -27.36,
+            "pm_dec_error_masyr": 0.03,
+            "radial_velocity_kms": 47.0,
+            "radial_velocity_error_kms": 2.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1979IAUS...30...57E"
+          }
+        }
+      }
+    },
+    "04598-1016": {
+      "name": "63 Eri",
+      "previousSystemId": "spectroscopic-hip-23221",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab": "hip-23221-component-b"
+      },
+      "componentEvidence": {
+        "Ab": "R3 nearest MSC leaf of class D (DA vs MSC DA)"
+      },
+      "retainedPreviousRecords": {
+        "hip-23221-component-b": {
+          "id": "hip-23221-component-b",
+          "name": "63 Eri B",
+          "raw_astrometry": {
+            "ra_deg": 74.96022282619,
+            "dec_deg": -10.26331016339,
+            "parallax_mas": 18.5001,
+            "parallax_error_mas": 0.4785,
+            "pm_ra_cosdec_masyr": 23.816,
+            "pm_ra_error_masyr": 0.44450673,
+            "pm_dec_masyr": -134.343,
+            "pm_dec_error_masyr": 0.34215894,
+            "radial_velocity_kms": -15.836,
+            "radial_velocity_error_kms": 0.016,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2016AJ....152...46W; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "05245-0224": {
+      "name": "Eta Ori",
+      "previousSystemId": "spectroscopic-hip-25281",
+      "previousRule": "composite"
+    },
+    "05287-6527": {
+      "name": "AB Dor",
+      "previousSystemId": "orb6-05287-6527-aa-ab",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ab": "orb6-05287-6527-aa-ab-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 ORB6 Msn2013a: MSC orb.tsv cites it (Aa,Ab)"
+      }
+    },
+    "05335-0109": {
+      "name": "VV Ori",
+      "previousSystemId": "spectroscopic-hip-26063",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab": "hip-26063-component-b"
+      },
+      "componentEvidence": {
+        "Ab": "R3 nearest MSC leaf; no class-B leaf"
+      },
+      "spectralTypes": {
+        "Ab": {
+          "value": "B4.5V",
+          "previousStarId": "hip-26063-component-b",
+          "evidence": "MSC Aa,Ab is the double-lined eclipsing pair (S2,E, 1.485 d) of the composite B1V+B4.5V."
+        }
+      },
+      "retainedPreviousRecords": {
+        "hip-26063-component-b": {
+          "id": "hip-26063-component-b",
+          "name": "VV Ori B",
+          "raw_astrometry": {
+            "ra_deg": 83.38102705571,
+            "dec_deg": -1.1560720701299998,
+            "parallax_mas": 2.2654,
+            "parallax_error_mas": 0.1138,
+            "pm_ra_cosdec_masyr": -1.088,
+            "pm_ra_error_masyr": 0.10770961,
+            "pm_dec_masyr": -1.183,
+            "pm_dec_error_masyr": 0.08829123,
+            "radial_velocity_kms": 22.2,
+            "radial_velocity_error_kms": 2.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "1953GCRV..C......0W"
+          }
+        }
+      }
+    },
+    "05386+3030": {
+      "name": "26 Aur",
+      "previousSystemId": "spectroscopic-hip-26536",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-26536-component-b"
+      },
+      "componentEvidence": {
+        "B": "The composite's second star is the A dwarf, MSC B, not C (F0V, 12\")."
+      },
+      "mscSpectralTypes": {
+        "A": "MSC gives A G3III and B A2V; SIMBAD's composite A2.5V+F6III lists the same giant and A dwarf in the other order. Keeping A2.5V for A would leave no giant in the system."
+      },
+      "designations": {
+        "hip-26536-component-b": [
+          "26 Aur B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-26536-component-b": {
+          "id": "hip-26536-component-b",
+          "name": "26 Aur B",
+          "raw_astrometry": {
+            "ra_deg": 84.65868790249999,
+            "dec_deg": 30.492418163333337,
+            "parallax_mas": 5.76,
+            "parallax_error_mas": 6.42,
+            "pm_ra_cosdec_masyr": -21.32,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -10.1,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": -7.0,
+            "radial_velocity_error_kms": 0.8,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "2023MNRAS.519.5472M"
+          }
+        }
+      }
+    },
+    "05387-0236": {
+      "name": "Sigma Ori",
+      "previousSystemId": "spectroscopic-hip-26549",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-26549-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class B (B0.2V(n) vs MSC B0.5V)"
+      },
+      "designations": {
+        "hip-26549-component-b": [
+          "Sigma Ori B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-26549-component-b": {
+          "id": "hip-26549-component-b",
+          "name": "Sigma Ori B",
+          "raw_astrometry": {
+            "ra_deg": 84.68652242855,
+            "dec_deg": -2.60007866108,
+            "parallax_mas": 3.04,
+            "parallax_error_mas": 8.92,
+            "pm_ra_cosdec_masyr": 4.6,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -0.4,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 29.9,
+            "radial_velocity_error_kms": 1.6,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2012yCat.1322....0Z",
+            "radial_velocity_ref": "2007AN....328..889K"
+          }
+        }
+      }
+    },
+    "06374+0608": {
+      "name": "Plaskett star",
+      "previousSystemId": "spectroscopic-hip-31646",
+      "previousRule": "composite",
+      "componentIds": {
+        "Aa2": "hip-31646-component-b"
+      },
+      "componentEvidence": {
+        "Aa2": "R3 nearest MSC leaf; no class-O leaf"
+      },
+      "spectralTypes": {
+        "Aa2": {
+          "value": "O7.5III",
+          "previousStarId": "hip-31646-component-b",
+          "evidence": "MSC Aa1,Aa2 is the 14.4 d spectroscopic pair; Plaskett's star is the O8+O7.5 pair of the composite."
+        }
+      },
+      "retainedPreviousRecords": {
+        "hip-31646-component-b": {
+          "id": "hip-31646-component-b",
+          "name": "Plaskett star B",
+          "raw_astrometry": {
+            "ra_deg": 99.35017535606,
+            "dec_deg": 6.13538030679,
+            "parallax_mas": 0.7615,
+            "parallax_error_mas": 0.0701,
+            "pm_ra_cosdec_masyr": -2.07,
+            "pm_ra_error_masyr": 0.18666372,
+            "pm_dec_masyr": 1.226,
+            "pm_dec_error_masyr": 0.21150707,
+            "radial_velocity_kms": 23.5,
+            "radial_velocity_error_kms": 1.8,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "1997Obs...117...37S; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "06380-6132": {
+      "name": "HD 48189",
+      "previousSystemId": "orb6-06380-6132-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-06380-6132-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R2 same WDS label"
+      },
+      "designations": {
+        "cns5-1641": [
+          "WDS J06380-6132A"
+        ]
+      }
+    },
+    "06410+0954": {
+      "name": "15 Mon",
+      "previousSystemId": "spectroscopic-hip-31978",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-31978-component-b"
+      },
+      "componentEvidence": {
+        "B": "R0b individual SIMBAD object * 15 Mon B"
+      },
+      "designations": {
+        "hip-31978-component-b": [
+          "15 Mon B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-31978-component-b": {
+          "id": "hip-31978-component-b",
+          "name": "15 Mon B",
+          "raw_astrometry": {
+            "ra_deg": 100.24441512044264,
+            "dec_deg": 9.895756366805493,
+            "parallax_mas": 3.55,
+            "parallax_error_mas": 0.5,
+            "pm_ra_cosdec_masyr": -2.61,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -1.61,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 22.0,
+            "radial_velocity_error_kms": 0.3,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "1993AJ....106.2072G; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "06504-3142": {
+      "name": "HZ CMa",
+      "previousSystemId": "spectroscopic-hip-32810",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-32810-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class A (A vs MSC A3)"
+      },
+      "designations": {
+        "hip-32810-component-b": [
+          "HZ CMa B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-32810-component-b": {
+          "id": "hip-32810-component-b",
+          "name": "HZ CMa B",
+          "raw_astrometry": {
+            "ra_deg": 102.59728439913,
+            "dec_deg": -31.7060578637,
+            "parallax_mas": 5.1421,
+            "parallax_error_mas": 0.0491,
+            "pm_ra_cosdec_masyr": -2.874,
+            "pm_ra_error_masyr": 0.045743193,
+            "pm_dec_masyr": 15.309,
+            "pm_dec_error_masyr": 0.045000594,
+            "radial_velocity_kms": 13.0,
+            "radial_velocity_error_kms": 8.7,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2007AN....328..889K"
+          }
+        }
+      }
+    },
+    "07486+2308": {
+      "name": "82 Gem",
+      "previousSystemId": "spectroscopic-hip-38106",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-38106-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class A (A0IV: vs MSC A4V)"
+      },
+      "designations": {
+        "hip-38106-component-b": [
+          "82 Gem B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-38106-component-b": {
+          "id": "hip-38106-component-b",
+          "name": "82 Gem B",
+          "raw_astrometry": {
+            "ra_deg": 117.14016268249999,
+            "dec_deg": 23.14097898888889,
+            "parallax_mas": 4.14,
+            "parallax_error_mas": 0.7,
+            "pm_ra_cosdec_masyr": -9.68,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -1.49,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 3.6,
+            "radial_velocity_error_kms": 0.2,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "2006AstL...32..759G"
+          }
+        }
+      }
+    },
+    "07546-0125": {
+      "name": "HD 64606",
+      "previousSystemId": "sb9-2179",
+      "previousRule": "sb9",
+      "componentIds": {
+        "Aa2": "sb9-2179-ab"
+      },
+      "componentEvidence": {
+        "Aa2": "R1 SB9 2179: MSC orb.tsv cites it (Aa1,Aa2)"
+      },
+      "sb9Id": "2179"
+    },
+    "08090+3249": {
+      "name": "FP Cnc",
+      "previousSystemId": "orb6-08090+3249-aa-ab",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ab": "orb6-08090+3249-aa-ab-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 ORB6 Miz2018: MSC orb.tsv cites it (Aa,Ab)"
+      }
+    },
+    "08391-2240": {
+      "name": "HD 73752",
+      "previousSystemId": "spectroscopic-hip-42430",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-42430-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class K (K0V vs MSC K0V)"
+      },
+      "designations": {
+        "hip-42430-component-b": [
+          "HD 73752 B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-42430-component-b": {
+          "id": "hip-42430-component-b",
+          "name": "HD 73752 B",
+          "raw_astrometry": {
+            "ra_deg": 129.78291113041624,
+            "dec_deg": -22.66189675776222,
+            "parallax_mas": 50.9663,
+            "parallax_error_mas": 0.3068,
+            "pm_ra_cosdec_masyr": -251.184,
+            "pm_ra_error_masyr": 0.025,
+            "pm_dec_masyr": 444.238,
+            "pm_dec_error_masyr": 0.023,
+            "radial_velocity_kms": 48.417,
+            "radial_velocity_error_kms": 0.038,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "2016AJ....152...46W; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "08506-4632": {
+      "name": "f Vel",
+      "previousSystemId": "sb9-1947",
+      "previousRule": "sb9",
+      "componentIds": {
+        "Ab": "sb9-1947-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 SB9 1947: MSC orb.tsv cites it (Aa,Ab)"
+      },
+      "sb9Id": "1947",
+      "retainedPreviousRecords": {
+        "sb9-1947-ab": {
+          "id": "sb9-1947-ab",
+          "name": "f Vel Ab",
+          "raw_astrometry": {
+            "ra_deg": 132.63941926255,
+            "dec_deg": -46.52918758520001,
+            "parallax_mas": 1.4174,
+            "parallax_error_mas": 0.0859,
+            "pm_ra_cosdec_masyr": -4.301,
+            "pm_ra_error_masyr": 0.09224867,
+            "pm_dec_masyr": 3.322,
+            "pm_dec_error_masyr": 0.110574625,
+            "radial_velocity_kms": 26.7,
+            "radial_velocity_error_kms": 0.6,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2001Obs...121....1S; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "09149+0427": {
+      "name": "HD 79555",
+      "previousSystemId": "orb6-09149+0427-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-09149+0427-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R2 same WDS label"
+      }
+    },
+    "11395-6524": {
+      "name": "12 Mus",
+      "previousSystemId": "spectroscopic-hip-56862",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ba": "hip-56862-component-b"
+      },
+      "componentEvidence": {
+        "Ba": "R3 nearest MSC leaf of class A (A0/1V vs MSC A0V)"
+      },
+      "retainedPreviousRecords": {
+        "hip-56862-component-b": {
+          "id": "hip-56862-component-b",
+          "name": "12 Mus B",
+          "raw_astrometry": {
+            "ra_deg": 174.873192067665,
+            "dec_deg": -65.3978054020789,
+            "parallax_mas": 8.3972,
+            "parallax_error_mas": 0.5075,
+            "pm_ra_cosdec_masyr": -36.116,
+            "pm_ra_error_masyr": 0.032,
+            "pm_dec_masyr": -4.539,
+            "pm_dec_error_masyr": 0.034,
+            "radial_velocity_kms": 1.02,
+            "radial_velocity_error_kms": 0.11,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "2012MNRAS.427..298H; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "12064-6543": {
+      "name": "HD 105151",
+      "previousSystemId": "spectroscopic-hip-59050",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab1": "hip-59050-component-b"
+      },
+      "componentEvidence": {
+        "Ab1": "R3 nearest MSC leaf of class A (A7V: vs MSC A3)"
+      },
+      "retainedPreviousRecords": {
+        "hip-59050-component-b": {
+          "id": "hip-59050-component-b",
+          "name": "HD 105151 B",
+          "raw_astrometry": {
+            "ra_deg": 181.59587505165956,
+            "dec_deg": -65.70944583077139,
+            "parallax_mas": 8.607,
+            "parallax_error_mas": 0.7354,
+            "pm_ra_cosdec_masyr": -54.865,
+            "pm_ra_error_masyr": 0.72818536,
+            "pm_dec_masyr": -8.372,
+            "pm_dec_error_masyr": 0.7142802,
+            "radial_velocity_kms": -0.11,
+            "radial_velocity_error_kms": 0.68,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2022yCat.1355....0G"
+          }
+        }
+      }
+    },
+    "12485-1543": {
+      "name": "HD 111312",
+      "previousSystemId": "orb6-12485-1543-aa-ab",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ab": "orb6-12485-1543-aa-ab-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 ORB6 Tok2017b: MSC subsystem period matches 971.93 d (Aa,Ab)"
+      }
+    },
+    "12576+3514": {
+      "name": "BD+36 2322",
+      "previousSystemId": "spectroscopic-cns5-3195",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ba": "cns5-3195-component-b"
+      },
+      "componentEvidence": {
+        "Ba": "R3 nearest MSC leaf of class M (M4/5V vs MSC M4V)"
+      }
+    },
+    "13152-6754": {
+      "name": "Eta Mus",
+      "previousSystemId": "spectroscopic-hip-64661",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-64661-component-b"
+      },
+      "componentEvidence": {
+        "B": "R0b individual SIMBAD object * eta Mus B"
+      },
+      "spectralTypes": {
+        "Ab": {
+          "value": "B7III",
+          "previousStarId": "hip-64661-component-b",
+          "evidence": "MSC Aa,Ab is the double-lined eclipsing pair (S2,E, 2.396 d) of the composite B7III+B7III; the earlier B record took its other values from SIMBAD's eta Mus B, which is WDS B."
+        }
+      },
+      "designations": {
+        "hip-64661-component-b": [
+          "Eta Mus B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-64661-component-b": {
+          "id": "hip-64661-component-b",
+          "name": "Eta Mus B",
+          "raw_astrometry": {
+            "ra_deg": 198.81223044841164,
+            "dec_deg": -67.89459139138917,
+            "parallax_mas": 8.7196,
+            "parallax_error_mas": 0.176,
+            "pm_ra_cosdec_masyr": -33.949,
+            "pm_ra_error_masyr": 0.013,
+            "pm_dec_masyr": -9.993,
+            "pm_dec_error_masyr": 0.014,
+            "radial_velocity_kms": -8.0,
+            "radial_velocity_error_kms": 5.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1979IAUS...30...57E"
+          }
+        }
+      }
+    },
+    "13473+1727": {
+      "name": "Tau Boo",
+      "previousSystemId": "orb6-13473+1727-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-13473+1727-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Dru2014: MSC orb.tsv cites it (A,B)"
+      }
+    },
+    "13513-2423": {
+      "name": "HD 120690",
+      "previousSystemId": "orb6-13513-2423-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-13513-2423-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Tok2024c: MSC subsystem period matches 3831.47 d (A,B)"
+      }
+    },
+    "14035+1047": {
+      "name": "HD 122742",
+      "previousSystemId": "orb6-14035+1047-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ab": "orb6-14035+1047-a-b-b"
+      },
+      "componentEvidence": {
+        "Ab": "R1 ORB6 Tok2020e: MSC subsystem period matches 3607.21 d (Aa,Ab)"
+      },
+      "designations": {
+        "cns5-3478": [
+          "WDS J14035+1047A"
+        ]
+      }
+    },
+    "14534+1542": {
+      "name": "HD 131473",
+      "previousSystemId": "spectroscopic-hip-72846",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-72846-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class G (G1IV vs MSC G1IV)"
+      },
+      "designations": {
+        "hip-72846-component-b": [
+          "HD 131473 B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-72846-component-b": {
+          "id": "hip-72846-component-b",
+          "name": "HD 131473 B",
+          "raw_astrometry": {
+            "ra_deg": 223.34728515623692,
+            "dec_deg": 15.705163161381407,
+            "parallax_mas": 20.99,
+            "parallax_error_mas": 0.93,
+            "pm_ra_cosdec_masyr": -22.72,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": 21.58,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 17.6,
+            "radial_velocity_error_kms": 0.2,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "2006AstL...32..759G"
+          }
+        }
+      }
+    },
+    "15440+0231": {
+      "name": "Psi Ser",
+      "previousSystemId": "orb6-15440+0231-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ba": "orb6-15440+0231-a-b-b"
+      },
+      "componentEvidence": {
+        "Ba": "R1 ORB6 Tok2021b: MSC subsystem period matches 328725 d (A,B)"
+      }
+    },
+    "16171+5516": {
+      "name": "BD+55 1823",
+      "previousSystemId": "orb6-16171+5516-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-16171+5516-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Tam2008: MSC orb.tsv cites it (A,B)"
+      }
+    },
+    "16413-4846": {
+      "name": "HD 150136",
+      "previousSystemId": "spectroscopic-hip-81702",
+      "previousRule": "composite",
+      "componentIds": {
+        "Aa2": "hip-81702-component-b"
+      },
+      "componentEvidence": {
+        "Aa2": "R3 nearest MSC leaf of class O (O6IV vs MSC O5.5)"
+      },
+      "retainedPreviousRecords": {
+        "hip-81702-component-b": {
+          "id": "hip-81702-component-b",
+          "name": "HD 150136 B",
+          "raw_astrometry": {
+            "ra_deg": 250.33506495784,
+            "dec_deg": -48.76298068473,
+            "parallax_mas": 0.6934,
+            "parallax_error_mas": 0.0484,
+            "pm_ra_cosdec_masyr": 2.514,
+            "pm_ra_error_masyr": 0.04667552,
+            "pm_dec_masyr": -4.309,
+            "pm_dec_error_masyr": 0.03292018,
+            "radial_velocity_kms": -27.0,
+            "radial_velocity_error_kms": 5.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "1988PASP..100.1076A; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "17107-4433": {
+      "name": "HD 154948",
+      "previousSystemId": "spectroscopic-hip-84033",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-84033-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf; no class-G leaf"
+      },
+      "withheldSpectralTypes": {
+        "B": "B is 7.6 mag fainter at 13\" and cannot be the G part of the composite G8/K0III+G; MSC has no inner companion."
+      },
+      "designations": {
+        "hip-84033-component-b": [
+          "HD 154948 B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-84033-component-b": {
+          "id": "hip-84033-component-b",
+          "name": "HD 154948 B",
+          "raw_astrometry": {
+            "ra_deg": 257.67633011433,
+            "dec_deg": -44.55769775834,
+            "parallax_mas": 11.0711,
+            "parallax_error_mas": 0.225,
+            "pm_ra_cosdec_masyr": -33.468,
+            "pm_ra_error_masyr": 0.26687792,
+            "pm_dec_masyr": -64.424,
+            "pm_dec_error_masyr": 0.1771665,
+            "radial_velocity_kms": -3.9,
+            "radial_velocity_error_kms": 0.14,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2018yCat.1345....0G"
+          },
+          "spectral_type": "G"
+        }
+      }
+    },
+    "17215+2845": {
+      "name": "HD 157358",
+      "previousSystemId": "sb9-2858",
+      "previousRule": "sb9",
+      "componentIds": {
+        "Ab": "sb9-2858-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 SB9 2858: MSC orb.tsv cites it (Aa,Ab)"
+      },
+      "sb9Id": "2858",
+      "retainedPreviousRecords": {
+        "sb9-2858-ab": {
+          "id": "sb9-2858-ab",
+          "name": "HD 157358 Ab",
+          "raw_astrometry": {
+            "ra_deg": 260.38017519228,
+            "dec_deg": 28.75808421031,
+            "parallax_mas": 6.7267,
+            "parallax_error_mas": 0.0961,
+            "pm_ra_cosdec_masyr": 10.69,
+            "pm_ra_error_masyr": 0.08879187,
+            "pm_dec_masyr": 1.212,
+            "pm_dec_error_masyr": 0.09148158,
+            "radial_velocity_kms": -0.43,
+            "radial_velocity_error_kms": 0.18,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2007A&A...465..257T; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "17263+0736": {
+      "name": "HD 157978",
+      "previousSystemId": "spectroscopic-hip-85333",
+      "previousRule": "composite",
+      "componentIds": {
+        "Aa2": "hip-85333-component-b",
+        "Ab": "hip-85333-component-c"
+      },
+      "componentEvidence": {
+        "Aa2": "R3 nearest MSC leaf of class A (A2Vs vs MSC A0V)",
+        "Ab": "R3 nearest MSC leaf of class G (G0III vs MSC gG4)"
+      },
+      "retainedPreviousRecords": {
+        "hip-85333-component-b": {
+          "id": "hip-85333-component-b",
+          "name": "HD 157978 B",
+          "raw_astrometry": {
+            "ra_deg": 261.57919326988,
+            "dec_deg": 7.59564052937,
+            "parallax_mas": 2.9748,
+            "parallax_error_mas": 0.1523,
+            "pm_ra_cosdec_masyr": -1.421,
+            "pm_ra_error_masyr": 0.02,
+            "pm_dec_masyr": -7.627,
+            "pm_dec_error_masyr": 0.018,
+            "radial_velocity_kms": -12.1,
+            "radial_velocity_error_kms": null,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "2007AN....328..889K"
+          }
+        },
+        "hip-85333-component-c": {
+          "id": "hip-85333-component-c",
+          "name": "HD 157978 C",
+          "raw_astrometry": {
+            "ra_deg": 261.57919326988,
+            "dec_deg": 7.59564052937,
+            "parallax_mas": 2.9748,
+            "parallax_error_mas": 0.1523,
+            "pm_ra_cosdec_masyr": -1.421,
+            "pm_ra_error_masyr": 0.02,
+            "pm_dec_masyr": -7.627,
+            "pm_dec_error_masyr": 0.018,
+            "radial_velocity_kms": -12.1,
+            "radial_velocity_error_kms": null,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "2007AN....328..889K"
+          }
+        }
+      }
+    },
+    "17304-0104": {
+      "name": "HD 158614",
+      "previousSystemId": "orb6-17304-0104-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-17304-0104-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Msn2023: MSC subsystem period matches 17015.2 d (A,B)"
+      }
+    },
+    "18050-2935": {
+      "name": "Gamma1 Sgr",
+      "previousSystemId": "sb9-2001",
+      "previousRule": "sb9",
+      "componentIds": {
+        "Aa2": "sb9-2001-ab"
+      },
+      "componentEvidence": {
+        "Aa2": "R1 SB9 2001: MSC orb.tsv cites it (Aa1,Aa2)"
+      },
+      "sb9Id": "2001",
+      "retainedPreviousRecords": {
+        "sb9-2001-ab": {
+          "id": "sb9-2001-ab",
+          "name": "Gamma1 Sgr Ab",
+          "raw_astrometry": {
+            "ra_deg": 271.25511014821,
+            "dec_deg": -29.580089506210005,
+            "parallax_mas": 2.365,
+            "parallax_error_mas": 0.1765,
+            "pm_ra_cosdec_masyr": 4.372,
+            "pm_ra_error_masyr": 0.19590874,
+            "pm_dec_masyr": -4.588,
+            "pm_dec_error_masyr": 0.12570657,
+            "radial_velocity_kms": -28.0,
+            "radial_velocity_error_kms": 0.1,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2008A&A...488...25G; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "18070+3034": {
+      "name": "b Her",
+      "previousSystemId": "orb6-18070+3034-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-18070+3034-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Jao2016: MSC subsystem period matches 20421.1 d (A,B)"
+      }
+    },
+    "18455+0530": {
+      "name": "HD 173495",
+      "previousSystemId": "spectroscopic-hip-92027",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ba": "hip-92027-component-b"
+      },
+      "componentEvidence": {
+        "Ba": "R3 nearest MSC leaf of class A (A2V vs MSC A1V)"
+      },
+      "retainedPreviousRecords": {
+        "hip-92027-component-b": {
+          "id": "hip-92027-component-b",
+          "name": "HD 173495 B",
+          "raw_astrometry": {
+            "ra_deg": 281.36818422654176,
+            "dec_deg": 5.500123348887871,
+            "parallax_mas": 5.3,
+            "parallax_error_mas": 0.85,
+            "pm_ra_cosdec_masyr": 14.32,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": 0.16,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": -19.2,
+            "radial_velocity_error_kms": 0.9,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "2006AstL...32..759G"
+          }
+        }
+      }
+    },
+    "18549+3358": {
+      "name": "HD 175635",
+      "previousSystemId": "spectroscopic-hip-92833",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab": "hip-92833-component-b"
+      },
+      "componentEvidence": {
+        "Ab": "R3 nearest MSC leaf; no class-A leaf"
+      },
+      "withheldSpectralTypes": {
+        "Ab": "Ab is single-lined (S1), so its spectrum is not seen; the A8 part of G5III+A8 may be B (1.8\")."
+      },
+      "retainedPreviousRecords": {
+        "hip-92833-component-b": {
+          "id": "hip-92833-component-b",
+          "name": "HD 175635 B",
+          "raw_astrometry": {
+            "ra_deg": 283.71879217706,
+            "dec_deg": 33.96857133299,
+            "parallax_mas": 2.2006,
+            "parallax_error_mas": 0.0923,
+            "pm_ra_cosdec_masyr": -5.56,
+            "pm_ra_error_masyr": 0.017,
+            "pm_dec_masyr": -2.012,
+            "pm_dec_error_masyr": 0.017,
+            "radial_velocity_kms": -22.84,
+            "radial_velocity_error_kms": 0.07,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "2006RoAJ...16....3I; SB9 systemic velocity"
+          },
+          "spectral_type": "A8"
+        }
+      }
+    },
+    "18582+1722": {
+      "name": "FF Aql",
+      "previousSystemId": "sb9-1107",
+      "previousRule": "sb9",
+      "componentIds": {
+        "Ab": "sb9-1107-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 SB9 1107: MSC orb.tsv cites it (Aa,Ab)"
+      },
+      "withheldSpectralTypes": {
+        "Ab": "SB9 1107 is single-lined; its F5Ia and F8Ia are the Cepheid FF Aql's spectral range, not a companion spectrum."
+      },
+      "sb9Id": "1107",
+      "retainedPreviousRecords": {
+        "sb9-1107-ab": {
+          "id": "sb9-1107-ab",
+          "name": "FF Aql Ab",
+          "raw_astrometry": {
+            "ra_deg": 284.56145126729996,
+            "dec_deg": 17.360915988230005,
+            "parallax_mas": 1.9057,
+            "parallax_error_mas": 0.0712,
+            "pm_ra_cosdec_masyr": -0.161,
+            "pm_ra_error_masyr": 0.015,
+            "pm_dec_masyr": -9.345,
+            "pm_dec_error_masyr": 0.015,
+            "radial_velocity_kms": -15.92,
+            "radial_velocity_error_kms": 0.09,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1990AJ.....99.1598E; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "19439+2708": {
+      "name": "HD 186519",
+      "previousSystemId": "spectroscopic-hip-97091",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ba": "hip-97091-component-b"
+      },
+      "componentEvidence": {
+        "Ba": "R3 nearest MSC leaf of class B (B6 vs MSC B7V)"
+      },
+      "retainedPreviousRecords": {
+        "hip-97091-component-b": {
+          "id": "hip-97091-component-b",
+          "name": "HD 186519 B",
+          "raw_astrometry": {
+            "ra_deg": 295.98321730478,
+            "dec_deg": 27.13540548165,
+            "parallax_mas": 1.32,
+            "parallax_error_mas": 0.81,
+            "pm_ra_cosdec_masyr": -1.421,
+            "pm_ra_error_masyr": 0.10310507,
+            "pm_dec_masyr": -6.61,
+            "pm_dec_error_masyr": 0.1528954,
+            "radial_velocity_kms": -19.14,
+            "radial_velocity_error_kms": 0.15,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2022yCat.1355....0G"
+          }
+        }
+      }
+    },
+    "19448+2916": {
+      "name": "SU Cyg",
+      "previousSystemId": "spectroscopic-hip-97150",
+      "previousRule": "composite",
+      "componentIds": {
+        "Ab1": "hip-97150-component-b"
+      },
+      "componentEvidence": {
+        "Ab1": "R3 nearest MSC leaf of class B (B8.0V vs MSC B8V)"
+      },
+      "retainedPreviousRecords": {
+        "hip-97150-component-b": {
+          "id": "hip-97150-component-b",
+          "name": "SU Cyg B",
+          "raw_astrometry": {
+            "ra_deg": 296.20305894013,
+            "dec_deg": 29.264693204180002,
+            "parallax_mas": 1.0275,
+            "parallax_error_mas": 0.0522,
+            "pm_ra_cosdec_masyr": 0.107,
+            "pm_ra_error_masyr": 0.04396064,
+            "pm_dec_masyr": -3.247,
+            "pm_dec_error_masyr": 0.056155153,
+            "radial_velocity_kms": -47.1951,
+            "radial_velocity_error_kms": 0.1294,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
+            "radial_velocity_ref": "2022ApJS..259...35A"
+          }
+        }
+      }
+    },
+    "19531-1436": {
+      "name": "V505 Sgr",
+      "previousSystemId": "sb9-1181",
+      "previousRule": "sb9",
+      "componentIds": {
+        "Ab": "sb9-1181-ab"
+      },
+      "componentEvidence": {
+        "Ab": "R1 SB9 1181: MSC subsystem period matches 1.1829 d (Aa,Ab)"
+      },
+      "sb9Id": "1181",
+      "retainedPreviousRecords": {
+        "sb9-1181-ab": {
+          "id": "sb9-1181-ab",
+          "name": "V505 Sgr Ab",
+          "raw_astrometry": {
+            "ra_deg": 298.27660842524,
+            "dec_deg": -14.60319111277,
+            "parallax_mas": 8.6674,
+            "parallax_error_mas": 0.1447,
+            "pm_ra_cosdec_masyr": -3.751,
+            "pm_ra_error_masyr": 0.055,
+            "pm_dec_masyr": -49.047,
+            "pm_dec_error_masyr": 0.025,
+            "radial_velocity_kms": -2.0,
+            "radial_velocity_error_kms": 2.0,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1953GCRV..C......0W"
+          }
+        }
+      }
+    },
+    "19598-0957": {
+      "name": "HD 189340",
+      "previousSystemId": "orb6-19598-0957-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-19598-0957-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Doc2023d: MSC subsystem period matches 1778.95 d (A,B)"
+      }
+    },
+    "20239-4225": {
+      "name": "Kappa2 Sgr",
+      "previousSystemId": "orb6-20239-4225-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-20239-4225-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R0b individual SIMBAD object * kap02 Sgr B"
+      },
+      "retainedPreviousRecords": {
+        "orb6-20239-4225-a-b-b": {
+          "id": "orb6-20239-4225-a-b-b",
+          "name": "Kappa2 Sgr B",
+          "raw_astrometry": {
+            "ra_deg": 305.9715694156583,
+            "dec_deg": -42.42287154722226,
+            "parallax_mas": 10.47,
+            "parallax_error_mas": 0.5,
+            "pm_ra_cosdec_masyr": -13.07,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": 13.64,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 2.6,
+            "radial_velocity_error_kms": 3.7,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "2007AN....328..889K"
+          }
+        }
+      }
+    },
+    "20339+3515": {
+      "name": "47 Cyg",
+      "previousSystemId": "spectroscopic-hip-101474",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-101474-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class B (B2.5: vs MSC B3V)"
+      },
+      "designations": {
+        "hip-101474-component-b": [
+          "47 Cyg B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-101474-component-b": {
+          "id": "hip-101474-component-b",
+          "name": "47 Cyg B",
+          "raw_astrometry": {
+            "ra_deg": 308.47578371563,
+            "dec_deg": 35.250844179679994,
+            "parallax_mas": 0.8792,
+            "parallax_error_mas": 0.196,
+            "pm_ra_cosdec_masyr": -2.393,
+            "pm_ra_error_masyr": 0.018,
+            "pm_dec_masyr": -5.695,
+            "pm_dec_error_masyr": 0.027,
+            "radial_velocity_kms": -4.63,
+            "radial_velocity_error_kms": 0.08,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1992Obs...112..111G; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "20396+0458": {
+      "name": "HD 196795",
+      "previousSystemId": "orb6-20396+0458-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "Ab": "orb6-20396+0458-a-b-b"
+      },
+      "componentEvidence": {
+        "Ab": "R1 ORB6 Tok2017a: MSC subsystem period matches 916.825 d (Aa,Ab)"
+      },
+      "designations": {
+        "cns5-5092": [
+          "WDS J20396+0458A"
+        ]
+      }
+    },
+    "21148+3803": {
+      "name": "Tau Cyg",
+      "previousSystemId": "orb6-21148+3803-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-21148+3803-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Izm2019: MSC subsystem period matches 18088.6 d (A,B)"
+      }
+    },
+    "21194+3814": {
+      "name": "V1334 Cyg",
+      "previousSystemId": "spectroscopic-hip-105269",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-105269-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class B (B7.0V vs MSC B7V)"
+      },
+      "designations": {
+        "hip-105269-component-b": [
+          "V1334 Cyg B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-105269-component-b": {
+          "id": "hip-105269-component-b",
+          "name": "V1334 Cyg B",
+          "raw_astrometry": {
+            "ra_deg": 319.84241313694,
+            "dec_deg": 38.23746356268,
+            "parallax_mas": 1.0831,
+            "parallax_error_mas": 0.0738,
+            "pm_ra_cosdec_masyr": 0.924,
+            "pm_ra_error_masyr": 0.013,
+            "pm_dec_masyr": -2.453,
+            "pm_dec_error_masyr": 0.014,
+            "radial_velocity_kms": -1.8,
+            "radial_velocity_error_kms": 0.1,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "2000AJ....119.3050E; SB9 systemic velocity"
+          }
+        }
+      }
+    },
+    "21198-2621": {
+      "name": "HD 202940",
+      "previousSystemId": "orb6-21198-2621-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-21198-2621-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 Tok2024a: MSC orb.tsv cites it (A,B)"
+      }
+    },
+    "21552-6153": {
+      "name": "HD 207964",
+      "previousSystemId": "spectroscopic-hip-108195",
+      "previousRule": "composite",
+      "componentIds": {
+        "B": "hip-108195-component-b"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf; no class-F leaf"
+      },
+      "spectralTypes": {
+        "B": {
+          "value": "F5(V)",
+          "previousStarId": "hip-108195-component-b",
+          "evidence": "B (V 6.8, 0.28\") is the only companion bright enough for the composite F0(V)+F5(V); C is V 15.3."
+        }
+      },
+      "designations": {
+        "hip-108195-component-b": [
+          "HD 207964 B"
+        ]
+      },
+      "retainedPreviousRecords": {
+        "hip-108195-component-b": {
+          "id": "hip-108195-component-b",
+          "name": "HD 207964 B",
+          "raw_astrometry": {
+            "ra_deg": 328.797475722181,
+            "dec_deg": -61.886609630460725,
+            "parallax_mas": 21.52,
+            "parallax_error_mas": 0.41,
+            "pm_ra_cosdec_masyr": 44.5,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -91.07,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 23.46,
+            "radial_velocity_error_kms": 0.2,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "2021A&A...645A..30Z"
+          }
+        }
+      }
+    },
+    "22375+3923": {
+      "name": "BD+38 4818",
+      "previousSystemId": "orb6-22375+3923-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-22375+3923-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R1 ORB6 MnA2019: MSC subsystem period matches 6295.45 d (A,B)"
+      }
+    },
+    "23019+4220": {
+      "name": "Alfarasalkamil",
+      "previousSystemId": "sb9-1415",
+      "previousRule": "sb9",
+      "componentIds": {
+        "B": "sb9-1415-ab"
+      },
+      "componentEvidence": {
+        "B": "R3 nearest MSC leaf of class A (A2p vs MSC A2p?)"
+      },
+      "withheldSb9": {
+        "id": "1415",
+        "reason": "MSC marks Aa,Ab (S1?, 23.5 yr, the SB9 1415 orbit of grade 1) spurious (X); its A2p is the visual B."
+      },
+      "retainedPreviousRecords": {
+        "sb9-1415-ab": {
+          "id": "sb9-1415-ab",
+          "name": "Alfarasalkamil Ab",
+          "raw_astrometry": {
+            "ra_deg": 345.4802708143367,
+            "dec_deg": 42.32601551823333,
+            "parallax_mas": 9.3051,
+            "parallax_error_mas": 0.5782,
+            "pm_ra_cosdec_masyr": 20.461,
+            "pm_ra_error_masyr": 0.017,
+            "pm_dec_masyr": 1.014,
+            "pm_dec_error_masyr": 0.023,
+            "radial_velocity_kms": -14.0,
+            "radial_velocity_error_kms": 0.5,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "1993BICDS..43....5T"
+          }
+        }
+      }
+    },
+    "23340+3120": {
+      "name": "72 Peg",
+      "previousSystemId": "orb6-23340+3120-a-b",
+      "previousRule": "orb6",
+      "componentIds": {
+        "B": "orb6-23340+3120-a-b-b"
+      },
+      "componentEvidence": {
+        "B": "R0b individual SIMBAD object * 72 Peg B"
+      },
+      "retainedPreviousRecords": {
+        "orb6-23340+3120-a-b-b": {
+          "id": "orb6-23340+3120-a-b-b",
+          "name": "72 Peg B",
+          "raw_astrometry": {
+            "ra_deg": 353.4882829708507,
+            "dec_deg": 31.325279392363257,
+            "parallax_mas": 5.94,
+            "parallax_error_mas": 0.45,
+            "pm_ra_cosdec_masyr": 50.81,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": -17.46,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": -24.71,
+            "radial_velocity_error_kms": 0.22,
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2007A&A...474..653V; proper motion 2007A&A...474..653V",
+            "radial_velocity_ref": "2005A&A...430..165F"
+          }
+        }
+      }
+    }
+  }
+}

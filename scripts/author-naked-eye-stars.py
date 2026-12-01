@@ -23,6 +23,7 @@ from astropy.coordinates import SkyCoord, get_constellation
 import astropy.units as units
 
 from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, normalized_id, number
+from catalog_sources.shared_objects import adopt_shared_object
 from catalog_sources.snapshots import sha256, verify_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -365,6 +366,8 @@ def build():
             **({"systemAstrometry": {"simbadId": item["system"]["parent_id"], "simbadType": item["system"]["otype"],
                                      "scope": "SIMBAD hierarchy parent; parallax, proper motion and radial velocity of the unresolved system"}} if item["system"] else {}),
         }
+        # A shared review corrects this catalog's own rows as well (Bunda's contradicted K0III).
+        adopt_shared_object(row, provenance[identifier])
     # A Lacaille letter can equal a variable-star name (* V Pup, V* V Pup); the letter star takes its HD name.
     names = [row["name"] for row in rows]
     for row, item in zip(rows, new):
