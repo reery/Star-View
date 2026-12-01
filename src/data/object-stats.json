@@ -91984,7 +91984,7 @@
     "hip-106786": {
       "subtypes": [
         "Spectroscopic binary",
-        "Giant"
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "* ksi Aqr",
@@ -109251,7 +109251,6 @@
     },
     "hip-16042": {
       "subtypes": [
-        "Cataclysmic variable",
         "RS CVn variable",
         "Spectroscopic binary",
         "Subgiant"
@@ -135293,7 +135292,8 @@
     "hip-35363": {
       "subtypes": [
         "Be star",
-        "Eruptive variable"
+        "Eruptive variable",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "* ups01 Pup",

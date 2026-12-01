@@ -25,6 +25,8 @@ export interface StellarOrbit {
   sourceUrl: string
   axisDerivation: { angularAxisArcsec: number; parallaxMas: number | null; parallaxStarId: string | null } | null
   axisSource?: { adoptedDistancePc: number; scope: string }
+  /** The axis comes from model masses through Kepler's third law, not from a measured orbit. */
+  axisModel?: { scope: string }
 }
 
 const solutions = new Map<string, readonly StellarOrbit[]>()
@@ -46,9 +48,14 @@ export function stellarOrbitsForSystem(system: StarSystem): readonly StellarOrbi
   return (solutions.get(system.id) ?? []).filter((orbit) => [...orbit.primaryIds, ...orbit.secondaryIds].every((id) => ids.has(id)))
 }
 
-export function orbitHasGeometry(orbit: StellarOrbit): boolean {
+/** Size and shape suffice for the face-on view, which needs no orientation. */
+export function orbitHasPlaneGeometry(orbit: StellarOrbit): boolean {
   return orbit.semiMajorAxisAu !== null && orbit.semiMajorAxisAu > 0
     && orbit.eccentricity !== null && orbit.eccentricity >= 0 && orbit.eccentricity < 1
+}
+
+export function orbitHasGeometry(orbit: StellarOrbit): boolean {
+  return orbitHasPlaneGeometry(orbit)
     && orbit.inclinationDeg !== null && orbit.nodeDeg !== null && orbit.argumentDeg !== null
     // A primary-only spectroscopic argument is not a secondary relative orbit.
     && (orbit.catalog === 'ORB6' || orbit.argumentComponent !== null)
@@ -110,7 +117,17 @@ export function eccentricAnomaly(meanAnomaly: number, eccentricity: number): num
 export interface BinaryPair {
   name: string
   stars: readonly [Star, Star]
+  /** Measured mass, or the published model mass (with its scope) where none is measured. */
+  masses: readonly [PairMass, PairMass]
   orbit: StellarOrbit & { semiMajorAxisAu: number; eccentricity: number }
+}
+
+export interface PairMass { value: number; modelScope: string | null }
+
+function pairMass(star: Star): PairMass | null {
+  if (star.mass_solar && star.mass_solar > 0) return { value: star.mass_solar, modelScope: null }
+  const model = star.compact?.mass_model ?? star.stellar_observations?.mass_model
+  return model && model.value_solar > 0 ? { value: model.value_solar, modelScope: model.scope } : null
 }
 
 export function binaryForOrbit(system: StarSystem, orbit: StellarOrbit): BinaryPair | null {
@@ -120,6 +137,8 @@ export function binaryForOrbit(system: StarSystem, orbit: StellarOrbit): BinaryP
     || axis === null || !(axis > 0) || eccentricity === null || !(eccentricity >= 0 && eccentricity < 1)) return null
   const star = (id: string) => system.components.find(({ star }) => (starComponentIdentity(star.id)?.canonicalStarId ?? star.id) === id)?.star
   const primary = star(orbit.primaryIds[0]!), secondary = star(orbit.secondaryIds[0]!)
-  if (!primary?.mass_solar || !secondary?.mass_solar || primary.mass_solar <= 0 || secondary.mass_solar <= 0) return null
-  return { name: `${system.name} ${orbit.primary}–${orbit.secondary}`, stars: [primary, secondary], orbit: { ...orbit, semiMajorAxisAu: axis, eccentricity } }
+  const masses = primary && secondary ? [pairMass(primary), pairMass(secondary)] as const : null
+  if (!masses?.[0] || !masses[1]) return null
+  return { name: `${system.name} ${orbit.primary}–${orbit.secondary}`, stars: [primary!, secondary!], masses: [masses[0], masses[1]],
+    orbit: { ...orbit, semiMajorAxisAu: axis, eccentricity } }
 }

@@ -123,6 +123,14 @@ def main():
     for line in msc['tables']['orb.tsv']:
         row = [s.strip() for s in line.split('|')]
         msc_orbits[row[0]].append(row)
+    msc_subsystems = collections.defaultdict(list)
+    for line in msc['tables']['sys.tsv']:
+        row = [s.strip() for s in line.split('|')]
+        msc_subsystems[row[0]].append(row)
+
+    def msc_years(row):
+        value = number(row[5])
+        return value * {'d': 1 / 365.25, 'y': 1, 'k': 1000, 'M': 1e6}.get(row[6], 0) if value else None
 
     # Flat app labels differ from the WDS hierarchy in these reviewed systems.
     # Source membership and scope evidence are recorded in the system manifest
@@ -241,6 +249,15 @@ def main():
         # the flat labels in their component-resolved literature/catalog cards).
         if sid in ['mu-cassiopeiae', 'chi-draconis', 'iota-pegasi', 'spectroscopic-hip-14328'] and pair == 'Aa,Ab':
             first, second = 'A', 'B'
+        # ORB6 keeps older WDS labels in some MSC hierarchies (Eta Ori "Aa,Ab", 9.4 yr, is MSC Aab-Ac; its Aa-Ab is 8 d).
+        # A labelled pair whose MSC period is off by over a factor two moves to the one MSC subsystem with this period (25%).
+        labelled = [row for row in msc_subsystems[sid[4:]] if sid.startswith('msc-') and (row[1], row[2]) == (first, second) and msc_years(row)]
+        if labelled and not 0.5 < period * factor / msc_years(labelled[0]) < 2:
+            matching = [row for row in msc_subsystems[sid[4:]] if msc_years(row) and 0.8 < period * factor / msc_years(row) < 1.25]
+            if len(matching) == 1:
+                reconciled.append({'systemId': sid, 'catalog': 'ORB6', 'sourcePair': f'{first},{second}', 'adoptedPair': f'{matching[0][1]},{matching[0][2]}',
+                                   'reference': reference, 'evidence': 'MSC sys.tsv period of the labelled pair differs over a factor two; only this MSC subsystem has the ORB6 period'})
+                first, second = matching[0][1], matching[0][2]
         epoch = number(line[162:174])
         epoch_unit = line[174:175]
         if epoch is not None and epoch_unit == 'c':
@@ -316,6 +333,17 @@ def main():
         if not period:
             continue
         first, second = (component['label'] for component in system['components'][:2])
+        if sid.startswith('msc-'):
+            # The first two MSC components may be another level (HD 895: SB9 1503 is Ca-Cb, not A-B). MSC orb.tsv
+            # cites the SB9 orbit it scopes; otherwise its subsystem with the same period (2%) names the pair.
+            scoped = {row[1] for row in msc_orbits[sid[4:]] if re.search(rf"\bSB9_{system['sb9Id']}\b", row[14]) and ',' in row[1]}
+            if not scoped:
+                scoped = {f'{row[1]},{row[2]}' for row in msc_subsystems[sid[4:]] if msc_years(row) and math.isclose(msc_years(row) * 365.25, period, rel_tol=0.02)}
+            if len(scoped) != 1:
+                rejected.append({'systemId': sid, 'pair': ' | '.join(sorted(scoped)), 'reason': 'SB9 orbit matches no single MSC subsystem',
+                                 'reference': f"SB9 system {system['sb9Id']}"})
+                continue
+            first, second = next(iter(scoped)).split(',')
         eccentricity = number(best['eccentricity'])
         # A circular orbit has no periastron, so its time marks another phase.
         epoch = number(best['periastron']) if eccentricity and best['periastronFlag'] == '0' else None

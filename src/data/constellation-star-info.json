@@ -1457,16 +1457,29 @@
     },
     "sb9-793": {
       "name": "Leepwal",
-      "introduction": "is Zeta Centauri, a hot blue-white binary in the body of the Centaur, about 382 light-years away. Its primary has nearly 8 times the Sun’s mass and is about 40 million years old.",
+      "introduction": "is Zeta Centauri, a pair of hot blue-white stars in the body of the Centaur, about 382 light-years away. The two stars, estimated at about 9 and 7 times the Sun’s mass, are only about 16 million years old.",
       "wikipedia": "https://en.wikipedia.org/wiki/Zeta_Centauri",
       "sections": [
         {
           "id": "1",
-          "title": "An eight-day partnership",
-          "text": "Spectral lines reveal two stars in an eccentric orbit lasting just over eight days. Their separation is far too small for the unaided eye to distinguish."
+          "title": "Seen apart for the first time",
+          "text": "Antonia Maury published the pair’s eccentric eight-day orbit in 1922, read from their spectral lines alone. Archival 2019 observations with GRAVITY, which combines the light of four 1.8-metre telescopes at ESO’s Paranal Observatory, finally told the two stars apart: they were just 2.2 milliarcseconds apart, about a quarter of Earth’s distance from the Sun. The result was published in 2026.",
+          "source": {
+            "title": "Waisberg & Katz 2026, Research Notes of the AAS",
+            "url": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd"
+          }
         },
         {
           "id": "2",
+          "title": "Headed for a merger",
+          "text": "At closest approach the two stars come within about a tenth of Earth’s distance from the Sun. As the heavier star ages and swells, it will start spilling gas onto its companion at every close passage. That exchange could end with the two stars merging into one.",
+          "source": {
+            "title": "Waisberg & Katz 2026, Research Notes of the AAS",
+            "url": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd"
+          }
+        },
+        {
+          "id": "3",
           "title": "A Marshallese name",
           "text": "In Marshallese tradition, Ļeepwal is the third of the ten sons of Lōktañūr, the star Capella. The IAU approved the name in July 2024."
         }

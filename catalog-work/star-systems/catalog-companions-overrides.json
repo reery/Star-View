@@ -161,6 +161,14 @@
       "sourceUrl": "https://arxiv.org/abs/1405.0924",
       "scope": "Alniyat Aa1; classification",
       "note": "GCVS lists sig Sco as BCEP for the unresolved system; the three pulsation modes are intrinsic to the B1 III primary Aa1 (Tkachenko et al. 2014)."
+    },
+    "hip-110991": {
+      "values": {
+        "spectral_type": "F5Iab:"
+      },
+      "note": "Delta Cep Aa spectrum F5Iab: from the SIMBAD composite F5Iab:+B7-8 (2013AJ....146...93E). The B7-8 part is Delta Cep C (HD 213307, WDS C, its own B7IV record hip-110988), not the unclassified Ab, so the composite's F5Iab: part belongs to the Cepheid Aa.",
+      "source": "SIMBAD sp_type of * del Cep (2013AJ....146...93E); MSC 2026-06-19 hierarchy 22292+5825",
+      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2013AJ....146...93E"
     }
   }
 }

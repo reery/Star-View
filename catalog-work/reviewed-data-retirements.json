@@ -4735,7 +4735,7 @@
       "field": "age_gyr",
       "expectedPrevious": "9.949624",
       "expectedCurrent": "0.85",
-      "reason": "age_gyr: the previous 9.949624 (Gyr) of 9 Cet is rejected by the literature-conflict review (record * 9 Cet). This Gaia DR3 FLAME age contradicts the star's high chromospheric activity (log R'HK = -4.49) and BY Draconis spot modulation (BE Cet, P = 7.3 d). Replaced by the 0.85 Gyr isochrone age of Ram\u00edrez, Mel\u00e9ndez & Asplund 2014 (2014A&A...561A...7R, Table 6). The rejected value stays only in the review ledger."
+      "reason": "age_gyr: the previous 9.949624 (Gyr) of 9 Cet is rejected by the literature-conflict review (record * 9 Cet). This Gaia DR3 FLAME age contradicts the star's high chromospheric activity (log R'HK = -4.49) and BY Draconis spot modulation (BE Cet, P = 7.3 d). Replaced by the 0.85 Gyr isochrone age of Ramírez, Meléndez & Asplund 2014 (2014A&A...561A...7R, Table 6). The rejected value stays only in the review ledger."
     },
     {
       "path": "src/data/catalogs/naked-eye-stars/stars.csv",
@@ -4743,7 +4743,7 @@
       "field": "age_gyr",
       "expectedPrevious": "9.949624",
       "expectedCurrent": "0.85",
-      "reason": "age_gyr: the previous 9.949624 (Gyr) of 9 Cet is rejected by the literature-conflict review (record * 9 Cet). This Gaia DR3 FLAME age contradicts the star's high chromospheric activity (log R'HK = -4.49) and BY Draconis spot modulation (BE Cet, P = 7.3 d). Replaced by the 0.85 Gyr isochrone age of Ram\u00edrez, Mel\u00e9ndez & Asplund 2014 (2014A&A...561A...7R, Table 6). The rejected value stays only in the review ledger."
+      "reason": "age_gyr: the previous 9.949624 (Gyr) of 9 Cet is rejected by the literature-conflict review (record * 9 Cet). This Gaia DR3 FLAME age contradicts the star's high chromospheric activity (log R'HK = -4.49) and BY Draconis spot modulation (BE Cet, P = 7.3 d). Replaced by the 0.85 Gyr isochrone age of Ramírez, Meléndez & Asplund 2014 (2014A&A...561A...7R, Table 6). The rejected value stays only in the review ledger."
     },
     {
       "path": "src/data/catalogs/nearest-1000/stars.csv",
@@ -5841,12 +5841,12 @@
       "field": "subtypes",
       "expectedPrevious": [
         "Spectroscopic binary",
-        "Alpha\u00b2 CVn variable",
+        "Alpha² CVn variable",
         "Subgiant"
       ],
       "expectedCurrent": [
         "Spectroscopic binary",
-        "Alpha\u00b2 CVn variable"
+        "Alpha² CVn variable"
       ],
       "reason": "subtypes: Subgiant came from the MSC spectrum B8IV-, which is the five-character truncation of the star's own B8IV-VHgMn. B8IV-V spans subgiant and main-sequence classes. Retain the full spectrum and the supported binary/variability labels without selecting one evolutionary stage."
     },
@@ -6282,6 +6282,937 @@
       "expectedPrevious": 19.044027433,
       "expectedCurrent": null,
       "reason": "absolute_mag: the previous absolute V 19.04 derived from it came from the MSC 2026-06-19 subsystem magnitude of xi UMa D (WISE J111838.70+312537.9, T8.5). That 18.75 is the 2MASS-system Ks 18.746 +/- 0.150 of Wright et al. 2013 (2013AJ....145...84W), not a V magnitude; a T8.5 dwarf has no measured V. The Ks measurement ships in the near-infrared band data; no V replacement exists."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-20591-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "56 Per B"
+      ],
+      "expectedCurrent": [
+        "WDS J04246+3358Ba"
+      ],
+      "reason": "56 Per B names WDS B, but this record is MSC 04246+3358 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-23221-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "63 Eri B"
+      ],
+      "expectedCurrent": [
+        "WDS J04598-1016Ab"
+      ],
+      "reason": "63 Eri B names WDS B, but this record is MSC 04598-1016 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-9631-component-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Subgiant"
+      ],
+      "expectedCurrent": [],
+      "reason": "Labels derived from the earlier component spectrum F5:IV, which the MSC hierarchy supersedes (G3?).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-64661-component-b",
+      "field": "spectral_type",
+      "expectedPrevious": "B7III",
+      "expectedCurrent": null,
+      "reason": "B7III is the composite part of the eclipsing twin Eta Mus Ab (now carried there); this record is WDS B (SIMBAD eta Mus B).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-64661-component-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Giant"
+      ],
+      "expectedCurrent": [],
+      "reason": "Labels derived from the earlier component spectrum B7III, which the MSC hierarchy supersedes (no type).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-59050-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 105151 B"
+      ],
+      "expectedCurrent": [
+        "WDS J12064-6543Ab1"
+      ],
+      "reason": "HD 105151 B names WDS B, but this record is MSC 12064-6543 Ab1; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-59050-component-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Main-sequence candidate"
+      ],
+      "expectedCurrent": [],
+      "reason": "Labels derived from the earlier component spectrum A7V:, which the MSC hierarchy supersedes (A3).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-56862-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "12 Mus B"
+      ],
+      "expectedCurrent": [
+        "WDS J11395-6524Ba"
+      ],
+      "reason": "12 Mus B names WDS B, but this record is MSC 11395-6524 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-21408-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 29104 B"
+      ],
+      "expectedCurrent": [
+        "WDS J04357+1953Ab"
+      ],
+      "reason": "HD 29104 B names WDS B, but this record is MSC 04357+1953 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-26536",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Main-sequence"
+      ],
+      "expectedCurrent": [
+        "Giant"
+      ],
+      "reason": "Labels derived from the earlier component spectrum A2.5V, which the MSC hierarchy supersedes (G3III).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-26536-component-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Giant"
+      ],
+      "expectedCurrent": [
+        "Main-sequence"
+      ],
+      "reason": "The F6III part of 26 Aur's composite is the giant A (MSC G3III); its giant label and modelled temperature do not describe B (A2V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-26536-component-b",
+      "field": "stellar_observations.modelled_values.temperature_k.status",
+      "expectedPrevious": "model-derived",
+      "expectedCurrent": null,
+      "reason": "The F6III part of 26 Aur's composite is the giant A (MSC G3III); its giant label and modelled temperature do not describe B (A2V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-26536-component-b",
+      "field": "stellar_observations.modelled_values.temperature_k.reference",
+      "expectedPrevious": "Star View class calibration from SIMBAD mesFe_H (2026-11-20)",
+      "expectedCurrent": null,
+      "reason": "The F6III part of 26 Aur's composite is the giant A (MSC G3III); its giant label and modelled temperature do not describe B (A2V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-26536-component-b",
+      "field": "stellar_observations.modelled_values.temperature_k.source_url",
+      "expectedPrevious": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "expectedCurrent": null,
+      "reason": "The F6III part of 26 Aur's composite is the giant A (MSC G3III); its giant label and modelled temperature do not describe B (A2V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-26536-component-b",
+      "field": "stellar_observations.modelled_values.temperature_k.scope",
+      "expectedPrevious": "Median spectroscopic temperature of 71 single SIMBAD stars classified F6III (16–84%: 6,276–6,539 K), not a measurement of this star.",
+      "expectedCurrent": null,
+      "reason": "The F6III part of 26 Aur's composite is the giant A (MSC G3III); its giant label and modelled temperature do not describe B (A2V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-4440-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 5408 B"
+      ],
+      "expectedCurrent": [
+        "WDS J00568+6022Ab1"
+      ],
+      "reason": "HD 5408 B names WDS B, but this record is MSC 00568+6022 Ab1; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-4440-component-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Main-sequence"
+      ],
+      "expectedCurrent": [
+        "Subgiant"
+      ],
+      "reason": "Labels derived from the earlier component spectrum B9VHgMn, which the MSC hierarchy supersedes (B9IV).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-4440-component-c",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 5408 C"
+      ],
+      "expectedCurrent": [
+        "WDS J00568+6022Ab2"
+      ],
+      "reason": "HD 5408 C names WDS C, but this record is MSC 00568+6022 Ab2; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-92027-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 173495 B"
+      ],
+      "expectedCurrent": [
+        "WDS J18455+0530Ba"
+      ],
+      "reason": "HD 173495 B names WDS B, but this record is MSC 18455+0530 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-38106-component-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Subgiant candidate"
+      ],
+      "expectedCurrent": [
+        "Main-sequence"
+      ],
+      "reason": "Labels derived from the earlier component spectrum A0IV:, which the MSC hierarchy supersedes (A4V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-3951-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 4775 B"
+      ],
+      "expectedCurrent": [
+        "WDS J00507+6415Ba"
+      ],
+      "reason": "HD 4775 B names WDS B, but this record is MSC 00507+6415 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 157978 B"
+      ],
+      "expectedCurrent": [
+        "WDS J17263+0736Aa2"
+      ],
+      "reason": "HD 157978 B names WDS B, but this record is MSC 17263+0736 Aa2; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-c",
+      "field": "temperature_k",
+      "expectedPrevious": 5753,
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (gG4).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-c",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 157978 C"
+      ],
+      "expectedCurrent": [
+        "WDS J17263+0736Ab"
+      ],
+      "reason": "HD 157978 C names WDS C, but this record is MSC 17263+0736 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-c",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Giant"
+      ],
+      "expectedCurrent": [],
+      "reason": "Labels derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (gG4).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-c",
+      "field": "stellar_observations.modelled_values.temperature_k.status",
+      "expectedPrevious": "model-derived",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (gG4).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-c",
+      "field": "stellar_observations.modelled_values.temperature_k.reference",
+      "expectedPrevious": "Star View class calibration from SIMBAD mesFe_H (2026-11-20)",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (gG4).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-c",
+      "field": "stellar_observations.modelled_values.temperature_k.source_url",
+      "expectedPrevious": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (gG4).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-85333-component-c",
+      "field": "stellar_observations.modelled_values.temperature_k.scope",
+      "expectedPrevious": "Median spectroscopic temperature of 35 single SIMBAD stars classified G0III (16–84%: 5,542–6,106 K), not a measurement of this star.",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (gG4).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-26063-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "VV Ori B"
+      ],
+      "expectedCurrent": [
+        "WDS J05335-0109Ab"
+      ],
+      "reason": "VV Ori B names WDS B, but this record is MSC 05335-0109 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-92833-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 175635 B"
+      ],
+      "expectedCurrent": [
+        "WDS J18549+3358Ab"
+      ],
+      "reason": "HD 175635 B names WDS B, but this record is MSC 18549+3358 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-97091-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 186519 B"
+      ],
+      "expectedCurrent": [
+        "WDS J19439+2708Ba"
+      ],
+      "reason": "HD 186519 B names WDS B, but this record is MSC 19439+2708 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-97150-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "SU Cyg B"
+      ],
+      "expectedCurrent": [
+        "WDS J19448+2916Ab1"
+      ],
+      "reason": "SU Cyg B names WDS B, but this record is MSC 19448+2916 Ab1; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-31646-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "Plaskett star B"
+      ],
+      "expectedCurrent": [
+        "WDS J06374+0608Aa2"
+      ],
+      "reason": "Plaskett star B names WDS B, but this record is MSC 06374+0608 Aa2; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-81702-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 150136 B"
+      ],
+      "expectedCurrent": [
+        "WDS J16413-4846Aa2"
+      ],
+      "reason": "HD 150136 B names WDS B, but this record is MSC 16413-4846 Aa2; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-81702-component-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Subgiant"
+      ],
+      "expectedCurrent": [],
+      "reason": "Labels derived from the earlier component spectrum O6IV, which the MSC hierarchy supersedes (O5.5).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "cns5-3195-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "BD+36 2322 B"
+      ],
+      "expectedCurrent": [
+        "WDS J12576+3514Ba"
+      ],
+      "reason": "BD+36 2322 B names WDS B, but this record is MSC 12576+3514 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "cns5-0206-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "FF And B"
+      ],
+      "expectedCurrent": [
+        "WDS J00428+3533Ab"
+      ],
+      "reason": "FF And B names WDS B, but this record is MSC 00428+3533 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "orb6-02225-2349-a-b-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J02225-2349B"
+      ],
+      "expectedCurrent": [
+        "WDS J02225-2349Ba"
+      ],
+      "reason": "WDS J02225-2349B names WDS B, but this record is MSC 02225-2349 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "orb6-03128-0112-a-b-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J03128-0112B"
+      ],
+      "expectedCurrent": [
+        "WDS J03128-0112Ba"
+      ],
+      "reason": "WDS J03128-0112B names WDS B, but this record is MSC 03128-0112 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "orb6-14035+1047-a-b-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J14035+1047B"
+      ],
+      "expectedCurrent": [
+        "WDS J14035+1047Ab"
+      ],
+      "reason": "WDS J14035+1047B names WDS B, but this record is MSC 14035+1047 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "orb6-15440+0231-a-b-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J15440+0231B"
+      ],
+      "expectedCurrent": [
+        "WDS J15440+0231Ba"
+      ],
+      "reason": "WDS J15440+0231B names WDS B, but this record is MSC 15440+0231 Ba; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "orb6-20396+0458-a-b-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J20396+0458B"
+      ],
+      "expectedCurrent": [
+        "WDS J20396+0458Ab"
+      ],
+      "reason": "WDS J20396+0458B names WDS B, but this record is MSC 20396+0458 Ab; the earlier automatic label did not follow WDS.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-1107-ab",
+      "field": "temperature_k",
+      "expectedPrevious": 6010,
+      "expectedCurrent": null,
+      "reason": "SB9 1107 is single-lined; F8Ia is part of the Cepheid FF Aql's own spectral range (F5Ia-F8Ia), not a companion spectrum. Values derived from it (supergiant label, modelled temperature) describe no star.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-1107-ab",
+      "field": "spectral_type",
+      "expectedPrevious": "F8Ia",
+      "expectedCurrent": null,
+      "reason": "SB9 1107 is single-lined; F8Ia is part of the Cepheid FF Aql's own spectral range (F5Ia-F8Ia), not a companion spectrum. Values derived from it (supergiant label, modelled temperature) describe no star.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-1107-ab",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Supergiant"
+      ],
+      "expectedCurrent": [],
+      "reason": "SB9 1107 is single-lined; F8Ia is part of the Cepheid FF Aql's own spectral range (F5Ia-F8Ia), not a companion spectrum. Values derived from it (supergiant label, modelled temperature) describe no star.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-1107-ab",
+      "field": "stellar_observations.modelled_values.temperature_k.status",
+      "expectedPrevious": "model-derived",
+      "expectedCurrent": null,
+      "reason": "SB9 1107 is single-lined; F8Ia is part of the Cepheid FF Aql's own spectral range (F5Ia-F8Ia), not a companion spectrum. Values derived from it (supergiant label, modelled temperature) describe no star.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-1107-ab",
+      "field": "stellar_observations.modelled_values.temperature_k.reference",
+      "expectedPrevious": "Star View class calibration from SIMBAD mesFe_H (2026-11-20)",
+      "expectedCurrent": null,
+      "reason": "SB9 1107 is single-lined; F8Ia is part of the Cepheid FF Aql's own spectral range (F5Ia-F8Ia), not a companion spectrum. Values derived from it (supergiant label, modelled temperature) describe no star.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-1107-ab",
+      "field": "stellar_observations.modelled_values.temperature_k.source_url",
+      "expectedPrevious": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "expectedCurrent": null,
+      "reason": "SB9 1107 is single-lined; F8Ia is part of the Cepheid FF Aql's own spectral range (F5Ia-F8Ia), not a companion spectrum. Values derived from it (supergiant label, modelled temperature) describe no star.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-1107-ab",
+      "field": "stellar_observations.modelled_values.temperature_k.scope",
+      "expectedPrevious": "Median spectroscopic temperature of 12 single SIMBAD stars classified F8I (16–84%: 5,764–6,337 K), not a measurement of this star.",
+      "expectedCurrent": null,
+      "reason": "SB9 1107 is single-lined; F8Ia is part of the Cepheid FF Aql's own spectral range (F5Ia-F8Ia), not a companion spectrum. Values derived from it (supergiant label, modelled temperature) describe no star.",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-97849",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Main-sequence"
+      ],
+      "expectedCurrent": [],
+      "reason": "Labels derived from the earlier component spectrum A2V, which the MSC hierarchy supersedes (A2IV-V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-113726",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Giant"
+      ],
+      "expectedCurrent": [
+        "Be star",
+        "Spectroscopic binary",
+        "Eruptive variable"
+      ],
+      "reason": "Labels derived from the earlier component spectrum B6IIIpe, which the MSC hierarchy supersedes (B6IV/V_sh).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-43413",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Giant"
+      ],
+      "expectedCurrent": [
+        "Supergiant"
+      ],
+      "reason": "Labels derived from the earlier component spectrum B0III, which the MSC hierarchy supersedes (B1Ib).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "sb9-2001-ab",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Supergiant"
+      ],
+      "expectedCurrent": [
+        "Main-sequence"
+      ],
+      "reason": "Labels derived from the earlier component spectrum G2Ib, which the MSC hierarchy supersedes (F5V).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-84934",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Giant"
+      ],
+      "expectedCurrent": [
+        "Subgiant"
+      ],
+      "reason": "Labels derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (G0IVHdel-1).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-84934",
+      "field": "stellar_observations.modelled_values.temperature_k.status",
+      "expectedPrevious": "model-derived",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (G0IVHdel-1).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-84934",
+      "field": "stellar_observations.modelled_values.temperature_k.reference",
+      "expectedPrevious": "Star View class calibration from SIMBAD mesFe_H (2026-11-20)",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (G0IVHdel-1).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-84934",
+      "field": "stellar_observations.modelled_values.temperature_k.source_url",
+      "expectedPrevious": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (G0IVHdel-1).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-84934",
+      "field": "stellar_observations.modelled_values.temperature_k.scope",
+      "expectedPrevious": "Median spectroscopic temperature of 35 single SIMBAD stars classified G0III (16–84%: 5,542–6,106 K), not a measurement of this star.",
+      "expectedCurrent": null,
+      "reason": "Modelled temperature derived from the earlier component spectrum G0III, which the MSC hierarchy supersedes (G0IVHdel-1).",
+      "reconciliation": "msc-batch-20261126"
+    },
+    {
+      "path": "src/data/catalogs/western-constellation-stars/stars.csv",
+      "id": "hip-26727",
+      "field": "temperature_k",
+      "expectedPrevious": "17188",
+      "expectedCurrent": "31000",
+      "reason": "temperature_k: the previous 17188 K of Alnitak came from the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727); far too cool for an O9.7 supergiant. The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/catalogs/western-constellation-stars/stars.csv",
+      "id": "hip-26727",
+      "field": "luminosity_solar",
+      "expectedPrevious": "30118.900",
+      "expectedCurrent": "",
+      "reason": "luminosity_solar: the previous 30118.9 of Alnitak came from the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727). The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/catalogs/western-constellation-stars/stars.csv",
+      "id": "hip-26727",
+      "field": "radius_solar",
+      "expectedPrevious": "19.5714",
+      "expectedCurrent": "",
+      "reason": "radius_solar: the previous 19.5714 of Alnitak was derived by Stefan-Boltzmann scaling from the temperature and luminosity of the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727). The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "hip-26727",
+      "field": "temperature_k",
+      "expectedPrevious": "17188",
+      "expectedCurrent": "31000",
+      "reason": "temperature_k: the previous 17188 K of Alnitak came from the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727); far too cool for an O9.7 supergiant. The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "hip-26727",
+      "field": "luminosity_solar",
+      "expectedPrevious": "30118.900",
+      "expectedCurrent": "",
+      "reason": "luminosity_solar: the previous 30118.9 of Alnitak came from the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727). The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "hip-26727",
+      "field": "radius_solar",
+      "expectedPrevious": "19.5714",
+      "expectedCurrent": "",
+      "reason": "radius_solar: the previous 19.5714 of Alnitak was derived by Stefan-Boltzmann scaling from the temperature and luminosity of the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727). The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "bright-alnitak",
+      "field": "temperature_k",
+      "expectedPrevious": "17188",
+      "expectedCurrent": 31000.0,
+      "reason": "temperature_k: the previous 17188 K of Alnitak came from the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727); far too cool for an O9.7 supergiant. Retained on Alnitak Aa as the retired bright-star catalog record; shipped records strip it. Aa adopts 31000 K from the component literature review. The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "bright-alnitak",
+      "field": "luminosity_solar",
+      "expectedPrevious": "30118.900",
+      "expectedCurrent": null,
+      "reason": "luminosity_solar: the previous 30118.9 of Alnitak came from the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727). Retained on Alnitak Aa as the retired bright-star catalog record; shipped records strip it. Aa adopts 31000 K from the component literature review. The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "bright-alnitak",
+      "field": "radius_solar",
+      "expectedPrevious": "19.5714",
+      "expectedCurrent": null,
+      "reason": "radius_solar: the previous 19.5714 of Alnitak was derived by Stefan-Boltzmann scaling from the temperature and luminosity of the McDonald et al. 2012 broadband SED fit (2012MNRAS.427..343M, HIP 26727). Retained on Alnitak Aa as the retired bright-star catalog record; shipped records strip it. Aa adopts 31000 K from the component literature review. The hot-star temperature review (record * zet Ori) rejects that fit in favour of 31000 K (2024A&A...687A.228D, * zet Ori A) and withholds its dependent fields instead of mixing them with the new temperature. The original value remains in the review ledger, catalog provenance and frozen McDonald snapshot."
+    },
+    {
+      "path": "src/data/catalogs/western-constellation-stars/stars.csv",
+      "id": "hip-26311",
+      "field": "mass_solar",
+      "expectedPrevious": "23.61",
+      "expectedCurrent": "",
+      "reason": "mass_solar: the previous 23.61 of Alnilam is the Hohle et al. 2010 single-star evolutionary-model median (2010AN....331..349H), inherited from the discarded bright-star catalog. It rests on the rejected Hipparcos distance (606 pc instead of 384 pc). No accurate replacement exists: the fitted 28.42 +/- 2.0 of Oplištilová et al. 2025 (arXiv:2507.02276, Table 5) is a model parameter tied to the adopted log g and distance, shown greyed as stellar_observations.mass_model; the original value remains in the frozen catalog-work/bright-stars/massive.csv snapshot."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "hip-26311",
+      "field": "mass_solar",
+      "expectedPrevious": "23.61",
+      "expectedCurrent": "",
+      "reason": "mass_solar: the previous 23.61 of Alnilam is the Hohle et al. 2010 single-star evolutionary-model median (2010AN....331..349H), inherited from the discarded bright-star catalog. It rests on the rejected Hipparcos distance (606 pc instead of 384 pc). No accurate replacement exists: the fitted 28.42 +/- 2.0 of Oplištilová et al. 2025 (arXiv:2507.02276, Table 5) is a model parameter tied to the adopted log g and distance, shown greyed as stellar_observations.mass_model; the original value remains in the frozen catalog-work/bright-stars/massive.csv snapshot."
+    },
+    {
+      "path": "src/data/object-stats.json",
+      "id": "hip-16042",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Cataclysmic variable",
+        "RS CVn variable",
+        "Spectroscopic binary",
+        "Subgiant"
+      ],
+      "expectedCurrent": [
+        "RS CVn variable",
+        "Spectroscopic binary",
+        "Subgiant"
+      ],
+      "reason": "subtypes: SIMBAD class Cataclysmic variable withheld by the GCVS contradiction rule (scripts/catalog_sources/classification.py gcvs_contradicted). GCVS classifies UX Ari as RS (RS CVn variable): a detached, chromospherically active K0IV binary with no accreting white dwarf, so it cannot be a cataclysmic variable. sourceTypes keeps every SIMBAD code."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-16042",
+      "field": "catalog_sources.naked-eye-stars.subtypes",
+      "expectedPrevious": [
+        "Cataclysmic variable",
+        "RS CVn variable",
+        "Spectroscopic binary",
+        "Subgiant"
+      ],
+      "expectedCurrent": [
+        "RS CVn variable",
+        "Spectroscopic binary",
+        "Subgiant"
+      ],
+      "reason": "catalog_sources.naked-eye-stars.subtypes: SIMBAD class Cataclysmic variable withheld by the GCVS contradiction rule (scripts/catalog_sources/classification.py gcvs_contradicted). GCVS classifies UX Ari as RS (RS CVn variable): a detached, chromospherically active K0IV binary with no accreting white dwarf, so it cannot be a cataclysmic variable. sourceTypes keeps every SIMBAD code."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-30122",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Cepheid variable",
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "expectedCurrent": null,
+      "reason": "subtypes: SIMBAD class Cepheid variable on Furud's western-constellation record retained from before the 2026-10-26 temperature review (catalog-work/shared-enrichment/reviewed-objects.json, * zet CMa retainedCatalogSources). Furud is B2.5V; a Cepheid must be an F-K supergiant or giant, and GCVS does not list it. The current record already withholds it (Pulsating variable). Retained on Furud Aa as the earlier catalog record; shipped records strip it. sourceTypes keeps every SIMBAD code."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "hip-106786",
+      "field": "spectral_type",
+      "expectedPrevious": "K0III",
+      "expectedCurrent": "A7V",
+      "reason": "spectral_type: Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/object-stats.json",
+      "id": "hip-106786",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Spectroscopic binary",
+        "Giant"
+      ],
+      "expectedCurrent": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "reason": "subtypes: the Giant label came only from the contradicted K0III. Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "spectral_type",
+      "expectedPrevious": "K0III",
+      "expectedCurrent": "A7V",
+      "reason": "spectral_type: Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Spectroscopic binary",
+        "Giant"
+      ],
+      "expectedCurrent": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "reason": "subtypes: the Giant label came only from the contradicted K0III. Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "temperature_k",
+      "expectedPrevious": 4810,
+      "expectedCurrent": 7925,
+      "reason": "temperature_k: the K0III class calibration, not a measurement. Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "stellar_observations.modelled_values.temperature_k.status",
+      "expectedPrevious": "model-derived",
+      "expectedCurrent": null,
+      "reason": "The modelled temperature is the K0III class calibration. Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "stellar_observations.modelled_values.temperature_k.reference",
+      "expectedPrevious": "Star View class calibration from SIMBAD mesFe_H (2026-11-20)",
+      "expectedCurrent": null,
+      "reason": "The modelled temperature is the K0III class calibration. Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "stellar_observations.modelled_values.temperature_k.source_url",
+      "expectedPrevious": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "expectedCurrent": null,
+      "reason": "The modelled temperature is the K0III class calibration. Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "stellar_observations.modelled_values.temperature_k.scope",
+      "expectedPrevious": "Median spectroscopic temperature of 2,419 single SIMBAD stars classified K0III (16–84%: 4,689–4,958 K), not a measurement of this star.",
+      "expectedCurrent": null,
+      "reason": "The modelled temperature is the K0III class calibration. Bunda (xi Aqr) is A7V: every classification except Houk & Swift 1999 (1999MSS...C05....0H, SIMBAD's adopted K0III), the colours (B-V 0.17, V-K 0.44), both measured temperatures (7691 K, 2003A&A...398.1121E; 7925 K, 2012A&A...537A.120Z) and MSC agree. K0III and everything derived from it describe no star (shared review * ksi Aqr in catalog-work/shared-enrichment/reviewed-objects.json)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-106786",
+      "field": "catalog_sources.naked-eye-stars.subtypes",
+      "expectedPrevious": [
+        "Spectroscopic binary",
+        "Giant"
+      ],
+      "expectedCurrent": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "reason": "catalog_sources.naked-eye-stars.subtypes: the Giant label came only from SIMBAD's contradicted K0III (1999MSS...C05....0H). Bunda (xi Aqr) is A7V: every other classification, the colours (B-V 0.17, V-K 0.44), both measured temperatures and MSC agree (shared review * ksi Aqr)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-62561-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "HD 112014 B"
+      ],
+      "expectedCurrent": [
+        "HD 112014 Bb"
+      ],
+      "reason": "HD 112014 B names WDS J12492+8325B, which is HD 112014 itself; WDS A is HD 112028 (hip-62572). This record is the secondary of the double-lined pair inside B (SB9 743), so the reviewed composite label is Bb; the earlier automatic label did not follow WDS."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-99675-component-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "31 Cyg B"
+      ],
+      "expectedCurrent": [
+        "31 Cyg Ab"
+      ],
+      "reason": "31 Cyg B names a WDS B star of J20136+4644, but this record is the companion of the eclipsing pair inside A (WDS J20136+4644Aa,Ab; SB9 1215), so the reviewed composite label is Ab; the earlier automatic label did not follow WDS."
     }
   ],
   "recordRetirements": [

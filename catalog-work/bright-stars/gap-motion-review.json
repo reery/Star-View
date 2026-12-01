@@ -5336,6 +5336,41 @@
         "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
       },
       "scope": "Approximate shared system motion for confirmed members only. Published gamma where identified; otherwise the existing compiled parent/member RV is a proxy that may contain orbital, pulsation, wind, or gravitational shifts. Measurement uncertainty does not bound those effects. Existing individual RVs and existing velocity vectors are preserved; no orbital phase is modeled."
+    },
+    {
+      "systemId": "msc-02422+4012",
+      "expectedName": "12 Per",
+      "expectedComponents": {
+        "cns5-0679": "A",
+        "orb6-02422+4012-a-b-b": "B"
+      },
+      "targetIds": [
+        "cns5-0679",
+        "orb6-02422+4012-a-b-b"
+      ],
+      "donorStarId": "cns5-0679",
+      "valueKms": -23.0346,
+      "uncertaintyKms": 0.042,
+      "reference": "Pourbaix 2000, A&AS 145, 215 (SB9 system 136, orbit 2, grade 5); 2000A&AS..145..215P",
+      "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?136",
+      "status": "published-systemic",
+      "sourceDetail": "Most precise of the frozen SB9 orbits: Barlow et al. 1998 give -22.93 +/- 0.05 km/s and Duquennoy & Mayor 1991 -22.78 +/- 0.12 km/s.",
+      "scope": "Approximate shared system motion for confirmed members only. Published gamma where identified; otherwise the existing compiled parent/member RV is a proxy that may contain orbital, pulsation, wind, or gravitational shifts. Measurement uncertainty does not bound those effects. Existing individual RVs and existing velocity vectors are preserved; no orbital phase is modeled.",
+      "motionInputs": {
+        "ra_deg": 40.56203540720429,
+        "dec_deg": 40.193122971188636,
+        "parallax_mas": 41.79624920056481,
+        "parallax_error_mas": 0.33877292,
+        "pm_ra_cosdec_masyr": -18.648,
+        "pm_ra_error_masyr": 0.034,
+        "pm_dec_masyr": -183.861,
+        "pm_dec_error_masyr": 0.024,
+        "radial_velocity_kms": -23.0346,
+        "radial_velocity_error_kms": 0.042,
+        "epoch": 2016.0,
+        "astrometry_ref": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+        "radial_velocity_ref": "2000A&AS..145..215P (SB9 136, orbit 2); shared systemic velocity approximation"
+      }
     }
   ]
 }

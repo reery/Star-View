@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-26",
+  "object": {
+    "name": "Kappa Peg",
+    "identifiers": [
+      "kappa Peg",
+      "HD 206901",
+      "HIP 107354",
+      "HR 8315",
+      "WDS J21446+2539"
+    ],
+    "hierarchy": "Visual pair A-B (P = 11.6 yr, 0.24\") whose B is a 6-day single-lined spectroscopic pair Ba-Bb; MSC 21446+2539. The light centre of B wobbles around Ba-Bb, which with the single-lined velocities gives all three masses and an orbital parallax."
+  },
+  "sources": {
+    "gardner-2021": {
+      "reference": "Gardner, Monnier, Fekel et al. 2021, AJ 161, 40 (ARMADA I)",
+      "doi": "10.3847/1538-3881/abcf4e",
+      "sourceUrl": "https://arxiv.org/pdf/2012.00778v1",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "261c81b052e60d288a44cfa99408f8f5c48548448c9cb5a0ef82529fffefb03a",
+      "method": "CHARA/MIRC-X astrometry of the A-B orbit and the B wobble (etalon wavelength calibration), combined with PHASES astrometry and the Muterspaugh et al. (2006) velocities in one MCMC fit with uniform priors.",
+      "labels": "Table 4 note a: keeps the designation of most previous work; the MIRC-X brighter star in H is B (Ba+Bb).",
+      "table5Combined": {
+        "P_days": "4222.420 +/- 0.43",
+        "e": "0.31306 +/- 0.00048",
+        "i_deg": "107.914 +/- 0.015",
+        "a_mas": "236.345 +/- 0.094 (+/-0.25% wavelength)",
+        "P2_days": "5.9714973 +/- 1.4e-6",
+        "i2_deg": "129.49 +/- 0.83",
+        "K_A_kms": "13.19 +/- 0.16",
+        "K_B_kms": "7.48 +/- 0.12",
+        "K_Ba_kms": "42.610 +/- 0.011",
+        "gamma_kms": "-9.27 +/- 0.11",
+        "fluxRatio_A_B_H": "1.332 +/- 0.004",
+        "fluxRatio_A_B_K": "1.1912 +/- 0.0011 (Keck AO, Muterspaugh et al. 2006)",
+        "distance_pc": "33.88 +/- 0.33",
+        "mass_A_Msun": "1.391 +/- 0.044",
+        "mass_Ba_Msun": "1.616 +/- 0.049",
+        "mass_Bb_Msun": "0.835 +/- 0.026"
+      },
+      "table5PhasesRV": {
+        "distance_pc": "34.57 +/- 0.21",
+        "mass_A_Msun": "1.533 +/- 0.050",
+        "mass_Ba_Msun": "1.646 +/- 0.074",
+        "mass_Bb_Msun": "0.825 +/- 0.059",
+        "note": "Muterspaugh et al. (2008) elements after the sign-flip correction"
+      },
+      "section4": {
+        "BbMass": "Text gives 0.814 +/- 0.046 Msun for Bb, which matches neither Table 5 column; the table value is adopted.",
+        "BbFlux": "Bb not detected; a late G or early K dwarf (about 7% of Ba in the near infrared) is considered more likely than a white dwarf because Muterspaugh et al. (2006) saw a third set of lines.",
+        "parallaxCheck": "Orbital distance agrees with Hipparcos 34.2 +/- 0.9 pc (van Leeuwen 2007)."
+      }
+    },
+    "muterspaugh-2008": {
+      "reference": "Muterspaugh, Lane, Fekel et al. 2008, AJ 135, 766",
+      "doi": "10.1088/0004-6256/135/3/766",
+      "sourceUrl": "https://arxiv.org/pdf/0710.2126v1",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "b8a93ee0f8c8e1665edeee864c993b4208977ad1a852bbf59ac323f3bc173110",
+      "section4": "A sign error in the velocity fits of Muterspaugh et al. (2006) misidentified the ascending node and shifted omega by 180 deg; corrected here. Mutual inclinations unaffected.",
+      "table6": {
+        "mass_A_Msun": "1.533 +/- 0.050",
+        "mass_BaBb_Msun": "2.472 +/- 0.078",
+        "massRatio_Bb_Ba": "0.501 +/- 0.049",
+        "lumRatio_Bb_Ba": "0.015 +/- 0.021",
+        "distance_pc": "34.57 +/- 0.21",
+        "mass_Ba_Msun": "1.646 +/- 0.074",
+        "mass_Bb_Msun": "0.825 +/- 0.059",
+        "parallax_mas": "28.93 +/- 0.18"
+      }
+    },
+    "muterspaugh-2006": {
+      "reference": "Muterspaugh, Lane, Konacki et al. 2006, ApJ 636, 1020",
+      "sourceUrl": "https://arxiv.org/pdf/astro-ph/0509406v1",
+      "retrievedOn": "2026-11-26",
+      "documentSha256": "f1988aa5d696e0986417686ea3cbdf8d9408b974f6bdecdf2fa0849fe35ca52a",
+      "use": "Velocities and Keck AO K-band ratio used by both later fits; its own masses are superseded by the 2008 sign-flip correction. Components A and Ba are described as F5 subgiants; system age of order 2.5 Gyr from 1.6 Msun subgiant evolution (Section 6)."
+    }
+  }
+}

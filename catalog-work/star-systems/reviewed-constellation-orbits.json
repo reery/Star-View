@@ -4,7 +4,8 @@
   "sourceUrl": "https://arxiv.org/html/2603.17011",
   "inputSha256": {
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
-    "catalog-work/star-systems/literature-components/49-lib-20261106-selected.json": "9cc3d5902f04b0f680a35ba717b4605a4ff0cc4433c8b712f4c95122615c5acb"
+    "catalog-work/star-systems/literature-components/49-lib-20261106-selected.json": "9cc3d5902f04b0f680a35ba717b4605a4ff0cc4433c8b712f4c95122615c5acb",
+    "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c"
   },
   "orbits": [
     {
@@ -191,6 +192,48 @@
         "periastronEpochDays": 22
       },
       "uncertaintyConvention": "Published standard errors"
+    },
+    {
+      "systemId": "sb9-793",
+      "periodYears": 0.02196851471594798,
+      "semiMajorAxisAu": 0.2,
+      "eccentricity": 0.5,
+      "inclinationDeg": null,
+      "nodeDeg": null,
+      "argumentDeg": 290.0,
+      "periastronEpoch": 29798.46,
+      "epochKind": "JD − 2400000",
+      "grade": null,
+      "catalog": "SB9 + reviewed literature",
+      "reference": "SB9 system 793, orbit 1; 1942ApJ....97..394P; axis Waisberg & Katz 2026",
+      "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?793",
+      "nodeAmbiguous": false,
+      "argumentComponent": "A",
+      "uncertainties": {
+        "periodDays": null,
+        "eccentricity": null,
+        "argumentDeg": null
+      },
+      "sb9Grade": 2.0,
+      "velocitySemiAmplitudesKms": [
+        110.7,
+        159.4
+      ],
+      "primaryIds": [
+        "hip-68002"
+      ],
+      "secondaryIds": [
+        "sb9-793-b"
+      ],
+      "primary": "A",
+      "secondary": "B",
+      "axisDerivation": null,
+      "scope": "SB9 spectroscopic elements unchanged; only the axis is added. Inclination and node are unmeasured: one VLTI/GRAVITY epoch (2019) cannot fix them, and published inclination estimates (28, 60, 90 deg) conflict.",
+      "axisModel": {
+        "scope": "Kepler’s third law with the 15.9 M☉ total of the evolutionary masses and the 8.0-day period (Waisberg & Katz 2026). The axis scales with the cube root of the mass, so a 20% mass error changes it by about 6%. The velocities alone set a minimum of 0.17 AU.",
+        "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+        "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd"
+      }
     }
   ]
 }

@@ -154,6 +154,9 @@ def gcvs_contradicted(label, gcvs, constant):
     # Eclipses are often found after a GCVS "constant" entry (Delta Cas by Hipparcos); they stay.
     if constant:
         return base != "Eclipsing binary" and (base in PULSATING | VARIABLE_CLASSES or "variable" in base.lower())
+    # A GCVS RS CVn or BY Dra binary is detached and chromospherically active; it has no accreting white dwarf (UX Ari).
+    if base == "Cataclysmic variable" and {"RS CVn variable", "BY Draconis variable"} & set(gcvs):
+        return True
     definite = {other for other in gcvs if other in PULSATING}
     # A broader GCVS class (CEP) still allows its subclasses (Type II Cepheid), and a broader SIMBAD class its GCVS subclass.
     related = {base} | IMPLIED_BY.get(base, set()) | {other for other in definite if base in IMPLIED_BY.get(other, set())}

@@ -27,7 +27,13 @@
     "catalog-work/star-systems/literature-components/sb9-20261030-selected.json": "9a9b1612bdcecaba78babfc8db5cc02b728284e58cec7ef3081d2ffa691ba5f3",
     "catalog-work/shared-enrichment/literature/spectroscopy.csv": "85da8f4ab1bef2d73d791b9a72a804fe69173ac3ac84772ddda926759a4afc0e",
     "catalog-work/star-systems/literature-components/49-lib-20261106-selected.json": "9cc3d5902f04b0f680a35ba717b4605a4ff0cc4433c8b712f4c95122615c5acb",
-    "catalog-work/star-systems/literature-components/alniyat-20261120-selected.json": "4c9309b9229e0a7bf1ab6875691da2e78b6705f6ca8ccb7529336ad22b4f823a"
+    "catalog-work/star-systems/literature-components/alniyat-20261120-selected.json": "4c9309b9229e0a7bf1ab6875691da2e78b6705f6ca8ccb7529336ad22b4f823a",
+    "catalog-work/star-systems/literature-components/12-per-20261126-selected.json": "7251da85c9863ab928cd6b2a57e7e1df71e63f6eddd612c78d899f945bd10d58",
+    "catalog-work/star-systems/literature-components/kappa-peg-20261126-selected.json": "0fb65d89605ecb702e4b46d7a5a5506d4da466b2a7e616ff95799806adc80755",
+    "catalog-work/star-systems/literature-components/v819-her-20261126-selected.json": "9084d632c7dd7c75f35d11efdd1ac63d19ddec8def562dfacb204f59e8c74bbf",
+    "catalog-work/naked-eye-stars/spectroscopy.csv": "688c4331bcca6a6bda4252ac43bc64b6d8f9c2a2890d65e4a8e1618dfed550df",
+    "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
+    "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051"
   },
   "objects": {
     "cns5-4975": {
@@ -3250,6 +3256,737 @@
         }
       },
       "note": "Alniyat Aa2: B1 V secondary of the 33-day pair, from the disentangled spectra and dynamical masses of Tkachenko et al. (2014) with the SUSI orbit of North et al. (2007). Both stars have the same temperature; Aa2 is smaller, with higher surface gravity."
+    },
+    "cns5-0679": {
+      "expectedName": "12 Per A",
+      "component": "A",
+      "expectedType": "star",
+      "systemId": "msc-02422+4012",
+      "retainPreviousRecord": true,
+      "keepsPairValues": {
+        "metallicity_dex": "Reviewed 2026-11-26: Maldonado et al. (2012) +0.21 for the near-twin F9 V + G1.5 V pair stays on A; no component-scoped [Fe/H] with a stated solar zero point exists."
+      },
+      "withheldFields": {
+        "absolute_mag": {
+          "expectedPrevious": 3.605686548,
+          "reason": "Recomputed from the reviewed component V at the adopted distance; the previous value used the compiled MSC component magnitude."
+        }
+      },
+      "fields": {
+        "mass_solar": {
+          "value": 1.382,
+          "status": "measured",
+          "quantity": "dynamical mass",
+          "reference": "Bagnuolo et al. 2006; 2006AJ....131.2695B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/501232/pdf",
+          "section": "Section 5",
+          "uncertainty": 0.019,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Bagnuolo et al.'s CHARA a = 53.18 +/- 0.15 mas and i = 128.17 +/- 0.14 deg with the BSF98 period, eccentricity and velocity amplitudes; orbital parallax 41.19 +/- 0.21 mas, mass sum 2.622 +/- 0.034 Msun.",
+          "caveat": "BSF98 give 1.306 +/- 0.035 Msun with their speckle inclination of 126.77 deg; the CHARA inclination supersedes it."
+        },
+        "temperature_k": {
+          "value": 6125,
+          "status": "measured",
+          "quantity": "photometric effective temperature of the component",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 80,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Individual colours fitted with standard stars, temperatures and bolometric corrections read from VandenBerg (1992) solar-metallicity tables.",
+          "caveat": "Spectroscopic values: 6371 +/- 176 K (Smalley et al. 2002) and 6195 +/- 200 K (Leushin & Kuznetsov 2008). The previous 6103 K was the Casagrande et al. (2011) IRFM value of the unresolved pair.",
+          "replaces": {
+            "value": 6103.0
+          }
+        },
+        "radius_solar": {
+          "value": 1.58,
+          "status": "derived",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 0.05,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Bolometric luminosity and effective temperature at the orbital distance 23.68 pc",
+          "caveat": "At Bagnuolo's orbital distance of 24.26 pc it would be about 2% larger. The previous 2.07 Rsun scaled the unresolved pair's luminosity.",
+          "replaces": {
+            "value": 2.072535652
+          }
+        },
+        "luminosity_solar": {
+          "value": 3.2211,
+          "status": "derived",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 0.089,
+          "uncertaintyConvention": "1 sigma",
+          "publishedValue": "M_bol = 3.47 +/- 0.03",
+          "method": "10^(-0.4 (M_bol - 4.74)), IAU 2015 B2 zero point",
+          "caveat": "Leushin & Kuznetsov give 3.17 (Section 2) and 3.02 Lsun (Section 7). The previous 5.37 Lsun was the unresolved pair.",
+          "replaces": {
+            "value": 5.368738
+          }
+        },
+        "apparent_mag": {
+          "value": 5.422,
+          "status": "derived",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 0.042,
+          "uncertaintyConvention": "1 sigma, absolute V and distance modulus combined",
+          "method": "Published absolute visual magnitude 3.55 +/- 0.03 plus the orbital distance modulus 1.872 +/- 0.029; their spectroscopic delta V = 0.57 +/- 0.02. The pair sums to V = 4.92, against the observed system V = 4.91.",
+          "caveat": "Bagnuolo et al. (2006) derive delta V = 0.51 from their K' ratio and assumed spectral types, without an uncertainty.",
+          "replaces": {
+            "value": 5.5
+          }
+        },
+        "age_gyr": {
+          "value": 1.12,
+          "status": "model-derived",
+          "reference": "Leushin & Kuznetsov 2008; 2008OAP....21...57L",
+          "sourceUrl": "https://oap.onu.edu.ua/article/download/86859/pdf_159/183312",
+          "section": "Section 7",
+          "uncertainty": null,
+          "method": "Evolutionary tracks with the authors' luminosities and temperatures; no uncertainty is given.",
+          "scope": "Age of the system; the components are taken as coeval.",
+          "caveat": "BSF98 find both stars above the solar-metallicity zero-age main sequence and note that a higher metallicity would make them look younger."
+        }
+      },
+      "note": "12 Per A: F9 V primary of the 331-day double-lined pair, with the CHARA dynamical mass of Bagnuolo et al. (2006) and the component temperature, radius and luminosity of Barlow, Scarfe & Fekel (1998). The unresolved-pair temperature, radius and luminosity stay as a retained source."
+    },
+    "orb6-02422+4012-a-b-b": {
+      "expectedName": "12 Per B",
+      "component": "B",
+      "expectedType": "star",
+      "systemId": "msc-02422+4012",
+      "retainPreviousRecord": true,
+      "withheldFields": {
+        "absolute_mag": {
+          "expectedPrevious": 4.005686548,
+          "reason": "Recomputed from the reviewed component V at the adopted distance; the previous value used the compiled MSC component magnitude."
+        }
+      },
+      "fields": {
+        "spectral_type": {
+          "value": "G1.5V",
+          "status": "measured",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Section 4",
+          "scope": "Best-fitting standard (16 Cyg A) for the secondary in the double-lined spectrum.",
+          "caveat": "BSF98 note the fit was not entirely satisfactory and the stars may be about 2 subclasses earlier if metal-rich."
+        },
+        "mass_solar": {
+          "value": 1.24,
+          "status": "measured",
+          "quantity": "dynamical mass",
+          "reference": "Bagnuolo et al. 2006; 2006AJ....131.2695B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/501232/pdf",
+          "section": "Section 5",
+          "uncertainty": 0.017,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Bagnuolo et al.'s CHARA a = 53.18 +/- 0.15 mas and i = 128.17 +/- 0.14 deg with the BSF98 period, eccentricity and velocity amplitudes; orbital parallax 41.19 +/- 0.21 mas, mass sum 2.622 +/- 0.034 Msun.",
+          "caveat": "BSF98 give 1.172 +/- 0.03 Msun with their speckle inclination of 126.77 deg; the CHARA inclination supersedes it."
+        },
+        "temperature_k": {
+          "value": 5800,
+          "status": "measured",
+          "quantity": "photometric effective temperature of the component",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 70,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Individual colours fitted with standard stars, temperatures and bolometric corrections read from VandenBerg (1992) solar-metallicity tables.",
+          "caveat": "Spectroscopic values: 6000 +/- 143 K (Smalley et al. 2002) and 6000 +/- 200 K (Leushin & Kuznetsov 2008)."
+        },
+        "radius_solar": {
+          "value": 1.37,
+          "status": "derived",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 0.04,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Bolometric luminosity and effective temperature at the orbital distance 23.68 pc",
+          "caveat": "At Bagnuolo's orbital distance of 24.26 pc it would be about 2% larger."
+        },
+        "luminosity_solar": {
+          "value": 1.977,
+          "status": "derived",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 0.0728,
+          "uncertaintyConvention": "1 sigma",
+          "publishedValue": "M_bol = 4.00 +/- 0.04",
+          "method": "10^(-0.4 (M_bol - 4.74)), IAU 2015 B2 zero point",
+          "caveat": "Leushin & Kuznetsov give 1.98 (Section 2) and 1.86 Lsun (Section 7)."
+        },
+        "apparent_mag": {
+          "value": 5.992,
+          "status": "derived",
+          "reference": "Barlow, Scarfe & Fekel 1998; 1998AJ....115.2555B",
+          "sourceUrl": "https://iopscience.iop.org/article/10.1086/300376/pdf",
+          "section": "Table 4",
+          "uncertainty": 0.042,
+          "uncertaintyConvention": "1 sigma, absolute V and distance modulus combined",
+          "method": "Published absolute visual magnitude 4.12 +/- 0.03 plus the orbital distance modulus 1.872 +/- 0.029; their spectroscopic delta V = 0.57 +/- 0.02. The pair sums to V = 4.92, against the observed system V = 4.91.",
+          "caveat": "Bagnuolo et al. (2006) derive delta V = 0.51 from their K' ratio and assumed spectral types, without an uncertainty.",
+          "replaces": {
+            "value": 5.9
+          }
+        },
+        "age_gyr": {
+          "value": 1.12,
+          "status": "model-derived",
+          "reference": "Leushin & Kuznetsov 2008; 2008OAP....21...57L",
+          "sourceUrl": "https://oap.onu.edu.ua/article/download/86859/pdf_159/183312",
+          "section": "Section 7",
+          "uncertainty": null,
+          "method": "Evolutionary tracks with the authors' luminosities and temperatures; no uncertainty is given.",
+          "scope": "Age of the system; the components are taken as coeval.",
+          "caveat": "BSF98 find both stars above the solar-metallicity zero-age main sequence and note that a higher metallicity would make them look younger."
+        }
+      },
+      "note": "12 Per B: G1.5 V secondary of the 331-day double-lined pair, with the CHARA dynamical mass of Bagnuolo et al. (2006) and the component temperature, radius and luminosity of Barlow, Scarfe & Fekel (1998). No component-scoped [Fe/H] with a stated solar zero point exists; the pair's +0.21 (Maldonado et al. 2012) stays on A only."
+    },
+    "hip-107354": {
+      "expectedName": "Kappa Peg A",
+      "component": "A",
+      "expectedType": "star",
+      "systemId": "msc-21446+2539",
+      "retainPreviousRecord": true,
+      "fields": {
+        "mass_solar": {
+          "value": 1.391,
+          "status": "dynamical",
+          "reference": "Gardner et al. 2021, AJ 161, 40; doi:10.3847/1538-3881/abcf4e",
+          "sourceUrl": "https://arxiv.org/pdf/2012.00778v1",
+          "section": "Table 5, Combined fit (MIRC-X + PHASES + RV)",
+          "uncertainty": 0.044,
+          "uncertaintyConvention": "1 sigma, MCMC posterior standard deviation",
+          "method": "Wobble of B around Ba-Bb plus the single-lined velocities give all three masses and the orbital distance 33.88 +/- 0.33 pc.",
+          "caveat": "Muterspaugh et al. (2008), corrected PHASES + RV fit: 1.533 +/- 0.050 Msun. The combined fit's shorter distance (33.88 against 34.57 pc) lowers A by 2.1 sigma."
+        }
+      },
+      "note": "Kappa Peg A: dynamical mass from the combined CHARA/MIRC-X, PHASES and radial-velocity orbit of Gardner et al. (2021)."
+    },
+    "msc-21446+2539-ba": {
+      "expectedName": "Kappa Peg Ba",
+      "component": "Ba",
+      "expectedType": "star",
+      "systemId": "msc-21446+2539",
+      "retainPreviousRecord": true,
+      "fields": {
+        "mass_solar": {
+          "value": 1.616,
+          "status": "dynamical",
+          "reference": "Gardner et al. 2021, AJ 161, 40; doi:10.3847/1538-3881/abcf4e",
+          "sourceUrl": "https://arxiv.org/pdf/2012.00778v1",
+          "section": "Table 5, Combined fit (MIRC-X + PHASES + RV)",
+          "uncertainty": 0.049,
+          "uncertaintyConvention": "1 sigma, MCMC posterior standard deviation",
+          "method": "Wobble of B around Ba-Bb plus the single-lined velocities give all three masses and the orbital distance 33.88 +/- 0.33 pc.",
+          "caveat": "Muterspaugh et al. (2008), corrected PHASES + RV fit: 1.646 +/- 0.074 Msun."
+        }
+      },
+      "note": "Kappa Peg Ba: dynamical mass from the combined CHARA/MIRC-X, PHASES and radial-velocity orbit of Gardner et al. (2021)."
+    },
+    "msc-21446+2539-bb": {
+      "expectedName": "Kappa Peg Bb",
+      "component": "Bb",
+      "expectedType": "star",
+      "systemId": "msc-21446+2539",
+      "retainPreviousRecord": true,
+      "fields": {
+        "mass_solar": {
+          "value": 0.835,
+          "status": "dynamical",
+          "reference": "Gardner et al. 2021, AJ 161, 40; doi:10.3847/1538-3881/abcf4e",
+          "sourceUrl": "https://arxiv.org/pdf/2012.00778v1",
+          "section": "Table 5, Combined fit (MIRC-X + PHASES + RV)",
+          "uncertainty": 0.026,
+          "uncertaintyConvention": "1 sigma, MCMC posterior standard deviation",
+          "method": "Wobble of B around Ba-Bb plus the single-lined velocities give all three masses and the orbital distance 33.88 +/- 0.33 pc.",
+          "caveat": "Muterspaugh et al. (2008), corrected PHASES + RV fit: 0.825 +/- 0.059 Msun. Gardner et al. quote 0.814 +/- 0.046 Msun in Section 4, which matches neither Table 5 column; the table value is adopted. Bb is not detected in light."
+        }
+      },
+      "note": "Kappa Peg Bb: dynamical mass from the combined CHARA/MIRC-X, PHASES and radial-velocity orbit of Gardner et al. (2021)."
+    },
+    "hip-84949": {
+      "expectedName": "V819 Her A",
+      "component": "A",
+      "expectedType": "star",
+      "systemId": "msc-17217+3958",
+      "retainPreviousRecord": true,
+      "fields": {
+        "mass_solar": {
+          "value": 1.954,
+          "status": "dynamical",
+          "reference": "Akar & Bastürk 2026, MNRAS (accepted); arXiv:2611.09551",
+          "sourceUrl": "https://arxiv.org/pdf/2611.09551v1",
+          "section": "Table 3, tertiary mass M3",
+          "uncertaintyMinus": 0.068,
+          "uncertaintyPlus": 0.072,
+          "uncertaintyKind": "16th-84th posterior percentiles",
+          "method": "Joint fit of astrometry, eclipse-timing light-travel time and the tertiary's velocities; no external mass information.",
+          "caveat": "Muterspaugh et al. (2008) give 1.799 +/- 0.098 Msun and Scarfe et al. (1994) 1.86 +/- 0.09 Msun; the eclipse timings fix the inner orbit, which accounts for most of the difference."
+        },
+        "temperature_k": {
+          "value": 4898,
+          "status": "derived",
+          "quantity": "photometric effective temperature of the component",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 135,
+          "uncertaintyConvention": "1 sigma, from log Teff = 3.69 +/- 0.012",
+          "method": "Component B-V from the Van Hamme et al. (1994) light fractions and the surface gravity, read in VandenBerg (1992) solar-abundance tables; log Teff = 3.69 +/- 0.012."
+        },
+        "luminosity_solar": {
+          "value": 17.865,
+          "status": "derived",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 0.987,
+          "uncertaintyConvention": "1 sigma",
+          "publishedValue": "M_bol = 1.61 +/- 0.06",
+          "method": "10^(-0.4 (M_bol - 4.74)), IAU 2015 B2 zero point (the paper used 4.71)",
+          "caveat": "Scarfe's orbital distance is 68.8 pc; Akar & Bastürk's orbital parallax (14.08 mas, 71.0 pc) would raise each luminosity by about 6%."
+        },
+        "age_gyr": {
+          "value": 1.5,
+          "status": "model-derived",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Section 5",
+          "uncertainty": 0.3,
+          "uncertaintyConvention": "as published",
+          "method": "Positions of all three stars against the Schaller et al. (1992) solar-composition tracks without overshooting.",
+          "scope": "Age of the system; the components are taken as coeval.",
+          "caveat": "O'Brien et al. (2011) give 1.9 +/- 1.1 Gyr."
+        },
+        "spectral_type": {
+          "value": "G7III-IV",
+          "status": "measured",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Section 4",
+          "method": "KPNO CCD spectra compared with MK standards in the 6430-6465 A line-ratio criteria of Strassmeier & Fekel (1990); best match HR 5823 (G7 III-IV).",
+          "caveat": "Van Hamme et al. (1994) give G8 IV-III from colours. F7V (SIMBAD, no reference) and the Bright Star Catalogue's F9V describe the composite spectrum of all three stars.",
+          "replaces": {
+            "value": "F7V"
+          }
+        },
+        "radius_solar": {
+          "value": 5.82,
+          "status": "model-derived",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 0.37,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Iterated in VandenBerg (1992) tables with the Stefan-Boltzmann law from the component's absolute magnitude and colour; the paper calls it less accurate than the eclipsing stars' radii."
+        }
+      },
+      "note": "V819 Her A: G7 III-IV evolved tertiary of the eclipsing pair Ba-Bb, with the dynamical mass of Akar & Bastürk (2026) and the spectral class, temperature, luminosity, radius and system age of Scarfe et al. (1994)."
+    },
+    "msc-17217+3958-ba": {
+      "expectedName": "V819 Her Ba",
+      "component": "Ba",
+      "expectedType": "star",
+      "systemId": "msc-17217+3958",
+      "retainPreviousRecord": true,
+      "fields": {
+        "mass_solar": {
+          "value": 1.469,
+          "status": "dynamical",
+          "reference": "Muterspaugh et al. 2008, AJ 135, 766; doi:10.1088/0004-6256/135/3/766",
+          "sourceUrl": "https://arxiv.org/pdf/0710.2126v1",
+          "section": "Table 6, V819 Her",
+          "uncertainty": 0.04,
+          "uncertaintyConvention": "1 sigma",
+          "method": "PHASES astrometry of the A-B orbit and the Ba-Bb wobble with the eclipse inclination (van Hamme et al. 1994) and the double-lined Ba-Bb velocities.",
+          "caveat": "Akar & Bastürk (2026) find the inner-pair mass 2.721 +/- 0.055 Msun, 1.7 sigma above Muterspaugh's 2.560 +/- 0.067, but give no individual Ba and Bb masses; with Muterspaugh's mass ratio 0.742 their sum would give 1.562 Msun. Scarfe et al. (1994): Ba 1.53 +/- 0.08, Bb 1.11 +/- 0.02 Msun."
+        },
+        "temperature_k": {
+          "value": 6761,
+          "status": "derived",
+          "quantity": "photometric effective temperature of the component",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 467,
+          "uncertaintyConvention": "1 sigma, from log Teff = 3.83 +/- 0.03",
+          "method": "Component B-V from the Van Hamme et al. (1994) light fractions and the surface gravity, read in VandenBerg (1992) solar-abundance tables; log Teff = 3.83 +/- 0.03.",
+          "replaces": {
+            "value": 6820.0
+          },
+          "caveat": "Replaces the Pecaut-Mamajek class estimate 6820 K, which is not an object-specific value."
+        },
+        "luminosity_solar": {
+          "value": 7.311,
+          "status": "derived",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 0.471,
+          "uncertaintyConvention": "1 sigma",
+          "publishedValue": "M_bol = 2.58 +/- 0.07",
+          "method": "10^(-0.4 (M_bol - 4.74)), IAU 2015 B2 zero point (the paper used 4.71)",
+          "caveat": "Scarfe's orbital distance is 68.8 pc; Akar & Bastürk's orbital parallax (14.08 mas, 71.0 pc) would raise each luminosity by about 6%."
+        },
+        "age_gyr": {
+          "value": 1.5,
+          "status": "model-derived",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Section 5",
+          "uncertainty": 0.3,
+          "uncertaintyConvention": "as published",
+          "method": "Positions of all three stars against the Schaller et al. (1992) solar-composition tracks without overshooting.",
+          "scope": "Age of the system; the components are taken as coeval.",
+          "caveat": "O'Brien et al. (2011) give 1.9 +/- 1.1 Gyr."
+        },
+        "radius_solar": {
+          "value": 1.866,
+          "status": "measured",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 0.024,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Van Hamme et al. (1994) light-curve radii in units of the orbit, times the orbit's semi-major axis 6.90 +/- 0.07 Gm."
+        }
+      },
+      "note": "V819 Her Ba: component of the 2.23-day eclipsing pair, with the dynamical mass of Muterspaugh et al. (2008) and the radius, temperature, luminosity and system age of Scarfe et al. (1994)."
+    },
+    "msc-17217+3958-bb": {
+      "expectedName": "V819 Her Bb",
+      "component": "Bb",
+      "expectedType": "star",
+      "systemId": "msc-17217+3958",
+      "retainPreviousRecord": true,
+      "fields": {
+        "mass_solar": {
+          "value": 1.09,
+          "status": "dynamical",
+          "reference": "Muterspaugh et al. 2008, AJ 135, 766; doi:10.1088/0004-6256/135/3/766",
+          "sourceUrl": "https://arxiv.org/pdf/0710.2126v1",
+          "section": "Table 6, V819 Her",
+          "uncertainty": 0.03,
+          "uncertaintyConvention": "1 sigma",
+          "method": "PHASES astrometry of the A-B orbit and the Ba-Bb wobble with the eclipse inclination (van Hamme et al. 1994) and the double-lined Ba-Bb velocities.",
+          "caveat": "Akar & Bastürk (2026) find the inner-pair mass 2.721 +/- 0.055 Msun, 1.7 sigma above Muterspaugh's 2.560 +/- 0.067, but give no individual Ba and Bb masses; with Muterspaugh's mass ratio 0.742 their sum would give 1.159 Msun. Scarfe et al. (1994): Ba 1.53 +/- 0.08, Bb 1.11 +/- 0.02 Msun."
+        },
+        "temperature_k": {
+          "value": 6166,
+          "status": "derived",
+          "quantity": "photometric effective temperature of the component",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 994,
+          "uncertaintyConvention": "1 sigma, from log Teff = 3.79 +/- 0.07",
+          "method": "Component B-V from the Van Hamme et al. (1994) light fractions and the surface gravity, read in VandenBerg (1992) solar-abundance tables; log Teff = 3.79 +/- 0.07.",
+          "replaces": {
+            "value": 6180.0
+          },
+          "caveat": "Replaces the Pecaut-Mamajek class estimate 6180 K, which is not an object-specific value."
+        },
+        "luminosity_solar": {
+          "value": 1.977,
+          "status": "derived",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 0.528,
+          "uncertaintyConvention": "1 sigma",
+          "publishedValue": "M_bol = 4.0 +/- 0.29",
+          "method": "10^(-0.4 (M_bol - 4.74)), IAU 2015 B2 zero point (the paper used 4.71)",
+          "caveat": "Scarfe's orbital distance is 68.8 pc; Akar & Bastürk's orbital parallax (14.08 mas, 71.0 pc) would raise each luminosity by about 6%."
+        },
+        "age_gyr": {
+          "value": 1.5,
+          "status": "model-derived",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Section 5",
+          "uncertainty": 0.3,
+          "uncertaintyConvention": "as published",
+          "method": "Positions of all three stars against the Schaller et al. (1992) solar-composition tracks without overshooting.",
+          "scope": "Age of the system; the components are taken as coeval.",
+          "caveat": "O'Brien et al. (2011) give 1.9 +/- 1.1 Gyr."
+        },
+        "radius_solar": {
+          "value": 1.263,
+          "status": "measured",
+          "reference": "Scarfe, Barlow, Fekel et al. 1994; 1994AJ....107.1529S",
+          "sourceUrl": "https://adsabs.harvard.edu/pdf/1994AJ....107.1529S",
+          "section": "Table 6",
+          "uncertainty": 0.029,
+          "uncertaintyConvention": "1 sigma",
+          "method": "Van Hamme et al. (1994) light-curve radii in units of the orbit, times the orbit's semi-major axis 6.90 +/- 0.07 Gm."
+        }
+      },
+      "note": "V819 Her Bb: component of the 2.23-day eclipsing pair, with the dynamical mass of Muterspaugh et al. (2008) and the radius, temperature, luminosity and system age of Scarfe et al. (1994)."
+    },
+    "bright-alnitak": {
+      "expectedName": "Alnitak Aa",
+      "systemId": "msc-05407-0157",
+      "component": "Aa",
+      "fields": {
+        "temperature_k": {
+          "value": 31000,
+          "uncertainty": null,
+          "status": "measured",
+          "reference": "de Burgos et al. 2024; 2024A&A...687A.228D",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2024A%26A...687A.228D",
+          "section": "SIMBAD mesFe_h record * zet Ori A:1, frozen in catalog-work/naked-eye-stars/spectroscopy.csv",
+          "alternativeMeasurements": [
+            {
+              "value": 30100,
+              "method": "Holgado et al. 2022; 2022A&A...665A.150H, SIMBAD mesFe_h record * zet Ori A:2"
+            }
+          ]
+        }
+      },
+      "note": "SIMBAD * zet Ori A is the unresolved Aa+Ab pair; Ab (B1 IV, V 4.3) is 2.2 mag fainter than Aa (V 2.1, Hummel et al. 2013 Table 4), so the spectroscopic temperature is Aa's. Newest of the two catalogued values, both within 10 percent of their median (hot-star review rule). Replaces the McDonald et al. 2012 broadband-fit 17188 K of the unresolved catalog row."
+    },
+    "hip-68002": {
+      "expectedName": "Leepwal A",
+      "systemId": "sb9-793",
+      "component": "A",
+      "expectedType": "star",
+      "fields": {
+        "mass_solar": {
+          "value": 8.9,
+          "status": "model-derived",
+          "modelled": true,
+          "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 3, MIST isochrone fit",
+          "uncertainty": 0.2,
+          "method": "MIST isochrones at 16 +/- 2 Myr fitted to the component's absolute K_s magnitude, which the 2019 VLTI/GRAVITY K-band flux ratio 51.4 +/- 0.1% separates from the combined Johnson K.",
+          "scope": "Evolutionary mass 8.9 ± 0.2 M☉ from stellar models at the Sco–Cen age, fitted to this star’s own K-band brightness, which VLTI GRAVITY separated in 2019. Not a dynamical mass: the orbit’s inclination is still unknown."
+        },
+        "temperature_k": {
+          "value": 22100,
+          "status": "model-derived",
+          "modelled": true,
+          "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 3, MIST isochrone fit",
+          "method": "MIST isochrones at 16 +/- 2 Myr fitted to the component's absolute K_s magnitude, which the 2019 VLTI/GRAVITY K-band flux ratio 51.4 +/- 0.1% separates from the combined Johnson K.",
+          "scope": "From the same stellar-model fit as the mass (published as approximate), not a spectroscopic measurement of this star."
+        },
+        "radius_solar": {
+          "value": 4.8,
+          "status": "model-derived",
+          "modelled": true,
+          "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 3, MIST isochrone fit",
+          "method": "MIST isochrones at 16 +/- 2 Myr fitted to the component's absolute K_s magnitude, which the 2019 VLTI/GRAVITY K-band flux ratio 51.4 +/- 0.1% separates from the combined Johnson K.",
+          "scope": "From the same stellar-model fit as the mass (published as approximate), not an interferometric measurement of this star."
+        },
+        "age_gyr": {
+          "value": 0.016,
+          "status": "model-derived",
+          "reference": "Pecaut & Mamajek 2016, adopted by Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 1",
+          "uncertainty": 0.002,
+          "uncertaintyConvention": "as published",
+          "scope": "Age of the coeval Upper Centaurus–Lupus and Lower Centaurus–Crux subgroups of Sco–Cen, at whose border the system lies; the age assumed by the isochrone fit, not a fit to this star alone."
+        }
+      },
+      "note": "Leepwal A: evolutionary values from the first interferometric resolution of the 8-day pair (VLTI/GRAVITY 2019, published by Waisberg & Katz 2026), shown as modelled. No dynamical mass yet: the inclination is unmeasured. The unresolved catalog row (16,902 K, 3,866 L☉, 7.25 R☉) stays in the retained source."
+    },
+    "sb9-793-b": {
+      "expectedName": "Leepwal B",
+      "systemId": "sb9-793",
+      "component": "B",
+      "expectedType": "star",
+      "fields": {
+        "mass_solar": {
+          "value": 7.0,
+          "status": "model-derived",
+          "modelled": true,
+          "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 3, MIST isochrone fit",
+          "uncertainty": 0.1,
+          "method": "MIST isochrones at 16 +/- 2 Myr fitted to the component's absolute K_s magnitude, which the 2019 VLTI/GRAVITY K-band flux ratio 51.4 +/- 0.1% separates from the combined Johnson K.",
+          "scope": "Evolutionary mass 7.0 ± 0.1 M☉ from stellar models at the Sco–Cen age, fitted to this star’s own K-band brightness, which VLTI GRAVITY separated in 2019. Not a dynamical mass: the orbit’s inclination is still unknown."
+        },
+        "temperature_k": {
+          "value": 20000,
+          "status": "model-derived",
+          "modelled": true,
+          "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 3, MIST isochrone fit",
+          "method": "MIST isochrones at 16 +/- 2 Myr fitted to the component's absolute K_s magnitude, which the 2019 VLTI/GRAVITY K-band flux ratio 51.4 +/- 0.1% separates from the combined Johnson K.",
+          "scope": "From the same stellar-model fit as the mass (published as approximate), not a spectroscopic measurement of this star."
+        },
+        "radius_solar": {
+          "value": 3.7,
+          "status": "model-derived",
+          "modelled": true,
+          "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 3, MIST isochrone fit",
+          "method": "MIST isochrones at 16 +/- 2 Myr fitted to the component's absolute K_s magnitude, which the 2019 VLTI/GRAVITY K-band flux ratio 51.4 +/- 0.1% separates from the combined Johnson K.",
+          "scope": "From the same stellar-model fit as the mass (published as approximate), not an interferometric measurement of this star."
+        },
+        "age_gyr": {
+          "value": 0.016,
+          "status": "model-derived",
+          "reference": "Pecaut & Mamajek 2016, adopted by Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
+          "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd",
+          "section": "Section 1",
+          "uncertainty": 0.002,
+          "uncertaintyConvention": "as published",
+          "scope": "Age of the coeval Upper Centaurus–Lupus and Lower Centaurus–Crux subgroups of Sco–Cen, at whose border the system lies; the age assumed by the isochrone fit, not a fit to this star alone."
+        }
+      },
+      "note": "Leepwal B: evolutionary values from the first interferometric resolution of the 8-day pair (VLTI/GRAVITY 2019, published by Waisberg & Katz 2026), shown as modelled. No dynamical mass yet: the inclination is unmeasured."
+    },
+    "hip-50933": {
+      "expectedName": "ET UMa A",
+      "systemId": "orb6-10241+6534-a-b",
+      "component": "A",
+      "expectedType": "star",
+      "fields": {
+        "mass_solar": {
+          "value": 2.779,
+          "status": "dynamical",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3 (orbit in Table 2)",
+          "uncertainty": 0.153,
+          "uncertaintyConvention": "1 sigma, propagated from the Monte Carlo orbit",
+          "method": "Combined CHARA visual and double-lined spectroscopic orbit (K1 = 38.17, K2 = 62.11 km/s, i = 141.87 +/- 0.97 deg); independent of the distance.",
+          "caveat": "Mass uncertainty 5.5%, dominated by the inclination; the authors call for more interferometry."
+        },
+        "radius_solar": {
+          "value": 3.16,
+          "status": "SED-derived",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Tables 3-4, Section 4.3",
+          "uncertainty": 0.11,
+          "uncertaintyConvention": "as published",
+          "method": "SED-fitted angular diameter (theta = 0.291 mas) with the H-band and H-alpha flux ratios",
+          "caveat": "Reproduced by the angular diameter at the 101.1 pc orbital distance; the text names Gaia DR3, whose 103.8 pc gives 3.25 Rsun. The catalog distance (103.6 pc) is unchanged."
+        },
+        "temperature_k": {
+          "value": 10260,
+          "status": "spectroscopic",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3, Section 4.2",
+          "uncertainty": 100,
+          "uncertaintyConvention": "CCF-peak uncertainty as published",
+          "method": "Doppler tomography: BLUERED scaled-solar model spectra cross-correlated with the reconstructed component spectrum, 4500-6600 A.",
+          "caveat": "HgMn star: the authors note its abundance anomalies may bias a temperature fitted with scaled-solar models. The unresolved composite value retained from the naked-eye catalog is 11,000 K."
+        },
+        "luminosity_solar": {
+          "value": 101.0,
+          "status": "derived",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3, Section 4.3",
+          "uncertainty": 8.0,
+          "uncertaintyConvention": "as published",
+          "method": "Stefan-Boltzmann law from the radius and temperature above",
+          "caveat": "R^2 (Teff/5772)^4 of the tabulated values gives 99.7 Lsun."
+        },
+        "metallicity_dex": {
+          "value": 0.11,
+          "status": "spectroscopic",
+          "quantity": "[M/H]",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3, Section 4.2",
+          "uncertainty": 0.04,
+          "uncertaintyConvention": "CCF-peak uncertainty as published",
+          "method": "log Z/Zsun of the best-fitting scaled-solar BLUERED spectrum for the reconstructed component spectrum",
+          "caveat": "Surface abundance of a HgMn star, fitted with scaled-solar templates; not a bulk metallicity. Adelman (1994) iron abundances agree. Takeda et al. (2018) give [Fe/H] = +0.39 from the composite spectrum."
+        }
+      },
+      "note": "ET UMa A: HgMn primary of the 11.6-day CHARA-resolved pair. Dynamical mass, Doppler-tomography temperature and [M/H], SED radius and Stefan-Boltzmann luminosity from Lester et al. (2022). Not adopted: the 315 Myr model age, because the primary lies off both evolutionary tracks; the composite spectral type A1:VpSiSrHg and V = 4.93 stay system-scoped."
+    },
+    "orb6-10241+6534-a-b-b": {
+      "expectedName": "ET UMa B",
+      "systemId": "orb6-10241+6534-a-b",
+      "component": "B",
+      "expectedType": "star",
+      "fields": {
+        "mass_solar": {
+          "value": 1.708,
+          "status": "dynamical",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3 (orbit in Table 2)",
+          "uncertainty": 0.094,
+          "uncertaintyConvention": "1 sigma, propagated from the Monte Carlo orbit",
+          "method": "Combined CHARA visual and double-lined spectroscopic orbit (K1 = 38.17, K2 = 62.11 km/s, i = 141.87 +/- 0.97 deg); independent of the distance.",
+          "caveat": "Mass uncertainty 5.5%, dominated by the inclination; the authors call for more interferometry."
+        },
+        "radius_solar": {
+          "value": 1.73,
+          "status": "SED-derived",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Tables 3-4, Section 4.3",
+          "uncertainty": 0.06,
+          "uncertaintyConvention": "as published",
+          "method": "SED-fitted angular diameter (theta = 0.159 mas) with the H-band and H-alpha flux ratios",
+          "caveat": "Reproduced by the angular diameter at the 101.1 pc orbital distance; the text names Gaia DR3, whose 103.8 pc gives 1.78 Rsun. The catalog distance (103.6 pc) is unchanged."
+        },
+        "temperature_k": {
+          "value": 7860,
+          "status": "spectroscopic",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3, Section 4.2",
+          "uncertainty": 140,
+          "uncertaintyConvention": "CCF-peak uncertainty as published",
+          "method": "Doppler tomography: BLUERED scaled-solar model spectra cross-correlated with the reconstructed component spectrum, 4500-6600 A.",
+          "caveat": "Am star; reconstructed from a component giving about 18% of the light near H-alpha, so its spectrum is noisier than the primary's."
+        },
+        "luminosity_solar": {
+          "value": 9.7,
+          "status": "derived",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3, Section 4.3",
+          "uncertainty": 1.0,
+          "uncertaintyConvention": "as published",
+          "method": "Stefan-Boltzmann law from the radius and temperature above",
+          "caveat": "R^2 (Teff/5772)^4 of the tabulated values gives 10.3 Lsun, within the published 1 sigma."
+        },
+        "metallicity_dex": {
+          "value": -0.05,
+          "status": "spectroscopic",
+          "quantity": "[M/H]",
+          "reference": "Lester et al. 2022, AJ 164, 228; doi:10.3847/1538-3881/ac9385",
+          "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+          "section": "Table 3, Section 4.2",
+          "uncertainty": 0.07,
+          "uncertaintyConvention": "CCF-peak uncertainty as published",
+          "method": "log Z/Zsun of the best-fitting scaled-solar BLUERED spectrum for the reconstructed component spectrum",
+          "caveat": "Surface abundance of an Am star, fitted with scaled-solar templates; not a bulk metallicity."
+        }
+      },
+      "note": "ET UMa B: Am secondary of the 11.6-day CHARA-resolved pair. Dynamical mass, Doppler-tomography temperature and [M/H], SED radius and Stefan-Boltzmann luminosity from Lester et al. (2022). No published spectral type or individual V; the model age is not adopted."
     }
   },
   "sourceReviews": {
@@ -3526,6 +4263,20 @@
       "rejected": {
         "wikipediaInfobox": "Radius 1.86 and luminosity 4.74 use the older Gaia DR2 distance. [Fe/H] -0.02 and the swapped initial masses do not match the primary paper.",
         "wdsB": "ENG 55 B shows no common proper motion."
+      }
+    },
+    "68002": {
+      "systemId": "sb9-793",
+      "componentStarIds": [
+        "hip-68002",
+        "sb9-793-b"
+      ],
+      "massAdoption": "No dynamical masses: one VLTI/GRAVITY epoch gives a projected separation, not an orbit. Evolutionary masses ship as modelled values, outside mass_solar.",
+      "orbitReview": "SB9 793 (Popper 1943) is kept unchanged. Not adopted: Wikipedia's a = 0.20 au, derived from the evolutionary total mass and the period, and i ~ 60 deg, inferred from Popper's minimum mass and the same model mass; Maury's (1922) minimum mass implies i ~ 90 deg and the TESS heartbeat fit (Kolaczek-Szymanski et al. 2021) gives 28 deg. Wikipedia's P = 8.02352 d against SB9's 8.024 d from the same paper and the K uncertainties were not verified against Popper 1943.",
+      "notAdopted": {
+        "luminosity": "Not published; deriving it from the modelled radius and temperature would present a model output as a measurement.",
+        "spectralTypes": "Only the combined B2.5 IV class exists.",
+        "photometry": "The flux ratio is K-band only; component V magnitudes are not published."
       }
     }
   }

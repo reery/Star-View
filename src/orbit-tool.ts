@@ -63,6 +63,14 @@ export interface OrbitToolHost {
   colorMode(): StarColorMode
 }
 
+/** Greys a catalog value that comes from models until the reader changes it. */
+function markModelled(row: HTMLElement, scope: string | null): void {
+  const value = row.querySelector<HTMLElement>('.range-value')!
+  value.classList.toggle('unresolved-measurement', scope !== null)
+  if (scope) value.title = `Modelled, not measured. ${scope}`
+  else value.removeAttribute('title')
+}
+
 interface Member {
   mass: number
   /** The catalog star while its mass is unchanged; its color and name follow the record. */
@@ -144,6 +152,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     onInput: (value) => {
       member.mass = value
       member.star = null
+      markModelled(massSliders[index]!.row, null)
       changed()
     },
   }))
@@ -191,6 +200,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
       axisSlider.set(Math.min(AXIS_RANGE_AU[1], Math.max(AXIS_RANGE_AU[0], axis)))
     }
     loaded = null
+    markModelled(axisSlider.row, null)
     select.value = ''
     render()
   }
@@ -199,14 +209,16 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     loaded = chosen = pair
     members.forEach((member, index) => {
       member.star = pair?.stars[index] ?? null
-      member.mass = member.star?.mass_solar ?? BASIC.masses[index]!
+      member.mass = pair?.masses[index]!.value ?? BASIC.masses[index]!
       massSliders[index]!.set(member.mass)
+      markModelled(massSliders[index]!.row, pair?.masses[index]!.modelScope ?? null)
     })
     // The catalog's measured period and axis both show as published, even where Kepler's law with the catalog masses differs slightly.
     axis = pair?.orbit.semiMajorAxisAu ?? BASIC.axisAu
     eccentricity = pair?.orbit.eccentricity ?? BASIC.eccentricity
     period = pair?.orbit.periodYears ?? keplerPeriodYears(axis, totalMass())
     axisSlider.set(axis)
+    markModelled(axisSlider.row, pair?.orbit.axisModel?.scope ?? null)
     periodSlider.set(period)
     eccentricitySlider.set(eccentricity)
     phase = 0
@@ -272,7 +284,9 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     const { orbit } = loaded
     const reference = Object.assign(document.createElement('a'), { href: orbit.sourceUrl, target: '_blank', rel: 'noopener noreferrer', textContent: orbit.reference })
     reference.title = orbit.catalog
-    source.replaceChildren(`${loaded.name}: orbit from `, reference, ', masses from the catalog.')
+    const modelled = loaded.masses.some(({ modelScope }) => modelScope !== null)
+    source.replaceChildren(`${loaded.name}: orbit from `, reference, `, masses from the catalog${modelled ? ' (modelled, not measured)' : ''}.`
+      + (orbit.axisModel ? ' The axis is modelled, not measured.' : ''))
   }
 
   function renderPositions(): void {

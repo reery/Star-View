@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-01",
+  "object": {
+    "name": "ET UMa",
+    "identifiers": [
+      "ET UMa",
+      "HD 89822",
+      "HIP 50933",
+      "HR 4072",
+      "SBC9 608",
+      "WDS J10241+6534 (CIA 31)"
+    ],
+    "hierarchy": "Double-lined 11.58-day pair resolved by CHARA: A is an early-A HgMn star, B an early-F Am star. No further component is known."
+  },
+  "sources": {
+    "lester-2022": {
+      "reference": "Lester, Schaefer, Fekel, Gies, Henry, Jao et al. 2022, AJ 164, 228 (Visual Orbits of Spectroscopic Binaries with the CHARA Array. IV)",
+      "bibcode": "2022AJ....164..228L",
+      "doi": "10.3847/1538-3881/ac9385",
+      "sourceUrl": "https://arxiv.org/pdf/2209.09993v1",
+      "retrievedOn": "2026-12-01",
+      "documentSha256": "bf700038072502164842a92384713f9c030be56cdac9a6e243dd4d4942adfd6b",
+      "method": "CHARA CLIMB/MIRC-X relative positions fitted jointly with APO and Fairborn double-lined velocities (VB+SB2), giving the inclination, both masses and the orbital distance. Doppler tomography reconstructs each star's spectrum for Teff, v sin i and log Z; an SED fit with the H-band and H-alpha flux ratios gives the angular diameters.",
+      "table2_HD89822": {
+        "uncertaintyConvention": "1 sigma, Gaussian fit to 1e5 Monte Carlo refits",
+        "P_days": "11.579113 +/- 0.000010",
+        "T_HJD_minus_2400000": "57756.168 +/- 0.005",
+        "e": "0.2943 +/- 0.0009",
+        "omega1_deg": "176.50 +/- 0.20",
+        "i_deg": "141.87 +/- 0.97",
+        "a_mas": "1.634 +/- 0.001",
+        "Omega_deg": "133.49 +/- 0.13",
+        "gamma_kms": "-2.24 +/- 0.03",
+        "K1_kms": "38.17 +/- 0.04",
+        "K2_kms": "62.11 +/- 0.09"
+      },
+      "table3_HD89822": {
+        "M1_Msun": "2.779 +/- 0.153",
+        "M2_Msun": "1.708 +/- 0.094",
+        "R1_Rsun": "3.16 +/- 0.11",
+        "R2_Rsun": "1.73 +/- 0.06",
+        "Teff1_K": "10260 +/- 100",
+        "Teff2_K": "7860 +/- 140",
+        "logg1_cgs": "3.88 +/- 0.05",
+        "logg2_cgs": "4.22 +/- 0.05",
+        "L1_Lsun": "101.0 +/- 8.0",
+        "L2_Lsun": "9.7 +/- 1.0",
+        "V1sini_kms": "<= 4.2",
+        "V2sini_kms": "5.1 +/- 2.1",
+        "logZ1_Zsun_dex": "0.11 +/- 0.04",
+        "logZ2_Zsun_dex": "-0.05 +/- 0.07",
+        "distance_pc_thisWork": "101.1 +/- 2.0",
+        "distance_pc_GaiaDR3": "103.8 +/- 1.0"
+      },
+      "table4_HD89822": {
+        "f2_f1_6500A": "0.18 +/- 0.07",
+        "f2_f1_Hband": "0.228 +/- 0.007",
+        "R2_R1": "0.55 +/- 0.01",
+        "theta1_mas": "0.291 +/- 0.009",
+        "theta2_mas": "0.159 +/- 0.005",
+        "E_B_minus_V": "0.01 +/- 0.02"
+      },
+      "section4_1": "Component masses from the combined orbit with nominal solar values (Prsa et al. 2016); mass uncertainty 5.5% for HD 89822. Orbital distance consistent with Gaia DR3 within 1 sigma.",
+      "section4_2": "Teff, V sin i and log Z/Zsun from cross-correlating BLUERED model spectra (scaled solar abundances) with the reconstructed spectra, 4500-6600 A; uncertainties from the CCF peak. The primary is slightly metal rich and the secondary roughly solar, consistent with Adelman (1994) iron abundances. Reconstructed spectra confirm a HgMn primary and an Am secondary.",
+      "section4_3": "Radii from SED angular diameters and the radius ratio; luminosities from the Stefan-Boltzmann law. The text says Gaia DR3 distances were used, but theta1 = 0.291 mas and theta2 = 0.159 mas reproduce R1 = 3.16 and R2 = 1.73 Rsun only at the 101.1 pc orbital distance; at Gaia's 103.8 pc they give 3.25 and 1.78 Rsun.",
+      "section4_4_HD89822": "The primary is hotter and larger than both Yonsei-Yale and MESA tracks predict; closest track points 330 and 300 Myr against 510 and 400 Myr for the secondary. Adopted system age 315 Myr (the primary's mean), with the caveat that its HgMn abundances may bias the temperature and the model comparison. BANYAN Sigma: 99.9% field star.",
+      "reviewChecks": {
+        "stefanBoltzmann": "R^2 (Teff/5772)^4 gives 99.7 Lsun for A (published 101.0 +/- 8.0) and 10.3 Lsun for B (published 9.7 +/- 1.0, within 1 sigma).",
+        "keplerAtCatalogParallax": "a = 1.634 mas at the catalog parallax 9.6318 mas is 0.1696 au, so Kepler's law gives 4.86 Msun against the dynamical sum 4.487 Msun; at the orbital distance 101.1 pc it gives 4.49 Msun. The masses come from K1, K2 and i and do not depend on the distance.",
+        "orbitAlreadyShipped": "ORB6 grade 1 orbit CIA2022e in the catalog has these Table 2 elements."
+      }
+    }
+  }
+}

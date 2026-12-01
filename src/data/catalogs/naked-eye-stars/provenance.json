@@ -10,11 +10,11 @@
   "coverage": {
     "constellation": 7743,
     "spectral_type": 7589,
-    "temperature_k": 7315,
+    "temperature_k": 7316,
     "mass_solar": 1740,
     "luminosity_solar": 6395,
     "radius_solar": 6397,
-    "metallicity_dex": 3951,
+    "metallicity_dex": 3952,
     "age_gyr": 763,
     "radial_velocity_kms": 7605,
     "vx_kms": 7605
@@ -456016,7 +456016,66 @@
         "status": "simbad-compiled",
         "bibcode": "1953GCRV..C......0W"
       },
-      "physicalObservations": {}
+      "physicalObservations": {},
+      "sharedObjectAdoption": {
+        "recordId": "* ksi Aqr",
+        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "scope": "Exact named catalog object * ksi Aqr / HIP 106786 / HR 8264 (MSC 21378-0751 A); the spectroscopic companion B is a separate record.",
+        "fields": [
+          "spectral_type",
+          "temperature_k",
+          "metallicity_dex",
+          "metallicity_kind"
+        ],
+        "sourceSelections": {
+          "spectralTypeReview": {
+            "source": "SIMBAD basic, mesSpT, mesFe_h and flux via simbad.idia.ac.za, queried 2026-12-01; frozen catalog-work/naked-eye-stars/spectroscopy.csv",
+            "recordId": "* ksi Aqr",
+            "fields": [
+              "spectral_type",
+              "temperature_k",
+              "metallicity_dex",
+              "metallicity_kind"
+            ],
+            "decision": "Replace the single contradicted K0III with the consistent A7V, which the MSC hierarchy also gives, and adopt the measured temperature and [Fe/H] that the class-tolerance check had rejected only because of K0III. The temperature follows the batch rule (newest within 10 percent of the median).",
+            "adoptedFields": {
+              "spectral_type": {
+                "value": "A7V",
+                "status": "measured",
+                "reference": "1969AJ.....74..375C",
+                "section": "Cowley et al. 1969, MK classification of bright A stars"
+              },
+              "temperature_k": {
+                "value": 7925,
+                "status": "measured",
+                "reference": "2012A&A...537A.120Z",
+                "sourceRecordId": "* ksi Aqr:mesFe_h:1",
+                "alternatives": [
+                  {
+                    "value": 7691,
+                    "reference": "2003A&A...398.1121E",
+                    "sourceRecordId": "* ksi Aqr:mesFe_h:2"
+                  }
+                ]
+              },
+              "metallicity_dex": {
+                "value": -0.03,
+                "status": "measured",
+                "quantity": "photospheric [Fe/H]",
+                "reference": "2003A&A...398.1121E",
+                "sourceRecordId": "* ksi Aqr:mesFe_h:2"
+              }
+            },
+            "replacedValue": {
+              "value": "K0III",
+              "reference": "1999MSS...C05....0H",
+              "simbadQuality": "C"
+            },
+            "evidence": "SIMBAD mesSpT: A7V (1955ApJ...121..653S, 1959MtSOM...3....1B, 1962MtSOM...4....1B, 1969AJ.....74..375C, 1975A&AS...19...91L), A6V (1970ApJS...19..281B), A7IV (1957MNRAS.117..449D, 1961CapMi..12....1), A5 (1993yCat.3135....0C); only 1999MSS...C05....0H gives K0III. SIMBAD photometry B 4.86, V 4.69, J 4.35, K 4.252 (B-V 0.17, V-K 0.44: an early-A to F0 dwarf, not a K0 giant at B-V near 1.0). mesFe_h: 7691 K, log g 3.76, [Fe/H] -0.03 (2003A&A...398.1121E); 7925 K (2012A&A...537A.120Z). MSC 2026-06-19 hierarchy 21378-0751 gives A7V for A."
+          }
+        },
+        "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      }
     },
     "hip-11249": {
       "simbadId": "* ksi Ari",
@@ -495648,7 +495707,40 @@
           "scope": "catalogued stellar object"
         }
       },
-      "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types"
+      "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types",
+      "sharedObjectAdoption": {
+        "recordId": "* ups01 Pup",
+        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "scope": "Exact named catalog object * ups01 Pup / HIP 35363 / HR 2787 (WDS J07183-3644A); Upsilon2 Pup (WDS B) is a separate record.",
+        "fields": [
+          "spectral_type"
+        ],
+        "sourceSelections": {
+          "spectralTypeReview": {
+            "source": "SIMBAD basic/mesSpT via simbad.idia.ac.za, queried 2026-12-01; WDS (B/wds/wds via vizier.idia.ac.za), queried 2026-12-01",
+            "recordId": "* ups01 Pup",
+            "fields": [
+              "spectral_type"
+            ],
+            "decision": "Adopt the star's own MK class instead of the two-star composite, so the composite-spectrum rule does not split one star into duplicates of Upsilon2 Pup.",
+            "adoptedFields": {
+              "spectral_type": {
+                "value": "B2V",
+                "status": "measured",
+                "reference": "1969ApJ...157..313H",
+                "section": "Hiltner, Garrison & Schild 1969, MK slit classification of * ups01 Pup"
+              }
+            },
+            "replacedValue": {
+              "value": "B2V+B3IVne",
+              "reference": "1982MSS...C03....0H",
+              "simbadQuality": "C"
+            },
+            "evidence": "WDS J07183-3644 lists only AB (JC 10, 238.7-241.6 arcsec, mags 4.66 and 5.07, SpType 'B2V+B3IV'), BC (117 arcsec) and CD (3 arcsec); there is no close companion to A. The composite therefore pairs A (B2V) with B = * ups02 Pup (hip-35406), which SIMBAD classifies B3Vne (1969MNRAS.144...31B) and B2IVne (1969ApJ...157..313H). Hiltner et al. 1969 classify ups01 Pup alone as B2V; Arcos et al. 2018 give B1V."
+          }
+        },
+        "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      }
     },
     "hip-4422": {
       "simbadId": "* ups02 Cas",
@@ -532661,6 +532753,9 @@
     "cns5-5744": {
       "sharedFrom": "nearest-5000",
       "simbadIds": [
+        "*  94 Aqr",
+        "*  94 Aqr",
+        "*  94 Aqr",
         "*  94 Aqr"
       ],
       "matchedBy": "position within 20 arcsec at a consistent distance"
@@ -536276,6 +536371,10 @@
       "sharedFrom": "nearest-5000",
       "simbadIds": [
         "HD 158614A",
+        "HD 158614A",
+        "HD 158614A",
+        "HD 158614B",
+        "HD 158614B",
         "HD 158614B"
       ],
       "matchedBy": "position within 20 arcsec at a consistent distance"
@@ -536612,6 +536711,8 @@
     "cns5-0180": {
       "sharedFrom": "nearest-5000",
       "simbadIds": [
+        "HD   3443B",
+        "HD   3443B",
         "HD   3443B"
       ],
       "matchedBy": "position within 20 arcsec at a consistent distance"
@@ -536717,6 +536818,18 @@
     "cns5-1641": {
       "sharedFrom": "nearest-5000",
       "simbadIds": [
+        "HD  48189A",
+        "HD  48189A",
+        "HD  48189A",
+        "HD  48189A"
+      ],
+      "matchedBy": "position within 20 arcsec; no parallax of its own"
+    },
+    "cns5-1647": {
+      "sharedFrom": "nearest-5000",
+      "simbadIds": [
+        "HD  48189A",
+        "HD  48189A",
         "HD  48189A"
       ],
       "matchedBy": "position within 20 arcsec; no parallax of its own"

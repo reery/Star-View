@@ -43,8 +43,9 @@ def matching_members(pair, stars):
         if not labels:
             # The ORB6 HIP column identifies its cataloged binary/subsystem.
             # No sky-coordinate fallback or membership of unrelated WDS branches.
+            # The column repeats the system's HIP for a fainter pair (52 Her BC), so it names only an A-led pair.
             hip = pair['sourceLine'][58:64].strip()
-            if hip.isdigit() and f'HIP {int(hip)}' in star['designations']:
+            if hip.isdigit() and first.startswith('A') and f'HIP {int(hip)}' in star['designations']:
                 groups[first].append(identifier)
         elif first in labels:
             groups[first].append(identifier)

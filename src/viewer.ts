@@ -41,7 +41,7 @@ import {
   MOTION_ARROW_TAIL_OFFSET_PX,
   CONTEXT_MENU_HOLD_MS, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
   compareMapLabelCandidates, focusProgress,
-  guideDashScale, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint,
+  guideDashScale, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
   projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto,
   shouldRunOrdinaryLabelLayout, starApparentDiameter, starBlocksLabels, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   type MotionArrowGeometry, type PointerPosition, type ProjectedPickable,
@@ -144,6 +144,8 @@ const BAND_BOOST_MAGNITUDE = 3
 const BAND_BOOST_NEBULA_EXPOSURE = 0.3
 /** How much fainter (10×) a star must be for an ordinary name to cover its dot. */
 const LABEL_COVERS_FAINTER_MAG = 2.5
+/** Stars this close to an extended visibility base's center share its place (Alniyat Aa1 in Sh 2-9, Sgr A* in the Milky Way). */
+const EXTENDED_BASE_PLACE_PC = 1
 
 export interface ViewerViewState {
   position: readonly [number, number, number]
@@ -522,10 +524,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const haloIndices = haloGeometry.getIndex()!
   const starSystems = indexStarSystems(stars)
   const closeCompanions = closeCompanionIndices(stars, starSystems)
-  // A component of the visibility base's own system shares the base's place: the few hundred AU between them
-  // (often inflated by separate parallaxes) would otherwise give a K dwarf companion a blinding magnitude near −10.
-  const sharesBasePlace = (star: Star, base: Star) => base === visibilityBaseStar && starSystems.has(base.id)
-    && starSystems.get(star.id) === starSystems.get(base.id)
   let componentVisible = mapComponentVisibility(stars, null, closeCompanions)
   const coreEnabled = new Uint8Array(stars.length)
   const nextCoreEnabled = new Uint8Array(stars.length)
@@ -587,6 +585,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const clusterMembers = clusterIndices.map((index) => new Set(stars[index]!.cluster!.notable_members.map(({ id }) => id)))
   // Clusters whose bright members the catalogs hold keep the visibility base; the others are observed from like a nebula.
   const glowOnlyClusters = new Set(clusterIndices.filter((index) => !clusterHasCatalogMembers(stars[index]!, stars)).map((index) => stars[index]!.id))
+  const isExtended = (index: number) => isNebula[index] || isMolecularCloud[index] || isBubble[index] || isGalaxy[index] || isCluster[index]
+  // A component of the visibility base's own system shares the base's place: the few hundred AU between them
+  // (often inflated by separate parallaxes) would otherwise give a K dwarf companion a blinding magnitude near −10.
+  // So does a star at the center of an extended base, which often copies its position (Sh 2-9 rated Alniyat at −41 mag).
+  const sharesBasePlace = (star: Star, base: Star) => base === visibilityBaseStar && (starSystems.has(base.id)
+    && starSystems.get(star.id) === starSystems.get(base.id) || isExtended(starsById.get(base.id)!.index) === 1
+    && Math.hypot(star.x_pc - base.x_pc, star.y_pc - base.y_pc, star.z_pc - base.z_pc) < EXTENDED_BASE_PLACE_PC)
   const clusterLayer = clusterIndices.length > 0
     ? createStarClusterLayer(clusterIndices.map((index) => stars[index]!), starColorMode, glowOnlyClusters)
     : null
@@ -1319,9 +1324,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function syncCloseLight(time: number): void {
     // An extended object's center often holds its own star (Alniyat in Sh 2-9, Antares beside IC 4606), which looks
     // blinding from there. Observed from such an object, stars keep the bright cap; lifting it floods the view with glare.
-    const base = starsById.get(visibilityBaseStar.id)!.index
-    const extendedBase = isNebula[base] || isMolecularCloud[base] || isBubble[base] || isGalaxy[base] || isCluster[base]
-    const off = observerPoint() !== null || observerViewEnabled || cameraIsShip() || extendedBase === 1
+    const off = observerPoint() !== null || observerViewEnabled || cameraIsShip() || isExtended(starsById.get(visibilityBaseStar.id)!.index) === 1
     const switched = off !== closeLightOff
     const moved = switched || (!off && !camera.position.equals(closeLightPosition))
     if (moved && !switched && powerSavingMode && time - closeLightTime < 250) {
@@ -2634,7 +2637,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
       projectionGridDirty = false
     }
-    const radius = event.pointerType === 'touch' ? 24 : 16
+    const radius = pointerPickRadius(event.pointerType)
     const id = pickProjectedStarAtScreenPoint(projectionGrid, projectionViewport, event, radius)
     return id ? galaxyAroundPick(id, event, radius) ?? clusterAroundPick(id, event, projectionViewport, radius) ?? id : pickExtendedVolume(event, projectionViewport)
   }
@@ -2743,7 +2746,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     hoverFrame = requestAnimationFrame(() => {
       hoverFrame = null
       if (hoverEvent) {
-        const body = solarSystemSky.pick(hoverEvent.clientX, hoverEvent.clientY, 16)
+        const body = solarSystemSky.pick(hoverEvent.clientX, hoverEvent.clientY, pointerPickRadius())
         const id = body ? null : pick(hoverEvent, false)
         canvas.style.cursor = body || id ? 'pointer' : 'grab'
         options.onHover?.(id)
@@ -2760,7 +2763,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const bounds = canvas.getBoundingClientRect()
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) return
     // The planets and the Moon come before the stars they pass.
-    const body = solarSystemSky.pick(event.clientX, event.clientY, event.pointerType === 'touch' ? 24 : 16)
+    const body = solarSystemSky.pick(event.clientX, event.clientY, pointerPickRadius(event.pointerType))
     if (body) options.onSolarSystemBody?.(body)
     else options.onSelect(pick(event, true))
   }, { signal: events.signal })

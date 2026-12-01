@@ -127,13 +127,18 @@ function showSpec(id: string, value: SpecValue): void {
   if (value.label !== undefined) target.closest('.properties > div')!.querySelector('dt')!.textContent = value.label
 }
 
-function sourceCardTooltip(metric: 'luminosity' | 'radius' | 'temperature', star: Star, propertiesHidden: boolean): void {
-  const visible = catalogSourceFor(star, metric === 'temperature' ? 'temperature_k' : `${metric}_solar`) !== undefined && !propertiesHidden
+const SOURCE_FIELDS = { luminosity: 'luminosity_solar', mass: 'mass_solar', metallicity: 'metallicity_dex', radius: 'radius_solar', temperature: 'temperature_k' } as const
+
+/** Greyed retained values say why; the mass and metallicity cards still open with the system value. */
+function sourceCardTooltip(metric: keyof typeof SOURCE_FIELDS, star: Star, propertiesHidden: boolean, cardDisabled = true): void {
+  const source = catalogSourceFor(star, SOURCE_FIELDS[metric])
+  const visible = source !== undefined && !propertiesHidden
   const row = element(`${metric}-row`)
   element(`${metric}-source-tooltip`).removeAttribute('data-model-range')
   element(`${metric}-source-tooltip`).hidden = !visible
+  // The same scope Specs shows says why the value is not this object's own.
   text(`${metric}-source-tooltip`, visible
-    ? `Unresolved system value. ${star.name}’s individual ${metric} is unavailable, so the card is disabled.` : '')
+    ? `${source?.scope}${cardDisabled ? ' The card is disabled.' : ''}` : '')
   row.tabIndex = visible ? 0 : -1
   if (visible) {
     row.setAttribute('aria-describedby', `${metric}-source-tooltip`)
@@ -2831,12 +2836,15 @@ function renderSelection(): void {
   const massRange = star.mass_solar === null ? star.stellar_observations?.mass_range : undefined
   if (massRange) element('mass').setAttribute('aria-label', `Model mass: ${massRange.min_jupiter} to ${massRange.max_jupiter} Jupiter masses, assuming an age of ${massRange.assumed_age_min_gyr} to ${massRange.assumed_age_max_gyr} billion years.`)
   else element('mass').removeAttribute('aria-label')
+  sourceCardTooltip('mass', star, false, false)
   const massModel = star.mass_solar === null ? star.compact?.mass_model ?? star.stellar_observations?.mass_model : undefined
-  element('mass-source-tooltip').hidden = !massModel
-  text('mass-source-tooltip', massModel ? `Modelled, not measured. ${massModel.scope}` : '')
-  element('mass-row').tabIndex = massModel ? 0 : -1
-  if (massModel) element('mass-row').setAttribute('aria-describedby', 'mass-source-tooltip')
-  else element('mass-row').removeAttribute('aria-describedby')
+  if (massModel) {
+    element('mass-source-tooltip').hidden = false
+    element('mass-source-tooltip').setAttribute('data-model-range', '')
+    text('mass-source-tooltip', `Modelled, not measured. ${massModel.scope}`)
+    element('mass-row').tabIndex = 0
+    element('mass-row').setAttribute('aria-describedby', 'mass-source-tooltip')
+  }
   element<HTMLButtonElement>('mass-toggle').disabled = catalogMeasurement(star, 'mass_solar') === null || !massCardAvailable(star)
   element('mass-toggle').setAttribute('aria-label', `Explore mass of ${star.name}`)
   if (element<HTMLButtonElement>('mass-toggle').disabled) closeMassCard()
@@ -2856,6 +2864,7 @@ function renderSelection(): void {
   element('radius-toggle').setAttribute('aria-label', `Compare radius of ${star.name} with origin`)
   if (element<HTMLButtonElement>('radius-toggle').disabled) closeRadiusCard()
   else if (!element('radius-card').hidden) renderRadiusCard(star)
+  sourceCardTooltip('metallicity', star, stellarPropertiesHidden, false)
   element<HTMLButtonElement>('metallicity-toggle').disabled = catalogMeasurement(star, 'metallicity_dex') === null || stellarPropertiesHidden
   element('metallicity-toggle').setAttribute('aria-label', `Explain metallicity of ${star.name}`)
   if (element<HTMLButtonElement>('metallicity-toggle').disabled) closeMetallicityCard()
@@ -3420,9 +3429,13 @@ async function openRoutedObject(): Promise<void> {
   if (routedObjectId === null) return
   // The start catalog keeps the linked object selected when it holds it.
   if (selectedId === null) {
-    const page = await loadDataShardEntry<ObjectPage | ObjectPageAlias>('object-page', routedObjectId).catch(() => undefined)
-    // The Worker redirects merged records; the visitor may have selected another object meanwhile.
-    if (page && 'catalog' in page && selectedId === null) await selectTopListObject({ catalog: page.catalog, id: routedObjectId, designation: null })
+    const load = (id: string) => loadDataShardEntry<ObjectPage | ObjectPageAlias>('object-page', id).catch(() => undefined)
+    let id = routedObjectId
+    let page = await load(id)
+    // The Worker redirects merged records; without it (dev server) the app follows the alias itself.
+    if (page && 'canonical' in page) page = await load(id = page.canonical)
+    // The visitor may have selected another object meanwhile.
+    if (page && 'catalog' in page && selectedId === null) await selectTopListObject({ catalog: page.catalog, id, designation: null })
     if (selectedId === null) selectStar('sirius-a')
   }
   if (starById(selectedId)) syncObjectRoute()
@@ -5873,7 +5886,7 @@ for (const name of detailCardNames) {
 }
 initializeCardSwipes(element('inspector'), element<HTMLDetailsElement>('object-card-details'), touchFirstInput, events.signal)
 document.querySelector('.object-type-row')!.addEventListener('click', () => toggleObjectTypeCard(), { signal: events.signal })
-document.querySelector('.metallicity-row')!.addEventListener('click', toggleMetallicityCard, { signal: events.signal })
+element('metallicity-row').addEventListener('click', toggleMetallicityCard, { signal: events.signal })
 document.querySelector('.distance-row')!.addEventListener('click', toggleDistanceCard, { signal: events.signal })
 element('constellation-row').addEventListener('click', () => {
   if (!element<HTMLButtonElement>('constellation-toggle').disabled) void toggleConstellationCard()

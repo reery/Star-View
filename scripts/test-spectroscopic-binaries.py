@@ -22,6 +22,10 @@ class SpectroscopicBinaryScopes(unittest.TestCase):
         self.assertFalse(epsilon['doubleLined'])
         self.assertEqual(epsilon['component'], 'A')
 
+    def test_placeholder_companion_spectrum_classifies_nothing(self):
+        # 105 Her is a barium star; its unseen companion may be a white dwarf.
+        self.assertEqual(self.systems({'HIP 89773': {'105-her'}})['1043']['spectra'], ['K3IIIBa0.4:', ''])
+
     def test_misc_gliese_alias_matches_the_gj_designation(self):
         self.assertIn('3808', self.systems({'GJ 220': {'ross-59'}}))
 

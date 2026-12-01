@@ -38,6 +38,11 @@ class OrdinaryBinaryScopes(unittest.TestCase):
         self.assertEqual(pair['decision'], 'detected-visual-pair')
         self.assertEqual(matching_members(pair, {'example': {'designations': ['HIP 31681']}}), {'Aa': ['example']})
 
+    def test_system_hip_does_not_make_the_primary_a_member_of_a_fainter_pair(self):
+        # ORB6 repeats 52 Her's HIP for its faint BC pair; the HIP row is the Ap primary.
+        pair = self.source_pair('16492+4559', 'A  1866BC', 'HIP 82321')
+        self.assertEqual(matching_members(pair, {'example': {'designations': ['HIP 82321']}}), {})
+
 
 if __name__ == '__main__':
     unittest.main()

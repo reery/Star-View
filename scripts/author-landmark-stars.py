@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 from catalog_sources.adapters import flame_age_truncated
 from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, reviewed_physical, select_spectroscopy, spectroscopy_index
-from catalog_sources.shared_objects import adopt_shared_objects
+from catalog_sources.shared_objects import adopt_shared_objects, reviewed_objects
 from catalog_sources.overlay_companions import expand_overlay
 from catalog_sources.solar import adopt_solar_reference, solar_provenance
 from catalog_sources.preservation import lost_fields
@@ -770,12 +770,17 @@ def western_catalog():
         identifier = legacy_ids.get(source["id"], source["id"])
         if identifier in by_id:
             row = by_id[identifier]
-            filled = lost_fields(source, row)
+            # Nor may the archive refill a field the shared review withholds (Alnitak's rejected SED-fit luminosity and radius).
+            shared = reviewed_objects().get(identifier, (None, {}))[1]
+            withheld = {field for selection in shared.get("sourceSelections", {}).values()
+                        for field, decision in selection.get("adoptedFields", {}).items() if decision.get("status") == "withheld"}
+            filled = [field for field in lost_fields(source, row) if field not in withheld]
             for field in filled:
                 row[field] = source[field]
             if filled:
                 bright_filled[identifier] = filled
-            if source["notes"] and source["notes"] not in row["notes"] and source["id"] not in components:
+            # A shared-object review's notes supersede the archive's earlier copy of them (Alnilam).
+            if source["notes"] and source["notes"] not in row["notes"] and source["id"] not in components and identifier not in reviewed_objects():
                 row["notes"] += " " + source["notes"]
             provenance[identifier]["brightStar"] = bright_provenance["objects"][source["id"]]
         else:

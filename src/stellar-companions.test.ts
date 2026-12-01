@@ -142,12 +142,13 @@ describe('component coverage shared by every catalog', () => {
     }
   })
 
-  it('retains Furud source photometry without assigning unresolved flux or variability to Aa/Ab', () => {
+  it('retains Furud source photometry without assigning unresolved flux to Aa/Ab', () => {
     const furud = western.find((star) => star.id === 'hip-30122')!
     const expanded = completeCatalogCompanions([furud])
     const a = expanded.find((star) => star.id === furud.id)!
     const b = expanded.find((star) => star.name === 'Furud Ab')!
-    expect(a).toMatchObject({ spectral_type: 'B2.5V', subtypes: ['Main-sequence'],
+    // Aa dominates the single-lined pair's light, so it takes the row's pulsation; both stars are the spectroscopic pair.
+    expect(a).toMatchObject({ spectral_type: 'B2.5V', subtypes: ['Main-sequence', 'Pulsating variable', 'Spectroscopic binary'],
       apparent_mag: null, absolute_mag: null, mass_solar: null, luminosity_solar: null,
       unresolved_photometry: { magnitude_v: 2.99, error_mag: .01 } })
     expect(a.unresolved_photometry?.scope).toContain('Aa+Ab')
@@ -160,7 +161,7 @@ describe('component coverage shared by every catalog', () => {
     expect(catalogMeasurement(a, 'absolute_mag')).toBe(furud.absolute_mag)
     expect(catalogMeasurement(a, 'temperature_k')).toBe(18500)
     expect(missingCatalogMeasurements(furud, a)).toEqual([])
-    expect(b).toMatchObject({ apparent_mag: null, absolute_mag: null, spectral_type: null, subtypes: [] })
+    expect(b).toMatchObject({ apparent_mag: null, absolute_mag: null, spectral_type: null, subtypes: ['Spectroscopic binary'] })
     expect(b.unresolved_photometry).toBeUndefined()
     expect(b.catalog_sources?.every((source) => source.catalog_id === 'constellation-motion-before-20261019')).toBe(true)
     expect(completeCatalogCompanions([b]).find((star) => star.id === furud.id)).toEqual(a)
@@ -187,7 +188,8 @@ describe('component coverage shared by every catalog', () => {
   })
 
   it('detects replacement loss of physical values and nested astrometric uncertainties', () => {
-    const source = western.find((star) => star.id === 'hip-30122')!
+    // Mimosa Aa withholds the blended temperature and takes MSC's parallax, which has no error.
+    const source = western.find((star) => star.id === 'hip-62434')!
     const a = completeCatalogCompanions([source])[0]!
     expect(missingCatalogMeasurements(source, { ...a, catalog_sources: undefined })).toContain('temperature_k')
     expect(missingCatalogMeasurements(source, { ...a, catalog_sources: undefined })).toContain('raw_astrometry.parallax_error_mas')
@@ -206,13 +208,33 @@ describe('component coverage shared by every catalog', () => {
     expect(expanded.find((star) => star.name === 'Furud Ab')?.catalog_sources?.some((source) => source.record.mass_solar === 7.7)).toBe(false)
   })
 
+  it('carries a split row\'s labels to the components they describe, or queues them for review', () => {
+    const pool = JSON.parse(readFileSync(new URL('./data/stellar-companions.json', import.meta.url), 'utf8')) as { stars: Star[] }
+    const audit = JSON.parse(readFileSync(new URL('../catalog-work/star-systems/catalog-companions-audit.json', import.meta.url), 'utf8'))
+    const subtypes = (id: string) => pool.stars.find((star) => star.id === id)!.subtypes
+    // Spectral-range classes go to the one component whose own spectrum fits.
+    expect(subtypes('hip-17851')).toEqual(expect.arrayContaining(['Be star', 'Chemically peculiar', 'Eruptive variable']))
+    expect(subtypes('msc-03492+2408-ab')).toEqual([])
+    expect(subtypes('hip-18532')).toContain('Beta Cephei variable')
+    // Pair labels go to both stars of the eclipsing pair, not to the wider B.
+    expect(subtypes('bright-algol')).toContain('Eclipsing binary')
+    expect(subtypes('msc-03082+4057-ab')).toContain('Eclipsing binary')
+    expect(subtypes('msc-03082+4057-b')).not.toContain('Eclipsing binary')
+    // Two B stars of comparable brightness both fit Beta Cephei: Spica's stays for review.
+    expect(subtypes('bright-spica')).not.toContain('Beta Cephei variable')
+    expect(audit.subtypeReviewQueue).toContainEqual(expect.objectContaining({ componentId: 'bright-spica', label: 'Beta Cephei variable' }))
+  })
+
   it('classifies new components from their own spectra while keeping ambiguous stages unavailable', () => {
     const pool = JSON.parse(readFileSync(new URL('./data/stellar-companions.json', import.meta.url), 'utf8')) as { stars: typeof bright }
     const byId = new Map(pool.stars.map((star) => [star.id, star]))
-    expect(byId.get('hip-45336')?.subtypes).toEqual(['Main-sequence'])
-    expect(byId.get('hip-112158')?.subtypes).toEqual(['Bright giant'])
-    expect(byId.get('orb6-16003-2237-a-b-b')?.subtypes).toEqual(['Main-sequence'])
-    expect(byId.get('cns5-2182')?.subtypes).toEqual([]) // IV-V cannot select one stage.
+    // Luminosity classes come from the component's own spectrum; its split row may add other labels.
+    const classes = new Set(['Main-sequence', 'Subgiant', 'Giant', 'Bright giant', 'Supergiant', 'Subdwarf'])
+    const stage = (id: string) => byId.get(id)?.subtypes?.filter((label) => classes.has(label.replace(/ candidate$/, '')))
+    expect(stage('hip-45336')).toEqual(['Main-sequence'])
+    expect(stage('hip-112158')).toEqual(['Bright giant'])
+    expect(stage('orb6-16003-2237-a-b-b')).toEqual(['Main-sequence'])
+    expect(stage('cns5-2182')).toEqual([]) // IV-V cannot select one stage.
     const individual = pool.stars.filter((star) => star.apparent_mag != null)
     expect(individual.every((star) => star.unresolved_photometry === undefined)).toBe(true)
   })
@@ -355,9 +377,12 @@ describe('component coverage shared by every catalog', () => {
     expect(bb.spectral_type).toBe('G2V?')
     expect(mkPoint(ba)).toMatchObject({ luminosityClass: 'IV' })
     for (const companion of [ba, bb]) {
-      expect(companion).toMatchObject({ temperature_k: null, radius_solar: null,
-        luminosity_solar: null, metallicity_dex: null, age_gyr: null })
+      expect(companion).toMatchObject({ radius_solar: null, luminosity_solar: null, metallicity_dex: null, age_gyr: null })
     }
+    // Ba's temperature is modelled from its own F6IV class, not copied from A (G5III).
+    expect(ba.temperature_k).not.toBe(system.components[0]!.star.temperature_k)
+    expect(ba.stellar_observations?.modelled_values?.temperature_k?.status).toBe('model-derived')
+    expect(bb.temperature_k).toBeNull()
     expect(completeCatalogCompanions([bb])[0]).toMatchObject({ id: bb.id, mass_solar: 1.012 })
   })
 
@@ -441,6 +466,17 @@ describe('reviewed naked-eye binaries', () => {
     expect(star('sb9-3221-ab').type).toBe('white_dwarf')
   })
 
+  it('shows Leepwal’s isochrone values as models without deriving a luminosity', () => {
+    for (const [id, mass, temperature] of [['hip-68002', 8.9, 22100], ['sb9-793-b', 7, 20000]] as const) {
+      expect(star(id).mass_solar).toBeNull()
+      expect(star(id).luminosity_solar).toBeNull()
+      expect(star(id).stellar_observations?.mass_model?.value_solar).toBe(mass)
+      expect(star(id).temperature_k).toBe(temperature)
+      expect(star(id).stellar_observations?.modelled_values?.temperature_k?.status).toBe('model-derived')
+      expect(star(id).stellar_observations?.modelled_values?.radius_solar?.status).toBe('model-derived')
+    }
+  })
+
   it('applies a long-baseline proper motion to every member sharing one velocity', () => {
     const adopted = JSON.parse(readFileSync(new URL('./data/long-baseline-motion.json', import.meta.url), 'utf8')) as { objects: Record<string, { pm_ra_cosdec_masyr: number }> }
     const shared = pool.stars.filter((candidate) => adopted.objects[candidate.id] && candidate.raw_astrometry?.astrometry_ref?.includes('2021ApJS..254...42B'))
@@ -458,5 +494,109 @@ describe('reviewed naked-eye binaries', () => {
   it('keeps a moving system together and holds back the HD 27483 hierarchy', () => {
     expect(star('hip-78400').vx_kms).toBe(star('sb9-3221-ab').vx_kms)
     expect(star('hip-20284')).toBeUndefined()
+  })
+
+  it('adopts a combined giant temperature only for the dominant star and models the rest from its class', () => {
+    // Beta Ret Aa outshines Ab by 3 mag, so the combined spectroscopic temperature is its own, not a model.
+    expect(star('hip-17440').temperature_k).toBe(4570)
+    expect(star('hip-17440').stellar_observations?.modelled_values?.temperature_k).toBeUndefined()
+    expect(star('msc-06041+2316-ba').stellar_observations?.modelled_values?.temperature_k?.status).toBe('model-derived')
+    // A hot companion pulls 3 Boo's measurement off the G5 III class, so it waits for review; early-A giants have no reliable class value.
+    expect(star('hip-67239-component-b').temperature_k).toBeNull()
+    expect(star('hip-49065').temperature_k).toBeNull()
+  })
+
+  it('keeps SIMBAD classes against conflicting MSC classes and the Cepheid on Delta Cep Aa', () => {
+    // MSC lists F4II and B9Iab; the stars' own SIMBAD types are dwarf and HgMn classes.
+    expect(star('hip-5081').spectral_type).toBe('F4V((Sr))')
+    expect(star('hip-85783').spectral_type).toBe('B9pHgMn')
+    expect(star('hip-85783').subtypes).not.toContain('Supergiant')
+    // C (B7IV) cannot be the Cepheid, so the GCVS class belongs to Aa.
+    expect(star('hip-110991')).toMatchObject({ spectral_type: 'F5Iab:' })
+    expect(star('hip-110991').subtypes).toContain('Classical Cepheid')
+  })
+
+  it('places unresolved MSC members at their reviewed parallax, never a perturbed primary Gaia value', () => {
+    const parallax = (id: string) => star(id).raw_astrometry!
+    // Albireo A's DR3 (RUWE 9.4) and MSC's DR2 9.95 lose to Hipparcos 2007, which matches the orbital parallax.
+    expect(parallax('hip-95947')).toMatchObject({ parallax_mas: 7.51, parallax_error_mas: 0.33 })
+    // Polaris and Delta Cep take the Gaia DR3 parallax of their wide companion, with its error.
+    expect(parallax('bright-polaris').parallax_mas).toBeCloseTo(7.2869, 4)
+    expect(parallax('bright-polaris').parallax_error_mas).toBeCloseTo(0.0178, 4)
+    expect(parallax('hip-110991').parallax_mas).toBeCloseTo(3.4544, 4)
+    // Sigma Cet A's own DR3 43.38 mas (RUWE 3.3) is not adopted.
+    expect(parallax('hip-11783').parallax_mas).toBeCloseTo(37.188, 3)
+    // An orbital solution outranks single-star solutions of an orbiting star (Lambda Mus: Gaia DR3 474-day orbit).
+    expect(parallax('hip-57363').parallax_mas).toBeCloseTo(24.0085, 4)
+    // Fang: Hipparcos 1997 fits Upper Sco; Gaia DR3 (RUWE 2.4) and the stochastic Hipparcos 2007 solution do not.
+    expect(parallax('hip-78265')).toMatchObject({ parallax_mas: 7.1, parallax_error_mas: 0.84 })
+    // Robust beats formally precise: Hummel et al. 2013 prefer their photometric 387 pc to their orbital 294 pc for Alnitak.
+    expect(1000 / parallax('bright-alnitak').parallax_mas!).toBeCloseTo(387, 3)
+    // Mintaka A and C share companion C's clean Gaia DR3 parallax (381 pc).
+    expect(parallax('bright-mintaka').parallax_mas).toBeCloseTo(2.6245, 4)
+    expect(parallax('msc-05320-0018-ca').parallax_mas).toBeCloseTo(2.6245, 4)
+  })
+
+  it('gives Alnitak Aa its spectroscopic temperature and never ships the rejected SED fit', () => {
+    // de Burgos et al. 2024 for * zet Ori A, whose light Aa dominates; McDonald et al. 2012 fitted 17188 K to the blend.
+    const [aa] = withoutRetiredValues([star('bright-alnitak')], retirements)
+    expect(aa!.temperature_k).toBe(31000)
+    for (const source of aa!.catalog_sources ?? []) {
+      expect(source.record.temperature_k, source.catalog_id).not.toBe(17188)
+      expect(source.record.luminosity_solar, source.catalog_id).not.toBe(30118.9)
+    }
+  })
+
+  it('moves automatic batch splits onto their MSC hierarchy without changing record IDs', () => {
+    const component = (id: string) => reviewedStarSystems.flatMap((system) => system.components.map((member) => ({ system: system.id, ...member })))
+      .find((member) => member.starId === id)
+    // Published URLs keep their record; Sigma Ori's composite B0.2V(n) part is WDS B, not the spectroscopic Ab.
+    expect(component('cns5-0170-component-b')).toMatchObject({ system: 'msc-00352-0336', label: 'B' })
+    expect(component('hip-26549-component-b')).toMatchObject({ system: 'msc-05387-0236', label: 'B' })
+    expect(star('hip-26549-component-b').apparent_mag).toBe(5.2)
+    // The composite lists 26 Aur's giant second; MSC's per-component classes keep it on A.
+    expect(star('hip-26536').spectral_type).toBe('G3III')
+    expect(star('hip-26536-component-b').spectral_type).toBe('A2V')
+    // FF Aql's SB9 "F8Ia" is the Cepheid's own spectral range, so its unseen companion stays unclassified.
+    expect(star('sb9-1107-ab').spectral_type).toBeNull()
+    expect(star('sb9-1107-ab').temperature_k).toBeNull()
+    // The B7III twin is the eclipsing Ab; the earlier B record is SIMBAD's eta Mus B.
+    expect(star('msc-13152-6754-ab').spectral_type).toBe('B7III')
+    expect(component('hip-64661-component-b')?.label).toBe('B')
+    expect(star('hip-20591-component-b')).toMatchObject({ type: 'white_dwarf', spectral_type: 'DA' })
+  })
+
+  it('gives 12 Per A and B their own published values instead of the unresolved pair', () => {
+    // CHARA dynamical masses (Bagnuolo et al. 2006); component T, R and M_bol from Barlow et al. 1998.
+    expect(star('cns5-0679')).toMatchObject({ mass_solar: 1.382, temperature_k: 6125, radius_solar: 1.58, apparent_mag: 5.422 })
+    expect(star('orb6-02422+4012-a-b-b')).toMatchObject({ spectral_type: 'G1.5V', mass_solar: 1.24, temperature_k: 5800, radius_solar: 1.37 })
+    // The pair's 5.37 Lsun stays a retained source, not A's luminosity.
+    expect(star('cns5-0679').luminosity_solar).toBeCloseTo(3.22, 2)
+    expect(star('cns5-0679').catalog_sources?.some((source) => source.record.luminosity_solar === 5.368738)).toBe(true)
+    expect(star('orb6-02422+4012-a-b-b').raw_astrometry?.radial_velocity_kms).toBe(-23.0346)
+  })
+
+  it('withholds values a catalog row measured on a close unresolved pair and says why', () => {
+    // 72 Peg B is 0.57″ from A and 0.44 mag fainter: every physical value includes its light.
+    const peg = star('hip-116310')
+    expect(peg).toMatchObject({ temperature_k: null, luminosity_solar: null, radius_solar: null, metallicity_dex: null })
+    expect(catalogMeasurement(peg, 'luminosity_solar')).toBe(465.8409317)
+    expect(peg.catalog_sources?.[0]?.scope).toBe('Measured on 72 Peg A and B together. B, 0.57″ away and 0.44 mag fainter in V, '
+      + 'is not separated in this source, so its light is included. Not 72 Peg A’s own value.')
+    // Psi Sgr's A9 companion heated the pair's temperature; G8III A now has its own class value.
+    expect(star('hip-94643').temperature_k).toBe(4810)
+    // Kappa For B is 4.9 mag fainter, so A keeps its temperature and [Fe/H] but not the pair's luminosity.
+    expect(star('cns5-0609')).toMatchObject({ temperature_k: 5815, metallicity_dex: -0.15, luminosity_solar: null, radius_solar: null })
+    // The pair's own SB9 + ORB6 orbit gives each star its dynamical mass instead.
+    expect(star('cns5-4306').mass_solar).toBe(0.976)
+    expect(star('orb6-17304-0104-a-b-b').mass_solar).toBe(0.906)
+    // Triples whose B is itself a pair: each star's own dynamical mass from the reviewed papers.
+    expect(['hip-107354', 'msc-21446+2539-ba', 'msc-21446+2539-bb'].map((id) => star(id).mass_solar)).toEqual([1.391, 1.616, 0.835])
+    expect(['hip-84949', 'msc-17217+3958-ba', 'msc-17217+3958-bb'].map((id) => star(id).mass_solar)).toEqual([1.954, 1.469, 1.09])
+    // V819 Her A is the G7 III-IV giant (Scarfe et al. 1994); F7V was the three stars' composite spectrum.
+    expect(star('hip-84949')).toMatchObject({ spectral_type: 'G7III-IV', temperature_k: 4898, radius_solar: 5.82 })
+    expect(star('hip-84949').subtypes).not.toContain('Main-sequence')
+    expect(star('hip-84949').notes).not.toContain('Estimated temperature')
+    expect(star('msc-17217+3958-ba')).toMatchObject({ radius_solar: 1.866, temperature_k: 6761 })
   })
 })

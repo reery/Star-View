@@ -4,11 +4,14 @@ import { readFileSync } from 'node:fs'
 import { parseStarCatalog } from './catalog'
 import { completeCatalogCompanions } from './stellar-companions'
 import { indexStarSystems, reviewedCompactSystems, reviewedStarSystems } from './star-systems'
-import { binaryForOrbit, eccentricAnomaly, loadStellarOrbits, orbitalPlanePoint, orbitBarycenterVisible, orbitHasGeometry, orbitMassFraction, projectedOrbitPoint, stellarOrbitsForSystem, type StellarOrbit } from './stellar-orbits'
-import data from './data/stellar-orbits.json'
+import { binaryForOrbit, eccentricAnomaly, loadStellarOrbits, orbitalPlanePoint, orbitBarycenterVisible, orbitHasGeometry, orbitHasPlaneGeometry, orbitMassFraction, projectedOrbitPoint, stellarOrbitsForSystem, type StellarOrbit } from './stellar-orbits'
+import orbitData from './data/stellar-orbits.json'
 import compactData from './data/compact-system-orbits.json'
 import audit from '../catalog-work/star-systems/stellar-orbits-audit.json'
 import { NOTABLE_ORBITS } from './orbit-tool'
+
+// TypeScript leaves a JSON module this large untyped.
+const data = orbitData as unknown as { systems: { systemId: string; name: string; orbits: StellarOrbit[] }[] }
 
 const stars = completeCatalogCompanions(parseStarCatalog(readFileSync(new URL('./data/stars.csv', import.meta.url), 'utf8')))
 const systems = indexStarSystems(stars)
@@ -232,7 +235,13 @@ describe('reviewed stellar orbits', () => {
     expect(pair.name).toBe('Sirius A–B')
     expect(pair.stars.map((star) => star.id)).toEqual(['sirius-a', 'sirius-b'])
     expect(pair.orbit.semiMajorAxisAu).toBeCloseTo(19.7666, 3)
+    expect(pair.masses.map(({ modelScope }) => modelScope)).toEqual([null, null])
     expect(binaryForOrbit({ ...sirius, components: sirius.components.map((c) => ({ ...c, star: { ...c.star, mass_solar: null } })) }, orbit)).toBeNull()
+    const mass_model = { value_solar: 2, status: 'model-derived' as const, reference: 'model paper', source_url: 'https://example.org', scope: 'Isochrone fit.' }
+    const modelled = binaryForOrbit({ ...sirius, components: sirius.components.map((c) => ({ ...c,
+      star: c.star.id === 'sirius-b' ? { ...c.star, mass_solar: null, stellar_observations: { mass_model } } : c.star })) }, orbit)!
+    expect(modelled.masses[1]).toEqual({ value: 2, modelScope: 'Isochrone fit.' })
+    expect(modelled.masses[0]!.modelScope).toBeNull()
     expect(binaryForOrbit(sirius, { ...orbit, eccentricity: null })).toBeNull()
     expect(binaryForOrbit(sirius, { ...orbit, grade: 9 })).toBeNull()
     const centauri = systems.get('proxima-centauri')!
@@ -262,6 +271,17 @@ describe('reviewed stellar orbits', () => {
     const orbit = stellarOrbitsForSystem(system)[0]!
     expect(orbitBarycenterVisible(system, { ...orbit, semiMajorAxisAu: 0.001 })).toBe(false)
     expect(orbitHasGeometry({ ...orbit, inclinationDeg: null })).toBe(false)
+    expect(orbitHasPlaneGeometry({ ...orbit, inclinationDeg: null, nodeDeg: null, argumentDeg: null })).toBe(true)
+    expect(orbitHasPlaneGeometry({ ...orbit, semiMajorAxisAu: null })).toBe(false)
+  })
+
+  it('gives Leepwal a modelled axis for the view from above, never a sky orientation', () => {
+    const [orbit, ...rest] = data.systems.find((system) => system.systemId === 'sb9-793')!.orbits
+    expect(rest).toHaveLength(0)
+    expect(orbit).toMatchObject({ semiMajorAxisAu: 0.2, eccentricity: 0.5, inclinationDeg: null, nodeDeg: null, periodYears: 8.024 / 365.25 })
+    expect(orbit!.axisModel?.scope).toContain('Kepler')
+    expect(orbitHasPlaneGeometry(orbit!)).toBe(true)
+    expect(orbitHasGeometry(orbit!)).toBe(false)
   })
 
   it('projects face-on and edge-on orbits in the astronomical sky convention', () => {
@@ -270,6 +290,16 @@ describe('reviewed stellar orbits', () => {
     expect(projectedOrbitPoint(orbit, Math.PI / 2).x).toBeCloseTo(-1)
     expect(projectedOrbitPoint({ ...orbit, inclinationDeg: 90 }, Math.PI / 2).x).toBeCloseTo(0)
     expect(projectedOrbitPoint({ ...orbit, argumentComponent: 'A' }, 0).y).toBeCloseTo(1)
+  })
+
+  it('scopes SB9 and ORB6 orbits to the MSC subsystem with their period', () => {
+    const orbits = (id: string) => data.systems.find((system) => system.systemId === id)!.orbits
+    // ORB6 "MCA 18 Aa,Ab" (9.4 yr) is MSC Aab-Ac; the 8-day eclipsing pair keeps Aa-Ab.
+    const eta = orbits('msc-05245-0224')
+    expect(eta.find((orbit) => orbit.reference === 'Tok2020e')).toMatchObject({ primary: 'Aab', secondary: 'Ac' })
+    expect(eta.find((orbit) => orbit.primary === 'Aa' && orbit.secondary === 'Ab')!.periodYears * 365.25).toBeCloseTo(7.99, 1)
+    // SB9 1503 (6.0 d) is HD 895 Ca-Cb, never the wide A-B pair.
+    expect(orbits('msc-00134+2659').some((orbit) => orbit.catalog === 'SB9' && orbit.primary === 'A')).toBe(false)
   })
 
   it('shows the unforeshortened orbital ellipse from above', () => {

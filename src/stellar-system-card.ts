@@ -2,7 +2,7 @@ import { starDisplayColor, type StarColorMode } from './astronomy'
 import { Orbit, PencilRuler, Sparkles, createElement } from 'lucide'
 import { svgNode as svg } from './spectral-chart'
 import { starComponentIdentity, type StarSystem, type StarSystemComponent } from './star-systems'
-import { binaryForOrbit, orbitalPlanePoint, orbitBarycenterVisible, orbitHasGeometry, orbitMassFraction, projectedOrbitPoint, stellarOrbitsForSystem, type BinaryPair, type StellarOrbit } from './stellar-orbits'
+import { binaryForOrbit, orbitalPlanePoint, orbitBarycenterVisible, orbitHasGeometry, orbitHasPlaneGeometry, orbitMassFraction, projectedOrbitPoint, stellarOrbitsForSystem, type BinaryPair, type StellarOrbit } from './stellar-orbits'
 
 let topView = false
 
@@ -53,16 +53,23 @@ export function orbitScaleBar(pixelsPerAu: number, description: string, right = 
   return scaleBar
 }
 
+/** The sky projection needs the full orientation; size and shape alone still allow the view from above. */
+function orbitView(orbit: StellarOrbit | undefined): 'sky' | 'top' | 'unavailable' {
+  if (!orbit || !orbitHasPlaneGeometry(orbit)) return 'unavailable'
+  return topView || !orbitHasGeometry(orbit) ? 'top' : 'sky'
+}
+
 function stellarDiagram(system: StarSystem, orbit: StellarOrbit | undefined, colorMode: StarColorMode): SVGSVGElement {
   const diagram = svg('svg', { viewBox: '0 0 260 160', class: 'planet-orbit-diagram stellar-orbit-diagram', role: 'img' })
-  const geometry = orbit && orbitHasGeometry(orbit)
-  diagram.dataset.orbitView = geometry ? topView ? 'top' : 'sky' : 'unavailable'
-  const description = geometry
-    ? `${system.name} ${orbit.primary}–${orbit.secondary}. ${topView ? 'Top view of the orbital plane; periastron to the right.' : 'Sky-projected orbit; north up, east left.'} Stellar sizes and orbital phase are illustrative. Each pair has its own scale.`
+  const view = orbitView(orbit)
+  const top = view === 'top'
+  diagram.dataset.orbitView = view
+  const description = orbit && view !== 'unavailable'
+    ? `${system.name} ${orbit.primary}–${orbit.secondary}. ${top ? 'Top view of the orbital plane; periastron to the right.' : 'Sky-projected orbit; north up, east left.'} Stellar sizes and orbital phase are illustrative. Each pair has its own scale.`
     : `${system.name}: ${system.components.map((c) => c.label).join(', ')}. Illustrative component arrangement; a complete relative orbit is unavailable.`
   diagram.setAttribute('aria-label', description)
   diagram.append(svg('title', {}, description))
-  if (!geometry) {
+  if (!orbit || view === 'unavailable') {
     const columns = Math.min(4, system.components.length)
     system.components.forEach((component, index) => {
       const row = Math.floor(index / columns)
@@ -74,7 +81,7 @@ function stellarDiagram(system: StarSystem, orbit: StellarOrbit | undefined, col
   const fraction = orbitMassFraction(system, orbit)
   const barycentric = fraction !== null
   if (!barycentric) diagram.querySelector('title')!.textContent += ' Mass ratio unavailable; the companion is drawn relative to the primary.'
-  const point = topView ? orbitalPlanePoint : projectedOrbitPoint
+  const point = top ? orbitalPlanePoint : projectedOrbitPoint
   const samples = Array.from({ length: 129 }, (_, index) => point(orbit, index / 128 * Math.PI * 2))
   const factors = barycentric ? [-fraction, 1 - fraction] : [0, 1]
   const points = factors.flatMap((factor) => samples.map((p) => ({ x: p.x * factor, y: p.y * factor })))
@@ -109,7 +116,7 @@ function stellarDiagram(system: StarSystem, orbit: StellarOrbit | undefined, col
     })
   })
   // A 1/2/5 scale bar follows the pair's physical axis and current projection.
-  diagram.append(orbitScaleBar(scale / orbit.semiMajorAxisAu!, `Distance scale in ${topView ? 'the orbital plane' : 'the projected sky plane'}, in astronomical units.`))
+  diagram.append(orbitScaleBar(scale / orbit.semiMajorAxisAu!, `Distance scale in ${top ? 'the orbital plane' : 'the projected sky plane'}, in astronomical units.`))
   return diagram
 }
 
@@ -158,6 +165,7 @@ function orbitDetails(orbit: StellarOrbit | undefined): HTMLElement {
     tooltip.textContent = detail
     if (id === 'axis' && orbit?.axisDerivation) tooltip.textContent += ' Converted from the published angular axis using the catalog parallax.'
     if (id === 'axis' && orbit?.axisSource) tooltip.textContent += ` Published physical axis at an adopted distance of ${orbit.axisSource.adoptedDistancePc} pc.`
+    if (id === 'axis' && orbit?.axisModel) tooltip.textContent += ` Modelled, not measured. ${orbit.axisModel.scope}`
     if (id === 'node' && orbit?.projectionNodeDeg !== undefined) tooltip.textContent += ` The diagram uses the equivalent ${orbit.projectionNodeDeg}° node for its component convention, verified against the published sky positions.`
     if (id === 'argument' && orbit?.argumentComponent) tooltip.textContent += orbit.grade === 9 ? ' This solution describes the system’s center of light (photocenter).' : ` This source uses component ${orbit.argumentComponent}.`
     if (id === 'epoch' && orbit?.epochKind) tooltip.textContent += ` Source convention: ${orbit.epochKind}; B and J denote Besselian and Julian years, JD denotes Julian date.`
@@ -165,6 +173,7 @@ function orbitDetails(orbit: StellarOrbit | undefined): HTMLElement {
     term.append(help, tooltip)
     const value = document.createElement('dd')
     value.textContent = values[index]!
+    if (id === 'axis' && orbit?.axisModel) value.className = 'unresolved-measurement'
     row.append(term, value)
     list.append(row)
   }
@@ -222,10 +231,12 @@ export function renderStellarSystem(system: StarSystem, selectedId: string, colo
   let activePair: BinaryPair | null = null
   toolButton.addEventListener('click', () => { if (activePair) onOrbitTool(activePair) })
   function updateDiagram(): void {
-    const available = Boolean(activeOrbit && orbitHasGeometry(activeOrbit))
-    viewToggle.disabled = !available
-    viewToggle.setAttribute('aria-pressed', String(available && topView))
-    viewToggle.title = available ? topView ? 'Show sky projection' : 'View orbit from above' : 'Top view unavailable for this pair'
+    const view = orbitView(activeOrbit)
+    const switchable = Boolean(activeOrbit && orbitHasGeometry(activeOrbit))
+    viewToggle.disabled = !switchable
+    viewToggle.setAttribute('aria-pressed', String(view === 'top'))
+    viewToggle.title = switchable ? topView ? 'Show sky projection' : 'View orbit from above'
+      : view === 'top' ? 'Sky projection unavailable for this pair' : 'Top view unavailable for this pair'
     figure.replaceChildren(stellarDiagram(system, activeOrbit, colorMode))
   }
   viewToggle.addEventListener('click', () => {
@@ -246,7 +257,8 @@ export function renderStellarSystem(system: StarSystem, selectedId: string, colo
     notice.className = 'system-empty'
     if (!orbit) notice.textContent = 'Orbital elements are not available in the adopted sources.'
     else if (orbit.grade === 9) notice.textContent = 'Photocenter solution; the relative stellar axis is unavailable.'
-    else if (!orbitHasGeometry(orbit)) notice.textContent = 'A complete relative orbit is not available for this pair.'
+    else if (!orbitHasPlaneGeometry(orbit)) notice.textContent = 'A complete relative orbit is not available for this pair.'
+    else if (!orbitHasGeometry(orbit)) notice.textContent = 'The orbit’s orientation on the sky is not available, so it is shown from above.'
     else if (orbit.grade === 4 || orbit.grade === 5) notice.textContent = orbit.grade === 5 ? 'Orbit is poorly constrained (grade 5).' : 'Orbit is preliminary (grade 4).'
     if (notice.textContent) details.append(notice)
   }

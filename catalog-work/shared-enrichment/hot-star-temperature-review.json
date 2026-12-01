@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewed": "2026-10-11",
-  "scope": "Original 2026-10-11 set: the 13 remaining distinct, non-composite O/early-B (B0-B5) entries with catalog Teff below 10000 K flagged after the Zeta1 Sco correction. Extended 2026-10-26: 42 further O/B/A entries whose McDonald et al. 2012 broadband SED temperature lies more than 20 percent below the frozen SIMBAD mesFe_h consensus, plus Nu Hya and Wasat, whose SED fits are far hotter than every catalogued value. This is a reviewed candidate set, not a blanket temperature cut or full stellar-catalog audit. Extended 2026-10-28: 14 further O/B entries inherited through the retired bright catalog or selected from the Allende Prieto & Lambert 1999 models, whose temperature lies more than 20 percent from the frozen SIMBAD mesFe_h consensus, including the far too hot Algenib fit.",
+  "scope": "Original 2026-10-11 set: the 13 remaining distinct, non-composite O/early-B (B0-B5) entries with catalog Teff below 10000 K flagged after the Zeta1 Sco correction. Extended 2026-10-26: 42 further O/B/A entries whose McDonald et al. 2012 broadband SED temperature lies more than 20 percent below the frozen SIMBAD mesFe_h consensus, plus Nu Hya and Wasat, whose SED fits are far hotter than every catalogued value. This is a reviewed candidate set, not a blanket temperature cut or full stellar-catalog audit. Extended 2026-10-28: 14 further O/B entries inherited through the retired bright catalog or selected from the Allende Prieto & Lambert 1999 models, whose temperature lies more than 20 percent from the frozen SIMBAD mesFe_h consensus, including the far too hot Algenib fit. Extended 2026-12-01: Alnitak (* zet Ori), whose McDonald et al. 2012 fit gave 17188 K for an O9.7 supergiant; its measurements are catalogued under * zet Ori A. Revised 2026-12-01: Alnilam (* eps Ori) adopts the self-consistent temperature, luminosity and radius of Opli\u0161tilov\u00e1 et al. 2025.",
   "policy": "Exact SIMBAD/HIP/HD and stable IDs only. Keep heterogeneous temperatures and component scope explicit. Reject dependent luminosity/radius when the original SED fit is unsuitable; do not infer a temperature from spectral type. Preserve membership, spectra, coordinates, motion and unrelated physical fields.",
   "objects": {
     "* bet01 Sco": {
@@ -3661,29 +3661,50 @@
           "sourceRecordId": "HIP 26311",
           "temperatureK": 18341.0,
           "method": "Zero-reddening broadband SED fit"
+        },
+        "supersededSelection": {
+          "temperature_k": {
+            "value": 28000,
+            "status": "measured",
+            "uncertainty": null,
+            "reference": "2024ApJ...971..166M",
+            "url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...971..166M",
+            "table": "SIMBAD mesFe_h, frozen 2026-10-05 literature snapshot",
+            "sourceRecordId": "* eps Ori:mesFe_h:2",
+            "method": "Catalogued effective temperature: newest frozen SIMBAD mesFe_h value within 10 percent of the pool median, held by a strict majority of the pool (Gaia DR3 republications excluded)",
+            "caveat": "SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
+          },
+          "reason": "Superseded 2026-12-01 by the dedicated VLTI study, which measures radius and flux at the adopted distance; the mechanical catalogue selection is kept as an alternative."
         }
       },
       "adoptedFields": {
         "temperature_k": {
-          "value": 28000,
+          "value": 24985,
           "status": "measured",
-          "uncertainty": null,
-          "reference": "2024ApJ...971..166M",
-          "url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...971..166M",
-          "table": "SIMBAD mesFe_h, frozen 2026-10-05 literature snapshot",
-          "sourceRecordId": "* eps Ori:mesFe_h:2",
-          "method": "Catalogued effective temperature: newest frozen SIMBAD mesFe_h value within 10 percent of the pool median, held by a strict majority of the pool (Gaia DR3 republications excluded)",
-          "caveat": "SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
+          "uncertainty": 1000,
+          "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "url": "https://arxiv.org/html/2507.02276",
+          "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
+          "method": "Compromise of VLTI interferometry, spectroscopy and SED; agrees with the SED fit (24880 K) and the angular-diameter/bolometric-flux value of Code et al. 1976 (24820 +/- 920 K)",
+          "caveat": "Catalogued NLTE spectroscopic temperatures (24670-28000 K, SIMBAD mesFe_h) are retained as alternatives; the hotter ones are inconsistent with the measured angular diameter and flux at 384 pc."
         },
         "luminosity_solar": {
-          "value": null,
-          "status": "withheld",
-          "reason": "Rejected zero-reddening broadband-fit luminosity; no independently verified component-safe replacement adopted in this temperature review."
+          "value": 271000,
+          "status": "derived",
+          "uncertainty": 38000,
+          "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "url": "https://arxiv.org/html/2507.02276",
+          "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
+          "method": "Derived in the compromise model from the observed flux (57.8 +/- 4 nW m-2) at 384 pc"
         },
         "radius_solar": {
-          "value": null,
-          "status": "withheld",
-          "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
+          "value": 27.36,
+          "status": "derived",
+          "uncertainty": 1.5,
+          "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "url": "https://arxiv.org/html/2507.02276",
+          "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
+          "method": "Equivalent radius of the rotating model (polar 22.29, equatorial 33.61 R_sun); equivalent angular diameter 0.667 +/- 0.035 mas"
         }
       }
     },
@@ -4367,7 +4388,77 @@
           "caveat": "SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
         }
       }
+    },
+    "* zet Ori": {
+      "label": "Alnitak",
+      "starIds": [
+        "bright-alnitak",
+        "hip-26727"
+      ],
+      "identity": {
+        "simbadId": "* zet Ori",
+        "hip": 26727,
+        "hd": 37742
+      },
+      "spectralType": "O9.7Ib+B0III",
+      "previousValues": {
+        "bright-alnitak": {
+          "temperature_k": "17188",
+          "luminosity_solar": "30118.900",
+          "radius_solar": "19.5714"
+        },
+        "hip-26727": {
+          "temperature_k": "17188",
+          "luminosity_solar": "30118.900",
+          "radius_solar": "19.5714"
+        }
+      },
+      "evidence": {
+        "selected": {
+          "teff": "31000",
+          "log_g": "3.04",
+          "fe_h": "",
+          "bibcode": "2024A&A...687A.228D",
+          "mespos": "1",
+          "simbadId": "* zet Ori A"
+        },
+        "poolTemperaturesK": {
+          "count": 2,
+          "minimum": 30100.0,
+          "median": 30550.0,
+          "maximum": 31000.0
+        },
+        "rejectedModel": {
+          "reference": "2012MNRAS.427..343M",
+          "sourceRecordId": "HIP 26727",
+          "temperatureK": 17188.0,
+          "method": "Zero-reddening broadband SED fit"
+        }
+      },
+      "adoptedFields": {
+        "temperature_k": {
+          "value": 31000,
+          "status": "measured",
+          "uncertainty": null,
+          "reference": "2024A&A...687A.228D",
+          "url": "https://ui.adsabs.harvard.edu/abs/2024A%26A...687A.228D",
+          "table": "SIMBAD mesFe_h, frozen 2026-11-03 naked-eye snapshot (catalog-work/naked-eye-stars/spectroscopy.csv)",
+          "sourceRecordId": "* zet Ori A:mesFe_h:1",
+          "method": "Catalogued effective temperature: newest frozen SIMBAD mesFe_h value within 10 percent of the pool median, held by a strict majority of the pool (Gaia DR3 republications excluded)",
+          "caveat": "Catalogued under SIMBAD * zet Ori A, the unresolved Aa+Ab pair (Hummel et al. 2013: V 2.1 and 4.3), so this is the Aa-dominated temperature; SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
+        },
+        "luminosity_solar": {
+          "value": null,
+          "status": "withheld",
+          "reason": "Rejected zero-reddening broadband-fit luminosity; no independently verified component-safe replacement adopted in this temperature review."
+        },
+        "radius_solar": {
+          "value": null,
+          "status": "withheld",
+          "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
+        }
+      }
     }
   },
-  "extended": "2026-10-28"
+  "extended": "2026-12-01"
 }

@@ -124,7 +124,10 @@ def pool_losses(previous, proposed, retirements, withheld=None):
         for source in star.get("catalog_sources", []):
             same_source = [entry["record"] for entry in adopted.get("catalog_sources", [])
                 if entry["catalog_id"] == source["catalog_id"] and entry["record"]["id"] == source["record"]["id"]]
-            lost = lost_fields(source["record"], same_source[0] if same_source else {}, same_source[1:])
+            # Authoring drops a source the record now reproduces (HD 120690 A), so its own values count as retained.
+            # A per-run snapshot of an earlier adoption keeps a value withheld upstream when another retained source
+            # of the record holds it unchanged (a blended catalog row's luminosity stays in that row's own source).
+            lost = lost_fields(source["record"], same_source[0] if same_source else adopted, [*same_source[1:], *sources])
             lost = unretained(lost, source["record"], (withheld or {}).get(source["catalog_id"], {}).get(source["record"]["id"], {}))
             missing += [f"catalog_sources.{source['catalog_id']}.{field}" for field in lost]
         missing = reviewed_fields(path, identifier, star, adopted, missing, retirements)

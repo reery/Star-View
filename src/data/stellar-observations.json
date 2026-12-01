@@ -3827,6 +3827,13 @@
           "system": "V",
           "max_mag": 1.64,
           "min_mag": 1.74
+        },
+        "mass_model": {
+          "value_solar": 28.42,
+          "status": "model-derived",
+          "reference": "Oplištilová et al. 2025, arXiv:2507.02276, Table 5",
+          "source_url": "https://arxiv.org/abs/2507.02276",
+          "scope": "Fitted mass 28.4 ± 2.0 M☉ of a rotating-star model of VLTI interferometry, spectra and the SED, with the surface gravity fixed and the distance assumed at 384 pc; the study's own fits range from 20 to 29 M☉. Not a dynamical measurement: Alnilam is single."
         }
       }
     },

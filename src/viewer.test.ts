@@ -5,7 +5,7 @@ import { chooseOrdinaryLabelPlacement, ordinaryLabelCandidates } from './label-l
 import {
   GUIDE_DASH_PX, GUIDE_GAP_PX, MOTION_ARROW_HEAD_PX, MOTION_ARROW_STROKE_PX, MOTION_ARROW_TAIL_OFFSET_PX,
   ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices, compareMapLabelCandidates, focusProgress, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc,
-  guideDashScale, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint,
+  guideDashScale, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
   projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, starBlocksLabels,
   shouldRunOrdinaryLabelLayout, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   starHaloStrength, type MotionArrowGeometry,
@@ -380,10 +380,12 @@ describe('projected star picking', () => {
     expect(projectWorldPoint(new Vector3(), makeCamera(), viewport)).toEqual({ x: 310, y: 240, depth: 5 })
   })
 
-  it.each([5, 50])('keeps the touch target at 24 CSS pixels at distance %s', (distance) => {
+  it.each([['touch', 5], ['touch', 50], ['mouse', 5], ['mouse', 50]])('keeps the %s target at a fixed CSS pixel radius at distance %s', (pointerType, distance) => {
     const stars = [{ id: 'sun', position: new Vector3() }]
-    expect(pickStarAtScreenPoint(stars, makeCamera(distance), viewport, { clientX: 333, clientY: 240 }, 24)).toBe('sun')
-    expect(pickStarAtScreenPoint(stars, makeCamera(distance), viewport, { clientX: 335, clientY: 240 }, 24)).toBeNull()
+    const radius = pointerPickRadius(pointerType as string)
+    expect(radius).toBe(pointerType === 'touch' ? 16 : 8)
+    expect(pickStarAtScreenPoint(stars, makeCamera(distance as number), viewport, { clientX: 310 + radius - 1, clientY: 240 }, radius)).toBe('sun')
+    expect(pickStarAtScreenPoint(stars, makeCamera(distance as number), viewport, { clientX: 310 + radius + 1, clientY: 240 }, radius)).toBeNull()
   })
 
   it.each([

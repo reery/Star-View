@@ -20,7 +20,7 @@ class CompanionPropertiesTests(unittest.TestCase):
         self.source.write_text("Frozen resolved component table\n")
         self.path = self.root / "review.json"
         self.star = {"id": "pair-b", "name": "Pair B", "type": "star",
-                     "spectral_type": None, "notes": "", "apparent_mag": None,
+                     "spectral_type": None, "subtypes": [], "notes": "", "apparent_mag": None,
                      "absolute_mag": None, "x_pc": 10, "y_pc": 0, "z_pc": 0,
                      **dict.fromkeys(FIELDS)}
         self.systems = [{"id": "pair", "components": [{"starId": "pair-b", "label": "B"}]}]
@@ -110,6 +110,20 @@ class CompanionPropertiesTests(unittest.TestCase):
         complete_properties(self.star, {})
         self.assertIsNone(self.star["luminosity_solar"])
         self.assertNotIn("derived by", self.star["notes"])
+
+    def test_modelled_values_are_flagged_and_never_fill_mass_or_derive_luminosity(self):
+        modelled = lambda value: self.observation(value, status="model-derived", modelled=True, scope="Isochrone fit.")
+        self.review["fields"] = {"mass_solar": modelled(7), "temperature_k": modelled(20000), "radius_solar": modelled(3.7)}
+        self.apply()
+        self.assertIsNone(self.star["mass_solar"])
+        self.assertIsNone(self.star["luminosity_solar"])
+        self.assertEqual(self.star["temperature_k"], 20000)
+        observations = self.star["stellar_observations"]
+        self.assertEqual(observations["mass_model"]["value_solar"], 7)
+        self.assertEqual(observations["modelled_values"]["radius_solar"]["scope"], "Isochrone fit.")
+        self.review["fields"] = {"luminosity_solar": modelled(4)}
+        with self.assertRaisesRegex(ValueError, "modelled"):
+            self.apply()
 
     def test_refuses_missing_provenance_or_unspecified_abundance_quantity(self):
         self.review["fields"] = {"mass_solar": {"value": 2}}

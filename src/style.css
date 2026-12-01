@@ -994,7 +994,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* Long remnant descriptions wrap beside their label instead of squeezing it. */
 .properties > :is(.remnant-property, .galaxy-property, .cluster-property) { grid-template-columns: auto minmax(0, 1fr); }
 .properties dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
-.properties .unresolved-measurement, .mass-fact .unresolved-measurement, .selected-object .missing-value { color: var(--muted); }
+.properties .unresolved-measurement, .mass-fact .unresolved-measurement, .range-value.unresolved-measurement, .selected-object .missing-value { color: var(--muted); }
 .properties > :is(.object-type-row, .metallicity-row, .radius-row, .spectral-row, .temperature-row, .distance-row, .mass-row, .luminosity-row, .magnitude-row, .constellation-row, #known-planets-row, #rotation-row, :has(> dd > .object-type-toggle)) { position: relative; isolation: isolate; }
 .magnitude-row dt, .magnitude-row .object-type-toggle { display: grid; gap: 6px; }
 .properties > div:has(.object-type-toggle:not(:disabled)) { cursor: pointer; }
@@ -1239,17 +1239,21 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .mass-metric-tooltip[popover]:not(:popover-open) { display: none !important; }
 .mass-metric-tooltip:popover-open { display: block; }
 .mass-metric-tooltip[popover]::before, .observer-popover::before { left: var(--popover-tooltip-arrow); right: auto; }
-.properties > :is(.temperature-row, .radius-row, .mass-row):has(.mass-metric-tooltip[data-model-range]):is(:hover, :focus-within) { z-index: 6; }
+/* Only the row whose value tooltip shows rises, so a hovered neighbour cannot cover it. */
+.properties > :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):has(> dd > .mass-metric-tooltip:not([hidden])):is(:hover, :focus-visible, :has(:focus-visible), :has([data-touch-tooltip-open])) { z-index: 6; }
+/* Value tooltips point at the value, not the label. */
+.properties > :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row) > dd > .mass-metric-tooltip { left: auto; right: 0; }
+.properties > :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row) > dd > .mass-metric-tooltip::before { left: auto; right: 14px; }
 .mass-scale-help:focus-within, .mass-scale-help:hover { z-index: 6; }
 .mass-scale-help .mass-metric-tooltip { top: calc(100% + 8px); bottom: auto; left: var(--mass-tooltip-offset, 0px); width: var(--mass-tooltip-width, 220px); max-width: none; }
 .mass-scale-help .mass-metric-tooltip::before { left: var(--mass-tooltip-arrow, 14px); }
 .mass-metric-copy:focus-within .mass-metric-tooltip { display: block; }
 :is(.luminosity-row, .radius-row, .temperature-row)[tabindex="0"] { cursor: help; }
-:is(.luminosity-row, .radius-row, .temperature-row):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
-:is(.luminosity-row, .radius-row, .temperature-row, .mass-row):focus-within .mass-metric-tooltip:not([hidden]) { display: block; }
+:is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
+:is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):is(:focus-visible, :has(:focus-visible)) .mass-metric-tooltip:not([hidden]) { display: block; }
 @media (hover: hover) and (pointer: fine) {
   .mass-metric-copy:has(.mass-metric-help:hover) .mass-metric-tooltip { display: block; }
-  :is(.luminosity-row, .radius-row, .temperature-row, .mass-row):hover .mass-metric-tooltip:not([hidden]) { display: block; }
+  :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):hover .mass-metric-tooltip:not([hidden]) { display: block; }
 }
 .mass-ratio-bar { grid-column: 1; min-width: 0; padding-top: 5px; }
 .mass-ratio-track, .metallicity-track, .temperature-track { position: relative; height: var(--stat-bar-height); background: #ffffff24; border-radius: var(--stat-bar-radius); }

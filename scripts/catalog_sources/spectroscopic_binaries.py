@@ -1,5 +1,6 @@
 """Find SB9 spectroscopic orbits by exact catalog identity, never by position."""
 import collections
+import re
 
 FILES = ("Main.dta", "Orbits.dta", "Alias.dta", "ReadMe.txt")
 # SB9 alias catalogs whose identifiers have the same form in SIMBAD.
@@ -53,7 +54,8 @@ def sb9_systems(directory, identity_ids, identities):
             continue
         simbad = {identities.get(identifier, {}).get("simbadId") for identifier in matched} - {None}
         results.append({"sb9": number, "component": entry[3].strip(),
-            "spectra": [entry[8].strip(), entry[9].strip()],
+            # A bare ":" or "?" placeholder classifies nothing (105 Her's companion may be a white dwarf).
+            "spectra": [value if re.search(r"[A-Z]", value) else "" for value in (entry[8].strip(), entry[9].strip())],
             "doubleLined": any((orbit["k2Kms"] or "").strip() for orbit in orbits[number]),
             "orbits": orbits[number],
             "catalogIds": sorted(matched, key=lambda identifier: (identifier.startswith("hip-"), identifier)),

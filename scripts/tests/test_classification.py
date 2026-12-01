@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from catalog_sources.classification import contradicted, spectral_labels
+from catalog_sources.classification import contradicted, gcvs_contradicted, gcvs_labels, spectral_labels
 
 
 class SpectralSubtypeTests(unittest.TestCase):
@@ -69,6 +69,12 @@ class ContradictedSubtypeTests(unittest.TestCase):
         ]:
             with self.subTest(label=label, row=row):
                 self.assertFalse(contradicted(label, row))
+
+    def test_detached_active_binary_from_gcvs_rules_out_cataclysmic_variable(self):
+        # UX Ari: SIMBAD CV*, GCVS RS.
+        self.assertTrue(gcvs_contradicted("Cataclysmic variable", *gcvs_labels("RS")))
+        self.assertFalse(gcvs_contradicted("Cataclysmic variable", *gcvs_labels("RS:")))
+        self.assertFalse(gcvs_contradicted("Cataclysmic variable", *gcvs_labels("UGSS")))
 
 
 if __name__ == "__main__":

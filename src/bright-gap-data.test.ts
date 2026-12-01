@@ -63,7 +63,8 @@ describe('bright catalog gap review', () => {
       for (const id of review.targetIds) {
         // The Izar review withholds a radial velocity from the candidate brown dwarf D.
         if (id === 'msc-14450+2704-d') continue
-        const star = stars.get(id)!
+        // Naked-eye systems outside the constellation figures (12 Per) ship from the companion pool.
+        const star = stars.get(id) ?? pool.stars.find((candidate) => candidate.id === id)!
         const newer = constellationMotion.systems.find((system) => id in system.expectedInputs)?.radialVelocity
         expect(star.raw_astrometry!.radial_velocity_kms).toBe(newer?.valueKms ?? review.valueKms)
         expect(spaceMotionForStar(star).label).toBe('System bulk motion')
