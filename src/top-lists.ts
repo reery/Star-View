@@ -1,4 +1,4 @@
-import { Atom, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Sparkles, Sun, Trophy, createElement, type IconNode } from 'lucide'
+import { Atom, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Sparkles, Star as StarIcon, Sun, Trophy, createElement, type IconNode } from 'lucide'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
 import { formatNumber } from './format'
@@ -51,7 +51,7 @@ function kindMark(kind: string): HTMLElement {
 const lists = data.lists as TopList[]
 // Collapsed sidebar icons; lists added later fall back to the Top lists trophy.
 const listIcons: Record<string, IconNode> = {
-  largest: Maximize, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
+  largest: Maximize, brightest: StarIcon, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
   'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, metallicity: Atom, planets: Orbit, 'fastest-pulsars': Gauge,
 }
 const solarRadiiPerAu = AU_METERS / SOLAR_RADIUS_METERS
@@ -163,7 +163,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       if (entry.distance_source) distance.title = entry.distance_source
       // Fixed decimals keep a ranked column aligned (6.90 below 10.39).
       const valueText = (value: number) => spec.unit === 'distance' ? distanceText(value)
-        : value.toLocaleString('en-US', { minimumFractionDigits: spec.digits ?? 0, maximumFractionDigits: spec.digits ?? 0 })
+        : value.toLocaleString('en-US', { minimumFractionDigits: spec.digits ?? 0, maximumFractionDigits: spec.digits ?? 0 }).replace('-', '−')
       const value = entry.value === undefined ? [] : [cell(valueText(entry.value))]
       // Fields can exceed their column, so each carries its full text as a tooltip.
       const values = [...value, ...entry.fields?.map((field) => {

@@ -1,0 +1,2576 @@
+{
+ "schemaVersion": 1,
+ "decidedOn": "2026-12-03",
+ "pilotReport": "pilot-20261203.json",
+ "decision": "Adopt the bias-corrected Gaia DR4 parallax of the queue stars whose DR4 value agrees with Hipparcos 2007 within 3 sigma, and of every adoptable nearest-100 star. Hold the queue stars that agree with DR3 only or with neither, all bright_source_astrometry parallaxes, and every DR4 radial velocity. Proper motions are not changed.",
+ "scope": "Parallax only. The sky direction and proper motion stay; the position is moved along the line of sight to 1000 / parallax, the transverse velocity and absolute magnitude follow the new distance, and the replaced parallax is kept in provenance.",
+ "objects": [
+  {
+   "starIds": [
+    "10pc-0029"
+   ],
+   "name": "61 Cyg A",
+   "set": "nearest100",
+   "dr3SourceId": "1872046609345556480",
+   "dr4SourceId": "1872046609345556480",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 286.0337,
+   "parallaxErrorMas": 0.0281,
+   "publishedParallaxMas": 285.9814,
+   "tentativeParallaxBiasMas": -0.0523,
+   "ruwe": 1.2344922,
+   "agreesWithHipparcosSigma": -0.12,
+   "agreesWithReplacedSigma": 0.59,
+   "replaces": {
+    "parallaxMas": 285.9949,
+    "parallaxErrorMas": 0.0599,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0033"
+   ],
+   "name": "GJ 725 A",
+   "set": "nearest100",
+   "dr3SourceId": "2154880616774131840",
+   "dr4SourceId": "2154880616774131840",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 283.8389,
+   "parallaxErrorMas": 0.0087,
+   "publishedParallaxMas": 283.7844,
+   "tentativeParallaxBiasMas": -0.0545,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 1.68,
+   "agreesWithReplacedSigma": -0.05,
+   "replaces": {
+    "parallaxMas": 283.8401,
+    "parallaxErrorMas": 0.022,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0034"
+   ],
+   "name": "GJ 725 B",
+   "set": "nearest100",
+   "dr3SourceId": "2154880616774131712",
+   "dr4SourceId": "2154880616774131712",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 283.821,
+   "parallaxErrorMas": 0.0077,
+   "publishedParallaxMas": 283.7664,
+   "tentativeParallaxBiasMas": -0.0546,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.76,
+   "agreesWithReplacedSigma": -0.57,
+   "replaces": {
+    "parallaxMas": 283.8378,
+    "parallaxErrorMas": 0.0287,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0035"
+   ],
+   "name": "GX And",
+   "set": "nearest100",
+   "dr3SourceId": "385334230892516480",
+   "dr4SourceId": "385334230892516480",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 280.7646,
+   "parallaxErrorMas": 0.01,
+   "publishedParallaxMas": 280.7045,
+   "tentativeParallaxBiasMas": -0.0601,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 2.6,
+   "agreesWithReplacedSigma": 2.55,
+   "replaces": {
+    "parallaxMas": 280.7068,
+    "parallaxErrorMas": 0.0203,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0038"
+   ],
+   "name": "GQ And",
+   "set": "nearest100",
+   "dr3SourceId": "385334196532776576",
+   "dr4SourceId": "385334196532776576",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 280.765,
+   "parallaxErrorMas": 0.0095,
+   "publishedParallaxMas": 280.7047,
+   "tentativeParallaxBiasMas": -0.0602,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 2.39,
+   "replaces": {
+    "parallaxMas": 280.6947,
+    "parallaxErrorMas": 0.0278,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0039"
+   ],
+   "name": "DX Cnc",
+   "set": "nearest100",
+   "dr3SourceId": "703790044252850688",
+   "dr4SourceId": "703790044252850688",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 279.2216,
+   "parallaxErrorMas": 0.0116,
+   "publishedParallaxMas": 279.1485,
+   "tentativeParallaxBiasMas": -0.0731,
+   "ruwe": 1.1317796,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.43,
+   "replaces": {
+    "parallaxMas": 279.2496,
+    "parallaxErrorMas": 0.0637,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0040"
+   ],
+   "name": "Epsilon Indi A",
+   "set": "nearest100",
+   "dr3SourceId": "6412595290592307840",
+   "dr4SourceId": "6412595290592307840",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 274.7194,
+   "parallaxErrorMas": 0.0331,
+   "publishedParallaxMas": 274.6645,
+   "tentativeParallaxBiasMas": -0.0549,
+   "ruwe": 0.99488854,
+   "agreesWithHipparcosSigma": -4.75,
+   "agreesWithReplacedSigma": -1.22,
+   "replaces": {
+    "parallaxMas": 274.8431,
+    "parallaxErrorMas": 0.0956,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0044",
+    "hip-8102"
+   ],
+   "name": "Tau Ceti",
+   "set": "nearest100",
+   "dr3SourceId": "2452378776434477184",
+   "dr4SourceId": "2452378776434477184",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 273.948,
+   "parallaxErrorMas": 0.0641,
+   "publishedParallaxMas": 273.8839,
+   "tentativeParallaxBiasMas": -0.0641,
+   "ruwe": 1.2689885,
+   "agreesWithHipparcosSigma": -0.07,
+   "agreesWithReplacedSigma": 0.76,
+   "replaces": {
+    "parallaxMas": 273.8097,
+    "parallaxErrorMas": 0.1701,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0045"
+   ],
+   "name": "GJ 1061",
+   "set": "nearest100",
+   "dr3SourceId": "4848140361962951552",
+   "dr4SourceId": "4848140361962951552",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 272.145,
+   "parallaxErrorMas": 0.0077,
+   "publishedParallaxMas": 272.0811,
+   "tentativeParallaxBiasMas": -0.0639,
+   "ruwe": 1.0240775,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.51,
+   "replaces": {
+    "parallaxMas": 272.1615,
+    "parallaxErrorMas": 0.0316,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0049"
+   ],
+   "name": "YZ Cet",
+   "set": "nearest100",
+   "dr3SourceId": "2358524597030794112",
+   "dr4SourceId": "2358524597030794112",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 268.9794,
+   "parallaxErrorMas": 0.0116,
+   "publishedParallaxMas": 268.9166,
+   "tentativeParallaxBiasMas": -0.0627,
+   "ruwe": 1.0364647,
+   "agreesWithHipparcosSigma": -0.24,
+   "agreesWithReplacedSigma": -2.19,
+   "replaces": {
+    "parallaxMas": 269.0573,
+    "parallaxErrorMas": 0.0337,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0053"
+   ],
+   "name": "Luyten's Star",
+   "set": "nearest100",
+   "dr3SourceId": "3139847906307949696",
+   "dr4SourceId": "3139847906307949696",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 264.1752,
+   "parallaxErrorMas": 0.0113,
+   "publishedParallaxMas": 264.1059,
+   "tentativeParallaxBiasMas": -0.0693,
+   "ruwe": 1.0012627,
+   "agreesWithHipparcosSigma": 0.86,
+   "agreesWithReplacedSigma": 1.13,
+   "replaces": {
+    "parallaxMas": 264.1269,
+    "parallaxErrorMas": 0.0413,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0056"
+   ],
+   "name": "Teegarden's Star",
+   "set": "nearest100",
+   "dr3SourceId": "35227046884571776",
+   "dr4SourceId": "35226776302030976",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 260.7526,
+   "parallaxErrorMas": 0.0132,
+   "publishedParallaxMas": 260.6775,
+   "tentativeParallaxBiasMas": -0.0751,
+   "ruwe": 1.0925876,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -2.5,
+   "replaces": {
+    "parallaxMas": 260.9884,
+    "parallaxErrorMas": 0.0934,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0059"
+   ],
+   "name": "Kapteyn's Star",
+   "set": "nearest100",
+   "dr3SourceId": "4810594479418041856",
+   "dr4SourceId": "4810594479418041856",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 254.1669,
+   "parallaxErrorMas": 0.0077,
+   "publishedParallaxMas": 254.1034,
+   "tentativeParallaxBiasMas": -0.0635,
+   "ruwe": 0.99231523,
+   "agreesWithHipparcosSigma": -1.64,
+   "agreesWithReplacedSigma": -1.71,
+   "replaces": {
+    "parallaxMas": 254.1986,
+    "parallaxErrorMas": 0.0168,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0060"
+   ],
+   "name": "Lacaille 8760",
+   "set": "nearest100",
+   "dr3SourceId": "6583272171336048640",
+   "dr4SourceId": "6583272171336048640",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 251.9405,
+   "parallaxErrorMas": 0.0086,
+   "publishedParallaxMas": 251.8906,
+   "tentativeParallaxBiasMas": -0.0499,
+   "ruwe": 1.0818,
+   "agreesWithHipparcosSigma": -1.84,
+   "agreesWithReplacedSigma": 0.78,
+   "replaces": {
+    "parallaxMas": 251.9124,
+    "parallaxErrorMas": 0.0352,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0065"
+   ],
+   "name": "DENIS J104814.6-395606",
+   "set": "nearest100",
+   "dr3SourceId": "5393446658454453632",
+   "dr4SourceId": "5393446658454453632",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 247.2111,
+   "parallaxErrorMas": 0.0187,
+   "publishedParallaxMas": 247.1396,
+   "tentativeParallaxBiasMas": -0.0716,
+   "ruwe": 1.0468297,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.08,
+   "replaces": {
+    "parallaxMas": 247.2156,
+    "parallaxErrorMas": 0.0512,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0069"
+   ],
+   "name": "Wolf 1061",
+   "set": "nearest100",
+   "dr3SourceId": "4330690742322011520",
+   "dr4SourceId": "4330690742322011520",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 232.193,
+   "parallaxErrorMas": 0.0112,
+   "publishedParallaxMas": 232.1381,
+   "tentativeParallaxBiasMas": -0.055,
+   "ruwe": 1.0269525,
+   "agreesWithHipparcosSigma": -0.49,
+   "agreesWithReplacedSigma": 1.86,
+   "replaces": {
+    "parallaxMas": 232.139,
+    "parallaxErrorMas": 0.0268,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0073"
+   ],
+   "name": "van Maanen's Star",
+   "set": "nearest100",
+   "dr3SourceId": "2552928187080872832",
+   "dr4SourceId": "2552928187080872832",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_multiple_orbits",
+   "parallaxMas": 231.8135,
+   "parallaxErrorMas": 0.0093,
+   "publishedParallaxMas": 231.7487,
+   "tentativeParallaxBiasMas": -0.0648,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.47,
+   "agreesWithReplacedSigma": 1.63,
+   "replaces": {
+    "parallaxMas": 231.78,
+    "parallaxErrorMas": 0.0183,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0076"
+   ],
+   "name": "GJ 1",
+   "set": "nearest100",
+   "dr3SourceId": "2306965202564744064",
+   "dr4SourceId": "2306965202564744064",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 230.1456,
+   "parallaxErrorMas": 0.0125,
+   "publishedParallaxMas": 230.0881,
+   "tentativeParallaxBiasMas": -0.0574,
+   "ruwe": 1.0088396,
+   "agreesWithHipparcosSigma": -0.3,
+   "agreesWithReplacedSigma": 1.27,
+   "replaces": {
+    "parallaxMas": 230.097,
+    "parallaxErrorMas": 0.0362,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0077"
+   ],
+   "name": "GJ 9066",
+   "set": "nearest100",
+   "dr3SourceId": "76868614540049408",
+   "dr4SourceId": "76868614540049408",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 223.6888,
+   "parallaxErrorMas": 0.0174,
+   "publishedParallaxMas": 223.6234,
+   "tentativeParallaxBiasMas": -0.0654,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.6,
+   "replaces": {
+    "parallaxMas": 223.7321,
+    "parallaxErrorMas": 0.0699,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0080"
+   ],
+   "name": "GJ 687",
+   "set": "nearest100",
+   "dr3SourceId": "1637645127018395776",
+   "dr4SourceId": "1637645127018395776",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 219.8346,
+   "parallaxErrorMas": 0.0085,
+   "publishedParallaxMas": 219.778,
+   "tentativeParallaxBiasMas": -0.0566,
+   "ruwe": 0.9788595,
+   "agreesWithHipparcosSigma": -1.07,
+   "agreesWithReplacedSigma": 1.98,
+   "replaces": {
+    "parallaxMas": 219.7898,
+    "parallaxErrorMas": 0.021,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0082"
+   ],
+   "name": "GJ 674",
+   "set": "nearest100",
+   "dr3SourceId": "5951824121022278144",
+   "dr4SourceId": "5951824121022278144",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 219.6427,
+   "parallaxErrorMas": 0.0114,
+   "publishedParallaxMas": 219.5872,
+   "tentativeParallaxBiasMas": -0.0555,
+   "ruwe": 1.0410843,
+   "agreesWithHipparcosSigma": -0.42,
+   "agreesWithReplacedSigma": -0.13,
+   "replaces": {
+    "parallaxMas": 219.6463,
+    "parallaxErrorMas": 0.0262,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0085"
+   ],
+   "name": "GJ 3622",
+   "set": "nearest100",
+   "dr3SourceId": "3757613049856225792",
+   "dr4SourceId": "3757613049856225792",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 219.368,
+   "parallaxErrorMas": 0.0108,
+   "publishedParallaxMas": 219.2977,
+   "tentativeParallaxBiasMas": -0.0703,
+   "ruwe": 1.0407758,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 0.62,
+   "replaces": {
+    "parallaxMas": 219.3302,
+    "parallaxErrorMas": 0.0602,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0086"
+   ],
+   "name": "LAWD 37",
+   "set": "nearest100",
+   "dr3SourceId": "5332606522595645952",
+   "dr4SourceId": "5332606522595645952",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 215.724,
+   "parallaxErrorMas": 0.0064,
+   "publishedParallaxMas": 215.6671,
+   "tentativeParallaxBiasMas": -0.0569,
+   "ruwe": 0.9569429,
+   "agreesWithHipparcosSigma": -0.54,
+   "agreesWithReplacedSigma": 2.54,
+   "replaces": {
+    "parallaxMas": 215.6753,
+    "parallaxErrorMas": 0.0181,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0091"
+   ],
+   "name": "IL Aqr",
+   "set": "nearest100",
+   "dr3SourceId": "2603090003484152064",
+   "dr4SourceId": "2603090003484152064",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 213.9797,
+   "parallaxErrorMas": 0.0213,
+   "publishedParallaxMas": 213.9265,
+   "tentativeParallaxBiasMas": -0.0532,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.33,
+   "agreesWithReplacedSigma": 2.5,
+   "replaces": {
+    "parallaxMas": 213.7873,
+    "parallaxErrorMas": 0.0739,
+    "astrometryRef": "2022yCat.1355....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0096"
+   ],
+   "name": "GJ 3618",
+   "set": "nearest100",
+   "dr3SourceId": "5254061535106490112",
+   "dr4SourceId": "5254061535106490112",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 206.8362,
+   "parallaxErrorMas": 0.0064,
+   "publishedParallaxMas": 206.772,
+   "tentativeParallaxBiasMas": -0.0642,
+   "ruwe": 1.0864874,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -2.95,
+   "replaces": {
+    "parallaxMas": 206.9698,
+    "parallaxErrorMas": 0.0448,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0097"
+   ],
+   "name": "GJ 1002",
+   "set": "nearest100",
+   "dr3SourceId": "2441630500517079808",
+   "dr4SourceId": "2441630500517079808",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 206.3332,
+   "parallaxErrorMas": 0.0105,
+   "publishedParallaxMas": 206.2674,
+   "tentativeParallaxBiasMas": -0.0658,
+   "ruwe": 1.0452727,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.35,
+   "replaces": {
+    "parallaxMas": 206.35,
+    "parallaxErrorMas": 0.0474,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0098"
+   ],
+   "name": "DENIS 0255-4700",
+   "set": "nearest100",
+   "dr3SourceId": "4752399493622045696",
+   "dr4SourceId": "4752399493622045696",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 205.4622,
+   "parallaxErrorMas": 0.1098,
+   "publishedParallaxMas": 205.409,
+   "tentativeParallaxBiasMas": -0.0533,
+   "ruwe": 1.0584887,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 0.17,
+   "replaces": {
+    "parallaxMas": 205.4251,
+    "parallaxErrorMas": 0.1857,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0099"
+   ],
+   "name": "GJ 380",
+   "set": "nearest100",
+   "dr3SourceId": "823773494718931968",
+   "dr4SourceId": "823773494718931968",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 205.46,
+   "parallaxErrorMas": 0.0086,
+   "publishedParallaxMas": 205.3988,
+   "tentativeParallaxBiasMas": -0.0612,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.46,
+   "agreesWithReplacedSigma": 6.05,
+   "replaces": {
+    "parallaxMas": 205.3148,
+    "parallaxErrorMas": 0.0224,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0100"
+   ],
+   "name": "GJ 412 A",
+   "set": "nearest100",
+   "dr3SourceId": "778947814402602752",
+   "dr4SourceId": "778947814402602752",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 203.9794,
+   "parallaxErrorMas": 0.0126,
+   "publishedParallaxMas": 203.9166,
+   "tentativeParallaxBiasMas": -0.0628,
+   "ruwe": 0.9689956,
+   "agreesWithHipparcosSigma": -2.29,
+   "agreesWithReplacedSigma": 2.59,
+   "replaces": {
+    "parallaxMas": 203.8876,
+    "parallaxErrorMas": 0.0332,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0101"
+   ],
+   "name": "WX UMa",
+   "set": "nearest100",
+   "dr3SourceId": "778947608243864320",
+   "dr4SourceId": "778947608243864320",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 203.9053,
+   "parallaxErrorMas": 0.0111,
+   "publishedParallaxMas": 203.8366,
+   "tentativeParallaxBiasMas": -0.0687,
+   "ruwe": 1.3201828,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 1.43,
+   "replaces": {
+    "parallaxMas": 203.8323,
+    "parallaxErrorMas": 0.05,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0102"
+   ],
+   "name": "AD Leo",
+   "set": "nearest100",
+   "dr3SourceId": "625453654702751872",
+   "dr4SourceId": "625453654702751872",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 201.4524,
+   "parallaxErrorMas": 0.0125,
+   "publishedParallaxMas": 201.3865,
+   "tentativeParallaxBiasMas": -0.0659,
+   "ruwe": 1.0361756,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 1.43,
+   "replaces": {
+    "parallaxMas": 201.4064,
+    "parallaxErrorMas": 0.0296,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0103"
+   ],
+   "name": "GJ 832",
+   "set": "nearest100",
+   "dr3SourceId": "6562924609150908416",
+   "dr4SourceId": "6562924609150908416",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 201.3862,
+   "parallaxErrorMas": 0.013,
+   "publishedParallaxMas": 201.3342,
+   "tentativeParallaxBiasMas": -0.0519,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.48,
+   "agreesWithReplacedSigma": 2.26,
+   "replaces": {
+    "parallaxMas": 201.3252,
+    "parallaxErrorMas": 0.0237,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0106"
+   ],
+   "name": "GJ 682",
+   "set": "nearest100",
+   "dr3SourceId": "5955305209191546112",
+   "dr4SourceId": "5955305209191546112",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 199.8145,
+   "parallaxErrorMas": 0.0114,
+   "publishedParallaxMas": 199.7598,
+   "tentativeParallaxBiasMas": -0.0547,
+   "ruwe": 1.03278,
+   "agreesWithHipparcosSigma": 1.36,
+   "agreesWithReplacedSigma": 3.61,
+   "replaces": {
+    "parallaxMas": 199.6944,
+    "parallaxErrorMas": 0.0312,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0109"
+   ],
+   "name": "Keid",
+   "set": "nearest100",
+   "dr3SourceId": "3195919528989223040",
+   "dr4SourceId": "3195919528989223040",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 199.6227,
+   "parallaxErrorMas": 0.0387,
+   "publishedParallaxMas": 199.5592,
+   "tentativeParallaxBiasMas": -0.0635,
+   "ruwe": 0.8666114,
+   "agreesWithHipparcosSigma": -4.28,
+   "agreesWithReplacedSigma": 0.12,
+   "replaces": {
+    "parallaxMas": 199.608,
+    "parallaxErrorMas": 0.1208,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0110"
+   ],
+   "name": "GJ 166 B",
+   "set": "nearest100",
+   "dr3SourceId": "3195919254111315712",
+   "dr4SourceId": "3195919254111315712",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 199.6448,
+   "parallaxErrorMas": 0.0115,
+   "publishedParallaxMas": 199.5854,
+   "tentativeParallaxBiasMas": -0.0594,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.88,
+   "replaces": {
+    "parallaxMas": 199.6911,
+    "parallaxErrorMas": 0.0512,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0112"
+   ],
+   "name": "EV Lac",
+   "set": "nearest100",
+   "dr3SourceId": "1934263333784036736",
+   "dr4SourceId": "1934263333784036736",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 197.9693,
+   "parallaxErrorMas": 0.0081,
+   "publishedParallaxMas": 197.9124,
+   "tentativeParallaxBiasMas": -0.0569,
+   "ruwe": 1.0117599,
+   "agreesWithHipparcosSigma": 1.47,
+   "agreesWithReplacedSigma": 0.51,
+   "replaces": {
+    "parallaxMas": 197.9573,
+    "parallaxErrorMas": 0.022,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0114"
+   ],
+   "name": "EI Cnc B",
+   "set": "nearest100",
+   "dr3SourceId": "660597997697274752",
+   "dr4SourceId": "660597997697274752",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 194.9587,
+   "parallaxErrorMas": 0.0155,
+   "publishedParallaxMas": 194.8862,
+   "tentativeParallaxBiasMas": -0.0726,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -6.57,
+   "replaces": {
+    "parallaxMas": 196.2619,
+    "parallaxErrorMas": 0.1976,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0118"
+   ],
+   "name": "2MASS J15065257+7027247",
+   "set": "nearest100",
+   "dr3SourceId": "1695191332232990720",
+   "dr4SourceId": "1695191332232990720",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 194.3931,
+   "parallaxErrorMas": 0.3429,
+   "publishedParallaxMas": 194.3411,
+   "tentativeParallaxBiasMas": -0.052,
+   "ruwe": 1.0724661,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 0.63,
+   "replaces": {
+    "parallaxMas": 193.9412,
+    "parallaxErrorMas": 0.6277,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0119"
+   ],
+   "name": "GJ 3379",
+   "set": "nearest100",
+   "dr3SourceId": "3316364602541746048",
+   "dr4SourceId": "3316364602541746048",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 191.9616,
+   "parallaxErrorMas": 0.0109,
+   "publishedParallaxMas": 191.893,
+   "tentativeParallaxBiasMas": -0.0687,
+   "ruwe": 1.0096756,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -1.58,
+   "replaces": {
+    "parallaxMas": 192.0135,
+    "parallaxErrorMas": 0.031,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0120"
+   ],
+   "name": "2MASS J08173001-6155158",
+   "set": "nearest100",
+   "dr3SourceId": "5278042880077383040",
+   "dr4SourceId": "5278042880077383040",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 191.8641,
+   "parallaxErrorMas": 0.2427,
+   "publishedParallaxMas": 191.8025,
+   "tentativeParallaxBiasMas": -0.0615,
+   "ruwe": 1.0269521,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 0.06,
+   "replaces": {
+    "parallaxMas": 191.8362,
+    "parallaxErrorMas": 0.4186,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0121"
+   ],
+   "name": "GJ 445",
+   "set": "nearest100",
+   "dr3SourceId": "1129149723913123456",
+   "dr4SourceId": "1129149723913123456",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 190.298,
+   "parallaxErrorMas": 0.0071,
+   "publishedParallaxMas": 190.2382,
+   "tentativeParallaxBiasMas": -0.0599,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 2.02,
+   "agreesWithReplacedSigma": -1.31,
+   "replaces": {
+    "parallaxMas": 190.3251,
+    "parallaxErrorMas": 0.0194,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0122"
+   ],
+   "name": "WISEA J154045.67-510139.3",
+   "set": "nearest100",
+   "dr3SourceId": "5985290231327158144",
+   "dr4SourceId": "5985290231327158144",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 187.8122,
+   "parallaxErrorMas": 0.0088,
+   "publishedParallaxMas": 187.7515,
+   "tentativeParallaxBiasMas": -0.0607,
+   "ruwe": 1.0092974,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 1.65,
+   "replaces": {
+    "parallaxMas": 187.729,
+    "parallaxErrorMas": 0.0496,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0124"
+   ],
+   "name": "GJ 3323",
+   "set": "nearest100",
+   "dr3SourceId": "3187115498866675456",
+   "dr4SourceId": "3187115498866675456",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 186.0432,
+   "parallaxErrorMas": 0.0102,
+   "publishedParallaxMas": 185.9751,
+   "tentativeParallaxBiasMas": -0.0681,
+   "ruwe": 1.0558642,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.11,
+   "replaces": {
+    "parallaxMas": 186.0466,
+    "parallaxErrorMas": 0.0277,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0127"
+   ],
+   "name": "GJ 526",
+   "set": "nearest100",
+   "dr3SourceId": "3741297293732404352",
+   "dr4SourceId": "3741297293732404352",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 184.0082,
+   "parallaxErrorMas": 0.0122,
+   "publishedParallaxMas": 183.9476,
+   "tentativeParallaxBiasMas": -0.0606,
+   "ruwe": 0.98368657,
+   "agreesWithHipparcosSigma": -1.35,
+   "agreesWithReplacedSigma": 0.43,
+   "replaces": {
+    "parallaxMas": 183.9962,
+    "parallaxErrorMas": 0.0253,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0128"
+   ],
+   "name": "Stein 2051 A",
+   "set": "nearest100",
+   "dr3SourceId": "470826482637310080",
+   "dr4SourceId": "470826482637310080",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 181.2908,
+   "parallaxErrorMas": 0.0109,
+   "publishedParallaxMas": 181.2301,
+   "tentativeParallaxBiasMas": -0.0606,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.63,
+   "agreesWithReplacedSigma": 0.92,
+   "replaces": {
+    "parallaxMas": 181.2438,
+    "parallaxErrorMas": 0.0499,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0131"
+   ],
+   "name": "Wolf 294",
+   "set": "nearest100",
+   "dr3SourceId": "939072613334579328",
+   "dr4SourceId": "939072613334579328",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 179.0856,
+   "parallaxErrorMas": 0.0116,
+   "publishedParallaxMas": 179.0204,
+   "tentativeParallaxBiasMas": -0.0652,
+   "ruwe": 1.0369806,
+   "agreesWithHipparcosSigma": 0.05,
+   "agreesWithReplacedSigma": 0.75,
+   "replaces": {
+    "parallaxMas": 179.0629,
+    "parallaxErrorMas": 0.028,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0133"
+   ],
+   "name": "LP 816-60",
+   "set": "nearest100",
+   "dr3SourceId": "6882963066420161664",
+   "dr4SourceId": "6882963066420161664",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 177.9711,
+   "parallaxErrorMas": 0.0133,
+   "publishedParallaxMas": 177.9267,
+   "tentativeParallaxBiasMas": -0.0444,
+   "ruwe": 1.021979,
+   "agreesWithHipparcosSigma": 0.87,
+   "agreesWithReplacedSigma": 1.03,
+   "replaces": {
+    "parallaxMas": 177.9312,
+    "parallaxErrorMas": 0.0365,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0135"
+   ],
+   "name": "2MASSI J1835379+325954",
+   "set": "nearest100",
+   "dr3SourceId": "2091177593123254016",
+   "dr4SourceId": "2091177593123254016",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 175.8573,
+   "parallaxErrorMas": 0.0181,
+   "publishedParallaxMas": 175.8071,
+   "tentativeParallaxBiasMas": -0.0501,
+   "ruwe": 1.0691541,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 1.28,
+   "replaces": {
+    "parallaxMas": 175.793,
+    "parallaxErrorMas": 0.0468,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0136"
+   ],
+   "name": "GJ 205",
+   "set": "nearest100",
+   "dr3SourceId": "3209938366665770752",
+   "dr4SourceId": "3209938366665770752",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 175.3189,
+   "parallaxErrorMas": 0.0116,
+   "publishedParallaxMas": 175.2521,
+   "tentativeParallaxBiasMas": -0.0667,
+   "ruwe": 0.9828694,
+   "agreesWithHipparcosSigma": -1.23,
+   "agreesWithReplacedSigma": 0.25,
+   "replaces": {
+    "parallaxMas": 175.3131,
+    "parallaxErrorMas": 0.0204,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0138"
+   ],
+   "name": "GJ 229 A",
+   "set": "nearest100",
+   "dr3SourceId": "2940856402123426176",
+   "dr4SourceId": "2940856402123426176",
+   "identityRule": "rule 3",
+   "astrometryOrigin": "nss_acceleration_astro",
+   "parallaxMas": 173.6444,
+   "parallaxErrorMas": 0.0087,
+   "publishedParallaxMas": 173.578,
+   "tentativeParallaxBiasMas": -0.0664,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.17,
+   "agreesWithReplacedSigma": 3.69,
+   "replaces": {
+    "parallaxMas": 173.574,
+    "parallaxErrorMas": 0.017,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "barnards-star"
+   ],
+   "name": "Barnard's Star",
+   "set": "nearest100",
+   "dr3SourceId": "4472832130942575872",
+   "dr4SourceId": "4472832822427129472",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 546.99,
+   "parallaxErrorMas": 0.0163,
+   "publishedParallaxMas": 546.9428,
+   "tentativeParallaxBiasMas": -0.0471,
+   "ruwe": 1.064378,
+   "agreesWithHipparcosSigma": -0.87,
+   "agreesWithReplacedSigma": 0.33,
+   "replaces": {
+    "parallaxMas": 546.9759,
+    "parallaxErrorMas": 0.0401,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "cns5-3247",
+    "hip-64394"
+   ],
+   "name": "Beta Com",
+   "set": "queue",
+   "dr3SourceId": "1460229442589223424",
+   "dr4SourceId": "1460229442589223424",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 109.129,
+   "parallaxErrorMas": 0.0456,
+   "publishedParallaxMas": 109.0729,
+   "tentativeParallaxBiasMas": -0.0561,
+   "ruwe": 0.8943768,
+   "agreesWithHipparcosSigma": -2.33,
+   "agreesWithReplacedSigma": -2.33,
+   "replaces": {
+    "parallaxMas": 109.54000091552734,
+    "parallaxErrorMas": 0.17,
+    "astrometryRef": "2020yCat.1350....0G; 2007A&A...474..653V"
+   }
+  },
+  {
+   "starIds": [
+    "cns5-4195"
+   ],
+   "name": "HD 154590",
+   "set": "queue",
+   "dr3SourceId": "5965924361179144832",
+   "dr4SourceId": "5965924361179144832",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_multiple_orbits",
+   "parallaxMas": 44.1451,
+   "parallaxErrorMas": 0.173,
+   "publishedParallaxMas": 44.0891,
+   "tentativeParallaxBiasMas": -0.056,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 2.82,
+   "agreesWithReplacedSigma": -6.32,
+   "replaces": {
+    "parallaxMas": 48.28471069273438,
+    "parallaxErrorMas": 0.6313157,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "epsilon-eridani",
+    "hip-16537"
+   ],
+   "name": "Epsilon Eridani",
+   "set": "nearest100",
+   "dr3SourceId": "5164707970261890560",
+   "dr4SourceId": "5164707970261890560",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 311.0403,
+   "parallaxErrorMas": 0.0831,
+   "publishedParallaxMas": 310.9761,
+   "tentativeParallaxBiasMas": -0.0642,
+   "ruwe": 1.3850936,
+   "agreesWithHipparcosSigma": 0.56,
+   "agreesWithReplacedSigma": 2.91,
+   "replaces": {
+    "parallaxMas": 310.5773,
+    "parallaxErrorMas": 0.1355,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-102453"
+   ],
+   "name": "52 Cyg",
+   "set": "queue",
+   "dr3SourceId": "1859330929165858560",
+   "dr4SourceId": "1859330929165858560",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 15.7051,
+   "parallaxErrorMas": 0.0214,
+   "publishedParallaxMas": 15.6547,
+   "tentativeParallaxBiasMas": -0.0503,
+   "ruwe": 0.8113365,
+   "agreesWithHipparcosSigma": -2.69,
+   "agreesWithReplacedSigma": 2.01,
+   "replaces": {
+    "parallaxMas": 15.3826,
+    "parallaxErrorMas": 0.1589,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-107173"
+   ],
+   "name": "HD 206540",
+   "set": "queue",
+   "dr3SourceId": "1765751387137970816",
+   "dr4SourceId": "1765751387137970816",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 4.6549,
+   "parallaxErrorMas": 0.0212,
+   "publishedParallaxMas": 4.6002,
+   "tentativeParallaxBiasMas": -0.0547,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.01,
+   "agreesWithReplacedSigma": -14.37,
+   "replaces": {
+    "parallaxMas": 6.4277,
+    "parallaxErrorMas": 0.1215,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-111104"
+   ],
+   "name": "6 Lac",
+   "set": "queue",
+   "dr3SourceId": "1981881498752967552",
+   "dr4SourceId": "1981881498752967552",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 2.2615,
+   "parallaxErrorMas": 0.0545,
+   "publishedParallaxMas": 2.2043,
+   "tentativeParallaxBiasMas": -0.0572,
+   "ruwe": 1.2476032,
+   "agreesWithHipparcosSigma": 1.67,
+   "agreesWithReplacedSigma": -3.99,
+   "replaces": {
+    "parallaxMas": 2.8367,
+    "parallaxErrorMas": 0.1336,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-10-01"
+   }
+  },
+  {
+   "starIds": [
+    "hip-112127"
+   ],
+   "name": "HD 214987",
+   "set": "queue",
+   "dr3SourceId": "6519991463228737152",
+   "dr4SourceId": "6519991463228737152",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 8.615,
+   "parallaxErrorMas": 0.0149,
+   "publishedParallaxMas": 8.5602,
+   "tentativeParallaxBiasMas": -0.0548,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.73,
+   "agreesWithReplacedSigma": 11.82,
+   "replaces": {
+    "parallaxMas": 3.8904,
+    "parallaxErrorMas": 0.3995,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-114407"
+   ],
+   "name": "DL Gru",
+   "set": "queue",
+   "dr3SourceId": "6542584709187949056",
+   "dr4SourceId": "6542584709187949056",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 4.8016,
+   "parallaxErrorMas": 0.023,
+   "publishedParallaxMas": 4.7474,
+   "tentativeParallaxBiasMas": -0.0542,
+   "ruwe": 0.9474873,
+   "agreesWithHipparcosSigma": 2.91,
+   "agreesWithReplacedSigma": -2.1,
+   "replaces": {
+    "parallaxMas": 5.1432,
+    "parallaxErrorMas": 0.1611,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-1269"
+   ],
+   "name": "HD 1142",
+   "set": "queue",
+   "dr3SourceId": "429560093262882688",
+   "dr4SourceId": "429560093262882688",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 6.5232,
+   "parallaxErrorMas": 0.011,
+   "publishedParallaxMas": 6.4661,
+   "tentativeParallaxBiasMas": -0.0571,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.58,
+   "agreesWithReplacedSigma": 6.35,
+   "replaces": {
+    "parallaxMas": 5.2983,
+    "parallaxErrorMas": 0.1927,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-13713"
+   ],
+   "name": "HD 18155",
+   "set": "queue",
+   "dr3SourceId": "434453160517450624",
+   "dr4SourceId": "434453160517450624",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.9606,
+   "parallaxErrorMas": 0.0133,
+   "publishedParallaxMas": 1.9012,
+   "tentativeParallaxBiasMas": -0.0594,
+   "ruwe": 0.9183207,
+   "agreesWithHipparcosSigma": -2.72,
+   "agreesWithReplacedSigma": 2.89,
+   "replaces": {
+    "parallaxMas": 1.6543,
+    "parallaxErrorMas": 0.1051,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-17732"
+   ],
+   "name": "HD 23626 A",
+   "set": "queue",
+   "dr3SourceId": "217018856312551040",
+   "dr4SourceId": "217018856312551040",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 18.9833,
+   "parallaxErrorMas": 0.0223,
+   "publishedParallaxMas": 18.9248,
+   "tentativeParallaxBiasMas": -0.0585,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.59,
+   "agreesWithReplacedSigma": 8.91,
+   "replaces": {
+    "parallaxMas": 16.6608,
+    "parallaxErrorMas": 0.2598,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-19921"
+   ],
+   "name": "Epsilon Ret",
+   "set": "queue",
+   "dr3SourceId": "4678664766393829504",
+   "dr4SourceId": "4678664766393829504",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 54.484,
+   "parallaxErrorMas": 0.0281,
+   "publishedParallaxMas": 54.4237,
+   "tentativeParallaxBiasMas": -0.0604,
+   "ruwe": 0.9655104,
+   "agreesWithHipparcosSigma": -2.27,
+   "agreesWithReplacedSigma": 2.42,
+   "replaces": {
+    "parallaxMas": 54.2286,
+    "parallaxErrorMas": 0.1019,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-10-01"
+   }
+  },
+  {
+   "starIds": [
+    "hip-20063"
+   ],
+   "name": "HD 27026",
+   "set": "queue",
+   "dr3SourceId": "229142694294045824",
+   "dr4SourceId": "229142694294045824",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 7.2364,
+   "parallaxErrorMas": 0.0259,
+   "publishedParallaxMas": 7.1831,
+   "tentativeParallaxBiasMas": -0.0533,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.97,
+   "agreesWithReplacedSigma": 14.79,
+   "replaces": {
+    "parallaxMas": 5.7829,
+    "parallaxErrorMas": 0.0948,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-2240"
+   ],
+   "name": "HD 2490",
+   "set": "queue",
+   "dr3SourceId": "4997320003676430336",
+   "dr4SourceId": "4997320003676430336",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 7.7242,
+   "parallaxErrorMas": 0.0263,
+   "publishedParallaxMas": 7.6656,
+   "tentativeParallaxBiasMas": -0.0585,
+   "ruwe": 1.0827546,
+   "agreesWithHipparcosSigma": -2.98,
+   "agreesWithReplacedSigma": 2.52,
+   "replaces": {
+    "parallaxMas": 7.4208,
+    "parallaxErrorMas": 0.1177,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-24372"
+   ],
+   "name": "Theta Dor",
+   "set": "queue",
+   "dr3SourceId": "4658926849092629248",
+   "dr4SourceId": "4658926849092629248",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 6.2138,
+   "parallaxErrorMas": 0.0182,
+   "publishedParallaxMas": 6.1537,
+   "tentativeParallaxBiasMas": -0.0601,
+   "ruwe": 0.9774523,
+   "agreesWithHipparcosSigma": -2.82,
+   "agreesWithReplacedSigma": 1.6,
+   "replaces": {
+    "parallaxMas": 6.0186,
+    "parallaxErrorMas": 0.1209,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-31205"
+   ],
+   "name": "HR CMa A",
+   "set": "queue",
+   "dr3SourceId": "3001776836731440000",
+   "dr4SourceId": "3001776836731440000",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 7.2033,
+   "parallaxErrorMas": 0.0132,
+   "publishedParallaxMas": 7.1397,
+   "tentativeParallaxBiasMas": -0.0636,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.81,
+   "agreesWithReplacedSigma": 9.77,
+   "replaces": {
+    "parallaxMas": 5.0237,
+    "parallaxErrorMas": 0.2227,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-31385"
+   ],
+   "name": "14 Mon",
+   "set": "queue",
+   "dr3SourceId": "3325947980251013760",
+   "dr4SourceId": "3325947980251013760",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_multiple_orbits",
+   "parallaxMas": 5.8233,
+   "parallaxErrorMas": 0.0156,
+   "publishedParallaxMas": 5.7677,
+   "tentativeParallaxBiasMas": -0.0556,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.58,
+   "agreesWithReplacedSigma": 4.71,
+   "replaces": {
+    "parallaxMas": 4.565,
+    "parallaxErrorMas": 0.2667,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-32040"
+   ],
+   "name": "HD 47703 A",
+   "set": "queue",
+   "dr3SourceId": "942079777637700736",
+   "dr4SourceId": "942079777637700736",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 13.4349,
+   "parallaxErrorMas": 0.0326,
+   "publishedParallaxMas": 13.3784,
+   "tentativeParallaxBiasMas": -0.0566,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 2.06,
+   "agreesWithReplacedSigma": -7.16,
+   "replaces": {
+    "parallaxMas": 15.4344,
+    "parallaxErrorMas": 0.2775,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-33015"
+   ],
+   "name": "HD 50860",
+   "set": "queue",
+   "dr3SourceId": "5562010380927034752",
+   "dr4SourceId": "5562010380927034752",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 5.799,
+   "parallaxErrorMas": 0.0151,
+   "publishedParallaxMas": 5.7439,
+   "tentativeParallaxBiasMas": -0.0551,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.18,
+   "agreesWithReplacedSigma": 4.28,
+   "replaces": {
+    "parallaxMas": 5.292,
+    "parallaxErrorMas": 0.1174,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-34"
+   ],
+   "name": "HD 224758",
+   "set": "queue",
+   "dr3SourceId": "2853571774632882560",
+   "dr4SourceId": "2853571774632882560",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 13.7085,
+   "parallaxErrorMas": 0.0238,
+   "publishedParallaxMas": 13.6468,
+   "tentativeParallaxBiasMas": -0.0617,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.54,
+   "agreesWithReplacedSigma": -14.82,
+   "replaces": {
+    "parallaxMas": 16.0495,
+    "parallaxErrorMas": 0.1562,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-34081"
+   ],
+   "name": "C Pup",
+   "set": "queue",
+   "dr3SourceId": "5562659161507580800",
+   "dr4SourceId": "5562659161507580800",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 9.6019,
+   "parallaxErrorMas": 0.0271,
+   "publishedParallaxMas": 9.5449,
+   "tentativeParallaxBiasMas": -0.057,
+   "ruwe": 1.0934826,
+   "agreesWithHipparcosSigma": 0.93,
+   "agreesWithReplacedSigma": -5.87,
+   "replaces": {
+    "parallaxMas": 10.7379,
+    "parallaxErrorMas": 0.1917,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-38723"
+   ],
+   "name": "DD Lyn",
+   "set": "queue",
+   "dr3SourceId": "906647740553396992",
+   "dr4SourceId": "906647740553396992",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 15.5039,
+   "parallaxErrorMas": 0.0357,
+   "publishedParallaxMas": 15.4489,
+   "tentativeParallaxBiasMas": -0.0549,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.94,
+   "agreesWithReplacedSigma": 1.25,
+   "replaces": {
+    "parallaxMas": 15.3792,
+    "parallaxErrorMas": 0.0932,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-38794"
+   ],
+   "name": "HD 64938",
+   "set": "queue",
+   "dr3SourceId": "3095392211655546240",
+   "dr4SourceId": "3095392211655546240",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 3.9331,
+   "parallaxErrorMas": 0.0179,
+   "publishedParallaxMas": 3.8706,
+   "tentativeParallaxBiasMas": -0.0626,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 2.56,
+   "agreesWithReplacedSigma": -2.47,
+   "replaces": {
+    "parallaxMas": 4.1977,
+    "parallaxErrorMas": 0.1055,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-40077"
+   ],
+   "name": "HD 68657",
+   "set": "queue",
+   "dr3SourceId": "5516092679413453568",
+   "dr4SourceId": "5516092679413453568",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 4.2892,
+   "parallaxErrorMas": 0.0203,
+   "publishedParallaxMas": 4.2362,
+   "tentativeParallaxBiasMas": -0.053,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 1.55,
+   "agreesWithReplacedSigma": -5.17,
+   "replaces": {
+    "parallaxMas": 4.7225,
+    "parallaxErrorMas": 0.0814,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-40085"
+   ],
+   "name": "HD 68099",
+   "set": "queue",
+   "dr3SourceId": "3146592581211980928",
+   "dr4SourceId": "3146592581211980928",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 3.8266,
+   "parallaxErrorMas": 0.0201,
+   "publishedParallaxMas": 3.7739,
+   "tentativeParallaxBiasMas": -0.0527,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.27,
+   "agreesWithReplacedSigma": -10.67,
+   "replaces": {
+    "parallaxMas": 5.0276,
+    "parallaxErrorMas": 0.1107,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-41321"
+   ],
+   "name": "HD 71863",
+   "set": "queue",
+   "dr3SourceId": "5276224837600562816",
+   "dr4SourceId": "5276224837600562816",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_multiple_orbits",
+   "parallaxMas": 8.4654,
+   "parallaxErrorMas": 0.0102,
+   "publishedParallaxMas": 8.4065,
+   "tentativeParallaxBiasMas": -0.0589,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.81,
+   "agreesWithReplacedSigma": 6.02,
+   "replaces": {
+    "parallaxMas": 7.9857,
+    "parallaxErrorMas": 0.079,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-4463"
+   ],
+   "name": "Kui Aa",
+   "set": "queue",
+   "dr3SourceId": "2803727064255015424",
+   "dr4SourceId": "2803727064255015424",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 13.4512,
+   "parallaxErrorMas": 0.0781,
+   "publishedParallaxMas": 13.388,
+   "tentativeParallaxBiasMas": -0.0633,
+   "ruwe": 1.1828072,
+   "agreesWithHipparcosSigma": -2.76,
+   "agreesWithReplacedSigma": 3.36,
+   "replaces": {
+    "parallaxMas": 12.5624,
+    "parallaxErrorMas": 0.2525,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-46774"
+   ],
+   "name": "6 Leo",
+   "set": "queue",
+   "dr3SourceId": "589052776077097088",
+   "dr4SourceId": "589052776077097088",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 5.645,
+   "parallaxErrorMas": 0.0281,
+   "publishedParallaxMas": 5.5822,
+   "tentativeParallaxBiasMas": -0.0628,
+   "ruwe": 0.9779914,
+   "agreesWithHipparcosSigma": -2.94,
+   "agreesWithReplacedSigma": 2.19,
+   "replaces": {
+    "parallaxMas": 5.2776,
+    "parallaxErrorMas": 0.165,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-50492"
+   ],
+   "name": "HD 89442",
+   "set": "queue",
+   "dr3SourceId": "5445294644659257984",
+   "dr4SourceId": "5445294644659257984",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 5.313,
+   "parallaxErrorMas": 0.01,
+   "publishedParallaxMas": 5.2538,
+   "tentativeParallaxBiasMas": -0.0592,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.07,
+   "agreesWithReplacedSigma": 8.2,
+   "replaces": {
+    "parallaxMas": 4.4705,
+    "parallaxErrorMas": 0.1023,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-51835"
+   ],
+   "name": "HD 92209",
+   "set": "queue",
+   "dr3SourceId": "5204503247443529344",
+   "dr4SourceId": "5204503247443529344",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 6.5571,
+   "parallaxErrorMas": 0.0089,
+   "publishedParallaxMas": 6.4979,
+   "tentativeParallaxBiasMas": -0.0592,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.42,
+   "agreesWithReplacedSigma": 9.8,
+   "replaces": {
+    "parallaxMas": 5.4324,
+    "parallaxErrorMas": 0.1144,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-52468"
+   ],
+   "name": "w Car",
+   "set": "queue",
+   "dr3SourceId": "5254185333179488768",
+   "dr4SourceId": "5254185333179488768",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 2.4978,
+   "parallaxErrorMas": 0.0187,
+   "publishedParallaxMas": 2.4373,
+   "tentativeParallaxBiasMas": -0.0604,
+   "ruwe": 0.81150573,
+   "agreesWithHipparcosSigma": -2.12,
+   "agreesWithReplacedSigma": 2.84,
+   "replaces": {
+    "parallaxMas": 2.2008,
+    "parallaxErrorMas": 0.1027,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-10-01"
+   }
+  },
+  {
+   "starIds": [
+    "hip-57581"
+   ],
+   "name": "Mu Mus",
+   "set": "queue",
+   "dr3SourceId": "5236290747119515008",
+   "dr4SourceId": "5236290747119515008",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 7.0629,
+   "parallaxErrorMas": 0.0273,
+   "publishedParallaxMas": 7.0029,
+   "tentativeParallaxBiasMas": -0.0601,
+   "ruwe": 0.996839,
+   "agreesWithHipparcosSigma": -2.75,
+   "agreesWithReplacedSigma": 2.13,
+   "replaces": {
+    "parallaxMas": 6.8524,
+    "parallaxErrorMas": 0.0948,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-60638"
+   ],
+   "name": "HD 107739",
+   "set": "queue",
+   "dr3SourceId": "5769213003584364928",
+   "dr4SourceId": "5769213003584364928",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 4.4281,
+   "parallaxErrorMas": 0.0204,
+   "publishedParallaxMas": 4.3693,
+   "tentativeParallaxBiasMas": -0.0588,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.09,
+   "agreesWithReplacedSigma": 17.42,
+   "replaces": {
+    "parallaxMas": 2.858,
+    "parallaxErrorMas": 0.0878,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-62327"
+   ],
+   "name": "HD 110956",
+   "set": "queue",
+   "dr3SourceId": "6061204980842862336",
+   "dr4SourceId": "6061204980842862336",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 9.0971,
+   "parallaxErrorMas": 0.0519,
+   "publishedParallaxMas": 9.0427,
+   "tentativeParallaxBiasMas": -0.0544,
+   "ruwe": 1.2084762,
+   "agreesWithHipparcosSigma": 2.73,
+   "agreesWithReplacedSigma": -3.61,
+   "replaces": {
+    "parallaxMas": 9.7326,
+    "parallaxErrorMas": 0.1682,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-62788"
+   ],
+   "name": "MO Hya",
+   "set": "queue",
+   "dr3SourceId": "3495820568233709952",
+   "dr4SourceId": "3495820568233709952",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 15.5054,
+   "parallaxErrorMas": 0.0262,
+   "publishedParallaxMas": 15.4513,
+   "tentativeParallaxBiasMas": -0.054,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 1.55,
+   "agreesWithReplacedSigma": -4.65,
+   "replaces": {
+    "parallaxMas": 16.0926,
+    "parallaxErrorMas": 0.1236,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-63125"
+   ],
+   "name": "Cor Caroli A",
+   "set": "queue",
+   "dr3SourceId": "1517698716348324992",
+   "dr4SourceId": "1517698716348324992",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 30.6126,
+   "parallaxErrorMas": 0.1249,
+   "publishedParallaxMas": 30.5603,
+   "tentativeParallaxBiasMas": -0.0523,
+   "ruwe": 1.0432048,
+   "agreesWithHipparcosSigma": 2.42,
+   "agreesWithReplacedSigma": -3.53,
+   "replaces": {
+    "parallaxMas": 32.7227,
+    "parallaxErrorMas": 0.5844,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-10-01"
+   }
+  },
+  {
+   "starIds": [
+    "hip-64962"
+   ],
+   "name": "Gamma Hya",
+   "set": "queue",
+   "dr3SourceId": "6194563955869054848",
+   "dr4SourceId": "6194563955869054848",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 24.4464,
+   "parallaxErrorMas": 0.0888,
+   "publishedParallaxMas": 24.3891,
+   "tentativeParallaxBiasMas": -0.0573,
+   "ruwe": 0.96216035,
+   "agreesWithHipparcosSigma": 0.44,
+   "agreesWithReplacedSigma": -3.8,
+   "replaces": {
+    "parallaxMas": 25.5286,
+    "parallaxErrorMas": 0.2706,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-10-01; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-65621"
+   ],
+   "name": "HD 116873",
+   "set": "queue",
+   "dr3SourceId": "6161311769310004224",
+   "dr4SourceId": "6161311769310004224",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 7.5897,
+   "parallaxErrorMas": 0.0132,
+   "publishedParallaxMas": 7.5311,
+   "tentativeParallaxBiasMas": -0.0586,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.78,
+   "agreesWithReplacedSigma": -8.87,
+   "replaces": {
+    "parallaxMas": 10.6729,
+    "parallaxErrorMas": 0.3475,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-72702"
+   ],
+   "name": "10 Lib",
+   "set": "queue",
+   "dr3SourceId": "6282129199345325952",
+   "dr4SourceId": "6282129199345325952",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 3.4549,
+   "parallaxErrorMas": 0.0088,
+   "publishedParallaxMas": 3.3966,
+   "tentativeParallaxBiasMas": -0.0583,
+   "ruwe": 0.9808401,
+   "agreesWithHipparcosSigma": -2.82,
+   "agreesWithReplacedSigma": 3.61,
+   "replaces": {
+    "parallaxMas": 3.0579,
+    "parallaxErrorMas": 0.1097,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-73133"
+   ],
+   "name": "Xi2 Lib",
+   "set": "queue",
+   "dr3SourceId": "6313390513946128256",
+   "dr4SourceId": "6313390513946128256",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 4.9159,
+   "parallaxErrorMas": 0.0337,
+   "publishedParallaxMas": 4.8573,
+   "tentativeParallaxBiasMas": -0.0586,
+   "ruwe": 1.1064503,
+   "agreesWithHipparcosSigma": -2.83,
+   "agreesWithReplacedSigma": 2.41,
+   "replaces": {
+    "parallaxMas": 4.4918,
+    "parallaxErrorMas": 0.173,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-73223"
+   ],
+   "name": "R Aps",
+   "set": "queue",
+   "dr3SourceId": "5791963067400777728",
+   "dr4SourceId": "5791963067400777728",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 8.1308,
+   "parallaxErrorMas": 0.0217,
+   "publishedParallaxMas": 8.0715,
+   "tentativeParallaxBiasMas": -0.0593,
+   "ruwe": 1.0662972,
+   "agreesWithHipparcosSigma": -2.31,
+   "agreesWithReplacedSigma": 2.72,
+   "replaces": {
+    "parallaxMas": 7.8879,
+    "parallaxErrorMas": 0.0867,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-74493"
+   ],
+   "name": "Iota2 Lib",
+   "set": "queue",
+   "dr3SourceId": "6256370631203976832",
+   "dr4SourceId": "6256370631203976832",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 12.0438,
+   "parallaxErrorMas": 0.0162,
+   "publishedParallaxMas": 11.9878,
+   "tentativeParallaxBiasMas": -0.056,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.94,
+   "agreesWithReplacedSigma": 3.51,
+   "replaces": {
+    "parallaxMas": 11.2409,
+    "parallaxErrorMas": 0.2282,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-78265"
+   ],
+   "name": "Fang Aa1",
+   "set": "queue",
+   "dr3SourceId": "6235406071207202688",
+   "dr4SourceId": "6235406071207202688",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 7.2893,
+   "parallaxErrorMas": 0.1267,
+   "publishedParallaxMas": 7.2335,
+   "tentativeParallaxBiasMas": -0.0558,
+   "ruwe": 1.0502273,
+   "agreesWithHipparcosSigma": 2.64,
+   "agreesWithReplacedSigma": 0.22,
+   "replaces": {
+    "parallaxMas": 7.1,
+    "parallaxErrorMas": 0.84,
+    "astrometryRef": "MSC 2026-06-19 position and proper motion; parallax Hipparcos 1997 (ESA 1997) HIP 78265, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-81840"
+   ],
+   "name": "HD 151199",
+   "set": "queue",
+   "dr3SourceId": "1427435133900756480",
+   "dr4SourceId": "1427435133900756480",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 10.2909,
+   "parallaxErrorMas": 0.0162,
+   "publishedParallaxMas": 10.2388,
+   "tentativeParallaxBiasMas": -0.0522,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.94,
+   "agreesWithReplacedSigma": 4.97,
+   "replaces": {
+    "parallaxMas": 9.6547,
+    "parallaxErrorMas": 0.127,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-81904"
+   ],
+   "name": "HD 150608",
+   "set": "queue",
+   "dr3SourceId": "5971065265275604224",
+   "dr4SourceId": "5971065265275604224",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 6.9792,
+   "parallaxErrorMas": 0.0273,
+   "publishedParallaxMas": 6.9229,
+   "tentativeParallaxBiasMas": -0.0564,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 1.33,
+   "agreesWithReplacedSigma": 21.79,
+   "replaces": {
+    "parallaxMas": 2.8136,
+    "parallaxErrorMas": 0.1892,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-83081"
+   ],
+   "name": "Zeta Ara",
+   "set": "queue",
+   "dr3SourceId": "5917537534527580160",
+   "dr4SourceId": "5917537534527580160",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 6.3111,
+   "parallaxErrorMas": 0.0925,
+   "publishedParallaxMas": 6.2535,
+   "tentativeParallaxBiasMas": -0.0576,
+   "ruwe": 0.82861215,
+   "agreesWithHipparcosSigma": -1.89,
+   "agreesWithReplacedSigma": 2.75,
+   "replaces": {
+    "parallaxMas": 5.7725,
+    "parallaxErrorMas": 0.1727,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-10-01"
+   }
+  },
+  {
+   "starIds": [
+    "hip-87532"
+   ],
+   "name": "HD 162517",
+   "set": "queue",
+   "dr3SourceId": "4040635280015859840",
+   "dr4SourceId": "4040635280015859840",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 14.6829,
+   "parallaxErrorMas": 0.0304,
+   "publishedParallaxMas": 14.6291,
+   "tentativeParallaxBiasMas": -0.0539,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.84,
+   "agreesWithReplacedSigma": 3.43,
+   "replaces": {
+    "parallaxMas": 13.515,
+    "parallaxErrorMas": 0.3396,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-89943"
+   ],
+   "name": "HD 169221",
+   "set": "queue",
+   "dr3SourceId": "2123679844031370368",
+   "dr4SourceId": "2123679844031370368",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 4.8951,
+   "parallaxErrorMas": 0.035,
+   "publishedParallaxMas": 4.8429,
+   "tentativeParallaxBiasMas": -0.0522,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.97,
+   "agreesWithReplacedSigma": 3.22,
+   "replaces": {
+    "parallaxMas": 4.2836,
+    "parallaxErrorMas": 0.1867,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-90568"
+   ],
+   "name": "Zeta Tel",
+   "set": "queue",
+   "dr3SourceId": "6704767209778958976",
+   "dr4SourceId": "6704767209778958976",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 26.4825,
+   "parallaxErrorMas": 0.0455,
+   "publishedParallaxMas": 26.4282,
+   "tentativeParallaxBiasMas": -0.0543,
+   "ruwe": 1.2602553,
+   "agreesWithHipparcosSigma": 2.99,
+   "agreesWithReplacedSigma": -1.46,
+   "replaces": {
+    "parallaxMas": 26.6984,
+    "parallaxErrorMas": 0.1406,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-10-01"
+   }
+  },
+  {
+   "starIds": [
+    "hip-91196"
+   ],
+   "name": "HD 172569",
+   "set": "queue",
+   "dr3SourceId": "2256941752830677760",
+   "dr4SourceId": "2256941752830677760",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 14.3399,
+   "parallaxErrorMas": 0.0138,
+   "publishedParallaxMas": 14.287,
+   "tentativeParallaxBiasMas": -0.053,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -2.15,
+   "agreesWithReplacedSigma": 7.87,
+   "replaces": {
+    "parallaxMas": 12.0143,
+    "parallaxErrorMas": 0.2953,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-91461"
+   ],
+   "name": "HD 171819",
+   "set": "queue",
+   "dr3SourceId": "6705303771450964224",
+   "dr4SourceId": "6705303771450964224",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 10.1822,
+   "parallaxErrorMas": 0.0238,
+   "publishedParallaxMas": 10.1274,
+   "tentativeParallaxBiasMas": -0.0548,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 2.67,
+   "agreesWithReplacedSigma": -2.36,
+   "replaces": {
+    "parallaxMas": 10.4348,
+    "parallaxErrorMas": 0.1045,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-93287"
+   ],
+   "name": "HD 175401",
+   "set": "queue",
+   "dr3SourceId": "6434689972455878400",
+   "dr4SourceId": "6434689972455878400",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 7.3298,
+   "parallaxErrorMas": 0.0198,
+   "publishedParallaxMas": 7.2731,
+   "tentativeParallaxBiasMas": -0.0567,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.05,
+   "agreesWithReplacedSigma": -21.43,
+   "replaces": {
+    "parallaxMas": 9.2947,
+    "parallaxErrorMas": 0.0895,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "hip-93860"
+   ],
+   "name": "HD 177365",
+   "set": "queue",
+   "dr3SourceId": "6657933237111248000",
+   "dr4SourceId": "6657933237111248000",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 5.7221,
+   "parallaxErrorMas": 0.0228,
+   "publishedParallaxMas": 5.6667,
+   "tentativeParallaxBiasMas": -0.0554,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -0.05,
+   "agreesWithReplacedSigma": -21.14,
+   "replaces": {
+    "parallaxMas": 8.7497,
+    "parallaxErrorMas": 0.1414,
+    "astrometryRef": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "lacaille-9352"
+   ],
+   "name": "Lacaille 9352",
+   "set": "nearest100",
+   "dr3SourceId": "6553614253923452800",
+   "dr4SourceId": "6553614253923452800",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 304.2064,
+   "parallaxErrorMas": 0.0096,
+   "publishedParallaxMas": 304.1521,
+   "tentativeParallaxBiasMas": -0.0543,
+   "ruwe": 1.0185018,
+   "agreesWithHipparcosSigma": -1.51,
+   "agreesWithReplacedSigma": 3.2,
+   "replaces": {
+    "parallaxMas": 304.1354,
+    "parallaxErrorMas": 0.02,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "lalande-21185"
+   ],
+   "name": "Lalande 21185",
+   "set": "nearest100",
+   "dr3SourceId": "762815470562110464",
+   "dr4SourceId": "762815470562110464",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 392.8085,
+   "parallaxErrorMas": 0.0097,
+   "publishedParallaxMas": 392.7448,
+   "tentativeParallaxBiasMas": -0.0637,
+   "ruwe": 0.9832843,
+   "agreesWithHipparcosSigma": 0.25,
+   "agreesWithReplacedSigma": 1.66,
+   "replaces": {
+    "parallaxMas": 392.7529,
+    "parallaxErrorMas": 0.0321,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "proxima-centauri"
+   ],
+   "name": "Proxima Centauri",
+   "set": "nearest100",
+   "dr3SourceId": "5853498713190525696",
+   "dr4SourceId": "5853498713190525696",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 768.0851,
+   "parallaxErrorMas": 0.0102,
+   "publishedParallaxMas": 768.0238,
+   "tentativeParallaxBiasMas": -0.0613,
+   "ruwe": 1.0071503,
+   "agreesWithHipparcosSigma": -1.37,
+   "agreesWithReplacedSigma": 0.37,
+   "replaces": {
+    "parallaxMas": 768.0665,
+    "parallaxErrorMas": 0.0499,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "ross-128"
+   ],
+   "name": "Ross 128",
+   "set": "nearest100",
+   "dr3SourceId": "3796072592206250624",
+   "dr4SourceId": "3796072592206250624",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 296.2844,
+   "parallaxErrorMas": 0.0116,
+   "publishedParallaxMas": 296.2204,
+   "tentativeParallaxBiasMas": -0.064,
+   "ruwe": 1.0116031,
+   "agreesWithHipparcosSigma": -0.76,
+   "agreesWithReplacedSigma": -0.65,
+   "replaces": {
+    "parallaxMas": 296.3053,
+    "parallaxErrorMas": 0.0302,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "ross-154"
+   ],
+   "name": "Ross 154",
+   "set": "nearest100",
+   "dr3SourceId": "4075141768785646848",
+   "dr4SourceId": "4075141768785646848",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 336.0769,
+   "parallaxErrorMas": 0.0125,
+   "publishedParallaxMas": 336.0303,
+   "tentativeParallaxBiasMas": -0.0466,
+   "ruwe": 1.0528446,
+   "agreesWithHipparcosSigma": -0.32,
+   "agreesWithReplacedSigma": 1.48,
+   "replaces": {
+    "parallaxMas": 336.0266,
+    "parallaxErrorMas": 0.0317,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "ross-248"
+   ],
+   "name": "Ross 248",
+   "set": "nearest100",
+   "dr3SourceId": "1926461164913660160",
+   "dr4SourceId": "1926461164913660160",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 316.5687,
+   "parallaxErrorMas": 0.0102,
+   "publishedParallaxMas": 316.5096,
+   "tentativeParallaxBiasMas": -0.0591,
+   "ruwe": 1.0177333,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 1.92,
+   "replaces": {
+    "parallaxMas": 316.4812,
+    "parallaxErrorMas": 0.0444,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "wolf-359"
+   ],
+   "name": "Wolf 359",
+   "set": "nearest100",
+   "dr3SourceId": "3864972938605115520",
+   "dr4SourceId": "3864972938605115520",
+   "identityRule": "rule 2",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 415.1771,
+   "parallaxErrorMas": 0.0118,
+   "publishedParallaxMas": 415.1093,
+   "tentativeParallaxBiasMas": -0.0678,
+   "ruwe": 0.98506325,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -0.03,
+   "replaces": {
+    "parallaxMas": 415.1794,
+    "parallaxErrorMas": 0.0684,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  }
+ ],
+ "held": [
+  {
+   "id": "hip-34444",
+   "name": "Wezen",
+   "set": "bright",
+   "dr4SourceId": "5611037106190188928",
+   "parallaxMas": 1.4584333768531006,
+   "parallaxErrorMas": 0.29123288,
+   "reason": "Held. Wezen is an F8Ia yellow supergiant, whose own parallax the catalogs treat as unreliable at any signal-to-noise (surface convection moves its photocentre). DR4's 1.46 +/- 0.29 mas agrees with Hipparcos 2007 (2.03 +/- 0.38 mas) within 1.2 sigma and is only modestly more precise, and no co-moving-group distance exists for it (it is not among the 28 stars of Kasikov et al. 2026). The current distance stays."
+  }
+ ]
+}

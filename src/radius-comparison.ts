@@ -16,7 +16,7 @@ const EARTH_POLAR_RADIUS_KM = 6_356.8
 const SOLAR_EQUATORIAL_ROTATION_DAYS = 360 / 14.37
 const JUPITER_ROTATION_DAYS = 9.925 / 24
 const EARTH_ROTATION_DAYS = 23.9345 / 24
-export type RadiusReference = 'auto' | 'origin' | 'jupiter' | 'earth'
+export type RadiusReference = 'auto' | 'origin' | 'sun' | 'jupiter' | 'earth'
 
 export interface RadiusBody {
   name: string
@@ -70,13 +70,14 @@ const earth: RadiusBody = {
   color: '#739bd1', kind: 'earth',
 }
 
-export function radiusComparison(selectedStar: Star, origin: Star, mode: RadiusReference = 'auto'): RadiusComparison {
+export function radiusComparison(selectedStar: Star, origin: Star, mode: RadiusReference = 'auto', sun = origin): RadiusComparison {
   const selected = stellarBody(selectedStar)
   const referenceMode = mode === 'auto'
     ? origin.id === 'sun' && selected.radiusKm !== null && selected.radiusKm <= 2 * JUPITER_RADIUS_KM ? 'jupiter' : 'origin'
     : mode
   const jupiterBenchmark = referenceMode === 'jupiter'
-  return { selected, reference: referenceMode === 'earth' ? earth : jupiterBenchmark ? jupiter : stellarBody(origin), jupiterBenchmark, referenceMode }
+  const reference = referenceMode === 'earth' ? earth : jupiterBenchmark ? jupiter : stellarBody(referenceMode === 'sun' ? sun : origin)
+  return { selected, reference, jupiterBenchmark, referenceMode }
 }
 
 function surfaceArea(body: RadiusBody): number | null {

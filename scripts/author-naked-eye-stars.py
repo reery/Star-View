@@ -63,6 +63,8 @@ GAIA_UNSUITABLE_TYPES = r"(?:O|B[0-4]|M)"
 GAIA_FIELDS = ("temperature_k", "mass_solar", "luminosity_solar", "radius_solar", "age_gyr")
 # FLAME luminosity, and the radius, mass and age built on it, need a well-measured distance.
 FLAME_MIN_PARALLAX_SNR = 10
+FLAME_REPLACED_PARALLAX = ("Gaia DR3 FLAME value, or derived from one, at the distance of the Gaia DR3 parallax that the reviewed parallax under "
+                           "adoptedDistance.parallaxReview replaced")
 GAIA_WITHHELD = "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types"
 # Survey grid edges and misidentified spectra (B stars at 6000 K) lie far outside their class; giants stay within it.
 CLASS_TOLERANCE = 0.35
@@ -345,12 +347,23 @@ def build():
         row = new_row(source, identifier, None if item["system"] else gaia.get(item["gaiaId"]), item["distance"], item["distanceProvenance"], retrieved, str(constellation).strip(), item["system"])
         gaia_suitable = not re.match(GAIA_UNSUITABLE_TYPES, source["sp_type"] or "")
         error = number(source["plx_err"])
-        # FLAME used the Gaia distance, which a Hipparcos replacement has already ruled too uncertain.
+        # FLAME used the Gaia DR3 distance, which a reviewed Hipparcos or Gaia DR4 parallax has replaced.
         flame_suitable = not item["parallaxReview"] and bool(error) and float(source["plx_value"]) / error >= FLAME_MIN_PARALLAX_SNR
         gaia_fields = (GAIA_FIELDS if flame_suitable else GAIA_FIELDS[:1]) if gaia_suitable else ()
         withheld = {}
+        flame_probe = dict(row) if gaia_suitable and item["parallaxReview"] else None
         physical = enrich_from_frozen(row, source["main_id"], aliases(source), extended=EXTENSION,
                                       gaia_fields=gaia_fields, class_tolerance=CLASS_TOLERANCE, withheld=withheld)
+        if flame_probe:
+            # Keep what FLAME, at the replaced parallax's distance, would have filled, and what was derived from it.
+            probe_withheld = {}
+            enrich_from_frozen(flame_probe, source["main_id"], aliases(source), extended=EXTENSION, gaia_fields=GAIA_FIELDS, class_tolerance=CLASS_TOLERANCE, withheld=probe_withheld)
+            withheld.update({field: value for field, value in probe_withheld.items() if field not in withheld})
+            for field in GAIA_FIELDS:
+                if flame_probe[field] and not row[field] and not (field in withheld and math.isclose(withheld[field]["value"], float(flame_probe[field]))):
+                    # A value derived from FLAME (Stefan-Boltzmann radius) keeps the FLAME value withheld for its own reason.
+                    withheld[field] = {"value": float(flame_probe[field]), "reason": FLAME_REPLACED_PARALLAX,
+                                       **({"sourceValue": withheld[field]} if field in withheld else {})}
         rows.append(row)
         provenance[identifier] = {
             "simbadId": source["main_id"], "simbadType": source["otype"], "gaiaDr3Id": item["gaiaId"],
@@ -421,7 +434,9 @@ def build():
         "distancePolicy": f"Bailer-Jones geometric distance where SIMBAD adopts the Gaia DR3 parallax, else the inverse SIMBAD parallax. Where that parallax has a signal-to-noise below {landmarks.MIN_PARALLAX_SNR}, "
                           f"the inverse Gaia parallax of an open cluster SIMBAD lists the star in (membership at least {landmarks.CLUSTER_MIN_MEMBERSHIP} percent, cluster parallax corrected by the release's "
                           f"global zero-point and agreeing with the star's within {landmarks.CLUSTER_AGREEMENT_SIGMA} sigma) is adopted; failing that, the star's own Hipparcos 2007 parallax (van Leeuwen 2007) "
-                          "replaces it where more precise, the replaced parallax kept under adoptedDistance.parallaxReview. Reviewed literature distances "
+                          "replaces it where more precise, the replaced parallax kept under adoptedDistance.parallaxReview. A reviewed Gaia DR4 parallax "
+                          "(catalog-work/gaia-dr4/adopted-parallaxes-20261203.json, bias-corrected) replaces SIMBAD's before any of these, also kept under parallaxReview; "
+                          "FLAME values, which used the replaced parallax, are then not adopted. Reviewed literature distances "
                           "(catalog-work/landmark-stars/distance-overrides.csv) take precedence over all of these.",
         "radialVelocityPolicy": f"SIMBAD's compiled radial velocity, unless it lies more than {RV_CONTRADICTION_KMS} km/s from the median of at least two other SIMBAD measurements "
                                 f"and a strict majority of those agree within {RV_CONSENSUS_KMS} km/s of that median. The most precise measurement within {RV_ADOPTION_KMS} km/s of the median, else the newest, then replaces it, "

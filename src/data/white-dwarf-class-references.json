@@ -454,6 +454,39 @@
         }
       }
     },
+    "mixed:8600": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            90640.7,
+            20929500
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            1761.29,
+            10962.7
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            18946.1,
+            26074500
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.0000645569,
+            0.0149083
+          ]
+        }
+      }
+    },
     "mixed:none": {
       "benchmark": false,
       "metrics": {

@@ -4810,28 +4810,30 @@
       "scope": "Reviewed catalog object/component hip-62434; aliases only, distinct companions remain separate.",
       "values": {
         "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01",
-        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
-        "x_pc": "45.765803798",
-        "y_pc": "-71.942475164",
-        "z_pc": "4.736619062",
-        "vx_kms": "-8.873296",
-        "vy_kms": "-18.280449",
-        "vz_kms": "-6.219022",
+        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax 1997ESASP1200.....E (Hipparcos 1997 acceleration solution), reviewed 2026-12-03",
+        "x_pc": "57.937033781",
+        "y_pc": "-91.075284775",
+        "z_pc": "5.996303699",
+        "vx_kms": "-12.701121",
+        "vy_kms": "-20.834395",
+        "vz_kms": "-8.02488",
         "epoch": "2000.0",
         "constellation": "Crux",
         "ra_deg": "191.9302865619529",
         "dec_deg": "-59.68877199622606",
         "astrometry_epoch": "2000.0",
-        "parallax_mas": "11.71",
-        "parallax_error_mas": "0.98",
+        "parallax_mas": "9.25",
+        "parallax_error_mas": "0.61",
         "pm_ra_cosdec_masyr": "-42.97",
         "pm_ra_error_masyr": "",
         "pm_dec_masyr": "-16.18",
         "pm_dec_error_masyr": "",
         "radial_velocity_kms": "10.3",
-        "radial_velocity_error_kms": ""
+        "radial_velocity_error_kms": "",
+        "luminosity_solar": "24748.3",
+        "radius_solar": "9.0186"
       },
-      "notes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex.",
+      "notes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex.",
       "sourceSelections": {
         "astrometryAndMotion": {
           "source": "western-constellation-stars:hip-62434",
@@ -4859,6 +4861,31 @@
             "radial_velocity_ref"
           ],
           "decision": "Retain the curated nearest-catalog coordinate/motion bundle where available; otherwise use the later Western snapshot. For the eleven reviewed stellar objects with missing CNS5 RV but an existing adopted SIMBAD RV, use the complete Western position/motion bundle to retain full-space motion. Spectroscopic binaries and composite Porrima retain the nearest-catalog RV withholding. Keep positions, velocities, reference epoch, raw measurements, uncertainties and bibliographies together. Withheld individual/system velocities remain withheld."
+        },
+        "physicalDistanceRescale": {
+          "source": "catalog-work/bright-stars/sed.csv (McDonald et al. 2012, 2012MNRAS.427..343M)",
+          "fields": [
+            "luminosity_solar",
+            "radius_solar"
+          ],
+          "decision": "The inherited SED luminosity was fitted at 85.4 pc. At the reviewed 108.108 pc (Hipparcos 1997 acceleration-solution parallax) it is rescaled by the squared distance ratio, the landmark builder's rule for McDonald et al. 2012 luminosities, and the Stefan-Boltzmann radius from it and the SED temperature (24107 K) follows. These describe the unresolved Aa+Ab light; the close companion is about 6 mag fainter in J and H (Gratton et al. 2023, Table 9).",
+          "adoptedFields": {
+            "luminosity_solar": {
+              "value": 24748.3,
+              "status": "derived",
+              "reference": "McDonald et al. 2012, 2012MNRAS.427..343M",
+              "method": "15443.5 L_sun at 85.4 pc times (108.108/85.4)^2",
+              "previousValue": 15443.5
+            },
+            "radius_solar": {
+              "value": 9.0186,
+              "status": "derived",
+              "reference": "McDonald et al. 2012, 2012MNRAS.427..343M",
+              "method": "Stefan-Boltzmann radius from the rescaled luminosity and 24107 K",
+              "previousValue": 7.1243,
+              "caveat": "Gratton et al. 2023 (arXiv:2308.09962) give 8.2 +/- 0.5 R_sun from the interferometric angular diameter at the original Hipparcos parallax."
+            }
+          }
         }
       }
     },

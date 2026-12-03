@@ -211,19 +211,19 @@
       "magnitude_v": 3.49,
       "bayer": "τ",
       "object": {
-        "x_pc": -1.033495105,
-        "y_pc": 0.125054321,
-        "z_pc": -3.500941415,
-        "vx_kms": 18.733492,
-        "vy_kms": 29.448773,
-        "vz_kms": 12.842102,
+        "x_pc": -1.032973355,
+        "y_pc": 0.124991189,
+        "z_pc": -3.499173999,
+        "vx_kms": 18.726405,
+        "vy_kms": 29.433618,
+        "vz_kms": 12.84365,
         "temperature_k": 5320.0,
         "mass_solar": 0.69,
         "luminosity_solar": 0.45,
         "radius_solar": 0.793,
         "metallicity_dex": -0.49,
         "age_gyr": 10.0,
-        "absolute_mag": 5.687083,
+        "absolute_mag": 5.68818,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-8102",
@@ -231,15 +231,15 @@
         "constellation": "Cetus",
         "spectral_type": "G8.5V",
         "metallicity_kind": "[Fe/H]",
-        "notes": "10pc census (2023-08-25), object 44, system 21; tau Cet. J2000 Sun-relative Galactic position via Astropy; full-space-motion. Absolute Johnson V derived from 10pc Vmag=3.5 and adopted distance; negligible extinction assumed. Photometric epoch, uncertainty and individual V bibliography not supplied by compilation. No orbital model. Source caution: tau Cet e f g h: candidate planets 2017AJ....154..135F Tau Ceti reviewed physical parameters. Korolik et al. (2023) combine CHARA interferometry and EXPRES spectroscopy; their measured temperature supersedes the earlier spectral-class estimate, and their luminosity is reported in the paper's literature-comparison table. Di Folco et al. (2004) infer the adopted age from stellar-evolution modelling. Pagano et al. (2015) measure [Fe/H] from high-resolution MIKE spectra. Retain the 2006 optical subtype cited by the 10pc census and restore its dwarf luminosity class, rather than reverting to the older G8V classification.",
+        "notes": "10pc census (2023-08-25), object 44, system 21; tau Cet. J2000 Sun-relative Galactic position via Astropy; full-space-motion. Absolute Johnson V derived from 10pc Vmag=3.5 and adopted distance; negligible extinction assumed. Photometric epoch, uncertainty and individual V bibliography not supplied by compilation. No orbital model. Source caution: tau Cet e f g h: candidate planets 2017AJ....154..135F Tau Ceti reviewed physical parameters. Korolik et al. (2023) combine CHARA interferometry and EXPRES spectroscopy; their measured temperature supersedes the earlier spectral-class estimate, and their luminosity is reported in the paper's literature-comparison table. Di Folco et al. (2004) infer the adopted age from stellar-evolution modelling. Pagano et al. (2015) measure [Fe/H] from high-resolution MIKE spectra. Retain the 2006 optical subtype cited by the 10pc census and restore its dwarf luminosity class, rather than reverting to the older G8V classification. Parallax: reviewed Gaia DR4 value, replacing 273.8097 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 8102"
         ],
         "raw_astrometry": {
           "ra_deg": 26.009055057,
           "dec_deg": -15.933680201,
-          "parallax_mas": 273.8097,
-          "parallax_error_mas": 0.1701,
+          "parallax_mas": 273.948,
+          "parallax_error_mas": 0.0641,
           "pm_ra_cosdec_masyr": -1721.727794472,
           "pm_ra_error_masyr": 0.18087587,
           "pm_dec_masyr": 854.963157059,
@@ -247,7 +247,7 @@
           "radial_velocity_kms": -16.597,
           "radial_velocity_error_kms": 0.0007,
           "epoch": 2016.0,
-          "astrometry_ref": "2020yCat.1350....0G",
+          "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2452378776434477184 (all_source_astrometry; corrected by tentative_parallax_bias -0.0641 mas)",
           "radial_velocity_ref": "2018A&A...616A...7S"
         }
       }
@@ -1890,7 +1890,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "ce17774c2d50091f5243ae12d8fcadc0b1f9cc76fbfc473f7cf925b2ebc6fada"
+      "sha256": "3cd3e2922ace5f07aef1b11d2a879d6adab683262c358a227607860265d95a5a"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

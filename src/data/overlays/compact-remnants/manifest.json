@@ -4,12 +4,12 @@
   "label": "Compact remnants",
   "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, the fastest-spinning pulsar and the Galactic Center black hole.",
   "epoch": 2000,
-  "objectCount": 457,
+  "objectCount": 480,
   "radiusLy": 10000,
   "counts": {
     "pulsar": 425,
     "neutron_star": 18,
-    "black_hole": 14
+    "black_hole": 37
   },
   "sources": [
     {
@@ -123,6 +123,10 @@
     {
       "name": "Gaia Collaboration et al. 2024",
       "url": "https://arxiv.org/abs/2404.10486"
+    },
+    {
+      "name": "Gaia Collaboration, Mazeh et al. 2026",
+      "url": "https://arxiv.org/abs/2612.04279"
     },
     {
       "name": "Hammerstein et al. 2018",

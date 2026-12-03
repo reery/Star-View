@@ -134,7 +134,8 @@ describe('component coverage shared by every catalog', () => {
   it('recovers individual Orion photometry from the final adopted component distances', () => {
     const inputs = [...bright, ...western.filter((star) => star.id === 'hip-26207')]
     const components = completeCatalogCompanions(inputs)
-    for (const [id, magnitude] of [['bright-alnitak', 2], ['bright-mintaka', 2.76], ['hip-26207', 3.47]] as const) {
+    // Alnitak Aa: Tycho V of the unresolved A split by the interferometric Aa-Ab difference (reviewed 2026-12-03).
+    for (const [id, magnitude] of [['bright-alnitak', 2.03], ['bright-mintaka', 2.76], ['hip-26207', 3.47]] as const) {
       const star = components.find((star) => star.id === id)!
       const distance = Math.hypot(star.x_pc, star.y_pc, star.z_pc)
       expect(star.apparent_mag, star.name).toBe(magnitude)
@@ -188,8 +189,8 @@ describe('component coverage shared by every catalog', () => {
   })
 
   it('detects replacement loss of physical values and nested astrometric uncertainties', () => {
-    // Mimosa Aa withholds the blended temperature and takes MSC's parallax, which has no error.
-    const source = western.find((star) => star.id === 'hip-62434')!
+    // Dabih Aa withholds the blended temperature and takes MSC's parallax, which has no error.
+    const source = western.find((star) => star.id === 'hip-100345')!
     const a = completeCatalogCompanions([source])[0]!
     expect(missingCatalogMeasurements(source, { ...a, catalog_sources: undefined })).toContain('temperature_k')
     expect(missingCatalogMeasurements(source, { ...a, catalog_sources: undefined })).toContain('raw_astrometry.parallax_error_mas')
@@ -528,13 +529,29 @@ describe('reviewed naked-eye binaries', () => {
     expect(parallax('hip-11783').parallax_mas).toBeCloseTo(37.188, 3)
     // An orbital solution outranks single-star solutions of an orbiting star (Lambda Mus: Gaia DR3 474-day orbit).
     expect(parallax('hip-57363').parallax_mas).toBeCloseTo(24.0085, 4)
-    // Fang: Hipparcos 1997 fits Upper Sco; Gaia DR3 (RUWE 2.4) and the stochastic Hipparcos 2007 solution do not.
-    expect(parallax('hip-78265')).toMatchObject({ parallax_mas: 7.1, parallax_error_mas: 0.84 })
+    // Fang: the clean Gaia DR4 parallax (RUWE 1.05) agrees with Hipparcos 1997; Gaia DR3 (RUWE 2.4) and the stochastic Hipparcos 2007 solution do not.
+    expect(parallax('hip-78265')).toMatchObject({ parallax_mas: 7.2893, parallax_error_mas: 0.1267 })
     // Robust beats formally precise: Hummel et al. 2013 prefer their photometric 387 pc to their orbital 294 pc for Alnitak.
     expect(1000 / parallax('bright-alnitak').parallax_mas!).toBeCloseTo(387, 3)
     // Mintaka A and C share companion C's clean Gaia DR3 parallax (381 pc).
     expect(parallax('bright-mintaka').parallax_mas).toBeCloseTo(2.6245, 4)
     expect(parallax('msc-05320-0018-ca').parallax_mas).toBeCloseTo(2.6245, 4)
+  })
+
+  it('fixes the Mimosa distance, the Alnitak Ab magnitude and the Acrux B position (2026-12-03)', () => {
+    // Mimosa: the Hipparcos 1997 acceleration solution, not the 2007 stochastic one; the SB9 pair moves with the systemic velocity.
+    for (const id of ['hip-62434', 'sb9-2446-ab']) {
+      expect(star(id).raw_astrometry).toMatchObject({ parallax_mas: 9.25, parallax_error_mas: 0.61, radial_velocity_kms: 10.3 })
+      expect(star(id).vx_kms).not.toBeNull()
+    }
+    // Alnitak Ab: 2.2 mag fainter than Aa (Hummel et al. 2013), not MSC's 4.0.
+    expect(star('msc-05407-0157-ab').apparent_mag).toBe(4.23)
+    // Acrux B lies 4.0" from A at 112.7 deg (Tycho double-star positions); MSC had 1.5". Both take C's Gaia DR3 parallax.
+    const a = star('bright-acrux').raw_astrometry!, b = star('msc-12266-6306-b').raw_astrometry!
+    const east = (b.ra_deg - a.ra_deg) * Math.cos(a.dec_deg * Math.PI / 180) * 3600, north = (b.dec_deg - a.dec_deg) * 3600
+    expect(Math.hypot(east, north)).toBeCloseTo(4.02, 2)
+    expect(Math.atan2(east, north) * 180 / Math.PI).toBeCloseTo(112.7, 1)
+    expect(b.parallax_mas).toBeCloseTo(9.3964, 4)
   })
 
   it('gives Alnitak Aa its spectroscopic temperature and never ships the rejected SED fit', () => {

@@ -33,7 +33,8 @@
     "catalog-work/star-systems/literature-components/v819-her-20261126-selected.json": "9084d632c7dd7c75f35d11efdd1ac63d19ddec8def562dfacb204f59e8c74bbf",
     "catalog-work/naked-eye-stars/spectroscopy.csv": "688c4331bcca6a6bda4252ac43bc64b6d8f9c2a2890d65e4a8e1618dfed550df",
     "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
-    "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051"
+    "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051",
+    "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6"
   },
   "objects": {
     "cns5-4975": {
@@ -3754,9 +3755,33 @@
               "method": "Holgado et al. 2022; 2022A&A...665A.150H, SIMBAD mesFe_h record * zet Ori A:2"
             }
           ]
+        },
+        "absolute_mag": {
+          "value": -5.908555101,
+          "status": "derived",
+          "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+          "sourceUrl": "https://arxiv.org/abs/1306.0330",
+          "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+          "uncertainty": 0.02,
+          "method": "Component V 2.03 and the adopted 387 pc distance; no extinction correction",
+          "replaces": {
+            "value": -5.938555101
+          }
+        },
+        "apparent_mag": {
+          "value": 2.03,
+          "status": "decomposed-photometry",
+          "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+          "sourceUrl": "https://arxiv.org/abs/1306.0330",
+          "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+          "uncertainty": 0.02,
+          "caveat": "Tycho double-star V of zeta Ori A (1.90 +/- 0.01) split by the interferometric magnitude difference 2.2 +/- 0.1 (NPOI 0.70 micron, no significant colour change); replaces MSC's rounded 2.0",
+          "replaces": {
+            "value": 2.0
+          }
         }
       },
-      "note": "SIMBAD * zet Ori A is the unresolved Aa+Ab pair; Ab (B1 IV, V 4.3) is 2.2 mag fainter than Aa (V 2.1, Hummel et al. 2013 Table 4), so the spectroscopic temperature is Aa's. Newest of the two catalogued values, both within 10 percent of their median (hot-star review rule). Replaces the McDonald et al. 2012 broadband-fit 17188 K of the unresolved catalog row."
+      "note": "SIMBAD * zet Ori A is the unresolved Aa+Ab pair; Ab (B1 IV, V 4.3) is 2.2 mag fainter than Aa (V 2.1, Hummel et al. 2013 Table 4), so the spectroscopic temperature is Aa's. Newest of the two catalogued values, both within 10 percent of their median (hot-star review rule). Replaces the McDonald et al. 2012 broadband-fit 17188 K of the unresolved catalog row. V 2.03 +/- 0.02 is the measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 +/- 0.01) split by Hummel et al.'s interferometric Aa-Ab difference of 2.2 +/- 0.1 mag; it replaces MSC's rounded 2.0."
     },
     "hip-68002": {
       "expectedName": "Leepwal A",
@@ -3987,6 +4012,38 @@
         }
       },
       "note": "ET UMa B: Am secondary of the 11.6-day CHARA-resolved pair. Dynamical mass, Doppler-tomography temperature and [M/H], SED radius and Stefan-Boltzmann luminosity from Lester et al. (2022). No published spectral type or individual V; the model age is not adopted."
+    },
+    "msc-05407-0157-ab": {
+      "expectedName": "Alnitak Ab",
+      "systemId": "msc-05407-0157",
+      "component": "Ab",
+      "fields": {
+        "absolute_mag": {
+          "value": -3.708555101,
+          "status": "derived",
+          "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+          "sourceUrl": "https://arxiv.org/abs/1306.0330",
+          "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+          "uncertainty": 0.09,
+          "method": "Component V 4.23 and the adopted 387 pc distance; no extinction correction",
+          "replaces": {
+            "value": -3.938555101
+          }
+        },
+        "apparent_mag": {
+          "value": 4.23,
+          "status": "decomposed-photometry",
+          "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+          "sourceUrl": "https://arxiv.org/abs/1306.0330",
+          "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+          "uncertainty": 0.09,
+          "caveat": "Tycho double-star V of zeta Ori A (1.90 +/- 0.01) split by the interferometric magnitude difference 2.2 +/- 0.1 (NPOI 0.70 micron, no significant colour change); replaces MSC's rounded 4.0, which made the system 0.1 mag too bright",
+          "replaces": {
+            "value": 4.0
+          }
+        }
+      },
+      "note": "V 4.23 +/- 0.09: the measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 +/- 0.01) split by Hummel et al. 2013's interferometric Aa-Ab difference of 2.2 +/- 0.1 mag (their Table 4 rounds to 4.3). MSC's 4.0 made Alnitak's combined V 1.66 instead of the measured 1.75-1.77."
     }
   },
   "sourceReviews": {

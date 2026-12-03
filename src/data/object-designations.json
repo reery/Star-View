@@ -12,32 +12,32 @@
     "catalog-work/nearest-1000/simbad.csv": "0d1ab9881afdfbbac62ea7d05d31cb0d8ca4c4235a4b14eb3d0e5b789a932dbd",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/object-designations/components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
-    "catalog-work/object-designations/extended.csv": "a3d7f35c83eb597d648b3e9e5f90d5953128eb555fdeffe2f938921255a213bc",
+    "catalog-work/object-designations/extended.csv": "36ad4f91457a6822797bc64a96b02ef3083645aed3020378bcb3b8c6497844bf",
     "catalog-work/object-designations/iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9",
-    "catalog-work/object-designations/preferred-names.json": "ca597c9a7fa730e9a6f169adbd9f7f4957da22429c3b6a1ba53dfb6f23d66f00",
+    "catalog-work/object-designations/preferred-names.json": "e916a4b4bc250e8b4d3eaec46b2e0887485815aa72ddbf78913ae31e2b1c1bc3",
     "catalog-work/object-designations/simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
-    "catalog-work/object-designations/source-manifest.json": "9d7550408d1c969bad7ab8287298ba362e97daa0a332ddde58088184922eeff3",
+    "catalog-work/object-designations/source-manifest.json": "2a995431f95f9666749436f39e31384ff08555f2be4ebd72e51341b88f442da7",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
-    "src/data/catalogs/naked-eye-stars/provenance.json": "fab499c8191295f46a0c62db6304f0f0006f17b7afa40b09d57155d47ea024c8",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "dd76c105a7b14e0ba0713d60180ad77ec717a43e5c357800f1ed9d296f86fc83",
-    "src/data/catalogs/nearest-100/provenance.json": "4ec29a720ff2fc016c29cbf451ebc69efe6f6f798d75877b75b3b1ddaa470cde",
-    "src/data/catalogs/nearest-100/stars.csv": "d5a025666750b798e5ba991436b5a3656f6aea4a2ad7a50cb795aa752c0259f8",
-    "src/data/catalogs/nearest-1000/provenance.json": "af160ac627d703aa7f67c8506dffe40b3e943e65c6345d52a382f6e3f408b7e3",
-    "src/data/catalogs/nearest-1000/stars.csv": "801789f131e2a21dcd5e2d8ffb6e4d7f929eb244da5fa3e6396fa458cbf62d17",
-    "src/data/catalogs/nearest-5000/provenance.json": "ba6f066ac1d74d0887fe172880805d5823cc5dd2454906d8ba92d3ba5f556379",
-    "src/data/catalogs/nearest-5000/stars.csv": "d68a715ed91b28b4691b093a2b4988bab253c878bf9ce0f0e7d246c456fc798b",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "56a9dd31de183e6930ff8f0c648af286a57266ff059fdee9c2c3ab0892531171",
-    "src/data/catalogs/western-constellation-stars/provenance.json": "addc4e69b56ba24fd9b27d27eb67bcc38502bebd329b323d1851b12a8d406343",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "ce17774c2d50091f5243ae12d8fcadc0b1f9cc76fbfc473f7cf925b2ebc6fada",
+    "src/data/catalogs/naked-eye-stars/provenance.json": "1a3c403fa54ebbd279200f1e0e5b8e8ef4016f9c9294efdfbca6b8798d90ff0f",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "1eba868a46fa54c1fb12e318d5cf12ed31c6ca4e14012d8d931329a2c3fd263a",
+    "src/data/catalogs/nearest-100/provenance.json": "00aa14e6611748bca9b862a1b37586ba9a318e00a199539776bbb1da5f97fb10",
+    "src/data/catalogs/nearest-100/stars.csv": "c5c018dbebf92fd1be0d418772f620c388d41db34e57f9a5ed47b3fe3d50e81b",
+    "src/data/catalogs/nearest-1000/provenance.json": "298ed7eae30f7c33fd82b3177f737d0adea1e30dc390fb78f224db64b1c6fe71",
+    "src/data/catalogs/nearest-1000/stars.csv": "61772588d5bba0664f94817543fe2683736507938a037fb8da8bb58cc6e817e9",
+    "src/data/catalogs/nearest-5000/provenance.json": "0961b6735e307801600505cf4d64d4c375b0ba3eb7b84a6f433930689eb606f6",
+    "src/data/catalogs/nearest-5000/stars.csv": "2cd89970f16fa85910415cc1e5a08c2d00407bc3cc1fb858b715f91e9edc70b8",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "5a913f48ecd8707f4526fd3a64580db481b776e1f67d1eb4af1477fad60e1205",
+    "src/data/catalogs/western-constellation-stars/provenance.json": "9d33162f7db4d57bb60444488a10bdb15e3b8cdedc5bb6f96eae2559dfbda3da",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "3cd3e2922ace5f07aef1b11d2a879d6adab683262c358a227607860265d95a5a",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
-    "src/data/overlays/compact-remnants/objects.json": "d316587f0c211bd598fd8d162e64421eab4206fc06f3baea4a08f3e7d6a3544f",
+    "src/data/overlays/compact-remnants/objects.json": "5aa0fe660f5bacbb4dd512f04677cf3a063c7d704a7d93e2e4e38d0806d0228a",
     "src/data/overlays/galaxies/objects.json": "7c142945a281784cc319eae2a55b6def16f234c5b86f016b51909e015cc7bb7c",
     "src/data/overlays/molecular-clouds/objects.json": "4c223b3cbd9686e2e9a91ad7607dd65f674f292c54287b9146ef5c29c9977225",
     "src/data/overlays/nebulae/objects.json": "3442bdde3db4537c65d4bd90bd352a08be8125493566b143649444cb7cab8be6",
     "src/data/overlays/star-clusters/objects.json": "425908467313075c8c86e2fce12724d803fe86fab7d9441e65e8fe1459627a95",
-    "src/data/stars.csv": "44288f83123f36b349c58a72e4ae23608ec242e5ff25850fabf6a42ca2ae616a",
-    "src/data/stellar-companions.json": "ce1dfe2f9d1a40b28147b9f1f3d3252be953ca93eb87ac726e40385777869190"
+    "src/data/stars.csv": "91dba3bc1e8a823b7a29f0f7ff10bbf398e23339636a0891b8a6bdfdb0383073",
+    "src/data/stellar-companions.json": "02424de33e28b9fd6350fa78d7b118aed58684fd491ae50766daef5e623287bd"
   },
   "objects": {
     "10pc-0029": {
@@ -144302,6 +144302,206 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "gaia-bh10": {
+      "name": "Gaia BH10",
+      "designations": [
+        "Gaia DR3 2047645660063606144"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh10-b": {
+      "name": "Gaia BH10 B",
+      "designations": [
+        "Gaia DR3 2047645660063606144",
+        "Gaia DR4 2047645660063606144"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh11": {
+      "name": "Gaia BH11",
+      "designations": [
+        "Gaia DR3 2078568806098099840"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh11-b": {
+      "name": "Gaia BH11 B",
+      "designations": [
+        "Gaia DR3 2078568806098099840",
+        "Gaia DR4 2078568806098099840"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh12": {
+      "name": "Gaia BH12",
+      "designations": [
+        "Gaia DR3 2898663433685425024"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh12-b": {
+      "name": "Gaia BH12 B",
+      "designations": [
+        "Gaia DR3 2898663433685425024",
+        "Gaia DR4 2898663433685425024"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh13": {
+      "name": "Gaia BH13",
+      "designations": [
+        "Gaia DR3 3454703849879783936"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh13-b": {
+      "name": "Gaia BH13 B",
+      "designations": [
+        "Gaia DR3 3454703849879783936",
+        "Gaia DR4 3454703849879783936"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh14": {
+      "name": "Gaia BH14",
+      "designations": [
+        "Gaia DR3 4103755493819511168"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh14-b": {
+      "name": "Gaia BH14 B",
+      "designations": [
+        "Gaia DR3 4103755493819511168",
+        "Gaia DR4 4103755493819511168"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh15": {
+      "name": "Gaia BH15",
+      "designations": [
+        "Gaia DR3 4144158418573343744"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh15-b": {
+      "name": "Gaia BH15 B",
+      "designations": [
+        "Gaia DR3 4144158418573343744",
+        "Gaia DR4 4144158418573343744"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh16": {
+      "name": "Gaia BH16",
+      "designations": [
+        "Gaia DR3 4235627310590648832"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh16-b": {
+      "name": "Gaia BH16 B",
+      "designations": [
+        "Gaia DR3 4235627310590648832",
+        "Gaia DR4 4235627310590648832"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh17": {
+      "name": "Gaia BH17",
+      "designations": [
+        "Gaia DR3 4306674419080509312"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh17-b": {
+      "name": "Gaia BH17 B",
+      "designations": [
+        "Gaia DR3 4306674419080509312",
+        "Gaia DR4 4306674419080509312"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh18": {
+      "name": "Gaia BH18",
+      "designations": [
+        "Gaia DR3 4631221011454900864"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh18-b": {
+      "name": "Gaia BH18 B",
+      "designations": [
+        "Gaia DR3 4631221011454900864",
+        "Gaia DR4 4631221011454900864"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh19": {
+      "name": "Gaia BH19",
+      "designations": [
+        "Gaia DR3 4649839827835173120"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh19-b": {
+      "name": "Gaia BH19 B",
+      "designations": [
+        "Gaia DR3 4649839827835173120",
+        "Gaia DR4 4649839827835173120"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "gaia-bh2": {
       "name": "Gaia BH2",
       "designations": [
@@ -144322,6 +144522,150 @@
       "name": "Gaia BH2 B",
       "designations": [
         "Gaia DR3 5870569352746779008"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh20": {
+      "name": "Gaia BH20",
+      "designations": [
+        "Gaia DR3 4794771545020267136"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh20-b": {
+      "name": "Gaia BH20 B",
+      "designations": [
+        "Gaia DR3 4794771545020267136",
+        "Gaia DR4 4794771545020267136"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh21": {
+      "name": "Gaia BH21",
+      "designations": [
+        "Gaia DR2 4967649197068254080",
+        "Gaia DR3 4967649197068254080",
+        "GALEX J020835.5-372232"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ],
+      "simbadId": "GALEX J020835.5-372232"
+    },
+    "gaia-bh21-b": {
+      "name": "Gaia BH21 B",
+      "designations": [
+        "Gaia DR3 4967649197068254080",
+        "Gaia DR4 4967649197068254080"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh22": {
+      "name": "Gaia BH22",
+      "designations": [
+        "Gaia DR3 5318768172295153664"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh22-b": {
+      "name": "Gaia BH22 B",
+      "designations": [
+        "Gaia DR3 5318768172295153664",
+        "Gaia DR4 5318768172295153664"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh23": {
+      "name": "Gaia BH23",
+      "designations": [
+        "Gaia DR3 5370984769776187008"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh23-b": {
+      "name": "Gaia BH23 B",
+      "designations": [
+        "Gaia DR3 5370984769776187008",
+        "Gaia DR4 5370984769776187008"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh24": {
+      "name": "Gaia BH24",
+      "designations": [
+        "Gaia DR3 5599968713481553664"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh24-b": {
+      "name": "Gaia BH24 B",
+      "designations": [
+        "Gaia DR3 5599968713481553664",
+        "Gaia DR4 5599968713481553664"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh25": {
+      "name": "Gaia BH25",
+      "designations": [
+        "Gaia DR3 5842914917272391424"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh25-b": {
+      "name": "Gaia BH25 B",
+      "designations": [
+        "Gaia DR3 5842914917272391424",
+        "Gaia DR4 5842914917272391424"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh26": {
+      "name": "Gaia BH26",
+      "designations": [
+        "Gaia DR3 6905816175086865792"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh26-b": {
+      "name": "Gaia BH26 B",
+      "designations": [
+        "Gaia DR3 6905816175086865792",
+        "Gaia DR4 6905816175086865792"
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
@@ -144352,6 +144696,129 @@
       "name": "Gaia BH3 B",
       "designations": [
         "Gaia DR3 4318465066420528000"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh4": {
+      "name": "Gaia BH4",
+      "designations": [
+        "Gaia DR3 6081751760764752640"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh4-b": {
+      "name": "Gaia BH4 B",
+      "designations": [
+        "Gaia DR3 6081751760764752640",
+        "Gaia DR4 6081751760764752640"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh5": {
+      "name": "Gaia BH5",
+      "designations": [
+        "Gaia DR3 269409795101728128"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh5-b": {
+      "name": "Gaia BH5 B",
+      "designations": [
+        "Gaia DR3 269409795101728128",
+        "Gaia DR4 269409795101728128"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh6": {
+      "name": "Gaia BH6",
+      "designations": [
+        "Gaia DR2 482419939396318208",
+        "Gaia DR3 482419939396318208"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ],
+      "simbadId": "Gaia DR3 482419939396318208"
+    },
+    "gaia-bh6-b": {
+      "name": "Gaia BH6 B",
+      "designations": [
+        "Gaia DR3 482419939396318208",
+        "Gaia DR4 482419939396318208"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh7": {
+      "name": "Gaia BH7",
+      "designations": [
+        "Gaia DR3 1107730481491145216"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh7-b": {
+      "name": "Gaia BH7 B",
+      "designations": [
+        "Gaia DR3 1107730481491145216",
+        "Gaia DR4 1107730481491145216"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh8": {
+      "name": "Gaia BH8",
+      "designations": [
+        "Gaia DR3 1857856724589659776"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh8-b": {
+      "name": "Gaia BH8 B",
+      "designations": [
+        "Gaia DR3 1857856724589659776",
+        "Gaia DR4 1857856724589659776"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "gaia-bh9": {
+      "name": "Gaia BH9",
+      "designations": [
+        "Gaia DR3 1967933059893033472"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2612.04279",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "gaia-bh9-b": {
+      "name": "Gaia BH9 B",
+      "designations": [
+        "Gaia DR3 1967933059893033472",
+        "Gaia DR4 1967933059893033472"
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"

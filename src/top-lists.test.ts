@@ -37,6 +37,19 @@ describe('top lists', () => {
     }
   })
 
+  it('lists the brightest star systems once, with their combined light', () => {
+    const entries = lists.find((list) => list.title === 'Brightest stars in the sky')!.entries!
+    const value = (name: string) => entries.find((entry) => entry.name === name)?.value
+    expect(entries).toHaveLength(30)
+    expect(new Set(entries.map((entry) => entry.name)).size).toBe(30)
+    expect(entries.slice(0, 3).map((entry) => entry.name)).toEqual(['Sirius', 'Canopus', 'Alpha Centauri'])
+    // A and B added up; Capella Aa and Ab likewise; Castor from the measured V of the unresolved system.
+    expect(value('Alpha Centauri')).toBeCloseTo(-0.28, 2)
+    expect(value('Capella')).toBeCloseTo(0.07, 2)
+    expect(value('Castor')).toBe(1.58)
+    expect(entries.every((entry) => entry.object)).toBe(true)
+  })
+
   it('opens each listed planet from its own host', () => {
     const hosts = new Map(planets.planets.map((planet) => [planet.id, planet.hostStarId]))
     const aliases: Record<string, string> = planets.aliases

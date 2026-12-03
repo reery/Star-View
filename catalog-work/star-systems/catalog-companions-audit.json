@@ -38508,9 +38508,33 @@
                   "method": "Holgado et al. 2022; 2022A&A...665A.150H, SIMBAD mesFe_h record * zet Ori A:2"
                 }
               ]
+            },
+            "absolute_mag": {
+              "value": -5.908555101,
+              "status": "derived",
+              "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+              "sourceUrl": "https://arxiv.org/abs/1306.0330",
+              "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+              "uncertainty": 0.02,
+              "method": "Component V 2.03 and the adopted 387 pc distance; no extinction correction",
+              "replaces": {
+                "value": -5.938555101
+              }
+            },
+            "apparent_mag": {
+              "value": 2.03,
+              "status": "decomposed-photometry",
+              "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+              "sourceUrl": "https://arxiv.org/abs/1306.0330",
+              "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+              "uncertainty": 0.02,
+              "caveat": "Tycho double-star V of zeta Ori A (1.90 +/- 0.01) split by the interferometric magnitude difference 2.2 +/- 0.1 (NPOI 0.70 micron, no significant colour change); replaces MSC's rounded 2.0",
+              "replaces": {
+                "value": 2.0
+              }
             }
           },
-          "note": "SIMBAD * zet Ori A is the unresolved Aa+Ab pair; Ab (B1 IV, V 4.3) is 2.2 mag fainter than Aa (V 2.1, Hummel et al. 2013 Table 4), so the spectroscopic temperature is Aa's. Newest of the two catalogued values, both within 10 percent of their median (hot-star review rule). Replaces the McDonald et al. 2012 broadband-fit 17188 K of the unresolved catalog row.",
+          "note": "SIMBAD * zet Ori A is the unresolved Aa+Ab pair; Ab (B1 IV, V 4.3) is 2.2 mag fainter than Aa (V 2.1, Hummel et al. 2013 Table 4), so the spectroscopic temperature is Aa's. Newest of the two catalogued values, both within 10 percent of their median (hot-star review rule). Replaces the McDonald et al. 2012 broadband-fit 17188 K of the unresolved catalog row. V 2.03 +/- 0.02 is the measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 +/- 0.01) split by Hummel et al.'s interferometric Aa-Ab difference of 2.2 +/- 0.1 mag; it replaces MSC's rounded 2.0.",
           "adopted": {
             "temperature_k": {
               "value": 31000,
@@ -38525,9 +38549,43 @@
                   "method": "Holgado et al. 2022; 2022A&A...665A.150H, SIMBAD mesFe_h record * zet Ori A:2"
                 }
               ]
+            },
+            "absolute_mag": {
+              "value": -5.908555101,
+              "status": "derived",
+              "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+              "sourceUrl": "https://arxiv.org/abs/1306.0330",
+              "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+              "uncertainty": 0.02,
+              "method": "Component V 2.03 and the adopted 387 pc distance; no extinction correction",
+              "replaces": {
+                "value": -5.938555101
+              }
+            },
+            "apparent_mag": {
+              "value": 2.03,
+              "status": "decomposed-photometry",
+              "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+              "sourceUrl": "https://arxiv.org/abs/1306.0330",
+              "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+              "uncertainty": 0.02,
+              "caveat": "Tycho double-star V of zeta Ori A (1.90 +/- 0.01) split by the interferometric magnitude difference 2.2 +/- 0.1 (NPOI 0.70 micron, no significant colour change); replaces MSC's rounded 2.0",
+              "replaces": {
+                "value": 2.0
+              }
             }
           },
-          "retained": {}
+          "retained": {},
+          "replaced": {
+            "absolute_mag": {
+              "value": -5.938555101,
+              "sourceEvidence": null
+            },
+            "apparent_mag": {
+              "value": 2.0,
+              "sourceEvidence": null
+            }
+          }
         }
       },
       "brightSystemMotion": {
@@ -38620,7 +38678,7 @@
           "vx_kms": null,
           "vy_kms": null,
           "vz_kms": null,
-          "notes": " MSC physical hierarchy 05407-0157, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: SIMBAD * zet Ori A is the unresolved Aa+Ab pair; Ab (B1 IV, V 4.3) is 2.2 mag fainter than Aa (V 2.1, Hummel et al. 2013 Table 4), so the spectroscopic temperature is Aa's. Newest of the two catalogued values, both within 10 percent of their median (hot-star review rule). Replaces the McDonald et al. 2012 broadband-fit 17188 K of the unresolved catalog row."
+          "notes": " MSC physical hierarchy 05407-0157, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: SIMBAD * zet Ori A is the unresolved Aa+Ab pair; Ab (B1 IV, V 4.3) is 2.2 mag fainter than Aa (V 2.1, Hummel et al. 2013 Table 4), so the spectroscopic temperature is Aa's. Newest of the two catalogued values, both within 10 percent of their median (hot-star review rule). Replaces the McDonald et al. 2012 broadband-fit 17188 K of the unresolved catalog row. V 2.03 +/- 0.02 is the measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 +/- 0.01) split by Hummel et al.'s interferometric Aa-Ab difference of 2.2 +/- 0.1 mag; it replaces MSC's rounded 2.0."
         },
         "filledBulkVector": true,
         "vectorScope": "Donor astrometry with shared RV; existing non-null velocity vector retained independently. Native component proper motion need not reproduce the separately adopted bulk vector."
@@ -38754,6 +38812,75 @@
         "distancePc": 387.00004914,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
+      "reviewedLiterature": {
+        "expectedName": "Alnitak Ab",
+        "systemId": "msc-05407-0157",
+        "component": "Ab",
+        "fields": {
+          "absolute_mag": {
+            "value": -3.708555101,
+            "status": "derived",
+            "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+            "sourceUrl": "https://arxiv.org/abs/1306.0330",
+            "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+            "uncertainty": 0.09,
+            "method": "Component V 4.23 and the adopted 387 pc distance; no extinction correction",
+            "replaces": {
+              "value": -3.938555101
+            }
+          },
+          "apparent_mag": {
+            "value": 4.23,
+            "status": "decomposed-photometry",
+            "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+            "sourceUrl": "https://arxiv.org/abs/1306.0330",
+            "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+            "uncertainty": 0.09,
+            "caveat": "Tycho double-star V of zeta Ori A (1.90 +/- 0.01) split by the interferometric magnitude difference 2.2 +/- 0.1 (NPOI 0.70 micron, no significant colour change); replaces MSC's rounded 4.0, which made the system 0.1 mag too bright",
+            "replaces": {
+              "value": 4.0
+            }
+          }
+        },
+        "note": "V 4.23 +/- 0.09: the measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 +/- 0.01) split by Hummel et al. 2013's interferometric Aa-Ab difference of 2.2 +/- 0.1 mag (their Table 4 rounds to 4.3). MSC's 4.0 made Alnitak's combined V 1.66 instead of the measured 1.75-1.77.",
+        "adopted": {
+          "absolute_mag": {
+            "value": -3.708555101,
+            "status": "derived",
+            "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+            "sourceUrl": "https://arxiv.org/abs/1306.0330",
+            "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+            "uncertainty": 0.09,
+            "method": "Component V 4.23 and the adopted 387 pc distance; no extinction correction",
+            "replaces": {
+              "value": -3.938555101
+            }
+          },
+          "apparent_mag": {
+            "value": 4.23,
+            "status": "decomposed-photometry",
+            "reference": "Fabricius & Makarov 2002; 2002A&A...384..180F (V of the unresolved A), Hummel et al. 2013; arXiv:1306.0330 (Aa-Ab difference)",
+            "sourceUrl": "https://arxiv.org/abs/1306.0330",
+            "section": "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json, alnitak.derived",
+            "uncertainty": 0.09,
+            "caveat": "Tycho double-star V of zeta Ori A (1.90 +/- 0.01) split by the interferometric magnitude difference 2.2 +/- 0.1 (NPOI 0.70 micron, no significant colour change); replaces MSC's rounded 4.0, which made the system 0.1 mag too bright",
+            "replaces": {
+              "value": 4.0
+            }
+          }
+        },
+        "retained": {},
+        "replaced": {
+          "absolute_mag": {
+            "value": -3.938555101,
+            "sourceEvidence": null
+          },
+          "apparent_mag": {
+            "value": 4.0,
+            "sourceEvidence": null
+          }
+        }
+      },
       "brightSystemMotion": {
         "review": {
           "systemId": "msc-05407-0157",
@@ -38844,7 +38971,7 @@
           "vx_kms": null,
           "vy_kms": null,
           "vz_kms": null,
-          "notes": " MSC physical hierarchy 05407-0157, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json."
+          "notes": " MSC physical hierarchy 05407-0157, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: V 4.23 +/- 0.09: the measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 +/- 0.01) split by Hummel et al. 2013's interferometric Aa-Ab difference of 2.2 +/- 0.1 mag (their Table 4 rounds to 4.3). MSC's 4.0 made Alnitak's combined V 1.66 instead of the measured 1.75-1.77."
         },
         "filledBulkVector": true,
         "vectorScope": "Donor astrometry with shared RV; existing non-null velocity vector retained independently. Native component proper motion need not reproduce the separately adopted bulk vector."
@@ -71343,6 +71470,13 @@
         "sourceNotes": "Western constellation line-figure star (HIP 60718; Stellarium Cru). SIMBAD identity * alf Cru; Hipparcos Johnson V=0.77 (SIMBAD V unavailable); inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
+      "reviewedParallax": {
+        "parallaxMas": 9.396365895039446,
+        "errorMas": 0.12888856,
+        "source": "Gaia DR3 6053807844583576064",
+        "mscParallax": 10.2,
+        "mscCode": "HIP"
+      },
       "withheldPhotometry": {
         "V": 1.33,
         "reason": "Unresolved parent flux; secondary brightness unavailable"
@@ -71440,18 +71574,18 @@
         },
         "retainedOriginal": {
           "raw_astrometry": {
-            "ra_deg": 186.649747,
-            "dec_deg": -63.099052,
+            "ra_deg": 186.6495666666667,
+            "dec_deg": -63.09909166666667,
             "epoch": 2000,
-            "parallax_mas": 10.2,
-            "parallax_error_mas": null,
+            "parallax_mas": 9.396365895039446,
+            "parallax_error_mas": 0.12888856,
             "pm_ra_cosdec_masyr": -35.0,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -15.0,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -71476,39 +71610,39 @@
           "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
         },
         "motionInputs": {
-          "ra_deg": 186.649747,
-          "dec_deg": -63.099052,
+          "ra_deg": 186.6495666666667,
+          "dec_deg": -63.09909166666667,
           "epoch": 2000,
-          "parallax_mas": 10.2,
-          "parallax_error_mas": null,
+          "parallax_mas": 9.396365895039446,
+          "parallax_error_mas": 0.12888856,
           "pm_ra_cosdec_masyr": -35.0,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -15.0,
           "pm_dec_error_masyr": null,
           "radial_velocity_kms": 11.9,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-system-proxy; shared systemic velocity approximation"
         },
         "adoptedVectorKms": [
-          -7.477589,
-          -18.035266,
-          -8.580018
+          -8.627941,
+          -18.697458,
+          -9.307448
         ],
         "retainedOriginal": {
           "raw_astrometry": {
-            "ra_deg": 186.649747,
-            "dec_deg": -63.099052,
+            "ra_deg": 186.6495666666667,
+            "dec_deg": -63.09909166666667,
             "epoch": 2000,
-            "parallax_mas": 10.2,
-            "parallax_error_mas": null,
+            "parallax_mas": 9.396365895039446,
+            "parallax_error_mas": 0.12888856,
             "pm_ra_cosdec_masyr": -35.0,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -15.0,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": 11.9,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-system-proxy; shared systemic velocity approximation"
           },
           "vx_kms": -7.910289,
@@ -71562,6 +71696,13 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 9.396365895039446,
+        "errorMas": 0.12888856,
+        "source": "Gaia DR3 6053807844583576064",
+        "mscParallax": 10.2,
+        "mscCode": "HIP"
+      },
       "brightSystemMotion": {
         "review": {
           "systemId": "msc-12266-6306",
@@ -71655,18 +71796,18 @@
         },
         "retainedOriginal": {
           "raw_astrometry": {
-            "ra_deg": 186.649747,
-            "dec_deg": -63.099052,
+            "ra_deg": 186.6495666666667,
+            "dec_deg": -63.09909166666667,
             "epoch": 2000,
-            "parallax_mas": 10.2,
-            "parallax_error_mas": null,
+            "parallax_mas": 9.396365895039446,
+            "parallax_error_mas": 0.12888856,
             "pm_ra_cosdec_masyr": -35.0,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -15.0,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -71691,39 +71832,39 @@
           "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
         },
         "motionInputs": {
-          "ra_deg": 186.649747,
-          "dec_deg": -63.099052,
+          "ra_deg": 186.6495666666667,
+          "dec_deg": -63.09909166666667,
           "epoch": 2000,
-          "parallax_mas": 10.2,
-          "parallax_error_mas": null,
+          "parallax_mas": 9.396365895039446,
+          "parallax_error_mas": 0.12888856,
           "pm_ra_cosdec_masyr": -35.0,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -15.0,
           "pm_dec_error_masyr": null,
           "radial_velocity_kms": 11.9,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-system-proxy; shared systemic velocity approximation"
         },
         "adoptedVectorKms": [
-          -7.477589,
-          -18.035266,
-          -8.580018
+          -8.627941,
+          -18.697458,
+          -9.307448
         ],
         "retainedOriginal": {
           "raw_astrometry": {
-            "ra_deg": 186.649747,
-            "dec_deg": -63.099052,
+            "ra_deg": 186.6495666666667,
+            "dec_deg": -63.09909166666667,
             "epoch": 2000,
-            "parallax_mas": 10.2,
-            "parallax_error_mas": null,
+            "parallax_mas": 9.396365895039446,
+            "parallax_error_mas": 0.12888856,
             "pm_ra_cosdec_masyr": -35.0,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -15.0,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": 11.9,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-system-proxy; shared systemic velocity approximation"
           },
           "vx_kms": -7.910289,
@@ -71769,10 +71910,17 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
+      "reviewedParallax": {
+        "parallaxMas": 9.396365895039446,
+        "errorMas": 0.12888856,
+        "source": "Gaia DR3 6053807844583576064",
+        "mscParallax": 10.2,
+        "mscCode": ""
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 1.75,
-        "distancePc": 98.039215685,
+        "distancePc": 106.424123023,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "simbad": {
@@ -71885,18 +72033,18 @@
         },
         "retainedOriginal": {
           "raw_astrometry": {
-            "ra_deg": 186.650629,
-            "dec_deg": -63.099206,
+            "ra_deg": 186.65184166666666,
+            "dec_deg": -63.09952222222222,
             "epoch": 2000,
-            "parallax_mas": 10.2,
-            "parallax_error_mas": null,
+            "parallax_mas": 9.396365895039446,
+            "parallax_error_mas": 0.12888856,
             "pm_ra_cosdec_masyr": -35.0,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -18.0,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -71921,39 +72069,39 @@
           "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
         },
         "motionInputs": {
-          "ra_deg": 186.649747,
-          "dec_deg": -63.099052,
+          "ra_deg": 186.6495666666667,
+          "dec_deg": -63.09909166666667,
           "epoch": 2000,
-          "parallax_mas": 10.2,
-          "parallax_error_mas": null,
+          "parallax_mas": 9.396365895039446,
+          "parallax_error_mas": 0.12888856,
           "pm_ra_cosdec_masyr": -35.0,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -15.0,
           "pm_dec_error_masyr": null,
           "radial_velocity_kms": 11.9,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-system-proxy; shared systemic velocity approximation"
         },
         "adoptedVectorKms": [
-          -7.477589,
-          -18.035266,
-          -8.580018
+          -8.627941,
+          -18.697458,
+          -9.307448
         ],
         "retainedOriginal": {
           "raw_astrometry": {
-            "ra_deg": 186.650629,
-            "dec_deg": -63.099206,
+            "ra_deg": 186.65184166666666,
+            "dec_deg": -63.09952222222222,
             "epoch": 2000,
-            "parallax_mas": 10.2,
-            "parallax_error_mas": null,
+            "parallax_mas": 9.396365895039446,
+            "parallax_error_mas": 0.12888856,
             "pm_ra_cosdec_masyr": -35.0,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -18.0,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": 11.9,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-system-proxy; shared systemic velocity approximation"
           },
           "vx_kms": -7.910289,
@@ -72141,24 +72289,24 @@
           "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
         },
         "motionInputs": {
-          "ra_deg": 186.649747,
-          "dec_deg": -63.099052,
+          "ra_deg": 186.6495666666667,
+          "dec_deg": -63.09909166666667,
           "epoch": 2000,
-          "parallax_mas": 10.2,
-          "parallax_error_mas": null,
+          "parallax_mas": 9.396365895039446,
+          "parallax_error_mas": 0.12888856,
           "pm_ra_cosdec_masyr": -35.0,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -15.0,
           "pm_dec_error_masyr": null,
           "radial_velocity_kms": 11.9,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 6053807844583576064, reviewed 2026-12-01; position Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json); shared parent astrometry for unresolved members (approximate)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-system-proxy; shared systemic velocity approximation"
         },
         "adoptedVectorKms": [
-          -7.477589,
-          -18.035266,
-          -8.580018
+          -8.627941,
+          -18.697458,
+          -9.307448
         ],
         "retainedOriginal": {
           "raw_astrometry": {
@@ -77788,7 +77936,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 2.85,
-        "distancePc": 30.589836,
+        "distancePc": 32.666287738,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "simbad": {
@@ -77817,8 +77965,8 @@
         "motionInputs": {
           "ra_deg": 194.00693995375286,
           "dec_deg": 38.31837643625333,
-          "parallax_mas": 32.7227,
-          "parallax_error_mas": 0.5844,
+          "parallax_mas": 30.6126,
+          "parallax_error_mas": 0.1249,
           "pm_ra_cosdec_masyr": -233.776,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 55.035,
@@ -77826,20 +77974,20 @@
           "radial_velocity_kms": -4.1,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 1517698716348324992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "adoptedVectorKms": [
-          -32.207178,
-          -12.859988,
-          -4.964252
+          -34.453291,
+          -13.697953,
+          -5.029236
         ],
         "retainedOriginal": {
           "raw_astrometry": {
             "ra_deg": 194.00693995375286,
             "dec_deg": 38.31837643625333,
-            "parallax_mas": 32.7227,
-            "parallax_error_mas": 0.5844,
+            "parallax_mas": 30.6126,
+            "parallax_error_mas": 0.1249,
             "pm_ra_cosdec_masyr": -233.776,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": 55.035,
@@ -77847,12 +77995,12 @@
             "radial_velocity_kms": -4.1,
             "radial_velocity_error_kms": null,
             "epoch": 2000.0,
-            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 1517698716348324992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)",
             "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
           },
-          "vx_kms": -32.239178,
-          "vy_kms": -12.871926,
-          "vz_kms": -4.965178
+          "vx_kms": -34.453291,
+          "vy_kms": -13.697953,
+          "vz_kms": -5.029236
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
       },
@@ -78029,8 +78177,8 @@
         "motionInputs": {
           "ra_deg": 194.00693995375286,
           "dec_deg": 38.31837643625333,
-          "parallax_mas": 32.7227,
-          "parallax_error_mas": 0.5844,
+          "parallax_mas": 30.6126,
+          "parallax_error_mas": 0.1249,
           "pm_ra_cosdec_masyr": -233.776,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 55.035,
@@ -78038,13 +78186,13 @@
           "radial_velocity_kms": -4.1,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 1517698716348324992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "adoptedVectorKms": [
-          -32.207178,
-          -12.859988,
-          -4.964252
+          -34.453291,
+          -13.697953,
+          -5.029236
         ],
         "retainedOriginal": {
           "raw_astrometry": {
@@ -94352,9 +94500,9 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "temperature_k": 17232.0,
-        "luminosity_solar": 2290.9718139634656,
-        "radius_solar": 5.370208,
-        "absolute_mag": -2.193975
+        "luminosity_solar": 3917.942330306869,
+        "radius_solar": 7.0228,
+        "absolute_mag": -2.776571
       },
       "unresolvedPhotometry": {
         "magnitude_v": 2.91,
@@ -94363,15 +94511,15 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+pi.+Sco",
         "sourceStarId": "hip-78265",
-        "sourceAbsoluteMagnitude": -2.193975,
-        "sourceDistancePc": 104.904719992,
-        "sourceNotes": "Western constellation line-figure star (HIP 78265; Stellarium Sco). SIMBAD identity * pi. Sco; SIMBAD compiled Johnson V=2.91; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceAbsoluteMagnitude": -2.776571,
+        "sourceDistancePc": 137.187384238,
+        "sourceNotes": "Western constellation line-figure star (HIP 78265; Stellarium Sco). SIMBAD identity * pi. Sco; SIMBAD compiled Johnson V=2.91; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Parallax: reviewed Gaia DR4 value, replacing 7.1 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "reviewedParallax": {
-        "parallaxMas": 7.1,
-        "errorMas": 0.84,
-        "source": "Hipparcos 1997 (ESA 1997) HIP 78265",
+        "parallaxMas": 7.2893,
+        "errorMas": 0.1267,
+        "source": "Gaia DR4 6235406071207202688 (bias-corrected; adopted 2026-12-03)",
         "mscParallax": 9.67,
         "mscCode": "DR3"
       },
@@ -94403,36 +94551,36 @@
           "ra_deg": 239.712966,
           "dec_deg": -26.11411,
           "epoch": 2000,
-          "parallax_mas": 7.1,
-          "parallax_error_mas": 0.84,
+          "parallax_mas": 7.2893,
+          "parallax_error_mas": 0.1267,
           "pm_ra_cosdec_masyr": -12.4,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -26.2,
           "pm_dec_error_masyr": null,
           "radial_velocity_kms": null,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Hipparcos 1997 (ESA 1997) HIP 78265, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 6235406071207202688 (bias-corrected; adopted 2026-12-03), reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
           "radial_velocity_ref": null
         },
         "adoptedVectorKms": [
-          -8.446649,
-          -16.625142,
-          -9.031494
+          -8.403142,
+          -16.15349,
+          -8.863404
         ],
         "retainedOriginal": {
           "raw_astrometry": {
             "ra_deg": 239.712966,
             "dec_deg": -26.11411,
             "epoch": 2000,
-            "parallax_mas": 7.1,
-            "parallax_error_mas": 0.84,
+            "parallax_mas": 7.2893,
+            "parallax_error_mas": 0.1267,
             "pm_ra_cosdec_masyr": -12.4,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -26.2,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Hipparcos 1997 (ESA 1997) HIP 78265, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 6235406071207202688 (bias-corrected; adopted 2026-12-03), reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -94493,9 +94641,9 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
       "reviewedParallax": {
-        "parallaxMas": 7.1,
-        "errorMas": 0.84,
-        "source": "Hipparcos 1997 (ESA 1997) HIP 78265",
+        "parallaxMas": 7.2893,
+        "errorMas": 0.1267,
+        "source": "Gaia DR4 6235406071207202688 (bias-corrected; adopted 2026-12-03)",
         "mscParallax": 9.67,
         "mscCode": "DR3"
       },
@@ -94523,36 +94671,36 @@
           "ra_deg": 239.712966,
           "dec_deg": -26.11411,
           "epoch": 2000,
-          "parallax_mas": 7.1,
-          "parallax_error_mas": 0.84,
+          "parallax_mas": 7.2893,
+          "parallax_error_mas": 0.1267,
           "pm_ra_cosdec_masyr": -12.4,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -26.2,
           "pm_dec_error_masyr": null,
           "radial_velocity_kms": null,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Hipparcos 1997 (ESA 1997) HIP 78265, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 6235406071207202688 (bias-corrected; adopted 2026-12-03), reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
           "radial_velocity_ref": null
         },
         "adoptedVectorKms": [
-          -8.446649,
-          -16.625142,
-          -9.031494
+          -8.403142,
+          -16.15349,
+          -8.863404
         ],
         "retainedOriginal": {
           "raw_astrometry": {
             "ra_deg": 239.712966,
             "dec_deg": -26.11411,
             "epoch": 2000,
-            "parallax_mas": 7.1,
-            "parallax_error_mas": 0.84,
+            "parallax_mas": 7.2893,
+            "parallax_error_mas": 0.1267,
             "pm_ra_cosdec_masyr": -12.4,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -26.2,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Hipparcos 1997 (ESA 1997) HIP 78265, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 6235406071207202688 (bias-corrected; adopted 2026-12-03), reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -119856,7 +120004,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 5.2,
-        "distancePc": 3.497643508,
+        "distancePc": 3.497169059,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "supersededNotes": [
@@ -146660,13 +146808,13 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 4925.0,
-        "luminosity_solar": 111.3212348,
-        "radius_solar": 14.49202861,
+        "luminosity_solar": 98.19991223,
+        "radius_solar": 13.61117836,
         "metallicity_dex": -0.54,
-        "absolute_mag": -0.072362,
-        "vx_kms": 23.686315,
-        "vy_kms": -6.768529,
-        "vz_kms": -6.928232
+        "absolute_mag": 0.063805,
+        "vx_kms": 22.521505,
+        "vy_kms": -6.754919,
+        "vz_kms": -6.109454
       },
       "unresolvedPhotometry": {
         "magnitude_v": 4.42,
@@ -146675,9 +146823,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+eta+And",
         "sourceStarId": "hip-4463",
-        "sourceAbsoluteMagnitude": -0.072362,
-        "sourceDistancePc": 79.153919998,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=4.42 (2002yCat.2237....0D). SIMBAD identity * eta And; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2022A&A...663A...4S; metallicity_dex: 2022A&A...663A...4S; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceAbsoluteMagnitude": 0.063805,
+        "sourceDistancePc": 74.342809561,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=4.42 (2002yCat.2237....0D). SIMBAD identity * eta And; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2022A&A...663A...4S; metallicity_dex: 2022A&A...663A...4S; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 12.5624 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "sourceSubtypes": [
@@ -154724,13 +154872,13 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 6152.0,
-        "luminosity_solar": 9.117119192,
-        "radius_solar": 2.657962244,
+        "luminosity_solar": 12.05711202,
+        "radius_solar": 3.056621328,
         "age_gyr": 1.55,
-        "absolute_mag": 2.425636,
-        "vx_kms": -82.073412,
-        "vy_kms": -4.017728,
-        "vz_kms": 12.431847
+        "absolute_mag": 2.122172,
+        "vx_kms": -82.343157,
+        "vy_kms": -4.766743,
+        "vz_kms": 11.362326
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.481,
@@ -154739,9 +154887,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++47703",
         "sourceStarId": "hip-32040",
-        "sourceAbsoluteMagnitude": 2.425636,
-        "sourceDistancePc": 64.725099997,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.481 (2000A&A...355L..27H). SIMBAD identity HD  47703; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceAbsoluteMagnitude": 2.122172,
+        "sourceDistancePc": 74.433006569,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.481 (2000A&A...355L..27H). SIMBAD identity HD  47703; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 15.4344 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "sourceSubtypes": [
@@ -177034,13 +177182,13 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 5063.0,
-        "luminosity_solar": 122.3785779,
-        "radius_solar": 14.37770244,
+        "luminosity_solar": 60.24322513,
+        "radius_solar": 10.08767071,
         "metallicity_dex": -0.23,
-        "absolute_mag": -0.241835,
-        "vx_kms": -7.64216,
-        "vy_kms": 7.068393,
-        "vz_kms": -10.754292
+        "absolute_mag": 0.527658,
+        "vx_kms": -5.998285,
+        "vy_kms": 4.409047,
+        "vz_kms": -7.681175
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.24,
@@ -177049,9 +177197,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+HR+CMa",
         "sourceStarId": "hip-31205",
-        "sourceAbsoluteMagnitude": -0.241835,
-        "sourceDistancePc": 197.864140001,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.24 (2002yCat.2237....0D). SIMBAD identity V* HR CMa; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A.128D; metallicity_dex: 2024A&A...691A.128D; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceAbsoluteMagnitude": 0.527658,
+        "sourceDistancePc": 138.825260646,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.24 (2002yCat.2237....0D). SIMBAD identity V* HR CMa; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A.128D; metallicity_dex: 2024A&A...691A.128D; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 5.0237 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -193541,24 +193689,24 @@
       "withheldIntegratedFields": {
         "temperature_k": 24107.0,
         "mass_solar": 14.5,
-        "luminosity_solar": 15443.5,
-        "radius_solar": 7.1243,
+        "luminosity_solar": 24748.3,
+        "radius_solar": 9.0186,
         "metallicity_dex": -0.08,
-        "absolute_mag": -3.407216,
-        "vx_kms": -8.873296,
-        "vy_kms": -18.280449,
-        "vz_kms": -6.219022
+        "absolute_mag": -3.919289,
+        "vx_kms": -12.701121,
+        "vy_kms": -20.834395,
+        "vz_kms": -8.02488
       },
       "unresolvedPhotometry": {
-        "magnitude_v": 1.25,
+        "magnitude_v": 1.250002,
         "error_mag": null,
         "scope": "Mimosa catalog source; unresolved component contributions",
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+bet+Cru",
         "sourceStarId": "hip-62434",
-        "sourceAbsoluteMagnitude": -3.407216,
-        "sourceDistancePc": 85.397096497,
-        "sourceNotes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex.",
+        "sourceAbsoluteMagnitude": -3.919289,
+        "sourceDistancePc": 108.108108106,
+        "sourceNotes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -194284,14 +194432,14 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 6321.0,
-        "luminosity_solar": 9.620196824,
-        "radius_solar": 2.653762,
+        "luminosity_solar": 7.476266363,
+        "radius_solar": 2.279940153,
         "metallicity_dex": -0.4195457896,
         "age_gyr": 3.21,
-        "absolute_mag": 2.370111,
-        "vx_kms": 4.305832,
-        "vy_kms": -3.438697,
-        "vz_kms": -10.721495
+        "absolute_mag": 2.643859,
+        "vx_kms": 3.984009,
+        "vy_kms": -3.096128,
+        "vz_kms": -9.389499
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.252,
@@ -194300,9 +194448,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++23626",
         "sourceStarId": "hip-17732",
-        "sourceAbsoluteMagnitude": 2.370111,
-        "sourceDistancePc": 59.755499996,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.252 (2000A&A...355L..27H). SIMBAD identity HD  23626; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; metallicity_dex: 2023A&A...674A..29R; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C; radius_solar: Gaia DR3 astrophysical_parameters).",
+        "sourceAbsoluteMagnitude": 2.643859,
+        "sourceDistancePc": 52.677880027,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.252 (2000A&A...355L..27H). SIMBAD identity HD  23626; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; metallicity_dex: 2023A&A...674A..29R; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 16.6608 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -279043,6 +279191,7 @@
       "cns5-3688",
       "cns5-3700",
       "cns5-3710",
+      "cns5-3865",
       "cns5-3873",
       "cns5-3980",
       "cns5-4001",
@@ -279083,6 +279232,7 @@
       "hip-103045",
       "hip-10305",
       "hip-103089",
+      "hip-10324",
       "hip-103298",
       "hip-103732",
       "hip-10438",
@@ -279249,6 +279399,7 @@
       "hip-730",
       "hip-74479",
       "hip-75118",
+      "hip-76267",
       "hip-76878",
       "hip-76945",
       "hip-77811",
@@ -279335,14 +279486,19 @@
       "msc-05352+1014-ab",
       "msc-05354-0525-aa2",
       "msc-05354-0525-ab",
+      "msc-05484+2052-b",
       "msc-06098-2246-ab",
       "msc-06098-2246-b",
       "msc-06197-0749-ab",
       "msc-06197-0749-b",
+      "msc-06214+0216-b",
       "msc-06479+0225-ab",
       "msc-07060-3039-ab",
+      "msc-07074-2350-b",
+      "msc-07102-1841-b",
       "msc-07123-4030-ab",
       "msc-07123-4030-b",
+      "msc-07351+3058-b",
       "msc-07528-0526-ab",
       "msc-08025+6305-ab",
       "msc-08025+6305-ac",
@@ -279351,16 +279507,25 @@
       "msc-09077+1040-ab",
       "msc-09077+1040-b",
       "msc-09094+2203-ab",
+      "msc-09173-6841-b",
+      "msc-09174-7454-b",
       "msc-09356-1935-ab",
+      "msc-09407-5759-ba",
+      "msc-09407-5759-bb",
       "msc-10332+4026-ab",
       "msc-10386-1653-ab",
       "msc-11191+3811-ab",
       "msc-11191+3811-b",
       "msc-11191+3811-d",
+      "msc-11387-1312-b",
       "msc-11497-6347-ab",
+      "msc-12165+3304-b",
       "msc-12301+6912-ab1",
       "msc-12301+6912-ab2",
+      "msc-12570-5435-b",
+      "msc-13064+2109-b",
       "msc-13152-6754-ab",
+      "msc-13226-6059-b",
       "msc-13229-7209-ab",
       "msc-13229-7209-b",
       "msc-13245+1226-ab",
@@ -279379,15 +279544,22 @@
       "msc-17226-3555-ab",
       "msc-17471+4737-ab",
       "msc-17471+4737-b",
+      "msc-18118+3327-b",
+      "msc-18118+3327-c",
       "msc-18126-7340-ab",
       "msc-18240+3844-ab",
+      "msc-18335-5843-b",
       "msc-18549+3358-b",
       "msc-19074+3230-ab",
+      "msc-19155-2515-ba",
+      "msc-19155-2515-bb",
       "msc-19164+1433-ab",
       "msc-19407-0037-ab",
+      "msc-19420+4015-b",
       "msc-19531-1436-ac",
       "msc-19531-1436-b",
       "msc-19556+5226-ab",
+      "msc-20158+2749-b",
       "msc-20273-1813-ab",
       "msc-20320+2548-ab",
       "msc-20320+2548-b",
@@ -279396,16 +279568,24 @@
       "msc-20410+3905-ab",
       "msc-20410+3905-ac",
       "msc-20527-0859-ab",
+      "msc-20556+1234-b",
       "msc-21012+4609-ab",
       "msc-21012+4609-b",
       "msc-21194+3814-ab",
+      "msc-21329+4959-b",
+      "msc-21400-5222-ba",
+      "msc-21400-5222-bb",
       "msc-22139+3943-ac",
       "msc-22273-6458-ab",
       "msc-22504+4157-ab",
       "msc-22504+4157-b",
       "msc-23071+2528-ab",
       "msc-23071+2528-ac",
+      "msc-23084-2849-b",
+      "msc-23526+1057-ba",
+      "msc-23526+1057-bb",
       "orb6-01406+0846-a-b-b",
+      "orb6-02020+7054-a-b-b",
       "orb6-02128-0224-aa-ab-ab",
       "orb6-04184+2135-aa-ab-ab",
       "orb6-04284+1444-a-b-b",
@@ -279427,7 +279607,9 @@
       "sb9-1268-b",
       "sb9-128-ab",
       "sb9-1304-ab",
+      "sb9-1415-ab",
       "sb9-1463-b",
+      "sb9-1546-ab",
       "sb9-1756-b",
       "sb9-2667-b",
       "sb9-2749-b",
@@ -279436,6 +279618,7 @@
       "sb9-2845-b",
       "sb9-2851-ab",
       "sb9-361-b",
+      "sb9-3812-b",
       "sb9-382-b",
       "sb9-456-ab",
       "sb9-493-b",
@@ -279443,6 +279626,7 @@
       "sb9-564-ab",
       "sb9-693-ab",
       "sb9-809-b",
+      "sb9-850-b",
       "sb9-857-b",
       "sb9-892-ab",
       "sb9-956-ab"
@@ -291007,6 +291191,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-102453",
+      "name": "52 Cyg",
+      "simbadType": null,
+      "spectralType": "K0IIIa",
+      "wdsIds": [
+        "WDS J20456+3043A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-118092",
       "name": "HD 224361",
       "simbadType": null,
@@ -291093,16 +291287,6 @@
       "spectralType": "F3/5V",
       "wdsIds": [
         "WDS J23445-2615A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-102453",
-      "name": "52 Cyg",
-      "simbadType": null,
-      "spectralType": "K0IIIa",
-      "wdsIds": [
-        "WDS J20456+3043A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -293532,16 +293716,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-34081",
-      "name": "C Pup",
-      "simbadType": null,
-      "spectralType": "A3mA3-F0",
-      "wdsIds": [
-        "WDS J07040-4220AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-11603",
       "name": "HD 15453",
       "simbadType": null,
@@ -293588,16 +293762,6 @@
       "spectralType": "A5III",
       "wdsIds": [
         "WDS J17117+4945A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-65621",
-      "name": "HD 116873",
-      "simbadType": null,
-      "spectralType": "G8/K0III",
-      "wdsIds": [
-        "WDS J13272-4010A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -294248,16 +294412,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-62327",
-      "name": "HD 110956",
-      "simbadType": null,
-      "spectralType": "B2/3V",
-      "wdsIds": [
-        "WDS J12464-5629A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-85207",
       "name": "HD 157527",
       "simbadType": null,
@@ -294434,6 +294588,16 @@
       "spectralType": "kA3hA7VmA9",
       "wdsIds": [
         "WDS J01029+4121A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-34081",
+      "name": "C Pup",
+      "simbadType": null,
+      "spectralType": "A3mA3-F0",
+      "wdsIds": [
+        "WDS J07040-4220AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -295024,6 +295188,16 @@
       "spectralType": null,
       "wdsIds": [
         "WDS J17199-1745A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-62327",
+      "name": "HD 110956",
+      "simbadType": null,
+      "spectralType": "B2/3V",
+      "wdsIds": [
+        "WDS J12464-5629A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -296980,6 +297154,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-65621",
+      "name": "HD 116873",
+      "simbadType": null,
+      "spectralType": "G8/K0III",
+      "wdsIds": [
+        "WDS J13272-4010A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hd-164668",
       "name": "95 Her B",
       "simbadType": null,
@@ -297848,6 +298032,16 @@
       "spectralType": "F3/5II",
       "wdsIds": [
         "WDS J13206-5946A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-81904",
+      "name": "HD 150608",
+      "simbadType": null,
+      "spectralType": "B9II/III",
+      "wdsIds": [
+        "WDS J16438-3809A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -299316,6 +299510,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-31385",
+      "name": "14 Mon",
+      "simbadType": null,
+      "spectralType": "A0Vs",
+      "wdsIds": [
+        "WDS J06348+0734A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-102635",
       "name": "HD 198345",
       "simbadType": null,
@@ -299332,6 +299536,16 @@
       "spectralType": "K1II-III",
       "wdsIds": [
         "WDS J11593+3310A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-33015",
+      "name": "HD 50860",
+      "simbadType": null,
+      "spectralType": "B8V",
+      "wdsIds": [
+        "WDS J06528-4359A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -299532,6 +299746,16 @@
       "spectralType": "B3V",
       "wdsIds": [
         "WDS J20153+2536AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-46774",
+      "name": "6 Leo",
+      "simbadType": null,
+      "spectralType": "K2.5IIIFe-0.5",
+      "wdsIds": [
+        "WDS J09320+0943A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -300039,16 +300263,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-33015",
-      "name": "HD 50860",
-      "simbadType": null,
-      "spectralType": "B8V",
-      "wdsIds": [
-        "WDS J06528-4359A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-113998",
       "name": "HD 218061",
       "simbadType": null,
@@ -300085,16 +300299,6 @@
       "spectralType": "K2III",
       "wdsIds": [
         "WDS J17577-7611A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-46774",
-      "name": "6 Leo",
-      "simbadType": null,
-      "spectralType": "K2.5IIIFe-0.5",
-      "wdsIds": [
-        "WDS J09320+0943A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -300896,16 +301100,6 @@
       "spectralType": "K0IIIe",
       "wdsIds": [
         "WDS J05061+5858B"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-31385",
-      "name": "14 Mon",
-      "simbadType": null,
-      "spectralType": "A0Vs",
-      "wdsIds": [
-        "WDS J06348+0734A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -303549,16 +303743,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-81904",
-      "name": "HD 150608",
-      "simbadType": null,
-      "spectralType": "B9II/III",
-      "wdsIds": [
-        "WDS J16438-3809A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-40285",
       "name": "NO Vel",
       "simbadType": null,
@@ -304521,6 +304705,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-13713",
+      "name": "HD 18155",
+      "simbadType": null,
+      "spectralType": "K3III:",
+      "wdsIds": [
+        "WDS J02566+4710A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-41039",
       "name": "B Vel",
       "simbadType": null,
@@ -304717,16 +304911,6 @@
       "spectralType": "K5III",
       "wdsIds": [
         "WDS J19302+0254A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-13713",
-      "name": "HD 18155",
-      "simbadType": null,
-      "spectralType": "K3III:",
-      "wdsIds": [
-        "WDS J02566+4710A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -309499,16 +309683,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-64962",
-      "name": "Gamma Hya",
-      "simbadType": "SB*",
-      "spectralType": "G8IIIa",
-      "wdsIds": [
-        "WDS J13189-2310A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-56343",
       "name": "Xi Hya",
       "simbadType": "**",
@@ -309526,6 +309700,16 @@
       "spectralType": "K4-III",
       "wdsIds": [
         "WDS J14507+7409A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-64962",
+      "name": "Gamma Hya",
+      "simbadType": "SB*",
+      "spectralType": "G8IIIa",
+      "wdsIds": [
+        "WDS J13189-2310A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -310807,14 +310991,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-111104",
-      "name": "6 Lac",
-      "simbadType": "SB*",
-      "spectralType": "B2IV",
-      "wdsIds": [],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-26311",
       "name": "Alnilam",
       "simbadType": "s*b",
@@ -310852,6 +311028,14 @@
       "wdsIds": [
         "WDS J20414+4517A"
       ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-111104",
+      "name": "6 Lac",
+      "simbadType": "SB*",
+      "spectralType": "B2IV",
+      "wdsIds": [],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
@@ -342743,9 +342927,9 @@
       "absolute_mag": 558,
       "apparent_mag": 558,
       "spectral_type": 125,
-      "vx_kms": 61,
-      "vy_kms": 61,
-      "vz_kms": 61
+      "vx_kms": 38,
+      "vy_kms": 38,
+      "vz_kms": 38
     }
   },
   "coverage": {
@@ -342758,17 +342942,17 @@
   },
   "inputSha256": {
     "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-    "src/data/object-designations.json": "52e550aaf3d599159c15e5e7ac180b6b77f677dcfc3f30cbb52676ddc2ec98d2",
-    "src/data/object-stats.json": "61e0fd8a69826e248515fd4e2dec7da4ff872dd6b290263aedf195725bdb05f3",
+    "src/data/object-designations.json": "f8f2d46b6545d4b169125f3b38e8b81ebbf4516ac2f93db2919625d821d8159d",
+    "src/data/object-stats.json": "f13f32d38a1f95ad745e8fcbb37146d33e46aae6a2721bf3b130a51e8ed43b40",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "33177d7aebf518102e1e9df6d8117bb632b8cf2dd344a2a2bbb2caa3b6ffc210",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "dd76c105a7b14e0ba0713d60180ad77ec717a43e5c357800f1ed9d296f86fc83",
-    "src/data/catalogs/nearest-100/stars.csv": "d5a025666750b798e5ba991436b5a3656f6aea4a2ad7a50cb795aa752c0259f8",
-    "src/data/catalogs/nearest-1000/stars.csv": "801789f131e2a21dcd5e2d8ffb6e4d7f929eb244da5fa3e6396fa458cbf62d17",
-    "src/data/catalogs/nearest-5000/stars.csv": "d68a715ed91b28b4691b093a2b4988bab253c878bf9ce0f0e7d246c456fc798b",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "56a9dd31de183e6930ff8f0c648af286a57266ff059fdee9c2c3ab0892531171",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "ce17774c2d50091f5243ae12d8fcadc0b1f9cc76fbfc473f7cf925b2ebc6fada",
-    "src/data/stars.csv": "44288f83123f36b349c58a72e4ae23608ec242e5ff25850fabf6a42ca2ae616a",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "1eba868a46fa54c1fb12e318d5cf12ed31c6ca4e14012d8d931329a2c3fd263a",
+    "src/data/catalogs/nearest-100/stars.csv": "c5c018dbebf92fd1be0d418772f620c388d41db34e57f9a5ed47b3fe3d50e81b",
+    "src/data/catalogs/nearest-1000/stars.csv": "61772588d5bba0664f94817543fe2683736507938a037fb8da8bb58cc6e817e9",
+    "src/data/catalogs/nearest-5000/stars.csv": "2cd89970f16fa85910415cc1e5a08c2d00407bc3cc1fb858b715f91e9edc70b8",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "5a913f48ecd8707f4526fd3a64580db481b776e1f67d1eb4af1477fad60e1205",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "3cd3e2922ace5f07aef1b11d2a879d6adab683262c358a227607860265d95a5a",
+    "src/data/stars.csv": "91dba3bc1e8a823b7a29f0f7ff10bbf398e23339636a0891b8a6bdfdb0383073",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
     "catalog-work/star-systems/catalog-companions-simbad.csv": "9cd56e663e725c3aa715acfd18918c91e6851c307e9b2efbeeb37d8f4d969042",
@@ -342784,13 +342968,14 @@
     "catalog-work/star-systems/naked-eye-components-gaia-20261120.adql": "d170df53fb5d612dc13b93860b4230e529ec43a08aee97ee836d8ae38d3861e2",
     "catalog-work/star-systems/catalog-companions-reviewed.json": "a30efb358f89c7e805580fe8401cfa35260f16d05b7f24081d355901113b214b",
     "catalog-work/star-systems/adhara-b-simbad.txt": "4392455cb01b0101e38dd2404558b26d1913c10daf5dd0bcf42322508b4b4c81",
-    "src/data/compact-system-identities.json": "16dd9daa87f6a6ae3fe605eca544577e5b882cc75f9c4f928df4a218d7ebd91f",
+    "src/data/compact-system-identities.json": "ae195d91d9981e02cbbaf1b5d6506cd35518334baf8b124cbf522bf6397c2db1",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
-    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "eec6ffcca0ed9f80c7eef7ce13c5e38323ffb58d29e49f6da37f696bc2694efa",
-    "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "42bbd7e26af067b27d0d5a6929c9b4c4e018d7d76bdde015037e774591df44af",
+    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "899909cf724b381634a048973a1c688f12f5c8bcfc9b651cf0a2408c0a3a8c84",
+    "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "fc8ba4547de0ad8e08b574174058169c48ff0314853470ee4813d1477d31aba1",
     "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv": "7e8a6364416f68bdbd897097ffe3de9edf6f243577110795182a18defee92083",
     "catalog-work/star-systems/msc-parallax-hipparcos-20261201.csv": "0a653234e20963190e0a5010428101d5327128824357f1bd91f644a956c440b7",
     "catalog-work/naked-eye-stars/hipparcos.csv": "1821373245d717dd2602726ab88473a7500dbda2f77aa8b867a657ccf4f50dca",
+    "catalog-work/gaia-dr4/adopted-parallaxes-20261203.json": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "catalog-work/famous-cluster-stars/simbad.csv": "31f7d87d2f684fca025388ed409856ab5fbe0038de62d9a214c77b1f5a3c1c01",
@@ -342810,7 +342995,7 @@
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
     "catalog-work/star-systems/reviewed-component-splits.json": "d44a31bec7893b29cc4f5dc8b3d9c57b6d149488af1e72e7dc046095412ed8e4",
     "catalog-work/star-systems/literature-components/component-splits-20261102-selected.json": "50b5e748148b373860188cce8e3fdcc4b150cf58d404b82d692246baa21b49c8",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "bf1c60bfaa1d036751a915f99e088c72f1edf516d9043fcd7062e4310e383cea",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "9294b9b9b5864de9fc74742586d6711b01e54e830356e5c6316c7b89e3da739c",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",
@@ -342841,6 +343026,7 @@
     "catalog-work/naked-eye-stars/spectroscopy.csv": "688c4331bcca6a6bda4252ac43bc64b6d8f9c2a2890d65e4a8e1618dfed550df",
     "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
     "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051",
+    "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6",
     "catalog-work/star-systems/reviewed-constellation-literature.json": "d93fefcabbb347ba5eafdff2f48c5ca973b53965e8eebcea2125eda59c791848",
     "catalog-work/star-systems/reviewed-constellation-data.json": "3a37cfde2607a0d583eed0ba6c2721b956c49177e94304c40fceac27d6673b63",
     "catalog-work/star-systems/literature-components/constellation-20261019-motion-selected.json": "a1a95aba0ce31aef48807a80a068a31f06b1e46e782557b002d232c83b1d0d2b",
@@ -342876,7 +343062,7 @@
     "catalog-work/famous-cluster-stars/literature/david-2015-table5.json": "5ec5e756cf350042c57fa8d9f36efadaf2b661a830acf7114ae947940ec64948",
     "catalog-work/famous-cluster-stars/literature/reviewed-selected-tables.json": "db4c9ecfc59a78adc4ca0405e4aa4fd613fa5634fe1c1bb0588c493d5adfa929",
     "catalog-work/bright-stars/gap-motion-review.json": "2a5352086374dccb1398c02919fb6c96d3268a30786b44c64d4cc37b6a8c1a96",
-    "catalog-work/star-systems/reviewed-constellation-motion.json": "5edee5368a12ac2751176ddead4b6d6598fc87325b9b14804e2cd42099301db3",
+    "catalog-work/star-systems/reviewed-constellation-motion.json": "bddd9923b388a78e1518812e1d8ab583fe2cc120eee7905df88ee2ab4bd310ed",
     "catalog-work/star-systems/literature-components/constellation-20261019-intermediate-adoptions.json": "c5adccca31712f1e7fcbf19a3093109bbf814383529eb2f4dccae4b5b871bbbb",
     "catalog-work/famous-cluster-stars/motion-review.json": "34964f9e053f935226add5d1046a643d88f89c3a464103abdf8da025021584b4",
     "catalog-work/star-systems/izar-review.json": "025ca21ae85254801d9bdf4c61f6039f57053826af98240c2fe26b3b934f4459",
@@ -342884,7 +343070,7 @@
     "src/data/long-baseline-motion.json": "e1a0ba50f8a03c5d3a0017d5ed642cc6c30ba1f2e9b7e43e291a7583cc3029f9",
     "catalog-work/star-systems/duplicate-component-merges.json": "1ad8f6693c6520087bd5a6206061f5ba6bdf835b31f5679f705a1c7fd32794f0",
     "catalog-work/nearest-100/physical-overrides.json": "8dccfa2f0a9b2a39cade2dd993c523b27b8103f3a8cf559893daf32d54db2f86",
-    "catalog-work/shared-enrichment/source-manifest.json": "7acff0cb818d6dadbe61e319c773b936fb93f55e8cfed6915c1f3de43a5c0741",
+    "catalog-work/shared-enrichment/source-manifest.json": "e8bfa3d82070f64dc0f059d0026d81723b16495e29b74ee42543c99fa5b3c76b",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -342942,7 +343128,7 @@
     "catalog-work/bright-western-enrichment-20261021/target-identities.json": "09dda103a0b7c344098464e3e979cecf5c08b97ef7ec1105860d9a55fb5d3cfd",
     "catalog-work/bright-western-enrichment-20261021/source-crossmatches.json": "d07ff0547ad9d2f8156ce5c6ab3ae8493c0936788189f8fa3254f8a2499b8429",
     "catalog-work/bright-western-enrichment-20261021/baseline-scope.json": "51609482ec225d696925c18c702d3b1f070b3b60615ce80e95585509f75cc36a",
-    "catalog-work/shared-enrichment/reviewed-objects.json": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+    "catalog-work/shared-enrichment/reviewed-objects.json": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
     "catalog-work/star-systems/retained-gsp-phot-adoptions.json": "93c7a568164e1417a2c7374d061153cd5055c7582c4330eb2b89ad508e31852c",
     "catalog-work/star-systems/retained-flame-metallicity-adoptions.json": "72edbc2c4820b1ce19304e8f520d1c9b4abb27994413a5d092b6bd4ae32b3f9c",
     "catalog-work/star-systems/giant-temperatures-combined-simbad-20261120.csv": "cc08522d939d729361025974bf48be2f9985fa36ceace1fe681ea8f724082948",
@@ -342951,6 +343137,6 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "4ef1b4e02d56a91e2923b005a5d13e2aadeeee91f2b49fea5c4e71e1310ba320"
+    "src/data/stellar-orbits.json": "f107d8e9c47104efde6b23964dcf40d1298c3972b8ed54d5bdf7f306e7f55431"
   }
 }

@@ -1,0 +1,4 @@
+-- Gaia DR4 bright-source astrometry, all rows. ESA Gaia Archive TAP (https://gea.esac.esa.int/tap-server/tap/sync), 2026-12-03, CSV.
+-- astrometric_params 3 = position only (28 rows); 95 = position, parallax, proper motion (21 rows).
+SELECT source_id, matched_source_id, ra, dec, ref_epoch, parallax, parallax_error, pmra, pmdec, ruwe, astrometric_params, rv_used_in_astrometry
+FROM gaiadr4.bright_source_astrometry ORDER BY parallax DESC

@@ -4,7 +4,7 @@
   "label": "Notable distant stars",
   "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, Wolf–Rayet binaries and hypervelocity stars leaving the Milky Way, plus the Sun.",
   "epoch": 2000,
-  "objectCount": 72,
+  "objectCount": 95,
   "sources": [
     {
       "name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry",
@@ -13,6 +13,10 @@
     {
       "name": "Nagarajan et al. 2024; system orbit and astrometry",
       "url": "https://arxiv.org/abs/2312.05313"
+    },
+    {
+      "name": "Gaia Collaboration, Mazeh et al. 2026; system orbit and astrometry",
+      "url": "https://arxiv.org/abs/2612.04279"
     },
     {
       "name": "Gaia Collaboration et al. 2024; system orbit and astrometry",
@@ -153,6 +157,10 @@
     {
       "name": "Gaia Collaboration 2024",
       "url": "https://arxiv.org/abs/2404.10486"
+    },
+    {
+      "name": "Gaia Collaboration, Mazeh et al. 2026",
+      "url": "https://arxiv.org/abs/2612.04279"
     },
     {
       "name": "Gaia DR3; astrometry of single stars",
@@ -300,5 +308,5 @@
     }
   ],
   "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and Wolf–Rayet binaries are placed at the distance of their adopted values. Hypervelocity stars are placed at their spectroscopic distances. Sun is included only as the map origin.",
-  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-11-18."
+  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-12-03."
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-01",
-  "policy": "Parallaxes of unresolved MSC members reviewed against Gaia DR3 (with RUWE), Hipparcos 2007 and the literature, where MSC's value differed from the catalog row's own parallax by more than 1 sigma. A bright primary's Gaia DR3 parallax with RUWE above about 1.4 is not adopted; a wide single companion's DR3 parallax usually is. 'replace' changes MSC's value; 'add-error' keeps it (or its unrounded source) and adds the source's error. mscParallax guards against snapshot drift. Sources by kind: gaiaDr3 and gaiaDr3Orbit by source_id, hipparcos2007 and hipparcos1997 by HIP, all from frozenInputs (Hipparcos 2007 from either Hipparcos file; overlapping rows must agree). A Gaia DR3 orbital solution or a Hipparcos orbital solution (1997 MultFlag O; 2007 solution type 75) models the orbit and outranks single-star solutions of an orbiting star. 'keep' documents a reviewed MSC value and still guards it against drift. Robust beats formally precise: a value its own authors call more robust is preferred (Alnitak).",
+  "policy": "Parallaxes of unresolved MSC members reviewed against Gaia DR3 (with RUWE), Hipparcos 2007 and the literature, where MSC's value differed from the catalog row's own parallax by more than 1 sigma. A bright primary's Gaia DR3 parallax with RUWE above about 1.4 is not adopted; a wide single companion's DR3 parallax usually is. 'replace' changes MSC's value; 'add-error' keeps it (or its unrounded source) and adds the source's error. mscParallax guards against snapshot drift. Sources by kind: gaiaDr3 and gaiaDr3Orbit by source_id, gaiaDr4 by DR4 source_id from catalog-work/gaia-dr4/adopted-parallaxes-20261203.json, hipparcos2007 and hipparcos1997 by HIP, all from frozenInputs (Hipparcos 2007 from either Hipparcos file; overlapping rows must agree). A Gaia DR3 orbital solution or a Hipparcos orbital solution (1997 MultFlag O; 2007 solution type 75) models the orbit and outranks single-star solutions of an orbiting star. 'keep' documents a reviewed MSC value and still guards it against drift. Robust beats formally precise: a value its own authors call more robust is preferred (Alnitak). An optional 'position' replaces MSC's rounded component position with a measured one (epoch given; 'msc' guards MSC's own coordinates against drift): Acrux B, which MSC places 1.5\" from A instead of 4.0\".",
   "frozenInputs": {
     "gaiaDr3": "catalog-work/star-systems/msc-parallax-gaia-20261201.csv",
     "gaiaDr3Orbit": "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv",
@@ -267,10 +267,10 @@
       "A": {
         "mscParallax": 9.67,
         "source": {
-          "hipparcos1997": "78265"
+          "gaiaDr4": "6235406071207202688"
         },
         "decision": "replace",
-        "evidence": "Fang (Pi Sco). Hipparcos 1997 7.10 +/- 0.84 (standard solution). Gaia DR3 9.67 +/- 0.70 (RUWE 2.44) would put this Upper Scorpius member about 40 pc in front of the association; Hipparcos 2007 5.57 +/- 0.64 is a stochastic solution (type 1). A co-moving Upper Sco star 177\" away (Gaia DR3 6235402429073921536, G = 10.7) has 6.193 +/- 0.022 mas, within 1.1 sigma of the 1997 value. The 1.57-d orbit cannot bias the parallax."
+        "evidence": "Fang (Pi Sco). Gaia DR4 7.289 +/- 0.127 mas (RUWE 1.05, bias-corrected; adopted 2026-12-03) agrees with Hipparcos 1997 7.10 +/- 0.84 (standard solution) within 0.2 sigma and replaces it as the more precise clean value. Gaia DR3 9.67 +/- 0.70 (RUWE 2.44) would put this Upper Scorpius member about 40 pc in front of the association; Hipparcos 2007 5.57 +/- 0.64 is a stochastic solution (type 1). A co-moving Upper Sco star 177\" away (Gaia DR3 6235402429073921536, G = 10.7) has 6.193 +/- 0.022 mas. The 1.57-d orbit cannot bias the parallax."
       }
     },
     "16240+4822": {
@@ -355,6 +355,46 @@
         },
         "decision": "replace",
         "evidence": "Delta Cep. MSC's 'bib' 3.36 is the Gaia DR2 parallax of companion C (HD 213307, 40.7\"); its DR3 value is 3.454 +/- 0.051 mas, RUWE 1.41. A's own DR3 3.555 +/- 0.148 has RUWE 2.71. HST FGS (Benedict et al. 2002) 3.66 +/- 0.15 agrees within 1.3 sigma."
+      }
+    },
+    "12266-6306": {
+      "A": {
+        "mscParallax": 10.2,
+        "source": {
+          "gaiaDr3": "6053807844583576064"
+        },
+        "decision": "replace",
+        "evidence": "Acrux. Waisberg & Katz 2026 (arXiv:2603.11194) adopt companion C's Gaia DR3 distance, 106.7 +/- 1.5 pc, for A+B: C (HD 108250, 90\") has 9.396 +/- 0.129 mas with RUWE 1.32. MSC's 10.20 is the Hipparcos 1997 component solution (10.17 +/- 0.67); Hipparcos 2007 gives 10.13 +/- 0.50 for the unresolved A+B. The two Gaia DR4 bright-source solutions for A (9.09 +/- 0.54 and 8.63 +/- 0.53 mas, RUWE 1.5-1.6) support the lower value.",
+        "position": {
+          "raDeg": 186.6495666666667,
+          "decDeg": -63.09909166666667,
+          "epoch": 2000,
+          "msc": [
+            186.649747,
+            -63.099052
+          ],
+          "reference": "Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json)",
+          "evidence": "Measured position of alpha1 Cru; moved to J2017.5 with the Hipparcos 2007 proper motion it lies within 0.02\" of both Gaia DR4 bright-source solutions, while MSC's rounded position is 0.3\" off."
+        }
+      },
+      "B": {
+        "mscParallax": 10.2,
+        "source": {
+          "gaiaDr3": "6053807844583576064"
+        },
+        "decision": "replace",
+        "evidence": "Acrux B shares the A+B system distance; see A.",
+        "position": {
+          "raDeg": 186.65184166666666,
+          "decDeg": -63.09952222222222,
+          "epoch": 2000,
+          "msc": [
+            186.650629,
+            -63.099206
+          ],
+          "reference": "Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json)",
+          "evidence": "Measured position of alpha2 Cru: 4.0\" from A at position angle 112.7 deg, as WDS 12266-6306 AB (112 deg, about 4\") and Waisberg & Katz 2026 (4\"). MSC places B only 1.5\" from A."
+        }
       }
     }
   }

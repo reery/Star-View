@@ -35,14 +35,14 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     related: ['neutron_star', 'dispersion-measure', 'spin-down-power', 'characteristic-age', 'pulsar-glitch'],
   },
   black_hole: {
-    also: ['Gaia_BH1'],
+    also: ['Gaia_BH21'],
     source: wiki('Black_hole'), figure: objectFigure('black_hole'),
     details: 'A black hole forms when so much mass is squeezed into so little space that gravity overcomes every other force. It is not a cosmic vacuum cleaner: from a safe distance it pulls just like any other object of the same mass. Inside its boundary, though, nothing can escape.',
     sections: [
       { title: 'Seeing the invisible', text: 'Black holes themselves give off no light, so astronomers find them by their effects: gas heated to millions of degrees as it falls in, stars orbiting nothing visible, and gravitational waves when two of them merge. Those waves were first detected in 2015.' },
       { title: 'From stars to giants', text: 'Stellar black holes form when very massive stars collapse, and usually have from a few to tens of solar masses. At the other extreme, the Milky Way’s center holds one of about 4 million solar masses, Sagittarius A*, imaged in 2022.' },
     ],
-    deeper: 'A black hole’s event horizon has a radius of about 3 km per solar mass. Isolated stellar black holes are hard to detect; most confirmed ones are in X-ray binaries or found through gravitational waves. The closest known, Gaia BH1, was found in 2022 from its companion’s motion.',
+    deeper: 'A black hole’s event horizon has a radius of about 3 km per solar mass. Isolated stellar black holes are hard to detect; most confirmed ones are in X-ray binaries or found through gravitational waves. The closest known, Gaia BH21, about 650 light-years away, was found in 2026 from the motion of its white-dwarf companion.',
     related: ['event-horizon', 'accretion-disk', 'subtype-x-ray-binary', 'neutron_star', 'supernova'],
   },
   supernova_remnant: {

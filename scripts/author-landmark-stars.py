@@ -8,6 +8,7 @@ import math
 import re
 from functools import cache
 from pathlib import Path
+from catalog_sources import gaia_dr4
 from catalog_sources.adapters import flame_age_truncated
 from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, reviewed_physical, select_spectroscopy, spectroscopy_index
 from catalog_sources.shared_objects import adopt_shared_objects, reviewed_objects
@@ -256,8 +257,14 @@ def cluster_rows():
 
 
 def checked_parallax(source):
-    """SIMBAD's parallax, unless it is below MIN_PARALLAX_SNR and the star's own Hipparcos 2007 parallax is more precise."""
+    """SIMBAD's parallax, unless a reviewed Gaia DR4 parallax replaces it, or it is below MIN_PARALLAX_SNR and the star's
+    own Hipparcos 2007 parallax is more precise."""
     parallax, error = optional_number(source["plx_value"]), optional_number(source["plx_err"])
+    gaia_ids = re.findall(r"(?:^|\|)Gaia DR3 (\d+)(?=\||$)", source["ids"] or "")
+    dr4 = gaia_dr4.for_gaia_dr3(gaia_ids[0]) if len(gaia_ids) == 1 else None
+    if dr4:
+        return ({**source, "plx_value": str(dr4["parallaxMas"]), "plx_err": str(dr4["parallaxErrorMas"]), "plx_bibcode": gaia_dr4.reference(dr4)},
+                gaia_dr4.review(dr4, parallax, error, source.get("plx_bibcode")))
     hips = set(re.findall(r"(?:^|\|)HIP\s+(\d+)(?=\||$)", source["ids"] or ""))
     row = hipparcos_rows().get(next(iter(hips))) if len(hips) == 1 else None
     if not (row and parallax and error) or parallax / error >= MIN_PARALLAX_SNR or source.get("plx_bibcode") == HIPPARCOS_2007:
@@ -296,7 +303,7 @@ def cluster_distance(source):
 
 def reviewed_distance(source):
     """The source with its checked parallax, and a reviewed literature distance, else a co-moving group distance, else a cluster
-    distance, else the inverse Hipparcos parallax that replaced SIMBAD's; None leaves the usual Gaia or SIMBAD distance."""
+    distance, else the inverse reviewed Gaia DR4 or Hipparcos parallax that replaced SIMBAD's; None leaves the usual Gaia or SIMBAD distance."""
     source, review = checked_parallax(source)
     review_field = {"parallaxReview": review} if review else {}
     override = distance_overrides().get(source["main_id"])
@@ -328,8 +335,8 @@ def reviewed_distance(source):
         return source, None
     parallax = float(source["plx_value"])
     return source, (1000 / parallax, {
-        "method": "inverse Hipparcos 2007 parallax", "distancePc": 1000 / parallax,
-        "parallaxSignalToNoise": parallax / float(source["plx_err"]), "source": HIPPARCOS_2007, "sourceId": source["main_id"],
+        "method": "inverse Gaia DR4 parallax" if source["plx_bibcode"].startswith(gaia_dr4.PREFIX) else "inverse Hipparcos 2007 parallax",
+        "distancePc": 1000 / parallax, "parallaxSignalToNoise": parallax / float(source["plx_err"]), "source": source["plx_bibcode"], "sourceId": source["main_id"],
         **review_field,
     })
 
@@ -643,7 +650,7 @@ def source_row(source, identifier, name, constellation, context, visual_magnitud
         "parallax_error_mas": source["plx_err"], "pm_ra_cosdec_masyr": source["pmra"],
         "pm_dec_masyr": source["pmdec"], "radial_velocity_kms": radial_velocity,
         "radial_velocity_error_kms": radial_velocity_error,
-        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01" + (f"; parallax {HIPPARCOS_2007}" if "parallaxReview" in distance_provenance else ""),
+        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01" + (f"; parallax {source['plx_bibcode']}" if "parallaxReview" in distance_provenance else ""),
         "radial_velocity_ref": radial_velocity_reference,
     })
     radial_velocity_provenance = {

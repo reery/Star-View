@@ -5,7 +5,7 @@ import {
   Quaternion, Sphere, SRGBColorSpace, Vector3, Vector4, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { clusterExtentPc, clusterHasCatalogMembers, dustGeometry, type Star } from './catalog-model'
+import { clusterExtentPc, clusterHasCatalogMembers, dustGeometry, isCompactObject, type Star } from './catalog-model'
 import { createStarAppearance, displayMagnitude, STAR_ADAPTATION_FLUX, STAR_BRIGHTNESSES, starCrowdCoverage, starEyeExposure, STAR_GLARE_MAX_RADIUS_PX, STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
 import { createDepthLabel } from './depth-label'
 import type { ScenePass } from './scene-shader'
@@ -1676,7 +1676,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         // Objects dark in the band leave the map, except the selection and the origin.
         && (bandShown[index] === 1 || star.id === selectedId || index === referenceIndex)
       tiers[index] = tier
-      mapVisible[index] = visible && !(hideFainterObjects && tier === 'background') ? 1 : 0
+      // Compact objects have no meaningful visual magnitude, so hiding fainter objects keeps them.
+      mapVisible[index] = visible && !(hideFainterObjects && tier === 'background' && !isCompactObject(star)) ? 1 : 0
       // Painted magnitudes size every object, independent of distance.
       const paintedMagnitude = starPaints?.[index]!.magnitude
       // A star is not seen in its own sky, so from afar the visibility base never shines with its absolute magnitude,
