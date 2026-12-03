@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-03",
+  "purpose": "Selected source values for the Mimosa distance, the Alnitak component photometry and the Acrux A/B positions (docs/catalog-sourcing.md, \"Mimosa, Alnitak and Acrux fixes (2026-12-03)\"). CDS is down; SIMBAD and VizieR rows come from the IDIA mirrors.",
+  "sources": {
+    "simbad": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+    "vizierHipparcos1997": "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP,Plx,e_Plx,MultFlag,Vmag,Nsys,Ncomp,CCDM&HIP=62434,60718,26727",
+    "vizierHipparcos2007": "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=I/311/hip2&-out=HIP,Plx,e_Plx,Sn,So,pmRA,pmDE,e_pmRA,e_pmDE&HIP=62434,60718,26727",
+    "gaiaDr4BrightSource": "catalog-work/gaia-dr4/bright-source-20261203.csv"
+  },
+  "mimosa": {
+    "hipparcos1997": {"HIP": 62434, "Plx": 9.25, "e_Plx": 0.61, "MultFlag": "G", "meaning": "acceleration solution (I/239 MultFlag G)", "bibcode": "1997ESASP1200.....E"},
+    "hipparcos2007": {"HIP": 62434, "Plx": 11.71, "e_Plx": 0.98, "Sn": 1, "meaning": "stochastic solution (I/311 Sn 1): the single-star model did not fit", "bibcode": "2007A&A...474..653V"},
+    "gaiaDr4BrightSource": {"source_id": "6056719712102946048", "parallax": 9.926, "parallax_error": 0.752, "ruwe": 2.127},
+    "literature": {
+      "reference": "Gratton et al. 2023, arXiv:2308.09962, Appendix A (HIP 62434)",
+      "quote": "in good agreement if using the original Hipparcos parallax determination, 8.2+/-0.5 R_sun; slightly larger than implied if using the new Hipparcos reduction for parallax, 6.6+/-0.6 R_sun",
+      "binary": "5-year single-lined spectroscopic binary (Aerts et al. 1998); companion about 0.1 arcsec, 1.9 M_sun"
+    }
+  },
+  "alnitak": {
+    "simbadFluxes": [
+      {"id": "* zet Ori A", "filter": "V", "flux": 1.90, "flux_err": 0.01, "bibcode": "2002A&A...384..180F"},
+      {"id": "* zet Ori B", "filter": "V", "flux": 3.73, "flux_err": 0.01, "bibcode": "2002A&A...384..180F"},
+      {"id": "* zet Ori", "filter": "V", "flux": 1.77, "flux_err": null, "bibcode": "2014JAVSO..42..443M"}
+    ],
+    "hummel2013": {
+      "reference": "Hummel et al. 2013, A&A 554, A52, arXiv:1306.0330",
+      "deltaMagAaAb": 2.2, "deltaMagAaAbError": 0.1, "band": "NPOI 0.70 +/- 0.15 micron, no significant colour change",
+      "table4mV": {"Aa": 2.1, "Ab": 4.3, "B": 4.0},
+      "note": "The paper's component V (Aa 2.08, Ab 4.28, B 4.01) uses Worley's 1969 visual Delta V(A-B) = 2.08 and the Stroemgren y = 1.75 of the whole system."
+    },
+    "derived": {
+      "method": "Measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002) split by the interferometric Aa-Ab difference: V(Aa) = V(A) + 2.5 log10(1 + 10^(-0.4 Delta)), V(Ab) = V(Aa) + Delta",
+      "Aa": 2.034, "AaError": 0.015, "Ab": 4.234, "AbError": 0.089
+    }
+  },
+  "acrux": {
+    "simbadPositions": [
+      {"id": "* alf01 Cru", "ra": 186.6495666666667, "dec": -63.09909166666667, "epoch": 2000.0, "coo_bibcode": "2002A&A...384..180F"},
+      {"id": "* alf02 Cru", "ra": 186.65184166666666, "dec": -63.09952222222222, "epoch": 2000.0, "coo_bibcode": "2002A&A...384..180F"}
+    ],
+    "separationArcsec": 4.02, "positionAngleDeg": 112.7,
+    "checks": [
+      "WDS 12266-6306 AB: 112 deg, about 4 arcsec; Waisberg & Katz 2026 (arXiv:2603.11194): A-B 4 arcsec",
+      "Acrux A moved to J2017.5 with the Hipparcos 2007 proper motion lies within 0.02 arcsec of both Gaia DR4 bright-source solutions",
+      "MSC 2026-06-19 places B 1.5 arcsec from A (186.650629, -63.099206)"
+    ]
+  }
+}

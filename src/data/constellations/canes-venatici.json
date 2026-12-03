@@ -64,19 +64,19 @@
       "magnitude_v": 2.89,
       "bayer": "α2",
       "object": {
-        "x_pc": -2.825094342,
-        "y_pc": 5.245669309,
-        "z_pc": 30.003997433,
-        "vx_kms": -32.239178,
-        "vy_kms": -12.871926,
-        "vz_kms": -4.965178,
+        "x_pc": -3.016863009,
+        "y_pc": 5.601747686,
+        "z_pc": 32.040682187,
+        "vx_kms": -34.453291,
+        "vy_kms": -13.697953,
+        "vz_kms": -5.029236,
         "temperature_k": 12589.0,
         "mass_solar": null,
         "luminosity_solar": 124.3539671,
         "radius_solar": 2.344228815,
         "metallicity_dex": 0.68,
         "age_gyr": null,
-        "absolute_mag": 0.452114,
+        "absolute_mag": 0.309501,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-63125",
@@ -84,15 +84,15 @@
         "constellation": "Canes Venatici",
         "spectral_type": "A0VpSiEu",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 63125; Stellarium CVn). SIMBAD identity * alf02 CVn; SIMBAD compiled Johnson V=2.88; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P; radius_solar: 1999A&A...352..555A). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "notes": "Western constellation line-figure star (HIP 63125; Stellarium CVn). SIMBAD identity * alf02 CVn; SIMBAD compiled Johnson V=2.88; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P; radius_solar: 1999A&A...352..555A). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 32.7227 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 63125"
         ],
         "raw_astrometry": {
           "ra_deg": 194.00693995375286,
           "dec_deg": 38.31837643625333,
-          "parallax_mas": 32.7227,
-          "parallax_error_mas": 0.5844,
+          "parallax_mas": 30.6126,
+          "parallax_error_mas": 0.1249,
           "pm_ra_cosdec_masyr": -233.776,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 55.035,
@@ -100,7 +100,7 @@
           "radial_velocity_kms": -4.1,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 1517698716348324992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -735,7 +735,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "ce17774c2d50091f5243ae12d8fcadc0b1f9cc76fbfc473f7cf925b2ebc6fada"
+      "sha256": "3cd3e2922ace5f07aef1b11d2a879d6adab683262c358a227607860265d95a5a"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

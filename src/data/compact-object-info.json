@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-18",
+  "reviewedAt": "2026-12-03",
   "articles": {
     "psr-j0835m4510": {
       "name": "Vela Pulsar",
@@ -310,7 +310,7 @@
     "gaia-bh1-system": {
       "name": "Gaia BH1",
       "wikipedia": "https://en.wikipedia.org/wiki/Gaia_BH1",
-      "introduction": "is the nearest known black hole, about 1,560 light-years away in Ophiuchus, circled by a Sun-like star. The black hole, A, has about 9.3 solar masses; the star, B, is a G dwarf of 0.93 solar masses. The star is also known as Gaia DR3 4373465352415301632.",
+      "introduction": "is a black hole about 1,560 light-years away in Ophiuchus, circled by a Sun-like star. Found in 2022, it was the nearest known black hole until Gaia BH21 was announced in December 2026. The black hole, A, has about 9.3 solar masses; the star, B, is a G dwarf of 0.93 solar masses. The star is also known as Gaia DR3 4373465352415301632.",
       "sections": [
         {
           "id": "1",
@@ -324,10 +324,299 @@
         }
       ]
     },
+    "gaia-bh21-system": {
+      "name": "Gaia BH21",
+      "source": {
+        "title": "ESA Gaia DR4: Black holes",
+        "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+      },
+      "introduction": "is the nearest known black hole, about 650 light-years away in Fornax, and the first confirmed pairing of a black hole with a white dwarf. The black hole, A, has about 10 solar masses; its companion, B, is a white dwarf, also known as Gaia DR3 4967649197068254080 and GALEX J020835.5−372232.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A record more than halved",
+          "text": "Gaia BH21 was announced on 2 December 2026 with Gaia’s fourth data release, one of 23 newly found black holes. At about 650 light-years it is less than half as far away as Gaia BH1, the record holder since 2022. Its 10 solar masses fit inside an event horizon only about 60 km across."
+        },
+        {
+          "id": "2",
+          "title": "Betrayed by a tiny loop",
+          "text": "Gaia found the black hole from the white dwarf’s motion on the sky alone. Every 173 days the white dwarf traces an almost circular loop 13 milliarcseconds across, the size of a one-euro coin seen from 370 km away. The two bodies are about 1.3 AU apart, a little more than Earth’s distance from the Sun.",
+          "source": {
+            "title": "Gaia Collaboration, Mazeh et al. 2026",
+            "url": "https://arxiv.org/abs/2612.04279"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A white dwarf that gave material away",
+          "text": "The white dwarf, the burnt-out core of a star, has only 0.37 solar masses and a surface temperature of about 8,600 K. It sits on the upper edge of the white-dwarf cooling track, a sign of its low mass and of a past in which it handed material to its partner.",
+          "source": {
+            "title": "Gaia Collaboration, Mazeh et al. 2026",
+            "url": "https://arxiv.org/abs/2612.04279"
+          }
+        }
+      ]
+    },
+    "gaia-bh4-system": {
+      "name": "Gaia BH4",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 2,460 light-years away in Centaurus, circled every 45 hours by a Sun-like star: the tightest orbit of the black holes found in Gaia’s fourth data release in December 2026. The black hole, A, has about 8.9 solar masses; the star, B, has 1.12 solar masses and is also known as Gaia DR3 6081751760764752640.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "An X-ray binary in waiting",
+          "text": "Unlike the other new black holes, Gaia found this one from the star’s changing velocity rather than its wobble on the sky. The two are only about 9 million km apart, less than a sixth of Mercury’s distance from the Sun. Such a tight pair resembles the X-ray binaries, in which a black hole feeds on its companion, and may one day become one. The star’s brightness already rises and falls by about 1% twice per orbit, consistent with a star slightly stretched by the black hole’s pull."
+        }
+      ]
+    },
+    "gaia-bh5-system": {
+      "name": "Gaia BH5",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 4,600 light-years away in Camelopardalis, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has between about 8 and 20 solar masses; its companion, B, is a metal-poor main-sequence star of 0.71 solar masses, with about 1/18 of the Sun’s share of heavy elements, that circles it every 3.2 years. The star is also known as Gaia DR3 269409795101728128.",
+      "sections": []
+    },
+    "gaia-bh6-system": {
+      "name": "Gaia BH6",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 2,610 light-years away in Camelopardalis, one of two black holes in Gaia’s fourth data release, in December 2026, with a hot subdwarf as companion; the other is Gaia BH10. The black hole, A, has about 9.8 solar masses; the hot subdwarf, B, circles it every 8.1 years and is also known as Gaia DR3 482419939396318208.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star in a brief phase",
+          "text": "Its companion is a hot subdwarf, recognised by its colour and luminosity. Such stars outshine white dwarfs but last only about 100 million years in this phase."
+        }
+      ]
+    },
+    "gaia-bh7-system": {
+      "name": "Gaia BH7",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 6,910 light-years away in Camelopardalis, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 14 solar masses; its companion, B, is a main-sequence star of 1.11 solar masses that circles it every 5.0 years. The star is also known as Gaia DR3 1107730481491145216.",
+      "sections": []
+    },
+    "gaia-bh8-system": {
+      "name": "Gaia BH8",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 4,970 light-years away in Vulpecula, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 11 solar masses; its companion, B, is a main-sequence star of 1.31 solar masses that circles it every 5.0 years. The star is also known as Gaia DR3 1857856724589659776.",
+      "sections": []
+    },
+    "gaia-bh9-system": {
+      "name": "Gaia BH9",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 8,600 light-years away in Cygnus, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has between about 8 and 14 solar masses; its companion, B, is a main-sequence star of 0.92 solar masses that circles it every 3.7 years. The star is also known as Gaia DR3 1967933059893033472.",
+      "sections": []
+    },
+    "gaia-bh10-system": {
+      "name": "Gaia BH10",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 7,400 light-years away in Cygnus, one of two black holes in Gaia’s fourth data release, in December 2026, with a hot subdwarf as companion; the other is Gaia BH6. The black hole, A, has about 8.9 solar masses; the hot subdwarf, B, circles it every 5.0 years and is also known as Gaia DR3 2047645660063606144.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star in a brief phase",
+          "text": "Its companion is a hot subdwarf, recognised by its colour and luminosity. Such stars outshine white dwarfs but last only about 100 million years in this phase. This one flickers by about 1% without a clear rhythm."
+        },
+        {
+          "id": "2",
+          "title": "A puzzling X-ray glow",
+          "text": "A faint X-ray source, 2SXPS J195054.5+354149, lies only 0.4 arcseconds from the system. The X-rays are unlikely to come from the hot subdwarf itself, and their origin is unclear. A third, closer companion could produce them, or gas left behind after the star recently passed material to the black hole."
+        }
+      ]
+    },
+    "gaia-bh11-system": {
+      "name": "Gaia BH11",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 3,720 light-years away in Cygnus, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 7.9 solar masses; its companion, B, is a main-sequence star of 0.94 solar masses that circles it every 164 days. The star is also known as Gaia DR3 2078568806098099840.",
+      "sections": []
+    },
+    "gaia-bh12-system": {
+      "name": "Gaia BH12",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is the fourth-nearest known black hole, about 1,790 light-years away in Canis Major, found in Gaia’s fourth data release in December 2026. The black hole, A, has about 9.4 solar masses; its companion, B, is a main-sequence star of 1.15 solar masses that circles it every 4.9 years. At magnitude 12.1 the star is the brightest companion of the 23 new Gaia black holes; it is also known as Gaia DR3 2898663433685425024.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Too wobbly for the catalogues",
+          "text": "Earlier searches of Gaia data missed it. The star swings so far around the black hole that its parallax, the measure of its distance, became too uncertain to pass their quality cuts. Spectra taken from the ground in 2025 and 2026 verified the orbit."
+        }
+      ]
+    },
+    "gaia-bh13-system": {
+      "name": "Gaia BH13",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is the lightest black hole Gaia has found, with about 6.0 solar masses, and lies about 7,000 light-years away in Auriga. It was announced with Gaia’s fourth data release in December 2026. The black hole is A; its companion, B, is a main-sequence star of 1.42 solar masses that circles it every 3.1 years, also known as Gaia DR3 3454703849879783936.",
+      "sections": []
+    },
+    "gaia-bh14-system": {
+      "name": "Gaia BH14",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 5,880 light-years away in Scutum, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 9.7 solar masses; its companion, B, is a main-sequence star of 2.03 solar masses that circles it every 3.4 years. The star is also known as Gaia DR3 4103755493819511168.",
+      "sections": []
+    },
+    "gaia-bh15-system": {
+      "name": "Gaia BH15",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is the heaviest black hole Gaia has found, with about 37 solar masses, and lies about 8,840 light-years away in Sagittarius, toward the Galactic bulge. It outweighs Gaia BH3, which had been the heaviest known stellar black hole in the Milky Way since 2024. The black hole is A; its companion, B, is a luminous, moderately metal-poor red giant that circles it every 7.2 years, also known as Gaia DR3 4144158418573343744.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hidden by a slow orbit",
+          "text": "Its orbit is so long that the star’s velocity barely changed during Gaia’s earlier observations, so searches of the third data release missed it. Gaia’s automatic analysis also overestimated its distance, which made the star look like a 4.4-solar-mass giant instead of the 0.8 solar masses the team adopted. The star is about 49 times as wide as the Sun."
+        },
+        {
+          "id": "2",
+          "title": "A visitor from another galaxy?",
+          "text": "The pair follows a retrograde orbit through the Milky Way, diving to within about 1,000 light-years of the Galactic Center and swinging out to about 18,000 light-years. Like Gaia BH3, it may have formed in a smaller galaxy that the Milky Way swallowed, but current spectra cannot yet test this."
+        }
+      ]
+    },
+    "gaia-bh16-system": {
+      "name": "Gaia BH16",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 2,640 light-years away in Aquila, found in Gaia’s fourth data release in December 2026, with a companion on a strongly stretched orbit. The black hole, A, has about 7.6 solar masses; the star, B, is a main-sequence star of 0.91 solar masses, also known as Gaia DR3 4235627310590648832.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "From Mercury’s distance to beyond Jupiter",
+          "text": "Its orbit is the most stretched of the Gaia black holes, with an eccentricity of 0.90, which ground-based spectra appear to confirm. Every 2.5 years the star plunges to about 0.4 AU from the black hole, roughly Mercury’s distance from the Sun, then swings out to 7.2 AU, well beyond Jupiter’s orbit."
+        }
+      ]
+    },
+    "gaia-bh17-system": {
+      "name": "Gaia BH17",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 2,550 light-years away in Aquila, circled every 21.6 days by a star about twice the Sun’s mass: the shortest orbit among the black holes Gaia found from a star’s wobble on the sky. The black hole, A, has about 7.8 solar masses; the star, B, has 2.18 solar masses and is also known as Gaia DR3 4306674419080509312.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Born without a kick",
+          "text": "The orbit is consistent with a perfect circle. At a separation of about 0.33 AU, tides are too weak to have rounded it, so the black hole was probably born with little mass loss and only a small kick. Among the known black-hole binaries, only GRS 1915+105 has a period in the same range, between 10 and 100 days."
+        }
+      ]
+    },
+    "gaia-bh18-system": {
+      "name": "Gaia BH18",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 3,620 light-years away in Hydrus, and with about 17 solar masses the third heaviest Gaia has found, after Gaia BH15 and Gaia BH3. It was announced with Gaia’s fourth data release in December 2026. The black hole is A; its companion, B, is a main-sequence star of 1.01 solar masses on a nearly circular 5.2-year orbit, also known as Gaia DR3 4631221011454900864.",
+      "sections": []
+    },
+    "gaia-bh19-system": {
+      "name": "Gaia BH19",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 3,970 light-years away in Mensa, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 7.0 solar masses; its companion, B, is a main-sequence star of 0.86 solar masses that circles it every 1.7 years. The star is also known as Gaia DR3 4649839827835173120.",
+      "sections": []
+    },
+    "gaia-bh20-system": {
+      "name": "Gaia BH20",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 3,920 light-years away in Pictor, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 7.8 solar masses; its companion, B, is a main-sequence star of 0.71 solar masses that circles it every 1.6 years. The star is also known as Gaia DR3 4794771545020267136.",
+      "sections": []
+    },
+    "gaia-bh22-system": {
+      "name": "Gaia BH22",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 3,120 light-years away in Carina, found in Gaia’s fourth data release in December 2026. The black hole, A, has about 12 solar masses; its companion, B, is a main-sequence star of 0.93 solar masses, also known as Gaia DR3 5318768172295153664. B circles it every 104 days, the second-shortest period among the black holes Gaia found from a star’s wobble on the sky, and ground-based spectra confirmed the orbit.",
+      "sections": []
+    },
+    "gaia-bh23-system": {
+      "name": "Gaia BH23",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 4,500 light-years away in Centaurus, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 7.5 solar masses; its companion, B, is a main-sequence star of 0.83 solar masses that circles it every 5.9 years. The star is also known as Gaia DR3 5370984769776187008.",
+      "sections": []
+    },
+    "gaia-bh24-system": {
+      "name": "Gaia BH24",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 4,910 light-years away in Puppis, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 9.2 solar masses; its companion, B, is a main-sequence star of 0.86 solar masses that circles it every 5.8 years. The star is also known as Gaia DR3 5599968713481553664.",
+      "sections": []
+    },
+    "gaia-bh25-system": {
+      "name": "Gaia BH25",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is a black hole about 4,730 light-years away in Musca, one of 23 found in Gaia’s fourth data release in December 2026. The black hole, A, has about 7.4 solar masses; its companion, B, is a main-sequence star of 0.92 solar masses that circles it every 3.8 years. The star is also known as Gaia DR3 5842914917272391424.",
+      "sections": []
+    },
+    "gaia-bh26-system": {
+      "name": "Gaia BH26",
+      "source": {
+        "title": "Gaia Collaboration, Mazeh et al. 2026",
+        "url": "https://arxiv.org/abs/2612.04279"
+      },
+      "introduction": "is the second-nearest known black hole after Gaia BH21, about 960 light-years away in Capricornus. It was announced with Gaia’s fourth data release in December 2026. The black hole, A, has about 8.1 solar masses; its companion, B, is a main-sequence star of 0.83 solar masses that circles it every 5.4 years, also known as Gaia DR3 6905816175086865792.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The widest loop on the sky",
+          "text": "Because the system is so close, the star’s loop on the sky is the largest of the 23 new Gaia black holes: about 40 milliarcseconds across, the width of a one-euro coin seen from 120 km. The two bodies are on average 6.4 AU apart, between the orbits of Jupiter and Saturn."
+        }
+      ]
+    },
     "gaia-bh3-system": {
       "name": "Gaia BH3",
       "wikipedia": "https://en.wikipedia.org/wiki/Gaia_BH3",
-      "introduction": "is the most massive known stellar black hole in the Milky Way, about 1,930 light-years away in Aquila. The black hole, A, has about 33 solar masses; its companion, B, is an ancient, metal-poor giant star.",
+      "introduction": "is a black hole about 1,930 light-years away in Aquila. It was the most massive known stellar black hole in the Milky Way until Gaia BH15 was announced in December 2026. The black hole, A, has about 33 solar masses; its companion, B, is an ancient, metal-poor giant star.",
       "sections": [
         {
           "id": "1",
@@ -374,7 +663,7 @@
     "gaia-bh2-system": {
       "name": "Gaia BH2",
       "wikipedia": "https://en.wikipedia.org/wiki/Gaia_BH2",
-      "introduction": "is a black hole about 3,800 light-years away in Centaurus, the third nearest known. It has about 8.9 times the Sun’s mass and gives itself away only by the pull it exerts on a red giant, which takes 1,277 days to circle it.",
+      "introduction": "is a black hole about 3,800 light-years away in Centaurus. It has about 8.9 times the Sun’s mass and gives itself away only by the pull it exerts on a red giant, which takes 1,277 days to circle it.",
       "sections": [
         {
           "id": "1",

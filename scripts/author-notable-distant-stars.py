@@ -93,7 +93,7 @@ def companion_row(source, host, header):
         "z_pc": number(host["z_pc"]),
         "temperature_k": number(source.get("temperature_k")),
         "metallicity_dex": number(source.get("metallicity_dex")),
-        "metallicity_kind": "[Fe/H]" if source.get("metallicity_dex") is not None else "",
+        "metallicity_kind": source.get("metallicity_kind", "[Fe/H]") if source.get("metallicity_dex") is not None else "",
         "age_gyr": number(source.get("age_gyr")),
         "mass_solar": number(source.get("mass_solar")),
         "luminosity_solar": number(luminosity),

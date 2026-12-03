@@ -505,19 +505,19 @@
       "magnitude_v": 4.58,
       "bayer": "",
       "object": {
-        "x_pc": 139.538748804,
-        "y_pc": -433.489811631,
-        "z_pc": -11.905179228,
-        "vx_kms": -28.041257,
-        "vy_kms": -18.301963,
-        "vz_kms": -10.469091,
+        "x_pc": 122.631116757,
+        "y_pc": -380.964715241,
+        "z_pc": -10.462652392,
+        "vx_kms": -24.30581,
+        "vy_kms": -17.133583,
+        "vz_kms": -9.229388,
         "temperature_k": 3873.0,
         "mass_solar": null,
-        "luminosity_solar": 8838.599669449599,
-        "radius_solar": 208.809081,
+        "luminosity_solar": 6826.454205558701,
+        "radius_solar": 183.508101,
         "metallicity_dex": null,
         "age_gyr": null,
-        "absolute_mag": -3.747682,
+        "absolute_mag": -3.467212,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-52468",
@@ -525,15 +525,15 @@
         "constellation": "Carina",
         "spectral_type": "K4III",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 52468; Stellarium Car). SIMBAD identity * w Car; SIMBAD compiled Johnson V=4.545; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 52468; Stellarium Car). SIMBAD identity * w Car; SIMBAD compiled Johnson V=4.545; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Parallax: reviewed Gaia DR4 value, replacing 2.2008 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 52468"
         ],
         "raw_astrometry": {
           "ra_deg": 160.88453953976,
           "dec_deg": -60.566620770969166,
-          "parallax_mas": 2.2008,
-          "parallax_error_mas": 0.1027,
+          "parallax_mas": 2.4978,
+          "parallax_error_mas": 0.0187,
           "pm_ra_cosdec_masyr": -15.425,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 2.872,
@@ -541,7 +541,7 @@
           "radial_velocity_kms": 9.1,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5254185333179488768 (all_source_astrometry; corrected by tentative_parallax_bias -0.0604 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -1766,7 +1766,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "ce17774c2d50091f5243ae12d8fcadc0b1f9cc76fbfc473f7cf925b2ebc6fada"
+      "sha256": "3cd3e2922ace5f07aef1b11d2a879d6adab683262c358a227607860265d95a5a"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

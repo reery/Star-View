@@ -167,6 +167,336 @@
       ]
     },
     {
+      "systemId": "gaia-bh10-system",
+      "name": "Gaia BH10",
+      "orbits": [
+        {
+          "id": "gaia-bh10-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh10"
+          ],
+          "secondaryIds": [
+            "gaia-bh10-b"
+          ],
+          "periodYears": 4.982888432580425,
+          "semiMajorAxisAu": 6.142,
+          "eccentricity": 0.15,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh11-system",
+      "name": "Gaia BH11",
+      "orbits": [
+        {
+          "id": "gaia-bh11-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh11"
+          ],
+          "secondaryIds": [
+            "gaia-bh11-b"
+          ],
+          "periodYears": 0.44936344969199177,
+          "semiMajorAxisAu": 1.212,
+          "eccentricity": 0.66,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh12-system",
+      "name": "Gaia BH12",
+      "orbits": [
+        {
+          "id": "gaia-bh12-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh12"
+          ],
+          "secondaryIds": [
+            "gaia-bh12-b"
+          ],
+          "periodYears": 4.901574264202601,
+          "semiMajorAxisAu": 6.329,
+          "eccentricity": 0.426,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh13-system",
+      "name": "Gaia BH13",
+      "orbits": [
+        {
+          "id": "gaia-bh13-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh13"
+          ],
+          "secondaryIds": [
+            "gaia-bh13-b"
+          ],
+          "periodYears": 3.14031485284052,
+          "semiMajorAxisAu": 4.188,
+          "eccentricity": 0.19,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh14-system",
+      "name": "Gaia BH14",
+      "orbits": [
+        {
+          "id": "gaia-bh14-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh14"
+          ],
+          "secondaryIds": [
+            "gaia-bh14-b"
+          ],
+          "periodYears": 3.3867214236824092,
+          "semiMajorAxisAu": 5.13,
+          "eccentricity": 0.21,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh15-system",
+      "name": "Gaia BH15",
+      "orbits": [
+        {
+          "id": "gaia-bh15-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh15"
+          ],
+          "secondaryIds": [
+            "gaia-bh15-b"
+          ],
+          "periodYears": 7.175085557837098,
+          "semiMajorAxisAu": 12.53,
+          "eccentricity": 0.49,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh16-system",
+      "name": "Gaia BH16",
+      "orbits": [
+        {
+          "id": "gaia-bh16-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh16"
+          ],
+          "secondaryIds": [
+            "gaia-bh16-b"
+          ],
+          "periodYears": 2.5338261464750174,
+          "semiMajorAxisAu": 3.793,
+          "eccentricity": 0.9,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh17-system",
+      "name": "Gaia BH17",
+      "orbits": [
+        {
+          "id": "gaia-bh17-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh17"
+          ],
+          "secondaryIds": [
+            "gaia-bh17-b"
+          ],
+          "periodYears": 0.05927206488706365,
+          "semiMajorAxisAu": 0.3275,
+          "eccentricity": 0.002,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh18-system",
+      "name": "Gaia BH18",
+      "orbits": [
+        {
+          "id": "gaia-bh18-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh18"
+          ],
+          "secondaryIds": [
+            "gaia-bh18-b"
+          ],
+          "periodYears": 5.207392197125257,
+          "semiMajorAxisAu": 7.908,
+          "eccentricity": 0.06,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh19-system",
+      "name": "Gaia BH19",
+      "orbits": [
+        {
+          "id": "gaia-bh19-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh19"
+          ],
+          "secondaryIds": [
+            "gaia-bh19-b"
+          ],
+          "periodYears": 1.7029158110882958,
+          "semiMajorAxisAu": 2.841,
+          "eccentricity": 0.04,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gaia-bh2-system",
       "name": "Gaia BH2",
       "orbits": [
@@ -200,6 +530,237 @@
       ]
     },
     {
+      "systemId": "gaia-bh20-system",
+      "name": "Gaia BH20",
+      "orbits": [
+        {
+          "id": "gaia-bh20-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh20"
+          ],
+          "secondaryIds": [
+            "gaia-bh20-b"
+          ],
+          "periodYears": 1.604243668720055,
+          "semiMajorAxisAu": 2.8,
+          "eccentricity": 0.43,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh21-system",
+      "name": "Gaia BH21",
+      "orbits": [
+        {
+          "id": "gaia-bh21-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh21"
+          ],
+          "secondaryIds": [
+            "gaia-bh21-b"
+          ],
+          "periodYears": 0.47304585900068447,
+          "semiMajorAxisAu": 1.334,
+          "eccentricity": 0.03,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh22-system",
+      "name": "Gaia BH22",
+      "orbits": [
+        {
+          "id": "gaia-bh22-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh22"
+          ],
+          "secondaryIds": [
+            "gaia-bh22-b"
+          ],
+          "periodYears": 0.28528405201916496,
+          "semiMajorAxisAu": 1.021,
+          "eccentricity": 0.71,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh23-system",
+      "name": "Gaia BH23",
+      "orbits": [
+        {
+          "id": "gaia-bh23-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh23"
+          ],
+          "secondaryIds": [
+            "gaia-bh23-b"
+          ],
+          "periodYears": 5.8699520876112254,
+          "semiMajorAxisAu": 6.594,
+          "eccentricity": 0.85,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh24-system",
+      "name": "Gaia BH24",
+      "orbits": [
+        {
+          "id": "gaia-bh24-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh24"
+          ],
+          "secondaryIds": [
+            "gaia-bh24-b"
+          ],
+          "periodYears": 5.796030116358659,
+          "semiMajorAxisAu": 6.956,
+          "eccentricity": 0.76,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh25-system",
+      "name": "Gaia BH25",
+      "orbits": [
+        {
+          "id": "gaia-bh25-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh25"
+          ],
+          "secondaryIds": [
+            "gaia-bh25-b"
+          ],
+          "periodYears": 3.8247775496235454,
+          "semiMajorAxisAu": 4.95,
+          "eccentricity": 0.32,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh26-system",
+      "name": "Gaia BH26",
+      "orbits": [
+        {
+          "id": "gaia-bh26-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh26"
+          ],
+          "secondaryIds": [
+            "gaia-bh26-b"
+          ],
+          "periodYears": 5.432991101984942,
+          "semiMajorAxisAu": 6.419,
+          "eccentricity": 0.34,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gaia-bh3-system",
       "name": "Gaia BH3",
       "orbits": [
@@ -225,6 +786,204 @@
           "catalog": "Reviewed literature",
           "reference": "Gaia Collaboration et al. 2024",
           "sourceUrl": "https://arxiv.org/abs/2404.10486",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh4-system",
+      "name": "Gaia BH4",
+      "orbits": [
+        {
+          "id": "gaia-bh4-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh4"
+          ],
+          "secondaryIds": [
+            "gaia-bh4-b"
+          ],
+          "periodYears": 0.005141141683778234,
+          "semiMajorAxisAu": 0.0642,
+          "eccentricity": 0.031,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh5-system",
+      "name": "Gaia BH5",
+      "orbits": [
+        {
+          "id": "gaia-bh5-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh5"
+          ],
+          "secondaryIds": [
+            "gaia-bh5-b"
+          ],
+          "periodYears": 3.2142368240930868,
+          "semiMajorAxisAu": 5.192,
+          "eccentricity": 0.79,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh6-system",
+      "name": "Gaia BH6",
+      "orbits": [
+        {
+          "id": "gaia-bh6-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh6"
+          ],
+          "secondaryIds": [
+            "gaia-bh6-b"
+          ],
+          "periodYears": 8.07939767282683,
+          "semiMajorAxisAu": 8.746,
+          "eccentricity": 0.49,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh7-system",
+      "name": "Gaia BH7",
+      "orbits": [
+        {
+          "id": "gaia-bh7-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh7"
+          ],
+          "secondaryIds": [
+            "gaia-bh7-b"
+          ],
+          "periodYears": 4.985626283367557,
+          "semiMajorAxisAu": 7.262,
+          "eccentricity": 0.19,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh8-system",
+      "name": "Gaia BH8",
+      "orbits": [
+        {
+          "id": "gaia-bh8-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh8"
+          ],
+          "secondaryIds": [
+            "gaia-bh8-b"
+          ],
+          "periodYears": 5.004791238877481,
+          "semiMajorAxisAu": 6.758,
+          "eccentricity": 0.48,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh9-system",
+      "name": "Gaia BH9",
+      "orbits": [
+        {
+          "id": "gaia-bh9-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh9"
+          ],
+          "secondaryIds": [
+            "gaia-bh9-b"
+          ],
+          "periodYears": 3.6503764544832307,
+          "semiMajorAxisAu": 5.296,
+          "eccentricity": 0.64,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia Collaboration, Mazeh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.04279",
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",

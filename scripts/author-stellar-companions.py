@@ -18,6 +18,7 @@ from pathlib import Path
 from statistics import median
 from urllib.parse import urlencode
 
+from catalog_sources import gaia_dr4
 from catalog_sources.adapters import eligible_gaia_physical, read_gaia_tap
 from catalog_sources.enrichment import GAIA_REPUBLICATIONS, contradicts_class, estimate_temperature, derive_physical, flame_withheld
 from catalog_sources.ordinary_binaries import orbit_pairs, matching_members
@@ -198,7 +199,9 @@ def sb9_system_motion(parent, orbit):
         return None
     adopted = {**raw, **({"radial_velocity_kms": fitted, "radial_velocity_error_kms": error,
                           "radial_velocity_ref": f"{orbit['bibcode']}; SB9 systemic velocity"} if fitted is not None else {})}
-    return adopted, bulk_vector(raw, velocity)
+    # The transverse velocity uses the distance the position uses (a Bailer-Jones, reviewed or co-moving-group distance), not the raw parallax.
+    distance = math.hypot(*(parent[axis] for axis in ("x_pc", "y_pc", "z_pc")))
+    return adopted, bulk_vector({**raw, "parallax_mas": 1000 / distance}, velocity)
 
 
 EVOLVED_STAGES = {"Giant", "Bright giant", "Supergiant", "Red giant", "Red supergiant", "Yellow supergiant", "Blue supergiant",
@@ -403,13 +406,16 @@ def build():
     reviewed_sources = {"gaiaDr3": {row["source_id"]: (row["parallax"], row["parallax_error"]) for row in frozen["gaiaDr3"]},
                         "gaiaDr3Orbit": {row["source_id"]: (row["parallax"], row["parallax_error"]) for row in frozen["gaiaDr3Orbit"]},
                         "hipparcos2007": {row["HIP"]: (row["Plx"], row["e_Plx"]) for row in frozen["hipparcos2007NakedEye"]},
-                        "hipparcos1997": {}}
+                        "hipparcos1997": {},
+                        "gaiaDr4": {item["dr4SourceId"]: (item["parallaxMas"], item["parallaxErrorMas"]) for item in gaia_dr4.adopted()[1].values()}}
+    inputs.append(gaia_dr4.ADOPTED)
     for row in frozen["hipparcos"]:
         kind = {"I/239": "hipparcos1997", "I/311": "hipparcos2007"}[row["catalog"]]
         if row["Plx"] and reviewed_sources[kind].setdefault(row["HIP"], (row["Plx"], row["e_Plx"])) != (row["Plx"], row["e_Plx"]):
             raise ValueError(f"Frozen Hipparcos rows disagree: HIP {row['HIP']}")
     source_names = {"gaiaDr3": "Gaia DR3 {}", "gaiaDr3Orbit": "Gaia DR3 orbital solution (nss_two_body_orbit) {}",
-                    "hipparcos2007": "Hipparcos 2007 (van Leeuwen 2007) HIP {}", "hipparcos1997": "Hipparcos 1997 (ESA 1997) HIP {}"}
+                    "hipparcos2007": "Hipparcos 2007 (van Leeuwen 2007) HIP {}", "hipparcos1997": "Hipparcos 1997 (ESA 1997) HIP {}",
+                    "gaiaDr4": "Gaia DR4 {} (bias-corrected; adopted 2026-12-03)"}
 
     def reviewed_parallax(wds, label, record):
         review = parallax_review["systems"].get(wds, {}).get(label)
@@ -424,6 +430,15 @@ def build():
         (kind, identifier), = source.items()
         parallax, error = reviewed_sources[kind][identifier]
         return float(parallax), float(error), source_names[kind].format(identifier)
+
+    def component_position(wds, label, record):
+        """MSC's position, or a reviewed measured one (Acrux B: MSC 1.5" from A, measured 4.0"), and its reference suffix."""
+        position = parallax_review["systems"].get(wds, {}).get(label, {}).get("position")
+        if not position:
+            return float(record[1]), float(record[2]), ""
+        if [float(record[1]), float(record[2])] != position["msc"] or position["epoch"] != 2000:
+            raise ValueError(f"MSC position of {wds} {label} drifted from the reviewed {position['msc']}")
+        return position["raDeg"], position["decDeg"], f"; position {position['reference']}"
     # A catalog row matching MSC's leaf while a companion within 1" has no row of its own measured both stars' light.
     # Luminosity and radius always include the companion; temperature, [Fe/H], mass and age are kept only when the
     # leaf outshines it by 2 mag in V. A reviewed component may keep a named pair value (12 Per A's [Fe/H]).
@@ -531,9 +546,10 @@ def build():
                 # parallax is precise to 10% (Delta Cep: Gaia 3.555 +/- 0.148 mas, not MSC 3.36). A poor bright-star
                 # Gaia parallax (16 Sgr: 0.06 +/- 0.32 mas) keeps MSC's. Reviewed older systems keep MSC.
                 own_row = next((stars[i] for i in matches.get(source_label, []) if precise_parallax(stars[i]["raw_astrometry"])), None) if wds in reselected else None
+                ra, dec, position_ref = component_position(wds, source_label, record)
                 if reviewed := reviewed_parallax(wds, source_label, record):
-                    place(star, float(record[1]), float(record[2]), reviewed[0], number(record[5]), number(record[6]), 2000,
-                          f"MSC 2026-06-19 position and proper motion; parallax {reviewed[2]}, reviewed {parallax_review['reviewedOn']}; shared parent astrometry for unresolved members (approximate)")
+                    place(star, ra, dec, reviewed[0], number(record[5]), number(record[6]), 2000,
+                          f"MSC 2026-06-19 position and proper motion; parallax {reviewed[2]}, reviewed {parallax_review['reviewedOn']}{position_ref}; shared parent astrometry for unresolved members (approximate)")
                     star["raw_astrometry"]["parallax_error_mas"] = reviewed[1]
                     evidence["reviewedParallax"] = {"parallaxMas": reviewed[0], "errorMas": reviewed[1], "source": reviewed[2], "mscParallax": number(record[3]), "mscCode": record[4]}
                 elif own_row and record[4] not in MSC_BINARY_PARALLAX:
@@ -541,7 +557,7 @@ def build():
                     star["raw_astrometry"] = {**own_row["raw_astrometry"], "radial_velocity_kms": None, "radial_velocity_error_kms": None, "radial_velocity_ref": None,
                                               "astrometry_ref": f"{own_row['raw_astrometry']['astrometry_ref']}; shared parent astrometry for unresolved members (approximate)"}
                 else:
-                    place(star, float(record[1]), float(record[2]), number(record[3]) or (parent["raw_astrometry"] or {}).get("parallax_mas"), number(record[5]), number(record[6]), 2000, "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)")
+                    place(star, ra, dec, number(record[3]) or (parent["raw_astrometry"] or {}).get("parallax_mas"), number(record[5]), number(record[6]), 2000, f"MSC 2026-06-19{position_ref}; shared parent astrometry for unresolved members (approximate)")
             if ancestry:
                 branch, side = ancestry
                 inherited_spectrum = branch[11 + side * 2] or inherited_spectrum
@@ -933,9 +949,12 @@ def build():
             review.update(decision='authored-spectroscopic-pair', systemId=system['id'])
         audit['spectroscopicBinaryCoverage'].append(review)
 
-    # An admitted naked-eye parent must keep moving, whichever rule authored its system.
+    # An admitted naked-eye parent must keep moving, whichever rule authored its system. The unresolved
+    # parent of a spectroscopic or composite-spectrum pair is the system's photocentre, so it moves the pair too (Mimosa).
     parent_binaries = {identifier: binary for binary in [*sb9_binaries, *gaia_binaries] for identifier in binary['catalogIds']}
-    moving_parents = naked_eye_parents | {binary['catalogIds'][0] for binary in gaia_binaries}
+    moving_parents = naked_eye_parents | {binary['catalogIds'][0] for binary in gaia_binaries} | {
+        system['components'][0]['starId'] for system in definitions
+        if system['sourceRef'] in ('catalog-companions-sb9', 'catalog-companions-gaia-nss', 'catalog-companions-simbad')}
     for system in definitions:
         # An integrated alias (Eta Ori AB) holds the measured system motion that its resolved rows lack.
         members = [identifier for c in system['components'] for identifier in [*c.get('alternateStarIds', []), c['starId']]

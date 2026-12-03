@@ -751,6 +751,111 @@ missed it, because SIMBAD catalogues the spectroscopic measurements under `* zet
     Only the parallax, its error and the astrometry reference changed.
   - Top lists: Delta Cep at 289.5 pc instead of 297.6 pc.
 
+## Mimosa, Alnitak and Acrux fixes (2026-12-03)
+
+Three problems found while building the "Brightest stars in the sky" list and the Gaia DR4
+baseline. The selected source values are frozen in
+`star-systems/literature-components/bright-fixes-20261203-selected.json`.
+
+- **Mimosa distance: 85.4 → 108.1 pc.** The catalog used Hipparcos 2007, 11.71 ± 0.98 mas. That
+  is a stochastic solution (I/311 `Sn` 1): the single-star model did not fit the 5-year
+  spectroscopic binary. Hipparcos 1997 fitted an acceleration solution (I/239 `MultFlag` G),
+  9.25 ± 0.61 mas. The Gaia DR4 bright-source parallax, 9.93 ± 0.75 mas (RUWE 2.1), agrees with it,
+  and Gratton et al. 2023 ([arXiv:2308.09962](https://arxiv.org/abs/2308.09962), Appendix A) find that
+  the interferometric and asteroseismic radii agree with the original Hipparcos parallax.
+  - Applied as in the Alnilam case: a row in `landmark-stars/distance-overrides.csv`, and the pinned
+    bundle of `* bet Cru` in `shared-enrichment/reviewed-objects.json`. That bundle now carries the
+    1997 parallax itself, so position, velocity and parallax agree.
+  - The catalog row's luminosity is a McDonald et al. 2012 SED fit made at 85.4 pc. It is rescaled
+    to the new distance with the landmark builder's own rule for these fits (15,443.5 → 24,748.3 L☉),
+    and the Stefan–Boltzmann radius follows (7.12 → 9.02 R☉). Both describe the unresolved
+    Aa+Ab light and appear only greyed on the component cards.
+- **Spectroscopic pairs now move.** Mimosa Aa and Ab had no position data or motion. The rule that
+  splits SB9 pairs withheld the parent's astrometry and motion, and only naked-eye batch parents
+  and Gaia double-lined pairs got the shared system motion back. The unresolved parent of every
+  SB9, Gaia double-lined or composite-spectrum pair now passes on its astrometry, with the SB9
+  systemic velocity where one was fitted. This adds astrometry and motion to 58 records in
+  29 SB9 systems, Mimosa included. No other field changed.
+- **Alnitak Ab: V 4.0 → 4.23 ± 0.09; Aa 2.0 → 2.03 ± 0.02** (`reviewed-companion-literature.json`).
+  MSC's rounded 2.0 and 4.0 made the system's combined V 1.66, while 1.75–1.77 is measured. The
+  Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 ± 0.01) is split by the
+  interferometric Aa–Ab difference of 2.2 ± 0.1 mag (Hummel et al. 2013). B keeps its measured 3.73.
+  The combined V is now 1.72, so Alnitak falls just outside the top 30 brightest, as in the
+  standard lists.
+- **Acrux B position, and the Acrux distance** (`reviewed-msc-parallaxes.json`).
+  - MSC places B only 1.5″ from A. WDS, the Tycho Double Star Catalogue and Waisberg & Katz 2026
+    ([arXiv:2603.11194](https://arxiv.org/abs/2603.11194)) give 4″. A and B now take the Tycho
+    double-star positions (J2000): B is 4.02″ from A at 112.7°. Moved to J2017.5, A's position lies
+    within 0.02″ of both Gaia DR4 bright-source solutions.
+  - A review entry may now carry a `position`. It replaces MSC's rounded component position, and
+    `msc` guards MSC's own coordinates against drift (`component_position` in
+    `author-stellar-companions.py`).
+  - Distance: Waisberg & Katz adopt companion C's Gaia DR3 distance for A+B. C (HD 108250) has
+    9.396 ± 0.129 mas with RUWE 1.32, added to `msc-parallax-gaia-20261201.csv`. MSC's 10.20 is the
+    Hipparcos 1997 component solution. Acrux moves from 98 to 106.4 pc. Its pins in
+    `reviewed-constellation-motion.json` were refreshed; only position, parallax, error and
+    reference changed.
+- **Effect:** 64 component records changed (the 58 above, Alnitak Aa and Ab, Acrux Aa, Ab, B and
+  CD). Nothing was removed, and preservation passes. Top lists: Alnitak leaves "Brightest stars in
+  the sky"; Acrux stays 13th at 347 ly.
+
+## First Gaia DR4 parallaxes (2026-12-03)
+
+Step 4 of `temp/gaia-dr4-plan.md`, decided on 2026-12-03 after the read-only pilot
+(`gaia-dr4/pilot-20261203.json`). The selection is frozen in `gaia-dr4/adopted-parallaxes-20261203.json`,
+which `gaia-dr4/pilot.py` writes from the frozen DR4 rows.
+
+- **Adopted: 111 DR4 parallaxes for 114 records.**
+  - 52 queued stars whose DR3 and Hipparcos parallaxes disagreed, where DR4 agrees with
+    Hipparcos 2007 within 3σ. 30 are DR4 orbit solutions that repair a DR3 parallax a binary had
+    biased: HD 150608 moves from 363 to 143 pc, HD 177365 from 114 to 175 pc.
+  - 59 nearest-100 stars, where DR4 is clean and more precise. None moves by more than 1%.
+  - Three records follow through a shared astrometry bundle: Beta Com, Epsilon Eri and Tau Cet.
+- **Held:** the queued stars where DR4 agrees with DR3 only (114) or with neither (8). Also held are
+  all `bright_source_astrometry` parallaxes and every DR4 radial velocity. Wezen is the only bright-source
+  row that qualified. It stays on Hipparcos, because the catalogs treat a yellow supergiant's own
+  parallax as unreliable, and DR4 (1.46 ± 0.29 mas) agrees with Hipparcos within 1.2σ anyway.
+- **Value:** the DR4 parallax minus `tentative_parallax_bias`, with the published error. A clean
+  solution has RUWE < 1.4 or an NSS significance ≥ 5. Identity follows the approved
+  `dr3_neighbourhood` policy, and only the parallax changes; proper motions stay.
+- **How it is applied** (`scripts/catalog_sources/gaia_dr4.py`):
+  - SIMBAD-based rows (western and naked-eye) take it in `checked_parallax`, by their exact Gaia DR3
+    alias, before the distance is chosen. The distance is then the inverse DR4 parallax, recorded as
+    `adoptedDistance.parallaxReview`. Gaia DR3 FLAME values used the replaced parallax, so they are not
+    adopted (the existing Hipparcos-replacement rule). Values they would have filled are kept under
+    `withheldSourceValues`, including radii derived from them. This affects HD 206540 and HD 27026
+    (luminosity, radius) and C Pup (mass, age).
+  - Every other row takes it after any shared bundle (`adopt_shared_object`). The position moves along
+    the line of sight, only the transverse velocity scales, and the absolute magnitude follows. The
+    replaced values are kept under `gaiaDr4Parallax`. Published literature luminosities and radii keep
+    their own scope. A change above 5% on a row with such values stops the build for review.
+  - In the companion pool, a reviewed MSC parallax may name `gaiaDr4`. Fang (Pi Sco) now uses
+    DR4 7.289 ± 0.127 mas (RUWE 1.05), which agrees with its Hipparcos 1997 value (7.10 ± 0.84).
+    Fang and Cor Caroli had their pins refreshed in `reviewed-constellation-motion.json`; only the
+    parallax, its error and the reference changed.
+- **Effect:** the 114 records and seven companions that share a system's distance or motion,
+  such as HD 23626 B, HR CMa B and Fang Aa2. Nothing was removed, and preservation passes.
+
+## System velocity from the adopted distance (2026-12-03)
+
+`sb9_system_motion` (`author-stellar-companions.py`) gave split SB9, Gaia double-lined and
+composite-spectrum pairs the parent's motion. It computed the transverse velocity from the raw
+parallax, while the position used the adopted distance: Bailer-Jones, reviewed, co-moving-group or
+DR4. Both now use the adopted distance.
+
+- 1,443 records changed velocity, 97 of them by 1 km/s or more. The largest corrections are stars with
+  poor raw parallaxes:
+  - 16 Sgr: its DR3 parallax is 0.06 ± 0.32 mas. vz went from −231 to −55 km/s.
+  - HD 152234 (1.26 ± 0.63 mas) and 89 Aqr (5.87 ± 1.12 mas): about 11–13 km/s each.
+- 30 unresolved companions now share their primary's Hipparcos–Gaia long-baseline proper motion
+  (48 Cas B, 23 Vul B). That rule moves members that share one velocity vector, and these now do.
+- **Not changed, for review:**
+  - Many MSC components still carry their own rounded MSC proper motion while sharing the system
+    velocity. This is by design, so members do not drift apart.
+  - About 100 catalog rows adjust their velocity for a long-baseline proper motion using the row's
+    own parallax, not its adopted distance.
+  - 16 Sgr's velocity still uses the 3.7 kpc Bailer-Jones distance, while MSC places it at 2.1 kpc.
+
 ## WISE 0855-0714 physical review (2026-11-06)
 
 Reviewed values live in `catalog-work/nearest-100/physical-overrides.json`, which

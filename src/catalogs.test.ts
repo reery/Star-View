@@ -639,8 +639,8 @@ describe('catalog packages and display settings', () => {
   it('validates the source-defined compact-remnant overlay and its nullable measurements', () => {
     const compactManifest = parseCompactOverlayManifest(compactManifestRaw)
     const compact = parseCompactOverlayPayload(JSON.parse(compactPayloadRaw), compactManifest)
-    expect(compact).toHaveLength(457)
-    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 18, black_hole: 14 })
+    expect(compact).toHaveLength(480)
+    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 18, black_hole: 37 })
     // Only reviewed landmarks lie beyond the radius: the fastest-spinning pulsar, neutron stars of historical remnants, microquasars, magnetars and Sagittarius A*.
     expect(compact.filter((object) => Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j1748m2446ad', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
     // The landmark pulsar renders from its verbatim ATNF record like the pulsars inside the radius.
@@ -664,6 +664,10 @@ describe('catalog packages and display settings', () => {
     })
     expect(compact.find((object) => object.id === 'gaia-bh1')).toMatchObject({
       type: 'black_hole', mass_solar: 9.27, compact: { confidence: 'confirmed', orbital_period_days: 185.387 },
+    })
+    // The nearest known black hole, from Gaia DR4, with a white-dwarf companion.
+    expect(compact.find((object) => object.id === 'gaia-bh21')).toMatchObject({
+      type: 'black_hole', constellation: 'Fornax', mass_solar: 10.24, compact: { confidence: 'confirmed', orbital_period_days: 172.78, companion: 'Low-mass white dwarf' },
     })
     expect(compact.find((object) => object.id === 'gaia-ns1')).toMatchObject({
       type: 'neutron_star', mass_solar: 1.9, compact: { confidence: 'candidate' },

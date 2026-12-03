@@ -353,10 +353,17 @@ def identity(objects, systems=False):
                 join(first.setdefault(designation, identifier), identifier)
     if systems:
         for system in json.loads(COMPANIONS.read_text())["systems"]:
-            members = [component["starId"] for component in system["components"] if component["starId"] in objects]
+            members = [i for component in system["components"] for i in [component["starId"], *component.get("alternateStarIds", [])] if i in objects]
             for member in members[1:]:
                 join(members[0], member)
     return root
+
+
+def system_components(objects):
+    """Name and the record of each component present in the catalogs, per system: a component's catalog row may carry another ID."""
+    for system in json.loads(COMPANIONS.read_text())["systems"]:
+        records = [next((i for i in [c["starId"], *c.get("alternateStarIds", [])] if i in objects), None) for c in system["components"]]
+        yield system["name"], [i for i in records if i]
 
 
 def distance(star):
@@ -407,6 +414,33 @@ def proper_motions(objects):
                for identifier, (_, star) in objects.items() if (star.get("raw_astrometry") or {}).get("pm_dec_masyr") is not None}
     chosen = best([(-motion, identifier) for identifier, motion in motions.items()], identity(objects, systems=True), 20)
     return [computed(*objects[identifier], round(motions[identifier], 2)) for identifier in chosen]
+
+
+def brightest(objects):
+    """Brightest stars seen from Earth, one entry per star system, ranked by the system's combined V."""
+    root = identity(objects, systems=True)
+    systems = {root(members[0]): (name, members) for name, members in system_components(objects) if members}
+    groups = {}
+    for identifier in objects:
+        groups.setdefault(root(identifier), []).append(identifier)
+    ranked = []
+    for group, identifiers in groups.items():
+        # A system's components are distinct stars; other records of one object are aliases and are not added up.
+        name, members = systems.get(group, (None, identifiers))
+        own = {i: objects[i][1]["apparent_mag"] for i in members if objects[i][1].get("apparent_mag") is not None}
+        blended = {i: objects[i][1]["unresolved_photometry"]["magnitude_v"] for i in identifiers
+                   if (objects[i][1].get("unresolved_photometry") or {}).get("magnitude_v") is not None}
+        estimates = dict(blended)
+        if own:
+            brightest_member = min(own, key=own.get)
+            combined = -2.5 * math.log10(sum(10 ** (-0.4 * m) for m in own.values())) if name else own[brightest_member]
+            estimates[brightest_member] = min(combined, estimates.get(brightest_member, combined))
+        if not estimates:
+            continue
+        # The record carrying the brightest estimate represents the entry.
+        identifier = min(estimates, key=estimates.get)
+        ranked.append((estimates[identifier], identifier, name))
+    return [computed(*objects[identifier], round(value, 2), name=name) for value, identifier, name in sorted(ranked)[:30]]
 
 
 def remnant_entry(remnant, value=None):
@@ -596,6 +630,10 @@ def build():
         {"id": "largest", "title": "Largest stars", "metric": "Radius", "unit": "R☉", "markers": "solar-orbits",
          "source": {"label": "Wikipedia · List of largest stars (Milky Way)", "url": LARGEST},
          "entries": [entry(index, frozen, *row) for row in LARGEST_STARS]},
+        {"id": "brightest", "title": "Brightest stars in the sky", "metric": "Apparent magnitude", "unit": "V", "digits": 2, "ascending": True,
+         "method": "Johnson V from Star View’s catalogs. Each star system appears once, with the combined light of its stars, "
+                   "or the measured V of the unresolved system where that is brighter. Variable stars show their catalog value.",
+         "entries": brightest(objects)},
         {"id": "hottest", "title": "Hottest stars", "metric": "Temperature", "unit": "K",
          "source": {"label": "Wikipedia · List of hottest stars (Milky Way)", "url": HOTTEST},
          "entries": [entry(index, frozen, name, identifier, value, ly / LY_PER_PC)

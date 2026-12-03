@@ -1,7 +1,11 @@
 {
-  "reviewed": "2026-11-18",
+  "reviewed": "2026-12-03",
   "policy": "English Wikipedia articles for objects that exact SIMBAD identities cannot reach. Each entry was checked on Wikipedia and states why the automatic Wikidata match misses it. Automatic links always win.",
   "objects": {
+    "gaia-bh21": {
+      "article": "Gaia BH21",
+      "reason": "The article was created after Gaia DR4 on 2 December 2026 and has no Wikidata item yet, so SIMBAD’s GALEX J020835.5-372232 cannot reach it."
+    },
     "wr-140-a": {
       "article": "WR 140",
       "reason": "The article's Wikidata item, Q114632222, is the Wolf–Rayet star and has no SIMBAD identifier; SIMBAD's HD 193793 resolves to the binary's item, Q5840888, which has no English article."

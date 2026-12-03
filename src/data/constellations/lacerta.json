@@ -211,19 +211,19 @@
       "magnitude_v": 4.52,
       "bayer": null,
       "object": {
-        "x_pc": -44.139417021,
-        "y_pc": 341.541010983,
-        "z_pc": -77.245485684,
-        "vx_kms": 9.446894,
-        "vy_kms": -8.616009,
-        "vz_kms": -3.743103,
+        "x_pc": -55.300780453,
+        "y_pc": 427.905163656,
+        "z_pc": -96.77825248,
+        "vx_kms": 11.560563,
+        "vy_kms": -8.665811,
+        "vz_kms": -5.171093,
         "temperature_k": 19750.0,
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
         "metallicity_dex": -0.04,
         "age_gyr": null,
-        "absolute_mag": -3.227494,
+        "absolute_mag": -3.717017,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-111104",
@@ -231,15 +231,15 @@
         "constellation": "Lacerta",
         "spectral_type": "B2IV",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 111104; Stellarium Lac). SIMBAD identity *   6 Lac; SIMBAD compiled Johnson V=4.511; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 1992ApJ...387..673G). Reviewed hot-star temperature: 2009A&A...501..297Z, * 6 Lac mesFe_h record 2, 19750 K. Unresolved named multiple: this is the apparent, primary-dominated temperature of the catalogued light, not a resolved measurement of every member. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+        "notes": "Western constellation line-figure star (HIP 111104; Stellarium Lac). SIMBAD identity *   6 Lac; SIMBAD compiled Johnson V=4.511; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 1992ApJ...387..673G). Reviewed hot-star temperature: 2009A&A...501..297Z, * 6 Lac mesFe_h record 2, 19750 K. Unresolved named multiple: this is the apparent, primary-dominated temperature of the catalogued light, not a resolved measurement of every member. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review. Parallax: reviewed Gaia DR4 value, replacing 2.8367 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 111104"
         ],
         "raw_astrometry": {
           "ra_deg": 337.62191955812244,
           "dec_deg": 43.12337646048139,
-          "parallax_mas": 2.8367,
-          "parallax_error_mas": 0.1336,
+          "parallax_mas": 2.2615,
+          "parallax_error_mas": 0.0545,
           "pm_ra_cosdec_masyr": -2.38,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -5.541,
@@ -247,7 +247,7 @@
           "radial_velocity_kms": -8.7,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 1981881498752967552 (all_source_astrometry; corrected by tentative_parallax_bias -0.0572 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -831,7 +831,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "ce17774c2d50091f5243ae12d8fcadc0b1f9cc76fbfc473f7cf925b2ebc6fada"
+      "sha256": "3cd3e2922ace5f07aef1b11d2a879d6adab683262c358a227607860265d95a5a"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

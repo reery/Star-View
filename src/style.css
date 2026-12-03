@@ -991,6 +991,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .properties dt { color: var(--muted); }
 /* An inline-block label takes the baseline of its last line; top-aligned, a wrapped label keeps its first line on the row's baseline instead of rising into the row above. */
 .properties dt > .mass-metric-help { vertical-align: top; }
+/* A label's explanation reads at tooltip width, not squeezed to the label's own width. */
+.properties dt > .mass-metric-tooltip { max-width: min(220px, calc(var(--ui-width) - 64px)); }
 /* Long remnant descriptions wrap beside their label instead of squeezing it. */
 .properties > :is(.remnant-property, .galaxy-property, .cluster-property) { grid-template-columns: auto minmax(0, 1fr); }
 .properties dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -1635,6 +1637,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .radius-selected-label strong { font-size: var(--property-text-size); line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
 .radius-reference-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1px solid var(--line); }
 .object-section-button.radius-reference-button { min-width: 0; min-height: 46px; padding: 8px 2px; border-radius: 0; font-size: 13px; }
+.radius-reference-button:has(+ [hidden]:last-child) { border-right: 0; }
 .radius-reference-button[aria-pressed="true"] { color: var(--accent-vibrant); background: var(--surface-vibrant-pressed); box-shadow: inset 0 -2px var(--border-vibrant-pressed); }
 .radius-image-credit a { margin-top: 0; }
 .radius-summary { margin: 14px 0; color: var(--muted); }

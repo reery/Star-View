@@ -8,6 +8,7 @@ import json
 from functools import cache
 from pathlib import Path
 
+from . import gaia_dr4
 from .snapshots import sha256, verify_sha256
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,9 +31,14 @@ def reviewed_objects():
 
 def adopt_shared_object(row, provenance=None):
     match = reviewed_objects().get(row["id"])
-    if match is None:
-        return
-    key, review = match
+    if match is not None:
+        adopt_review(row, provenance, *match)
+    # A reviewed Gaia DR4 parallax follows the bundle, whose astrometry it may replace.
+    if row.get("parallax_mas"):
+        gaia_dr4.adopt_parallax(row, provenance, match[1]["values"] if match else {})
+
+
+def adopt_review(row, provenance, key, review):
     row.update(review["values"])
     row["notes"] = review["notes"]
     if provenance is None:

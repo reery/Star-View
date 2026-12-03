@@ -1744,11 +1744,16 @@ function renderRadiusCard(star: Star): void {
   const { radiusComparison, radiusStats, radiusSummary, renderRadiusComparison } = radiusModules.comparison
   const references = cardReferences()
   const origin = references.other ?? (star.id === referenceId ? references.sun : references.origin)
-  const comparison = radiusComparison(star, origin, radiusReference)
+  // Away from the Sun, the Sun replaces Earth as the third comparison object.
+  const originIsSun = origin.id === 'sun'
+  const referenceMode = originIsSun ? radiusReference === 'sun' ? 'origin' : radiusReference : radiusReference === 'earth' ? 'auto' : radiusReference
+  const comparison = radiusComparison(star, origin, referenceMode, references.sun)
   text('radius-selected-name', comparison.selected.name)
   text('radius-selected-column', comparison.selected.name)
   text('radius-reference-column', comparison.reference.name)
-  for (const mode of ['origin', 'jupiter', 'earth'] as const) {
+  element('radius-reference-sun').hidden = originIsSun
+  element('radius-reference-earth').hidden = !originIsSun
+  for (const mode of ['origin', 'sun', 'jupiter', 'earth'] as const) {
     element(`radius-reference-${mode}`).setAttribute('aria-pressed', String(mode === comparison.referenceMode))
   }
   text('radius-reference-origin', origin.name)
@@ -1761,7 +1766,8 @@ function renderRadiusCard(star: Star): void {
   element('radius-comparison-summary').hidden = !radiusMissing
   radiusModules.card.renderRadiusBars(element('radius-card'), star, comparison)
   text('radius-scale-note', renderRadiusComparison(element<HTMLCanvasElement>('radius-comparison'), comparison))
-  const rotators = [star, ...comparison.referenceMode === 'origin' && origin.id !== star.id ? [origin] : []]
+  const referenceStar = comparison.referenceMode === 'origin' ? origin : comparison.referenceMode === 'sun' ? references.sun : undefined
+  const rotators = [star, ...referenceStar && referenceStar.id !== star.id ? [referenceStar] : []]
     .filter((object) => object.stellar_observations?.rotation)
   element('radius-rotation-method').hidden = rotators.length === 0
   element('radius-rotation-method').replaceChildren(...rotators.flatMap((object, index) => {
@@ -3141,8 +3147,8 @@ function renderStarClusterProperties(cluster: StarClusterDetails): void {
 
 function baseObjectListFilter(selected = selectedId): ObjectListFilter {
   const observer = hideFainterObjects ? starById(observerId) : undefined
-  // Brightness is seen from the observer, while list distances are from the reference.
-  const brightEnough = (star: Star) => !observer || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapAbsoluteMagnitude(star), Math.hypot(
+  // Brightness is seen from the observer, while list distances are from the reference. Compact objects stay, as on the map.
+  const brightEnough = (star: Star) => !observer || isCompactObject(star) || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapAbsoluteMagnitude(star), Math.hypot(
     star.x_pc - observer.x_pc,
     star.y_pc - observer.y_pc,
     star.z_pc - observer.z_pc,
@@ -5944,7 +5950,7 @@ for (const toggle of ['spectral-catalog', 'spectral-kiel-catalog']) {
     if (star && !element('spectral-card').hidden) renderSpectralCard(star)
   }, { signal: events.signal })
 }
-for (const mode of ['origin', 'jupiter', 'earth'] as const) {
+for (const mode of ['origin', 'sun', 'jupiter', 'earth'] as const) {
   element(`radius-reference-${mode}`).addEventListener('click', () => {
     radiusReference = mode
     const star = stars.find((candidate) => candidate.id === selectedId)

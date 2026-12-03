@@ -161,8 +161,8 @@
     "inputSha256": {
       "catalog-work/star-systems/overlay-companions.json": "0155d05f01e61ef80496c0d515b35946c8e6dcdd06342bb7fa8eda653e39485b",
       "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-      "src/data/catalogs/nearest-1000/stars.csv": "801789f131e2a21dcd5e2d8ffb6e4d7f929eb244da5fa3e6396fa458cbf62d17",
-      "src/data/catalogs/nearest-1000/provenance.json": "af160ac627d703aa7f67c8506dffe40b3e943e65c6345d52a382f6e3f408b7e3",
+      "src/data/catalogs/nearest-1000/stars.csv": "61772588d5bba0664f94817543fe2683736507938a037fb8da8bb58cc6e817e9",
+      "src/data/catalogs/nearest-1000/provenance.json": "298ed7eae30f7c33fd82b3177f737d0adea1e30dc390fb78f224db64b1c6fe71",
       "catalog-work/star-systems/overlay-individual-components.json": "b4fbcf92e682c639a11c5e488a378d43a0b43aaa10e0e8b16b2db70dc9a10741",
       "catalog-work/star-systems/msc-20260619-rigel.json": "0bc6740e8537705363c915a78b203822b46a9a31330f325f6b4a783091e40e97",
       "catalog-work/star-systems/msc-20260619.Readme": "d0906632b078a3b97b4e7247ad76830e2cc13bae6300ae145d69ce30a8e859b8"
@@ -671,7 +671,7 @@
     "metallicity_dex": 557,
     "age_gyr": 132
   },
-  "sharedEnrichmentManifestSha256": "7acff0cb818d6dadbe61e319c773b936fb93f55e8cfed6915c1f3de43a5c0741",
+  "sharedEnrichmentManifestSha256": "e8bfa3d82070f64dc0f059d0026d81723b16495e29b74ee42543c99fa5b3c76b",
   "objects": {
     "sun": {
       "id": "sun",
@@ -884,7 +884,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf And",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-677; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -1161,7 +1161,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Cas",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-746; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -1481,7 +1481,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Peg",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * gam Peg / HIP 1067 / HD 886; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -1674,7 +1674,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Tuc",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-0102; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -1886,7 +1886,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Hyi",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-0125; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -2103,7 +2103,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Phe",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-2081; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -2522,7 +2522,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Cas",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-3179; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -2764,7 +2764,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Cet",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-3419; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -3153,7 +3153,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Cas",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-4427; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -4003,7 +4003,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet And",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-5447; aliases only, distinct companions remain separate.",
         "fields": [
           "dec_deg",
@@ -4499,7 +4499,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Cas",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-6686; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -5078,7 +5078,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Eri",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-7588; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -5297,12 +5297,20 @@
       "simbadId": "* tau Cet",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 3.6521678,
-        "lowerPc": 3.6493063,
-        "upperPc": 3.6543808,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "2452378776434477184"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 3.65032779943639,
+        "parallaxSignalToNoise": 4273.759750390015,
+        "source": "Gaia DR4 2452378776434477184 (all_source_astrometry; corrected by tentative_parallax_bias -0.0641 mas)",
+        "sourceId": "* tau Cet",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 273.8097,
+            "errorMas": 0.1701,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 273.948 +/- 0.0641 mas (Gaia DR4 2452378776434477184 (all_source_astrometry; corrected by tentative_parallax_bias -0.0641 mas)), adopted 2026-12-03 (nearest100; agrees with Hipparcos 2007 within 0.07 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -5366,7 +5374,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tau Cet",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component 10pc-0044; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -5436,6 +5444,28 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 273.8097,
+          "errorMas": "0.1701",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 273.948 +/- 0.0641 mas (Gaia DR4 2452378776434477184 (all_source_astrometry; corrected by tentative_parallax_bias -0.0641 mas)), adopted 2026-12-03 (nearest100; agrees with Hipparcos 2007 within 0.07 sigma)",
+        "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
+        "distanceScale": 0.9994951596653381,
+        "previousValues": {
+          "parallax_mas": "273.8097",
+          "parallax_error_mas": "0.1701",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-1.033495105",
+          "y_pc": "0.125054321",
+          "z_pc": "-3.500941415",
+          "vx_kms": "18.733492",
+          "vy_kms": "29.448773",
+          "vz_kms": "12.842102",
+          "absolute_mag": "5.687083"
+        }
       }
     },
     "hip-8198": {
@@ -6050,7 +6080,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Ari",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-8903; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -6451,7 +6481,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam01 And",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-9640; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -6656,7 +6686,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Ari",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-9884; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -7499,7 +7529,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf UMi",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-11767; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -8065,7 +8095,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Hyi",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * eps Hyi / HIP 12394 / HD 16978; distinct companions are excluded.",
         "fields": [
           "age_gyr",
@@ -8460,7 +8490,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* pi. Cet",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * pi. Cet / HIP 12770 / HD 17081; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -9108,7 +9138,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* lam Cet",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * lam Cet / HIP 13954 / HD 18604; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -9222,7 +9252,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Cet",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-14135; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -9775,7 +9805,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Per",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-14576; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -10190,7 +10220,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* e Eri",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-0843; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -10316,7 +10346,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Per",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-15863; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -10583,7 +10613,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 21291",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object HD 21291 / HIP 16228 / HD 21291; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -10637,12 +10667,20 @@
       "simbadId": "* eps Eri",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 3.219777,
-        "lowerPc": 3.2183065,
-        "upperPc": 3.2211154,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5164707970261890560"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 3.2150174752274867,
+        "parallaxSignalToNoise": 3742.963898916968,
+        "source": "Gaia DR4 5164707970261890560 (all_source_astrometry; corrected by tentative_parallax_bias -0.0642 mas)",
+        "sourceId": "* eps Eri",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 310.5773,
+            "errorMas": 0.1355,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 311.0403 +/- 0.0831 mas (Gaia DR4 5164707970261890560 (all_source_astrometry; corrected by tentative_parallax_bias -0.0642 mas)), adopted 2026-12-03 (nearest100; agrees with Hipparcos 2007 within 0.56 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -10739,22 +10777,22 @@
         },
         {
           "field": "radius_solar",
-          "value": 0.7359734585,
+          "value": 0.7348855308,
           "status": "derived",
           "reference": "2007A&A...475..243D",
-          "uncertainty": 0.004846485615492106,
+          "uncertainty": 0.0048393214631588825,
           "identity": "* eps Eri",
           "sourceRecordId": "JMDC HD22049",
           "angularDiameterMas": 2.126,
           "band": "K'",
-          "distancePc": 3.2197770002950428,
+          "distancePc": 3.215017474581114,
           "method": "Limb-darkened angular diameter (JMDC, direct technique) and adopted distance; uncertainty from the diameter only",
           "selection": "Most precise of the JMDC measurements within 10 percent of their median; strict majority required"
         }
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Eri",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component epsilon-eridani; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -10837,6 +10875,28 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 310.5773,
+          "errorMas": "0.1355",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 311.0403 +/- 0.0831 mas (Gaia DR4 5164707970261890560 (all_source_astrometry; corrected by tentative_parallax_bias -0.0642 mas)), adopted 2026-12-03 (nearest100; agrees with Hipparcos 2007 within 0.56 sigma)",
+        "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
+        "distanceScale": 0.9985114469089696,
+        "previousValues": {
+          "parallax_mas": "310.5773",
+          "parallax_error_mas": "0.1355",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-2.070546",
+          "y_pc": "-0.587646",
+          "z_pc": "-2.394721",
+          "vx_kms": "-3.597",
+          "vy_kms": "7.093",
+          "vz_kms": "-20.649",
+          "absolute_mag": "6.19"
+        }
       }
     },
     "hip-16611": {
@@ -11006,7 +11066,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Per",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * del Per / HIP 17358 / HD 22928; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -11121,7 +11181,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Eri",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-0938; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -11295,7 +11355,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* omi Per",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * omi Per / HIP 17448 / HD 23180; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -11991,7 +12051,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Per",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * zet Per / HIP 18246 / HD 24398; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -12182,7 +12242,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Per",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * eps Per / HIP 18532 / HD 24760; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -12350,7 +12410,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* ksi Per",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * ksi Per / HIP 18614 / HD 24912; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -12480,7 +12540,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* lam Tau",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * lam Tau / HIP 18724 / HD 25204; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -12798,12 +12858,20 @@
       "simbadId": "* eps Ret",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 18.447195,
-        "lowerPc": 18.413034,
-        "upperPc": 18.484167,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "4678664766393829504"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 18.354012187064093,
+        "parallaxSignalToNoise": 1938.932384341637,
+        "source": "Gaia DR4 4678664766393829504 (all_source_astrometry; corrected by tentative_parallax_bias -0.0604 mas)",
+        "sourceId": "* eps Ret",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 54.2286,
+            "errorMas": 0.1019,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 54.484 +/- 0.0281 mas (Gaia DR4 4678664766393829504 (all_source_astrometry; corrected by tentative_parallax_bias -0.0604 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 2.27 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -14211,7 +14279,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Tau",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-21421; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -14523,7 +14591,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* nu. Eri",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * nu. Eri / HIP 21444 / HD 29248; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -15162,7 +15230,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* pi.03 Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-1208; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -15402,7 +15470,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* pi.04 Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * pi.04 Ori / HIP 22549 / HD 30836; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -15638,7 +15706,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Cam",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * alf Cam / HIP 22783 / HD 30614; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -15825,7 +15893,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* iot Aur",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-23015; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -16375,7 +16443,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* lam Eri",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * lam Eri / HIP 23972 / HD 33328; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -16669,7 +16737,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* kap Lep",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * kap Lep / HIP 24327 / HD 33949; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -16793,7 +16861,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* bet Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component bright-rigel; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -17606,7 +17674,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* lam Lep",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * lam Lep / HIP 24845 / HD 34816; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -17896,7 +17964,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-25336; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -18102,7 +18170,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Tau",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-25428; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -18521,7 +18589,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-25930; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -18777,7 +18845,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Lep",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-25985; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -19123,7 +19191,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-26311; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -19451,7 +19519,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Tau",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * zet Tau / HIP 26451 / HD 37202; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -19558,7 +19626,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Col",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-26634; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -19750,7 +19818,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-26727; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -19998,7 +20066,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* gam Lep",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-1427; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -20353,7 +20421,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Pic",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * bet Pic / HIP 27321 / HD 39060; distinct companions are excluded.",
         "fields": [
           "age_gyr"
@@ -20445,7 +20513,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* kap Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-27366; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -21533,7 +21601,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-27989; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -21883,7 +21951,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Col",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * gam Col / HIP 28199 / HD 40494; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -22083,7 +22151,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Aur",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-28360; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -22280,7 +22348,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Aur",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-28380; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -22769,7 +22837,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* nu. Ori",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * nu. Ori / HIP 29038 / HD 41753; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -23366,7 +23434,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * zet CMa / HIP 30122 / HD 44402; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -23567,7 +23635,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-30324; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -23936,7 +24004,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-30438; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -24390,7 +24458,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Gem",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-31681; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -24726,7 +24794,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component sirius-a; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -25401,7 +25469,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* iot CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * iot CMa / HIP 33347 / HD 51309; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -25570,7 +25638,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-33579; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -25826,7 +25894,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* omi02 CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * omi02 CMa / HIP 33977 / HD 53138; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -26105,7 +26173,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-34444; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -26581,7 +26649,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* ome CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * ome CMa / HIP 35037 / HD 56139; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -26909,7 +26977,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Gem",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * del Gem / HIP 35550 / HD 56986; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -27016,7 +27084,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta CMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-35904; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -27541,7 +27609,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Gem",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-36850; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -28031,7 +28099,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf CMi",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component 10pc-0031; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -28567,7 +28635,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Gem",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-1912; aliases only, distinct companions remain separate.",
         "fields": [
           "vx_kms",
@@ -28882,7 +28950,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Pup",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-39429; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -29360,7 +29428,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam02 Vel",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-39953; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -29806,7 +29874,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-41037; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -30693,7 +30761,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* d Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * d Car / HIP 42568 / HD 74375; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -30823,7 +30891,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Hya",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * eta Hya / HIP 42799 / HD 74280; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -31016,7 +31084,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Pyx",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * alf Pyx / HIP 42828 / HD 74575; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -32038,7 +32106,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* lam Vel",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-44816; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -32259,7 +32327,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* a Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * a Car / HIP 45080 / HD 79351; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -32365,7 +32433,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-45238; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -32601,7 +32669,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* iot Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-45556; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -32957,7 +33025,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* kap Vel",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-45941; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -33149,7 +33217,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Hya",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-46390; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -33662,7 +33730,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet UMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-2366; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -34685,7 +34753,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Leo",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-49669; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -34961,7 +35029,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* ome Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * ome Car / HIP 50099 / HD 89080; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -36050,7 +36118,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Car",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * tet Car / HIP 52419 / HD 93030; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -36164,7 +36232,7 @@
         ],
         "sharedObjectAdoption": {
           "recordId": "* tet Car",
-          "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+          "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
           "scope": "Exact named catalog object * tet Car / HIP 52419 / HD 93030; distinct companions are excluded.",
           "fields": [
             "temperature_k",
@@ -36219,12 +36287,20 @@
       "simbadId": "* w Car",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 455.55045,
-        "lowerPc": 436.07822,
-        "upperPc": 477.18298,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5254185333179488768"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 400.35231003282894,
+        "parallaxSignalToNoise": 133.57219251336898,
+        "source": "Gaia DR4 5254185333179488768 (all_source_astrometry; corrected by tentative_parallax_bias -0.0604 mas)",
+        "sourceId": "* w Car",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 2.2008,
+            "errorMas": 0.1027,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.4978 +/- 0.0187 mas (Gaia DR4 5254185333179488768 (all_source_astrometry; corrected by tentative_parallax_bias -0.0604 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 2.12 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -36251,7 +36327,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 8838.599669449599,
+          "value": 6826.454205558701,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -36260,7 +36336,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 208.80908134269114,
+          "value": 183.50810118040556,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         }
@@ -36336,7 +36412,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* mu. Vel",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-52727; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -36558,7 +36634,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* nu. Hya",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * nu. Hya / HIP 52943 / HD 93813; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -36930,7 +37006,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet UMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-53910; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -37130,7 +37206,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf UMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-54061; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -37543,7 +37619,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Leo",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-54872; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -38362,7 +38438,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Crt",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * tet Crt / HIP 56633 / HD 100889; distinct companions are excluded.",
         "fields": [
           "age_gyr",
@@ -38820,7 +38896,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Leo",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-2899; aliases only, distinct companions remain separate.",
         "fields": [
           "vx_kms",
@@ -39120,7 +39196,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam UMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-58001; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -39464,7 +39540,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-59196; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -40193,7 +40269,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Cru",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * del Cru / HIP 59747 / HD 106490; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -40404,7 +40480,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Crv",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-59803; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -40728,7 +40804,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Cru",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-60718; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -41031,7 +41107,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* sig Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * sig Cen / HIP 60823 / HD 108483; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -41250,7 +41326,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Cru",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-61084; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -41659,7 +41735,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* kap Dra",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * kap Dra / HIP 61281 / HD 109387; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -41879,7 +41955,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Crv",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-61359; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -42084,7 +42160,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Mus",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-61585; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -42244,7 +42320,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-61932; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -42445,7 +42521,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Vir",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-3135; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -42574,11 +42650,13 @@
       "simbadId": "* bet Cru",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "inverse SIMBAD compiled parallax",
-        "distancePc": 85.39709649871904,
-        "parallaxSignalToNoise": 11.948979591836736,
-        "source": "SIMBAD TAP snapshot 2026-10-01",
-        "sourceId": "* bet Cru"
+        "method": "Hipparcos 1997 acceleration-solution parallax",
+        "distancePc": 108.108,
+        "lowerPc": 101.42,
+        "upperPc": 115.741,
+        "source": "ESA 1997 (Hipparcos Catalogue, I/239)",
+        "sourceId": "1997ESASP1200.....E",
+        "note": "Hipparcos 1997 acceleration (G) solution for the 5-year spectroscopic binary, 9.25 +/- 0.61 mas; Gaia DR4 bright-source 9.93 +/- 0.75 mas agrees, and Gratton et al. 2023 (arXiv:2308.09962) find the interferometric and asteroseismic radii agree with it. The Hipparcos 2007 parallax of 11.71 +/- 0.98 mas is a stochastic solution (the single-star model did not fit)"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -42634,7 +42712,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Cru",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-62434; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -42657,7 +42735,9 @@
           "pm_dec_masyr",
           "pm_dec_error_masyr",
           "radial_velocity_kms",
-          "radial_velocity_error_kms"
+          "radial_velocity_error_kms",
+          "luminosity_solar",
+          "radius_solar"
         ],
         "sourceSelections": {
           "astrometryAndMotion": {
@@ -42686,6 +42766,31 @@
               "radial_velocity_ref"
             ],
             "decision": "Retain the curated nearest-catalog coordinate/motion bundle where available; otherwise use the later Western snapshot. For the eleven reviewed stellar objects with missing CNS5 RV but an existing adopted SIMBAD RV, use the complete Western position/motion bundle to retain full-space motion. Spectroscopic binaries and composite Porrima retain the nearest-catalog RV withholding. Keep positions, velocities, reference epoch, raw measurements, uncertainties and bibliographies together. Withheld individual/system velocities remain withheld."
+          },
+          "physicalDistanceRescale": {
+            "source": "catalog-work/bright-stars/sed.csv (McDonald et al. 2012, 2012MNRAS.427..343M)",
+            "fields": [
+              "luminosity_solar",
+              "radius_solar"
+            ],
+            "decision": "The inherited SED luminosity was fitted at 85.4 pc. At the reviewed 108.108 pc (Hipparcos 1997 acceleration-solution parallax) it is rescaled by the squared distance ratio, the landmark builder's rule for McDonald et al. 2012 luminosities, and the Stefan-Boltzmann radius from it and the SED temperature (24107 K) follows. These describe the unresolved Aa+Ab light; the close companion is about 6 mag fainter in J and H (Gratton et al. 2023, Table 9).",
+            "adoptedFields": {
+              "luminosity_solar": {
+                "value": 24748.3,
+                "status": "derived",
+                "reference": "McDonald et al. 2012, 2012MNRAS.427..343M",
+                "method": "15443.5 L_sun at 85.4 pc times (108.108/85.4)^2",
+                "previousValue": 15443.5
+              },
+              "radius_solar": {
+                "value": 9.0186,
+                "status": "derived",
+                "reference": "McDonald et al. 2012, 2012MNRAS.427..343M",
+                "method": "Stefan-Boltzmann radius from the rescaled luminosity and 24107 K",
+                "previousValue": 7.1243,
+                "caveat": "Gratton et al. 2023 (arXiv:2308.09962) give 8.2 +/- 0.5 R_sun from the interferometric angular diameter at the original Hipparcos parallax."
+              }
+            }
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
@@ -42853,7 +42958,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps UMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-62956; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -43108,12 +43213,20 @@
       "simbadId": "* alf02 CVn",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 30.589836,
-        "lowerPc": 30.147678,
-        "upperPc": 31.075165,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "1517698716348324992"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 32.66628773772891,
+        "parallaxSignalToNoise": 245.0968775020016,
+        "source": "Gaia DR4 1517698716348324992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)",
+        "sourceId": "* alf02 CVn",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 32.7227,
+            "errorMas": 0.5844,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 30.6126 +/- 0.1249 mas (Gaia DR4 1517698716348324992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 2.42 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -43406,12 +43519,20 @@
       "simbadId": "* bet Com",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 9.1957655,
-        "lowerPc": 9.175503,
-        "upperPc": 9.210662,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "1460229442589223424"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 9.163467089407948,
+        "parallaxSignalToNoise": 2393.1798245614036,
+        "source": "Gaia DR4 1460229442589223424 (all_source_astrometry; corrected by tentative_parallax_bias -0.0561 mas)",
+        "sourceId": "* bet Com",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 108.725,
+            "errorMas": 0.1645,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 109.129 +/- 0.0456 mas (Gaia DR4 1460229442589223424 (all_source_astrometry; corrected by tentative_parallax_bias -0.0561 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 2.33 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -43475,7 +43596,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Com",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-3247; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -43559,6 +43680,28 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 109.54000091552734,
+          "errorMas": "0.17",
+          "bibcode": "2020yCat.1350....0G; 2007A&A...474..653V"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 109.129 +/- 0.0456 mas (Gaia DR4 1460229442589223424 (all_source_astrometry; corrected by tentative_parallax_bias -0.0561 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 2.33 sigma)",
+        "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
+        "distanceScale": 1.0037661933631512,
+        "previousValues": {
+          "parallax_mas": "109.54000091552734",
+          "parallax_error_mas": "0.17",
+          "astrometry_ref": "2020yCat.1350....0G; 2007A&A...474..653V",
+          "x_pc": "0.530207356",
+          "y_pc": "0.503200591",
+          "z_pc": "9.099681006",
+          "vx_kms": "-49.970280",
+          "vy_kms": "11.491749",
+          "vz_kms": "7.890330",
+          "absolute_mag": "4.447885"
+        }
       }
     },
     "hip-64962": {
@@ -43570,12 +43713,20 @@
       "simbadId": "* gam Hya",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 39.083965,
-        "lowerPc": 38.752632,
-        "upperPc": 39.50806,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "6194563955869054848"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 40.905818443615416,
+        "parallaxSignalToNoise": 275.2972972972973,
+        "source": "Gaia DR4 6194563955869054848 (all_source_astrometry; corrected by tentative_parallax_bias -0.0573 mas)",
+        "sourceId": "* gam Hya",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 25.5286,
+            "errorMas": 0.2706,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 24.4464 +/- 0.0888 mas (Gaia DR4 6194563955869054848 (all_source_astrometry; corrected by tentative_parallax_bias -0.0573 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 0.44 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -43603,7 +43754,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 93.86954060919426,
+          "value": 102.82474329755607,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -43612,7 +43763,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 12.849696391890474,
+          "value": 13.448670002192763,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -43833,7 +43984,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Vir",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-65474; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -44198,7 +44349,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-66657; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -44395,7 +44546,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta UMa",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-67301; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -44782,7 +44933,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* mu. Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * mu. Cen / HIP 67472 / HD 120324; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -44896,7 +45047,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Boo",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-3442; aliases only, distinct companions remain separate.",
         "fields": [
           "vx_kms",
@@ -45284,7 +45435,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-68002; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -45656,7 +45807,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-68702; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -45917,7 +46068,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-68933; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -46228,7 +46379,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Boo",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-3517; aliases only, distinct companions remain separate.",
         "fields": [
           "vx_kms",
@@ -46891,7 +47042,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-71352; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -47252,7 +47403,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf Cen A",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component alpha-centauri-a; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -47514,7 +47665,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Lup",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-71860; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -47954,7 +48105,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Boo",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-72105; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -48362,7 +48513,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet UMi",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-72607; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -48640,7 +48791,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Lup",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-73273; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -48819,7 +48970,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* kap Cen",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * kap Cen / HIP 73334 / HD 132200; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -49227,7 +49378,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Lib",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-74785; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -50111,7 +50262,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet CrB",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * tet CrB / HIP 76127 / HD 138749; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -50231,7 +50382,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf CrB",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-76267; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -50494,7 +50645,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Lup",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * gam Lup / HIP 76297 / HD 138690; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -50849,7 +51000,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Ser",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-77070; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -51634,7 +51785,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* chi Her",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * chi Her / HIP 77760 / HD 142373; distinct companions are excluded.",
         "fields": [
           "temperature_k"
@@ -51816,7 +51967,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet TrA",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-3915; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -51960,7 +52111,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Ser",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-3922; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -52103,12 +52254,20 @@
       "simbadId": "* pi. Sco",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 104.90472,
-        "lowerPc": 98.57291,
-        "upperPc": 115.87841,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "6235406071207202688"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 137.18738424814455,
+        "parallaxSignalToNoise": 57.53196527229676,
+        "source": "Gaia DR4 6235406071207202688 (all_source_astrometry; corrected by tentative_parallax_bias -0.0558 mas)",
+        "sourceId": "* pi. Sco",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 5.57,
+            "errorMas": 0.64,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 7.2893 +/- 0.1267 mas (Gaia DR4 6235406071207202688 (all_source_astrometry; corrected by tentative_parallax_bias -0.0558 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 2.64 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -52135,7 +52294,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 2290.9718139634656,
+          "value": 3917.942330306869,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -52144,7 +52303,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 5.37020847922373,
+          "value": 7.022799871463456,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         }
@@ -52217,7 +52376,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Lup",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * eta Lup / HIP 78384 / HD 143118; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -52324,7 +52483,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-78401; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -52901,7 +53060,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet01 Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-78820; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -53927,7 +54086,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-80763; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -54373,7 +54532,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tau Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * tau Sco / HIP 81266 / HD 149438; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -54489,7 +54648,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Oph",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-81377; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -55393,7 +55552,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf TrA",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-82273; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -55672,7 +55831,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-82396; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -56072,12 +56231,20 @@
       "simbadId": "* zet Ara",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 173.14516,
-        "lowerPc": 168.80812,
-        "upperPc": 178.23701,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5917537534527580160"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 158.4509831883507,
+        "parallaxSignalToNoise": 68.2281081081081,
+        "source": "Gaia DR4 5917537534527580160 (all_source_astrometry; corrected by tentative_parallax_bias -0.0576 mas)",
+        "sourceId": "* zet Ara",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 5.7725,
+            "errorMas": 0.1727,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 6.3111 +/- 0.0925 mas (Gaia DR4 5917537534527580160 (all_source_astrometry; corrected by tentative_parallax_bias -0.0576 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 1.89 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -56105,7 +56272,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 3912.335815096064,
+          "value": 3276.4631657184786,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -56114,7 +56281,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 123.96611588738739,
+          "value": 113.44557909904933,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -56340,7 +56507,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Oph",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-84012; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -56870,7 +57037,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* e Her",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * e Her / HIP 84606 / HD 156729; distinct companions are excluded.",
         "fields": [
           "age_gyr"
@@ -57163,7 +57330,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Ara",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * gam Ara / HIP 85267 / HD 157246; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -57519,7 +57686,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* c Oph",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * c Oph / HIP 85755 / HD 158643; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -57633,7 +57800,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Ara",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * alf Ara / HIP 85792 / HD 158427; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -57927,7 +58094,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* lam Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-85927; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -58095,7 +58262,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Oph",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-86032; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -58300,7 +58467,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-86228; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -58589,7 +58756,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* iot Her",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * iot Her / HIP 86414 / HD 160762; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -58777,7 +58944,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* kap Sco",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-86670; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -59706,7 +59873,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Dra",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-87833; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -60094,7 +60261,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Ara",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * tet Ara / HIP 88714 / HD 165024; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -60524,7 +60691,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Sgr",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-89931; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -61164,7 +61331,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Sgr",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-90185; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -61457,12 +61624,20 @@
       "simbadId": "* zet Tel",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 37.43285,
-        "lowerPc": 37.212967,
-        "upperPc": 37.656643,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "6704767209778958976"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 37.760785424336824,
+        "parallaxSignalToNoise": 582.0329670329671,
+        "source": "Gaia DR4 6704767209778958976 (all_source_astrometry; corrected by tentative_parallax_bias -0.0543 mas)",
+        "sourceId": "* zet Tel",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 26.6984,
+            "errorMas": 0.1406,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 26.4825 +/- 0.0455 mas (Gaia DR4 6704767209778958976 (all_source_astrometry; corrected by tentative_parallax_bias -0.0543 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 2.99 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -61879,7 +62054,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Lyr",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-4607; aliases only, distinct companions remain separate.",
         "fields": [
           "vx_kms",
@@ -62663,7 +62838,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Lyr",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * bet Lyr / HIP 92420 / HD 174638; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -62803,7 +62978,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* lam Pav",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * lam Pav / HIP 92609 / HD 173948; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -63006,7 +63181,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 175156",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object HD 175156 / HIP 92814 / HD 175156; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -63117,7 +63292,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* sig Sgr",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-92855; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -63500,7 +63675,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "V* V686 CrA",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object V* V686 CrA / HIP 92989 / HD 175362; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -63994,7 +64169,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet Sgr",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-93506; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -64206,7 +64381,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* zet CrA",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * zet CrA / HIP 93542 / HD 176638; distinct companions are excluded.",
         "fields": [
           "age_gyr",
@@ -66344,7 +66519,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Aql",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component 10pc-0117; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_error_kms",
@@ -66770,7 +66945,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* bet Aql",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-4929; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -67466,7 +67641,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Pav",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-4994; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -67948,7 +68123,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Cyg",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-100453; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -68137,7 +68312,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Pav",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-100751; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -68619,7 +68794,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Cyg",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-102098; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -69044,7 +69219,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Cyg",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-102488; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -70205,7 +70380,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Cep",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-105199; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -70743,7 +70918,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* gam Pav",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-5277; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -70975,7 +71150,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Cep",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * bet Cep / HIP 106032 / HD 205021; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -71430,7 +71605,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eps Peg",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-107315; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -71706,7 +71881,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* del Cap",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-5370; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -72708,7 +72883,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Gru",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-109268; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -73095,7 +73270,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tau PsA",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * tau PsA / HIP 109422 / HD 210302; distinct companions are excluded.",
         "fields": [
           "age_gyr"
@@ -73961,12 +74136,20 @@
       "simbadId": "*   6 Lac",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 352.93826,
-        "lowerPc": 337.0547,
-        "upperPc": 371.09875,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "1981881498752967552"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 442.18439089100156,
+        "parallaxSignalToNoise": 41.49541284403669,
+        "source": "Gaia DR4 1981881498752967552 (all_source_astrometry; corrected by tentative_parallax_bias -0.0572 mas)",
+        "sourceId": "*   6 Lac",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 2.8367,
+            "errorMas": 0.1336,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.2615 +/- 0.0545 mas (Gaia DR4 1981881498752967552 (all_source_astrometry; corrected by tentative_parallax_bias -0.0572 mas)), adopted 2026-12-03 (queue; agrees with Hipparcos 2007 within 1.67 sigma)",
+          "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -73994,7 +74177,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 2818.097680501993,
+          "value": 4423.493340486804,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -74003,7 +74186,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 11.319067246550805,
+          "value": 14.181275942909544,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -74022,7 +74205,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 6 Lac",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * 6 Lac / HIP 111104 / HD 213420; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -74601,7 +74784,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Gru",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-112122; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -75630,7 +75813,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf PsA",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-5665; aliases only, distinct companions remain separate.",
         "fields": [
           "vx_kms",
@@ -75960,7 +76143,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* bet Peg",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-113881; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -76209,7 +76392,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* alf Peg",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component hip-113963; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_ref",
@@ -77602,7 +77785,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* iot Psc",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Reviewed catalog object/component cns5-5836; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -81236,7 +81419,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 16 Tau",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * 16 Tau / HIP 17489 / HD 23288; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -81593,7 +81776,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 20 Tau",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * 20 Tau / HIP 17573 / HD 23408; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -81774,7 +81957,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Tau",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object * eta Tau / HIP 17702 / HD 23630; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -83107,7 +83290,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 92938",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object HD 92938 / HIP 52370 / HD 92938; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -83294,7 +83477,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 93549",
-        "reviewSha256": "8ed8ca5b5cf086ba2d1f6b45ee08f48d2fdfde7fd67facd20ca27e0929b5b995",
+        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
         "scope": "Exact named catalog object HD 93549 / HIP 52701 / HD 93549; distinct companions are excluded.",
         "fields": [
           "temperature_k",

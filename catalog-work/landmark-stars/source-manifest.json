@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "retrieved": "2026-10-01",
   "checksumsSha256": {
-    "distance-overrides.csv": "a1d9e759bb05c312e62fd9de3d0066207bc694681f8760bf50e98a276b7bc04e",
+    "distance-overrides.csv": "b4e669a019215908769b3dde04a6cb3fc91b1647f7dae84dd19ac468064a5c19",
     "distance.adql": "7bb0f0f76c77eccb212a689467329f0e8c4f609b053d07836c7d2d16020a4a86",
     "distance.csv": "94ba6f5156e4ba964a75e7b7de76ea7ffadfbbc262d653f504d2164fe8c52e30",
     "fundamental.adql": "e8653daadd4e0fbac12c428caa0ccbb7807ae12ed253c4974317cafdecadfd02",
@@ -33,7 +33,8 @@
         "1968PASP...80..410F",
         "1997A&A...323L..49P",
         "2007A&A...474..653V",
-        "arXiv:2507.02276"
+        "arXiv:2507.02276",
+        "1997ESASP1200.....E"
       ]
     },
     "fundamental": {
