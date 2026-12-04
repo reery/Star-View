@@ -170,6 +170,8 @@ interface ViewerOptions {
   onContextMenu?(id: string, x: number, y: number, held: PointerEvent | null): boolean
   onSelectedDistance?(distancePc: number | null): void
   onViewerDistance?(distancePc: number): void
+  /** The camera's orientation on each drawn frame; it changes in place, so keep a copy. */
+  onCameraTurn?(orientation: Quaternion): void
   onGridScale?(scale: GridScale): void
   /** Reported on every drawn frame while a ship exists. */
   onSpaceship?(telemetry: SpaceshipTelemetry): void
@@ -3001,6 +3003,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       options.onViewerDistance?.(viewerDistance)
       lastViewerDistanceReport = time
     }
+    options.onCameraTurn?.(camera.quaternion)
     syncObserverPoint(time)
     syncCloseLight(time)
     if (spaceship) {

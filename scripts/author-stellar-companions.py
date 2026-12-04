@@ -408,7 +408,7 @@ def build():
                         "hipparcos2007": {row["HIP"]: (row["Plx"], row["e_Plx"]) for row in frozen["hipparcos2007NakedEye"]},
                         "hipparcos1997": {},
                         "gaiaDr4": {item["dr4SourceId"]: (item["parallaxMas"], item["parallaxErrorMas"]) for item in gaia_dr4.adopted()[1].values()}}
-    inputs.append(gaia_dr4.ADOPTED)
+    inputs += gaia_dr4.ADOPTED
     for row in frozen["hipparcos"]:
         kind = {"I/239": "hipparcos1997", "I/311": "hipparcos2007"}[row["catalog"]]
         if row["Plx"] and reviewed_sources[kind].setdefault(row["HIP"], (row["Plx"], row["e_Plx"])) != (row["Plx"], row["e_Plx"]):
@@ -549,7 +549,7 @@ def build():
                 ra, dec, position_ref = component_position(wds, source_label, record)
                 if reviewed := reviewed_parallax(wds, source_label, record):
                     place(star, ra, dec, reviewed[0], number(record[5]), number(record[6]), 2000,
-                          f"MSC 2026-06-19 position and proper motion; parallax {reviewed[2]}, reviewed {parallax_review['reviewedOn']}{position_ref}; shared parent astrometry for unresolved members (approximate)")
+                          f"MSC 2026-06-19 position and proper motion; parallax {reviewed[2]}, reviewed {parallax_review['systems'][wds][source_label].get('reviewedOn', parallax_review['reviewedOn'])}{position_ref}; shared parent astrometry for unresolved members (approximate)")
                     star["raw_astrometry"]["parallax_error_mas"] = reviewed[1]
                     evidence["reviewedParallax"] = {"parallaxMas": reviewed[0], "errorMas": reviewed[1], "source": reviewed[2], "mscParallax": number(record[3]), "mscCode": record[4]}
                 elif own_row and record[4] not in MSC_BINARY_PARALLAX:

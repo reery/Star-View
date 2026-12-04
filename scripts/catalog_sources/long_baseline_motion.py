@@ -1,5 +1,6 @@
 """Long-baseline proper motions for system members, which take their motion from the companion pool."""
 import json
+import math
 
 PLAN = "src/data/long-baseline-motion.json"
 
@@ -38,5 +39,7 @@ def retain_and_update(star, entry):
                               "pm_dec_masyr": entry["pm_dec_masyr"], "pm_dec_error_masyr": entry["pm_dec_error_masyr"],
                               "astrometry_ref": f"{raw.get('astrometry_ref') or ''}; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"}
     if star["vx_kms"] is not None:
-        star["vx_kms"], star["vy_kms"], star["vz_kms"] = (round(star[axis] + delta, 6) for axis, delta in zip(("vx_kms", "vy_kms", "vz_kms"), entry["delta_velocity_kms"]))
+        # The velocity change is transverse, so it scales with the distance the member's position uses.
+        scale = math.hypot(star["x_pc"], star["y_pc"], star["z_pc"]) / entry["distance_pc"]
+        star["vx_kms"], star["vy_kms"], star["vz_kms"] = (round(star[axis] + delta * scale, 6) for axis, delta in zip(("vx_kms", "vy_kms", "vz_kms"), entry["delta_velocity_kms"]))
     star["notes"] += f" Proper motion is the Hipparcos-Gaia long-baseline value (Brandt 2021), replacing the catalog's {previous[0]}, {previous[1]} mas/yr."

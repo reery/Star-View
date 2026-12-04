@@ -26,6 +26,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Halfway through its life', text: 'At 4.6 billion years old, the Sun is roughly halfway through its hydrogen-burning life. In about 5 billion years it will swell into a red giant, then shed its outer layers and leave a white dwarf about the size of Earth.' },
     ],
     deeper: 'Surface temperature 5,772 K; radius 695,700 km; mass 1.988 × 10³⁰ kg; luminosity 3.828 × 10²⁶ W; absolute visual magnitude +4.83; apparent magnitude −26.74. It orbits the center of the Milky Way about once every 225–250 million years.',
+    tools: ['list:solar-twins'],
     related: ['star', 'star-g', 'mass', 'radius', 'solar-luminosity'],
   },
   'star-o': {
@@ -37,6 +38,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Rare but impossible to miss', text: 'Only about one main-sequence star in three million is O-type, yet their brilliance lets them be seen across galaxies. The glowing Orion Nebula is lit mainly by one young O-type star, Theta¹ Orionis C.' },
     ],
     interactive: { id: 'temperature' },
+    tools: ['list:hottest'],
     related: ['spectral-type', 'star-b', 'hii_region', 'supernova'],
   },
   'star-b': {
@@ -75,6 +77,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'A long, steady life', text: 'A G-type star fuses hydrogen for about 10 billion years, shining more steadily than most of the small stars around it. That long, stable output makes them a favorite target in the search for Earth-like planets.' },
     ],
     interactive: { id: 'temperature' },
+    tools: ['list:solar-type'],
     related: ['sun', 'spectral-type', 'star-f', 'star-k', 'habitable-zone'],
   },
   'star-k': {

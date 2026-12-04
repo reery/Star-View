@@ -1,4 +1,4 @@
-import { AdditiveBlending, CanvasTexture, CustomBlending, LessDepth, NoBlending, OneFactor, OneMinusSrcAlphaFactor, PointsMaterial, SRGBColorSpace } from 'three'
+import { AdditiveBlending, CanvasTexture, CustomBlending, LessDepth, NoBlending, OneFactor, OneMinusSrcAlphaFactor, PointsMaterial, ShaderChunk, SRGBColorSpace } from 'three'
 import {
   STAR_CORE_FULL_STRENGTH_DISTANCE_PC, STAR_CORE_MIN_DIAMETER_PX, STAR_CORE_MIN_VIEW_SCALE,
   STAR_CORE_VIEW_DISTANCE_FALLOFF_POWER,
@@ -78,6 +78,9 @@ export function haloGlowCanvas(): HTMLCanvasElement {
   return canvas
 }
 const glsl = (value: number) => Number.isInteger(value) ? `${value}.0` : String(value)
+// The sprite textures are white, so only their alpha is sampled: Safari's color-managed upload
+// garbles the color of nearly transparent texels into colored speckles.
+const alphaOnlyMap = ShaderChunk.map_particle_fragment.replace('diffuseColor *= texture2D( map, uv );', 'diffuseColor.a *= texture2D( map, uv ).a;')
 
 // Shared by the map and distance card: identical textures, colors and shaders.
 export function createStarAppearance(starViewDistance: { value: number }, selectionEnabled = false) {
@@ -167,7 +170,7 @@ export function createStarAppearance(starViewDistance: { value: number }, select
         vPsfRadius = starPixelRatio * clamp(reach, 1.5, starMaxRadius);
         gl_PointSize = 2.0 * vPsfRadius;
       }`)
-    shader.fragmentShader = `${psfVaryings}\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.fragmentShader}`.replaceAll(
+    shader.fragmentShader = `${psfVaryings}\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.fragmentShader}`.replace('#include <map_particle_fragment>', alphaOnlyMap).replaceAll(
       '#include <color_fragment>',
       `#include <color_fragment>
       if (vPsfRadius > 0.0) {
@@ -183,8 +186,7 @@ export function createStarAppearance(starViewDistance: { value: number }, select
         float edge = clamp((sqrt(distanceSquared) * starPixelRatio / vPsfRadius - fadeStart) / (1.0 - fadeStart), 0.0, 1.0);
         float fade = 1.0 - edge * edge;
         light *= vGlareClipped > 0.5 ? fade * fade * fade : fade;
-        // The PSF shapes the light itself, so only the star's color counts, not the dot texture: Safari's
-        // color-managed upload garbles the texture's transparent texels into colored blocks on large stars.
+        // The PSF shapes the light itself, so only the star's color counts, not the dot texture's alpha.
         vec3 starLight = vec3(1.0) - exp(-light * vColor.rgb);
         // Opacity follows the displayed (sRGB) brightness: alone on dark sky a star looks the same,
         // while a crowd seen from far away levels off at a bounded glow instead of clipping to white.
@@ -250,7 +252,7 @@ export function createStarAppearance(starViewDistance: { value: number }, select
       gl_PointSize = size * max(haloDiameter * haloViewScale, 68.0 * ${selection});
       vHaloOpacity = max(haloOpacity * haloViewOpacityScale * starFade, 0.75 * ${selection});`)
     shader.fragmentShader = `varying float vHaloOpacity;\n${shader.fragmentShader}`
-      .replaceAll('#include <map_particle_fragment>', '#include <map_particle_fragment>\ndiffuseColor.a *= vHaloOpacity;')
+      .replace('#include <map_particle_fragment>', `${alphaOnlyMap}\ndiffuseColor.a *= vHaloOpacity;`)
   }
   // Realistic stars composite their premultiplied light over what is behind them; their large,
   // mostly dark sprites must neither hide fainter stars through depth nor be cut by the alpha test.

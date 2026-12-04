@@ -42,6 +42,7 @@ const longBaseline = longBaselineData.objects as Record<string, {
   pm_dec_masyr: number
   pm_dec_error_masyr: number
   delta_velocity_kms: number[]
+  distance_pc: number
 }>
 
 const moved = (velocity: number | null, delta: number) => velocity === null ? null : Math.round((velocity + delta) * 1e6) / 1e6
@@ -53,12 +54,14 @@ export function supplementLongBaselineMotion<T extends Star>(stars: readonly T[]
     const raw = star.raw_astrometry
     // System members take this motion from the companion pool.
     if (!entry || !raw || starComponentIdentity(star.id)) return star
-    const { previous, delta_velocity_kms: delta, ...motion } = entry
+    const { previous, delta_velocity_kms: delta, distance_pc: distance, ...motion } = entry
     if (raw.pm_ra_cosdec_masyr !== previous[0] || raw.pm_dec_masyr !== previous[1]) throw new Error(`Reviewed proper motion input drifted: ${star.id}`)
+    // The velocity change is transverse, so it scales with the distance the position now uses.
+    const scale = Math.hypot(star.x_pc, star.y_pc, star.z_pc) / distance
     return { ...star,
       raw_astrometry: { ...raw, pm_ra_cosdec_masyr: motion.pm_ra_cosdec_masyr, pm_ra_error_masyr: motion.pm_ra_error_masyr, pm_dec_masyr: motion.pm_dec_masyr, pm_dec_error_masyr: motion.pm_dec_error_masyr,
         astrometry_ref: `${raw.astrometry_ref ?? ''}; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)` },
-      vx_kms: moved(star.vx_kms, delta[0]!), vy_kms: moved(star.vy_kms, delta[1]!), vz_kms: moved(star.vz_kms, delta[2]!),
+      vx_kms: moved(star.vx_kms, delta[0]! * scale), vy_kms: moved(star.vy_kms, delta[1]! * scale), vz_kms: moved(star.vz_kms, delta[2]! * scale),
       notes: `${star.notes} Proper motion is the Hipparcos-Gaia long-baseline value (Brandt 2021), replacing the catalog's ${previous[0]}, ${previous[1]} mas/yr.` }
   })
 }

@@ -1,4 +1,4 @@
-"""Reviewed Gaia DR4 parallaxes (temp/gaia-dr4-plan.md, step 4; decision of 2026-12-03).
+"""Reviewed Gaia DR4 parallaxes (temp/gaia-dr4-plan.md, step 4; decisions of 2026-12-03 and 2026-12-04).
 
 Only the parallax changes. The sky direction and proper motion stay; the position moves along the line of
 sight, the transverse velocity and absolute magnitude follow the new distance, and the replaced parallax is
@@ -15,13 +15,15 @@ from .bright_system_motion import ROTATION
 from .snapshots import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
-ADOPTED = ROOT / "catalog-work/gaia-dr4/adopted-parallaxes-20261203.json"
+# The pilot selection (2026-12-03) and the low-S/N distances of naked-eye and Western stars (2026-12-04).
+ADOPTED = (ROOT / "catalog-work/gaia-dr4/adopted-parallaxes-20261203.json", ROOT / "catalog-work/gaia-dr4/adopted-parallaxes-20261204.json")
 PREFIX = "Gaia DR4 "
 
 
 @cache
 def adopted():
-    objects = json.loads(ADOPTED.read_text())["objects"]
+    objects = [{**item, "decidedOn": payload["decidedOn"], "adoptionFile": path}
+               for path in ADOPTED for payload in [json.loads(path.read_text())] for item in payload["objects"]]
     return ({identifier: item for item in objects for identifier in item["starIds"]},
             {item["dr3SourceId"]: item for item in objects})
 
@@ -44,8 +46,8 @@ def review(item, parallax, error, bibcode):
     agreement = item["agreesWithHipparcosSigma"]
     basis = item["set"] + (f"; agrees with Hipparcos 2007 within {abs(agreement)} sigma" if agreement is not None else "")
     return {"replaced": {"parallaxMas": parallax, "errorMas": error, "bibcode": bibcode or None},
-            "reason": f"Reviewed Gaia DR4 parallax {item['parallaxMas']} +/- {item['parallaxErrorMas']} mas ({reference(item)}), adopted 2026-12-03 ({basis})",
-            "adoptionSha256": sha256(ADOPTED)}
+            "reason": f"Reviewed Gaia DR4 parallax {item['parallaxMas']} +/- {item['parallaxErrorMas']} mas ({reference(item)}), adopted {item['decidedOn']} ({basis})",
+            "adoptionSha256": sha256(item["adoptionFile"])}
 
 
 def adopt_parallax(row, provenance=None, bundle=()):

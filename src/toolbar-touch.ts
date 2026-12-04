@@ -71,7 +71,13 @@ export function initializeToolbarTouch(toolbar: HTMLElement, signal: AbortSignal
     if (group === openGroup) {
       // A trigger with no action of its own toggles its options, as hovering in and out does.
       const trigger = target!.closest('button')
-      if (trigger?.parentElement !== group || trigger.getAttribute('aria-controls') !== group.querySelector('[data-toolbar-options]')?.id) return
+      if (trigger?.parentElement !== group) return
+      // Info opens its card and retracts the options, which would otherwise stay over the card.
+      if (trigger.id === 'info-toggle') {
+        group.setAttribute('data-dismissed', '')
+        return close()
+      }
+      if (trigger.getAttribute('aria-controls') !== group.querySelector('[data-toolbar-options]')?.id) return
       if (group.hasAttribute('data-dismissed')) group.removeAttribute('data-dismissed')
       else close()
     } else {

@@ -84,53 +84,97 @@ function approach(position: Vector3, velocity: Vector3) {
   return { years, distancePc: position.clone().addScaledVector(velocity, years * PC_PER_KMS_YEAR).length() }
 }
 
-/**
- * Straight-line closest approach to the Sun, as the map moves the star. Returned only inside the
- * timeline, and only when the 1σ astrometric errors shift its time and distance by under 10%.
- */
-export function closestApproach(star: Star) {
-  const raw = star.raw_astrometry
+/** Position and space velocity of a star relative to the reference, or to the Sun when none is given. */
+function relativeMotion(star: Star, reference?: Star) {
   const velocity = galacticVelocityToWorld(star)
-  if (!raw || !velocity || raw.radial_velocity_kms === null) return null
+  const referenceVelocity = reference ? galacticVelocityToWorld(reference) : new Vector3()
+  if (!velocity || !referenceVelocity) return null
   const position = galacticToWorld(star)
-  if (!parallaxDistance(star, position.length())?.adopted) return null
-  const nominal = approach(position, velocity)
-  if (!(Math.abs(nominal.years) <= SIMULATION_YEAR_LIMIT)) return null
-  // Each error's effect is applied to the catalog state, which may use a systemic velocity.
+  return reference ? { position: position.sub(galacticToWorld(reference)), velocity: velocity.sub(referenceVelocity) } : { position, velocity }
+}
+
+/**
+ * 1σ spread of each measured value from the parallax, proper-motion and radial-velocity errors of
+ * the star and, when given, the reference. Each error's effect is applied to the catalog state, which
+ * may use a systemic velocity.
+ */
+function propagatedErrors(objects: Star[], position: Vector3, velocity: Vector3, measure: (position: Vector3, velocity: Vector3) => number[]) {
   const state = (source: RawAstrometry) => ({
     position: galacticToWorld(equatorialToGalacticPc(source.ra_deg, source.dec_deg, 1000 / source.parallax_mas)),
     velocity: rawAstrometryVelocityToWorld(source),
   })
-  const base = state(raw)
-  let yearsVariance = 0
-  let distanceVariance = 0
-  for (const [term, errorTerm] of APPROACH_TERMS) {
-    const error = raw[errorTerm]
-    if (error === null) return null
-    const [high, low] = [error, -error].map((shift) => {
-      const shifted = state({ ...raw, [term]: raw[term]! + shift })
-      return shifted.velocity && approach(position.clone().add(shifted.position).sub(base.position), velocity.clone().add(shifted.velocity).sub(base.velocity!))
-    })
-    if (!high || !low) return null
-    yearsVariance += ((high.years - low.years) / 2) ** 2
-    distanceVariance += ((high.distancePc - low.distancePc) / 2) ** 2
+  const variances = measure(position, velocity).map(() => 0)
+  for (const [index, object] of objects.entries()) {
+    const raw = object.raw_astrometry
+    if (!raw || raw.radial_velocity_kms === null) return null
+    // The reference's errors move the separation the opposite way.
+    const sign = index === 0 ? 1 : -1
+    const base = state(raw)
+    for (const [term, errorTerm] of APPROACH_TERMS) {
+      const error = raw[errorTerm]
+      if (error === null) return null
+      const [high, low] = [error, -error].map((shift) => {
+        const shifted = state({ ...raw, [term]: raw[term]! + shift })
+        return shifted.velocity && base.velocity && measure(
+          position.clone().addScaledVector(shifted.position.sub(base.position), sign),
+          velocity.clone().addScaledVector(shifted.velocity.sub(base.velocity), sign),
+        )
+      })
+      if (!high || !low) return null
+      high.forEach((value, measured) => { variances[measured]! += ((value - low[measured]!) / 2) ** 2 })
+    }
   }
-  const yearsError = Math.sqrt(yearsVariance)
-  const distanceErrorPc = Math.sqrt(distanceVariance)
+  return variances.map(Math.sqrt)
+}
+
+/**
+ * Straight-line closest approach to the reference (the Sun when omitted), as the map moves the star.
+ * Returned only inside the timeline, and only when the 1σ astrometric errors shift its time and
+ * distance by under 10%.
+ */
+export function closestApproach(star: Star, reference?: Star) {
+  const objects = reference ? [star, reference] : [star]
+  if (!objects.every((object) => object.raw_astrometry?.radial_velocity_kms != null && parallaxDistance(object, galacticToWorld(object).length())?.adopted)) return null
+  const motion = relativeMotion(star, reference)
+  if (!motion) return null
+  const nominal = approach(motion.position, motion.velocity)
+  if (!(Math.abs(nominal.years) <= SIMULATION_YEAR_LIMIT)) return null
+  const errors = propagatedErrors(objects, motion.position, motion.velocity, (position, velocity) => {
+    const shifted = approach(position, velocity)
+    return [shifted.years, shifted.distancePc]
+  })
+  if (!errors) return null
+  const [yearsError, distanceErrorPc] = errors as [number, number]
   return yearsError <= 0.1 * Math.abs(nominal.years) && distanceErrorPc <= 0.1 * nominal.distancePc ? { ...nominal, yearsError, distanceErrorPc } : null
 }
 
-function distanceFact(star: Star, distancePc: number, errorPc: number | null, unit: DistanceUnit): Fact {
+/**
+ * The rate the star's distance from the reference changes, with its 1σ error when both objects have one.
+ * Null without both space velocities; the speed is null when the catalog gives both one position or motion.
+ */
+export function relativeRadialVelocity(star: Star, reference: Star) {
+  const motion = relativeMotion(star, reference)
+  if (!motion) return null
+  if (motion.position.lengthSq() === 0 || motion.velocity.lengthSq() === 0) return { speed: null, error: null }
+  const measure = (position: Vector3, velocity: Vector3) => [velocity.dot(position) / position.length()]
+  return { speed: measure(motion.position, motion.velocity)[0]!, error: propagatedErrors([star, reference], motion.position, motion.velocity, measure)?.[0] ?? null }
+}
+
+function distanceFact(star: Star, reference: Star | null, distancePc: number, errorPc: number | null, unit: DistanceUnit, sharedParallax = false): Fact {
+  const title = `Distance from ${reference?.name ?? 'Sun'} today`
+  if (reference && distancePc === 0) return { title, icon: Ruler, value: MISSING_VALUE, unit: '', notes: [`Same catalog position as ${reference.name}`] }
   const scale = unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
-  const parallax = parallaxDistance(star, distancePc)
+  // The parallax-only distance and distance method describe the Sun-relative distance.
+  const parallax = reference ? null : parallaxDistance(star, distancePc)
   const step = errorPc ? precision(errorPc * scale) : 0
   const parallaxStep = parallax ? precision(parallax.errorPc * scale) : 0
   return {
-    title: 'Distance from Sun today', icon: Ruler, unit,
+    title, icon: Ruler, unit,
     value: step ? rounded(distancePc * scale, step) : number(distancePc * scale),
     notes: [errorPc ? `± ${rounded(errorPc * scale, step)} ${unit}`
       : parallax ? `Parallax alone: ${rounded(parallax.parallaxPc * scale, parallaxStep)} ± ${rounded(parallax.errorPc * scale, parallaxStep)} ${unit}`
-        : star.compact?.distance_method ?? 'Uncertainty unavailable'],
+        // A shared parallax places both at one distance, so its error does not measure their separation.
+        : (reference ? sharedParallax ? 'Uncertainty unavailable; both share one parallax' : null : star.compact?.distance_method) ?? 'Uncertainty unavailable'],
   }
 }
 
@@ -148,19 +192,36 @@ function lightFact(distancePc: number, errorPc: number | null): Fact {
   return { title: 'Light we see left in', icon: CalendarClock, value: `${step > 1 ? '~' : ''}${value}`, unit, notes: [`${number(years)} years in transit`] }
 }
 
-function radialFact(star: Star, unit: DistanceUnit, comparing: boolean): Fact {
-  const velocity = galacticVelocityToWorld(star)
-  const observed = star.radial_velocity_observation
-  const raw = star.raw_astrometry
-  const source = radialVelocitySource(star)?.record.raw_astrometry
-  const speed = radialVelocityKms(star)
-  const fact = { title: 'Radial velocity', icon: ArrowLeftRight }
-  if (speed === null) {
-    return { ...fact, value: MISSING_VALUE, unit: '', notes: [raw ? 'Radial velocity unavailable; only motion across the sky is measured.' : 'Motion data unavailable.'] }
+function radialFact(star: Star, reference: Star | null, unit: DistanceUnit, comparing: boolean): Fact {
+  const fact = { title: `Radial velocity${reference ? ` from ${reference.name}` : ''}`, icon: ArrowLeftRight }
+  const unavailable = (object: Star) => {
+    const note = object.raw_astrometry ? 'radial velocity unavailable; only motion across the sky is measured.' : 'motion data unavailable.'
+    return { ...fact, value: MISSING_VALUE, unit: '', notes: [reference ? `${object.name}: ${note}` : note[0]!.toUpperCase() + note.slice(1)] }
   }
-  const error = velocity ? raw?.radial_velocity_error_kms ?? source?.radial_velocity_error_kms : observed ? observed.error_kms : source?.radial_velocity_error_kms
-  const scope = velocity ? spaceMotionForStar(star).systemicMotion ? 'System bulk motion' : '' : observed ? 'Includes orbital motion' : 'System velocity'
-  const closest = closestApproach(star)
+  let speed: number | null
+  let error: number | null | undefined
+  let scope: string
+  if (reference) {
+    // Both space velocities are needed to find how fast the separation changes.
+    const relative = relativeRadialVelocity(star, reference)
+    if (!relative) return unavailable(galacticVelocityToWorld(star) ? reference : star)
+    if (relative.speed === null) {
+      const note = sunRelativeMetrics(star, reference).distancePc === 0 ? `Same catalog position as ${reference.name}` : `Shares one catalog motion with ${reference.name}; orbital motion is not modeled`
+      return { ...fact, value: MISSING_VALUE, unit: '', notes: [note] }
+    }
+    speed = relative.speed
+    error = relative.error
+    scope = [star, reference].some((object) => spaceMotionForStar(object).systemicMotion) ? 'System bulk motion' : ''
+  } else {
+    const velocity = galacticVelocityToWorld(star)
+    const observed = star.radial_velocity_observation
+    const source = radialVelocitySource(star)?.record.raw_astrometry
+    speed = radialVelocityKms(star)
+    if (speed === null) return unavailable(star)
+    error = velocity ? star.raw_astrometry?.radial_velocity_error_kms ?? source?.radial_velocity_error_kms : observed ? observed.error_kms : source?.radial_velocity_error_kms
+    scope = velocity ? spaceMotionForStar(star).systemicMotion ? 'System bulk motion' : '' : observed ? 'Includes orbital motion' : 'System velocity'
+  }
+  const closest = closestApproach(star, reference ?? undefined)
   const scale = unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
   const when = closest && rounded(Math.abs(closest.years), coarseStep(closest.years, closest.yearsError))
   const where = closest && `${rounded(closest.distancePc * scale, coarseStep(closest.distancePc * scale, closest.distanceErrorPc * scale))} ${unit}`
@@ -179,16 +240,42 @@ function radialFact(star: Star, unit: DistanceUnit, comparing: boolean): Fact {
   }
 }
 
-/** Sun-relative measurements for the selected object and any comparison object; the Sun itself is omitted. */
-export function renderDistanceFacts(card: HTMLElement, selected: Star, sun: Star, colorMode: StarColorMode, unit: DistanceUnit, other?: Star): void {
-  const shown = [selected, ...(other ? [other] : [])].filter((star) => star.id !== sun.id)
+/** Distance from the Sun and its 1σ error: the parallax error when the catalog adopts it, otherwise a catalog error. */
+function sunDistance(star: Star, sun: Star) {
+  const { distancePc } = sunRelativeMetrics(star, sun)
+  const parallax = parallaxDistance(star, distancePc)
+  return { distancePc, errorPc: parallax?.adopted ? parallax.errorPc : star.nebula?.distance_error_pc ?? null }
+}
+
+/**
+ * Distance and radial velocity from the reference, for the selected object and any comparison object;
+ * the reference itself is omitted. The light-travel time always counts from the Sun, where we see it.
+ */
+export function renderDistanceFacts(card: HTMLElement, selected: Star, sun: Star, colorMode: StarColorMode, unit: DistanceUnit, other?: Star, reference = sun): void {
+  const shown = [selected, ...(other ? [other] : [])].filter((star) => star.id !== reference.id)
   const comparing = shown.length > 1
   card.classList.toggle('has-comparison', comparing)
+  const fromSun = reference.id === sun.id
+  const referenceDistance = sunDistance(reference, sun)
   const facts = shown.map((star) => {
-    const { distancePc } = sunRelativeMetrics(star, sun)
-    const parallax = parallaxDistance(star, distancePc)
-    const errorPc = parallax?.adopted ? parallax.errorPc : star.nebula?.distance_error_pc ?? null
-    return [distanceFact(star, distancePc, errorPc, unit), lightFact(distancePc, errorPc), radialFact(star, unit, comparing)]
+    const fromEarth = sunDistance(star, sun)
+    let { distancePc, errorPc } = fromEarth
+    const [raw, referenceRaw] = [star.raw_astrometry, reference.raw_astrometry]
+    const sharedParallax = Boolean(raw && referenceRaw && raw.parallax_mas === referenceRaw.parallax_mas && raw.parallax_error_mas === referenceRaw.parallax_error_mas)
+    if (!fromSun) {
+      distancePc = sunRelativeMetrics(star, reference).distancePc
+      // Each distance error lies along its line of sight; only its share along the separation counts.
+      const separation = galacticToWorld(star).sub(galacticToWorld(reference)).normalize()
+      errorPc = errorPc === null || referenceDistance.errorPc === null || sharedParallax ? null : Math.hypot(
+        errorPc * galacticToWorld(star).normalize().dot(separation),
+        referenceDistance.errorPc * galacticToWorld(reference).normalize().dot(separation),
+      )
+    }
+    return [
+      distanceFact(star, fromSun ? null : reference, distancePc, errorPc, unit, sharedParallax),
+      lightFact(fromEarth.distancePc, fromEarth.errorPc),
+      radialFact(star, fromSun ? null : reference, unit, comparing),
+    ]
   })
   const container = card.querySelector<HTMLElement>('#distance-facts')!
   container.hidden = shown.length === 0

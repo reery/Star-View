@@ -11,6 +11,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Ancient stories, modern borders', text: 'Many northern constellations come from Greek and older Babylonian traditions. Southern ones were mostly added by European navigators in the 1500s–1700s. The International Astronomical Union fixed the 88 in 1922 and drew their official borders in 1930. Many cultures have their own very different skies.' },
     ],
     deeper: 'Hydra has the largest area and Crux the smallest. Star patterns such as the Big Dipper are called asterisms when they are not official constellations. Motions of the stars will slowly distort every pattern over tens of thousands of years.',
+    tools: ['constellations', 'motion'],
     related: ['celestial-sphere', 'right-ascension', 'declination', 'star-names', 'proper-motion'],
   },
   'celestial-sphere': {

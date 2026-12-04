@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parseStarCatalog } from './catalog'
 import type { Star } from './catalog-model'
-import { closestApproach, distanceGeometry, parallaxDistance } from './distance-comparison'
+import { closestApproach, distanceGeometry, parallaxDistance, relativeRadialVelocity } from './distance-comparison'
 import { catalogSourceUrl } from './test-support/catalog-source'
 
 function star(id: string, x: number, y: number, z: number): Star {
@@ -72,6 +72,24 @@ describe('distance card measurements', () => {
     expect(galactic.distancePc).toBeCloseTo(distanceGeometry(transverse, byId('sun'), 500_000, 'solar').distancePc, 6)
     const proxima = byId('proxima-centauri')
     expect(closestApproach({ ...proxima, x_pc: proxima.x_pc * 1.1, y_pc: proxima.y_pc * 1.1, z_pc: proxima.z_pc * 1.1 })).toBeNull()
+  })
+
+  it('measures radial velocity and closest approach from a non-Sun origin', () => {
+    const selected = { ...star('selected', 3, 4, 0), vx_kms: 10, vy_kms: 0, vz_kms: 0 }
+    const origin = (vx: number) => ({ ...star('origin', 0, 4, 0), vx_kms: vx, vy_kms: 0, vz_kms: 5 })
+    expect(relativeRadialVelocity(selected, origin(1))!.speed).toBeCloseTo(9, 9)
+    expect(relativeRadialVelocity(selected, origin(20))!.speed).toBeCloseTo(-10, 9)
+    expect(relativeRadialVelocity(selected, { ...origin(1), vx_kms: null })).toBeNull()
+    const [alpha, barnard, proxima] = [byId('alpha-centauri-a'), byId('barnards-star'), byId('proxima-centauri')]
+    expect(relativeRadialVelocity(alpha, barnard)!.speed).toBeCloseTo(relativeRadialVelocity(barnard, alpha)!.speed!, 9)
+    expect(relativeRadialVelocity(alpha, barnard)!.error).toBeGreaterThan(0)
+    // Components sharing one catalog motion have no measured relative velocity.
+    expect(relativeRadialVelocity(alpha, byId('alpha-centauri-b'))!.speed).toBeNull()
+    const encounter = closestApproach(barnard, proxima)!
+    expect(encounter.years).toBeCloseTo(closestApproach(proxima, barnard)!.years, 6)
+    expect(encounter.years).toBeGreaterThan(4_000)
+    expect(encounter.years).toBeLessThan(5_000)
+    expect(encounter.distancePc).toBeLessThan(distanceGeometry(barnard, proxima).distancePc)
   })
 
   it('adopts the parallax error only when the catalog distance lies within it', () => {

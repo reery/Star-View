@@ -435,7 +435,7 @@ def build():
                           f"the inverse Gaia parallax of an open cluster SIMBAD lists the star in (membership at least {landmarks.CLUSTER_MIN_MEMBERSHIP} percent, cluster parallax corrected by the release's "
                           f"global zero-point and agreeing with the star's within {landmarks.CLUSTER_AGREEMENT_SIGMA} sigma) is adopted; failing that, the star's own Hipparcos 2007 parallax (van Leeuwen 2007) "
                           "replaces it where more precise, the replaced parallax kept under adoptedDistance.parallaxReview. A reviewed Gaia DR4 parallax "
-                          "(catalog-work/gaia-dr4/adopted-parallaxes-20261203.json, bias-corrected) replaces SIMBAD's before any of these, also kept under parallaxReview; "
+                          "(catalog-work/gaia-dr4/adopted-parallaxes-20261203.json and adopted-parallaxes-20261204.json, bias-corrected) replaces SIMBAD's before any of these, also kept under parallaxReview; "
                           "FLAME values, which used the replaced parallax, are then not adopted. Reviewed literature distances "
                           "(catalog-work/landmark-stars/distance-overrides.csv) take precedence over all of these.",
         "radialVelocityPolicy": f"SIMBAD's compiled radial velocity, unless it lies more than {RV_CONTRADICTION_KMS} km/s from the median of at least two other SIMBAD measurements "

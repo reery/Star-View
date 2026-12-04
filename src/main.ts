@@ -1,4 +1,5 @@
 import { SaveCheck } from 'lucide'
+import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
 import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
@@ -31,6 +32,7 @@ import { radialVelocitySource, specValues, type SpecValue } from './spec-values'
 import { GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center-layer'
 import { starInfoAvailable } from './star-info-availability'
 import type { HrMagnitudeMode } from './hr-diagram'
+import type { GlossaryTool } from './glossary'
 import { hrCardAvailable, spectralReference } from './spectral-properties'
 import { positionCardHeaderTooltips } from './card-header-tooltips'
 import { EARTH_MASS_SOLAR, JUPITER_MASS_SOLAR, massCardAvailable } from './mass-properties'
@@ -50,7 +52,9 @@ import {
 } from './object-filter'
 import { ObjectList, type ObjectListFilter } from './object-list'
 import { SelectionHistory } from './selection-history'
-import { objectIdFromPath, objectPageTitle, objectPath, type ObjectPage, type ObjectPageAlias } from './object-page'
+import { objectIdFromPath, objectPath, pageTitle, type ObjectPage, type ObjectPageAlias } from './object-page'
+import { constellationPageTitle, constellationSlug, explorePath, exploreRouteFromPath } from './explore-page'
+import { constellationCharts } from './data/constellations'
 import { loadDataShardEntry } from './data-shards'
 import { appendConstellationContent } from './constellation-card-content'
 import { initializeToolbarTouch } from './toolbar-touch'
@@ -366,8 +370,13 @@ attachPopoverTooltip(element<HTMLButtonElement>('spaceship-help'), element('spac
 let constellationBrowser: ReturnType<typeof import('./constellation-browser').initializeConstellationBrowser> | undefined
 let topLists: ReturnType<typeof import('./top-lists').initializeTopLists> | undefined
 let graphs: ReturnType<typeof import('./graphs').initializeGraphs> | undefined
+// The direction globe in Graphs turns with the scene camera.
+let cameraOrientation: Quaternion | undefined
 let orbitTool: ReturnType<typeof import('./orbit-tool').initializeOrbitTool> | undefined
 let pendingOrbitPair: BinaryPair | undefined
+// A glossary link opens Graphs or Top lists at this graph or list once the card has loaded.
+let pendingGraphSection: string | undefined
+let pendingTopList: string | undefined
 let orbitToolSystems: Promise<ReadonlyMap<string, StarSystem>> | undefined
 let graphFilter: ObjectListFilter | null = null
 /** The objects the Objects list shows, and while its filter is on, their ids and the map predicate limiting the 3D view to them. */
@@ -433,6 +442,14 @@ let starSystems: ReadonlyMap<string, StarSystem> = new Map()
 let activeCatalogId = ''
 // An /objects/<id> link selects that object once its catalog is loaded; the URL then follows the selection.
 const routedObjectId = objectIdFromPath(location.pathname)
+// A /lists/<id> or /constellations/<slug> link opens that Explore card; the URL names it while it is open.
+const routedExplorePage = exploreRouteFromPath(location.pathname)
+const routedPath = routedObjectId !== null ? objectPath(routedObjectId) : routedExplorePage ? explorePath(routedExplorePage.kind, routedExplorePage.id) : '/'
+type ExplorePanel = 'top-lists' | 'constellations'
+let explorePage: { panel: ExplorePanel; path: string; title: string } | null = routedExplorePage
+  && { panel: routedExplorePage.kind === 'lists' ? 'top-lists' : 'constellations', path: routedPath, title: document.title }
+// The start page keeps its URL until an object link or the visitor selects an object.
+let routeFollowsSelection = routedObjectId !== null
 let selectedId: string | null = routedObjectId ?? 'sirius-a'
 let observerId = routedObjectId ?? 'sirius-a'
 // A locked visibility base ignores selection changes; unlocking returns to the last selected object.
@@ -670,7 +687,7 @@ try {
 } catch {}
 // While locked, these cards move the 3D view center so the scene stays visible: left of them on desktop,
 // above them on phones, where they shrink to the lower part of the screen.
-const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter']
+const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter', 'tools']
 
 function selectedStarAvailable(id: string): boolean {
   return starIndex.has(id)
@@ -820,6 +837,10 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
     if (glossary) glossary.open()
     else void loadGlossaryPanel()
   }
+  if ((name === 'constellations' || name === 'top-lists') && !open && explorePage?.panel === name) {
+    explorePage = null
+    syncRoute()
+  }
   if (name === 'constellations') {
     if (!open) constellationBrowser?.close()
     else if (constellationBrowser) constellationBrowser.open()
@@ -827,12 +848,16 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
   }
   if (name === 'top-lists' && open) {
     setActiveIndicator('top-lists-active', false)
-    if (topLists) topLists.open()
-    else void loadTopListsPanel()
+    if (topLists) {
+      topLists.open(pendingTopList)
+      pendingTopList = undefined
+    } else void loadTopListsPanel()
   }
   if (name === 'graphs' && open) {
-    if (graphs) graphs.open()
-    else void loadGraphsPanel()
+    if (graphs) {
+      graphs.open(pendingGraphSection)
+      pendingGraphSection = undefined
+    } else void loadGraphsPanel()
   }
   if (name === 'neighborhood' && open) {
     // Opening starts a neighborhood around the selection; an active one keeps its center.
@@ -926,6 +951,38 @@ function openToolsMenu(): void {
   menu.querySelector<HTMLButtonElement>('[role="menuitem"]')!.focus({ preventScroll: true })
 }
 
+/** Opens what a glossary article links to: a tool, an Explore card, or one graph, paint setting, wavelength band or top list in its card. */
+function openGlossaryTool(tool: GlossaryTool): void {
+  const [kind, id] = tool.split(':') as [string, string | undefined]
+  if (kind === 'orbit') return openOrbitTool()
+  if (kind === 'graph' || kind === 'list') {
+    const name = kind === 'graph' ? 'graphs' : 'top-lists'
+    // Opening the card, or a module still loading, takes the graph or list from here.
+    if (kind === 'graph') pendingGraphSection = id
+    else pendingTopList = id
+    if (!panelIsOpen(name)) togglePanel(name)
+    else if (kind === 'graph' && graphs) {
+      graphs.open(id)
+      pendingGraphSection = undefined
+    } else if (kind === 'list' && topLists) {
+      topLists.open(id)
+      pendingTopList = undefined
+    }
+    return
+  }
+  const name = kind === 'paint' ? 'paint' : kind === 'band' ? 'wavelength' : kind as 'motion' | 'constellations' | 'neighborhood' | 'wavelength'
+  if (!panelIsOpen(name)) togglePanel(name)
+  if (kind === 'band') setWavelengthBand(id as WavelengthBandId)
+  if (kind !== 'paint') return
+  // The setting opens and turns on through its own buttons, as if clicked.
+  const setting = element('paint-settings').querySelector<HTMLElement>(`[data-paint-setting="${id}"]`)!
+  const expand = setting.querySelector<HTMLButtonElement>('.paint-setting-expand')!
+  if (expand.getAttribute('aria-expanded') !== 'true') expand.click()
+  const toggle = setting.querySelector<HTMLButtonElement>('.paint-setting-toggle')!
+  if (toggle.getAttribute('aria-pressed') !== 'true') toggle.click()
+  setting.scrollIntoView({ block: 'nearest' })
+}
+
 async function loadGlossaryPanel(): Promise<void> {
   const result = await loadWithRecovery(element('glossary-panel').querySelector<HTMLElement>('.glossary-body')!,
     () => import('./glossary'), {
@@ -934,7 +991,7 @@ async function loadGlossaryPanel(): Promise<void> {
       focusTarget: element('glossary-close'), onChange: syncPanelLayout,
     })
   if (!result || glossary) return
-  glossary = result.value.initializeGlossary(events.signal, () => openOrbitTool())
+  glossary = result.value.initializeGlossary(events.signal, openGlossaryTool)
   if (pendingGlossaryTerm) glossary.show(pendingGlossaryTerm)
   pendingGlossaryTerm = undefined
 }
@@ -961,9 +1018,11 @@ async function loadConstellationsPanel(): Promise<void> {
     focusTarget: element('constellations-close'), onChange: syncPanelLayout,
   }))
   if (!result || constellationBrowser) return
+  const routedName = routedExplorePage?.kind === 'constellations' ? [...constellationCharts.keys()].find((name) => constellationSlug(name) === routedExplorePage.id) : undefined
   constellationBrowser = result.value.initializeConstellationBrowser(events.signal,
-    () => ({ objects: stars, colorMode: starColorMode, starLook: { style: starStyle, brightness: starBrightness }, distanceUnit, onSelect: (object) => { void selectConstellationStar(object) } }),
-    starById(selectedId)?.constellation ?? undefined)
+    () => ({ objects: stars, colorMode: starColorMode, starLook: { style: starStyle, brightness: starBrightness }, distanceUnit, onSelect: (object) => { void selectConstellationStar(object) },
+      onShow: (name) => showExplorePage('constellations', explorePath('constellations', constellationSlug(name)), constellationPageTitle(name)) }),
+    routedName ?? starById(selectedId)?.constellation ?? undefined)
   constellationBrowser.open()
 }
 
@@ -975,8 +1034,10 @@ async function loadTopListsPanel(): Promise<void> {
       focusTarget: element('top-lists-close'), onChange: syncPanelLayout,
     })
   if (!result || topLists) return
-  topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit, onSelect: (object) => { void selectTopListObject(object) } }))
-  topLists.open()
+  topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit, onSelect: (object) => { void selectTopListObject(object) },
+    onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }), routedExplorePage?.kind === 'lists' ? routedExplorePage.id : undefined)
+  topLists.open(pendingTopList)
+  pendingTopList = undefined
 }
 
 async function loadGraphsPanel(): Promise<void> {
@@ -988,12 +1049,17 @@ async function loadGraphsPanel(): Promise<void> {
     focusTarget: element('graphs-close'), onChange: syncPanelLayout,
   }))
   if (!result) return
-  initializeGraphs(result.value).open()
+  initializeGraphs(result.value).open(pendingGraphSection)
+  pendingGraphSection = undefined
 }
 
 function initializeGraphs(module: typeof import('./graphs')): NonNullable<typeof graphs> {
-  return graphs ??= module.initializeGraphs(events.signal,
-    () => ({ items: objectList.mapItems(baseObjectListFilter()), onFilter: setGraphFilter, sun: starById('sun'), reference: starById(referenceId), referenceName: starById(referenceId)?.name ?? 'Sun', systems: starSystems, distanceUnit, colorMode: starColorMode }))
+  if (graphs) return graphs
+  graphs = module.initializeGraphs(events.signal,
+    () => ({ items: objectList.mapItems(baseObjectListFilter()), onFilter: setGraphFilter, sun: starById('sun'), reference: starById(referenceId), referenceName: starById(referenceId)?.name ?? 'Sun', systems: starSystems, distanceUnit, colorMode: starColorMode,
+      lock: () => { if (!lockedPanels.has('graphs')) togglePanelLock('graphs') } }))
+  if (cameraOrientation) graphs.turn(cameraOrientation)
+  return graphs
 }
 
 /** Prefer the loaded record of a merged identity; otherwise add the listed catalog record. */
@@ -1659,7 +1725,7 @@ async function toggleMassCard(): Promise<void> {
 
 let distanceReference: 'origin' | 'sun' = 'origin'
 let distanceYears = 0
-// The Sun-relative facts don't change with the timeline, so they render only when their inputs do.
+// The facts don't change with the timeline, so they render only when their inputs do.
 let distanceFactsKey = ''
 let distanceCardModule: typeof import('./distance-comparison') | undefined
 
@@ -1688,13 +1754,14 @@ function renderDistanceCard(star: Star): void {
   const reference = referenceMode === 'sun' ? sun : origin
   distanceCardModule.renderDistanceComparison(element<HTMLCanvasElement>('distance-comparison'), star, reference, starColorMode, distanceUnit, distanceYears, motionFrame, other)
   // Uncertainties and radial velocities arrive with the details.
-  for (const object of other ? [star, other] : [star]) {
+  const measured = [...new Set([star, other ?? reference])].filter((object) => object.id !== sun.id)
+  for (const object of measured) {
     if (!starDetailsLoaded(object)) void loadStarDetails(object).then(refreshDistanceCard, (error: unknown) => console.error('Could not load source details.', error))
   }
-  const factsKey = [star.id, other?.id, distanceUnit, starColorMode, starDetailsLoaded(star), other && starDetailsLoaded(other)].join('|')
+  const factsKey = [star.id, other?.id, reference.id, distanceUnit, starColorMode, ...measured.map(starDetailsLoaded)].join('|')
   if (factsKey !== distanceFactsKey) {
     distanceFactsKey = factsKey
-    distanceCardModule.renderDistanceFacts(element('distance-card'), star, sun, starColorMode, distanceUnit, other)
+    distanceCardModule.renderDistanceFacts(element('distance-card'), star, sun, starColorMode, distanceUnit, other, reference)
   }
   syncObjectTypeLayout()
 }
@@ -3420,14 +3487,27 @@ function selectStar(id: string | null, recordHistory = true): void {
   if (releaseConstellationSystems()) void switchCatalog(activeCatalogId, true)
 }
 
-/** Names the selected object in the URL and title without adding browser history entries. */
+/** Names the selected object in the URL and title, unless an Explore card is open. */
 function syncObjectRoute(): void {
-  const star = starById(selectedId)
-  const path = star ? objectPath(star.id) : '/'
+  routeFollowsSelection = true
+  syncRoute()
+}
+
+/** An open Explore card names its page in the URL and title. */
+function showExplorePage(panel: ExplorePanel, path: string, name: string): void {
+  if (!panelIsOpen(panel)) return
+  explorePage = { panel, path, title: pageTitle(name) }
+  syncRoute()
+}
+
+/** Names the open Explore page, or else the selection, in the URL and title without adding browser history entries. */
+function syncRoute(): void {
+  const star = routeFollowsSelection ? starById(selectedId) : undefined
+  const path = explorePage?.path ?? (star ? objectPath(star.id) : '/')
   if (location.pathname !== path) history.replaceState(history.state, '', `${path}${location.search}${location.hash}`)
-  document.title = star ? objectPageTitle(star.name) : 'Star View'
-  // The Worker's summary describes only the linked object.
-  if (star?.id !== routedObjectId) document.getElementById('object-summary')?.remove()
+  document.title = explorePage?.title ?? (star ? pageTitle(star.name) : 'Star View')
+  // The served summary describes only the linked page.
+  if (path !== routedPath) document.getElementById('page-summary')?.remove()
 }
 
 /** Opens a linked object from its catalog, or the default selection when the link names none. */
@@ -3646,6 +3726,10 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
         if (distancePc !== null && selectedId !== null) renderSelectedDistance(distancePc)
       },
       onViewerDistance: renderViewerDistance,
+      onCameraTurn(orientation) {
+        cameraOrientation = orientation
+        graphs?.turn(orientation)
+      },
       onGridScale: renderGridScale,
       onSpaceship(telemetry) {
         spaceshipTelemetry = telemetry
@@ -4529,6 +4613,8 @@ window.addEventListener('resize', positionBrowserDataDialog, { signal: events.si
 syncFilterInputs()
 renderCatalogRange(initialCatalogId)
 void switchCatalog(initialCatalogId).then(openRoutedObject).then(openLinkedView)
+// An Explore link opens its card at once, while the map loads behind it.
+if (explorePage) togglePanel(explorePage.panel)
 if (catalogErrors.length) catalogError(catalogErrors.join('\n'))
 
 element('object-search').addEventListener('focus', () => void prepareObjectSearch(), { signal: events.signal })
@@ -4795,7 +4881,7 @@ element('neighborhood-clear').addEventListener('click', () => {
 function setGraphsCompact(compact: boolean): void {
   element('control-dock').toggleAttribute('data-graphs-compact', compact)
   const button = element('graphs-width')
-  const label = `${compact ? 'Widen' : 'Shrink'} graphs card width`
+  const label = `${compact ? 'Enlarge' : 'Shrink'} graphs card`
   button.setAttribute('aria-expanded', String(!compact))
   button.setAttribute('aria-label', label)
   button.title = label

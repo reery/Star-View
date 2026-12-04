@@ -9,6 +9,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Color tells you', text: 'Stars are like hot metal: red is cooler than white, and white is cooler than blue. This feels backward to anyone who thinks of red as hot and blue as cold. A cool red dwarf is about 3,000 K, and a blue O-type star can exceed 30,000 K. Kelvin starts at absolute zero, so K and °C differ by about 273.' },
     ],
     deeper: 'Effective temperature is defined by L = 4πR²σT⁴, using the star’s luminosity and radius. In practice it is usually derived from spectra or colors. It describes the visible layer, not the core, which is far hotter: about 15 million K for the Sun.',
+    tools: ['graph:temperature', 'paint:temperature', 'list:hottest'],
     related: ['black-body', 'spectral-type', 'bolometric-luminosity', 'color-index'],
   },
   mass: {
@@ -20,6 +21,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'How do you weigh a star?', text: 'You cannot put one on a scale, but you can watch it pull on something. The speed and size of an orbit reveal how much mass drives it, so binaries give the most reliable star masses. For single stars, astronomers usually rely on models or on patterns inside the star.' },
     ],
     deeper: 'One solar mass is about 1.988 × 10³⁰ kg. Stars span from about 0.08 M☉ to well over 100 M☉, with R136a1 among the heaviest known. Values in Star View are greyed when they come from models rather than from direct measurements.',
+    tools: ['graph:mass', 'paint:mass'],
     related: ['keplers-laws', 'binary', 'radius', 'modelled-value', 'stellar-evolution'],
   },
   radius: {
@@ -30,6 +32,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Measuring a point of light', text: 'Nearly all stars look like dots even through big telescopes, so sizes are usually calculated. Knowing a star’s power and temperature gives its radius. Astronomers can measure some directly by combining telescopes, or by timing eclipses in binary stars.' },
     ],
     deeper: 'R = √(L / 4πσT⁴), which is the standard route from catalog values. Stars have no sharp edge, so the radius refers to the visible surface, the photosphere. That is a nominal convention, and the very largest stars have fuzzy boundaries with quite uncertain sizes.',
+    tools: ['graph:radius', 'paint:radius', 'list:largest'],
     related: ['mass', 'apparent-size', 'bolometric-luminosity', 'temperature'],
   },
   'photosphere-gravity': {
@@ -49,6 +52,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'A star’s birth certificate', text: 'Metal-rich stars formed later and tend to live in a galaxy’s disk. Metal-poor stars formed earlier and lie mostly in the halo. Giant planets are also found more often around metal-rich stars, a pattern that helped shape ideas about how planets form.' },
     ],
     deeper: 'Written [Fe/H] or [M/H], it compares a star’s ratio to the Sun’s on a logarithmic scale. 0 is solar, +1 is ten times solar, and −1 is one tenth. The units are called dex. By mass, the Sun’s metal content is only about 1.3%.',
+    tools: ['graph:metallicity', 'paint:metallicity', 'list:metallicity'],
     related: ['dex', 'interstellar-medium', 'nuclear-fusion', 'age', 'exoplanet'],
   },
   age: {

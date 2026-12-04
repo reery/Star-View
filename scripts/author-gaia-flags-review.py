@@ -5,6 +5,7 @@ catalog-work/downloads, which is not committed; their hashes are recorded in the
 """
 import collections
 import csv
+import functools
 import hashlib
 import json
 import math
@@ -60,6 +61,18 @@ def read_csv(path):
     return list(csv.DictReader(path.open()))
 
 
+def replaced_parallaxes():
+    """The source parallax of each record whose parallax a reviewed Hipparcos or Gaia DR4 value replaced."""
+    replaced = {}
+    for path in sorted((ROOT / "src/data/catalogs").glob("*/provenance.json")):
+        objects = json.loads(path.read_text())["objects"]
+        for identifier, record in objects.items() if isinstance(objects, dict) else ((record["id"], record) for record in objects):
+            review = ((record.get("adoptedDistance") or {}).get("parallaxReview") or record.get("gaiaDr4Parallax") or {}).get("replaced")
+            if review and review.get("parallaxMas") is not None:
+                replaced.setdefault(identifier, float(review["parallaxMas"]))
+    return replaced
+
+
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -111,15 +124,32 @@ def minimum_total_mass(row):
     return 1.036e-7 * (first + second) ** 3 * period * (1 - (number(row["eccentricity"]) or 0) ** 2) ** 1.5
 
 
+def circularization_problem(period, eccentricity):
+    if any(eccentricity > limit and period < below for below, limit in CIRCULAR_ORBITS):
+        return f"An eccentricity of {eccentricity:.2f} is implausible for a {period:.2f}-day orbit, which tides should have circularized."
+    return None
+
+
+@functools.cache
+def msc_separations():
+    """MSC pair separations in arcseconds by (WDS, primary label, secondary label)."""
+    tables = json.loads((ROOT / "catalog-work/star-systems/catalog-companions-msc.json").read_text())["tables"]
+    separations = {}
+    for line in tables["sys.tsv"]:
+        fields = [field.strip() for field in line.split("|")]
+        if number(fields[7]) and fields[8] in ('"', "m"):
+            separations[tuple(fields[:3])] = number(fields[7]) / (1000 if fields[8] == "m" else 1)
+    return separations
+
+
 def double_lined_problem(row, spectral_type, gaia_ids, name):
     """Why a double-lined Gaia orbit cannot be added automatically, or None."""
     if len(gaia_ids) != 1:
         return "Its identity lists several Gaia sources."
     if re.search(r"(\s|\d)[A-C][a-z]?$", name):
         return "It is already a component of a wider pair, so this orbit needs a reviewed hierarchy."
-    period, eccentricity = number(row["period"]), number(row["eccentricity"]) or 0
-    if any(eccentricity > limit and period < below for below, limit in CIRCULAR_ORBITS):
-        return f"An eccentricity of {eccentricity:.2f} is implausible for a {period:.2f}-day orbit, which tides should have circularized."
+    if problem := circularization_problem(number(row["period"]), number(row["eccentricity"]) or 0):
+        return problem
     limit = MAXIMUM_PAIR_MASS.get((spectral_type or "")[:1].upper())
     mass = minimum_total_mass(row)
     if mass is None:
@@ -160,6 +190,8 @@ def main():
     merged = {identifier for identifier, identity in identities.items()
               if sum(bool(re.fullmatch(r"HIP \d+", name)) for name in identity.get("designations", [])) > 1 or len(gaia_sets[identifier]) > 1}
     cluster_ids = {row["id"] for row in read_csv(ROOT / "catalog-work/famous-cluster-stars/retired-catalog/stars.csv")}
+    # The identity check compares Gaia with the row's own source parallax: a reviewed replacement may rightly disagree with Gaia DR3.
+    source_parallaxes = replaced_parallaxes()
     adopted, held = {}, {}
     for identifier, row in sorted(rows.items()):
         gaia, hip = objects.get(identifier, (None, None))
@@ -183,10 +215,12 @@ def main():
             held[identifier] = "No parallax to convert the change into a velocity."
         elif gaia not in gaia_rows:
             held[identifier] = "Its Gaia flags were not part of the download."
-        elif abs(float(row["parallax_mas"]) / (number(gaia_rows[gaia]["parallax"]) or math.inf) - 1) > PARALLAX_TOLERANCE:
+        elif abs(source_parallaxes.get(identifier, float(row["parallax_mas"])) / (number(gaia_rows[gaia]["parallax"]) or math.inf) - 1) > PARALLAX_TOLERANCE:
             held[identifier] = "The row's parallax disagrees with Gaia, so the row may describe another star."
         else:
-            raw = {"ra_deg": float(row["ra_deg"]), "dec_deg": float(row["dec_deg"]), "parallax_mas": float(row["parallax_mas"])}
+            # The transverse velocity uses the distance the position uses (Bailer-Jones, reviewed, cluster or DR4), not the raw parallax.
+            distance = math.hypot(*(float(row[axis]) for axis in ("x_pc", "y_pc", "z_pc")))
+            raw = {"ra_deg": float(row["ra_deg"]), "dec_deg": float(row["dec_deg"]), "parallax_mas": 1000 / distance}
             before = bulk_vector({**raw, "pm_ra_cosdec_masyr": current[0], "pm_dec_masyr": current[1]}, 0)
             after = bulk_vector({**raw, "pm_ra_cosdec_masyr": long_baseline[0], "pm_dec_masyr": long_baseline[1]}, 0)
             if row.get("vx_kms"):
@@ -198,10 +232,10 @@ def main():
             adopted[identifier] = {"hip": hip, "gaiaDr3": gaia, "chi2": number(entry["chi2"]), "previous": list(current),
                 "pm_ra_cosdec_masyr": long_baseline[0], "pm_ra_error_masyr": number(entry["e_pmRAhg"]),
                 "pm_dec_masyr": long_baseline[1], "pm_dec_error_masyr": number(entry["e_pmDEhg"]),
-                "delta_velocity_kms": [round(new - old, 6) for new, old in zip(after, before)]}
+                "delta_velocity_kms": [round(new - old, 6) for new, old in zip(after, before)], "distance_pc": round(distance, 9)}
     MOTION.write_text(json.dumps({"schemaVersion": 1, "reviewedOn": REVIEWED_ON, "sources": {"hgca": sources["hgca"]},
         "reference": "Brandt 2021, ApJS 254, 42; 2021ApJS..254...42B", "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/254/42",
-        "policy": "Adopt the Hipparcos-Gaia long-baseline proper motion when the same Gaia source shows significant acceleration, it differs from the catalog value by more than 1 mas/yr, it lies closer to the independent Hipparcos proper motion than the catalog value does, the row's parallax is within 30 percent of Gaia, and the star does not become implausibly fast. The change in velocity uses the row's own parallax, so its radial velocity is unaffected.",
+        "policy": "Adopt the Hipparcos-Gaia long-baseline proper motion when the same Gaia source shows significant acceleration, it differs from the catalog value by more than 1 mas/yr, it lies closer to the independent Hipparcos proper motion than the catalog value does, the row's source parallax (before any reviewed replacement) is within 30 percent of Gaia, and the star does not become implausibly fast. The change in velocity uses the row's adopted distance, the one its position uses, and leaves its radial velocity unaffected; distance_pc records that distance, and a record placed at another distance scales the change with it.",
         "objects": adopted, "held": held}, indent=1) + "\n")
 
     identity_sets = [json.loads((ROOT / path).read_text())["systems"] for path in ("src/data/stellar-system-identities.json",)]
@@ -233,6 +267,17 @@ def main():
                 reason = "Two Gaia sources without astrometry to compare the separation with the orbit."
             elif separation > MAXIMUM_SEPARATION_RATIO * orbit_axis_au(period):
                 reason = f"The pair is {separation:.0f} AU apart, far wider than this {period:.1f}-day orbit, which points to a hidden inner companion."
+        else:
+            # Components that share one Gaia source or lack their own: MSC's measured separation of the pair.
+            separation = msc_separations().get((system["id"].removeprefix("msc-"), *(component.get("label") for component in components)))
+            parallax = number(rows.get(components[0]["starId"], {}).get("parallax_mas"))
+            if separation and parallax and parallax > 0 and separation * 1000 / parallax > MAXIMUM_SEPARATION_RATIO * orbit_axis_au(period):
+                reason = (f"MSC places the pair {separation:g}\" ({separation * 1000 / parallax:.0f} AU) apart, far wider than this {period:.1f}-day orbit, "
+                          "which points to a hidden inner companion.")
+        if not reason:
+            reason = (circularization_problem(period, number(best["eccentricity"]) or 0)
+                      or ("SB9 gives a different period, so this may be another pair or a spurious solution."
+                          if sb9_period_conflict(identities.get(components[0]["starId"], {}), period) else None))
         if reason:
             held_orbits.append({"systemId": system["id"], "name": system["name"], "solution": best["nss_solution_type"], "periodDays": period, "reason": reason})
             continue
@@ -294,7 +339,7 @@ def main():
         distances.append({"id": identifier, "name": row["name"], "gaiaParallaxMas": values[0], "hipparcosParallaxMas": values[2], "ruwe": number(flags["ruwe"]),
                           "distanceGapPercent": round(abs(1 / values[0] - 1 / values[2]) * values[0] * 100)})
     REVIEW.write_text(json.dumps({"schemaVersion": 1, "reviewedOn": REVIEWED_ON, "sources": sources,
-        "orbitPolicy": "Gaia DR3 orbits attach to a system only when its two components share one Gaia source or sit close enough for the orbit to describe them. Plain OrbitalTargetedSearch solutions are not adopted.",
+        "orbitPolicy": "Gaia DR3 orbits attach to a system only when its two components share one Gaia source or sit close enough for the orbit to describe them, judged by their own astrometry or else by MSC's measured separation (at most ten times the orbit's size). Orbits whose eccentricity tides rule out for their period, or whose period contradicts an SB9 orbit of the star, are held. Plain OrbitalTargetedSearch solutions are not adopted.",
         "orbits": adopted_orbits, "heldOrbits": held_orbits, "singleStarOrbits": sorted_singles,
         "distancesForGaiaDr4": sorted(distances, key=lambda item: -item["distanceGapPercent"])}, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(adopted)} proper motions adopted, {len(held)} held; {len(adopted_orbits)} orbits adopted, {len(held_orbits)} held; "

@@ -45,7 +45,9 @@ are recorded in the outputs, `src/data/long-baseline-motion.json` and
   acceleration (χ² > 11.8), the shift exceeds 1 mas/yr, the value lies closer to the
   independent Hipparcos proper motion than the catalog value does, the row's parallax
   is within 30% of Gaia, and the star does not become implausibly fast. The velocity
-  changes only by the proper-motion term. The old value stays in the notes. Single
+  changes only by the proper-motion term, at the row's adopted distance (the one its
+  position uses). The file records that distance as `distance_pc`, and a record placed
+  at another distance scales the change with it. The old value stays in the notes. Single
   stars change through `supplementLongBaselineMotion`, system members through the
   companion pool. Members with reviewed common motion keep it.
 - **Held:** `held` in the motion file gives each star's reason. Reviewed cluster members
@@ -853,8 +855,61 @@ DR4. Both now use the adopted distance.
   - Many MSC components still carry their own rounded MSC proper motion while sharing the system
     velocity. This is by design, so members do not drift apart.
   - About 100 catalog rows adjust their velocity for a long-baseline proper motion using the row's
-    own parallax, not its adopted distance.
+    own parallax, not its adopted distance. Fixed on 2026-12-04; see below.
   - 16 Sgr's velocity still uses the 3.7 kpc Bailer-Jones distance, while MSC places it at 2.1 kpc.
+    Fixed on 2026-12-04; see below.
+
+## Long-baseline velocities, low-S/N distances and 16 Sgr (2026-12-04)
+
+- **Long-baseline velocity change at the adopted distance.** `author-gaia-flags-review.py` computed
+  the velocity change of a long-baseline proper motion from the row's raw parallax. The stored
+  changes were also stale wherever a reviewed Hipparcos or DR4 parallax had since replaced a row's
+  parallax. Each change in `src/data/long-baseline-motion.json` is now computed at the row's adopted
+  distance, which is recorded as `distance_pc`. `supplementLongBaselineMotion` and the companion pool
+  scale the change by the record's current distance divided by `distance_pc`, so later distance
+  changes no longer leave it stale.
+  - The set of adoptions and holds is unchanged. Of 1,432 entries, 1,415 changed, 13 of them by
+    1 km/s or more (HD 117919, HD 203338, Xamidimura, Saclateni, Xi Pav and others).
+- **`author-gaia-flags-review.py` reruns safely again.** A rerun now reproduces the reviewed state:
+  - The proper-motion identity check ("row parallax within 30% of Gaia DR3") had started to compare
+    reviewed Hipparcos and DR4 parallaxes with Gaia DR3, which would have dropped 9 adoptions
+    (Xamidimura, Saclateni, Xi Pav, HD 150608 …). It now uses the row's source parallax, the one a
+    reviewed value replaced (`adoptedDistance.parallaxReview` or `gaiaDr4Parallax` in provenance).
+  - At today's distances HD 135345 (541 pc, Hipparcos) now qualifies for its long-baseline proper
+    motion (speed 26 → 34 km/s). It had been held only because the change was computed at its former
+    Gaia distance. VY CMa, added since, is held because it is not in the download.
+  - System orbits now pass the same plausibility checks as double-lined adoptions. An eccentricity
+    that tides rule out for the period holds the orbit, and so does a period that contradicts an SB9
+    orbit of the star. Components without astrometry of their own are judged by MSC's measured
+    separation, at most ten times the orbit's size.
+    - Of the four systems created since 2026-11-07 that have a Gaia orbit, only CD-35 2947
+      (astrometric, 1,013 d) is adopted.
+    - V883 Cen (e 0.45 at 0.92 d), 72 Psc (MSC A–C 167.6″; SB9 gives Aa1,Aa2 50.4 d) and HD 54958
+      (MSC A–B 0.81″, 37 AU; MSC calls its SB1 orbit of Aa,Ab suspect) are held.
+    - None of the 34 earlier orbits changed.
+- **Gaia DR4 for low-S/N distances** (`gaia-dr4/low-snr-distances.py`, decided 2026-12-04). There are
+  47 naked-eye and Western stars whose distance rested on their own parallax with S/N below 5. They
+  went through the pilot's approved identity and quality rules. The selection is frozen in
+  `gaia-dr4/adopted-parallaxes-20261204.json`, which `catalog_sources/gaia_dr4.py` reads with the
+  2026-12-03 file.
+  - **Adopted: 16** clean DR4 parallaxes (RUWE < 1.4 or NSS significance ≥ 5, S/N ≥ 5, more
+    precise). Supergiants are included, because their replaced distances came from the same Gaia
+    astrometry, only noisier. The largest moves: HD 129092 from 5,320 to 517 pc (M_V −7.2 → −2.2,
+    which fits B3IV; speed 363 → 37 km/s), V450 Sct from 3,481 to 649 pc, HD 47240 from 4,104 to
+    1,788 pc, HD 100198 from 5,885 to 3,028 pc, Alpha Cam from 1,718 to 1,173 pc and 67 Oph from 377 to 567 pc.
+    McDonald luminosities follow the distance (V450 Sct: 263,900 → 9,171 L☉). HD 186519's MSC
+    members now take the row's precise DR4 distance (733 pc) instead of MSC's 435 pc.
+  - **Held: 12** (RUWE up to 33, or a neighbour's astrometry), among them QS Aql, 47 Cyg, HD 50820 and 16 Sgr.
+    **3** have an ambiguous cross-match and **16** have no DR4 match, 13 of these because they have
+    no Gaia DR3 ID (exact identity only).
+- **16 Sgr: 1,383 pc for the whole system.** A's own parallaxes are unusable: Gaia DR3 0.06 ± 0.32 mas
+  (RUWE 4.9), DR4 1.29 ± 0.22 mas (RUWE 11.8), Hipparcos 2007 −0.43 ± 0.39 mas. The common-proper-
+  motion companion B (6.1″, A3V) has a clean Gaia DR3 parallax, 0.7058 ± 0.0516 mas (RUWE 1.09),
+  corrected by the global zero-point of −0.017 mas. The naked-eye row takes it as a distance override
+  (`landmark-stars/distance-overrides.csv`), and the MSC members A and B take it in
+  `reviewed-msc-parallaxes.json` (whose entries may now carry their own `reviewedOn`).
+  B's DR4 value (0.882 ± 0.020 mas, RUWE 1.46) was not used. Position and velocity now agree:
+  the row and all four members sit at 1,383.5 pc and move at 24 km/s, not 58.
 
 ## WISE 0855-0714 physical review (2026-11-06)
 

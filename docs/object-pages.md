@@ -1,16 +1,22 @@
-# Object pages and the sitemap
+# Object pages, Explore pages and the sitemap
 
 Every catalog and compact-remnant object has a page at `/objects/<id>`, named by its stable catalog ID. The app reads the path at startup and selects that object. An object outside the start catalog loads its catalog the way Explore top lists do. Afterwards the URL and the title follow the selection, without adding browser history entries. The start page stays at `/` until a visitor selects an object.
 
+## Explore pages
+
+Every top list has a page at `/lists/<id>` and every constellation at `/constellations/<slug>` (the lowercase name with hyphens, as in `canis-major`). The app opens that Explore card at startup. While a Top lists or Constellations card is open, the URL and the title name the list or constellation it shows; when the card closes they return to the selection, or to `/` when no object has been linked or selected.
+
+`npm run catalog:generate` writes `src/data/generated/explore-pages.json` (`explorePages` in `scripts/catalogs.ts`) from `src/data/top-lists.json`, the constellation charts and their Info articles. Each page has a description, its text, its tables with values in light-years and links to the object pages, and related pages: the other top lists, or the neighboring constellations. A top list's description is the `description` field in `scripts/author-top-lists.py`; a constellation's is the leading sentences of its Info introduction. The build emits the file for the Worker; the app never loads it. The build also fills the start page's screen-reader summary with a short description of Star View and links to every Explore page (`homeSummary` in `src/explore-page.ts`).
+
 ## Worker
 
-`wrangler.jsonc` routes only `/objects/*` to `worker/index.ts`; all other requests stay static assets, which cost no Worker requests. For each page the Worker:
+`wrangler.jsonc` routes only `/objects/*`, `/lists/*` and `/constellations/*` to `worker/index.ts`; all other requests stay static assets, which cost no Worker requests. An Explore page is filled from `explore-pages.json` (`renderExplorePage` in `src/explore-page.ts`), with its text, tables and related pages as the summary and, for top lists, the ranking as schema.org `ItemList` data. For each object page the Worker:
 
 1. reads the object's entry from the object-page shards (their hashes are listed in `object-page-shards.json`),
 2. fills `index.html` with the object's title, description, canonical URL and Open Graph tags (`renderObjectPage` in `src/object-page.ts`),
-3. adds a screen-reader summary with the key facts, the Info introduction and links to the other system components. The app removes it when another object is selected.
+3. adds a screen-reader summary with the key facts, the Info introduction and links to the other system components. It replaces the start page's summary in `index.html`, and the app removes it once the URL names another page. Summary links stay out of the tab order.
 
-Unknown IDs return the start page with status 404. A record that the map merges into another catalog's record of the same object (for example the constellation catalog's `hip-32349` into `sirius-a`) redirects with 301, so each object has one URL. Pages not listed in the sitemap, and every page on `*.workers.dev`, are sent with `X-Robots-Tag: noindex`. The Worker sets the security headers from `worker/security-headers.ts` itself, the same values that `vite.config.ts` writes to `_headers`.
+Unknown IDs, on object and Explore pages alike, return the start page with status 404. A record that the map merges into another catalog's record of the same object (for example the constellation catalog's `hip-32349` into `sirius-a`) redirects with 301, so each object has one URL. Pages not listed in the sitemap, and every page on `*.workers.dev`, are sent with `X-Robots-Tag: noindex`. The Worker sets the security headers from `worker/security-headers.ts` itself, the same values that `vite.config.ts` writes to `_headers`.
 
 ## Page data
 
@@ -18,7 +24,7 @@ Unknown IDs return the start page with status 404. A record that the map merges 
 
 ## Sitemap
 
-`python3 scripts/author-sitemap.py` (`npm run catalog:sitemap`) writes `public/sitemap.xml`, and `catalog:validate` checks that it is current. Run it after `catalog:generate` whenever objects, articles or top lists change. An object is listed when its card offers more than catalog specs:
+`python3 scripts/author-sitemap.py` (`npm run catalog:sitemap`) writes `public/sitemap.xml`, and `catalog:validate` checks that it is current. Run it after `catalog:generate` whenever objects, articles or top lists change. Every Explore page is listed. An object is listed when its card offers more than catalog specs:
 
 - an Info article,
 - known planets,

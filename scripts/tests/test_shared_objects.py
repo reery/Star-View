@@ -42,7 +42,7 @@ class SharedObjectTests(unittest.TestCase):
             for identifier in record["starIds"]:
                 with self.subTest(identity=key, identifier=identifier):
                     row = {"id": identifier, "name": "catalog display name", "spectral_type": record["spectralType"],
-                           "mass_solar": "19.61", "metallicity_dex": "-0.2", "notes": "old model",
+                           "mass_solar": "19.61", "metallicity_dex": "-0.2", "absolute_mag": "", "notes": "old model",
                            **record["previousValues"][identifier]}
                     provenance = {"physicalObservations": [{"field": "temperature_k", "value": float(row["temperature_k"])}]}
                     adopt_shared_object(row, provenance)

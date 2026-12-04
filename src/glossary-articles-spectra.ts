@@ -12,6 +12,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'The Harvard computers', text: 'The system came from a team of women at Harvard Observatory around 1900. Annie Jump Cannon classified hundreds of thousands of stars by eye, and reordered the letters into today’s sequence. Cecilia Payne then showed in 1925 that the differences come from temperature, and that stars are mostly hydrogen.' },
     ],
     deeper: 'Beyond M come the L, T and Y classes of cooler objects, mostly brown dwarfs. Additions mark oddities: “e” for emission lines, “p” for peculiar, “m” for strong metal lines. Sirius A’s A0mA1Va means its hydrogen lines look like an A0 star’s and its metal lines like an A1 star’s, with a Va luminosity class.',
+    tools: ['graph:spectral-classes'],
     related: ['luminosity-class', 'temperature', 'spectrum', 'hr-diagram', 'star-g'],
   },
   'luminosity-class': {
@@ -21,6 +22,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     sections: [
       { title: 'The classes', text: 'I marks supergiants (with Ia as the brightest), II bright giants, III giants, IV subgiants and V main-sequence dwarfs. VI subdwarfs are also used. Star View uses the numeral to label sub-types: so a star classed K0III appears as a giant, and one classed K0V as a dwarf.' },
     ],
+    tools: ['graph:luminosity-classes'],
     related: ['spectral-type', 'hr-diagram', 'subtype-main-sequence', 'subtype-giant', 'subtype-supergiant'],
   },
   'hr-diagram': {
@@ -32,6 +34,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'A chart of time', text: 'A star moves around the chart as it ages. The Sun will leave the main sequence, climb up to the right as a red giant, then cross to the lower left as a white dwarf. Clusters show this especially well, since all their stars have the same age.' },
     ],
     deeper: 'Observers often plot color index against absolute magnitude instead, which is called a color–magnitude diagram. The Graphs panel and each star’s spectral card in Star View show real catalog stars in this form. A Kiel diagram replaces luminosity with surface gravity, which comes directly from a star’s spectrum.',
+    tools: ['graph:hr-diagram'],
     related: ['subtype-main-sequence', 'stellar-evolution', 'luminosity-class', 'star-cluster', 'absolute-magnitude'],
   },
   spectrum: {
@@ -43,6 +46,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Dark lines, bright lines', text: 'Cool gas in front of a hot source absorbs light, which gives dark lines. Hot, thin gas on its own emits at those same wavelengths, which gives bright lines. Nebulae show bright lines, and most stars show dark ones. Stars with winds or disks can show both.' },
     ],
     deeper: 'Line strengths reveal temperature and chemical makeup. Line shapes reveal pressure, rotation and magnetic fields. Line positions reveal motion through the Doppler effect. The Sun’s lines are often called Fraunhofer lines, after Joseph von Fraunhofer, who mapped them in 1814.',
+    tools: ['wavelength'],
     related: ['spectral-type', 'doppler-effect', 'metallicity', 'black-body'],
   },
   'black-body': {
@@ -67,6 +71,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Finding unseen worlds', text: 'A planet tugs on its star, making it wobble very slightly. In 1995, this wobble revealed 51 Pegasi b, the first planet found around a Sun-like star. Early searches could detect wobbles of about 7 m/s, and Earth’s own pull moves the Sun by only 0.1 m/s, which is the target for the best instruments today.' },
     ],
     deeper: 'For speeds much lower than light, Δλ/λ = v/c. A star moving at 30 km/s shifts a line at 500 nm by only 0.05 nm. Pure motion across the sky gives almost no shift. Near the speed of light, relativity adds further corrections.',
+    tools: ['paint:radial-velocity'],
     related: ['radial-velocity', 'redshift', 'spectrum', 'subtype-spectroscopic-binary', 'exoplanet'],
   },
   redshift: {

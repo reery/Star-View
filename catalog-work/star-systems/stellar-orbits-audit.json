@@ -33,16 +33,16 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "02424de33e28b9fd6350fa78d7b118aed58684fd491ae50766daef5e623287bd"
+      "sha256": "54d6f34d963949ff92b563adf5562da688ee306889a226853c4977bb9990c56c"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "f8f2d46b6545d4b169125f3b38e8b81ebbf4516ac2f93db2919625d821d8159d"
+      "sha256": "897a47f0fe1690015b72598835ba30edac323ef5ea5015b4e4ec659c238124dc"
     }
   ],
   "systemsReviewed": 1643,
-  "systemsWithSolutions": 999,
-  "orbitCount": 1155,
+  "systemsWithSolutions": 1000,
+  "orbitCount": 1156,
   "reconciled": [
     {
       "systemId": "msc-00084+2905",
@@ -5170,10 +5170,6 @@
     {
       "systemId": "spectroscopic-hip-42795",
       "name": "45 Cnc"
-    },
-    {
-      "systemId": "spectroscopic-hip-31072",
-      "name": "CD-35 2947"
     },
     {
       "systemId": "spectroscopic-hip-28820",

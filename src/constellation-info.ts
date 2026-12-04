@@ -1,5 +1,6 @@
 import type { Star } from './catalog-model'
 import { constellationStarObject, type ConstellationChart } from './constellations'
+import { constellationSlug } from './explore-page'
 import type { InfoImage, InfoSource, ObjectInfo } from './object-info-content'
 
 interface ArticleImage { file: string; caption: string; alt: string }
@@ -14,7 +15,7 @@ interface ArticlePayload {
 // Each article is a separate lazy chunk; the glob keys alone tell which constellations have one.
 const articles = import.meta.glob<ArticlePayload>('./data/constellation-info/*.json', { import: 'default' })
 const diagrams = import.meta.glob<string>('./assets/constellations/*.svg', { query: '?url&no-inline', import: 'default', eager: true })
-const articlePath = (name: string) => `./data/constellation-info/${name.toLowerCase().replace(/\s+/g, '-')}.json`
+const articlePath = (name: string) => `./data/constellation-info/${constellationSlug(name)}.json`
 
 export function constellationInfoAvailable(name: string): boolean {
   return articlePath(name) in articles

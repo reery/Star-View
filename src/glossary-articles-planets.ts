@@ -10,6 +10,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Finding what you cannot see', text: 'Planets are far too faint to see directly in most cases, lost in the star’s glare. So they are found through their effect on the star: the wobble they cause, or the dip in starlight when they cross in front of it. Together, these methods have found most known planets.' },
     ],
     deeper: 'A common size between Earth and Neptune has no counterpart in our Solar System. Doppler measurements alone give a minimum mass, written m sin i; transits give the radius. Together they yield a density, a first clue to whether a planet is rocky or gassy.',
+    tools: ['graph:planet-hosts', 'paint:planet-hosts', 'list:planets'],
     related: ['transit', 'habitable-zone', 'radial-velocity', 'inclination'],
   },
   'habitable-zone': {

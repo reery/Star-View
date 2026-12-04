@@ -156,17 +156,20 @@ describe('measured surface gravity', () => {
 })
 
 describe('long-baseline proper motions', () => {
-  const star = (pm: [number, number]) => ({ id: 'hip-test', name: 'Test', notes: 'Note.', vx_kms: 1, vy_kms: 2, vz_kms: 3,
+  const star = (pm: [number, number], distance = 1) => ({ id: 'hip-test', name: 'Test', notes: 'Note.', x_pc: distance, y_pc: 0, z_pc: 0, vx_kms: 1, vy_kms: 2, vz_kms: 3,
     raw_astrometry: { pm_ra_cosdec_masyr: pm[0], pm_dec_masyr: pm[1], astrometry_ref: 'Gaia' } }) as unknown as Star
   it('leaves stars without a reviewed entry unchanged', () => {
     const input = star([1, 2])
     expect(supplementLongBaselineMotion([input])[0]).toBe(input)
   })
   it('replaces the motion of an adopted star and refuses a drifted input', () => {
-    const [id, entry] = Object.entries(longBaselineData.objects).find(([candidate]) => !starComponentIdentity(candidate))! as [string, { previous: number[]; pm_ra_cosdec_masyr: number; delta_velocity_kms: number[] }]
-    const [result] = supplementLongBaselineMotion([{ ...star([entry.previous[0]!, entry.previous[1]!]), id }])
+    const [id, entry] = Object.entries(longBaselineData.objects).find(([candidate]) => !starComponentIdentity(candidate))! as [string, { previous: number[]; pm_ra_cosdec_masyr: number; delta_velocity_kms: number[]; distance_pc: number }]
+    const [result] = supplementLongBaselineMotion([{ ...star([entry.previous[0]!, entry.previous[1]!], entry.distance_pc), id }])
     expect(result!.raw_astrometry!.pm_ra_cosdec_masyr).toBe(entry.pm_ra_cosdec_masyr)
     expect(result!.vx_kms).toBeCloseTo(1 + entry.delta_velocity_kms[0]!, 5)
+    // A star placed twice as far moves twice as fast across the sky for the same proper-motion change.
+    const [farther] = supplementLongBaselineMotion([{ ...star([entry.previous[0]!, entry.previous[1]!], 2 * entry.distance_pc), id }])
+    expect(farther!.vx_kms).toBeCloseTo(1 + 2 * entry.delta_velocity_kms[0]!, 5)
     expect(result!.notes).toContain(String(entry.previous[0]))
     expect(() => supplementLongBaselineMotion([{ ...star([entry.previous[0]! + 1, entry.previous[1]!]), id }])).toThrow(/drifted/)
   })

@@ -19,6 +19,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Looking into the past', text: 'Because light takes time to arrive, you always see a star as it was. Light from Sirius left about 8.6 years ago. Light from Polaris left more than 400 years ago. Look at the Andromeda Galaxy with your own eyes and you are seeing light that started out about 2.5 million years ago.' },
     ],
     deeper: 'One light-year is 9,460,730,472,580.8 km, based on the Julian year of 365.25 days, and equals about 63,241 astronomical units or 0.3066 parsecs. Professional papers usually prefer parsecs, but Star View lets you choose either in Preferences.',
+    tools: ['neighborhood'],
     related: ['parsec', 'astronomical-unit', 'parallax'],
   },
   'astronomical-unit': {

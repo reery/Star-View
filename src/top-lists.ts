@@ -22,6 +22,8 @@ interface TopList extends TableSpec {
 interface TopListOptions {
   distanceUnit: DistanceUnit
   onSelect(object: TopListObject): void
+  // Reports the shown list, whose page the URL names.
+  onShow(id: string, title: string): void
 }
 
 /** Each kind's mark, sized by luminosity class: a vivid spectrum colour, placed so neighbouring kinds stay distinct (red, orange, yellow dwarfs),
@@ -80,7 +82,7 @@ function tableParts() {
   return { table, cols, head: table.createTHead().insertRow(), body: table.createTBody() }
 }
 
-export function initializeTopLists(signal: AbortSignal, options: () => TopListOptions) {
+export function initializeTopLists(signal: AbortSignal, options: () => TopListOptions, initialId?: string) {
   const terms = document.getElementById('top-lists-terms')!
   const heading = document.getElementById('top-lists-title')!
   const cols = document.getElementById('top-lists-cols')!
@@ -93,7 +95,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   const missing = document.getElementById('top-lists-missing')!
   const notes = document.getElementById('top-lists-notes')!
   const scroll = document.getElementById('top-lists-detail')!.querySelector<HTMLElement>('.card-scroll-content')!
-  let selected = lists[0]!
+  let selected = lists.find((list) => list.id === initialId) ?? lists[0]!
 
   terms.replaceChildren(...lists.map((list) => {
     const button = document.createElement('button')
@@ -181,6 +183,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   }
 
   const render = () => {
+    options().onShow(selected.id, selected.title)
     for (const button of terms.querySelectorAll<HTMLButtonElement>('button')) {
       button.setAttribute('aria-current', String(button.dataset.list === selected.id))
     }
@@ -231,5 +234,13 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     const object = entries[Number(row.dataset.entry)]!.object
     if (object) options().onSelect(object)
   }, { signal })
-  return { open: render }
+  // A link to one list opens it at its top.
+  const open = (id?: string) => {
+    const list = lists.find((candidate) => candidate.id === id)
+    const changed = !!list && list !== selected
+    if (changed) selected = list
+    render()
+    if (changed) scroll.scrollTop = 0
+  }
+  return { open }
 }

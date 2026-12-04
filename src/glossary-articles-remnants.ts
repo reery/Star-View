@@ -11,6 +11,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Sirius’s faint secret', text: 'In 1844, Friedrich Bessel noticed that bright Sirius wobbled, as if something unseen were pulling it. That companion, Sirius B, was first spotted in 1862, and later measurements showed it had a Sun’s worth of mass in a tiny body, a result so strange that it was hard to believe.' },
     ],
     deeper: 'Electron degeneracy pressure supports it, so adding mass makes it smaller, up to the Chandrasekhar limit of about 1.4 solar masses. Most have carbon–oxygen cores with thin hydrogen or helium atmospheres. Spectral classes begin with D: DA stars show hydrogen, DB helium.',
+    tools: ['graph:white-dwarf-classes'],
     related: ['degenerate-matter', 'chandrasekhar-limit', 'planetary_nebula', 'stellar-evolution', 'subtype-nova'],
   },
   neutron_star: {
@@ -32,6 +33,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Cosmic clocks', text: 'Most pulsars rotate about once a second and slow down gradually, but some spin hundreds of times per second, sped up by gas from a companion. A pulsar found in a binary in 1974 gave the first indirect evidence for gravitational waves, later earning a Nobel Prize.' },
     ],
     deeper: 'Radio pulses arrive first at high frequency and later at low, by an amount that reveals the free electrons along the way: the dispersion measure. Period P and slowdown rate Ṗ give the characteristic age, spin-down power and surface magnetic field, all under a simple magnetic-braking model.',
+    tools: ['list:fastest-pulsars', 'list:pioneer-plaque', 'band:radio'],
     related: ['neutron_star', 'dispersion-measure', 'spin-down-power', 'characteristic-age', 'pulsar-glitch'],
   },
   black_hole: {
@@ -51,6 +53,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     sections: [
       { title: 'Spreading the seeds of new stars', text: 'Shock waves heat the gas to millions of degrees and accelerate particles to very high energies, likely including many of the cosmic rays that reach Earth. The newly forged elements mix into interstellar space, where they can become part of later stars and planets. Cassiopeia A and the Crab Nebula are well-known examples.' },
     ],
+    tools: ['band:x-ray'],
     related: ['supernova', 'pulsar_wind_nebula', 'superbubble', 'interstellar-medium'],
   },
   pulsar_wind_nebula: {
