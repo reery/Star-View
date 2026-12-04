@@ -1,3 +1,4 @@
+import type { GlossaryTool } from './glossary'
 import { OBJECT_SUBTYPE_LABELS, objectSubtypeDescription, type ObjectSubtypeLabel } from './object-subtype-info'
 
 export const GLOSSARY_GROUPS = ['Stars', 'Star lives', 'Stellar remnants', 'Double & multiple stars', 'Variable stars', 'Nebulae & interstellar space', 'Distance & size', 'Light & brightness', 'Spectra', 'Stellar properties', 'Sky & coordinates', 'Motion & orbits', 'Planets', 'Catalogs & data'] as const
@@ -22,7 +23,6 @@ export interface GlossaryFigure {
   creditUrl?: string
 }
 
-export type GlossaryTool = 'orbit'
 export type GlossaryWidget = 'temperature' | 'parallax' | 'magnitude' | 'orbit' | 'lightcurve' | 'hr' | 'fate' | 'habitable' | 'velocity' | 'angular' | 'coordinates'
 
 export interface GlossarySection {
@@ -44,8 +44,8 @@ export interface GlossaryArticle {
   figure?: GlossaryFigure
   details?: string
   interactive?: { id: GlossaryWidget; variant?: string }
-  /** An Explore tool to try the idea in, linked below the diagram. */
-  tool?: GlossaryTool
+  /** Explore tools, cards, graphs, paint settings, wavelength bands or top lists to try the idea in, linked below the diagram. */
+  tools?: readonly GlossaryTool[]
   sections?: readonly GlossarySection[]
   /** One collapsed part with notation and numbers for hobbyists. */
   deeper?: string

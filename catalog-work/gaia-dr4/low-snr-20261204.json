@@ -1,0 +1,903 @@
+{
+ "schemaVersion": 1,
+ "recordedOn": "2026-12-04",
+ "criteria": "pilot.py (approved 2026-12-03)",
+ "counts": {
+  "no DR4 match": 16,
+  "ambiguous cross-match": 3,
+  "held": 12,
+  "adoptable": 16
+ },
+ "objects": {
+  "14-cap-a": {
+   "name": "14 Cap A",
+   "current": {
+    "parallaxMas": 2.87,
+    "parallaxErrorMas": 0.65,
+    "distancePc": 348.432,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "eta-ori-b": {
+   "name": "Eta Ori B",
+   "current": {
+    "parallaxMas": 2.2315,
+    "parallaxErrorMas": 0.4993,
+    "distancePc": 448.129,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "no DR4 counterpart"
+   ]
+  },
+  "hd-202214a": {
+   "name": "HD 202214A",
+   "current": {
+    "parallaxMas": 2.82,
+    "parallaxErrorMas": 1.237,
+    "distancePc": 354.61,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "ambiguous cross-match",
+   "reasons": [
+    "same ID in DR4 but no probable match"
+   ]
+  },
+  "hip-101474": {
+   "name": "47 Cyg",
+   "current": {
+    "parallaxMas": 0.8792,
+    "parallaxErrorMas": 0.196,
+    "distancePc": 1249.363,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 2.27"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "2056616231824015872",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.4612435508182555,
+   "parallaxBiasMas": -0.05040892710604068,
+   "correctedParallaxMas": 1.5116524779242961,
+   "parallaxErrorMas": 0.1220058,
+   "ruwe": 2.2734182,
+   "distanceChangePercent": -47.1,
+   "agreesWithHipparcosSigma": 0.78,
+   "agreesWithCurrentSigma": 2.74
+  },
+  "hip-103902": {
+   "name": "HD 200245",
+   "current": {
+    "parallaxMas": 3.42,
+    "parallaxErrorMas": 0.82,
+    "distancePc": 292.398,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "astrometry from gaia_source_environment (winning_source_id_astro 6801284127165483905)"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "6801284127165483904",
+   "astrometryOrigin": "gaia_source_environment",
+   "parallaxMas": 4.331964382912248,
+   "parallaxBiasMas": null,
+   "correctedParallaxMas": 4.331964382912248,
+   "parallaxErrorMas": 0.012570675,
+   "ruwe": null,
+   "distanceChangePercent": -21.1,
+   "agreesWithHipparcosSigma": 1.11,
+   "agreesWithCurrentSigma": 1.11
+  },
+  "hip-105259": {
+   "name": "HD 203338",
+   "current": {
+    "parallaxMas": 1.69,
+    "parallaxErrorMas": 0.53,
+    "distancePc": 591.716,
+    "method": "inverse Hipparcos 2007 parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 2.92"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "2191213153886504704",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.1722256587747952,
+   "parallaxBiasMas": -0.055174914254967185,
+   "correctedParallaxMas": 1.2274005730297624,
+   "parallaxErrorMas": 0.08272868,
+   "ruwe": 2.915692,
+   "distanceChangePercent": 37.7,
+   "agreesWithHipparcosSigma": -0.86,
+   "agreesWithCurrentSigma": -0.86
+  },
+  "hip-22783": {
+   "name": "Alpha Cam",
+   "current": {
+    "parallaxMas": 0.5916,
+    "parallaxErrorMas": 0.1333,
+    "distancePc": 1717.795,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "482818271843093376",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.8010835274482381,
+   "parallaxBiasMas": -0.05137001383556832,
+   "correctedParallaxMas": 0.8524535412838063,
+   "parallaxErrorMas": 0.05105506,
+   "ruwe": 0.9347626,
+   "distanceChangePercent": -31.7,
+   "agreesWithHipparcosSigma": 1.69,
+   "agreesWithCurrentSigma": 1.83
+  },
+  "hip-25281": {
+   "name": "Eta Ori",
+   "current": {
+    "parallaxMas": 3.34,
+    "parallaxErrorMas": 1.07,
+    "distancePc": 299.401,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-25984": {
+   "name": "Chi Aur",
+   "current": {
+    "parallaxMas": 0.9087,
+    "parallaxErrorMas": 0.1906,
+    "distancePc": 1188.271,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "3448691754658000640",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.9052518072957735,
+   "parallaxBiasMas": -0.05607091234506018,
+   "correctedParallaxMas": 0.9613227196408337,
+   "parallaxErrorMas": 0.07782179,
+   "ruwe": 1.2962115,
+   "distanceChangePercent": -12.5,
+   "agreesWithHipparcosSigma": 3.92,
+   "agreesWithCurrentSigma": 0.26
+  },
+  "hip-26020": {
+   "name": "HD 36646",
+   "current": {
+    "parallaxMas": 3.17,
+    "parallaxErrorMas": 0.72,
+    "distancePc": 315.457,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-26237": {
+   "name": "c Ori",
+   "current": {
+    "parallaxMas": 6.5163,
+    "parallaxErrorMas": 1.5234,
+    "distancePc": 196.587,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 7.47"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "3209572852067563392",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 4.689706101312252,
+   "parallaxBiasMas": -0.05579640711049276,
+   "correctedParallaxMas": 4.745502508422745,
+   "parallaxErrorMas": 0.71471924,
+   "ruwe": 7.473411,
+   "distanceChangePercent": 7.2,
+   "agreesWithHipparcosSigma": 0.76,
+   "agreesWithCurrentSigma": -1.05
+  },
+  "hip-274": {
+   "name": "HD 225094",
+   "current": {
+    "parallaxMas": 1.31,
+    "parallaxErrorMas": 0.38,
+    "distancePc": 763.359,
+    "method": "inverse Hipparcos 2007 parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 13.96",
+    "DR4 parallax S/N -0.2"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "431612056844840704",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": -0.08777114096081788,
+   "parallaxBiasMas": -0.055820839029499345,
+   "correctedParallaxMas": -0.03195030193131854,
+   "parallaxErrorMas": 0.21162817,
+   "ruwe": 13.959632,
+   "distanceChangePercent": null,
+   "agreesWithHipparcosSigma": -3.09,
+   "agreesWithCurrentSigma": -3.09
+  },
+  "hip-29450": {
+   "name": "6 Gem",
+   "current": {
+    "parallaxMas": 0.5642,
+    "parallaxErrorMas": 0.1247,
+    "distancePc": 1757.051,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "3425055656275589632",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.45140679940643397,
+   "parallaxBiasMas": -0.06609640705531292,
+   "correctedParallaxMas": 0.5175032064617469,
+   "parallaxErrorMas": 0.026405018,
+   "ruwe": 1.0181429,
+   "distanceChangePercent": 10.0,
+   "agreesWithHipparcosSigma": 1.5,
+   "agreesWithCurrentSigma": -0.37
+  },
+  "hip-30520": {
+   "name": "Psi1 Aur",
+   "current": {
+    "parallaxMas": 0.4426,
+    "parallaxErrorMas": 0.1103,
+    "distancePc": 2021.5,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "970675154497903616",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.5822108377055638,
+   "parallaxBiasMas": -0.06145989354510303,
+   "correctedParallaxMas": 0.6436707312506669,
+   "parallaxErrorMas": 0.03611948,
+   "ruwe": 1.1285601,
+   "distanceChangePercent": -23.1,
+   "agreesWithHipparcosSigma": -0.62,
+   "agreesWithCurrentSigma": 1.73
+  },
+  "hip-30867": {
+   "name": "Beta Mon",
+   "current": {
+    "parallaxMas": 4.82,
+    "parallaxErrorMas": 1.12,
+    "distancePc": 207.469,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-31697": {
+   "name": "HD 47240",
+   "current": {
+    "parallaxMas": 0.2143,
+    "parallaxErrorMas": 0.0465,
+    "distancePc": 4104.145,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "3130914614850480512",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.5022609546886333,
+   "parallaxBiasMas": -0.05705894139696616,
+   "correctedParallaxMas": 0.5593198960855995,
+   "parallaxErrorMas": 0.017036349,
+   "ruwe": 1.2001973,
+   "distanceChangePercent": -56.4,
+   "agreesWithHipparcosSigma": 0.79,
+   "agreesWithCurrentSigma": 6.97
+  },
+  "hip-33210": {
+   "name": "HD 50820",
+   "current": {
+    "parallaxMas": 0.6284,
+    "parallaxErrorMas": 0.1397,
+    "distancePc": 1719.467,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 3.80"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "3112084447435446912",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.9547608327432636,
+   "parallaxBiasMas": -0.06193635413991683,
+   "correctedParallaxMas": 1.0166971868831804,
+   "parallaxErrorMas": 0.077603735,
+   "ruwe": 3.8032694,
+   "distanceChangePercent": -42.8,
+   "agreesWithHipparcosSigma": 0.29,
+   "agreesWithCurrentSigma": 2.43
+  },
+  "hip-33532": {
+   "name": "HD 51925",
+   "current": {
+    "parallaxMas": 1.17,
+    "parallaxErrorMas": 0.48,
+    "distancePc": 854.701,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 2.24"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "5610739808560742272",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.978504549457275,
+   "parallaxBiasMas": -0.05415346496956708,
+   "correctedParallaxMas": 1.032658014426842,
+   "parallaxErrorMas": 0.038983002,
+   "ruwe": 2.2372615,
+   "distanceChangePercent": 13.3,
+   "agreesWithHipparcosSigma": -0.29,
+   "agreesWithCurrentSigma": -0.29
+  },
+  "hip-33977": {
+   "name": "Omicron2 CMa",
+   "current": {
+    "parallaxMas": 1.18,
+    "parallaxErrorMas": 0.4,
+    "distancePc": 847.458,
+    "method": "inverse Hipparcos 2007 parallax"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "2921635736292220800",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.9472868286065217,
+   "parallaxBiasMas": -0.05561126718694017,
+   "correctedParallaxMas": 1.002898095793462,
+   "parallaxErrorMas": 0.08275421,
+   "ruwe": 0.59715575,
+   "distanceChangePercent": 17.7,
+   "agreesWithHipparcosSigma": -0.43,
+   "agreesWithCurrentSigma": -0.43
+  },
+  "hip-34301": {
+   "name": "HD 53974",
+   "current": {
+    "parallaxMas": 1.07,
+    "parallaxErrorMas": 0.61,
+    "distancePc": 934.579,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "no DR4 counterpart"
+   ]
+  },
+  "hip-35904": {
+   "name": "Aludra",
+   "current": {
+    "parallaxMas": 1.64,
+    "parallaxErrorMas": 0.4,
+    "distancePc": 609.756,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "5605797194566011520",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.5555739569770213,
+   "parallaxBiasMas": -0.05587559605708216,
+   "correctedParallaxMas": 1.6114495530341035,
+   "parallaxErrorMas": 0.2111457,
+   "ruwe": 0.9591777,
+   "distanceChangePercent": 1.8,
+   "agreesWithHipparcosSigma": -0.06,
+   "agreesWithCurrentSigma": -0.06
+  },
+  "hip-38087": {
+   "name": "CD-56 2005",
+   "current": {
+    "parallaxMas": 0.61,
+    "parallaxErrorMas": 0.61,
+    "distancePc": 1639.344,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-39607": {
+   "name": "HD 66684",
+   "current": {
+    "parallaxMas": 3.4,
+    "parallaxErrorMas": 0.82,
+    "distancePc": 294.118,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-41250": {
+   "name": "HD 71302",
+   "current": {
+    "parallaxMas": 1.82,
+    "parallaxErrorMas": 0.48,
+    "distancePc": 549.451,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "ambiguous cross-match",
+   "reasons": [
+    "same ID in DR4 but no probable match"
+   ]
+  },
+  "hip-41621": {
+   "name": "HD 72067",
+   "current": {
+    "parallaxMas": 2.28,
+    "parallaxErrorMas": 0.49,
+    "distancePc": 438.596,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "no DR4 counterpart"
+   ]
+  },
+  "hip-41639": {
+   "name": "HD 72127",
+   "current": {
+    "parallaxMas": 1.25,
+    "parallaxErrorMas": 0.48,
+    "distancePc": 800.0,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-51192": {
+   "name": "V399 Car",
+   "current": {
+    "parallaxMas": 0.4976,
+    "parallaxErrorMas": 0.1151,
+    "distancePc": 2230.168,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "5351701122540337792",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.33665374066599035,
+   "parallaxBiasMas": -0.05707882076544124,
+   "correctedParallaxMas": 0.3937325614314316,
+   "parallaxErrorMas": 0.027065078,
+   "ruwe": 0.9398463,
+   "distanceChangePercent": 13.9,
+   "agreesWithHipparcosSigma": 1.19,
+   "agreesWithCurrentSigma": -0.88
+  },
+  "hip-54751": {
+   "name": "y Car",
+   "current": {
+    "parallaxMas": 0.3932,
+    "parallaxErrorMas": 0.0883,
+    "distancePc": 3054.444,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "5337672556798367360",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.3599848384075367,
+   "parallaxBiasMas": -0.05737304291688279,
+   "correctedParallaxMas": 0.4173578813244195,
+   "parallaxErrorMas": 0.02855412,
+   "ruwe": 0.8816955,
+   "distanceChangePercent": -21.6,
+   "agreesWithHipparcosSigma": 1.45,
+   "agreesWithCurrentSigma": 0.26
+  },
+  "hip-56201": {
+   "name": "HD 100198",
+   "current": {
+    "parallaxMas": 0.1297,
+    "parallaxErrorMas": 0.0587,
+    "distancePc": 5885.088,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "5334418414698679936",
+   "astrometryOrigin": "nss_two_body_orbit",
+   "parallaxMas": 0.2727676274638304,
+   "parallaxBiasMas": -0.0575009700067012,
+   "correctedParallaxMas": 0.33026859747053156,
+   "parallaxErrorMas": 0.011242772,
+   "ruwe": null,
+   "distanceChangePercent": -48.6,
+   "agreesWithHipparcosSigma": 0.81,
+   "agreesWithCurrentSigma": 3.36
+  },
+  "hip-56961": {
+   "name": "HD 101545",
+   "current": {
+    "parallaxMas": 0.54,
+    "parallaxErrorMas": 0.53,
+    "distancePc": 1851.852,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-65606": {
+   "name": "HD 116836",
+   "current": {
+    "parallaxMas": 2.29,
+    "parallaxErrorMas": 0.5,
+    "distancePc": 436.681,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "ambiguous cross-match",
+   "reasons": [
+    "same ID in DR4 but no probable match"
+   ]
+  },
+  "hip-66475": {
+   "name": "HD 118741",
+   "current": {
+    "parallaxMas": 2.3,
+    "parallaxErrorMas": 0.63,
+    "distancePc": 434.783,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-71500": {
+   "name": "a Lup",
+   "current": {
+    "parallaxMas": 2.39,
+    "parallaxErrorMas": 7.26,
+    "distancePc": 418.41,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-72000": {
+   "name": "HD 129092",
+   "current": {
+    "parallaxMas": 1.1366,
+    "parallaxErrorMas": 0.423,
+    "distancePc": 5320.277,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "5877234901498723840",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.8765871030289674,
+   "parallaxBiasMas": -0.05699153848262727,
+   "correctedParallaxMas": 1.9335786415115945,
+   "parallaxErrorMas": 0.015989155,
+   "ruwe": 1.240872,
+   "distanceChangePercent": -90.3,
+   "agreesWithHipparcosSigma": 2.13,
+   "agreesWithCurrentSigma": 1.88
+  },
+  "hip-73118": {
+   "name": "HD 131491",
+   "current": {
+    "parallaxMas": 1.78,
+    "parallaxErrorMas": 0.53,
+    "distancePc": 561.798,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "astrometry from gaia_source_environment (winning_source_id_astro 5874674860459894401)"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "5874674860459894400",
+   "astrometryOrigin": "gaia_source_environment",
+   "parallaxMas": 1.6953736933539503,
+   "parallaxBiasMas": null,
+   "correctedParallaxMas": 1.6953736933539503,
+   "parallaxErrorMas": 0.0123800635,
+   "ruwe": null,
+   "distanceChangePercent": 5.0,
+   "agreesWithHipparcosSigma": -0.16,
+   "agreesWithCurrentSigma": -0.16
+  },
+  "hip-74707": {
+   "name": "HD 135345",
+   "current": {
+    "parallaxMas": 1.85,
+    "parallaxErrorMas": 0.61,
+    "distancePc": 540.541,
+    "method": "inverse Hipparcos 2007 parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "astrometry from gaia_source_environment (winning_source_id_astro 6004302402226585473)"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "6004302402226585472",
+   "astrometryOrigin": "gaia_source_environment",
+   "parallaxMas": 1.2599104926340954,
+   "parallaxBiasMas": null,
+   "correctedParallaxMas": 1.2599104926340954,
+   "parallaxErrorMas": 0.01743383,
+   "ruwe": null,
+   "distanceChangePercent": 46.8,
+   "agreesWithHipparcosSigma": -0.97,
+   "agreesWithCurrentSigma": -0.97
+  },
+  "hip-82493": {
+   "name": "HD 151804",
+   "current": {
+    "parallaxMas": 0.4893,
+    "parallaxErrorMas": 0.118,
+    "distancePc": 2137.721,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "5969594496673522432",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.5262530201760505,
+   "parallaxBiasMas": -0.05654049152459562,
+   "correctedParallaxMas": 0.5827935117006461,
+   "parallaxErrorMas": 0.037994,
+   "ruwe": 1.0042117,
+   "distanceChangePercent": -19.7,
+   "agreesWithHipparcosSigma": 0.12,
+   "agreesWithCurrentSigma": 0.75
+  },
+  "hip-87427": {
+   "name": "HD 162734",
+   "current": {
+    "parallaxMas": 4.27,
+    "parallaxErrorMas": 1.31,
+    "distancePc": 234.192,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-88192": {
+   "name": "67 Oph",
+   "current": {
+    "parallaxMas": 2.65,
+    "parallaxErrorMas": 0.54,
+    "distancePc": 377.358,
+    "method": "inverse Hipparcos 2007 parallax"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "4469314179061640320",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.7150228463847712,
+   "parallaxBiasMas": -0.04893119282317104,
+   "correctedParallaxMas": 1.7639540392079422,
+   "parallaxErrorMas": 0.059336185,
+   "ruwe": 0.74509287,
+   "distanceChangePercent": 50.2,
+   "agreesWithHipparcosSigma": -1.63,
+   "agreesWithCurrentSigma": -1.63
+  },
+  "hip-89440": {
+   "name": "16 Sgr",
+   "current": {
+    "parallaxMas": 0.0641,
+    "parallaxErrorMas": 0.3241,
+    "distancePc": 3742.619,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 11.82"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "4094031138050641408",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.2428023891661393,
+   "parallaxBiasMas": -0.051070759391227905,
+   "correctedParallaxMas": 1.2938731485573671,
+   "parallaxErrorMas": 0.22461441,
+   "ruwe": 11.820864,
+   "distanceChangePercent": -79.3,
+   "agreesWithHipparcosSigma": 3.83,
+   "agreesWithCurrentSigma": 3.12
+  },
+  "hip-90253": {
+   "name": "HD 169493",
+   "current": {
+    "parallaxMas": 7.49,
+    "parallaxErrorMas": 1.96,
+    "distancePc": 133.511,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-90913": {
+   "name": "V450 Sct",
+   "current": {
+    "parallaxMas": 0.7958,
+    "parallaxErrorMas": 0.2518,
+    "distancePc": 3481.342,
+    "method": "Bailer-Jones EDR3 geometric posterior median"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "4103326065816701440",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.4944151967533177,
+   "parallaxBiasMas": -0.04651468677820447,
+   "correctedParallaxMas": 1.5409298835315222,
+   "parallaxErrorMas": 0.033005204,
+   "ruwe": 1.0415024,
+   "distanceChangePercent": -81.4,
+   "agreesWithHipparcosSigma": 1.14,
+   "agreesWithCurrentSigma": 2.93
+  },
+  "hip-91707": {
+   "name": "HD 173087",
+   "current": {
+    "parallaxMas": 2.19,
+    "parallaxErrorMas": 0.61,
+    "distancePc": 456.621,
+    "method": "inverse Hipparcos 2007 parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 17.87"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "2091774627937648256",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 3.0103930832958534,
+   "parallaxBiasMas": -0.04977064934695921,
+   "correctedParallaxMas": 3.060163732642813,
+   "parallaxErrorMas": 0.24007724,
+   "ruwe": 17.868578,
+   "distanceChangePercent": -28.4,
+   "agreesWithHipparcosSigma": 1.33,
+   "agreesWithCurrentSigma": 1.33
+  },
+  "hip-92475": {
+   "name": "HD 174569",
+   "current": {
+    "parallaxMas": 2.59,
+    "parallaxErrorMas": 0.84,
+    "distancePc": 386.1,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "no DR4 match",
+   "reasons": [
+    "record has no Gaia DR3 identifier (exact identity only)"
+   ]
+  },
+  "hip-96840": {
+   "name": "QS Aql",
+   "current": {
+    "parallaxMas": 0.49,
+    "parallaxErrorMas": 0.62,
+    "distancePc": 2040.816,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "held",
+   "reasons": [
+    "RUWE 33.01",
+    "unreliable_astrometry",
+    "not more precise than the current value (+/- 0.62 mas)"
+   ],
+   "rule": "rule 2",
+   "dr4SourceId": "4317157059905694592",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 7.36292286299497,
+   "parallaxBiasMas": -0.04823487937581611,
+   "correctedParallaxMas": 7.411157742370786,
+   "parallaxErrorMas": 1.0540645,
+   "ruwe": 33.014294,
+   "distanceChangePercent": -93.4,
+   "agreesWithHipparcosSigma": 5.66,
+   "agreesWithCurrentSigma": 5.66
+  },
+  "hip-97091": {
+   "name": "HD 186519",
+   "current": {
+    "parallaxMas": 1.32,
+    "parallaxErrorMas": 0.81,
+    "distancePc": 757.576,
+    "method": "inverse SIMBAD compiled parallax"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "2028058994303310848",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 1.3166395662375798,
+   "parallaxBiasMas": -0.04751067499828964,
+   "correctedParallaxMas": 1.3641502412358695,
+   "parallaxErrorMas": 0.013992738,
+   "ruwe": 1.3782887,
+   "distanceChangePercent": -3.2,
+   "agreesWithHipparcosSigma": 0.05,
+   "agreesWithCurrentSigma": 0.05
+  },
+  "hip-97765": {
+   "name": "HD 187982",
+   "current": {
+    "parallaxMas": 1.93,
+    "parallaxErrorMas": 0.39,
+    "distancePc": 518.135,
+    "method": "inverse Hipparcos 2007 parallax"
+   },
+   "outcome": "adoptable",
+   "reasons": [],
+   "rule": "rule 2",
+   "dr4SourceId": "2026641620714694272",
+   "astrometryOrigin": "all_source_astrometry",
+   "parallaxMas": 0.8367809830279518,
+   "parallaxBiasMas": -0.047214139410939084,
+   "correctedParallaxMas": 0.8839951224388909,
+   "parallaxErrorMas": 0.030977981,
+   "ruwe": 1.3792175,
+   "distanceChangePercent": 118.3,
+   "agreesWithHipparcosSigma": -2.67,
+   "agreesWithCurrentSigma": -2.67
+  }
+ }
+}

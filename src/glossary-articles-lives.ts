@@ -45,6 +45,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Seen with the naked eye', text: 'None has been seen in the Milky Way since 1604, when Kepler’s supernova appeared. In 1987 a star exploded in the Large Magellanic Cloud and was visible without a telescope. Astronomers expect a few per century in our galaxy, many of them hidden by dust. Betelgeuse should explode within about the next 100,000 years.' },
     ],
     deeper: 'Type Ia events peak at similar brightness, around absolute magnitude −19.3, which makes them standard candles for measuring the expansion of the universe. Types II, Ib and Ic arise from core collapse in massive stars and are classified by which spectral lines appear.',
+    tools: ['list:supernova'],
     related: ['supernova_remnant', 'neutron_star', 'chandrasekhar-limit', 'distance-ladder', 'black_hole'],
   },
   [subtypeId('Pre-main-sequence')]: {

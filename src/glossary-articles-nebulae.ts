@@ -35,6 +35,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     sections: [
       { title: 'Where everything starts', text: 'Giant clouds can hold millions of solar masses, and they span up to hundreds of light-years. They also hold water, alcohol and other molecules, some of which may end up on new planets. The closest big star-forming clouds lie in Taurus and Orion.' },
     ],
+    tools: ['band:far-infrared'],
     related: ['dark_nebula', 'hii_region', 'subtype-young-stellar-object', 'interstellar-medium'],
   },
   bubble: {
@@ -54,6 +55,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     sections: [
       { title: 'Silhouettes in the sky', text: 'The Horsehead Nebula and the Coalsack, beside the Southern Cross, are well-known examples. Infrared telescopes can see inside them and often find young stars forming there. Indigenous Australian astronomy even traced a great “Emu in the Sky” in these dark lanes of the Milky Way.' },
     ],
+    tools: ['band:near-infrared'],
     related: ['molecular_cloud', 'extinction', 'dust_sheet'],
   },
   dust_sheet: {
@@ -78,6 +80,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     sections: [
       { title: 'Why star formation surrounds us', text: 'A 2022 study found that nearly all young stars within 500 light-years lie on the bubble’s surface, where the expanding shell swept gas into dense clouds. Traces of supernova iron-60 in deep-sea sediment on Earth also fit this story.' },
     ],
+    tools: ['band:x-ray'],
     related: ['superbubble', 'bubble', 'interstellar-medium', 'supernova'],
   },
   'star-cluster': {

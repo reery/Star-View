@@ -1,0 +1,2 @@
+-- Gaia DR4 NSS astrometry for candidates whose astrometry_origin names an NSS table. Retrieved 2026-12-04 from https://gea.esac.esa.int/tap-server/tap/sync, CSV.
+SELECT 'nss_two_body_orbit' AS nss_table, source_id, solution_type, parallax, parallax_error, significance, flags FROM gaiadr4.nss_two_body_orbit WHERE source_id IN (5334418414698679936)

@@ -39,11 +39,17 @@ export function objectIdFromPath(pathname: string): string | null {
   return OBJECT_PATH.exec(decoded)?.[1] ?? null
 }
 
-export function objectPageTitle(name: string): string {
+export function pageTitle(name: string): string {
   return `${name} – ${SITE_NAME}`
 }
 
-const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`)
+export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`)
+
+/** A crawlable link in a page summary; it stays out of the tab order, which belongs to the app. */
+export const summaryLink = (path: string, name: string) => `<a href="${escapeHtml(path)}" tabindex="-1">${escapeHtml(name)}</a>`
+
+/** The sr-only element in index.html that holds the served page's crawlable summary; the app removes it once the visitor moves on. */
+export const PAGE_SUMMARY_TAG = '<article id="page-summary" class="sr-only">'
 
 // Replaces the text between a tag prefix in index.html and the following terminator.
 function replaceAfter(html: string, prefix: string, terminator: string, value: string): string {
@@ -53,25 +59,33 @@ function replaceAfter(html: string, prefix: string, terminator: string, value: s
   return html.slice(0, start + prefix.length) + value + html.slice(end)
 }
 
-/** Gives index.html the object's title, description and canonical URL, and a crawlable summary that the app removes once another object is selected. */
-export function renderObjectPage(html: string, id: string, page: ObjectPage): string {
-  const title = escapeHtml(objectPageTitle(page.name))
+/** What a served page says in its head and summary. `summary` is HTML; `structuredData` is schema.org JSON-LD. */
+export interface PageContent { name: string; description: string; path: string; summary: string; structuredData?: object }
+
+/** Gives index.html a page's title, description and canonical URL, its summary in place of the start page's, and its structured data. */
+export function renderPage(html: string, page: PageContent): string {
+  const title = escapeHtml(pageTitle(page.name))
   const description = escapeHtml(page.description)
-  const url = `${SITE_ORIGIN}${objectPath(id)}`
-  const summary = [
-    '<article id="object-summary" class="sr-only">',
-    `<h1>${escapeHtml(page.name)}</h1>`,
-    `<p>${escapeHtml(page.introduction ?? page.description)}</p>`,
-    `<dl>${page.facts.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`,
-    page.related.length ? `<nav aria-label="System components"><ul>${page.related.map((object) =>
-      `<li><a href="${escapeHtml(objectPath(object.id))}">${escapeHtml(object.name)}</a></li>`).join('')}</ul></nav>` : '',
-    '</article>',
-  ].join('')
+  const url = `${SITE_ORIGIN}${page.path}`
   let result = replaceAfter(html, '<title>', '<', title)
   result = replaceAfter(result, '<meta name="description" content="', '"', description)
   result = replaceAfter(result, '<link rel="canonical" href="', '"', url)
   result = replaceAfter(result, '<meta property="og:title" content="', '"', title)
   result = replaceAfter(result, '<meta property="og:description" content="', '"', description)
   result = replaceAfter(result, '<meta property="og:url" content="', '"', url)
-  return replaceAfter(result, '<body>', '<', summary)
+  result = replaceAfter(result, PAGE_SUMMARY_TAG, '</article>', page.summary)
+  // `<` is escaped so that no text can close the script element; a replacer function keeps `$` literal.
+  return page.structuredData ? result.replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(page.structuredData).replaceAll('<', '\\u003c')}</script>\n  </head>`) : result
+}
+
+/** Gives index.html the object's head and a summary of its facts and system components. */
+export function renderObjectPage(html: string, id: string, page: ObjectPage): string {
+  const summary = [
+    `<h1>${escapeHtml(page.name)}</h1>`,
+    `<p>${escapeHtml(page.introduction ?? page.description)}</p>`,
+    `<dl>${page.facts.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`,
+    page.related.length ? `<nav aria-label="System components"><ul>${page.related.map((object) =>
+      `<li>${summaryLink(objectPath(object.id), object.name)}</li>`).join('')}</ul></nav>` : '',
+  ].join('')
+  return renderPage(html, { name: page.name, description: page.description, path: objectPath(id), summary })
 }

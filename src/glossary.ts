@@ -1,5 +1,5 @@
 import { ChevronUp, createElement } from 'lucide'
-import { GLOSSARY_GROUPS, GLOSSARY_TERMS, linkGlossaryTerms, loadGlossaryArticles, searchGlossary, type GlossaryArticle, type GlossaryFigure, type GlossaryTerm, type GlossaryTool, type GlossaryWidget, wiki } from './glossary-index'
+import { GLOSSARY_GROUPS, GLOSSARY_TERMS, linkGlossaryTerms, loadGlossaryArticles, searchGlossary, type GlossaryArticle, type GlossaryFigure, type GlossaryTerm, type GlossaryWidget, wiki } from './glossary-index'
 import type { WidgetMount } from './glossary-widget'
 import { clearLoadRecovery, loadWithRecovery } from './load-recovery'
 
@@ -24,10 +24,64 @@ export interface GlossaryBrowser {
   show(id: string): void
 }
 
-/** How each Explore tool is offered, around a link with its name that opens it. */
-const TOOLS: Record<GlossaryTool, readonly [before: string, name: string, after: string]> = {
+type ToolLine = readonly [before: string, name: string, after: string]
+const graph = (name: string): ToolLine => ['Compare the stars on the map in the ', name, ' graph.']
+const paint = (name: string): ToolLine => ['Paint the stars on the map by ', name, '.']
+const band = (name: string): ToolLine => ['Switch the map to ', name, ' in Wavelength vision.']
+const list = (name: string): ToolLine => ['Open the ', name, ' top list.']
+
+/**
+ * How each Explore tool, card, graph, paint setting, wavelength band or top list is offered, around a link with its name that opens it.
+ * The part after the colon names the graph section, paint setting, band or list.
+ */
+export const GLOSSARY_TOOLS = {
   orbit: ['Set two stars of your own, or replay a real pair such as Sirius A and B, in the ', 'Binary star orbit', ' tool.'],
-}
+  motion: ['Run the clock up to 500,000 years into the past or future in ', 'Stellar motion', '.'],
+  constellations: ['Chart all 88 and see when each one is up in ', 'Constellations', '.'],
+  neighborhood: ['Find the stars whose light set out in the year you were born in ', 'Neighborhood', '.'],
+  wavelength: ['See the sky from gamma rays to radio in ', 'Wavelength vision', '.'],
+  'graph:spectral-classes': ['Count the stars on the map by class in the ', 'Spectral classes', ' graph.'],
+  'graph:luminosity-classes': ['Count the stars on the map by class in the ', 'Luminosity classes', ' graph.'],
+  'graph:white-dwarf-classes': ['Count the white dwarfs on the map by class in the ', 'White dwarf classes', ' graph.'],
+  'graph:multiplicity': ['Count the single and multiple stars on the map in the ', 'Multiplicity', ' graph.'],
+  'graph:planet-hosts': ['Count the stars on the map with known planets in the ', 'Known planet hosts', ' graph.'],
+  'graph:hr-diagram': ['Plot the stars on the map in the ', 'HR diagram', ' graph.'],
+  'graph:motion-direction': ['See where the stars on the map are heading in the ', 'Direction of motion', ' graph.'],
+  'graph:radial-velocity': graph('Radial velocity'),
+  'graph:mass': graph('Mass'),
+  'graph:radius': graph('Radius'),
+  'graph:luminosity': graph('Luminosity'),
+  'graph:temperature': graph('Temperature'),
+  'graph:metallicity': graph('Metallicity'),
+  'graph:apparent-magnitude': graph('Apparent magnitude'),
+  'graph:absolute-magnitude': graph('Absolute magnitude'),
+  'paint:radial-velocity': paint('radial velocity'),
+  'paint:motion-direction': paint('motion direction'),
+  'paint:mass': paint('mass'),
+  'paint:radius': paint('radius'),
+  'paint:bolometric-luminosity': paint('bolometric luminosity'),
+  'paint:temperature': paint('temperature'),
+  'paint:metallicity': paint('metallicity'),
+  'paint:absolute-magnitude': paint('absolute magnitude'),
+  'paint:planet-hosts': paint('their known planets'),
+  'band:x-ray': band('X-rays'),
+  'band:near-infrared': band('near infrared'),
+  'band:far-infrared': band('far infrared'),
+  'band:radio': band('radio'),
+  'list:brightest': list('Brightest stars in the sky'),
+  'list:largest': list('Largest stars'),
+  'list:hottest': list('Hottest stars'),
+  'list:metallicity': list('Metal-poor and metal-rich stars'),
+  'list:proper-motion': list('Highest proper motion'),
+  'list:encounters': list('Closest stellar encounters'),
+  'list:planets': list('Planets'),
+  'list:supernova': list('Supernova candidates'),
+  'list:fastest-pulsars': list('Fastest pulsars'),
+  'list:pioneer-plaque': list('Pioneer plaque pulsars'),
+  'list:solar-type': list('Solar-type stars'),
+  'list:solar-twins': list('Solar twin candidates'),
+} as const satisfies Record<string, ToolLine>
+export type GlossaryTool = keyof typeof GLOSSARY_TOOLS
 
 export function initializeGlossary(signal: AbortSignal, openTool: (tool: GlossaryTool) => void): GlossaryBrowser {
   const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -145,10 +199,10 @@ export function initializeGlossary(signal: AbortSignal, openTool: (tool: Glossar
     if (article?.details) parts.push(paragraph(article.details, seen))
     const widgetHost = article?.interactive && term ? Object.assign(document.createElement('div'), { className: 'glossary-widget' }) : null
     if (widgetHost) parts.push(widgetHost)
-    if (article?.tool) {
-      const [before, name, after] = TOOLS[article.tool]
+    for (const tool of article?.tools ?? []) {
+      const [before, name, after] = GLOSSARY_TOOLS[tool]
       const link = Object.assign(document.createElement('button'), { type: 'button', className: 'constellation-info-link', textContent: name })
-      link.dataset.glossaryTool = article.tool
+      link.dataset.glossaryTool = tool
       const line = Object.assign(document.createElement('p'), { className: 'glossary-description' })
       line.append(before, link, after)
       parts.push(line)

@@ -1,4 +1,5 @@
 import { dataShardIndex, dataShardPath, OBJECT_PAGE_SHARDS_PATH } from '../src/data-shards.ts'
+import { EXPLORE_PAGES_PATH, exploreRouteFromPath, renderExplorePage, type ExplorePages } from '../src/explore-page.ts'
 import { objectIdFromPath, objectPath, renderObjectPage, type ObjectPage, type ObjectPageAlias } from '../src/object-page.ts'
 import { HTTPS_ONLY_HEADERS, SECURITY_HEADERS } from './security-headers.ts'
 
@@ -6,9 +7,9 @@ interface Env {
   ASSETS: { fetch(input: Request | string): Promise<Response> }
 }
 
-// The Worker receives /objects/* plus every request that matches no static asset.
-// A deployment's assets never change, so each isolate keeps the shard list it first reads.
-let pageShards: Promise<readonly string[]> | undefined
+// The Worker receives /objects/*, /lists/*, /constellations/* plus every request that matches no static asset.
+// A deployment's assets never change, so each isolate keeps the indexes it first reads.
+const indexes = new Map<string, Promise<unknown>>()
 
 async function asset(env: Env, origin: string, path: string): Promise<Response> {
   const response = await env.ASSETS.fetch(new URL(path, origin).href)
@@ -16,11 +17,19 @@ async function asset(env: Env, origin: string, path: string): Promise<Response> 
   return response
 }
 
+function index<T>(env: Env, origin: string, path: string): Promise<T> {
+  let pending = indexes.get(path)
+  if (!pending) {
+    pending = asset(env, origin, path).then((response) => response.json()).catch((error: unknown) => { indexes.delete(path); throw error })
+    indexes.set(path, pending)
+  }
+  return pending as Promise<T>
+}
+
 async function objectPage(env: Env, origin: string, id: string): Promise<ObjectPage | ObjectPageAlias | undefined> {
-  pageShards ??= asset(env, origin, OBJECT_PAGE_SHARDS_PATH).then((response) => response.json() as Promise<string[]>)
-    .catch((error: unknown) => { pageShards = undefined; throw error })
-  const index = dataShardIndex('object-page', id)
-  const shard = await (await asset(env, origin, dataShardPath('object-page', index, (await pageShards)[index]!))).json() as Record<string, ObjectPage | ObjectPageAlias>
+  const shardIndex = dataShardIndex('object-page', id)
+  const hashes = await index<string[]>(env, origin, OBJECT_PAGE_SHARDS_PATH)
+  const shard = await (await asset(env, origin, dataShardPath('object-page', shardIndex, hashes[shardIndex]!))).json() as Record<string, ObjectPage | ObjectPageAlias>
   return Object.hasOwn(shard, id) ? shard[id] : undefined
 }
 
@@ -28,17 +37,29 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } })
     const url = new URL(request.url)
+    const explore = exploreRouteFromPath(url.pathname)
     // Probes and missing chunks get a bare 404 instead of the app shell.
-    if (!url.pathname.startsWith('/objects/')) return new Response('Not found', { status: 404, headers: { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' } })
-    const id =objectIdFromPath(url.pathname)
-    const page = id === null ? undefined : await objectPage(env, url.origin, id)
-    if (page && 'canonical' in page) return Response.redirect(new URL(objectPath(page.canonical), url.origin).href, 301)
+    if (!url.pathname.startsWith('/objects/') && !explore) return new Response('Not found', { status: 404, headers: { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' } })
+    let render: ((html: string) => string) | undefined
+    let indexable = false
+    if (explore) {
+      const pages = (await index<ExplorePages>(env, url.origin, EXPLORE_PAGES_PATH))[explore.kind]
+      const page = Object.hasOwn(pages, explore.id) ? pages[explore.id]! : undefined
+      if (page) render = (html) => renderExplorePage(html, explore, page)
+      indexable = !!page
+    } else {
+      const id = objectIdFromPath(url.pathname)
+      const page = id === null ? undefined : await objectPage(env, url.origin, id)
+      if (page && 'canonical' in page) return Response.redirect(new URL(objectPath(page.canonical), url.origin).href, 301)
+      if (page) render = (html) => renderObjectPage(html, id!, page)
+      indexable = !!page?.indexable
+    }
     // `/` serves index.html; `/index.html` would redirect.
     const html = await (await asset(env, url.origin, '/')).text()
     const headers = new Headers({ ...SECURITY_HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
     if (url.protocol === 'https:') for (const [name, value] of Object.entries(HTTPS_ONLY_HEADERS)) headers.set(name, value)
-    // Unknown objects still open the app; preview hosts and unlisted pages stay out of search results.
-    if (!page?.indexable || url.hostname.endsWith('.workers.dev')) headers.set('X-Robots-Tag', 'noindex')
-    return new Response(request.method === 'HEAD' ? null : page ? renderObjectPage(html, id!, page) : html, { status: page ? 200 : 404, headers })
+    // Unknown pages still open the app; preview hosts and unlisted pages stay out of search results.
+    if (!indexable || url.hostname.endsWith('.workers.dev')) headers.set('X-Robots-Tag', 'noindex')
+    return new Response(request.method === 'HEAD' ? null : render ? render(html) : html, { status: render ? 200 : 404, headers })
   },
 }

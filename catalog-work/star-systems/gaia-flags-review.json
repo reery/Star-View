@@ -19,7 +19,7 @@
    "sha256": "bf9f8cb2f2e1b9b7da17a3bb302a530ac53dd29185b09801a65fbd30440f2150"
   }
  },
- "orbitPolicy": "Gaia DR3 orbits attach to a system only when its two components share one Gaia source or sit close enough for the orbit to describe them. Plain OrbitalTargetedSearch solutions are not adopted.",
+ "orbitPolicy": "Gaia DR3 orbits attach to a system only when its two components share one Gaia source or sit close enough for the orbit to describe them, judged by their own astrometry or else by MSC's measured separation (at most ten times the orbit's size). Orbits whose eccentricity tides rule out for their period, or whose period contradicts an SB9 orbit of the star, are held. Plain OrbitalTargetedSearch solutions are not adopted.",
  "orbits": [
   {
    "systemId": "spectroscopic-hip-62561",
@@ -37,6 +37,26 @@
    "systemicKms": 0.5243081593353206,
    "goodnessOfFit": 3.918424,
    "significance": 235.11098
+  },
+  {
+   "systemId": "spectroscopic-hip-31072",
+   "name": "CD-35 2947",
+   "sourceId": "5581347350187610240",
+   "solution": "Orbital",
+   "periodDays": 1012.7346219259481,
+   "periodErrorDays": 47.095497,
+   "eccentricity": 0.43874767045738877,
+   "eccentricityError": 0.029658271,
+   "argumentDeg": 267.102,
+   "argumentErrorDeg": null,
+   "k1Kms": null,
+   "k2Kms": null,
+   "systemicKms": null,
+   "goodnessOfFit": 12.487216,
+   "significance": 19.170216,
+   "inclinationDeg": 178.074,
+   "nodeDeg": 3.004,
+   "photocenterAxisMas": 4.2746
   },
   {
    "systemId": "spectroscopic-cns5-0035",
@@ -682,7 +702,7 @@
    "name": "HD 154590",
    "solution": "SB2",
    "periodDays": 5.069804820838919,
-   "reason": "The pair is 94 AU apart, far wider than this 5.1-day orbit, which points to a hidden inner companion."
+   "reason": "The pair is 103 AU apart, far wider than this 5.1-day orbit, which points to a hidden inner companion."
   },
   {
    "systemId": "cns5-gj-660.1",
@@ -728,6 +748,46 @@
    "solution": "Orbital",
    "periodDays": 1469.1190208842002,
    "reason": "The pair is 1186 AU apart, far wider than this 1469.1-day orbit, which points to a hidden inner companion."
+  },
+  {
+   "systemId": "msc-01051+1457",
+   "name": "72 Psc",
+   "solution": "SB2",
+   "periodDays": 2.568444833062777,
+   "reason": "MSC places the pair 167.6\" (8848 AU) apart, far wider than this 2.6-day orbit, which points to a hidden inner companion."
+  },
+  {
+   "systemId": "msc-05204-0522",
+   "name": "HD 34880",
+   "solution": "SB1",
+   "periodDays": 2.074334389572159,
+   "reason": "More than two components, so the orbit's pair is not identified."
+  },
+  {
+   "systemId": "msc-07102-1841",
+   "name": "HD 54958",
+   "solution": "SB1",
+   "periodDays": 76.56548552576996,
+   "reason": "MSC places the pair 0.814\" (37 AU) apart, far wider than this 76.6-day orbit, which points to a hidden inner companion."
+  },
+  {
+   "systemId": "msc-15014+6012",
+   "name": "HD 133388",
+   "solution": "SB1",
+   "periodDays": 741.9662132780554,
+   "reason": "More than two components, so the orbit's pair is not identified."
+  },
+  {
+   "systemId": "msc-21370+4025",
+   "name": "74 Cyg",
+   "reason": "Only unvalidated targeted-search solutions."
+  },
+  {
+   "systemId": "spectroscopic-hip-69122",
+   "name": "V883 Cen",
+   "solution": "SB2",
+   "periodDays": 0.9162739651891066,
+   "reason": "An eccentricity of 0.45 is implausible for a 0.92-day orbit, which tides should have circularized."
   }
  ],
  "singleStarOrbits": {
@@ -901,20 +961,6 @@
     "goodnessOfFit": 14.678313
    },
    {
-    "id": "hip-103519",
-    "name": "HD 199870",
-    "solution": "Orbital",
-    "periodDays": 635.4970906831084,
-    "goodnessOfFit": 17.599009
-   },
-   {
-    "id": "hip-105017",
-    "name": "HD 202710",
-    "solution": "Orbital",
-    "periodDays": 1614.956292811761,
-    "goodnessOfFit": 13.261047
-   },
-   {
     "id": "hip-109190",
     "name": "HD 210220",
     "solution": "Orbital",
@@ -985,13 +1031,6 @@
     "goodnessOfFit": 9.889643
    },
    {
-    "id": "hip-21408",
-    "name": "HD 29104",
-    "solution": "Orbital",
-    "periodDays": 484.7672722291702,
-    "goodnessOfFit": 12.942822
-   },
-   {
     "id": "hip-22176",
     "name": "HD 30197",
     "solution": "Orbital",
@@ -1006,32 +1045,11 @@
     "goodnessOfFit": 9.326078
    },
    {
-    "id": "hip-22531",
-    "name": "Iota Pic A",
-    "solution": "Orbital",
-    "periodDays": 1000.8225445507101,
-    "goodnessOfFit": 15.925077
-   },
-   {
-    "id": "hip-22534",
-    "name": "Iota Pic B",
-    "solution": "AstroSpectroSB1",
-    "periodDays": 207.59871449247518,
-    "goodnessOfFit": 3.5058625
-   },
-   {
     "id": "hip-22565",
     "name": "i Tau",
     "solution": "Orbital",
     "periodDays": 1551.8388735068736,
     "goodnessOfFit": 21.768864
-   },
-   {
-    "id": "hip-23221",
-    "name": "63 Eri",
-    "solution": "Orbital",
-    "periodDays": 871.6552953656026,
-    "goodnessOfFit": 11.212108
    },
    {
     "id": "hip-28957",
@@ -1046,13 +1064,6 @@
     "solution": "Orbital",
     "periodDays": 648.4039647531404,
     "goodnessOfFit": 9.408571
-   },
-   {
-    "id": "hip-31072",
-    "name": "CD-35 2947",
-    "solution": "Orbital",
-    "periodDays": 1012.7346219259481,
-    "goodnessOfFit": 12.487216
    },
    {
     "id": "hip-31564",
@@ -1130,13 +1141,6 @@
     "solution": "Orbital",
     "periodDays": 184.4644369104568,
     "goodnessOfFit": 18.357225
-   },
-   {
-    "id": "hip-46893",
-    "name": "HD 82674",
-    "solution": "Orbital",
-    "periodDays": 846.3251971912064,
-    "goodnessOfFit": 9.762345
    },
    {
     "id": "hip-47550",
@@ -1377,13 +1381,6 @@
     "goodnessOfFit": 13.525892
    },
    {
-    "id": "hip-93733",
-    "name": "HD 178208",
-    "solution": "Orbital",
-    "periodDays": 677.2115024971552,
-    "goodnessOfFit": 7.7398405
-   },
-   {
     "id": "hip-96428",
     "name": "HD 184944",
     "solution": "Orbital",
@@ -1456,13 +1453,6 @@
     "goodnessOfFit": 0.029489752
    },
    {
-    "id": "hip-106711",
-    "name": "74 Cyg",
-    "solution": "OrbitalTargetedSearch",
-    "periodDays": 596.658021532149,
-    "goodnessOfFit": 0.50571686
-   },
-   {
     "id": "hip-109973",
     "name": "Mu2 Gru",
     "solution": "OrbitalTargetedSearch",
@@ -1517,13 +1507,6 @@
     "solution": "OrbitalTargetedSearch",
     "periodDays": 90.64492264247724,
     "goodnessOfFit": 1.6492136
-   },
-   {
-    "id": "hip-21273",
-    "name": "Rho Tau",
-    "solution": "OrbitalTargetedSearch",
-    "periodDays": 58.93758208407973,
-    "goodnessOfFit": 0.6920496
    },
    {
     "id": "hip-22938",
@@ -1701,13 +1684,6 @@
     "goodnessOfFit": 0.85959005
    },
    {
-    "id": "hip-8882",
-    "name": "Phi Phe",
-    "solution": "OrbitalTargetedSearch",
-    "periodDays": 1070.430294039159,
-    "goodnessOfFit": 0.33743778
-   },
-   {
     "id": "hip-98353",
     "name": "60 Sgr",
     "solution": "OrbitalTargetedSearch",
@@ -1745,13 +1721,6 @@
     "goodnessOfFit": 1.6121047
    },
    {
-    "id": "hip-128",
-    "name": "HD 224890",
-    "solution": "SB1",
-    "periodDays": 9.546374652934064,
-    "goodnessOfFit": -0.62417066
-   },
-   {
     "id": "hip-16015",
     "name": "HD 21473",
     "solution": "SB1",
@@ -1780,39 +1749,11 @@
     "goodnessOfFit": -0.91605586
    },
    {
-    "id": "hip-21247",
-    "name": "HD 28204",
-    "solution": "SB1",
-    "periodDays": 4.194560286258334,
-    "goodnessOfFit": -1.1585399
-   },
-   {
-    "id": "hip-24925",
-    "name": "HD 34880",
-    "solution": "SB1",
-    "periodDays": 2.074334389572159,
-    "goodnessOfFit": 1.7344389
-   },
-   {
     "id": "hip-32208",
     "name": "HD 48797",
     "solution": "SB1",
     "periodDays": 918.7355505408015,
     "goodnessOfFit": 0.64078885
-   },
-   {
-    "id": "hip-34617",
-    "name": "HD 54958",
-    "solution": "SB1",
-    "periodDays": 76.56548552576996,
-    "goodnessOfFit": -0.69497
-   },
-   {
-    "id": "hip-365",
-    "name": "HD 225218",
-    "solution": "SB1",
-    "periodDays": 53.877275536611485,
-    "goodnessOfFit": 0.3046679
    },
    {
     "id": "hip-46529",
@@ -1829,25 +1770,11 @@
     "goodnessOfFit": 0.5669909
    },
    {
-    "id": "hip-63414",
-    "name": "k Vir",
-    "solution": "SB1",
-    "periodDays": 308.86140057475063,
-    "goodnessOfFit": 0.89909697
-   },
-   {
     "id": "hip-64822",
     "name": "HD 115331",
     "solution": "SB1",
     "periodDays": 1064.8190986356826,
     "goodnessOfFit": -0.94694597
-   },
-   {
-    "id": "hip-6669",
-    "name": "HD 8634",
-    "solution": "SB1",
-    "periodDays": 5.42933849762291,
-    "goodnessOfFit": 0.13805476
    },
    {
     "id": "hip-67483",
@@ -1864,13 +1791,6 @@
     "goodnessOfFit": 1.3860966
    },
    {
-    "id": "hip-73507",
-    "name": "HD 133388",
-    "solution": "SB1",
-    "periodDays": 741.9662132780554,
-    "goodnessOfFit": 0.077339016
-   },
-   {
     "id": "hip-75770",
     "name": "HD 138213",
     "solution": "SB1",
@@ -1883,13 +1803,6 @@
     "solution": "SB1",
     "periodDays": 47.008510389068725,
     "goodnessOfFit": -1.7943118
-   },
-   {
-    "id": "hip-85019",
-    "name": "HD 157060",
-    "solution": "SB1",
-    "periodDays": 201.65214102465197,
-    "goodnessOfFit": 0.019419467
    },
    {
     "id": "hip-8514",
@@ -1927,13 +1840,6 @@
     "solution": "SB2",
     "periodDays": 5.125616158814635,
     "goodnessOfFit": 23.2285
-   },
-   {
-    "id": "hd-36408b",
-    "name": "HD 36408B",
-    "solution": "SB2",
-    "periodDays": 152.3900348721586,
-    "goodnessOfFit": 2.6130521
    },
    {
     "id": "hip-103652",
@@ -1985,63 +1891,14 @@
     "goodnessOfFit": 2.409733
    },
    {
-    "id": "hip-47479",
-    "name": "HD 84121",
-    "solution": "SB2",
-    "periodDays": 2.98178503209443,
-    "goodnessOfFit": 39.953426
-   },
-   {
-    "id": "hip-5081",
-    "name": "72 Psc",
-    "solution": "SB2",
-    "periodDays": 2.568444833062777,
-    "goodnessOfFit": 34.750923
-   },
-   {
-    "id": "hip-5743",
-    "name": "Zeta Psc B",
-    "solution": "SB2",
-    "periodDays": 9.076449811861124,
-    "goodnessOfFit": 12.699203
-   },
-   {
     "id": "hip-62825",
     "name": "HD 111893",
     "solution": "SB2",
     "periodDays": 0.6912514200388256,
     "goodnessOfFit": 39.56597
-   },
-   {
-    "id": "hip-64478",
-    "name": "HD 114630",
-    "solution": "SB2",
-    "periodDays": 4.2334111936442165,
-    "goodnessOfFit": 20.692757
-   },
-   {
-    "id": "hip-69122",
-    "name": "V883 Cen",
-    "solution": "SB2",
-    "periodDays": 0.9162739651891066,
-    "goodnessOfFit": 18.073824
    }
   ],
   "eclipsing": [
-   {
-    "id": "hip-13133",
-    "name": "RZ Cas",
-    "solution": "EclipsingBinary",
-    "periodDays": 1.1952641010284424,
-    "goodnessOfFit": 48.20445
-   },
-   {
-    "id": "hip-41361",
-    "name": "HD 71487",
-    "solution": "EclipsingBinary",
-    "periodDays": 1.2569077014923096,
-    "goodnessOfFit": 23.574276
-   },
    {
     "id": "hip-69491",
     "name": "V716 Cen",

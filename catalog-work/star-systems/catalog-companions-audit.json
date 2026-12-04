@@ -106259,7 +106259,7 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "absolute_mag": -6.845878
+        "absolute_mag": -4.68491
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.02,
@@ -106268,10 +106268,17 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A++16+Sgr",
         "sourceStarId": "hip-89440",
-        "sourceAbsoluteMagnitude": -6.845878,
-        "sourceDistancePc": 3742.619399852,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.02 (2002yCat.2237....0D). SIMBAD identity *  16 Sgr; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
+        "sourceAbsoluteMagnitude": -4.68491,
+        "sourceDistancePc": 1383.508999945,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.02 (2002yCat.2237....0D). SIMBAD identity *  16 Sgr; wide-companion parallax (16 Sgr B) distance; absolute V uses no extinction correction.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "reviewedParallax": {
+        "parallaxMas": 0.7228,
+        "errorMas": 0.0516,
+        "source": "Gaia DR3 4094031138036023936 (16 Sgr B) 0.7058 +/- 0.0516 mas, RUWE 1.09, corrected by the Gaia DR3 global zero-point of -0.017 mas (Lindegren et al. 2021)",
+        "mscParallax": 0.48,
+        "mscCode": "DR2"
       },
       "withheldPhotometry": {
         "V": 5.95,
@@ -106330,6 +106337,13 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 0.7228,
+        "errorMas": 0.0516,
+        "source": "Gaia DR3 4094031138036023936 (16 Sgr B) 0.7058 +/- 0.0516 mas, RUWE 1.09, corrected by the Gaia DR3 global zero-point of -0.017 mas (Lindegren et al. 2021)",
+        "mscParallax": 0.48,
+        "mscCode": "DR2"
+      },
       "sourceSubtypes": [
         {
           "label": "Spectroscopic binary",
@@ -106368,10 +106382,17 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 0.7228,
+        "errorMas": 0.0516,
+        "source": "Gaia DR3 4094031138036023936 (16 Sgr B) 0.7058 +/- 0.0516 mas, RUWE 1.09, corrected by the Gaia DR3 global zero-point of -0.017 mas (Lindegren et al. 2021)",
+        "mscParallax": 0.48,
+        "mscCode": "DR2"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 6.9,
-        "distancePc": 2083.333333251,
+        "distancePc": 1383.508577699,
         "method": "Individual V and adopted component distance; no extinction correction"
       }
     },
@@ -106403,10 +106424,17 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
+      "reviewedParallax": {
+        "parallaxMas": 0.7228,
+        "errorMas": 0.0516,
+        "source": "Gaia DR3 4094031138036023936 (16 Sgr B) 0.7058 +/- 0.0516 mas, RUWE 1.09, corrected by the Gaia DR3 global zero-point of -0.017 mas (Lindegren et al. 2021)",
+        "mscParallax": 0.57,
+        "mscCode": "DR2"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 11.67,
-        "distancePc": 1754.385964843,
+        "distancePc": 1383.508577699,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "temperature_k": {
@@ -112688,9 +112716,9 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "temperature_k": 4241.0,
-        "luminosity_solar": 3951.685741,
-        "radius_solar": 116.4413682,
-        "absolute_mag": -3.03313
+        "luminosity_solar": 3699.765275,
+        "radius_solar": 112.6686747,
+        "absolute_mag": -2.96161
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.364,
@@ -112699,15 +112727,15 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+186519",
         "sourceStarId": "hip-97091",
-        "sourceAbsoluteMagnitude": -3.03313,
-        "sourceDistancePc": 757.575757605,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.364 (2000A&A...355L..27H). SIMBAD identity HD 186519; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceAbsoluteMagnitude": -2.96161,
+        "sourceDistancePc": 733.030347485,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.364 (2000A&A...355L..27H). SIMBAD identity HD 186519; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 1.32 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 6.59,
-        "distancePc": 434.782608712,
+        "distancePc": 733.030347485,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "spectralTypeConflict": {
@@ -279631,7 +279659,7 @@
       "sb9-892-ab",
       "sb9-956-ab"
     ],
-    "policy": "Adopt the Hipparcos-Gaia long-baseline proper motion when the same Gaia source shows significant acceleration, it differs from the catalog value by more than 1 mas/yr, it lies closer to the independent Hipparcos proper motion than the catalog value does, the row's parallax is within 30 percent of Gaia, and the star does not become implausibly fast. The change in velocity uses the row's own parallax, so its radial velocity is unaffected."
+    "policy": "Adopt the Hipparcos-Gaia long-baseline proper motion when the same Gaia source shows significant acceleration, it differs from the catalog value by more than 1 mas/yr, it lies closer to the independent Hipparcos proper motion than the catalog value does, the row's source parallax (before any reviewed replacement) is within 30 percent of Gaia, and the star does not become implausibly fast. The change in velocity uses the row's adopted distance, the one its position uses, and leaves its radial velocity unaffected; distance_pc records that distance, and a record placed at another distance scales the change with it."
   },
   "giantTemperatures": {
     "policy": "Evolved components without a temperature. A spectroscopic temperature of the unresolved combined star is adopted for the component that dominates its light: \u0394m \u2265 2 to every unresolved sibling, the primary carrying the single combined spectrum, or a cool F-M giant with a companion at least two classes hotter. A disagreement with the class calibration over 10% or a measurement spread over 10% goes to review instead. Otherwise the class calibration is shipped as a modelled value; O and B classes are not modelled.",
@@ -303893,16 +303921,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-88192",
-      "name": "67 Oph",
-      "simbadType": null,
-      "spectralType": "B4Ib-II",
-      "wdsIds": [
-        "WDS J18006+0256A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-80888",
       "name": "HD 149084",
       "simbadType": null,
@@ -304715,6 +304733,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-72000",
+      "name": "HD 129092",
+      "simbadType": null,
+      "spectralType": "B3IV",
+      "wdsIds": [
+        "WDS J14435-6258AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-41039",
       "name": "B Vel",
       "simbadType": null,
@@ -304851,6 +304879,16 @@
       "spectralType": "G2V",
       "wdsIds": [
         "WDS J07279-1133A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-88192",
+      "name": "67 Oph",
+      "simbadType": null,
+      "spectralType": "B4Ib-II",
+      "wdsIds": [
+        "WDS J18006+0256A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -305868,6 +305906,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-54751",
+      "name": "y Car",
+      "simbadType": null,
+      "spectralType": "A5Iae:",
+      "wdsIds": [
+        "WDS J11126-6019A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-61703",
       "name": "HD 109867",
       "simbadType": null,
@@ -305918,32 +305966,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-54751",
-      "name": "y Car",
-      "simbadType": null,
-      "spectralType": "A5Iae:",
-      "wdsIds": [
-        "WDS J11126-6019A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-38031",
       "name": "QY Pup",
       "simbadType": null,
       "spectralType": "K1Ia-Iab",
       "wdsIds": [
         "WDS J07478-1601A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-72000",
-      "name": "HD 129092",
-      "simbadType": null,
-      "spectralType": "B3IV",
-      "wdsIds": [
-        "WDS J14435-6258AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -342942,16 +342970,16 @@
   },
   "inputSha256": {
     "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-    "src/data/object-designations.json": "f8f2d46b6545d4b169125f3b38e8b81ebbf4516ac2f93db2919625d821d8159d",
+    "src/data/object-designations.json": "897a47f0fe1690015b72598835ba30edac323ef5ea5015b4e4ec659c238124dc",
     "src/data/object-stats.json": "f13f32d38a1f95ad745e8fcbb37146d33e46aae6a2721bf3b130a51e8ed43b40",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "33177d7aebf518102e1e9df6d8117bb632b8cf2dd344a2a2bbb2caa3b6ffc210",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "1eba868a46fa54c1fb12e318d5cf12ed31c6ca4e14012d8d931329a2c3fd263a",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "3dc6a2c0cc5b40bcf9f2eff3359b09f9f61c4f16663c8e9032cb05c5ba893b45",
     "src/data/catalogs/nearest-100/stars.csv": "c5c018dbebf92fd1be0d418772f620c388d41db34e57f9a5ed47b3fe3d50e81b",
     "src/data/catalogs/nearest-1000/stars.csv": "61772588d5bba0664f94817543fe2683736507938a037fb8da8bb58cc6e817e9",
     "src/data/catalogs/nearest-5000/stars.csv": "2cd89970f16fa85910415cc1e5a08c2d00407bc3cc1fb858b715f91e9edc70b8",
     "src/data/catalogs/notable-distant-stars/stars.csv": "5a913f48ecd8707f4526fd3a64580db481b776e1f67d1eb4af1477fad60e1205",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "3cd3e2922ace5f07aef1b11d2a879d6adab683262c358a227607860265d95a5a",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "ad0b399e3aa31e90d11259335c08c1540be75fce8854e18ebfcab3b01cbe3920",
     "src/data/stars.csv": "91dba3bc1e8a823b7a29f0f7ff10bbf398e23339636a0891b8a6bdfdb0383073",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
@@ -342970,12 +342998,13 @@
     "catalog-work/star-systems/adhara-b-simbad.txt": "4392455cb01b0101e38dd2404558b26d1913c10daf5dd0bcf42322508b4b4c81",
     "src/data/compact-system-identities.json": "ae195d91d9981e02cbbaf1b5d6506cd35518334baf8b124cbf522bf6397c2db1",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
-    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "899909cf724b381634a048973a1c688f12f5c8bcfc9b651cf0a2408c0a3a8c84",
-    "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "fc8ba4547de0ad8e08b574174058169c48ff0314853470ee4813d1477d31aba1",
+    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "1ff53ad4d8731f182423b1f6a9b2e496c2dade2050915169dddf62451ab4f40a",
+    "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "e4b743817fcb1ead4ed720f699267b356e94168b1237ce0d6c7db6a8c282d110",
     "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv": "7e8a6364416f68bdbd897097ffe3de9edf6f243577110795182a18defee92083",
     "catalog-work/star-systems/msc-parallax-hipparcos-20261201.csv": "0a653234e20963190e0a5010428101d5327128824357f1bd91f644a956c440b7",
     "catalog-work/naked-eye-stars/hipparcos.csv": "1821373245d717dd2602726ab88473a7500dbda2f77aa8b867a657ccf4f50dca",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261203.json": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
+    "catalog-work/gaia-dr4/adopted-parallaxes-20261204.json": "840c3bc40b1406f44d3299e251bf9d8bbffad0b8c35107513118d176d6c728ae",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "catalog-work/famous-cluster-stars/simbad.csv": "31f7d87d2f684fca025388ed409856ab5fbe0038de62d9a214c77b1f5a3c1c01",
@@ -343067,10 +343096,10 @@
     "catalog-work/famous-cluster-stars/motion-review.json": "34964f9e053f935226add5d1046a643d88f89c3a464103abdf8da025021584b4",
     "catalog-work/star-systems/izar-review.json": "025ca21ae85254801d9bdf4c61f6039f57053826af98240c2fe26b3b934f4459",
     "catalog-work/star-systems/literature-components/izar-20261020-sources.json": "5d86e1ebe01a430f9b31fc84e085f3914e61bc8b84fbb6f2d1380f51fd1c60f6",
-    "src/data/long-baseline-motion.json": "e1a0ba50f8a03c5d3a0017d5ed642cc6c30ba1f2e9b7e43e291a7583cc3029f9",
+    "src/data/long-baseline-motion.json": "b3f4d9fccbe1211b3690387ad294f9066b9404a1d0c7dfeda14ee36db1e1b325",
     "catalog-work/star-systems/duplicate-component-merges.json": "1ad8f6693c6520087bd5a6206061f5ba6bdf835b31f5679f705a1c7fd32794f0",
     "catalog-work/nearest-100/physical-overrides.json": "8dccfa2f0a9b2a39cade2dd993c523b27b8103f3a8cf559893daf32d54db2f86",
-    "catalog-work/shared-enrichment/source-manifest.json": "e8bfa3d82070f64dc0f059d0026d81723b16495e29b74ee42543c99fa5b3c76b",
+    "catalog-work/shared-enrichment/source-manifest.json": "6d2021df499d7668fa9098083bfd9ac290312a503ab1ddaa90eb4dab7b84557b",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -343128,7 +343157,7 @@
     "catalog-work/bright-western-enrichment-20261021/target-identities.json": "09dda103a0b7c344098464e3e979cecf5c08b97ef7ec1105860d9a55fb5d3cfd",
     "catalog-work/bright-western-enrichment-20261021/source-crossmatches.json": "d07ff0547ad9d2f8156ce5c6ab3ae8493c0936788189f8fa3254f8a2499b8429",
     "catalog-work/bright-western-enrichment-20261021/baseline-scope.json": "51609482ec225d696925c18c702d3b1f070b3b60615ce80e95585509f75cc36a",
-    "catalog-work/shared-enrichment/reviewed-objects.json": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+    "catalog-work/shared-enrichment/reviewed-objects.json": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
     "catalog-work/star-systems/retained-gsp-phot-adoptions.json": "93c7a568164e1417a2c7374d061153cd5055c7582c4330eb2b89ad508e31852c",
     "catalog-work/star-systems/retained-flame-metallicity-adoptions.json": "72edbc2c4820b1ce19304e8f520d1c9b4abb27994413a5d092b6bd4ae32b3f9c",
     "catalog-work/star-systems/giant-temperatures-combined-simbad-20261120.csv": "cc08522d939d729361025974bf48be2f9985fa36ceace1fe681ea8f724082948",
@@ -343137,6 +343166,6 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "f107d8e9c47104efde6b23964dcf40d1298c3972b8ed54d5bdf7f306e7f55431"
+    "src/data/stellar-orbits.json": "4834e77d76a91f217603a29a5c2e46f61a362144bd78d4d77a4f5dc722c287a2"
   }
 }

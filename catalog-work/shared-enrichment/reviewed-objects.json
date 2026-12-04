@@ -10062,7 +10062,7 @@
         "luminosity_solar": "",
         "radius_solar": ""
       },
-      "notes": "Western constellation line-figure star (HIP 22783; Stellarium Cam). SIMBAD identity * alf Cam; SIMBAD compiled Johnson V=4.29; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2024A&A...687A.228D, HD 30614, J/A+A/687/A228/tabled1, 29000 K. Formal asymmetric temperature uncertainties from the published fit. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+      "notes": "Western constellation line-figure star (HIP 22783; Stellarium Cam). SIMBAD identity * alf Cam; SIMBAD compiled Johnson V=4.29; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2024A&A...687A.228D, HD 30614, J/A+A/687/A228/tabled1, 29000 K. Formal asymmetric temperature uncertainties from the published fit. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
       "sourceSelections": {
         "physicalTemperatureReview": {
           "source": "catalog-work/shared-enrichment/hot-star-temperature-review.json",
@@ -16350,7 +16350,7 @@
         "luminosity_solar": "",
         "radius_solar": ""
       },
-      "notes": "Western constellation line-figure star (HIP 33977; Stellarium CMa). SIMBAD identity * omi02 CMa; SIMBAD compiled Johnson V=3.02; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2024ApJ...971..166M, * omi02 CMa mesFe_h record 2, 17000 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+      "notes": "Western constellation line-figure star (HIP 33977; Stellarium CMa). SIMBAD identity * omi02 CMa; SIMBAD compiled Johnson V=3.02; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2024ApJ...971..166M, * omi02 CMa mesFe_h record 2, 17000 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
       "sourceSelections": {
         "physicalTemperatureReview": {
           "source": "catalog-work/shared-enrichment/hot-star-temperature-review.json",

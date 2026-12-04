@@ -28,3 +28,22 @@ test('the start page keeps its URL until an object is selected', async ({ page }
   await expect(page.locator('#inspector')).toHaveAttribute('data-selected-star', 'sirius-a')
   await expect(page).toHaveURL(/\/$/)
 })
+
+test('an Explore link opens its card, and the URL names the shown page while the card is open', async ({ page }) => {
+  await open(page, '/lists/brightest')
+  await expect(page.locator('#top-lists-title')).toHaveText('Brightest stars in the sky')
+  await expect(page).toHaveTitle('Brightest stars in the sky – Star View')
+  await page.locator('#top-lists-terms button[data-list="hottest"]').click()
+  await expect(page).toHaveURL(/\/lists\/hottest$/)
+  await expect(page.locator('#page-summary')).toHaveCount(0)
+  await page.locator('#top-lists-close').click()
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveTitle('Star View')
+})
+
+test('a constellation link opens that constellation', async ({ page }) => {
+  await open(page, '/constellations/canis-major')
+  await expect(page.locator('#constellations-terms button[data-constellation="Canis Major"]')).toHaveAttribute('aria-current', 'true')
+  await expect(page).toHaveTitle('Canis Major constellation – Star View')
+  await expect(page).toHaveURL(/\/constellations\/canis-major$/)
+})

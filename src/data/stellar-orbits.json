@@ -27808,7 +27808,45 @@
     {
       "systemId": "spectroscopic-hip-31072",
       "name": "CD-35 2947",
-      "orbits": []
+      "orbits": [
+        {
+          "periodYears": 2.772716281795888,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.43874767045738877,
+          "inclinationDeg": 178.074,
+          "nodeDeg": 3.004,
+          "argumentDeg": 267.102,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": 9,
+          "catalog": "Gaia DR3 NSS",
+          "reference": "Gaia DR3 nss_two_body_orbit, Orbital, source 5581347350187610240",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "nodeAmbiguous": true,
+          "argumentComponent": "A",
+          "uncertainties": {
+            "periodDays": 47.095497,
+            "eccentricity": 0.029658271,
+            "argumentDeg": null
+          },
+          "velocitySemiAmplitudesKms": [
+            null,
+            null
+          ],
+          "goodnessOfFit": 12.487216,
+          "photocenterAxisMas": 4.2746,
+          "primaryIds": [
+            "hip-31072"
+          ],
+          "secondaryIds": [
+            "hip-31072-component-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "axisDerivation": null,
+          "id": "spectroscopic-hip-31072-0"
+        }
+      ]
     },
     {
       "systemId": "spectroscopic-hip-28820",

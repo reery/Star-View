@@ -1,5 +1,6 @@
-import { ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleX, ChevronsDownUp, ChevronsUpDown, Gauge, Layers, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
-import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
+import { ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleX, ChevronsDownUp, ChevronsUpDown, Gauge, Globe, Layers, Rotate3d, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
+import { Quaternion, Vector3 } from 'three'
+import { LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, galacticVelocityToWorld, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
 import { STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
 import { significant } from './format'
 import { MAGNITUDE_VISIBILITY_GUIDES } from './magnitude-properties'
@@ -22,21 +23,27 @@ interface GraphOptions {
   systems: ReadonlyMap<string, StarSystem>
   distanceUnit: DistanceUnit
   colorMode: StarColorMode
+  /** Keeps the card open while the scene is used, as a globe turning with the scene needs. */
+  lock(): void
 }
 interface GraphView { items: readonly GraphItem[]; objects: readonly Star[]; stellar: readonly Star[] }
 /**
  * `full` is the view before any graph selection, present when other graphs narrow this one; it shows behind the narrowed counts.
  * `chosen` is this graph's own selection. `bins` shifts the histogram bin width by that many steps; positive values give more, narrower bins.
- * `zoom` holds a zoomed scatter plot's log ends, low and high per axis.
+ * `zoom` holds a zoomed scatter plot's log ends, low and high per axis. `turn` rotates the scene's frame into the direction globe's view, `coloring` picks its dot colors
+ * and `motionReference` what its motion is relative to.
  */
-interface GraphContext extends GraphOptions, GraphView { full: GraphView | null; chosen: readonly Selection[]; logScale: boolean; bins: number; zoom: readonly number[] | null }
+interface GraphContext extends GraphOptions, GraphView {
+  full: GraphView | null; chosen: readonly Selection[]; logScale: boolean; bins: number; zoom: readonly number[] | null; turn: Quaternion; coloring: GlobeColoring; motionReference: MotionReference
+}
 /**
  * A collapsible graph inside a topic; topics can hold several. `scalable` graphs switch between log and linear axes, `binned` graphs change their bin count.
- * `boxed` graphs select drawn boxes, which their heading zooms into and clears. `short` names the graph in the filter bar when its title changes or carries units.
+ * `boxed` graphs select drawn boxes, which their heading zooms into and clears. `globe` graphs select drawn cones; their heading picks dot colors, turns them with the scene and clears them.
+ * `short` names the graph in the filter bar when its title changes or carries units.
  */
-interface GraphSection { id: string; glossaryTerm?: string; title: string | ((context: GraphContext) => string); short?: string; icon: IconNode; scalable?: boolean; binned?: boolean; boxed?: boolean; render(context: GraphContext): Node[] }
+interface GraphSection { id: string; glossaryTerm?: string; title: string | ((context: GraphContext) => string); short?: string; icon: IconNode; scalable?: boolean; binned?: boolean; boxed?: boolean; globe?: boolean; render(context: GraphContext): Node[] }
 interface GraphTopic { id: string; title: string; icon: IconNode; sections: GraphSection[] }
-/** A clickable bar, column or box that narrows the view to the objects it counts; ranges hold low and high ends, per axis. */
+/** A clickable bar, column, box or cone that narrows the view to the objects it counts; ranges hold low and high ends, per axis, or a cone's galactic longitude, latitude and radius. */
 interface Selection { key: string; label: string; test: ObjectTest; range?: readonly number[] }
 /** A selection without its test, as kept in saved views; open histogram ends are null. */
 export interface SavedGraphSelection { section: string; key: string; label: string; range?: readonly (number | null)[] }
@@ -72,6 +79,14 @@ const selections = new WeakMap<Element, Selection>()
 const rangeSelections = new WeakMap<Element, (...ends: number[]) => Selection>()
 // Scatter plots turn a dragged box, in fractions of the plot from its top left, into a selection.
 const brushes = new WeakMap<Element, (x0: number, y0: number, x1: number, y1: number) => Selection>()
+type GlobeColoring = 'plain' | 'temperature' | 'velocity'
+/** Motion relative to the reference, or to the local standard of rest: the average motion of the stars around the Sun. */
+type MotionReference = 'reference' | 'lsr'
+/** A cone of motion directions, `radius` degrees around a unit `axis` in the scene's frame. */
+interface Cone { key: string; label: string; axis: Vector3; radius: number }
+/** A direction globe redraws in place while it turns or a cone changes, and turns a drawn cone into a selection. */
+interface Globe { turn: Quaternion; cones: readonly Cone[]; draw(turn: Quaternion, cones: readonly Cone[]): void; select(axis: Vector3, radius: number): Selection }
+const globes = new WeakMap<Element, Globe>()
 
 function groupBy<K>(objects: readonly Star[], key: (star: Star) => K | null): Map<K, Star[]> {
   const groups = new Map<K, Star[]>()
@@ -387,20 +402,31 @@ function distanceHistogram({ items, full, distanceUnit, referenceName, logScale,
   })]
 }
 
-/** Line-of-sight velocity in km/s away from the reference, negative while approaching; both need a full space motion. */
-export function radialVelocity(star: Star, reference: Star): number | null {
+/**
+ * Velocity in km/s along the galactic axes, relative to the reference or to the local standard of rest (`lsr`), the average motion of the stars
+ * around the Sun. It needs a full space motion, and relative to the reference that of the reference too.
+ */
+function relativeVelocity(star: Star, reference: Star, frame: MotionReference): readonly [number, number, number] | null {
+  if (!moving(star) || (frame === 'reference' && !moving(reference))) return null
+  const origin = frame === 'lsr'
+    ? { vx_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vx_kms, vy_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vy_kms, vz_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vz_kms }
+    : reference
+  return [star.vx_kms! - origin.vx_kms!, star.vy_kms! - origin.vy_kms!, star.vz_kms! - origin.vz_kms!]
+}
+
+/** Line-of-sight velocity in km/s away from the reference, negative while approaching, measured relative to the reference or to the local standard of rest. */
+export function radialVelocity(star: Star, reference: Star, frame: MotionReference = 'reference'): number | null {
   const dx = star.x_pc - reference.x_pc, dy = star.y_pc - reference.y_pc, dz = star.z_pc - reference.z_pc
-  const distance = Math.hypot(dx, dy, dz)
-  if (!distance || [star.vx_kms, star.vy_kms, star.vz_kms, reference.vx_kms, reference.vy_kms, reference.vz_kms].includes(null)) return null
-  return (dx * (star.vx_kms! - reference.vx_kms!) + dy * (star.vy_kms! - reference.vy_kms!) + dz * (star.vz_kms! - reference.vz_kms!)) / distance
+  const distance = Math.hypot(dx, dy, dz), velocity = relativeVelocity(star, reference, frame)
+  return distance && velocity ? (dx * velocity[0] + dy * velocity[1] + dz * velocity[2]) / distance : null
 }
 
 const motionLabels = ['Approaching', 'Receding'] as const
+const moving = (star: Star) => star.vx_kms !== null && star.vy_kms !== null && star.vz_kms !== null
 // A selection keeps the reference it was made from, so moving the origin does not change what it holds.
 function motionBars(context: GraphContext): Node[] {
   const { stellar, reference } = context
   if (!reference) return []
-  const moving = (star: Star) => star.vx_kms !== null && star.vy_kms !== null && star.vz_kms !== null
   if (!moving(reference)) return [hint(`${reference.name} has no full space motion.`)]
   const motion = (star: Star) => {
     const velocity = radialVelocity(star, reference)
@@ -414,6 +440,265 @@ function motionBars(context: GraphContext): Node[] {
     }), total, fullTotal),
     ...missingNote(stellar.filter((star) => !moving(star)).length, 'a full space motion'),
   ]
+}
+
+// The reference itself has no line of sight, so it is left out rather than counted as missing.
+function radialVelocityHistogram(context: GraphContext): Node[] {
+  const { reference, referenceName, full } = context
+  if (!reference) return []
+  if (!moving(reference)) return [hint(`${reference.name} has no full space motion.`)]
+  const others = ({ stellar }: GraphView) => stellar.filter((star) => star.id !== reference.id)
+  const [chart, ...missing] = propertyHistogram({ ...context, stellar: others(context), full: full && { ...full, stellar: others(full) } },
+    (star) => radialVelocity(star, reference), 'a full space motion', {
+      label: (low, high) => `${number(low)} to ${number(high)} km/s relative to ${referenceName}`, ticks: linearTicks, tickLabels: linearTickLabels,
+    })
+  if (!(chart instanceof Element && chart.classList.contains('graph-histogram'))) return [chart!, ...missing]
+  // The sign convention leads the line with the missing count.
+  return [chart, hint([`Negative: moving toward ${referenceName}, positive: moving away`, ...missing.map(({ textContent }) => textContent)].join(' · '))]
+}
+
+const RADIANS = Math.PI / 180
+/** Motion relative to the reference or the local standard of rest as a unit vector in the scene's frame; the reference has none relative to itself. */
+export function motionDirection(star: Star, reference: Star, frame: MotionReference = 'reference'): Vector3 | null {
+  const velocity = frame === 'reference' && star.id === reference.id ? null : relativeVelocity(star, reference, frame)
+  return velocity && galacticVelocityToWorld({ vx_kms: velocity[0], vy_kms: velocity[1], vz_kms: velocity[2] })?.normalize() || null
+}
+const galacticDirection = (l: number, b: number) =>
+  galacticVelocityToWorld({ vx_kms: Math.cos(b * RADIANS) * Math.cos(l * RADIANS), vy_kms: Math.cos(b * RADIANS) * Math.sin(l * RADIANS), vz_kms: Math.sin(b * RADIANS) })!
+/** Galactic longitude and latitude in degrees of a unit vector in the scene's frame. */
+const galacticAngles = ({ x, y, z }: Vector3) => [(Math.atan2(-z, x) / RADIANS + 360) % 360, Math.asin(clamp(y, -1, 1)) / RADIANS] as const
+
+/**
+ * Objects of any type moving within `radius` degrees of galactic longitude `l` and latitude `b`, relative to the reference it was drawn for or to the
+ * local standard of rest; whole degrees keep the label exact. A fourth range value marks the local standard of rest.
+ */
+export function coneSelection(l: number, b: number, radius: number, reference: Star, frame: MotionReference = 'reference'): Selection {
+  const lon = Math.round(l) % 360, lat = Math.round(b), size = clamp(Math.round(radius), 1, 90)
+  const axis = galacticDirection(lon, lat), limit = Math.cos(size * RADIANS), lsr = frame === 'lsr'
+  return {
+    key: `${lon} ${lat} ${size} ${lsr ? 'lsr' : reference.id}`, label: `${size}° around l ${lon}°, b ${number(lat)}°${lsr ? ' relative to nearby stars' : ''}`,
+    range: lsr ? [lon, lat, size, 1] : [lon, lat, size],
+    test: (star) => (motionDirection(star, reference, frame)?.dot(axis) ?? -1) >= limit,
+  }
+}
+
+// The globe spans 0 to 1,000 units, like the HR diagram, leaving room around it for the axis arrows.
+const GLOBE_RADIUS = 360
+const globeX = (view: Vector3) => (500 + GLOBE_RADIUS * view.x).toFixed(1), globeY = (view: Vector3) => (500 - GLOBE_RADIUS * view.y).toFixed(1)
+/**
+ * Directions that stick out of the globe as arrows, ending this many globe radii from its center. The Sun's is its motion relative to nearby stars;
+ * its icon, explained below the globe, marks where the arrow leaves the globe, clear of the labels outside the tips.
+ */
+const globeAxes: readonly { text: string; icon?: IconNode; direction: Vector3 }[] = [
+  { text: 'Galactic center', direction: galacticDirection(0, 0) }, { text: 'Galactic north', direction: galacticDirection(0, 90) },
+  { text: 'Sun’s motion', icon: Sun, direction: galacticVelocityToWorld(SOLAR_PECULIAR_VELOCITY_KMS)!.normalize() },
+]
+const AXIS_LENGTH = 1.3
+
+/** An arrow along `direction` in the globe's view, from `from` globe radii out; the part behind the globe is `far`, and a label sits outside its tip. */
+function axisArrow(direction: Vector3, from = 1) {
+  const spread = Math.hypot(direction.x, direction.y)
+  const at = (scale: number) => [500 + GLOBE_RADIUS * scale * direction.x, 500 - GLOBE_RADIUS * scale * direction.y] as const
+  const segment = (from: number, to: number) => `M${at(from).map((value) => value.toFixed(1)).join(' ')}L${at(to).map((value) => value.toFixed(1)).join(' ')}`
+  // Screen direction of the arrow; one pointing at the viewer has none and no head.
+  const [ux, uy] = spread > 0.05 ? [direction.x / spread, -direction.y / spread] : [0, 0]
+  const [tx, ty] = at(AXIS_LENGTH)
+  const head = ux || uy ? `M${(tx - 16 * ux - 9 * uy).toFixed(1)} ${(ty - 16 * uy + 9 * ux).toFixed(1)}L${tx.toFixed(1)} ${ty.toFixed(1)}L${(tx - 16 * ux + 9 * uy).toFixed(1)} ${(ty - 16 * uy - 9 * ux).toFixed(1)}` : ''
+  // Behind the globe, the arrow is hidden until it leaves the disc.
+  const split = direction.z < 0 ? clamp(1 / spread, from, AXIS_LENGTH) : from
+  return {
+    far: `${split > from ? segment(from, split) : ''}${split >= AXIS_LENGTH ? head : ''}`,
+    near: split < AXIS_LENGTH ? `${segment(split, AXIS_LENGTH)}${head}` : '',
+    hidden: split >= AXIS_LENGTH, behind: direction.z < 0, base: at(1), tip: [tx, ty] as const, outward: [ux, uy] as const,
+  }
+}
+
+/** A circle `radius` degrees around `axis` in the globe's view, from a point on its near side when it has one. */
+function sphereCircle(axis: Vector3, radius: number, turn: Quaternion): Vector3[] {
+  const center = axis.clone().applyQuaternion(turn)
+  // The two in-plane directions start from one across the screen, so the circle is the same however its axis turns about the view.
+  const across = new Vector3(0, 0, 1).cross(center)
+  if (across.lengthSq() < 1e-12) across.set(1, 0, 0)
+  else across.normalize()
+  const along = center.clone().cross(across)
+  const cos = Math.cos(radius * RADIANS), sin = Math.sin(radius * RADIANS)
+  return Array.from({ length: 97 }, (_, index) => center.clone().multiplyScalar(cos)
+    .addScaledVector(across, Math.cos(index / 96 * 2 * Math.PI) * sin).addScaledVector(along, Math.sin(index / 96 * 2 * Math.PI) * sin))
+}
+/** Path data for a circle's runs on the far or near side of the globe. */
+function sideRuns(points: readonly Vector3[], near: boolean): string {
+  let d = '', open = false
+  for (const point of points) {
+    const shown = point.z >= 0 === near
+    if (shown) d += `${open ? 'L' : 'M'}${globeX(point)} ${globeY(point)}`
+    open = shown
+  }
+  return d
+}
+
+/** A dot color key: a short bar with its ticks below, at fractions along it, and gray for objects without a value. */
+function colorKey(title: string, color: (fraction: number) => string, ticks: readonly { at: number; label: string }[], missing?: string): HTMLElement {
+  const key = document.createElement('div')
+  key.className = 'graph-color-key'
+  const bar = document.createElement('i')
+  bar.style.background = `linear-gradient(90deg, ${Array.from({ length: 11 }, (_, index) => `${color(index / 10)} ${index * 10}%`).join(', ')})`
+  const axis = document.createElement('div')
+  axis.className = 'graph-axis'
+  axis.append(...ticks.map(({ at, label }) => {
+    const tick = Object.assign(document.createElement('span'), { textContent: label })
+    tick.style.left = `${at * 100}%`
+    // Keep the outermost labels under the bar.
+    tick.style.transform = `translateX(${at < 0.05 ? 0 : at > 0.95 ? -100 : -50}%)`
+    return tick
+  }))
+  key.append(Object.assign(document.createElement('span'), { textContent: title }), bar, axis)
+  if (missing) key.append(Object.assign(document.createElement('b'), { textContent: missing }))
+  return key
+}
+
+/**
+ * Blue while approaching, gray at rest and yellow while receding, by a signed share of the scale between −1 and 1. Lightness rises throughout, so the
+ * scale also reads in lightness alone; blue against yellow survives color vision deficiencies and, unlike red against blue, doesn't shimmer between neighbors.
+ */
+const VELOCITY_STOPS = [[0.3, 0.45, 0.95], [0.6, 0.6, 0.62], [0.98, 0.84, 0.3]] as const
+const velocityColor = (signed: number) => {
+  const rest = VELOCITY_STOPS[1], end = VELOCITY_STOPS[signed < 0 ? 0 : 2]
+  return `rgb(${rest.map((channel, index) => Math.round((channel + (end[index]! - channel) * Math.abs(signed)) * 255)).join(' ')})`
+}
+
+/**
+ * Each object's direction of motion relative to the reference as a dot on a globe: the near side moves toward the viewer and the far side,
+ * seen through the globe, away. The globe can turn with the scene until dragged; a click adds a cone of directions, which moves and resizes like a box.
+ */
+function directionGlobe(context: GraphContext): Node[] {
+  const { reference, referenceName, objects, full, chosen, colorMode, turn, coloring, motionReference } = context
+  if (!reference) return []
+  const lsr = motionReference === 'lsr'
+  if (!lsr && !moving(reference)) return [hint(`${reference.name} has no full space motion.`)]
+  const plotted = (list: readonly Star[]) => list.flatMap((star) => {
+    const direction = motionDirection(star, reference, motionReference)
+    return direction ? [{ star, direction }] : []
+  })
+  // Every object with a full space motion shows, whatever its type.
+  const shown = plotted(objects), all = full ? plotted(full.objects) : shown
+  // The reference has no motion relative to itself, so it counts as missing only relative to nearby stars.
+  const missing = missingNote(objects.filter((star) => lsr || star.id !== reference.id).length - shown.length, 'a full space motion')
+  if (!all.length) return missing
+  // Dots share one color, follow temperature as in the HR diagram, with gray for objects without one, or follow radial velocity relative
+  // to the reference, on a scale that ends at a round speed most objects stay below.
+  const velocity = (star: Star) => radialVelocity(star, reference, motionReference) ?? 0
+  const speeds = coloring === 'velocity' ? all.map(({ star }) => Math.abs(velocity(star))).sort((a, b) => a - b) : []
+  const limit = niceStep(speeds[Math.floor(speeds.length * 0.9)] ?? 1, 1)
+  const temperatures = coloring === 'temperature' ? finite(all.map(({ star }) => logValue(star.temperature_k))) : []
+  const color = coloring === 'plain' ? () => 'plain' : coloring === 'velocity'
+    ? (star: Star) => velocityColor(Math.round(clamp(velocity(star) / limit, -1, 1) * 10) / 10)
+    : (star: Star) => star.temperature_k ? temperatureColor(10 ** (Math.round(Math.log10(star.temperature_k) * 50) / 50), colorMode) : 'none'
+  // Dots outside this graph's own cones recede, like unselected bars; layers draw the full view, then those outside, then those inside.
+  const dots = [
+    ...full ? all.map(({ direction }) => ({ direction, layer: 0, color: '' })) : [],
+    ...shown.map(({ star, direction }) => ({ direction, layer: !chosen.length || chosen.some(({ test }) => test(star, 0)) ? 2 : 1, color: color(star) })),
+  ]
+  const north = galacticDirection(0, 90)
+  const plot = document.createElement('div')
+  plot.className = 'graph-plot graph-globe'
+  plot.title = 'Drag to turn, click to add a cone'
+  const chart = svgNode('svg', { viewBox: '0 0 1000 1000', role: 'img', 'aria-label': `${countText(shown.length)} by direction of motion` })
+  const view = new Vector3()
+  const line = (d: string, className: string) => svgNode('path', { d, class: className })
+  const disc = svgNode('circle', { cx: 500, cy: 500, r: GLOBE_RADIUS, class: 'graph-globe-disc' })
+  // The dots, the equator and the landmark arrows change only when the globe turns, so dragging a cone redraws just the cones.
+  let turned: { turn: Quaternion; far: Node[]; near: Node[]; labels: HTMLElement[] } | undefined
+  const drawTurn = (next: Quaternion) => {
+    // One path per side, layer and color keeps thousands of dots cheap to redraw while the globe turns.
+    const paths = Array.from({ length: 6 }, () => new Map<string, string>())
+    for (const { direction, layer, color } of dots) {
+      view.copy(direction).applyQuaternion(next)
+      const side = paths[(view.z >= 0 ? 3 : 0) + layer]!
+      side.set(color, `${side.get(color) ?? ''}M${globeX(view)} ${globeY(view)}h0`)
+    }
+    const layers = (offset: number) => ['graph-dots-full', 'graph-dots-muted', 'graph-dots'].map((className, layer) => {
+      const group = svgNode('g', { class: className })
+      group.append(...[...paths[offset + layer]!].map(([key, d]) => svgNode('path', key === 'none' || key === 'plain' ? { d, class: `graph-dot-${key}` } : key ? { d, stroke: key } : { d })))
+      return group
+    })
+    const equator = sphereCircle(north, 90, next)
+    const arrows = globeAxes.map(({ text, icon, direction }) => ({ text, icon, ...axisArrow(direction.clone().applyQuaternion(next)) }))
+    const labels = arrows.map(({ text, icon, hidden, behind, base, tip, outward: [ux, uy] }) => {
+      const label = Object.assign(document.createElement('span'), { className: (icon ? behind : hidden) ? 'graph-globe-label is-far' : 'graph-globe-label', title: text })
+      label.append(icon ? svg(icon, 16) : text)
+      const [left, top] = icon ? base : tip
+      Object.assign(label.style, { left: `${left / 10}%`, top: `${top / 10}%`, transform: icon ? 'translate(-50%, -50%)' : `translate(calc(${-50 + 50 * ux}% + ${4 * ux}px), calc(${-50 + 50 * uy}% + ${4 * uy}px))` })
+      return label
+    })
+    return {
+      turn: next, labels,
+      far: [...layers(0), line(sideRuns(equator, false), 'graph-globe-line is-far'), ...arrows.map(({ far }) => line(far, 'graph-globe-axis is-far'))],
+      near: [line(sideRuns(equator, true), 'graph-globe-line'), ...layers(3), ...arrows.map(({ near }) => line(near, 'graph-globe-axis'))],
+    }
+  }
+  const draw = (next: Quaternion, cones: readonly Cone[]) => {
+    globe.turn = next
+    globe.cones = cones
+    if (turned?.turn !== next) turned = drawTurn(next)
+    const outlines = cones.map(({ axis, radius }) => sphereCircle(axis, radius, next))
+    // Each cone's direction runs from the globe's center through the cone and out of the globe.
+    const coneArrows = cones.map(({ axis }) => axisArrow(axis.clone().applyQuaternion(next), 0))
+    // Far dots and lines show dimmed through the globe; cones draw on top, where drags reach them.
+    chart.replaceChildren(
+      ...turned.far, ...outlines.map((points) => line(sideRuns(points, false), 'graph-globe-line is-cone is-far')),
+      ...coneArrows.map(({ far }) => line(far, 'graph-globe-axis is-cone is-far')), disc, ...turned.near,
+      ...outlines.map((points) => line(sideRuns(points, true), 'graph-globe-line is-cone')), ...coneArrows.map(({ near }) => line(near, 'graph-globe-axis is-cone')),
+      ...cones.map(({ key }, index) => {
+        const fill = line(`M${outlines[index]!.map((point) => `${globeX(point)} ${globeY(point)}`).join('L')}Z`, 'graph-cone')
+        fill.dataset.key = key
+        return fill
+      }),
+    )
+    const place = (element: HTMLElement, point: Vector3) => Object.assign(element.style, { left: `${(0.5 + point.x * GLOBE_RADIUS / 1000) * 100}%`, top: `${(0.5 - point.y * GLOBE_RADIUS / 1000) * 100}%` })
+    // Each cone removes from its upper left and resizes from its lower right, where those sides face the viewer.
+    const handles = cones.flatMap(({ key, label }, index) => {
+      const near = outlines[index]!.filter((point) => point.z >= 0)
+      if (!near.length) return []
+      const corner = (sign: number) => near.reduce((best, point) => sign * (point.y - point.x) > sign * (best.y - best.x) ? point : best)
+      const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'graph-brush-remove', title: `Remove ${label}` })
+      remove.setAttribute('aria-label', `Remove ${label}`)
+      remove.append(svg(CircleX, 16))
+      const resize = Object.assign(document.createElement('span'), { className: 'graph-brush-resize', title: 'Drag to resize' })
+      for (const handle of [remove, resize]) handle.dataset.key = key
+      place(remove, corner(1))
+      place(resize, corner(-1))
+      return [remove, resize]
+    })
+    plot.replaceChildren(chart, ...turned.labels, ...handles)
+  }
+  const globe: Globe = {
+    turn, cones: [], draw,
+    select: (axis, radius) => {
+      const [l, b] = galacticAngles(axis)
+      return coneSelection(l, b, radius, reference, motionReference)
+    },
+  }
+  globes.set(plot, globe)
+  rangeSelections.set(plot, (l, b, radius, frame) => coneSelection(l!, b!, radius!, reference, frame === 1 ? 'lsr' : 'reference'))
+  draw(turn, chosen.flatMap(({ key, label, range }) => range && range.length >= 3 ? [{ key, label, axis: galacticDirection(range[0]!, range[1]!), radius: range[2]! }] : []))
+  let key: HTMLElement | undefined
+  if (coloring === 'velocity') {
+    key = colorKey('Radial velocity (km/s)', (fraction) => velocityColor(2 * fraction - 1),
+      [{ at: 0, label: `≤${number(-limit)}` }, { at: 0.5, label: '0' }, { at: 1, label: `≥${number(limit)}` }])
+  } else if (coloring === 'temperature') {
+    let low = Math.min(...temperatures, Infinity), high = Math.max(...temperatures, -Infinity)
+    if (!(high - low >= 0.2)) [low, high] = Number.isFinite(low) ? [low - 0.1, high + 0.1] : [3, 4]
+    // Two decades at most keep the short bar's labels apart.
+    const ticks = logTicks(low, high), decades = ticks.filter(Number.isInteger)
+    const shown = decades.length >= 2 ? [decades[0]!, decades.at(-1)!] : ticks
+    const labels = logTickLabels(shown)
+    key = colorKey('Temperature (K)', (fraction) => temperatureColor(10 ** (low + (high - low) * fraction), colorMode),
+      shown.map((tick, index) => ({ at: (tick - low) / (high - low), label: labels[index]! })), temperatures.length < all.length ? 'No temperature' : undefined)
+  }
+  // The Sun's key leads the line with the missing count, as in the HR diagram.
+  const legend = Object.assign(document.createElement('p'), { className: 'filter-hint graph-legend' })
+  legend.append(svg(Sun, 12), ['Sun’s motion relative to nearby stars', `Dots relative to ${lsr ? 'nearby stars' : referenceName}, faded ones moving away from the viewer`, ...missing.map(({ textContent }) => textContent)].join(' · '))
+  return [plot, ...key ? [key] : [], legend]
 }
 
 function multiplicityBars({ stellar, full, systems }: GraphContext): Node[] {
@@ -644,12 +929,14 @@ function luminosityClassBars(context: GraphContext): Node[] {
   ]
 }
 
-const topics: GraphTopic[] = [
+export const topics: GraphTopic[] = [
   { id: 'star-distribution', title: 'Star distribution', icon: ChartPie, sections: [
     { id: 'object-types', title: 'Object types', icon: ChartBar, render: objectTypeBars },
     { id: 'spectral-classes', glossaryTerm: 'spectral-type', title: 'Spectral classes', icon: ChartBar, render: spectralClassBars },
     { id: 'distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Distance', icon: ChartColumn, scalable: true, binned: true, render: distanceHistogram },
     { id: 'motion', title: ({ referenceName }) => `Motion relative to ${referenceName}`, short: 'Motion', icon: ChartBar, render: motionBars },
+    { id: 'radial-velocity', glossaryTerm: 'radial-velocity', title: 'Radial velocity (km/s)', icon: ChartColumn, binned: true, render: radialVelocityHistogram },
+    { id: 'motion-direction', glossaryTerm: 'space-velocity', title: 'Direction of motion', icon: Globe, globe: true, render: directionGlobe },
     { id: 'multiplicity', glossaryTerm: 'binary', title: 'Multiplicity', icon: ChartBar, render: multiplicityBars },
     { id: 'planet-hosts', title: 'Known planet hosts', icon: ChartBar, render: planetHostBars },
   ] },
@@ -693,10 +980,18 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const expand = document.getElementById('graphs-filter-expand')!
   const collapsed = readCollapsed()
   const linearSections = new Set<string>()
+  // Dot colors per globe; absent means one shared color.
+  const colorings = new Map<string, GlobeColoring>()
+  // Globes showing motion relative to nearby stars; the others show it relative to the reference.
+  const restFrames = new Set<string>()
   // Bin shifts per histogram, from fewest to most bins; absent means the default.
   const binShifts = new Map<string, number>()
   // Log ends per zoomed scatter plot; they hold while boxes change, so a box stays put under the pointer.
   const zooms = new Map<string, readonly number[]>()
+  // The scene camera's orientation, the globes that turn with it and the rotations of the others, which start from the camera's.
+  const camera = new Quaternion()
+  const following = new Set<string>()
+  const turns = new Map<string, Quaternion>()
   // Selected bars per graph: the same graph combines with "or", different graphs with "and".
   const filters = new Map<string, Map<string, Selection>>()
   let selected = topics[0]!
@@ -772,12 +1067,19 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     return { items, objects, stellar: objects.filter(isStellar) }
   }
   // Each graph applies every other graph's selection but not its own, so its alternatives stay visible; the full view shows behind when they narrow it.
+  // A globe that doesn't follow the scene keeps the camera's orientation from when it first showed.
+  const globeTurn = (id: string) => {
+    if (!turns.has(id)) turns.set(id, camera.clone().invert())
+    return turns.get(id)!
+  }
   const contextFor = (section: GraphSection, graphOptions: GraphOptions, full: GraphView): GraphContext => {
     const items = graphOptions.items.filter((item) => matches(item, section.id))
     const narrowed = items.length < full.items.length
     return {
       ...graphOptions, ...(narrowed ? view(items) : full), full: narrowed ? full : null, chosen: [...filters.get(section.id)?.values() ?? []],
       logScale: !linearSections.has(section.id), bins: binShifts.get(section.id) ?? 0, zoom: zooms.get(section.id) ?? null,
+      turn: !section.globe || following.has(section.id) ? camera.clone().invert() : globeTurn(section.id), coloring: colorings.get(section.id) ?? 'plain',
+      motionReference: restFrames.has(section.id) ? 'lsr' : 'reference',
     }
   }
   const renderBody = (body: HTMLElement, section: GraphSection, context: GraphContext) => {
@@ -868,6 +1170,39 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
         clearBoxes.append(zoom, reset)
         summary.append(clearBoxes)
       }
+      if (section.globe) {
+        const coloring = document.createElement('span')
+        coloring.className = 'unit-options graph-scale graph-coloring'
+        coloring.setAttribute('role', 'group')
+        coloring.setAttribute('aria-label', 'Dot colors')
+        coloring.append(...([['plain', 'No filter', 'One color for every object'], ['temperature', 'Temperature', 'Color dots by temperature'], ['velocity', 'Radial velocity', 'Color dots by radial velocity']] as const).map(([value, name, title]) => {
+          const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name, title })
+          button.dataset.coloring = value
+          button.setAttribute('aria-pressed', String(value === context.coloring))
+          return button
+        }))
+        const frame = document.createElement('span')
+        frame.className = 'unit-options graph-scale'
+        frame.setAttribute('role', 'group')
+        frame.setAttribute('aria-label', 'Motion relative to')
+        frame.append(...([['reference', context.referenceName, `Motion relative to ${context.referenceName}`],
+          ['lsr', 'Nearby stars', 'Motion relative to the average of the stars around the Sun, the local standard of rest']] as const).map(([value, name, title]) => {
+          const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name, title })
+          button.dataset.motionReference = value
+          button.setAttribute('aria-pressed', String(value === context.motionReference))
+          return button
+        }))
+        summary.append(coloring, frame)
+        const controls = Object.assign(document.createElement('span'), { className: 'graph-reset' })
+        const follow = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock graph-follow', title: 'Turn with the 3D view' })
+        follow.setAttribute('aria-pressed', String(following.has(section.id)))
+        follow.append(svg(Rotate3d, 16))
+        const reset = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock', title: 'Clear cones', disabled: !chosen })
+        reset.setAttribute('aria-label', 'Clear drawn cones')
+        reset.append(svg(RotateCcw, 16))
+        controls.append(follow, reset)
+        summary.append(controls)
+      }
       summary.append(chevron)
       const body = document.createElement('div')
       body.className = 'graph-body'
@@ -917,6 +1252,32 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   filterList.addEventListener('click', selectTopic, { signal })
   // Selecting a bar narrows the 3D view; the resulting refresh re-renders every graph.
   sections.addEventListener('click', (event) => {
+    // Dot colors leave the selection alone.
+    const coloring = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-coloring]') : null
+    if (coloring) {
+      const id = coloring.closest<HTMLElement>('[data-section]')!.dataset.section!
+      const value = coloring.dataset.coloring as GlobeColoring
+      if (value !== (colorings.get(id) ?? 'plain')) {
+        colorings.set(id, value)
+        render()
+      }
+      sections.querySelector<HTMLElement>(`[data-section="${id}"] [data-coloring="${coloring.dataset.coloring}"]`)?.focus()
+      return
+    }
+    // A cone means another set of objects relative to another frame, so switching it clears the cones.
+    const frame = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-motion-reference]') : null
+    if (frame) {
+      const id = frame.closest<HTMLElement>('[data-section]')!.dataset.section!
+      const lsr = frame.dataset.motionReference === 'lsr'
+      if (lsr !== restFrames.has(id)) {
+        if (lsr) restFrames.add(id)
+        else restFrames.delete(id)
+        if (filters.delete(id)) applyFilters()
+        else render()
+      }
+      sections.querySelector<HTMLElement>(`[data-section="${id}"] [data-motion-reference="${frame.dataset.motionReference}"]`)?.focus()
+      return
+    }
     const scale = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-scale]') : null
     if (scale) {
       const id = scale.closest<HTMLElement>('[data-section]')!.dataset.section!
@@ -951,6 +1312,14 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       if (button?.classList.contains('graph-zoom')) {
         if (!zooms.delete(id) && plot) zooms.set(id, zoomWindow(plot))
         render()
+      } else if (button?.classList.contains('graph-follow')) {
+        // A globe keeps its turn when it stops following; following the scene keeps the card open while the scene is used.
+        if (following.delete(id)) turns.set(id, plot ? globes.get(plot)!.turn : camera.clone().invert())
+        else {
+          following.add(id)
+          options().lock()
+        }
+        render()
       } else if (button) {
         const zoomed = zooms.delete(id)
         if (filters.delete(id)) applyFilters()
@@ -961,7 +1330,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const remove = event.target instanceof Element ? event.target.closest<HTMLElement>('.graph-brush-remove') : null
     if (remove) {
       const section = remove.closest<HTMLElement>('[data-section]')!.dataset.section!
-      toggleSelection(section, filters.get(section)!.get(remove.parentElement!.dataset.key!)!)
+      toggleSelection(section, filters.get(section)!.get(remove.closest<HTMLElement>('[data-key]')!.dataset.key!)!)
       return
     }
     const button = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-select]') : null
@@ -983,6 +1352,11 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   sections.addEventListener('pointerdown', (event) => {
     const target = event.target instanceof Element ? event.target : null
     const plot = target?.closest<HTMLElement>('.graph-plot')
+    const globe = plot && globes.get(plot)
+    if (globe) {
+      dragGlobe(event, plot, globe)
+      return
+    }
     const brush = plot && brushes.get(plot)
     if (!brush || !event.isPrimary || event.button || target!.closest('.graph-brush-remove')) return
     const bounds = plot.getBoundingClientRect()
@@ -1022,6 +1396,84 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     plot.addEventListener('pointerup', finish)
     plot.addEventListener('pointercancel', finish)
   }, { signal })
+  // Dragging a globe turns it away from the scene's view; dragging a cone moves it and its rim handle resizes it, both about the globe's center.
+  // A click without a drag adds a cone there. Capture starts only once the pointer moves, so a plain click still reaches a cone's remove button.
+  const dragGlobe = (event: PointerEvent, plot: HTMLElement, globe: Globe) => {
+    const target = event.target as Element
+    if (!event.isPrimary || event.button || target.closest('.graph-brush-remove')) return
+    const id = plot.closest<HTMLElement>('[data-section]')!.dataset.section!
+    const bounds = plot.getBoundingClientRect()
+    // The pointer's point on the near side of the globe in its view, or on its rim from outside.
+    const at = ({ clientX, clientY }: { clientX: number; clientY: number }) => {
+      const x = ((clientX - bounds.left) / bounds.width * 1000 - 500) / GLOBE_RADIUS, y = (500 - (clientY - bounds.top) / bounds.height * 1000) / GLOBE_RADIUS
+      const rim = Math.hypot(x, y)
+      return rim > 1 ? new Vector3(x / rim, y / rim, 0) : new Vector3(x, y, Math.sqrt(1 - rim * rim))
+    }
+    const startTurn = globe.turn, inverse = startTurn.clone().invert(), start = at(event)
+    const scene = (point: Vector3) => point.clone().applyQuaternion(inverse)
+    const key = (target.closest('[data-key]') as HTMLElement | SVGElement | null)?.dataset.key
+    const cone = globe.cones.find((candidate) => candidate.key === key), resizing = !!target.closest('.graph-brush-resize')
+    const startCones = globe.cones
+    let moved = false, edited: Cone | undefined, latest = event, frame = 0
+    // Pointer moves redraw once per frame; the selection, which filters every view, changes only on release.
+    const apply = () => {
+      frame = 0
+      const point = at(latest)
+      if (!cone) {
+        const turn = new Quaternion().setFromUnitVectors(start, point).multiply(startTurn)
+        following.delete(id)
+        turns.set(id, turn)
+        globe.draw(turn, globe.cones)
+        return
+      }
+      edited = { ...cone, ...resizing
+        ? { radius: clamp(Math.acos(clamp(scene(point).dot(cone.axis), -1, 1)) / RADIANS, 1, 90) }
+        : { axis: cone.axis.clone().applyQuaternion(new Quaternion().setFromUnitVectors(scene(start), scene(point))) } }
+      globe.draw(startTurn, startCones.map((candidate) => candidate === cone ? edited! : candidate))
+    }
+    const move = (moveEvent: PointerEvent) => {
+      if (!moved && Math.hypot(moveEvent.clientX - event.clientX, moveEvent.clientY - event.clientY) < 3) return
+      if (!moved) plot.setPointerCapture(event.pointerId)
+      moved = true
+      latest = moveEvent
+      frame ||= requestAnimationFrame(apply)
+    }
+    const finish = (finishEvent: PointerEvent) => {
+      if (frame) {
+        cancelAnimationFrame(frame)
+        apply()
+      }
+      plot.removeEventListener('pointermove', move)
+      plot.removeEventListener('pointerup', finish)
+      plot.removeEventListener('pointercancel', finish)
+      const point = at(finishEvent)
+      if (finishEvent.type !== 'pointerup') {
+        if (moved) render()
+      } else if (edited) {
+        toggleSelection(id, globe.select(edited.axis, edited.radius), cone!.key)
+      } else if (moved) {
+        // The heading shows the globe no longer follows the scene.
+        render()
+      } else if (!cone && point.z > 0) {
+        // A cone matching one already drawn keeps it.
+        const select = globe.select(scene(point), 15)
+        toggleSelection(id, select, select.key)
+      }
+    }
+    plot.addEventListener('pointermove', move)
+    plot.addEventListener('pointerup', finish)
+    plot.addEventListener('pointercancel', finish)
+  }
+  // Globes that follow the scene turn with each new camera orientation.
+  const turn = (orientation: Quaternion) => {
+    if (camera.equals(orientation)) return
+    camera.copy(orientation)
+    if (panel.hidden) return
+    for (const plot of sections.querySelectorAll<HTMLElement>('details[open] .graph-globe')) {
+      const globe = globes.get(plot)!
+      if (following.has(plot.closest<HTMLElement>('[data-section]')!.dataset.section!)) globe.draw(camera.clone().invert(), globe.cones)
+    }
+  }
   sections.addEventListener('input', (event) => {
     if (event.target instanceof HTMLInputElement && event.target.closest('.graph-bins')) setBins(event.target, Number(event.target.value))
   }, { signal })
@@ -1036,7 +1488,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const restore = (saved: readonly SavedGraphSelection[]) => {
     filters.clear()
     const graphOptions = options()
-    const context: GraphContext = { ...graphOptions, ...view(graphOptions.items), full: null, chosen: [], logScale: true, bins: 0, zoom: null }
+    const context: GraphContext = { ...graphOptions, ...view(graphOptions.items), full: null, chosen: [], logScale: true, bins: 0, zoom: null, turn: camera.clone().invert(), coloring: 'plain', motionReference: 'reference' }
     const { objects } = context
     const rendered = new Map<string, HTMLElement>()
     for (const { section: id, key, label, range } of saved) {
@@ -1057,6 +1509,9 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       if (!select) continue
       if (!filters.has(id)) filters.set(id, new Map())
       filters.get(id)!.set(select.key, select)
+      // A globe shows the frame its restored cones were drawn in.
+      if (section.globe && select.range?.length === 4) restFrames.add(id)
+      else if (section.globe) restFrames.delete(id)
     }
     applyFilters()
   }
@@ -1077,5 +1532,16 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     saveCollapsed()
     syncToggleAll()
   }, { signal })
-  return { open: refresh, refresh, save, restore }
+  // A link to one graph opens its topic with the graph expanded and in view.
+  const open = (section?: string) => {
+    const topic = topics.find((candidate) => candidate.sections.some(({ id }) => id === section))
+    if (topic) {
+      selected = topic
+      collapsed.delete(section!)
+      saveCollapsed()
+    }
+    refresh()
+    if (topic) sections.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ block: 'nearest' })
+  }
+  return { open, refresh, save, restore, turn }
 }

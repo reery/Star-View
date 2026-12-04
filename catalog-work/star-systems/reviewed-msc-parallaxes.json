@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-01",
-  "policy": "Parallaxes of unresolved MSC members reviewed against Gaia DR3 (with RUWE), Hipparcos 2007 and the literature, where MSC's value differed from the catalog row's own parallax by more than 1 sigma. A bright primary's Gaia DR3 parallax with RUWE above about 1.4 is not adopted; a wide single companion's DR3 parallax usually is. 'replace' changes MSC's value; 'add-error' keeps it (or its unrounded source) and adds the source's error. mscParallax guards against snapshot drift. Sources by kind: gaiaDr3 and gaiaDr3Orbit by source_id, gaiaDr4 by DR4 source_id from catalog-work/gaia-dr4/adopted-parallaxes-20261203.json, hipparcos2007 and hipparcos1997 by HIP, all from frozenInputs (Hipparcos 2007 from either Hipparcos file; overlapping rows must agree). A Gaia DR3 orbital solution or a Hipparcos orbital solution (1997 MultFlag O; 2007 solution type 75) models the orbit and outranks single-star solutions of an orbiting star. 'keep' documents a reviewed MSC value and still guards it against drift. Robust beats formally precise: a value its own authors call more robust is preferred (Alnitak). An optional 'position' replaces MSC's rounded component position with a measured one (epoch given; 'msc' guards MSC's own coordinates against drift): Acrux B, which MSC places 1.5\" from A instead of 4.0\".",
+  "policy": "Parallaxes of unresolved MSC members reviewed against Gaia DR3 (with RUWE), Hipparcos 2007 and the literature, where MSC's value differed from the catalog row's own parallax by more than 1 sigma. A bright primary's Gaia DR3 parallax with RUWE above about 1.4 is not adopted; a wide single companion's DR3 parallax usually is. 'replace' changes MSC's value; 'add-error' keeps it (or its unrounded source) and adds the source's error. mscParallax guards against snapshot drift. Sources by kind: gaiaDr3 and gaiaDr3Orbit by source_id, gaiaDr4 by DR4 source_id from catalog-work/gaia-dr4/adopted-parallaxes-20261203.json, hipparcos2007 and hipparcos1997 by HIP, all from frozenInputs (Hipparcos 2007 from either Hipparcos file; overlapping rows must agree). A Gaia DR3 orbital solution or a Hipparcos orbital solution (1997 MultFlag O; 2007 solution type 75) models the orbit and outranks single-star solutions of an orbiting star. 'keep' documents a reviewed MSC value and still guards it against drift. Robust beats formally precise: a value its own authors call more robust is preferred (Alnitak). An optional 'position' replaces MSC's rounded component position with a measured one (epoch given; 'msc' guards MSC's own coordinates against drift): Acrux B, which MSC places 1.5\" from A instead of 4.0\". An entry's own reviewedOn overrides the file's date.",
   "frozenInputs": {
     "gaiaDr3": "catalog-work/star-systems/msc-parallax-gaia-20261201.csv",
     "gaiaDr3Orbit": "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv",
@@ -395,6 +395,34 @@
           "reference": "Fabricius & Makarov 2002 (Tycho Double Star Catalogue), 2002A&A...384..180F, via SIMBAD (catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json)",
           "evidence": "Measured position of alpha2 Cru: 4.0\" from A at position angle 112.7 deg, as WDS 12266-6306 AB (112 deg, about 4\") and Waisberg & Katz 2026 (4\"). MSC places B only 1.5\" from A."
         }
+      }
+    },
+    "18152-2023": {
+      "A": {
+        "mscParallax": 0.48,
+        "source": {
+          "literature": {
+            "parallaxMas": 0.7228,
+            "errorMas": 0.0516,
+            "reference": "Gaia DR3 4094031138036023936 (16 Sgr B) 0.7058 +/- 0.0516 mas, RUWE 1.09, corrected by the Gaia DR3 global zero-point of -0.017 mas (Lindegren et al. 2021)"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-04",
+        "evidence": "16 Sgr. Wide companion B (6.1\", A3V, G 11.73) shares A's proper motion; its Gaia DR3 parallax is clean (RUWE 1.09). A's own parallaxes are unusable: Gaia DR3 0.06 +/- 0.32 mas (RUWE 4.90), Gaia DR4 1.29 +/- 0.22 mas (RUWE 11.8), Hipparcos 2007 -0.43 +/- 0.39 mas. MSC's 0.48 is A's Gaia DR2 value. B's Gaia DR4 parallax, 0.882 +/- 0.020 mas bias-corrected, is more precise but has RUWE 1.46 near the V 6 primary and disagrees by 2.8 sigma; robust beats formally precise. The naked-eye row adopts the same distance (landmark-stars/distance-overrides.csv), so position and velocity agree."
+      },
+      "B": {
+        "mscParallax": 0.57,
+        "source": {
+          "literature": {
+            "parallaxMas": 0.7228,
+            "errorMas": 0.0516,
+            "reference": "Gaia DR3 4094031138036023936 (16 Sgr B) 0.7058 +/- 0.0516 mas, RUWE 1.09, corrected by the Gaia DR3 global zero-point of -0.017 mas (Lindegren et al. 2021)"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-04",
+        "evidence": "16 Sgr B's own Gaia DR3 parallax, zero-point corrected; MSC's 0.57 is its Gaia DR2 value."
       }
     }
   }

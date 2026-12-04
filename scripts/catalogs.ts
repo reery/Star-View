@@ -38,7 +38,9 @@ import legacyStarIds from '../src/data/legacy-star-ids.json' with { type: 'json'
 import { indexStarSystems, starComponentIdentity } from '../src/star-systems.ts'
 import type { ConstellationChart } from '../src/constellations.ts'
 import { describeObject, objectTypeLabel, type Star } from '../src/catalog-model.ts'
-import type { ObjectPage, ObjectPageAlias } from '../src/object-page.ts'
+import { objectPath, type ObjectPage, type ObjectPageAlias } from '../src/object-page.ts'
+import { constellationPageTitle, constellationSlug, explorePath, type ExplorePage, type ExplorePages, type ExploreTable } from '../src/explore-page.ts'
+import topLists from '../src/data/top-lists.json' with { type: 'json' }
 import { mergeCatalogStarLayers } from '../src/catalog-merge.ts'
 import { catalogDetails, splitCatalogDetails } from '../src/catalog-detail-model.ts'
 import stellarOrbits from '../src/data/stellar-orbits.json' with { type: 'json' }
@@ -200,6 +202,15 @@ const LIGHT_YEARS_PER_PARSEC = 3.261563777
 // main.ts merges these into the selected nearby catalog; nearby catalogs share IDs instead.
 const ADDITIVE_CATALOGS = ['western-constellation-stars', 'naked-eye-stars', 'notable-distant-stars']
 const brief = (text: string) => text.length <= 160 ? text : `${text.slice(0, 159).replace(/\s+\S*$/, '')}…`
+// Whole leading sentences read better in search results than a cut one.
+function leadSentences(text: string): string {
+  let lead = ''
+  for (const sentence of text.match(/[^.!?]+[.!?]+(?:\s+|$)/g) ?? [text]) {
+    if (lead && (lead + sentence).trim().length > 160) break
+    lead += sentence
+  }
+  return lead.trim()
+}
 
 /** Page summaries for /objects/<id>; each object is listed under the smallest catalog that holds it. */
 function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'notes'>[] }[], articleFor: (starId: string) => ArticleSummary | undefined): Record<string, ObjectPage | ObjectPageAlias> {
@@ -240,6 +251,80 @@ function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'not
     const page: ObjectPage = { name: star.name, catalog, description: brief(description), facts, ...(article ? { introduction: `${article.name} ${article.introduction}` } : {}), ...(planets > 0 ? { planets } : {}), related }
     return [id, page]
   }))
+}
+
+interface TopListEntry { name: string; value?: number; fields?: string[]; distance_pc: number; note?: string; constellation: string; object: { id: string } | null }
+interface TopListTable { title?: string; metric?: string; unit?: string; digits?: number; columns?: string[]; entries: TopListEntry[] }
+interface TopList extends Omit<TopListTable, 'entries'> { id: string; title: string; description: string; method?: string; source?: { label: string; url: string }; entries?: TopListEntry[]; groups?: TopListTable[] }
+interface ConstellationArticle { name: string; wikipedia: string; introduction: string; sections: { title: string; paragraphs: string[] }[] }
+
+/** Pages for /lists/<id> and /constellations/<slug>, with values formatted as the Explore cards show them in light-years. */
+function explorePages(pages: Record<string, ObjectPage | ObjectPageAlias>): ExplorePages {
+  const pageId = (id: string | undefined) => {
+    const page = id === undefined ? undefined : pages[id]
+    return page && ('canonical' in page ? page.canonical : id)
+  }
+  const linked = (id: string | undefined) => {
+    const target = pageId(id)
+    return target ? { id: target } : {}
+  }
+  // Literature distances carry about three significant figures.
+  const lightYears = (pc: number) => (pc * LIGHT_YEARS_PER_PARSEC).toLocaleString('en-US', { maximumSignificantDigits: 3 })
+  const fixed = (value: number, digits: number) => value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace('-', '−')
+  const listTable = (table: TopListTable, title?: string): ExploreTable => ({
+    ...title ? { title } : {},
+    ranked: true,
+    columns: ['Name', 'Distance (ly)', ...table.metric ? [table.unit ? `${table.metric} (${table.unit === 'distance' ? 'ly' : table.unit})` : table.metric] : [], ...table.columns ?? [], 'Constellation'],
+    rows: table.entries.map((entry) => ({
+      name: entry.name, ...linked(entry.object?.id),
+      values: [lightYears(entry.distance_pc), ...entry.value === undefined ? [] : [table.unit === 'distance' ? lightYears(entry.value) : fixed(entry.value, table.digits ?? 0)],
+        ...entry.fields?.map((field) => field || '—') ?? [], entry.constellation],
+    })),
+  })
+  const lists = (topLists.lists as TopList[]).map((list): [string, ExplorePage] => {
+    const entries = list.groups?.flatMap((group) => group.entries) ?? list.entries!
+    return [list.id, {
+      name: list.title, title: list.title, description: list.description,
+      paragraphs: [list.description, ...list.method ? [list.method] : []], sections: [],
+      tables: list.groups ? list.groups.map((group) => listTable(group, group.title)) : [listTable({ ...list, entries: list.entries! })],
+      notes: entries.filter((entry) => entry.note).map((entry) => `${entry.name}: ${entry.note}`),
+      ...list.source ? { source: list.source } : {},
+      related: { title: 'Top lists', pages: topLists.lists.filter(({ id }) => id !== list.id).map(({ id, title }) => ({ path: explorePath('lists', id), name: title })) },
+    }]
+  })
+  const chartDirectory = join(root, 'src/data/constellations'), articleDirectory = join(root, 'src/data/constellation-info')
+  const charts = readdirSync(chartDirectory).filter((name) => /^[a-z-]+\.json$/.test(name)).sort()
+    .map((name) => JSON.parse(readFileSync(join(chartDirectory, name), 'utf8')) as ConstellationChart)
+  const names = new Set(charts.map((chart) => chart.name))
+  const constellations = charts.map((chart): [string, ExplorePage] => {
+    const slug = constellationSlug(chart.name)
+    const article = JSON.parse(readFileSync(join(articleDirectory, `${slug}.json`), 'utf8')) as ConstellationArticle
+    // Article references become object links, or plain labels where no page exists.
+    const links = (text: string) => text.replace(/\[([^\]]+)\]\((hip|id):([^)]+)\)/g, (_, label: string, kind: string, reference: string) => {
+      const target = pageId(kind === 'hip' ? chart.stars.find((star) => star.hip === Number(reference))?.object.id : reference)
+      return target ? `[${label}](${objectPath(target)})` : label
+    })
+    const introduction = links(`${chart.name} ${article.introduction}`)
+    const neighbors = [...new Set(chart.boundaries.map(({ neighbor }) => neighbor))].filter((name) => names.has(name)).sort()
+    return [slug, {
+      name: chart.name, title: constellationPageTitle(chart.name),
+      description: brief(leadSentences(introduction.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'))),
+      paragraphs: [introduction],
+      sections: article.sections.map((section) => ({ title: section.title, paragraphs: section.paragraphs.map(links) })),
+      tables: [{
+        title: `Stars of the ${chart.name} figure`,
+        columns: ['Star', 'Bayer designation', 'Apparent magnitude (V)', 'Distance (ly)'],
+        rows: [...chart.stars].sort((first, second) => first.magnitude_v - second.magnitude_v).map((star) => ({
+          name: star.name, ...linked(star.object.id),
+          values: [star.bayer ? `${star.bayer} ${chart.abbreviation}` : '—', fixed(star.magnitude_v, 2), lightYears(Math.hypot(star.object.x_pc, star.object.y_pc, star.object.z_pc))],
+        })),
+      }],
+      notes: [],
+      source: { label: `Wikipedia: ${article.name}`, url: article.wikipedia },
+      related: { title: 'Neighboring constellations', pages: neighbors.map((name) => ({ path: explorePath('constellations', constellationSlug(name)), name })) },
+    }]
+  })
+  return { lists: Object.fromEntries(lists), constellations: Object.fromEntries(constellations) }
 }
 
 const WHITE_DWARF_REFERENCES = join(root, 'src/data/white-dwarf-class-references.json')
@@ -404,8 +489,13 @@ function generate(): void {
     return id === undefined ? undefined : articles.get(id)
   }
   const pages = objectPages([...catalogs.map(({ id }) => ({ catalog: id, stars: effective.get(id)! })), { catalog: overlayManifest.id, stars: objects }], articleFor)
-  writeManagedFiles(safeOutputDirectory(join(root, 'src/data/generated')), { 'object-pages.json': JSON.stringify(pages) + '\n' }, true)
-  console.log(`Generated ${Object.keys(pages).length} object pages.`)
+  const explore = explorePages(pages)
+  // The Worker bundles the Explore pages; the app never loads them.
+  writeManagedFiles(safeOutputDirectory(join(root, 'src/data/generated')), {
+    'object-pages.json': JSON.stringify(pages) + '\n',
+    'explore-pages.json': JSON.stringify(explore) + '\n',
+  }, true)
+  console.log(`Generated ${Object.keys(pages).length} object pages, ${Object.keys(explore.lists).length} top-list pages and ${Object.keys(explore.constellations).length} constellation pages.`)
 }
 
 try {

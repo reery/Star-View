@@ -28,9 +28,9 @@ it('renders the object head and an escaped summary into index.html', () => {
   expect(rendered).toContain('<link rel="canonical" href="https://starview-app.com/objects/sirius-a" />')
   expect(rendered).toContain('<meta property="og:url" content="https://starview-app.com/objects/sirius-a" />')
   expect(rendered).toContain('<h1>Sirius &#60;A&#62;</h1>')
-  expect(rendered).toContain('<a href="/objects/sirius-b">Sirius B</a>')
+  expect(rendered).toContain('<a href="/objects/sirius-b" tabindex="-1">Sirius B</a>')
   expect(rendered.match(/<meta name="description" content="([^"]*)"/)?.[1]).toBe(page.description)
-  expect(rendered.indexOf('<article id="object-summary"')).toBeGreaterThan(rendered.indexOf('<body>'))
+  expect(rendered).toContain('<article id="page-summary" class="sr-only"><h1>Sirius &#60;A&#62;</h1>')
 })
 
 it('lists only generated objects in the sitemap and marks exactly those indexable', () => {

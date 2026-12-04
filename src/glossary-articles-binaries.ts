@@ -7,12 +7,12 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     also: ['Star', 'Mizar_and_Alcor'],
     source: wiki('Binary_star'), figure: barycenter,
     details: 'A binary star is two stars held together by gravity, each circling their shared balance point. Pairs are very common: around half of Sun-like stars have at least one companion, so a planet with two suns is no fantasy.',
-    tool: 'orbit',
     sections: [
       { title: 'How we weigh a star', text: 'Binaries are the main way to measure star masses directly. Gravity sets how fast the two stars orbit each other, so timing their dance gives their masses.' },
       { title: 'Ways to spot a pair', text: 'Some pairs can be seen separately through a telescope (visual binaries). Others are revealed by shifting spectral lines (spectroscopic binaries), or by the dips in light when one star blocks the other (eclipsing binaries).' },
     ],
     deeper: 'With a period P in years and an orbit size a in au, the total mass in solar masses is M₁ + M₂ = a³/P². Mizar and Alcor, in the Big Dipper’s handle, are a famous naked-eye pair; Mizar itself is often called the first binary star ever discovered.',
+    tools: ['orbit', 'graph:multiplicity'],
     related: ['barycenter', 'keplers-laws', 'multiple_system', 'optical-double', 'orbital-period'],
   },
   multiple_system: {
@@ -22,6 +22,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     sections: [
       { title: 'Our nearest neighbors', text: 'Alpha Centauri is the closest system to the Sun: stars A and B orbit each other every 80 years, and Proxima Centauri circles them far out. Castor looks like one star to the eye but is actually six, in three pairs.' },
     ],
+    tools: ['graph:multiplicity'],
     related: ['binary', 'orbital-period', 'barycenter'],
   },
   'optical-double': {

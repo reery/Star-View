@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { OBJECT_TYPES } from './catalog-model'
+import { GLOSSARY_TOOLS } from './glossary'
 import { GLOSSARY_GROUPS, GLOSSARY_TERMS, linkGlossaryTerms, loadGlossaryArticles, searchGlossary } from './glossary-index'
+import { topics } from './graphs'
+import { PAINT_SETTINGS } from './star-paint'
+import { WAVELENGTH_BANDS } from './wavelength-vision'
+import topLists from './data/top-lists.json'
 
 const ids = new Set(GLOSSARY_TERMS.map(({ id }) => id))
 const titles = (query: string) => searchGlossary(query).map(({ title }) => title)
@@ -20,6 +25,22 @@ describe('glossary index', () => {
         expect(article.related ?? []).not.toContain(id)
       }
     }
+  })
+
+  it('links Explore tools only to graphs, paint settings, bands and top lists that exist', async () => {
+    const targets: Record<string, readonly string[]> = {
+      graph: topics.flatMap((topic) => topic.sections.map(({ id }) => id)),
+      paint: PAINT_SETTINGS.map(({ id }) => id),
+      band: WAVELENGTH_BANDS.map(({ id }) => id),
+      list: topLists.lists.map(({ id }) => id),
+    }
+    for (const tool of Object.keys(GLOSSARY_TOOLS)) {
+      const [kind, id] = tool.split(':')
+      if (id !== undefined) expect(targets[kind!], tool).toContain(id)
+    }
+    const linked = new Set<string>()
+    for (const group of GLOSSARY_GROUPS) for (const article of Object.values(await loadGlossaryArticles(group))) for (const tool of article.tools ?? []) linked.add(tool)
+    expect([...linked].sort()).toEqual(Object.keys(GLOSSARY_TOOLS).sort())
   })
 
   it('covers every object type and subtype label with a definition', () => {

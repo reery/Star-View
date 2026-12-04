@@ -1,6 +1,8 @@
-"""Write public/sitemap.xml with the object pages worth indexing.
+"""Write public/sitemap.xml with the Explore pages and the object pages worth indexing.
 
-Every object has a page at /objects/<id>, but an object's card only earns a
+Every top list and constellation has a page at /lists/<id> and
+/constellations/<slug>, and all of them are listed. Every object has a page
+at /objects/<id>, but an object's card only earns a
 search listing when it offers more than catalog specs: an Info article, known
 planets, a place among the nearest 100 objects, a curated catalog (bright
 constellation stars, notable distant stars) or a Discover top list. The
@@ -45,8 +47,13 @@ def listed_ids():
     )
 
 
+def explore_paths():
+    pages = json.loads((GENERATED / "explore-pages.json").read_text())
+    return [f"/{kind}/{page_id}" for kind in ("lists", "constellations") for page_id in pages[kind]]
+
+
 def sitemap(ids):
-    urls = [f"{ORIGIN}/"] + [f"{ORIGIN}/objects/{page_id}" for page_id in ids]
+    urls = [f"{ORIGIN}/"] + [f"{ORIGIN}{path}" for path in explore_paths()] + [f"{ORIGIN}/objects/{page_id}" for page_id in ids]
     if len(urls) > URL_LIMIT:
         sys.exit(f"{len(urls)} URLs exceed the sitemap limit of {URL_LIMIT}.")
     lines = [f"  <url><loc>{escape(url)}</loc></url>" for url in urls]
@@ -65,7 +72,7 @@ def main():
         return
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(content)
-    print(f"Wrote {len(ids)} object pages to {OUTPUT.relative_to(ROOT)}.")
+    print(f"Wrote {len(explore_paths())} Explore pages and {len(ids)} object pages to {OUTPUT.relative_to(ROOT)}.")
 
 
 if __name__ == "__main__":

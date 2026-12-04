@@ -5,7 +5,8 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { writeBrotliSidecars } from './scripts/brotli.ts'
 import { dataShard, dataShards } from './scripts/data-shards.ts'
 import { DATA_SHARD_COUNTS, DATA_SHARD_PATH, dataShardPath, OBJECT_PAGE_SHARDS_PATH, type DataShardSet } from './src/data-shards.ts'
-import { SITE_ORIGIN } from './src/object-page.ts'
+import { EXPLORE_PAGES_PATH, homeSummary, type ExplorePages } from './src/explore-page.ts'
+import { PAGE_SUMMARY_TAG, SITE_ORIGIN } from './src/object-page.ts'
 import { CONTENT_SECURITY_POLICY, HTTPS_ONLY_HEADERS, SECURITY_HEADERS } from './worker/security-headers.ts'
 
 const COMPRESSIBLE = new Set(['.css', '.html', '.js', '.json', '.svg', '.txt', '.xml'])
@@ -159,6 +160,21 @@ function dataShardFiles(): Plugin {
   }
 }
 
+// The start page links every Explore page in its crawlable summary; the Worker renders those pages from the emitted copy.
+function explorePages(): Plugin {
+  const generated = new URL('./src/data/generated/explore-pages.json', import.meta.url)
+  return {
+    name: 'star-view-explore-pages',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => html.replace(`${PAGE_SUMMARY_TAG}</article>`, () => `${PAGE_SUMMARY_TAG}${homeSummary(JSON.parse(readFileSync(generated, 'utf8')) as ExplorePages)}</article>`),
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: EXPLORE_PAGES_PATH, source: readFileSync(generated, 'utf8') })
+    },
+  }
+}
+
 // Cloudflare static assets read these files from the output directory; neither is served.
 function cloudflareAssetConfig(): Plugin {
   return {
@@ -268,7 +284,7 @@ function brotliAssets(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [contentSecurityPolicy(), buildDate(), imprint(loadEnv(mode, process.cwd(), 'IMPRINT_')), preloadMainChunks(), dataShardFiles(), cloudflareAssetConfig(), brotliAssets()],
+  plugins: [contentSecurityPolicy(), buildDate(), imprint(loadEnv(mode, process.cwd(), 'IMPRINT_')), preloadMainChunks(), dataShardFiles(), explorePages(), cloudflareAssetConfig(), brotliAssets()],
   // Keep a manual-refresh option for long inspection sessions in Safari.
   server: {
     ...(mode === 'manual' ? { hmr: false } : {}),

@@ -14,6 +14,8 @@ interface BrowserOptions {
   starLook: StarLook
   distanceUnit: DistanceUnit
   onSelect(object: Star): void
+  // Reports the shown constellation, whose page the URL names.
+  onShow(name: string): void
 }
 
 export function initializeConstellationBrowser(signal: AbortSignal, options: () => BrowserOptions, initialName?: string) {
@@ -40,6 +42,7 @@ export function initializeConstellationBrowser(signal: AbortSignal, options: () 
   }
   const show = async (name: string) => {
     selected = name
+    options().onShow(name)
     for (const button of terms.querySelectorAll<HTMLButtonElement>('button')) {
       button.setAttribute('aria-current', String(button.dataset.constellation === name))
     }
