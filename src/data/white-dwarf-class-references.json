@@ -1378,6 +1378,39 @@
         }
       }
     },
+    "thin:16260": {
+      "benchmark": true,
+      "metrics": {
+        "gravity": {
+          "value": 1031620,
+          "range": [
+            78950.3,
+            20824400
+          ]
+        },
+        "escapeKms": {
+          "value": 4257.56,
+          "range": [
+            1701.53,
+            10948.9
+          ]
+        },
+        "density": {
+          "value": 420003,
+          "range": [
+            15401.6,
+            25878300
+          ]
+        },
+        "luminosityPerMass": {
+          "value": 0.0167379,
+          "range": [
+            0.000829146,
+            0.217406
+          ]
+        }
+      }
+    },
     "thin:4263": {
       "benchmark": true,
       "metrics": {

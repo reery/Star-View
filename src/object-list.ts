@@ -219,6 +219,7 @@ export class ObjectList {
     const swatch = document.createElement('span')
     swatch.className = 'star-swatch'
     swatch.style.background = item.color
+    if (item.star.type === 'black_hole') swatch.dataset.remnant = 'black_hole'
     swatch.setAttribute('aria-hidden', 'true')
     const marker = document.createElement('span')
     marker.className = 'catalog-marker'

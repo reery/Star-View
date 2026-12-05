@@ -989,8 +989,8 @@
           "raw_astrometry": {
             "ra_deg": 101.287155333,
             "dec_deg": -16.716115861,
-            "parallax_mas": 379.21,
-            "parallax_error_mas": 1.58,
+            "parallax_mas": 380.6693,
+            "parallax_error_mas": 0.0284,
             "pm_ra_cosdec_masyr": -546.01,
             "pm_ra_error_masyr": 1.33,
             "pm_dec_masyr": -1223.07,
@@ -998,19 +998,19 @@
             "radial_velocity_kms": -5.5,
             "radial_velocity_error_kms": 0.4,
             "epoch": 2000.0,
-            "astrometry_ref": "2007A&A...474..653V",
+            "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "2006AstL...32..759G"
           },
-          "vx_kms": 14.96,
-          "vy_kms": 0.257,
-          "vz_kms": -11.344
+          "vx_kms": 14.924,
+          "vy_kms": 0.28,
+          "vz_kms": -11.295
         },
         "sirius-b": {
           "raw_astrometry": {
             "ra_deg": 101.286625521,
             "dec_deg": -16.720932526,
-            "parallax_mas": 374.4896,
-            "parallax_error_mas": 0.2313,
+            "parallax_mas": 380.6693,
+            "parallax_error_mas": 0.0284,
             "pm_ra_cosdec_masyr": -461.57050553,
             "pm_ra_error_masyr": 0.2779457,
             "pm_dec_masyr": -914.519620902,
@@ -1018,20 +1018,20 @@
             "radial_velocity_kms": -8.47,
             "radial_velocity_error_kms": null,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "Bond et al. 2017 Section V.1; arXiv:1703.10625; published-systemic; shared systemic velocity approximation"
           },
-          "vx_kms": 14.96,
-          "vy_kms": 0.257,
-          "vz_kms": -11.344
+          "vx_kms": 14.924,
+          "vy_kms": 0.28,
+          "vz_kms": -11.295
         }
       },
       "excludedComponents": {},
       "motionInputs": {
         "ra_deg": 101.287155333,
         "dec_deg": -16.716115861,
-        "parallax_mas": 379.21,
-        "parallax_error_mas": 1.58,
+        "parallax_mas": 380.6693,
+        "parallax_error_mas": 0.0284,
         "pm_ra_cosdec_masyr": -546.01,
         "pm_ra_error_masyr": 1.33,
         "pm_dec_masyr": -1223.07,
@@ -1039,7 +1039,7 @@
         "radial_velocity_kms": -5.5,
         "radial_velocity_error_kms": 0.4,
         "epoch": 2000.0,
-        "astrometry_ref": "2007A&A...474..653V",
+        "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
         "radial_velocity_ref": "2006AstL...32..759G"
       },
       "radialVelocity": {

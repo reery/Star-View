@@ -8,6 +8,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def dr4_replaced(identifier):
+    """Values that reviewed Gaia DR4 adoptions replaced. Provenance keeps them; the parallax adoption came first."""
+    record = next(r for r in json.loads((ROOT / "src/data/catalogs/nearest-100/provenance.json").read_text())["objects"] if r["id"] == identifier)
+    return {**record.get("gaiaDr4RadialVelocity", {}).get("previousValues", {}), **record.get("gaiaDr4Parallax", {}).get("previousValues", {})}
+
+
+def as_number(value):
+    try:
+        return float(value)
+    except ValueError:
+        return value or None
+
+
 class EiCncTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -41,9 +54,10 @@ class EiCncTests(unittest.TestCase):
                     self.assertAlmostEqual(float(row["luminosity_solar"]),
                                            float(row["radius_solar"]) ** 2 * (2680 / 5772) ** 4, places=12)
                     self.assertEqual(source_provenance["fields"]["luminosity_solar"]["status"], "derived")
+                    replaced = dr4_replaced(identifier)
                     for field, value in previous[identifier]["record"].items():
                         if field not in {"mass_solar", "radius_solar", "luminosity_solar", "notes"}:
-                            self.assertEqual(row[field], value, field)
+                            self.assertEqual(replaced.get(field, row[field]), value, field)
                     for field, value in previous[identifier]["provenance"].get("fields", {}).items():
                         if field not in {"mass_solar", "radius_solar", "luminosity_solar"}:
                             self.assertEqual(provenance[identifier]["fields"][field], value, field)
@@ -51,9 +65,12 @@ class EiCncTests(unittest.TestCase):
     def test_effective_components_keep_photometry_motion_and_other_physical_data(self):
         for identifier, previous in self.review["previousEffectiveComponents"].items():
             star = self.pool[identifier]
+            replaced = {field: as_number(value) for field, value in dr4_replaced(identifier).items()}
             for field, value in previous.items():
-                if field not in {"mass_solar", "radius_solar", "luminosity_solar", "notes"}:
-                    self.assertEqual(star[field], value, field)
+                if field == "raw_astrometry":
+                    self.assertEqual({key: replaced.get(key, actual) for key, actual in star[field].items()}, value)
+                elif field not in {"mass_solar", "radius_solar", "luminosity_solar", "notes"}:
+                    self.assertEqual(replaced.get(field, star[field]), value, field)
             for observation in self.review["adopted"][identifier]["physical"]:
                 self.assertEqual(star[observation["field"]], observation["value"])
             self.assertAlmostEqual(star["luminosity_solar"], star["radius_solar"] ** 2 * (2680 / 5772) ** 4, places=12)

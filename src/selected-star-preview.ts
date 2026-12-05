@@ -204,6 +204,22 @@ function drawStarPreview(context: CanvasRenderingContext2D, star: Star, mode: St
     return
   }
 
+  if (star.type === 'black_hole') {
+    // The map's black hole ring (inner edge at 0.52 of its 0.95 outer radius) around a black hole.
+    context.fillStyle = color
+    context.shadowColor = color
+    context.shadowBlur = 6
+    context.beginPath()
+    context.arc(0, 0, 9, 0, Math.PI * 2)
+    context.fill()
+    context.shadowBlur = 0
+    context.fillStyle = '#000000'
+    context.beginPath()
+    context.arc(0, 0, 9 * 0.52 / 0.95, 0, Math.PI * 2)
+    context.fill()
+    return
+  }
+
   if (isCompactObject(star) || isNebulaObject(star) || isMolecularCloudObject(star) || isBubbleObject(star)) {
     context.fillStyle = color
     context.shadowColor = color

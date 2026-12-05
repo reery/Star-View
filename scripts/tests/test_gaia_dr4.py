@@ -50,6 +50,42 @@ class GaiaDr4Tests(unittest.TestCase):
         # Wezen stays on Hipparcos: its DR4 bright-source parallax is held.
         self.assertEqual(catalog_row("western-constellation-stars", "hip-34444")["parallax_mas"], "2.03")
 
+    def test_resolved_pairs_share_one_distance(self):
+        # The DR4 pair parallax supersedes EI Cnc B's single-star value of 2026-12-03.
+        self.assertEqual(gaia_dr4.adopted()[0]["10pc-0114"]["decidedOn"], "2026-12-05")
+        for catalog in ("nearest-100", "nearest-1000"):
+            # Resolved pairs, then systems refreshed from nearest_stars_dynamics (Sirius, 61 Cyg, 70 Oph, Ross 614, Wolf 424, GJ 1245).
+            for pair in (("10pc-0113", "10pc-0114"), ("10pc-0061", "10pc-0062"), ("10pc-0042", "10pc-0043"), ("luyten-726-8-a", "luyten-726-8-b"),
+                         ("sirius-a", "sirius-b"), ("10pc-0029", "10pc-0030"), ("10pc-0115", "10pc-0116"), ("10pc-0066", "10pc-0067"),
+                         ("10pc-0074", "10pc-0075"), ("10pc-0087", "10pc-0089")):
+                rows = [catalog_row(catalog, identifier) for identifier in pair]
+                self.assertEqual(rows[0]["parallax_mas"], rows[1]["parallax_mas"])
+                distances = [math.hypot(*(float(row[key]) for key in ("x_pc", "y_pc", "z_pc"))) for row in rows]
+                self.assertAlmostEqual(distances[0], distances[1], delta=5e-4)
+        # Sirius A and B keep one shared velocity; a reviewed compact-system velocity (Wolf 424) stays as reviewed.
+        sirius = [catalog_row("nearest-100", identifier) for identifier in ("sirius-a", "sirius-b")]
+        self.assertEqual([sirius[0][key] for key in ("vx_kms", "vy_kms", "vz_kms")], [sirius[1][key] for key in ("vx_kms", "vy_kms", "vz_kms")])
+        self.assertEqual(catalog_row("nearest-100", "10pc-0075")["vx_kms"], "-33.435401")
+        # Luyten 726-8 sat at its reviewed system parallax (371.92 mas), not its own parallax column; it now sits at the DR4 value.
+        for row in csv.DictReader((ROOT / "src/data/stars.csv").open()):
+            if row["id"].startswith("luyten-726-8"):
+                self.assertAlmostEqual(math.hypot(*(float(row[key]) for key in ("x_pc", "y_pc", "z_pc"))), 1000 / 370.7326, delta=1e-5)
+
+    def test_radial_velocity_changes_only_the_line_of_sight_velocity(self):
+        item = gaia_dr4.adopted_velocities()["10pc-0065"]
+        row = {"id": "10pc-0065", "ra_deg": "162.0578", "dec_deg": "-39.9351", "radial_velocity_kms": str(item["replaces"]["radialVelocityKms"]),
+               "radial_velocity_error_kms": "2", "radial_velocity_ref": "source", "vx_kms": "10.000000", "vy_kms": "-20.000000", "vz_kms": "5.000000", "notes": ""}
+        before = [float(row[key]) for key in ("vx_kms", "vy_kms", "vz_kms")]
+        gaia_dr4.adopt_radial_velocity(row, provenance := {})
+        direction = gaia_dr4.line_of_sight(row)
+        change = [float(row[key]) - value for key, value in zip(("vx_kms", "vy_kms", "vz_kms"), before)]
+        self.assertAlmostEqual(sum(c * u for c, u in zip(change, direction)), item["radialVelocityKms"] - item["replaces"]["radialVelocityKms"], places=5)
+        self.assertAlmostEqual(math.dist(change, [0, 0, 0]), abs(item["radialVelocityKms"] - item["replaces"]["radialVelocityKms"]), places=5)
+        self.assertEqual(provenance["gaiaDr4RadialVelocity"]["replaced"]["radialVelocityKms"], -11)
+        # Kruger 60 A's DR4 value is held: a poor fit, with its companion inside the RVS window.
+        self.assertNotIn("10pc-0061", gaia_dr4.adopted_velocities())
+        self.assertEqual(catalog_row("nearest-100", "10pc-0061")["radial_velocity_kms"], "-24.0")
+
 
 if __name__ == "__main__":
     unittest.main()

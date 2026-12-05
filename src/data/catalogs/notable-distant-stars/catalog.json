@@ -4,7 +4,7 @@
   "label": "Notable distant stars",
   "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, Wolf–Rayet binaries and hypervelocity stars leaving the Milky Way, plus the Sun.",
   "epoch": 2000,
-  "objectCount": 95,
+  "objectCount": 96,
   "sources": [
     {
       "name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry",
@@ -17,6 +17,10 @@
     {
       "name": "Gaia Collaboration, Mazeh et al. 2026; system orbit and astrometry",
       "url": "https://arxiv.org/abs/2612.04279"
+    },
+    {
+      "name": "El-Badry 2026; system orbit and astrometry",
+      "url": "https://arxiv.org/abs/2612.05617"
     },
     {
       "name": "Gaia Collaboration et al. 2024; system orbit and astrometry",
@@ -137,6 +141,10 @@
     {
       "name": "Durant et al. 2012",
       "url": "https://arxiv.org/abs/1111.2346"
+    },
+    {
+      "name": "El-Badry 2026",
+      "url": "https://arxiv.org/abs/2612.05617"
     },
     {
       "name": "El-Badry et al. 2023",

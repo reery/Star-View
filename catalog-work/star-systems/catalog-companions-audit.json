@@ -105675,7 +105675,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 4.22,
-        "distancePc": 5.113421607,
+        "distancePc": 5.110552322,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "supersededNotes": [
@@ -105723,7 +105723,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 6.17,
-        "distancePc": 5.105939144,
+        "distancePc": 5.110612523,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "reviewedPhysicalOverride": {
@@ -120032,7 +120032,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 5.2,
-        "distancePc": 3.497169059,
+        "distancePc": 3.495857655,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "supersededNotes": [
@@ -120080,7 +120080,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 6.05,
-        "distancePc": 3.497489391,
+        "distancePc": 3.495831958,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "reviewedLiterature": {
@@ -209231,7 +209231,7 @@
             }
           },
           "apparent_mag": {
-            "value": 13.461220055,
+            "value": 13.461220054,
             "unusedLiterature": {
               "value": 13.461220054668278,
               "uncertainty": 0.030088343323712557,
@@ -211934,8 +211934,8 @@
         "motionInputs": {
           "ra_deg": 101.287155333,
           "dec_deg": -16.716115861,
-          "parallax_mas": 379.21,
-          "parallax_error_mas": 1.58,
+          "parallax_mas": 380.6693,
+          "parallax_error_mas": 0.0284,
           "pm_ra_cosdec_masyr": -546.01,
           "pm_ra_error_masyr": 1.33,
           "pm_dec_masyr": -1223.07,
@@ -211943,20 +211943,20 @@
           "radial_velocity_kms": -5.5,
           "radial_velocity_error_kms": 0.4,
           "epoch": 2000.0,
-          "astrometry_ref": "2007A&A...474..653V",
+          "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
           "radial_velocity_ref": "2006AstL...32..759G"
         },
         "adoptedVectorKms": [
-          14.952875,
-          0.261492,
-          -11.333207
+          14.917337,
+          0.284039,
+          -11.284743
         ],
         "retainedOriginal": {
           "raw_astrometry": {
             "ra_deg": 101.287155333,
             "dec_deg": -16.716115861,
-            "parallax_mas": 379.21,
-            "parallax_error_mas": 1.58,
+            "parallax_mas": 380.6693,
+            "parallax_error_mas": 0.0284,
             "pm_ra_cosdec_masyr": -546.01,
             "pm_ra_error_masyr": 1.33,
             "pm_dec_masyr": -1223.07,
@@ -211964,12 +211964,12 @@
             "radial_velocity_kms": -5.5,
             "radial_velocity_error_kms": 0.4,
             "epoch": 2000.0,
-            "astrometry_ref": "2007A&A...474..653V",
+            "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "2006AstL...32..759G"
           },
-          "vx_kms": 14.96,
-          "vy_kms": 0.257,
-          "vz_kms": -11.344
+          "vx_kms": 14.924,
+          "vy_kms": 0.28,
+          "vz_kms": -11.295
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
       }
@@ -212222,8 +212222,8 @@
           "raw_astrometry": {
             "ra_deg": 101.286625521,
             "dec_deg": -16.720932526,
-            "parallax_mas": 374.4896,
-            "parallax_error_mas": 0.2313,
+            "parallax_mas": 380.6693,
+            "parallax_error_mas": 0.0284,
             "pm_ra_cosdec_masyr": -461.57050553,
             "pm_ra_error_masyr": 0.2779457,
             "pm_dec_masyr": -914.519620902,
@@ -212231,13 +212231,13 @@
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": null
           },
-          "vx_kms": 14.96,
-          "vy_kms": 0.257,
-          "vz_kms": -11.344,
-          "notes": "Sirius system position and white-dwarf properties use Bond et al. (2017). The component offset is below this catalog's spatial precision. Motion: inherited Sirius system motion as for A; Hipparcos proper motion (2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. Not the white dwarf's gravitationally redshifted RV; no binary orbital motion. Sirius B reviewed physical parameters from Bond et al. (2017). The mass is dynamical; temperature, radius, and luminosity come from HST/STIS atmosphere and absolute-flux fitting. The displayed age is the total evolutionary age, not merely the 126 Myr white-dwarf cooling time. Photospheric metallicity remains intentionally blank for this pure-hydrogen white dwarf."
+          "vx_kms": 14.924,
+          "vy_kms": 0.28,
+          "vz_kms": -11.295,
+          "notes": "Sirius system position and white-dwarf properties use Bond et al. (2017). The component offset is below this catalog's spatial precision. Motion: inherited Sirius system motion as for A; Hipparcos proper motion (2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. Not the white dwarf's gravitationally redshifted RV; no binary orbital motion. Sirius B reviewed physical parameters from Bond et al. (2017). The mass is dynamical; temperature, radius, and luminosity come from HST/STIS atmosphere and absolute-flux fitting. The displayed age is the total evolutionary age, not merely the 126 Myr white-dwarf cooling time. Photospheric metallicity remains intentionally blank for this pure-hydrogen white dwarf. Parallax: reviewed Gaia DR4 value, replacing 374.4896 mas; distance-dependent values scaled with it."
         },
         "filledBulkVector": false,
         "vectorScope": "Donor astrometry with shared RV; existing non-null velocity vector retained independently. Native component proper motion need not reproduce the separately adopted bulk vector."
@@ -212258,8 +212258,8 @@
         "motionInputs": {
           "ra_deg": 101.287155333,
           "dec_deg": -16.716115861,
-          "parallax_mas": 379.21,
-          "parallax_error_mas": 1.58,
+          "parallax_mas": 380.6693,
+          "parallax_error_mas": 0.0284,
           "pm_ra_cosdec_masyr": -546.01,
           "pm_ra_error_masyr": 1.33,
           "pm_dec_masyr": -1223.07,
@@ -212267,20 +212267,20 @@
           "radial_velocity_kms": -5.5,
           "radial_velocity_error_kms": 0.4,
           "epoch": 2000.0,
-          "astrometry_ref": "2007A&A...474..653V",
+          "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
           "radial_velocity_ref": "2006AstL...32..759G"
         },
         "adoptedVectorKms": [
-          14.952875,
-          0.261492,
-          -11.333207
+          14.917337,
+          0.284039,
+          -11.284743
         ],
         "retainedOriginal": {
           "raw_astrometry": {
             "ra_deg": 101.286625521,
             "dec_deg": -16.720932526,
-            "parallax_mas": 374.4896,
-            "parallax_error_mas": 0.2313,
+            "parallax_mas": 380.6693,
+            "parallax_error_mas": 0.0284,
             "pm_ra_cosdec_masyr": -461.57050553,
             "pm_ra_error_masyr": 0.2779457,
             "pm_dec_masyr": -914.519620902,
@@ -212288,12 +212288,12 @@
             "radial_velocity_kms": -8.47,
             "radial_velocity_error_kms": null,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "Bond et al. 2017 Section V.1; arXiv:1703.10625; published-systemic; shared systemic velocity approximation"
           },
-          "vx_kms": 14.96,
-          "vy_kms": 0.257,
-          "vz_kms": -11.344
+          "vx_kms": 14.924,
+          "vy_kms": 0.28,
+          "vz_kms": -11.295
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
       }
@@ -342970,17 +342970,17 @@
   },
   "inputSha256": {
     "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-    "src/data/object-designations.json": "897a47f0fe1690015b72598835ba30edac323ef5ea5015b4e4ec659c238124dc",
-    "src/data/object-stats.json": "f13f32d38a1f95ad745e8fcbb37146d33e46aae6a2721bf3b130a51e8ed43b40",
+    "src/data/object-designations.json": "7eb603271127e6bea1b3c3ce5a264f00e3ef007a7315470180fa413491c3e268",
+    "src/data/object-stats.json": "3ec0a26e9cd39f8f93f13fefd785a9186e53f5697b79b4f45fde8fca653e2aae",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "33177d7aebf518102e1e9df6d8117bb632b8cf2dd344a2a2bbb2caa3b6ffc210",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "3dc6a2c0cc5b40bcf9f2eff3359b09f9f61c4f16663c8e9032cb05c5ba893b45",
-    "src/data/catalogs/nearest-100/stars.csv": "c5c018dbebf92fd1be0d418772f620c388d41db34e57f9a5ed47b3fe3d50e81b",
-    "src/data/catalogs/nearest-1000/stars.csv": "61772588d5bba0664f94817543fe2683736507938a037fb8da8bb58cc6e817e9",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "11292555ff426e4ed0c12ed7ad8053043ad5ce37c0321365be2cadb0cfeaf35b",
+    "src/data/catalogs/nearest-100/stars.csv": "4116d9a6c4d8751cb6660e321e7315f0d297cca6fa4201a8ab893f04ee49f94a",
+    "src/data/catalogs/nearest-1000/stars.csv": "a1fb08b196058a7d16dd8f394b3d02087973a4195991b9cb62ce1c2319648f96",
     "src/data/catalogs/nearest-5000/stars.csv": "2cd89970f16fa85910415cc1e5a08c2d00407bc3cc1fb858b715f91e9edc70b8",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "5a913f48ecd8707f4526fd3a64580db481b776e1f67d1eb4af1477fad60e1205",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "ad0b399e3aa31e90d11259335c08c1540be75fce8854e18ebfcab3b01cbe3920",
-    "src/data/stars.csv": "91dba3bc1e8a823b7a29f0f7ff10bbf398e23339636a0891b8a6bdfdb0383073",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "4ef5fb1aaa5846614c09cc2371ed223b34368595bc5963636b0190926b53e095",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "7cd9323336b522a7232dfb34d28627316381b9b70946047e1ed12852e5f0e447",
+    "src/data/stars.csv": "e9f386b7e409fea9f329fd8b3179bd4fa0c5b16329221e29a0fbc85f12cfa714",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
     "catalog-work/star-systems/catalog-companions-simbad.csv": "9cd56e663e725c3aa715acfd18918c91e6851c307e9b2efbeeb37d8f4d969042",
@@ -342996,7 +342996,7 @@
     "catalog-work/star-systems/naked-eye-components-gaia-20261120.adql": "d170df53fb5d612dc13b93860b4230e529ec43a08aee97ee836d8ae38d3861e2",
     "catalog-work/star-systems/catalog-companions-reviewed.json": "a30efb358f89c7e805580fe8401cfa35260f16d05b7f24081d355901113b214b",
     "catalog-work/star-systems/adhara-b-simbad.txt": "4392455cb01b0101e38dd2404558b26d1913c10daf5dd0bcf42322508b4b4c81",
-    "src/data/compact-system-identities.json": "ae195d91d9981e02cbbaf1b5d6506cd35518334baf8b124cbf522bf6397c2db1",
+    "src/data/compact-system-identities.json": "bfe57f79755bcba6a210525c6d0a52e769650ebe36e6fccc82d454accd003869",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
     "catalog-work/star-systems/reviewed-msc-parallaxes.json": "1ff53ad4d8731f182423b1f6a9b2e496c2dade2050915169dddf62451ab4f40a",
     "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "e4b743817fcb1ead4ed720f699267b356e94168b1237ce0d6c7db6a8c282d110",
@@ -343005,6 +343005,7 @@
     "catalog-work/naked-eye-stars/hipparcos.csv": "1821373245d717dd2602726ab88473a7500dbda2f77aa8b867a657ccf4f50dca",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261203.json": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261204.json": "840c3bc40b1406f44d3299e251bf9d8bbffad0b8c35107513118d176d6c728ae",
+    "catalog-work/gaia-dr4/adopted-parallaxes-20261205.json": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "catalog-work/famous-cluster-stars/simbad.csv": "31f7d87d2f684fca025388ed409856ab5fbe0038de62d9a214c77b1f5a3c1c01",
@@ -343091,7 +343092,7 @@
     "catalog-work/famous-cluster-stars/literature/david-2015-table5.json": "5ec5e756cf350042c57fa8d9f36efadaf2b661a830acf7114ae947940ec64948",
     "catalog-work/famous-cluster-stars/literature/reviewed-selected-tables.json": "db4c9ecfc59a78adc4ca0405e4aa4fd613fa5634fe1c1bb0588c493d5adfa929",
     "catalog-work/bright-stars/gap-motion-review.json": "2a5352086374dccb1398c02919fb6c96d3268a30786b44c64d4cc37b6a8c1a96",
-    "catalog-work/star-systems/reviewed-constellation-motion.json": "bddd9923b388a78e1518812e1d8ab583fe2cc120eee7905df88ee2ab4bd310ed",
+    "catalog-work/star-systems/reviewed-constellation-motion.json": "466b6f8513b3f32d71765866536bbe845297c350bd3bfe3e4fa9108a13908030",
     "catalog-work/star-systems/literature-components/constellation-20261019-intermediate-adoptions.json": "c5adccca31712f1e7fcbf19a3093109bbf814383529eb2f4dccae4b5b871bbbb",
     "catalog-work/famous-cluster-stars/motion-review.json": "34964f9e053f935226add5d1046a643d88f89c3a464103abdf8da025021584b4",
     "catalog-work/star-systems/izar-review.json": "025ca21ae85254801d9bdf4c61f6039f57053826af98240c2fe26b3b934f4459",
@@ -343166,6 +343167,6 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "4834e77d76a91f217603a29a5c2e46f61a362144bd78d4d77a4f5dc722c287a2"
+    "src/data/stellar-orbits.json": "529dfb8cdeb6bde468037c948016255c4d1bb6ea8c4fc6b02ed2488d6c7ebbfe"
   }
 }

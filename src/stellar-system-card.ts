@@ -185,7 +185,7 @@ function orbitDetails(orbit: StellarOrbit | undefined): HTMLElement {
     const link = document.createElement('a')
     link.href = orbit.sourceUrl
     link.target = '_blank'
-    link.rel = 'noopener noreferrer'
+    link.rel = 'noreferrer'
     link.textContent = orbit.reference
     link.title = `${orbit.catalog}${orbit.grade === 9 ? ' · photocenter solution' : orbit.grade === 8 ? ' · interferometric solution' : orbit.grade === 7 ? ' · incomplete orbital elements' : orbit.grade ? ` · orbit grade ${orbit.grade}/5 (1 definitive, 5 indeterminate)` : ''}`
     value.append(link)

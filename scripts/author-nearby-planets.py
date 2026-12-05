@@ -19,6 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 NASA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 WORK = ROOT / "catalog-work/nearby-planets"
 OUTPUT = ROOT / "src/data/nearby-planets.json"
+# Reviewed Gaia DR4 orbits of known planets (catalog-work/gaia-dr4/nearby-systems.py, decided 2026-12-05).
+GAIA_DR4_ORBITS = ROOT / "catalog-work/gaia-dr4/adopted-planet-orbits-20261205.json"
+GAIA_DR4_SOURCE = {"label": "Gaia Collaboration 2026", "url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"}
+# Archive estimates calculated from the mass; they no longer fit once the minimum mass becomes a true mass.
+MASS_DERIVED = ("pl_rade", "pl_dens")
 FIELDS = ["pl_rade", "pl_bmasse", "pl_dens", "pl_eqt", "pl_insol", "pl_orbsmax",
           "pl_orbper", "pl_orbeccen", "pl_orbincl", "pl_imppar", "pl_trandep",
           "pl_trandur", "pl_ratdor", "pl_ratror", "pl_occdep", "pl_rvamp",
@@ -113,6 +118,24 @@ def reference(value):
     return {"label": label, "url": url}
 
 
+def adopt_gaia_dr4_orbit(row, orbit):
+    """Fill the blank inclination from the DR4 orbit and turn the minimum mass into a true mass; keep the replaced value."""
+    replaced = orbit["replaces"]
+    if row["pl_orbincl"] or row["pl_bmassprov"] != replaced["pl_bmassprov"] or numeric(row["pl_bmasse"]) != replaced["pl_bmasse"]:
+        raise ValueError(f"Archive values changed under the Gaia DR4 orbit of {row['pl_name']}; review it again")
+    label = f"Gaia DR4 astrometric orbit {orbit['gaiaCandidateId']}"
+    metrics = {
+        "pl_orbincl": {"value": orbit["inclinationDeg"], "errorPlus": orbit["inclinationErrorDeg"], "errorMinus": -orbit["inclinationErrorDeg"],
+                       "limit": 0, "source": {**GAIA_DR4_SOURCE, "label": f"{GAIA_DR4_SOURCE['label']}, {label}"}, "estimated": False},
+        "pl_bmasse": {"value": orbit["massEarth"], "errorPlus": orbit["massErrorEarth"], "errorMinus": -orbit["massErrorEarth"], "limit": 0,
+                      "source": {**GAIA_DR4_SOURCE, "label": f"{reference(replaced['pl_bmasse_reflink'])['label']} m sin i divided by sin i of the {label}"},
+                      "estimated": False},
+    }
+    superseded = {"pl_bmasse": {"value": replaced["pl_bmasse"], "errorPlus": replaced["pl_bmasseerr1"], "errorMinus": replaced["pl_bmasseerr2"],
+                                "limit": 0, "source": reference(replaced["pl_bmasse_reflink"]), "estimated": False, "massProvenance": replaced["pl_bmassprov"]}}
+    return metrics, superseded
+
+
 def build():
     manifest = json.loads((WORK / "source-manifest.json").read_text())
     for name, expected in manifest["checksumsSha256"].items():
@@ -126,6 +149,7 @@ def build():
         with (WORK / "pulsar-planets.csv").open() as handle:
             rows += list(csv.DictReader(handle))
         hosts += list(pulsar_inventory().items())
+    orbits = {orbit["planet"]: orbit for orbit in json.loads(GAIA_DR4_ORBITS.read_text())["objects"]}
     systems, planets = [], []
     ids = set()
     for host_id, (star, stats) in hosts:
@@ -148,14 +172,22 @@ def build():
                                   "errorMinus": numeric(row[field + "err2"]),
                                   "limit": int(row[field + "lim"] or 0), "source": source,
                                   "estimated": "calculat" in source["label"].lower()}
+            mass_provenance, superseded = row["pl_bmassprov"], None
+            if (orbit := orbits.pop(row["pl_name"], None)) is not None:
+                if orbit["hostStarId"] != host_id:
+                    raise ValueError(f"Gaia DR4 orbit host drifted: {row['pl_name']}")
+                adopted, superseded = adopt_gaia_dr4_orbit(row, orbit)
+                superseded.update({field: metrics.pop(field) for field in MASS_DERIVED if metrics.get(field, {}).get("estimated")})
+                metrics.update(adopted)
+                mass_provenance = "Msin(i)/sin(i)"
             distance = metrics.get("pl_orbsmax")
             color = "#aaa19b"
             planets.append({"kind": "extrasolar", "id": identifier, "name": row["pl_name"],
                             "hostStarId": host_id, "hostName": star["name"], "color": color,
-                            "massProvenance": row["pl_bmassprov"], "controversial": row["pl_controv_flag"] == "1",
+                            "massProvenance": mass_provenance, "controversial": row["pl_controv_flag"] == "1",
                             "discoveryMethod": row["discoverymethod"], "discoveryYear": int(row["disc_year"]),
                             "discoveryFacility": row["disc_facility"], "discoverySource": reference(row["disc_refname"]),
-                            "metrics": metrics})
+                            "metrics": metrics, **({"supersededMetrics": superseded} if superseded else {})})
             system_planets.append({"id": identifier, "name": row["pl_name"], "color": color,
                                    "semiMajorAxisAu": distance["value"] if distance else None,
                                    "distanceKind": "projected" if row["discoverymethod"] == "Imaging" else "semi-major-axis",
@@ -165,7 +197,10 @@ def build():
             "label": "NASA Exoplanet Archive", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
             "epoch": manifest["pulsarsRetrieved"] if host_id.startswith("psr-") else manifest["retrieved"], "note": "Composite published parameters; values may come from different studies. Distances are approximate orbital sizes or projected separations for imaging discoveries, not current positions."},
             "planets": system_planets})
-    return {"schemaVersion": 1, "retrieved": manifest["retrieved"], "sourceChecksumsSha256": manifest["checksumsSha256"],
+    if orbits:
+        raise ValueError(f"Gaia DR4 orbits without an archive planet: {sorted(orbits)}")
+    checksums = {**manifest["checksumsSha256"], str(GAIA_DR4_ORBITS.relative_to(ROOT)): hashlib.sha256(GAIA_DR4_ORBITS.read_bytes()).hexdigest()}
+    return {"schemaVersion": 1, "retrieved": manifest["retrieved"], "sourceChecksumsSha256": checksums,
             "aliases": aliases, "systems": systems, "planets": planets}
 
 

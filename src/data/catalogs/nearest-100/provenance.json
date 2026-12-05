@@ -8,7 +8,7 @@
   "gaiaSourceManifestSha256": "61fbe62f6f4254e5e0b4a1ce1d57036874c47a0b6c8d8adb9b266a535423483d",
   "physicalOverridesSha256": "8dccfa2f0a9b2a39cade2dd993c523b27b8103f3a8cf559893daf32d54db2f86",
   "physicalPolicyRevision": "nearest100-reviewed-gaia-shared-v2",
-  "sharedEnrichmentManifestSha256": "e8bfa3d82070f64dc0f059d0026d81723b16495e29b74ee42543c99fa5b3c76b",
+  "sharedEnrichmentManifestSha256": "6d2021df499d7668fa9098083bfd9ac290312a503ab1ddaa90eb4dab7b84557b",
   "sources": [
     {
       "name": "10pc census, Reyle et al., tablea1 update 2023-08-25",
@@ -6579,7 +6579,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf Cen A",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component alpha-centauri-a; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -9231,7 +9231,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf CMa",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component sirius-a; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -9440,6 +9440,28 @@
           "sourceRefs": [
             "10pc:tablea1:Seq=13:RV"
           ]
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 379.21,
+          "errorMas": "1.58",
+          "bibcode": "2007A&A...474..653V"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 380.6693 +/- 0.0284 mas (Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-05 (nearest_stars_dynamics Sirius; agrees with Hipparcos 2007 within 0.92 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.995352133728672,
+        "previousValues": {
+          "parallax_mas": "379.21",
+          "parallax_error_mas": "1.58",
+          "astrometry_ref": "2007A&A...474..653V",
+          "x_pc": "-1.770640",
+          "y_pc": "-1.914144",
+          "z_pc": "-0.407875",
+          "vx_kms": "14.960",
+          "vy_kms": "0.257",
+          "vz_kms": "-11.344",
+          "absolute_mag": "1.42"
         }
       }
     },
@@ -9776,6 +9798,28 @@
           "luminosity_solar": "2017ApJ...840...70B:sirius-b",
           "radius_solar": "2017ApJ...840...70B:sirius-b",
           "age_gyr": "2017ApJ...840...70B:sirius-b"
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 374.4896,
+          "errorMas": "0.2313",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 380.6693 +/- 0.0284 mas (Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-05 (nearest_stars_dynamics Sirius; agrees with Hipparcos 2007 within 0.92 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.995352133728672,
+        "previousValues": {
+          "parallax_mas": "374.4896",
+          "parallax_error_mas": "0.2313",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-1.770640",
+          "y_pc": "-1.914144",
+          "z_pc": "-0.407875",
+          "vx_kms": "14.960",
+          "vy_kms": "0.257",
+          "vz_kms": "-11.344",
+          "absolute_mag": "11.34"
         }
       }
     },
@@ -10148,7 +10192,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:luyten-726-8-a",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact Luyten 726-8 A component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -10229,6 +10273,28 @@
           "sourceRefs": [
             "10pc:tablea1:Seq=15:r_RV"
           ]
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 367.7119,
+          "errorMas": "0.7418",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 370.7326 +/- 0.0329 mas (Gaia DR4 5140693571158739840 (nss_resolved_pair DiverseJerk with 5140693571158946048; corrected by tentative_parallax_bias -0.0637 mas)), adopted 2026-12-05 (resolved pair Luyten 726-8)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 1.0032028475510382,
+        "previousValues": {
+          "parallax_mas": "367.7119",
+          "parallax_error_mas": "0.7418",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-0.662073",
+          "y_pc": "0.052281",
+          "z_pc": "-2.605437",
+          "vx_kms": "-46.030281",
+          "vy_kms": "-19.129739",
+          "vz_kms": "-28.963560",
+          "absolute_mag": "15.40"
         }
       }
     },
@@ -10595,7 +10661,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:luyten-726-8-b",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact Luyten 726-8 B component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -10676,6 +10742,28 @@
           "sourceRefs": [
             "10pc:tablea1:Seq=16:r_RV"
           ]
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 373.8443,
+          "errorMas": "0.5009",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 370.7326 +/- 0.0329 mas (Gaia DR4 5140693571158946048 (nss_resolved_pair DiverseJerk with 5140693571158739840; corrected by tentative_parallax_bias -0.0637 mas)), adopted 2026-12-05 (resolved pair Luyten 726-8)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 1.0032028475510382,
+        "previousValues": {
+          "parallax_mas": "373.8443",
+          "parallax_error_mas": "0.5009",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-0.662073",
+          "y_pc": "0.052281",
+          "z_pc": "-2.605437",
+          "vx_kms": "-46.030281",
+          "vy_kms": "-19.129739",
+          "vz_kms": "-28.963560",
+          "absolute_mag": "15.85"
         }
       }
     },
@@ -11807,7 +11895,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* eps Eri",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component epsilon-eridani; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -13078,7 +13166,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 866 A",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "EZ Aquarii A retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "fields": [
           "vx_kms",
@@ -13526,7 +13614,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 866 B",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "EZ Aquarii B retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "fields": [
           "vx_kms",
@@ -13982,7 +14070,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 866 C",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "EZ Aquarii C retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "fields": [
           "vx_kms",
@@ -14509,6 +14597,28 @@
         "retainedExistingFields": [
           "temperature_k"
         ]
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 286.0054,
+          "errorMas": "0.0289",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 286.141 +/- 0.0133 mas (Gaia DR4 1872046574983497216 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0521 mas)), adopted 2026-12-05 (nearest_stars_dynamics 61 Cyg; agrees with Hipparcos 2007 within 0.48 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9995261077580633,
+        "previousValues": {
+          "parallax_mas": "286.0054",
+          "parallax_error_mas": "0.0289",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "0.465163171",
+          "y_pc": "3.448188534",
+          "z_pc": "-0.355036758",
+          "vx_kms": "-92.400290",
+          "vy_kms": "-53.652772",
+          "vz_kms": "-8.897231",
+          "absolute_mag": ""
+        }
       }
     },
     {
@@ -14867,9 +14977,9 @@
           "errorMas": "0.0599",
           "bibcode": "2020yCat.1350....0G"
         },
-        "reason": "Reviewed Gaia DR4 parallax 286.0337 +/- 0.0281 mas (Gaia DR4 1872046609345556480 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)), adopted 2026-12-03 (nearest100; agrees with Hipparcos 2007 within 0.12 sigma)",
-        "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
-        "distanceScale": 0.9998643516480749,
+        "reason": "Reviewed Gaia DR4 parallax 286.141 +/- 0.0133 mas (Gaia DR4 1872046574983497216 (nearest_stars_dynamics acc model of 61 Cyg B; corrected by tentative_parallax_bias -0.0521 mas)), adopted 2026-12-05 (nearest_stars_dynamics 61 Cyg; agrees with Hipparcos 2007 within 0.48 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.999489412562338,
         "previousValues": {
           "parallax_mas": "285.9949",
           "parallax_error_mas": "0.0599",
@@ -15566,7 +15676,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf CMi",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component 10pc-0031; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -18402,7 +18512,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* tau Cet",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component 10pc-0044; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -19301,6 +19411,28 @@
           "luminosity_solar": "2010A&A...510A..99K:10pc-0042",
           "age_gyr": "2022AJ....163..288C:10pc-0042"
         }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 270.658,
+          "errorMas": "0.6896",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 274.9082 +/- 0.3034 mas (Gaia DR4 6412596012147286784 (nss_resolved_pair DiverseJerk with 6412596012148550528; corrected by tentative_parallax_bias -0.0486 mas)), adopted 2026-12-05 (resolved pair eps Ind B)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.984539566298859,
+        "previousValues": {
+          "parallax_mas": "270.658",
+          "parallax_error_mas": "0.6896",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "2.254219405",
+          "y_pc": "-0.997962366",
+          "z_pc": "-2.751976411",
+          "vx_kms": "",
+          "vy_kms": "",
+          "vz_kms": "",
+          "absolute_mag": ""
+        }
       }
     },
     {
@@ -19624,6 +19756,28 @@
           "mass_solar": "2022AJ....163..288C:10pc-0043",
           "luminosity_solar": "2010A&A...510A..99K:10pc-0043",
           "age_gyr": "2022AJ....163..288C:10pc-0043"
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 270.658,
+          "errorMas": "0.6896",
+          "bibcode": "FROM:epsIndB; FROM:GJ845B"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 274.9082 +/- 0.3034 mas (Gaia DR4 6412596012148550528 (nss_resolved_pair DiverseJerk with 6412596012147286784; corrected by tentative_parallax_bias -0.0486 mas)), adopted 2026-12-05 (resolved pair eps Ind B)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.984539566298859,
+        "previousValues": {
+          "parallax_mas": "270.658",
+          "parallax_error_mas": "0.6896",
+          "astrometry_ref": "FROM:epsIndB; FROM:GJ845B",
+          "x_pc": "2.254219405",
+          "y_pc": "-0.997962366",
+          "z_pc": "-2.751976411",
+          "vx_kms": "",
+          "vy_kms": "",
+          "vz_kms": "",
+          "absolute_mag": ""
         }
       }
     },
@@ -21307,7 +21461,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 825 / AX Mic / HIP 105090 / Lacaille 8760",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 825 / AX Mic / HIP 105090 / Lacaille 8760, Gaia DR3 6583272171336048640; no companion or integrated-system quantities.",
         "fields": [
           "mass_solar",
@@ -21769,6 +21923,28 @@
           "radius_solar": "2025A&A...693A.228C:Table A.1:10pc-0062",
           "metallicity_dex": "2025A&A...693A.228C:Table A.1:Zbo98:10pc-0062"
         }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 249.9668,
+          "errorMas": "0.7414",
+          "bibcode": "2018yCat.1345....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 247.1034 +/- 0.0744 mas (Gaia DR4 2007876324472098432 (nss_resolved_pair ResolvedPairJerk with 2007876324466455040; corrected by tentative_parallax_bias -0.0568 mas)), adopted 2026-12-05 (resolved pair Kruger 60; agrees with Hipparcos 2007 within 1.52 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 1.011587861599638,
+        "previousValues": {
+          "parallax_mas": "249.9668",
+          "parallax_error_mas": "0.7414",
+          "astrometry_ref": "2018yCat.1345....0G",
+          "x_pc": "-1.014508377",
+          "y_pc": "3.870231218",
+          "z_pc": "-0.000155991",
+          "vx_kms": "28.283950",
+          "vy_kms": "-21.534010",
+          "vz_kms": "-1.865868",
+          "absolute_mag": "13.391262"
+        }
       }
     },
     {
@@ -22025,6 +22201,28 @@
           "identity_method": "10pc Gaia DR2 identifier only; CNS5 identity shared by several components or absent"
         },
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied."
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 249.6651,
+          "errorMas": "0.133",
+          "bibcode": "FROM:SCRJ1845-6357A; FROM:SCRJ1845-6357"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 249.7118 +/- 0.0331 mas (Gaia DR4 6439125097428575360 (nss_resolved_pair DiverseJerk with 6439125097427143808; corrected by tentative_parallax_bias -0.0570 mas)), adopted 2026-12-05 (resolved pair SCR J1845-6357)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9998129844084259,
+        "previousValues": {
+          "parallax_mas": "249.6651",
+          "parallax_error_mas": "0.133",
+          "astrometry_ref": "FROM:SCRJ1845-6357A; FROM:SCRJ1845-6357",
+          "x_pc": "3.228430369",
+          "y_pc": "-1.751477733",
+          "z_pc": "-1.597659809",
+          "vx_kms": "",
+          "vy_kms": "",
+          "vz_kms": "",
+          "absolute_mag": ""
+        }
       }
     },
     {
@@ -22318,6 +22516,45 @@
           ],
           "status": "adopted"
         }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 249.6651,
+          "errorMas": "0.133",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 249.7118 +/- 0.0331 mas (Gaia DR4 6439125097427143808 (nss_resolved_pair DiverseJerk with 6439125097428575360; corrected by tentative_parallax_bias -0.0570 mas)), adopted 2026-12-05 (resolved pair SCR J1845-6357)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9998129844084259,
+        "previousValues": {
+          "parallax_mas": "249.6651",
+          "parallax_error_mas": "0.133",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "3.228650346",
+          "y_pc": "-1.751624787",
+          "z_pc": "-1.597792826",
+          "vx_kms": "-19.422405",
+          "vy_kms": "36.375576",
+          "vz_kms": "-33.972629",
+          "absolute_mag": ""
+        }
+      },
+      "gaiaDr4RadialVelocity": {
+        "replaced": {
+          "radialVelocityKms": -18,
+          "radialVelocityErrorKms": 2,
+          "radialVelocityRef": "2015ApJS..220...18B"
+        },
+        "previousValues": {
+          "radial_velocity_kms": "-18.0",
+          "radial_velocity_error_kms": "2.0",
+          "radial_velocity_ref": "2015ApJS..220...18B",
+          "vx_kms": "-19.421486",
+          "vy_kms": "36.370245",
+          "vz_kms": "-33.964932"
+        },
+        "reason": "Reviewed Gaia DR4 radial velocity -21.408 +/- 0.55 km/s, adopted 2026-12-05",
+        "adoptionSha256": "146b24363e26175cd93e6915375ac672215bd826063a326258a3814b1b038395"
       }
     },
     {
@@ -22664,6 +22901,28 @@
           "luminosity_solar": "2023AJ....165..267H:Table 1:10pc-0061",
           "radius_solar": "2025A&A...693A.228C:Table A.1:10pc-0061"
         }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 249.3926,
+          "errorMas": "0.1653",
+          "bibcode": "2018yCat.1345....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 247.1034 +/- 0.0744 mas (Gaia DR4 2007876324466455040 (nss_resolved_pair ResolvedPairJerk with 2007876324472098432; corrected by tentative_parallax_bias -0.0568 mas)), adopted 2026-12-05 (resolved pair Kruger 60; agrees with Hipparcos 2007 within 1.52 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 1.0092641380086231,
+        "previousValues": {
+          "parallax_mas": "249.3926",
+          "parallax_error_mas": "0.1653",
+          "astrometry_ref": "2018yCat.1345....0G",
+          "x_pc": "-1.016721093",
+          "y_pc": "3.879105492",
+          "z_pc": "-0.000263571",
+          "vx_kms": "19.604535",
+          "vy_kms": "-19.672926",
+          "vz_kms": "3.565194",
+          "absolute_mag": "11.776305"
+        }
       }
     },
     {
@@ -22979,6 +23238,23 @@
           "vz_kms": "-29.456852",
           "absolute_mag": "19.497283"
         }
+      },
+      "gaiaDr4RadialVelocity": {
+        "replaced": {
+          "radialVelocityKms": -11,
+          "radialVelocityErrorKms": 2,
+          "radialVelocityRef": "2015ApJS..220...18B"
+        },
+        "previousValues": {
+          "radial_velocity_kms": "-11.0",
+          "radial_velocity_error_kms": "2.0",
+          "radial_velocity_ref": "2015ApJS..220...18B",
+          "vx_kms": "-11.092977",
+          "vy_kms": "0.801657",
+          "vz_kms": "-29.457329"
+        },
+        "reason": "Reviewed Gaia DR4 radial velocity -8.937 +/- 0.727 km/s, adopted 2026-12-05",
+        "adoptionSha256": "146b24363e26175cd93e6915375ac672215bd826063a326258a3814b1b038395"
       }
     },
     {
@@ -23273,7 +23549,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0066",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact V577 Mon A component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -23414,6 +23690,28 @@
           "status": "unknown",
           "sourceRefs": [],
           "detail": "No vetted component measurement adopted; mean-sequence values are not substituted."
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 242.9659,
+          "errorMas": "0.8833",
+          "bibcode": "2018yCat.1345....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 245.6879 +/- 0.4156 mas (Gaia DR4 3117120863523946368 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0698 mas)), adopted 2026-12-05 (nearest_stars_dynamics Ross 614; agrees with Hipparcos 2007 within 1.07 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9889209033086285,
+        "previousValues": {
+          "parallax_mas": "242.9659",
+          "parallax_error_mas": "0.8833",
+          "astrometry_ref": "2018yCat.1345....0G",
+          "x_pc": "-3.434253548",
+          "y_pc": "-2.224137378",
+          "z_pc": "-0.443517978",
+          "vx_kms": "-4.235899",
+          "vy_kms": "-24.285799",
+          "vz_kms": "4.463220",
+          "absolute_mag": "13.1297146815173"
         }
       }
     },
@@ -23680,7 +23978,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0067",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact V577 Mon B component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -23821,6 +24119,28 @@
           "status": "unknown",
           "sourceRefs": [],
           "detail": "No vetted component measurement adopted; mean-sequence values are not substituted."
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 242.9659,
+          "errorMas": "0.8833",
+          "bibcode": "FROM:Ross614A"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 245.6879 +/- 0.4156 mas (Gaia DR4 3117120863523946368 (nearest_stars_dynamics jrk model of V577 Mon A; corrected by tentative_parallax_bias -0.0698 mas)), adopted 2026-12-05 (nearest_stars_dynamics Ross 614; agrees with Hipparcos 2007 within 1.07 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9889209033086285,
+        "previousValues": {
+          "parallax_mas": "242.9659",
+          "parallax_error_mas": "0.8833",
+          "astrometry_ref": "FROM:Ross614A",
+          "x_pc": "-3.434481562",
+          "y_pc": "-2.224285075",
+          "z_pc": "-0.443547420",
+          "vx_kms": "-4.235899",
+          "vy_kms": "-24.285799",
+          "vz_kms": "4.463220",
+          "absolute_mag": "16.2095705058937"
         }
       }
     },
@@ -25130,7 +25450,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0074",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact FL Vir A component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -25280,6 +25600,28 @@
           "status": "unknown",
           "sourceRefs": [],
           "detail": "No vetted component measurement adopted; mean-sequence values are not substituted."
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 231.1185,
+          "errorMas": "0.5119",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 228.9139 +/- 0.0453 mas (Gaia DR4 3902874650602495232 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0642 mas)), adopted 2026-12-05 (nearest_stars_dynamics Wolf 424)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 1.0096306952089846,
+        "previousValues": {
+          "parallax_mas": "231.1185",
+          "parallax_error_mas": "0.5119",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "0.444031164",
+          "y_pc": "-1.307297412",
+          "z_pc": "4.100577413",
+          "vx_kms": "-33.435401",
+          "vy_kms": "-15.479367",
+          "vz_kms": "-0.264619",
+          "absolute_mag": "15.0467682250962"
         }
       }
     },
@@ -26237,7 +26579,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0075",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact FL Vir B component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -26387,6 +26729,28 @@
           "status": "unknown",
           "sourceRefs": [],
           "detail": "No vetted component measurement adopted; mean-sequence values are not substituted."
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 223.4775,
+          "errorMas": "0.4665",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 228.9139 +/- 0.0453 mas (Gaia DR4 3902874650602495232 (nearest_stars_dynamics jrk model of FL Vir A; corrected by tentative_parallax_bias -0.0642 mas)), adopted 2026-12-05 (nearest_stars_dynamics Wolf 424)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9762513329247371,
+        "previousValues": {
+          "parallax_mas": "223.4775",
+          "parallax_error_mas": "0.4665",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "0.459209550",
+          "y_pc": "-1.352021054",
+          "z_pc": "4.240791896",
+          "vx_kms": "-33.435401",
+          "vy_kms": "-15.479367",
+          "vz_kms": "-0.264619",
+          "absolute_mag": "14.9637554866416"
         }
       }
     },
@@ -26734,7 +27098,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 687 / HIP 86162",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 687 / HIP 86162, Gaia DR3 1637645127018395776; no companion or integrated-system quantities.",
         "fields": [
           "absolute_mag",
@@ -28481,7 +28845,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0089",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact GJ 1245 B component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -28646,6 +29010,28 @@
             "10pc:tablea1:Seq=89:Vmag"
           ],
           "detail": "Component-resolved Johnson V not independently established; multi-star system V withheld."
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 214.5745,
+          "errorMas": "0.0476",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 214.7098 +/- 0.0072 mas (Gaia DR4 2079073928612821760 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0537 mas)), adopted 2026-12-05 (nearest_stars_dynamics GJ 1245)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9993698471145704,
+        "previousValues": {
+          "parallax_mas": "214.5745",
+          "parallax_error_mas": "0.0476",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "0.890507364",
+          "y_pc": "4.522164607",
+          "z_pc": "0.689487985",
+          "vx_kms": "6.624895",
+          "vy_kms": "5.975201",
+          "vz_kms": "-11.048438",
+          "absolute_mag": "15.6479319419868"
         }
       }
     },
@@ -29559,7 +29945,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0087",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact GJ 1245 A component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -29749,6 +30135,28 @@
           "status": "unknown",
           "sourceRefs": [],
           "detail": "No vetted component measurement adopted; mean-sequence values are not substituted."
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 213.1329,
+          "errorMas": "0.5737",
+          "bibcode": "2018yCat.1345....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 214.7098 +/- 0.0072 mas (Gaia DR4 2079073928612821760 (nearest_stars_dynamics acc model of GJ 1245 B; corrected by tentative_parallax_bias -0.0537 mas)), adopted 2026-12-05 (nearest_stars_dynamics GJ 1245)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9926556682554779,
+        "previousValues": {
+          "parallax_mas": "213.1329",
+          "parallax_error_mas": "0.5737",
+          "astrometry_ref": "2018yCat.1345....0G",
+          "x_pc": "0.896668115",
+          "y_pc": "4.552749343",
+          "z_pc": "0.694263397",
+          "vx_kms": "6.624895",
+          "vy_kms": "5.975201",
+          "vz_kms": "-11.048438",
+          "absolute_mag": "15.1044952405486"
         }
       }
     },
@@ -30017,7 +30425,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0088",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact GJ 1245 C component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -30207,6 +30615,28 @@
           "status": "unknown",
           "sourceRefs": [],
           "detail": "No vetted component measurement adopted; mean-sequence values are not substituted."
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 213.1329,
+          "errorMas": "0.5737",
+          "bibcode": "FROM:GJ1245A"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 214.7098 +/- 0.0072 mas (Gaia DR4 2079073928612821760 (nearest_stars_dynamics acc model of GJ 1245 B; corrected by tentative_parallax_bias -0.0537 mas)), adopted 2026-12-05 (nearest_stars_dynamics GJ 1245)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9926556682554779,
+        "previousValues": {
+          "parallax_mas": "213.1329",
+          "parallax_error_mas": "0.5737",
+          "astrometry_ref": "FROM:GJ1245A",
+          "x_pc": "0.896677498",
+          "y_pc": "4.552796978",
+          "z_pc": "0.694270658",
+          "vx_kms": "6.624895",
+          "vy_kms": "5.975201",
+          "vz_kms": "-11.048438",
+          "absolute_mag": "18.3944725208467"
         }
       }
     },
@@ -31863,7 +32293,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 412 A / BD+44 2051 A",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 412 A / BD+44 2051 A, Gaia DR3 778947814402602752; no companion or integrated-system quantities.",
         "fields": [
           "absolute_mag"
@@ -32237,7 +32667,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 412 B / WX UMa",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 412 B / WX UMa, Gaia DR3 778947608243864320; no companion or integrated-system quantities.",
         "fields": [
           "absolute_mag"
@@ -34316,6 +34746,28 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 199.4516,
+          "errorMas": "0.0692",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 199.6258 +/- 0.0132 mas (Gaia DR4 3195919254111314816 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0673 mas)), adopted 2026-12-05 (nearest_stars_dynamics DY Eri)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9991273673042262,
+        "previousValues": {
+          "parallax_mas": "199.4516",
+          "parallax_error_mas": "0.0692",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-3.693146647",
+          "y_pc": "-1.400614491",
+          "z_pc": "-3.089299180",
+          "vx_kms": "97.632581",
+          "vy_kms": "-11.695827",
+          "vz_kms": "-40.629201",
+          "absolute_mag": ""
+        }
       }
     },
     {
@@ -35002,9 +35454,9 @@
           "errorMas": "0.1976",
           "bibcode": "2020yCat.1350....0G"
         },
-        "reason": "Reviewed Gaia DR4 parallax 194.9587 +/- 0.0155 mas (Gaia DR4 660597997697274752 (nss_acceleration_astro; corrected by tentative_parallax_bias -0.0726 mas)), adopted 2026-12-03 (nearest100)",
-        "adoptionSha256": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
-        "distanceScale": 1.006684492664344,
+        "reason": "Reviewed Gaia DR4 parallax 194.973 +/- 0.0192 mas (Gaia DR4 660597997697274752 (nss_resolved_pair ResolvedPairJerk with 660597997696173440; corrected by tentative_parallax_bias -0.0716 mas)), adopted 2026-12-05 (resolved pair EI Cnc)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 1.0066106589117467,
         "previousValues": {
           "parallax_mas": "196.2619",
           "parallax_error_mas": "0.1976",
@@ -35376,6 +35828,28 @@
           "radius_solar": "arXiv:2603.20044v2:Table 1:10pc-0116",
           "luminosity_solar": "2008A&A...482..631E:Table 2:10pc-0116",
           "age_gyr": "arXiv:2603.20044v2:Table 1;Section 2.4:10pc-0116"
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 195.8563,
+          "errorMas": "0.2535",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 195.6772 +/- 0.0178 mas (Gaia DR4 4468557611977674496 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0473 mas)), adopted 2026-12-05 (nearest_stars_dynamics 70 Oph; agrees with Hipparcos 2007 within 1.26 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 1.0009152829251442,
+        "previousValues": {
+          "parallax_mas": "195.8563",
+          "parallax_error_mas": "0.2535",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "4.339833232",
+          "y_pc": "2.494783276",
+          "z_pc": "1.006239766",
+          "vx_kms": "4.822953",
+          "vy_kms": "-19.509552",
+          "vz_kms": "-20.480844",
+          "absolute_mag": ""
         }
       }
     },
@@ -35795,6 +36269,28 @@
           "radius_solar",
           "temperature_k"
         ]
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 195.5674,
+          "errorMas": "0.1964",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 195.6772 +/- 0.0178 mas (Gaia DR4 4468557611977674496 (nearest_stars_dynamics acc model of 70 Oph B; corrected by tentative_parallax_bias -0.0473 mas)), adopted 2026-12-05 (nearest_stars_dynamics 70 Oph; agrees with Hipparcos 2007 within 1.26 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9994388717745347,
+        "previousValues": {
+          "parallax_mas": "195.5674",
+          "parallax_error_mas": "0.1964",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "4.346143231",
+          "y_pc": "2.498478462",
+          "z_pc": "1.007831793",
+          "vx_kms": "8.686596",
+          "vy_kms": "-19.914141",
+          "vz_kms": "-17.530888",
+          "absolute_mag": ""
+        }
       }
     },
     {
@@ -36097,7 +36593,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf Aql",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component 10pc-0117; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_error_kms",
@@ -36703,6 +37199,45 @@
           "mass_solar": "2025arXiv251211120S:Table 1; 2021AJ....161...63W:10pc-0113",
           "radius_solar": "2025arXiv251211120S:Table 1; 2021ApJ...918...40P:10pc-0113"
         }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 194.1443,
+          "errorMas": "0.1228",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 194.973 +/- 0.0192 mas (Gaia DR4 660597997696173440 (nss_resolved_pair ResolvedPairJerk with 660597997697274752; corrected by tentative_parallax_bias -0.0716 mas)), adopted 2026-12-05 (resolved pair EI Cnc)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9957496679027351,
+        "previousValues": {
+          "parallax_mas": "194.1443",
+          "parallax_error_mas": "0.1228",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-3.672449612",
+          "y_pc": "-1.915871414",
+          "z_pc": "3.061211074",
+          "vx_kms": "-21.562450",
+          "vy_kms": "-6.727785",
+          "vz_kms": "-6.524972",
+          "absolute_mag": ""
+        }
+      },
+      "gaiaDr4RadialVelocity": {
+        "replaced": {
+          "radialVelocityKms": 14,
+          "radialVelocityErrorKms": 5,
+          "radialVelocityRef": "2014AJ....147...20N"
+        },
+        "previousValues": {
+          "radial_velocity_kms": "14.0",
+          "radial_velocity_error_kms": "5.0",
+          "radial_velocity_ref": "2014AJ....147...20N",
+          "vx_kms": "-21.513232",
+          "vy_kms": "-6.721324",
+          "vz_kms": "-6.461875"
+        },
+        "reason": "Reviewed Gaia DR4 radial velocity 14.252 +/- 0.437 km/s, adopted 2026-12-05",
+        "adoptionSha256": "146b24363e26175cd93e6915375ac672215bd826063a326258a3814b1b038395"
       }
     },
     {
@@ -39739,6 +40274,28 @@
           "mass_solar": "2017Sci...356.1046S:10pc-0129",
           "radius_solar": "2017Sci...356.1046S:10pc-0129",
           "luminosity_solar": "2017Sci...356.1046S:10pc-0129"
+        }
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 181.273,
+          "errorMas": "0.0203",
+          "bibcode": "2020yCat.1350....0G"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 181.286 +/- 0.0086 mas (Gaia DR4 470826482637310848 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0516 mas)), adopted 2026-12-05 (nearest_stars_dynamics Stein 2051 B)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.9999282901051377,
+        "previousValues": {
+          "parallax_mas": "181.273",
+          "parallax_error_mas": "0.0203",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "x_pc": "-4.645450012",
+          "y_pc": "2.891157723",
+          "z_pc": "0.702304658",
+          "vx_kms": "",
+          "vy_kms": "",
+          "vz_kms": "",
+          "absolute_mag": ""
         }
       }
     },

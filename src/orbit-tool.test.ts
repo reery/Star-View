@@ -26,5 +26,7 @@ describe('binary star orbit tool', () => {
     expect(formatDuration(0.2847947433264887)).toBe('104 days')
     expect(formatDuration(79.762)).toBe('79.8 years')
     expect(formatDuration(0, 25.8)).toBe('0 years')
+    expect(formatDuration(1.06e-13, 79.8)).toBe('0 years')
+    expect(formatDuration(0.441, 79.8)).toBe('0.4 years')
   })
 })

@@ -1,0 +1,56 @@
+{
+ "schemaVersion": 1,
+ "decidedOn": "2026-12-05",
+ "pilotReport": "nearby-systems-20261205.json",
+ "decision": "For a known radial-velocity planet that the Gaia DR4 orbit recovers and the archive lists without an inclination, adopt the DR4 inclination and the archive minimum mass divided by sin i. Unconfirmed DR4 candidates are held.",
+ "objects": [
+  {
+   "planet": "GJ 9066 c",
+   "hostStarId": "10pc-0077",
+   "gaiaCandidateId": "Gaia-ASOI-01514",
+   "dr4SourceId": "76868614540049408",
+   "solutionType": "Orbital",
+   "significance": 24.641392,
+   "periodDays": 764.05,
+   "periodErrorDays": 4.64,
+   "archivePeriodDays": 771.36,
+   "inclinationDeg": 155.09,
+   "inclinationErrorDeg": 6.79,
+   "massEarth": 158.45,
+   "massErrorEarth": 43.18,
+   "replaces": {
+    "pl_bmasse": 66.74396547,
+    "pl_bmasseerr1": 6.35656814,
+    "pl_bmasseerr2": -6.35656814,
+    "pl_bmassprov": "Msini",
+    "pl_bmasse_reflink": "<a refstr=QUIRRENBACH_ET_AL_2022 href=https://ui.adsabs.harvard.edu/abs/2022A&A...663A..48Q/abstract target=ref>Quirrenbach et al. 2022</a>"
+   }
+  }
+ ],
+ "held": [
+  {
+   "gaiaCandidateId": "Gaia-ASOI-07932",
+   "hostStarId": "10pc-0073",
+   "host": "van Maanen's Star",
+   "solutionType": "OrbitalAlternativeJerk",
+   "knownSystem": null,
+   "reason": "Held: unconfirmed Gaia DR4 exoplanet candidate. Candidates are not shown in the app (user decision, 2026-12-05); revisit when a candidate is confirmed and the NASA Exoplanet Archive lists it."
+  },
+  {
+   "gaiaCandidateId": "Gaia-ASOI-01310",
+   "hostStarId": "10pc-0129",
+   "host": "Stein 2051 B",
+   "solutionType": "OrbitalPoorlyConstrained",
+   "knownSystem": null,
+   "reason": "Held: unconfirmed Gaia DR4 exoplanet candidate. Candidates are not shown in the app (user decision, 2026-12-05); revisit when a candidate is confirmed and the NASA Exoplanet Archive lists it."
+  },
+  {
+   "gaiaCandidateId": "Gaia-ASOI-08077",
+   "hostStarId": "luyten-726-8-a",
+   "host": "Luyten 726-8 A",
+   "solutionType": "OrbitalAlternativeJerk",
+   "knownSystem": null,
+   "reason": "Held: unconfirmed Gaia DR4 exoplanet candidate. Candidates are not shown in the app (user decision, 2026-12-05); revisit when a candidate is confirmed and the NASA Exoplanet Archive lists it."
+  }
+ ]
+}
