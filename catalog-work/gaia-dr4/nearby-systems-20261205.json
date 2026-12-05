@@ -1,0 +1,2596 @@
+{
+ "schemaVersion": 1,
+ "recordedOn": "2026-12-05",
+ "pairs": {
+  "SCR J1845-6357": {
+   "outcome": "adopted",
+   "reasons": [],
+   "solutionType": "DiverseJerk",
+   "separationArcsec": 1.355,
+   "secondaryG": 19.744846,
+   "publishedParallaxMas": 249.65489039220094,
+   "parallaxErrorMas": 0.033122927,
+   "tentativeParallaxBiasMas": -0.056957445180208656,
+   "biasFrom": "gaia_source",
+   "correctedParallaxMas": 249.7118,
+   "hipparcos2007": null,
+   "review": null,
+   "members": {
+    "10pc-0063": {
+     "name": "SCR J1845-6357 A",
+     "dr4SourceId": "6439125097427143808",
+     "current": 249.6651,
+     "currentError": 0.133,
+     "agreesWithCurrentSigma": 0.34,
+     "nearestStarsJerk": {
+      "parallaxMas": 249.701,
+      "parallaxErrorMas": 0.0215
+     }
+    },
+    "10pc-0064": {
+     "name": "SCR J1845-6357 B",
+     "dr4SourceId": "6439125097428575360",
+     "current": 249.6651,
+     "currentError": 0.133,
+     "agreesWithCurrentSigma": 0.34,
+     "nearestStarsJerk": {
+      "parallaxMas": 250.1762,
+      "parallaxErrorMas": 1.2072
+     }
+    }
+   }
+  },
+  "Luyten 726-8": {
+   "outcome": "adopted",
+   "reasons": [],
+   "solutionType": "DiverseJerk",
+   "separationArcsec": 2.254,
+   "secondaryG": 10.83785,
+   "publishedParallaxMas": 370.66886965182414,
+   "parallaxErrorMas": 0.032908153,
+   "tentativeParallaxBiasMas": -0.06371706739539021,
+   "biasFrom": "gaia_source",
+   "correctedParallaxMas": 370.7326,
+   "hipparcos2007": null,
+   "review": "The replaced system distance, 371.92 +/- 0.42 mas (Kervella et al. 2022, adopted by GRAVITY Collaboration 2024), is the weighted mean of the EDR3 parallaxes of A (367.71 +/- 0.74) and B (373.84 +/- 0.50), which disagree by 7 sigma (RUWE above 10). The DR4 pair solution fits the 26-year orbit with a jerk term and agrees with Kervella et al. 2016 (373.70 +/- 2.70 mas) within 1.1 sigma and with DPAC's own jerk refits of A and B. The published GRAVITY masses keep their scope at 371.92 mas; a 0.3% smaller parallax would raise them by 1%, inside their errors.",
+   "members": {
+    "luyten-726-8-a": {
+     "name": "Luyten 726-8 A",
+     "dr4SourceId": "5140693571158739840",
+     "current": 367.7119,
+     "currentError": 0.7418,
+     "agreesWithCurrentSigma": 4.07,
+     "nearestStarsJerk": {
+      "parallaxMas": 370.669,
+      "parallaxErrorMas": 0.0181
+     }
+    },
+    "luyten-726-8-b": {
+     "name": "Luyten 726-8 B",
+     "dr4SourceId": "5140693571158946048",
+     "current": 373.8443,
+     "currentError": 0.5009,
+     "agreesWithCurrentSigma": -6.2,
+     "nearestStarsJerk": {
+      "parallaxMas": 370.8636,
+      "parallaxErrorMas": 0.0208
+     }
+    }
+   }
+  },
+  "eps Ind B": {
+   "outcome": "adopted",
+   "reasons": [],
+   "solutionType": "DiverseJerk",
+   "separationArcsec": 0.926,
+   "secondaryG": 19.664503,
+   "publishedParallaxMas": 274.85957256616445,
+   "parallaxErrorMas": 0.303404,
+   "tentativeParallaxBiasMas": -0.0486,
+   "biasFrom": "nearest_stars_dynamics",
+   "correctedParallaxMas": 274.9082,
+   "hipparcos2007": null,
+   "review": null,
+   "members": {
+    "10pc-0042": {
+     "name": "Epsilon Indi Ba",
+     "dr4SourceId": "6412596012147286784",
+     "current": 270.658,
+     "currentError": 0.6896,
+     "agreesWithCurrentSigma": 5.64,
+     "nearestStarsJerk": {
+      "parallaxMas": 274.9682,
+      "parallaxErrorMas": 0.1653
+     }
+    },
+    "10pc-0043": {
+     "name": "Epsilon Indi Bb",
+     "dr4SourceId": "6412596012148550528",
+     "current": 270.658,
+     "currentError": 0.6896,
+     "agreesWithCurrentSigma": 5.64,
+     "nearestStarsJerk": {
+      "parallaxMas": 273.5407,
+      "parallaxErrorMas": 0.446
+     }
+    }
+   }
+  },
+  "Kruger 60": {
+   "outcome": "adopted",
+   "reasons": [],
+   "solutionType": "ResolvedPairJerk",
+   "separationArcsec": 1.57,
+   "secondaryG": 10.003975,
+   "publishedParallaxMas": 247.0465914133062,
+   "parallaxErrorMas": 0.074379526,
+   "tentativeParallaxBiasMas": -0.05682154197159894,
+   "biasFrom": "gaia_source",
+   "correctedParallaxMas": 247.1034,
+   "hipparcos2007": {
+    "hip": "110893",
+    "parallaxMas": 249.94,
+    "parallaxErrorMas": 1.87,
+    "solution": "15",
+    "agreesSigma": -1.52
+   },
+   "review": "DR2 fitted each star alone (A 249.39 +/- 0.17, B 249.97 +/- 0.74 mas) and DR3 published no parallax for either. The DR4 pair solution models the 44-year orbit's curvature (jerk). It agrees with Hipparcos 2007 (249.94 +/- 1.87 mas) and Hipparcos 1997 (249.52 +/- 3.03 mas) within 1.5 sigma, and with DPAC's own jerk refits of A and B in nearest_stars_dynamics. Adopted under the rule approved on 2026-12-03 (DR4 agrees with Hipparcos within 3 sigma).",
+   "members": {
+    "10pc-0061": {
+     "name": "Kruger 60 A",
+     "dr4SourceId": "2007876324466455040",
+     "current": 249.3926,
+     "currentError": 0.1653,
+     "agreesWithCurrentSigma": -12.63,
+     "nearestStarsJerk": {
+      "parallaxMas": 247.0076,
+      "parallaxErrorMas": 0.0403
+     }
+    },
+    "10pc-0062": {
+     "name": "DO Cep",
+     "dr4SourceId": "2007876324472098432",
+     "current": 249.9668,
+     "currentError": 0.7414,
+     "agreesWithCurrentSigma": -3.84,
+     "nearestStarsJerk": {
+      "parallaxMas": 247.3078,
+      "parallaxErrorMas": 0.061
+     }
+    }
+   }
+  },
+  "EI Cnc": {
+   "outcome": "adopted",
+   "reasons": [],
+   "solutionType": "ResolvedPairJerk",
+   "separationArcsec": 2.31,
+   "secondaryG": 12.503968,
+   "publishedParallaxMas": 194.90143360146948,
+   "parallaxErrorMas": 0.019227212,
+   "tentativeParallaxBiasMas": -0.07159100885757425,
+   "biasFrom": "gaia_source",
+   "correctedParallaxMas": 194.973,
+   "hipparcos2007": null,
+   "review": null,
+   "members": {
+    "10pc-0113": {
+     "name": "EI Cnc A",
+     "dr4SourceId": "660597997696173440",
+     "current": 194.1443,
+     "currentError": 0.1228,
+     "agreesWithCurrentSigma": 6.67,
+     "nearestStarsJerk": {
+      "parallaxMas": 194.9322,
+      "parallaxErrorMas": 0.0143
+     }
+    },
+    "10pc-0114": {
+     "name": "EI Cnc B",
+     "dr4SourceId": "660597997697274752",
+     "current": 196.2619,
+     "currentError": 0.1976,
+     "agreesWithCurrentSigma": -6.49,
+     "nearestStarsJerk": {
+      "parallaxMas": 194.9617,
+      "parallaxErrorMas": 0.017
+     }
+    }
+   }
+  }
+ },
+ "radialVelocities": {
+  "10pc-0061": {
+   "name": "Kruger 60 A",
+   "outcome": "held",
+   "reasons": [
+    "rv_renormalised_gof 17.1: the spectra do not fit one constant velocity",
+    "companion 1.57 arcsec away and 1.3 mag fainter in G, inside the RVS window"
+   ],
+   "current": {
+    "rvKms": -24,
+    "rvErrorKms": 5,
+    "rvRef": "1953GCRV..C......0W"
+   },
+   "dr4": {
+    "radialVelocityKms": -36.24588,
+    "errorKms": 1.1699454,
+    "transits": 18,
+    "renormalisedGof": 17.12047
+   },
+   "agreesWithCurrentSigma": -2.38
+  },
+  "10pc-0063": {
+   "name": "SCR J1845-6357 A",
+   "outcome": "adopted",
+   "reasons": [],
+   "current": {
+    "rvKms": -18,
+    "rvErrorKms": 2,
+    "rvRef": "2015ApJS..220...18B"
+   },
+   "dr4": {
+    "radialVelocityKms": -21.408295,
+    "errorKms": 0.5497135,
+    "transits": 55,
+    "renormalisedGof": null
+   },
+   "agreesWithCurrentSigma": -1.64
+  },
+  "10pc-0065": {
+   "name": "DENIS J104814.6-395606",
+   "outcome": "adopted",
+   "reasons": [],
+   "current": {
+    "rvKms": -11,
+    "rvErrorKms": 2,
+    "rvRef": "2015ApJS..220...18B"
+   },
+   "dr4": {
+    "radialVelocityKms": -8.937128,
+    "errorKms": 0.7274881,
+    "transits": 60,
+    "renormalisedGof": null
+   },
+   "agreesWithCurrentSigma": 0.97
+  },
+  "10pc-0113": {
+   "name": "EI Cnc A",
+   "outcome": "adopted",
+   "reasons": [],
+   "current": {
+    "rvKms": 14,
+    "rvErrorKms": 5,
+    "rvRef": "2014AJ....147...20N"
+   },
+   "dr4": {
+    "radialVelocityKms": 14.251676,
+    "errorKms": 0.43744197,
+    "transits": 12,
+    "renormalisedGof": -1.9144323
+   },
+   "agreesWithCurrentSigma": 0.05
+  }
+ },
+ "nearestStars": {
+  "Sirius": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "2947050466531873024",
+    "model": "jrk",
+    "parallaxMas": 380.6693,
+    "parallaxErrorMas": 0.0284,
+    "from": "sirius-b"
+   },
+   "hipparcos2007": {
+    "hip": "32349",
+    "parallaxMas": 379.21,
+    "agreesSigma": 0.92
+   },
+   "members": {
+    "sirius-a": {
+     "name": "Sirius A",
+     "current": 379.21,
+     "currentError": 1.58,
+     "dr4": null
+    },
+    "sirius-b": {
+     "name": "Sirius B",
+     "current": 374.4896,
+     "currentError": 0.2313,
+     "dr4": {
+      "source": "2947050466531873024",
+      "model": "jrk",
+      "parallaxMas": 380.6693,
+      "parallaxErrorMas": 0.0284
+     }
+    }
+   }
+  },
+  "61 Cyg": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "1872046574983497216",
+    "model": "acc",
+    "parallaxMas": 286.141,
+    "parallaxErrorMas": 0.0133,
+    "from": "10pc-0030"
+   },
+   "hipparcos2007": {
+    "hip": "104217",
+    "parallaxMas": 285.88,
+    "agreesSigma": 0.48
+   },
+   "members": {
+    "10pc-0029": {
+     "name": "61 Cyg A",
+     "current": 286.0337,
+     "currentError": 0.0281,
+     "dr4": {
+      "source": "1872046609345556480",
+      "model": "acc",
+      "parallaxMas": 286.1043,
+      "parallaxErrorMas": 0.0265
+     }
+    },
+    "10pc-0030": {
+     "name": "61 Cyg B",
+     "current": 286.0054,
+     "currentError": 0.0289,
+     "dr4": {
+      "source": "1872046574983497216",
+      "model": "acc",
+      "parallaxMas": 286.141,
+      "parallaxErrorMas": 0.0133
+     }
+    }
+   }
+  },
+  "GJ 1245": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "2079073928612821760",
+    "model": "acc",
+    "parallaxMas": 214.7098,
+    "parallaxErrorMas": 0.0072,
+    "from": "10pc-0089"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0087": {
+     "name": "GJ 1245 A",
+     "current": 213.1329,
+     "currentError": 0.5737,
+     "dr4": {
+      "source": "2079074130463898624",
+      "model": "jrk",
+      "parallaxMas": 214.5887,
+      "parallaxErrorMas": 0.2044
+     }
+    },
+    "10pc-0088": {
+     "name": "GJ 1245 C",
+     "current": 213.1329,
+     "currentError": 0.5737,
+     "dr4": {
+      "source": "2079073928615525760",
+      "model": "jrk",
+      "parallaxMas": 215.0177,
+      "parallaxErrorMas": 0.1863
+     }
+    },
+    "10pc-0089": {
+     "name": "GJ 1245 B",
+     "current": 214.5745,
+     "currentError": 0.0476,
+     "dr4": {
+      "source": "2079073928612821760",
+      "model": "acc",
+      "parallaxMas": 214.7098,
+      "parallaxErrorMas": 0.0072
+     }
+    }
+   }
+  },
+  "70 Oph": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "4468557611977674496",
+    "model": "acc",
+    "parallaxMas": 195.6772,
+    "parallaxErrorMas": 0.0178,
+    "from": "10pc-0116"
+   },
+   "hipparcos2007": {
+    "hip": "88601",
+    "parallaxMas": 196.72,
+    "agreesSigma": -1.26
+   },
+   "members": {
+    "10pc-0115": {
+     "name": "70 Oph A",
+     "current": 195.5674,
+     "currentError": 0.1964,
+     "dr4": {
+      "source": "4468557611984384512",
+      "model": "jrk",
+      "parallaxMas": 195.6654,
+      "parallaxErrorMas": 0.0492
+     }
+    },
+    "10pc-0116": {
+     "name": "70 Oph B",
+     "current": 195.8563,
+     "currentError": 0.2535,
+     "dr4": {
+      "source": "4468557611977674496",
+      "model": "acc",
+      "parallaxMas": 195.6772,
+      "parallaxErrorMas": 0.0178
+     }
+    }
+   }
+  },
+  "Ross 614": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "3117120863523946368",
+    "model": "jrk",
+    "parallaxMas": 245.6879,
+    "parallaxErrorMas": 0.4156,
+    "from": "10pc-0066"
+   },
+   "hipparcos2007": {
+    "hip": "30920",
+    "parallaxMas": 242.32,
+    "agreesSigma": 1.07
+   },
+   "members": {
+    "10pc-0066": {
+     "name": "V577 Mon A",
+     "current": 242.9659,
+     "currentError": 0.8833,
+     "dr4": {
+      "source": "3117120863523946368",
+      "model": "jrk",
+      "parallaxMas": 245.6879,
+      "parallaxErrorMas": 0.4156
+     }
+    },
+    "10pc-0067": {
+     "name": "V577 Mon B",
+     "current": 242.9659,
+     "currentError": 0.8833,
+     "dr4": {
+      "source": "3117120863525952000",
+      "model": "jrk",
+      "parallaxMas": 244.1982,
+      "parallaxErrorMas": 1.1493
+     }
+    }
+   }
+  },
+  "Wolf 424": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "3902874650602495232",
+    "model": "jrk",
+    "parallaxMas": 228.9139,
+    "parallaxErrorMas": 0.0453,
+    "from": "10pc-0074"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0074": {
+     "name": "FL Vir A",
+     "current": 231.1185,
+     "currentError": 0.5119,
+     "dr4": {
+      "source": "3902874650602495232",
+      "model": "jrk",
+      "parallaxMas": 228.9139,
+      "parallaxErrorMas": 0.0453
+     }
+    },
+    "10pc-0075": {
+     "name": "FL Vir B",
+     "current": 223.4775,
+     "currentError": 0.4665,
+     "dr4": {
+      "source": "3902874650601954816",
+      "model": "jrk",
+      "parallaxMas": 229.0219,
+      "parallaxErrorMas": 0.0577
+     }
+    }
+   }
+  },
+  "GJ 725 A": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2154880616774131840",
+    "model": "acc",
+    "parallaxMas": 283.8289,
+    "parallaxErrorMas": 0.0094,
+    "from": "10pc-0033"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0033": {
+     "name": "GJ 725 A",
+     "current": 283.8389,
+     "currentError": 0.0087,
+     "dr4": {
+      "source": "2154880616774131840",
+      "model": "acc",
+      "parallaxMas": 283.8289,
+      "parallaxErrorMas": 0.0094
+     }
+    }
+   }
+  },
+  "GJ 725 B": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2154880616774131712",
+    "model": "acc",
+    "parallaxMas": 283.831,
+    "parallaxErrorMas": 0.0087,
+    "from": "10pc-0034"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0034": {
+     "name": "GJ 725 B",
+     "current": 283.821,
+     "currentError": 0.0077,
+     "dr4": {
+      "source": "2154880616774131712",
+      "model": "acc",
+      "parallaxMas": 283.831,
+      "parallaxErrorMas": 0.0087
+     }
+    }
+   }
+  },
+  "GX And": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "385334230892516480",
+    "model": "acc",
+    "parallaxMas": 280.7586,
+    "parallaxErrorMas": 0.0114,
+    "from": "10pc-0035"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0035": {
+     "name": "GX And",
+     "current": 280.7646,
+     "currentError": 0.01,
+     "dr4": {
+      "source": "385334230892516480",
+      "model": "acc",
+      "parallaxMas": 280.7586,
+      "parallaxErrorMas": 0.0114
+     }
+    }
+   }
+  },
+  "GQ And": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "385334196532776576",
+    "model": "jrk",
+    "parallaxMas": 280.7725,
+    "parallaxErrorMas": 0.0113,
+    "from": "10pc-0038"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0038": {
+     "name": "GQ And",
+     "current": 280.765,
+     "currentError": 0.0095,
+     "dr4": {
+      "source": "385334196532776576",
+      "model": "jrk",
+      "parallaxMas": 280.7725,
+      "parallaxErrorMas": 0.0113
+     }
+    }
+   }
+  },
+  "DX Cnc": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "703790044252850688",
+    "model": "lin",
+    "parallaxMas": 279.2221,
+    "parallaxErrorMas": 0.0132,
+    "from": "10pc-0039"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0039": {
+     "name": "DX Cnc",
+     "current": 279.2216,
+     "currentError": 0.0116,
+     "dr4": {
+      "source": "703790044252850688",
+      "model": "lin",
+      "parallaxMas": 279.2221,
+      "parallaxErrorMas": 0.0132
+     }
+    }
+   }
+  },
+  "Epsilon Indi A": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "6412595290592307840",
+    "model": "acc",
+    "parallaxMas": 274.7518,
+    "parallaxErrorMas": 0.0418,
+    "from": "10pc-0040"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0040": {
+     "name": "Epsilon Indi A",
+     "current": 274.7194,
+     "currentError": 0.0331,
+     "dr4": {
+      "source": "6412595290592307840",
+      "model": "acc",
+      "parallaxMas": 274.7518,
+      "parallaxErrorMas": 0.0418
+     }
+    }
+   }
+  },
+  "Epsilon Indi Ba": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "6412596012147286784",
+    "model": "jrk",
+    "parallaxMas": 274.9682,
+    "parallaxErrorMas": 0.1653,
+    "from": "10pc-0042"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0042": {
+     "name": "Epsilon Indi Ba",
+     "current": 270.658,
+     "currentError": 0.6896,
+     "dr4": {
+      "source": "6412596012147286784",
+      "model": "jrk",
+      "parallaxMas": 274.9682,
+      "parallaxErrorMas": 0.1653
+     }
+    }
+   }
+  },
+  "Epsilon Indi Bb": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "6412596012147286784",
+    "model": "jrk",
+    "parallaxMas": 274.9682,
+    "parallaxErrorMas": 0.1653,
+    "from": "10pc-0043"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0043": {
+     "name": "Epsilon Indi Bb",
+     "current": 270.658,
+     "currentError": 0.6896,
+     "dr4": {
+      "source": "6412596012147286784",
+      "model": "jrk",
+      "parallaxMas": 274.9682,
+      "parallaxErrorMas": 0.1653
+     }
+    }
+   }
+  },
+  "Tau Ceti": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2452378776434477184",
+    "model": "lin",
+    "parallaxMas": 273.9401,
+    "parallaxErrorMas": 0.0716,
+    "from": "10pc-0044"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0044": {
+     "name": "Tau Ceti",
+     "current": 273.948,
+     "currentError": 0.0641,
+     "dr4": {
+      "source": "2452378776434477184",
+      "model": "lin",
+      "parallaxMas": 273.9401,
+      "parallaxErrorMas": 0.0716
+     }
+    }
+   }
+  },
+  "GJ 1061": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "4848140361962951552",
+    "model": "acc",
+    "parallaxMas": 272.1766,
+    "parallaxErrorMas": 0.0078,
+    "from": "10pc-0045"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0045": {
+     "name": "GJ 1061",
+     "current": 272.145,
+     "currentError": 0.0077,
+     "dr4": {
+      "source": "4848140361962951552",
+      "model": "acc",
+      "parallaxMas": 272.1766,
+      "parallaxErrorMas": 0.0078
+     }
+    }
+   }
+  },
+  "YZ Cet": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2358524597030794112",
+    "model": "lin",
+    "parallaxMas": 268.9811,
+    "parallaxErrorMas": 0.0126,
+    "from": "10pc-0049"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0049": {
+     "name": "YZ Cet",
+     "current": 268.9794,
+     "currentError": 0.0116,
+     "dr4": {
+      "source": "2358524597030794112",
+      "model": "lin",
+      "parallaxMas": 268.9811,
+      "parallaxErrorMas": 0.0126
+     }
+    }
+   }
+  },
+  "Luyten's Star": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3139847906307949696",
+    "model": "lin",
+    "parallaxMas": 264.1703,
+    "parallaxErrorMas": 0.0136,
+    "from": "10pc-0053"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0053": {
+     "name": "Luyten's Star",
+     "current": 264.1752,
+     "currentError": 0.0113,
+     "dr4": {
+      "source": "3139847906307949696",
+      "model": "lin",
+      "parallaxMas": 264.1703,
+      "parallaxErrorMas": 0.0136
+     }
+    }
+   }
+  },
+  "Teegarden's Star": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "35226776302030976",
+    "model": "lin",
+    "parallaxMas": 260.7529,
+    "parallaxErrorMas": 0.0145,
+    "from": "10pc-0056"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0056": {
+     "name": "Teegarden's Star",
+     "current": 260.7526,
+     "currentError": 0.0132,
+     "dr4": {
+      "source": "35226776302030976",
+      "model": "lin",
+      "parallaxMas": 260.7529,
+      "parallaxErrorMas": 0.0145
+     }
+    }
+   }
+  },
+  "Kapteyn's Star": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "4810594479418041856",
+    "model": "lin",
+    "parallaxMas": 254.1655,
+    "parallaxErrorMas": 0.0101,
+    "from": "10pc-0059"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0059": {
+     "name": "Kapteyn's Star",
+     "current": 254.1669,
+     "currentError": 0.0077,
+     "dr4": {
+      "source": "4810594479418041856",
+      "model": "lin",
+      "parallaxMas": 254.1655,
+      "parallaxErrorMas": 0.0101
+     }
+    }
+   }
+  },
+  "Lacaille 8760": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "6583272171336048640",
+    "model": "lin",
+    "parallaxMas": 251.9383,
+    "parallaxErrorMas": 0.012,
+    "from": "10pc-0060"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0060": {
+     "name": "Lacaille 8760",
+     "current": 251.9405,
+     "currentError": 0.0086,
+     "dr4": {
+      "source": "6583272171336048640",
+      "model": "lin",
+      "parallaxMas": 251.9383,
+      "parallaxErrorMas": 0.012
+     }
+    }
+   }
+  },
+  "Kruger 60 A": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "2007876324466455040",
+    "model": "jrk",
+    "parallaxMas": 247.0076,
+    "parallaxErrorMas": 0.0403,
+    "from": "10pc-0061"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0061": {
+     "name": "Kruger 60 A",
+     "current": 249.3926,
+     "currentError": 0.1653,
+     "dr4": {
+      "source": "2007876324466455040",
+      "model": "jrk",
+      "parallaxMas": 247.0076,
+      "parallaxErrorMas": 0.0403
+     }
+    }
+   }
+  },
+  "DO Cep": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "2007876324472098432",
+    "model": "jrk",
+    "parallaxMas": 247.3078,
+    "parallaxErrorMas": 0.061,
+    "from": "10pc-0062"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0062": {
+     "name": "DO Cep",
+     "current": 249.9668,
+     "currentError": 0.7414,
+     "dr4": {
+      "source": "2007876324472098432",
+      "model": "jrk",
+      "parallaxMas": 247.3078,
+      "parallaxErrorMas": 0.061
+     }
+    }
+   }
+  },
+  "SCR J1845-6357 A": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "6439125097427143808",
+    "model": "jrk",
+    "parallaxMas": 249.701,
+    "parallaxErrorMas": 0.0215,
+    "from": "10pc-0063"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0063": {
+     "name": "SCR J1845-6357 A",
+     "current": 249.6651,
+     "currentError": 0.133,
+     "dr4": {
+      "source": "6439125097427143808",
+      "model": "jrk",
+      "parallaxMas": 249.701,
+      "parallaxErrorMas": 0.0215
+     }
+    }
+   }
+  },
+  "DENIS J104814.6-395606": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5393446658454453632",
+    "model": "jrk",
+    "parallaxMas": 247.2142,
+    "parallaxErrorMas": 0.0202,
+    "from": "10pc-0065"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0065": {
+     "name": "DENIS J104814.6-395606",
+     "current": 247.2111,
+     "currentError": 0.0187,
+     "dr4": {
+      "source": "5393446658454453632",
+      "model": "jrk",
+      "parallaxMas": 247.2142,
+      "parallaxErrorMas": 0.0202
+     }
+    }
+   }
+  },
+  "Wolf 1061": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "4330690742322011520",
+    "model": "lin",
+    "parallaxMas": 232.1908,
+    "parallaxErrorMas": 0.0137,
+    "from": "10pc-0069"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0069": {
+     "name": "Wolf 1061",
+     "current": 232.193,
+     "currentError": 0.0112,
+     "dr4": {
+      "source": "4330690742322011520",
+      "model": "lin",
+      "parallaxMas": 232.1908,
+      "parallaxErrorMas": 0.0137
+     }
+    }
+   }
+  },
+  "van Maanen's Star": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2552928187080872832",
+    "model": "acc",
+    "parallaxMas": 231.8433,
+    "parallaxErrorMas": 0.0087,
+    "from": "10pc-0073"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0073": {
+     "name": "van Maanen's Star",
+     "current": 231.8135,
+     "currentError": 0.0093,
+     "dr4": {
+      "source": "2552928187080872832",
+      "model": "acc",
+      "parallaxMas": 231.8433,
+      "parallaxErrorMas": 0.0087
+     }
+    }
+   }
+  },
+  "GJ 1": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2306965202564744064",
+    "model": "lin",
+    "parallaxMas": 230.126,
+    "parallaxErrorMas": 0.0135,
+    "from": "10pc-0076"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0076": {
+     "name": "GJ 1",
+     "current": 230.1456,
+     "currentError": 0.0125,
+     "dr4": {
+      "source": "2306965202564744064",
+      "model": "lin",
+      "parallaxMas": 230.126,
+      "parallaxErrorMas": 0.0135
+     }
+    }
+   }
+  },
+  "GJ 9066": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "76868614540049408",
+    "model": "jrk",
+    "parallaxMas": 223.6349,
+    "parallaxErrorMas": 0.0296,
+    "from": "10pc-0077"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0077": {
+     "name": "GJ 9066",
+     "current": 223.6888,
+     "currentError": 0.0174,
+     "dr4": {
+      "source": "76868614540049408",
+      "model": "jrk",
+      "parallaxMas": 223.6349,
+      "parallaxErrorMas": 0.0296
+     }
+    }
+   }
+  },
+  "GJ 687": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "1637645127018395776",
+    "model": "lin",
+    "parallaxMas": 219.8348,
+    "parallaxErrorMas": 0.0096,
+    "from": "10pc-0080"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0080": {
+     "name": "GJ 687",
+     "current": 219.8346,
+     "currentError": 0.0085,
+     "dr4": {
+      "source": "1637645127018395776",
+      "model": "lin",
+      "parallaxMas": 219.8348,
+      "parallaxErrorMas": 0.0096
+     }
+    }
+   }
+  },
+  "GJ 674": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5951824121022278144",
+    "model": "lin",
+    "parallaxMas": 219.6447,
+    "parallaxErrorMas": 0.0125,
+    "from": "10pc-0082"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0082": {
+     "name": "GJ 674",
+     "current": 219.6427,
+     "currentError": 0.0114,
+     "dr4": {
+      "source": "5951824121022278144",
+      "model": "lin",
+      "parallaxMas": 219.6447,
+      "parallaxErrorMas": 0.0125
+     }
+    }
+   }
+  },
+  "GJ 3622": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3757613049856225792",
+    "model": "lin",
+    "parallaxMas": 219.3743,
+    "parallaxErrorMas": 0.0121,
+    "from": "10pc-0085"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0085": {
+     "name": "GJ 3622",
+     "current": 219.368,
+     "currentError": 0.0108,
+     "dr4": {
+      "source": "3757613049856225792",
+      "model": "lin",
+      "parallaxMas": 219.3743,
+      "parallaxErrorMas": 0.0121
+     }
+    }
+   }
+  },
+  "LAWD 37": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5332606522595645952",
+    "model": "acc",
+    "parallaxMas": 215.7212,
+    "parallaxErrorMas": 0.0086,
+    "from": "10pc-0086"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0086": {
+     "name": "LAWD 37",
+     "current": 215.724,
+     "currentError": 0.0064,
+     "dr4": {
+      "source": "5332606522595645952",
+      "model": "acc",
+      "parallaxMas": 215.7212,
+      "parallaxErrorMas": 0.0086
+     }
+    }
+   }
+  },
+  "IL Aqr": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2603090003484152064",
+    "model": "jrk",
+    "parallaxMas": 213.9977,
+    "parallaxErrorMas": 0.0203,
+    "from": "10pc-0091"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0091": {
+     "name": "IL Aqr",
+     "current": 213.9797,
+     "currentError": 0.0213,
+     "dr4": {
+      "source": "2603090003484152064",
+      "model": "jrk",
+      "parallaxMas": 213.9977,
+      "parallaxErrorMas": 0.0203
+     }
+    }
+   }
+  },
+  "GJ 3618": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5254061535106490112",
+    "model": "lin",
+    "parallaxMas": 206.8398,
+    "parallaxErrorMas": 0.0085,
+    "from": "10pc-0096"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0096": {
+     "name": "GJ 3618",
+     "current": 206.8362,
+     "currentError": 0.0064,
+     "dr4": {
+      "source": "5254061535106490112",
+      "model": "lin",
+      "parallaxMas": 206.8398,
+      "parallaxErrorMas": 0.0085
+     }
+    }
+   }
+  },
+  "GJ 1002": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2441630500517079808",
+    "model": "lin",
+    "parallaxMas": 206.3343,
+    "parallaxErrorMas": 0.0117,
+    "from": "10pc-0097"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0097": {
+     "name": "GJ 1002",
+     "current": 206.3332,
+     "currentError": 0.0105,
+     "dr4": {
+      "source": "2441630500517079808",
+      "model": "lin",
+      "parallaxMas": 206.3343,
+      "parallaxErrorMas": 0.0117
+     }
+    }
+   }
+  },
+  "DENIS 0255-4700": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "4752399493622045696",
+    "model": "lin",
+    "parallaxMas": 205.4055,
+    "parallaxErrorMas": 0.1182,
+    "from": "10pc-0098"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0098": {
+     "name": "DENIS 0255-4700",
+     "current": 205.4622,
+     "currentError": 0.1098,
+     "dr4": {
+      "source": "4752399493622045696",
+      "model": "lin",
+      "parallaxMas": 205.4055,
+      "parallaxErrorMas": 0.1182
+     }
+    }
+   }
+  },
+  "GJ 380": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "823773494718931968",
+    "model": "jrk",
+    "parallaxMas": 205.4548,
+    "parallaxErrorMas": 0.0127,
+    "from": "10pc-0099"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0099": {
+     "name": "GJ 380",
+     "current": 205.46,
+     "currentError": 0.0086,
+     "dr4": {
+      "source": "823773494718931968",
+      "model": "jrk",
+      "parallaxMas": 205.4548,
+      "parallaxErrorMas": 0.0127
+     }
+    }
+   }
+  },
+  "GJ 412 A": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "778947814402602752",
+    "model": "acc",
+    "parallaxMas": 203.982,
+    "parallaxErrorMas": 0.0131,
+    "from": "10pc-0100"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0100": {
+     "name": "GJ 412 A",
+     "current": 203.9794,
+     "currentError": 0.0126,
+     "dr4": {
+      "source": "778947814402602752",
+      "model": "acc",
+      "parallaxMas": 203.982,
+      "parallaxErrorMas": 0.0131
+     }
+    }
+   }
+  },
+  "WX UMa": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "778947608243864320",
+    "model": "acc",
+    "parallaxMas": 203.9569,
+    "parallaxErrorMas": 0.0104,
+    "from": "10pc-0101"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0101": {
+     "name": "WX UMa",
+     "current": 203.9053,
+     "currentError": 0.0111,
+     "dr4": {
+      "source": "778947608243864320",
+      "model": "acc",
+      "parallaxMas": 203.9569,
+      "parallaxErrorMas": 0.0104
+     }
+    }
+   }
+  },
+  "AD Leo": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "625453654702751872",
+    "model": "jrk",
+    "parallaxMas": 201.4361,
+    "parallaxErrorMas": 0.0154,
+    "from": "10pc-0102"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0102": {
+     "name": "AD Leo",
+     "current": 201.4524,
+     "currentError": 0.0125,
+     "dr4": {
+      "source": "625453654702751872",
+      "model": "jrk",
+      "parallaxMas": 201.4361,
+      "parallaxErrorMas": 0.0154
+     }
+    }
+   }
+  },
+  "GJ 832": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "6562924609150908416",
+    "model": "jrk",
+    "parallaxMas": 201.3477,
+    "parallaxErrorMas": 0.0148,
+    "from": "10pc-0103"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0103": {
+     "name": "GJ 832",
+     "current": 201.3862,
+     "currentError": 0.013,
+     "dr4": {
+      "source": "6562924609150908416",
+      "model": "jrk",
+      "parallaxMas": 201.3477,
+      "parallaxErrorMas": 0.0148
+     }
+    }
+   }
+  },
+  "GJ 682": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5955305209191546112",
+    "model": "jrk",
+    "parallaxMas": 199.834,
+    "parallaxErrorMas": 0.0135,
+    "from": "10pc-0106"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0106": {
+     "name": "GJ 682",
+     "current": 199.8145,
+     "currentError": 0.0114,
+     "dr4": {
+      "source": "5955305209191546112",
+      "model": "jrk",
+      "parallaxMas": 199.834,
+      "parallaxErrorMas": 0.0135
+     }
+    }
+   }
+  },
+  "Keid": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3195919528989223040",
+    "model": "acc",
+    "parallaxMas": 199.6267,
+    "parallaxErrorMas": 0.0416,
+    "from": "10pc-0109"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0109": {
+     "name": "Keid",
+     "current": 199.6227,
+     "currentError": 0.0387,
+     "dr4": {
+      "source": "3195919528989223040",
+      "model": "acc",
+      "parallaxMas": 199.6267,
+      "parallaxErrorMas": 0.0416
+     }
+    }
+   }
+  },
+  "GJ 166 B": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3195919254111315712",
+    "model": "acc",
+    "parallaxMas": 199.6422,
+    "parallaxErrorMas": 0.0148,
+    "from": "10pc-0110"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0110": {
+     "name": "GJ 166 B",
+     "current": 199.6448,
+     "currentError": 0.0115,
+     "dr4": {
+      "source": "3195919254111315712",
+      "model": "acc",
+      "parallaxMas": 199.6422,
+      "parallaxErrorMas": 0.0148
+     }
+    }
+   }
+  },
+  "DY Eri": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "3195919254111314816",
+    "model": "jrk",
+    "parallaxMas": 199.6258,
+    "parallaxErrorMas": 0.0132,
+    "from": "10pc-0111"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0111": {
+     "name": "DY Eri",
+     "current": 199.4516,
+     "currentError": 0.0692,
+     "dr4": {
+      "source": "3195919254111314816",
+      "model": "jrk",
+      "parallaxMas": 199.6258,
+      "parallaxErrorMas": 0.0132
+     }
+    }
+   }
+  },
+  "EV Lac": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "1934263333784036736",
+    "model": "lin",
+    "parallaxMas": 197.962,
+    "parallaxErrorMas": 0.0095,
+    "from": "10pc-0112"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0112": {
+     "name": "EV Lac",
+     "current": 197.9693,
+     "currentError": 0.0081,
+     "dr4": {
+      "source": "1934263333784036736",
+      "model": "lin",
+      "parallaxMas": 197.962,
+      "parallaxErrorMas": 0.0095
+     }
+    }
+   }
+  },
+  "EI Cnc A": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "660597997696173440",
+    "model": "jrk",
+    "parallaxMas": 194.9322,
+    "parallaxErrorMas": 0.0143,
+    "from": "10pc-0113"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0113": {
+     "name": "EI Cnc A",
+     "current": 194.1443,
+     "currentError": 0.1228,
+     "dr4": {
+      "source": "660597997696173440",
+      "model": "jrk",
+      "parallaxMas": 194.9322,
+      "parallaxErrorMas": 0.0143
+     }
+    }
+   }
+  },
+  "EI Cnc B": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "660597997697274752",
+    "model": "jrk",
+    "parallaxMas": 194.9617,
+    "parallaxErrorMas": 0.017,
+    "from": "10pc-0114"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0114": {
+     "name": "EI Cnc B",
+     "current": 194.9587,
+     "currentError": 0.0155,
+     "dr4": {
+      "source": "660597997697274752",
+      "model": "jrk",
+      "parallaxMas": 194.9617,
+      "parallaxErrorMas": 0.017
+     }
+    }
+   }
+  },
+  "2MASS J15065257+7027247": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "1695191332232990720",
+    "model": "lin",
+    "parallaxMas": 194.3877,
+    "parallaxErrorMas": 0.347,
+    "from": "10pc-0118"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0118": {
+     "name": "2MASS J15065257+7027247",
+     "current": 194.3931,
+     "currentError": 0.3429,
+     "dr4": {
+      "source": "1695191332232990720",
+      "model": "lin",
+      "parallaxMas": 194.3877,
+      "parallaxErrorMas": 0.347
+     }
+    }
+   }
+  },
+  "GJ 3379": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3316364602541746048",
+    "model": "lin",
+    "parallaxMas": 191.958,
+    "parallaxErrorMas": 0.0128,
+    "from": "10pc-0119"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0119": {
+     "name": "GJ 3379",
+     "current": 191.9616,
+     "currentError": 0.0109,
+     "dr4": {
+      "source": "3316364602541746048",
+      "model": "lin",
+      "parallaxMas": 191.958,
+      "parallaxErrorMas": 0.0128
+     }
+    }
+   }
+  },
+  "2MASS J08173001-6155158": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5278042880077383040",
+    "model": "lin",
+    "parallaxMas": 191.8698,
+    "parallaxErrorMas": 0.2605,
+    "from": "10pc-0120"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0120": {
+     "name": "2MASS J08173001-6155158",
+     "current": 191.8641,
+     "currentError": 0.2427,
+     "dr4": {
+      "source": "5278042880077383040",
+      "model": "lin",
+      "parallaxMas": 191.8698,
+      "parallaxErrorMas": 0.2605
+     }
+    }
+   }
+  },
+  "GJ 445": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "1129149723913123456",
+    "model": "lin",
+    "parallaxMas": 190.2999,
+    "parallaxErrorMas": 0.008,
+    "from": "10pc-0121"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0121": {
+     "name": "GJ 445",
+     "current": 190.298,
+     "currentError": 0.0071,
+     "dr4": {
+      "source": "1129149723913123456",
+      "model": "lin",
+      "parallaxMas": 190.2999,
+      "parallaxErrorMas": 0.008
+     }
+    }
+   }
+  },
+  "WISEA J154045.67-510139.3": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5985290231327158144",
+    "model": "lin",
+    "parallaxMas": 187.8116,
+    "parallaxErrorMas": 0.0105,
+    "from": "10pc-0122"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0122": {
+     "name": "WISEA J154045.67-510139.3",
+     "current": 187.8122,
+     "currentError": 0.0088,
+     "dr4": {
+      "source": "5985290231327158144",
+      "model": "lin",
+      "parallaxMas": 187.8116,
+      "parallaxErrorMas": 0.0105
+     }
+    }
+   }
+  },
+  "GJ 3323": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3187115498866675456",
+    "model": "lin",
+    "parallaxMas": 186.0406,
+    "parallaxErrorMas": 0.0123,
+    "from": "10pc-0124"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0124": {
+     "name": "GJ 3323",
+     "current": 186.0432,
+     "currentError": 0.0102,
+     "dr4": {
+      "source": "3187115498866675456",
+      "model": "lin",
+      "parallaxMas": 186.0406,
+      "parallaxErrorMas": 0.0123
+     }
+    }
+   }
+  },
+  "GJ 526": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3741297293732404352",
+    "model": "lin",
+    "parallaxMas": 184.0053,
+    "parallaxErrorMas": 0.013,
+    "from": "10pc-0127"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0127": {
+     "name": "GJ 526",
+     "current": 184.0082,
+     "currentError": 0.0122,
+     "dr4": {
+      "source": "3741297293732404352",
+      "model": "lin",
+      "parallaxMas": 184.0053,
+      "parallaxErrorMas": 0.013
+     }
+    }
+   }
+  },
+  "Stein 2051 A": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "470826482637310080",
+    "model": "acc",
+    "parallaxMas": 181.2872,
+    "parallaxErrorMas": 0.012,
+    "from": "10pc-0128"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0128": {
+     "name": "Stein 2051 A",
+     "current": 181.2908,
+     "currentError": 0.0109,
+     "dr4": {
+      "source": "470826482637310080",
+      "model": "acc",
+      "parallaxMas": 181.2872,
+      "parallaxErrorMas": 0.012
+     }
+    }
+   }
+  },
+  "Stein 2051 B": {
+   "outcome": "adopted",
+   "reasons": [],
+   "systemValue": {
+    "source": "470826482637310848",
+    "model": "acc",
+    "parallaxMas": 181.286,
+    "parallaxErrorMas": 0.0086,
+    "from": "10pc-0129"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0129": {
+     "name": "Stein 2051 B",
+     "current": 181.273,
+     "currentError": 0.0203,
+     "dr4": {
+      "source": "470826482637310848",
+      "model": "acc",
+      "parallaxMas": 181.286,
+      "parallaxErrorMas": 0.0086
+     }
+    }
+   }
+  },
+  "Wolf 294": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "939072613334579328",
+    "model": "lin",
+    "parallaxMas": 179.0792,
+    "parallaxErrorMas": 0.0126,
+    "from": "10pc-0131"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0131": {
+     "name": "Wolf 294",
+     "current": 179.0856,
+     "currentError": 0.0116,
+     "dr4": {
+      "source": "939072613334579328",
+      "model": "lin",
+      "parallaxMas": 179.0792,
+      "parallaxErrorMas": 0.0126
+     }
+    }
+   }
+  },
+  "LP 816-60": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "6882963066420161664",
+    "model": "jrk",
+    "parallaxMas": 177.9735,
+    "parallaxErrorMas": 0.0152,
+    "from": "10pc-0133"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0133": {
+     "name": "LP 816-60",
+     "current": 177.9711,
+     "currentError": 0.0133,
+     "dr4": {
+      "source": "6882963066420161664",
+      "model": "jrk",
+      "parallaxMas": 177.9735,
+      "parallaxErrorMas": 0.0152
+     }
+    }
+   }
+  },
+  "2MASSI J1835379+325954": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2091177593123254016",
+    "model": "lin",
+    "parallaxMas": 175.8464,
+    "parallaxErrorMas": 0.0191,
+    "from": "10pc-0135"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0135": {
+     "name": "2MASSI J1835379+325954",
+     "current": 175.8573,
+     "currentError": 0.0181,
+     "dr4": {
+      "source": "2091177593123254016",
+      "model": "lin",
+      "parallaxMas": 175.8464,
+      "parallaxErrorMas": 0.0191
+     }
+    }
+   }
+  },
+  "GJ 205": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3209938366665770752",
+    "model": "lin",
+    "parallaxMas": 175.3263,
+    "parallaxErrorMas": 0.0118,
+    "from": "10pc-0136"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0136": {
+     "name": "GJ 205",
+     "current": 175.3189,
+     "currentError": 0.0116,
+     "dr4": {
+      "source": "3209938366665770752",
+      "model": "lin",
+      "parallaxMas": 175.3263,
+      "parallaxErrorMas": 0.0118
+     }
+    }
+   }
+  },
+  "GJ 229 A": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2940856402123426176",
+    "model": "jrk",
+    "parallaxMas": 173.6489,
+    "parallaxErrorMas": 0.0099,
+    "from": "10pc-0138"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "10pc-0138": {
+     "name": "GJ 229 A",
+     "current": 173.6444,
+     "currentError": 0.0087,
+     "dr4": {
+      "source": "2940856402123426176",
+      "model": "jrk",
+      "parallaxMas": 173.6489,
+      "parallaxErrorMas": 0.0099
+     }
+    }
+   }
+  },
+  "Barnard's Star": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "4472832822427129472",
+    "model": "jrk",
+    "parallaxMas": 546.9743,
+    "parallaxErrorMas": 0.0205,
+    "from": "barnards-star"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "barnards-star": {
+     "name": "Barnard's Star",
+     "current": 546.99,
+     "currentError": 0.0163,
+     "dr4": {
+      "source": "4472832822427129472",
+      "model": "jrk",
+      "parallaxMas": 546.9743,
+      "parallaxErrorMas": 0.0205
+     }
+    }
+   }
+  },
+  "Epsilon Eridani": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5164707970261890560",
+    "model": "jrk",
+    "parallaxMas": 310.7613,
+    "parallaxErrorMas": 0.0727,
+    "from": "epsilon-eridani"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "epsilon-eridani": {
+     "name": "Epsilon Eridani",
+     "current": 311.0403,
+     "currentError": 0.0831,
+     "dr4": {
+      "source": "5164707970261890560",
+      "model": "jrk",
+      "parallaxMas": 310.7613,
+      "parallaxErrorMas": 0.0727
+     }
+    }
+   }
+  },
+  "EZ Aquarii A": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2596740426913239424",
+    "model": "jrk",
+    "parallaxMas": 309.4894,
+    "parallaxErrorMas": 2.7603,
+    "from": "ez-aquarii-a"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "ez-aquarii-a": {
+     "name": "EZ Aquarii A",
+     "current": 293.6,
+     "currentError": 0.9,
+     "dr4": {
+      "source": "2596740426913239424",
+      "model": "jrk",
+      "parallaxMas": 309.4894,
+      "parallaxErrorMas": 2.7603
+     }
+    }
+   }
+  },
+  "EZ Aquarii B": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2596740426913239424",
+    "model": "jrk",
+    "parallaxMas": 309.4894,
+    "parallaxErrorMas": 2.7603,
+    "from": "ez-aquarii-b"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "ez-aquarii-b": {
+     "name": "EZ Aquarii B",
+     "current": 293.6,
+     "currentError": 0.9,
+     "dr4": {
+      "source": "2596740426913239424",
+      "model": "jrk",
+      "parallaxMas": 309.4894,
+      "parallaxErrorMas": 2.7603
+     }
+    }
+   }
+  },
+  "EZ Aquarii C": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "2596740426913239424",
+    "model": "jrk",
+    "parallaxMas": 309.4894,
+    "parallaxErrorMas": 2.7603,
+    "from": "ez-aquarii-c"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "ez-aquarii-c": {
+     "name": "EZ Aquarii C",
+     "current": 293.6,
+     "currentError": 0.9,
+     "dr4": {
+      "source": "2596740426913239424",
+      "model": "jrk",
+      "parallaxMas": 309.4894,
+      "parallaxErrorMas": 2.7603
+     }
+    }
+   }
+  },
+  "Lacaille 9352": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "6553614253923452800",
+    "model": "lin",
+    "parallaxMas": 304.2094,
+    "parallaxErrorMas": 0.0101,
+    "from": "lacaille-9352"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "lacaille-9352": {
+     "name": "Lacaille 9352",
+     "current": 304.2064,
+     "currentError": 0.0096,
+     "dr4": {
+      "source": "6553614253923452800",
+      "model": "lin",
+      "parallaxMas": 304.2094,
+      "parallaxErrorMas": 0.0101
+     }
+    }
+   }
+  },
+  "Lalande 21185": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "762815470562110464",
+    "model": "acc",
+    "parallaxMas": 392.8034,
+    "parallaxErrorMas": 0.0103,
+    "from": "lalande-21185"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "lalande-21185": {
+     "name": "Lalande 21185",
+     "current": 392.8085,
+     "currentError": 0.0097,
+     "dr4": {
+      "source": "762815470562110464",
+      "model": "acc",
+      "parallaxMas": 392.8034,
+      "parallaxErrorMas": 0.0103
+     }
+    }
+   }
+  },
+  "Luyten 726-8 A": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "5140693571158739840",
+    "model": "jrk",
+    "parallaxMas": 370.669,
+    "parallaxErrorMas": 0.0181,
+    "from": "luyten-726-8-a"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "luyten-726-8-a": {
+     "name": "Luyten 726-8 A",
+     "current": 367.7119,
+     "currentError": 0.7418,
+     "dr4": {
+      "source": "5140693571158739840",
+      "model": "jrk",
+      "parallaxMas": 370.669,
+      "parallaxErrorMas": 0.0181
+     }
+    }
+   }
+  },
+  "Luyten 726-8 B": {
+   "outcome": "held",
+   "reasons": [
+    "keeps its resolved-pair parallax"
+   ],
+   "systemValue": {
+    "source": "5140693571158946048",
+    "model": "jrk",
+    "parallaxMas": 370.8636,
+    "parallaxErrorMas": 0.0208,
+    "from": "luyten-726-8-b"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "luyten-726-8-b": {
+     "name": "Luyten 726-8 B",
+     "current": 373.8443,
+     "currentError": 0.5009,
+     "dr4": {
+      "source": "5140693571158946048",
+      "model": "jrk",
+      "parallaxMas": 370.8636,
+      "parallaxErrorMas": 0.0208
+     }
+    }
+   }
+  },
+  "Proxima Centauri": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "5853498713190525696",
+    "model": "acc",
+    "parallaxMas": 768.0809,
+    "parallaxErrorMas": 0.0117,
+    "from": "proxima-centauri"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "proxima-centauri": {
+     "name": "Proxima Centauri",
+     "current": 768.0851,
+     "currentError": 0.0102,
+     "dr4": {
+      "source": "5853498713190525696",
+      "model": "acc",
+      "parallaxMas": 768.0809,
+      "parallaxErrorMas": 0.0117
+     }
+    }
+   }
+  },
+  "Ross 128": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3796072592206250624",
+    "model": "lin",
+    "parallaxMas": 296.2942,
+    "parallaxErrorMas": 0.013,
+    "from": "ross-128"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "ross-128": {
+     "name": "Ross 128",
+     "current": 296.2844,
+     "currentError": 0.0116,
+     "dr4": {
+      "source": "3796072592206250624",
+      "model": "lin",
+      "parallaxMas": 296.2942,
+      "parallaxErrorMas": 0.013
+     }
+    }
+   }
+  },
+  "Ross 154": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "4075141768785646848",
+    "model": "lin",
+    "parallaxMas": 336.0819,
+    "parallaxErrorMas": 0.0151,
+    "from": "ross-154"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "ross-154": {
+     "name": "Ross 154",
+     "current": 336.0769,
+     "currentError": 0.0125,
+     "dr4": {
+      "source": "4075141768785646848",
+      "model": "lin",
+      "parallaxMas": 336.0819,
+      "parallaxErrorMas": 0.0151
+     }
+    }
+   }
+  },
+  "Ross 248": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "1926461164913660160",
+    "model": "lin",
+    "parallaxMas": 316.5745,
+    "parallaxErrorMas": 0.0119,
+    "from": "ross-248"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "ross-248": {
+     "name": "Ross 248",
+     "current": 316.5687,
+     "currentError": 0.0102,
+     "dr4": {
+      "source": "1926461164913660160",
+      "model": "lin",
+      "parallaxMas": 316.5745,
+      "parallaxErrorMas": 0.0119
+     }
+    }
+   }
+  },
+  "Wolf 359": {
+   "outcome": "held",
+   "reasons": [
+    "not at least 20% more precise than a current value"
+   ],
+   "systemValue": {
+    "source": "3864972938605115520",
+    "model": "lin",
+    "parallaxMas": 415.1732,
+    "parallaxErrorMas": 0.0134,
+    "from": "wolf-359"
+   },
+   "hipparcos2007": null,
+   "members": {
+    "wolf-359": {
+     "name": "Wolf 359",
+     "current": 415.1771,
+     "currentError": 0.0118,
+     "dr4": {
+      "source": "3864972938605115520",
+      "model": "lin",
+      "parallaxMas": 415.1732,
+      "parallaxErrorMas": 0.0134
+     }
+    }
+   }
+  }
+ },
+ "planetCandidates": {
+  "Gaia-ASOI-07932": {
+   "host": "van Maanen's Star",
+   "hostStarId": "10pc-0073",
+   "dr4SourceId": "2552928187080872832",
+   "comments": "",
+   "gaia_candidate_id": "Gaia-ASOI-07932",
+   "gaia_confirmed_id": "",
+   "known_system": "",
+   "origin": "ExoProba",
+   "solution_type": "OrbitalAlternativeJerk",
+   "orbit": {
+    "period": "6.238434902190543",
+    "period_error": "6.279874E-4",
+    "eccentricity": "0.6849125227197523",
+    "inclination": "99.59301969564648",
+    "inclination_error": "2.9646232",
+    "significance": "5.324064"
+   },
+   "masses": [
+    {
+     "combination_method": "ORBITAL_M1",
+     "flag": "A",
+     "m1": "0.65",
+     "m2": "",
+     "m2_lower": "0.009773552",
+     "m2_upper": "0.85663205"
+    }
+   ],
+   "outcome": "Held: unconfirmed Gaia DR4 exoplanet candidate. Candidates are not shown in the app (user decision, 2026-12-05); revisit when a candidate is confirmed and the NASA Exoplanet Archive lists it."
+  },
+  "Gaia-ASOI-00073": {
+   "host": "IL Aqr",
+   "hostStarId": "10pc-0091",
+   "dr4SourceId": "2603090003484152064",
+   "comments": "",
+   "gaia_candidate_id": "Gaia-ASOI-00073",
+   "gaia_confirmed_id": "",
+   "known_system": "GJ876",
+   "origin": "ExoProba;Gaia DR3",
+   "solution_type": "DR3 OrbitalTargetedSearchValidated;Orbital",
+   "orbit": {
+    "period": "60.76348420937724",
+    "period_error": "0.13425542",
+    "eccentricity": "0.25172655885688233",
+    "inclination": "125.72236012513935",
+    "inclination_error": "7.276981",
+    "significance": "12.629242"
+   },
+   "masses": [
+    {
+     "combination_method": "ORBITAL_M1",
+     "flag": "",
+     "m1": "0.35208786",
+     "m2": "",
+     "m2_lower": "0.0019556498",
+     "m2_upper": "0.24557278"
+    }
+   ],
+   "periodAgreesSigma": -2.62,
+   "outcome": "known planet; the archive already lists inclination 59.00000 deg, kept"
+  },
+  "Gaia-ASOI-01310": {
+   "host": "Stein 2051 B",
+   "hostStarId": "10pc-0129",
+   "dr4SourceId": "470826482637310848",
+   "comments": "",
+   "gaia_candidate_id": "Gaia-ASOI-01310",
+   "gaia_confirmed_id": "",
+   "known_system": "",
+   "origin": "ExoProba",
+   "solution_type": "OrbitalPoorlyConstrained",
+   "orbit": {
+    "period": "2011.3687016553988",
+    "period_error": "263.11832",
+    "eccentricity": "0.5186056703683932",
+    "inclination": "89.90175863007917",
+    "inclination_error": "1.7013226",
+    "significance": "4.5991077"
+   },
+   "masses": [
+    {
+     "combination_method": "ORBITAL_M1",
+     "flag": "S",
+     "m1": "0.65",
+     "m2": "",
+     "m2_lower": "0.0013658648",
+     "m2_upper": "0.8169503"
+    }
+   ],
+   "outcome": "Held: unconfirmed Gaia DR4 exoplanet candidate. Candidates are not shown in the app (user decision, 2026-12-05); revisit when a candidate is confirmed and the NASA Exoplanet Archive lists it."
+  },
+  "Gaia-ASOI-08077": {
+   "host": "Luyten 726-8 A",
+   "hostStarId": "luyten-726-8-a",
+   "dr4SourceId": "5140693571158739840",
+   "comments": "",
+   "gaia_candidate_id": "Gaia-ASOI-08077",
+   "gaia_confirmed_id": "",
+   "known_system": "",
+   "origin": "ExoProba",
+   "solution_type": "OrbitalAlternativeJerk",
+   "orbit": {
+    "period": "1312.4495053095632",
+    "period_error": "100.37909",
+    "eccentricity": "0.326363870436364",
+    "inclination": "94.26061859325574",
+    "inclination_error": "9.845967",
+    "significance": "2.7054849"
+   },
+   "masses": [
+    {
+     "combination_method": "ORBITAL_M1",
+     "flag": "SA",
+     "m1": "0.114868715",
+     "m2": "1.268684E-4",
+     "m2_lower": "8.465283E-5",
+     "m2_upper": "1.6681361E-4"
+    }
+   ],
+   "outcome": "Held: unconfirmed Gaia DR4 exoplanet candidate. Candidates are not shown in the app (user decision, 2026-12-05); revisit when a candidate is confirmed and the NASA Exoplanet Archive lists it."
+  },
+  "Gaia-ASOI-08182": {
+   "host": "Epsilon Indi A",
+   "hostStarId": "10pc-0040",
+   "dr4SourceId": "6412595290592307840",
+   "comments": "",
+   "gaia_candidate_id": "Gaia-ASOI-08182",
+   "gaia_confirmed_id": "",
+   "known_system": "epsIndA",
+   "origin": "ExoProba",
+   "solution_type": "OrbitalAlternativeAcceleration",
+   "orbit": null,
+   "masses": null,
+   "outcome": "known planet; DR4 has no orbit for it, archive values kept"
+  },
+  "Gaia-ASOI-01514": {
+   "host": "GJ 9066",
+   "hostStarId": "10pc-0077",
+   "dr4SourceId": "76868614540049408",
+   "comments": "",
+   "gaia_candidate_id": "Gaia-ASOI-01514",
+   "gaia_confirmed_id": "",
+   "known_system": "GJ9066",
+   "origin": "ExoProba",
+   "solution_type": "Orbital",
+   "orbit": {
+    "period": "764.0485763346893",
+    "period_error": "4.6403885",
+    "eccentricity": "0.3594819277206372",
+    "inclination": "155.08705833305135",
+    "inclination_error": "6.7942333",
+    "significance": "24.641392"
+   },
+   "masses": [
+    {
+     "combination_method": "ORBITAL_M1",
+     "flag": "",
+     "m1": "0.14110865",
+     "m2": "",
+     "m2_lower": "3.686262E-4",
+     "m2_upper": "0.08776457"
+    }
+   ],
+   "periodAgreesSigma": -1.51,
+   "outcome": "adopted: inclination and inclination-corrected mass"
+  }
+ }
+}

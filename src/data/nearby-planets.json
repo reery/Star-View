@@ -4,8 +4,9 @@
   "sourceChecksumsSha256": {
     "planets.csv": "f2cbe2eb9bf19a375255c288ebd8c70c2c8cad58b1fde9a4b9598e0fd30fa990",
     "planets.adql": "22501601f1300900f838ffb72dc4578438e17b26dcb4004ccbc3af50caeb12de",
-    "pulsar-planets.csv": "043796fc7a496fc4d397bcbd6eff2ab294e60d2ab292db9077ef2a1acd1cb527",
-    "pulsar-planets.adql": "9f754501ca199fa19b6858e31b07a6085cc5da60b28ae9dd6bf1d99202067b95"
+    "pulsar-planets.csv": "c3a384b9c338b4f502096269c670ff5819cf9426654bc6638323898393d64dd2",
+    "pulsar-planets.adql": "c285dd354a4351af8937a6f0a00b22426b26d5f44d225915d2107333a7fdd7e2",
+    "catalog-work/gaia-dr4/adopted-planet-orbits-20261205.json": "a29909eacb4064d03bd87d47d8284024bba6f87b10d9822d1b930aa74ec14652"
   },
   "aliases": {
     "hip-16537": "epsilon-eridani",
@@ -3437,7 +3438,7 @@
     },
     {
       "hostStarId": "cns5-3408",
-      "name": "Tau Boo A",
+      "name": "Tau Boo Aa",
       "source": {
         "label": "NASA Exoplanet Archive",
         "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
@@ -6013,7 +6014,7 @@
     },
     {
       "hostStarId": "cns5-5415",
-      "name": "GJ 4229",
+      "name": "HD 207496 A",
       "source": {
         "label": "NASA Exoplanet Archive",
         "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
@@ -6520,12 +6521,32 @@
       ]
     },
     {
+      "hostStarId": "psr-j0332p5434",
+      "name": "PSR B0329+54",
+      "source": {
+        "label": "NASA Exoplanet Archive",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
+        "epoch": "2026-12-05",
+        "note": "Composite published parameters; values may come from different studies. Distances are approximate orbital sizes or projected separations for imaging discoveries, not current positions."
+      },
+      "planets": [
+        {
+          "id": "exo-psr-b0329-54-b",
+          "name": "PSR B0329+54 b",
+          "color": "#aaa19b",
+          "semiMajorAxisAu": 10.26,
+          "distanceKind": "semi-major-axis",
+          "distanceLimit": 0
+        }
+      ]
+    },
+    {
       "hostStarId": "psr-j1300p1240",
       "name": "Lich",
       "source": {
         "label": "NASA Exoplanet Archive",
         "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
-        "epoch": "2026-10-26",
+        "epoch": "2026-12-05",
         "note": "Composite published parameters; values may come from different studies. Distances are approximate orbital sizes or projected separations for imaging discoveries, not current positions."
       },
       "planets": [
@@ -6561,7 +6582,7 @@
       "source": {
         "label": "NASA Exoplanet Archive",
         "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
-        "epoch": "2026-10-26",
+        "epoch": "2026-12-05",
         "note": "Composite published parameters; values may come from different studies. Distances are approximate orbital sizes or projected separations for imaging discoveries, not current positions."
       },
       "planets": [
@@ -6570,6 +6591,26 @@
           "name": "PSR J1719-1438 b",
           "color": "#aaa19b",
           "semiMajorAxisAu": 0.0044,
+          "distanceKind": "semi-major-axis",
+          "distanceLimit": 0
+        }
+      ]
+    },
+    {
+      "hostStarId": "psr-j2322m2650",
+      "name": "PSR J2322-2650",
+      "source": {
+        "label": "NASA Exoplanet Archive",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
+        "epoch": "2026-12-05",
+        "note": "Composite published parameters; values may come from different studies. Distances are approximate orbital sizes or projected separations for imaging discoveries, not current positions."
+      },
+      "planets": [
+        {
+          "id": "exo-psr-j2322-2650-b",
+          "name": "PSR J2322-2650 b",
+          "color": "#aaa19b",
+          "semiMajorAxisAu": 0.0102,
           "distanceKind": "semi-major-axis",
           "distanceLimit": 0
         }
@@ -11057,7 +11098,7 @@
       "hostStarId": "10pc-0077",
       "hostName": "GJ 9066",
       "color": "#aaa19b",
-      "massProvenance": "Msini",
+      "massProvenance": "Msin(i)/sin(i)",
       "controversial": false,
       "discoveryMethod": "Radial Velocity",
       "discoveryYear": 2020,
@@ -11067,38 +11108,16 @@
         "url": "https://ui.adsabs.harvard.edu/abs/2020ApJS..250...29F/abstract"
       },
       "metrics": {
-        "pl_rade": {
-          "value": 9.6,
-          "errorPlus": null,
-          "errorMinus": null,
-          "limit": 0,
-          "source": {
-            "label": "Calculated Value",
-            "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
-          },
-          "estimated": true
-        },
         "pl_bmasse": {
-          "value": 66.74396547,
-          "errorPlus": 6.35656814,
-          "errorMinus": -6.35656814,
+          "value": 158.45,
+          "errorPlus": 43.18,
+          "errorMinus": -43.18,
           "limit": 0,
           "source": {
-            "label": "Quirrenbach et al. 2022",
-            "url": "https://ui.adsabs.harvard.edu/abs/2022A&A...663A..48Q/abstract"
+            "label": "Quirrenbach et al. 2022 m sin i divided by sin i of the Gaia DR4 astrometric orbit Gaia-ASOI-01514",
+            "url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"
           },
           "estimated": false
-        },
-        "pl_dens": {
-          "value": 0.415,
-          "errorPlus": null,
-          "errorMinus": null,
-          "limit": 0,
-          "source": {
-            "label": "Calculated Value",
-            "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
-          },
-          "estimated": true
         },
         "pl_eqt": {
           "value": 65.66,
@@ -11165,6 +11184,53 @@
             "url": "https://ui.adsabs.harvard.edu/abs/2022A&A...663A..48Q/abstract"
           },
           "estimated": false
+        },
+        "pl_orbincl": {
+          "value": 155.09,
+          "errorPlus": 6.79,
+          "errorMinus": -6.79,
+          "limit": 0,
+          "source": {
+            "label": "Gaia Collaboration 2026, Gaia DR4 astrometric orbit Gaia-ASOI-01514",
+            "url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"
+          },
+          "estimated": false
+        }
+      },
+      "supersededMetrics": {
+        "pl_bmasse": {
+          "value": 66.74396547,
+          "errorPlus": 6.35656814,
+          "errorMinus": -6.35656814,
+          "limit": 0,
+          "source": {
+            "label": "Quirrenbach et al. 2022",
+            "url": "https://ui.adsabs.harvard.edu/abs/2022A&A...663A..48Q/abstract"
+          },
+          "estimated": false,
+          "massProvenance": "Msini"
+        },
+        "pl_rade": {
+          "value": 9.6,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": 0,
+          "source": {
+            "label": "Calculated Value",
+            "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+          },
+          "estimated": true
+        },
+        "pl_dens": {
+          "value": 0.415,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": 0,
+          "source": {
+            "label": "Calculated Value",
+            "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+          },
+          "estimated": true
         }
       }
     },
@@ -36383,7 +36449,7 @@
       "id": "exo-tau-boo-b",
       "name": "tau Boo b",
       "hostStarId": "cns5-3408",
-      "hostName": "Tau Boo A",
+      "hostName": "Tau Boo Aa",
       "color": "#aaa19b",
       "massProvenance": "Mass",
       "controversial": false,
@@ -58259,7 +58325,7 @@
       "id": "exo-hd-207496-b",
       "name": "HD 207496 b",
       "hostStarId": "cns5-5415",
-      "hostName": "GJ 4229",
+      "hostName": "HD 207496 A",
       "color": "#aaa19b",
       "massProvenance": "Mass",
       "controversial": false,
@@ -61942,6 +62008,91 @@
     },
     {
       "kind": "extrasolar",
+      "id": "exo-psr-b0329-54-b",
+      "name": "PSR B0329+54 b",
+      "hostStarId": "psr-j0332p5434",
+      "hostName": "PSR B0329+54",
+      "color": "#aaa19b",
+      "massProvenance": "Msini",
+      "controversial": false,
+      "discoveryMethod": "Pulsar Timing",
+      "discoveryYear": 2017,
+      "discoveryFacility": "Multiple Facilities",
+      "discoverySource": {
+        "label": "Starovoit & Rodin 2017",
+        "url": "https://ui.adsabs.harvard.edu/abs/2017ARep...61..948S/abstract"
+      },
+      "metrics": {
+        "pl_rade": {
+          "value": 1.22,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": 0,
+          "source": {
+            "label": "Calculated Value",
+            "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+          },
+          "estimated": true
+        },
+        "pl_bmasse": {
+          "value": 1.97,
+          "errorPlus": 0.19,
+          "errorMinus": -0.19,
+          "limit": 0,
+          "source": {
+            "label": "Starovoit & Rodin 2017",
+            "url": "https://ui.adsabs.harvard.edu/abs/2017ARep...61..948S/abstract"
+          },
+          "estimated": false
+        },
+        "pl_dens": {
+          "value": 5.96,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": 0,
+          "source": {
+            "label": "Calculated Value",
+            "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+          },
+          "estimated": true
+        },
+        "pl_orbsmax": {
+          "value": 10.26,
+          "errorPlus": 0.07,
+          "errorMinus": -0.07,
+          "limit": 0,
+          "source": {
+            "label": "Starovoit & Rodin 2017",
+            "url": "https://ui.adsabs.harvard.edu/abs/2017ARep...61..948S/abstract"
+          },
+          "estimated": false
+        },
+        "pl_orbper": {
+          "value": 10140.0,
+          "errorPlus": 11.0,
+          "errorMinus": -11.0,
+          "limit": 0,
+          "source": {
+            "label": "Starovoit & Rodin 2017",
+            "url": "https://ui.adsabs.harvard.edu/abs/2017ARep...61..948S/abstract"
+          },
+          "estimated": false
+        },
+        "pl_orbeccen": {
+          "value": 0.236,
+          "errorPlus": 0.011,
+          "errorMinus": -0.011,
+          "limit": 0,
+          "source": {
+            "label": "Starovoit & Rodin 2017",
+            "url": "https://ui.adsabs.harvard.edu/abs/2017ARep...61..948S/abstract"
+          },
+          "estimated": false
+        }
+      }
+    },
+    {
+      "kind": "extrasolar",
       "id": "exo-psr-b1257-12-b",
       "name": "PSR B1257+12 b",
       "hostStarId": "psr-j1300p1240",
@@ -62297,6 +62448,91 @@
           "source": {
             "label": "Bailes et al. 2011",
             "url": "https://ui.adsabs.harvard.edu/abs/2011Sci...333.1717B/abstract"
+          },
+          "estimated": false
+        }
+      }
+    },
+    {
+      "kind": "extrasolar",
+      "id": "exo-psr-j2322-2650-b",
+      "name": "PSR J2322-2650 b",
+      "hostStarId": "psr-j2322m2650",
+      "hostName": "PSR J2322-2650",
+      "color": "#aaa19b",
+      "massProvenance": "Msini",
+      "controversial": false,
+      "discoveryMethod": "Pulsar Timing",
+      "discoveryYear": 2017,
+      "discoveryFacility": "Parkes Observatory",
+      "discoverySource": {
+        "label": "Spiewak et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.475..469S/abstract"
+      },
+      "metrics": {
+        "pl_rade": {
+          "value": 13.9,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": 0,
+          "source": {
+            "label": "Calculated Value",
+            "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+          },
+          "estimated": true
+        },
+        "pl_bmasse": {
+          "value": 252.643067,
+          "errorPlus": 0.063566,
+          "errorMinus": -0.063566,
+          "limit": 0,
+          "source": {
+            "label": "Spiewak et al. 2018",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.475..469S/abstract"
+          },
+          "estimated": false
+        },
+        "pl_dens": {
+          "value": 1.84,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": -1,
+          "source": {
+            "label": "Spiewak et al. 2018",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.475..469S/abstract"
+          },
+          "estimated": false
+        },
+        "pl_orbsmax": {
+          "value": 0.0102,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": 0,
+          "source": {
+            "label": "Spiewak et al. 2018",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.475..469S/abstract"
+          },
+          "estimated": false
+        },
+        "pl_orbper": {
+          "value": 0.322963997,
+          "errorPlus": 6e-09,
+          "errorMinus": -6e-09,
+          "limit": 0,
+          "source": {
+            "label": "Spiewak et al. 2018",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.475..469S/abstract"
+          },
+          "estimated": false
+        },
+        "pl_orbeccen": {
+          "value": 0.0017,
+          "errorPlus": null,
+          "errorMinus": null,
+          "limit": 1,
+          "source": {
+            "label": "Spiewak et al. 2018",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.475..469S/abstract"
           },
           "estimated": false
         }

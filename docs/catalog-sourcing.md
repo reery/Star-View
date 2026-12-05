@@ -911,6 +911,129 @@ DR4. Both now use the adopted distance.
   B's DR4 value (0.882 ± 0.020 mas, RUWE 1.46) was not used. Position and velocity now agree:
   the row and all four members sit at 1,383.5 pc and move at 24 km/s, not 58.
 
+## Gaia DR4 for nearby binaries and planets (2026-12-05)
+
+`gaia-dr4/nearby-systems.py` freezes the ESA rows (`nearby-systems-*-20261205`) and writes the report
+`nearby-systems-20261205.json` and three adoption files, which `catalog_sources/gaia_dr4.py` and
+`author-nearby-planets.py` read.
+
+- **Resolved pairs: 5 systems, 10 records** (`adopted-parallaxes-20261205.json`).
+  - DR4's `nss_resolved_pair` fits both stars of a pair at once, with one common parallax. The resolved-pairs
+    paper ([arXiv:2612.05719](https://arxiv.org/abs/2612.05719), sect. 5.1) calls it the preferred distance of a
+    bound pair. Its error is an upper bound.
+  - The pair processing applies no parallax-bias correction, so the primary's `tentative_parallax_bias` is
+    subtracted. Eps Ind Ba has no `gaia_source` astrometry of its own, so its bias comes from DPAC's
+    `nearest_stars_dynamics`.
+  - Each pair now shares one distance. Before, the two stars of a pair were placed thousands of AU apart along
+    the line of sight:
+
+    | System | Before (mas) | DR4 pair (mas) |
+    |---|---|---|
+    | eps Ind Ba/Bb | 270.658 (eps Ind A: 274.72) | 274.908 ± 0.303 |
+    | EI Cnc A/B | 194.144 / 194.959 | 194.973 ± 0.019 |
+    | SCR J1845-6357 A/B | 249.665 | 249.712 ± 0.033 |
+    | Kruger 60 A/B | 249.393 / 249.967 (DR2) | 247.103 ± 0.074 |
+    | Luyten 726-8 A/B | 371.92 (system position) | 370.733 ± 0.033 |
+
+  - DPAC's per-star jerk refits in `nearest_stars_dynamics` agree with every pair value within a few tenths of a mas.
+  - **Kruger 60, reviewed.** DR2 fitted each star alone, and DR3 published no parallax for either. The pair
+    value agrees with Hipparcos 2007 (HIP 110893, 249.94 ± 1.87 mas) within 1.5σ, so it meets the approved
+    rule of 2026-12-03.
+  - **Luyten 726-8, reviewed.** The replaced 371.92 ± 0.42 mas (Kervella et al. 2022, adopted by GRAVITY 2024)
+    is the weighted mean of the A and B EDR3 parallaxes. Those two disagree by 7σ, and both have RUWE above 10.
+    The pair value agrees with Kervella et al. 2016 (373.70 ± 2.70 mas) within 1.1σ.
+    - The rows' positions and velocities rested on 371.92 mas, not on their own parallax column. The adoption
+      names this as `positionParallaxMas`, and `adopt_parallax` checks it before scaling.
+    - The GRAVITY masses keep their published scope.
+  - EI Cnc B's single-star DR4 parallax of 2026-12-03 is superseded by the pair value. A later adoption file may
+    replace an earlier one only by naming its date in `supersedes`.
+  - **Effect:** Kruger 60 moves from 4.010 to 4.047 pc, Luyten 726-8 from 2.689 to 2.697 pc and eps Ind B from
+    3.695 to 3.638 pc. The orbit sizes in `stellar-orbits.json` follow, for example Luyten 726-8 at 5.454 AU
+    (GRAVITY: 5.459 AU).
+- **Radial velocities: 3 adopted, 1 held** (`adopted-radial-velocities-20261205.json`).
+  - A value is adopted when the DR4 RVS value is at least twice as precise and its fit is clean (renormalised
+    goodness of fit below 4, when given). No companion within 1.8″ may be less than 3 mag fainter.
+  - Only the line-of-sight part of the velocity changes (`adopt_radial_velocity`).
+
+    | Star | Before (km/s) | DR4 (km/s) |
+    |---|---|---|
+    | SCR J1845-6357 A | −18 ± 2 | −21.41 ± 0.55 |
+    | EI Cnc A | 14 ± 5 | 14.25 ± 0.44 |
+    | DENIS J1048-3956 | −11 ± 2 | −8.94 ± 0.73 |
+
+  - **Held:** Kruger 60 A, DR4 −36.2 ± 1.2 km/s. Its goodness of fit is 17, and Kruger 60 B lies 1.57″ away
+    inside the RVS window. The 1953 value of −24 ± 5 km/s stays.
+- **Planets** (`adopted-planet-orbits-20261205.json`).
+  - **GJ 9066 c:** the DR4 orbit (Gaia-ASOI-01514, significance 24.6, P = 764.0 ± 4.6 d against the archive's
+    771.4 d) gives an inclination of 155.1 ± 6.8°.
+    - The archive minimum mass (Quirrenbach et al. 2022, 66.7 M⊕) divided by sin i gives 158 ± 43 M⊕
+      (0.50 MJ), shown as an inclination-corrected mass. DR4's own astrometric estimate, 0.40 MJ, agrees
+      within 1σ.
+    - The minimum mass is kept under `supersededMetrics`. So are the archive's estimated radius (9.6 R⊕) and
+      density (0.415 g/cm³), which were calculated from the minimum mass and no longer fit; the card does not
+      show them.
+  - **Recovered, archive values kept:** GJ 876 b, where the archive already has an inclination. Eps Ind A b has
+    no DR4 orbit.
+  - **Held as unconfirmed DR4 candidates**, not shown in the app (user decision, 2026-12-05):
+
+    | Host | Candidate | DR4 orbit |
+    |---|---|---|
+    | Luyten 726-8 A | Gaia-ASOI-08077 | about 42 M⊕, P ≈ 1312 d, significance 2.7; ESA names it GJ 65 A b |
+    | van Maanen's Star | Gaia-ASOI-07932 | P = 6.2 d |
+    | Stein 2051 B | Gaia-ASOI-01310 | poorly constrained |
+
+    GRAVITY 2024's 156-day candidate in GJ 65 (36 ± 7 M⊕, host unknown) is a different signal.
+- **Nearest-100 refresh from `nearest_stars_dynamics` (user decision, 2026-12-05).**
+  - **Source:** DPAC's per-star refits of the 10 pc census (Gaia Collaboration, Kervella et al. 2026,
+    [arXiv:2612.03619](https://arxiv.org/abs/2612.03619)). There are linear, acceleration and jerk models per star,
+    and the parallaxes are already bias-corrected. The frozen rows are `nearby-systems-nearest-stars-20261205`.
+  - **Model:** jerk when the jerk is significant (≥ 3σ), else acceleration when the acceleration is, else linear.
+  - **Rule:** a reviewed system takes its most precise member's value for every member. All members must agree with
+    it within 3σ, and so must Hipparcos where the system has a parallax there. The value must also be at least 20%
+    more precise than every value shipped now. Other records are judged alone by the same rule. Pairs with a
+    resolved-pair parallax keep it.
+  - **Adopted: 8 systems, 15 records.** Each system now sits at one distance:
+
+    | System | Value (mas) | Before |
+    |---|---|---|
+    | Sirius A/B | 380.669 ± 0.028 (B, jerk) | 378.9 system position (Bond et al. 2017); Hipparcos 0.9σ |
+    | 61 Cyg A/B | 286.141 ± 0.013 (B, acceleration) | 286.03 / 286.01 |
+    | GJ 1245 A/B/C | 214.710 ± 0.007 (B, acceleration) | 213.13 / 214.57, up to 0.035 pc apart |
+    | 70 Oph A/B | 195.677 ± 0.018 (B, acceleration) | 195.57 / 195.86; Hipparcos 1.3σ |
+    | Ross 614 (V577 Mon A/B) | 245.69 ± 0.42 (A, jerk) | 242.97 (DR2); Hipparcos 1.1σ |
+    | Wolf 424 (FL Vir A/B) | 228.914 ± 0.045 (A, jerk) | 231.12 / 223.48, 0.15 pc apart |
+    | DY Eri (40 Eri C) | 199.626 ± 0.013 | 199.45 (DR3, RUWE 9); now matches 40 Eri A and B |
+    | Stein 2051 B | 181.286 ± 0.009 | 181.27 |
+
+  - **Superseded:** 61 Cyg A's single-star DR4 value of 2026-12-03 (`supersedes`).
+  - **Sirius.** Sirius A is too bright for Gaia, so it takes Sirius B's value.
+    - The position rested on Bond et al.'s 378.9 mas (`positionParallaxMas`). The shared velocity rests on
+      Sirius A's Hipparcos 379.21 mas (`velocityParallaxMas`), so each scales from its own basis. A and B keep one
+      vector.
+    - The Sirius pin in `star-systems/reviewed-constellation-motion.json` was refreshed: parallax, error, reference
+      and the resulting velocity.
+    - Bond et al.'s dynamical masses keep their scope at 378.9 mas.
+  - **Compact systems** (Wolf 424, GJ 1245, Ross 614) keep their reviewed shared velocity (`keepVelocity`). It is an
+    approximation with errors of up to ±4 km/s, built from the old component distances, and rescaling it per star
+    would split the shared vector.
+  - **Held:**
+    - 60 records, because the refit is not 20% more precise than their shipped DR4 parallax. They agree within about
+      1σ, so the refresh would add churn without gain.
+    - 9 records with a resolved-pair parallax.
+    - Records the table lacks: Alpha Cen, Procyon, Altair, the T and Y dwarfs.
+    - Records where the table is less precise: Luhman 16 (Lazorenko & Sahlmann 2018 stays), EZ Aqr, and Epsilon
+      Eridani (saturated; its models span 0.6 mas).
+  - **Reported, not adopted:**
+    - **Radial velocities:** L 143-23's single HARPS epoch (163.08 km/s) disagrees with Gaia DR3 and DR4 (155.1 km/s);
+      the astrometric RV, 157 ± 9 km/s, cannot decide. The 8 blank-RV fills come from white dwarfs, whose RVs are
+      withheld by policy, or from an untraced compilation (`wdbd`).
+    - **Proper motions:** the shipped long-baseline proper motions stay.
+    - **Mass, radius and temperature:** these are calibration estimates. Several of the blanks they would fill are
+      deliberate, and EZ Aqr A/B/C would get one blended value.
+- **Pulsar-planet snapshot refreshed (2026-12-05).** The planet build failed because two pulsar hosts
+  had gained planet counts after the 2026-10-26 snapshot: PSR B0329+54 b and PSR J2322-2650 b. Both are now
+  included. No other pulsar planet changed.
+
 ## WISE 0855-0714 physical review (2026-11-06)
 
 Reviewed values live in `catalog-work/nearest-100/physical-overrides.json`, which

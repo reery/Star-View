@@ -9,7 +9,7 @@
     "naked-eye-stars",
     "notable-distant-stars"
   ],
-  "uniqueObjects": 15070,
+  "uniqueObjects": 15071,
   "classes": [
     {
       "spectral": "A0.5V",
@@ -24976,11 +24976,11 @@
       "key": "DQ",
       "label": "DQ white dwarf",
       "low": 0.000118174,
-      "high": 0.000660896,
-      "count": 6,
-      "median": 0.000519462,
-      "p10": 0.00018533,
-      "p90": 0.000643068
+      "high": 0.00285,
+      "count": 7,
+      "median": 0.000548153,
+      "p10": 0.000198761,
+      "p90": 0.00153654
     },
     {
       "key": "DZ",

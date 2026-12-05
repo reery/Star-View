@@ -1215,7 +1215,7 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 2.6392186870286065,
+      "distancePc": 2.6269514817655084,
       "distanceSigmaPcLinearized": null,
       "id": "sirius-a",
       "rank": 10,
@@ -1224,7 +1224,7 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 2.6392186870286065,
+      "distancePc": 2.6269514817655084,
       "distanceSigmaPcLinearized": null,
       "id": "sirius-b",
       "rank": 11,
@@ -1233,7 +1233,7 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 2.6887498807548087,
+      "distancePc": 2.697361823312549,
       "distanceSigmaPcLinearized": null,
       "id": "luyten-726-8-a",
       "rank": 12,
@@ -1242,7 +1242,7 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 2.6887498807548087,
+      "distancePc": 2.697361823312549,
       "distanceSigmaPcLinearized": null,
       "id": "luyten-726-8-b",
       "rank": 13,
@@ -1323,18 +1323,18 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 3.4971690586594835,
+      "distancePc": 3.495831957903241,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0029",
+      "id": "10pc-0030",
       "rank": 22,
       "reviewedAddition": false,
       "selected": true
     },
     {
       "cns5Id": null,
-      "distancePc": 3.4974893911483123,
+      "distancePc": 3.495857654699695,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0030",
+      "id": "10pc-0029",
       "rank": 23,
       "reviewedAddition": false,
       "selected": true
@@ -1404,10 +1404,28 @@
     },
     {
       "cns5Id": null,
+      "distancePc": 3.6375783468120506,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0042",
+      "rank": 31,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
+      "distancePc": 3.6375783468120506,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0043",
+      "rank": 32,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
       "distancePc": 3.6407337099368653,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0040",
-      "rank": 31,
+      "rank": 33,
       "reviewedAddition": false,
       "selected": true
     },
@@ -1416,7 +1434,7 @@
       "distancePc": 3.650599324048757,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0044",
-      "rank": 32,
+      "rank": 34,
       "reviewedAddition": false,
       "selected": true
     },
@@ -1425,24 +1443,6 @@
       "distancePc": 3.674274500894,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0045",
-      "rank": 33,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 3.6947000117101947,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0042",
-      "rank": 34,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 3.6947000117101947,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0043",
       "rank": 35,
       "reviewedAddition": false,
       "selected": true
@@ -1494,37 +1494,19 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 4.000989496626819,
+      "distancePc": 4.0046165555013475,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0062",
+      "id": "10pc-0064",
       "rank": 41,
       "reviewedAddition": false,
       "selected": true
     },
     {
       "cns5Id": null,
-      "distancePc": 4.005365621509504,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0064",
-      "rank": 42,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 4.005660290885359,
+      "distancePc": 4.004911170051469,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0063",
-      "rank": 43,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 4.010134819240538,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0061",
-      "rank": 44,
+      "rank": 42,
       "reviewedAddition": false,
       "selected": true
     },
@@ -1533,13 +1515,31 @@
       "distancePc": 4.045305861721895,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0065",
+      "rank": 43,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
+      "distancePc": 4.047285262120364,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0061",
+      "rank": 44,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
+      "distancePc": 4.047352409538292,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0062",
       "rank": 45,
       "reviewedAddition": false,
       "selected": true
     },
     {
       "cns5Id": null,
-      "distancePc": 4.115530671125719,
+      "distancePc": 4.069934308973364,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0066",
       "rank": 46,
@@ -1548,7 +1548,7 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 4.115803932207458,
+      "distancePc": 4.0702045429363505,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0067",
       "rank": 47,
@@ -1584,19 +1584,28 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 4.326768461338192,
+      "distancePc": 4.344658665387557,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0074",
+      "id": "10pc-0076",
       "rank": 51,
       "reviewedAddition": false,
       "selected": true
     },
     {
       "cns5Id": null,
-      "distancePc": 4.344658665387557,
+      "distancePc": 4.368438249440133,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0076",
+      "id": "10pc-0074",
       "rank": 52,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
+      "distancePc": 4.36845476425453,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0075",
+      "rank": 53,
       "reviewedAddition": false,
       "selected": true
     },
@@ -1605,15 +1614,6 @@
       "distancePc": 4.470968526538639,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0077",
-      "rank": 53,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 4.474723482680215,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0075",
       "rank": 54,
       "reviewedAddition": false,
       "selected": true
@@ -1665,7 +1665,7 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 4.660297177176693,
+      "distancePc": 4.657360477472492,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0089",
       "rank": 60,
@@ -1674,10 +1674,28 @@
     },
     {
       "cns5Id": null,
+      "distancePc": 4.657400544469141,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0087",
+      "rank": 61,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
+      "distancePc": 4.657449275071921,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0088",
+      "rank": 62,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
       "distancePc": 4.666355576137599,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0090",
-      "rank": 61,
+      "rank": 63,
       "reviewedAddition": false,
       "selected": true
     },
@@ -1686,24 +1704,6 @@
       "distancePc": 4.673366704158261,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0091",
-      "rank": 62,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 4.691859114792192,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0087",
-      "rank": 63,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 4.6919082050766105,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0088",
       "rank": 64,
       "reviewedAddition": false,
       "selected": true
@@ -1800,18 +1800,18 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 5.010142500574551,
+      "distancePc": 5.010085557198996,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0109",
+      "id": "10pc-0111",
       "rank": 75,
       "reviewedAddition": false,
       "selected": true
     },
     {
       "cns5Id": null,
-      "distancePc": 5.01446134018353,
+      "distancePc": 5.010142500574551,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0111",
+      "id": "10pc-0109",
       "rank": 76,
       "reviewedAddition": false,
       "selected": true
@@ -1827,25 +1827,25 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 5.105939144022439,
+      "distancePc": 5.1105523215152715,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0116",
+      "id": "10pc-0115",
       "rank": 78,
       "reviewedAddition": false,
       "selected": true
     },
     {
       "cns5Id": null,
-      "distancePc": 5.113421607145904,
+      "distancePc": 5.1106125229332635,
       "distanceSigmaPcLinearized": null,
-      "id": "10pc-0115",
+      "id": "10pc-0116",
       "rank": 79,
       "reviewedAddition": false,
       "selected": true
     },
     {
       "cns5Id": null,
-      "distancePc": 5.12904014503238,
+      "distancePc": 5.128663963941825,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0114",
       "rank": 80,
@@ -1854,10 +1854,19 @@
     },
     {
       "cns5Id": null,
+      "distancePc": 5.128687196574758,
+      "distanceSigmaPcLinearized": null,
+      "id": "10pc-0113",
+      "rank": 81,
+      "reviewedAddition": false,
+      "selected": true
+    },
+    {
+      "cns5Id": null,
       "distancePc": 5.129520389761065,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0117",
-      "rank": 81,
+      "rank": 82,
       "reviewedAddition": false,
       "selected": true
     },
@@ -1866,15 +1875,6 @@
       "distancePc": 5.144215589844763,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0118",
-      "rank": 82,
-      "reviewedAddition": false,
-      "selected": true
-    },
-    {
-      "cns5Id": null,
-      "distancePc": 5.150578867199448,
-      "distanceSigmaPcLinearized": null,
-      "id": "10pc-0113",
       "rank": 83,
       "reviewedAddition": false,
       "selected": true
@@ -1953,7 +1953,7 @@
     },
     {
       "cns5Id": null,
-      "distancePc": 5.516541545742391,
+      "distancePc": 5.5161459547259435,
       "distanceSigmaPcLinearized": null,
       "id": "10pc-0129",
       "rank": 92,
@@ -11073,7 +11073,7 @@
           "constellation"
         ],
         "recordId": "* alf Cen A",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component alpha-centauri-a; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11140,6 +11140,28 @@
       "status": "higher-curation nearest-100 override"
     },
     {
+      "gaiaDr4Parallax": {
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.995352133728672,
+        "previousValues": {
+          "absolute_mag": "1.42",
+          "astrometry_ref": "2007A&A...474..653V",
+          "parallax_error_mas": "1.58",
+          "parallax_mas": "379.21",
+          "vx_kms": "14.960",
+          "vy_kms": "0.257",
+          "vz_kms": "-11.344",
+          "x_pc": "-1.770640",
+          "y_pc": "-1.914144",
+          "z_pc": "-0.407875"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 380.6693 +/- 0.0284 mas (Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-05 (nearest_stars_dynamics Sirius; agrees with Hipparcos 2007 within 0.92 sigma)",
+        "replaced": {
+          "bibcode": "2007A&A...474..653V",
+          "errorMas": "1.58",
+          "parallaxMas": 379.21
+        }
+      },
       "id": "sirius-a",
       "sharedObjectAdoption": {
         "fields": [
@@ -11168,7 +11190,7 @@
           "radial_velocity_kms"
         ],
         "recordId": "* alf CMa",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component sirius-a; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11232,7 +11254,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "compact-system:luyten-726-8-a",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact Luyten 726-8 A component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11283,7 +11305,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "compact-system:luyten-726-8-b",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact Luyten 726-8 B component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11387,7 +11409,7 @@
           "age_gyr"
         ],
         "recordId": "* eps Eri",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component epsilon-eridani; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11468,7 +11490,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 A",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "EZ Aquarii A retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11594,7 +11616,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 B",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "EZ Aquarii B retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11728,7 +11750,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 C",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "EZ Aquarii C retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11837,11 +11859,11 @@
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0029",
+      "id": "10pc-0030",
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0030",
+      "id": "10pc-0029",
       "status": "higher-curation nearest-100 override"
     },
     {
@@ -11884,7 +11906,7 @@
           "age_gyr"
         ],
         "recordId": "* alf CMi",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component 10pc-0031; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11966,6 +11988,14 @@
       "status": "higher-curation nearest-100 override"
     },
     {
+      "id": "10pc-0042",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
+      "id": "10pc-0043",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
       "id": "10pc-0040",
       "status": "higher-curation nearest-100 override"
     },
@@ -12020,7 +12050,7 @@
           "radial_velocity_kms"
         ],
         "recordId": "* tau Cet",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component 10pc-0044; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12073,14 +12103,6 @@
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0042",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
-      "id": "10pc-0043",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
       "id": "10pc-0049",
       "status": "higher-curation nearest-100 override"
     },
@@ -12106,7 +12128,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 825 / AX Mic / HIP 105090 / Lacaille 8760",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 825 / AX Mic / HIP 105090 / Lacaille 8760, Gaia DR3 6583272171336048640; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12165,10 +12187,6 @@
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0062",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
       "id": "10pc-0064",
       "status": "higher-curation nearest-100 override"
     },
@@ -12177,11 +12195,15 @@
       "status": "higher-curation nearest-100 override"
     },
     {
+      "id": "10pc-0065",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
       "id": "10pc-0061",
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0065",
+      "id": "10pc-0062",
       "status": "higher-curation nearest-100 override"
     },
     {
@@ -12198,7 +12220,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0066",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact V577 Mon A component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12294,7 +12316,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0067",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact V577 Mon B component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12389,6 +12411,10 @@
       "status": "higher-curation nearest-100 override"
     },
     {
+      "id": "10pc-0076",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
       "id": "10pc-0074",
       "sharedObjectAdoption": {
         "fields": [
@@ -12402,7 +12428,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0074",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact FL Vir A component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12494,14 +12520,6 @@
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0076",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
-      "id": "10pc-0077",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
       "id": "10pc-0075",
       "sharedObjectAdoption": {
         "fields": [
@@ -12515,7 +12533,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0075",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact FL Vir B component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12607,6 +12625,10 @@
       "status": "higher-curation nearest-100 override"
     },
     {
+      "id": "10pc-0077",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
       "id": "10pc-0080",
       "sharedObjectAdoption": {
         "fields": [
@@ -12614,7 +12636,7 @@
           "mass_solar"
         ],
         "recordId": "GJ 687 / HIP 86162",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 687 / HIP 86162, Gaia DR3 1637645127018395776; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12688,7 +12710,7 @@
           "absolute_mag"
         ],
         "recordId": "compact-system:10pc-0089",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact GJ 1245 B component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12776,14 +12798,6 @@
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0090",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
-      "id": "10pc-0091",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
       "id": "10pc-0087",
       "sharedObjectAdoption": {
         "fields": [
@@ -12800,7 +12814,7 @@
           "luminosity_solar"
         ],
         "recordId": "compact-system:10pc-0087",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact GJ 1245 A component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12929,7 +12943,7 @@
           "luminosity_solar"
         ],
         "recordId": "compact-system:10pc-0088",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact GJ 1245 C component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13042,6 +13056,14 @@
       "status": "higher-curation nearest-100 override"
     },
     {
+      "id": "10pc-0090",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
+      "id": "10pc-0091",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
       "id": "10pc-0096",
       "status": "higher-curation nearest-100 override"
     },
@@ -13064,7 +13086,7 @@
           "absolute_mag"
         ],
         "recordId": "GJ 412 A / BD+44 2051 A",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 412 A / BD+44 2051 A, Gaia DR3 778947814402602752; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13102,7 +13124,7 @@
           "absolute_mag"
         ],
         "recordId": "GJ 412 B / WX UMa",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact individual GJ 412 B / WX UMa, Gaia DR3 778947608243864320; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13150,11 +13172,11 @@
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0109",
+      "id": "10pc-0111",
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0111",
+      "id": "10pc-0109",
       "status": "higher-curation nearest-100 override"
     },
     {
@@ -13162,15 +13184,19 @@
       "status": "higher-curation nearest-100 override"
     },
     {
-      "id": "10pc-0116",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
       "id": "10pc-0115",
       "status": "higher-curation nearest-100 override"
     },
     {
+      "id": "10pc-0116",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
       "id": "10pc-0114",
+      "status": "higher-curation nearest-100 override"
+    },
+    {
+      "id": "10pc-0113",
       "status": "higher-curation nearest-100 override"
     },
     {
@@ -13208,7 +13234,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Aql",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component 10pc-0117; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13264,10 +13290,6 @@
     },
     {
       "id": "10pc-0118",
-      "status": "higher-curation nearest-100 override"
-    },
-    {
-      "id": "10pc-0113",
       "status": "higher-curation nearest-100 override"
     },
     {
@@ -18051,7 +18073,7 @@
           "constellation"
         ],
         "recordId": "* e Eri",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-0843; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -18550,7 +18572,7 @@
           "metallicity_kind"
         ],
         "recordId": "* del Pav",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-4994; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -28309,7 +28331,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet Hyi",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-0125; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -31004,7 +31026,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Lyr",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-4607; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -31212,7 +31234,7 @@
           "age_gyr"
         ],
         "recordId": "* alf PsA",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-5665; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -34347,7 +34369,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "* pi.03 Ori",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-1208; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -40088,7 +40110,7 @@
           "constellation"
         ],
         "recordId": "* zet Tuc",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-0102; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -42638,7 +42660,7 @@
           "radius_solar"
         ],
         "recordId": "* 41 Ara",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact named catalog object * 41 Ara / HIP 84720 / HD 156274; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -46047,7 +46069,7 @@
           "constellation"
         ],
         "recordId": "* gam Lep",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-1427; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -46541,7 +46563,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* del Eri",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-0938; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -47902,7 +47924,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Com",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-3247; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -49517,7 +49539,7 @@
           "constellation"
         ],
         "recordId": "* gam Pav",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-5277; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -66014,7 +66036,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Gem",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-1912; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -81728,7 +81750,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Leo",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-2899; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -88095,7 +88117,7 @@
           "constellation"
         ],
         "recordId": "* gam Ser",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-3922; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -88479,7 +88501,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Boo",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-3517; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -90691,7 +90713,7 @@
           "age_gyr"
         ],
         "recordId": "* eta Boo",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-3442; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -97236,7 +97258,7 @@
           "age_gyr"
         ],
         "recordId": "* zet Dor",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact named catalog object * zet Dor / HIP 23693 / HD 33262; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -101823,7 +101845,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* del Cap",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-5370; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -102211,7 +102233,7 @@
           "metallicity_kind"
         ],
         "recordId": "HD 97101",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact named catalog object HD 97101 / HIP 54646 / HD 97101; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -107151,7 +107173,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* gam Vir",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-3135; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -115327,7 +115349,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet TrA",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-3915; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -129462,7 +129484,7 @@
           "temperature_k"
         ],
         "recordId": "HD 36003",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact named catalog object HD 36003 / HIP 25623 / HD 36003; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -145435,7 +145457,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* tet UMa",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-2366; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -149976,7 +149998,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet Aql",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-4929; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -152075,7 +152097,7 @@
           "constellation"
         ],
         "recordId": "* iot Psc",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Reviewed catalog object/component cns5-5836; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -153737,7 +153759,7 @@
           "age_gyr"
         ],
         "recordId": "HD 166",
-        "reviewSha256": "e0c272bcde47bbce77ad80e16a132fdf5dfe763edd8d9bef3782e8415a02f68b",
+        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
         "scope": "Exact named catalog object HD 166 / HIP 544 / HD 166; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -157839,7 +157861,7 @@
   "reviewedComponentPropertiesSha256": "31eecf2eca90f0d17c11254a4e37fb3d70e5a1e2a57ec5db12731e069d48a261",
   "reviewedMembershipExclusionsSha256": "90729a1d4bd511cd46b95012a5e9bae55da6d73682dfbf579da53caac6fa4327",
   "schemaVersion": 1,
-  "sharedEnrichmentManifestSha256": "e8bfa3d82070f64dc0f059d0026d81723b16495e29b74ee42543c99fa5b3c76b",
+  "sharedEnrichmentManifestSha256": "6d2021df499d7668fa9098083bfd9ac290312a503ab1ddaa90eb4dab7b84557b",
   "sourceManifestSha256": "61fbe62f6f4254e5e0b4a1ce1d57036874c47a0b6c8d8adb9b266a535423483d",
   "sources": [
     {

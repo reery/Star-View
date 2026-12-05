@@ -323,6 +323,20 @@
       ]
     },
     {
+      "id": "gaia-bh27-system",
+      "name": "Gaia BH27",
+      "components": [
+        {
+          "starId": "gaia-bh27",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-bh27-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "gaia-bh3-system",
       "name": "Gaia BH3",
       "components": [

@@ -284,7 +284,7 @@
     {
      "name": "Sirius",
      "value": -1.47,
-     "distance_pc": 2.639,
+     "distance_pc": 2.627,
      "constellation": "Canis Major",
      "object": {
       "catalog": "nearest-1000",
@@ -2854,7 +2854,7 @@
       },
       {
        "name": "Luyten 726-8 A",
-       "distance_pc": 2.689,
+       "distance_pc": 2.697,
        "constellation": "Cetus",
        "object": {
         "catalog": "nearest-1000",
@@ -2889,23 +2889,23 @@
        }
       },
       {
-       "name": "61 Cyg A",
-       "distance_pc": 3.497,
-       "constellation": "Cygnus",
-       "object": {
-        "catalog": "nearest-1000",
-        "id": "10pc-0029",
-        "designation": "HIP 104214"
-       }
-      },
-      {
        "name": "61 Cyg B",
-       "distance_pc": 3.497,
+       "distance_pc": 3.496,
        "constellation": "Cygnus",
        "object": {
         "catalog": "nearest-1000",
         "id": "10pc-0030",
         "designation": "HIP 104217"
+       }
+      },
+      {
+       "name": "61 Cyg A",
+       "distance_pc": 3.496,
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "nearest-1000",
+        "id": "10pc-0029",
+        "designation": "HIP 104214"
        }
       },
       {
@@ -3038,7 +3038,7 @@
      "entries": [
       {
        "name": "Sirius A",
-       "distance_pc": 2.639,
+       "distance_pc": 2.627,
        "constellation": "Canis Major",
        "object": {
         "catalog": "western-constellation-stars",
@@ -3654,7 +3654,7 @@
      "entries": [
       {
        "name": "Sirius B",
-       "distance_pc": 2.639,
+       "distance_pc": 2.627,
        "constellation": "Canis Major",
        "object": {
         "catalog": "western-constellation-stars",
@@ -3740,7 +3740,7 @@
       },
       {
        "name": "Epsilon Indi Ba",
-       "distance_pc": 3.695,
+       "distance_pc": 3.638,
        "constellation": "Indus",
        "object": {
         "catalog": "nearest-1000",
@@ -3933,6 +3933,16 @@
      "title": "Black holes",
      "entries": [
       {
+       "name": "Gaia BH27",
+       "distance_pc": 129.4,
+       "constellation": "Hercules",
+       "object": {
+        "catalog": "compact-remnants",
+        "id": "gaia-bh27",
+        "designation": null
+       }
+      },
+      {
        "name": "Gaia BH21",
        "distance_pc": 199.2,
        "constellation": "Fornax",
@@ -3969,16 +3979,6 @@
        "object": {
         "catalog": "compact-remnants",
         "id": "gaia-bh12",
-        "designation": null
-       }
-      },
-      {
-       "name": "Gaia BH3",
-       "distance_pc": 590.6,
-       "constellation": "Aquila",
-       "object": {
-        "catalog": "compact-remnants",
-        "id": "gaia-bh3",
         "designation": null
        }
       }
@@ -4358,7 +4358,7 @@
     {
      "name": "61 Cyg A",
      "value": 5.28,
-     "distance_pc": 3.497,
+     "distance_pc": 3.496,
      "constellation": "Cygnus",
      "object": {
       "catalog": "nearest-1000",

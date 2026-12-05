@@ -1,0 +1,607 @@
+{
+ "schemaVersion": 1,
+ "decidedOn": "2026-12-05",
+ "pilotReport": "nearby-systems-20261205.json",
+ "decision": "Adopt the Gaia DR4 resolved-pair parallax, corrected by the primary's tentative_parallax_bias, for both members of eps Ind B, EI Cnc and SCR J1845-6357, and after review for Kruger 60 and Luyten 726-8. EI Cnc B's single-star DR4 parallax of 2026-12-03 is superseded by the pair value. Refresh the nearest-100 catalog from nearest_stars_dynamics where it is at least 20% more precise (user decision, 2026-12-05); 61 Cyg A's DR4 parallax of 2026-12-03 is superseded by the system value.",
+ "scope": "Parallax only. The sky direction and proper motion stay; the position is moved along the line of sight to 1000 / parallax, the transverse velocity and absolute magnitude follow the new distance, and the replaced parallax is kept in provenance.",
+ "objects": [
+  {
+   "starIds": [
+    "10pc-0029"
+   ],
+   "name": "61 Cyg A",
+   "set": "nearest_stars_dynamics 61 Cyg",
+   "dr3SourceId": "1872046609345556480",
+   "dr4SourceId": "1872046574983497216",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model of 61 Cyg B",
+   "parallaxMas": 286.141,
+   "parallaxErrorMas": 0.0133,
+   "publishedParallaxMas": 286.141,
+   "tentativeParallaxBiasMas": -0.0521,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.48,
+   "agreesWithReplacedSigma": 2.38,
+   "replaces": {
+    "parallaxMas": 285.9949,
+    "parallaxErrorMas": 0.0599,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   },
+   "supersedes": "2026-12-03"
+  },
+  {
+   "starIds": [
+    "10pc-0030"
+   ],
+   "name": "61 Cyg B",
+   "set": "nearest_stars_dynamics 61 Cyg",
+   "dr3SourceId": "1872046574983497216",
+   "dr4SourceId": "1872046574983497216",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model",
+   "parallaxMas": 286.141,
+   "parallaxErrorMas": 0.0133,
+   "publishedParallaxMas": 286.141,
+   "tentativeParallaxBiasMas": -0.0521,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.48,
+   "agreesWithReplacedSigma": 4.26,
+   "replaces": {
+    "parallaxMas": 286.0054,
+    "parallaxErrorMas": 0.0289,
+    "astrometryRef": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0042"
+   ],
+   "name": "Epsilon Indi Ba",
+   "set": "resolved pair eps Ind B",
+   "dr3SourceId": "6412596012146801152",
+   "dr4SourceId": "6412596012147286784",
+   "identityRule": "rule 2 (primary); pair member",
+   "astrometryOrigin": "nss_resolved_pair DiverseJerk with 6412596012148550528",
+   "parallaxMas": 274.9082,
+   "parallaxErrorMas": 0.3034,
+   "publishedParallaxMas": 274.8596,
+   "tentativeParallaxBiasMas": -0.0486,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 5.64,
+   "replaces": {
+    "parallaxMas": 270.658,
+    "parallaxErrorMas": 0.6896,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0043"
+   ],
+   "name": "Epsilon Indi Bb",
+   "set": "resolved pair eps Ind B",
+   "dr3SourceId": "6412596012146801152",
+   "dr4SourceId": "6412596012148550528",
+   "identityRule": "pair member of the rule 2 primary",
+   "astrometryOrigin": "nss_resolved_pair DiverseJerk with 6412596012147286784",
+   "parallaxMas": 274.9082,
+   "parallaxErrorMas": 0.3034,
+   "publishedParallaxMas": 274.8596,
+   "tentativeParallaxBiasMas": -0.0486,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 5.64,
+   "replaces": {
+    "parallaxMas": 270.658,
+    "parallaxErrorMas": 0.6896,
+    "astrometryRef": "FROM:epsIndB; FROM:GJ845B"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0061"
+   ],
+   "name": "Kruger 60 A",
+   "set": "resolved pair Kruger 60",
+   "dr3SourceId": "2007876324466455040",
+   "dr4SourceId": "2007876324466455040",
+   "identityRule": "rule 2 (primary); pair member",
+   "astrometryOrigin": "nss_resolved_pair ResolvedPairJerk with 2007876324472098432",
+   "parallaxMas": 247.1034,
+   "parallaxErrorMas": 0.0744,
+   "publishedParallaxMas": 247.0466,
+   "tentativeParallaxBiasMas": -0.0568,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.52,
+   "agreesWithReplacedSigma": -12.63,
+   "replaces": {
+    "parallaxMas": 249.3926,
+    "parallaxErrorMas": 0.1653,
+    "astrometryRef": "2018yCat.1345....0G"
+   },
+   "review": "DR2 fitted each star alone (A 249.39 +/- 0.17, B 249.97 +/- 0.74 mas) and DR3 published no parallax for either. The DR4 pair solution models the 44-year orbit's curvature (jerk). It agrees with Hipparcos 2007 (249.94 +/- 1.87 mas) and Hipparcos 1997 (249.52 +/- 3.03 mas) within 1.5 sigma, and with DPAC's own jerk refits of A and B in nearest_stars_dynamics. Adopted under the rule approved on 2026-12-03 (DR4 agrees with Hipparcos within 3 sigma)."
+  },
+  {
+   "starIds": [
+    "10pc-0062"
+   ],
+   "name": "DO Cep",
+   "set": "resolved pair Kruger 60",
+   "dr3SourceId": "2007876324472098432",
+   "dr4SourceId": "2007876324472098432",
+   "identityRule": "pair member of the rule 2 primary",
+   "astrometryOrigin": "nss_resolved_pair ResolvedPairJerk with 2007876324466455040",
+   "parallaxMas": 247.1034,
+   "parallaxErrorMas": 0.0744,
+   "publishedParallaxMas": 247.0466,
+   "tentativeParallaxBiasMas": -0.0568,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.52,
+   "agreesWithReplacedSigma": -3.84,
+   "replaces": {
+    "parallaxMas": 249.9668,
+    "parallaxErrorMas": 0.7414,
+    "astrometryRef": "2018yCat.1345....0G"
+   },
+   "review": "DR2 fitted each star alone (A 249.39 +/- 0.17, B 249.97 +/- 0.74 mas) and DR3 published no parallax for either. The DR4 pair solution models the 44-year orbit's curvature (jerk). It agrees with Hipparcos 2007 (249.94 +/- 1.87 mas) and Hipparcos 1997 (249.52 +/- 3.03 mas) within 1.5 sigma, and with DPAC's own jerk refits of A and B in nearest_stars_dynamics. Adopted under the rule approved on 2026-12-03 (DR4 agrees with Hipparcos within 3 sigma)."
+  },
+  {
+   "starIds": [
+    "10pc-0063"
+   ],
+   "name": "SCR J1845-6357 A",
+   "set": "resolved pair SCR J1845-6357",
+   "dr3SourceId": "6439125097427143808",
+   "dr4SourceId": "6439125097427143808",
+   "identityRule": "rule 2 (primary); pair member",
+   "astrometryOrigin": "nss_resolved_pair DiverseJerk with 6439125097428575360",
+   "parallaxMas": 249.7118,
+   "parallaxErrorMas": 0.0331,
+   "publishedParallaxMas": 249.6549,
+   "tentativeParallaxBiasMas": -0.057,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 0.34,
+   "replaces": {
+    "parallaxMas": 249.6651,
+    "parallaxErrorMas": 0.133,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0064"
+   ],
+   "name": "SCR J1845-6357 B",
+   "set": "resolved pair SCR J1845-6357",
+   "dr3SourceId": null,
+   "dr4SourceId": "6439125097428575360",
+   "identityRule": "pair member of the rule 2 primary",
+   "astrometryOrigin": "nss_resolved_pair DiverseJerk with 6439125097427143808",
+   "parallaxMas": 249.7118,
+   "parallaxErrorMas": 0.0331,
+   "publishedParallaxMas": 249.6549,
+   "tentativeParallaxBiasMas": -0.057,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 0.34,
+   "replaces": {
+    "parallaxMas": 249.6651,
+    "parallaxErrorMas": 0.133,
+    "astrometryRef": "FROM:SCRJ1845-6357A; FROM:SCRJ1845-6357"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0066"
+   ],
+   "name": "V577 Mon A",
+   "set": "nearest_stars_dynamics Ross 614",
+   "dr3SourceId": null,
+   "dr4SourceId": "3117120863523946368",
+   "identityRule": "reviewed system member",
+   "astrometryOrigin": "nearest_stars_dynamics jrk model",
+   "parallaxMas": 245.6879,
+   "parallaxErrorMas": 0.4156,
+   "publishedParallaxMas": 245.6879,
+   "tentativeParallaxBiasMas": -0.0698,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 1.07,
+   "agreesWithReplacedSigma": 2.79,
+   "replaces": {
+    "parallaxMas": 242.9659,
+    "parallaxErrorMas": 0.8833,
+    "astrometryRef": "2018yCat.1345....0G"
+   },
+   "keepVelocity": true
+  },
+  {
+   "starIds": [
+    "10pc-0067"
+   ],
+   "name": "V577 Mon B",
+   "set": "nearest_stars_dynamics Ross 614",
+   "dr3SourceId": null,
+   "dr4SourceId": "3117120863523946368",
+   "identityRule": "reviewed system member",
+   "astrometryOrigin": "nearest_stars_dynamics jrk model of V577 Mon A",
+   "parallaxMas": 245.6879,
+   "parallaxErrorMas": 0.4156,
+   "publishedParallaxMas": 245.6879,
+   "tentativeParallaxBiasMas": -0.0698,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 1.07,
+   "agreesWithReplacedSigma": 2.79,
+   "replaces": {
+    "parallaxMas": 242.9659,
+    "parallaxErrorMas": 0.8833,
+    "astrometryRef": "FROM:Ross614A"
+   },
+   "keepVelocity": true
+  },
+  {
+   "starIds": [
+    "10pc-0074"
+   ],
+   "name": "FL Vir A",
+   "set": "nearest_stars_dynamics Wolf 424",
+   "dr3SourceId": null,
+   "dr4SourceId": "3902874650602495232",
+   "identityRule": "reviewed system member",
+   "astrometryOrigin": "nearest_stars_dynamics jrk model",
+   "parallaxMas": 228.9139,
+   "parallaxErrorMas": 0.0453,
+   "publishedParallaxMas": 228.9139,
+   "tentativeParallaxBiasMas": -0.0642,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -4.29,
+   "replaces": {
+    "parallaxMas": 231.1185,
+    "parallaxErrorMas": 0.5119,
+    "astrometryRef": "2020yCat.1350....0G"
+   },
+   "keepVelocity": true
+  },
+  {
+   "starIds": [
+    "10pc-0075"
+   ],
+   "name": "FL Vir B",
+   "set": "nearest_stars_dynamics Wolf 424",
+   "dr3SourceId": null,
+   "dr4SourceId": "3902874650602495232",
+   "identityRule": "reviewed system member",
+   "astrometryOrigin": "nearest_stars_dynamics jrk model of FL Vir A",
+   "parallaxMas": 228.9139,
+   "parallaxErrorMas": 0.0453,
+   "publishedParallaxMas": 228.9139,
+   "tentativeParallaxBiasMas": -0.0642,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 11.6,
+   "replaces": {
+    "parallaxMas": 223.4775,
+    "parallaxErrorMas": 0.4665,
+    "astrometryRef": "2020yCat.1350....0G"
+   },
+   "keepVelocity": true
+  },
+  {
+   "starIds": [
+    "10pc-0087"
+   ],
+   "name": "GJ 1245 A",
+   "set": "nearest_stars_dynamics GJ 1245",
+   "dr3SourceId": "2079074130463898624",
+   "dr4SourceId": "2079073928612821760",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model of GJ 1245 B",
+   "parallaxMas": 214.7098,
+   "parallaxErrorMas": 0.0072,
+   "publishedParallaxMas": 214.7098,
+   "tentativeParallaxBiasMas": -0.0537,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 2.75,
+   "replaces": {
+    "parallaxMas": 213.1329,
+    "parallaxErrorMas": 0.5737,
+    "astrometryRef": "2018yCat.1345....0G"
+   },
+   "keepVelocity": true
+  },
+  {
+   "starIds": [
+    "10pc-0088"
+   ],
+   "name": "GJ 1245 C",
+   "set": "nearest_stars_dynamics GJ 1245",
+   "dr3SourceId": "2079074130463898624",
+   "dr4SourceId": "2079073928612821760",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model of GJ 1245 B",
+   "parallaxMas": 214.7098,
+   "parallaxErrorMas": 0.0072,
+   "publishedParallaxMas": 214.7098,
+   "tentativeParallaxBiasMas": -0.0537,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 2.75,
+   "replaces": {
+    "parallaxMas": 213.1329,
+    "parallaxErrorMas": 0.5737,
+    "astrometryRef": "FROM:GJ1245A"
+   },
+   "keepVelocity": true
+  },
+  {
+   "starIds": [
+    "10pc-0089"
+   ],
+   "name": "GJ 1245 B",
+   "set": "nearest_stars_dynamics GJ 1245",
+   "dr3SourceId": "2079073928612821760",
+   "dr4SourceId": "2079073928612821760",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model",
+   "parallaxMas": 214.7098,
+   "parallaxErrorMas": 0.0072,
+   "publishedParallaxMas": 214.7098,
+   "tentativeParallaxBiasMas": -0.0537,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 2.81,
+   "replaces": {
+    "parallaxMas": 214.5745,
+    "parallaxErrorMas": 0.0476,
+    "astrometryRef": "2020yCat.1350....0G"
+   },
+   "keepVelocity": true
+  },
+  {
+   "starIds": [
+    "10pc-0111"
+   ],
+   "name": "DY Eri",
+   "set": "nearest_stars_dynamics DY Eri",
+   "dr3SourceId": "3195919254111314816",
+   "dr4SourceId": "3195919254111314816",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics jrk model",
+   "parallaxMas": 199.6258,
+   "parallaxErrorMas": 0.0132,
+   "publishedParallaxMas": 199.6258,
+   "tentativeParallaxBiasMas": -0.0673,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 2.47,
+   "replaces": {
+    "parallaxMas": 199.4516,
+    "parallaxErrorMas": 0.0692,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0113"
+   ],
+   "name": "EI Cnc A",
+   "set": "resolved pair EI Cnc",
+   "dr3SourceId": "660597997696173440",
+   "dr4SourceId": "660597997696173440",
+   "identityRule": "rule 2 (primary); pair member",
+   "astrometryOrigin": "nss_resolved_pair ResolvedPairJerk with 660597997697274752",
+   "parallaxMas": 194.973,
+   "parallaxErrorMas": 0.0192,
+   "publishedParallaxMas": 194.9014,
+   "tentativeParallaxBiasMas": -0.0716,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 6.67,
+   "replaces": {
+    "parallaxMas": 194.1443,
+    "parallaxErrorMas": 0.1228,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0114"
+   ],
+   "name": "EI Cnc B",
+   "set": "resolved pair EI Cnc",
+   "dr3SourceId": "660597997697274752",
+   "dr4SourceId": "660597997697274752",
+   "identityRule": "pair member of the rule 2 primary",
+   "astrometryOrigin": "nss_resolved_pair ResolvedPairJerk with 660597997696173440",
+   "parallaxMas": 194.973,
+   "parallaxErrorMas": 0.0192,
+   "publishedParallaxMas": 194.9014,
+   "tentativeParallaxBiasMas": -0.0716,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -6.49,
+   "replaces": {
+    "parallaxMas": 196.2619,
+    "parallaxErrorMas": 0.1976,
+    "astrometryRef": "2020yCat.1350....0G"
+   },
+   "supersedes": "2026-12-03"
+  },
+  {
+   "starIds": [
+    "10pc-0115"
+   ],
+   "name": "70 Oph A",
+   "set": "nearest_stars_dynamics 70 Oph",
+   "dr3SourceId": "4468557611984384512",
+   "dr4SourceId": "4468557611977674496",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model of 70 Oph B",
+   "parallaxMas": 195.6772,
+   "parallaxErrorMas": 0.0178,
+   "publishedParallaxMas": 195.6772,
+   "tentativeParallaxBiasMas": -0.0473,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.26,
+   "agreesWithReplacedSigma": 0.56,
+   "replaces": {
+    "parallaxMas": 195.5674,
+    "parallaxErrorMas": 0.1964,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0116"
+   ],
+   "name": "70 Oph B",
+   "set": "nearest_stars_dynamics 70 Oph",
+   "dr3SourceId": "4468557611977674496",
+   "dr4SourceId": "4468557611977674496",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model",
+   "parallaxMas": 195.6772,
+   "parallaxErrorMas": 0.0178,
+   "publishedParallaxMas": 195.6772,
+   "tentativeParallaxBiasMas": -0.0473,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": -1.26,
+   "agreesWithReplacedSigma": -0.7,
+   "replaces": {
+    "parallaxMas": 195.8563,
+    "parallaxErrorMas": 0.2535,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "10pc-0129"
+   ],
+   "name": "Stein 2051 B",
+   "set": "nearest_stars_dynamics Stein 2051 B",
+   "dr3SourceId": "470826482637310848",
+   "dr4SourceId": "470826482637310848",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics acc model",
+   "parallaxMas": 181.286,
+   "parallaxErrorMas": 0.0086,
+   "publishedParallaxMas": 181.286,
+   "tentativeParallaxBiasMas": -0.0516,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 0.59,
+   "replaces": {
+    "parallaxMas": 181.273,
+    "parallaxErrorMas": 0.0203,
+    "astrometryRef": "2020yCat.1350....0G"
+   }
+  },
+  {
+   "starIds": [
+    "hip-32349",
+    "sirius-a"
+   ],
+   "name": "Sirius A",
+   "set": "nearest_stars_dynamics Sirius",
+   "dr3SourceId": null,
+   "dr4SourceId": "2947050466531873024",
+   "identityRule": "reviewed system member",
+   "astrometryOrigin": "nearest_stars_dynamics jrk model of Sirius B",
+   "parallaxMas": 380.6693,
+   "parallaxErrorMas": 0.0284,
+   "publishedParallaxMas": 380.6693,
+   "tentativeParallaxBiasMas": -0.0538,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.92,
+   "agreesWithReplacedSigma": 0.92,
+   "replaces": {
+    "parallaxMas": 379.21,
+    "parallaxErrorMas": 1.58,
+    "astrometryRef": "2007A&A...474..653V"
+   },
+   "positionParallaxMas": 378.9,
+   "velocityParallaxMas": 379.21,
+   "review": "Sirius A is too bright for Gaia; the DR4 jerk refit of Sirius B gives the system parallax. It agrees with Hipparcos 2007 (379.21 +/- 1.58 mas) within 0.9 sigma and with the replaced system value of Bond et al. 2017 (378.9 +/- 1.4 mas, a mean of ground-based and Hipparcos parallaxes) within 1.3 sigma. Bond et al.'s dynamical masses keep their scope at 378.9 mas."
+  },
+  {
+   "starIds": [
+    "luyten-726-8-a"
+   ],
+   "name": "Luyten 726-8 A",
+   "set": "resolved pair Luyten 726-8",
+   "dr3SourceId": "5140693571158739840",
+   "dr4SourceId": "5140693571158739840",
+   "identityRule": "rule 2 (primary); pair member",
+   "astrometryOrigin": "nss_resolved_pair DiverseJerk with 5140693571158946048",
+   "parallaxMas": 370.7326,
+   "parallaxErrorMas": 0.0329,
+   "publishedParallaxMas": 370.6689,
+   "tentativeParallaxBiasMas": -0.0637,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": 4.07,
+   "replaces": {
+    "parallaxMas": 367.7119,
+    "parallaxErrorMas": 0.7418,
+    "astrometryRef": "2020yCat.1350....0G"
+   },
+   "positionParallaxMas": 371.92,
+   "review": "The replaced system distance, 371.92 +/- 0.42 mas (Kervella et al. 2022, adopted by GRAVITY Collaboration 2024), is the weighted mean of the EDR3 parallaxes of A (367.71 +/- 0.74) and B (373.84 +/- 0.50), which disagree by 7 sigma (RUWE above 10). The DR4 pair solution fits the 26-year orbit with a jerk term and agrees with Kervella et al. 2016 (373.70 +/- 2.70 mas) within 1.1 sigma and with DPAC's own jerk refits of A and B. The published GRAVITY masses keep their scope at 371.92 mas; a 0.3% smaller parallax would raise them by 1%, inside their errors."
+  },
+  {
+   "starIds": [
+    "luyten-726-8-b"
+   ],
+   "name": "Luyten 726-8 B",
+   "set": "resolved pair Luyten 726-8",
+   "dr3SourceId": "5140693571158946048",
+   "dr4SourceId": "5140693571158946048",
+   "identityRule": "pair member of the rule 2 primary",
+   "astrometryOrigin": "nss_resolved_pair DiverseJerk with 5140693571158739840",
+   "parallaxMas": 370.7326,
+   "parallaxErrorMas": 0.0329,
+   "publishedParallaxMas": 370.6689,
+   "tentativeParallaxBiasMas": -0.0637,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": null,
+   "agreesWithReplacedSigma": -6.2,
+   "replaces": {
+    "parallaxMas": 373.8443,
+    "parallaxErrorMas": 0.5009,
+    "astrometryRef": "2020yCat.1350....0G"
+   },
+   "positionParallaxMas": 371.92,
+   "review": "The replaced system distance, 371.92 +/- 0.42 mas (Kervella et al. 2022, adopted by GRAVITY Collaboration 2024), is the weighted mean of the EDR3 parallaxes of A (367.71 +/- 0.74) and B (373.84 +/- 0.50), which disagree by 7 sigma (RUWE above 10). The DR4 pair solution fits the 26-year orbit with a jerk term and agrees with Kervella et al. 2016 (373.70 +/- 2.70 mas) within 1.1 sigma and with DPAC's own jerk refits of A and B. The published GRAVITY masses keep their scope at 371.92 mas; a 0.3% smaller parallax would raise them by 1%, inside their errors."
+  },
+  {
+   "starIds": [
+    "sirius-b"
+   ],
+   "name": "Sirius B",
+   "set": "nearest_stars_dynamics Sirius",
+   "dr3SourceId": "2947050466531873024",
+   "dr4SourceId": "2947050466531873024",
+   "identityRule": "nearest_stars_dynamics dr3_source_id",
+   "astrometryOrigin": "nearest_stars_dynamics jrk model",
+   "parallaxMas": 380.6693,
+   "parallaxErrorMas": 0.0284,
+   "publishedParallaxMas": 380.6693,
+   "tentativeParallaxBiasMas": -0.0538,
+   "ruwe": null,
+   "agreesWithHipparcosSigma": 0.92,
+   "agreesWithReplacedSigma": 26.52,
+   "replaces": {
+    "parallaxMas": 374.4896,
+    "parallaxErrorMas": 0.2313,
+    "astrometryRef": "2020yCat.1350....0G"
+   },
+   "positionParallaxMas": 378.9,
+   "velocityParallaxMas": 379.21,
+   "review": "Sirius A is too bright for Gaia; the DR4 jerk refit of Sirius B gives the system parallax. It agrees with Hipparcos 2007 (379.21 +/- 1.58 mas) within 0.9 sigma and with the replaced system value of Bond et al. 2017 (378.9 +/- 1.4 mas, a mean of ground-based and Hipparcos parallaxes) within 1.3 sigma. Bond et al.'s dynamical masses keep their scope at 378.9 mas."
+  }
+ ],
+ "held": []
+}

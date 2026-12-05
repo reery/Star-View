@@ -325,7 +325,7 @@ export function renderConstellationCard(root: HTMLElement, object: Star | null, 
     const link = document.createElement('a')
     link.href = source.url
     link.target = '_blank'
-    link.rel = 'noopener noreferrer'
+    link.rel = 'noreferrer'
     link.textContent = source.label
     return link
   }))

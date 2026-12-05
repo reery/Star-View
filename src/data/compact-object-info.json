@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-03",
+  "reviewedAt": "2026-12-05",
   "articles": {
     "psr-j0835m4510": {
       "name": "Vela Pulsar",
@@ -310,7 +310,7 @@
     "gaia-bh1-system": {
       "name": "Gaia BH1",
       "wikipedia": "https://en.wikipedia.org/wiki/Gaia_BH1",
-      "introduction": "is a black hole about 1,560 light-years away in Ophiuchus, circled by a Sun-like star. Found in 2022, it was the nearest known black hole until Gaia BH21 was announced in December 2026. The black hole, A, has about 9.3 solar masses; the star, B, is a G dwarf of 0.93 solar masses. The star is also known as Gaia DR3 4373465352415301632.",
+      "introduction": "is a black hole about 1,560 light-years away in Ophiuchus, circled by a Sun-like star. Found in 2022, it was the nearest known black hole until Gaia BH21 and Gaia BH27 were announced in December 2026. The black hole, A, has about 9.3 solar masses; the star, B, is a G dwarf of 0.93 solar masses. The star is also known as Gaia DR3 4373465352415301632.",
       "sections": [
         {
           "id": "1",
@@ -330,12 +330,12 @@
         "title": "ESA Gaia DR4: Black holes",
         "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
       },
-      "introduction": "is the nearest known black hole, about 650 light-years away in Fornax, and the first confirmed pairing of a black hole with a white dwarf. The black hole, A, has about 10 solar masses; its companion, B, is a white dwarf, also known as Gaia DR3 4967649197068254080 and GALEX J020835.5−372232.",
+      "introduction": "is the second-nearest known black hole after Gaia BH27, about 650 light-years away in Fornax, and the first confirmed pairing of a black hole with a white dwarf. The black hole, A, has about 10 solar masses; its companion, B, is a white dwarf, also known as Gaia DR3 4967649197068254080 and GALEX J020835.5−372232.",
       "sections": [
         {
           "id": "1",
           "title": "A record more than halved",
-          "text": "Gaia BH21 was announced on 2 December 2026 with Gaia’s fourth data release, one of 23 newly found black holes. At about 650 light-years it is less than half as far away as Gaia BH1, the record holder since 2022. Its 10 solar masses fit inside an event horizon only about 60 km across."
+          "text": "Gaia BH21 was announced on 2 December 2026 with Gaia’s fourth data release, one of 23 newly found black holes. At about 650 light-years it was less than half as far away as Gaia BH1, the record holder since 2022, and kept the record until Gaia BH27 was announced days later. Its 10 solar masses fit inside an event horizon only about 60 km across."
         },
         {
           "id": "2",
@@ -458,7 +458,7 @@
         "title": "Gaia Collaboration, Mazeh et al. 2026",
         "url": "https://arxiv.org/abs/2612.04279"
       },
-      "introduction": "is the fourth-nearest known black hole, about 1,790 light-years away in Canis Major, found in Gaia’s fourth data release in December 2026. The black hole, A, has about 9.4 solar masses; its companion, B, is a main-sequence star of 1.15 solar masses that circles it every 4.9 years. At magnitude 12.1 the star is the brightest companion of the 23 new Gaia black holes; it is also known as Gaia DR3 2898663433685425024.",
+      "introduction": "is the fifth-nearest known black hole, about 1,790 light-years away in Canis Major, found in Gaia’s fourth data release in December 2026. The black hole, A, has about 9.4 solar masses; its companion, B, is a main-sequence star of 1.15 solar masses that circles it every 4.9 years. At magnitude 12.1 the star is the brightest companion of the 23 new Gaia black holes; it is also known as Gaia DR3 2898663433685425024.",
       "sections": [
         {
           "id": "1",
@@ -604,12 +604,58 @@
         "title": "Gaia Collaboration, Mazeh et al. 2026",
         "url": "https://arxiv.org/abs/2612.04279"
       },
-      "introduction": "is the second-nearest known black hole after Gaia BH21, about 960 light-years away in Capricornus. It was announced with Gaia’s fourth data release in December 2026. The black hole, A, has about 8.1 solar masses; its companion, B, is a main-sequence star of 0.83 solar masses that circles it every 5.4 years, also known as Gaia DR3 6905816175086865792.",
+      "introduction": "is the third-nearest known black hole after Gaia BH27 and Gaia BH21, about 960 light-years away in Capricornus. It was announced with Gaia’s fourth data release in December 2026. The black hole, A, has about 8.1 solar masses; its companion, B, is a main-sequence star of 0.83 solar masses that circles it every 5.4 years, also known as Gaia DR3 6905816175086865792.",
       "sections": [
         {
           "id": "1",
           "title": "The widest loop on the sky",
           "text": "Because the system is so close, the star’s loop on the sky is the largest of the 23 new Gaia black holes: about 40 milliarcseconds across, the width of a one-euro coin seen from 120 km. The two bodies are on average 6.4 AU apart, between the orbits of Jupiter and Saturn."
+        }
+      ]
+    },
+    "gaia-bh27-system": {
+      "name": "Gaia BH27",
+      "source": {
+        "title": "El-Badry 2026",
+        "url": "https://arxiv.org/abs/2612.05617"
+      },
+      "introduction": "is the nearest known black hole, about 420 light-years away in Hercules. It was announced in December 2026, just after Gaia’s fourth data release. The black hole, A, has about 8.9 solar masses; its companion, B, is a small, fast-spinning magnetic white dwarf of 1.1 solar masses that circles it every 16.3 years, also known as Gaia DR3 4557629495620225792.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Too slow for Gaia alone",
+          "source": {
+            "title": "El-Badry 2026",
+            "url": "https://arxiv.org/abs/2612.05617"
+          },
+          "text": "Gaia watched the white dwarf for only 5.2 years, a third of one orbit, so its data alone could not pin down the period. The solution came from 26 years of ground-based sky surveys, from SDSS in 2000 to ZTF in 2026, and from the white dwarf’s own clock: its brightness rises and falls every 21.7 minutes, and each peak arrives more than an hour early or late as it swings toward and away from us."
+        },
+        {
+          "id": "2",
+          "title": "A star that should not be this faint",
+          "source": {
+            "title": "El-Badry 2026",
+            "url": "https://arxiv.org/abs/2612.05617"
+          },
+          "text": "A normal star of 9 solar masses would shine about 5,000 times as bright as the Sun and appear at magnitude 3.5, easy to see with the naked eye. Instead the system is a faint magnitude 18, and the dark partner gives off less than 3% of its light. A pair of black holes, or a black hole with a neutron star, is not ruled out, but a single black hole is the simplest explanation."
+        },
+        {
+          "id": "3",
+          "title": "Two white dwarfs in one",
+          "source": {
+            "title": "El-Badry 2026",
+            "url": "https://arxiv.org/abs/2612.05617"
+          },
+          "text": "The white dwarf is heavy, hot at about 16,300 K and smaller than Earth. It spins once every 21.7 minutes, has a magnetic field millions of times stronger than Earth’s and an atmosphere rich in carbon. Together these point to the merger of two white dwarfs, so the black hole may once have had two companions."
+        },
+        {
+          "id": "4",
+          "title": "A wobble seen from the ground",
+          "source": {
+            "title": "El-Badry 2026",
+            "url": "https://arxiv.org/abs/2612.05617"
+          },
+          "text": "The two bodies are about 13.8 AU apart, between the orbits of Saturn and Uranus. Seen from Earth, the white dwarf traces a loop about 0.19 arcseconds across, more than three times as wide as Gaia BH3’s and large enough for telescopes on the ground to follow. It is also the least luminous star known to orbit a black hole, and the two nearest black holes both have white-dwarf partners."
         }
       ]
     },

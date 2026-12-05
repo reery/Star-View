@@ -36,7 +36,7 @@ function sourceLink(source: InfoSource): HTMLAnchorElement {
   const link = document.createElement('a')
   link.href = source.url
   link.target = '_blank'
-  link.rel = 'noopener noreferrer'
+  link.rel = 'noreferrer'
   link.title = source.title
   return link
 }

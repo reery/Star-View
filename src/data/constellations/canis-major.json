@@ -211,19 +211,19 @@
       "magnitude_v": -1.44,
       "bayer": "α",
       "object": {
-        "x_pc": -1.77064,
-        "y_pc": -1.914144,
-        "z_pc": -0.407875,
-        "vx_kms": 14.96,
-        "vy_kms": 0.257,
-        "vz_kms": -11.344,
+        "x_pc": -1.76241,
+        "y_pc": -1.905247,
+        "z_pc": -0.405979,
+        "vx_kms": 14.924,
+        "vy_kms": 0.28,
+        "vz_kms": -11.295,
         "temperature_k": 9845.0,
         "mass_solar": 2.063,
         "luminosity_solar": 24.74,
         "radius_solar": 1.7144,
         "metallicity_dex": -0.1,
         "age_gyr": 0.242,
-        "absolute_mag": 1.42,
+        "absolute_mag": 1.43,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-32349",
@@ -231,15 +231,15 @@
         "constellation": "Canis Major",
         "spectral_type": "A0mA1Va",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Sirius system position and physical properties use Bond et al. (2017), including the adopted 378.9 mas parallax. The component offset is below this catalog's spatial precision. Motion: system motion shared by A and B; Hipparcos proper motion (SIMBAD HIP 32349; 2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. No binary orbital motion; Galactic conversion documented in README. Sirius A reviewed physical parameters from Bond et al. (2017). The radius is interferometric, the mass dynamical, and the luminosity and temperature use the adopted parallax. The age and bulk [Fe/H] are stellar-evolution model results; the bulk metallicity is used instead of Sirius A's diffusion-altered Am photospheric abundance. Full classification of Sirius A, including metallic-line morphology; Sirius B is separate.",
+        "notes": "Sirius system position and physical properties use Bond et al. (2017), including the adopted 378.9 mas parallax. The component offset is below this catalog's spatial precision. Motion: system motion shared by A and B; Hipparcos proper motion (SIMBAD HIP 32349; 2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. No binary orbital motion; Galactic conversion documented in README. Sirius A reviewed physical parameters from Bond et al. (2017). The radius is interferometric, the mass dynamical, and the luminosity and temperature use the adopted parallax. The age and bulk [Fe/H] are stellar-evolution model results; the bulk metallicity is used instead of Sirius A's diffusion-altered Am photospheric abundance. Full classification of Sirius A, including metallic-line morphology; Sirius B is separate. Parallax: reviewed Gaia DR4 value, replacing 379.21 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 32349"
         ],
         "raw_astrometry": {
           "ra_deg": 101.287155333,
           "dec_deg": -16.716115861,
-          "parallax_mas": 379.21,
-          "parallax_error_mas": 1.58,
+          "parallax_mas": 380.6693,
+          "parallax_error_mas": 0.0284,
           "pm_ra_cosdec_masyr": -546.01,
           "pm_ra_error_masyr": 1.33,
           "pm_dec_masyr": -1223.07,
@@ -247,7 +247,7 @@
           "radial_velocity_kms": -5.5,
           "radial_velocity_error_kms": 0.4,
           "epoch": 2000.0,
-          "astrometry_ref": "2007A&A...474..653V",
+          "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
           "radial_velocity_ref": "2006AstL...32..759G"
         }
       }
@@ -1214,7 +1214,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "ad0b399e3aa31e90d11259335c08c1540be75fce8854e18ebfcab3b01cbe3920"
+      "sha256": "7cd9323336b522a7232dfb34d28627316381b9b70946047e1ed12852e5f0e447"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

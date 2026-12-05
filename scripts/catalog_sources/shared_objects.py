@@ -36,6 +36,8 @@ def adopt_shared_object(row, provenance=None):
     # A reviewed Gaia DR4 parallax follows the bundle, whose astrometry it may replace.
     if row.get("parallax_mas"):
         gaia_dr4.adopt_parallax(row, provenance, match[1]["values"] if match else {})
+    if row.get("radial_velocity_kms"):
+        gaia_dr4.adopt_radial_velocity(row, provenance)
 
 
 def adopt_review(row, provenance, key, review):

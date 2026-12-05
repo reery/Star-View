@@ -48,11 +48,12 @@ export function relativeSpeedKmS(totalMass: number, axisAu: number, distanceAu: 
 export const fixedDigits = (smallest: number) => Math.max(0, 1 - Math.floor(Math.log10(smallest)))
 const fixed = (value: number, digits: number) => value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 
-/** Hours, days or years, picked by `scale`, so a time within an orbit shares the period's unit. */
+/** Hours, days or years, picked by `scale`, so a time within an orbit shares the period's unit and precision. */
 export function formatDuration(years: number, scale = years): string {
-  if (scale < 1 / 365.25) return `${number(years * 365.25 * 24)} hours`
-  if (scale < 1) return `${number(years * 365.25)} days`
-  return `${number(years)} years`
+  const [factor, unit] = scale < 1 / 365.25 ? [365.25 * 24, 'hours'] : scale < 1 ? [365.25, 'days'] : [1, 'years']
+  // Rounding to the period's third significant digit keeps float noise after a wrap, such as 1e-15, from printing as a long run of zeros.
+  const step = scale > 0 ? 10 ** (Math.floor(Math.log10(scale * factor)) - 2) : 0
+  return `${number(step ? Math.round(years * factor / step) * step : years * factor)} ${unit}`
 }
 
 export interface OrbitToolHost {
@@ -282,7 +283,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     source.hidden = !loaded
     if (!loaded) return
     const { orbit } = loaded
-    const reference = Object.assign(document.createElement('a'), { href: orbit.sourceUrl, target: '_blank', rel: 'noopener noreferrer', textContent: orbit.reference })
+    const reference = Object.assign(document.createElement('a'), { href: orbit.sourceUrl, target: '_blank', rel: 'noreferrer', textContent: orbit.reference })
     reference.title = orbit.catalog
     const modelled = loaded.masses.some(({ modelScope }) => modelScope !== null)
     source.replaceChildren(`${loaded.name}: orbit from `, reference, `, masses from the catalog${modelled ? ' (modelled, not measured)' : ''}.`

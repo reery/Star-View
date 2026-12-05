@@ -761,6 +761,39 @@
       ]
     },
     {
+      "systemId": "gaia-bh27-system",
+      "name": "Gaia BH27",
+      "orbits": [
+        {
+          "id": "gaia-bh27-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh27"
+          ],
+          "secondaryIds": [
+            "gaia-bh27-b"
+          ],
+          "periodYears": 16.27652292950034,
+          "semiMajorAxisAu": 13.83,
+          "eccentricity": 0.13,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "El-Badry 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.05617",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gaia-bh3-system",
       "name": "Gaia BH3",
       "orbits": [

@@ -1,0 +1,2 @@
+-- Gaia DR4 resolved-pair solutions of the reviewed nearby systems. Retrieved 2026-12-05 from https://gea.esac.esa.int/tap-server/tap/sync, CSV.
+SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id IN (2007876324466455040,5140693571158739840,6412596012147286784,6439125097427143808,660597997696173440)

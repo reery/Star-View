@@ -102,7 +102,7 @@ function specRow(spec: PlanetSpec, showDetailTooltip = true, showComparison = tr
       const link = document.createElement('a')
       link.href = spec.sourceUrl
       link.target = '_blank'
-      link.rel = 'noopener noreferrer'
+      link.rel = 'noreferrer'
       link.textContent = spec.value
       value.append(link)
     } else value.append(spec.value)

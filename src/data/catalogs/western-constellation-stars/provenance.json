@@ -161,8 +161,8 @@
     "inputSha256": {
       "catalog-work/star-systems/overlay-companions.json": "0155d05f01e61ef80496c0d515b35946c8e6dcdd06342bb7fa8eda653e39485b",
       "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-      "src/data/catalogs/nearest-1000/stars.csv": "61772588d5bba0664f94817543fe2683736507938a037fb8da8bb58cc6e817e9",
-      "src/data/catalogs/nearest-1000/provenance.json": "298ed7eae30f7c33fd82b3177f737d0adea1e30dc390fb78f224db64b1c6fe71",
+      "src/data/catalogs/nearest-1000/stars.csv": "a1fb08b196058a7d16dd8f394b3d02087973a4195991b9cb62ce1c2319648f96",
+      "src/data/catalogs/nearest-1000/provenance.json": "95d0147cf7e5c132b96ca761ed62b292797c83f1d84a2aa5d253705cf22606c1",
       "catalog-work/star-systems/overlay-individual-components.json": "b4fbcf92e682c639a11c5e488a378d43a0b43aaa10e0e8b16b2db70dc9a10741",
       "catalog-work/star-systems/msc-20260619-rigel.json": "0bc6740e8537705363c915a78b203822b46a9a31330f325f6b4a783091e40e97",
       "catalog-work/star-systems/msc-20260619.Readme": "d0906632b078a3b97b4e7247ad76830e2cc13bae6300ae145d69ce30a8e859b8"
@@ -24872,6 +24872,28 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "gaiaDr4Parallax": {
+        "replaced": {
+          "parallaxMas": 379.21,
+          "errorMas": "1.58",
+          "bibcode": "2007A&A...474..653V"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 380.6693 +/- 0.0284 mas (Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-05 (nearest_stars_dynamics Sirius; agrees with Hipparcos 2007 within 0.92 sigma)",
+        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "distanceScale": 0.995352133728672,
+        "previousValues": {
+          "parallax_mas": "379.21",
+          "parallax_error_mas": "1.58",
+          "astrometry_ref": "2007A&A...474..653V",
+          "x_pc": "-1.770640",
+          "y_pc": "-1.914144",
+          "z_pc": "-0.407875",
+          "vx_kms": "14.960",
+          "vy_kms": "0.257",
+          "vz_kms": "-11.344",
+          "absolute_mag": "1.42"
+        }
       },
       "brightStar": {
         "source": "nearest-neighbors",

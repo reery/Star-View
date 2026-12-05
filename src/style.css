@@ -891,6 +891,9 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .legal-notice address { margin-top: 8px; color: var(--ink); font-style: normal; }
 .legal-notice strong { color: var(--ink); font-weight: 500; }
 .star-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #ffffff40; flex-shrink: 0; }
+/* The map's black hole ring: a black center across half the dot. */
+.star-swatch[data-remnant="black_hole"] { position: relative; }
+.star-swatch[data-remnant="black_hole"]::after { content: ''; position: absolute; inset: 1.5px; border-radius: 50%; background: #000; }
 .catalog-name { font-size: 12px; font-weight: 500; min-width: 0; }
 .catalog-distance { color: var(--muted); font-size: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* The header sits outside the body's <details>, whose summary stays hidden: a summary may not contain buttons. The name is the toggle, and its hit area spans the identity row under the component buttons. */

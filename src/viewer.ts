@@ -591,9 +591,22 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   // A component of the visibility base's own system shares the base's place: the few hundred AU between them
   // (often inflated by separate parallaxes) would otherwise give a K dwarf companion a blinding magnitude near −10.
   // So does a star at the center of an extended base, which often copies its position (Sh 2-9 rated Alniyat at −41 mag).
-  const sharesBasePlace = (star: Star, base: Star) => base === visibilityBaseStar && (starSystems.has(base.id)
-    && starSystems.get(star.id) === starSystems.get(base.id) || isExtended(starsById.get(base.id)!.index) === 1
-    && Math.hypot(star.x_pc - base.x_pc, star.y_pc - base.y_pc, star.z_pc - base.z_pc) < EXTENDED_BASE_PLACE_PC)
+  // Close light asks for every object on each camera move, so the answers are kept until the base changes.
+  const sharedBasePlace = new Uint8Array(stars.length)
+  let sharedBasePlaceFor: Star | null = null
+  const sharesBasePlace = (index: number, base: Star) => {
+    if (base !== visibilityBaseStar) return false
+    if (sharedBasePlaceFor !== base) {
+      sharedBasePlaceFor = base
+      const system = starSystems.get(base.id)
+      const extended = isExtended(starsById.get(base.id)!.index) === 1
+      stars.forEach((star, other) => {
+        sharedBasePlace[other] = system !== undefined && starSystems.get(star.id) === system || extended
+          && Math.hypot(star.x_pc - base.x_pc, star.y_pc - base.y_pc, star.z_pc - base.z_pc) < EXTENDED_BASE_PLACE_PC ? 1 : 0
+      })
+    }
+    return sharedBasePlace[index] === 1
+  }
   const clusterLayer = clusterIndices.length > 0
     ? createStarClusterLayer(clusterIndices.map((index) => stars[index]!), starColorMode, glowOnlyClusters)
     : null
@@ -1286,7 +1299,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   /** The base and stars sharing its place show their absolute magnitude, as from 10 pc. */
   function closeBaseDistance(index: number, base: Vector3): number {
-    return (sharesBasePlace(stars[index]!, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
+    return (sharesBasePlace(index, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
   }
 
   /** Stars bright enough at the camera to adapt the eye. */
@@ -1637,7 +1650,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         )
         // A shared-position component has no usable viewing distance. Its
         // intrinsic display magnitude also keeps its name in the label budget.
-        apparentMagnitudes[index] = (distancePc === 0 || sharesBasePlace(star, visibilityBase)
+        apparentMagnitudes[index] = (distancePc === 0 || sharesBasePlace(index, visibilityBase)
           ? bandMagnitudes[index]!
           : apparentVisualMagnitude(bandMagnitudes[index]!, distancePc)) ?? Infinity
         if (visibilityBase === visibilityBaseStar && closeGains[index]! > 1) apparentMagnitudes[index] -= 2.5 * Math.log10(closeGains[index]!)
@@ -1663,7 +1676,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       // no fainter than a clear star; brighter sources keep their own brightness.
       const boosted = wavelengthBoost && wavelengthBand !== 'visible' && bandShown[index] === 1 && Number.isFinite(apparentMagnitudes[index]!)
       const magnitude = boosted ? Math.min(apparentMagnitudes[index]!, BAND_BOOST_MAGNITUDE) : apparentMagnitudes[index]!
-      const visibilityTier = sharesBasePlace(star, visibilityBase) ? 'base'
+      const visibilityTier = sharesBasePlace(index, visibilityBase) ? 'base'
         : mapVisibilityTier(star, visibilityBase, selectedId, stars[referenceIndex]!.id, magnitude, magnitudeLimit)
       const tier = boosted && visibilityTier === 'background' ? 'eligible' : visibilityTier
       const visible = isObjectMapVisible(

@@ -642,6 +642,31 @@
       },
       "note": "A main-sequence star whose motion reveals the unseen black hole. Mass from Gaia DR4 isochrone fitting, as adopted in the paper."
     },
+    "gaia-bh27-b": {
+      "hostId": "gaia-bh27",
+      "host": "gaia-bh27",
+      "type": "white_dwarf",
+      "spectral_type": "DQH",
+      "designations": [
+        "Gaia DR4 4557629495620225792",
+        "Gaia DR3 4557629495620225792"
+      ],
+      "mass_solar": 1.1,
+      "mass_error_solar": 0.05,
+      "mass_source": {
+        "label": "El-Badry 2026",
+        "url": "https://arxiv.org/abs/2612.05617"
+      },
+      "temperature_k": 16260,
+      "temperature_error_k": 340,
+      "radius_solar": 0.00673,
+      "radius_note": "0.00673 ± 0.00020 R_sun",
+      "atmosphere_source": {
+        "label": "El-Badry 2026",
+        "url": "https://arxiv.org/abs/2612.05617"
+      },
+      "note": "A massive, magnetic white dwarf with a carbon-rich atmosphere whose motion reveals the unseen black hole. It spins once every 1301.576 ± 0.001 s (21.7 minutes), and its dipole field is 3.43 ± 0.10 MG. Fast spin, strong field and carbon point to a past merger of two white dwarfs, so the system may once have been a triple. Mass, temperature, radius and log g = 8.83 ± 0.04 come from a fit to its DESI spectrum and spectral energy distribution; the mass uncertainty is inflated from 0.03 to 0.05 M_sun because the core composition (carbon-oxygen or oxygen-neon) is unknown. Cooling age about 0.7 Gyr."
+    },
     "gaia-bh3-b": {
       "hostId": "gaia-bh3",
       "host": "gaia-bh3",
