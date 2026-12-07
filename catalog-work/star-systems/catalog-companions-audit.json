@@ -46748,6 +46748,55 @@
         "distancePc": 57.505690002,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
+      "reviewedLiterature": {
+        "expectedName": "L02 Pup A",
+        "systemId": "msc-07135-4438",
+        "component": "A",
+        "fields": {
+          "radius_solar": {
+            "value": 110.67,
+            "uncertainty": 9.89,
+            "status": "derived",
+            "reference": "Kervella et al. 2014; 2014A&A...564A..88K",
+            "sourceUrl": "https://arxiv.org/abs/1404.3189",
+            "section": "Abstract and Section 2.2, VLTI/VINCI K-band limb-darkened diameter 17.9 +/- 1.6 mas (upper limit)",
+            "method": "Limb-darkened angular diameter and the component distance of 57.51 pc; uncertainty from the diameter only",
+            "inputs": {
+              "angular_diameter_mas": 17.9,
+              "angular_diameter_error_mas": 1.6,
+              "distance_pc": 57.51
+            }
+          }
+        },
+        "note": "Upper limit: the authors take the minor axis of the K-band emission, which the edge-on dust disc may still enlarge, and consider it probably close to the star's size. Their 123 +/- 14 solar radii uses a larger distance.",
+        "adopted": {
+          "radius_solar": {
+            "value": 110.67,
+            "uncertainty": 9.89,
+            "status": "derived",
+            "reference": "Kervella et al. 2014; 2014A&A...564A..88K",
+            "sourceUrl": "https://arxiv.org/abs/1404.3189",
+            "section": "Abstract and Section 2.2, VLTI/VINCI K-band limb-darkened diameter 17.9 +/- 1.6 mas (upper limit)",
+            "method": "Limb-darkened angular diameter and the component distance of 57.51 pc; uncertainty from the diameter only",
+            "inputs": {
+              "angular_diameter_mas": 17.9,
+              "angular_diameter_error_mas": 1.6,
+              "distance_pc": 57.51
+            }
+          }
+        },
+        "retained": {}
+      },
+      "luminosity_solar": {
+        "field": "luminosity_solar",
+        "value": 1655.871791,
+        "status": "derived",
+        "reference": "Stefan-Boltzmann scaling",
+        "inputs": {
+          "temperature_k": 3500.0,
+          "radius_solar": 110.67
+        }
+      },
       "spectralSubtypes": {
         "spectralType": "M2III",
         "labels": [
@@ -100387,6 +100436,55 @@
       "absolute_mag": {
         "method": "individual SIMBAD Johnson V and adopted component distance; no extinction correction",
         "V": 3.33
+      },
+      "reviewedLiterature": {
+        "expectedName": "Rasalgethi A",
+        "systemId": "msc-17146+1423",
+        "component": "A",
+        "fields": {
+          "radius_solar": {
+            "value": 390.86,
+            "uncertainty": 4.76,
+            "status": "derived",
+            "reference": "Mozurkewich et al. 2003; 2003AJ....126.2502M",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2003AJ....126.2502M",
+            "section": "JMDC II/345 row HD156014, NPOI limb-darkened diameter 36.026 +/- 0.439 mas at 800 nm",
+            "method": "Limb-darkened angular diameter and the component distance of 100.91 pc; uncertainty from the diameter only",
+            "inputs": {
+              "angular_diameter_mas": 36.026,
+              "angular_diameter_error_mas": 0.439,
+              "distance_pc": 100.91
+            }
+          }
+        },
+        "note": "The measurement resolves A alone; B is 4.6 arcsec away. Benson et al. 1991 give 33.0 +/- 0.8 mas at 2.2 micron, within 10 percent.",
+        "adopted": {
+          "radius_solar": {
+            "value": 390.86,
+            "uncertainty": 4.76,
+            "status": "derived",
+            "reference": "Mozurkewich et al. 2003; 2003AJ....126.2502M",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2003AJ....126.2502M",
+            "section": "JMDC II/345 row HD156014, NPOI limb-darkened diameter 36.026 +/- 0.439 mas at 800 nm",
+            "method": "Limb-darkened angular diameter and the component distance of 100.91 pc; uncertainty from the diameter only",
+            "inputs": {
+              "angular_diameter_mas": 36.026,
+              "angular_diameter_error_mas": 0.439,
+              "distance_pc": 100.91
+            }
+          }
+        },
+        "retained": {}
+      },
+      "luminosity_solar": {
+        "field": "luminosity_solar",
+        "value": 15756.48507,
+        "status": "derived",
+        "reference": "Stefan-Boltzmann scaling",
+        "inputs": {
+          "temperature_k": 3271.0,
+          "radius_solar": 390.86
+        }
       },
       "constellationSystemMotion": {
         "systemId": "msc-17146+1423",
@@ -212237,7 +212335,7 @@
           "vx_kms": 14.924,
           "vy_kms": 0.28,
           "vz_kms": -11.295,
-          "notes": "Sirius system position and white-dwarf properties use Bond et al. (2017). The component offset is below this catalog's spatial precision. Motion: inherited Sirius system motion as for A; Hipparcos proper motion (2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. Not the white dwarf's gravitationally redshifted RV; no binary orbital motion. Sirius B reviewed physical parameters from Bond et al. (2017). The mass is dynamical; temperature, radius, and luminosity come from HST/STIS atmosphere and absolute-flux fitting. The displayed age is the total evolutionary age, not merely the 126 Myr white-dwarf cooling time. Photospheric metallicity remains intentionally blank for this pure-hydrogen white dwarf. Parallax: reviewed Gaia DR4 value, replacing 374.4896 mas; distance-dependent values scaled with it."
+          "notes": "Sirius system position and white-dwarf properties use Bond et al. (2017). The component offset is below this catalog's spatial precision. Motion: inherited Sirius system motion as for A; Hipparcos proper motion (2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. Not the white dwarf's gravitationally redshifted RV; no binary orbital motion. Sirius B reviewed physical parameters from Bond et al. (2017). The mass is dynamical; temperature, radius, and luminosity come from HST/STIS atmosphere and absolute-flux fitting. The displayed age is the total evolutionary age, not merely the 126 Myr white-dwarf cooling time. Photospheric metallicity remains intentionally blank for this pure-hydrogen white dwarf. Parallax: reviewed Gaia DR4 value, replacing 374.4896 mas. It supersedes the reviewed 378.9 mas system parallax for the position, motion and absolute magnitude; the physical values keep their published parallax."
         },
         "filledBulkVector": false,
         "vectorScope": "Donor astrometry with shared RV; existing non-null velocity vector retained independently. Native component proper motion need not reproduce the separately adopted bulk vector."
@@ -313646,8 +313744,8 @@
       "spectral_type": 2485,
       "temperature_k": 1966,
       "mass_solar": 742,
-      "luminosity_solar": 988,
-      "radius_solar": 1013,
+      "luminosity_solar": 990,
+      "radius_solar": 1015,
       "metallicity_dex": 882,
       "age_gyr": 124,
       "absolute_mag": 2179
@@ -325162,8 +325260,6 @@
       ],
       "hip-34922": [
         "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
         "age_gyr"
       ],
       "msc-07135-4438-c": [
@@ -330403,8 +330499,6 @@
       ],
       "hip-84345": [
         "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr"
       ],
@@ -342948,8 +343042,8 @@
     "missingIndividualFieldsWithSourceValues": {
       "temperature_k": 345,
       "mass_solar": 174,
-      "luminosity_solar": 584,
-      "radius_solar": 585,
+      "luminosity_solar": 583,
+      "radius_solar": 584,
       "metallicity_dex": 400,
       "age_gyr": 217,
       "absolute_mag": 558,
@@ -342963,24 +343057,24 @@
   "coverage": {
     "temperature_k": 1966,
     "mass_solar": 742,
-    "luminosity_solar": 988,
-    "radius_solar": 1013,
+    "luminosity_solar": 990,
+    "radius_solar": 1015,
     "metallicity_dex": 882,
     "age_gyr": 124
   },
   "inputSha256": {
     "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-    "src/data/object-designations.json": "7eb603271127e6bea1b3c3ce5a264f00e3ef007a7315470180fa413491c3e268",
+    "src/data/object-designations.json": "7d641e79845e38223141099c7eb0d233ab4391f0f31f19ef36df7085ae810943",
     "src/data/object-stats.json": "3ec0a26e9cd39f8f93f13fefd785a9186e53f5697b79b4f45fde8fca653e2aae",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "33177d7aebf518102e1e9df6d8117bb632b8cf2dd344a2a2bbb2caa3b6ffc210",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "11292555ff426e4ed0c12ed7ad8053043ad5ce37c0321365be2cadb0cfeaf35b",
-    "src/data/catalogs/nearest-100/stars.csv": "4116d9a6c4d8751cb6660e321e7315f0d297cca6fa4201a8ab893f04ee49f94a",
-    "src/data/catalogs/nearest-1000/stars.csv": "a1fb08b196058a7d16dd8f394b3d02087973a4195991b9cb62ce1c2319648f96",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "540f4ff94d69325b28d2a7e69c0aea08e21fb1ea6642cff8ad82323dd70bd85c",
+    "src/data/catalogs/nearest-100/stars.csv": "ddca6dd39266de1d23eaef52aa72269d05da45eddc3982138f3206f024db0045",
+    "src/data/catalogs/nearest-1000/stars.csv": "86fb20f43dd8b1f03e445c65a753818350eb18fdc1cca15fb8a33c3310166e09",
     "src/data/catalogs/nearest-5000/stars.csv": "2cd89970f16fa85910415cc1e5a08c2d00407bc3cc1fb858b715f91e9edc70b8",
     "src/data/catalogs/notable-distant-stars/stars.csv": "4ef5fb1aaa5846614c09cc2371ed223b34368595bc5963636b0190926b53e095",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "7cd9323336b522a7232dfb34d28627316381b9b70946047e1ed12852e5f0e447",
-    "src/data/stars.csv": "e9f386b7e409fea9f329fd8b3179bd4fa0c5b16329221e29a0fbc85f12cfa714",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4",
+    "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
     "catalog-work/star-systems/catalog-companions-simbad.csv": "9cd56e663e725c3aa715acfd18918c91e6851c307e9b2efbeeb37d8f4d969042",
@@ -343025,7 +343119,7 @@
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
     "catalog-work/star-systems/reviewed-component-splits.json": "d44a31bec7893b29cc4f5dc8b3d9c57b6d149488af1e72e7dc046095412ed8e4",
     "catalog-work/star-systems/literature-components/component-splits-20261102-selected.json": "50b5e748148b373860188cce8e3fdcc4b150cf58d404b82d692246baa21b49c8",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "9294b9b9b5864de9fc74742586d6711b01e54e830356e5c6316c7b89e3da739c",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "f11ea9f0c819b5aac113a0421243c1c0c14e839001d2ee3c68757e90f02c8943",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",
@@ -343100,7 +343194,7 @@
     "src/data/long-baseline-motion.json": "b3f4d9fccbe1211b3690387ad294f9066b9404a1d0c7dfeda14ee36db1e1b325",
     "catalog-work/star-systems/duplicate-component-merges.json": "1ad8f6693c6520087bd5a6206061f5ba6bdf835b31f5679f705a1c7fd32794f0",
     "catalog-work/nearest-100/physical-overrides.json": "8dccfa2f0a9b2a39cade2dd993c523b27b8103f3a8cf559893daf32d54db2f86",
-    "catalog-work/shared-enrichment/source-manifest.json": "6d2021df499d7668fa9098083bfd9ac290312a503ab1ddaa90eb4dab7b84557b",
+    "catalog-work/shared-enrichment/source-manifest.json": "869f4f4f6ff271a3c3bab6a0007e00327e6a70881d2f3a17ca498a0316aa1464",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",

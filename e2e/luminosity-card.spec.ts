@@ -163,7 +163,7 @@ test('handles missing luminosity and expands the scale for an ultracool object',
   await page.getByRole('button', { name: 'Filter', exact: true }).click()
   await select(page, 'WISE 0855-0714')
   await page.locator('#luminosity-toggle').click()
-  await expect(page.locator('#luminosity-scale-low')).toHaveText('10⁻⁹ L☉')
+  await expect(page.locator('#luminosity-scale-low')).toHaveText('10⁻⁸ L☉')
   await expect(page.locator('#luminosity-class-bar')).toBeHidden()
   await expect(page.locator('#luminosity-class-context')).toContainText('Too few measured peers')
   const position = await page.locator('#luminosity-scale').evaluate((element) => Number.parseFloat((element as HTMLElement).style.getPropertyValue('--mass-ratio-position')))

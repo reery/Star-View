@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-03",
+  "reviewed": "2026-12-07",
   "policy": "English Wikipedia articles for objects that exact SIMBAD identities cannot reach. Each entry was checked on Wikipedia and states why the automatic Wikidata match misses it. Automatic links always win.",
   "objects": {
     "gaia-bh21": {
@@ -29,6 +29,94 @@
     "simeis-147": {
       "article": "Simeis 147",
       "reason": "Its designation Sh 2-240 resolves to SIMBAD LBN 180.05-01.66, whose Wikidata item has no English article; the Simeis 147 article belongs to the item of SNR G180.0-01.7."
+    },
+    "milky-way": {
+      "article": "Milky Way",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q321."
+    },
+    "large-magellanic-cloud": {
+      "article": "Large Magellanic Cloud",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q49957."
+    },
+    "small-magellanic-cloud": {
+      "article": "Small Magellanic Cloud",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q49984."
+    },
+    "andromeda-galaxy": {
+      "article": "Andromeda Galaxy",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q2469."
+    },
+    "triangulum-galaxy": {
+      "article": "Triangulum Galaxy",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q13724."
+    },
+    "sagittarius-dwarf-galaxy": {
+      "article": "Sagittarius Dwarf Spheroidal Galaxy",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q32885."
+    },
+    "fornax-dwarf-galaxy": {
+      "article": "Fornax Dwarf",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q35818."
+    },
+    "sculptor-dwarf-galaxy": {
+      "article": "Sculptor Dwarf Galaxy",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q32889."
+    },
+    "draco-dwarf-galaxy": {
+      "article": "Draco Dwarf",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q11566."
+    },
+    "ursa-minor-dwarf-galaxy": {
+      "article": "Ursa Minor Dwarf",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q32883."
+    },
+    "carina-dwarf-galaxy": {
+      "article": "Carina Dwarf Spheroidal Galaxy",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q35821."
+    },
+    "sextans-dwarf-galaxy": {
+      "article": "Sextans Dwarf Spheroidal",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q32886."
+    },
+    "leo-i-dwarf-galaxy": {
+      "article": "Leo I (dwarf galaxy)",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q35810."
+    },
+    "leo-ii-dwarf-galaxy": {
+      "article": "Leo II (dwarf galaxy)",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q35776."
+    },
+    "messier-32": {
+      "article": "Messier 32",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q13720."
+    },
+    "messier-110": {
+      "article": "Messier 110",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q4662."
+    },
+    "ngc-185": {
+      "article": "NGC 185",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q490334."
+    },
+    "ngc-147": {
+      "article": "NGC 147",
+      "reason": "Galaxy records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q493581."
+    },
+    "local-bubble": {
+      "article": "Local Bubble",
+      "reason": "Bubble records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q329182."
+    },
+    "loop-i-superbubble": {
+      "article": "Loop I Bubble",
+      "reason": "Bubble records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q1869736."
+    },
+    "orion-eridanus-superbubble": {
+      "article": "Orion–Eridanus Superbubble",
+      "reason": "Bubble records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q1627347."
+    },
+    "per-tau-shell": {
+      "article": "Perseus-Taurus Shell",
+      "reason": "Bubble records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q130711684."
     }
   }
 }

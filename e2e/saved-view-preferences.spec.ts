@@ -12,7 +12,7 @@ for (const legacy of [false, true]) {
     await openViewer(page)
     const rail = page.locator('#control-dock .panel-button:not(#discover-options *)')
     expect(await rail.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label'))))
-      .toEqual(['Filter', 'Objects', 'Glossary', 'Preferences', 'Info'])
+      .toEqual(['Filter', 'Objects', 'Glossary', 'Preferences', 'Info', 'Demo mode'])
     const glossary = await page.locator('#glossary-toggle').boundingBox()
     const preferences = await page.locator('#preferences-toggle').boundingBox()
     expect(preferences!.y).toBeGreaterThan(glossary!.y + glossary!.height)

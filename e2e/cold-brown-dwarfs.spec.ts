@@ -23,7 +23,10 @@ test('cold brown dwarfs retain sourced model ranges and the adopted 2023 velocit
         for (const metric of ['temperature', 'mass', 'radius']) {
           await expect(page.locator(`#${metric}-toggle`)).toBeDisabled()
         }
+        // Only keyboard focus opens a source tooltip, so reach the row with the keyboard.
         await page.locator('#temperature-row').focus()
+        await page.keyboard.press('Shift+Tab')
+        await page.keyboard.press('Tab')
         await expect(page.locator('#temperature-source-tooltip')).toBeVisible()
         await expect(page.locator('#temperature-source-tooltip')).toContainText('assumed ages of 1 and 5 Gyr')
         const bounds = await page.locator('#temperature-source-tooltip').boundingBox()

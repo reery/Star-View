@@ -231,7 +231,7 @@
         "constellation": "Canis Major",
         "spectral_type": "A0mA1Va",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Sirius system position and physical properties use Bond et al. (2017), including the adopted 378.9 mas parallax. The component offset is below this catalog's spatial precision. Motion: system motion shared by A and B; Hipparcos proper motion (SIMBAD HIP 32349; 2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. No binary orbital motion; Galactic conversion documented in README. Sirius A reviewed physical parameters from Bond et al. (2017). The radius is interferometric, the mass dynamical, and the luminosity and temperature use the adopted parallax. The age and bulk [Fe/H] are stellar-evolution model results; the bulk metallicity is used instead of Sirius A's diffusion-altered Am photospheric abundance. Full classification of Sirius A, including metallic-line morphology; Sirius B is separate. Parallax: reviewed Gaia DR4 value, replacing 379.21 mas; distance-dependent values scaled with it.",
+        "notes": "Sirius system position and physical properties use Bond et al. (2017), including the adopted 378.9 mas parallax. The component offset is below this catalog's spatial precision. Motion: system motion shared by A and B; Hipparcos proper motion (SIMBAD HIP 32349; 2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. No binary orbital motion; Galactic conversion documented in README. Sirius A reviewed physical parameters from Bond et al. (2017). The radius is interferometric, the mass dynamical, and the luminosity and temperature use the adopted parallax. The age and bulk [Fe/H] are stellar-evolution model results; the bulk metallicity is used instead of Sirius A's diffusion-altered Am photospheric abundance. Full classification of Sirius A, including metallic-line morphology; Sirius B is separate. Parallax: reviewed Gaia DR4 value, replacing 379.21 mas. It supersedes the reviewed 378.9 mas system parallax for the position, motion and absolute magnitude; the physical values keep their published parallax.",
         "designations": [
           "HIP 32349"
         ],
@@ -1214,7 +1214,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "7cd9323336b522a7232dfb34d28627316381b9b70946047e1ed12852e5f0e447"
+      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

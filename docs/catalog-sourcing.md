@@ -1034,6 +1034,32 @@ DR4. Both now use the adopted distance.
   had gained planet counts after the 2026-10-26 snapshot: PSR B0329+54 b and PSR J2322-2650 b. Both are now
   included. No other pulsar planet changed.
 
+## Measured diameters of red giants (2026-12-07)
+
+Four red giants had no radius. They belong near the top of the "Largest stars in the sky" top list, which ranks
+2 R / d. Each radius comes from a published limb-darkened angular diameter at the star's adopted distance, with the
+uncertainty taken from the diameter only.
+
+| Star | Diameter (mas) | Source | Radius (R☉) | Where |
+|---|---|---|---|---|
+| R Dor | 51.18 ± 2.24, K-band continuum | Ohnaka et al. 2019, Sect. III.1 | 300.5 at 54.61 pc | `shared-enrichment/reviewed-physical.json` |
+| R Lyr (13 Lyr) | 18.016 ± 0.224, 800 nm | Mozurkewich et al. 2003 (JMDC) | 186.4 at 96.23 pc | `shared-enrichment/reviewed-physical.json` |
+| Rasalgethi A | 36.026 ± 0.439, 800 nm | Mozurkewich et al. 2003 (JMDC) | 390.9 at 100.91 pc | `star-systems/reviewed-companion-literature.json` |
+| L2 Pup A | 17.9 ± 1.6, K band, upper limit | Kervella et al. 2014 | 110.7 at 57.51 pc | `star-systems/reviewed-companion-literature.json` |
+
+- The JMDC rule had skipped these values. Rasalgethi A is a system component (B is resolved at 4.6″). R Lyr's two JMDC
+  diameters disagree: 18.0 mas at 800 nm against 13.6 mas in the K band (Dyck et al. 1996). The 800 nm value matches the
+  source of the Rasalgethi and Erakis diameters. R Dor's and L2 Pup's diameters are not in the JMDC snapshot with a
+  limb-darkened value.
+- R Lyr and L2 Pup A carry a `radius_note` in `src/data/stellar-observations.json`. The card shows it as a radius
+  tooltip: the wavelength dependence for R Lyr, and the upper limit for L2 Pup. The value stays a measurement and is not greyed.
+- Stefan-Boltzmann then fills the luminosity from the existing temperature: R Lyr 3,205 L☉, Rasalgethi A 15,756 L☉ and
+  L2 Pup A 1,656 L☉. L2 Pup A's luminosity inherits the upper limit.
+- **Held:** R Hya. Its published diameters (34 mas at 902 nm, 23 mas optical, 24 mas in the near-infrared, unpublished)
+  are not robust.
+- Checksums: `reviewed-physical.json` and `stellar-observations.json` in the shared source manifest. The manifest hash
+  was replaced in the nearest-100 and nearest-1000 provenance, and nearest-100 still reproduces. Preservation passes.
+
 ## WISE 0855-0714 physical review (2026-11-06)
 
 Reviewed values live in `catalog-work/nearest-100/physical-overrides.json`, which

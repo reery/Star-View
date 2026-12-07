@@ -132,7 +132,7 @@ test('explains settings in tooltips while their labels keep working', async ({ p
   await page.mouse.move(0, 0)
   expect(await open(tooltip)).toBe(false)
   // The keyboard reaches the switch, not its label text; only keyboard focus opens the tooltip.
-  await page.locator('#milky-way-visible').focus()
+  await page.locator('#visibility-cone-mode').focus()
   await page.keyboard.press('Tab')
   await expect(toggle).toBeFocused()
   expect(await open(tooltip)).toBe(true)
@@ -155,6 +155,7 @@ test('explains filter settings in tooltips while their labels keep working', asy
     ['show-naked-eye-stars', 'magnitude 6.5'],
     ['show-notable-distant-stars', 'companions of pulsars'],
     ['category-compact_objects', 'black holes'],
+    ['category-star_clusters', 'globular clusters'],
     ['category-interstellar_medium', 'H II regions'],
     ['category-stellar_remnants', 'planetary nebulae'],
     ['category-large_scale_structures', 'dust sheets'],
@@ -216,9 +217,9 @@ test.describe('on touch', () => {
     await expect(toggle).toBeChecked()
     await label.tap()
     await expect(toggle).not.toBeChecked()
-    await page.locator('.switch-control:has(#milky-way-visible)').tap()
-    await expect(page.locator('#milky-way-visible')).not.toBeChecked()
-    expect(await page.locator('#milky-way-visible-tooltip').evaluate((element) => element.matches(':popover-open'))).toBe(false)
+    await page.locator('.switch-control:has(#motion-arrows-visible)').tap()
+    await expect(page.locator('#motion-arrows-visible')).toBeChecked()
+    expect(await page.locator('#motion-arrows-visible-tooltip').evaluate((element) => element.matches(':popover-open'))).toBe(false)
   })
 })
 

@@ -465,6 +465,8 @@ test('pairs luminosity factors in rows with compact shared flux and luminosity b
 
 test('keeps L 140-289 flux solar referenced across comparison and origin changes @mobile', async ({ page }, testInfo) => {
   await selectCatalog(page, 'nearest-1000')
+  // On a phone the Filter card covers the selected-object card.
+  await page.getByRole('button', { name: 'Filter', exact: true }).click()
   await openSpecs(page)
   await page.locator('#object-compare-toggle').click()
   await selectObject(page, 'L 140-289')

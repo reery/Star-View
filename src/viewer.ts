@@ -2,7 +2,7 @@ import {
   Box3, BufferGeometry, Color, DynamicDrawUsage, Float32BufferAttribute,
   Group, Line, LineBasicMaterial, LineDashedMaterial,
   LineSegments, Matrix4, Object3D, PerspectiveCamera, Points, Scene,
-  Quaternion, Sphere, SRGBColorSpace, Vector3, Vector4, WebGLRenderer,
+  Quaternion, Ray, Sphere, SRGBColorSpace, Vector3, Vector4, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { clusterExtentPc, clusterHasCatalogMembers, dustGeometry, isCompactObject, type Star } from './catalog-model'
@@ -25,7 +25,7 @@ import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galactic
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
 import { centeredForegroundLabelBounds, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, type LabelRect, type OrdinaryLabelPlacement } from './label-layout'
-import { createNebulaLayer } from './nebula-layer'
+import { createNebulaLayer, nebulaMaskHitTest } from './nebula-layer'
 import { createMolecularCloudLayer } from './molecular-cloud-layer'
 import { createBubbleLayer } from './bubble-layer'
 import { createStarClusterLayer } from './star-cluster-layer'
@@ -557,6 +557,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const [, major, minor] = stars[index]!.nebula!.shape.semi_axes_pc
     return 0.6 * Math.max(major, minor)
   })
+  // Mask-shaped nebulae are also picked wherever their glow is drawn, even with the center off screen.
+  const nebulaMaskHits = nebulaIndices.map((index) => nebulaMaskHitTest(stars[index]!, galacticToWorld(sun)))
   // Clouds and dark nebulae are dust volumes: no point core, picked by their extent. The layer draws every
   // cloud and each dark nebula with dust of its own; the others are part of a cloud's dust.
   const dustIndices = stars.flatMap((star, index) => star.molecular_cloud || star.dark_nebula ? [index] : [])
@@ -1005,6 +1007,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const projectionGrid = new ScreenSpaceGrid<CachedProjection>()
   let projectionGridDirty = true
   const pickRect: LabelRect = { left: 0, top: 0, right: 0, bottom: 0 }
+  const pickPoint = new Vector3()
+  const pickRay = new Vector3()
+  const bubblePickRay = new Ray()
   // Label avoidance grids, cleared and refilled in place by updateLabels().
   const blocked = new ScreenSpaceGrid<LabelRect>()
   const starObstacles = new ScreenSpaceGrid<{ depth: number; magnitude: number; bounds: LabelRect }>()
@@ -1860,6 +1865,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     invalidateProjection()
   }
 
+  function shownOnMap(index: number, observerIndex: number): boolean {
+    return index !== observerIndex && !!mapVisible[index] && !!componentVisible[index] && !faintHidden[index]
+  }
+
   function refreshProjectionCache(): void {
     camera.updateMatrixWorld()
     if (viewportDirty || !projectionViewport) {
@@ -1878,7 +1887,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       projected.motionDepthScale = 0
       const index = projected.index
       // Objects inside a collapsed cloud are neither picked nor given motion arrows.
-      if (index === observerIndex || !mapVisible[index] || !componentVisible[index] || faintHidden[index]) continue
+      if (!shownOnMap(index, observerIndex)) continue
       const position = pickable[index]!.position
       if (!projectWorldPointInto(position, viewProjection, viewport, clipPoint, projected)) continue
       projected.visible = true
@@ -2701,14 +2710,29 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     let nearestDepth = Infinity
     const projectionScale = camera.projectionMatrix.elements[5]! * 0.5 * viewport.height
     const hits: { id: string; depth: number; radius: number }[] = []
-    for (const [indices, radii] of [[nebulaIndices, nebulaPickRadii], [dustIndices, dustPickRadii], [clusterIndices, clusterPickRadii]] as const) {
+    let rayReady = false
+    const aim = () => {
+      if (!rayReady) {
+        pickRay.set((event.clientX - viewport.left) / viewport.width * 2 - 1, 1 - (event.clientY - viewport.top) / viewport.height * 2, 0.5)
+          .unproject(camera).sub(camera.position).normalize()
+        rayReady = true
+      }
+      return pickRay
+    }
+    const observerIndex = hiddenObserverIndex()
+    for (const [indices, radii, maskHits] of [[nebulaIndices, nebulaPickRadii, nebulaMaskHits], [dustIndices, dustPickRadii, null], [clusterIndices, clusterPickRadii, null]] as const) {
       for (let order = 0; order < indices.length; order++) {
         const projected = projections[indices[order]!]!
-        if (!projected.visible) continue
-        const radius = radii[order]! * projectionScale / projected.depth
-        if (Math.hypot(event.clientX - projected.x, event.clientY - projected.y) > radius) continue
-        hits.push({ id: projected.id, depth: projected.depth, radius })
-        nearestDepth = Math.min(nearestDepth, projected.depth)
+        const maskHit = maskHits?.[order]
+        if (!projected.visible && !(maskHit && shownOnMap(projected.index, observerIndex))) continue
+        const depth = projected.visible ? projected.depth : -pickPoint.copy(pickable[projected.index]!.position).applyMatrix4(camera.matrixWorldInverse).z
+        if (depth <= 0) continue
+        const radius = radii[order]! * projectionScale / depth
+        if (!projected.visible || Math.hypot(event.clientX - projected.x, event.clientY - projected.y) > radius) {
+          if (!maskHit || !maskHit(camera.position, aim())) continue
+        }
+        hits.push({ id: projected.id, depth, radius })
+        nearestDepth = Math.min(nearestDepth, depth)
       }
     }
     // A dark nebula lies inside its cloud at nearly the same depth: the smallest target within 10% of the
@@ -2727,7 +2751,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       picked = projected.id
       nearestDepth = projected.depth
     }
-    return picked
+    // Bubbles come last, so a cloud or nebula seen through a shell keeps the pick.
+    if (picked || !bubbleLayer) return picked
+    return bubbleLayer.pick(bubblePickRay.set(camera.position, aim()), bubbleIndices.map((index) => shownOnMap(index, observerIndex)))
   }
   let hoverFrame: number | null = null
   let hoverEvent: PointerEvent | null = null
@@ -2934,7 +2960,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
       // Slow auto-rotation moves the camera by less than OrbitControls reports as a change.
       if (controls.autoRotate) invalidateProjection()
-      if (controlsInteracting || changed || controls.autoRotate) {
+      // Damping leaves a residue that later frames (close light, fades) apply. Elapsed-time damping lifts it above
+      // OrbitControls' change threshold on longer frames, so it must not restart settling and blink label shadows.
+      if (controlsInteracting || (changed && controlsSettling) || controls.autoRotate) {
         controlsSettling = true
         continueRendering = true
       } else if (controlsSettling) {

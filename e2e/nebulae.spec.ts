@@ -109,7 +109,7 @@ test('loads nebulae on demand through the interstellar-medium category', async (
   await expect(page.locator('#star-name')).toHaveText('Orion Nebula')
   await expect(page.locator('#object-type')).toHaveText('H II region')
   await expect(page.locator('#constellation')).toHaveText('Orion')
-  await expect(page.locator('#distance-value')).toHaveText('1265.49')
+  await expect(page.locator('#distance-value')).toHaveText('1,265.49')
   await expect(page.locator('#object-designations')).toContainText('M42')
   await expect(page.locator('#object-designations')).toContainText('NGC 1976')
   await expect(page.locator('#object-designations')).toContainText('Sh 2-281')

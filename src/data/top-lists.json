@@ -614,6 +614,237 @@
    ]
   },
   {
+   "id": "largest-in-sky",
+   "title": "Largest stars in the sky",
+   "description": "The stars that look largest from Earth, ranked by angular diameter, with each star’s distance and constellation.",
+   "metric": "Angular diameter",
+   "unit": "mas",
+   "digits": 1,
+   "method": "Twice the radius divided by the distance, from Star View’s catalogs; one entry per star system. Where a radius comes from a measured angular diameter, this is that diameter. Measured sizes of red giants depend on the wavelength observed.",
+   "entries": [
+    {
+     "name": "R Dor",
+     "value": 51.2,
+     "distance_pc": 54.61,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-21479",
+      "designation": "HIP 21479"
+     }
+    },
+    {
+     "name": "Betelgeuse",
+     "value": 41.1,
+     "distance_pc": 152.7,
+     "constellation": "Orion",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-27989",
+      "designation": "HIP 27989"
+     }
+    },
+    {
+     "name": "Antares A",
+     "value": 37.3,
+     "distance_pc": 169.8,
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-80763",
+      "designation": "HIP 80763"
+     }
+    },
+    {
+     "name": "Rasalgethi A",
+     "value": 36.0,
+     "distance_pc": 100.9,
+     "constellation": "Hercules",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-84345",
+      "designation": "HIP 84345"
+     }
+    },
+    {
+     "name": "Mira Aa",
+     "value": 33.7,
+     "distance_pc": 91.66,
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-10826",
+      "designation": "HIP 10826"
+     }
+    },
+    {
+     "name": "Tiaki",
+     "value": 26.4,
+     "distance_pc": 54.26,
+     "constellation": "Grus",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-112122",
+      "designation": "HIP 112122"
+     }
+    },
+    {
+     "name": "Minelauva",
+     "value": 25.7,
+     "distance_pc": 57.37,
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-63090",
+      "designation": "HIP 63090"
+     }
+    },
+    {
+     "name": "Gacrux",
+     "value": 24.6,
+     "distance_pc": 27.15,
+     "constellation": "Crux",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-61084",
+      "designation": "HIP 61084"
+     }
+    },
+    {
+     "name": "R Cas",
+     "value": 24.3,
+     "distance_pc": 173.2,
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-118188",
+      "designation": "HIP 118188"
+     }
+    },
+    {
+     "name": "Erakis",
+     "value": 20.6,
+     "distance_pc": 940.0,
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-107259",
+      "designation": "HIP 107259"
+     }
+    },
+    {
+     "name": "Aldebaran",
+     "value": 20.1,
+     "distance_pc": 20.43,
+     "constellation": "Taurus",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-21421",
+      "designation": "HIP 21421"
+     }
+    },
+    {
+     "name": "Arcturus",
+     "value": 18.9,
+     "distance_pc": 11.26,
+     "constellation": "Bootes",
+     "object": {
+      "catalog": "nearest-1000",
+      "id": "cns5-3517",
+      "designation": "HIP 69673"
+     }
+    },
+    {
+     "name": "Mirach",
+     "value": 18.5,
+     "distance_pc": 60.53,
+     "constellation": "Andromeda",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-5447",
+      "designation": "HIP 5447"
+     }
+    },
+    {
+     "name": "Chi Cyg",
+     "value": 18.3,
+     "distance_pc": 161.2,
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-97629",
+      "designation": "HIP 97629"
+     }
+    },
+    {
+     "name": "13 Lyr",
+     "value": 18.0,
+     "distance_pc": 96.23,
+     "constellation": "Lyra",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-92862",
+      "designation": "HIP 92862"
+     }
+    },
+    {
+     "name": "L02 Pup A",
+     "value": 17.9,
+     "distance_pc": 57.51,
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-34922",
+      "designation": "HIP 34922"
+     }
+    },
+    {
+     "name": "Gore's Nova",
+     "value": 17.3,
+     "distance_pc": 287.6,
+     "constellation": "Orion",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-28041",
+      "designation": "HIP 28041"
+     }
+    },
+    {
+     "name": "RS Cnc",
+     "value": 17.2,
+     "distance_pc": 153.7,
+     "constellation": "Cancer",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-45058",
+      "designation": "HIP 45058"
+     }
+    },
+    {
+     "name": "Scheat",
+     "value": 16.9,
+     "distance_pc": 60.1,
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-113881",
+      "designation": "HIP 113881"
+     }
+    },
+    {
+     "name": "R Car",
+     "value": 16.2,
+     "distance_pc": 185.6,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-46806",
+      "designation": "HIP 46806"
+     }
+    }
+   ]
+  },
+  {
    "id": "hottest",
    "title": "Hottest stars",
    "description": "The hottest known stars in the Milky Way, ranked by surface temperature, with each star’s distance and constellation.",
@@ -4507,6 +4738,320 @@
       "catalog": "nearest-5000",
       "id": "cns5-3647",
       "designation": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "fastest-stars",
+   "title": "Fastest stars relative to the Sun",
+   "description": "The stars that move fastest relative to the Sun, ranked by space velocity, with the parts along and across our line of sight.",
+   "metric": "Speed",
+   "unit": "km/s",
+   "columns": [
+    "Radial (km/s)",
+    "Tangential (km/s)"
+   ],
+   "method": "From the positions and space velocities in Star View’s catalogs; one entry per star system. Positive radial velocities point away from the Sun. Stars without a radial velocity are not included.",
+   "entries": [
+    {
+     "name": "S Car",
+     "value": 397,
+     "distance_pc": 473.6,
+     "fields": [
+      "289",
+      "272"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-49751",
+      "designation": "HIP 49751"
+     }
+    },
+    {
+     "name": "R Pic",
+     "value": 334,
+     "distance_pc": 1029.0,
+     "fields": [
+      "216",
+      "255"
+     ],
+     "constellation": "Pictor",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-22170",
+      "designation": "HIP 22170"
+     }
+    },
+    {
+     "name": "GJ 451",
+     "value": 322,
+     "distance_pc": 9.171,
+     "fields": [
+      "−98",
+      "307"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "nearest-1000",
+      "id": "cns5-2914",
+      "designation": "HIP 57939"
+     }
+    },
+    {
+     "name": "HD 122563",
+     "value": 307,
+     "distance_pc": 318.8,
+     "fields": [
+      "−26",
+      "306"
+     ],
+     "constellation": "Bootes",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-68594",
+      "designation": "HIP 68594"
+     }
+    },
+    {
+     "name": "Kapteyn's Star",
+     "value": 293,
+     "distance_pc": 3.93,
+     "fields": [
+      "245",
+      "161"
+     ],
+     "constellation": "Pictor",
+     "object": {
+      "catalog": "nearest-1000",
+      "id": "10pc-0059",
+      "designation": "HIP 24186"
+     }
+    },
+    {
+     "name": "HD 215504",
+     "value": 273,
+     "distance_pc": 199.9,
+     "fields": [
+      "2",
+      "273"
+     ],
+     "constellation": "Grus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-112432",
+      "designation": "HIP 112432"
+     }
+    },
+    {
+     "name": "Ross 578",
+     "value": 250,
+     "distance_pc": 16.16,
+     "fields": [
+      "−85",
+      "235"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "nearest-5000",
+      "id": "cns5-0927",
+      "designation": null
+     }
+    },
+    {
+     "name": "HD 122443",
+     "value": 243,
+     "distance_pc": 527.5,
+     "fields": [
+      "−33",
+      "241"
+     ],
+     "constellation": "Bootes",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-68516",
+      "designation": "HIP 68516"
+     }
+    },
+    {
+     "name": "HD 206642",
+     "value": 234,
+     "distance_pc": 264.8,
+     "fields": [
+      "−57",
+      "227"
+     ],
+     "constellation": "Grus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-107344",
+      "designation": "HIP 107344"
+     }
+    },
+    {
+     "name": "HD 180928",
+     "value": 232,
+     "distance_pc": 165.4,
+     "fields": [
+      "−18",
+      "231"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-94929",
+      "designation": "HIP 94929"
+     }
+    },
+    {
+     "name": "HD 106572",
+     "value": 223,
+     "distance_pc": 122.0,
+     "fields": [
+      "27",
+      "221"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-59785",
+      "designation": "HIP 59785"
+     }
+    },
+    {
+     "name": "HD 219580",
+     "value": 211,
+     "distance_pc": 394.9,
+     "fields": [
+      "−63",
+      "201"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-114969",
+      "designation": "HIP 114969"
+     }
+    },
+    {
+     "name": "Omega Pav",
+     "value": 206,
+     "distance_pc": 161.5,
+     "fields": [
+      "181",
+      "99"
+     ],
+     "constellation": "Pavo",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-93163",
+      "designation": "HIP 93163"
+     }
+    },
+    {
+     "name": "HD 214690",
+     "value": 204,
+     "distance_pc": 167.3,
+     "fields": [
+      "81",
+      "188"
+     ],
+     "constellation": "Piscis Austrinus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-111934",
+      "designation": "HIP 111934"
+     }
+    },
+    {
+     "name": "GJ 3180",
+     "value": 203,
+     "distance_pc": 16.69,
+     "fields": [
+      "33",
+      "200"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "nearest-5000",
+      "id": "cns5-0696",
+      "designation": null
+     }
+    },
+    {
+     "name": "Nu Ind",
+     "value": 201,
+     "distance_pc": 28.46,
+     "fields": [
+      "33",
+      "198"
+     ],
+     "constellation": "Indus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-110618",
+      "designation": "HIP 110618"
+     }
+    },
+    {
+     "name": "GJ 158",
+     "value": 195,
+     "distance_pc": 18.49,
+     "fields": [
+      "−26",
+      "193"
+     ],
+     "constellation": "Perseus",
+     "object": {
+      "catalog": "nearest-5000",
+      "id": "cns5-1005",
+      "designation": "HIP 18915"
+     }
+    },
+    {
+     "name": "Ross 769",
+     "value": 194,
+     "distance_pc": 18.29,
+     "fields": [
+      "−11",
+      "194"
+     ],
+     "constellation": "Capricornus",
+     "object": {
+      "catalog": "nearest-5000",
+      "id": "cns5-5207",
+      "designation": "HIP 104059"
+     }
+    },
+    {
+     "name": "HD 41312",
+     "value": 194,
+     "distance_pc": 128.6,
+     "fields": [
+      "183",
+      "66"
+     ],
+     "constellation": "Lepus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-28675",
+      "designation": "HIP 28675"
+     }
+    },
+    {
+     "name": "HD 107773",
+     "value": 193,
+     "distance_pc": 50.66,
+     "fields": [
+      "34",
+      "190"
+     ],
+     "constellation": "Musca",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-60417",
+      "designation": "HIP 60417"
      }
     }
    ]

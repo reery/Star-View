@@ -311,9 +311,11 @@ let pointRenderer: ReturnType<typeof createPointRenderer> | undefined
 let portraitSource: HTMLCanvasElement | undefined
 const renderSize = new Vector2()
 
-// The outer ring snaps to a 1–2–5 distance and eases between them, so radial motion stays visible.
+// Each view's scale snaps to a 1–2–5 distance and eases between them, so radial motion stays visible.
 const ZOOM_MS = 450
-const zoom = { ringPc: 0, unit: 'ly' as DistanceUnit, fromPc: 0, start: 0, frame: 0 }
+type Zoom = { ringPc: number; unit: DistanceUnit; fromPc: number; start: number }
+const zooms: [Zoom, Zoom] = [{ ringPc: 0, unit: 'ly', fromPc: 0, start: 0 }, { ringPc: 0, unit: 'ly', fromPc: 0, start: 0 }]
+let zoomFrame = 0
 
 function ringFor(distancePc: number, unit: DistanceUnit): number {
   const unitScale = unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
@@ -323,8 +325,7 @@ function ringFor(distancePc: number, unit: DistanceUnit): number {
 }
 
 /** The displayed outer-ring distance; zooms when the farthest star leaves 40–100% of the ring. */
-function zoomRing(distancePc: number, unit: DistanceUnit, redraw: () => void): number {
-  const now = performance.now()
+function zoomRing(zoom: Zoom, distancePc: number, unit: DistanceUnit, now: number): number {
   const current = () => {
     const progress = Math.min(1, (now - zoom.start) / ZOOM_MS)
     return progress >= 1 ? zoom.ringPc : zoom.fromPc * (zoom.ringPc / zoom.fromPc) ** (1 - (1 - progress) ** 3)
@@ -337,15 +338,13 @@ function zoomRing(distancePc: number, unit: DistanceUnit, redraw: () => void): n
     zoom.ringPc = target
     zoom.unit = unit
   }
-  const shown = current()
-  cancelAnimationFrame(zoom.frame)
-  zoom.frame = shown === zoom.ringPc ? 0 : requestAnimationFrame(redraw)
-  return shown
+  return current()
 }
 
 export function disposeDistanceComparison(): void {
-  cancelAnimationFrame(zoom.frame)
-  Object.assign(zoom, { ringPc: 0, fromPc: 0, start: 0, frame: 0 })
+  cancelAnimationFrame(zoomFrame)
+  zoomFrame = 0
+  for (const zoom of zooms) Object.assign(zoom, { ringPc: 0, fromPc: 0, start: 0 })
   if (!pointRenderer) return
   const { renderer, geometry, appearance } = pointRenderer
   geometry.dispose()
@@ -365,16 +364,22 @@ export function renderDistanceComparison(
 ): void {
   const comparisons = [selected, ...(other ? [other] : [])].map((star) => ({ star, geometry: distanceGeometry(star, reference, years, frame) }))
   const { distancePc, heightPc } = comparisons[0]!.geometry
-  const maximumDistance = Math.max(...comparisons.map(({ geometry }) => geometry.distancePc))
-  const ringPc = zoomRing(maximumDistance, unit, () => renderDistanceComparison(canvas, selected, reference, colorMode, unit, years, frame, other))
+  // Each view zooms to its own projected distances: the top view to the separation in the Galactic plane.
+  const now = performance.now()
+  const [ringPc, sidePc] = zooms.map((zoom, pane) => zoomRing(zoom, Math.max(...comparisons.map(({ geometry }) =>
+    pane === 0 ? Math.hypot(geometry.topX, geometry.topY) : Math.hypot(geometry.sideX, geometry.sideY))), unit, now)) as [number, number]
+  cancelAnimationFrame(zoomFrame)
+  zoomFrame = zooms.every((zoom, pane) => zoom.ringPc === [ringPc, sidePc][pane]) ? 0
+    : requestAnimationFrame(() => renderDistanceComparison(canvas, selected, reference, colorMode, unit, years, frame, other))
   const scale = ringPc > 0 ? RADIUS / ringPc : 0
-  const ringLabel = zoom.ringPc > 0 ? `${number(zoom.ringPc * (unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1))} ${unit}` : null
+  const sideScale = sidePc > 0 ? RADIUS / sidePc : 0
+  const [ringLabel, sideLabel] = zooms.map(({ ringPc }) => ringPc > 0 ? `${number(ringPc * (unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1))} ${unit}` : null)
   const left = { x: WIDTH / 4, y: CENTER_Y }
   const right = { x: WIDTH * 3 / 4, y: CENTER_Y }
   const projections = comparisons.map(({ star, geometry }, index) => ({
     star, geometry, color: index === 0 ? '#de995f' : '#94b7da',
     top: { x: left.x + geometry.topX * scale, y: left.y + geometry.topY * scale },
-    side: { x: right.x + geometry.sideX * scale, y: right.y + geometry.sideY * scale },
+    side: { x: right.x + geometry.sideX * sideScale, y: right.y + geometry.sideY * sideScale },
   }))
   const portrait = window.matchMedia('(max-width: 720px) and (orientation: portrait)').matches
   // Draw both projections at their usual scale, then stack the panes for phones.
@@ -414,17 +419,19 @@ export function renderDistanceComparison(
   // They fade in away from the center and fade out past the outer ring; outer rings carry their distance.
   const ringLabelY = left.y - RADIUS - 5
   const unitScale = unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
-  const pixelsPerUnit = scale / unitScale
-  const rings = pixelsPerUnit > 0 ? [] : [{ radius: RADIUS, alpha: 1, distance: 0 }]
-  for (let power = 10 ** Math.floor(Math.log10(12 / pixelsPerUnit)); pixelsPerUnit > 0 && power * pixelsPerUnit <= RADIUS * 1.25; power *= 10) {
-    for (const step of [1, 2, 5]) {
-      const radius = step * power * pixelsPerUnit
-      const alpha = Math.min(1, (radius - 12) / 12, 1 - (radius - RADIUS) / (RADIUS * 0.25))
-      if (alpha > 0) rings.push({ radius, alpha, distance: step * power })
+  const gridSteps = (pixelsPerUnit: number) => {
+    const steps = pixelsPerUnit > 0 ? [] : [{ radius: RADIUS, alpha: 1, distance: 0 }]
+    for (let power = 10 ** Math.floor(Math.log10(12 / pixelsPerUnit)); pixelsPerUnit > 0 && power * pixelsPerUnit <= RADIUS * 1.25; power *= 10) {
+      for (const step of [1, 2, 5]) {
+        const radius = step * power * pixelsPerUnit
+        const alpha = Math.min(1, (radius - 12) / 12, 1 - (radius - RADIUS) / (RADIUS * 0.25))
+        if (alpha > 0) steps.push({ radius, alpha, distance: step * power })
+      }
     }
+    return steps
   }
   context.strokeStyle = '#27313e'
-  for (const { radius, alpha, distance } of rings) {
+  for (const { radius, alpha, distance } of gridSteps(scale / unitScale)) {
     context.globalAlpha = alpha
     context.beginPath()
     context.arc(left.x, left.y, radius, 0, 2 * Math.PI)
@@ -440,6 +447,13 @@ export function renderDistanceComparison(
   context.fillStyle = '#283b551d'
   context.fillRect(WIDTH / 2 + 18, right.y - 5, WIDTH / 2 - 36, 10)
   line(WIDTH / 2 + 18, right.y, WIDTH - 18, right.y, '#536579')
+  const sideTickY = right.y - 9
+  for (const { radius, alpha, distance } of gridSteps(sideScale / unitScale)) {
+    context.globalAlpha = alpha
+    for (const x of [right.x - radius, right.x + radius]) line(x, right.y - 4, x, right.y + 4, '#536579')
+    if (distance && radius >= RADIUS * 0.6) label(`${number(distance)} ${unit}`, right.x + radius, sideTickY, '#7e8999', 10)
+  }
+  context.globalAlpha = 1
   for (const { side, geometry, color } of projections) {
     line(right.x, right.y, side.x, side.y, color)
     line(side.x, side.y, side.x, right.y, color, true)
@@ -495,6 +509,11 @@ export function renderDistanceComparison(
     context.font = `10px ${fontFamily}`
     const halfWidth = context.measureText(ringLabel).width / 2
     occupied.push({ left: left.x - halfWidth, right: left.x + halfWidth, top: ringLabelY - 9, bottom: ringLabelY + 2 })
+  }
+  if (sideLabel) {
+    context.font = `10px ${fontFamily}`
+    const halfWidth = context.measureText(sideLabel).width / 2
+    occupied.push({ left: right.x + RADIUS - halfWidth, right: right.x + RADIUS + halfWidth, top: sideTickY - 9, bottom: sideTickY + 2 })
   }
   const fitName = (name: string, maxWidth: number) => {
     let displayed = name
@@ -579,6 +598,6 @@ export function renderDistanceComparison(
     output.fillStyle = '#262c36'
     output.fillRect(0, paneHeight, paneWidth, displayScale * ratio)
   }
-  const otherDescription = other ? ` ${other.name} from ${reference.name}: ${units(comparisons[1]!.geometry.distancePc).join(', ')}. Shared distance scale for both stars.` : ''
-  canvas.setAttribute('aria-label', `${selected.name} from ${reference.name}: ${ly}, ${pc}.${otherDescription} Top view: Galactic center right${ringLabel ? `, outer ring ${ringLabel}` : ''}. Side view: ${heightSign}${heightLy}, ${heightSign}${heightPcLabel} vertical separation. Measurements use ${unit}.`)
+  const otherDescription = other ? ` ${other.name} from ${reference.name}: ${units(comparisons[1]!.geometry.distancePc).join(', ')}. Shared distance scale for both stars in each view.` : ''
+  canvas.setAttribute('aria-label', `${selected.name} from ${reference.name}: ${ly}, ${pc}.${otherDescription} Top view: Galactic center right${ringLabel ? `, outer ring ${ringLabel}` : ''}. Side view${sideLabel ? `, outer tick ${sideLabel}` : ''}: ${heightSign}${heightLy}, ${heightSign}${heightPcLabel} vertical separation. Measurements use ${unit}.`)
 }

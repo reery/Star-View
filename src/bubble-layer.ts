@@ -1,11 +1,11 @@
 import {
-  AdditiveBlending, BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Float32BufferAttribute, Mesh, ShaderMaterial,
-  IcosahedronGeometry, Uint32BufferAttribute, Vector3,
+  AdditiveBlending, BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Float32BufferAttribute, Mesh, Raycaster, ShaderMaterial,
+  IcosahedronGeometry, Uint32BufferAttribute, Vector3, type Ray,
 } from 'three'
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { BubbleDetails, BubbleKompaneetsShape, Star } from './catalog-model'
 import type { StarColorMode } from './astronomy'
-import { bubbleBandWeight, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
+import { bubbleBandWeight, bubbleFilledInBand, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
 // Smooth model shells read well on an evenly tessellated 980-triangle icosphere.
 const MODEL_SURFACE_DETAIL = 6
@@ -16,6 +16,11 @@ const MODEL_SURFACE_DETAIL = 6
 const GRID_SURFACE_DETAIL = 15
 const GRID_SMOOTHING_PASSES = 4
 const GRID_SMOOTHING_POWER = 8
+// Shells glow like a wall this fraction of their radius thick, seen in projection.
+const SHELL_THICKNESS = 0.12
+// Squared depth below the limb (in radii) where the line of sight first touches the inner wall; 1 fills the bubble.
+const SHELL_LIMB_DEPTH = 2 * SHELL_THICKNESS - SHELL_THICKNESS ** 2
+const SHELL_GLOW_GAIN = 1.6
 
 function smoothGridRadii(radii: Float32Array, indices: ArrayLike<number>): void {
   const neighbors = Array.from({ length: radii.length }, () => new Set<number>())
@@ -119,6 +124,15 @@ export function bubbleRadiusPc(details: BubbleDetails, galacticUnitDirection: Ve
   return Math.max(minimum, Math.min(maximum, radius))
 }
 
+/** Whether a world point lies inside the bubble's modelled surface. */
+export function bubbleContains(details: BubbleDetails, point: Vector3): boolean {
+  const [x, y, z] = details.shape.origin_pc
+  // World axes are Galactic (x, z, −y).
+  const offset = new Vector3(point.x - x, -(point.z + y), point.y - z)
+  const distance = offset.length()
+  return distance === 0 || distance < bubbleRadiusPc(details, offset)
+}
+
 export interface BubbleSurface {
   positions: Float32Array
   normals: Float32Array
@@ -179,8 +193,10 @@ export interface BubbleLayer {
   setVisible(visible: readonly boolean[]): void
   setSelected(id: string | null): void
   setColorMode(mode: StarColorMode): void
-  /** Tints the shells in the band's false color; hot-gas bubbles glow brighter in X-rays. */
+  /** Tints the bubbles in the band's false color and weight; in X-rays their hot gas fills them. */
   setBand(band: WavelengthBandId): void
+  /** The smallest shown bubble the ray passes through, so one seen through a larger one can be picked; never one around the ray's origin. */
+  pick(ray: Ray, shown: readonly boolean[]): string | null
   triangleCount(): number
   dispose(): void
 }
@@ -217,7 +233,6 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
     indexOffset += surface.indices.length
   })
 
-  const baseOpacities = opacities.slice()
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
   geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3))
@@ -232,7 +247,9 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
   geometry.setIndex(new Uint32BufferAttribute(indices, 1))
   geometry.computeBoundingSphere()
 
-  const uniforms = { colorMix: { value: mode === 'exaggerated' ? 1 : 0 }, bandMix: { value: 0 }, bandColor: { value: new Color() } }
+  const uniforms = {
+    colorMix: { value: mode === 'exaggerated' ? 1 : 0 }, bandMix: { value: 0 }, bandColor: { value: new Color() }, shellDepth: { value: SHELL_LIMB_DEPTH },
+  }
   const material = new ShaderMaterial({
     uniforms,
     side: DoubleSide,
@@ -266,6 +283,7 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
       }
     `,
     fragmentShader: `
+      uniform float shellDepth;
       varying vec3 vColor;
       varying vec3 vViewNormal;
       varying vec3 vViewPosition;
@@ -274,11 +292,15 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
       void main() {
         if (vOpacity < 0.0001) discard;
         float facing = abs(dot(normalize(vViewNormal), normalize(-vViewPosition)));
-        float grazing = pow(1.0 - facing, 1.7);
+        // Path through a shell wall at this point of the limb: faint face-on, brightest just inside the outline;
+        // through a filled bubble, brightest at its center. Squaring the outermost part fades it out instead of cutting it off.
+        float limb = sqrt(shellDepth);
+        float path = (facing - sqrt(max(0.0, facing * facing - shellDepth))) / limb;
+        float glow = path * min(1.0, facing / limb);
         float broadStructure = 0.78 + 0.22 * sin(
           vWorldPosition.x * 0.031 + sin(vWorldPosition.y * 0.023) + vWorldPosition.z * 0.019
         );
-        float alpha = vOpacity * (0.82 + 2.15 * grazing) * broadStructure;
+        float alpha = vOpacity * ${SHELL_GLOW_GAIN.toFixed(4)} * glow * broadStructure;
         gl_FragColor = vec4(vColor, alpha);
         #include <colorspace_fragment>
       }
@@ -290,6 +312,7 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
   // Behind star cores and nebula light, but above the Milky Way panorama.
   mesh.renderOrder = 1.5
   mesh.visible = false
+  const raycaster = new Raycaster()
 
   function updateAttribute(attribute: Float32BufferAttribute): void {
     attribute.clearUpdateRanges()
@@ -315,12 +338,25 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
     },
     setBand(band) {
       uniforms.bandMix.value = band === 'visible' ? 0 : 1
+      uniforms.shellDepth.value = bubbleFilledInBand(band) ? 1 : SHELL_LIMB_DEPTH
       wavelengthBandColor(band, 0.5, uniforms.bandColor.value)
+      // The attribute holds its own copy; the catalog opacities stay the base.
+      const shown = opacityAttribute.array as Float32Array
       for (const { id, start, count } of ranges) {
         const weight = bubbleBandWeight(id, band)
-        for (let vertex = start; vertex < start + count; vertex++) opacities[vertex] = baseOpacities[vertex]! * weight
+        for (let vertex = start; vertex < start + count; vertex++) shown[vertex] = opacities[vertex]! * weight
       }
       updateAttribute(opacityAttribute)
+    },
+    pick(ray, shown) {
+      raycaster.ray.copy(ray)
+      const crossed = new Set(raycaster.intersectObject(mesh, false).map(({ face }) => ranges.findIndex((range) => face!.a < range.start + range.count)))
+      let picked: Star | null = null
+      for (const index of crossed) {
+        const bubble = bubbles[index]!
+        if (shown[index] && !bubbleContains(bubble.bubble!, ray.origin) && (!picked || bubble.bubble!.average_radius_pc < picked.bubble!.average_radius_pc)) picked = bubble
+      }
+      return picked?.id ?? null
     },
     triangleCount: () => indexCount / 3,
     dispose() {

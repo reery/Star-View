@@ -1,4 +1,4 @@
-import { Atom, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Sparkles, Star as StarIcon, Sun, Trophy, createElement, type IconNode } from 'lucide'
+import { Aperture, Atom, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, createElement, type IconNode } from 'lucide'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
 import { formatNumber } from './format'
@@ -53,8 +53,8 @@ function kindMark(kind: string): HTMLElement {
 const lists = data.lists as TopList[]
 // Collapsed sidebar icons; lists added later fall back to the Top lists trophy.
 const listIcons: Record<string, IconNode> = {
-  largest: Maximize, brightest: StarIcon, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
-  'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, metallicity: Atom, planets: Orbit, 'fastest-pulsars': Gauge,
+  largest: Maximize, brightest: StarIcon, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
+  'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, 'fastest-stars': Rocket, metallicity: Atom, planets: Orbit, 'fastest-pulsars': Gauge,
 }
 const solarRadiiPerAu = AU_METERS / SOLAR_RADIUS_METERS
 const solarOrbits = planetarySystems.systems.find(({ hostStarId }) => hostStarId === 'sun')!.planets

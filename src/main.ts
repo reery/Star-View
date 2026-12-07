@@ -2924,12 +2924,12 @@ function renderSelection(): void {
   else if (!element('mass-card').hidden) renderMassCard(star)
   sourceCardTooltip('radius', star, stellarPropertiesHidden)
   modelledValueTooltip('radius', star, stellarPropertiesHidden)
-  const radiusRange = star.radius_solar === null ? star.stellar_observations?.radius_range : undefined
-  if (radiusRange && !stellarPropertiesHidden) {
+  const radiusTooltip = star.radius_solar === null ? star.stellar_observations?.radius_range?.summary : star.stellar_observations?.radius_note?.scope
+  if (radiusTooltip && !stellarPropertiesHidden) {
     element('radius').removeAttribute('title')
     element('radius-source-tooltip').hidden = false
     element('radius-source-tooltip').setAttribute('data-model-range', '')
-    text('radius-source-tooltip', radiusRange.summary)
+    text('radius-source-tooltip', radiusTooltip)
     element('radius-row').tabIndex = 0
     element('radius-row').setAttribute('aria-describedby', 'radius-source-tooltip')
   }
@@ -3094,7 +3094,7 @@ function renderSelection(): void {
   const rvSource = radialVelocitySource(star)
   if (rvSource) sourceNotes.add(rvSource)
   const observations = star.stellar_observations
-  const observationNotes = new Set([observations?.mass_range, observations?.mass_model, observations?.temperature_range, observations?.radius_range, observations?.infrared_photometry, observations?.radial_velocity_review, observations?.atmosphere_temperature, observations?.modelled_values?.temperature_k, observations?.modelled_values?.radius_solar]
+  const observationNotes = new Set([observations?.mass_range, observations?.mass_model, observations?.temperature_range, observations?.radius_range, observations?.radius_note, observations?.infrared_photometry, observations?.radial_velocity_review, observations?.atmosphere_temperature, observations?.modelled_values?.temperature_k, observations?.modelled_values?.radius_solar]
     .filter((observation) => observation !== undefined)
     .map((observation) => `${'scope' in observation ? observation.scope : observation.reason} ${observation.reference}: ${observation.source_url}`))
   const notes = starDetailsLoaded(star) ? [star.notes, ...observationNotes, ...[...sourceNotes].map((source) => `${source.scope} ${source.record.notes}`)]
@@ -4567,6 +4567,8 @@ element('browser-data-dialog').addEventListener('close', () => {
 element('browser-data-yes').addEventListener('click', () => {
   try {
     deleteBrowserData()
+    // Stops listeners such as the tips' pagehide save from writing app data back before the reload.
+    events.abort()
     window.location.reload()
   } catch {
     text('browser-data-error', 'Could not delete all browser data. Please try again.')
@@ -4600,6 +4602,7 @@ element('import-browser-data-file').addEventListener('change', async () => {
   element('browser-data-transfer-error').hidden = true
   try {
     await importBrowserData(file)
+    events.abort()
     window.location.reload()
   } catch {
     browserDataTransferError('Could not import this file. Choose a Star View data export.')
@@ -5498,6 +5501,7 @@ element('milky-way-visible').addEventListener('change', () => {
   milkyWayVisible = element<HTMLInputElement>('milky-way-visible').checked
   try { localStorage.setItem('star-view-milky-way-visible', String(milkyWayVisible)) } catch {}
   viewer?.setMilkyWayVisible(milkyWayVisible)
+  updateObjectListFilter()
 }, { signal: events.signal })
 element('oort-cloud-visible').addEventListener('change', () => {
   oortCloudVisible = element<HTMLInputElement>('oort-cloud-visible').checked
@@ -5905,6 +5909,8 @@ document.addEventListener('keydown', (event) => {
     }
   }
   if (event.key !== 'Escape') return
+  // The browser closes an open popover, such as the observer's latitude map; the card beneath it stays.
+  if (document.querySelector('.object-column-filter:popover-open')) return
   // Without its UI, Escape is the quickest way out of the demo.
   if (demoTour && !demoUi) {
     stopDemo()

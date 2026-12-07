@@ -432,6 +432,8 @@ export interface StellarObservations {
     source_url: string
     scope: string
   }>>
+  /** A measured radius whose diameter needs a caveat, such as an upper limit; the value stays a measurement. */
+  radius_note?: { reference: string; source_url: string; scope: string }
   infrared_photometry?: {
     band: string
     instrument: string

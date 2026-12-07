@@ -4044,6 +4044,50 @@
         }
       },
       "note": "V 4.23 +/- 0.09: the measured Tycho double-star V of the unresolved A (Fabricius & Makarov 2002, 1.90 +/- 0.01) split by Hummel et al. 2013's interferometric Aa-Ab difference of 2.2 +/- 0.1 mag (their Table 4 rounds to 4.3). MSC's 4.0 made Alnitak's combined V 1.66 instead of the measured 1.75-1.77."
+    },
+    "hip-34922": {
+      "expectedName": "L02 Pup A",
+      "systemId": "msc-07135-4438",
+      "component": "A",
+      "fields": {
+        "radius_solar": {
+          "value": 110.67,
+          "uncertainty": 9.89,
+          "status": "derived",
+          "reference": "Kervella et al. 2014; 2014A&A...564A..88K",
+          "sourceUrl": "https://arxiv.org/abs/1404.3189",
+          "section": "Abstract and Section 2.2, VLTI/VINCI K-band limb-darkened diameter 17.9 +/- 1.6 mas (upper limit)",
+          "method": "Limb-darkened angular diameter and the component distance of 57.51 pc; uncertainty from the diameter only",
+          "inputs": {
+            "angular_diameter_mas": 17.9,
+            "angular_diameter_error_mas": 1.6,
+            "distance_pc": 57.51
+          }
+        }
+      },
+      "note": "Upper limit: the authors take the minor axis of the K-band emission, which the edge-on dust disc may still enlarge, and consider it probably close to the star's size. Their 123 +/- 14 solar radii uses a larger distance."
+    },
+    "hip-84345": {
+      "expectedName": "Rasalgethi A",
+      "systemId": "msc-17146+1423",
+      "component": "A",
+      "fields": {
+        "radius_solar": {
+          "value": 390.86,
+          "uncertainty": 4.76,
+          "status": "derived",
+          "reference": "Mozurkewich et al. 2003; 2003AJ....126.2502M",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2003AJ....126.2502M",
+          "section": "JMDC II/345 row HD156014, NPOI limb-darkened diameter 36.026 +/- 0.439 mas at 800 nm",
+          "method": "Limb-darkened angular diameter and the component distance of 100.91 pc; uncertainty from the diameter only",
+          "inputs": {
+            "angular_diameter_mas": 36.026,
+            "angular_diameter_error_mas": 0.439,
+            "distance_pc": 100.91
+          }
+        }
+      },
+      "note": "The measurement resolves A alone; B is 4.6 arcsec away. Benson et al. 1991 give 33.0 +/- 0.8 mas at 2.2 micron, within 10 percent."
     }
   },
   "sourceReviews": {

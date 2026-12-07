@@ -91,6 +91,11 @@ def adopt_parallax(row, provenance=None, bundle=()):
         return
     previous = float(row["parallax_mas"])
     note = f" Parallax: reviewed Gaia DR4 value, replacing {item['replaces']['parallaxMas']} mas; distance-dependent values scaled with it."
+    if "positionParallaxMas" in item:
+        # The notes above place the system at its reviewed parallax; say what moved to DR4 and what keeps its published scope.
+        scaled_values = "position and absolute magnitude" if item.get("keepVelocity") else "position, motion and absolute magnitude"
+        note = (f" Parallax: reviewed Gaia DR4 value, replacing {item['replaces']['parallaxMas']} mas. It supersedes the reviewed"
+                f" {item['positionParallaxMas']} mas system parallax for the {scaled_values}; the physical values keep their published parallax.")
     if previous == item["parallaxMas"]:
         # A shared bundle without a parallax of its own derived its absolute magnitude at the replaced distance (GJ 687)
         # and brings its own notes.

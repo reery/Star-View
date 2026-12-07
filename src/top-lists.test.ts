@@ -50,6 +50,28 @@ describe('top lists', () => {
     expect(entries.every((entry) => entry.object)).toBe(true)
   })
 
+  it('ranks the stars that look largest from Earth, R Doradus first', () => {
+    const entries = lists.find((list) => list.title === 'Largest stars in the sky')!.entries!
+    expect(entries).toHaveLength(20)
+    expect(new Set(entries.map((entry) => entry.object!.id)).size).toBe(20)
+    expect(entries.slice(0, 4).map((entry) => entry.name)).toEqual(['R Dor', 'Betelgeuse', 'Antares A', 'Rasalgethi A'])
+    // Reviewed measured diameters: 51.18 mas (Ohnaka et al. 2019) and 36.03 mas (Mozurkewich et al. 2003).
+    expect(entries[0]!.value).toBe(51.2)
+    expect(entries[3]!.value).toBe(36)
+  })
+
+  it('splits each fastest star system into radial and tangential velocity', () => {
+    const entries = lists.find((list) => list.title === 'Fastest stars relative to the Sun')!.entries!
+    const number = (text: string) => Number(text.replace('−', '-').replace(',', ''))
+    expect(entries).toHaveLength(20)
+    expect(new Set(entries.map((entry) => entry.object!.id)).size).toBe(20)
+    expect(entries.map((entry) => entry.name)).toContain("Kapteyn's Star")
+    for (const entry of entries) {
+      const [radial, tangential] = entry.fields!.map(number)
+      expect(Math.hypot(radial!, tangential!), entry.name).toBeCloseTo(entry.value!, -0.5)
+    }
+  })
+
   it('opens each listed planet from its own host', () => {
     const hosts = new Map(planets.planets.map((planet) => [planet.id, planet.hostStarId]))
     const aliases: Record<string, string> = planets.aliases

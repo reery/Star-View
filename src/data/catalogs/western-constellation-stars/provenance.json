@@ -161,8 +161,8 @@
     "inputSha256": {
       "catalog-work/star-systems/overlay-companions.json": "0155d05f01e61ef80496c0d515b35946c8e6dcdd06342bb7fa8eda653e39485b",
       "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-      "src/data/catalogs/nearest-1000/stars.csv": "a1fb08b196058a7d16dd8f394b3d02087973a4195991b9cb62ce1c2319648f96",
-      "src/data/catalogs/nearest-1000/provenance.json": "95d0147cf7e5c132b96ca761ed62b292797c83f1d84a2aa5d253705cf22606c1",
+      "src/data/catalogs/nearest-1000/stars.csv": "86fb20f43dd8b1f03e445c65a753818350eb18fdc1cca15fb8a33c3310166e09",
+      "src/data/catalogs/nearest-1000/provenance.json": "056e0d1361b8c5959e0df49cc1a1d3e5a288378e0eb4dcea257b8137d6fe162c",
       "catalog-work/star-systems/overlay-individual-components.json": "b4fbcf92e682c639a11c5e488a378d43a0b43aaa10e0e8b16b2db70dc9a10741",
       "catalog-work/star-systems/msc-20260619-rigel.json": "0bc6740e8537705363c915a78b203822b46a9a31330f325f6b4a783091e40e97",
       "catalog-work/star-systems/msc-20260619.Readme": "d0906632b078a3b97b4e7247ad76830e2cc13bae6300ae145d69ce30a8e859b8"
@@ -671,7 +671,7 @@
     "metallicity_dex": 557,
     "age_gyr": 132
   },
-  "sharedEnrichmentManifestSha256": "6d2021df499d7668fa9098083bfd9ac290312a503ab1ddaa90eb4dab7b84557b",
+  "sharedEnrichmentManifestSha256": "869f4f4f6ff271a3c3bab6a0007e00327e6a70881d2f3a17ca498a0316aa1464",
   "objects": {
     "sun": {
       "id": "sun",

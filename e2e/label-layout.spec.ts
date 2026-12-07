@@ -16,7 +16,7 @@ test('refreshes the rendered distance texture when selecting a distant cluster s
   await page.getByRole('switch', { name: 'Western constellation stars', exact: true }).check()
   await expect(page.locator('#scene-status')).toBeHidden()
   await page.getByLabel('Object visibility distance', { exact: true }).fill('22')
-  await expect(page.locator('.distance-label')).toHaveText('8.61 ly')
+  await expect(page.locator('.distance-label')).toHaveText('8.57 ly')
   // Let the initial Sirius texture reach the GPU before changing its dimensions.
   await page.evaluate(() => new Promise(requestAnimationFrame))
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
@@ -34,7 +34,7 @@ test('refreshes the rendered distance texture when selecting a distant cluster s
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await page.getByLabel('Search objects').fill('Sirius')
   await page.getByRole('button', { name: 'Select Sirius A', exact: true }).click()
-  await expect(page.locator('.distance-label')).toHaveText('8.61 ly')
+  await expect(page.locator('.distance-label')).toHaveText('8.57 ly')
   await page.evaluate(() => new Promise(requestAnimationFrame))
   expect(textureErrors).toEqual([])
 })
@@ -313,6 +313,8 @@ test('centers the distance label on the midpoint of the Sun line', async ({ page
 })
 
 test('depth-tests the midpoint distance label against either endpoint star', { tag: '@mobile' }, async ({ page }, testInfo) => {
+  // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   await openViewer(page)
   await page.getByRole('button', { name: 'Saved views', exact: true }).click()
   await page.getByRole('searchbox', { name: 'View name' }).fill('Depth test')
