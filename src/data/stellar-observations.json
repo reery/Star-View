@@ -4152,6 +4152,28 @@
           }
         }
       }
+    },
+    "hip-92862": {
+      "expected_name": "13 Lyr",
+      "expected_designation": "HD 175865",
+      "observations": {
+        "radius_note": {
+          "reference": "Mozurkewich et al. 2003; Dyck et al. 1996",
+          "source_url": "https://ui.adsabs.harvard.edu/abs/2003AJ....126.2502M",
+          "scope": "From an angular diameter of 18.0 mas measured at 800 nm. In the infrared K band the star measures 13.6 mas, which gives a radius of about 141 R☉. Red giants appear larger or smaller depending on the wavelength observed."
+        }
+      }
+    },
+    "hip-34922": {
+      "expected_name": "L02 Pup",
+      "expected_designation": "HD 56096",
+      "observations": {
+        "radius_note": {
+          "reference": "Kervella et al. 2014, A&A 564, A88",
+          "source_url": "https://arxiv.org/abs/1404.3189",
+          "scope": "An upper limit. It comes from an angular diameter of 17.9 mas in the infrared K band, which may still include light from the dust disc seen edge-on around the star."
+        }
+      }
     }
   }
 }

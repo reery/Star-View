@@ -35,7 +35,8 @@ function darkenedCloudPixels(cloudy: PNG, clear: PNG) {
 }
 
 test('loads the clouds and dark nebulae on demand and exposes sourced cloud properties', { tag: '@mobile' }, async ({ page }, testInfo) => {
-  test.setTimeout(45_000)
+  // Clouds and the Milky Way backdrop render slowly in headless software GL, most of all at the phone's 2x pixel density.
+  test.setTimeout(90_000)
   const cloudRequests: string[] = []
   page.on('request', (request) => {
     const path = new URL(request.url()).pathname

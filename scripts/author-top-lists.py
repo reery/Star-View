@@ -35,6 +35,7 @@ DESIGNATIONS = ROOT / "src/data/object-designations.json"
 # Frozen SIMBAD mesFe_h measurements that the catalogs select their [Fe/H] from.
 SPECTROSCOPY = [ROOT / f"catalog-work/{path}/spectroscopy.csv" for path in ("naked-eye-stars", "nearest-5000", "shared-enrichment/literature")]
 LY_PER_PC = 3.261563777
+AU_SOLAR_RADII = 215.032
 # Myr taken to cross 1 pc at 1 km/s.
 MYR_PER_PC_KMS = 0.9777922
 # Straight lines approximate Galactic orbits only near the present.
@@ -416,6 +417,28 @@ def proper_motions(objects):
     return [computed(*objects[identifier], round(motions[identifier], 2)) for identifier in chosen]
 
 
+def apparent_sizes(objects):
+    """Angular diameters seen from Earth, 2 R / d, one entry per star system."""
+    sizes = {identifier: 2000 * star["radius_solar"] / AU_SOLAR_RADII / distance(star)
+             for identifier, (_, star) in objects.items() if star.get("radius_solar")}
+    chosen = best([(-size, identifier) for identifier, size in sizes.items()], identity(objects, systems=True), 20)
+    return [computed(*objects[identifier], round(sizes[identifier], 1)) for identifier in chosen]
+
+
+def fastest(objects):
+    """Heliocentric space velocities, one entry per star system, with their radial and tangential parts."""
+    speeds = {}
+    for identifier, (_, star) in objects.items():
+        velocity = [star[f"v{axis}_kms"] for axis in "xyz"]
+        if None in velocity or not any(velocity):
+            continue
+        speed = math.hypot(*velocity)
+        radial = sum(star[f"{axis}_pc"] * v for axis, v in zip("xyz", velocity)) / distance(star)
+        speeds[identifier] = speed, radial, math.sqrt(max(speed * speed - radial * radial, 0))
+    chosen = best([(-speed[0], identifier) for identifier, speed in speeds.items()], identity(objects, systems=True), 20)
+    return [computed(*objects[i], round(speeds[i][0]), [f"{speeds[i][1]:,.0f}".replace("-", "−"), f"{speeds[i][2]:,.0f}"]) for i in chosen]
+
+
 def brightest(objects):
     """Brightest stars seen from Earth, one entry per star system, ranked by the system's combined V."""
     root = identity(objects, systems=True)
@@ -638,6 +661,12 @@ def build():
          "method": "Johnson V from Star View’s catalogs. Each star system appears once, with the combined light of its stars, "
                    "or the measured V of the unresolved system where that is brighter. Variable stars show their catalog value.",
          "entries": brightest(objects)},
+        {"id": "largest-in-sky", "title": "Largest stars in the sky",
+         "description": "The stars that look largest from Earth, ranked by angular diameter, with each star’s distance and constellation.",
+         "metric": "Angular diameter", "unit": "mas", "digits": 1,
+         "method": "Twice the radius divided by the distance, from Star View’s catalogs; one entry per star system. Where a radius comes from "
+                   "a measured angular diameter, this is that diameter. Measured sizes of red giants depend on the wavelength observed.",
+         "entries": apparent_sizes(objects)},
         {"id": "hottest", "title": "Hottest stars",
          "description": "The hottest known stars in the Milky Way, ranked by surface temperature, with each star’s distance and constellation.",
          "metric": "Temperature", "unit": "K",
@@ -689,6 +718,12 @@ def build():
          "metric": "Proper motion", "unit": "″/yr", "digits": 2,
          "method": "From Star View’s catalogs; one entry per star system.",
          "entries": proper_motions(objects)},
+        {"id": "fastest-stars", "title": "Fastest stars relative to the Sun",
+         "description": "The stars that move fastest relative to the Sun, ranked by space velocity, with the parts along and across our line of sight.",
+         "metric": "Speed", "unit": "km/s", "columns": ["Radial (km/s)", "Tangential (km/s)"],
+         "method": "From the positions and space velocities in Star View’s catalogs; one entry per star system. Positive radial velocities point away "
+                   "from the Sun. Stars without a radial velocity are not included.",
+         "entries": fastest(objects)},
         {"id": "metallicity", "title": "Metal-poor and metal-rich stars",
          "description": "The most metal-poor and metal-rich stars in Star View’s catalogs, ranked by their iron abundance [Fe/H].",
          "method": "Spectroscopic [Fe/H] of F- to M-type stars in Star View’s catalogs, confirmed by a second paper within 0.3 dex. "

@@ -43,7 +43,7 @@ test('saved filter survives reset, restores on reload, and is cleared with brows
     showAlwaysBright: false,
     showWesternConstellationStars: true,
     filterCategories: ['compact_objects', 'interstellar_medium'],
-    filterSubtypes: ['star', 'brown_dwarf', 'white_dwarf', 'molecular_cloud', 'reflection_nebula', 'hii_region', 'planetary_nebula', 'bubble'],
+    filterSubtypes: ['star', 'brown_dwarf', 'white_dwarf', 'molecular_cloud', 'dark_nebula', 'reflection_nebula', 'hii_region', 'planetary_nebula', 'supernova_remnant', 'bubble', 'open_cluster', 'globular_cluster', 'super_star_cluster'],
     magnitudeLimit: 4.5,
     objectDistanceLimitLy: 200,
   })

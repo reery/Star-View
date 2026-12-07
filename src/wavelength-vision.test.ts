@@ -5,7 +5,7 @@ import type { Star } from './catalog-model'
 import { parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-overlay-model'
 import { specValues } from './spec-values'
 import {
-  blackbodyColorIndex, isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaBandSurfaceBrightness, registerWavelengthBandData, shownInBand,
+  blackbodyColorIndex, bubbleBandWeight, bubbleFilledInBand, isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaBandSurfaceBrightness, registerWavelengthBandData, shownInBand,
   WAVELENGTH_BANDS, wavelengthAbsoluteMagnitude, type WavelengthBandData,
 } from './wavelength-vision'
 
@@ -92,6 +92,20 @@ describe('wavelength bands', () => {
     expect(nebulaBandSurfaceBrightness(nebula('crab-nebula'), 'x-ray')!).toBeLessThan(nebulaBandSurfaceBrightness(nebula('sn-1006'), 'x-ray')!)
     expect(shownInBand(nebula('pleiades-nebula'), 'x-ray')).toBe(false)
     expect(shownInBand(nebula('orion-nebula'), 'radio')).toBe(true)
+  })
+
+  it('keeps every bubble in visible light and shows it elsewhere only where it emits', () => {
+    const bubble = (id: string) => star({ type: 'bubble', id, bubble: {} as NonNullable<Star['bubble']> })
+    for (const id of ['local-bubble', 'loop-i-superbubble', 'orion-eridanus-superbubble', 'per-tau-shell']) {
+      expect(bubbleBandWeight(id, 'visible'), id).toBe(1)
+      expect(shownInBand(bubble(id), 'x-ray'), id).toBe(true)
+      expect(shownInBand(bubble(id), 'near-infrared'), id).toBe(false)
+    }
+    // Loop I's synchrotron shell is the brightest radio loop; only it is seen in gamma rays.
+    expect(bubbleBandWeight('loop-i-superbubble', 'radio')).toBeGreaterThan(bubbleBandWeight('orion-eridanus-superbubble', 'radio'))
+    expect(['local-bubble', 'orion-eridanus-superbubble', 'per-tau-shell'].map((id) => shownInBand(bubble(id), 'gamma'))).toEqual([false, false, false])
+    expect(shownInBand(bubble('loop-i-superbubble'), 'gamma')).toBe(true)
+    expect([bubbleFilledInBand('x-ray'), bubbleFilledInBand('radio')]).toEqual([true, false])
   })
 
   it('hides the dust-shrouded W49A and W51 in visible light and lets them shine in radio waves and the far infrared', () => {

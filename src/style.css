@@ -72,7 +72,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .selected-object, .dock-card { isolation: isolate; }
 /* A tip is a tile beside the toolbar: a large icon, then its text and actions; the welcome shares it. Cards, which come later in the page, cover it, and it stays away from a tour, the welcome and a hidden interface. */
 .tip-tile { position: absolute; top: 20px; right: 74px; display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; width: min(320px, calc(100% - 94px)); padding: 14px 14px 12px; font-size: var(--property-text-size); pointer-events: auto; }
-:root:is([data-ui-hidden], :has(.tutorial-tile)) .tip-tile, :root:has(#welcome-tile:not([hidden])) #tip-tile { display: none; }
+/* A hidden UI hides tips but not the welcome tile, which the Tutorial button opens from the revealed toolbar. */
+:root:has(.tutorial-tile) .tip-tile, :root:is([data-ui-hidden], :has(#welcome-tile:not([hidden]))) #tip-tile { display: none; }
 .tip-text { align-self: center; padding-right: 28px; line-height: 1.45; }
 .tip-object { white-space: nowrap; }
 .tip-object > .star-swatch { margin-right: 5px; vertical-align: middle; }
@@ -494,6 +495,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .icon-button:focus-visible { outline-color: var(--accent-strong); }
 [data-toolbar-flyout] { position: relative; width: 44px; height: 44px; }
 [data-toolbar-options] { position: absolute; top: 0; right: 100%; display: flex; gap: 4px; padding-right: 4px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(12px); transition: opacity 160ms ease, transform 160ms ease, visibility 160ms; }
+/* On a narrow phone the camera views wrap onto a second line instead of running off the left edge (12px toolbar offset, 44px button, 8px margin). */
+.camera-view-options { width: max-content; max-width: calc(100vw - 64px); flex-wrap: wrap; justify-content: flex-end; }
 /* Seven Explore cards: three in a row above the toggle and four beside it; the corner above the toggle bridges the pointer to the upper row. */
 /* One row hangs below Explore, so a full row, ending in Graphs, sits beside it instead of a single button. */
 /* Tools and Spaceship hang in the two right columns, directly below Wavelength vision and Graphs. */
@@ -2085,6 +2088,11 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-3 { width: 88px; }
 .top-list[data-list="encounters"] { min-width: 620px; }
 .top-list[data-list="encounters"] .top-list-field-0 { width: 144px; }
+.top-list[data-list="largest-in-sky"] .top-list-number { width: 156px; }
+.top-list[data-list="fastest-stars"] { min-width: 620px; }
+.top-list[data-list="fastest-stars"] .top-list-field-1 { width: 120px; }
+.top-list[data-list="fastest-stars"] :is(th, td):is(:nth-child(5), :nth-child(6)) { text-align: right; }
+.top-list[data-list="fastest-stars"] :is(th, td):nth-child(6) { padding-right: 18px; }
 /* Like single lists, narrow cards scroll the tables sideways instead of squeezing the names. */
 .top-list-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
 .top-list-group .card-subgroup-heading { margin: 0; padding: 7px 12px; }
@@ -2210,7 +2218,9 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 /* A zoomed plot clips the dots beyond its window. */
 .graph-plot.is-zoomed > svg { overflow: hidden; }
 .graph-plot > svg path { fill: none; stroke-width: 5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.graph-dots-full path { stroke: var(--graph-full-fill); }
+/* Dots the other filters remove fade as one layer, so dense regions stay as faint as lone dots. */
+.graph-dots-full { opacity: 0.05; }
+.graph-dots-full path { stroke: #fff; }
 .graph-dots-muted { opacity: 0.35; }
 .graph-plot-marker { position: absolute; display: flex; color: var(--surface-control); transform: translate(-50%, -50%); pointer-events: none; }
 .graph-plot-marker.is-muted { color: var(--ink); }

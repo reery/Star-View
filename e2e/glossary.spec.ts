@@ -98,7 +98,7 @@ test('property labels and card titles open their term, and row labels still open
   await expect(page.locator('#glossary-panel')).toBeVisible()
   await expect(page.locator('#glossary-term-heading')).toHaveText('Effective temperature')
   await expect(page.locator('#glossary-related')).toBeVisible()
-  await page.locator('[data-glossary-term="age"]').click()
+  await page.locator('.stellar-property [data-glossary-term="age"]').click()
   await expect(page.locator('#glossary-term-heading')).toHaveText('Stellar age')
   await expect(term(page, 'age')).toBeVisible()
 })

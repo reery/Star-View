@@ -209,7 +209,8 @@ export function shownInBand(star: Star, band: WavelengthBandId): boolean {
     const { absorption, glow } = MOLECULAR_CLOUD_BANDS[band]
     return glow > 0 || absorption >= 0.3
   }
-  if (star.bubble || star.galaxy) return true
+  if (star.bubble) return bubbleBandWeight(star.id, band) > 0
+  if (star.galaxy) return true
   if (band === 'radio') return star.compact?.radio_luminosity_1400_mjy_kpc2 != null
   if (band === 'gamma') return emitsGamma(star)
   if (band === 'x-ray') return emitsXRays(star)
@@ -361,9 +362,23 @@ export const GALAXY_BANDS: Record<WavelengthBandId, { emission: number; dust: nu
   radio: { emission: 0.6, dust: 0 },
 }
 
-// Hot gas fills the Local Bubble, Loop I and the Orion–Eridanus superbubble, so their shells glow brighter in X-rays.
-const X_RAY_BUBBLES = new Set(['local-bubble', 'loop-i-superbubble', 'orion-eridanus-superbubble'])
-export const bubbleBandWeight = (id: string, band: WavelengthBandId) => band === 'x-ray' && X_RAY_BUBBLES.has(id) ? 1.8 : 1
+// Bubbles' glow in a band, as a weight on the visible-light shell, which only marks where the dark cavities lie.
+// Million-degree gas fills the Local Bubble, Loop I (the North Polar Spur, brightest at 0.75 keV) and the Orion–Eridanus
+// superbubble (Eridanus soft X-ray enhancement); eROSITA and ROSAT show a fainter enhancement inside the Per-Tau Shell
+// (Bialy et al. 2021). Loop I is the brightest radio loop in the sky: electrons spiraling in its compressed magnetic
+// field emit synchrotron light (Haslam et al. 1982), and Fermi-LAT sees their inverse-Compton gamma rays (Casandjian &
+// Grenier 2009). Cold dust walls glow in the far infrared: the Local Bubble's shell (Pelgrims et al. 2020), the
+// Orion–Eridanus shells (Joubaud et al. 2019) and the Per-Tau Shell, found in 3D dust maps. Their neutral hydrogen
+// shines at 21 cm, and far-ultraviolet lines mark where the Orion–Eridanus hot gas meets its wall (Kregenow et al. 2006).
+const BUBBLE_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = {
+  'local-bubble': { 'x-ray': 1, 'far-infrared': 0.5, radio: 0.3 },
+  'loop-i-superbubble': { gamma: 0.5, 'x-ray': 1.4, radio: 1.8 },
+  'orion-eridanus-superbubble': { 'x-ray': 1.4, ultraviolet: 0.4, 'far-infrared': 0.8, radio: 0.6 },
+  'per-tau-shell': { 'x-ray': 0.4, 'far-infrared': 1, radio: 0.4 },
+}
+export const bubbleBandWeight = (id: string, band: WavelengthBandId) => band === 'visible' ? 1 : BUBBLE_BANDS[id]?.[band] ?? 0
+/** X-rays come from the hot gas filling a bubble; every other band from its shell. */
+export const bubbleFilledInBand = (band: WavelengthBandId) => band === 'x-ray'
 
 // Star clusters' combined starlight in a band, as a weight on their visible glow. Hot young O and B stars outshine the rest
 // in ultraviolet; red supergiants (from about 10 million years on) and the giants of old clusters lead in the near

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { PNG } from 'pngjs'
-import { selectCatalog, zoomViewer } from './support'
+import { selectCatalog, shippedOverlayCount, zoomViewer } from './support'
 
 interface RenderingStats {
   draws: number
@@ -183,7 +183,8 @@ test('rotates nearest-neighbors without remeasuring label sizes', async ({ page,
   console.log(`nearest-neighbors rotation: ${JSON.stringify(measurement)}`)
   await testInfo.attach('rotation-metrics', { body: JSON.stringify(measurement, null, 2), contentType: 'application/json' })
   expect(draws).toBeGreaterThan(10)
-  expect(measurement.labelSizeReads).toBe(0)
+  // A label entering the view for the first time is measured once; none is measured again.
+  expect(remeasuredStars(before, after)).toEqual([])
   expect(measurement.obstacleBoundsReads).toBe(0)
   await expectIdle(page)
 })
@@ -260,11 +261,11 @@ test('drops label text shadows only while the camera moves', async ({ page }) =>
   await page.mouse.down()
   await page.mouse.move(bounds.x + bounds.width / 2 + 45, bounds.y + bounds.height / 2 + 20, { steps: 5 })
   await expect(page.locator('.projected-labels')).toHaveClass(/\bis-moving\b/)
-  await expect(page.locator('.projected-axes:not(.sky-grid-labels)')).toHaveClass(/\bis-moving\b/)
+  await expect(page.locator('.projected-axes:has(.axis-label)')).toHaveClass(/\bis-moving\b/)
   await expect.poll(shadows).toEqual(['none', 'none'])
   await page.mouse.up()
   await expect(page.locator('.projected-labels')).not.toHaveClass(/\bis-moving\b/)
-  await expect(page.locator('.projected-axes:not(.sky-grid-labels)')).not.toHaveClass(/\bis-moving\b/)
+  await expect(page.locator('.projected-axes:has(.axis-label)')).not.toHaveClass(/\bis-moving\b/)
   await expect.poll(async () => (await shadows()).every((shadow) => shadow !== 'none')).toBe(true)
 })
 
@@ -416,16 +417,14 @@ test('omits filtered cores and halos from GPU point submissions', async ({ page 
   await expect(page.locator('.map-anchor[data-star-id=\"barnards-star\"]')).toHaveCount(0)
   await expect.poll(async () => (await stats(page)).framePointVertices).toBe(await expectedPointVertices(page))
   await page.getByLabel('Object visibility distance', { exact: true }).fill('14')
-  await page.locator('[data-star="luhman-16-a"]').evaluate((button: HTMLButtonElement) => button.click())
   await page.locator('details.filter-dropdown > summary').click()
   await page.getByLabel('Brown dwarfs', { exact: true }).uncheck()
-  await expect(page.locator('.map-anchor[data-star-id=\"luhman-16-a\"]')).toHaveAttribute('data-map-visible', 'false')
-  await expect(page.locator('.map-anchor[data-star-id=\"luhman-16-a\"]')).toBeHidden()
   await expect.poll(async () => (await stats(page)).framePointVertices).toBe(await expectedPointVertices(page))
   // The brown dwarf filter also covers sub-brown dwarfs such as WISE 0855-0714.
-  await expect(page.locator('.catalog-entry')).toHaveCount(19)
+  // Galaxies lie beyond any distance limit; only the Galaxies switch hides them.
+  await expect(page.locator('.catalog-entry')).toHaveCount(19 + shippedOverlayCount('galaxies'))
   await expect(page.locator('[data-star="luhman-16-a"], [data-star="luhman-16-b"], [data-star="wise-0855-0714"]')).toHaveCount(0)
-  await expect(page.locator('.map-anchor[data-star-id=\"luhman-16-b\"]')).toHaveCount(0)
+  await expect(page.locator('.map-anchor[data-star-id=\"luhman-16-a\"], .map-anchor[data-star-id=\"luhman-16-b\"]')).toHaveCount(0)
   await expect.poll(async () => (await stats(page)).framePointVertices).toBe(await expectedPointVertices(page))
 })
 

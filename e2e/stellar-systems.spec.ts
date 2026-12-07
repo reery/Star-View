@@ -140,6 +140,8 @@ test('empty System tabs are disabled and the Sun planet view remains available',
 
 
 test('close systems draw the brightest star plus explicitly selected companions', { tag: '@mobile' }, async ({ page }, testInfo) => {
+  // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   await openViewer(page)
   await showMotionArrows(page)
   await selectCatalog(page, 'nearest-100')

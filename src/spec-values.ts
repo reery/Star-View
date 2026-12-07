@@ -91,6 +91,7 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
   if (radiusRange) set('radius', modelRange(radiusRange.min_jupiter, radiusRange.max_jupiter, 'R♃'), radiusRange.summary, 'Radius (model)')
   else source('radius', 'radius_solar', (value) => quantity(value, 'R☉', 1), 'Radius')
   markModelled('radius', 'radius_solar', 'Radius (model)')
+  if (star.radius_solar !== null && observations?.radius_note) values.radius!.title = observations.radius_note.scope
   const metallicitySource = source('metallicity', 'metallicity_dex', (value) => quantity(value, 'dex'))
   values.metallicity!.label = `Metallicity ${(metallicitySource ? metallicitySource.record.metallicity_kind : star.metallicity_kind) ?? ''}`.trim()
   // Ages below 10 Myr would round away in Gyr.

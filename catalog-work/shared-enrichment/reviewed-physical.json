@@ -266,6 +266,60 @@
           "caveat": "Component-resolved UVES spectrum fitted relative to Proxima; method-dependent abundance. Adopted consistently for both A and B from Kervella et al. (2016), with +/-0.20 dex uncertainty. Supersedes catalog [Fe/H]=-0.42 dex from 2023ApJS..266...41P, also reported by 2012A&A...538A.143K. Kervella et al. (2016), section 2.3, identify the older -0.42 +/-0.10 dex result as a low-resolution combined A+B spectrum, potentially biased low by rapid rotation; it is retained as historical system-level evidence, not an adopted B-component abundance."
         }
       }
+    },
+    "V* R Dor": {
+      "label": "R Doradus",
+      "component": "AGB star",
+      "starViewIds": [
+        "hip-21479"
+      ],
+      "scope": "Exact SIMBAD V* R Dor / HIP 21479 / HD 29712.",
+      "reference": "Ohnaka, Weigelt & Hofmann 2019, ApJ, doi:10.3847/1538-4357/ab3d2a",
+      "url": "https://arxiv.org/abs/1908.06997",
+      "note": "VLTI/AMBER continuum limb-darkened diameter 51.18 +/- 2.24 mas (power-law limb darkening, K band near 2.3 micron), converted to a radius at the catalog distance of 54.61 pc. Bedding et al. 1997 measured a 57 +/- 5 mas uniform disc at 1.25 micron; the CO band heads give up to about 80 mas. No temperature, luminosity or mass is adopted here.",
+      "fields": {
+        "radius_solar": {
+          "value": 300.53,
+          "uncertainty": 13.15,
+          "status": "derived",
+          "section": "Section III.1, limb-darkened disk fitting",
+          "quantity": "photospheric radius from the continuum angular diameter",
+          "method": "Limb-darkened angular diameter and adopted distance; uncertainty from the diameter only",
+          "inputs": {
+            "angular_diameter_mas": 51.18,
+            "angular_diameter_error_mas": 2.24,
+            "distance_pc": 54.61
+          }
+        }
+      }
+    },
+    "* 13 Lyr": {
+      "label": "R Lyrae (13 Lyr)",
+      "component": "red giant",
+      "starViewIds": [
+        "hip-92862"
+      ],
+      "scope": "Exact SIMBAD * 13 Lyr / HIP 92862 / HD 175865.",
+      "reference": "2003AJ....126.2502M",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003AJ....126.2502M",
+      "note": "Mozurkewich et al. 2003 NPOI limb-darkened diameter 18.016 +/- 0.224 mas at 800 nm (JMDC), converted to a radius at the catalog distance of 96.23 pc. The same source as the 800 nm diameters of Rasalgethi and Erakis. Dyck et al. 1996 give 13.6 +/- 0.6 mas in the K band (a simple estimate of the Rosseland diameter), about 25 percent smaller; the JMDC rule rejects both because they disagree.",
+      "fields": {
+        "radius_solar": {
+          "value": 186.41,
+          "uncertainty": 2.32,
+          "status": "derived",
+          "section": "JMDC II/345 row HD175865, 800 nm",
+          "quantity": "radius from the 800 nm angular diameter",
+          "method": "Limb-darkened angular diameter and adopted distance; uncertainty from the diameter only",
+          "sourceRecordId": "JMDC HD175865",
+          "inputs": {
+            "angular_diameter_mas": 18.016,
+            "angular_diameter_error_mas": 0.224,
+            "distance_pc": 96.23
+          },
+          "caveat": "Wavelength-dependent: the K-band diameter of 13.6 mas (Dyck et al. 1996) gives about 141 solar radii."
+        }
+      }
     }
   }
 }

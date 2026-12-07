@@ -58,7 +58,7 @@ test('telescope respects reduced motion and every observer control fits on scree
   await page.locator('#observer-view').click()
   const telescope = page.locator('#observer-telescope')
   const leftRoll = page.locator('#observer-roll-counterclockwise')
-  for (const control of await page.locator('#observer-panel').locator('button, select').all()) {
+  for (const control of await page.locator('#observer-panel').locator('button:visible, select:visible').all()) {
     const bounds = (await control.boundingBox())!
     expect(bounds.x).toBeGreaterThanOrEqual(0)
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(page.viewportSize()!.width)
@@ -106,12 +106,10 @@ test('the observer card closes to an indicator and exits observer view', async (
   await page.locator('#observer-view').click()
   await expect(card).toBeVisible()
   await expect(indicator).toBeHidden()
-  // Another card takes the observer card's place, as with every dock card.
-  await page.locator('#info-toggle').click()
+  // Another dock card takes the observer card's place; only Info lays itself over the open cards.
+  await page.locator('#glossary-toggle').click()
   await expect(card).toBeHidden()
-  await page.locator('#info-toggle').click()
-  // Hovering or focusing Info slides the indicators aside, so leave it before aiming at one.
-  await page.locator('#info-toggle').blur()
+  await page.locator('#glossary-toggle').click()
   await page.mouse.move(700, 450)
   await expect(indicator).toBeVisible()
   await indicator.click()
@@ -144,9 +142,11 @@ test('observatory zooms deeper than the telescope, and only one zoom applies', a
 test('standing on Earth turns the view around the zenith, so the cone rim stays level', async ({ page }) => {
   await openViewer(page)
   await page.locator('#observer-view').click()
+  // Dragging the sky dismisses unlocked cards, so keep the observer card open for its latitude.
+  await page.locator('#observer-lock').click()
   const latitude = page.locator('#observer-latitude')
   await expect(latitude).toBeDisabled()
-  await expect(latitude).toHaveValue('40')
+  await expect(latitude).toHaveText('40° N')
   const scene = page.locator('#scene')
   const vector = async (name: string) => (await scene.getAttribute(name))!.split(',').map(Number)
   const dot = (a: number[], b: number[]) => a.reduce((sum, value, index) => sum + value * b[index]!, 0)
@@ -176,16 +176,22 @@ test('standing on Earth turns the view around the zenith, so the cone rim stays 
   const pole = [Math.cos(b) * Math.cos(l), Math.sin(b), -Math.cos(b) * Math.sin(l)]
   expect(Math.asin(dot(zenith, pole)) * 180 / Math.PI).toBeCloseTo(41, 0)
 
-  const turned = await vector('data-observer-view-direction')
-  await latitude.selectOption('50')
+  const turnedUp = await vector('data-observer-screen-up')
+  // The latitude is a world-map slider in a popover; each key steps 10°.
+  await latitude.click()
+  await page.locator('#observer-latitude-map').press('ArrowUp')
   expect(await page.evaluate(() => localStorage.getItem('star-view-observer-latitude'))).toBe('50')
+  await expect(latitude).toHaveText('50° N')
   await expect(scene).toHaveAttribute('data-observer-roll-degrees', '0')
-  expect(await vector('data-observer-view-direction')).not.toEqual(turned)
+  // A new latitude moves the zenith, so the horizon turns while the view keeps its direction.
+  await expect.poll(() => vector('data-observer-screen-up')).not.toEqual(turnedUp)
 })
 
 test('rolling tilts the axis that drags turn the sky around', async ({ page }) => {
   await openViewer(page)
   await page.locator('#observer-view').click()
+  // Dragging the sky dismisses unlocked cards, so keep the observer card open for its roll buttons.
+  await page.locator('#observer-lock').click()
   const scene = page.locator('#scene')
   const vector = async (name: string) => (await scene.getAttribute(name))!.split(',').map(Number)
   const dot = (a: number[], b: number[]) => a.reduce((sum, value, index) => sum + value * b[index]!, 0)
@@ -220,17 +226,22 @@ test('the observer cone follows its own toggle and time', async ({ page }) => {
   const time = page.locator('#observer-cone-time')
   await expect(cone).toHaveAttribute('aria-pressed', 'false')
   await expect(time).toBeDisabled()
-  await expect(time).toHaveValue('now')
+  await expect(time).toHaveText('Now')
   await cone.click()
   await expect(page.locator('#scene')).toHaveAttribute('data-visibility-cone-visible', 'true')
-  await time.selectOption('20-22')
-  expect(await page.evaluate(() => localStorage.getItem('star-view-observer-cone-mode'))).toBe('20-22')
+  // The time is an hour slider in a popover, counting from the current hour.
+  await time.click()
+  await page.locator('#observer-cone-time-slider').fill('3')
+  expect(await page.evaluate(() => localStorage.getItem('star-view-observer-cone-hour'))).toBe(await page.evaluate(() => String((new Date().getHours() + 3) % 24)))
+  await page.keyboard.press('Escape')
+  const hour = (await time.textContent())!
+  expect(hour).not.toBe('Now')
   expect(await page.evaluate(() => localStorage.getItem('star-view-visibility-cone-mode'))).toBeNull()
   expect(await page.evaluate(() => localStorage.getItem('star-view-observer-cone'))).toBe('true')
   // The preference stays off, so leaving observer view hides the cone again.
   await page.locator('#observer-exit').click()
   await expect(page.locator('#scene')).toHaveAttribute('data-visibility-cone-visible', 'false')
-  // The preference neither switches the card's cone nor its time.
+  // The preference does not switch the card's cone; leaving observer view returned its time to now.
   await page.getByRole('button', { name: 'Preferences', exact: true }).click()
   await page.locator('#visibility-cone-mode').fill('3')
   await page.locator('#visibility-cone-mode').fill('0')
@@ -239,7 +250,7 @@ test('the observer cone follows its own toggle and time', async ({ page }) => {
   await expect(page.locator('#scene-status')).toBeHidden()
   await page.locator('#observer-view').click()
   await expect(cone).toHaveAttribute('aria-pressed', 'true')
-  await expect(time).toHaveValue('20-22')
+  await expect(time).toHaveText('Now')
   await expect(page.locator('#scene')).toHaveAttribute('data-visibility-cone-visible', 'true')
 })
 
@@ -276,7 +287,7 @@ test('naked-eye view applies a dark-sky filter, follows the zoom and restores th
   await page.locator('#observer-telescope').click()
   await expect(magnitude).toHaveValue('13')
   await page.locator('#observer-observatory').click()
-  await expect(magnitude).toHaveValue('25')
+  await expect(magnitude).toHaveValue('27')
   await page.locator('#observer-observatory').click()
   await expect(magnitude).toHaveValue('6')
 

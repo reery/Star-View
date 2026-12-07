@@ -7,7 +7,7 @@ test('shows Furud subtype and scoped V uncertainty without borrowing Aa flux for
   await expect(page.locator('#luminosity')).toHaveText('24.7 L☉')
   await expect(page.locator('#mass')).toHaveText('2.1 M☉')
   await expect(page.locator('#radius')).toHaveText('1.7 R☉')
-  await expect(page.locator('#absolute-mag')).toHaveText('1.42')
+  await expect(page.locator('#absolute-mag')).toHaveText('1.43')
   await expect(page.locator('#apparent-mag')).toHaveText('-1.47')
   await openFilter(page)
   await page.getByRole('switch', { name: 'Western constellation stars' }).check()
@@ -18,9 +18,9 @@ test('shows Furud subtype and scoped V uncertainty without borrowing Aa flux for
   await page.getByRole('button', { name: 'Select Furud Aa', exact: true }).click()
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await openSpecs(page)
-  await expect(page.locator('#object-subtypes-count')).toHaveText('1')
+  await expect(page.locator('#object-subtypes-count')).toHaveText('3')
   await page.locator('#object-subtypes-row > summary').click()
-  await expect(page.locator('#object-subtypes strong')).toHaveText('Main-sequence')
+  await expect(page.locator('#object-subtypes strong')).toHaveText(['Main-sequence', 'Pulsating variable', 'Spectroscopic binary'])
   await expect(page.locator('#apparent-mag-label')).toHaveText('Apparent mag. (V)')
   await expect(page.locator('#apparent-mag')).toHaveText('2.99 ± 0.01')
   await expect(page.locator('#apparent-mag')).toHaveAttribute('title', /Aa\+Ab.*not an individual Aa/)
@@ -34,7 +34,9 @@ test('shows Furud subtype and scoped V uncertainty without borrowing Aa flux for
   await page.getByRole('button', { name: 'Show Furud Ab', exact: true }).click()
   await expect(page.locator('#apparent-mag-label')).toHaveText('Apparent mag. (V)')
   await expect(page.locator('#apparent-mag')).toHaveText('—')
-  await expect(page.locator('#object-subtypes-empty-row')).toBeVisible()
+  // Ab is the spectroscopic companion of Aa.
+  await expect(page.locator('#object-subtypes-empty-row')).toBeHidden()
+  await expect(page.locator('#object-subtypes strong')).toHaveText('Spectroscopic binary')
 })
 
 test('expands sub-type descriptions and handles one or no classifications @mobile', async ({ page }, testInfo) => {

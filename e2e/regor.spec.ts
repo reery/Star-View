@@ -22,7 +22,10 @@ test('Regor exposes separate stellar properties and the measured inner orbit', a
   await expect(page.locator('#temperature-row dt')).toHaveText('Temperature T*')
   await expect(page.locator('#temperature')).toHaveText('57,100 ± 1,700 K')
   await expect(page.locator('#temperature-toggle')).toBeDisabled()
+  // Only keyboard focus opens a source tooltip, so reach the row with the keyboard.
   await page.locator('#temperature-row').focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
   await expect(page.locator('#temperature-source-tooltip')).toBeVisible()
   await expect(page.locator('#temperature-source-tooltip')).toContainText('inner-boundary')
   await page.locator('#temperature-row').blur()

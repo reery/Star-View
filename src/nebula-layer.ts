@@ -121,6 +121,53 @@ function maskSampler(details: NebulaDetails, { values, lit, peak }: MaskPixels, 
   }
 }
 
+/**
+ * Whether a ray from the camera (unit direction) crosses the puffs that a mask draws: a lit pixel on the surface
+ * of a shell or within the depth of a filled nebula. Its glow then picks a ring like Barnard's Loop, not only its center.
+ */
+export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vector3, direction: Vector3) => boolean) | null {
+  const { kind, mask, semi_axes_pc: axes, position_angle_deg } = star.nebula!.shape
+  if (!mask || kind === 'filaments') return null
+  const [columns, rows] = mask.size
+  const center = galacticToWorld(star)
+  const { lineOfSight, major, minor } = nebulaBasis(center, observer, position_angle_deg)
+  const basis = [lineOfSight, major, minor]
+  // Steps of one puff kernel radius (pc) find every puff the ray passes through.
+  const kernel = MASK_PUFF_PIXELS * Math.max(2 * axes[1] / rows, 2 * axes[2] / columns)
+  const depthTolerance = kernel / axes[0]
+  const limits = [1 + depthTolerance, 1, 1]
+  const start = [0, 0, 0]
+  const slope = [0, 0, 0]
+  const offset = new Vector3()
+  let values: Uint8Array | null = null
+  return (origin, direction) => {
+    values ??= decodeNebulaMask(mask)
+    offset.subVectors(origin, center)
+    // Clip the ray to the box of every puff, in semi-axis units: depth, major, minor.
+    let near = 0
+    let far = Infinity
+    for (let axis = 0; axis < 3; axis++) {
+      start[axis] = offset.dot(basis[axis]!) / axes[axis]!
+      slope[axis] = direction.dot(basis[axis]!) / axes[axis]!
+      const enter = (-limits[axis]! - start[axis]!) / slope[axis]!
+      const exit = (limits[axis]! - start[axis]!) / slope[axis]!
+      near = Math.max(near, Math.min(enter, exit))
+      far = Math.min(far, Math.max(enter, exit))
+    }
+    for (let t = near; t <= far; t += kernel) {
+      const d = start[0]! + t * slope[0]!
+      const u = start[1]! + t * slope[1]!
+      const v = start[2]! + t * slope[2]!
+      const row = Math.min(rows - 1, Math.max(0, Math.floor((u + 1) / 2 * rows)))
+      const column = Math.min(columns - 1, Math.max(0, Math.floor((v + 1) / 2 * columns)))
+      if (values[row * columns + column] === 0) continue
+      const cap = Math.sqrt(Math.max(0, 1 - u * u - v * v))
+      if (kind === 'shell' ? Math.abs(Math.abs(d) - cap) <= depthTolerance : Math.abs(d) <= Math.max(0.2, cap) + depthTolerance) return true
+    }
+    return false
+  }
+}
+
 // Supernova-remnant shocks: thin wavy arcs on the shell surface. Arcs seen edge-on crowd into
 // the limb. Each hydrogen-alpha thread (red, t ≤ 0.5) carries an [O III] sheath
 // (teal, t = 1) slightly outside it, where the faster, fresher shock lies.

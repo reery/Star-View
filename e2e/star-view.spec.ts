@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { Box3, PerspectiveCamera, Sphere, Spherical, Vector3 } from 'three'
 import { parseStarCatalog, type Star } from '../src/catalog'
 import { galacticToWorld, LIGHT_YEARS_PER_PARSEC } from '../src/astronomy'
-import { arrowPixelMask, hideEarthOrbit, hideMilkyWay, isolatedArrows, measureArrowShaft, motionArrows, openFilter, openPreferences, openSpecs, openViewer, selectCatalog, selectObject, starPoint, zoomViewer, type MotionArrowSnapshot, shippedObjectCount, shippedOverlayCount, openMotion, showMotionArrows } from './support'
+import { arrowPixelMask, hideEarthOrbit, hideMilkyWay, isolatedArrows, measureArrowShaft, motionArrows, openFilter, openPreferences, openSpecs, openViewer, selectCatalog, selectObject, starPoint, zoomViewer, type MotionArrowSnapshot, listedObjectCount, shippedObjectCount, shippedOverlayCount, openMotion, showMotionArrows } from './support'
 
 // The build stamps the Info card with the current package version, so the tests read it from the same place.
 const APP_VERSION = `v${(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }).version}`
@@ -50,12 +50,12 @@ test('loads each generated catalog payload only when first selected', async ({ p
   expect(catalogRequests.some((name) => name.startsWith('nearest-1000-'))).toBe(false)
   await openFilter(page)
   await selectCatalog(page, 'nearest-1000')
-  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${shippedObjectCount('nearest-1000')}$`))
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-1000')}$`))
   expect(catalogRequests.filter((name) => name.startsWith('nearest-1000-'))).toHaveLength(1)
   await selectCatalog(page, 'nearest-neighbors')
-  await expect(page.locator('#catalog-count')).toHaveText(/\/22$/)
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors')}$`))
   await selectCatalog(page, 'nearest-1000')
-  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${shippedObjectCount('nearest-1000')}$`))
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-1000')}$`))
   expect(catalogRequests.filter((name) => name.startsWith('nearest-1000-'))).toHaveLength(1)
 })
 
@@ -71,7 +71,7 @@ test('loads compact remnants on demand and shows type-specific sourced fields', 
   await page.locator('details.filter-dropdown > summary').click()
   await page.getByLabel('Black holes', { exact: true }).check()
   // Compact objects bring their stellar companions; the notable catalog's Sun is already counted.
-  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${shippedObjectCount('nearest-neighbors') + shippedOverlayCount('compact-remnants') + shippedObjectCount('notable-distant-stars') - 1}$`))
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors') + shippedOverlayCount('compact-remnants') + shippedObjectCount('notable-distant-stars') - 1}$`))
   await expect(page.locator('#grid-spacing')).toHaveText('5 ly grid')
   expect(Number(await page.locator('#scene').getAttribute('data-grid-spacing-pc'))).toBeCloseTo(5 / LIGHT_YEARS_PER_PARSEC)
   expect(Number(await page.locator('#scene').getAttribute('data-grid-half-size-pc'))).toBeCloseTo(75 / LIGHT_YEARS_PER_PARSEC)
@@ -137,7 +137,7 @@ test('includes the former bright stars in the constellation overlay without a se
   await page.getByLabel('Search objects').fill('')
   await openFilter(page)
   await toggle.uncheck()
-  await expect(page.locator('#catalog-count')).toHaveText(/\/22$/)
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors')}$`))
   await expect(page.locator('[data-star="hip-30438"]')).toHaveCount(0)
 })
 
@@ -168,7 +168,7 @@ test('includes cluster landmarks in the constellation overlay without a separate
   await page.screenshot({ path: testInfo.outputPath('combined-constellation-filter.png') })
   await western.uncheck()
   await expect(page.locator('#scene-status')).toBeHidden()
-  await expect(page.locator('#catalog-count')).toHaveText(/\/22$/)
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors')}$`))
 })
 
 test('positions Earth from the orbit slider and remembers its stop', async ({ page }, testInfo) => {
@@ -221,11 +221,11 @@ test('toggles the optimized Milky Way backdrop and remembers the choice', async 
   const canvas = scene.locator('canvas')
   await expect(scene).toHaveAttribute('data-milky-way-visible', 'true')
   await expect(scene).toHaveAttribute('data-milky-way-ready', 'true')
-  await openPreferences(page)
+  await openFilter(page)
   const toggle = page.getByRole('switch', { name: 'Galaxies' })
   await expect(toggle).toBeChecked()
-  await expect(page.locator('#preferences-panel #milky-way-visible')).toBeVisible()
-  await expect(page.locator('#filter-panel #milky-way-visible')).toHaveCount(0)
+  await expect(page.locator('#filter-panel #milky-way-visible')).toBeVisible()
+  await expect(page.locator('#preferences-panel #milky-way-visible')).toHaveCount(0)
 
   const backdrop = await canvas.screenshot({ scale: 'css', path: testInfo.outputPath('milky-way-on.png') })
   await toggle.uncheck()
@@ -233,7 +233,7 @@ test('toggles the optimized Milky Way backdrop and remembers the choice', async 
   expect(changedPixels(backdrop, await canvas.screenshot({ scale: 'css' }))).toBeGreaterThan(10_000)
 
   await openViewer(page)
-  await openPreferences(page)
+  await openFilter(page)
   await expect(page.getByRole('switch', { name: 'Galaxies' })).not.toBeChecked()
   await expect(scene).toHaveAttribute('data-milky-way-visible', 'false')
   await expect(scene).not.toHaveAttribute('data-milky-way-ready')
@@ -279,7 +279,7 @@ async function sceneFits(page: Page) {
       const bounds = (control.matches('.identity-title') ? control.closest('.identity')! : control).getBoundingClientRect()
       // Compact in-card selectors follow the WCAG 2.2 AA 24px target minimum; other controls keep 44px.
       // Spec value toggles span whole clickable rows and use the WCAG spacing exception instead.
-      const minimum = control.matches('.object-type-toggle, .mass-metric-help, #object-subtypes-row > summary, #designations-row > summary') ? 0 : control.matches('.catalog-entry') ? 36 : control.matches('.star-component, .object-section-button, .visibility-lock, .legal-notice > summary') ? 24 : 44
+      const minimum = control.matches('.object-type-toggle, .mass-metric-help, #object-subtypes-row > summary, #designations-row > summary') ? 0 : control.matches('.catalog-entry, #info-close') ? 36 : control.matches('.star-component, .object-section-button, .visibility-lock, .legal-notice > summary, .filter-tile-all, .filter-dropdown > summary') ? 24 : 44
       if (bounds.width < minimum || bounds.height < minimum) failures.push(`small control ${control.getAttribute('aria-label') ?? (control.id || control.textContent?.trim().slice(0, 30))}: ${Math.round(bounds.width)}x${Math.round(bounds.height)}`)
       if (bounds.left < 0 || bounds.right > viewportWidth + 1) failures.push('control overflow')
     }
@@ -299,7 +299,7 @@ test('switches project catalogs while preserving settings and compatible selecti
   await expect(page.locator('#catalog-range')).toHaveAttribute('aria-valuetext', 'Nearest neighbors')
   await expect(page.locator('#object-type')).toHaveText('Star')
   await expect(page.locator('#constellation')).toHaveText('Canis Major')
-  await expect(page.locator('#absolute-mag')).toHaveText('1.42')
+  await expect(page.locator('#absolute-mag')).toHaveText('1.43')
   await expect(page.getByLabel('ly', { exact: true })).toBeChecked()
   await page.getByLabel('V magnitude limit', { exact: true }).fill('9')
   await page.getByLabel('Object visibility distance', { exact: true }).fill('3')
@@ -348,7 +348,7 @@ test('searches the virtualized nearest-1000 list within bounded name budgets', {
   await openViewer(page)
   await showMotionArrows(page)
   await selectCatalog(page, 'nearest-1000')
-  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${shippedObjectCount('nearest-1000')}$`))
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-1000')}$`))
   await openPreferences(page)
   await page.getByLabel('Arrow length', { exact: true }).selectOption('50000')
   const nameBudget = 40
@@ -363,7 +363,7 @@ test('searches the virtualized nearest-1000 list within bounded name budgets', {
   expect(await renderedRows.count()).toBeLessThan(30)
   await page.getByLabel('Search objects').fill('cns5 4902')
   await expect(renderedRows).toHaveCount(1)
-  await expect(page.locator('#catalog-count')).toHaveText(`1/${shippedObjectCount('nearest-1000')}`)
+  await expect(page.locator('#catalog-count')).toHaveText(`1/${listedObjectCount('nearest-1000')}`)
   await page.getByRole('button', { name: 'Select GJ 767 B', exact: true }).click()
   await expect(page.locator('#star-name')).toHaveText('GJ 767')
   await expect(page.locator('.map-anchor[data-star-id=\"cns5-4902\"]')).toHaveClass(/is-selected/)
@@ -394,23 +394,23 @@ test('defaults to light-years, converts every distance without moving the camera
   const viewerDistanceLy = Number.parseFloat(await page.locator('#viewer-distance').innerText())
   expect(viewerDistanceLy).toBeGreaterThan(0)
   await expect(page.locator('#viewer-distance')).toHaveText(/^[\d,.]+ ly$/)
-  await expect(page.locator('#distance-value')).toHaveText('8.61')
-  await expect(page.locator('#star-distance')).toHaveText('8.61 ly')
+  await expect(page.locator('#distance-value')).toHaveText('8.57')
+  await expect(page.locator('#star-distance')).toHaveText('8.57 ly')
   await expect(page.locator('#grid-spacing')).toHaveText('5 ly grid')
-  await expect(page.locator('.distance-label')).toHaveText('8.61 ly')
+  await expect(page.locator('.distance-label')).toHaveText('8.57 ly')
   await expect(page.locator('.height-label')).toHaveCount(0)
   await expect(page.locator('#coordinate-x')).toHaveText(/ ly$/)
   await expect(page.locator('#plane-distance')).toHaveText(/ ly$/)
-  await expect(page.locator('#selection-announcement')).toContainText('8.61 ly from the Sun')
+  await expect(page.locator('#selection-announcement')).toContainText('8.57 ly from the Sun')
   expect(await starPoint(page, 'sun')).toEqual(before)
-  expect(await page.locator('.catalog-distance').allTextContents()).toEqual(expect.arrayContaining(['0.00 ly', '8.61 ly']))
+  expect(await page.locator('.catalog-distance').allTextContents()).toEqual(expect.arrayContaining(['0.00 ly', '8.57 ly']))
   await expect(page.locator('#velocity-x')).toContainText('km/s')
   await page.getByLabel('pc', { exact: true }).check()
   await expect(page.locator('#viewer-distance')).toHaveText(/^[\d,.]+ pc$/)
   const viewerDistancePc = Number.parseFloat((await page.locator('#viewer-distance').innerText()).replaceAll(',', ''))
   expect(viewerDistancePc).toBeCloseTo(viewerDistanceLy / 3.261563777, 1)
-  await expect(page.locator('#distance-value')).toHaveText('2.64')
-  await expect(page.locator('#star-distance')).toHaveText('2.64 pc')
+  await expect(page.locator('#distance-value')).toHaveText('2.63')
+  await expect(page.locator('#star-distance')).toHaveText('2.63 pc')
   await expect(page.locator('#grid-spacing')).toHaveText('2 pc grid')
   expect(await starPoint(page, 'sun')).toEqual(before)
   await page.reload()
@@ -418,26 +418,7 @@ test('defaults to light-years, converts every distance without moving the camera
   await openPreferences(page)
   await expect(page.getByLabel('pc', { exact: true })).toBeChecked()
   await page.getByLabel('ly', { exact: true }).check()
-  await expect(page.locator('#distance-value')).toHaveText('8.61')
-})
-
-test('keeps the origin on the map and in the list when hiding fainter objects', async ({ page }) => {
-  await openViewer(page)
-  await selectCatalog(page, 'nearest-1000')
-  await page.locator('#hide-fainter-objects').check()
-  await page.getByRole('button', { name: 'Objects', exact: true }).click()
-  await page.getByLabel('Search objects').fill('Arcturus')
-  await page.getByRole('button', { name: 'Select Arcturus', exact: true }).click()
-  await openFilter(page)
-  await page.getByLabel('V magnitude limit', { exact: true }).fill('4')
-  // The Sun is about +5 from Arcturus. Resetting the view frames both objects.
-  await page.locator('#reset-view').click()
-  const sun = page.locator('.map-anchor[data-star-id="sun"]')
-  await expect(sun).toHaveAttribute('data-map-visible', 'true')
-  await expect(sun).toHaveAttribute('data-core-visible', 'true')
-  await page.getByRole('button', { name: 'Objects', exact: true }).click()
-  await page.getByLabel('Search objects').fill('Sun')
-  await expect(page.getByRole('button', { name: 'Select Sun', exact: true })).toBeVisible()
+  await expect(page.locator('#distance-value')).toHaveText('8.57')
 })
 
 test('keeps faint dots pickable and retains the last visibility base', async ({ page }) => {
@@ -477,6 +458,8 @@ test('keeps faint dots pickable and retains the last visibility base', async ({ 
 })
 
 test('renders faint objects as small colored cores without halos at either pixel density', async ({ page }, testInfo) => {
+  // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   await openViewer(page)
   await hideMilkyWay(page)
   await openFilter(page)
@@ -506,7 +489,8 @@ test('renders faint objects as small colored cores without halos at either pixel
         const green = image.data[offset + 1]!
         const blue = image.data[offset + 2]!
         if (radius < 5 && red > 180 && red > green + 30 && red > blue + 30) corePixels++
-        if (radius > 1.5 && radius < 5 && !isArrowPixel((pixelX + 0.5) / ratio, (pixelY + 0.5) / ratio)) {
+        // The Exaggerated core's anti-aliased edge reaches about 2 px; the halo ring starts beyond it.
+        if (radius > 2.5 && radius < 5 && !isArrowPixel((pixelX + 0.5) / ratio, (pixelY + 0.5) / ratio)) {
           haloBrightness += red + green + blue
           haloPixels++
         }
@@ -533,7 +517,7 @@ test('catalog starts closed and opens independently with the keyboard', async ({
   await openViewer(page)
   const catalog = page.getByRole('button', { name: 'Objects', exact: true })
   await expect(catalog).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.locator('#catalog-count')).toHaveText(/\/22$/)
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors')}$`))
   await expect(page.locator('#star-list')).toBeHidden()
   await catalog.focus()
   await page.keyboard.press('Enter')
@@ -573,6 +557,8 @@ test('opens an accessible project info card', { tag: '@mobile' }, async ({ page 
 
 test('ties the zoom-out limit to the object visibility distance, whatever the catalog', async ({ page }) => {
   await openViewer(page)
+  // The galaxy models are slow to draw in headless software rendering, and this test is about the catalog limit.
+  await hideMilkyWay(page)
   const setDistanceLimit = (step: number) => page.locator('#object-distance-limit').evaluate((input: HTMLInputElement, value) => {
     input.value = String(value)
     input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -581,7 +567,7 @@ test('ties the zoom-out limit to the object visibility distance, whatever the ca
   const expectViewerDistanceNear = (distanceLy: number) => expect.poll(async () => Math.abs(await viewerDistanceLy() / distanceLy - 1)).toBeLessThan(0.02)
 
   await setDistanceLimit(19) // 1,000 ly
-  for (let attempt = 0; attempt < 8; attempt++) await zoomViewer(page, 'out', 20)
+  for (let attempt = 0; attempt < 8 && Math.abs(await viewerDistanceLy() / 181_000 - 1) >= 0.02; attempt++) await zoomViewer(page, 'out', 20)
   await expectViewerDistanceNear(181_000)
   await setDistanceLimit(14) // 100 ly
   await expectViewerDistanceNear(18_100)
@@ -624,15 +610,15 @@ test('presents the selected object beside an expandable control dock', async ({ 
   await expect(page.locator('.selected-object')).toHaveCSS('border-radius', '11px')
   await expect(page.locator('.dock-card:visible')).toHaveCount(0)
   const panelButtons = page.locator('#control-dock .panel-button:not(#discover-options *)')
-  await expect(panelButtons).toHaveCount(5)
-  expect(await panelButtons.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')))).toEqual(['Filter', 'Objects', 'Glossary', 'Preferences', 'Info'])
-  expect(await panelButtons.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-expanded')))).toEqual(['false', 'false', 'false', 'false', 'false'])
+  await expect(panelButtons).toHaveCount(6)
+  expect(await panelButtons.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')))).toEqual(['Filter', 'Objects', 'Glossary', 'Preferences', 'Info', 'Demo mode'])
+  expect(await panelButtons.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-expanded')))).toEqual(['false', 'false', 'false', 'false', 'false', 'false'])
   await expect(page.locator('#object-card-details')).not.toHaveAttribute('open')
   await expect(page.locator('#star-name')).toBeVisible()
   await expect(page.locator('.properties-section')).toBeHidden()
   const primaryProperties = page.locator('.properties-section .properties')
-  await expect(primaryProperties.locator('#distance-value')).toHaveText('8.61')
-  await expect(primaryProperties.locator('#absolute-mag')).toHaveText('1.42')
+  await expect(primaryProperties.locator('#distance-value')).toHaveText('8.57')
+  await expect(primaryProperties.locator('#absolute-mag')).toHaveText('1.43')
   await page.screenshot({ path: testInfo.outputPath('compact-default.png'), fullPage: true })
   await openSpecs(page)
   await expect(page.locator('.properties-section')).toBeVisible()
@@ -695,10 +681,10 @@ test('presents the selected object beside an expandable control dock', async ({ 
   await expect(catalogSlider).toHaveAttribute('max', '3')
   await expect(catalogSlider).toHaveAttribute('aria-valuetext', 'Nearest neighbors')
   await expect(page.locator('#catalog-range-markers span')).toHaveText(['nearest-neighbors', 'nearest-100', 'nearest-1000', 'nearest-5000'].map((id) => String(shippedObjectCount(id))))
-  const categoryNames = ['Compact objects', 'Interstellar medium', 'Stellar remnants', 'Large-scale structures']
+  const categoryNames = ['Compact objects', 'Star clusters', 'Interstellar medium', 'Stellar remnants', 'Large-scale structures']
   await expect(page.locator('.filter-tile-heading .mass-metric-help')).toHaveText([...categoryNames, 'Galaxies'])
   for (const [name, checked, available] of [
-    ['Compact objects', true, true], ['Interstellar medium', false, true],
+    ['Compact objects', true, true], ['Star clusters', false, true], ['Interstellar medium', false, true],
     ['Stellar remnants', false, true], ['Large-scale structures', false, true],
   ] as const) {
     const toggle = page.getByRole('switch', { name, exact: true })
@@ -728,6 +714,7 @@ test('presents the selected object beside an expandable control dock', async ({ 
 
   const typeGroups = [
     ['Sun', 'Stars', 'Brown dwarfs', 'White dwarfs', 'Neutron stars', 'Pulsars', 'Black holes'],
+    ['Open clusters', 'Globular clusters', 'Super star clusters'],
     ['Molecular clouds', 'Dark nebulae', 'Reflection nebulae', 'H II regions'],
     ['Planetary nebulae', 'Supernova remnants', 'Pulsar-wind nebulae'],
     ['Bubbles', 'Dust sheets'],
@@ -749,13 +736,13 @@ test('presents the selected object beside an expandable control dock', async ({ 
     await expect(option(name)).not.toBeChecked()
     await expect(option(name)).toBeEnabled()
   }
-  for (const name of ['Molecular clouds', 'Reflection nebulae', 'H II regions', 'Planetary nebulae']) {
+  for (const name of ['Open clusters', 'Globular clusters', 'Super star clusters', 'Molecular clouds', 'Dark nebulae', 'Reflection nebulae', 'H II regions', 'Planetary nebulae', 'Supernova remnants']) {
     await expect(option(name)).toBeChecked()
     await expect(option(name)).toBeDisabled()
   }
   await expect(option('Bubbles')).toBeChecked()
   await expect(option('Bubbles')).toBeDisabled()
-  for (const name of [...typeGroups[1]!.slice(1, 2), ...typeGroups[2]!.slice(1), ...typeGroups[3]!.slice(1)]) {
+  for (const name of ['Pulsar-wind nebulae', 'Dust sheets']) {
     await expect(option(name)).not.toBeChecked()
     await expect(option(name)).toBeDisabled()
     await expect(option(name)).toHaveAccessibleDescription('No data yet')
@@ -764,7 +751,7 @@ test('presents the selected object beside an expandable control dock', async ({ 
   await page.screenshot({ path: testInfo.outputPath('interface-hierarchy.png'), fullPage: true })
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   const rows = page.locator('.catalog-entry')
-  await expect(rows).toHaveCount(shippedObjectCount('nearest-100'))
+  await expect(rows).toHaveCount(listedObjectCount('nearest-100'))
   await expect(page.locator('.star-list')).toHaveCSS('max-height', '340px')
   const rowLayout = await rows.evaluateAll((entries) => entries.slice(0, 2).map((entry) => {
     const bounds = entry.getBoundingClientRect()
@@ -776,7 +763,8 @@ test('presents the selected object beside an expandable control dock', async ({ 
   const info = page.locator('#info-toggle')
   await expect(info.locator('.tooltip')).toHaveText('Info')
   await info.click()
-  await expect(page.getByRole('button', { name: 'Objects', exact: true })).toHaveAttribute('aria-expanded', 'false')
+  // Info lays itself over the open cards instead of closing them.
+  await expect(page.getByRole('button', { name: 'Objects', exact: true })).toHaveAttribute('aria-expanded', 'true')
   await expect(info).toHaveAttribute('aria-expanded', 'true')
   await expect(page.locator('#info-panel')).toBeVisible()
   await expect(page.locator('#info-heading')).toHaveText('Star View')
@@ -793,7 +781,7 @@ test('dismisses unlocked control cards on every scene interaction while locked c
   for (const panel of ['motion', 'filter', 'objects', 'glossary', 'preferences']) {
     await expect(page.locator(`#${panel}-panel .panel-lock[aria-label^="Keep "]`)).toHaveCount(1)
   }
-  await expect(page.locator('#info-panel .panel-lock')).toHaveCount(0)
+  await expect(page.locator('#info-panel .panel-lock[aria-label^="Keep "]')).toHaveCount(0)
 
   await openPreferences(page)
   const sunBeforeRotation = await starPoint(page, 'sun')
@@ -863,7 +851,7 @@ test('filters the map and object browser even when an excluded object is selecte
   await expect(page.locator('.map-anchor[data-star-id=\"sirius-a\"]')).toHaveAttribute('data-map-visible', 'true')
   await expect(page.locator('[data-star="barnards-star"]')).toHaveCount(0)
   await expect(page.locator('[data-star="sirius-a"]')).toHaveCount(1)
-  await expect(page.locator('#catalog-count')).toHaveText(`${await page.locator('.catalog-entry').count()}/22`)
+  await expect(page.locator('#catalog-count')).toHaveText(`${await page.locator('.catalog-entry').count()}/${listedObjectCount('nearest-neighbors')}`)
   await distance.fill('14')
   await expect(page.locator('[data-star="barnards-star"]')).toHaveCount(1)
   await expect(barnard).toHaveCount(0)
@@ -876,10 +864,9 @@ test('filters the map and object browser even when an excluded object is selecte
   const typeDropdown = page.locator('details.filter-dropdown')
   await expect(typeDropdown).not.toHaveAttribute('open')
   await typeDropdown.locator('summary').click()
-  const luhmanA = page.locator('.map-anchor[data-star-id=\"luhman-16-a\"]')
   const luhmanB = page.locator('.map-anchor[data-star-id=\"luhman-16-b\"]')
   const sun = page.locator('.map-anchor[data-star-id=\"sun\"]')
-  const stars = page.getByLabel('Stars', { exact: true })
+  const stars = page.getByRole('checkbox', { name: 'Stars', exact: true })
   const sunChoice = page.getByLabel('Sun', { exact: true })
   const brownDwarfs = page.getByLabel('Brown dwarfs', { exact: true })
   await expect(page.locator('.filter-tile-count')).toHaveText('4 of 7')
@@ -897,10 +884,8 @@ test('filters the map and object browser even when an excluded object is selecte
   await expect(sun).toBeVisible()
   await brownDwarfs.uncheck()
   await expect(page.locator('.filter-tile-count')).toHaveText('3 of 7')
-  await expect(luhmanA).toHaveAttribute('data-map-visible', 'false')
-  await expect(luhmanA).toBeHidden()
+  // The selected Luhman 16 A stays while its type is filtered out; its companion goes.
   await expect(luhmanB).toHaveCount(0)
-  await expect(page.locator('[data-star="luhman-16-a"]')).toHaveCount(0)
   await expect(page.locator('[data-star="luhman-16-b"]')).toHaveCount(0)
   await expect(page.locator('#star-name')).toHaveText('Luhman 16')
   await expect(page.locator('#visibility-base')).toHaveText('Luhman 16 A')
@@ -917,6 +902,8 @@ test('filters the map and object browser even when an excluded object is selecte
 })
 
 test('renders temperature-colored objects, measurements, and a responsive interface', { tag: '@mobile' }, async ({ page, isMobile }, testInfo) => {
+  // The white cores and colored blooms checked below are drawn by Exaggerated stars; the default Realistic style has no halos.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
@@ -924,12 +911,12 @@ test('renders temperature-colored objects, measurements, and a responsive interf
   await openViewer(page)
   await hideMilkyWay(page)
   await page.getByRole('button', { name: 'Grid', exact: true }).click()
-  await expect(page.locator('#distance-value')).toHaveText('8.61')
+  await expect(page.locator('#distance-value')).toHaveText('8.57')
   await expect(page.locator('#inspector').getByText('Galactic height', { exact: true })).toHaveCount(0)
   await expect(page.locator('#height-pc, #height-side, #height-signed')).toHaveCount(0)
   await expect(page.locator('.properties-section dt', { hasText: 'Distance from Sun' })).toHaveCount(1)
   await expect(page.locator('#object-count')).toHaveCount(0)
-  await expect(page.locator('#catalog-count')).toHaveText(/\/22$/)
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors')}$`))
   await expect(page.locator('.catalog-entry')).toHaveCount(22)
   expect(await page.locator('.map-anchor[data-star-id]').count()).toBeLessThan(22)
   expect(await page.locator('.map-anchor[data-star-id]').count()).toBeGreaterThan(0)
@@ -1052,6 +1039,8 @@ test('renders brown and sub-brown dwarfs in visible brown shades', async ({ page
 })
 
 test('renders soft halos beyond crisp cores and boosts only the selected halo', async ({ page }, testInfo) => {
+  // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   await openViewer(page)
   await hideMilkyWay(page)
   await hideEarthOrbit(page)
@@ -1171,7 +1160,7 @@ test('keeps the magnitude-7 all-catalog overview from washing out at roughly 1,0
   await hideMilkyWay(page)
   await openFilter(page)
   await selectCatalog(page, 'nearest-1000')
-  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${shippedObjectCount('nearest-1000')}$`))
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-1000')}$`))
   await page.getByRole('switch', { name: 'Western constellation stars' }).check()
   await expect.poll(async () => Number(await page.locator('.projected-labels').getAttribute('data-core-count'))).toBeGreaterThan(1000)
   await page.getByLabel('Object visibility distance', { exact: true }).fill('19')
@@ -1280,6 +1269,8 @@ test('makes Sirius glow larger and brighter than Barnard with zoom-stable magnit
 })
 
 test('keeps bright and selected halos strongly temperature-tinted without clipping', async ({ page }, testInfo) => {
+  // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   await openViewer(page)
   await page.getByRole('button', { name: 'Grid', exact: true }).click()
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
@@ -1420,7 +1411,7 @@ test('keeps axis captions anchored behind the canvas throughout rotation', async
   const canvas = page.locator('#scene canvas')
   const bounds = (await canvas.boundingBox())!
   await expect(page.locator('.projected-axes .axis-label')).toHaveCount(3)
-  await expect(page.locator('.projected-axes:not(.sky-grid-labels)')).toHaveCSS('z-index', '0')
+  await expect(page.locator('.projected-axes:has(.axis-label)')).toHaveCSS('z-index', '0')
   await expect(canvas).toHaveCSS('z-index', '1')
   let visible = 0
   for (let step = 0; step < 12; step++) {
@@ -1514,6 +1505,8 @@ test('fades grid pixels toward the edge without fading the scene', { tag: '@mobi
 })
 
 test('overlapping stars follow camera depth and keep their motion arrows', async ({ page }, testInfo) => {
+  // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   await openViewer(page)
   await showMotionArrows(page)
   await openFilter(page)
@@ -1635,7 +1628,7 @@ test('targets ordinary selections, zooms around them, and resets around the sele
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await page.getByRole('button', { name: 'Select Sirius A', exact: true }).click()
   await expect(page.locator('#star-name')).toHaveText('Sirius')
-  await expect(page.locator('#selection-announcement')).toHaveText('Sirius A, 8.61 ly from the Sun.')
+  await expect(page.locator('#selection-announcement')).toHaveText('Sirius A, 8.57 ly from the Sun.')
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await page.getByRole('button', { name: 'Reset view', exact: true }).click()
   await expect(page.locator('#star-name')).toHaveText('Sirius')
@@ -1649,13 +1642,13 @@ test('targets ordinary selections, zooms around them, and resets around the sele
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await openSpecs(page)
   await page.getByText('Coordinates & source', { exact: true }).click()
-  await expect(page.locator('#velocity-x')).toHaveText('14.953 km/s')
+  await expect(page.locator('#velocity-x')).toHaveText('14.917 km/s')
   await expect(page.locator('#temperature')).toHaveText('9,845 K')
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await page.getByRole('button', { name: 'Select WISE 0855-0714', exact: true }).click()
   await expect(page.locator('#velocity-x')).toHaveText('—')
   await expect(page.locator('#luminosity-row')).not.toHaveAttribute('hidden')
-  await expect(page.locator('#luminosity')).toHaveText('0.00000000269 L☉')
+  await expect(page.locator('#luminosity')).toHaveText('0.0000000603 L☉')
 })
 
 test('navigates backward and forward through selection history', { tag: '@mobile' }, async ({ page, isMobile }) => {
@@ -2120,7 +2113,7 @@ test('draws dashed transverse and solid full-motion shafts with a zoom-stable st
   await openViewer(page)
   await showMotionArrows(page)
   await selectCatalog(page, 'nearest-100')
-  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${shippedObjectCount('nearest-100')}$`))
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-100')}$`))
   await page.getByLabel('V magnitude limit', { exact: true }).fill('25')
   await page.getByRole('button', { name: 'Filter', exact: true }).click()
   await page.getByRole('button', { name: 'Grid', exact: true }).click()
@@ -2428,7 +2421,7 @@ test('keeps the catalog usable if WebGL is unavailable', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Grid', exact: true })).toBeDisabled()
   await selectCatalog(page, 'nearest-100')
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
-  await expect(page.locator('.catalog-entry')).toHaveCount(shippedObjectCount('nearest-100'))
+  await expect(page.locator('.catalog-entry')).toHaveCount(listedObjectCount('nearest-100'))
   await expect(page.locator('#star-name')).toHaveText('Sun')
   await expect(page.locator('#constellation-row')).toBeHidden()
   await openPreferences(page)

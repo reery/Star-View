@@ -14,6 +14,11 @@ export function shippedOverlayCount(overlayId: string): number {
   return JSON.parse(readFileSync(new URL(`../src/data/generated/overlays/${overlayId}.json`, import.meta.url), 'utf8')).objects.length
 }
 
+/** A catalog's list total: its rows plus the galaxies, which load with the Galaxies switch that starts on. */
+export function listedObjectCount(catalogId: string): number {
+  return shippedObjectCount(catalogId) + shippedOverlayCount('galaxies')
+}
+
 const defaultCatalogIds = new Set(readFileSync(new URL('../src/data/stars.csv', import.meta.url), 'utf8').split('\n').slice(1).map((line) => line.split(',')[1]))
 /** Runtime ID of a retired bright-stars record with the default catalog and the constellation overlay loaded. */
 export function landmarkStarId(id: string): string {

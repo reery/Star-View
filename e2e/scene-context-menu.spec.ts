@@ -33,8 +33,11 @@ test('right-clicking an object offers comparison, origin and distance to the sel
   await page.locator('#scene-context-origin').click()
   await expect(page.locator('#go-to-origin-name')).toHaveText('Sirius A')
 
-  // With nothing left to offer, and over empty space, no menu opens; Escape closes an open one.
+  // The selected origin still offers observing from it; Escape closes the menu, and over empty space none opens.
   await page.mouse.click(sirius.x, sirius.y, { button: 'right' })
+  await expect(page.locator('#scene-context-observe')).toBeVisible()
+  for (const item of ['compare', 'origin', 'distance']) await expect(page.locator(`#scene-context-${item}`)).toBeHidden()
+  await page.keyboard.press('Escape')
   await expect(menu).toBeHidden()
   await page.mouse.click(40, 860, { button: 'right' })
   await expect(menu).toBeHidden()

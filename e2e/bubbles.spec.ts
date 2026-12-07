@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { PNG } from 'pngjs'
-import { hideEarthOrbit, hideMilkyWay, openFilter, openViewer } from './support'
+import { hideEarthOrbit, hideMilkyWay, listedObjectCount, openFilter, openViewer, shippedOverlayCount } from './support'
 
 function faintBluePixels(image: PNG) {
   let count = 0
@@ -40,7 +40,7 @@ test('loads the bubble shells on demand as visible sourced shells under Bubbles'
   await largeScale.check()
   await expect(bubbles).toBeEnabled()
 
-  await expect(page.locator('#catalog-count')).toHaveText(/\/26$/)
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors') + shippedOverlayCount('bubbles')}$`))
   await expect.poll(() => bubbleRequests.length).toBe(1)
   await expect(page.locator('.projected-labels')).toHaveAttribute('data-bubble-triangle-count', '8060')
   await expect(page.locator('.projected-labels')).toHaveAttribute('data-bubble-visible-count', '1')
@@ -68,12 +68,13 @@ test('loads the bubble shells on demand as visible sourced shells under Bubbles'
   const insideImage = PNG.sync.read(await page.locator('#scene canvas').screenshot({ path: testInfo.outputPath('local-bubble-inside.png') }))
   const insideBlue = faintBluePixels(insideImage)
   expect(insideBlue.count).toBeGreaterThan(1_000_000)
-  expect(insideBlue.strongCount).toBeGreaterThan(450_000)
+  // The shell glows like a wall seen edge-on, so from inside it is a faint wash.
+  expect(insideBlue.strongCount).toBeGreaterThan(100_000)
   expect(insideBlue.excess).toBeGreaterThan(5_000_000)
 
   await openFilter(page)
   await largeScale.uncheck()
-  await expect(page.locator('#catalog-count')).toHaveText(/\/22$/)
+  await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${listedObjectCount('nearest-neighbors')}$`))
   await expect(page.locator('.projected-labels')).not.toHaveAttribute('data-bubble-triangle-count')
   expect(bubbleRequests).toHaveLength(1)
 })

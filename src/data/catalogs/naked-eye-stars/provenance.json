@@ -12,8 +12,8 @@
     "spectral_type": 7589,
     "temperature_k": 7316,
     "mass_solar": 1739,
-    "luminosity_solar": 6393,
-    "radius_solar": 6395,
+    "luminosity_solar": 6394,
+    "radius_solar": 6397,
     "metallicity_dex": 3952,
     "age_gyr": 762,
     "radial_velocity_kms": 7605,
@@ -10727,6 +10727,27 @@
         "bibcode": "2009A&A...498..627F"
       },
       "physicalObservations": {
+        "radius_solar": {
+          "field": "radius_solar",
+          "value": 186.41,
+          "status": "derived",
+          "reference": "2003AJ....126.2502M",
+          "uncertainty": 2.32,
+          "identity": "* 13 Lyr",
+          "component": "red giant",
+          "scope": "Exact SIMBAD * 13 Lyr / HIP 92862 / HD 175865.",
+          "section": "JMDC II/345 row HD175865, 800 nm",
+          "caveat": "Wavelength-dependent: the K-band diameter of 13.6 mas (Dyck et al. 1996) gives about 141 solar radii.",
+          "quantity": "radius from the 800 nm angular diameter",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2003AJ....126.2502M",
+          "inputs": {
+            "angular_diameter_mas": 18.016,
+            "angular_diameter_error_mas": 0.224,
+            "distance_pc": 96.23
+          },
+          "sourceRecordId": "JMDC HD175865",
+          "method": "Limb-darkened angular diameter and adopted distance; uncertainty from the diameter only"
+        },
         "temperature_k": {
           "field": "temperature_k",
           "value": 3181.0,
@@ -10750,6 +10771,16 @@
           "quantity": "photospheric [Fe/H]",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
+        },
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "value": 3205.441089,
+          "status": "derived",
+          "reference": "Stefan-Boltzmann scaling",
+          "inputs": {
+            "temperature_k": 3181.0,
+            "radius_solar": 186.41
+          }
         }
       },
       "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types"
@@ -511569,7 +511600,28 @@
         "status": "simbad-compiled",
         "bibcode": "1953GCRV..C......0W"
       },
-      "physicalObservations": {},
+      "physicalObservations": {
+        "radius_solar": {
+          "field": "radius_solar",
+          "value": 300.53,
+          "status": "derived",
+          "reference": "Ohnaka, Weigelt & Hofmann 2019, ApJ, doi:10.3847/1538-4357/ab3d2a",
+          "uncertainty": 13.15,
+          "identity": "V* R Dor",
+          "component": "AGB star",
+          "scope": "Exact SIMBAD V* R Dor / HIP 21479 / HD 29712.",
+          "section": "Section III.1, limb-darkened disk fitting",
+          "caveat": null,
+          "quantity": "photospheric radius from the continuum angular diameter",
+          "sourceUrl": "https://arxiv.org/abs/1908.06997",
+          "inputs": {
+            "angular_diameter_mas": 51.18,
+            "angular_diameter_error_mas": 2.24,
+            "distance_pc": 54.61
+          },
+          "method": "Limb-darkened angular diameter and adopted distance; uncertainty from the diameter only"
+        }
+      },
       "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types"
     },
     "hip-65835": {

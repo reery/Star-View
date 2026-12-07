@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test'
 import { selectCatalog } from './support'
 
 test('keeps the Mu Cas primary visible when selecting and deselecting B', async ({ page }) => {
+  // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
+  await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   // Expose both component anchors independently of the ordinary label budget.
   await page.addInitScript(() => localStorage.setItem('star-view-label-limit', '140'))
   await page.goto('/')
