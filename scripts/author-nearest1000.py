@@ -17,8 +17,8 @@ from astropy.coordinates import SkyCoord, get_constellation
 from astropy.time import Time
 from astropy.utils import iers
 
-from catalog_sources.adapters import eligible_gaia_physical, read_cns5, read_gaia_tap, read_simbad_tap
-from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, gsp_spec_metallicity, manifest_sha256, normalized_id, select_spectroscopy, spectroscopy_index
+from catalog_sources.adapters import read_cns5, read_gaia_tap, read_simbad_tap
+from catalog_sources.enrichment import catalog_gaia_physical, enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, gsp_spec_metallicity, manifest_sha256, normalized_id, select_spectroscopy, spectroscopy_index
 from catalog_sources.ultracool_motion import enrich_reviewed_motion
 from catalog_sources.shared_objects import adopt_shared_object
 from catalog_sources.metallicity import metallicity_kind
@@ -308,7 +308,7 @@ def normalize(record, simbad, gaia, supplements, extended=False):
     physical = []
     by_field = {}
     if gaia is not None and object_type == "star":
-        by_field = eligible_gaia_physical(gaia)
+        by_field = catalog_gaia_physical(gaia, identifier)
         if "temperature_k" in by_field:
             row["temperature_k"] = str(round(by_field["temperature_k"].value))
         if "mass_solar" in by_field:

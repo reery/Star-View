@@ -1085,7 +1085,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const renderBody = (body: HTMLElement, section: GraphSection, context: GraphContext) => {
     const chosen = filters.get(section.id)
     const content = context.objects.length ? section.render(context) : []
-    body.replaceChildren(...(content.length ? content : [Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: 'No matching objects are shown in the view.' })]))
+    body.replaceChildren(...(content.length ? content : [Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: 'No matching objects.' })]))
     for (const button of body.querySelectorAll<HTMLElement>('[data-select]')) button.setAttribute('aria-pressed', String(!!chosen?.has(button.dataset.select!)))
     const slider = body.parentElement?.querySelector<HTMLInputElement>('.graph-bins > input')
     if (slider) slider.setAttribute('aria-valuetext', `${body.querySelectorAll('.graph-bin').length} bars`)
@@ -1484,7 +1484,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   }, { signal })
   const save = (): SavedGraphSelection[] => [...filters].flatMap(([section, chosen]) => [...chosen.values()].map(({ key, label, range }) =>
     ({ section, key, label, ...(range && { range: range.map((end) => Number.isFinite(end) ? end : null) }) })))
-  // Rebuilds saved selections from each graph rendered over every shown object; selections without a matching entry are dropped.
+  // Rebuilds saved selections from each graph's available data; selections without a matching entry are dropped.
   const restore = (saved: readonly SavedGraphSelection[]) => {
     filters.clear()
     const graphOptions = options()

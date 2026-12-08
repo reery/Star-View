@@ -2117,8 +2117,9 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .top-list-notes:not([hidden]) { display: block; margin-bottom: 6px; white-space: pre-line; }
 /* Graphs reuse the Top lists shell; each graph collapses like the planet Atmosphere section and sits beside the next one when the card is wide enough. */
 .graphs-card .glossary-body { grid-template-columns: min(148px, 30%) minmax(0, 1fr); }
-.graphs-card .glossary-heading { padding-right: 142px; }
+.graphs-card .glossary-heading { padding-right: 186px; }
 .constellations-detail-heading.graphs-detail-heading { padding-right: 60px; }
+.graphs-card .glossary-heading #graphs-exclude-filtered { right: 131px; }
 .graphs-card .glossary-heading #graphs-width { right: 87px; border-radius: 0; }
 /* Chevrons on the diagonal show that the toggle resizes the card both ways. */
 #graphs-width-icon { display: flex; transform: rotate(45deg); }
@@ -2200,7 +2201,9 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 .graph-bin > b { position: absolute; inset: auto 0 0; max-width: 24px; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--graph-full-fill); }
 .graph-bar-full { position: absolute; inset: 0 auto 0 0; background: var(--graph-full-fill); border-radius: inherit; }
 .graph-bin:hover > i { filter: brightness(1.25); }
-.graph-marker { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; color: var(--muted); transform: translateX(-50%); }
+/* Let the bins receive pointer events through the guide line, while keeping the icon's tooltip. */
+.graph-marker { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; color: var(--muted); transform: translateX(-50%); pointer-events: none; }
+.graph-marker > svg { pointer-events: auto; }
 .graph-marker > i { flex: 1; border-left: var(--mass-metric-divider); }
 .graph-axis { position: relative; height: 14px; color: var(--muted); font-size: 11px; line-height: 14px; font-variant-numeric: tabular-nums; }
 .graph-axis > span { position: absolute; white-space: nowrap; }

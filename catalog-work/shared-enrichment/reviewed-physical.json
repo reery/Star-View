@@ -2,6 +2,56 @@
   "schemaVersion": 1,
   "reviewed": "2026-10-11",
   "objects": {
+    "* 51 Peg": {
+      "label": "Helvetios (51 Pegasi)",
+      "component": "planet-host star",
+      "starViewIds": [
+        "cns5-5664"
+      ],
+      "scope": "51 Peg / HD 217014 / HIP 113357 / Gaia DR3 2835207319109249920.",
+      "reference": "2024ApJ...960L...6M",
+      "url": "https://doi.org/10.3847/2041-8213/ad0a95",
+      "note": "Metcalfe et al. (2024) estimate the age from solar-like oscillations detected by TESS. Isochrone and activity estimates in Morgan et al. (2026) vary by method.",
+      "fields": {
+        "age_gyr": {
+          "value": 4.8,
+          "uncertainty": {
+            "lower": 0.4,
+            "upper": 0.7
+          },
+          "status": "model-derived",
+          "section": "Table 1 and section 2.3",
+          "quantity": "stellar age",
+          "method": "Asteroseismic modeling using TESS oscillations",
+          "sourceRecordId": "51 Peg"
+        }
+      }
+    },
+    "* 47 UMa": {
+      "label": "Chalawan (47 Ursae Majoris)",
+      "component": "planet-host star",
+      "starViewIds": [
+        "cns5-2685"
+      ],
+      "scope": "47 UMa / HD 95128 / HIP 53721 / Gaia DR3 777254360337133312.",
+      "reference": "2007ApJS..168..297T",
+      "url": "https://arxiv.org/abs/astro-ph/0607235",
+      "note": "Takeda et al. (2007) fit stellar evolution models to spectroscopic inputs. Binder et al. (2024, Table 1) adopt the same age. Harada et al. (2024, Table 4) give a less tightly constrained SED-based estimate.",
+      "fields": {
+        "age_gyr": {
+          "value": 6.48,
+          "uncertainty": {
+            "lower": 1.04,
+            "upper": 1.44
+          },
+          "status": "model-derived",
+          "section": "Machine-readable Table 2",
+          "quantity": "stellar age",
+          "method": "Bayesian stellar evolution fit to SPOCS spectroscopy and Hipparcos parallax",
+          "sourceRecordId": "HD 95128"
+        }
+      }
+    },
     "* zet01 Sco": {
       "label": "Zeta1 Scorpii (HD 152236)",
       "component": "blue hypergiant",

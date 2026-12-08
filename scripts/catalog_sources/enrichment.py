@@ -326,6 +326,22 @@ def consistent_spectroscopy(observations, column, spectral_type=None, bounds=Non
     return consistent
 
 
+@cache
+def retired_gaia_ages():
+    ledger = json.loads((ROOT / "catalog-work/reviewed-data-retirements.json").read_text())
+    return {(entry["id"], float(entry["expectedPrevious"])) for entry in ledger["retirements"]
+            if entry["field"] == "age_gyr" and entry.get("sourceId") == "gaia-dr3"}
+
+
+def catalog_gaia_physical(record, identifier):
+    """Apply exact age retirements before building catalog rows or provenance."""
+    physical = eligible_gaia_physical(record)
+    age = physical.get("age_gyr")
+    if age is not None and (identifier, age.value) in retired_gaia_ages():
+        del physical["age_gyr"]
+    return physical
+
+
 def flame_withheld(gaia_temperature, temperature=None, metallicity=None, gaia_metallicity=None):
     """Gaia DR3 FLAME fields that an adopted spectroscopic value invalidates.
 
@@ -512,7 +528,7 @@ def enrich_from_frozen(row, main_id=None, aliases=(), derive=True, reviewed_only
                       sourceRecordId=f"JMDC {best['ID1']}", angularDiameterMas=float(best["LDdiam"]), band=best["Band"], distancePc=distance,
                       method="Limb-darkened angular diameter (JMDC, direct technique) and adopted distance; uncertainty from the diameter only",
                       selection="Most precise of the JMDC measurements within 10 percent of their median; strict majority required")
-        physical = eligible_gaia_physical(gaia.get(gaia_id)) if gaia_id else {}
+        physical = catalog_gaia_physical(gaia.get(gaia_id), row["id"]) if gaia_id else {}
         # FLAME values follow from the GSP-Phot temperature, so a contradicted temperature withholds them all.
         if class_tolerance and "temperature_k" in physical and contradicts_class(physical["temperature_k"].value, row.get("spectral_type"), class_tolerance):
             physical = {}
