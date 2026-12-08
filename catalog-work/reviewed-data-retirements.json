@@ -3,6 +3,33 @@
   "policy": "Only exact reviewed corrections may bypass known-to-missing preservation checks. Never use this list to waive accidental data loss.",
   "retirements": [
     {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-5664",
+      "field": "age_gyr",
+      "expectedPrevious": "12.131496",
+      "expectedCurrent": "4.8",
+      "sourceId": "gaia-dr3",
+      "reason": "The Gaia DR3 FLAME age uses a solar-metallicity track and Gaia GSP-Phot temperature. Exact-star TESS asteroseismology with spectroscopic inputs is preferred for metal-rich 51 Peg."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "cns5-5664",
+      "field": "age_gyr",
+      "expectedPrevious": "12.131496",
+      "expectedCurrent": "4.8",
+      "sourceId": "gaia-dr3",
+      "reason": "This shared Helvetios row inherits the retired nearest-5000 Gaia DR3 FLAME age and adopts the same TESS asteroseismic estimate."
+    },
+    {
+      "path": "src/data/catalogs/nearest-1000/stars.csv",
+      "id": "cns5-2685",
+      "field": "age_gyr",
+      "expectedPrevious": "10.094547",
+      "expectedCurrent": "6.48",
+      "sourceId": "gaia-dr3",
+      "reason": "The Gaia DR3 FLAME age uses a photometric temperature and a solar-metallicity track. The exact-star Takeda et al. fit to spectroscopy and parallax is preferred for 47 UMa, for which Gaia GSP-Phot metallicity disagrees with spectroscopy."
+    },
+    {
       "path": "src/data/stellar-companions.json",
       "id": "cns5-2182",
       "field": "subtypes",

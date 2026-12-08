@@ -207,6 +207,7 @@ icon('spectral-catalog-icon', ChartScatter)
 icon('spectral-kiel-catalog-icon', ChartScatter)
 icon('graphs-width-icon', ChevronsRightLeft)
 icon('graphs-clear-icon', FunnelX)
+icon('graphs-exclude-filtered-icon', Filter)
 icon('graph-filter-active-icon', ChartColumn)
 icon('objects-filter-active-icon', ListFilter)
 icon('paint-active-icon', Paintbrush)
@@ -370,6 +371,7 @@ attachPopoverTooltip(element<HTMLButtonElement>('spaceship-help'), element('spac
 let constellationBrowser: ReturnType<typeof import('./constellation-browser').initializeConstellationBrowser> | undefined
 let topLists: ReturnType<typeof import('./top-lists').initializeTopLists> | undefined
 let graphs: ReturnType<typeof import('./graphs').initializeGraphs> | undefined
+const graphsExcludeFiltered = element('graphs-exclude-filtered')
 // The direction globe in Graphs turns with the scene camera.
 let cameraOrientation: Quaternion | undefined
 let orbitTool: ReturnType<typeof import('./orbit-tool').initializeOrbitTool> | undefined
@@ -565,6 +567,13 @@ const NAKED_EYE_CATALOG_ID = 'naked-eye-stars'
 const NOTABLE_DISTANT_CATALOG_ID = 'notable-distant-stars'
 /** Compact objects' stellar companions live in the notable distant catalog, so showing one brings the other. */
 const compactObjectsVisible = (keys: ReadonlySet<string>) => keys.has('pulsar') || keys.has('neutron_star') || keys.has('black_hole')
+const objectOverlays = [
+  { types: COMPACT_OBJECT_TYPES, load: loadCompactRemnants },
+  { types: NEBULA_OBJECT_TYPES, load: loadNebulae },
+  { types: MOLECULAR_CLOUD_OBJECT_TYPES, load: loadMolecularClouds },
+  { types: BUBBLE_OBJECT_TYPES, load: loadBubbles },
+  { types: STAR_CLUSTER_OBJECT_TYPES, load: loadStarClusters },
+]
 /** The landmark catalogs the current filter adds to the selected catalog. */
 const additiveCatalogIds = (selected: string) => [
   ...(showWesternConstellationStars ? [WESTERN_CONSTELLATION_CATALOG_ID] : []),
@@ -1043,7 +1052,7 @@ async function loadTopListsPanel(): Promise<void> {
 async function loadGraphsPanel(): Promise<void> {
   const body = element('graphs-panel').querySelector<HTMLElement>('.glossary-body')!
   // The panel frame shows at once; its content streams in once loaded, without a loading message.
-  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => import('./graphs'), {
+  const result = await streamWhenLoaded(body, loadWithRecovery(body, loadGraphs, {
     label: 'Graphs', silent: true, retry: () => { void loadGraphsPanel() },
     isCurrent: () => !events.signal.aborted && panelIsOpen('graphs'),
     focusTarget: element('graphs-close'), onChange: syncPanelLayout,
@@ -1053,11 +1062,32 @@ async function loadGraphsPanel(): Promise<void> {
   pendingGraphSection = undefined
 }
 
-function initializeGraphs(module: typeof import('./graphs')): NonNullable<typeof graphs> {
+async function loadGraphs() {
+  // Graphs uses every object overlay, even when the map has no visible objects of that type.
+  const [module, overlays] = await Promise.all([import('./graphs'), Promise.all(objectOverlays.map(({ load }) => load()))])
+  return { module, overlayObjects: overlays.flat() }
+}
+
+function initializeGraphs({ module, overlayObjects }: Awaited<ReturnType<typeof loadGraphs>>): NonNullable<typeof graphs> {
   if (graphs) return graphs
-  graphs = module.initializeGraphs(events.signal,
-    () => ({ items: objectList.mapItems(baseObjectListFilter()), onFilter: setGraphFilter, sun: starById('sun'), reference: starById(referenceId), referenceName: starById(referenceId)?.name ?? 'Sun', systems: starSystems, distanceUnit, colorMode: starColorMode,
-      lock: () => { if (!lockedPanels.has('graphs')) togglePanelLock('graphs') } }))
+  type Items = ReturnType<ObjectList['mapItems']>
+  let unfiltered: { mapItems: Items; items: Items; systems: ReadonlyMap<string, StarSystem> } | undefined
+  graphs = module.initializeGraphs(events.signal, () => {
+    const sun = starById('sun'), reference = starById(referenceId)
+    const options = { onFilter: setGraphFilter, sun, reference, referenceName: reference?.name ?? 'Sun', distanceUnit, colorMode: starColorMode,
+      lock: () => { if (!lockedPanels.has('graphs')) togglePanelLock('graphs') } }
+    if (graphsExcludeFiltered.getAttribute('aria-pressed') === 'true') {
+      return { ...options, items: objectList.mapItems(baseObjectListFilter()), systems: starSystems }
+    }
+    const mapItems = objectList.mapItems(null)
+    if (unfiltered?.mapItems !== mapItems) {
+      const missing = overlayObjects.filter((star) => !starIndex.has(star.id))
+      const items = missing.length && reference ? [...mapItems, ...missing.map((star) => ({ star, distancePc: sunRelativeMetrics(star, reference).distancePc }))] : mapItems
+      const systems = missing.some(isCompactObject) ? indexStarSystems(items.map(({ star }) => star)) : starSystems
+      unfiltered = { mapItems, items, systems }
+    }
+    return { ...options, items: unfiltered.items, systems: unfiltered.systems }
+  })
   if (cameraOrientation) graphs.turn(cameraOrientation)
   return graphs
 }
@@ -3657,27 +3687,21 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
   sceneStatus('Loading…', true)
   let nextStars: Star[], reachLy: number
   try {
-    const loadOverlay = (types: readonly FilterKey[], load: () => Promise<Star[]>) =>
-      types.some((type) => visibleKeys.has(type)) ? load() : Promise.resolve([])
     const additive = additiveCatalogIds(id)
     const loadAdditive = (catalogId: string) => additive.includes(catalogId)
       ? catalogs.find((catalog) => catalog.manifest.id === catalogId)!.load() : Promise.resolve([])
-    const [selectedCatalog, westernConstellationCatalog, nakedEyeCatalog, notableDistantCatalog, compactObjects, nebulae, molecularClouds, bubbles, starClusters, galaxies] = await Promise.all([
+    const [selectedCatalog, westernConstellationCatalog, nakedEyeCatalog, notableDistantCatalog, overlays, galaxies] = await Promise.all([
       definition.load(),
       loadAdditive(WESTERN_CONSTELLATION_CATALOG_ID),
       loadAdditive(NAKED_EYE_CATALOG_ID),
       loadAdditive(NOTABLE_DISTANT_CATALOG_ID),
-      loadOverlay(COMPACT_OBJECT_TYPES, loadCompactRemnants),
-      loadOverlay(NEBULA_OBJECT_TYPES, loadNebulae),
-      loadOverlay(MOLECULAR_CLOUD_OBJECT_TYPES, loadMolecularClouds),
-      loadOverlay(BUBBLE_OBJECT_TYPES, loadBubbles),
-      loadOverlay(STAR_CLUSTER_OBJECT_TYPES, loadStarClusters),
+      Promise.all(objectOverlays.map(({ types, load }) => types.some((type) => visibleKeys.has(type)) ? load() : [])),
       // A few records, always loaded: the Galaxies filter shows and hides them without a reload.
       loadGalaxies(),
     ])
     reachLy = selectedCatalog.reduce((farthest, star) => Math.max(farthest, Math.hypot(star.x_pc, star.y_pc, star.z_pc)), 0) * LIGHT_YEARS_PER_PARSEC
     const withConstellationStars = mergedCatalogLayers(id, selectedCatalog, westernConstellationCatalog, nakedEyeCatalog, notableDistantCatalog)
-    nextStars = [...withConstellationStars, ...compactObjects, ...nebulae, ...molecularClouds, ...bubbles, ...starClusters, ...galaxies]
+    nextStars = [...withConstellationStars, ...overlays.flat(), ...galaxies]
     nextStars = mergeCatalogStars(nextStars, [...constellationSelectedSystems.values()].flat())
   } catch (error) {
     if (request !== catalogRequest) return
@@ -3946,7 +3970,7 @@ function applyObjectFilter(): void {
   const previous = visibleKeys
   visibleKeys = effectiveFilterKeys(filterCategories, filterSubtypes, availableKeys)
   renderObjectFilter()
-  const overlayChanged = [COMPACT_OBJECT_TYPES, NEBULA_OBJECT_TYPES, MOLECULAR_CLOUD_OBJECT_TYPES, BUBBLE_OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES].some((types) =>
+  const overlayChanged = objectOverlays.some(({ types }) =>
     types.some((type) => previous.has(type)) !== types.some((type) => visibleKeys.has(type)))
     // Pulsars also load their companions from the notable distant catalog.
     || (!showNotableDistantStars && compactObjectsVisible(previous) !== compactObjectsVisible(visibleKeys))
@@ -4444,7 +4468,7 @@ async function loadSavedView(savedView: SavedView, linked = false): Promise<void
   applyPaint(settings.paint ?? [])
   const graphFilter = settings.graphFilter ?? []
   // The graphs module loads only when the view holds a graph filter; failing that, the view opens without it.
-  if (graphFilter.length && !graphs) await import('./graphs').then(initializeGraphs, () => undefined)
+  if (graphFilter.length && !graphs) await loadGraphs().then(initializeGraphs, () => undefined)
   graphs?.restore(graphFilter)
   graphs?.refresh()
   // A view restores its neighborhood sphere; the birth-year shell is never part of it.
@@ -4897,6 +4921,10 @@ element('graphs-width').addEventListener('click', () => {
   setGraphsCompact(compact)
   storeLayout('graphs-compact', String(compact))
   syncPanelLayout()
+}, { signal: events.signal })
+graphsExcludeFiltered.addEventListener('click', () => {
+  graphsExcludeFiltered.setAttribute('aria-pressed', String(graphsExcludeFiltered.getAttribute('aria-pressed') !== 'true'))
+  graphs?.refresh()
 }, { signal: events.signal })
 function setTopListsNarrow(narrow: boolean): void {
   element('top-lists-panel').classList.toggle('is-narrow', narrow)

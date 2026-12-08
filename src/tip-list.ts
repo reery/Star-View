@@ -204,7 +204,7 @@ export const TIPS: readonly Tip[] = [
       target: '#wavelength-toggle', flyout: '.discover-controls',
     },
   },
-  exploreTip('graphs', '[Graphs] chart every object on the map, from an *HR diagram* to their masses.', 'Graphs',
+  exploreTip('graphs', 'Explore the active catalogs in [Graphs] with an *HR diagram* and a mass histogram.', 'Graphs',
     'Select a range in a chart to keep only those objects; the map follows.'),
   exploreTip('top-lists', 'Which stars are the largest or the hottest? [Top lists] know.', 'Top lists',
     'Records such as the largest and hottest stars and *supernova* candidates. Click a name to select it on the map.'),

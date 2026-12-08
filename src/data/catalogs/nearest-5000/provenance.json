@@ -5182,7 +5182,7 @@
       "selected": false
     }
   ],
-  "baseStarsSha256": "86fb20f43dd8b1f03e445c65a753818350eb18fdc1cca15fb8a33c3310166e09",
+  "baseStarsSha256": "c4dd3f21e05cfb7c69f7051b7ffe49826d49223f002d2c51f1fe209a6e0f44ed",
   "catalogId": "nearest-5000",
   "coverage": {
     "absolute_mag": 2585,
@@ -56863,18 +56863,6 @@
           "status": "model-derived",
           "uncertainty": 0.0245012,
           "value": 1.2178656
-        },
-        {
-          "field": "age_gyr",
-          "quality_flags": [
-            "00"
-          ],
-          "reference": "Gaia DR3 astrophysical_parameters",
-          "source_id": "gaia-dr3",
-          "source_record_id": "2835207319109249920",
-          "status": "model-derived",
-          "uncertainty": 1.195469000000001,
-          "value": 12.131496
         }
       ],
       "physicalSupplements": {
@@ -56900,6 +56888,25 @@
         "status": "compiled-cns5"
       },
       "sharedPhysicalEnrichment": {
+        "age_gyr": {
+          "caveat": null,
+          "component": "planet-host star",
+          "field": "age_gyr",
+          "identity": "* 51 Peg",
+          "method": "Asteroseismic modeling using TESS oscillations",
+          "quantity": "stellar age",
+          "reference": "2024ApJ...960L...6M",
+          "scope": "51 Peg / HD 217014 / HIP 113357 / Gaia DR3 2835207319109249920.",
+          "section": "Table 1 and section 2.3",
+          "sourceRecordId": "51 Peg",
+          "sourceUrl": "https://doi.org/10.3847/2041-8213/ad0a95",
+          "status": "model-derived",
+          "uncertainty": {
+            "lower": 0.4,
+            "upper": 0.7
+          },
+          "value": 4.8
+        },
         "metallicity_dex": {
           "field": "metallicity_dex",
           "identity": "* 51 Peg",

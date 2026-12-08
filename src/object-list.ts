@@ -134,9 +134,9 @@ export class ObjectList {
     this.refresh()
   }
 
-  /** Objects passing a map filter with their reference distances, ignoring the list's search query. */
-  mapItems(filter = this.filter): readonly Pick<ObjectListItem, 'star' | 'distancePc'>[] {
-    return this.items.filter((item) => filter(item.star, item.distancePc))
+  /** Map objects with their reference distances, ignoring search. Pass null for every loaded object. */
+  mapItems(filter: ObjectListFilter | null = this.filter): readonly Pick<ObjectListItem, 'star' | 'distancePc'>[] {
+    return filter ? this.items.filter((item) => filter(item.star, item.distancePc)) : this.items
   }
 
   setExpanded(expanded: boolean): void {
