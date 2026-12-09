@@ -168,6 +168,7 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
     row.append(name, value)
     list.append(row)
   }
-  selectMoon(moons[0]!)
+  // A link to one moon names it before the section renders.
+  selectMoon(moons.find(({ id }) => id === container.dataset.selectedMoonId) ?? moons[0]!)
   return true
 }

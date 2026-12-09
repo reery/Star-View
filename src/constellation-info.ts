@@ -1,5 +1,3 @@
-import type { Star } from './catalog-model'
-import { constellationStarObject, type ConstellationChart } from './constellations'
 import { constellationSlug } from './explore-page'
 import type { InfoImage, InfoSource, ObjectInfo } from './object-info-content'
 
@@ -12,10 +10,10 @@ interface ArticlePayload {
   sections: { id: string; title: string; paragraphs: string[]; image?: ArticleImage }[]
 }
 
-// Each article is a separate lazy chunk; the glob keys alone tell which constellations have one.
-const articles = import.meta.glob<ArticlePayload>('./data/constellation-info/*.json', { import: 'default' })
+// Each article is a separate lazy chunk, generated with its links; the glob keys alone tell which constellations have one.
+const articles = import.meta.glob<ArticlePayload>('./data/generated/constellation-info/*.json', { import: 'default' })
 const diagrams = import.meta.glob<string>('./assets/constellations/*.svg', { query: '?url&no-inline', import: 'default', eager: true })
-const articlePath = (name: string) => `./data/constellation-info/${constellationSlug(name)}.json`
+const articlePath = (name: string) => `./data/generated/constellation-info/${constellationSlug(name)}.json`
 
 export function constellationInfoAvailable(name: string): boolean {
   return articlePath(name) in articles
@@ -39,24 +37,4 @@ export async function loadConstellationInfo(name: string): Promise<ObjectInfo> {
       image: section.image && diagram(section.image),
     })),
   }
-}
-
-/** Turn `[label](hip:N)` and `[label](id:object-id)` references into buttons that select the object. */
-export function constellationInfoLinks(chart: ConstellationChart, objects: readonly Star[], onSelect: (object: Star) => void) {
-  return (text: string): (string | Node)[] => text.split(/(\[[^\]]+\]\((?:hip|id):[^)]+\))/).map((part) => {
-    const match = /^\[([^\]]+)\]\((hip|id):([^)]+)\)$/.exec(part)
-    if (!match) return part
-    const [, label, kind, reference] = match
-    const figure = kind === 'hip' ? chart.stars.find((star) => star.hip === Number(reference)) : undefined
-    const object = figure ? constellationStarObject(figure, objects) : objects.find((candidate) => candidate.id === reference)
-    // Objects outside the loaded catalog or disabled layers stay plain text.
-    if (!object) return label!
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.className = 'constellation-info-link'
-    button.textContent = label!
-    button.title = `Select ${object.name}`
-    button.addEventListener('click', () => onSelect(object))
-    return button
-  })
 }

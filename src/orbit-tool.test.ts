@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedDigits, formatDuration, keplerAxisAu, keplerPeriodYears, relativeSpeedKmS } from './orbit-tool'
+import { fixedDigits, formatDuration, formatElapsed, keplerAxisAu, keplerPeriodYears, relativeSpeedKmS } from './orbit-tool'
 
 describe('binary star orbit tool', () => {
   it('applies Kepler’s third law in years, astronomical units and solar masses', () => {
@@ -25,8 +25,16 @@ describe('binary star orbit tool', () => {
     expect(formatDuration(2 / 365.25 / 24)).toBe('2 hours')
     expect(formatDuration(0.2847947433264887)).toBe('104 days')
     expect(formatDuration(79.762)).toBe('79.8 years')
-    expect(formatDuration(0, 25.8)).toBe('0 years')
-    expect(formatDuration(1.06e-13, 79.8)).toBe('0 years')
-    expect(formatDuration(0.441, 79.8)).toBe('0.4 years')
+  })
+
+  it('keeps the decimals of the time within an orbit fixed', () => {
+    expect(formatElapsed(0, 25.8)).toBe('0.0 years')
+    expect(formatElapsed(1.06e-13, 79.8)).toBe('0.0 years')
+    expect(formatElapsed(0.441, 79.8)).toBe('0.4 years')
+    expect(formatElapsed(1, 5.4)).toBe('1.00 years')
+    expect(formatElapsed(1.01, 5.4)).toBe('1.01 years')
+    expect(formatElapsed(0.1, 0.2847947433264887)).toBe('37 days')
+    expect(formatElapsed(20, 500)).toBe('20 years')
+    expect(formatElapsed(12_345, 50_000)).toBe('12,300 years')
   })
 })

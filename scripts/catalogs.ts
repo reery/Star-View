@@ -11,7 +11,7 @@ import { hydrateBubbleSurfaceGridFiles, parseBubbleOverlayManifest, parseBubbleO
 import { parseGalaxyOverlayManifest, parseGalaxyOverlayPayload } from '../src/galaxy-overlay-model.ts'
 import { parseStarClusterOverlayManifest, parseStarClusterOverlayPayload } from '../src/star-cluster-overlay-model.ts'
 import { containedInput, safeOutputDirectory, writeManagedFiles } from './filesystem.ts'
-import { parseObjectIdentities, supplementObjectIdentities } from '../src/designations.ts'
+import { objectDesignations, parseObjectIdentities, supplementObjectIdentities } from '../src/designations.ts'
 import { buildCatalogClassReferences } from '../src/catalog-class-references.ts'
 import { buildWhiteDwarfClassReferences } from '../src/white-dwarf-models.ts'
 import { requiredWhiteDwarfReferences } from '../src/white-dwarf-class.ts'
@@ -40,6 +40,8 @@ import type { ConstellationChart } from '../src/constellations.ts'
 import { describeObject, objectTypeLabel, type Star } from '../src/catalog-model.ts'
 import { objectPath, type ObjectPage, type ObjectPageAlias } from '../src/object-page.ts'
 import { constellationPageTitle, constellationSlug, explorePath, type ExplorePage, type ExplorePages, type ExploreTable } from '../src/explore-page.ts'
+import { infoLink, parseInfoLinks } from '../src/info-links.ts'
+import { infoLinker, type LinkableObject } from './info-links.ts'
 import topLists from '../src/data/top-lists.json' with { type: 'json' }
 import { mergeCatalogStarLayers } from '../src/catalog-merge.ts'
 import { catalogDetails, splitCatalogDetails } from '../src/catalog-detail-model.ts'
@@ -257,9 +259,19 @@ interface TopListEntry { name: string; value?: number; fields?: string[]; distan
 interface TopListTable { title?: string; metric?: string; unit?: string; digits?: number; columns?: string[]; entries: TopListEntry[] }
 interface TopList extends Omit<TopListTable, 'entries'> { id: string; title: string; description: string; method?: string; source?: { label: string; url: string }; entries?: TopListEntry[]; groups?: TopListTable[] }
 interface ConstellationArticle { name: string; wikipedia: string; introduction: string; sections: { title: string; paragraphs: string[] }[] }
+interface ConstellationEntry { slug: string; chart: ConstellationChart; article: ConstellationArticle }
+
+function loadConstellations(): ConstellationEntry[] {
+  const directory = join(root, 'src/data/constellations')
+  return readdirSync(directory).filter((name) => /^[a-z-]+\.json$/.test(name)).sort().map((name) => {
+    const chart = JSON.parse(readFileSync(join(directory, name), 'utf8')) as ConstellationChart
+    const slug = constellationSlug(chart.name)
+    return { slug, chart, article: JSON.parse(readFileSync(join(root, 'src/data/constellation-info', `${slug}.json`), 'utf8')) as ConstellationArticle }
+  })
+}
 
 /** Pages for /lists/<id> and /constellations/<slug>, with values formatted as the Explore cards show them in light-years. */
-function explorePages(pages: Record<string, ObjectPage | ObjectPageAlias>): ExplorePages {
+function explorePages(pages: Record<string, ObjectPage | ObjectPageAlias>, constellationEntries: readonly ConstellationEntry[]): ExplorePages {
   const pageId = (id: string | undefined) => {
     const page = id === undefined ? undefined : pages[id]
     return page && ('canonical' in page ? page.canonical : id)
@@ -292,18 +304,16 @@ function explorePages(pages: Record<string, ObjectPage | ObjectPageAlias>): Expl
       related: { title: 'Top lists', pages: topLists.lists.filter(({ id }) => id !== list.id).map(({ id, title }) => ({ path: explorePath('lists', id), name: title })) },
     }]
   })
-  const chartDirectory = join(root, 'src/data/constellations'), articleDirectory = join(root, 'src/data/constellation-info')
-  const charts = readdirSync(chartDirectory).filter((name) => /^[a-z-]+\.json$/.test(name)).sort()
-    .map((name) => JSON.parse(readFileSync(join(chartDirectory, name), 'utf8')) as ConstellationChart)
-  const names = new Set(charts.map((chart) => chart.name))
-  const constellations = charts.map((chart): [string, ExplorePage] => {
-    const slug = constellationSlug(chart.name)
-    const article = JSON.parse(readFileSync(join(articleDirectory, `${slug}.json`), 'utf8')) as ConstellationArticle
-    // Article references become object links, or plain labels where no page exists.
-    const links = (text: string) => text.replace(/\[([^\]]+)\]\((hip|id):([^)]+)\)/g, (_, label: string, kind: string, reference: string) => {
-      const target = pageId(kind === 'hip' ? chart.stars.find((star) => star.hip === Number(reference))?.object.id : reference)
-      return target ? `[${label}](${objectPath(target)})` : label
-    })
+  const names = new Set(constellationEntries.map(({ chart }) => chart.name))
+  // Article links become page links, or plain labels where no page exists.
+  const links = (text: string) => parseInfoLinks(text).map((part) => {
+    if (typeof part === 'string') return part
+    const [kind, target = ''] = part.reference.split(':')
+    const object = kind === 'object' ? pageId(target.slice(target.indexOf('/') + 1)) : undefined
+    const path = object ? objectPath(object) : kind === 'constellation' ? explorePath('constellations', constellationSlug(target)) : kind === 'list' ? explorePath('lists', target) : undefined
+    return path ? `[${part.label}](${path})` : part.label
+  }).join('')
+  const constellations = constellationEntries.map(({ slug, chart, article }): [string, ExplorePage] => {
     const introduction = links(`${chart.name} ${article.introduction}`)
     const neighbors = [...new Set(chart.boundaries.map(({ neighbor }) => neighbor))].filter((name) => names.has(name)).sort()
     return [slug, {
@@ -442,10 +452,7 @@ function generate(): void {
       const { aliases = [], ...article } = definition as typeof definition & { aliases?: string[] }
       return { id: articleId(id), reviewedAt: dataset.reviewedAt, article, aliases }
     }))
-  const articleFiles = Object.fromEntries(articleEntries.map(({ id, reviewedAt, article }) =>
-    [`star-article-${id}.json`, JSON.stringify({ reviewedAt, article }) + '\n']))
   const starInfoAliases = Object.fromEntries(articleEntries.flatMap(({ id, aliases }) => aliases.map((alias) => [alias, id])))
-  writeGeneratedData('star-articles', articleFiles)
   const orbitFiles = Object.fromEntries([...stellarOrbits.systems, ...compactOrbits.systems].map((system) =>
     [`stellar-orbit-${system.systemId}.json`, JSON.stringify(system.orbits) + '\n']))
   writeGeneratedData('stellar-orbits', orbitFiles)
@@ -483,13 +490,60 @@ function generate(): void {
   console.log(`Generated ${objects.length} compact-object, ${nebulae.objects.length} nebula, ${molecularClouds.objects.length} molecular-cloud, ${bubbles.objects.length} bubble, ${galaxies.objects.length} galaxy and ${starClusters.objects.length} star-cluster overlay rows.`)
   // Same resolution as starInfoArticleId: system, canonical component, then reviewed alias.
   const articles = new Map(articleEntries.map(({ id, article }) => [id, article as ArticleSummary]))
-  const articleFor = (starId: string) => {
+  const articleIdFor = (starId: string) => {
     const identity = starComponentIdentity(starId)
-    const id = [identity?.systemId ?? starId, identity?.canonicalStarId ?? starId, starInfoAliases[starId]].find((candidate) => candidate !== undefined && articles.has(candidate))
-    return id === undefined ? undefined : articles.get(id)
+    return [identity?.systemId ?? starId, identity?.canonicalStarId ?? starId, starInfoAliases[starId]].find((candidate) => candidate !== undefined && articles.has(candidate))
   }
+  const articleFor = (starId: string) => articles.get(articleIdFor(starId) ?? '')
   const pages = objectPages([...catalogs.map(({ id }) => ({ catalog: id, stars: effective.get(id)! })), { catalog: overlayManifest.id, stars: objects }], articleFor)
-  const explore = explorePages(pages)
+  // Named objects in the order that claims a shared name: what an article is about, then overlays, then catalogs.
+  const overlays = [{ manifest: overlayManifest, objects }, nebulae, starClusters, galaxies, bubbles, molecularClouds]
+  const designations = new Map<string, string[]>()
+  for (const star of catalogs.flatMap(({ stars }) => stars)) {
+    const page = pages[star.id]
+    const id = page && 'canonical' in page ? page.canonical : star.id
+    designations.set(id, [...designations.get(id) ?? [], ...objectDesignations(star)])
+  }
+  const linkable = new Map<string, LinkableObject>([
+    ...overlays.flatMap((overlay) => overlay.objects.map(({ id, name, designations }) => [id, { catalog: overlay.manifest.id, id, name, designations }] as const)),
+    ...Object.entries(pages).flatMap(([id, page]) => 'canonical' in page ? [] : [[id, { catalog: page.catalog, id, name: page.name, designations: designations.get(id), star: page.catalog !== overlayManifest.id }] as const]),
+  ])
+  const linkableObject = (id: string) => {
+    const page = pages[id]
+    return linkable.get(page && 'canonical' in page ? page.canonical : id)
+  }
+  const articleSubjects = new Map<string, string[]>()
+  for (const id of linkable.keys()) {
+    const article = articleIdFor(id)
+    if (article) articleSubjects.set(article, [...articleSubjects.get(article) ?? [], id])
+  }
+  const systemComponents = new Map(reviewedStarSystems.map((system) => [system.id, system.components.flatMap(({ starId, alternateStarIds = [] }) => [starId, ...alternateStarIds])]))
+  const articleObjects = articleEntries.flatMap(({ id, article }) => {
+    const object = [id, ...systemComponents.get(id) ?? [], ...articleSubjects.get(id) ?? []].map(linkableObject).find(Boolean)
+    return object ? [{ ...object, name: article.name }] : []
+  })
+  const constellationEntries = loadConstellations()
+  const linkArticle = infoLinker([...articleObjects, ...linkable.values()], constellationEntries.map(({ chart }) => chart.name), new Map((topLists.lists as TopList[]).map((list) =>
+    [list.id, new Set((list.groups?.flatMap((group) => group.entries) ?? list.entries!).flatMap(({ object }) => object ? [object.id] : []))])))
+  writeGeneratedData('star-articles', Object.fromEntries(articleEntries.map(({ id, reviewedAt, article }) => {
+    const [introduction, ...texts] = linkArticle([article.introduction, ...article.sections.map(({ text }) => text)], { name: article.name, ids: articleSubjects.get(id) ?? [id] })
+    const linked = { ...article, introduction, sections: article.sections.map((section, index) => ({ ...section, text: texts[index] })) }
+    return [`star-article-${id}.json`, JSON.stringify({ reviewedAt, article: linked }) + '\n']
+  })))
+  // Authored `hip:` and `id:` references name an object; the linker adds the mentions without one.
+  const linkedConstellations = constellationEntries.map(({ slug, chart, article }) => {
+    const resolve = (text: string) => text.replace(/\[([^\]]+)\]\((hip|id):([^)]+)\)/g, (_, label: string, kind: string, reference: string) => {
+      const id = kind === 'hip' ? chart.stars.find((star) => star.hip === Number(reference))!.object.id : reference
+      const object = linkableObject(id)
+      if (!object) throw new Error(`${chart.name} Info links to an unknown object: ${kind}:${reference}`)
+      return infoLink(label, `object:${object.catalog}/${object.id}`)
+    })
+    const texts = linkArticle([article.introduction, ...article.sections.flatMap(({ paragraphs }) => paragraphs)].map(resolve), { name: chart.name, ids: [] })
+    const introduction = texts.shift()!
+    return { slug, chart, article: { ...article, introduction, sections: article.sections.map((section) => ({ ...section, paragraphs: texts.splice(0, section.paragraphs.length) })) } }
+  })
+  writeGeneratedData('constellation-info', Object.fromEntries(linkedConstellations.map(({ slug, article }) => [`${slug}.json`, JSON.stringify(article) + '\n'])))
+  const explore = explorePages(pages, linkedConstellations)
   // The Worker bundles the Explore pages; the app never loads them.
   writeManagedFiles(safeOutputDirectory(join(root, 'src/data/generated')), {
     'object-pages.json': JSON.stringify(pages) + '\n',

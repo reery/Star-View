@@ -7,38 +7,55 @@
   /* Title bars keep Classic's faint warm sweep from the top right, translucent so the glass shows through. */
   --card-header-gradient: linear-gradient(305deg, #e7a05b24 0%, #8a90b00f 55%, #ffffff05 100%);
   --glass-glow: 0 0 8px #e7a05b29;
+  --tutorial-yellow: #ffc27a;
 }
 
 /* Cards: frosted glass. The sky behind shows through blurred, darkened and richer in color. The tint stops inside the rim,
-   so the light rim brightens wherever the sky behind it is bright, taking on its color. */
-:root[data-theme="glass"] :is(.selected-object, .dock-card, .spaceship-hud, .tip-tile, .render-stats) {
-  background: #0a0b0e8f;
+   so the light rim brightens wherever the sky behind it is bright, taking on its color.
+   A card that blurs the sky itself hides it from the blurs inside it and leaves the text behind a tooltip sharp, so a card's
+   glass sits on a layer behind its content. Motion and Spaceship scroll as a whole and would scroll the layer away, and a card
+   fading as it is swiped closed would lose the layer's blur, so those are glass themselves, like the tiles without tooltips. */
+:where(:root[data-theme="glass"] .dock-card) { position: relative; }
+:root[data-theme="glass"] :is(.selected-object, .dock-card, .spaceship-hud, .tip-tile, .tutorial-tile, .render-stats) {
+  background: none;
   background-clip: padding-box;
   border-color: #ffffff33 #ffffff24 #ffffff1c;
   box-shadow: 0 18px 48px #00000099;
-  -webkit-backdrop-filter: blur(24px) saturate(2);
-  backdrop-filter: blur(24px) saturate(2);
 }
-/* While a swipe retracts the selected object card, its header frosts the content sliding beneath it. The blur of a translucent
-   card is translucent too and would leave the sharp text showing, so a dark backing lies under that content, behind the header.
-   Both fade, so the header's tone never jumps. */
-:root[data-theme="glass"] #object-card-details { position: relative; }
-:root[data-theme="glass"] :is(#object-card-header, #object-card-details)::before {
+:root[data-theme="glass"] :is(.selected-object, .dock-card):not(.time-controls, .spaceship-card, .is-swiping)::before {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 0;
+  pointer-events: none;
+}
+:root[data-theme="glass"] :is(.dock-card:is(.time-controls, .spaceship-card, .is-swiping), .spaceship-hud, .tip-tile, .tutorial-tile, .render-stats),
+:root[data-theme="glass"] :is(.selected-object, .dock-card):not(.time-controls, .spaceship-card, .is-swiping)::before {
+  background-color: #0a0b0e8f;
+  -webkit-backdrop-filter: blur(24px) saturate(2);
+  backdrop-filter: blur(24px) saturate(2);
+}
+/* While a swipe retracts the selected object card, its header frosts the content sliding beneath it. A blur thins out at its
+   layer's edge, so the layer reaches below the header and is clipped back to it. */
+:root[data-theme="glass"] #object-card-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -24px;
+  clip-path: inset(0 0 24px);
   opacity: 0;
   visibility: hidden;
   transition: opacity 200ms ease-out, visibility 200ms;
   pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
-/* A blur thins out at its layer's edge, so the layer reaches below the header and is clipped back to it. */
-:root[data-theme="glass"] #object-card-header::before { inset: 0 0 -24px; clip-path: inset(0 0 24px); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-/* Reaches up past the card, which clips it, and fades out as far below the header as the blur reaches. */
-:root[data-theme="glass"] #object-card-details::before { inset: auto 0 calc(100% - 24px); height: 100vh; background: linear-gradient(0deg, #0c0d1000, #0c0d10 24px); }
-:root[data-theme="glass"] .is-retracting :is(#object-card-header, #object-card-details)::before { opacity: 1; visibility: visible; transition-duration: 60ms; }
+:root[data-theme="glass"] .is-retracting #object-card-header::before { opacity: 1; visibility: visible; transition-duration: 60ms; }
 :root[data-theme="glass"] .info-brand { background: var(--card-header-gradient); }
+/* A tip, its Show me and the welcome keep their warm glow behind the icon, translucent over the glass. The icon's disc, which
+   Info's brand shares, is amber glass lit from above. */
+:root[data-theme="glass"] :is(.tip-tile, .tutorial-tile.is-tip) { background-image: linear-gradient(125deg, #e7a05b33 0%, #8a90b00f 55%, #ffffff05 100%); }
+:root[data-theme="glass"] .info-brand-icon { background: radial-gradient(circle at 50% 0, #ffc27a47, #e7a05b14 75%), #0000004d; border-color: #f0b87880; box-shadow: 0 0 18px #e7a05b33, inset 0 1px #fff1dc40; }
 /* Motion and Spaceship scroll as a whole. Their glass headers scroll away with the content rather than stay over it,
    since content would show through a translucent header. */
 :root[data-theme="glass"] .dock-card:is(.time-controls, .spaceship-card) > .panel-heading { position: relative; }
@@ -90,10 +107,13 @@
 :root[data-theme="glass"] :is(.paint-histogram, .graph-bin) > i { background: linear-gradient(180deg, #ffc27ad9, #e7a05b4d); box-shadow: inset 0 1px #fff1dc99; }
 
 /* A lead image, system diagram or the sub-type and designation lists is a rounded pane; diagram and list panes are darker glass. */
-:root[data-theme="glass"] :is(.planet-info-hero > a, .planet-system-figure, .designation-list, .subtype-list) { border: 1px solid #ffffff26; border-radius: 12px; box-shadow: 0 8px 20px #00000066; }
-:root[data-theme="glass"] :is(.planet-info-hero > a, .planet-system-figure) { overflow: hidden; }
+:root[data-theme="glass"] :is(.planet-info-hero > a, .object-type-hero, .planet-system-figure, .designation-list, .subtype-list) { border: 1px solid #ffffff26; border-radius: 12px; box-shadow: 0 8px 20px #00000066; }
+:root[data-theme="glass"] :is(.planet-info-hero > a, .object-type-hero, .planet-system-figure) { overflow: hidden; }
 :root[data-theme="glass"] :is(.designation-list, .subtype-list) { background: #0000008c; }
-:root[data-theme="glass"] .planet-info-hero > a { margin: 10px 10px 0; }
+:root[data-theme="glass"] :is(.planet-info-hero > a, .object-type-hero) { margin: 10px 10px 0; }
+/* The object type image is framed, so it does not fade into the card. */
+:root[data-theme="glass"] .object-type-hero::after { display: none; }
+:root[data-theme="glass"] .object-type-body { padding-top: 12px; }
 :root[data-theme="glass"] .planet-system-figure { margin-inline: -6px; background: #0000008c; }
 :root[data-theme="glass"] #object-system .card-subgroup-heading { margin-block: 10px; }
 
@@ -204,7 +224,13 @@
   :root[data-theme="glass"][data-power-saving][data-ui-hidden] :is(.scene-toolbar, .dock-rail)::before { transition: translate 220ms ease; }
   :root[data-theme="glass"][data-power-saving][data-ui-hidden][data-ui-hiding] :is(.scene-toolbar, .dock-rail)::before { transition-duration: 520ms; transition-delay: 160ms; }
 }
+/* The tutorial frames controls in the theme's amber, its ring rounded like the buttons. Its arrow, shared with the swipe hints,
+   is lit glass that brightens towards its head. */
+:root[data-theme="glass"] .tutorial-ring { box-shadow: 0 0 0 4px #e7a05b2e, 0 0 18px #e7a05b66; }
+:root[data-theme="glass"] .tutorial-ring:not(.is-point) { border-radius: 12px; }
+:root[data-theme="glass"] :is(.tutorial-arrow, .swipe-hint-arrow) > i { background: linear-gradient(90deg, #e7a05b4d, var(--tutorial-yellow) 75%); }
 /* Standalone buttons are rounded; those set into a card header or heading bar keep their square, flush edges. */
+:root[data-theme="glass"] .browser-data-actions button { border-radius: 10px; }
 :root[data-theme="glass"] .panel-lock:not(.panel-heading *, .planet-physical-header *, .stellar-header-control) { border-radius: 10px; }
 :root[data-theme="glass"] .unit-options :is(label:first-child span, button:first-child) { border-radius: 10px 0 0 10px; }
 :root[data-theme="glass"] .unit-options :is(label:last-child span, button:last-child) { border-radius: 0 10px 10px 0; }
@@ -275,26 +301,14 @@
 
 /* Hovered and selected rows, terms and options in every card take translucent tints, so the card's blurred sky shows through.
    The saved views' sticky header, which rows scroll beneath, is faint glass over a nearly opaque dark tint. */
-:root[data-theme="glass"] :is(.selected-object, .dock-card, .tip-tile, .spaceship-hud, .saved-view-context-menu) { --panel-hover: #ffffff12; --panel-selected: #e7a05b24; }
+:root[data-theme="glass"] :is(.selected-object, .dock-card, .tip-tile, .tutorial-tile, .spaceship-hud, .saved-view-context-menu, .browser-data-dialog) { --panel-hover: #ffffff12; --panel-selected: #e7a05b24; }
 :root[data-theme="glass"] .saved-views-table th { background: #1e1f21ec; }
 :root[data-theme="glass"] .saved-views-table th:nth-child(even) { background: #26211ded; }
 /* Row highlights reach 1px past their rows; translucent, neighbors would overlap, so each stops 1px inside its row's top. */
 :root[data-theme="glass"] .object-type-toggle::before,
 :root[data-theme="glass"] .is-comparing #object-specs .properties > div:has(> .comparison-value)::before,
 :root[data-theme="glass"] .is-comparing #object-specs .properties > :is(.object-type-row, .constellation-row)::after { inset: 1px -8px 0; }
-/* The objects table scrolls under its header and name column, which frost the sky and the rows beneath them alike. A card that blurs
-   the sky itself hides it from the blurs inside it, so the expanded card's glass sits on a layer behind its content instead. */
-:root[data-theme="glass"] .dock-card.catalog.is-expanded { position: relative; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-:root[data-theme="glass"] .catalog.is-expanded::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: #0a0b0e8f;
-  -webkit-backdrop-filter: blur(24px) saturate(2);
-  backdrop-filter: blur(24px) saturate(2);
-  pointer-events: none;
-}
+/* The objects table scrolls under its header and name column, which frost the sky and the rows beneath them alike. */
 /* One layer frosts the whole header and one the whole name column, rather than every cell. The header's lies above the names and
    below the headings; the column's lies above the other cells and below the names. */
 :root[data-theme="glass"] .object-database { container-type: size; }
@@ -323,9 +337,9 @@
   :root[data-theme="glass"] .object-database-table tbody tr.is-selected:hover td { background: var(--panel-selected); }
 }
 
-/* Tooltips, menus (Tools, the map's context menu, saved views) and popovers (column filters, observer latitude and cone time)
+/* Tooltips, menus (Tools, the map's context menu, saved views) and popovers (column filters, observer latitude and cone time, deleting browser data)
    are small frosted panes like the cards, with the same light rim; an arrow takes the pane's tone. */
-:root[data-theme="glass"] :is(.tooltip, .saved-view-context-menu, .object-column-filter) {
+:root[data-theme="glass"] :is(.tooltip, .saved-view-context-menu, .object-column-filter, .browser-data-dialog) {
   --panel: #1c1d20;
   background: linear-gradient(180deg, #ffffff06, #ffffff00 45%), #1112159e;
   background-clip: padding-box;
@@ -335,5 +349,5 @@
   -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(0.9);
   backdrop-filter: blur(18px) saturate(1.8) brightness(0.9);
 }
-:root[data-theme="glass"] :is(.saved-view-context-menu, .object-column-filter) { border-radius: 10px; }
+:root[data-theme="glass"] :is(.saved-view-context-menu, .object-column-filter, .browser-data-dialog) { border-radius: 10px; }
 :root[data-theme="glass"] .saved-view-context-menu > :is(.scene-context-item, .saved-view-context-delete) { border-radius: 6px; }

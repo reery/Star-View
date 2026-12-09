@@ -50,6 +50,15 @@ function projectedSeparationAu(a: Star, b: Star): number {
     * (da + db) / 2 * AU_PER_PARSEC
 }
 
+/** Whether a star is single or its system's primary; a companion whose primary the rows lack is neither. Proxima, far from Alpha Centauri A and B, counts as its own. */
+export function isMainStar(star: Star, systems: ReadonlyMap<string, StarSystem>): boolean {
+  if (star.id === 'proxima-centauri') return true
+  const system = systems.get(star.id)
+  if (system) return system.components[0]!.star.id === star.id
+  const label = reviewedComponents.get(star.id)?.label ?? star.name.match(/ ([A-Z][a-z]?)$/)?.[1]
+  return !label || label.startsWith('A')
+}
+
 const knownDifference = (a: number | null, b: number | null) => a === null || b === null ? 0 : a - b
 
 /** Close components other than the brightest of their group; the map draws them only while selected. */

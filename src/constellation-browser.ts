@@ -5,6 +5,7 @@ import { appendConstellationContent } from './constellation-card-content'
 import { disposeConstellationCard, renderConstellationCard, resetConstellationInfo } from './constellation-card'
 import { loadConstellationByName, type ConstellationChart } from './constellations'
 import { constellationAbbreviations, constellationCharts } from './data/constellations'
+import type { InfoInline } from './object-info-content'
 import { clearLoadRecovery, loadWithRecovery } from './load-recovery'
 import { streamWhenLoaded } from './content-stream'
 
@@ -14,6 +15,7 @@ interface BrowserOptions {
   starLook: StarLook
   distanceUnit: DistanceUnit
   onSelect(object: Star): void
+  infoLinks: InfoInline
   // Reports the shown constellation, whose page the URL names.
   onShow(name: string): void
 }
@@ -96,7 +98,15 @@ export function initializeConstellationBrowser(signal: AbortSignal, options: () 
   }, { signal })
   signal.addEventListener('abort', () => disposeConstellationCard(detail), { once: true })
   return {
-    open: renderTerms,
+    // A link to one constellation opens it.
+    open: (name?: string) => {
+      if (name) {
+        selected = name
+        search.value = ''
+      }
+      renderTerms()
+      if (name) terms.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
+    },
     close: () => { request++; clearLoadRecovery(detail); resetConstellationInfo(detail) },
     refresh,
   }

@@ -4,10 +4,10 @@ import { constellationStarObjects, objectSkyPosition, projectConstellationPositi
 import { constellationStarDiameter, disposeConstellationStars, renderConstellationStars, type ConstellationMarker, type StarLook } from './constellation-star-appearance'
 import { renderConstellationVisibility } from './constellation-visibility-card'
 import { constellationGrid } from './constellation-grid'
-import { constellationInfoAvailable, constellationInfoLinks, loadConstellationInfo } from './constellation-info'
+import { constellationInfoAvailable, loadConstellationInfo } from './constellation-info'
 import { createLoadError } from './load-recovery'
 import { streamWhenLoaded } from './content-stream'
-import { renderObjectInfoContent } from './object-info-content'
+import { renderObjectInfoContent, type InfoInline } from './object-info-content'
 import { MISSING_VALUE, quantity } from './format'
 import { starComponentIdentity } from './star-systems'
 import { svgNode as svg } from './spectral-chart'
@@ -16,11 +16,11 @@ import { hideTouchTooltip, registerTouchTooltip, showTouchTooltip, touchTooltipO
 type Point = { x: number; y: number }
 type Box = { left: number; top: number; right: number; bottom: number }
 const intersects = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
-interface CardOptions { objects: readonly Star[]; colorMode: StarColorMode; starLook: StarLook; distanceUnit: DistanceUnit; magnified: boolean; equatorialGrid: boolean; onSelect: (object: Star) => void }
+interface CardOptions { objects: readonly Star[]; colorMode: StarColorMode; starLook: StarLook; distanceUnit: DistanceUnit; magnified: boolean; equatorialGrid: boolean; onSelect: (object: Star) => void; infoLinks: InfoInline }
 const MAGNIFICATION = 3
 interface CardState {
   object: Star | null; chart: ConstellationChart; options: CardOptions; observer: ResizeObserver; width: number; height: number
-  info: boolean; infoFor?: readonly [ConstellationChart, readonly Star[]]
+  info: boolean; infoFor?: ConstellationChart
 }
 const cards = new Map<HTMLElement, CardState>()
 
@@ -358,18 +358,17 @@ function syncInfo(root: HTMLElement): void {
 
 async function renderInfo(root: HTMLElement, state: CardState): Promise<void> {
   const { chart, options } = state
-  if (state.infoFor?.[0] === chart && state.infoFor[1] === options.objects) return
+  if (state.infoFor === chart) return
   const container = part(root, 'info')
-  // Links resolve against the loaded objects, so a catalog or layer change re-renders the article.
-  if (state.infoFor?.[0] !== chart) container.replaceChildren()
-  const request = state.infoFor = [chart, options.objects] as const
-  const current = () => cards.get(root) === state && state.infoFor === request
+  container.replaceChildren()
+  state.infoFor = chart
+  const current = () => cards.get(root) === state && state.infoFor === chart
   container.setAttribute('aria-busy', 'true')
   try {
     await streamWhenLoaded(container, (async () => {
       const info = await loadConstellationInfo(chart.name)
       if (!current()) return
-      renderObjectInfoContent(container, info, constellationInfoLinks(chart, options.objects, options.onSelect))
+      renderObjectInfoContent(container, info, options.infoLinks)
       // The hero image streams in with the article instead of appearing afterwards.
       await container.querySelector('img')?.decode().catch(() => undefined)
     })())

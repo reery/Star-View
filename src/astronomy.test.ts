@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import csv from './data/stars.csv?raw'
 import { parseStarCatalog } from './catalog'
 import type { ObjectType } from './catalog-model'
-import { mapAbsoluteMagnitude, displayMotionForStar, galacticToWorld, galacticVelocityToWorld, galactocentricVelocityToWorld, gridScaleForViewDistance, rawAstrometryVelocityToWorld, SOLAR_GALACTIC_VELOCITY_KMS, starDisplayColor, sunRelativeMetrics, temperatureToColor } from './astronomy'
+import { mapAbsoluteMagnitude, displayMotionForStar, galacticToWorld, galacticVelocityToWorld, galactocentricVelocityToWorld, gridScaleForViewDistance, isDimStar, rawAstrometryVelocityToWorld, SOLAR_GALACTIC_VELOCITY_KMS, starDisplayColor, sunRelativeMetrics, temperatureToColor } from './astronomy'
 
 const stars = parseStarCatalog(csv)
 const sun = stars.find((star) => star.id === 'sun')!
@@ -260,4 +260,15 @@ describe('map brightness of unresolved parents', () => {
     expect(mapAbsoluteMagnitude({ ...position, absolute_mag: null, unresolved_photometry: { magnitude_v: 2 } })).toBeCloseTo(2)
     expect(mapAbsoluteMagnitude({ ...position, absolute_mag: null })).toBeNull()
   })
+})
+
+it('counts only brown, red, white, K and G dwarfs as dim stars', () => {
+  const dim = (type: ObjectType, spectral_type: string | null, absolute_mag: number | null, x_pc = 10) =>
+    isDimStar({ type, spectral_type, absolute_mag, temperature_k: null, luminosity_solar: null, x_pc, y_pc: 0, z_pc: 0 })
+  expect([dim('star', 'M4V', 12), dim('star', 'M5', null), dim('star', 'K2V', 6.4), dim('star', 'G5V', 5), dim('white_dwarf', 'DA2', null),
+    dim('brown_dwarf', 'T6', null), dim('sub_brown_dwarf', null, null)])
+    .toEqual(Array(7).fill(true))
+  expect([dim('star', 'B8V', 0), dim('star', 'O9V', null), dim('star', 'sdB', 4.5), dim('star', 'F5V', 4.1), dim('star', 'K0III', 0.7),
+    dim('star', 'M3III', null), dim('star', 'M4', null, 650), dim('star', 'K0III', null)])
+    .toEqual(Array(8).fill(false))
 })

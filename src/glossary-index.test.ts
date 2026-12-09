@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { OBJECT_TYPES } from './catalog-model'
+import { OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES } from './catalog-model'
 import { GLOSSARY_TOOLS } from './glossary'
 import { GLOSSARY_GROUPS, GLOSSARY_TERMS, linkGlossaryTerms, loadGlossaryArticles, searchGlossary } from './glossary-index'
 import { topics } from './graphs'
@@ -44,7 +44,9 @@ describe('glossary index', () => {
   })
 
   it('covers every object type and subtype label with a definition', () => {
-    for (const type of OBJECT_TYPES) expect(ids.has(type), type).toBe(true)
+    // One article explains open, globular and super star clusters.
+    const term = (type: string) => STAR_CLUSTER_OBJECT_TYPES.some((cluster) => cluster === type) ? 'star-cluster' : type
+    for (const type of OBJECT_TYPES) expect(ids.has(term(type)), type).toBe(true)
     for (const { id, summary } of GLOSSARY_TERMS) expect(summary.length, id).toBeGreaterThan(20)
   })
 

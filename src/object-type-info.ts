@@ -87,7 +87,7 @@ const introductions: Record<ObjectType, TypeIntroduction> = {
     article: 'Superbubble', image: bubbleImage, caption: 'The Bubble Nebula, a stellar-wind bubble · Hubble',
   },
   galaxy: {
-    description: 'A galaxy is a vast system of stars, gas, dust and dark matter held together by gravity. The smallest hold a few hundred million stars, the largest trillions. Spiral galaxies such as the Milky Way keep young stars and gas in a rotating disk, while irregular galaxies have no clear shape. Every star visible to the naked eye belongs to the Milky Way; the nearest other galaxies appear as faint clouds in the sky.',
+    description: 'A galaxy is a vast system of stars, gas, dust and dark matter held together by gravity. The smallest hold fewer than a thousand stars, the largest around a hundred trillion. Spiral galaxies such as the Milky Way keep young stars and gas in a rotating disk, while irregular galaxies have no clear shape. Every star visible to the naked eye belongs to the Milky Way; the nearest other galaxies appear as faint clouds in the sky.',
     article: 'Galaxy', image: galaxyImage, caption: 'The Triangulum Galaxy · ESO VLT Survey Telescope',
   },
   open_cluster: {

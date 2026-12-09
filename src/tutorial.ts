@@ -1,3 +1,4 @@
+import { Database, MoveUpRight, Palette, Sparkles, Tag, createElement, type IconNode } from 'lucide'
 import './tutorial.css'
 import { clamp } from './math'
 
@@ -7,14 +8,14 @@ export interface TutorialHost {
   /** Opens the object menu on an object offering both of its actions; false when this one does not. */
   openObjectMenu(id: string, x: number, y: number): boolean
   /** The distance filter's slider position for 1,000 light-years. */
-  thousandLightYearsStep: number
+  hundredLightYearsStep: number
 }
 
 export interface Step {
   title: string
   body: string | (() => string)
-  /** Existing icon element, name and description of each control the step lists. */
-  items?: readonly (readonly [iconId: string, name: string, description: string])[]
+  /** Icon (an existing icon element's id, or its own), name and description of each control the step lists. */
+  items?: readonly (readonly [icon: string | IconNode, name: string, description: string])[]
   /** What the arrow points at; the first visible match wins. */
   target?: string | (() => string)
   /** A card the tile should sit beside rather than cover. */
@@ -232,14 +233,14 @@ export function runTutorial(host: TutorialHost, signal: AbortSignal, tip?: Step,
     },
     {
       title: 'Filters',
-      body: 'This card decides what’s on the map: how many objects, which kinds, how far away and how faint. Let’s change two settings and watch the map fill up. We’ll put them back at the end.',
+      body: 'This card decides what’s on the map: how many objects, which kinds, how far away and how faint. Let’s change two settings and watch the map change. We’ll put them back at the end.',
       target: '#filter-heading',
       avoid: '#filter-panel',
       panel: 'filter',
     },
     {
       title: 'Western constellations',
-      body: 'Now switched on: every star of the Western constellation figures, plus famous star clusters. The nearest of them join the map straight away.',
+      body: 'Now switched on: every star of the Western constellation figures, plus famous star clusters. They join the map straight away.',
       target: 'label[for="show-western-constellation-stars"]',
       avoid: '#filter-panel',
       panel: 'filter',
@@ -247,11 +248,11 @@ export function runTutorial(host: TutorialHost, signal: AbortSignal, tip?: Step,
     },
     {
       title: 'Visibility distance',
-      body: 'Now raised from 100 to 1,000 light-years from the origin. The constellation stars out to that distance now fill the map.',
+      body: 'Now limited to 100 light-years from the origin. The more distant constellation stars have left the map.',
       target: '.range-filter:has(#object-distance-limit)',
       avoid: '#filter-panel',
       panel: 'filter',
-      enter: () => setSlider('#object-distance-limit', host.thousandLightYearsStep),
+      enter: () => setSlider('#object-distance-limit', host.hundredLightYearsStep),
     },
     {
       title: 'Observe from',
@@ -298,10 +299,24 @@ export function runTutorial(host: TutorialHost, signal: AbortSignal, tip?: Step,
     },
     {
       title: 'Glossary',
-      body: 'Not sure what a spectral class or a parallax is? Every term is explained here. That’s the tour. When you finish, your map goes back to how you left it. Clear skies!',
+      body: 'Not sure what a spectral class or a parallax is? Every term is explained here, and many have diagrams to play with.',
       target: '#glossary-terms',
       avoid: '#glossary-panel',
       panel: 'glossary',
+    },
+    {
+      title: 'Preferences',
+      body: 'Make the map your own. These settings are worth knowing first. That’s the tour. When you finish, your map goes back to how you left it. Clear skies!',
+      items: [
+        [Sparkles, 'Star appearance', 'Draw stars realistically or with large glows, set their brightness, lift faint stars or put a ring around them.'],
+        [Palette, 'Shader', 'Restyle the map as concept art, a long exposure or a star atlas.'],
+        [Tag, 'Labels', 'Choose how many names show, up to 140, and how they look.'],
+        [MoveUpRight, 'Motion arrows', 'See which way objects move, and how far they travel in 1,000 years or more.'],
+        [Database, 'Data', 'Your saved views and settings stay in this browser. Export them as a file, import them elsewhere or delete them.'],
+      ],
+      target: '#preferences-heading',
+      avoid: '#preferences-panel',
+      panel: 'preferences',
     },
   ]
 
@@ -413,9 +428,9 @@ export function runTutorial(host: TutorialHost, signal: AbortSignal, tip?: Step,
     body.replaceChildren(...format?.(text) ?? [text])
     const list = document.createElement('ul')
     list.className = 'tutorial-items'
-    for (const [iconId, name, description] of step.items ?? []) {
+    for (const [itemIcon, name, description] of step.items ?? []) {
       const item = document.createElement('li')
-      const icon = document.getElementById(iconId)?.firstElementChild?.cloneNode(true)
+      const icon = typeof itemIcon === 'string' ? document.getElementById(itemIcon)?.firstElementChild?.cloneNode(true) : createElement(itemIcon, { 'stroke-width': 1.7 })
       const text = document.createElement('span')
       text.append(Object.assign(document.createElement('b'), { textContent: name }), ` · ${description}`)
       item.append(icon ?? document.createElement('span'), text)

@@ -33,5 +33,5 @@ export const { manifest: compactOverlayManifest, load: loadCompactRemnants } = o
 export const { manifest: nebulaOverlayManifest, load: loadNebulae } = overlay('nebulae', parseNebulaOverlayManifest, parseNebulaOverlayPayload)
 export const { manifest: molecularCloudOverlayManifest, load: loadMolecularClouds } = overlay('molecular-clouds', parseMolecularCloudOverlayManifest, parseMolecularCloudOverlayPayload)
 export const { manifest: bubbleOverlayManifest, load: loadBubbles } = overlay('bubbles', parseBubbleOverlayManifest, parseBubbleOverlayPayload)
-export const { load: loadGalaxies } = overlay('galaxies', parseGalaxyOverlayManifest, parseGalaxyOverlayPayload)
+export const { manifest: galaxyOverlayManifest, load: loadGalaxies } = overlay('galaxies', parseGalaxyOverlayManifest, parseGalaxyOverlayPayload)
 export const { manifest: starClusterOverlayManifest, load: loadStarClusters } = overlay('star-clusters', parseStarClusterOverlayManifest, parseStarClusterOverlayPayload)
