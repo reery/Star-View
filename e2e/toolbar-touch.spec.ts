@@ -55,6 +55,11 @@ test('touch reveals toolbar options without firing the main action @mobile', asy
   await expect(page.locator('#go-to-origin-name')).toHaveText('Sun')
   await origin.tap()
   await expect(page.locator('#go-to-origin-name')).toHaveText('Sirius A')
+  // A press retracts the options; the next touch reveals them again.
+  await expect(page.locator('#set-sun-origin')).toBeHidden()
+  // Set origin is disabled now that Sirius A is the origin, so the touch reaches its group.
+  await page.locator('#origin-controls').tap()
+  await expect(page.locator('#set-sun-origin')).toBeVisible()
   await page.locator('#set-sun-origin').tap()
   await expect(page.locator('#go-to-origin-name')).toHaveText('Sun')
 
@@ -65,6 +70,10 @@ test('touch reveals toolbar options without firing the main action @mobile', asy
   await expect(page.locator('#observer-view')).toHaveAttribute('aria-pressed', 'false')
   await page.locator('#observer-view-origin').tap()
   await expect(page.locator('#scene')).toHaveAttribute('data-observer-view', 'true')
+  // The press retracted the options, so the first touch reveals them again and the second exits.
+  await expect(page.locator('#observer-view-origin')).toBeHidden()
+  await page.locator('#observer-view').tap()
+  await expect(page.locator('#observer-view')).toHaveAttribute('aria-pressed', 'true')
   await page.locator('#observer-view').tap()
   await expect(page.locator('#observer-view')).toHaveAttribute('aria-pressed', 'false')
 

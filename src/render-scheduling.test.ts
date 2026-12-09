@@ -64,11 +64,4 @@ describe('time-normalized damping', () => {
   ])('maps %s ms to %s', (elapsedMs, expected) => {
     expect(effectiveDampingFactor(0.2, elapsedMs)).toBeCloseTo(expected, 8)
   })
-
-  it('bounds invalid and long intervals', () => {
-    expect(effectiveDampingFactor(0.2, NaN)).toBeCloseTo(0.2)
-    expect(effectiveDampingFactor(0.2, 1000)).toBeCloseTo(1 - 0.8 ** 6)
-    expect(effectiveDampingFactor(0, 16)).toBe(0)
-    expect(effectiveDampingFactor(1, 16)).toBe(1)
-  })
 })

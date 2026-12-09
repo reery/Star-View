@@ -2,7 +2,7 @@ import { BufferGeometry, Float32BufferAttribute, OrthographicCamera, Points, Sce
 import { starDisplayColor, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
 import { createStarAppearance, displayMagnitude, type StarBrightness, type StarStyle } from './star-appearance'
-import { STAR_DIAMETER_PX, starApparentDiameter, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
+import { starApparentDiameter, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
 
 export interface StarLook { style: StarStyle; brightness: StarBrightness }
 const ICON_LOOK: StarLook = { style: 'exaggerated', brightness: 'normal' }
@@ -64,7 +64,7 @@ export function renderConstellationStars(canvas: HTMLCanvasElement, marks: reado
     attributes.coreDiameter!.push(diameter)
     attributes.coreEmphasis!.push(emphasis)
     attributes.coreWhiteStrength!.push(starCoreWhiteStrength(object))
-    attributes.haloDiameter!.push(starHaloDiameter(magnitude) * Math.sqrt(diameter / STAR_DIAMETER_PX))
+    attributes.haloDiameter!.push(starHaloDiameter(magnitude, diameter))
     attributes.haloOpacity!.push(starHaloOpacity(magnitude))
   }
   if (state.geometry.getAttribute('position')?.count !== marks.length) state.geometry.dispose()

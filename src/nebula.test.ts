@@ -15,6 +15,21 @@ const nebulae = parseNebulaOverlayPayload(JSON.parse(payloadRaw), manifest)
 const byId = (id: string) => nebulae.find((nebula) => nebula.id === id)!
 const sun = new Vector3()
 
+// Each puff's offsets (pc) along the line of sight, major and minor axes. The nebula moves to 1 pc along its line of sight,
+// which keeps its shape, so the float32 centers keep the offsets precise.
+function localOffsets(star: Star, generate: (near: Star) => { count: number; centers: Float32Array }): [number, number, number][] {
+  const scale = 1 / Math.hypot(star.x_pc, star.y_pc, star.z_pc)
+  const near = { ...star, x_pc: star.x_pc * scale, y_pc: star.y_pc * scale, z_pc: star.z_pc * scale }
+  const center = galacticToWorld(near)
+  const { lineOfSight, major, minor } = nebulaBasis(center, sun, star.nebula!.shape.position_angle_deg)
+  const { count, centers } = generate(near)
+  const offset = new Vector3()
+  return Array.from({ length: count }, (_, index): [number, number, number] => {
+    offset.fromArray(centers, index * 3).sub(center)
+    return [offset.dot(lineOfSight), offset.dot(major), offset.dot(minor)]
+  })
+}
+
 function payloadWith(change: (object: Record<string, any>) => void) {
   const payload = JSON.parse(payloadRaw)
   change(payload.objects[1])
@@ -141,9 +156,10 @@ describe('nebula puff volumes', () => {
     const orion = byId('orion-nebula')
     const [depth, major, minor] = orion.nebula!.shape.semi_axes_pc
     const puffs = generateNebulaPuffs(orion, sun)
+    const local = localOffsets(orion, (near) => generateNebulaPuffs(near, sun))
     let behind = 0
     for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = puffs.local.subarray(index * 3, index * 3 + 3)
+      const [d, u, v] = local[index]!
       expect(Math.hypot(d! / depth, u! / major, v! / minor)).toBeLessThan(1.5)
       if (d! > 0) behind++
     }
@@ -156,9 +172,7 @@ describe('nebula puff volumes', () => {
   it('places Pleiades dust in the configured line-of-sight sheets', () => {
     const pleiades = byId('pleiades-nebula')
     const { layer_offsets_pc: offsets, semi_axes_pc: [thickness] } = pleiades.nebula!.shape
-    const puffs = generateNebulaPuffs(pleiades, sun)
-    for (let index = 0; index < puffs.count; index++) {
-      const depth = puffs.local[index * 3]!
+    for (const [depth] of localOffsets(pleiades, (near) => generateNebulaPuffs(near, sun))) {
       expect(Math.min(...offsets.map((offset) => Math.abs(depth - offset)))).toBeLessThan(thickness * 5)
     }
   })
@@ -201,19 +215,19 @@ describe('nebula puff volumes', () => {
       const t = Math.max(0, Math.min(1, offset.reduce((sum, value, axis) => sum + value * along[axis]!, 0) / along.reduce((sum, value) => sum + value * value, 0)))
       return Math.hypot(...offset.map((value, axis) => value - t * along[axis]!)) / (r0 + t * (r1 - r0))
     })))
-    const puffs = generateNebulaPuffs(eagle, sun)
+    const puffs = localOffsets(eagle, (near) => generateNebulaPuffs(near, sun))
     const share = pillars!.rim_puffs / eagle.nebula!.puff_count
     let skins = 0
-    for (let index = 0; index < puffs.count; index++) {
+    for (let index = 0; index < puffs.length; index++) {
       if (Math.floor((index + 1) * share) === Math.floor(index * share)) continue
       skins++
       // The skin, or the haze just lifted off it.
-      expect(reach([...puffs.local.subarray(index * 3, index * 3 + 3)])).toBeLessThan(2.2)
+      expect(reach(puffs[index]!)).toBeLessThan(2.2)
     }
     expect(skins).toBe(pillars!.rim_puffs)
-    const absorbers = generateNebulaDust(eagle, sun)
-    expect(absorbers.count).toBe(dust!.puffs + pillars!.dust_puffs)
-    const inside = Array.from({ length: absorbers.count }, (_, index) => reach([...absorbers.local.subarray(index * 3, index * 3 + 3)]) <= 0.86)
+    const absorbers = localOffsets(eagle, (near) => generateNebulaDust(near, sun))
+    expect(absorbers).toHaveLength(dust!.puffs + pillars!.dust_puffs)
+    const inside = absorbers.map((offsets) => reach(offsets) <= 0.86)
     expect(inside.filter(Boolean).length).toBeGreaterThanOrEqual(pillars!.dust_puffs)
     // A column needs at least two axis points.
     const malformed = JSON.parse(payloadRaw)
@@ -226,9 +240,7 @@ describe('nebula puff volumes', () => {
     const [, major] = veil.nebula!.shape.semi_axes_pc
     const [a, b] = veil.nebula!.angular_size_arcmin
     const radius = veil.nebula!.distance_pc * Math.tan(Math.sqrt(a * b) / 120 * Math.PI / 180)
-    const puffs = generateNebulaPuffs(veil, sun)
-    for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = puffs.local.subarray(index * 3, index * 3 + 3)
+    for (const [d, u, v] of localOffsets(veil, (near) => generateNebulaPuffs(near, sun))) {
       expect(Math.hypot(d!, u!, v!) / radius).toBeGreaterThan(0.9)
       expect(Math.hypot(u!, v!)).toBeLessThan(major)
     }
@@ -238,11 +250,12 @@ describe('nebula puff volumes', () => {
     const vela = byId('vela-supernova-remnant')
     const [depth, major, minor] = vela.nebula!.shape.semi_axes_pc
     const puffs = generateNebulaPuffs(vela, sun)
+    const local = localOffsets(vela, (near) => generateNebulaPuffs(near, sun))
     const planetary = byId('sh-2-216')
     const shell = generateNebulaPuffs(planetary, sun)
     let oxygen = 0
     for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = puffs.local.subarray(index * 3, index * 3 + 3)
+      const [d, u, v] = local[index]!
       expect(Math.hypot(d! / depth, u! / major, v! / minor)).toBeGreaterThan(0.9)
       if (puffs.vividColors[index * 3 + 1]! > puffs.vividColors[index * 3]!) oxygen++
     }
@@ -256,23 +269,20 @@ describe('nebula puff volumes', () => {
   it('draws the Crab Nebula in X-rays as its compact pulsar wind nebula core', () => {
     const crab = byId('crab-nebula')
     const [depth, major, minor] = crab.nebula!.shape.semi_axes_pc
-    const xRays = generateNebulaPuffs(crab, sun, undefined, 'x-ray')
-    expect(xRays.count).toBe(crab.nebula!.puff_count)
-    for (let index = 0; index < xRays.count; index++) {
-      const [d, u, v] = xRays.local.subarray(index * 3, index * 3 + 3)
+    const xRays = localOffsets(crab, (near) => generateNebulaPuffs(near, sun, undefined, 'x-ray'))
+    expect(xRays).toHaveLength(crab.nebula!.puff_count)
+    for (const [d, u, v] of xRays) {
       expect(Math.hypot(d! / depth, u! / major, v! / minor)).toBeLessThanOrEqual(0.4 + 1e-6)
     }
     // Bands without a shape of their own keep the visible-light model.
-    expect(generateNebulaPuffs(crab, sun, 64, 'ultraviolet').local).toEqual(generateNebulaPuffs(crab, sun, 64).local)
+    expect(generateNebulaPuffs(crab, sun, 64, 'ultraviolet').centers).toEqual(generateNebulaPuffs(crab, sun, 64).centers)
   })
 
   it('samples the planetary nebula as a hollow shell', () => {
     const shell = byId('sh-2-216')
     expect(shell.nebula!.shape.kind).toBe('shell')
     const [depth, major, minor] = shell.nebula!.shape.semi_axes_pc
-    const puffs = generateNebulaPuffs(shell, sun)
-    for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = puffs.local.subarray(index * 3, index * 3 + 3)
+    for (const [d, u, v] of localOffsets(shell, (near) => generateNebulaPuffs(near, sun))) {
       const radius = Math.hypot(d! / depth, u! / major, v! / minor)
       expect(radius).toBeGreaterThanOrEqual(0.8 - 1e-6)
       expect(radius).toBeLessThanOrEqual(1 + 1e-6)
@@ -287,8 +297,7 @@ describe('nebula puff volumes', () => {
     const puffs = generateNebulaPuffs(lambda, sun)
     expect(puffs.count).toBe(lambda.nebula!.puff_count)
     let dark = 0
-    for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = puffs.local.subarray(index * 3, index * 3 + 3)
+    for (const [d, u, v] of localOffsets(lambda, (near) => generateNebulaPuffs(near, sun))) {
       expect(Math.abs(u!)).toBeLessThanOrEqual(major)
       expect(Math.abs(v!)).toBeLessThanOrEqual(minor)
       expect(Math.abs(d!)).toBeLessThanOrEqual(depth)
@@ -308,10 +317,11 @@ describe('nebula puff volumes', () => {
     const { semi_axes_pc: [depth, major, minor], points } = crab.nebula!.shape
     const measured = decodeNebulaMask(points!).length / 4
     const puffs = generateNebulaPuffs(crab, sun)
+    const local = localOffsets(crab, (near) => generateNebulaPuffs(near, sun))
     expect(puffs.count).toBe(crab.nebula!.puff_count)
     const body: number[] = []
     for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = puffs.local.subarray(index * 3, index * 3 + 3)
+      const [d, u, v] = local[index]!
       expect(Math.abs(d!)).toBeLessThanOrEqual(depth + 1e-6)
       expect(Math.abs(u!)).toBeLessThanOrEqual(major + 1e-6)
       expect(Math.abs(v!)).toBeLessThanOrEqual(minor + 1e-6)

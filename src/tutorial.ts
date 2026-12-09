@@ -146,7 +146,7 @@ export function runTutorial(host: TutorialHost, signal: AbortSignal, tip?: Step,
     },
     {
       title: 'Move the origin',
-      body: 'Select any object and press this button to make it the origin. All distances and the grid follow, so you can measure the sky from another star. Beside it are shortcuts back to the origin and to the Sun.',
+      body: 'Select any object and press this button to make it the origin. All distances and the grid follow, so you can measure the sky from another star. Beside it are shortcuts to make the Sun the origin, to select the origin, and to always show the origin, whatever the filters.',
       target: '#origin-controls',
       flyout: '#origin-controls',
     },

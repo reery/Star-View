@@ -607,7 +607,7 @@ test('presents the selected object beside an expandable control dock', async ({ 
   await expect(page.locator('.scene-brand, #brand-icon, #plane-key')).toHaveCount(0)
   await expect(page.locator('.scene-wrap > .visibility-observer')).toContainText('Visibility from: Sirius A | Distance from viewer:')
   await expect(page.locator('.selected-object > summary')).toHaveCount(0)
-  await expect(page.locator('.selected-object')).toHaveCSS('border-radius', '11px')
+  await expect(page.locator('.selected-object')).toHaveCSS('border-radius', '16px')
   await expect(page.locator('.dock-card:visible')).toHaveCount(0)
   const panelButtons = page.locator('#control-dock .panel-button:not(#discover-options *)')
   await expect(panelButtons).toHaveCount(6)

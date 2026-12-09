@@ -1,5 +1,9 @@
 import './style.css'
+import './theme-glass.css'
 import { createLoadError } from './load-recovery'
+
+// The page starts in the Glass theme; a saved Classic choice applies before the app loads, so the look never flips.
+try { if (localStorage.getItem('star-view-theme') === 'classic') delete document.documentElement.dataset.theme } catch {}
 
 // Keep recovery independent of Three.js and the app's static dependency graph:
 // a missing startup chunk otherwise prevents main.ts from executing at all.

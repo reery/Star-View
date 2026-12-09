@@ -95,7 +95,7 @@ export const TIPS: readonly Tip[] = [
     text: '[Set as origin] measures every distance from {selected} instead of the Sun.',
     step: {
       title: 'Set as origin',
-      body: 'The grid and all distances move to the selected object. The buttons beside it go back to the *origin* or to the Sun.',
+      body: 'The grid and all distances move to the selected object. The buttons beside it make the Sun the origin, select the *origin*, or keep it shown whatever the filters.',
       target: '#origin-controls', flyout: '#origin-controls',
     },
   },
@@ -268,6 +268,24 @@ export const TIPS: readonly Tip[] = [
       title: 'Shader',
       body: 'Pick a style such as [Concept art] or [Star atlas]. [None] shows the map as drawn.',
       target: '#shader', panel: 'preferences',
+    },
+  },
+  {
+    id: 'theme', feature: 'theme', level: 'novice',
+    text: 'Not a fan of frosted glass? The [Classic] theme in Preferences restyles the cards and buttons.',
+    step: {
+      title: 'Theme',
+      body: '[Glass] turns cards and buttons into frosted glass that lets the sky shine through. [Classic] is the original look.',
+      target: '#theme', panel: 'preferences',
+    },
+  },
+  {
+    id: 'label-style', feature: 'label-style', level: 'novice',
+    text: 'Names on the map can change their look too: try the [Basic] label type in Preferences.',
+    step: {
+      title: 'Label type',
+      body: '[Futuristic] puts each name in a rounded box, joined by a line to a faint ring around its object. [Basic] shows plain names.',
+      target: '#label-style', panel: 'preferences',
     },
   },
   {

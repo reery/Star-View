@@ -1,6 +1,6 @@
 import { Camera, Matrix4, Vector3, Vector4 } from 'three'
 import type { Star } from './catalog-model'
-import { isMapVisibilityBase, LIGHT_YEARS_PER_PARSEC, visibilityTier } from './astronomy'
+import { isMapVisibilityBase, LIGHT_YEARS_PER_PARSEC, type VisibilityTier } from './astronomy'
 import type { LabelRect, LayoutViewport } from './label-layout'
 import { filterKeyForObject, type FilterKey } from './object-filter'
 
@@ -29,14 +29,15 @@ export function guideDashScale(worldLength: number, projectedLengthPx: number, v
   return Math.min(projectedLengthPx, viewportDiagonalPx) / worldLength
 }
 
-export function compareMapLabelCandidates(
-  first: { index: number; priority: number; magnitude: number },
-  second: { index: number; priority: number; magnitude: number },
-): number {
-  return first.priority - second.priority || first.magnitude - second.magnitude || first.index - second.index
+/** Orders object indices by label priority, then apparent magnitude, then catalog order. */
+export function mapLabelRankComparator(
+  priorities: ArrayLike<number>,
+  magnitudes: ArrayLike<number>,
+): (first: number, second: number) => number {
+  return (first, second) => priorities[first]! - priorities[second]! || magnitudes[first]! - magnitudes[second]! || first - second
 }
 
-export const ORDINARY_LABEL_LAYOUT_INTERVAL_MS = 1000 / 30
+const ORDINARY_LABEL_LAYOUT_INTERVAL_MS = 1000 / 30
 
 export function shouldRunOrdinaryLabelLayout(
   timeMs: number,
@@ -72,13 +73,9 @@ export function budgetVisibleLabelIndices(
 }
 
 /** The selection and origin stay eligible; extended nebulae, clouds, bubbles and clusters have no point magnitude to limit. */
-export function mapVisibilityTier(star: Star, observer: Star, selectedId: string | null, originId: string, magnitude: number, limit: number): ReturnType<typeof visibilityTier> {
+export function mapVisibilityTier(star: Star, observer: Star, selectedId: string | null, originId: string, magnitude: number, limit: number): VisibilityTier {
   if (isMapVisibilityBase(star, observer)) return 'base'
   return star.id === selectedId || star.id === originId || star.nebula || star.molecular_cloud || star.bubble || star.galaxy || star.cluster || magnitude <= limit ? 'eligible' : 'background'
-}
-
-export function starBlocksLabels(tier: ReturnType<typeof visibilityTier>): boolean {
-  return tier !== 'background'
 }
 
 /** The map's core shape, telling compact remnants apart without color: 0 round, 1 pulsar plus, 2 neutron star diamond, 3 black hole ring. */
@@ -89,8 +86,8 @@ export function starCoreShape({ type }: Pick<Star, 'type'>): number {
 export function starCoreWhiteStrength(star: Pick<Star, 'type' | 'temperature_k' | 'spectral_type'>): number {
   if (star.type === 'pulsar' || star.type === 'neutron_star' || star.type === 'black_hole') return 0.2
   if (star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf') return 0.08
-  const spectralClass = star.type === 'star' ? star.spectral_type?.match(/([OBAFGKM])/)?.[1] : undefined
-  const temperature = star.temperature_k ?? (spectralClass === 'M' ? 3500 : null)
+  const classM = star.type === 'star' && star.spectral_type?.match(/[OBAFGKM]/)?.[0] === 'M'
+  const temperature = star.temperature_k ?? (classM ? 3500 : null)
   if (temperature === null || !Number.isFinite(temperature) || temperature >= 5000) return 1
   if (temperature <= 4000) {
     return 0.15 + 0.25 * Math.max(0, Math.min(1, (temperature - 2500) / 1500))
@@ -98,11 +95,13 @@ export function starCoreWhiteStrength(star: Pick<Star, 'type' | 'temperature_k' 
   return 0.4 + 0.6 * (temperature - 4000) / 1000
 }
 
-/** Zoom-out reach follows the object visibility distance, reaching its full 181,000 ly at 1,000 ly. */
 /** Far enough to see the Milky Way, the Andromeda Galaxy and the Triangulum Galaxy together. */
-export const LOCAL_GROUP_REACH_PC = 4_000_000 / LIGHT_YEARS_PER_PARSEC
+const LOCAL_GROUP_REACH_PC = 4_000_000 / LIGHT_YEARS_PER_PARSEC
 
-/** The farthest orbit distance; with galaxies shown and no distance limit, it reaches across the Local Group. */
+/**
+ * The farthest orbit distance. Zoom-out reach follows the object visibility distance, reaching its full 181,000 ly at
+ * 1,000 ly; with galaxies shown and no distance limit, it reaches across the Local Group.
+ */
 export function maxOrbitDistancePc(objectDistanceLimitLy: number, galaxies = false): number {
   if (galaxies && objectDistanceLimitLy === Infinity) return LOCAL_GROUP_REACH_PC
   return Math.min(objectDistanceLimitLy, 1000) * 181 / LIGHT_YEARS_PER_PARSEC
@@ -126,21 +125,27 @@ export function isObjectMapVisible(
   return visibleKeys.has(key) && (star.id === observerId || distanceLy <= distanceLimitLy)
 }
 
-export function focusProgress(elapsedMs: number): number {
-  const progress = Math.max(0, Math.min(1, elapsedMs / 300))
+function smoothstep(value: number): number {
+  const progress = Math.max(0, Math.min(1, value))
   return progress * progress * (3 - 2 * progress)
+}
+
+export function focusProgress(elapsedMs: number): number {
+  return smoothstep(elapsedMs / 300)
 }
 
 export function starHaloStrength(apparentMagnitude: number | null, selected = false): number {
   const strength = apparentMagnitude !== null && Number.isFinite(apparentMagnitude)
-    ? Math.max(0.08, Math.min(1.4, 0.65 * 10 ** Math.max(-2, Math.min(1, -0.1 * (apparentMagnitude - 4.83)))))
+    ? Math.max(0.08, Math.min(1.4, 0.65 * 10 ** (-0.1 * (apparentMagnitude - 4.83))))
     : 0.65
   return Math.min(1.8, strength * (selected ? 1.3 : 1))
 }
 
-export function starHaloDiameter(apparentMagnitude: number | null): number {
-  if (apparentMagnitude === null || !Number.isFinite(apparentMagnitude)) return 30
-  return Math.max(20, Math.min(80, 68 - 4.25 * apparentMagnitude))
+/** Halo size from apparent magnitude, scaled with the square root of the core it surrounds. */
+export function starHaloDiameter(apparentMagnitude: number | null, coreDiameterPx = STAR_DIAMETER_PX): number {
+  const diameter = apparentMagnitude === null || !Number.isFinite(apparentMagnitude) ? 30
+    : Math.max(20, Math.min(80, 68 - 4.25 * apparentMagnitude))
+  return coreDiameterPx === STAR_DIAMETER_PX ? diameter : diameter * Math.sqrt(coreDiameterPx / STAR_DIAMETER_PX)
 }
 
 export function starHaloOpacity(apparentMagnitude: number | null, selected = false): number {
@@ -149,11 +154,7 @@ export function starHaloOpacity(apparentMagnitude: number | null, selected = fal
 
 export function starHaloEmphasis(apparentMagnitude: number | null): number {
   if (apparentMagnitude === null || !Number.isFinite(apparentMagnitude)) return 0
-  const brightProgress = Math.max(0, Math.min(1, (2 - apparentMagnitude) / 2))
-  const brightEmphasis = brightProgress * brightProgress * (3 - 2 * brightProgress)
-  const shoulderProgress = Math.max(0, Math.min(1, (3 - apparentMagnitude) / 1.5))
-  const shoulderEmphasis = 0.4 * shoulderProgress * shoulderProgress * (3 - 2 * shoulderProgress)
-  return Math.max(brightEmphasis, shoulderEmphasis)
+  return Math.max(smoothstep((2 - apparentMagnitude) / 2), 0.4 * smoothstep((3 - apparentMagnitude) / 1.5))
 }
 
 const SECONDS_PER_JULIAN_YEAR = 31_557_600
@@ -166,10 +167,11 @@ export function motionTravelDistancePc(speedKms: number, years: number): number 
 
 export const MOTION_ARROW_TAIL_OFFSET_PX = STAR_DIAMETER_PX / 2
 // Sizes keep the original 16 CSS px Lucide ArrowRight styling (24-unit icon at 16/24 scale).
-export const MOTION_ARROW_STROKE_PX = 1.7 * 16 / 24
-export const MOTION_ARROW_HEAD_PX = 7 * 16 / 24
-export const MOTION_ARROW_DASH_PX = 3 * 16 / 24
-export const MOTION_ARROW_GAP_PX = 2 * 16 / 24
+const ARROW_ICON_SCALE = 16 / 24
+export const MOTION_ARROW_STROKE_PX = 1.7 * ARROW_ICON_SCALE
+export const MOTION_ARROW_HEAD_PX = 7 * ARROW_ICON_SCALE
+export const MOTION_ARROW_DASH_PX = 3 * ARROW_ICON_SCALE
+export const MOTION_ARROW_GAP_PX = 2 * ARROW_ICON_SCALE
 
 export interface MotionArrowGeometry extends LabelRect {
   tailX: number
@@ -202,7 +204,7 @@ export function motionArrowGeometryInto(
   return target
 }
 
-export interface Viewport extends LayoutViewport {}
+export type Viewport = LayoutViewport
 
 export interface ProjectedPickable {
   id: string
@@ -221,10 +223,10 @@ export class ScreenSpaceGrid<T> {
   // collision-free for coordinates in [-32768, 32767] per axis — about
   // ±1,048,576 px at the default 32 px cell size, far beyond any viewport.
   private readonly buckets = new Map<number, T[]>()
-  private readonly cellSize: number
+  private readonly inverseCellSize: number
 
   constructor(cellSize = 32) {
-    this.cellSize = cellSize
+    this.inverseCellSize = 1 / cellSize
   }
 
   // Buckets are emptied in place so per-frame rebuilds don't reallocate them.
@@ -236,18 +238,11 @@ export class ScreenSpaceGrid<T> {
     for (const bucket of this.buckets.values()) bucket.length = 0
   }
 
-  private cellKey(column: number, row: number): number {
-    return ((column & 0xffff) << 16) | (row & 0xffff)
-  }
-
   insert(bounds: LabelRect, value: T): void {
-    const minColumn = Math.floor(bounds.left / this.cellSize)
-    const maxColumn = Math.floor(bounds.right / this.cellSize)
-    const minRow = Math.floor(bounds.top / this.cellSize)
-    const maxRow = Math.floor(bounds.bottom / this.cellSize)
+    const { minColumn, maxColumn, minRow, maxRow } = this.cellRange(bounds)
     for (let row = minRow; row <= maxRow; row++) {
       for (let column = minColumn; column <= maxColumn; column++) {
-        const key = this.cellKey(column, row)
+        const key = cellKey(column, row)
         const bucket = this.buckets.get(key)
         if (bucket) bucket.push(value)
         else this.buckets.set(key, [value])
@@ -255,39 +250,33 @@ export class ScreenSpaceGrid<T> {
     }
   }
 
-  query(bounds: LabelRect): T[] {
-    const matches = new Set<T>()
-    const minColumn = Math.floor(bounds.left / this.cellSize)
-    const maxColumn = Math.floor(bounds.right / this.cellSize)
-    const minRow = Math.floor(bounds.top / this.cellSize)
-    const maxRow = Math.floor(bounds.bottom / this.cellSize)
-    for (let row = minRow; row <= maxRow; row++) {
-      for (let column = minColumn; column <= maxColumn; column++) {
-        const bucket = this.buckets.get(this.cellKey(column, row))
-        if (!bucket) continue
-        for (const value of bucket) matches.add(value)
-      }
-    }
-    return [...matches]
-  }
-
-  // Allocation-free short-circuit for "is any candidate blocked?" checks. The
-  // predicate may run more than once for a value occupying several queried
-  // cells, so it must be pure; callers needing every match use query().
+  // Allocation-free short-circuit for "is any candidate blocked?" checks; a predicate that always returns false visits
+  // every candidate. The predicate may run more than once for a value occupying several queried cells.
   queryAny(bounds: LabelRect, predicate: (value: T) => boolean): boolean {
-    const minColumn = Math.floor(bounds.left / this.cellSize)
-    const maxColumn = Math.floor(bounds.right / this.cellSize)
-    const minRow = Math.floor(bounds.top / this.cellSize)
-    const maxRow = Math.floor(bounds.bottom / this.cellSize)
+    const { minColumn, maxColumn, minRow, maxRow } = this.cellRange(bounds)
     for (let row = minRow; row <= maxRow; row++) {
       for (let column = minColumn; column <= maxColumn; column++) {
-        const bucket = this.buckets.get(this.cellKey(column, row))
-        if (!bucket) continue
-        for (const value of bucket) if (predicate(value)) return true
+        const bucket = this.buckets.get(cellKey(column, row))
+        if (bucket) for (const value of bucket) if (predicate(value)) return true
       }
     }
     return false
   }
+
+  private readonly range = { minColumn: 0, maxColumn: 0, minRow: 0, maxRow: 0 }
+
+  private cellRange(bounds: LabelRect) {
+    const range = this.range
+    range.minColumn = Math.floor(bounds.left * this.inverseCellSize)
+    range.maxColumn = Math.floor(bounds.right * this.inverseCellSize)
+    range.minRow = Math.floor(bounds.top * this.inverseCellSize)
+    range.maxRow = Math.floor(bounds.bottom * this.inverseCellSize)
+    return range
+  }
+}
+
+function cellKey(column: number, row: number): number {
+  return ((column & 0xffff) << 16) | (row & 0xffff)
 }
 
 /** The screen radius in CSS px around the pointer that picks an object: about the largest star core (14 px) for a mouse, more for a finger. */
@@ -308,34 +297,32 @@ export function pickProjectedStarAtScreenPoint(
     top: pointer.clientY - radius,
     bottom: pointer.clientY + radius,
   }
-  const candidates = grid.query(query)
+  // Pickables are points, so each sits in one cell and is visited once per pass.
   let frontDepth = Infinity
-  for (const star of candidates) {
+  grid.queryAny(query, (star) => {
     if (star.depth < frontDepth && Math.hypot(pointer.clientX - star.x, pointer.clientY - star.y) <= radius) frontDepth = star.depth
-  }
+    return false
+  })
   // The object in front wins over those behind it. Objects within 10% of the front depth are side by side
   // rather than in front of each other, so the one closest to the pointer wins among them.
   let selected: string | null = null
   let nearestDistance = radius
   let nearestDepth = Infinity
-  for (const star of candidates) {
-    if (star.depth > 1.1 * frontDepth) continue
+  grid.queryAny(query, (star) => {
+    if (star.depth > 1.1 * frontDepth) return false
     const distance = Math.hypot(pointer.clientX - star.x, pointer.clientY - star.y)
-    if (distance > radius) continue
+    if (distance > radius) return false
     if (distance < nearestDistance - 1e-6 || (Math.abs(distance - nearestDistance) < 1e-6 && star.depth < nearestDepth)) {
       selected = star.id
       nearestDistance = distance
       nearestDepth = star.depth
     }
-  }
+    return false
+  })
   return selected
 }
 
-interface ProjectedPointTarget {
-  x: number
-  y: number
-  depth: number
-}
+type ProjectedPointTarget = Omit<ProjectedPickable, 'id'>
 
 export function projectWorldPointInto(
   position: Vector3,
@@ -350,8 +337,8 @@ export function projectWorldPointInto(
   const normalizedX = clip.x / clip.w
   const normalizedY = clip.y / clip.w
   const normalizedZ = clip.z / clip.w
-  if (!Number.isFinite(normalizedX) || !Number.isFinite(normalizedY) || !Number.isFinite(normalizedZ) ||
-    Math.abs(normalizedX) > 1 || Math.abs(normalizedY) > 1 || Math.abs(normalizedZ) > 1) return false
+  // Negated so NaN fails too: one comparison per axis rejects non-finite and out-of-view points.
+  if (!(Math.abs(normalizedX) <= 1 && Math.abs(normalizedY) <= 1 && Math.abs(normalizedZ) <= 1)) return false
   target.x = viewport.left + (normalizedX + 1) * viewport.width / 2
   target.y = viewport.top + (1 - normalizedY) * viewport.height / 2
   target.depth = clip.w
@@ -399,7 +386,7 @@ function motionDepthScale(
     positionFromCamera.y * velocityInCameraSpace.y +
     positionFromCamera.z * velocityInCameraSpace.z
   ) / (positionLength * velocityLength)
-  return Number.isFinite(alignment) ? Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(alignment)) ** 2)) : 0
+  return Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(alignment)) ** 2))
 }
 
 export function projectMotionDirectionInto(
