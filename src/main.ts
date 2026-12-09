@@ -61,7 +61,7 @@ import { initializeToolbarTouch } from './toolbar-touch'
 import { initializeHideUi } from './hide-ui'
 import type { createDemoTour } from './demo-mode'
 import { initializeTips, noteTipFeature } from './tips'
-import { initializeCardSwipes } from './card-swipe'
+import { FOLD_CLOSE, FOLD_OPEN, initializeCardSwipes } from './card-swipe'
 import { initializeTouchTooltips } from './touch-tooltips'
 import { attachPopoverTooltip } from './popover-tooltips'
 import startupIndex from './data/generated/startup-index.json'
@@ -352,9 +352,12 @@ icon('object-system-icon', Orbit)
 icon('object-compare-icon', ArrowLeftRight)
 icon('visibility-lock-icon', Lock)
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const events = new AbortController()
 initializeTouchTooltips(events.signal)
 const closeToolbarFlyout = initializeToolbarTouch(document.querySelector<HTMLElement>('.scene-toolbar')!, events.signal)
+/** Whether the selected object card was open when the detail cards were last placed. */
+let detailLayoutOpen = element<HTMLDetailsElement>('object-card-details').open
 // Hidden UI shrinks the selected object card to its name and distance until it is opened.
 initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden') === 'true', closeToolbarFlyout, (hidden) => {
   storeLayout('ui-hidden', String(hidden))
@@ -565,7 +568,7 @@ let starStyle: StarStyle = 'realistic'
 let starBrightness: StarBrightness = 'normal'
 let faintStars: FaintStars = 'natural'
 let shader: Shader = 'none'
-let labelStyle: LabelStyle = 'futuristic'
+let labelStyle: LabelStyle = 'basic'
 let colorBlindPalette = false
 const WESTERN_CONSTELLATION_CATALOG_ID = 'western-constellation-stars'
 const NAKED_EYE_CATALOG_ID = 'naked-eye-stars'
@@ -2134,11 +2137,20 @@ function toggleObjectTypeCard(other = false): void {
 function syncObjectTypeLayout(): void {
   const inspector = element('inspector')
   const selectedCard = element('selected-object-card')
+  // Opening or closing the selected object card moves the detail cards, which glide along with it.
+  const { open } = element<HTMLDetailsElement>('object-card-details')
+  const glides = open === detailLayoutOpen || reducedMotion.matches ? [] : detailCardNames
+    .map((name) => element(`${name}-card`))
+    .filter((card) => !card.hidden)
+    .map((card) => ({ card, from: card.getBoundingClientRect() }))
+  detailLayoutOpen = open
   inspector.style.removeProperty('--object-detail-max-width')
   if (!selectedCard.hidden && !element<HTMLDetailsElement>('object-card-details').open) {
     const inspectorBounds = inspector.getBoundingClientRect()
     const selectedBounds = selectedCard.getBoundingClientRect()
-    inspector.style.setProperty('--object-detail-top', `${selectedBounds.bottom - inspectorBounds.top + 12}px`)
+    // The closed card ends 1px below its header. While it still eases there, the header keeps a divider that takes up that pixel.
+    const gap = selectedCard.classList.contains('is-folding') ? 12 : 13
+    inspector.style.setProperty('--object-detail-top', `${element('object-card-header').getBoundingClientRect().bottom - inspectorBounds.top + gap}px`)
     inspector.style.setProperty('--object-detail-left', `${selectedBounds.left - inspectorBounds.left}px`)
   } else if (selectedCard.classList.contains('is-comparing')) {
     const inspectorBounds = inspector.getBoundingClientRect()
@@ -2157,6 +2169,11 @@ function syncObjectTypeLayout(): void {
   } else {
     inspector.style.removeProperty('--object-detail-top')
     inspector.style.removeProperty('--object-detail-left')
+  }
+  for (const { card, from } of glides) {
+    card.getAnimations().find(({ id }) => id === 'glide')?.cancel()
+    const to = card.getBoundingClientRect()
+    card.animate({ transform: [`translate(${from.left - to.left}px, ${from.top - to.top}px)`, 'none'] }, { id: 'glide', ...(open ? FOLD_OPEN : FOLD_CLOSE) })
   }
   const motion = element('motion-panel')
   const cards = detailCardNames.map((name) => element(`${name}-card`))
@@ -4715,18 +4732,18 @@ element('objects-expand').addEventListener('click', () => {
 }, { signal: events.signal })
 element('objects-filter').addEventListener('click', () => setListedObjectsFilter(!listedObjectIds), { signal: events.signal })
 element('objects-filter-active').addEventListener('click', () => togglePanel('objects'), { signal: events.signal })
-element('objects-shrink').addEventListener('click', () => {
+element('objects-shrink').addEventListener('click', () => resizeCard(element('objects-panel'), () => {
   const panel = element('objects-panel')
   // Keep the heading, table header, one data row, and scrollbar accessible.
   const minimumHeight = panel.querySelector('.objects-heading')!.getBoundingClientRect().height + 50 + 36 + 18
   const currentHeight = panel.getBoundingClientRect().height
   setObjectsHeight(`${Math.min(currentHeight, Math.max(minimumHeight, currentHeight / 2))}px`)
   syncPanelLayout()
-}, { signal: events.signal })
-element('objects-maximize').addEventListener('click', () => {
+}), { signal: events.signal })
+element('objects-maximize').addEventListener('click', () => resizeCard(element('objects-panel'), () => {
   setObjectsHeight('100dvh')
   syncPanelLayout()
-}, { signal: events.signal })
+}), { signal: events.signal })
 // Choosing an Explore card retracts the flyout until the pointer returns to Explore or keyboard navigation resumes.
 // Touch taps reopen it through the toolbar's touch toggle.
 const discoverControls = element('discover-toggle').parentElement!
@@ -5006,12 +5023,12 @@ function setConstellationsMaximized(maximized: boolean): void {
 }
 // Without a saved choice, the constellations card opens at full height.
 if (storedLayout('constellations-maximized') !== 'false') setConstellationsMaximized(true)
-element('constellations-maximize').addEventListener('click', () => {
+element('constellations-maximize').addEventListener('click', () => resizeCard(element('constellations-panel'), () => {
   const maximized = !element('constellations-panel').classList.contains('is-maximized')
   setConstellationsMaximized(maximized)
   storeLayout('constellations-maximized', String(maximized))
   syncPanelLayout()
-}, { signal: events.signal })
+}), { signal: events.signal })
 catalogRange.addEventListener('input', () => previewCatalogRange(catalogRange.valueAsNumber), { signal: events.signal })
 element('filter-reset').addEventListener('click', resetAllFilters, { signal: events.signal })
 const paintIcon = (shape: IconNode) => createElement(shape, { width: 20, height: 20, 'stroke-width': 1.7, 'aria-hidden': 'true' })
@@ -5328,15 +5345,24 @@ function setPaintCompact(compact: boolean): void {
   button.title = label
   icon('paint-expand-icon', compact ? ChevronsUpDown : ChevronsDownUp)
 }
-let cardResize: Animation | undefined
-/** On mobile, a dock card eases to the height a change leaves it with, as a stepped-to card eases to its size. */
+let endCardResize: (() => void) | undefined
+/** A dock card eases to the height a change leaves it with, as a stepped-to card eases to its size. */
 function resizeCard(card: HTMLElement, change: () => void): void {
   const from = card.offsetHeight
-  cardResize?.cancel()
+  endCardResize?.()
   change()
   const to = card.offsetHeight
-  if (!from || to === from || wideLayout.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  cardResize = card.animate({ height: [`${from}px`, `${to}px`] }, { duration: STREAM_MS, easing: STREAM_EASING })
+  if (!from || to === from || reducedMotion.matches) return
+  // Map labels settle once the card has, rather than at every step.
+  card.classList.add('is-folding')
+  const resize = card.animate({ height: [`${from}px`, `${to}px`] }, { duration: STREAM_MS, easing: STREAM_EASING })
+  endCardResize = () => {
+    endCardResize = undefined
+    resize.cancel()
+    card.classList.remove('is-folding')
+    viewer?.refreshObstacles()
+  }
+  resize.onfinish = endCardResize
 }
 /** The objects the map filter shows, leaving out a selection it shows only because it is selected. */
 function paintableStars(): Star[] {
@@ -6059,7 +6085,7 @@ for (const name of detailCardNames) {
     element(`${name}-lock`).setAttribute('aria-pressed', String(lockedDetailCards.has(name)))
   }, { signal: events.signal })
 }
-initializeCardSwipes(element('inspector'), element<HTMLDetailsElement>('object-card-details'), touchFirstInput, events.signal)
+initializeCardSwipes(element('inspector'), element<HTMLDetailsElement>('object-card-details'), touchFirstInput, () => viewer?.refreshObstacles(), events.signal)
 document.querySelector('.object-type-row')!.addEventListener('click', () => toggleObjectTypeCard(), { signal: events.signal })
 element('metallicity-row').addEventListener('click', toggleMetallicityCard, { signal: events.signal })
 document.querySelector('.distance-row')!.addEventListener('click', toggleDistanceCard, { signal: events.signal })

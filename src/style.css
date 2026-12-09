@@ -376,7 +376,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .glossary-search input:focus-visible, .save-view-name-field input:focus-visible, .object-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .glossary-body { display: grid; grid-template-columns: 184px minmax(0, 1fr); flex: 1; min-height: 0; }
 .glossary-terms, .glossary-detail { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.glossary-terms { padding: 8px 0 12px; border-right: 1px solid var(--line); background: #17181955; }
+/* Isolated so the pinned topic headings stay beneath the list's own scrollbar. */
+.glossary-terms { padding: 8px 0 12px; border-right: 1px solid var(--line); background: #17181955; isolation: isolate; }
 #glossary-terms { padding-top: 0; }
 .glossary-group-heading { position: sticky; z-index: 1; top: 0; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 8px 14px; color: var(--ink); background: var(--surface-heading); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.4; font-weight: 500; list-style: none; cursor: pointer; }
 .glossary-group-heading::-webkit-details-marker { display: none; }
@@ -571,6 +572,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .mass-metric-tooltip[data-touch-tooltip-open]:not([hidden]) { display: block; }
 .tooltip { display: none; position: absolute; right: calc(100% + 10px); white-space: nowrap; font-size: 12px; font-weight: 400; background: var(--panel); border: 1px solid var(--line); color: var(--ink); padding: 7px 10px; border-radius: 5px; pointer-events: none; z-index: 5; box-shadow: var(--popover-shadow); }
 .icon-button:focus-visible .tooltip { display: block; }
+/* Below the button, where a narrow phone has room for the name. */
+.icon-button[data-touch-named] .tooltip { display: block; top: calc(100% + 8px); right: 0; }
 .selection-tooltip-object { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
 /* A named object in running text: the name sits on the text's baseline and only its swatch is centered on the text. */
 .origin-tooltip-object { white-space: nowrap; }
@@ -965,8 +968,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .object-section-button svg { width: 18px; height: 18px; }
 .object-section-button:first-child { border-bottom-left-radius: var(--card-radius); }
 .object-section-button:last-child { border-right: 0; border-bottom-right-radius: var(--card-radius); }
-#star-details:has(> #object-card-details[open]) .object-card-footer { border-bottom: 1px solid var(--line); }
-#star-details:has(> #object-card-details[open]) .object-section-button { border-radius: 0; }
+:is(#star-details:has(> #object-card-details[open]), .is-folding) .object-card-footer { border-bottom: 1px solid var(--line); }
+:is(#star-details:has(> #object-card-details[open]), .is-folding) .object-section-button { border-radius: 0; }
 #object-specs { padding-top: 8px; }
 #object-system, #object-info, .constellation-info { padding: 0 16px 12px; }
 :is(#object-info, .constellation-info) > p:first-child { padding-top: 10px; }
@@ -2304,6 +2307,8 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 .is-swiping { will-change: transform; transition: opacity 120ms ease; }
 .is-swiping[data-armed] { opacity: 0.82; }
 .object-card-body.is-swiping[data-armed] { opacity: 0.45; }
+/* While the selected object card closes, its content stays rendered until it has faded. */
+.selected-object.is-folding #object-card-details::details-content { content-visibility: visible; }
 /* Precedes the cards, so a card opening after a sideways step draws over it. */
 .dock-card.card-swipe-frame { overflow: hidden; pointer-events: none; }
 /* A sideways step: the frame and heading row stay while what they hold is exchanged. The neighbouring card shows just its heading contents over the row, and stays `hidden` to the app until the step commits. */

@@ -2,6 +2,11 @@ import { STREAM_EASING, STREAM_MS, streamIn } from './content-stream'
 import { hideTouchTooltip } from './touch-tooltips'
 
 const SETTLE_MS = 160
+const UNFOLD_MS_PER_PX = 0.35 // Opening adds this to the settle time for the distance it covers, up to its full time.
+/** The selected object card closes faster than it opens, and its edge sets off at once. */
+export const FOLD_OPEN = { duration: 320, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+export const FOLD_CLOSE = { duration: 180, easing: 'cubic-bezier(0.2, 0, 0.2, 1)' }
+const FOLD_FADE_MS = 100 // The content is gone before the closing edge arrives.
 const HEADING_SHIFT_PX = 48
 const HEADING_FADE_SPAN = 0.6 // Share of the way to arming each heading fades over; the two overlap only briefly.
 const BODY_FADE = 0.6 // How much of the old content has faded when a step arms.
@@ -44,7 +49,8 @@ type Swipe = {
   commitAt: number
   armed: boolean
   radius: string
-  /** Distance a retract covers. */
+  /** The card's height as a retract begins, and the distance it covers. */
+  height: number
   extent: number
   previous?: HTMLButtonElement
   next?: HTMLButtonElement
@@ -84,9 +90,9 @@ const isLoading = (card: HTMLElement) => card.matches('[aria-busy="true"], :has(
  * sections, down closes a detail card, and up retracts the selected object card. A step keeps the card's
  * frame and heading row in place, exchanges what the row holds and moves the content out under it. Everything follows the finger by transform and
  * opacity alone and nothing renders until a swipe commits, so a cancelled swipe costs no work and an idle
- * card holds no extra layer.
+ * card holds no extra layer. `onFold` runs as the selected object card starts and stops folding.
  */
-export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTMLDetailsElement, touchInput: MediaQueryList, signal: AbortSignal): void {
+export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTMLDetailsElement, touchInput: MediaQueryList, onFold: () => void, signal: AbortSignal): void {
   const blankFrame = inspector.querySelector<HTMLElement>('.card-swipe-frame')!
   const objectHeader = inspector.querySelector<HTMLElement>('#object-card-header')!
   const objectBody = objectDetails.querySelector<HTMLElement>('.object-card-body')!
@@ -97,6 +103,8 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
   let settling = false
   let reveal: Animation[] = []
   let endDrawIn: (() => void) | undefined
+  let folds: Animation[] = []
+  let foldedOpen = objectDetails.open
 
   // A lone keyframe animates from the inline value the finger left behind, on the compositor where it can.
   const settle = (element: Element, to: PropertyIndexedKeyframes) => element.animate(to, {
@@ -110,10 +118,71 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     element.style.removeProperty('transform')
     element.style.removeProperty('opacity')
     element.style.removeProperty('width')
+    element.style.removeProperty('height')
+    element.style.removeProperty('flex')
     element.style.removeProperty('clip-path')
-    element.classList.remove('is-swiping', 'is-step-part', 'is-stepping', 'is-step-peek')
+    element.classList.remove('is-folding', 'is-retracting', 'is-swiping', 'is-step-part', 'is-stepping', 'is-step-peek')
     element.removeAttribute('data-armed')
   }
+  /** Holds the content at its size, so it does not shrink with the card. */
+  const holdBody = () => {
+    const { width, height } = objectBody.getBoundingClientRect()
+    objectBody.style.flex = 'none'
+    objectBody.style.width = `${width}px`
+    objectBody.style.height = `${height}px`
+  }
+  const endFold = () => {
+    folds.forEach((animation) => animation.cancel())
+    folds = []
+    release(objectBody)
+    release(selectedCard)
+    onFold()
+  }
+  /**
+   * Eases the selected object card's lower edge to the state its details are in, while the content fades in
+   * place. It continues from wherever a swipe or an unfinished fold left the card.
+   */
+  function fold(): void {
+    // Exact, since a hidden UI closes the card to its name's own width: a rounded-down one would wrap the name.
+    const cardWidth = () => selectedCard.getBoundingClientRect().width
+    const open = foldedOpen = objectDetails.open
+    const pose = getComputedStyle(objectBody)
+    const from = selectedCard.classList.contains('is-folding')
+      ? { width: cardWidth(), height: selectedCard.offsetHeight, opacity: pose.opacity, transform: pose.transform } : undefined
+    const frosted = selectedCard.classList.contains('is-retracting')
+    endFold()
+    const width = cardWidth()
+    const height = selectedCard.offsetHeight
+    if (!height || reducedMotion.matches) return
+    // The class also keeps the content of closed details showing until it has faded.
+    selectedCard.classList.add('is-folding')
+    selectedCard.classList.toggle('is-retracting', frosted)
+    const start = from ?? {
+      width: cardWidth(),
+      height: open ? objectHeader.offsetHeight + height - selectedCard.clientHeight : selectedCard.offsetHeight,
+      opacity: open ? '0' : '1',
+      transform: 'none',
+    }
+    holdBody()
+    const duration = open ? Math.min(FOLD_OPEN.duration, SETTLE_MS + Math.abs(height - start.height) * UNFOLD_MS_PER_PX) : FOLD_CLOSE.duration
+    const frame = selectedCard.animate({ width: [`${start.width}px`, `${width}px`], height: [`${start.height}px`, `${height}px`] },
+      { duration, easing: from ? EASING : (open ? FOLD_OPEN : FOLD_CLOSE).easing })
+    folds = [
+      frame,
+      objectBody.animate({ transform: [start.transform, open ? 'none' : start.transform] }, { duration, easing: EASING }),
+      objectBody.animate({ opacity: [start.opacity, open ? '1' : '0'] }, { duration: open ? duration : FOLD_FADE_MS, easing: 'ease-out', fill: 'forwards' }),
+    ]
+    frame.onfinish = () => {
+      endFold()
+      // Content that arrived meanwhile may have changed the height.
+      const settled = selectedCard.offsetHeight
+      if (open && settled !== height) folds = [selectedCard.animate({ height: [`${height}px`, `${settled}px`] }, { duration: SETTLE_MS, easing: EASING })]
+    }
+  }
+  // Runs before the next paint, so the card never shows its new state ahead of the fold.
+  const foldObserver = new MutationObserver(() => { if (objectDetails.open !== foldedOpen) fold() })
+  foldObserver.observe(objectDetails, { attributeFilter: ['open'] })
+  signal.addEventListener('abort', () => foldObserver.disconnect(), { once: true })
   const dropIncoming = (active: Swipe) => {
     active.incomingHeading.forEach(release)
     active.incomingHeading = []
@@ -172,12 +241,16 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
 
   function begin(active: Swipe, kind: SwipeKind): void {
     hideTouchTooltip()
+    if (selectedCard.classList.contains('is-folding')) endFold()
     active.kind = kind
     active.radius = getComputedStyle(active.card).borderTopLeftRadius
     const height = active.card.offsetHeight
     if (kind === 'retract') {
       active.moved = objectBody
+      active.height = height
       active.extent = height - objectHeader.offsetHeight
+      holdBody()
+      active.card.classList.add('is-folding', 'is-retracting')
       active.commitAt = Math.min(COMMIT_DISTANCE_PX, active.extent / 2)
     } else if (kind === 'close') {
       active.commitAt = Math.min(COMMIT_DISTANCE_PX, height / 2)
@@ -242,7 +315,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     } else {
       active.position = Math.min(active.extent, Math.max(0, raw))
       objectBody.style.transform = `translate3d(0,${-active.position}px,0)`
-      active.card.style.clipPath = `inset(0 0 ${active.position}px 0 round ${active.radius})`
+      active.card.style.height = `${active.height - active.position}px`
       armed = active.position >= active.commitAt
     }
     if (armed !== active.armed) {
@@ -345,13 +418,17 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
   }
 
   async function finish(active: Swipe, commit: boolean): Promise<void> {
-    settling = true
     swipe = undefined
-    const { kind, card, moved, position, extent, radius } = active
+    const { kind, card, moved, position } = active
+    if (kind === 'retract') {
+      if (commit) objectDetails.open = false
+      fold()
+      return
+    }
+    settling = true
     try {
       if (!commit) {
         moved.removeAttribute('data-armed')
-        if (kind === 'retract') settle(card, { clipPath: `inset(0 0 0 0 round ${radius})` })
         if (kind === 'step') {
           active.incomingHeading.forEach((part) => settle(part, { transform: shift(-Math.sign(position) * HEADING_SHIFT_PX), opacity: 0 }))
           active.outgoingHeading.forEach((part) => settle(part, { transform: 'none', opacity: 1 }))
@@ -360,13 +437,9 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
         } else await settle(moved, { transform: 'translate3d(0,0,0)' }).finished
       } else if (kind === 'step') {
         await (card === selectedCard ? commitSection(active) : commitStep(active))
-      } else if (kind === 'close') {
+      } else {
         await settle(card, { transform: `translate3d(0,${position + 120}px,0)`, opacity: 0 }).finished
         card.querySelector<HTMLButtonElement>('[id$="-close"]')!.click()
-      } else {
-        settle(card, { clipPath: `inset(0 0 ${extent}px 0 round ${radius})` })
-        await settle(objectBody, { transform: `translate3d(0,${-extent}px,0)`, opacity: 0 }).finished
-        objectDetails.open = false
       }
     } finally {
       endStep(active)
@@ -394,7 +467,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     swipe = {
       card, target: event.target, startX: touch.clientX, startY: touch.clientY, moved: card,
       position: 0, lastRaw: 0, lastTime: event.timeStamp, speed: 0, commitAt: COMMIT_DISTANCE_PX,
-      armed: false, radius: '0', extent: 0, incomingWidth: 0, incomingHeading: [], outgoingHeading: [], outgoingBody: [],
+      armed: false, radius: '0', height: 0, extent: 0, incomingWidth: 0, incomingHeading: [], outgoingHeading: [], outgoingBody: [],
     }
   }, options)
 

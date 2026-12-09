@@ -129,6 +129,8 @@ export interface StarViewer {
   setViewCenterInset(right: number, bottom?: number): void
   /** Keeps the visibility base when the selection changes. */
   setVisibilityLocked(locked: boolean): void
+  /** Re-reads the cards that labels keep clear of, for a size change the cards' own resizing does not report. */
+  refreshObstacles(): void
   setDistanceUnit(unit: DistanceUnit): void
   /** Current separation in parsecs, following simulated motion. */
   distanceBetween(firstId: string, secondId: string): number | null
@@ -2228,7 +2230,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       obstacleBounds = sceneObstacleElements
         .filter((element) => !element.hidden)
         .map((element) => ({
-          bounds: element.getBoundingClientRect(),
+          // While the selected object card folds, only its header is sure to stay.
+          bounds: ((element.matches('.is-folding') && element.querySelector('#object-card-header')) || element).getBoundingClientRect(),
           blocksSelected: element.matches('.selected-object, .scene-toolbar, .time-controls, .spaceship-card, .spaceship-hud, .control-dock, .scene-legend, .visibility-observer'),
         }))
       obstacleBoundsDirty = false
@@ -3289,10 +3292,14 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   observer.observe(container)
   // Font loading, unit changes, and hiding the grid legend can change the
   // rectangles that labels must avoid, even when the canvas size stays fixed.
-  const obstacleObserver = new ResizeObserver(() => {
+  const refreshObstacles = () => {
     obstacleBoundsDirty = true
     ordinaryLayoutDirty = true
     requestRender()
+  }
+  // A folding card reports its start and end itself, so the map does not render for every step between.
+  const obstacleObserver = new ResizeObserver((entries) => {
+    if (entries.some(({ target }) => !target.matches('.is-folding, :has(> .is-folding)'))) refreshObstacles()
   })
   sceneObstacleElements.forEach((element) => obstacleObserver.observe(element))
   function applyWavelengthBand(): void {
@@ -3636,6 +3643,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       else viewCenterTransition = { from: viewCenterOffset, to, started: performance.now() }
       requestRender()
     },
+    refreshObstacles,
     setDistanceUnit(unit) {
       if (unit === distanceUnit) return
       distanceUnit = unit

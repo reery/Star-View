@@ -19,6 +19,25 @@
   -webkit-backdrop-filter: blur(24px) saturate(2);
   backdrop-filter: blur(24px) saturate(2);
 }
+/* While a swipe retracts the selected object card, its header frosts the content sliding beneath it. The blur of a translucent
+   card is translucent too and would leave the sharp text showing, so a dark backing lies under that content, behind the header.
+   Both fade, so the header's tone never jumps. */
+:root[data-theme="glass"] #object-card-details { position: relative; }
+:root[data-theme="glass"] :is(#object-card-header, #object-card-details)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease-out, visibility 200ms;
+  pointer-events: none;
+}
+/* A blur thins out at its layer's edge, so the layer reaches below the header and is clipped back to it. */
+:root[data-theme="glass"] #object-card-header::before { inset: 0 0 -24px; clip-path: inset(0 0 24px); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+/* Reaches up past the card, which clips it, and fades out as far below the header as the blur reaches. */
+:root[data-theme="glass"] #object-card-details::before { inset: auto 0 calc(100% - 24px); height: 100vh; background: linear-gradient(0deg, #0c0d1000, #0c0d10 24px); }
+:root[data-theme="glass"] .is-retracting :is(#object-card-header, #object-card-details)::before { opacity: 1; visibility: visible; transition-duration: 60ms; }
 :root[data-theme="glass"] .info-brand { background: var(--card-header-gradient); }
 /* Motion and Spaceship scroll as a whole. Their glass headers scroll away with the content rather than stay over it,
    since content would show through a translucent header. */
@@ -255,25 +274,53 @@
 :root[data-theme="glass"] .radius-stats tbody tr + tr > * { border-top: var(--mass-metric-divider); }
 
 /* Hovered and selected rows, terms and options in every card take translucent tints, so the card's blurred sky shows through.
-   Sticky table headers, which rows scroll beneath, are faint glass over a nearly opaque dark tint. */
+   The saved views' sticky header, which rows scroll beneath, is faint glass over a nearly opaque dark tint. */
 :root[data-theme="glass"] :is(.selected-object, .dock-card, .tip-tile, .spaceship-hud, .saved-view-context-menu) { --panel-hover: #ffffff12; --panel-selected: #e7a05b24; }
-:root[data-theme="glass"] :is(.object-database-table, .saved-views-table) th { background: #1e1f21ec; }
-:root[data-theme="glass"] :is(.object-database-table, .saved-views-table) th:nth-child(even) { background: #26211ded; }
+:root[data-theme="glass"] .saved-views-table th { background: #1e1f21ec; }
+:root[data-theme="glass"] .saved-views-table th:nth-child(even) { background: #26211ded; }
 /* Row highlights reach 1px past their rows; translucent, neighbors would overlap, so each stops 1px inside its row's top. */
 :root[data-theme="glass"] .object-type-toggle::before,
 :root[data-theme="glass"] .is-comparing #object-specs .properties > div:has(> .comparison-value)::before,
 :root[data-theme="glass"] .is-comparing #object-specs .properties > :is(.object-type-row, .constellation-row)::after { inset: 1px -8px 0; }
-/* The objects table scrolls under its header and name column, which stay solid; its other cells are glass. */
+/* The objects table scrolls under its header and name column, which frost the sky and the rows beneath them alike. A card that blurs
+   the sky itself hides it from the blurs inside it, so the expanded card's glass sits on a layer behind its content instead. */
+:root[data-theme="glass"] .dock-card.catalog.is-expanded { position: relative; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="glass"] .catalog.is-expanded::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #0a0b0e8f;
+  -webkit-backdrop-filter: blur(24px) saturate(2);
+  backdrop-filter: blur(24px) saturate(2);
+  pointer-events: none;
+}
+/* One layer frosts the whole header and one the whole name column, rather than every cell. The header's lies above the names and
+   below the headings; the column's lies above the other cells and below the names. */
+:root[data-theme="glass"] .object-database { container-type: size; }
+:root[data-theme="glass"] .object-database::before,
+:root[data-theme="glass"] .object-database::after {
+  content: '';
+  display: block;
+  position: sticky;
+  left: 0;
+  pointer-events: none;
+}
+:root[data-theme="glass"] .object-database::before { z-index: 2; top: 0; height: 50px; margin-bottom: -50px; }
+:root[data-theme="glass"] .object-database::after { z-index: 0; top: 0; bottom: 0; width: 190px; height: 100cqh; margin-top: -100cqh; }
+:root[data-theme="glass"] .object-database::before,
+:root[data-theme="glass"] .object-database::after,
+:root[data-theme="glass"] .object-database-table th[data-column="name"] { -webkit-backdrop-filter: blur(14px) brightness(0.7); backdrop-filter: blur(14px) brightness(0.7); }
+:root[data-theme="glass"] .object-database-table th { background: #ffffff12; border-bottom: 1px solid #ffffff1f; }
+:root[data-theme="glass"] .object-database-table th:nth-child(even) { background: #e7a05b24; }
 :root[data-theme="glass"] .object-database-table td { background: transparent; }
 :root[data-theme="glass"] .object-database-table td:nth-child(even) { background: #e7a05b08; }
+:root[data-theme="glass"] .object-database-table td[data-column="name"] { background: #ffffff0a; }
 :root[data-theme="glass"] .object-database-table tr.is-selected td { background: var(--panel-selected); }
-:root[data-theme="glass"] .object-database-table td[data-column="name"] { background: #17181b; }
-:root[data-theme="glass"] .object-database-table tr.is-selected td[data-column="name"] { background: #2c241d; }
+:root[data-theme="glass"] .object-database-empty td { position: relative; z-index: 1; }
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme="glass"] .object-database-table tbody tr[data-star]:hover td { background: var(--panel-hover); }
   :root[data-theme="glass"] .object-database-table tbody tr.is-selected:hover td { background: var(--panel-selected); }
-  :root[data-theme="glass"] .object-database-table tbody tr[data-star]:hover td[data-column="name"] { background: #242528; }
-  :root[data-theme="glass"] .object-database-table tbody tr.is-selected:hover td[data-column="name"] { background: #30271f; }
 }
 
 /* Tooltips, menus (Tools, the map's context menu, saved views) and popovers (column filters, observer latitude and cone time)

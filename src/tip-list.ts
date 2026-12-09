@@ -281,7 +281,7 @@ export const TIPS: readonly Tip[] = [
   },
   {
     id: 'label-style', feature: 'label-style', level: 'novice',
-    text: 'Names on the map can change their look too: try the [Basic] label type in Preferences.',
+    text: 'Names on the map can change their look too: try the [Futuristic] label type in Preferences.',
     step: {
       title: 'Label type',
       body: '[Futuristic] puts each name in a rounded box, joined by a line to a faint ring around its object. [Basic] shows plain names.',

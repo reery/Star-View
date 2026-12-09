@@ -111,8 +111,8 @@ test('keeps the selected name in front even at collisions and scene edges', { ta
   await expect(label).toBeVisible()
   await expect(label).toHaveText('Sun')
   await expect(label).toHaveCSS('font-weight', '600')
-  // Futuristic names, the default, mark the selection with a brighter box instead of an underline.
-  await expect(label).toHaveCSS('text-decoration-line', 'none')
+  await expect(label).toHaveCSS('text-decoration-line', 'underline')
+  await expect(label).toHaveCSS('text-decoration-color', 'rgb(255, 204, 79)')
   await expect(page.locator('[data-star-id="sun"] .selection-ring')).toHaveCSS('border-top-color', 'rgb(255, 204, 79)')
   await expect.poll(() => page.locator('#inspector').evaluate((element) => element.style.getPropertyValue('--selected-star-color').replace(/\s/g, ''))).toBe('rgb(255,204,79)')
   await expect(label.locator('..')).toHaveCSS('z-index', '1')

@@ -289,12 +289,12 @@ test('swiping up retracts the selected object card, and can be taken back @mobil
   await touch.move({ x: start.x, y: start.y - 40 }, start)
   await touch.up()
   await expect(details).toHaveAttribute('open')
-  await expect(page.locator('#selected-object-card')).not.toHaveAttribute('style', /clip-path/)
+  await expect(page.locator('#selected-object-card')).not.toHaveAttribute('style', /height/)
 
   await touch.swipe(start, { x: start.x, y: start.y - 150 })
   await expect(details).not.toHaveAttribute('open')
   await expect(page.locator('.object-card-footer')).toBeVisible()
-  await expect(page.locator('#selected-object-card')).not.toHaveAttribute('style', /clip-path/)
+  await expect(page.locator('#selected-object-card')).not.toHaveAttribute('style', /height/)
 })
 
 test('swiping up scrolls the selected object card before it retracts it @mobile', async ({ page, isMobile }) => {
