@@ -63,6 +63,18 @@ test('touch reveals toolbar options without firing the main action @mobile', asy
   await page.locator('#set-sun-origin').tap()
   await expect(page.locator('#go-to-origin-name')).toHaveText('Sun')
 
+  // The pin's first touch names it; the second presses it and retracts the options.
+  const pin = page.locator('#always-show-origin')
+  await page.locator('#origin-controls').tap()
+  await pin.tap()
+  await expect(pin.locator('.tooltip')).toBeVisible()
+  await expect(pin).toHaveAttribute('aria-pressed', 'false')
+  await page.screenshot({ path: testInfo.outputPath('touch-origin-pin-named.png') })
+  await pin.tap()
+  await expect(pin).toHaveAttribute('aria-pressed', 'true')
+  await expect(pin.locator('.tooltip')).toBeHidden()
+  await page.locator('#set-origin').tap()
+
   // Switching groups closes the previous expansion, without entering Observer.
   await page.locator('#observer-view').tap()
   await expect(page.locator('#set-sun-origin')).toBeHidden()

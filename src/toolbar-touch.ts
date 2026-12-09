@@ -2,6 +2,7 @@
 export function initializeToolbarTouch(toolbar: HTMLElement, signal: AbortSignal): () => void {
   let openGroup: HTMLElement | null = null
   let openingTouch: HTMLElement | null = null
+  const originPin = toolbar.querySelector<HTMLElement>('#always-show-origin')!
   const dockRail = document.querySelector<HTMLElement>('.dock-rail')!
   const dockPosition = document.createComment('Dock rail position outside short landscape')
   dockRail.before(dockPosition)
@@ -35,6 +36,7 @@ export function initializeToolbarTouch(toolbar: HTMLElement, signal: AbortSignal
   const close = (blurFocus = true) => {
     if (!openGroup) return
     openGroup.removeAttribute('data-touch-open')
+    originPin.removeAttribute('data-touch-named')
     // A second tap can focus a button. Release that focus so :focus-within
     // does not keep the flyout visible after an outside touch.
     if (blurFocus && document.activeElement instanceof HTMLElement && openGroup.contains(document.activeElement)) {
@@ -71,6 +73,12 @@ export function initializeToolbarTouch(toolbar: HTMLElement, signal: AbortSignal
     if (group === openGroup) {
       // A trigger with no action of its own toggles its options, as hovering in and out does.
       const trigger = target!.closest('button')
+      if (trigger === originPin && !originPin.hasAttribute('data-touch-named')) {
+        // The pin's icon does not explain itself, so its first touch names it and the second presses it.
+        originPin.setAttribute('data-touch-named', '')
+        openingTouch = group
+        return event.preventDefault()
+      }
       if (trigger?.parentElement !== group) return
       // Info opens its card and retracts the options, which would otherwise stay over the card.
       if (trigger.id === 'info-toggle') {
