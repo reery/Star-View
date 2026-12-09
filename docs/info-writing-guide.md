@@ -19,12 +19,14 @@ Read this before adding or editing Info text for a star, system or other object 
 
 ## Links
 
-`npm run catalog:generate` links articles by itself, so write plain text:
+Objects and terms mentioned in an article can link throughout the app: to other stars, nebulae, clusters and galaxies, planets and moons, constellations, glossary terms, and Explore top lists, tools and wavelength bands. Write with that in mind. When a story involves another object the app has, name it, so the reader can go there next: the supernova that left a remnant, the nebula inside a galaxy, the star that lights a cloud. Mention only what belongs to the story; never add a name just to get a link.
+
+`npm run catalog:generate` links object and constellation articles by itself, so write plain text:
 
 - The first mention of an object links to it, by its catalog name, its article’s name or an exact designation such as Beta Centauri, M42 or HD 93129. So do constellations after a word such as “in” or “near”, and glossary terms.
 - Phrases link to Explore: “sixth-brightest star in the night sky” opens that top list when the object is on it, “one of the largest stars known” and “brightest X-ray sources in the sky” open theirs, and “will pass within 17 light-years of the Sun” opens Closest stellar encounters or Stellar motion.
 - Name an object instead of describing it: “Supernova 1987A exploded here” links, “a supernova exploded here in 1987” does not. Constellation articles can link such words themselves with `[supernova](id:sn-1987a)` or `[Rigel](hip:24436)`.
-- Planet and small-body articles (`src/planet-info.ts`, `src/small-body-info.ts`) are not generated, so write their links into the text: `[Neptune](planet:neptune)`, `[Triton](moon:neptune/triton)` or `[ecliptic](term:ecliptic)`, on the first mention only. `src/info-links.test.ts` checks that every target exists.
+- Planet and small-body articles (`src/planet-info.ts`, `src/small-body-info.ts`) are not generated, so write their links into the text: `[Neptune](planet:neptune)`, `[Triton](moon:neptune/triton)` or `[ecliptic](term:ecliptic)`, on the first mention only. Planets and moons link only from these articles so far. `src/info-links.test.ts` checks that every target exists.
 - The names, phrases and exceptions are in `scripts/info-links.ts`. Add a name there when an article uses one the catalogs lack, or when a word links that should not.
 
 ## Sources
@@ -55,6 +57,7 @@ Read this before adding or editing Info text for a star, system or other object 
 - Introduction answers: what, where, and why it matters.
 - Every section title is a hook, and every section is supported by its source.
 - No stock lines, editorial instructions or repeated caveats.
+- Related objects and terms the app has are named, so they link.
 - The length matches how much there is to tell.
 - `reviewedAt` is updated when an article file’s content is reviewed.
 - Run `npm run catalog:generate` and the focused tests in `src/star-info.test.ts`.

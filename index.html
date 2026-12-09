@@ -12,14 +12,20 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Star View" />
-    <meta name="description" content="An interactive 3D map of all the interesting objects in the night sky. With exploration tools to investigate the fascinating things happening in space." />
+    <meta name="description" content="An interactive 3D map of the stars around the Sun, with top lists of record-breaking stars, all 88 constellations, stellar motion and X-ray to radio views." />
     <link rel="canonical" href="https://starview-app.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Star View" />
-    <meta property="og:title" content="Star View" />
+    <meta property="og:title" content="Star View – Interactive 3D Star Map" />
     <meta property="og:description" content="An interactive 3D map of the stars around the Sun, with top lists of record-breaking stars, all 88 constellations, stellar motion and X-ray to radio views." />
     <meta property="og:url" content="https://starview-app.com/" />
-    <title>Star View</title>
+    <!-- /assets/* is cached as immutable: give a changed image a new file name. -->
+    <meta property="og:image" content="https://starview-app.com/assets/preview-1.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Star View’s 3D map with Theta1 Orionis selected among the stars of Orion, next to a card of its measurements" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Star View – Interactive 3D Star Map</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Star View","url":"https://starview-app.com/"}</script>
   </head>
   <body>
@@ -32,22 +38,22 @@
             <span class="grid-symbol" aria-hidden="true"></span><span id="grid-spacing"></span>
           </div>
           <dl id="render-stats" class="scene-legend render-stats" aria-label="Render stats" data-scene-obstacle hidden>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">GPU</button><span class="tooltip mass-metric-tooltip" role="tooltip">Milliseconds the GPU takes to draw one frame. Shows n/a where the browser offers no GPU timing for web pages, such as Safari.</span></dt><dd id="render-stats-gpu">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Main thread</button><span class="tooltip mass-metric-tooltip" role="tooltip">Milliseconds the browser’s main thread spends preparing one frame: moving the camera, placing labels and sending draw commands to the GPU. At 60 frames per second, a whole frame has about 16.7 ms.</span></dt><dd id="render-stats-main-thread">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Frame rate</button><span class="tooltip mass-metric-tooltip" role="tooltip">Frames drawn per second. The map draws only while something changes, so it shows Idle otherwise.</span></dt><dd id="render-stats-fps">–</dd>
-            <dt class="mass-metric-copy render-stats-group"><button type="button" class="mass-metric-help">Target</button><span class="tooltip mass-metric-tooltip" role="tooltip">Frame rate the map aims for while something moves: 60, or 120 on displays that refresh at 100 Hz or faster, and 30 in power saving mode.</span></dt><dd id="render-stats-target" class="render-stats-group">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Refresh rate</button><span class="tooltip mass-metric-tooltip" role="tooltip">How often the display updates, measured from the browser’s animation frames. Shows – until measured.</span></dt><dd id="render-stats-refresh">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Resolution</button><span class="tooltip mass-metric-tooltip" role="tooltip">Size of the image the map draws, in device pixels: its size on screen times the pixel ratio.</span></dt><dd id="render-stats-resolution">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Pixel ratio</button><span class="tooltip mass-metric-tooltip" role="tooltip">Device pixels drawn per layout pixel: 1.5 on dense displays, and at most 1 in power saving mode.</span></dt><dd id="render-stats-pixel-ratio">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">MSAA</button><span class="tooltip mass-metric-tooltip" role="tooltip">Multisample anti-aliasing, which smooths the edges of lines and shapes. It is set when the page loads, for displays below 1.5 device pixels per layout pixel; denser displays draw at a higher resolution instead.</span></dt><dd id="render-stats-msaa">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Power saving</button><span class="tooltip mass-metric-tooltip" role="tooltip">Whether power saving mode is on. It lowers the target frame rate, the resolution and the detail in nebulae and molecular clouds.</span></dt><dd id="render-stats-power-saving">–</dd>
-            <dt class="mass-metric-copy render-stats-group"><button type="button" class="mass-metric-help">Draw calls</button><span class="tooltip mass-metric-tooltip" role="tooltip">Draw commands the last frame sent to the GPU, across all passes. Each has a fixed cost, so fewer calls usually make a faster frame.</span></dt><dd id="render-stats-draw-calls" class="render-stats-group">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Points</button><span class="tooltip mass-metric-tooltip" role="tooltip">Points drawn in the last frame, such as stars and their halos.</span></dt><dd id="render-stats-points">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Lines</button><span class="tooltip mass-metric-tooltip" role="tooltip">Line segments drawn in the last frame, such as the grid and orbits.</span></dt><dd id="render-stats-lines">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Triangles</button><span class="tooltip mass-metric-tooltip" role="tooltip">Triangles drawn in the last frame, the building blocks of shapes and surfaces.</span></dt><dd id="render-stats-triangles">–</dd>
-            <dt class="mass-metric-copy render-stats-group"><button type="button" class="mass-metric-help">Programs</button><span class="tooltip mass-metric-tooltip" role="tooltip">Compiled shader programs: the GPU code that draws each kind of object. Counts here and below that keep growing while the view returns to the same content point to a leak.</span></dt><dd id="render-stats-programs" class="render-stats-group">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Geometries</button><span class="tooltip mass-metric-tooltip" role="tooltip">Shapes the map keeps on the GPU, each a set of vertices that objects draw.</span></dt><dd id="render-stats-geometries">–</dd>
-            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Textures</button><span class="tooltip mass-metric-tooltip" role="tooltip">Images the map keeps on the GPU, such as the star dot and halo shapes and offscreen layers.</span></dt><dd id="render-stats-textures">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-gpu-tooltip">GPU</button><span id="render-stats-gpu-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Milliseconds the GPU takes to draw one frame. Shows n/a where the browser offers no GPU timing for web pages, such as Safari.</span></dt><dd id="render-stats-gpu">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-main-thread-tooltip">Main thread</button><span id="render-stats-main-thread-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Milliseconds the browser’s main thread spends preparing one frame: moving the camera, placing labels and sending draw commands to the GPU. At 60 frames per second, a whole frame has about 16.7 ms.</span></dt><dd id="render-stats-main-thread">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-fps-tooltip">Frame rate</button><span id="render-stats-fps-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Frames drawn per second. The map draws only while something changes, so it shows Idle otherwise.</span></dt><dd id="render-stats-fps">–</dd>
+            <dt class="mass-metric-copy render-stats-group"><button type="button" class="mass-metric-help" aria-describedby="render-stats-target-tooltip">Target</button><span id="render-stats-target-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Frame rate the map aims for while something moves: 60, or 120 on displays that refresh at 100 Hz or faster, and 30 in power saving mode.</span></dt><dd id="render-stats-target" class="render-stats-group">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-refresh-tooltip">Refresh rate</button><span id="render-stats-refresh-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">How often the display updates, measured from the browser’s animation frames. Shows – until measured.</span></dt><dd id="render-stats-refresh">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-resolution-tooltip">Resolution</button><span id="render-stats-resolution-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Size of the image the map draws, in device pixels: its size on screen times the pixel ratio.</span></dt><dd id="render-stats-resolution">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-pixel-ratio-tooltip">Pixel ratio</button><span id="render-stats-pixel-ratio-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Device pixels drawn per layout pixel: 1.5 on dense displays, and at most 1 in power saving mode.</span></dt><dd id="render-stats-pixel-ratio">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-msaa-tooltip">MSAA</button><span id="render-stats-msaa-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Multisample anti-aliasing, which smooths the edges of lines and shapes. It is set when the page loads, for displays below 1.5 device pixels per layout pixel; denser displays draw at a higher resolution instead.</span></dt><dd id="render-stats-msaa">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-power-saving-tooltip">Power saving</button><span id="render-stats-power-saving-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Whether power saving mode is on. It lowers the target frame rate, the resolution and the detail in nebulae and molecular clouds.</span></dt><dd id="render-stats-power-saving">–</dd>
+            <dt class="mass-metric-copy render-stats-group"><button type="button" class="mass-metric-help" aria-describedby="render-stats-draw-calls-tooltip">Draw calls</button><span id="render-stats-draw-calls-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Draw commands the last frame sent to the GPU, across all passes. Each has a fixed cost, so fewer calls usually make a faster frame.</span></dt><dd id="render-stats-draw-calls" class="render-stats-group">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-points-tooltip">Points</button><span id="render-stats-points-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Points drawn in the last frame, such as stars and their halos.</span></dt><dd id="render-stats-points">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-lines-tooltip">Lines</button><span id="render-stats-lines-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Line segments drawn in the last frame, such as the grid and orbits.</span></dt><dd id="render-stats-lines">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-triangles-tooltip">Triangles</button><span id="render-stats-triangles-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Triangles drawn in the last frame, the building blocks of shapes and surfaces.</span></dt><dd id="render-stats-triangles">–</dd>
+            <dt class="mass-metric-copy render-stats-group"><button type="button" class="mass-metric-help" aria-describedby="render-stats-programs-tooltip">Programs</button><span id="render-stats-programs-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Compiled shader programs: the GPU code that draws each kind of object. Counts here and below that keep growing while the view returns to the same content point to a leak.</span></dt><dd id="render-stats-programs" class="render-stats-group">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-geometries-tooltip">Geometries</button><span id="render-stats-geometries-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Shapes the map keeps on the GPU, each a set of vertices that objects draw.</span></dt><dd id="render-stats-geometries">–</dd>
+            <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-textures-tooltip">Textures</button><span id="render-stats-textures-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Images the map keeps on the GPU, such as the star dot and halo shapes and offscreen layers.</span></dt><dd id="render-stats-textures">–</dd>
           </dl>
           <p class="visibility-observer" data-scene-obstacle><span>Origin: <strong id="reference-base">Sun</strong> <span aria-hidden="true">|</span> Visibility from: <strong id="visibility-base">Sirius A</strong><button id="visibility-lock" class="visibility-lock" type="button" aria-label="Lock visibility to this object" aria-pressed="false" title="Lock visibility to this object"><span id="visibility-lock-icon"></span></button> <span aria-hidden="true">|</span> Distance from viewer: <strong id="viewer-distance">—</strong></span></p>
           <div id="scene-status" class="scene-status is-loading" role="status">Loading…</div>
@@ -61,7 +67,7 @@
                 <button id="tip-show" type="button">Show me</button>
               </div>
             </section>
-            <section id="welcome-tile" class="tip-tile welcome-tile" aria-labelledby="welcome-heading" aria-live="polite" data-scene-obstacle hidden>
+            <section id="welcome-tile" class="tip-tile" aria-labelledby="welcome-heading" aria-live="polite" data-scene-obstacle hidden>
               <span id="welcome-icon" class="info-brand-icon" aria-hidden="true"></span>
               <div id="welcome-body" class="welcome-body">
                 <h2 id="welcome-heading">Welcome to Star View</h2>
@@ -99,7 +105,7 @@
                     <div class="object-card-body">
                       <div id="object-specs">
                         <section class="properties-section" aria-label="Object properties">
-                          <div id="star-comparison-heading" class="star-comparison-heading" aria-label="Compared stars" hidden>
+                          <div id="star-comparison-heading" class="star-comparison-heading" role="group" aria-label="Compared stars" hidden>
                             <span class="comparison-star"><canvas id="comparison-main-icon" width="60" height="60" aria-hidden="true"></canvas><span id="comparison-main-name"></span></span>
                             <button id="comparison-other-select" class="comparison-star" type="button"><canvas id="comparison-other-icon" width="60" height="60" aria-hidden="true"></canvas><span id="comparison-other-name"></span></button>
                           </div>
@@ -229,7 +235,7 @@
                 </div>
               </div>
             </section>
-            <div id="star-comparison-hint" class="tooltip star-comparison-hint" role="status" aria-live="polite" aria-atomic="true" hidden>Compare <span id="comparison-hint-candidate" class="comparison-star"><canvas id="comparison-candidate-icon" width="60" height="60" aria-hidden="true" hidden></canvas><span id="comparison-candidate-name">a star</span></span> against <span class="comparison-star"><canvas id="comparison-hint-icon" width="60" height="60" aria-hidden="true"></canvas><span id="comparison-hint-name"></span></span>.<span id="comparison-escape"> ESC to abort.</span></div>
+            <div id="star-comparison-hint" class="tooltip star-comparison-hint" role="status" aria-atomic="true" hidden>Compare <span class="comparison-star"><canvas id="comparison-candidate-icon" width="60" height="60" aria-hidden="true" hidden></canvas><span id="comparison-candidate-name">a star</span></span> against <span class="comparison-star"><canvas id="comparison-hint-icon" width="60" height="60" aria-hidden="true"></canvas><span id="comparison-hint-name"></span></span>.<span id="comparison-escape"> ESC to abort.</span></div>
             <div id="star-comparison-members" class="saved-view-context-menu star-comparison-members" role="group" aria-labelledby="comparison-system-name" hidden>
               <div id="comparison-system-name" class="comparison-system-name"></div>
               <div id="comparison-system-members" class="comparison-system-members"></div>
@@ -252,7 +258,7 @@
                 </div>
               </div>
             </section>
-            <section id="metallicity-card" class="dock-card object-type-card metallicity-card" aria-labelledby="metallicity-heading" data-scene-obstacle hidden>
+            <section id="metallicity-card" class="dock-card object-type-card" aria-labelledby="metallicity-heading" data-scene-obstacle hidden>
               <div class="panel-heading">
                 <h2 id="metallicity-heading"><button id="metallicity-heading-term" type="button" class="mass-metric-help" data-glossary-term="metallicity">Metallicity</button></h2>
                 <button id="metallicity-lock" class="panel-lock" type="button" aria-label="Keep Metallicity open" aria-pressed="false"><span id="metallicity-lock-icon"></span></button>
@@ -332,8 +338,8 @@
                 <details class="mass-method"><summary>Calculations &amp; sources</summary><p>Mass is the catalog value, which may be measured (for example from a binary orbit) or model-derived. Extra digits do not imply extra accuracy.</p><p>Main-sequence fuel lifetime ≈ 10 Gyr × (M/M☉) ÷ (L/L☉): the fuel supply scales with mass and the burn rate with luminosity, calibrated to the Sun’s roughly 10-billion-year main-sequence life. It assumes the Sun’s burned fraction of about 10%. Fully convective red dwarfs below about 0.35 M☉ mix nearly all their hydrogen into the core, so their estimate is a lower bound. It is shown only for stars with an explicit main-sequence or subdwarf luminosity class. Evolved stars show their burn rate instead: luminosity per mass relative to the Sun’s. Age progress uses the catalog age.</p><p>Surface gravity = GM/r²; escape speed = √(2GM/r); mean density = 3M/(4πr³). These spherical Newtonian estimates omit rotation, radiation pressure and relativity. A teaspoon is 5 mL. Event horizon radius = 2GM/c² for a non-rotating black hole; a spinning one has a smaller horizon.</p><p>The fate axis shows broad single-star trends: below about 0.08 M☉ hydrogen never ignites, and above about 8 M☉ initial mass the core collapses. The boundaries shift with composition, mass loss and binary interactions; the shaded transition marks 6–10 M☉. A catalog mass is the present mass, which can be well below an evolved star’s birth mass. Each axis shows only objects of its kind. Remnants use their own axis: the Chandrasekhar limit (about 1.4 M☉) is the heaviest white dwarf electron pressure can support, and above roughly 2.2–2.5 M☉ no known pressure supports a neutron star.</p><p id="mass-class-method"></p><a id="mass-class-source" target="_blank" rel="noreferrer" hidden></a><p>Solar reference: GM☉ = 1.3271244 × 10²⁰ m³/s²; R☉ = 695,700 km. Mass in kg uses G = 6.67430 × 10⁻¹¹ m³/(kg s²). Earth gravity reference = 9.80665 m/s²; Earth surface escape speed = 11.186 km/s. Water density is approximately 1 g/cm³. Jupiter mass uses the IAU nominal GM.</p><a href="https://arxiv.org/abs/1510.07674" target="_blank" rel="noreferrer">IAU conversion constants ↗</a> · <a href="https://physics.nist.gov/cuu/Constants/Table/allascii.txt" target="_blank" rel="noreferrer">Gravitational constant ↗</a> · <a href="https://science.nasa.gov/universe/stars/types/" target="_blank" rel="noreferrer">NASA: stellar evolution ↗</a> · <a href="https://arxiv.org/abs/1008.5150" target="_blank" rel="noreferrer">Deuterium-burning limit ↗</a> · <a href="https://arxiv.org/abs/2104.00880" target="_blank" rel="noreferrer">Heaviest neutron star ↗</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noreferrer">NASA: Earth references ↗</a></details>
               </div>
             </section>
-            <section id="temperature-card" class="dock-card object-type-card temperature-card" aria-labelledby="temperature-heading" data-scene-obstacle hidden>
-              <div class="panel-heading temperature-heading"><h2 id="temperature-heading"><button type="button" class="mass-metric-help" data-glossary-term="temperature">Temperature</button></h2><button id="temperature-lock" class="panel-lock" type="button" aria-label="Keep Temperature open" aria-pressed="false"><span id="temperature-lock-icon"></span></button><button id="temperature-close" class="panel-lock" type="button" aria-label="Close temperature card"><span id="temperature-close-icon"></span></button></div>
+            <section id="temperature-card" class="dock-card object-type-card" aria-labelledby="temperature-heading" data-scene-obstacle hidden>
+              <div class="panel-heading"><h2 id="temperature-heading"><button type="button" class="mass-metric-help" data-glossary-term="temperature">Temperature</button></h2><button id="temperature-lock" class="panel-lock" type="button" aria-label="Keep Temperature open" aria-pressed="false"><span id="temperature-lock-icon"></span></button><button id="temperature-close" class="panel-lock" type="button" aria-label="Close temperature card"><span id="temperature-close-icon"></span></button></div>
               <div class="card-scroll-content mass-body temperature-body">
                 <div class="temperature-overview">
                   <span id="temperature-value-icon" aria-hidden="true"></span>
@@ -373,17 +379,17 @@
               </div>
               <div class="mass-body luminosity-body card-scroll-content">
                 <div class="planet-facts-grid luminosity-equation" role="group" aria-label="Surface area relative to the Sun times radiated power per square meter relative to the Sun equals bolometric luminosity in solar units">
-                  <div class="planet-fact-tile luminosity-factor luminosity-primary-tile" role="group" aria-label="Surface area in solar surface areas">
+                  <div class="planet-fact-tile" role="group" aria-label="Surface area in solar surface areas">
                     <h3 class="luminosity-factor-title">Surface area</h3><span id="luminosity-area-icon" class="luminosity-factor-icon" aria-hidden="true"></span>
                     <div class="luminosity-factor-quantity"><strong id="luminosity-area"></strong><span class="luminosity-factor-unit" title="Solar surface area, 4πR☉²">A☉</span></div>
                   </div>
                   <span class="luminosity-equation-symbol" aria-hidden="true">×</span>
-                  <div class="planet-fact-tile luminosity-factor luminosity-primary-tile" role="group" aria-label="Derived surface flux in solar surface fluxes">
+                  <div class="planet-fact-tile" role="group" aria-label="Derived surface flux in solar surface fluxes">
                     <h3 class="luminosity-factor-title">Surface flux</h3><span id="luminosity-surface-flux-icon" class="luminosity-factor-icon" aria-hidden="true"></span>
                     <div class="luminosity-factor-quantity"><strong id="luminosity-surface-flux"></strong><span class="luminosity-factor-unit" title="Solar surface flux, L☉/(4πR☉²)">F☉</span></div>
                   </div>
                   <span class="luminosity-equation-symbol" aria-hidden="true">=</span>
-                  <div class="planet-fact-tile luminosity-factor luminosity-primary-tile luminosity-result" title="Adopted catalog luminosity, as shown in the object specifications">
+                  <div class="planet-fact-tile luminosity-result" title="Adopted catalog luminosity, as shown in the object specifications">
                     <h3 class="luminosity-factor-title">Bolometric luminosity</h3><span class="luminosity-factor-icon" aria-hidden="true"><span id="luminosity-result-star"></span></span>
                     <strong id="luminosity-solar" class="luminosity-factor-quantity luminosity-result-quantity"><span id="luminosity-value"></span><span id="luminosity-unit" class="luminosity-factor-unit"> L☉</span></strong>
                   </div>
@@ -416,7 +422,7 @@
                   </div>
                   <div class="mass-metric radius-metric">
                     <div class="luminosity-class-heading-row"><h4 id="luminosity-class-heading" class="mass-metric-heading">Spectral class</h4><span id="luminosity-class-median-value" class="luminosity-median-legend" hidden><i aria-hidden="true"></i><span></span></span></div>
-                    <div id="luminosity-class-bar" class="mass-ratio-bar radius-ratio-bar luminosity-class-bar luminosity-plot" role="img"><div class="mass-ratio-track"><span class="luminosity-class-range"></span><span class="mass-typical-limit mass-typical-low"></span><span class="mass-typical-limit mass-typical-high"></span><span class="mass-ratio-sun luminosity-class-median"></span></div><div class="mass-ratio-labels luminosity-axis" aria-hidden="true"><span id="luminosity-class-low"></span><span id="luminosity-class-high"></span></div></div>
+                    <div id="luminosity-class-bar" class="mass-ratio-bar radius-ratio-bar luminosity-plot" role="img"><div class="mass-ratio-track"><span class="luminosity-class-range"></span><span class="mass-typical-limit mass-typical-low"></span><span class="mass-typical-limit mass-typical-high"></span><span class="mass-ratio-sun luminosity-class-median"></span></div><div class="mass-ratio-labels luminosity-axis" aria-hidden="true"><span id="luminosity-class-low"></span><span id="luminosity-class-high"></span></div></div>
                     <small id="luminosity-class-context" class="mass-benchmark luminosity-class-context"></small>
                   </div>
                 </section>
@@ -431,12 +437,12 @@
               </div>
             </section>
             <section id="magnitude-card" class="dock-card object-type-card magnitude-card" aria-labelledby="magnitude-heading" data-scene-obstacle hidden>
-              <div class="panel-heading magnitude-heading"><h2 id="magnitude-heading"><button type="button" class="mass-metric-help" data-glossary-term="apparent-magnitude">Magnitude</button></h2><button id="magnitude-lock" class="panel-lock" type="button" aria-label="Keep Magnitude open" aria-pressed="false"><span id="magnitude-lock-icon"></span></button><button id="magnitude-close" class="panel-lock" type="button" aria-label="Close magnitude card"><span id="magnitude-close-icon"></span></button></div>
+              <div class="panel-heading"><h2 id="magnitude-heading"><button type="button" class="mass-metric-help" data-glossary-term="apparent-magnitude">Magnitude</button></h2><button id="magnitude-lock" class="panel-lock" type="button" aria-label="Keep Magnitude open" aria-pressed="false"><span id="magnitude-lock-icon"></span></button><button id="magnitude-close" class="panel-lock" type="button" aria-label="Close magnitude card"><span id="magnitude-close-icon"></span></button></div>
               <div class="card-scroll-content mass-body magnitude-body">
                 <section class="magnitude-section" aria-labelledby="magnitude-absolute-heading">
                   <div class="magnitude-value-heading">
                     <span id="magnitude-absolute-icon" class="magnitude-heading-icon" aria-hidden="true"></span>
-                    <div class="magnitude-heading-copy"><h3 id="magnitude-absolute-heading" class="mass-metric-heading">Absolute magnitude <small>(V)</small></h3><p class="mass-benchmark">Intrinsic brightness at a distance of 10 pc (32.6 ly).</p></div>
+                    <div><h3 id="magnitude-absolute-heading" class="mass-metric-heading">Absolute magnitude <small>(V)</small></h3><p class="mass-benchmark">Intrinsic brightness at a distance of 10 pc (32.6 ly).</p></div>
                     <strong id="magnitude-absolute-value"></strong>
                   </div>
                   <div id="magnitude-absolute-comparison" class="planet-facts-grid magnitude-comparison-grid" hidden></div>
@@ -447,7 +453,7 @@
                 <section class="magnitude-section" aria-labelledby="magnitude-apparent-heading">
                   <div class="magnitude-value-heading">
                     <span id="magnitude-apparent-icon" class="magnitude-heading-icon" aria-hidden="true"></span>
-                    <div class="magnitude-heading-copy"><h3 id="magnitude-apparent-heading" class="mass-metric-heading">Apparent magnitude <small>(V)</small></h3><p class="mass-benchmark">How bright it looks from Earth.</p></div>
+                    <div><h3 id="magnitude-apparent-heading" class="mass-metric-heading">Apparent magnitude <small>(V)</small></h3><p class="mass-benchmark">How bright it looks from Earth.</p></div>
                     <strong id="magnitude-apparent-value"></strong>
                   </div>
                   <div id="magnitude-apparent-comparison" class="planet-facts-grid magnitude-comparison-grid" hidden></div>
@@ -646,7 +652,7 @@
                 </div>
               </div>
             </section>
-            <section id="radius-card" class="dock-card object-type-card radius-card" aria-labelledby="radius-heading" data-scene-obstacle hidden>
+            <section id="radius-card" class="dock-card object-type-card" aria-labelledby="radius-heading" data-scene-obstacle hidden>
               <div class="panel-heading">
                 <h2 id="radius-heading"><button type="button" class="mass-metric-help" data-glossary-term="radius">Radius</button></h2>
                 <button id="radius-lock" class="panel-lock" type="button" aria-label="Keep Radius open" aria-pressed="false"><span id="radius-lock-icon"></span></button>
@@ -703,7 +709,7 @@
                 <button id="distance-lock" class="panel-lock" type="button" aria-label="Keep Distance open" aria-pressed="false"><span id="distance-lock-icon"></span></button>
                 <button id="distance-close" class="panel-lock" type="button" aria-label="Close distance card"><span id="distance-close-icon"></span></button>
               </div>
-              <div class="distance-body card-scroll-content">
+              <div class="card-scroll-content">
                 <figure class="distance-figure">
                   <canvas id="distance-comparison" role="img" aria-label="Distance and direction comparison"></canvas>
                 </figure>
@@ -717,7 +723,7 @@
                   </div>
                   <button id="distance-time-reset" class="panel-lock" type="button" aria-label="Return timeline to now" title="Return to now"><span id="distance-time-reset-icon"></span></button>
                 </div>
-                <div class="mass-body distance-facts-body">
+                <div class="mass-body">
                   <div id="distance-facts" class="planet-facts-grid mass-facts"></div>
                   <details class="mass-method"><summary>Calculations &amp; sources</summary><p>The slider moves only these two views; the map keeps its own Stellar motion time. Both views move each object in a straight line at its catalog space velocity; Galactic gravity and orbits within multiple systems are not modeled. Without a radial velocity, only the motion across the sky is applied.</p><p>Distance uncertainty comes from the 1σ parallax error: σ<sub>d</sub> ≈ d × σ<sub>ϖ</sub> / ϖ. It is shown when the adopted distance lies within that range; otherwise the parallax-only distance is listed. From another origin, the distance errors of both objects are combined along the line between them. Pulsar distances usually come from a model of the Galaxy’s free electrons and are much less certain than parallaxes.</p><p>A light-year is the distance light travels in one Julian year, so light we see today left an object that many years ago. The departure year is rounded to the distance uncertainty, or to three significant digits.</p><p>Radial velocity is the speed along the line of sight, relative to the Sun. From another origin, it is how fast the separation changes: the difference of both space velocities along the line between them, which needs a radial velocity for both. The distance change per 1,000 years uses today’s radial velocity.</p><p>Closest approach extends today’s position and space velocity in a straight line, as the map does. It is listed only within ±500,000 years, and only when the 1σ errors of the parallax, both proper motions and the radial velocity together shift its time and distance by less than 10%.</p><a href="https://www.cosmos.esa.int/web/gaia/dr3" target="_blank" rel="noreferrer">ESA: Gaia DR3 ↗</a> · <a href="https://arxiv.org/abs/1805.07581" target="_blank" rel="noreferrer">Stellar encounters with the Sun ↗</a> · <a href="https://arxiv.org/abs/1610.09448" target="_blank" rel="noreferrer">YMW16 pulsar distances ↗</a></details>
                 </div>
@@ -822,7 +828,7 @@
                 </div>
                 <button id="views-close" class="panel-lock" type="button" aria-label="Close saved views card"><span id="views-close-icon"></span></button>
               </form>
-              <p id="saved-views-status" class="sr-only" role="status" aria-live="polite"></p>
+              <p id="saved-views-status" class="sr-only" role="status"></p>
               <p id="saved-views-empty" class="saved-views-empty">No saved views yet.</p>
               <div id="saved-views-table-wrap" class="saved-views-table-wrap" hidden>
                 <table class="saved-views-table">
@@ -881,11 +887,11 @@
                 <div class="panel-heading time-heading">
                   <h2 id="motion-heading">Stellar motion</h2>
                   <div class="time-transport">
-                    <button id="time-play" class="object-section-button distance-reference-button time-button time-play" type="button" aria-label="Play stellar motion" aria-pressed="false" disabled><span id="time-play-icon"></span></button>
+                    <button id="time-play" class="object-section-button distance-reference-button time-button" type="button" aria-label="Play stellar motion" aria-pressed="false" disabled><span id="time-play-icon"></span></button>
                     <button id="time-now" class="object-section-button distance-reference-button time-button" type="button" aria-label="Return timeline to now" disabled><span id="time-now-icon"></span></button>
                     <div class="time-readout"><output id="time-value" for="time-slider">Now</output></div>
                     <div class="time-speed" role="group" aria-label="Motion playback controls">
-                      <button id="time-follow" class="object-section-button distance-reference-button time-speed-button time-follow" type="button" aria-label="Follow selection" aria-pressed="false" title="Follow selection" disabled><span id="time-follow-icon"></span></button>
+                      <button id="time-follow" class="object-section-button distance-reference-button time-speed-button" type="button" aria-label="Follow selection" aria-pressed="false" title="Follow selection" disabled><span id="time-follow-icon"></span></button>
                       <button id="time-slower" class="object-section-button distance-reference-button time-speed-button" type="button" aria-label="Decrease playback speed" title="Slower" disabled><span id="time-slower-icon"></span></button>
                       <button id="time-faster" class="object-section-button distance-reference-button time-speed-button" type="button" aria-label="Increase playback speed" title="Faster" disabled><span id="time-faster-icon"></span></button>
                       <output id="time-speed-value" aria-live="polite">1k years / 1s</output>
@@ -1036,8 +1042,8 @@
                     <span id="object-distance-steps" class="sr-only">Distance steps above 100 light-years are 150, 200, 300, 500, 1000, 1500, 2000, 3000, 5000 and 10000 light-years, then Infinite, which shows objects at every distance.</span>
                   </div>
                   <div class="range-filter">
-                    <div class="range-heading"><label for="magnitude-limit"><span class="mass-metric-help">V magnitude limit</span></label><span id="magnitude-limit-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">The faintest brightness in visible light, as seen from the “Visibility from” object. Lower numbers are brighter, and fainter objects are dimmed. Nebulae, molecular clouds and bubbles have no single magnitude, so the limit leaves them alone.</span><output id="magnitude-limit-value" for="magnitude-limit">7</output></div>
-                    <input id="magnitude-limit" type="range" min="0" max="30" step="0.5" value="7" aria-describedby="magnitude-limit-guides magnitude-limit-tooltip">
+                    <div class="range-heading"><label for="magnitude-limit"><span class="mass-metric-help">V magnitude limit</span></label><span id="magnitude-limit-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">The faintest brightness in visible light, as seen from the “Visibility from” object. Lower numbers are brighter, and fainter objects are dimmed. Nebulae, molecular clouds and bubbles have no single magnitude, so the limit leaves them alone.</span><output id="magnitude-limit-value" for="magnitude-limit">15</output></div>
+                    <input id="magnitude-limit" type="range" min="0" max="30" step="0.5" value="15" aria-describedby="magnitude-limit-guides magnitude-limit-tooltip">
                     <div id="magnitude-limit-markers" class="range-markers magnitude-limit-markers" aria-hidden="true"></div>
                     <span id="magnitude-limit-guides" class="sr-only"></span>
                     <div class="range-bounds" aria-hidden="true"><span>0</span><span>30</span></div>
@@ -1210,7 +1216,7 @@
                   <button id="neighborhood-close" class="panel-lock" type="button" aria-label="Close neighborhood card"><span id="neighborhood-close-icon"></span></button>
                 </div>
                 <div class="filter-controls card-scroll-content">
-                  <div class="range-heading neighborhood-center"><span>Center</span><span class="origin-tooltip-object"><span id="neighborhood-center-swatch" class="star-swatch" aria-hidden="true"></span><span id="neighborhood-center-name"></span></span></div>
+                  <div class="range-heading"><span>Center</span><span class="origin-tooltip-object"><span id="neighborhood-center-swatch" class="star-swatch" aria-hidden="true"></span><span id="neighborhood-center-name"></span></span></div>
                   <div id="neighborhood-stars" class="range-heading" hidden><span>Stars</span><output id="neighborhood-star-count"></output></div>
                   <button id="neighborhood-recenter" class="neighborhood-recenter" type="button" hidden>Center on <span class="origin-tooltip-object"><span id="neighborhood-recenter-swatch" class="star-swatch" aria-hidden="true"></span><span id="neighborhood-recenter-name"></span></span></button>
                   <div class="range-filter">
@@ -1278,7 +1284,7 @@
               </section>
               <section id="preferences-panel" class="dock-card preferences" aria-labelledby="preferences-heading" hidden>
                 <div class="panel-heading preferences-heading"><h2 id="preferences-heading">Preferences</h2><button id="preferences-lock" class="panel-lock" type="button" aria-label="Keep Preferences open" aria-pressed="false"><span id="preferences-lock-icon"></span></button><button id="preferences-close" class="panel-lock" type="button" aria-label="Close preferences card"><span id="preferences-close-icon"></span></button></div>
-                <div class="display-settings card-scroll-content" aria-label="Display settings">
+                <div class="display-settings card-scroll-content">
                   <div id="distance-units" class="segmented-choice" role="group" aria-labelledby="distance-units-label"><span id="distance-units-label">Distances</span><div class="unit-options"><label><input id="unit-pc" type="radio" name="distance-unit" value="pc"><span>pc</span></label><label><input id="unit-ly" type="radio" name="distance-unit" value="ly" checked><span>ly</span></label></div></div>
                   <section class="preferences-group" aria-labelledby="star-preferences-heading">
                     <h3 id="star-preferences-heading" class="card-subgroup-heading">Star appearance</h3>
@@ -1416,7 +1422,7 @@
             </div>
             <div class="spaceship-dock">
               <section id="spaceship-hud" class="spaceship-hud" aria-label="Spaceship" data-scene-obstacle hidden>
-                <div id="spaceship-gizmo" class="spaceship-gizmo-frame"></div>
+                <div id="spaceship-gizmo"></div>
                 <dl class="spaceship-stats">
                   <div id="spaceship-speed-row" class="spaceship-speed"><dt>Speed</dt><dd><output id="spaceship-speed">0.00 ly/s</output></dd></div>
                   <div><dt id="spaceship-target-name">No selection</dt><dd><output id="spaceship-target-distance">–</output></dd></div>

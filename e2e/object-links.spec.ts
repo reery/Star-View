@@ -38,7 +38,7 @@ test('an Explore link opens its card, and the URL names the shown page while the
   await expect(page.locator('#page-summary')).toHaveCount(0)
   await page.locator('#top-lists-close').click()
   await expect(page).toHaveURL(/\/$/)
-  await expect(page).toHaveTitle('Star View')
+  await expect(page).toHaveTitle('Star View – Interactive 3D Star Map')
 })
 
 test('a constellation link opens that constellation', async ({ page }) => {
