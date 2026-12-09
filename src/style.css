@@ -531,12 +531,12 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) {
   .discover-controls:not([data-dismissed]):hover .discover-options,
   .camera-view-controls:not([data-dismissed]):hover:has(:is(#reset-view, #hide-ui):not(:disabled)) .camera-view-options,
-  .origin-controls:hover:has(#go-to-origin:not(:disabled)) .origin-options,
+  .origin-controls:not([data-dismissed]):hover:has(#go-to-origin:not(:disabled)) .origin-options,
   .grid-controls:hover:has(#toggle-grid:not(:disabled)) .grid-options,
   .saved-view-controls:hover:has(#views-toggle:not(:disabled)) .saved-view-options,
   .selection-controls:hover:has(.icon-button:not(:disabled)) .selection-options,
   .info-controls:hover .info-options,
-  .observer-view-controls:hover:has(.observer-view-button:not(:disabled)) .observer-view-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+  .observer-view-controls:not([data-dismissed]):hover:has(.observer-view-button:not(:disabled)) .observer-view-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   #glossary-panel .glossary-body > :is(.glossary-terms, #glossary-detail) { transition: transform 280ms cubic-bezier(0.2, 0, 0, 1), opacity 280ms ease; }
@@ -544,17 +544,18 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   [data-toolbar-options] { transition: none; transform: none; }
   .dock-indicators { transition: none; }
-  :root[data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition: none; }
 }
 /* Confirms a copied view link beside the toolbar, then fades out. */
 .view-link-notice { position: fixed; top: calc(20px + var(--safe-top)); right: calc(72px + var(--safe-right)); z-index: 10; max-width: calc(var(--ui-width) - 96px); margin: 0; font-size: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); padding: 7px 10px; border-radius: 5px; box-shadow: var(--popover-shadow); pointer-events: none; animation: view-link-notice 5s ease forwards; }
 .view-link-notice[data-failed] { color: var(--danger); }
 @keyframes view-link-notice { from { opacity: 0; } 5%, 85% { opacity: 1; } to { opacity: 0; } }
 .toolbar-divider { width: 20px; height: 1px; background: var(--line); margin: 4px 12px; }
-/* Hide UI slides the button rails off the right edge; the active-change buttons and the captions stay. */
-:root[data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition: translate 220ms ease, opacity 220ms ease, background 120ms ease, border-color 120ms ease; }
+/* Hide UI slides the button rails off the right edge; the active-change buttons and the captions stay. Reduced motion moves them at once. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition: translate 220ms ease, opacity 220ms ease, background 120ms ease, border-color 120ms ease; }
+  :root[data-ui-hidden][data-ui-hiding] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-duration: 520ms; transition-delay: 160ms; }
+}
 :root[data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { translate: calc(100% + 24px + var(--safe-right)) 0; opacity: 0; }
-:root[data-ui-hidden][data-ui-hiding] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-duration: 520ms; transition-delay: 160ms; }
 :root[data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail) { pointer-events: none; }
 :root[data-ui-hidden]:not([data-ui-revealed]) .dock-indicators { pointer-events: auto; }
 /* A running demo can hide the map's names, and everything around the map except the active-change buttons and its own card. */
@@ -623,6 +624,18 @@ button, p, h2, dd { overflow-wrap: anywhere; }
   from { transform: scale(1.35); opacity: 0.4; }
   to { transform: scale(1); opacity: 1; }
 }
+/* Futuristic names: a rounded box, a leader line to the star and a faint ring, all drawn by the name itself.
+   data-leader names the corner the box sits at, LEADER_REACH_PX (20px) diagonally from the star. */
+.is-futuristic .star-label { padding: 1px 9px; font-size: 12px; text-shadow: none; background: rgb(0 0 0 / 45%); border: 1px solid color-mix(in srgb, var(--star-color) 30%, transparent); border-radius: 999px; }
+.is-futuristic .is-selected .star-label { font-size: 14px; text-decoration: none; border-color: color-mix(in srgb, var(--star-color) 70%, transparent); }
+.is-futuristic [data-leader="right"] { --leader-x: -1px; --leader-dx: -20px; --leader-dy: 20px; --leader-angle: 135deg; }
+.is-futuristic [data-leader="left"] { --leader-x: calc(100% + 1px); --leader-dx: 20px; --leader-dy: 20px; --leader-angle: 45deg; }
+.is-futuristic [data-leader="below"] { --leader-x: -1px; --leader-dx: -20px; --leader-dy: -20px; --leader-angle: -135deg; }
+.is-futuristic [data-leader="above"] { --leader-x: calc(100% + 1px); --leader-dx: 20px; --leader-dy: -20px; --leader-angle: -45deg; }
+/* The line ends at the ring: 8px out for an ordinary star, at the 13px selection ring for the selection. */
+.is-futuristic [data-leader] .star-label::before { content: ''; position: absolute; top: 50%; left: var(--leader-x); width: 20.3px; height: 1px; margin-top: -0.5px; background: color-mix(in srgb, var(--star-color) 30%, transparent); transform: rotate(var(--leader-angle)); transform-origin: 0 50%; }
+.is-futuristic .is-selected[data-leader] .star-label::before { width: 15.3px; height: 2px; margin-top: -1px; background: color-mix(in srgb, var(--star-color) 70%, transparent); }
+.is-futuristic [data-leader]:not(.is-selected):not([data-core-visible="false"]) .star-label::after { content: ''; position: absolute; top: calc(50% + var(--leader-dy) - 8px); left: calc(var(--leader-x) + var(--leader-dx) - 8px); width: 16px; height: 16px; border: 1px solid color-mix(in srgb, var(--star-color) 40%, transparent); border-radius: 50%; }
 .dimension-label { background: #000000; padding: 3px 5px; color: var(--accent-strong); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .axis-label, .sky-grid-label { color: var(--muted); font-size: 10px; text-shadow: 0 0 3px #000000; }
 .sky-grid-label { transform: translate(7px, 5px); font-variant-numeric: tabular-nums; }
@@ -883,6 +896,11 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* Info opens over other dock cards beside the rail, without resizing the dock under it. */
 .dock-card.info-card { position: absolute; right: 54px; bottom: 0; z-index: 1; width: min(320px, calc(var(--ui-width) - var(--dock-gutter))); }
 .info-card > .info-brand { padding-right: 44px; }
+/* The close buttons of Info and tips are quiet: a muted icon that highlights on hover like a list row. */
+:is(#info-close, #tip-close) { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  :is(#info-close, #tip-close):hover { color: var(--ink); background: var(--panel-hover); }
+}
 .tip-tile { color: var(--ink); border: 1px solid var(--line); border-radius: var(--card-radius); box-shadow: 0 2px 6px #00000059, 0 18px 48px #000000a6, inset 0 1px #ffffff0a; }
 .welcome-body { align-self: center; line-height: 1.45; }
 .welcome-motto { margin-bottom: 8px; }
@@ -2088,7 +2106,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-3 { width: 88px; }
 .top-list[data-list="encounters"] { min-width: 620px; }
 .top-list[data-list="encounters"] .top-list-field-0 { width: 144px; }
-.top-list[data-list="largest-in-sky"] .top-list-number { width: 156px; }
+.top-list[data-list="largest-in-sky"] { min-width: 540px; }
+.top-list[data-list="largest-in-sky"] .top-list-number:nth-child(4) { width: 156px; }
 .top-list[data-list="fastest-stars"] { min-width: 620px; }
 .top-list[data-list="fastest-stars"] .top-list-field-1 { width: 120px; }
 .top-list[data-list="fastest-stars"] :is(th, td):is(:nth-child(5), :nth-child(6)) { text-align: right; }
@@ -2117,8 +2136,9 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .top-list-notes:not([hidden]) { display: block; margin-bottom: 6px; white-space: pre-line; }
 /* Graphs reuse the Top lists shell; each graph collapses like the planet Atmosphere section and sits beside the next one when the card is wide enough. */
 .graphs-card .glossary-body { grid-template-columns: min(148px, 30%) minmax(0, 1fr); }
-.graphs-card .glossary-heading { padding-right: 186px; }
+.graphs-card .glossary-heading { padding-right: 230px; }
 .constellations-detail-heading.graphs-detail-heading { padding-right: 60px; }
+.graphs-card .glossary-heading #graphs-highlight { right: 175px; }
 .graphs-card .glossary-heading #graphs-exclude-filtered { right: 131px; }
 .graphs-card .glossary-heading #graphs-width { right: 87px; border-radius: 0; }
 /* Chevrons on the diagonal show that the toggle resizes the card both ways. */
@@ -2194,6 +2214,8 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 .graph-histogram { position: relative; display: grid; gap: 4px; }
 .graph-histogram .constellation-tooltip { display: none; flex-direction: column; gap: 3px; width: max-content; max-width: 100%; }
 .graph-histogram .constellation-tooltip.is-visible { display: flex; }
+/* Zoomed columns widen inside their view; vertical swipes still scroll the card. */
+.graph-columns-view { overflow: hidden; touch-action: pan-y; }
 .graph-columns { position: relative; display: flex; gap: 2px; height: 112px; padding-top: 16px; border-bottom: 1px solid var(--line); }
 .graph-bin { position: relative; display: flex; flex: 1 1 0; align-items: flex-end; min-width: 0; padding: 0; }
 .graph-bin > i { position: relative; width: 100%; max-width: 24px; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--stat-bar-fill); }

@@ -49,9 +49,7 @@ export function advanceFrameDeadline(now: number, next: number, fps: number): Fr
   return { due: true, next: next + elapsedIntervals * interval }
 }
 
-export function effectiveDampingFactor(baseFactor: number, elapsedMs: number, baselineFps = 60): number {
-  if (!Number.isFinite(baseFactor) || baseFactor <= 0) return 0
-  if (baseFactor >= 1) return 1
-  const safeElapsedMs = Number.isFinite(elapsedMs) && elapsedMs > 0 ? Math.min(elapsedMs, 100) : 1000 / baselineFps
-  return 1 - (1 - baseFactor) ** (baselineFps * safeElapsedMs / 1000)
+/** Scales a per-frame damping factor tuned at 60 fps to the actual frame interval. */
+export function effectiveDampingFactor(baseFactor: number, elapsedMs: number): number {
+  return 1 - (1 - baseFactor) ** (elapsedMs * 60 / 1000)
 }

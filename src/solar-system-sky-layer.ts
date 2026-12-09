@@ -4,7 +4,7 @@ import planetarySystems from './data/planetary-systems.json'
 import { displayMagnitude, haloGlowCanvas, type StarBrightness, type StarStyle } from './star-appearance'
 import { earthShadowRadii, MOON_RADIUS_KM, solarSystemSky } from './solar-system-sky'
 import { overlaps, type LabelRect } from './label-layout'
-import { projectWorldPointInto, starApparentDiameter, starHaloDiameter, starHaloEmphasis, starHaloOpacity, STAR_DIAMETER_PX } from './viewer-primitives'
+import { projectWorldPointInto, starApparentDiameter, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
 
 // Inside the nearest star but beyond the 0.01 pc near plane; the observer camera sits 1e-6 pc off the Sun,
 // which shifts these points by about 2″. The Moon sits in front, so it covers the planets it passes.
@@ -225,7 +225,7 @@ export function createSolarSystemSkyLayer(container: HTMLElement, starMaterial: 
         attributes.coreDiameter!.setX(index, diameter)
         attributes.starFlux!.setX(index, 10 ** (-0.4 * magnitude))
         attributes.coreEmphasis!.setX(index, starHaloEmphasis(magnitude))
-        haloGeometry.attributes.haloDiameter!.setX(index, starHaloDiameter(magnitude) * Math.sqrt(diameter / STAR_DIAMETER_PX))
+        haloGeometry.attributes.haloDiameter!.setX(index, starHaloDiameter(magnitude, diameter))
         haloGeometry.attributes.haloOpacity!.setX(index, starHaloOpacity(magnitude))
         const body = bodies[index]!
         if (body.id !== planet.id) {

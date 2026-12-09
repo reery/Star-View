@@ -4,9 +4,9 @@ import { apparentVisualMagnitude, LIGHT_YEARS_PER_PARSEC } from './astronomy'
 import { chooseOrdinaryLabelPlacement, ordinaryLabelCandidates } from './label-layout'
 import {
   GUIDE_DASH_PX, GUIDE_GAP_PX, MOTION_ARROW_HEAD_PX, MOTION_ARROW_STROKE_PX, MOTION_ARROW_TAIL_OFFSET_PX,
-  ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices, compareMapLabelCandidates, focusProgress, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc,
+  ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices, mapLabelRankComparator, focusProgress, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc,
   guideDashScale, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
-  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, starBlocksLabels,
+  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto,
   shouldRunOrdinaryLabelLayout, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   starHaloStrength, type MotionArrowGeometry,
   type PointerPosition, type ProjectedPickable, type Viewport,
@@ -49,13 +49,9 @@ describe('selected guide dashes', () => {
 })
 
 it('ranks map labels by selection, apparent magnitude, then stable catalog order', () => {
-  const candidates = [
-    { index: 2, priority: 1, magnitude: 8 },
-    { index: 1, priority: 1, magnitude: 2 },
-    { index: 0, priority: 0, magnitude: 12 },
-    { index: 3, priority: 1, magnitude: 2 },
-  ]
-  expect(candidates.sort(compareMapLabelCandidates).map(({ index }) => index)).toEqual([0, 1, 3, 2])
+  const priorities = [0, 1, 1, 1]
+  const magnitudes = [12, 2, 8, 2]
+  expect(Int32Array.of(2, 1, 0, 3).sort(mapLabelRankComparator(priorities, magnitudes))).toEqual(Int32Array.of(0, 1, 3, 2))
 })
 
 describe('ordinary label layout cadence', () => {
@@ -115,42 +111,42 @@ describe('ordinary label placement', () => {
 })
 
 describe('screen-space grid cell keys', () => {
+  const query = (grid: ScreenSpaceGrid<number>, bounds: { left: number; right: number; top: number; bottom: number }) => {
+    const matches = new Set<number>()
+    grid.queryAny(bounds, (value) => { matches.add(value); return false })
+    return [...matches]
+  }
+
   it('round-trips points at negative coordinates', () => {
     const grid = new ScreenSpaceGrid<number>()
     grid.insert({ left: -40, right: -40, top: -40, bottom: -40 }, 1)
-    expect(grid.query({ left: -50, right: -30, top: -50, bottom: -30 })).toEqual([1])
-    expect(grid.query({ left: -20, right: 0, top: -20, bottom: 0 })).toEqual([])
+    expect(query(grid, { left: -50, right: -30, top: -50, bottom: -30 })).toEqual([1])
+    expect(query(grid, { left: -20, right: 0, top: -20, bottom: 0 })).toEqual([])
   })
 
   it('does not leak negative-cell entries into positive cells', () => {
     const grid = new ScreenSpaceGrid<number>()
     grid.insert({ left: -32, right: -32, top: 0, bottom: 0 }, 1)
-    expect(grid.query({ left: 0, right: 32, top: 0, bottom: 32 })).toEqual([])
-    expect(grid.query({ left: -64, right: 0, top: -32, bottom: 32 })).toEqual([1])
+    expect(query(grid, { left: 0, right: 32, top: 0, bottom: 32 })).toEqual([])
+    expect(query(grid, { left: -64, right: 0, top: -32, bottom: 32 })).toEqual([1])
   })
 
   it('matches multi-cell bounds spanning the negative/positive boundary', () => {
     const grid = new ScreenSpaceGrid<number>()
     grid.insert({ left: -48, right: 48, top: -16, bottom: 16 }, 1)
-    expect(grid.query({ left: 20, right: 40, top: 0, bottom: 10 })).toEqual([1])
-    expect(grid.query({ left: -40, right: -20, top: -10, bottom: 0 })).toEqual([1])
-    expect(grid.query({ left: 64, right: 80, top: 0, bottom: 10 })).toEqual([])
-  })
-
-  it('deduplicates values inserted into overlapping cells', () => {
-    const grid = new ScreenSpaceGrid<number>()
-    grid.insert({ left: -40, right: 40, top: -40, bottom: 40 }, 1)
-    expect(grid.query({ left: -40, right: 40, top: -40, bottom: 40 })).toEqual([1])
+    expect(query(grid, { left: 20, right: 40, top: 0, bottom: 10 })).toEqual([1])
+    expect(query(grid, { left: -40, right: -20, top: -10, bottom: 0 })).toEqual([1])
+    expect(query(grid, { left: 64, right: 80, top: 0, bottom: 10 })).toEqual([])
   })
 
   it('forgets every value after clear while reusing cells', () => {
     const grid = new ScreenSpaceGrid<number>()
     grid.insert({ left: -40, right: 40, top: -40, bottom: 40 }, 1)
     grid.clear()
-    expect(grid.query({ left: -40, right: 40, top: -40, bottom: 40 })).toEqual([])
+    expect(query(grid, { left: -40, right: 40, top: -40, bottom: 40 })).toEqual([])
     expect(grid.queryAny({ left: -40, right: 40, top: -40, bottom: 40 }, () => true)).toBe(false)
     grid.insert({ left: 0, right: 0, top: 0, bottom: 0 }, 2)
-    expect(grid.query({ left: -40, right: 40, top: -40, bottom: 40 })).toEqual([2])
+    expect(query(grid, { left: -40, right: 40, top: -40, bottom: 40 })).toEqual([2])
   })
 })
 
@@ -178,12 +174,6 @@ describe('screen-space grid queryAny', () => {
     expect(grid.queryAny({ left: 0, right: 128, top: 0, bottom: 128 }, () => { calls += 1; return true })).toBe(true)
     expect(calls).toBe(1)
   })
-})
-
-it('ignores magnitude-filtered background dots as label obstacles', () => {
-  expect(starBlocksLabels('background')).toBe(false)
-  expect(starBlocksLabels('eligible')).toBe(true)
-  expect(starBlocksLabels('base')).toBe(true)
 })
 
 describe('camera focus easing', () => {
@@ -325,7 +315,7 @@ describe('magnitude-sized halos', () => {
     expect(starHaloDiameter(-1)).toBe(72.25)
     expect(starHaloDiameter(-Number.MAX_VALUE)).toBe(80)
     expect(starHaloDiameter(Number.MAX_VALUE)).toBe(20)
-    const sizes = [-2, 0, 5, 10, 15, 20].map(starHaloDiameter)
+    const sizes = [-2, 0, 5, 10, 15, 20].map((magnitude) => starHaloDiameter(magnitude))
     expect(sizes).toEqual([...sizes].sort((first, second) => second - first))
   })
 

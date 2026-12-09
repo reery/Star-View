@@ -324,9 +324,16 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
     mesh,
     setVisible(next) {
       const visibility = visibleAttribute.array as Float32Array
-      ranges.forEach((range, index) => visibility.fill(next[index] === true ? 1 : 0, range.start, range.start + range.count))
+      let changed = false
+      ranges.forEach((range, index) => {
+        const value = next[index] === true ? 1 : 0
+        // Each bubble's vertices share one value; upload only when one changes.
+        if (range.count === 0 || visibility[range.start] === value) return
+        visibility.fill(value, range.start, range.start + range.count)
+        changed = true
+      })
       mesh.visible = next.some(Boolean)
-      updateAttribute(visibleAttribute)
+      if (changed) updateAttribute(visibleAttribute)
     },
     setSelected(id) {
       const selection = selectedAttribute.array as Float32Array

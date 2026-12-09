@@ -1,13 +1,14 @@
 import {
-  Box3, BufferGeometry, Color, DynamicDrawUsage, Float32BufferAttribute,
+  Box3, BufferGeometry, CanvasTexture, Color, DynamicDrawUsage, Float32BufferAttribute,
   Group, Line, LineBasicMaterial, LineDashedMaterial,
-  LineSegments, Matrix4, Object3D, PerspectiveCamera, Points, Scene,
+  LineSegments, Matrix4, Object3D, PerspectiveCamera, Points, PointsMaterial, Scene,
   Quaternion, Ray, Sphere, SRGBColorSpace, Vector3, Vector4, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { clusterExtentPc, clusterHasCatalogMembers, dustGeometry, isCompactObject, type Star } from './catalog-model'
 import { createStarAppearance, displayMagnitude, STAR_ADAPTATION_FLUX, STAR_BRIGHTNESSES, starCrowdCoverage, starEyeExposure, STAR_GLARE_MAX_RADIUS_PX, STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
 import { createDepthLabel } from './depth-label'
+import { clamp } from './math'
 import type { ScenePass } from './scene-shader'
 import { createSceneCrossfade } from './scene-crossfade'
 import { updateCameraNearPlane } from './camera-depth'
@@ -21,10 +22,10 @@ import { createMotionArrowMesh } from './motion-arrow-layer'
 import { createMapGrid, gridOpacityForDisplay, makeGridGeometry, skyGridOpacityForDisplay } from './map-grid'
 import { createSkyGridLayer, makeSkyGridGeometry, skyGridDirection, skyWindowCone, type SkyGridMode } from './sky-grid'
 import type { SkyHours } from './constellation-visibility'
-import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode } from './astronomy'
+import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode, type VisibilityTier } from './astronomy'
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
-import { centeredForegroundLabelBounds, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, type LabelRect, type OrdinaryLabelPlacement } from './label-layout'
+import { centeredForegroundLabelBounds, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
 import { createNebulaLayer, nebulaMaskHitTest } from './nebula-layer'
 import { createMolecularCloudLayer } from './molecular-cloud-layer'
 import { createBubbleLayer } from './bubble-layer'
@@ -40,10 +41,10 @@ import {
   GUIDE_DASH_PX, GUIDE_GAP_PX,
   MOTION_ARROW_TAIL_OFFSET_PX,
   CONTEXT_MENU_HOLD_MS, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
-  compareMapLabelCandidates, focusProgress,
+  focusProgress, mapLabelRankComparator,
   guideDashScale, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
   projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto,
-  shouldRunOrdinaryLabelLayout, starApparentDiameter, starBlocksLabels, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
+  shouldRunOrdinaryLabelLayout, starApparentDiameter, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   type MotionArrowGeometry, type PointerPosition, type ProjectedPickable,
 } from './viewer-primitives'
 
@@ -85,7 +86,13 @@ export interface StarViewer {
   setObjectFilter(keys: readonly FilterKey[]): void
   /** An extra visibility test, such as a Graphs selection; distances are from the reference. */
   setObjectPredicate(predicate: ((star: Star, distancePc: number) => boolean) | null): void
+  /** Rings every object the predicate keeps, so faint ones stand out; futuristic names bring their own ring. */
+  setObjectHighlight(enabled: boolean): void
+  /** Keeps the origin on the map, unfiltered and unpainted. */
+  setOriginAlwaysVisible(enabled: boolean): void
   setLabelLimit(limit: number): void
+  /** Basic names, or futuristic ones: a faint ring, a leader line and a rounded box. */
+  setLabelStyle(style: LabelStyle): void
   setMotionArrowsVisible(visible: boolean): void
   setEarthOrbitDate(date: Date | null): void
   setMilkyWayVisible(visible: boolean): void
@@ -146,6 +153,8 @@ const BAND_BOOST_NEBULA_EXPOSURE = 0.3
 const LABEL_COVERS_FAINTER_MAG = 2.5
 /** Stars this close to an extended visibility base's center share its place (Alniyat Aa1 in Sh 2-9, Sgr A* in the Milky Way). */
 const EXTENDED_BASE_PLACE_PC = 1
+/** RAF deltas measured after each cadence reset to estimate the display's refresh rate. */
+const REFRESH_SAMPLE_COUNT = 20
 
 export interface ViewerViewState {
   position: readonly [number, number, number]
@@ -157,6 +166,8 @@ export interface ViewerViewState {
 }
 
 export type ObserverZoom = 'telescope' | 'observatory'
+export const LABEL_STYLES = ['basic', 'futuristic'] as const
+export type LabelStyle = typeof LABEL_STYLES[number]
 /** Galactic north up (null), or the zenith of a latitude across its local solar hours. */
 export type ObserverFrame = null | { latitude: number; hours: SkyHours }
 
@@ -216,8 +227,21 @@ interface MapLabel {
   width: number
   height: number
   index?: number
-  measurement?: { distancePc: number; suffix: string }
+  measurement?: { distancePc: number }
   placement?: OrdinaryLabelPlacement
+  /** Reused by every layout pass; each label keeps its own, since a chosen one stays reserved in the frame's grid. */
+  candidates?: OrdinaryLabelCandidate[]
+}
+
+/** Places a label at the given corner, kept 12 px inside the viewport. */
+function clampLabelRect<T extends LabelRect>(rect: T, left: number, top: number, width: number, height: number, viewport: LabelRect): T {
+  return placeLabelRect(
+    rect,
+    Math.max(viewport.left + 12, Math.min(left, viewport.right - width - 12)),
+    Math.max(viewport.top + 12, Math.min(top, viewport.bottom - height - 12)),
+    width,
+    height,
+  )
 }
 
 function disposeGeometry(root: Object3D): void {
@@ -275,18 +299,18 @@ function setHidden(element: HTMLElement, hidden: boolean): void {
   if (element.hidden !== hidden) element.hidden = hidden
 }
 
-function expandBoxByBubbleBounds(box: Box3, star: Pick<Star, 'bubble'>): void {
-  if (!star.bubble) return
-  const { x, y, z } = star.bubble.reported_bounds_pc
-  for (const xPc of x) for (const yPc of y) for (const zPc of z) box.expandByPoint(new Vector3(xPc, zPc, -yPc))
+const boxCorner = new Vector3()
+
+/** Expands a box by the reported extent of a molecular cloud, dark nebula or bubble. */
+function expandBoxByExtent(box: Box3, star: Pick<Star, 'bubble' | 'molecular_cloud' | 'dark_nebula'>): void {
+  for (const bounds of [dustGeometry(star)?.bounds_pc, star.bubble?.reported_bounds_pc]) {
+    if (!bounds) continue
+    const { x, y, z } = bounds
+    for (const xPc of x) for (const yPc of y) for (const zPc of z) box.expandByPoint(boxCorner.set(xPc, zPc, -yPc))
+  }
 }
 
-function expandBoxByMolecularCloudBounds(box: Box3, star: Pick<Star, 'molecular_cloud' | 'dark_nebula'>): void {
-  const geometry = dustGeometry(star)
-  if (!geometry) return
-  const { x, y, z } = geometry.bounds_pc
-  for (const xPc of x) for (const yPc of y) for (const zPc of z) box.expandByPoint(new Vector3(xPc, zPc, -yPc))
-}
+const smoothstep = (progress: number) => progress * progress * (3 - 2 * progress)
 
 function setTransform(element: HTMLElement, transform: string): void {
   if (element.style.transform !== transform) element.style.transform = transform
@@ -294,6 +318,15 @@ function setTransform(element: HTMLElement, transform: string): void {
 
 function setData(element: HTMLElement, key: string, value: string): void {
   if (element.dataset[key] !== value) element.dataset[key] = value
+}
+
+/** Writes one value of a single-component attribute; only a changed value marks it for upload. */
+function setAttributeValue(attribute: Float32BufferAttribute, index: number, value: number): void {
+  const array = attribute.array as Float32Array
+  const stored = Math.fround(value)
+  if (array[index] === stored) return
+  array[index] = stored
+  attribute.needsUpdate = true
 }
 
 function sameIndexSet(first: ReadonlySet<number>, second: ReadonlySet<number>): boolean {
@@ -310,11 +343,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   if (!sun) throw new Error('A Sun reference is required.')
   // Canvas MSAA is fixed with the context; offscreen cloud targets follow the current display and power mode.
   const renderer = sharedRenderer ??= new WebGLRenderer({
-    antialias: renderMultisampling(window.devicePixelRatio || 1, false), alpha: true, powerPreference: 'low-power',
+    antialias: renderMultisampling(window.devicePixelRatio, false), alpha: true, powerPreference: 'low-power',
   })
   renderer.outputColorSpace = SRGBColorSpace
   renderer.setClearColor(0x000000, 0)
-  renderer.setPixelRatio(renderPixelRatio(window.devicePixelRatio || 1, false))
+  renderer.setPixelRatio(renderPixelRatio(window.devicePixelRatio, false))
   // Each frame resets the counts once, so they cover the offscreen passes too.
   renderer.info.autoReset = false
   const canvas = renderer.domElement
@@ -354,9 +387,12 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const sunIndex = starsById.get(sun.id)!.index
   let referenceIndex = sunIndex
   const referenceDistancesLy = new Float64Array(stars.length)
-  for (let index = 0; index < stars.length; index++) {
-    referenceDistancesLy[index] = basePositions[index]!.distanceTo(basePositions[referenceIndex]!) * LIGHT_YEARS_PER_PARSEC
+  function measureReferenceDistances(): void {
+    for (let index = 0; index < stars.length; index++) {
+      referenceDistancesLy[index] = basePositions[index]!.distanceTo(basePositions[referenceIndex]!) * LIGHT_YEARS_PER_PARSEC
+    }
   }
+  measureReferenceDistances()
   let starColorMode = options.colorMode
   let starStyle = options.starStyle ?? 'exaggerated'
   let starBrightness = options.starBrightness ?? 'normal'
@@ -379,6 +415,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
   if (shader !== 'none') loadShader()
   let starPaints: StarPaint[] | null = null
+  let originAlwaysVisible = false
+  /** The origin kept on the map takes no paint, which could dim it to nothing. */
+  const paintAt = (index: number) => originAlwaysVisible && index === referenceIndex ? undefined : starPaints?.[index]
   /** Whether the paint sizes objects, rather than only coloring them. */
   let starPaintSized = false
   let starPaintZoomShrink = true
@@ -401,17 +440,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const galaxyIndices = stars.flatMap((star, index) => star.galaxy ? [index] : [])
   const galaxyPickRadii = galaxyIndices.map((index) => stars[index]!.galaxy!.model_radius_pc)
   const starBounds = new Box3().setFromPoints(pickable.filter((_, index) => !isGalaxy[index]).map((star) => star.position))
-  stars.forEach((star) => {
-    expandBoxByMolecularCloudBounds(starBounds, star)
-    expandBoxByBubbleBounds(starBounds, star)
-  })
+  stars.forEach((star) => expandBoxByExtent(starBounds, star))
   const catalogSphere = starBounds.getBoundingSphere(new Sphere())
   const depthPositions = pickable.map(({ position }) => position)
   const extendedDepthBounds = stars.flatMap((star) => {
     if (!dustGeometry(star) && !star.bubble) return []
     const bounds = new Box3()
-    expandBoxByMolecularCloudBounds(bounds, star)
-    expandBoxByBubbleBounds(bounds, star)
+    expandBoxByExtent(bounds, star)
     return [bounds]
   })
   catalogSphere.radius = Math.max(catalogSphere.radius, 0.75)
@@ -458,6 +493,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return mapVisible[sunIndex] === 1 && !(observerViewEnabled && referenceIndex === sunIndex)
   }
 
+  let earthOrbitScale = Number.NaN
   function updateEarthOrbitVisibility(): void {
     const distance = camera.position.distanceTo(earthOrbitGroup.position)
     // Earth's orbit, and the cone wall it carries, belong to the Sun's sky: observing from elsewhere never shows them.
@@ -466,6 +502,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     setData(container, 'earthOrbitVisible', String(earthOrbitGroup.visible))
     // Inside 10 ly the ring shrinks with distance, holding its on-screen size; the cone wall keeps its length.
     const scale = Math.min(1, Math.max(1e-4, distance / EARTH_ORBIT_SHRINK_DISTANCE_PC))
+    if (scale === earthOrbitScale) return
+    earthOrbitScale = scale
     earthOrbit.scaled.scale.setScalar(scale)
     visibilityCone.wall.scale.setScalar(1 / scale)
     setData(container, 'earthOrbitRadiusPc', String(Number((EARTH_ORBIT_DISPLAY_RADIUS_PC * scale).toPrecision(3))))
@@ -487,29 +525,39 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     container.dataset.earthEclipticLongitudeDeg = marker.eclipticLongitudeDeg.toFixed(2)
   }
 
+  /** One float per star, written straight into the attribute's own array. */
+  function starAttribute(value: number | ((star: Star) => number)): Float32BufferAttribute {
+    const attribute = new Float32BufferAttribute(stars.length, 1)
+    const array = attribute.array as Float32Array
+    if (typeof value === 'number') array.fill(value)
+    else for (let index = 0; index < stars.length; index++) array[index] = value(stars[index]!)
+    return attribute
+  }
   const starGeometry = new BufferGeometry()
-  const starPositionAttribute = new Float32BufferAttribute(pickable.flatMap((star) => star.position.toArray()), 3).setUsage(DynamicDrawUsage)
+  const starPositionAttribute = new Float32BufferAttribute(pickable.length * 3, 3).setUsage(DynamicDrawUsage)
+  pickable.forEach((star, index) => star.position.toArray(starPositionAttribute.array, index * 3))
   starGeometry.setAttribute('position', starPositionAttribute)
-  const starColorAttribute = new Float32BufferAttribute(starColors.flatMap((color) => color.toArray()), 3)
+  const starColorAttribute = new Float32BufferAttribute(starColors.length * 3, 3)
+  starColors.forEach((color, index) => color.toArray(starColorAttribute.array, index * 3))
   starGeometry.setAttribute('color', starColorAttribute)
   starGeometry.setIndex(stars.map((_, index) => index))
   const coreIndices = starGeometry.getIndex()!
-  const coreDiameters = new Float32BufferAttribute(stars.map(() => STAR_DIAMETER_PX), 1)
-  const coreEmphases = new Float32BufferAttribute(stars.map(() => 0), 1)
+  const coreDiameters = starAttribute(STAR_DIAMETER_PX)
+  const coreEmphases = starAttribute(0)
   // Selection is a screen-space marker, independent of photometry and map zoom.
-  const selectionEmphases = new Float32BufferAttribute(stars.map(() => 0), 1)
+  const selectionEmphases = starAttribute(0)
   starGeometry.setAttribute('selectionEmphasis', selectionEmphases)
   starGeometry.setAttribute('coreDiameter', coreDiameters)
   // Linear flux relative to magnitude 0, for realistic stars.
-  const starFluxes = new Float32BufferAttribute(stars.map(() => 0), 1)
+  const starFluxes = starAttribute(0)
   starGeometry.setAttribute('starFlux', starFluxes)
   // How far from the star its flux is rated, so the shader brightens it every frame the camera is closer; 0 when fixed.
-  const ratedDistances = new Float32BufferAttribute(stars.map(() => 0), 1)
+  const ratedDistances = starAttribute(0)
   starGeometry.setAttribute('ratedDistance', ratedDistances)
   starGeometry.setAttribute('coreEmphasis', coreEmphases)
-  const coreWhiteStrengths = new Float32BufferAttribute(stars.map(starCoreWhiteStrength), 1)
+  const coreWhiteStrengths = starAttribute(starCoreWhiteStrength)
   starGeometry.setAttribute('coreWhiteStrength', coreWhiteStrengths)
-  starGeometry.setAttribute('coreShape', new Float32BufferAttribute(stars.map(starCoreShape), 1))
+  starGeometry.setAttribute('coreShape', starAttribute(starCoreShape))
   const starPoints = new Points(starGeometry, starMaterial)
   starPoints.frustumCulled = false
   starPoints.renderOrder = 2
@@ -536,14 +584,41 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const coreDrawOrder = Uint32Array.from(stars, (_, index) => index)
   const coreDrawBrightness = new Float32Array(stars.length)
   let coreOrderDirty = false
-  const haloOpacities = new Float32BufferAttribute(stars.map(() => 0), 1)
-  const haloDiameters = new Float32BufferAttribute(stars.map(() => 30), 1)
+  const haloOpacities = starAttribute(0)
+  const haloDiameters = starAttribute(30)
   haloGeometry.setAttribute('haloOpacity', haloOpacities)
   haloGeometry.setAttribute('haloDiameter', haloDiameters)
   const halos = new Points(haloGeometry, haloMaterial)
   halos.frustumCulled = false
   halos.renderOrder = 3
   scene.add(halos)
+
+  // Highlight rings match the futuristic name's ring: 16 px across, a 1 px line in the object's color.
+  const ringCanvas = document.createElement('canvas')
+  ringCanvas.width = ringCanvas.height = 64
+  const ringContext = ringCanvas.getContext('2d')!
+  ringContext.strokeStyle = '#fff'
+  ringContext.lineWidth = 4
+  ringContext.arc(32, 32, 30, 0, 2 * Math.PI)
+  ringContext.stroke()
+  const ringTexture = new CanvasTexture(ringCanvas)
+  ringTexture.colorSpace = SRGBColorSpace
+  const ringGeometry = new BufferGeometry()
+  ringGeometry.setAttribute('position', starGeometry.getAttribute('position'))
+  ringGeometry.setAttribute('color', starColorAttribute)
+  ringGeometry.setIndex(stars.map((_, index) => index))
+  ringGeometry.setDrawRange(0, 0)
+  const ringIndices = ringGeometry.getIndex()!
+  const ringEnabled = new Uint8Array(stars.length)
+  const nextRingEnabled = new Uint8Array(stars.length)
+  const rings = new Points(ringGeometry, new PointsMaterial({
+    size: 16, sizeAttenuation: false, map: ringTexture, vertexColors: true, opacity: 0.6,
+    transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
+  }))
+  rings.frustumCulled = false
+  rings.renderOrder = 4
+  rings.visible = false
+  scene.add(rings)
 
   const nebulaIndices = stars.flatMap((star, index) => star.nebula ? [index] : [])
   const isNebula = new Uint8Array(stars.length)
@@ -589,7 +664,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const clusterMembers = clusterIndices.map((index) => new Set(stars[index]!.cluster!.notable_members.map(({ id }) => id)))
   // Clusters whose bright members the catalogs hold keep the visibility base; the others are observed from like a nebula.
   const glowOnlyClusters = new Set(clusterIndices.filter((index) => !clusterHasCatalogMembers(stars[index]!, stars)).map((index) => stars[index]!.id))
-  const isExtended = (index: number) => isNebula[index] || isMolecularCloud[index] || isBubble[index] || isGalaxy[index] || isCluster[index]
+  // Extended objects have no point core: their layers draw them, and they are picked by their extent.
+  const isExtended = Uint8Array.from(stars, (_, index) => isNebula[index] || isMolecularCloud[index] || isBubble[index] || isGalaxy[index] || isCluster[index] ? 1 : 0)
   // A component of the visibility base's own system shares the base's place: the few hundred AU between them
   // (often inflated by separate parallaxes) would otherwise give a K dwarf companion a blinding magnitude near −10.
   // So does a star at the center of an extended base, which often copies its position (Sh 2-9 rated Alniyat at −41 mag).
@@ -601,10 +677,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (sharedBasePlaceFor !== base) {
       sharedBasePlaceFor = base
       const system = starSystems.get(base.id)
-      const extended = isExtended(starsById.get(base.id)!.index) === 1
+      const extended = isExtended[visibilityBaseIndex] === 1
       stars.forEach((star, other) => {
         sharedBasePlace[other] = system !== undefined && starSystems.get(star.id) === system || extended
-          && Math.hypot(star.x_pc - base.x_pc, star.y_pc - base.y_pc, star.z_pc - base.z_pc) < EXTENDED_BASE_PLACE_PC ? 1 : 0
+          && Math.sqrt((star.x_pc - base.x_pc) ** 2 + (star.y_pc - base.y_pc) ** 2 + (star.z_pc - base.z_pc) ** 2) < EXTENDED_BASE_PLACE_PC ? 1 : 0
       })
     }
     return sharedBasePlace[index] === 1
@@ -771,7 +847,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const height = renderHeight
     const viewportDiagonal = Math.hypot(width, height)
     for (const object of guides.children) {
-      if (!(object instanceof Line) || !(object.material instanceof LineDashedMaterial)) continue
+      if (!object.visible || !(object instanceof Line) || !(object.material instanceof LineDashedMaterial)) continue
       const positions = object.geometry.getAttribute('position')
       if (!positions || positions.count < 2) continue
       guideDashStart.fromBufferAttribute(positions, 0).project(camera)
@@ -787,26 +863,36 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       )
     }
   }
-  let measurementLabels: MapLabel[] = []
-  let selectionDistanceLine: Line | null = null
-  let selectionPlaneLine: Line | null = null
-  let selectionHeightLine: Line | null = null
-  let selectionFootMarker: Line | null = null
-  let selectionDistanceLabel: MapLabel | null = null
   const selectionDistancePoints = [new Vector3(), new Vector3()]
   const selectionPlanePoints = [new Vector3(), new Vector3()]
   const selectionHeightPoints = [new Vector3(), new Vector3()]
   const selectionMarkerPoints = Array.from({ length: 5 }, () => new Vector3())
+  // Built once and moved in place; hidden while the selection has no guides.
+  const selectionDistanceLine = lineBetween(selectionDistancePoints, 0xe7a05b)
+  const selectionPlaneLine = lineBetween(selectionPlanePoints, 0x79634d, true)
+  const selectionHeightLine = lineBetween(selectionHeightPoints, 0xe7a05b, true)
+  const selectionFootMarker = lineBetween(selectionMarkerPoints, 0xe7a05b)
+  const selectionLines = [selectionDistanceLine, selectionPlaneLine, selectionHeightLine, selectionFootMarker]
+  for (const line of selectionLines) line.visible = false
+  guides.add(...selectionLines)
+  let selectionGuidesShown = false
+  let selectionDistanceLabel: MapLabel | null = null
   const selectionMidpoint = new Vector3()
   let lastSelectionDistanceUpdate = -Infinity
   let selectedId: string | null = null
+  let selectedIndex = -1
   let visibilityBaseStar = sun
+  let visibilityBaseIndex = sunIndex
   let visibilityLocked = false
   let magnitudeLimit = 7
   let hideFainterObjects = false
   let visibleKeys = new Set<FilterKey>(FILTER_KEYS)
   let objectPredicate: ((star: Star, distancePc: number) => boolean) | null = null
+  let objectHighlight = false
   let labelLimit = 20
+  // Futuristic names sit diagonally; each anchor's data-leader tells style.css where to draw the line and ring.
+  let futuristicLabels = false
+  let leaderCandidates: OrdinaryLabelCandidate[] | undefined
   let motionArrowsVisible = false
   let motionFrame: MotionFrame = 'galactic'
   let motionYears: MotionYears = 1_000
@@ -908,17 +994,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     maxPolarAngle: number
   } | null = null
   let distanceUnit: DistanceUnit = 'pc'
-  const tiers: Array<'base' | 'eligible' | 'background'> = stars.map(() => 'background')
+  const tiers: VisibilityTier[] = stars.map(() => 'background')
   const mapVisible = new Uint8Array(stars.length)
   const apparentMagnitudes = new Float64Array(stars.length)
-  // Each object's place in rankedCandidates: brighter stars first, then extended objects.
+  // Object indices in label order (brighter stars first, then extended objects), each object's place in it,
+  // and the priority it was ranked with. Reused on every ranking so rebuilds allocate nothing.
+  const rankedOrder = Int32Array.from(stars, (_, index) => index)
   const labelRanks = new Int32Array(stars.length)
+  const labelPriorities = new Float32Array(stars.length)
+  const compareLabelRanks = mapLabelRankComparator(labelPriorities, apparentMagnitudes)
   let rankedBaseId = ''
   let rankedSelection: string | null | undefined
   // Zoomed out far enough to see the galaxies, their names come before any star's.
   let galaxyLabelsFirst = false
   let rankedGalaxiesFirst = false
-  let rankedCandidates: Array<{ index: number; priority: number; magnitude: number }> = []
   let rankedNameGroups: Array<{ priority: number; magnitude: number; indices: number[] }> = []
   // Frame-scoped label layout containers, reused by updateLabels() so camera
   // motion frames don't churn garbage. ordinaryGroups is derived from
@@ -933,7 +1022,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const starLabels: MapLabel[] = []
   const otherStarLabels: MapLabel[] = []
   const orderedLabels: MapLabel[] = []
-  const measurementPlacements = new Map<MapLabel, LabelRect | null>()
   const selectedLabelObstacles: LabelRect[] = []
   let yearlyMotionDistances = motions.map((motion) => motion ? motionTravelDistancePc(motion.velocity.length(), 1) : 0)
   const parsecsPerKmsYear = motionTravelDistancePc(1, 1)
@@ -963,7 +1051,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let lastRenderTime = 0
   let previousRafTime = 0
   let refreshSamples: number[] = []
-  let refreshSamplesRemaining = 20
+  let refreshSamplesRemaining = REFRESH_SAMPLE_COUNT
   let measuredRefreshRate: number | null = null
   let updatingControls = false
   let home = true
@@ -977,6 +1065,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let ordinaryLayoutDirty = true
   let lastOrdinaryLayoutTime = -Infinity
   let ordinaryLayoutPasses = 0
+  let drawCalls = -1
   const sceneObstacleElements = [...container.parentElement!.querySelectorAll<HTMLElement>('[data-scene-obstacle]')]
   let obstacleBounds: Array<{ bounds: DOMRect; blocksSelected: boolean }> = []
   let obstacleBoundsDirty = true
@@ -1221,7 +1310,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const ship = spaceship!
     ship.quaternion.copy(camera.quaternion)
     if (!spaceshipMoving(ship, spaceshipInput)) return false
-    const yaw = stepSpaceship(ship, spaceshipInput, Math.min(elapsedMs, 100) / 1000)
+    const yaw = stepSpaceship(ship, spaceshipInput, elapsedMs / 1000)
     applySpaceshipDirection(spaceshipDirection.subVectors(controls.target, camera.position).normalize().applyAxisAngle(worldUp, yaw))
     return spaceshipMoving(ship, spaceshipInput)
   }
@@ -1242,7 +1331,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   function visibilityBasePosition(): Vector3 {
-    return observerPoint() ?? pickable[starsById.get(visibilityBaseStar.id)!.index]!.position
+    return observerPoint() ?? pickable[visibilityBaseIndex]!.position
   }
 
   /** Realistic ship brightness also applies to a free point, which views the map like a ship, and to a close camera. */
@@ -1302,9 +1391,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     updatePresentation()
   }
 
-  /** The base and stars sharing its place show their absolute magnitude, as from 10 pc. */
-  function closeBaseDistance(index: number, base: Vector3): number {
-    return (sharesBasePlace(index, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
+  /**
+   * Each star's distance from the visibility base, kept until the base or the simulated positions change.
+   * The base and stars sharing its place show their absolute magnitude, as from 10 pc.
+   */
+  const baseDistances = new Float64Array(stars.length)
+  let baseDistancesFor: Star | null = null
+  function closeBaseDistances(): Float64Array {
+    if (baseDistancesFor === visibilityBaseStar) return baseDistances
+    baseDistancesFor = visibilityBaseStar
+    const base = pickable[visibilityBaseIndex]!.position
+    for (let index = 0; index < stars.length; index++) {
+      baseDistances[index] = (sharesBasePlace(index, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
+    }
+    return baseDistances
   }
 
   /** Stars bright enough at the camera to adapt the eye. */
@@ -1318,10 +1418,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   /** Rates each star's close gain and the glare from the camera against the current visibility base. */
   function rateCloseGains(): void {
     closeGainsBase = visibilityBaseStar
-    const base = pickable[starsById.get(visibilityBaseStar.id)!.index]!.position
+    const distances = closeLightOff ? null : closeBaseDistances()
     let brightest = 1
     for (let index = 0; index < stars.length; index++) {
-      const ratio = closeLightOff ? 0 : closeBaseDistance(index, base) / pickable[index]!.position.distanceTo(camera.position)
+      const ratio = distances ? distances[index]! / pickable[index]!.position.distanceTo(camera.position) : 0
       const gain = ratio > 1 ? ratio * ratio : 1
       if (gain !== closeGains[index]) {
         closeGains[index] = gain
@@ -1344,7 +1444,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function syncCloseLight(time: number): void {
     // An extended object's center often holds its own star (Alniyat in Sh 2-9, Antares beside IC 4606), which looks
     // blinding from there. Observed from such an object, stars keep the bright cap; lifting it floods the view with glare.
-    const off = observerPoint() !== null || observerViewEnabled || cameraIsShip() || isExtended(starsById.get(visibilityBaseStar.id)!.index) === 1
+    const off = observerPoint() !== null || observerViewEnabled || cameraIsShip() || isExtended[visibilityBaseIndex] === 1
     const switched = off !== closeLightOff
     const moved = switched || (!off && !camera.position.equals(closeLightPosition))
     if (moved && !switched && powerSavingMode && time - closeLightTime < 250) {
@@ -1356,17 +1456,17 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       closeLightOff = off
       closeLightPosition.copy(camera.position)
       rateCloseGains()
-      collectAdaptingStars()
       // Switching close light on or off applies at once.
       if (switched) {
         closeGainsStale = true
         closeLightTime = -Infinity
       }
     }
-    if (!closeGainsStale) return
-    if (time - closeLightTime < 250) {
+    if (!closeGainsStale || time - closeLightTime < 250) {
+      // updatePresentation() collects the adapting stars itself.
+      if (moved) collectAdaptingStars()
       // A frame after the camera settles applies its final position.
-      requestRender()
+      if (closeGainsStale) requestRender()
       return
     }
     closeLightTime = time
@@ -1375,11 +1475,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   function reportSpaceship(): void {
     const ship = spaceship!
-    const selected = selectedId === null ? undefined : starsById.get(selectedId)
+    const selected = selectedIndex >= 0
     spaceshipTelemetry.speedPc = ship.velocity.length()
     spaceshipTelemetry.travelledPc = ship.travelledPc
     spaceshipTelemetry.orientation.copy(spaceshipCockpit ? camera.quaternion : ship.quaternion)
-    spaceshipTelemetry.selectedDirection = selected ? selectedDirection.subVectors(pickable[selected.index]!.position, ship.position) : null
+    spaceshipTelemetry.selectedDirection = selected ? selectedDirection.subVectors(pickable[selectedIndex]!.position, ship.position) : null
     spaceshipTelemetry.selectedDistancePc = selected ? selectedDirection.length() : null
     if (selected) selectedDirection.normalize()
     options.onSpaceship?.(spaceshipTelemetry)
@@ -1408,7 +1508,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       delete container.dataset.followTarget
       return
     }
-    const selectedIndex = starsById.get(selectedId)!.index
     const referencePosition = pickable[referenceIndex]!.position
     const selectedPosition = pickable[selectedIndex]!.position
     followCurrent.addVectors(referencePosition, selectedPosition).multiplyScalar(0.5)
@@ -1423,7 +1522,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   function applySelectionFollow(): void {
     if (observerViewEnabled || cameraIsShip() || !followSelection || selectedId === null) return
-    const selectedIndex = starsById.get(selectedId)!.index
     const selectedPosition = pickable[selectedIndex]!.position
     if (followTarget === 'star') followCurrent.copy(selectedPosition)
     else followCurrent.addVectors(pickable[referenceIndex]!.position, selectedPosition).multiplyScalar(0.5)
@@ -1444,7 +1542,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (updateDistanceText) options.onSelectedDistance?.(null)
       return
     }
-    const selectedIndex = starsById.get(selectedId)!.index
     const measureIndex = distanceReferenceIndex()
     if (selectedIndex === measureIndex) {
       if (updateDistanceText) options.onSelectedDistance?.(0)
@@ -1456,27 +1553,30 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const distance = referencePosition.distanceTo(selectedPosition)
     const planeDistance = Math.hypot(selectedPosition.x - referencePosition.x, selectedPosition.z - referencePosition.z)
     const height = Math.abs(selectedPosition.y - referencePosition.y)
-    if (selectionDistanceLine === null) {
+    if (!selectionGuidesShown) {
       if (updateDistanceText) options.onSelectedDistance?.(distance)
       return
     }
     updateLinePoints(selectionDistanceLine, selectionDistancePoints)
-    updateLinePoints(selectionPlaneLine!, selectionPlanePoints)
-    updateLinePoints(selectionHeightLine!, selectionHeightPoints)
-    updateLinePoints(selectionFootMarker!, selectionMarkerPoints)
+    updateLinePoints(selectionPlaneLine, selectionPlanePoints)
+    updateLinePoints(selectionHeightLine, selectionHeightPoints)
+    updateLinePoints(selectionFootMarker, selectionMarkerPoints)
     selectionDistanceLine.visible = distance > 1e-9
-    selectionPlaneLine!.visible = planeDistance > 1e-9
-    selectionHeightLine!.visible = height > 1e-9
-    selectionFootMarker!.visible = height > 1e-9
-    if (selectionDistanceLabel === null) return
-    selectionDistanceLabel.position.copy(referencePosition).lerp(selectedPosition, 0.5)
+    selectionPlaneLine.visible = planeDistance > 1e-9
+    selectionHeightLine.visible = selectionFootMarker.visible = height > 1e-9
+    const label = selectionDistanceLabel!
+    label.position.copy(referencePosition).lerp(selectedPosition, 0.5)
     if (!updateDistanceText) return
-    selectionDistanceLabel.measurement!.distancePc = distance
-    selectionDistanceLabel.text.textContent = formatDistance(distance, distanceUnit)
-    selectionDistanceLabel.width = 0
-    selectionDistanceLabel.height = 0
+    label.measurement!.distancePc = distance
+    label.text.textContent = formatDistance(distance, distanceUnit)
+    label.width = 0
+    label.height = 0
     options.onSelectedDistance?.(distance)
     ordinaryLayoutDirty = true
+  }
+
+  function updateGuidesVisible(): void {
+    guides.visible = !observerViewEnabled && selectedIndex >= 0 && mapVisible[selectedIndex] === 1
   }
 
   function applySimulationYears(): void {
@@ -1494,8 +1594,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
     }
     starPositionAttribute.needsUpdate = true
+    baseDistancesFor = null
     if (neighborhood && updateNeighborhoodMembership()) updatePresentation()
-    else updatePointVisibility()
     earthOrbitGroup.position.copy(pickable[sunIndex]!.position)
     oortCloud.sprite.position.copy(earthOrbitGroup.position)
     if (neighborhood) neighborhoodSphere.position.copy(pickable[neighborhood.index]!.position)
@@ -1506,7 +1606,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const updateDistanceText = !simulationPlaying || time - lastSelectionDistanceUpdate >= 250
     updateSelectionGuides(updateDistanceText)
     if (updateDistanceText) lastSelectionDistanceUpdate = time
-    guides.visible = !observerViewEnabled && selectedId !== null && mapVisible[starsById.get(selectedId)!.index] === 1
+    updateGuidesVisible()
     if (!simulationPlaying) ordinaryLayoutDirty = true
     invalidateProjection()
     requestRender()
@@ -1623,7 +1723,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   function resetCadenceSamples(): void {
     refreshSamples = []
-    refreshSamplesRemaining = 20
+    refreshSamplesRemaining = REFRESH_SAMPLE_COUNT
     measuredRefreshRate = null
     previousRafTime = 0
     nextRenderDeadline = 0
@@ -1631,6 +1731,21 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   let presentationHeld = false
   let presentationPending = false
+
+  /** Runs the update with presentation changes held, then applies them in a single pass. */
+  function holdPresentation(update: () => void): void {
+    if (presentationHeld) return update()
+    presentationHeld = true
+    try {
+      update()
+    } finally {
+      presentationHeld = false
+      if (presentationPending) {
+        presentationPending = false
+        updatePresentation()
+      }
+    }
+  }
 
   function updatePresentation(): void {
     if (presentationHeld) {
@@ -1648,11 +1763,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const rankingChanged = baseChanged || rankedSelection !== selectedId || rankedGalaxiesFirst !== galaxyLabelsFirst
     if (baseChanged) {
       stars.forEach((star, index) => {
-        const distancePc = Math.hypot(
-          star.x_pc - visibilityBase.x_pc,
-          star.y_pc - visibilityBase.y_pc,
-          star.z_pc - visibilityBase.z_pc,
-        )
+        const dx = star.x_pc - visibilityBase.x_pc
+        const dy = star.y_pc - visibilityBase.y_pc
+        const dz = star.z_pc - visibilityBase.z_pc
+        const distancePc = Math.sqrt(dx * dx + dy * dy + dz * dz)
         // A shared-position component has no usable viewing distance. Its
         // intrinsic display magnitude also keeps its name in the label budget.
         apparentMagnitudes[index] = (distancePc === 0 || sharesBasePlace(index, visibilityBase)
@@ -1662,20 +1776,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       })
     }
     if (rankingChanged) {
-      rankedCandidates = stars.map((star, index) => ({
-        index,
+      for (let index = 0; index < stars.length; index++) {
         // Extended objects have no point magnitude, so stars fill the budget before them.
-        priority: star.id === selectedId ? 0 : galaxyLabelsFirst && isGalaxy[index] ? 0.5 : isMolecularCloud[index] ? 3
-          : isNebula[index] || isBubble[index] || isGalaxy[index] || isCluster[index] ? 2 : 1,
-        magnitude: apparentMagnitudes[index]!,
-      })).sort(compareMapLabelCandidates)
-      rankedCandidates.forEach(({ index }, rank) => { labelRanks[index] = rank })
+        labelPriorities[index] = index === selectedIndex ? 0 : galaxyLabelsFirst && isGalaxy[index] ? 0.5 : isMolecularCloud[index] ? 3
+          : isNebula[index] || isBubble[index] || isGalaxy[index] || isCluster[index] ? 2 : 1
+      }
+      // Magnitudes change only with the base, which reranks, so apparentMagnitudes stays in step with the order.
+      rankedOrder.sort(compareLabelRanks)
+      for (let rank = 0; rank < rankedOrder.length; rank++) labelRanks[rankedOrder[rank]!] = rank
       rankedBaseId = visibilityBase.id
       rankedSelection = selectedId
       rankedGalaxiesFirst = galaxyLabelsFirst
     }
     const observerIndex = hiddenObserverIndex()
-    const basePosition = visibilityBasePosition()
+    const distances = closeLightOff ? null : closeBaseDistances()
     stars.forEach((star, index) => {
       // A boosted band shows each of its sources wherever the visibility base is: never below the magnitude limit and
       // no fainter than a clear star; brighter sources keep their own brightness.
@@ -1684,7 +1798,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const visibilityTier = sharesBasePlace(index, visibilityBase) ? 'base'
         : mapVisibilityTier(star, visibilityBase, selectedId, stars[referenceIndex]!.id, magnitude, magnitudeLimit)
       const tier = boosted && visibilityTier === 'background' ? 'eligible' : visibilityTier
-      const visible = isObjectMapVisible(
+      const pinned = originAlwaysVisible && index === referenceIndex
+      const visible = pinned || isObjectMapVisible(
         star,
         visibleKeys,
         selectedId,
@@ -1694,44 +1809,44 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         milkyWayVisible,
       ) && neighborhoodInside[index] === 1 && (!objectPredicate || objectPredicate(star, referenceDistancesLy[index]! / LIGHT_YEARS_PER_PARSEC))
         // Objects dark in the band leave the map, except the selection and the origin.
-        && (bandShown[index] === 1 || star.id === selectedId || index === referenceIndex)
+        && (bandShown[index] === 1 || index === selectedIndex || index === referenceIndex)
       tiers[index] = tier
       // Compact objects have no meaningful visual magnitude, so hiding fainter objects keeps them.
-      mapVisible[index] = visible && !(hideFainterObjects && tier === 'background' && !isCompactObject(star)) ? 1 : 0
+      mapVisible[index] = visible && (pinned || !(hideFainterObjects && tier === 'background' && !isCompactObject(star))) ? 1 : 0
       // Painted magnitudes size every object, independent of distance.
-      const paintedMagnitude = starPaints?.[index]!.magnitude
+      const paintedMagnitude = paintAt(index)?.magnitude
       // A star is not seen in its own sky, so from afar the visibility base never shines with its absolute magnitude,
       // which would make Canopus blinding and Sirius dimmer than from Earth (and giants far brighter still in the
       // near infrared). Selected, it takes the selection glow; otherwise it looks as seen from the origin.
       const farBase = tier === 'base' && paintedMagnitude === undefined && closeGains[index] === 1
       const originDistancePc = referenceDistancesLy[index]! / LIGHT_YEARS_PER_PARSEC
       const lightMagnitude = paintedMagnitude !== undefined ? paintedMagnitude : !farBase ? magnitude
-        : star.id !== selectedId && originDistancePc > 0 ? apparentVisualMagnitude(bandMagnitudes[index]!, originDistancePc) ?? Infinity
+        : index !== selectedIndex && originDistancePc > 0 ? apparentVisualMagnitude(bandMagnitudes[index]!, originDistancePc) ?? Infinity
           : bandMagnitudes[index]!
       // Painted sizes encode data, so the brightness preference leaves them alone.
       const haloMagnitude = paintedMagnitude === undefined ? displayMagnitude(lightMagnitude, star, starBrightness) : lightMagnitude
       const background = tier === 'background' && paintedMagnitude === undefined
       const haloEmphasis = starHaloEmphasis(haloMagnitude)
       const diameter = starApparentDiameter(haloMagnitude)
-      coreDiameters.setX(index, background ? 3 : diameter)
+      setAttributeValue(coreDiameters, index, background ? 3 : diameter)
       // Up close, the camera sees the base like any other star.
-      const ownLight = !background && !(farBase && (star.id === selectedId || originDistancePc === 0))
+      const ownLight = !background && !(farBase && (index === selectedIndex || originDistancePc === 0))
       // Light rated from the base leaves the close gain to the shader, which follows the camera every frame.
       const rated = !closeLightOff && visibilityBase === visibilityBaseStar && paintedMagnitude === undefined && !farBase
         && magnitude === apparentMagnitudes[index]
       const flux = ownLight && haloMagnitude !== null && Number.isFinite(haloMagnitude) ? 10 ** (-0.4 * haloMagnitude) : 0
-      starFluxes.setX(index, rated ? flux / closeGains[index]! : flux)
-      ratedDistances.setX(index, rated ? closeBaseDistance(index, basePosition) : 0)
-      coreEmphases.setX(index, haloEmphasis)
-      selectionEmphases.setX(index, star.id === selectedId ? 1 : 0)
-      haloOpacities.setX(index, background ? 0 : starHaloOpacity(haloMagnitude, star.id === selectedId))
-      haloDiameters.setX(index, starHaloDiameter(haloMagnitude) * Math.sqrt(diameter / STAR_DIAMETER_PX))
+      setAttributeValue(starFluxes, index, rated ? flux / closeGains[index]! : flux)
+      setAttributeValue(ratedDistances, index, rated ? distances![index]! : 0)
+      setAttributeValue(coreEmphases, index, haloEmphasis)
+      setAttributeValue(selectionEmphases, index, index === selectedIndex ? 1 : 0)
+      setAttributeValue(haloOpacities, index, background ? 0 : starHaloOpacity(haloMagnitude, index === selectedIndex))
+      setAttributeValue(haloDiameters, index, starHaloDiameter(haloMagnitude, diameter))
     })
     // The selected object and the origin always stay drawn, even inside a collapsed blob or the faded catalog.
     const faintShown = faintBlobs.map(() => false)
     let faintHiddenCount = 0
-    stars.forEach((star, index) => {
-      const kept = mapVisible[index] === 1 && star.id !== selectedId && index !== referenceIndex
+    stars.forEach((_, index) => {
+      const kept = mapVisible[index] === 1 && index !== selectedIndex && index !== referenceIndex
       const blob = faintBlobOf[index]!
       const faded = kept && catalogLod === 'gone' && !isGalaxy[index]
       if (kept && blob >= 0 && !faded) faintShown[blob] = true
@@ -1740,58 +1855,51 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     })
     faintClouds.setShown(faintShown)
     setData(labelLayer, 'faintCloudHiddenCount', String(faintHiddenCount))
+    const shown = (index: number) => mapVisible[index] === 1 && !faintHidden[index] && index !== observerIndex
     if (nebulaLayer) {
-      nebulaLayer.setVisible(nebulaIndices.map((index) => mapVisible[index] === 1 && !faintHidden[index] && index !== observerIndex))
+      nebulaLayer.setVisible(nebulaIndices.map(shown))
       labelLayer.dataset.nebulaPuffCount = String(nebulaLayer.puffCount())
     }
     if (molecularCloudLayer) {
-      molecularCloudLayer.setVisible(molecularCloudIndices.map((index) => mapVisible[index] === 1 && !faintHidden[index] && index !== observerIndex))
+      molecularCloudLayer.setVisible(molecularCloudIndices.map(shown))
       labelLayer.dataset.molecularCloudPuffCount = String(molecularCloudLayer.instanceCount())
     }
-    if (galacticCenter) {
-      const shown = (index: number) => mapVisible[index] === 1 && !faintHidden[index] && index !== observerIndex
-      galacticCenter.setVisible(shown(galacticCenterIndex), new Set(galacticCenterStars.filter(shown).map((index) => stars[index]!.id)))
-    }
-    clusterLayer?.setVisible(clusterIndices.map((index) => mapVisible[index] === 1 && !faintHidden[index] && index !== observerIndex))
+    galacticCenter?.setVisible(shown(galacticCenterIndex), new Set(galacticCenterStars.filter(shown).map((index) => stars[index]!.id)))
+    clusterLayer?.setVisible(clusterIndices.map(shown))
     if (bubbleLayer) {
-      const bubbleVisibility = bubbleIndices.map((index) => mapVisible[index] === 1 && !faintHidden[index] && index !== observerIndex)
+      const bubbleVisibility = bubbleIndices.map(shown)
       bubbleLayer.setVisible(bubbleVisibility)
       labelLayer.dataset.bubbleVisibleCount = String(bubbleVisibility.filter(Boolean).length)
     }
-    coreDiameters.needsUpdate = true
-    starFluxes.needsUpdate = true
-    ratedDistances.needsUpdate = true
     collectAdaptingStars()
     if (starStyle === 'realistic') {
       for (let index = 0; index < stars.length; index++) {
-        coreDrawBrightness[index] = stars[index]!.id === selectedId ? Infinity
+        coreDrawBrightness[index] = index === selectedIndex ? Infinity
           : starFluxes.getX(index) * (ratedDistances.getX(index) > 0 ? closeGains[index]! : 1)
       }
       coreDrawOrder.sort((first, second) => coreDrawBrightness[first]! - coreDrawBrightness[second]! || first - second)
       coreOrderDirty = true
     }
-    coreEmphases.needsUpdate = true
-    selectionEmphases.needsUpdate = true
-    haloOpacities.needsUpdate = true
-    haloDiameters.needsUpdate = true
     updatePointVisibility()
     updateEarthOrbitVisibility()
-    guides.visible = !observerViewEnabled && selectedId !== null && mapVisible[starsById.get(selectedId)!.index] === 1
+    updateGuidesVisible()
     rankedNameGroups = []
-    for (const candidate of rankedCandidates) {
-      if (candidate.index === observerIndex || !componentVisible[candidate.index] || !mapVisible[candidate.index] || faintHidden[candidate.index] || tiers[candidate.index] === 'background') continue
-      if (catalogLod !== 'full' && !isGalaxy[candidate.index] && candidate.priority !== 0) continue
+    for (const index of rankedOrder) {
+      if (index === observerIndex || !componentVisible[index] || !mapVisible[index] || faintHidden[index] || tiers[index] === 'background') continue
+      const priority = labelPriorities[index]!
+      if (catalogLod !== 'full' && !isGalaxy[index] && priority !== 0) continue
+      const magnitude = apparentMagnitudes[index]!
       const group = rankedNameGroups.at(-1)
-      if (!group || candidate.priority !== group.priority || candidate.magnitude !== group.magnitude) {
-        rankedNameGroups.push({ priority: candidate.priority, magnitude: candidate.magnitude, indices: [candidate.index] })
-      } else group.indices.push(candidate.index)
+      if (!group || priority !== group.priority || magnitude !== group.magnitude) {
+        rankedNameGroups.push({ priority, magnitude, indices: [index] })
+      } else group.indices.push(index)
     }
     invalidateProjection()
   }
 
   function updateStarColors(): void {
     stars.forEach((star, index) => {
-      const painted = starPaints?.[index]!.color ?? bandColors[index]
+      const painted = paintAt(index)?.color ?? bandColors[index]
       const color = painted ?? starDisplayColor(star, starColorMode)
       starColors[index] = color
       starColorStyles[index] = color.getStyle()
@@ -1808,10 +1916,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const observerIndex = hiddenObserverIndex()
     for (let index = 0; index < stars.length; index++) {
       nextCoreEnabled[index] = componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex
-        && !isNebula[index] && !isMolecularCloud[index] && !isBubble[index] && !isGalaxy[index] && !isCluster[index] && !isGalacticCenterDrawn[index] ? 1 : 0
-    }
-    for (let index = 0; index < stars.length; index++) {
-      nextHaloEnabled[index] = starStyle === 'exaggerated' && nextCoreEnabled[index] && (tiers[index] !== 'background' || starPaints?.[index]!.magnitude !== undefined) ? 1 : 0
+        && !isExtended[index] && !isGalacticCenterDrawn[index] ? 1 : 0
+      nextHaloEnabled[index] = starStyle === 'exaggerated' && nextCoreEnabled[index] && (tiers[index] !== 'background' || paintAt(index)?.magnitude !== undefined) ? 1 : 0
     }
     // Keep the index buffers on the GPU until drawable membership changes.
     if (!pointVisibilityInitialized || coreOrderDirty || nextCoreEnabled.some((enabled, index) => enabled !== coreEnabled[index])) {
@@ -1838,9 +1944,32 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     pointVisibilityInitialized = true
   }
 
-  function makeMeasurement(position: Vector3, distancePc: number, className: string, suffix = ''): MapLabel {
-    const label = makeLabel(position, `${formatDistance(distancePc, distanceUnit)}${suffix}`, className)
-    label.measurement = { distancePc, suffix }
+  /** Rings the drawn objects the predicate keeps, skipping the selection's own ring and every shown futuristic name. */
+  function updateRings(): void {
+    const observerIndex = hiddenObserverIndex()
+    for (let index = 0; index < stars.length; index++) {
+      nextRingEnabled[index] = componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex && index !== selectedIndex ? 1 : 0
+    }
+    // The origin stays drawn even where the predicate rejects it.
+    if (nextRingEnabled[referenceIndex] && !objectPredicate!(stars[referenceIndex]!, 0)) nextRingEnabled[referenceIndex] = 0
+    if (futuristicLabels) {
+      for (const [index, label] of activeStarLabels) if (!label.anchor.hidden && !label.text.hidden) nextRingEnabled[index] = 0
+    }
+    if (nextRingEnabled.every((enabled, index) => enabled === ringEnabled[index])) return
+    ringEnabled.set(nextRingEnabled)
+    let count = 0
+    for (let index = 0; index < stars.length; index++) {
+      if (ringEnabled[index]) ringIndices.setX(count++, index)
+    }
+    ringIndices.needsUpdate = true
+    ringGeometry.setDrawRange(0, count)
+    setData(labelLayer, 'ringCount', String(count))
+  }
+
+  /** The selection's distance label; updateSelectionGuides() fills in its text. */
+  function makeMeasurement(position: Vector3): MapLabel {
+    const label = makeLabel(position, '', 'dimension-label distance-label')
+    label.measurement = { distancePc: 0 }
     label.anchor.style.zIndex = '0'
     // Keep DOM sizing/collision bounds; the visible text uses the scene's depth buffer.
     label.text.style.opacity = '0'
@@ -1869,8 +1998,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return index !== observerIndex && !!mapVisible[index] && !!componentVisible[index] && !faintHidden[index]
   }
 
+  /** Callers outside the frame must update the camera's matrices first; the frame already has. */
   function refreshProjectionCache(): void {
-    camera.updateMatrixWorld()
     if (viewportDirty || !projectionViewport) {
       projectionViewport = canvas.getBoundingClientRect()
       viewportDirty = false
@@ -1892,7 +2021,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (!projectWorldPointInto(position, viewProjection, viewport, clipPoint, projected)) continue
       projected.visible = true
       // Draw the default representative and any explicitly selected companion.
-      if (coreEnabled[index] || isNebula[index] || isMolecularCloud[index] || isBubble[index] || isGalaxy[index] || isCluster[index] || isGalacticCenterDrawn[index]) projectedPickables.push(projected)
+      if (coreEnabled[index] || isExtended[index] || isGalacticCenterDrawn[index]) projectedPickables.push(projected)
       if (!motionArrowsVisible) continue
       const motion = motions[index]
       if (!motion || tiers[index] === 'background') continue
@@ -1910,7 +2039,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     if (projectionDirty) refreshProjectionCache()
     const viewport = projectionViewport!
-    const selectedIndex = selectedId ? starsById.get(selectedId)!.index : -1
     const placements = arrowPlacements.array as Float32Array
     const shapes = arrowShapes.array as Float32Array
     const colors = arrowColors.array as Float32Array
@@ -1985,7 +2113,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         return {
           id: stars[index]!.id,
           mode: motions[index]!.mode,
-          selected: index === (selectedId ? starsById.get(selectedId)!.index : -1),
+          selected: index === selectedIndex,
           opacity: colors[slot * 4 + 3]!,
           color: starColorStyles[index]!,
           projectedDistance: length + MOTION_ARROW_TAIL_OFFSET_PX,
@@ -2002,11 +2130,34 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     },
   })
 
+  // Placement tests are created once; updateLabels() sets their inputs before each name, so no closures per name.
+  let selectedPlacementClipped = false
+  function selectedPlacementBlocked(candidate: LabelRect): boolean {
+    for (const obstacle of selectedLabelObstacles) if (overlaps(candidate, obstacle)) return true
+    if (selectedPlacementClipped) for (const obstacle of obstacleBounds) if (overlaps(candidate, obstacle.bounds)) return true
+    return false
+  }
+  let placementRect: LabelRect = { left: 0, top: 0, right: 0, bottom: 0 }
+  let placementGap = 0
+  let placementDepth = 0
+  let placementCoverableMagnitude = 0
+  const placementOverlaps = (obstacle: LabelRect) => overlaps(placementRect, obstacle, placementGap)
+  // A name may cover much fainter dots, so a bright star in a dense field still gets one.
+  const placementCovers = (obstacle: { depth: number; magnitude: number; bounds: LabelRect }) =>
+    obstacle.depth <= placementDepth && obstacle.magnitude < placementCoverableMagnitude && overlaps(placementRect, obstacle.bounds, placementGap)
+  function ordinaryPlacementBlocked(rectangle: LabelRect, gap: number): boolean {
+    const viewport = projectionViewport!
+    if (rectangle.left < viewport.left + 12 || rectangle.right > viewport.right - 12 ||
+      rectangle.top < viewport.top + 12 || rectangle.bottom > viewport.bottom - 12) return true
+    placementRect = rectangle
+    placementGap = gap
+    return blocked.queryAny(rectangle, placementOverlaps) || starObstacles.queryAny(rectangle, placementCovers)
+  }
+
   /** Returns whether ordinary names were laid out (and reserved in `blocked`) this frame. */
   function updateLabels(time: number): boolean {
     if (projectionDirty) refreshProjectionCache()
     const viewport = projectionViewport!
-    const selectedIndex = selectedId ? starsById.get(selectedId)!.index : -1
     const selectedLabelVisible = selectedIndex >= 0 && selectedIndex !== hiddenObserverIndex()
     // A ship's label setting replaces the name budget: none, only the selection, or the usual limit.
     const nameLimit = spaceshipLabels === 'all' ? labelLimit : 0
@@ -2038,13 +2189,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (selectedLabelVisible) budgetedNameIndices.add(selectedIndex)
       labelsChanged = syncStarLabels(budgetedNameIndices, starLabels)
     }
-    setData(labelLayer, 'nameBudget', String(labelLimit))
     let labelSizesChanged = false
     if (labelSizesDirty) {
-      for (const label of [...axisLabels, ...starLabelPool, ...measurementLabels]) {
+      for (const label of [...axisLabels, ...starLabelPool]) {
         label.width = 0
         label.height = 0
       }
+      if (selectionDistanceLabel) selectionDistanceLabel.width = selectionDistanceLabel.height = 0
       starLabelWidths.fill(0)
       starLabelHeights.fill(0)
       labelSizesDirty = false
@@ -2052,7 +2203,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     labelsToMeasure.length = 0
     for (const label of axisLabels) if (label.width === 0 || label.height === 0) labelsToMeasure.push(label)
-    for (const label of measurementLabels) if (label.width === 0 || label.height === 0) labelsToMeasure.push(label)
+    if (selectionDistanceLabel && (selectionDistanceLabel.width === 0 || selectionDistanceLabel.height === 0)) labelsToMeasure.push(selectionDistanceLabel)
     // Every active star label is budgeted; a zero limit keeps only a visible selected anchor.
     if (namesShown) {
       for (const label of starLabels) if (label.width === 0 || label.height === 0) labelsToMeasure.push(label)
@@ -2097,7 +2248,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       solarSystemSky.group.position.copy(pickable[sunIndex]!.position)
       for (const bounds of solarSystemSky.updateView(camera, viewProjection, viewport, renderHeight, renderer.getPixelRatio())) blocked.insert(bounds, bounds)
     }
-    measurementPlacements.clear()
     const measurementStart = projections[referenceIndex]!
     const measurementEnd = selectedIndex >= 0 ? projections[selectedIndex]! : undefined
     const measurementVisible = measurementStart.visible && measurementEnd?.visible === true
@@ -2107,11 +2257,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const measurementDepth = measurementVisible
       ? 2 / (1 / measurementStart.depth + 1 / measurementEnd!.depth) : 0
     distanceLabel.mesh.visible = false
-    for (const label of measurementLabels) {
-      measurementPlacements.set(label, measurementVisible ? centeredForegroundLabelBounds(
-        { x: measurementCenterX, y: measurementCenterY }, label.width, label.height, viewport,
-      ) : null)
-    }
+    const measurementPlacement = measurementVisible && selectionDistanceLabel ? centeredForegroundLabelBounds(
+      { x: measurementCenterX, y: measurementCenterY }, selectionDistanceLabel.width, selectionDistanceLabel.height, viewport,
+    ) : null
     selectedLabelObstacles.length = 0
     for (const obstacle of obstacles) {
       if (obstacle.blocksSelected) selectedLabelObstacles.push(obstacle.bounds)
@@ -2134,7 +2282,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       starObstacles.clear()
       const radius = STAR_DIAMETER_PX / 2
       for (const projected of projectedPickables) {
-        if (isNebula[projected.index] || isMolecularCloud[projected.index] || isBubble[projected.index] || isGalaxy[projected.index] || isCluster[projected.index] || !starBlocksLabels(tiers[projected.index]!)) continue
+        if (isExtended[projected.index] || tiers[projected.index] === 'background') continue
         const obstacle = starObstacleEntries[projected.index]!
         obstacle.depth = projected.depth
         obstacle.magnitude = apparentMagnitudes[projected.index]!
@@ -2164,7 +2312,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     // Reserve the selected name first, including its enlarged offscreen form.
     // Otherwise ordinary names can make it oscillate between free positions.
     if (selectedLabel) orderedLabels.push(selectedLabel)
-    for (const label of measurementLabels) orderedLabels.push(label)
+    if (selectionDistanceLabel) orderedLabels.push(selectionDistanceLabel)
     for (const label of otherStarLabels) orderedLabels.push(label)
     for (const label of orderedLabels) {
       if (label.index !== undefined && !mapVisible[label.index]) {
@@ -2172,7 +2320,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         continue
       }
       if (label.measurement) {
-        const placement = measurementPlacements.get(label) ?? null
+        const placement = measurementPlacement
         setHidden(label.anchor, !placement)
         if (!placement) continue
         setTransform(label.anchor, `translate(${measurementCenterX - viewport.left}px, ${measurementCenterY - viewport.top}px)`)
@@ -2202,55 +2350,49 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const width = label.width * labelScale
       const height = label.height * labelScale
       if (foreground) {
-        const clamp = (left: number, top: number): LabelRect => {
-          left = Math.max(viewport.left + 12, Math.min(left, viewport.right - width - 12))
-          top = Math.max(viewport.top + 12, Math.min(top, viewport.bottom - height - 12))
-          return { left, top, right: left + width, bottom: top + height }
-        }
-        const candidates = ordinaryLabelCandidates(anchor, width, height).map((candidate) => ({
-          ...clamp(candidate.left, candidate.top), placement: candidate.placement,
-        }))
-        const placementBlocked = (candidate: LabelRect): boolean =>
-          selectedLabelObstacles.some((obstacle) => overlaps(candidate, obstacle)) ||
-          (clippedForeground && obstacles.some((obstacle) => overlaps(candidate, obstacle.bounds)))
-        let placement = chooseOrdinaryLabelPlacement(candidates, label.placement, placementBlocked)
+        const candidates = label.candidates = ordinaryLabelCandidates(anchor, width, height, label.candidates, futuristicLabels)
+        for (const candidate of candidates) clampLabelRect(candidate, candidate.left, candidate.top, width, height, viewport)
+        selectedPlacementClipped = clippedForeground
+        let placement = chooseOrdinaryLabelPlacement(candidates, label.placement, selectedPlacementBlocked)
         if (!placement && clippedForeground) {
           // At a scene corner all four clamped positions can sit under a
           // control panel. Move along the edge to keep the selected name clear.
           const nearby = candidates.find((candidate) => candidate.placement === label.placement) ?? candidates[0]!
+          const alternative = (left: number, top: number): OrdinaryLabelCandidate =>
+            clampLabelRect({ placement: nearby.placement, left: 0, top: 0, right: 0, bottom: 0 }, left, top, width, height, viewport)
           const alternatives = selectedLabelObstacles.flatMap((obstacle) => [
-            { ...clamp(nearby.left, obstacle.bottom + 12), placement: nearby.placement },
-            { ...clamp(nearby.left, obstacle.top - height - 12), placement: nearby.placement },
-            { ...clamp(obstacle.right + 12, nearby.top), placement: nearby.placement },
-            { ...clamp(obstacle.left - width - 12, nearby.top), placement: nearby.placement },
+            alternative(nearby.left, obstacle.bottom + 12),
+            alternative(nearby.left, obstacle.top - height - 12),
+            alternative(obstacle.right + 12, nearby.top),
+            alternative(obstacle.left - width - 12, nearby.top),
           ])
           alternatives.sort((first, second) =>
             Math.hypot(first.left - nearby.left, first.top - nearby.top) -
             Math.hypot(second.left - nearby.left, second.top - nearby.top))
-          placement = alternatives.find((candidate) => !placementBlocked(candidate)) ?? null
+          placement = alternatives.find((candidate) => !selectedPlacementBlocked(candidate)) ?? null
         }
         placement ??=
           candidates.find((candidate) => candidate.placement === label.placement) ?? candidates[0]!
         label.placement = placement.placement
+        if (futuristicLabels) {
+          // A name pushed off its corner by the viewport edge or a panel no longer lines up with a leader.
+          const slot = clippedForeground ? -1 : candidates.indexOf(placement)
+          const free = slot >= 0 ? (leaderCandidates = ordinaryLabelCandidates(anchor, width, height, leaderCandidates, true))[slot]! : null
+          if (free && free.left === placement.left && free.top === placement.top) setData(label.anchor, 'leader', placement.placement)
+          else if (label.anchor.dataset.leader !== undefined) delete label.anchor.dataset.leader
+        }
         setTransform(label.text, `translate(${placement.left - anchor.x}px, ${placement.top - anchor.y}px) scale(${labelScale})`)
         setHidden(label.text, false)
         blocked.insert(placement, placement)
         continue
       }
-      // A name may cover much fainter dots, so a bright star in a dense field still gets one.
-      const coverableMagnitude = apparentMagnitudes[label.index!]! + LABEL_COVERS_FAINTER_MAG
-      const placement = chooseOrdinaryLabelPlacement(
-        ordinaryLabelCandidates(anchor, width, height),
-        label.placement,
-        (rectangle, gap) =>
-          rectangle.left < viewport.left + 12 || rectangle.right > viewport.right - 12 ||
-          rectangle.top < viewport.top + 12 || rectangle.bottom > viewport.bottom - 12 ||
-          blocked.queryAny(rectangle, (obstacle) => overlaps(rectangle, obstacle, gap)) ||
-          starObstacles.queryAny(rectangle, (obstacle) =>
-            obstacle.depth <= projected!.depth && obstacle.magnitude < coverableMagnitude && overlaps(rectangle, obstacle.bounds, gap)),
-      )
+      placementDepth = projected!.depth
+      placementCoverableMagnitude = apparentMagnitudes[label.index!]! + LABEL_COVERS_FAINTER_MAG
+      label.candidates = ordinaryLabelCandidates(anchor, width, height, label.candidates, futuristicLabels)
+      const placement = chooseOrdinaryLabelPlacement(label.candidates, label.placement, ordinaryPlacementBlocked)
       if (placement) {
         label.placement = placement.placement
+        if (futuristicLabels) setData(label.anchor, 'leader', placement.placement)
         setTransform(label.text, `translate(${placement.left - anchor.x}px, ${placement.top - anchor.y}px)`)
         blocked.insert(placement, placement)
       }
@@ -2267,33 +2409,38 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return layoutOrdinaryLabels
   }
 
-  function select(id: string | null, focus = true): void {
-    const star = id === null ? undefined : starsById.get(id)?.star
-    if (id !== null && !star) return
+  /** Ends any focus animation and orbit damping before the camera is placed directly. */
+  function stopCameraMotion(): void {
     focusTransition = null
     controlsInteracting = false
     controlsSettling = false
-    const previousSelectedId = selectedId
+  }
+
+  function select(id: string | null, focus = true): void {
+    const entry = id === null ? undefined : starsById.get(id)
+    if (id !== null && !entry) return
+    const star = entry?.star
+    stopCameraMotion()
+    const previousSelectedIndex = selectedIndex
     selectedId = id
+    selectedIndex = entry?.index ?? -1
     molecularCloudLayer?.setSelected(id)
     bubbleLayer?.setSelected(id)
     galacticCenter?.setSelected(id)
     obstacleBoundsDirty = true
-    if (star && (!star.cluster || glowOnlyClusters.has(star.id)) && !observerViewEnabled && !visibilityLocked) visibilityBaseStar = star
+    if (star && (!star.cluster || glowOnlyClusters.has(star.id)) && !observerViewEnabled && !visibilityLocked) {
+      visibilityBaseStar = star
+      visibilityBaseIndex = selectedIndex
+    }
     updatePresentation()
-    disposeGeometry(guides)
-    guides.clear()
-    measurementLabels.forEach((label) => label.anchor.remove())
-    measurementLabels = []
-    distanceLabel.mesh.visible = false
-    selectionDistanceLine = null
-    selectionPlaneLine = null
-    selectionHeightLine = null
-    selectionFootMarker = null
+    for (const line of selectionLines) line.visible = false
+    selectionGuidesShown = false
+    selectionDistanceLabel?.anchor.remove()
     selectionDistanceLabel = null
+    distanceLabel.mesh.visible = false
     // Only the selected name's heavier style changes a label size.
-    for (const changedId of [previousSelectedId, id]) {
-      if (changedId !== null) invalidateStarLabelSize(starsById.get(changedId)!.index)
+    for (const changedIndex of [previousSelectedIndex, selectedIndex]) {
+      if (changedIndex >= 0) invalidateStarLabelSize(changedIndex)
     }
     requestRender()
     if (!star) {
@@ -2301,25 +2448,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       captureFollowTarget()
       return
     }
-    const selectedIndex = starsById.get(star.id)!.index
-    const measureIndex = distanceReferenceIndex()
-    if (selectedIndex !== measureIndex) {
-      const referencePosition = pickable[measureIndex]!.position
-      const selectedPosition = pickable[selectedIndex]!.position
-      setSelectionGuidePoints(referencePosition, selectedPosition)
-      const distance = referencePosition.distanceTo(selectedPosition)
+    if (selectedIndex !== distanceReferenceIndex()) {
       if (!observerViewEnabled) {
-        selectionDistanceLine = lineBetween(selectionDistancePoints, 0xe7a05b)
-        selectionPlaneLine = lineBetween(selectionPlanePoints, 0x79634d, true)
-        selectionHeightLine = lineBetween(selectionHeightPoints, 0xe7a05b, true)
-        selectionFootMarker = lineBetween(selectionMarkerPoints, 0xe7a05b)
-        guides.add(selectionDistanceLine, selectionPlaneLine, selectionHeightLine, selectionFootMarker)
-        selectionDistanceLabel = makeMeasurement(
-          selectionMidpoint.copy(referencePosition).lerp(selectedPosition, 0.5),
-          distance,
-          'dimension-label distance-label',
-        )
-        measurementLabels.push(selectionDistanceLabel)
+        selectionGuidesShown = true
+        selectionDistanceLabel = makeMeasurement(selectionMidpoint)
       }
       updateSelectionGuides(true)
       lastSelectionDistanceUpdate = performance.now()
@@ -2335,7 +2467,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       return
     }
     if (focus && star.galaxy) extendReach(camera.position.distanceTo(pickable[selectedIndex]!.position))
-    if (focus) focusFromCamera(pickable[starsById.get(star.id)!.index]!.position.clone())
+    if (focus) focusFromCamera(pickable[selectedIndex]!.position.clone())
     if (home && !focus) fitHome()
     else resize()
     captureFollowTarget(focus ? 'star' : undefined)
@@ -2371,20 +2503,23 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     camera.updateProjectionMatrix()
   }
 
+  /** The camera distance that frames a sphere of the radius, at least 0.75 pc, with a margin. */
+  function fitDistance(radius: number): number {
+    const verticalAngle = camera.fov * Math.PI / 360
+    const fitAngle = Math.min(verticalAngle, Math.atan(Math.tan(verticalAngle) * camera.aspect))
+    return Math.max(radius, 0.75) / Math.sin(fitAngle) * 1.6
+  }
+
   function fitHome(): void {
     homeBounds.makeEmpty()
     pickable.forEach(({ position }, index) => {
       if (!mapVisible[index] || isGalaxy[index]) return
       homeBounds.expandByPoint(position)
-      expandBoxByMolecularCloudBounds(homeBounds, stars[index]!)
-      expandBoxByBubbleBounds(homeBounds, stars[index]!)
+      expandBoxByExtent(homeBounds, stars[index]!)
     })
     if (homeBounds.isEmpty()) homeBounds.expandByPoint(origin)
     homeBounds.getBoundingSphere(homeSphere)
-    homeSphere.radius = Math.max(homeSphere.radius, 0.75)
-    const verticalAngle = camera.fov * Math.PI / 360
-    const fitAngle = Math.min(verticalAngle, Math.atan(Math.tan(verticalAngle) * camera.aspect))
-    const distance = Math.min(controls.maxDistance, homeSphere.radius / Math.sin(fitAngle) * 1.6)
+    const distance = Math.min(controls.maxDistance, fitDistance(homeSphere.radius))
     controls.target.copy(homeSphere.center)
     camera.position.copy(homeSphere.center).addScaledVector(homeDirection, distance)
     camera.lookAt(controls.target)
@@ -2397,22 +2532,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function fitResetView(): void {
     homeBounds.makeEmpty()
     homeBounds.expandByPoint(pickable[referenceIndex]!.position)
-    const selected = selectedId === null ? undefined : starsById.get(selectedId)
-    if (selected && selected.index !== referenceIndex) {
-      homeBounds.expandByPoint(pickable[selected.index]!.position)
-      expandBoxByMolecularCloudBounds(homeBounds, selected.star)
-      expandBoxByBubbleBounds(homeBounds, selected.star)
-      const galaxy = selected.star.galaxy
-      if (galaxy) homeBounds.expandByPoint(galaxyPoint.copy(pickable[selected.index]!.position).addScalar(galaxy.model_radius_pc))
-        .expandByPoint(galaxyPoint.copy(pickable[selected.index]!.position).addScalar(-galaxy.model_radius_pc))
+    const fitsSelection = selectedIndex >= 0 && selectedIndex !== referenceIndex
+    const galaxy = fitsSelection ? stars[selectedIndex]!.galaxy : undefined
+    if (fitsSelection) {
+      const position = pickable[selectedIndex]!.position
+      homeBounds.expandByPoint(position)
+      expandBoxByExtent(homeBounds, stars[selectedIndex]!)
+      if (galaxy) homeBounds.expandByPoint(galaxyPoint.copy(position).addScalar(galaxy.model_radius_pc))
+        .expandByPoint(galaxyPoint.copy(position).addScalar(-galaxy.model_radius_pc))
     }
     homeBounds.getBoundingSphere(homeSphere)
     let distance = 50 / LIGHT_YEARS_PER_PARSEC
-    if (selected && selected.index !== referenceIndex) {
-      const verticalAngle = camera.fov * Math.PI / 360
-      const fitAngle = Math.min(verticalAngle, Math.atan(Math.tan(verticalAngle) * camera.aspect))
-      distance = Math.max(homeSphere.radius, 0.75) / Math.sin(fitAngle) * 1.6
-      if (selected.star.galaxy) extendReach(distance)
+    if (fitsSelection) {
+      distance = fitDistance(homeSphere.radius)
+      if (galaxy) extendReach(distance)
       distance = Math.min(controls.maxDistance, distance)
     }
     controls.target.copy(homeSphere.center)
@@ -2430,8 +2563,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (enabled === observerViewEnabled && (!enabled || anchor?.index === observerViewAnchorIndex)) return observerViewEnabled
     const modeChanged = enabled !== observerViewEnabled
     // Observing from another object than the selection turns to the selection.
-    const selected = selectedId === null ? undefined : starsById.get(selectedId)
-    const focus = animate && anchor && selected && selected.index !== anchor.index ? pickable[selected.index]!.position : null
+    const focus = animate && anchor && selectedIndex >= 0 && selectedIndex !== anchor.index ? pickable[selectedIndex]!.position : null
     // Standing on Earth faces the equator once per entry, unless turning to the selection; later hours, latitudes
     // and dates keep the chosen direction. Restored views, which arrive without a flight, keep theirs from the start.
     if (modeChanged) observerFacingPending = enabled && animate && !focus
@@ -2456,10 +2588,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (modeChanged) configureObserverControls(enabled)
     container.dataset.observerView = String(enabled)
     canvas.classList.toggle('is-observer-view', enabled)
-    focusTransition = null
-    controlsInteracting = false
-    controlsSettling = false
-    if (anchor) visibilityBaseStar = anchor.star
+    stopCameraMotion()
+    if (anchor) {
+      visibilityBaseStar = anchor.star
+      visibilityBaseIndex = anchor.index
+    }
     select(selectedId, false)
     if (anchor) {
       placeObserverCamera(anchor.index, focus ?? undefined)
@@ -2498,9 +2631,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   function rollObserverView(direction: 'counterclockwise' | 'center' | 'clockwise'): void {
     if (!observerViewEnabled || observerViewAnchorIndex === null) return
-    focusTransition = null
-    controlsInteracting = false
-    controlsSettling = false
+    stopCameraMotion()
     if (direction === 'center') {
       observerUp.copy(observerFrameUp)
       setOrbitUp(observerUp)
@@ -2542,9 +2673,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     // Standing on Earth moves the Moon by its parallax.
     updateSolarSystemSky()
     if (!observerViewEnabled || observerViewAnchorIndex === null) return
-    focusTransition = null
-    controlsInteracting = false
-    controlsSettling = false
+    stopCameraMotion()
     setOrbitUp(observerUp)
     if (frame && observerFacingPending) faceObserverEquator(frame.latitude)
     applyObserverRollFrame()
@@ -2573,10 +2702,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   function reset(): void {
     if (observerViewEnabled || spaceshipCockpit || spaceshipFlight?.boarding) return
-    focusTransition = null
+    stopCameraMotion()
     spaceshipFlight = null
-    controlsInteracting = false
-    controlsSettling = false
     controls.reset()
     fitResetView()
     resize()
@@ -2591,9 +2718,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const direction = view === 'top' ? new Vector3(0, 1, 0)
       : view === 'side' ? new Vector3(1, 0, 0)
         : new Vector3(0, 0, 1)
-    focusTransition = null
-    controlsInteracting = false
-    controlsSettling = false
+    stopCameraMotion()
     home = false
     // Clear any remaining orbit/pan damping before applying the new direction.
     applyFocusTarget(target, camera.position.clone())
@@ -2609,7 +2734,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const width = container.clientWidth
     const height = container.clientHeight
     if (!width || !height) return
-    const nextDisplayPixelRatio = window.devicePixelRatio || 1
+    const nextDisplayPixelRatio = window.devicePixelRatio
     const pixelRatio = renderPixelRatio(nextDisplayPixelRatio, powerSavingMode)
     molecularCloudLayer?.setMultisampling(renderMultisampling(nextDisplayPixelRatio, powerSavingMode))
     const sizeChanged = width !== renderWidth || height !== renderHeight
@@ -2648,10 +2773,18 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     ordinaryLayoutDirty = true
   }
 
+  /** Screen pixels per world unit at depth 1, for a viewport of the given height. */
+  function pixelsPerUnitAtUnitDepth(height: number): number {
+    return camera.projectionMatrix.elements[5]! * 0.5 * height
+  }
+
   const events = new AbortController()
   const gesture = new TapGesture()
   function pick(event: PointerPosition & { pointerType?: string }, refreshStale: boolean): string | null {
-    if (refreshStale && projectionDirty) refreshProjectionCache()
+    if (refreshStale && projectionDirty) {
+      camera.updateMatrixWorld()
+      refreshProjectionCache()
+    }
     if (!projectionViewport || projectionDirty) return null
     if (projectionGridDirty) {
       projectionGrid.clear()
@@ -2675,7 +2808,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const star = projections[index]!
     const directHit = Math.min(radius / 2, Math.max(radius / 4, coreDiameters.getX(index) / 2))
     if (Math.hypot(event.clientX - star.x, event.clientY - star.y) <= directHit) return null
-    const projectionScale = camera.projectionMatrix.elements[5]! * 0.5 * viewport.height
+    const projectionScale = pixelsPerUnitAtUnitDepth(viewport.height)
     for (let order = 0; order < clusterIndices.length; order++) {
       const clusterIndex = clusterIndices[order]!
       const projected = projections[clusterIndex]!
@@ -2708,7 +2841,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function pickExtendedVolume(event: PointerPosition, viewport: DOMRect): string | null {
     let picked: string | null = null
     let nearestDepth = Infinity
-    const projectionScale = camera.projectionMatrix.elements[5]! * 0.5 * viewport.height
+    const projectionScale = pixelsPerUnitAtUnitDepth(viewport.height)
     const hits: { id: string; depth: number; radius: number }[] = []
     let rayReady = false
     const aim = () => {
@@ -2895,7 +3028,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     if (previousRafTime > 0 && refreshSamplesRemaining > 0) {
       refreshSamples.push(time - previousRafTime)
-      if (refreshSamples.length > 30) refreshSamples.shift()
       refreshSamplesRemaining--
       const estimate = estimateRefreshRate(refreshSamples)
       if (estimate !== null && targetRenderFps(false, measuredRefreshRate) !== targetRenderFps(false, estimate)) {
@@ -2926,7 +3058,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     // Playback can outpace the render cadence; apply only the latest time on drawn frames.
     if (simulationPending) applySimulationYears()
     sceneDirty = false
-    const elapsedMs = lastRenderTime > 0 ? time - lastRenderTime : 1000 / 60
+    const elapsedMs = lastRenderTime > 0 ? Math.min(time - lastRenderTime, 100) : 1000 / 60
     lastRenderTime = time
     let continueRendering = false
     if (focusTransition) {
@@ -2940,8 +3072,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
       else continueRendering = true
     } else if (spaceshipFlight) {
-      const progress = Math.min(1, Math.max(0, (time - spaceshipFlight.started) / SPACESHIP_FLIGHT_MS))
-      const eased = progress * progress * (3 - 2 * progress)
+      const progress = clamp((time - spaceshipFlight.started) / SPACESHIP_FLIGHT_MS, 0, 1)
+      const eased = smoothstep(progress)
       camera.position.lerpVectors(spaceshipFlight.fromPosition, spaceshipFlight.toPosition, eased)
       camera.quaternion.slerpQuaternions(spaceshipFlight.fromQuaternion, spaceshipFlight.toQuaternion, eased)
       invalidateProjection()
@@ -2953,7 +3085,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       updatingControls = true
       let changed: boolean
       try {
-        changed = controls.update(Math.min(elapsedMs, 100) / 1000)
+        changed = controls.update(elapsedMs / 1000)
       } finally {
         updatingControls = false
         controls.dampingFactor = dampingFactor
@@ -2973,15 +3105,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (spaceshipFlying) continueRendering = true
     }
     if (observerZoomTransition) {
-      const progress = Math.min(1, Math.max(0, (time - observerZoomTransition.started) / OBSERVER_ZOOM_DURATION_MS))
-      const eased = progress * progress * (3 - 2 * progress)
+      const progress = clamp((time - observerZoomTransition.started) / OBSERVER_ZOOM_DURATION_MS, 0, 1)
+      const eased = smoothstep(progress)
       applyObserverZoom(observerZoomTransition.from + (observerZoomTransition.to - observerZoomTransition.from) * eased)
       if (progress === 1) observerZoomTransition = null
       else continueRendering = true
     }
     if (viewCenterTransition) {
-      const progress = Math.min(1, Math.max(0, (time - viewCenterTransition.started) / OBSERVER_ZOOM_DURATION_MS))
-      const eased = progress * progress * (3 - 2 * progress)
+      const progress = clamp((time - viewCenterTransition.started) / OBSERVER_ZOOM_DURATION_MS, 0, 1)
+      const eased = smoothstep(progress)
       const { from, to } = viewCenterTransition
       applyViewCenterOffset({ x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased })
       if (progress === 1) viewCenterTransition = null
@@ -2990,8 +3122,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     // The controls keep the live pose, so drags, rolls and moving stars during the flight carry into where it lands.
     const drawingObserverFlight = observerFlight !== null
     if (observerFlight) {
-      const progress = Math.min(1, Math.max(0, (time - observerFlight.started) / OBSERVER_FLIGHT_MS))
-      const eased = progress * progress * (3 - 2 * progress)
+      const progress = clamp((time - observerFlight.started) / OBSERVER_FLIGHT_MS, 0, 1)
+      const eased = smoothstep(progress)
       heldCameraPosition.copy(camera.position)
       heldCameraQuaternion.copy(camera.quaternion)
       camera.position.lerpVectors(observerFlight.position, heldCameraPosition, eased)
@@ -2999,7 +3131,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (observerFlight.focus && camera.position.distanceToSquared(observerFlight.focus) > 1e-18) {
         // Turn onto the focus, offset by what remains of the start's aim, so a focus in view stays centered.
         const turn = Math.min(1, progress / observerFlight.turnShare)
-        flightAim.identity().slerp(observerFlight.aim, 1 - turn * turn * (3 - 2 * turn))
+        flightAim.identity().slerp(observerFlight.aim, 1 - smoothstep(turn))
         flightFocusDirection.subVectors(observerFlight.focus, camera.position).normalize().applyQuaternion(flightAim)
         flightForward.set(0, 0, -1).applyQuaternion(camera.quaternion)
         camera.quaternion.premultiply(flightAim.setFromUnitVectors(flightForward, flightFocusDirection))
@@ -3021,36 +3153,39 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     starFade.value = catalogFade
     nebulaLayer?.setOpacity(catalogFade)
     clusterLayer?.update(camera, clusterCenters, catalogFade)
-    const nextCatalogLod = catalogFade === 1 ? 'full' : catalogFade === 0 ? 'gone' : 'fading'
-    if (nextCatalogLod !== catalogLod) {
-      catalogLod = nextCatalogLod
-      updatePresentation()
-    }
-    if (galaxyIndices.length > 0 && (sunDistance >= GALAXY_LABEL_PRIORITY_PC) !== galaxyLabelsFirst) {
-      galaxyLabelsFirst = !galaxyLabelsFirst
-      updatePresentation()
-    }
-    if (faintClouds.update(camera.position)) updatePresentation()
-    // Looking at a distant object from the origin is still a close sky view.
-    // Fade the overview only after retreating from both origin and orbit target.
-    // Zooming out shrinks painted sizes and halos unless asked to keep them for comparison.
-    starViewDistance.value = (observerViewEnabled && !observerFlight) || (starPaintSized && !starPaintZoomShrink) ? 0 : Math.min(
-      camera.position.distanceTo(controls.target),
-      camera.position.distanceTo(pickable[referenceIndex]!.position),
-    )
-    const viewerDistance = camera.position.distanceTo(visibilityBasePosition())
-    updateGridScale(viewerDistance)
-    if ((!continueRendering && !simulationPlaying) || time - lastViewerDistanceReport >= 250) {
-      options.onViewerDistance?.(viewerDistance)
-      lastViewerDistanceReport = time
-    }
-    options.onCameraTurn?.(camera.quaternion)
-    syncObserverPoint(time)
-    syncCloseLight(time)
+    // Several of these may change what is shown in the same frame; apply them in a single pass.
+    holdPresentation(() => {
+      const nextCatalogLod = catalogFade === 1 ? 'full' : catalogFade === 0 ? 'gone' : 'fading'
+      if (nextCatalogLod !== catalogLod) {
+        catalogLod = nextCatalogLod
+        updatePresentation()
+      }
+      if (galaxyIndices.length > 0 && (sunDistance >= GALAXY_LABEL_PRIORITY_PC) !== galaxyLabelsFirst) {
+        galaxyLabelsFirst = !galaxyLabelsFirst
+        updatePresentation()
+      }
+      if (faintClouds.update(camera.position)) updatePresentation()
+      // Looking at a distant object from the origin is still a close sky view.
+      // Fade the overview only after retreating from both origin and orbit target.
+      // Zooming out shrinks painted sizes and halos unless asked to keep them for comparison.
+      starViewDistance.value = (observerViewEnabled && !observerFlight) || (starPaintSized && !starPaintZoomShrink) ? 0 : Math.min(
+        camera.position.distanceTo(controls.target),
+        camera.position.distanceTo(pickable[referenceIndex]!.position),
+      )
+      const viewerDistance = camera.position.distanceTo(visibilityBasePosition())
+      updateGridScale(viewerDistance)
+      if ((!continueRendering && !simulationPlaying) || time - lastViewerDistanceReport >= 250) {
+        options.onViewerDistance?.(viewerDistance)
+        lastViewerDistanceReport = time
+      }
+      options.onCameraTurn?.(camera.quaternion)
+      syncObserverPoint(time)
+      syncCloseLight(time)
+    })
     if (spaceship) {
       if (spaceshipModel!.group.visible) {
         const distance = Math.max(1e-9, camera.position.distanceTo(spaceship.position))
-        spaceshipModel!.setScreenLength(SPACESHIP_LENGTH_PC / distance * camera.projectionMatrix.elements[5]! * 0.5 * renderHeight, renderer.getPixelRatio())
+        spaceshipModel!.setScreenLength(SPACESHIP_LENGTH_PC / distance * pixelsPerUnitAtUnitDepth(renderHeight), renderer.getPixelRatio())
       }
       reportSpaceship()
     }
@@ -3059,6 +3194,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     updateMotionArrows()
     setLabelsMoving(continueRendering || simulationPlaying)
     const ordinaryLabelsLaidOut = updateLabels(time)
+    if (rings.visible) updateRings()
     skyGrid.updateLabels(camera, projectionViewport!, (bounds) => blocked.queryAny(bounds, (other) => overlaps(bounds, other)), ordinaryLabelsLaidOut)
     // The fade alone does not move labels, so it keeps frames coming without setLabelsMoving().
     milkyWayFading = milkyWay.updateFade(time)
@@ -3076,7 +3212,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const offscreenCalls = drawPasses()
       bandCrossfading = bandCrossfade.draw(renderer, time)
       if (nebulaLayer) setData(labelLayer, 'nebulaDrawnPuffCount', String(nebulaLayer.instanceCount()))
-      setData(labelLayer, 'drawCalls', String(renderer.info.render.calls - offscreenCalls))
+      const calls = renderer.info.render.calls - offscreenCalls
+      if (calls !== drawCalls) {
+        drawCalls = calls
+        labelLayer.dataset.drawCalls = String(calls)
+      }
     }
     if (drawingObserverFlight) {
       camera.position.copy(heldCameraPosition)
@@ -3173,6 +3313,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   if (initialEarthOrbitDate) positionEarthMarker(initialEarthOrbitDate)
   container.dataset.milkyWayVisible = String(milkyWayVisible)
   container.dataset.simulationYears = '0'
+  labelLayer.dataset.nameBudget = String(labelLimit)
   milkyWay.setVisible(milkyWayVisible)
   resize()
   requestRender()
@@ -3190,18 +3331,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
     },
     select,
-    batch(update) {
-      presentationHeld = true
-      try {
-        update()
-      } finally {
-        presentationHeld = false
-        if (presentationPending) {
-          presentationPending = false
-          updatePresentation()
-        }
-      }
-    },
+    batch: holdPresentation,
     distanceBetween(firstId, secondId) {
       const first = starsById.get(firstId)
       const second = starsById.get(secondId)
@@ -3218,9 +3348,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const reference = starsById.get(id)
       if (!reference || reference.index === referenceIndex) return
       referenceIndex = reference.index
-      for (let index = 0; index < stars.length; index++) {
-        referenceDistancesLy[index] = basePositions[index]!.distanceTo(basePositions[referenceIndex]!) * LIGHT_YEARS_PER_PARSEC
-      }
+      if (originAlwaysVisible && starPaints) updateStarColors()
+      measureReferenceDistances()
       positionReferenceFrame()
       select(selectedId, false)
       requestRender()
@@ -3256,14 +3385,37 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     setObjectPredicate(predicate) {
       if (predicate === objectPredicate) return
       objectPredicate = predicate
+      rings.visible = objectHighlight && predicate !== null
+      updatePresentation()
+      requestRender()
+    },
+    setObjectHighlight(enabled) {
+      if (enabled === objectHighlight) return
+      objectHighlight = enabled
+      rings.visible = enabled && objectPredicate !== null
+      requestRender()
+    },
+    setOriginAlwaysVisible(enabled) {
+      if (enabled === originAlwaysVisible) return
+      originAlwaysVisible = enabled
+      if (starPaints) updateStarColors()
       updatePresentation()
       requestRender()
     },
     setLabelLimit(limit) {
       if (!Number.isFinite(limit) || limit < 0 || limit > 140 || limit % 20 !== 0 || limit === labelLimit) return
       labelLimit = limit
+      labelLayer.dataset.nameBudget = String(limit)
       ordinaryLayoutDirty = true
       requestRender()
+    },
+    setLabelStyle(style) {
+      const futuristic = style === 'futuristic'
+      if (futuristic === futuristicLabels) return
+      futuristicLabels = futuristic
+      labelLayer.classList.toggle('is-futuristic', futuristic)
+      // The box's padding changes every name's size, and the leaders' corners replace the side positions.
+      invalidateLabelSizes()
     },
     setMotionArrowsVisible(visible) {
       if (visible === motionArrowsVisible) return
@@ -3466,6 +3618,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (!base || !Number.isFinite(limit) || limit < 0 || limit > 30) return
       if (base === visibilityBaseStar && limit === magnitudeLimit && hideFainter === hideFainterObjects) return
       visibilityBaseStar = base
+      visibilityBaseIndex = starsById.get(observerId)!.index
       magnitudeLimit = limit
       hideFainterObjects = hideFainter
       updatePresentation()
@@ -3488,12 +3641,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       distanceUnit = unit
       updateGridScale(camera.position.distanceTo(visibilityBasePosition()))
       obstacleBoundsDirty = true
-      measurementLabels.forEach((label) => {
-        const { distancePc, suffix } = label.measurement!
-        label.text.textContent = `${formatDistance(distancePc, unit)}${suffix}`
-        label.width = 0
-        label.height = 0
-      })
+      if (selectionDistanceLabel) {
+        selectionDistanceLabel.text.textContent = formatDistance(selectionDistanceLabel.measurement!.distancePc, unit)
+        selectionDistanceLabel.width = 0
+        selectionDistanceLabel.height = 0
+      }
       ordinaryLayoutDirty = true
       requestRender()
     },
@@ -3529,9 +3681,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       spaceship = next
       if (previous && !next) {
         // Without a ship, orbit the selected object again; with none, a point just ahead of the former cockpit.
-        const selected = selectedId === null ? undefined : starsById.get(selectedId)
-        if (selected) {
-          focusFromCamera(pickable[selected.index]!.position.clone())
+        if (selectedIndex >= 0) {
+          focusFromCamera(pickable[selectedIndex]!.position.clone())
           captureFollowTarget('star')
         } else if (wasCockpit) applyFocusTarget(spaceshipDirection.subVectors(controls.target, camera.position).normalize().multiplyScalar(0.3).add(camera.position), camera.position.clone())
       }
@@ -3589,9 +3740,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       spaceshipFlight = null
       const values = [...state.position, ...state.target]
       if (values.some((value) => !Number.isFinite(value))) return
-      focusTransition = null
-      controlsInteracting = false
-      controlsSettling = false
+      stopCameraMotion()
       camera.position.fromArray(state.position)
       controls.target.fromArray(state.target)
       const distance = camera.position.distanceTo(controls.target)
@@ -3640,6 +3789,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       visibilityCone.dispose()
       solarSystemSky.dispose()
       haloTexture.dispose()
+      ringTexture.dispose()
       milkyWay.dispose()
       renderer.renderLists.dispose()
       canvas.remove()

@@ -2,7 +2,7 @@ import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, Pin, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -22,7 +22,7 @@ import { apparentVisualMagnitude, mapAbsoluteMagnitude, displayMotionForStar, fo
 import { EARTH_ORBIT_MODES, earthOrbitDateForMode, earthOrbitModeLabel, isEarthOrbitMode, type EarthOrbitMode } from './earth-orbit'
 import { isVisibilityConeMode, LATITUDE_STORAGE_KEY, latitudeLabel, observerLatitude, VISIBILITY_CONE_MODES, visibilityConeHours, visibilityConeModeLabel, type VisibilityConeMode } from './constellation-visibility'
 import type { RenderSetup, RenderStats } from './render-stats'
-import { MOTION_YEAR_OPTIONS, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type MotionYears, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
+import { LABEL_STYLES, MOTION_YEAR_OPTIONS, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
 import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, motionTravelDistancePc } from './viewer-primitives'
 import { targetRenderFps } from './render-scheduling'
@@ -207,6 +207,7 @@ icon('spectral-catalog-icon', ChartScatter)
 icon('spectral-kiel-catalog-icon', ChartScatter)
 icon('graphs-width-icon', ChevronsRightLeft)
 icon('graphs-clear-icon', FunnelX)
+icon('graphs-highlight-icon', CircleDot)
 icon('graphs-exclude-filtered-icon', Filter)
 icon('graph-filter-active-icon', ChartColumn)
 icon('objects-filter-active-icon', ListFilter)
@@ -253,6 +254,7 @@ icon('selection-forward-icon', ArrowRight)
 icon('set-origin-icon', OriginIcon)
 icon('set-sun-origin-icon', Sun)
 icon('go-to-origin-icon', Crosshair)
+icon('always-show-origin-icon', Pin)
 icon('observer-view-icon', Eye)
 icon('observer-view-origin-icon', ObserverOriginIcon)
 icon('observer-axial-tilt-icon', Earth)
@@ -372,6 +374,7 @@ let constellationBrowser: ReturnType<typeof import('./constellation-browser').in
 let topLists: ReturnType<typeof import('./top-lists').initializeTopLists> | undefined
 let graphs: ReturnType<typeof import('./graphs').initializeGraphs> | undefined
 const graphsExcludeFiltered = element('graphs-exclude-filtered')
+const graphsHighlight = element('graphs-highlight')
 // The direction globe in Graphs turns with the scene camera.
 let cameraOrientation: Quaternion | undefined
 let orbitTool: ReturnType<typeof import('./orbit-tool').initializeOrbitTool> | undefined
@@ -466,6 +469,7 @@ let showNakedEyeStars = false
 let showNotableDistantStars = false
 let gridVisible = true
 let skyGridMode: SkyGridMode = 'off'
+let originAlwaysVisible = false
 let observerView = false
 let observerViewAnchorId: string | null = null
 let powerSavingMode = false
@@ -561,6 +565,7 @@ let starStyle: StarStyle = 'realistic'
 let starBrightness: StarBrightness = 'normal'
 let faintStars: FaintStars = 'natural'
 let shader: Shader = 'none'
+let labelStyle: LabelStyle = 'futuristic'
 let colorBlindPalette = false
 const WESTERN_CONSTELLATION_CATALOG_ID = 'western-constellation-stars'
 const NAKED_EYE_CATALOG_ID = 'naked-eye-stars'
@@ -626,6 +631,8 @@ try {
   if (localStorage.getItem('star-view-faint-stars') === 'lifted') faintStars = 'lifted'
   const storedShader = localStorage.getItem('star-view-shader')
   if (SHADERS.includes(storedShader as Shader)) shader = storedShader as Shader
+  const storedLabelStyle = localStorage.getItem('star-view-label-style')
+  if (LABEL_STYLES.includes(storedLabelStyle as LabelStyle)) labelStyle = storedLabelStyle as LabelStyle
   colorBlindPalette = localStorage.getItem('star-view-color-blind-palette') === 'true'
   renderStatsVisible = localStorage.getItem('star-view-render-stats') === 'true'
   const storedEarthOrbitMode = localStorage.getItem('star-view-earth-orbit-mode')
@@ -636,6 +643,7 @@ try {
   if (localStorage.getItem('star-view-grid-visible') === 'false') gridVisible = false
   const storedSkyGridMode = localStorage.getItem('star-view-sky-grid-mode')
   if (storedSkyGridMode === 'equatorial' || storedSkyGridMode === 'galactic') skyGridMode = storedSkyGridMode
+  originAlwaysVisible = localStorage.getItem('star-view-always-show-origin') === 'true'
   const storedVisibilityConeMode = localStorage.getItem('star-view-visibility-cone-mode')
   if (isVisibilityConeMode(storedVisibilityConeMode)) visibilityConeMode = storedVisibilityConeMode
   visibilityLatitude = observerLatitude(localStorage.getItem(LATITUDE_STORAGE_KEY))
@@ -654,7 +662,10 @@ element<HTMLInputElement>(`star-colors-${starColorMode}`).checked = true
 element<HTMLInputElement>(`star-style-${starStyle}`).checked = true
 element<HTMLInputElement>(`star-brightness-${starBrightness}`).checked = true
 element<HTMLInputElement>(`faint-stars-${faintStars}`).checked = true
+element<HTMLInputElement>(`label-style-${labelStyle}`).checked = true
 syncFaintStarsAvailability()
+// bootstrap.ts has already applied the saved theme.
+element<HTMLSelectElement>('theme-select').value = document.documentElement.dataset.theme ?? 'classic'
 element<HTMLSelectElement>('shader-select').value = shader
 element<HTMLInputElement>('color-blind-palette').checked = colorBlindPalette
 element<HTMLInputElement>('render-stats-visible').checked = renderStatsVisible
@@ -733,10 +744,13 @@ function updateReferenceControl(): void {
   const goToOrigin = element<HTMLButtonElement>('go-to-origin')
   const origin = starById(referenceId)
   goToOrigin.disabled = sceneBusy || !origin
-  goToOrigin.setAttribute('aria-label', origin ? `Go to ${origin.name}` : 'Go to set origin')
+  goToOrigin.setAttribute('aria-label', origin ? `Select ${origin.name}` : 'Select set origin')
   text('go-to-origin-name', origin?.name ?? 'set origin')
   element('go-to-origin-swatch').hidden = !origin
   element('go-to-origin-swatch').style.background = origin ? starDisplayColor(origin, starColorMode).getStyle() : ''
+  const alwaysShowOrigin = element<HTMLButtonElement>('always-show-origin')
+  alwaysShowOrigin.disabled = sceneBusy
+  alwaysShowOrigin.setAttribute('aria-pressed', String(originAlwaysVisible))
   // Keep the expansion reachable by keyboard when the selected object is already the origin.
   element('origin-controls').tabIndex = setOrigin.disabled && !goToOrigin.disabled ? 0 : -1
 }
@@ -3484,8 +3498,14 @@ function objectListFilter(selected = selectedId): ObjectListFilter {
 function setGraphFilter(filter: ObjectListFilter | null): void {
   graphFilter = filter
   viewer?.setObjectPredicate(mapObjectPredicate())
+  viewer?.setObjectHighlight(graphHighlightActive())
   setActiveIndicator('graph-filter-active', !!filter)
   updateObjectListFilter()
+}
+
+/** Graphs rings the objects its selection keeps while Highlight faint objects is on. */
+function graphHighlightActive(): boolean {
+  return graphFilter !== null && graphsHighlight.getAttribute('aria-pressed') === 'true'
 }
 
 function updateObjectListFilter(): void {
@@ -3789,8 +3809,11 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setObjectDistanceLimit(objectDistanceLimitLy)
     created.setObjectFilter([...visibleKeys])
     created.setObjectPredicate(mapObjectPredicate())
+    created.setObjectHighlight(graphHighlightActive())
+    created.setOriginAlwaysVisible(originAlwaysVisible)
     created.setNeighborhood(viewerNeighborhood())
     created.setLabelLimit(labelLimit)
+    created.setLabelStyle(labelStyle)
     created.setMotionArrowsVisible(motionArrowsVisible)
     created.setMotionFrame(motionFrame)
     created.setMotionYears(motionYears)
@@ -4711,6 +4734,14 @@ element('discover-options').addEventListener('click', (event) => {
   // The Tools button opens a menu instead of a card, so the icons stay until a tool is chosen.
   if (event.target instanceof Element && event.target.closest('button:not(#tools-toggle)')) discoverControls.setAttribute('data-dismissed', '')
 }, { signal: events.signal })
+// Any press in the origin and observer flyouts retracts them, on touch as well.
+for (const flyout of [element('origin-controls'), element('observer-view-controls')]) {
+  flyout.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('button')) return
+    flyout.setAttribute('data-dismissed', '')
+    closeToolbarFlyout()
+  }, { signal: events.signal })
+}
 // Any retracted flyout reopens when the pointer returns to its button or keyboard navigation resumes.
 const toolbarFlyouts = document.querySelectorAll<HTMLElement>('[data-toolbar-flyout]')
 for (const flyout of toolbarFlyouts) {
@@ -4921,6 +4952,10 @@ element('graphs-width').addEventListener('click', () => {
   setGraphsCompact(compact)
   storeLayout('graphs-compact', String(compact))
   syncPanelLayout()
+}, { signal: events.signal })
+graphsHighlight.addEventListener('click', () => {
+  graphsHighlight.setAttribute('aria-pressed', String(graphsHighlight.getAttribute('aria-pressed') !== 'true'))
+  viewer?.setObjectHighlight(graphHighlightActive())
 }, { signal: events.signal })
 graphsExcludeFiltered.addEventListener('click', () => {
   graphsExcludeFiltered.setAttribute('aria-pressed', String(graphsExcludeFiltered.getAttribute('aria-pressed') !== 'true'))
@@ -5394,10 +5429,22 @@ element('star-brightness').addEventListener('change', () => {
   viewer?.setStarBrightness(starBrightness)
   refreshConstellationCharts()
 }, { signal: events.signal })
+element('label-style').addEventListener('change', () => {
+  labelStyle = element<HTMLInputElement>('label-style-futuristic').checked ? 'futuristic' : 'basic'
+  try { localStorage.setItem('star-view-label-style', labelStyle) } catch {}
+  viewer?.setLabelStyle(labelStyle)
+}, { signal: events.signal })
 element('faint-stars').addEventListener('change', () => {
   faintStars = element<HTMLInputElement>('faint-stars-lifted').checked ? 'lifted' : 'natural'
   try { localStorage.setItem('star-view-faint-stars', faintStars) } catch {}
   viewer?.setFaintStars(faintStars)
+}, { signal: events.signal })
+element('theme').addEventListener('change', () => {
+  const theme = element<HTMLSelectElement>('theme-select').value
+  // The Glass rules apply only while the root names the theme.
+  if (theme === 'glass') document.documentElement.dataset.theme = theme
+  else delete document.documentElement.dataset.theme
+  try { localStorage.setItem('star-view-theme', theme) } catch {}
 }, { signal: events.signal })
 element('shader').addEventListener('change', () => {
   const selected = element<HTMLSelectElement>('shader-select').value as Shader
@@ -5455,6 +5502,8 @@ element('object-distance-limit').addEventListener('input', () => {
 }, { signal: events.signal })
 element('power-saving-mode').addEventListener('change', () => {
   powerSavingMode = element<HTMLInputElement>('power-saving-mode').checked
+  // The Glass theme blurs the toolbar as a whole instead of each button while power saving.
+  document.documentElement.toggleAttribute('data-power-saving', powerSavingMode)
   viewer?.setPowerSavingMode(powerSavingMode)
 }, { signal: events.signal })
 const frameTime = (ms: number | null) => ms === null ? '–' : `${ms.toFixed(ms < 10 ? 2 : 1)} ms`
@@ -6111,6 +6160,12 @@ element('go-to-origin').addEventListener('click', () => {
   dismissOpenPanel()
   if (observerView) toggleObserverView()
   selectStar(referenceId)
+}, { signal: events.signal })
+element('always-show-origin').addEventListener('click', () => {
+  originAlwaysVisible = !originAlwaysVisible
+  try { localStorage.setItem('star-view-always-show-origin', String(originAlwaysVisible)) } catch {}
+  viewer?.setOriginAlwaysVisible(originAlwaysVisible)
+  updateReferenceControl()
 }, { signal: events.signal })
 element('observer-view').addEventListener('click', toggleObserverView, { signal: events.signal })
 element('visibility-lock').addEventListener('click', toggleVisibilityLock, { signal: events.signal })

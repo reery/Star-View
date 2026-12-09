@@ -81,6 +81,10 @@ const glsl = (value: number) => Number.isInteger(value) ? `${value}.0` : String(
 // The sprite textures are white, so only their alpha is sampled: Safari's color-managed upload
 // garbles the color of nearly transparent texels into colored speckles.
 const alphaOnlyMap = ShaderChunk.map_particle_fragment.replace('diffuseColor *= texture2D( map, uv );', 'diffuseColor.a *= texture2D( map, uv ).a;')
+// Realistic stars replace the whole color with their PSF, so only illustrative cores sample the dot texture.
+const illustrativeOnlyMap = alphaOnlyMap.replace('diffuseColor.a *=', 'if (vPsfRadius <= 0.0) diffuseColor.a *=')
+// The wing's falloff, with the default power taken without pow.
+const wingFalloff = PSF.wingPower === 1.5 ? 'inversesqrt(wingBase) / wingBase' : `pow(wingBase, -${glsl(PSF.wingPower)})`
 
 // Shared by the map and distance card: identical textures, colors and shaders.
 export function createStarAppearance(starViewDistance: { value: number }, selectionEnabled = false) {
@@ -123,11 +127,11 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     Object.assign(shader.uniforms, realism)
     const psfVaryings = 'uniform float starRealism;\nuniform float starCrowdCoverage;\nuniform float starPixelRatio;\nuniform float starZoomGain;\nuniform float starFaintLift;\nuniform float starBrightCap;\nuniform float starExposure;\nuniform float starMaxRadius;\nuniform float starFade;\nvarying float vPsfPeak;\nvarying float vPsfSpike;\nvarying float vPsfRadius;\nvarying float vGlareClipped;'
     shader.vertexShader = `${selectionAttribute}\n${ratedDistanceAttribute}\n${psfVaryings}\nuniform float starViewDistance;\nattribute float starFlux;\nattribute float coreDiameter;\nattribute float coreEmphasis;\nattribute float coreWhiteStrength;\nattribute float coreShape;\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.vertexShader}`
-      .replaceAll('gl_PointSize = size;', `float coreOverviewRatio = pow(min(1.0, ${STAR_CORE_FULL_STRENGTH_DISTANCE_PC} / max(starViewDistance, ${STAR_CORE_FULL_STRENGTH_DISTANCE_PC})), ${STAR_CORE_VIEW_DISTANCE_FALLOFF_POWER});
-      float coreViewScale = max(${STAR_CORE_MIN_VIEW_SCALE}, sqrt(coreOverviewRatio));
-      float displayDiameter = max(max(coreDiameter * coreViewScale, 10.0 * ${selection}), coreShape > 0.5 ? ${STAR_REMNANT_MIN_DIAMETER_PX}.0 : 0.0);
+      .replaceAll('gl_PointSize = size;', `float coreOverviewRatio = pow(min(1.0, ${glsl(STAR_CORE_FULL_STRENGTH_DISTANCE_PC)} / max(starViewDistance, ${glsl(STAR_CORE_FULL_STRENGTH_DISTANCE_PC)})), ${glsl(STAR_CORE_VIEW_DISTANCE_FALLOFF_POWER)});
+      float coreViewScale = max(${glsl(STAR_CORE_MIN_VIEW_SCALE)}, sqrt(coreOverviewRatio));
+      float displayDiameter = max(max(coreDiameter * coreViewScale, 10.0 * ${selection}), coreShape > 0.5 ? ${glsl(STAR_REMNANT_MIN_DIAMETER_PX)} : 0.0);
       float lodFade = max(starFade, ${selection});
-      gl_PointSize = size * max(${STAR_CORE_MIN_DIAMETER_PX}.0, displayDiameter) * lodFade;
+      gl_PointSize = size * max(${glsl(STAR_CORE_MIN_DIAMETER_PX)}, displayDiameter) * lodFade;
       // Points never draw below a pixel, so fading stars also thin out, each at its own fixed threshold.
       if (fract(float(gl_VertexID) * 0.618034) >= lodFade) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       vCoreDiameter = displayDiameter;
@@ -167,23 +171,29 @@ export function createStarAppearance(starViewDistance: { value: number }, select
         float reach = max(max(coreReach, wingReach), spikeReach) + 1.0;
         // Uncapped glare that outgrows the sprite fades across all of it, so it ends without a rim.
         vGlareClipped = starBrightCap < 1.0 && reach > starMaxRadius ? 1.0 : 0.0;
-        vPsfRadius = starPixelRatio * clamp(reach, 1.5, starMaxRadius);
-        gl_PointSize = 2.0 * vPsfRadius;
+        vPsfRadius = clamp(reach, 1.5, starMaxRadius);
+        gl_PointSize = 2.0 * starPixelRatio * vPsfRadius;
       }`)
-    shader.fragmentShader = `${psfVaryings}\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.fragmentShader}`.replace('#include <map_particle_fragment>', alphaOnlyMap).replaceAll(
+    shader.fragmentShader = `${psfVaryings}\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.fragmentShader}`.replace('#include <map_particle_fragment>', illustrativeOnlyMap).replaceAll(
       '#include <color_fragment>',
       `#include <color_fragment>
       if (vPsfRadius > 0.0) {
-        vec2 offset = (gl_PointCoord - vec2(0.5)) * 2.0 * vPsfRadius / starPixelRatio;
+        // Radius within the sprite, 1 at its edge, where the fade below has already reached zero.
+        vec2 spriteOffset = (gl_PointCoord - vec2(0.5)) * 2.0;
+        float spriteRadius = length(spriteOffset);
+        if (spriteRadius >= 1.0) discard;
+        vec2 offset = spriteOffset * vPsfRadius;
         float distanceSquared = dot(offset, offset);
+        float wingBase = 1.0 + distanceSquared / ${glsl(PSF.wingWidth ** 2)};
         float light = vPsfPeak * (pow(1.0 + distanceSquared / ${glsl(PSF.coreWidth ** 2)}, -${glsl(PSF.corePower)})
-          + ${glsl(PSF.wingWeight)} * pow(1.0 + distanceSquared / ${glsl(PSF.wingWidth ** 2)}, -${glsl(PSF.wingPower)}));
+          + ${glsl(PSF.wingWeight)} * ${wingFalloff});
         vec2 diagonal = vec2(offset.x + offset.y, offset.x - offset.y) * 0.70710678;
-        vec2 spikeFalloff = 1.0 / pow(vec2(1.0) + abs(diagonal) / ${glsl(PSF.spikeLength)}, vec2(2.0));
+        vec2 spikeBase = 1.0 + abs(diagonal) / ${glsl(PSF.spikeLength)};
+        vec2 spikeFalloff = 1.0 / (spikeBase * spikeBase);
         light += vPsfSpike * (exp(-diagonal.y * diagonal.y / ${glsl(PSF.spikeWidth ** 2)}) * spikeFalloff.x
           + exp(-diagonal.x * diagonal.x / ${glsl(PSF.spikeWidth ** 2)}) * spikeFalloff.y);
         float fadeStart = 0.6 * (1.0 - vGlareClipped);
-        float edge = clamp((sqrt(distanceSquared) * starPixelRatio / vPsfRadius - fadeStart) / (1.0 - fadeStart), 0.0, 1.0);
+        float edge = clamp((spriteRadius - fadeStart) / (1.0 - fadeStart), 0.0, 1.0);
         float fade = 1.0 - edge * edge;
         light *= vGlareClipped > 0.5 ? fade * fade * fade : fade;
         // The PSF shapes the light itself, so only the star's color counts, not the dot texture's alpha.
@@ -246,9 +256,9 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     shader.uniforms.starViewDistance = starViewDistance
     shader.uniforms.starFade = realism.starFade
     shader.vertexShader = `${selectionAttribute}\nuniform float starViewDistance;\nuniform float starFade;\nattribute float haloDiameter;\nattribute float haloOpacity;\nvarying float vHaloOpacity;\n${shader.vertexShader}`
-      .replaceAll('gl_PointSize = size;', `float overviewRatio = min(1.0, ${STAR_HALO_FULL_STRENGTH_DISTANCE_PC} / max(starViewDistance, ${STAR_HALO_FULL_STRENGTH_DISTANCE_PC}));
-      float haloViewScale = max(${STAR_HALO_MIN_VIEW_SCALE}, sqrt(sqrt(overviewRatio)));
-      float haloViewOpacityScale = max(${STAR_HALO_MIN_OPACITY_SCALE}, sqrt(overviewRatio));
+      .replaceAll('gl_PointSize = size;', `float overviewRatio = min(1.0, ${glsl(STAR_HALO_FULL_STRENGTH_DISTANCE_PC)} / max(starViewDistance, ${glsl(STAR_HALO_FULL_STRENGTH_DISTANCE_PC)}));
+      float haloViewScale = max(${glsl(STAR_HALO_MIN_VIEW_SCALE)}, sqrt(sqrt(overviewRatio)));
+      float haloViewOpacityScale = max(${glsl(STAR_HALO_MIN_OPACITY_SCALE)}, sqrt(overviewRatio));
       gl_PointSize = size * max(haloDiameter * haloViewScale, 68.0 * ${selection});
       vHaloOpacity = max(haloOpacity * haloViewOpacityScale * starFade, 0.75 * ${selection});`)
     shader.fragmentShader = `varying float vHaloOpacity;\n${shader.fragmentShader}`

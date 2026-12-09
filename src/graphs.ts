@@ -79,6 +79,8 @@ const selections = new WeakMap<Element, Selection>()
 const rangeSelections = new WeakMap<Element, (...ends: number[]) => Selection>()
 // Scatter plots turn a dragged box, in fractions of the plot from its top left, into a selection.
 const brushes = new WeakMap<Element, (x0: number, y0: number, x1: number, y1: number) => Selection>()
+// Histograms widen their columns `scale` times and show them from `start`, a fraction of the full range; the axis follows the shown part.
+const columnZooms = new WeakMap<Element, (scale: number, start: number) => void>()
 type GlobeColoring = 'plain' | 'temperature' | 'velocity'
 /** Motion relative to the reference, or to the local standard of rest: the average motion of the stars around the Sun. */
 type MotionReference = 'reference' | 'lsr'
@@ -318,15 +320,9 @@ function histogram({ values, full, label, ticks, tickLabels, floor = -Infinity, 
   const axis = document.createElement('div')
   axis.className = 'graph-axis'
   axis.setAttribute('aria-hidden', 'true')
-  const tickValues = ticks(min, max), labels = tickLabels(tickValues)
-  axis.append(...tickValues.map((value, index) => {
-    const label = document.createElement('span')
-    label.textContent = labels[index]!
-    label.style.left = position(value)
-    // Keep the outermost labels inside the card.
-    label.style.transform = `translateX(${value <= min ? 0 : value >= max ? -100 : -50}%)`
-    return label
-  }))
+  const columnsView = document.createElement('div')
+  columnsView.className = 'graph-columns-view'
+  columnsView.append(columns)
   // One shared tooltip follows the hovered or focused column.
   const tooltip = document.createElement('span')
   tooltip.className = 'tooltip mass-metric-tooltip constellation-tooltip'
@@ -348,12 +344,30 @@ function histogram({ values, full, label, ticks, tickLabels, floor = -Infinity, 
     tooltip.style.setProperty('--constellation-tooltip-arrow', `${Math.max(10, Math.min(tooltip.offsetWidth - 18, center - left - 4))}px`)
   }
   const hideTooltip = () => tooltip.classList.remove('is-visible')
+  const zoom = (scale: number, start: number) => {
+    hideTooltip()
+    columns.style.width = scale > 1 ? `${scale * 100}%` : ''
+    columns.style.transform = start ? `translateX(${-start * 100}%)` : ''
+    const low = min + start * (max - min), high = low + (max - min) / scale
+    const tickValues = ticks(low, high), labels = tickLabels(tickValues)
+    // Keep the outermost labels inside the card; zoomed, ticks near an edge align with it too.
+    const edge = scale > 1 ? 0.1 : 0
+    axis.replaceChildren(...tickValues.map((value, index) => {
+      const label = document.createElement('span'), at = (value - low) / (high - low)
+      label.textContent = labels[index]!
+      label.style.left = `${at * 100}%`
+      label.style.transform = `translateX(${at <= edge ? 0 : at >= 1 - edge ? -100 : -50}%)`
+      return label
+    }))
+  }
+  zoom(1, 0)
+  columnZooms.set(columnsView, zoom)
   columns.addEventListener('pointerover', showTooltip)
   columns.addEventListener('pointerleave', hideTooltip)
   columns.addEventListener('focusin', showTooltip)
   columns.addEventListener('focusout', hideTooltip)
   columns.addEventListener('click', hideTooltip)
-  chart.append(columns, axis, tooltip)
+  chart.append(columnsView, axis, tooltip)
   return chart
 }
 
@@ -988,6 +1002,8 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const binShifts = new Map<string, number>()
   // Log ends per zoomed scatter plot; they hold while boxes change, so a box stays put under the pointer.
   const zooms = new Map<string, readonly number[]>()
+  // Column zoom per histogram, as its scale and the shown start; absent means unzoomed.
+  const histogramZooms = new Map<string, { scale: number; start: number }>()
   // The scene camera's orientation, the globes that turn with it and the rotations of the others, which start from the camera's.
   const camera = new Quaternion()
   const following = new Set<string>()
@@ -1087,6 +1103,8 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const content = context.objects.length ? section.render(context) : []
     body.replaceChildren(...(content.length ? content : [Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: 'No matching objects.' })]))
     for (const button of body.querySelectorAll<HTMLElement>('[data-select]')) button.setAttribute('aria-pressed', String(!!chosen?.has(button.dataset.select!)))
+    const zoom = histogramZooms.get(section.id), columns = body.querySelector('.graph-columns-view')
+    if (zoom && columns) setColumnZoom(columns, zoom.scale, zoom.start)
     const slider = body.parentElement?.querySelector<HTMLInputElement>('.graph-bins > input')
     if (slider) slider.setAttribute('aria-valuetext', `${body.querySelectorAll('.graph-bin').length} bars`)
   }
@@ -1155,7 +1173,10 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
         const reset = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock', title: 'Reset bars', disabled: !context.bins })
         reset.setAttribute('aria-label', 'Reset number of bars')
         reset.append(svg(RotateCcw, 16))
-        bins.append(slider, reset)
+        const unzoom = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock graph-unzoom', title: 'Reset zoom', disabled: !histogramZooms.has(section.id) })
+        unzoom.setAttribute('aria-label', 'Reset bar zoom')
+        unzoom.append(svg(ZoomOut, 16))
+        bins.append(slider, reset, unzoom)
         summary.append(bins)
       }
       if (section.boxed) {
@@ -1285,6 +1306,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       if (linear !== linearSections.has(id)) {
         if (linear) linearSections.add(id)
         else linearSections.delete(id)
+        histogramZooms.delete(id)
         // New bars reset the graph's selection; applying that redraws every graph.
         if (filters.delete(id)) applyFilters()
         else render()
@@ -1297,7 +1319,14 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     if (bins) {
       event.preventDefault()
       const slider = bins.querySelector('input')!
-      if (event.target instanceof Element && event.target.closest('button')) {
+      const button = event.target instanceof Element ? event.target.closest('button') : null
+      if (button?.classList.contains('graph-unzoom')) {
+        const columns = bins.closest('[data-section]')!.querySelector('.graph-columns-view')
+        if (columns) setColumnZoom(columns, 1, 0)
+        else histogramZooms.delete(bins.closest<HTMLElement>('[data-section]')!.dataset.section!)
+        button.disabled = true
+        slider.focus()
+      } else if (button) {
         setBins(slider, 0)
         slider.focus()
       }
@@ -1338,6 +1367,83 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const section = button?.closest<HTMLElement>('[data-section]')?.dataset.section
     if (select && section) toggleSelection(section, select)
   }, { signal })
+  // Zooms a histogram's columns so the point `anchor` of the range shows `at` across the width, keeping the shown part within the range;
+  // the closest zoom still shows four bins.
+  const setColumnZoom = (columns: Element, scale: number, anchor: number, at = 0) => {
+    const details = columns.closest<HTMLElement>('[data-section]')!
+    scale = clamp(scale, 1, Math.max(1, columns.querySelectorAll('.graph-bin').length / 4))
+    const start = clamp(anchor - at / scale, 0, 1 - 1 / scale)
+    if (scale > 1) histogramZooms.set(details.dataset.section!, { scale, start })
+    else histogramZooms.delete(details.dataset.section!)
+    columnZooms.get(columns)!(scale, start)
+    details.querySelector<HTMLButtonElement>('.graph-unzoom')!.disabled = scale <= 1
+  }
+  const columnZoom = (columns: Element) => histogramZooms.get(columns.closest<HTMLElement>('[data-section]')!.dataset.section!) ?? { scale: 1, start: 0 }
+  // Two fingers zoom a histogram's columns around their middle and slide them; one finger or a mouse slides them alone, while vertical swipes still scroll.
+  // Capture starts only once a pointer moves, and a slide keeps its click from selecting a column.
+  const columnPointers = new Map<number, number>()
+  let columnGesture: { columns: HTMLElement; scale: number; start: number; pointers: number[]; slid: boolean } | null = null
+  let slidColumns = false
+  const fromPointers = (columns: HTMLElement) => {
+    columnGesture = { columns, ...columnZoom(columns), pointers: [...columnPointers.values()], slid: columnGesture?.slid ?? false }
+  }
+  sections.addEventListener('click', (event) => {
+    if (slidColumns) event.stopPropagation()
+    slidColumns = false
+  }, { signal, capture: true })
+  sections.addEventListener('pointerdown', (event) => {
+    slidColumns = false
+    // A redraw mid-gesture leaves its columns behind.
+    if (columnGesture && !columnGesture.columns.isConnected) {
+      columnPointers.clear()
+      columnGesture = null
+    }
+    const columns = event.target instanceof Element ? event.target.closest<HTMLElement>('.graph-columns-view') : null
+    if (!columns || (columnGesture && columnGesture.columns !== columns) || columnPointers.size > 1 || event.button) return
+    columnPointers.set(event.pointerId, event.clientX)
+    const first = !columnGesture
+    fromPointers(columns)
+    if (!first) return
+    const move = (moveEvent: PointerEvent) => {
+      if (!columnPointers.has(moveEvent.pointerId) || !columnGesture) return
+      columnPointers.set(moveEvent.pointerId, moveEvent.clientX)
+      const { scale, start, pointers } = columnGesture, now = [...columnPointers.values()]
+      const bounds = columns.getBoundingClientRect()
+      const middle = (xs: readonly number[]) => ((xs[0]! + xs[xs.length - 1]!) / 2 - bounds.left) / bounds.width
+      const spread = (xs: readonly number[]) => Math.abs(xs[0]! - xs[xs.length - 1]!)
+      if (!columnGesture.slid && Math.abs(middle(now) - middle(pointers)) * bounds.width + Math.abs(spread(now) - spread(pointers)) < 6) return
+      if (!columnGesture.slid) for (const id of columnPointers.keys()) columns.setPointerCapture(id)
+      columnGesture.slid = true
+      // The point of the range under the fingers' middle stays under it.
+      setColumnZoom(columns, now.length > 1 && spread(pointers) ? scale * spread(now) / spread(pointers) : scale, start + middle(pointers) / scale, middle(now))
+    }
+    const finish = (finishEvent: PointerEvent) => {
+      if (!columnPointers.delete(finishEvent.pointerId)) return
+      if (columnPointers.size) {
+        fromPointers(columns)
+        return
+      }
+      slidColumns = !!columnGesture?.slid
+      columnGesture = null
+      columns.removeEventListener('pointermove', move)
+      columns.removeEventListener('pointerup', finish)
+      columns.removeEventListener('pointercancel', finish)
+    }
+    columns.addEventListener('pointermove', move)
+    columns.addEventListener('pointerup', finish)
+    columns.addEventListener('pointercancel', finish)
+  }, { signal })
+  // A trackpad pinch zooms the columns around the pointer, and a sideways swipe slides zoomed columns.
+  sections.addEventListener('wheel', (event) => {
+    const columns = event.target instanceof Element ? event.target.closest<HTMLElement>('.graph-columns-view') : null
+    if (!columns) return
+    const { scale, start } = columnZoom(columns), bounds = columns.getBoundingClientRect()
+    const at = (event.clientX - bounds.left) / bounds.width
+    if (event.ctrlKey) setColumnZoom(columns, scale * Math.exp(-event.deltaY / 100), start + at / scale, at)
+    else if (scale > 1 && Math.abs(event.deltaX) > Math.abs(event.deltaY)) setColumnZoom(columns, scale, start + event.deltaX / bounds.width / scale)
+    else return
+    event.preventDefault()
+  }, { signal, passive: false })
   // Zooming doubles both axes around the drawn boxes, or the plot center without any, so a box covers four times its area; the window stays within the plot.
   const zoomWindow = (plot: HTMLElement) => {
     // A collapsed graph has no size, so it zooms into the center.

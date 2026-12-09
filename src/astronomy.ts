@@ -104,7 +104,9 @@ export function isMapVisibilityBase(target: Pick<Star, 'id'> & Position, observe
   )
 }
 
-export function visibilityTier(target: Pick<Star, 'id' | 'absolute_mag'> & Partial<Pick<Star, 'type'>> & Position, observer: Pick<Star, 'id'> & Position, limit: number): 'base' | 'eligible' | 'background' {
+export type VisibilityTier = 'base' | 'eligible' | 'background'
+
+export function visibilityTier(target: Pick<Star, 'id' | 'absolute_mag'> & Partial<Pick<Star, 'type'>> & Position, observer: Pick<Star, 'id'> & Position, limit: number): VisibilityTier {
   if (isMapVisibilityBase(target, observer)) return 'base'
   if (target.type && (
     isCompactObject(target as Pick<Star, 'type'>)

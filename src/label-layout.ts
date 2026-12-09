@@ -23,13 +23,48 @@ export function overlaps(first: LabelRect, second: LabelRect, gap = 6): boolean 
     first.top < second.bottom + gap && first.bottom + gap > second.top
 }
 
-export function ordinaryLabelCandidates(anchor: { x: number; y: number }, width: number, height: number): OrdinaryLabelCandidate[] {
-  return [
-    { placement: 'right', left: anchor.x + 22, top: anchor.y - height / 2, right: anchor.x + 22 + width, bottom: anchor.y + height / 2 },
-    { placement: 'left', left: anchor.x - width - 22, top: anchor.y - height / 2, right: anchor.x - 22, bottom: anchor.y + height / 2 },
-    { placement: 'below', left: anchor.x - width / 2, top: anchor.y + 22, right: anchor.x + width / 2, bottom: anchor.y + 22 + height },
-    { placement: 'above', left: anchor.x - width / 2, top: anchor.y - height - 22, right: anchor.x + width / 2, bottom: anchor.y - 22 },
-  ]
+const ORDINARY_PLACEMENTS: readonly OrdinaryLabelPlacement[] = ['right', 'left', 'below', 'above']
+
+/** Writes a label rectangle of the given size at its top-left corner. */
+export function placeLabelRect<T extends LabelRect>(rect: T, left: number, top: number, width: number, height: number): T {
+  rect.left = left
+  rect.top = top
+  rect.right = left + width
+  rect.bottom = top + height
+  return rect
+}
+
+/** How far a futuristic name's leader line reaches from the star along each axis, in CSS px; style.css draws the line to match. */
+export const LEADER_REACH_PX = 20
+
+/**
+ * The four positions around a star; a layout pass passes `into` to reuse a label's candidates instead of allocating.
+ * With `diagonal` (futuristic names) they move to the corners, so a leader line runs from the star to the name's
+ * rounded end: right is up-right, left is up-left, below is down-right and above is down-left.
+ */
+export function ordinaryLabelCandidates(
+  anchor: { x: number; y: number },
+  width: number,
+  height: number,
+  into: OrdinaryLabelCandidate[] = ORDINARY_PLACEMENTS.map((placement) => ({ placement, left: 0, top: 0, right: 0, bottom: 0 })),
+  diagonal = false,
+): OrdinaryLabelCandidate[] {
+  if (diagonal) {
+    const right = anchor.x + LEADER_REACH_PX
+    const left = anchor.x - LEADER_REACH_PX - width
+    const up = anchor.y - LEADER_REACH_PX - height / 2
+    const down = anchor.y + LEADER_REACH_PX - height / 2
+    placeLabelRect(into[0]!, right, up, width, height)
+    placeLabelRect(into[1]!, left, up, width, height)
+    placeLabelRect(into[2]!, right, down, width, height)
+    placeLabelRect(into[3]!, left, down, width, height)
+    return into
+  }
+  placeLabelRect(into[0]!, anchor.x + 22, anchor.y - height / 2, width, height)
+  placeLabelRect(into[1]!, anchor.x - width - 22, anchor.y - height / 2, width, height)
+  placeLabelRect(into[2]!, anchor.x - width / 2, anchor.y + 22, width, height)
+  placeLabelRect(into[3]!, anchor.x - width / 2, anchor.y - height - 22, width, height)
+  return into
 }
 
 export function chooseOrdinaryLabelPlacement(

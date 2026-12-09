@@ -1,0 +1,292 @@
+/* Glass theme: the default look, inert unless the root carries data-theme="glass". */
+:root[data-theme="glass"] {
+  --card-radius: 16px;
+  --line: #ffffff24;
+  --surface-raised: #ffffff08;
+  --surface-control: #0b0c0fcc;
+  /* Title bars keep Classic's faint warm sweep from the top right, translucent so the glass shows through. */
+  --card-header-gradient: linear-gradient(305deg, #e7a05b24 0%, #8a90b00f 55%, #ffffff05 100%);
+  --glass-glow: 0 0 8px #e7a05b29;
+}
+
+/* Cards: frosted glass. The sky behind shows through blurred, darkened and richer in color. The tint stops inside the rim,
+   so the light rim brightens wherever the sky behind it is bright, taking on its color. */
+:root[data-theme="glass"] :is(.selected-object, .dock-card, .spaceship-hud, .tip-tile, .render-stats) {
+  background: #0a0b0e8f;
+  background-clip: padding-box;
+  border-color: #ffffff33 #ffffff24 #ffffff1c;
+  box-shadow: 0 18px 48px #00000099;
+  -webkit-backdrop-filter: blur(24px) saturate(2);
+  backdrop-filter: blur(24px) saturate(2);
+}
+:root[data-theme="glass"] .info-brand { background: var(--card-header-gradient); }
+/* Motion and Spaceship scroll as a whole. Their glass headers scroll away with the content rather than stay over it,
+   since content would show through a translucent header. */
+:root[data-theme="glass"] .dock-card:is(.time-controls, .spaceship-card) > .panel-heading { position: relative; }
+
+/* Card tabs sit in a darker band. The open one glows up from an amber underline; switching tabs briefly fades one out as the
+   other lights up. Section and view buttons in card headers light up the same way, and every card button glows faintly on hover.
+   Buttons the base layout positions keep their place; the rest hold their glow in place. */
+:root[data-theme="glass"] .object-card-footer { background: #00000033; }
+:where(:root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle)) { position: relative; }
+:root[data-theme="glass"] .panel-heading .time-lock { position: relative; }
+:root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle) { isolation: isolate; }
+:root[data-theme="glass"] :is(.object-card-footer > .object-section-button, .planet-heading .planet-section-button, .panel-heading .distance-reference-button) { position: relative; background: transparent; box-shadow: none; transition: color 160ms ease-out; }
+:root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffb86a00, #ffc27a 20% 80%, #ffb86a00) bottom / 100% 2px no-repeat, linear-gradient(0deg, #e7a05b66, #e7a05b29 50%, #ffffff12);
+  box-shadow: inset 0 -8px 10px -8px #ffc27a99;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  /* Composited from the start: promoting the layer only while it fades re-renders the label's text, which then shifts. */
+  will-change: opacity;
+  pointer-events: none;
+}
+:root[data-theme="glass"] :is(.object-card-footer > .object-section-button, .planet-heading .planet-section-button, .panel-heading .distance-reference-button):is([aria-expanded="true"], [aria-pressed="true"]) { color: var(--accent-strong); }
+:root[data-theme="glass"] .planet-heading .planet-section-button[aria-expanded="true"] { border-bottom-color: var(--line); }
+:root[data-theme="glass"] :is(.object-card-footer > .object-section-button, .planet-heading .planet-section-button, .panel-heading .distance-reference-button):is([aria-expanded="true"], [aria-pressed="true"])::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle):hover:not(:disabled)::after { opacity: 0.5; }
+}
+/* The close buttons of Info and tips highlight like a list row instead of glowing. */
+:root[data-theme="glass"] :is(#info-close, #tip-close)::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="glass"] :is(.object-card-footer > .object-section-button, .planet-heading .planet-section-button, .panel-heading .distance-reference-button), :root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle)::after { transition: none; }
+}
+
+/* Glossary topics are faint grey bars like closed tiles, warmed faintly amber while open. They stay pinned over the terms
+   scrolling beneath them, so their dark tint is nearly opaque. */
+:root[data-theme="glass"] .glossary-group-heading { background: #1c1d1fec; border-bottom-color: #ffffff1a; }
+:root[data-theme="glass"] .glossary-group[open] > .glossary-group-heading { background: linear-gradient(90deg, #e7a05b1f, #e7a05b0a 50%, #e7a05b03), #191a1ceb; }
+
+/* The selected item in a sidebar (Glossary, Constellations, Top lists, Graphs) lights up like an open tab, from its left edge. */
+:root[data-theme="glass"] .glossary-term[aria-current="true"] { background: linear-gradient(90deg, #e7a05b4d, #e7a05b14 55%, #e7a05b00); }
+:root[data-theme="glass"] .glossary-term[aria-current="true"]::before { background: linear-gradient(180deg, #ffb86a00, #ffc27a 20% 80%, #ffb86a00); box-shadow: 0 0 8px #ffc27a80; }
+
+/* Histogram bars (Paint settings, Graphs) are translucent amber glass: bright at the top, fading towards the base, with a lit top edge. */
+:root[data-theme="glass"] :is(.paint-histogram, .graph-bin) > i { background: linear-gradient(180deg, #ffc27ad9, #e7a05b4d); box-shadow: inset 0 1px #fff1dc99; }
+
+/* A lead image, system diagram or the sub-type and designation lists is a rounded pane; diagram and list panes are darker glass. */
+:root[data-theme="glass"] :is(.planet-info-hero > a, .planet-system-figure, .designation-list, .subtype-list) { border: 1px solid #ffffff26; border-radius: 12px; box-shadow: 0 8px 20px #00000066; }
+:root[data-theme="glass"] :is(.planet-info-hero > a, .planet-system-figure) { overflow: hidden; }
+:root[data-theme="glass"] :is(.designation-list, .subtype-list) { background: #0000008c; }
+:root[data-theme="glass"] .planet-info-hero > a { margin: 10px 10px 0; }
+:root[data-theme="glass"] .planet-system-figure { margin-inline: -6px; background: #0000008c; }
+:root[data-theme="glass"] #object-system .card-subgroup-heading { margin-block: 10px; }
+
+/* Section headings are slim, translucent glass bands across the card, lit amber where they meet the card's left border.
+   The card's blurred sky shows through them. A planet's Key facts row, a heading beside its buttons, is one such band. */
+:root[data-theme="glass"] :is(.card-subgroup-heading:not(.paint-setting-heading, .planet-physical-header *), .planet-physical-header) {
+  background: linear-gradient(#f0b878b3, #f0b878b3) left / 1px 100% no-repeat, linear-gradient(90deg, #e7a05b1f, #e7a05b00 65%);
+  border-block: 1px solid #ffffff12;
+  box-shadow: none;
+}
+:root[data-theme="glass"] .card-subgroup-heading:not(.paint-setting-heading) { padding-block: 5px; color: #f3cf98; }
+:root[data-theme="glass"] .planet-physical-header .card-subgroup-heading { background: none; }
+/* A comparison tile's object name is a small inset bar framed like Orbit details. Too short for a lit line, it tints its own
+   left border a soft amber instead. */
+:root[data-theme="glass"] .comparison-tile-name { background: linear-gradient(90deg, #e7a05b1a, #e7a05b00 65%); border: 1px solid #ffffff1a; border-top-color: #ffffff2e; border-left-color: #f0b87859; border-radius: 8px; }
+/* The pinned area above a planet's scrolling specs is glass too; without a globe, its band keeps a gap below the title bar. */
+:root[data-theme="glass"] .planet-specs-pinned { background: transparent; }
+:root[data-theme="glass"] .planet-globe-frame[hidden] + .planet-physical-header { margin-top: 10px; }
+/* Controls in a heading bar fill its height and sit flush in it, without a divider or frame; a pressed one is only tinted. */
+:root[data-theme="glass"] :is(.card-subgroup-heading .stellar-header-control, .planet-physical-header .panel-lock) { border-color: transparent; }
+:root[data-theme="glass"] .planet-physical-header .panel-lock { min-height: 0; }
+/* In the slim band, the Earth symbol tightens so its plus or minus sits against the globe. */
+:root[data-theme="glass"] .planet-earth-symbol { width: 25px; height: 25px; }
+/* Expandable tiles (paint settings, filter groups, a planet's atmosphere, graph sections) are rounded glass panes. Their headers
+   sit flush in the tile, divided from an open body by a fine line: faint grey, warmed faintly amber while the tile is switched on. */
+:root[data-theme="glass"] .planet-atmosphere { background: #ffffff05; border-color: #ffffff1f; border-top-color: #ffffff2e; border-radius: 10px; }
+:root[data-theme="glass"] :is(.planet-atmosphere > .paint-setting-heading, .filter-tile-heading, .planet-atmosphere > summary) { background: #ffffff08; border: 0; border-radius: 9px; box-shadow: none; }
+:root[data-theme="glass"] :is(.paint-setting:has(.paint-setting-toggle[aria-pressed="true"]) > .paint-setting-heading, .filter-tile:not(.is-off) > .filter-tile-heading) { background: linear-gradient(90deg, #e7a05b1f, #e7a05b0a 50%, #e7a05b03), #ffffff05; }
+:root[data-theme="glass"] :is(.planet-atmosphere[open] > summary, .paint-setting-heading:has([aria-expanded="true"]), .filter-tile-heading:has(+ .filter-tile-body)) { border-bottom: 1px solid #ffffff1a; border-radius: 9px 9px 0 0; }
+:root[data-theme="glass"] .paint-setting-heading > .paint-setting-toggle { border-top-left-radius: 9px; }
+:root[data-theme="glass"] .paint-setting-heading:not(:has([aria-expanded="true"])) > .paint-setting-toggle { border-bottom-left-radius: 9px; }
+:root[data-theme="glass"] .stellar-orbit-controls { margin-block: -5px; }
+/* Orbit details belongs to the system heading above it, so it is a rounded bar inset from the card's edges. */
+:root[data-theme="glass"] .stellar-orbit-heading { margin: 10px -6px; padding-inline: 14px; border: 1px solid #ffffff1a; border-top-color: #ffffff2e; border-radius: 10px; }
+/* Instead of an amber edge, a warm glow fades in from its left side across the bar's first third. */
+:root[data-theme="glass"] .card-subgroup-heading.stellar-orbit-heading { background: linear-gradient(90deg, #e7a05b38, #e7a05b0f 15%, #e7a05b00 33%) border-box; }
+:root[data-theme="glass"] .stellar-orbit-heading .stellar-orbit-controls { margin-right: -14px; }
+:root[data-theme="glass"] .stellar-orbit-heading .stellar-orbit-pair:last-child { border-radius: 0 9px 9px 0; }
+:root[data-theme="glass"] .stellar-orbit-pair { min-height: 0; }
+
+/* Buttons: frosted glass tiles like the cards. A layer behind the icon blurs the sky and lets its color through, lightly darkened,
+   with a faint light just inside the edge; its rim takes the button's border color over the blurred sky, so the states' amber borders still show.
+   The blur sits on that layer, not the button, so fixed-position tooltips inside a button keep the viewport as their frame. */
+:root[data-theme="glass"] .icon-button {
+  --panel-selected: transparent;
+  --border-active: #e7a05bb3;
+  isolation: isolate;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: 0 6px 18px #00000066;
+}
+/* Isolating a button keeps its glass layer behind the icon but also confines its tooltip, so a button whose tooltip may show
+   rises above its neighbors. */
+:root[data-theme="glass"] :is(.icon-button:is(:hover, :focus-visible), [data-toolbar-flyout]:hover > .icon-button, [data-touch-open] > .icon-button) { z-index: 1; }
+/* Kept at the lowest specificity so the pressed, open and hovered borders override it. */
+:where(:root[data-theme="glass"]) .icon-button { border-color: #ffffff3d #ffffff29 #ffffff1f; }
+:root[data-theme="glass"] .icon-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid;
+  border-color: inherit;
+  border-radius: inherit;
+  background: linear-gradient(var(--glass-button-tint, #0000), var(--glass-button-tint, #0000)), linear-gradient(180deg, #ffffff0a, #ffffff00 40%), #0a0b0e6b;
+  background-clip: padding-box;
+  box-shadow: inset 0 0 4px #ffffff0d;
+  -webkit-backdrop-filter: blur(14px) saturate(2.2);
+  backdrop-filter: blur(14px) saturate(2.2);
+  pointer-events: none;
+}
+:root[data-theme="glass"] :is(.icon-button[aria-pressed="true"], .panel-button[aria-expanded="true"], .discover-controls:not([data-dismissed]):is(:focus-within, [data-touch-open]) > .icon-button, .discover-controls[data-menu-open] > .icon-button):not(:disabled) { --glass-button-tint: #e7a05b29; box-shadow: 0 6px 18px #00000066, var(--glass-glow); }
+:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle):hover { background: transparent; }
+/* A fading ancestor cuts the buttons' blur off from the sky, which flashes them light. Flyouts and the hiding toolbar
+   therefore slide without fading; the hidden toolbar sits fully off-screen. */
+:root[data-theme="glass"] [data-toolbar-options] { transition-property: transform, visibility; }
+/* While the Tools menu is open, the other Explore buttons dim their icon and glass rather than their opacity, for the same reason. */
+:root[data-theme="glass"] .discover-options > button { transition: color 120ms ease, background 120ms ease, border-color 120ms ease; }
+:root[data-theme="glass"] .discover-options > button::before { transition: opacity 120ms ease; }
+:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle) { opacity: 1; color: color-mix(in srgb, var(--ink) 35%, transparent); }
+:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle)::before { opacity: 0.35; }
+:root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-property: translate, background, border-color; }
+:root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { opacity: 1; }
+:root[data-theme="glass"] .icon-button:disabled::before { opacity: 0.5; }
+/* Power saving blurs the sky once behind each button column and the row of active-change buttons, gaps included, instead of
+   behind every button. Flyouts, open only briefly, keep their buttons' own blur, and so does the short landscape layout,
+   whose toolbar scrolls. */
+@media not ((max-height: 500px) and (orientation: landscape) and (pointer: coarse)) {
+  :root[data-theme="glass"][data-power-saving] .dock-indicators { isolation: isolate; }
+  :root[data-theme="glass"][data-power-saving] :is(.scene-toolbar, .dock-rail, .dock-indicators)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 10px;
+    -webkit-backdrop-filter: blur(14px) saturate(2.2);
+    backdrop-filter: blur(14px) saturate(2.2);
+    pointer-events: none;
+  }
+  :root[data-theme="glass"][data-power-saving] :is(.scene-toolbar > [data-toolbar-flyout], .dock-rail, .dock-rail > [data-toolbar-flyout], .dock-indicators) > .icon-button::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* Hidden UI slides the columns' blur away with their buttons. */
+  :root[data-theme="glass"][data-power-saving][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail)::before { translate: calc(100% + 24px + var(--safe-right)) 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="glass"][data-power-saving][data-ui-hidden] :is(.scene-toolbar, .dock-rail)::before { transition: translate 220ms ease; }
+  :root[data-theme="glass"][data-power-saving][data-ui-hidden][data-ui-hiding] :is(.scene-toolbar, .dock-rail)::before { transition-duration: 520ms; transition-delay: 160ms; }
+}
+/* Standalone buttons are rounded; those set into a card header or heading bar keep their square, flush edges. */
+:root[data-theme="glass"] .panel-lock:not(.panel-heading *, .planet-physical-header *, .stellar-header-control) { border-radius: 10px; }
+:root[data-theme="glass"] .unit-options :is(label:first-child span, button:first-child) { border-radius: 10px 0 0 10px; }
+:root[data-theme="glass"] .unit-options :is(label:last-child span, button:last-child) { border-radius: 0 10px 10px 0; }
+:root[data-theme="glass"] :is(.unit-options :is(input:checked + span, button[aria-pressed="true"]), .switch-control input:checked + .switch-track) { box-shadow: var(--glass-glow); }
+/* Fields (dropdowns, number and search fields) are glass; focus lights their rim amber with a faint halo instead of an outline. */
+:root[data-theme="glass"] :is(select, input[type="number"], .glossary-search input, .save-view-name-field input, .object-search input) { border-radius: 10px; background-color: #ffffff0d; border-color: #ffffff24; }
+:root[data-theme="glass"] :is(select, input[type="number"], .glossary-search input, .save-view-name-field input, .object-search input):focus-visible { outline: none; border-color: #e7a05bb3; box-shadow: 0 0 0 3px #e7a05b26; }
+/* Sliders: a fine glass line, amber up to the thumb, a dark glass disc ringed in amber around an amber dot. The thumb's border image draws the line, amber to its left and
+   glass to its right, and the input clips it, so the fill follows the value without script in every browser. Sliders with stops
+   mark them below the line, since a styled slider drops the browser's own ticks. Time and paint sliders keep their own look. */
+:root[data-theme="glass"] input[type="range"]:not(.time-slider-track input, .paint-legend input) {
+  --range-thumb: 18px;
+  height: var(--range-thumb);
+  overflow: hidden;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+:root[data-theme="glass"] input[type="range"]:not(.time-slider-track input, .paint-legend input)::-webkit-slider-thumb {
+  width: var(--range-thumb);
+  height: var(--range-thumb);
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px #f0b878;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-strong) 0 3px, #0000 3.5px), #26231f;
+  border-image: linear-gradient(90deg, var(--accent) 50%, #ffffff29 0) 0 1 / calc(50% - 2px) 100vw / 0 calc(100vw + 3px);
+  -webkit-appearance: none;
+  appearance: none;
+}
+:root[data-theme="glass"] input[type="range"]:not(.time-slider-track input, .paint-legend input)::-moz-range-thumb {
+  width: var(--range-thumb);
+  height: var(--range-thumb);
+  box-sizing: border-box;
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px #f0b878;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-strong) 0 3px, #0000 3.5px), #26231f;
+  border-image: linear-gradient(90deg, var(--accent) 50%, #ffffff29 0) 0 1 / calc(50% - 2px) 100vw / 0 calc(100vw + 3px);
+}
+:root[data-theme="glass"] input[type="range"][list]:not(.time-slider-track input, .paint-legend input) { background: linear-gradient(90deg, #ffffff59 1px, #0000 0) calc(var(--range-thumb) / 2 - 0.5px) 100% / calc((100% - var(--range-thumb)) / var(--range-steps, 1)) 4px repeat-x; }
+:root[data-theme="glass"] #earth-orbit-mode { --range-steps: 13; }
+:root[data-theme="glass"] #visibility-cone-mode { --range-steps: 8; }
+:root[data-theme="glass"] #observer-cone-time-slider { --range-steps: 22; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="glass"] .icon-button:hover:not(:disabled) { --glass-button-tint: #e7a05b29; box-shadow: 0 6px 18px #00000066, var(--glass-glow); }
+}
+
+/* Tables are rounded glass panes inset like the heading bars, with faint column tints in place of solid stripes. */
+:root[data-theme="glass"] .radius-stats {
+  width: calc(100% + 12px);
+  margin-inline: -6px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #ffffff05;
+  border: 1px solid #ffffff14;
+  border-radius: 10px;
+}
+:root[data-theme="glass"] .radius-stats thead { background: transparent; }
+:root[data-theme="glass"] .radius-stats :is(th, td) { background: transparent; }
+:root[data-theme="glass"] .radius-stats :is(th, td):nth-child(even) { background: #e7a05b0d; }
+:root[data-theme="glass"] .radius-stats thead th { background: #ffffff0d; border-top: 0; }
+:root[data-theme="glass"] .radius-stats thead th:nth-child(even) { background: #e7a05b1a; }
+:root[data-theme="glass"] .radius-stats :is(thead th:first-child::before, thead th:last-child::after, tbody th:first-child::before, tbody td:last-child::after) { content: none; }
+:root[data-theme="glass"] .radius-stats :is(th, td):first-child { padding-left: 10px; }
+:root[data-theme="glass"] .radius-stats :is(th, td):last-child { padding-right: 10px; }
+:root[data-theme="glass"] .radius-stats tbody tr + tr > * { border-top: var(--mass-metric-divider); }
+
+/* Hovered and selected rows, terms and options in every card take translucent tints, so the card's blurred sky shows through.
+   Sticky table headers, which rows scroll beneath, are faint glass over a nearly opaque dark tint. */
+:root[data-theme="glass"] :is(.selected-object, .dock-card, .tip-tile, .spaceship-hud, .saved-view-context-menu) { --panel-hover: #ffffff12; --panel-selected: #e7a05b24; }
+:root[data-theme="glass"] :is(.object-database-table, .saved-views-table) th { background: #1e1f21ec; }
+:root[data-theme="glass"] :is(.object-database-table, .saved-views-table) th:nth-child(even) { background: #26211ded; }
+/* Row highlights reach 1px past their rows; translucent, neighbors would overlap, so each stops 1px inside its row's top. */
+:root[data-theme="glass"] .object-type-toggle::before,
+:root[data-theme="glass"] .is-comparing #object-specs .properties > div:has(> .comparison-value)::before,
+:root[data-theme="glass"] .is-comparing #object-specs .properties > :is(.object-type-row, .constellation-row)::after { inset: 1px -8px 0; }
+/* The objects table scrolls under its header and name column, which stay solid; its other cells are glass. */
+:root[data-theme="glass"] .object-database-table td { background: transparent; }
+:root[data-theme="glass"] .object-database-table td:nth-child(even) { background: #e7a05b08; }
+:root[data-theme="glass"] .object-database-table tr.is-selected td { background: var(--panel-selected); }
+:root[data-theme="glass"] .object-database-table td[data-column="name"] { background: #17181b; }
+:root[data-theme="glass"] .object-database-table tr.is-selected td[data-column="name"] { background: #2c241d; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="glass"] .object-database-table tbody tr[data-star]:hover td { background: var(--panel-hover); }
+  :root[data-theme="glass"] .object-database-table tbody tr.is-selected:hover td { background: var(--panel-selected); }
+  :root[data-theme="glass"] .object-database-table tbody tr[data-star]:hover td[data-column="name"] { background: #242528; }
+  :root[data-theme="glass"] .object-database-table tbody tr.is-selected:hover td[data-column="name"] { background: #30271f; }
+}
+
+/* Tooltips, menus (Tools, the map's context menu, saved views) and popovers (column filters, observer latitude and cone time)
+   are small frosted panes like the cards, with the same light rim; an arrow takes the pane's tone. */
+:root[data-theme="glass"] :is(.tooltip, .saved-view-context-menu, .object-column-filter) {
+  --panel: #1c1d20;
+  background: linear-gradient(180deg, #ffffff06, #ffffff00 45%), #1112159e;
+  background-clip: padding-box;
+  border-color: #ffffff33 #ffffff21 #ffffff1a;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px #00000080;
+  -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(0.9);
+  backdrop-filter: blur(18px) saturate(1.8) brightness(0.9);
+}
+:root[data-theme="glass"] :is(.saved-view-context-menu, .object-column-filter) { border-radius: 10px; }
+:root[data-theme="glass"] .saved-view-context-menu > :is(.scene-context-item, .saved-view-context-delete) { border-radius: 6px; }
