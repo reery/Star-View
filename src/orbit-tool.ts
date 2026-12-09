@@ -48,12 +48,21 @@ export function relativeSpeedKmS(totalMass: number, axisAu: number, distanceAu: 
 export const fixedDigits = (smallest: number) => Math.max(0, 1 - Math.floor(Math.log10(smallest)))
 const fixed = (value: number, digits: number) => value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 
-/** Hours, days or years, picked by `scale`, so a time within an orbit shares the period's unit and precision. */
-export function formatDuration(years: number, scale = years): string {
-  const [factor, unit] = scale < 1 / 365.25 ? [365.25 * 24, 'hours'] : scale < 1 ? [365.25, 'days'] : [1, 'years']
-  // Rounding to the period's third significant digit keeps float noise after a wrap, such as 1e-15, from printing as a long run of zeros.
-  const step = scale > 0 ? 10 ** (Math.floor(Math.log10(scale * factor)) - 2) : 0
-  return `${number(step ? Math.round(years * factor / step) * step : years * factor)} ${unit}`
+/** Hours, days or years, whichever suits the length. */
+export function formatDuration(years: number): string {
+  const [factor, unit] = durationUnit(years)
+  return `${number(years * factor)} ${unit}`
+}
+
+const durationUnit = (years: number) => years < 1 / 365.25 ? [365.25 * 24, 'hours'] as const : years < 1 ? [365.25, 'days'] as const : [1, 'years'] as const
+
+/** A time within an orbit, in the period's unit and with fixed decimals down to its third significant digit, so a running value keeps its width. */
+export function formatElapsed(years: number, period: number): string {
+  const [factor, unit] = durationUnit(period)
+  const digits = 2 - Math.floor(Math.log10(period * factor))
+  // Periods of a thousand years or more count in steps of ten or more.
+  const step = 10 ** Math.max(0, -digits)
+  return `${fixed(step > 1 ? Math.round(years * factor / step) * step : years * factor, Math.max(0, digits))} ${unit}`
 }
 
 export interface OrbitToolHost {
@@ -135,7 +144,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     renderPositions()
   }, 'orbit')
   const time = slider(timeline, { label: 'Time since closest approach', term: 'periastron', min: 0, max: 1, value: 0,
-    format: (value) => `${formatDuration(value * period, period)} of ${formatDuration(period)}`, signal, onInput: (value) => { phase = value; renderPositions() } })
+    format: (value) => `${formatElapsed(value * period, period)} of ${formatDuration(period)}`, signal, onInput: (value) => { phase = value; renderPositions() } })
   const speedButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock orbit-tool-speed' })
   timeline.append(speedButton)
   speedButton.addEventListener('click', () => setSpeed((speed + 1) % SPEEDS.length), { signal })

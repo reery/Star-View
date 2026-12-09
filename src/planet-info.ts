@@ -8,7 +8,7 @@ import saturnNaturalColor from './assets/planets/saturn-natural-color.jpg'
 import uranusVoyager from './assets/planets/uranus-voyager.jpg'
 import neptuneVoyager from './assets/planets/neptune-voyager.jpg'
 
-import { renderObjectInfoContent, type InfoSource, type ObjectInfo as PlanetInfo } from './object-info-content'
+import { renderObjectInfoContent, type InfoInline, type InfoSource, type ObjectInfo as PlanetInfo } from './object-info-content'
 import { smallBodyInfo } from './small-body-info'
 
 const mercuryFacts: InfoSource = {
@@ -70,7 +70,7 @@ const mercuryInfo: PlanetInfo = {
       title: 'The orbit that proved Einstein right',
       source: { title: 'Wikipedia: Vulcan (hypothetical planet)', url: 'https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)' },
       paragraphs: [{
-        text: 'Mercury’s elongated orbit slowly turns around the Sun. By 1859, Urbain Le Verrier had found that it turns slightly faster than the pull of the known planets allowed; the excess is now measured at 43 arcseconds per century. Astronomers hunted for an unseen planet, Vulcan, inside Mercury’s orbit, and several claimed to have seen it. In 1915, Albert Einstein’s general relativity explained the excess exactly, and Vulcan vanished.',
+        text: 'Mercury’s elongated orbit slowly turns around the Sun. By 1859, Urbain Le Verrier had found that it turns slightly faster than the pull of the known planets allowed; the excess is now measured at 43 [arcseconds](term:arcsecond) per century. Astronomers hunted for an unseen planet, Vulcan, inside Mercury’s orbit, and several claimed to have seen it. In 1915, Albert Einstein’s general relativity explained the excess exactly, and Vulcan vanished.',
       }],
     },
     {
@@ -81,11 +81,11 @@ const mercuryInfo: PlanetInfo = {
         url: 'https://www.nasa.gov/solar-system/a-closer-look-at-mercurys-spin-and-gravity-reveals-the-planets-inner-solid-core/',
       },
       paragraphs: [{
-        text: 'A metallic core extends to about 85% of Mercury’s radius beneath a thin rocky mantle and crust, making the small planet almost as dense as Earth. Gravity and spin measurements point to a solid inner core surrounded by liquid metal.',
+        text: 'A metallic core extends to about 85% of Mercury’s radius beneath a thin rocky mantle and crust, making the small planet almost as dense as [Earth](planet:earth). Gravity and spin measurements point to a solid inner core surrounded by liquid metal.',
       }, {
         label: 'Magnetic field.',
         source: mercuryFacts,
-        text: 'Motion in the liquid core generates a global field about 1% as strong as Earth’s at the surface. Atoms blasted from the ground by the solar wind and meteoroids form a thin exosphere, far too sparse to hold heat.',
+        text: 'Motion in the liquid core generates a global field about 1% as strong as Earth’s at the surface. Atoms blasted from the ground by the [solar wind](term:stellar-wind) and meteoroids form a thin exosphere, far too sparse to hold heat.',
       }],
     },
     {
@@ -119,14 +119,14 @@ const mercuryInfo: PlanetInfo = {
           title: 'ESA: Pierre Gassendi’s first observed planetary transit',
           url: 'https://www.esa.int/Science_Exploration/Space_Science/SMART-1/Gassendi_crater_-_clue_on_the_thermal_history_of_Mare_Humorum',
         },
-        text: 'Pierre Gassendi observed Mercury crossing the Sun, the first recorded observation of a planetary transit.',
+        text: 'Pierre Gassendi observed Mercury crossing the Sun, the first recorded observation of a planetary [transit](term:transit).',
       }, {
         label: '1965.',
         source: {
           title: 'NASA GISS: Rotation period of the planet Mercury (McGovern et al., 1965)',
           url: 'https://www.giss.nasa.gov/pubs/abs/mc04000r.html',
         },
-        text: 'Arecibo radar established a rotation period of about 59 days, overturning the belief that one side always faced the Sun.',
+        text: 'Arecibo radar established a [rotation period](term:rotation) of about 59 days, overturning the belief that one side always faced the Sun.',
       }],
     },
   ],
@@ -157,7 +157,7 @@ const venusInfo: PlanetInfo = {
   introduction: {
     label: 'Venus',
     source: venusFacts,
-    text: 'is the second planet from the Sun, almost Earth’s twin in size, and after the Moon the brightest object in the night sky. It is also the hottest planet: a dense carbon-dioxide atmosphere traps so much heat that the surface could melt lead.',
+    text: 'is the second planet from the Sun, almost [Earth](planet:earth)’s twin in size, and after the [Moon](moon:earth/moon) the brightest object in the night sky. It is also the hottest planet: a dense carbon-dioxide atmosphere traps so much heat that the surface could melt lead.',
   },
   sections: [
     {
@@ -220,7 +220,7 @@ const venusInfo: PlanetInfo = {
       }, {
         label: 'Magnetic field.',
         source: venusFacts,
-        text: 'Unlike Earth, Venus has no internally generated magnetic field. The solar wind interacts with its upper atmosphere to create an induced magnetosphere.',
+        text: 'Unlike Earth, Venus has no internally generated magnetic field. The [solar wind](term:stellar-wind) interacts with its upper atmosphere to create an induced magnetosphere.',
       }],
     },
     {
@@ -264,7 +264,7 @@ const venusInfo: PlanetInfo = {
       }, {
         label: '1639.',
         source: { title: 'NASA / JPL: First recorded observation of a Venus transit', url: 'https://www.jpl.nasa.gov/news/venus-transit-and-the-search-for-other-worlds/' },
-        text: 'Jeremiah Horrocks and William Crabtree recorded Venus crossing the Sun. Later transit measurements helped establish the scale of the Solar System.',
+        text: 'Jeremiah Horrocks and William Crabtree recorded Venus crossing the Sun. Later [transit](term:transit) measurements helped establish the scale of the Solar System.',
       }, {
         label: '2012.',
         source: { title: 'Wikipedia: Transit of Venus', url: 'https://en.wikipedia.org/wiki/Transit_of_Venus' },
@@ -311,7 +311,7 @@ const earthInfo: PlanetInfo = {
       title: 'A magnetic shield and a thin sky',
       source: earthFacts,
       paragraphs: [{
-        text: 'Motion in the electrically conducting outer core generates a global magnetic field. Its interaction with the solar wind forms the magnetosphere; energetic particles interacting with the upper atmosphere produce auroras.',
+        text: 'Motion in the electrically conducting outer core generates a global magnetic field. Its interaction with the [solar wind](term:stellar-wind) forms the magnetosphere; energetic particles interacting with the upper atmosphere produce auroras.',
       }, {
         label: 'Air.',
         source: { title: 'NASA: Earth atmosphere reference composition', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html' },
@@ -349,7 +349,7 @@ const earthInfo: PlanetInfo = {
       }, {
         label: 'Moon.',
         source: { title: 'NASA: Moon facts and origin', url: 'https://science.nasa.gov/moon/facts/' },
-        text: 'The Moon probably formed after a Mars-sized body collided with the young Earth. Its rotation is synchronized with its orbit, keeping nearly the same hemisphere facing us, and it moves about 2.5 cm farther away each year.',
+        text: 'The [Moon](moon:earth/moon) probably formed after a Mars-sized body collided with the young Earth. Its rotation is synchronized with its orbit, keeping nearly the same hemisphere facing us, and it moves about 2.5 cm farther away each year.',
       }],
     },
     {
@@ -438,7 +438,7 @@ const marsInfo: PlanetInfo = {
       }, {
         label: 'Thin air.',
         source: { title: 'Wikipedia: Atmosphere of Mars', url: 'https://en.wikipedia.org/wiki/Atmosphere_of_Mars' },
-        text: 'Surface pressure averages only about 0.6% of Earth’s. MAVEN measurements show that Mars has lost about 65% of its original argon to space.',
+        text: 'Surface pressure averages only about 0.6% of [Earth](planet:earth)’s. MAVEN measurements show that Mars has lost about 65% of its original argon to space.',
       }],
     },
     {
@@ -505,7 +505,7 @@ const marsInfo: PlanetInfo = {
       }, {
         label: '1877.',
         source: { title: 'NASA: Discovery of Mars’s moons', url: 'https://science.nasa.gov/mars/moons/' },
-        text: 'Asaph Hall discovered Phobos and Deimos, the planet’s two small moons.',
+        text: 'Asaph Hall discovered [Phobos](moon:mars/phobos) and [Deimos](moon:mars/deimos), the planet’s two small moons.',
       }, {
         label: 'The “canals”.',
         source: { title: 'NASA: Triumph of Mariner 4', url: 'https://science.nasa.gov/mars/triumph-of-mariner-4/' },
@@ -556,7 +556,7 @@ const jupiterInfo: PlanetInfo = {
       }, {
         label: 'Great Red Spot.',
         source: { title: 'Wikipedia: Great Red Spot', url: 'https://en.wikipedia.org/wiki/Great_Red_Spot' },
-        text: 'This giant anticyclone in the southern hemisphere has been watched since 1831. About a century ago it stretched some 40,000 km; by 2017 it had shrunk to about 16,350 km, still about 1.3 times Earth’s width. Giovanni Cassini’s “permanent spot” of 1665 may have been a different storm.',
+        text: 'This giant anticyclone in the southern hemisphere has been watched since 1831. About a century ago it stretched some 40,000 km; by 2017 it had shrunk to about 16,350 km, still about 1.3 times [Earth](planet:earth)’s width. Giovanni Cassini’s “permanent spot” of 1665 may have been a different storm.',
       }],
     },
     {
@@ -593,7 +593,7 @@ const jupiterInfo: PlanetInfo = {
       }, {
         label: 'Voyager 1 and 2 (1979).',
         source: jupiterExploration,
-        text: 'Flybys revealed a faint ring system, active volcanoes on Io and intricate cloud patterns.',
+        text: 'Flybys revealed a faint ring system, active volcanoes on [Io](moon:jupiter/io) and intricate cloud patterns.',
       }, {
         label: 'Galileo (1995–2003 at Jupiter).',
         source: jupiterExploration,
@@ -601,7 +601,7 @@ const jupiterInfo: PlanetInfo = {
       }, {
         label: 'Cassini (2000 flyby).',
         source: { title: 'NASA / JPL: Cassini Jupiter Portrait', url: 'https://www.jpl.nasa.gov/images/pia04866-cassini-jupiter-portrait/' },
-        text: 'On its way to Saturn, it produced the most detailed global color portrait of Jupiter yet made.',
+        text: 'On its way to [Saturn](planet:saturn), it produced the most detailed global color portrait of Jupiter yet made.',
       }, {
         label: 'Juno (arrived 2016).',
         source: { title: 'NASA: Juno', url: 'https://science.nasa.gov/mission/juno/' },
@@ -609,7 +609,7 @@ const jupiterInfo: PlanetInfo = {
       }, {
         label: 'JUICE (launched 2023).',
         source: { title: 'Wikipedia: Jupiter Icy Moons Explorer', url: 'https://en.wikipedia.org/wiki/Jupiter_Icy_Moons_Explorer' },
-        text: 'ESA’s spacecraft is due to reach Jupiter in July 2031. After flybys of Europa, Ganymede and Callisto, it will settle into orbit around Ganymede.',
+        text: 'ESA’s spacecraft is due to reach Jupiter in July 2031. After flybys of [Europa](moon:jupiter/europa), [Ganymede](moon:jupiter/ganymede) and [Callisto](moon:jupiter/callisto), it will settle into orbit around Ganymede.',
       }, {
         label: 'Europa Clipper (launched 2024).',
         source: { title: 'Wikipedia: Europa Clipper', url: 'https://en.wikipedia.org/wiki/Europa_Clipper' },
@@ -651,7 +651,7 @@ const saturnInfo: PlanetInfo = {
   },
   introduction: {
     label: 'Saturn', source: saturnFacts,
-    text: 'is the sixth planet from the Sun, about 9.5 AU out, and the second-largest. It is the only planet less dense than water, and its icy rings reach up to 282,000 km from the planet. Its moons include haze-covered Titan and ocean-bearing Enceladus.',
+    text: 'is the sixth planet from the Sun, about 9.5 AU out, and the second-largest. It is the only planet less dense than water, and its icy rings reach up to 282,000 km from the planet. Its moons include haze-covered [Titan](moon:saturn/titan) and ocean-bearing [Enceladus](moon:saturn/enceladus).',
   },
   sections: [{
     id: 'rings', title: 'Vast rings, ten meters thick', source: saturnFacts,
@@ -663,7 +663,7 @@ const saturnInfo: PlanetInfo = {
     id: 'atmosphere', title: 'A hexagon at the pole', source: saturnFacts,
     paragraphs: [{ text: 'Alternating winds organize the atmosphere into faint bands. Near the equator, winds in the upper atmosphere reach about 500 m/s (1,800 km/h), more than four times the strongest hurricane winds on Earth.' }, {
       label: 'Hexagon.', source: { title: 'Wikipedia: Saturn’s hexagon', url: 'https://en.wikipedia.org/wiki/Saturn%27s_hexagon' },
-      text: 'Around the north pole, a jet stream forms a long-lived six-sided pattern. Each side is about 14,500 km long, more than Earth’s diameter.',
+      text: 'Around the north pole, a jet stream forms a long-lived six-sided pattern. Each side is about 14,500 km long, more than [Earth](planet:earth)’s diameter.',
     }],
   }, {
     id: 'interior', title: 'Lighter than water', source: saturnFacts,
@@ -729,7 +729,7 @@ const uranusInfo: PlanetInfo = {
   },
   introduction: {
     label: 'Uranus', source: uranusFacts,
-    text: 'is the seventh planet from the Sun, about 19 AU out, and the first discovered with a telescope. This ice giant rolls around the Sun on its side, with faint rings and five major moons: Miranda, Ariel, Umbriel, Titania and Oberon.',
+    text: 'is the seventh planet from the Sun, about 19 AU out, and the first discovered with a telescope. This ice giant rolls around the Sun on its side, with faint rings and five major moons: [Miranda](moon:uranus/miranda), [Ariel](moon:uranus/ariel), [Umbriel](moon:uranus/umbriel), [Titania](moon:uranus/titania) and [Oberon](moon:uranus/oberon).',
   },
   sections: [{
     id: 'orbit', title: 'A planet on its side', source: uranusFacts,
@@ -739,7 +739,7 @@ const uranusInfo: PlanetInfo = {
     }],
   }, {
     id: 'atmosphere', title: 'The coldest planet', source: { title: 'Wikipedia: Uranus', url: 'https://en.wikipedia.org/wiki/Uranus' },
-    paragraphs: [{ text: 'Uranus has the coldest planetary atmosphere in the Solar System, dipping to about 49 K (−224 °C), even though Neptune lies farther from the Sun. It gives off far less internal heat than the other giant planets. Methane absorbs red light, giving the atmosphere its blue-green tint.' }, {
+    paragraphs: [{ text: 'Uranus has the coldest planetary atmosphere in the Solar System, dipping to about 49 K (−224 °C), even though [Neptune](planet:neptune) lies farther from the Sun. It gives off far less internal heat than the other giant planets. Methane absorbs red light, giving the atmosphere its blue-green tint.' }, {
       label: 'Colors.', source: iceGiantColors,
       text: 'Visible light reveals a hazy, low-contrast globe whose shade varies with season and viewing latitude. Infrared observations bring out cloud and ring detail that is much less prominent to the human eye.',
     }],
@@ -754,7 +754,7 @@ const uranusInfo: PlanetInfo = {
     paragraphs: [{ label: 'Voyager 2 (1986).', source: voyager2,
       text: 'The January 24 flyby returned close views of the major moons and measurements of the atmosphere, rings and magnetic field. It discovered ten additional moons. Voyager 2 remains the only spacecraft to have visited Uranus.',
     }, { label: 'A rare snapshot.', source: { title: 'NASA / JPL: Mining old Voyager 2 data solves several Uranus mysteries (2024)', url: 'https://www.jpl.nasa.gov/news/mining-old-data-from-nasas-voyager-2-solves-several-uranus-mysteries/' },
-      text: 'A 2024 reanalysis found that Voyager 2 arrived just after a burst of solar wind had squeezed the magnetosphere, conditions that occur only about 4% of the time. Some of the oddities it recorded reflect that coincidence rather than Uranus’s usual state.',
+      text: 'A 2024 reanalysis found that Voyager 2 arrived just after a burst of [solar wind](term:stellar-wind) had squeezed the magnetosphere, conditions that occur only about 4% of the time. Some of the oddities it recorded reflect that coincidence rather than Uranus’s usual state.',
     }],
   }, {
     id: 'history', title: 'Mistaken for a star, then a comet',
@@ -778,20 +778,20 @@ const neptuneInfo: PlanetInfo = {
   },
   introduction: {
     label: 'Neptune', source: neptuneFacts,
-    text: 'is the eighth and most distant planet from the Sun, about 30 AU out, and the first planet located through mathematical prediction. This ice giant has winds faster than 2,000 km/h, changing storms and faint rings. Its largest moon, Triton, orbits backward.',
+    text: 'is the eighth and most distant planet from the Sun, about 30 AU out, and the first planet located through mathematical prediction. This ice giant has winds faster than 2,000 km/h, changing storms and faint rings. Its largest moon, [Triton](moon:neptune/triton), orbits backward.',
   },
   sections: [{
     id: 'discovery', title: 'Found with pen and paper',
     source: { title: 'Wikipedia: Discovery of Neptune', url: 'https://en.wikipedia.org/wiki/Discovery_of_Neptune' },
-    paragraphs: [{ text: 'Uranus kept drifting from its predicted path. Urbain Le Verrier calculated where an unseen planet must be, and on September 23, 1846, Johann Gottfried Galle and Heinrich d’Arrest found Neptune at the Berlin Observatory less than 1° from his prediction. John Couch Adams had made similar calculations in England. Galileo had seen Neptune in 1612 and 1613 but mistook it for a star.' }, {
+    paragraphs: [{ text: '[Uranus](planet:uranus) kept drifting from its predicted path. Urbain Le Verrier calculated where an unseen planet must be, and on September 23, 1846, Johann Gottfried Galle and Heinrich d’Arrest found Neptune at the Berlin Observatory less than 1° from his prediction. John Couch Adams had made similar calculations in England. Galileo had seen Neptune in 1612 and 1613 but mistook it for a star.' }, {
       label: '1949.', source: { title: 'NASA: Neptune exploration', url: 'https://science.nasa.gov/neptune/exploration/' },
-      text: 'Gerard Kuiper discovered Nereid, whose highly elongated orbit carries it far beyond Triton.',
+      text: 'Gerard Kuiper discovered [Nereid](moon:neptune/nereid), whose highly elongated orbit carries it far beyond Triton.',
     }],
   }, {
     id: 'storms', title: 'Storms that come and go', source: neptuneFacts,
     paragraphs: [{ text: 'Bright methane-ice clouds stream above deeper layers on winds faster than 2,000 km/h. Large dark storms form and later fade.' }, {
       label: 'Great Dark Spot.', source: { title: 'Wikipedia: Great Dark Spot', url: 'https://en.wikipedia.org/wiki/Great_Dark_Spot' },
-      text: 'Voyager 2 found this storm, about the size of Earth, in 1989. When Hubble looked again in 1994, it had disappeared completely.',
+      text: 'Voyager 2 found this storm, about the size of [Earth](planet:earth), in 1989. When Hubble looked again in 1994, it had disappeared completely.',
     }, {
       label: 'Colors.', source: iceGiantColors,
       text: 'Reprocessed observations show a softer blue-green world, only slightly bluer than Uranus. The familiar deep-blue Voyager portraits emphasize color and contrast to reveal cloud structure.',
@@ -818,7 +818,7 @@ const neptuneInfo: PlanetInfo = {
       text: 'On July 11, Neptune completed its first full orbit since its discovery in 1846.',
     }, {
       label: 'Pluto.', source: { title: 'Wikipedia: Pluto', url: 'https://en.wikipedia.org/wiki/Pluto' },
-      text: 'Seen from above, Pluto’s orbit appears to cross Neptune’s. A 3:2 resonance, three Neptune orbits for every two of Pluto’s, keeps the two from ever coming close.',
+      text: 'Seen from above, [Pluto](planet:pluto)’s orbit appears to cross Neptune’s. A 3:2 resonance, three Neptune orbits for every two of Pluto’s, keeps the two from ever coming close.',
     }],
   }, {
     id: 'probes', title: 'Voyager 2’s last planet',
@@ -830,6 +830,8 @@ const neptuneInfo: PlanetInfo = {
 
 const planetInfo: Readonly<Record<string, PlanetInfo>> = { mercury: mercuryInfo, venus: venusInfo, earth: earthInfo, mars: marsInfo, jupiter: jupiterInfo, saturn: saturnInfo, uranus: uranusInfo, neptune: neptuneInfo }
 
-export function renderPlanetInfo(container: HTMLElement, planetId: string): boolean {
-  return renderObjectInfoContent(container, planetInfo[planetId] ?? smallBodyInfo(planetId))
+export const planetInfoForId = (planetId: string): PlanetInfo | undefined => planetInfo[planetId] ?? smallBodyInfo(planetId)
+
+export function renderPlanetInfo(container: HTMLElement, planetId: string, inline: InfoInline): boolean {
+  return renderObjectInfoContent(container, planetInfoForId(planetId), inline)
 }

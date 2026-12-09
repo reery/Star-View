@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parseStarCatalog, type Star } from './catalog'
 import { completeCatalogCompanions } from './stellar-companions'
-import { mapComponentVisibility, MIN_MAP_COMPONENT_SEPARATION_AU } from './star-systems'
+import { indexStarSystems, isMainStar, mapComponentVisibility, MIN_MAP_COMPONENT_SEPARATION_AU } from './star-systems'
 import { catalogSourceUrl } from './test-support/catalog-source'
 
 const base = parseStarCatalog(readFileSync(new URL('./data/stars.csv', import.meta.url), 'utf8'))[0]!
@@ -72,4 +72,12 @@ describe('close system map representatives', () => {
         if (stars.some((star) => star.id === id)) expect(shown.has(id), id).toBe(expected)
       }
     })
+})
+
+it('counts single stars, system primaries and Proxima as main stars, never other companions', () => {
+  const stars = [component('A', 0), component('B', 4000), { ...component('X', 0), id: 'single', name: 'Single Star' },
+    { ...component('X', 0), id: 'orphan', name: 'Orphan B' },
+    { ...component('X', 0), id: 'proxima-centauri', name: 'Proxima Centauri' }]
+  const systems = indexStarSystems(stars)
+  expect(stars.map((star) => isMainStar(star, systems))).toEqual([true, false, true, false, true])
 })

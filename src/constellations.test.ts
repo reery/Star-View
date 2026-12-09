@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { equatorialToGalacticPc, type Star } from './catalog-model'
-import { constellationCardAvailable, constellationStarObject, constellationStarObjects, loadConstellationChart, objectSkyPosition, projectConstellationPosition } from './constellations'
+import { constellationCardAvailable, constellationStarObjects, loadConstellationChart, objectSkyPosition, projectConstellationPosition, type ConstellationChart } from './constellations'
 import culture from '../catalog-work/western-constellation-stars/stellarium-western-index.json'
 import { completeCatalogCompanions } from './stellar-companions'
 import { catalogMeasurement, missingCatalogMeasurements } from './catalog-source'
@@ -8,6 +8,9 @@ import { luminosityCardAvailable } from './luminosity-properties'
 import { parseStarCatalog } from './catalog'
 import { starComponentIdentity } from './star-systems'
 import westernCsv from './data/catalogs/western-constellation-stars/stars.csv?raw'
+
+const constellationStarObject = (figure: ConstellationChart['stars'][number], objects: readonly Star[]) =>
+  constellationStarObjects({ stars: [figure] } as ConstellationChart, objects).get(figure.hip)!
 
 const object = (overrides: Partial<Star> = {}): Star => ({
   type: 'star', id: 'sirius-a', name: 'Sirius A', constellation: 'Canis Major', spectral_type: 'A1V',

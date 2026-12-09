@@ -301,6 +301,22 @@ export function appearanceKelvin(star: Pick<Star, 'type' | 'temperature_k' | 'sp
   return star.temperature_k ?? (spectralClass ? STAR_CLASS_KELVIN[spectralClass] : null)
 }
 
+/** G stars and cooler. */
+const DIM_STAR_MAX_KELVIN = 6000
+/** Just brighter than a G0 dwarf; giants and most subgiants are brighter still. */
+const DIM_STAR_MIN_ABSOLUTE_MAGNITUDE = 4
+const DIM_STAR_MAX_LUMINOSITY_SOLAR = 2
+
+/** Whether a star gives off little light itself: a brown, white or red dwarf, or a K or G dwarf; never a hot star or a giant. */
+export function isDimStar(star: Pick<Star, 'type' | 'temperature_k' | 'spectral_type' | 'absolute_mag' | 'luminosity_solar' | 'x_pc' | 'y_pc' | 'z_pc'>): boolean {
+  if (star.type === 'white_dwarf' || star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf') return true
+  if (star.type !== 'star' || (appearanceKelvin(star) ?? 0) >= DIM_STAR_MAX_KELVIN) return false
+  if (star.absolute_mag !== null) return star.absolute_mag >= DIM_STAR_MIN_ABSOLUTE_MAGNITUDE
+  if (star.luminosity_solar !== null) return star.luminosity_solar < DIM_STAR_MAX_LUMINOSITY_SOLAR
+  // Without a brightness, only a nearby M star not classed as a giant is surely a dwarf; distant ones are giants such as X Oph.
+  return /^[a-z]*M(?!.*I)/.test(star.spectral_type ?? '') && Math.hypot(star.x_pc, star.y_pc, star.z_pc) < 100
+}
+
 /** The measured temperature, or a class stand-in for choosing a shade only; never show or store the result as a temperature. */
 export function brownDwarfAppearanceKelvin(star: Pick<Star, 'temperature_k' | 'spectral_type'>): number {
   const temperature = star.temperature_k

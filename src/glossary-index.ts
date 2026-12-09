@@ -1,5 +1,5 @@
 import type { GlossaryTool } from './glossary'
-import { OBJECT_SUBTYPE_LABELS, objectSubtypeDescription, type ObjectSubtypeLabel } from './object-subtype-info'
+import { OBJECT_SUBTYPE_LABELS, objectSubtypeDescription, type ObjectSubtypeLabel } from './object-subtype-info.ts'
 
 export const GLOSSARY_GROUPS = ['Stars', 'Star lives', 'Stellar remnants', 'Double & multiple stars', 'Variable stars', 'Nebulae & interstellar space', 'Distance & size', 'Light & brightness', 'Spectra', 'Stellar properties', 'Sky & coordinates', 'Motion & orbits', 'Planets', 'Catalogs & data'] as const
 export type GlossaryGroup = typeof GLOSSARY_GROUPS[number]
@@ -184,6 +184,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     ['interstellar-medium', 'Interstellar medium', 'The interstellar medium is the thin gas and dust that fills the space between the stars.', 'ISM gas dust'],
     ['local-bubble', 'Local Bubble', 'The Local Bubble is the hot, thin cavity in the interstellar medium that surrounds the Sun.', 'Local Hot Bubble Solar System neighborhood supernovae'],
     ['star-cluster', 'Star cluster', 'A star cluster is a group of stars born together and bound by gravity.', 'open cluster globular association Pleiades super star cluster young massive cluster'],
+    ['galaxy', 'Galaxy', 'A galaxy is a vast system of stars, gas, dust and dark matter held together by gravity.', 'galaxies spiral elliptical irregular dwarf Andromeda Magellanic Clouds'],
     ['milky-way', 'Milky Way', 'The Milky Way is our home galaxy, a barred spiral of more than 100 billion stars.', 'Galaxy galactic disk bar spiral'],
   ]),
   ...terms('Distance & size', [
@@ -301,7 +302,7 @@ export function searchGlossary(query: string): GlossaryTerm[] {
 }
 
 // Too common in running text for a link to help.
-const UNLINKED_TITLES = new Set(['Star', 'Sun', 'Giant', 'Bubble'])
+const UNLINKED_TITLES = new Set(['Star', 'Sun', 'Giant', 'Bubble', 'Galaxy'])
 const LINK_NAMES: [name: string, id: string][] = [
   ...GLOSSARY_TERMS.filter(({ title }) => !UNLINKED_TITLES.has(title)).map(({ title, id }): [string, string] => [title.toLowerCase(), id]),
   ['light-year', 'lightyear'], ['main sequence', 'subtype-main-sequence'], ['supernovae', 'supernova'], ['spectral class', 'spectral-type'], ['cepheid', 'subtype-cepheid-variable'], ['spectra', 'spectrum'],

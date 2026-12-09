@@ -1,3 +1,4 @@
+import type { InfoInline } from './object-info-content'
 import { createLoadError } from './load-recovery'
 import { streamWhenLoaded } from './content-stream'
 import { attachPopoverTooltip } from './popover-tooltips'
@@ -14,7 +15,7 @@ const primarySpecIds = ['mean-diameter', 'mean-radius', 'mass', 'volume', 'mean-
 const infoIds = new Set(index.planetInfoIds)
 const sections = new WeakMap<HTMLElement, { planet: PlanetDescription; info: boolean; moons: boolean }>()
 
-export async function renderPlanetSection(card: HTMLElement, section: 'specs' | 'info' | 'moons'): Promise<void> {
+export async function renderPlanetSection(card: HTMLElement, section: 'specs' | 'info' | 'moons', infoLinks: InfoInline): Promise<void> {
   const state = sections.get(card)
   if (!state || section === 'specs' || state[section]) return
   const container = card.querySelector<HTMLElement>(`#planet-${section}`)!
@@ -30,7 +31,7 @@ export async function renderPlanetSection(card: HTMLElement, section: 'specs' | 
       } else {
         const { renderPlanetInfo } = await import('./planet-info')
         if (!current()) return
-        renderPlanetInfo(container, state.planet.id)
+        renderPlanetInfo(container, state.planet.id, infoLinks)
         state.info = true
         // The hero image streams in with the article instead of appearing afterwards.
         await container.querySelector('img')?.decode().catch(() => undefined)
@@ -39,7 +40,7 @@ export async function renderPlanetSection(card: HTMLElement, section: 'specs' | 
   } catch {
     if (sections.get(card) !== state || card.hidden || container.hidden) return
     container.replaceChildren(createLoadError(section === 'info' ? 'planet Info' : 'moons',
-      () => { void renderPlanetSection(card, section) }))
+      () => { void renderPlanetSection(card, section, infoLinks) }))
   } finally {
     container.removeAttribute('aria-busy')
   }

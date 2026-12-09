@@ -3,6 +3,7 @@ import { expect, it } from 'vitest'
 import worker from '../worker/index.ts'
 import { EXPLORE_PAGES_PATH, exploreRouteFromPath, homeSummary, renderExplorePage, type ExplorePage, type ExplorePages } from './explore-page'
 import type { ObjectPage, ObjectPageAlias } from './object-page'
+import topLists from './data/top-lists.json'
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
 const explore = readFileSync(new URL('./data/generated/explore-pages.json', import.meta.url), 'utf8')
@@ -16,7 +17,7 @@ it('parses only Explore paths with page IDs', () => {
 })
 
 it('has a page for every top list and constellation, linking only to served object pages', () => {
-  expect(Object.keys(pages.lists)).toHaveLength(14)
+  expect(Object.keys(pages.lists)).toHaveLength(topLists.lists.length)
   expect(Object.keys(pages.constellations)).toHaveLength(88)
   const linked = Object.values({ ...pages.lists, ...pages.constellations }).flatMap((page) => [
     ...page.tables.flatMap((table) => table.rows.flatMap((row) => row.id ?? [])),
@@ -46,7 +47,7 @@ it('renders an Explore page head, an escaped summary and the ranking as structur
 
 it('links every Explore page from the start page summary', () => {
   const summary = homeSummary(pages)
-  expect(summary.match(/<a href="\/(lists|constellations)\//g)).toHaveLength(102)
+  expect(summary.match(/<a href="\/(lists|constellations)\//g)).toHaveLength(topLists.lists.length + 88)
   expect(summary).toContain('<a href="/constellations/orion" tabindex="-1">Orion</a>')
 })
 

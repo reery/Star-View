@@ -56,7 +56,7 @@ test('saved filter survives reset, restores on reload, and is cleared with brows
   await expect(save).toHaveAttribute('title', 'Current filter saved as default')
   await expect(page.locator('#catalog-range')).toHaveValue('0')
   await expect(page.locator('#magnitude-limit')).toHaveValue('7')
-  await expect(page.locator('#object-distance-limit')).toHaveValue('14')
+  await expect(page.locator('#object-distance-limit')).toHaveValue('25')
   await expect(page.locator('#show-western-constellation-stars')).not.toBeChecked()
   await expect(page.locator('#category-interstellar_medium')).not.toBeChecked()
   await expect(page.locator('input[data-filter-key="sun"]')).toBeChecked()
@@ -99,7 +99,7 @@ test('saved filter survives reset, restores on reload, and is cleared with brows
   await openFilter(page)
   await expect(page.locator('#catalog-range')).toHaveValue('0')
   await expect(page.locator('#magnitude-limit')).toHaveValue('7')
-  await expect(page.locator('#object-distance-limit')).toHaveValue('14')
+  await expect(page.locator('#object-distance-limit')).toHaveValue('25')
 })
 
 test('invalid saved filter falls back to built-in defaults @mobile', async ({ page }) => {
@@ -111,5 +111,5 @@ test('invalid saved filter falls back to built-in defaults @mobile', async ({ pa
   await openFilter(page)
   await expect(page.locator('#catalog-range')).toHaveValue('0')
   await expect(page.locator('#magnitude-limit')).toHaveValue('7')
-  await expect(page.locator('#object-distance-limit')).toHaveValue('14')
+  await expect(page.locator('#object-distance-limit')).toHaveValue('25')
 })

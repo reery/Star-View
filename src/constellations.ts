@@ -39,11 +39,6 @@ function resolveFigureObjects(figures: readonly ConstellationStar[], objects: re
   }))
 }
 
-/** Resolve a figure's exact component identity in the current catalog, if loaded. */
-export function constellationStarObject(figure: ConstellationStar, objects: readonly Star[]): Star {
-  return resolveFigureObjects([figure], objects).get(figure.hip)!
-}
-
 const figureObjects = new WeakMap<readonly Star[], WeakMap<ConstellationChart, ReadonlyMap<number, Star>>>()
 
 /** Scan once per chart/catalog pair; subsequent redraws reuse the small match map. */

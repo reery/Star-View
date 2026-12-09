@@ -22,7 +22,7 @@ import { createMotionArrowMesh } from './motion-arrow-layer'
 import { createMapGrid, gridOpacityForDisplay, makeGridGeometry, skyGridOpacityForDisplay } from './map-grid'
 import { createSkyGridLayer, makeSkyGridGeometry, skyGridDirection, skyWindowCone, type SkyGridMode } from './sky-grid'
 import type { SkyHours } from './constellation-visibility'
-import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode, type VisibilityTier } from './astronomy'
+import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, isDimStar, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode, type VisibilityTier } from './astronomy'
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
 import { centeredForegroundLabelBounds, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
@@ -33,7 +33,7 @@ import { createStarClusterLayer } from './star-cluster-layer'
 import { createGalacticCenterLayer, decimalYear, GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center-layer'
 import { createFaintObjectClouds, faintObjectBlobs, isFaintObject } from './faint-object-cloud'
 import { FILTER_KEYS, isFilterKey, type FilterKey } from './object-filter'
-import { closeCompanionIndices, indexStarSystems, mapComponentVisibility } from './star-systems'
+import { closeCompanionIndices, indexStarSystems, isMainStar, mapComponentVisibility } from './star-systems'
 import { createSpaceshipModel, SPACESHIP_LENGTH_PC, spaceshipMoving, stepSpaceship, type Spaceship, type SpaceshipBrightness, type SpaceshipInput, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
 import type { StarPaint, StarPainter } from './star-paint'
 import { shownInBand, wavelengthAbsoluteMagnitude, wavelengthStarColor, type WavelengthBandId } from './wavelength-vision'
@@ -88,6 +88,8 @@ export interface StarViewer {
   setObjectPredicate(predicate: ((star: Star, distancePc: number) => boolean) | null): void
   /** Rings every object the predicate keeps, so faint ones stand out; futuristic names bring their own ring. */
   setObjectHighlight(enabled: boolean): void
+  /** Rings the drawn brown, red, white, K and G dwarfs too faint to stand out, whatever the predicate; companions except Proxima get no ring. */
+  setFaintHighlight(enabled: boolean): void
   /** Keeps the origin on the map, unfiltered and unpainted. */
   setOriginAlwaysVisible(enabled: boolean): void
   setLabelLimit(limit: number): void
@@ -149,6 +151,8 @@ export type MotionYears = typeof MOTION_YEAR_OPTIONS[number]
 export const SIMULATION_YEAR_LIMIT = 500_000
 /** The faintest a boosted source outside visible light is drawn: a clearly visible star. */
 const BAND_BOOST_MAGNITUDE = 3
+/** Highlight faint objects rings points fainter than this, about the naked-eye limit, even where the magnitude limit allows more. */
+const FAINT_RING_MAGNITUDE = 7
 /** The faintest a boosted nebula outside visible light is drawn: the exposure of about 22 mag/arcsec², a clearly visible glow. */
 const BAND_BOOST_NEBULA_EXPOSURE = 0.3
 /** How much fainter (10×) a star must be for an ordinary name to cover its dot. */
@@ -454,7 +458,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   catalogSphere.radius = Math.max(catalogSphere.radius, 0.75)
   const homeDirection = new Vector3(-4.8, 3.8, -6.2).normalize()
   controls.minDistance = 0.08
-  let objectDistanceLimitLy = 100
+  let objectDistanceLimitLy = Infinity
   let milkyWayVisible = options.milkyWayVisible ?? true
   controls.maxDistance = maxOrbitDistancePc(objectDistanceLimitLy, milkyWayVisible && galaxyIndices.length > 0)
   // Depth precision follows the near plane, so reaching the Local Group costs nothing nearby.
@@ -612,6 +616,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   ringGeometry.setDrawRange(0, 0)
   const ringIndices = ringGeometry.getIndex()!
   const ringEnabled = new Uint8Array(stars.length)
+  /** Only the main star of a system counts, and only if it is dim itself rather than bright but far. */
+  const isDimMainStar = stars.map((star) => isDimStar(star) && isMainStar(star, starSystems))
+  /** Whether each dim main star is fainter than the magnitude limit or FAINT_RING_MAGNITUDE; painted sizes never are. */
+  const isFaintPoint = new Uint8Array(stars.length)
   const nextRingEnabled = new Uint8Array(stars.length)
   const rings = new Points(ringGeometry, new PointsMaterial({
     size: 16, sizeAttenuation: false, map: ringTexture, vertexColors: true, opacity: 0.6,
@@ -891,6 +899,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let visibleKeys = new Set<FilterKey>(FILTER_KEYS)
   let objectPredicate: ((star: Star, distancePc: number) => boolean) | null = null
   let objectHighlight = false
+  let faintHighlight = false
   let labelLimit = 20
   // Futuristic names sit diagonally; each anchor's data-leader tells style.css where to draw the line and ring.
   let futuristicLabels = false
@@ -1828,6 +1837,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       // Painted sizes encode data, so the brightness preference leaves them alone.
       const haloMagnitude = paintedMagnitude === undefined ? displayMagnitude(lightMagnitude, star, starBrightness) : lightMagnitude
       const background = tier === 'background' && paintedMagnitude === undefined
+      isFaintPoint[index] = paintedMagnitude === undefined && isDimMainStar[index] && (background || magnitude > FAINT_RING_MAGNITUDE) ? 1 : 0
       const haloEmphasis = starHaloEmphasis(haloMagnitude)
       const diameter = starApparentDiameter(haloMagnitude)
       setAttributeValue(coreDiameters, index, background ? 3 : diameter)
@@ -1946,14 +1956,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     pointVisibilityInitialized = true
   }
 
-  /** Rings the drawn objects the predicate keeps, skipping the selection's own ring and every shown futuristic name. */
+  function updateRingsShown(): void {
+    rings.visible = faintHighlight || (objectHighlight && objectPredicate !== null)
+  }
+
+  /** Rings the drawn objects the predicate keeps, the faint ones or both, skipping the selection's own ring and every shown futuristic name. */
   function updateRings(): void {
     const observerIndex = hiddenObserverIndex()
+    const predicateRings = objectHighlight && objectPredicate !== null
     for (let index = 0; index < stars.length; index++) {
-      nextRingEnabled[index] = componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex && index !== selectedIndex ? 1 : 0
+      // The origin stays drawn even where the predicate rejects it.
+      const ringed = predicateRings && (index !== referenceIndex || objectPredicate!(stars[index]!, 0))
+        || faintHighlight && isFaintPoint[index] === 1 && coreEnabled[index] === 1
+      nextRingEnabled[index] = ringed && componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex && index !== selectedIndex ? 1 : 0
     }
-    // The origin stays drawn even where the predicate rejects it.
-    if (nextRingEnabled[referenceIndex] && !objectPredicate!(stars[referenceIndex]!, 0)) nextRingEnabled[referenceIndex] = 0
     if (futuristicLabels) {
       for (const [index, label] of activeStarLabels) if (!label.anchor.hidden && !label.text.hidden) nextRingEnabled[index] = 0
     }
@@ -3392,14 +3408,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     setObjectPredicate(predicate) {
       if (predicate === objectPredicate) return
       objectPredicate = predicate
-      rings.visible = objectHighlight && predicate !== null
+      updateRingsShown()
       updatePresentation()
       requestRender()
     },
     setObjectHighlight(enabled) {
       if (enabled === objectHighlight) return
       objectHighlight = enabled
-      rings.visible = enabled && objectPredicate !== null
+      updateRingsShown()
+      requestRender()
+    },
+    setFaintHighlight(enabled) {
+      if (enabled === faintHighlight) return
+      faintHighlight = enabled
+      updateRingsShown()
       requestRender()
     },
     setOriginAlwaysVisible(enabled) {

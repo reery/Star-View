@@ -95,7 +95,7 @@ test('walks through every tile and leaves the map as it found it @mobile', async
   await openWelcome(page, isMobile)
   await page.locator('#welcome-yes').click()
 
-  const titles = ['The origin', 'Move the origin', 'Where you stand', 'The object menu', 'The selected object', 'Automatic rotation', 'Grids', 'Saved views', 'Filters', 'Western constellations', 'Visibility distance', 'Observe from', 'Explore', 'Objects', 'The full table', 'Glossary']
+  const titles = ['The origin', 'Move the origin', 'Where you stand', 'The object menu', 'The selected object', 'Automatic rotation', 'Grids', 'Saved views', 'Filters', 'Western constellations', 'Visibility distance', 'Observe from', 'Explore', 'Objects', 'The full table', 'Glossary', 'Preferences']
   const next = page.locator('.tutorial-next')
   for (const [index, title] of titles.entries()) {
     await expect(page.locator('#tutorial-title')).toHaveText(title)
@@ -121,19 +121,21 @@ test('walks through every tile and leaves the map as it found it @mobile', async
     if (title === 'Automatic rotation') await expect(page.locator('#rotation-right')).toHaveAttribute('aria-pressed', 'true')
     if (title === 'Grids') await expect(page.locator('#toggle-galactic-grid')).toBeVisible()
     if (title === 'Western constellations') await expect(page.locator('#show-western-constellation-stars')).toBeChecked()
-    if (title === 'Visibility distance') await expect(page.locator('#object-distance-limit-value')).toHaveText('1000 ly')
+    if (title === 'Visibility distance') await expect(page.locator('#object-distance-limit-value')).toHaveText('100 ly')
     if (title === 'Explore') await expect(page.locator('#spaceship-toggle')).toBeVisible()
     if (title === 'The full table') await expect(page.locator('#objects-panel')).toHaveClass(/is-expanded/)
     if (title === 'Glossary') await expect(page.locator('#glossary-panel')).toBeVisible()
+    if (title === 'Preferences') await expect(page.locator('#preferences-panel')).toBeVisible()
     await next.click()
   }
 
   await expect(page.locator('.tutorial-tile, .tutorial-ring, .tutorial-arrow')).toHaveCount(0)
   await expect(page.locator('#show-western-constellation-stars')).not.toBeChecked()
-  await expect(page.locator('#object-distance-limit-value')).toHaveText('100 ly')
+  await expect(page.locator('#object-distance-limit-value')).toHaveText('Infinite')
   await expect(page.locator('#objects-panel')).toBeHidden()
   await expect(page.locator('#objects-panel')).not.toHaveClass(/is-expanded/)
   await expect(page.locator('#glossary-panel')).toBeHidden()
+  await expect(page.locator('#preferences-panel')).toBeHidden()
   await expect(page.locator('#rotation-right')).toHaveAttribute('aria-pressed', 'false')
   await expect(page.locator('[data-touch-open]')).toHaveCount(0)
   expect(errors).toEqual([])
@@ -211,13 +213,13 @@ test('frames the icon of each card it opens, and Previous undoes the step', asyn
   await framesToggle('filter')
   await expect(next).toBeEnabled()
   await next.click()
-  await expect(page.locator('#object-distance-limit-value')).toHaveText('1000 ly')
+  await expect(page.locator('#object-distance-limit-value')).toHaveText('100 ly')
   await expect(next).toBeEnabled()
 
   // Going back undoes each step's change in turn, and forward applies it again.
   await previous.click()
   await expect(page.locator('#tutorial-title')).toHaveText('Western constellations')
-  await expect(page.locator('#object-distance-limit-value')).toHaveText('100 ly')
+  await expect(page.locator('#object-distance-limit-value')).toHaveText('Infinite')
   await expect(page.locator('#show-western-constellation-stars')).toBeChecked()
   await expect(previous).toBeEnabled()
   await previous.click()
@@ -240,12 +242,12 @@ test('frames the icon of each card it opens, and Previous undoes the step', asyn
   await expect(page.locator('#tutorial-title')).toHaveText('The full table')
   await expect(page.locator('#objects-panel')).toBeVisible()
   await expect(page.locator('#objects-panel')).toHaveClass(/is-expanded/)
-  await goTo('Glossary')
+  await goTo('Preferences')
   await next.click()
   await expect(tile).toHaveCount(0)
   await expect(page.locator('#objects-panel')).not.toHaveClass(/is-expanded/)
   await expect(page.locator('#show-western-constellation-stars')).not.toBeChecked()
-  await expect(page.locator('#object-distance-limit-value')).toHaveText('100 ly')
+  await expect(page.locator('#object-distance-limit-value')).toHaveText('Infinite')
 })
 
 test('quits from any tile and undoes what the tour changed', async ({ page }) => {
@@ -256,10 +258,10 @@ test('quits from any tile and undoes what the tour changed', async ({ page }) =>
   await expect(page.locator('#tutorial-title')).toHaveText('The origin')
   for (let tile = 1; tile < 11; tile++) await next.click()
   await expect(page.locator('#tutorial-title')).toHaveText('Visibility distance')
-  await expect(page.locator('#object-distance-limit-value')).toHaveText('1000 ly')
+  await expect(page.locator('#object-distance-limit-value')).toHaveText('100 ly')
   await page.locator('.tutorial-tile').getByRole('button', { name: 'Quit tutorial' }).click()
   await expect(page.locator('.tutorial-tile')).toHaveCount(0)
-  await expect(page.locator('#object-distance-limit-value')).toHaveText('100 ly')
+  await expect(page.locator('#object-distance-limit-value')).toHaveText('Infinite')
   await expect(page.locator('#show-western-constellation-stars')).not.toBeChecked()
   await expect(page.locator('#filter-panel')).toBeHidden()
 

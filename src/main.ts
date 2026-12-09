@@ -15,7 +15,7 @@ import { completeLoadedCompanions as completeCatalogCompanions } from './constel
 import { hipNumber, objectDesignations, objectHipNumbers } from './designations'
 import { designationsAvailable, loadCatalogDesignations } from './catalog-designations'
 import { completeCompanionRecords } from './companion-records'
-import { bubbleOverlayManifest, compactOverlayManifest, loadBubbles, loadCompactRemnants, loadGalaxies, loadMolecularClouds, loadNebulae, loadStarClusters, molecularCloudOverlayManifest, nebulaOverlayManifest, starClusterOverlayManifest } from './overlays'
+import { bubbleOverlayManifest, compactOverlayManifest, galaxyOverlayManifest, loadBubbles, loadCompactRemnants, loadGalaxies, loadMolecularClouds, loadNebulae, loadStarClusters, molecularCloudOverlayManifest, nebulaOverlayManifest, starClusterOverlayManifest } from './overlays'
 import { catalogs, catalogErrors } from './registry'
 import legacyStarIds from './data/legacy-star-ids.json'
 import { apparentVisualMagnitude, mapAbsoluteMagnitude, displayMotionForStar, formatDistance, galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor, sunRelativeMetrics, type DistanceUnit, type GridScale, type MotionFrame, type StarColorMode } from './astronomy'
@@ -33,6 +33,8 @@ import { GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center
 import { starInfoAvailable } from './star-info-availability'
 import type { HrMagnitudeMode } from './hr-diagram'
 import type { GlossaryTool } from './glossary'
+import { parseInfoLinks } from './info-links'
+import type { InfoInline } from './object-info-content'
 import { hrCardAvailable, spectralReference } from './spectral-properties'
 import { positionCardHeaderTooltips } from './card-header-tooltips'
 import { EARTH_MASS_SOLAR, JUPITER_MASS_SOLAR, massCardAvailable } from './mass-properties'
@@ -385,6 +387,7 @@ let pendingOrbitPair: BinaryPair | undefined
 // A glossary link opens Graphs or Top lists at this graph or list once the card has loaded.
 let pendingGraphSection: string | undefined
 let pendingTopList: string | undefined
+let pendingConstellation: string | undefined
 let orbitToolSystems: Promise<ReadonlyMap<string, StarSystem>> | undefined
 let graphFilter: ObjectListFilter | null = null
 /** The objects the Objects list shows, and while its filter is on, their ids and the map predicate limiting the 3D view to them. */
@@ -466,7 +469,7 @@ let lastSelectedId = observerId
 let referenceId = 'sun'
 let magnitudeLimit = 7
 let hideFainterObjects = false
-let objectDistanceLimitLy = 100
+let objectDistanceLimitLy = Infinity
 let showWesternConstellationStars = false
 let showNakedEyeStars = false
 let showNotableDistantStars = false
@@ -565,8 +568,9 @@ let visibleKeys = effectiveFilterKeys(filterCategories, filterSubtypes, availabl
 let distanceUnit: DistanceUnit = 'ly'
 let starColorMode: StarColorMode = 'exaggerated'
 let starStyle: StarStyle = 'realistic'
-let starBrightness: StarBrightness = 'normal'
-let faintStars: FaintStars = 'natural'
+let starBrightness: StarBrightness = 'high'
+let faintStars: FaintStars = 'lifted'
+let highlightFaintObjects = false
 let shader: Shader = 'none'
 let labelStyle: LabelStyle = 'basic'
 let colorBlindPalette = false
@@ -630,8 +634,9 @@ try {
   if (localStorage.getItem('star-view-color-mode') === 'real') starColorMode = 'real'
   const storedStarStyle = localStorage.getItem('star-view-star-style')
   if (STAR_STYLES.includes(storedStarStyle as StarStyle)) starStyle = storedStarStyle as StarStyle
-  if (localStorage.getItem('star-view-star-brightness') === 'high') starBrightness = 'high'
-  if (localStorage.getItem('star-view-faint-stars') === 'lifted') faintStars = 'lifted'
+  if (localStorage.getItem('star-view-star-brightness') === 'normal') starBrightness = 'normal'
+  if (localStorage.getItem('star-view-faint-stars') === 'natural') faintStars = 'natural'
+  highlightFaintObjects = localStorage.getItem('star-view-highlight-faint-objects') === 'true'
   const storedShader = localStorage.getItem('star-view-shader')
   if (SHADERS.includes(storedShader as Shader)) shader = storedShader as Shader
   const storedLabelStyle = localStorage.getItem('star-view-label-style')
@@ -665,6 +670,7 @@ element<HTMLInputElement>(`star-colors-${starColorMode}`).checked = true
 element<HTMLInputElement>(`star-style-${starStyle}`).checked = true
 element<HTMLInputElement>(`star-brightness-${starBrightness}`).checked = true
 element<HTMLInputElement>(`faint-stars-${faintStars}`).checked = true
+element<HTMLInputElement>('highlight-faint-objects').checked = highlightFaintObjects
 element<HTMLInputElement>(`label-style-${labelStyle}`).checked = true
 syncFaintStarsAvailability()
 // bootstrap.ts has already applied the saved theme.
@@ -869,7 +875,10 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
   }
   if (name === 'constellations') {
     if (!open) constellationBrowser?.close()
-    else if (constellationBrowser) constellationBrowser.open()
+    else if (constellationBrowser) {
+      constellationBrowser.open(pendingConstellation)
+      pendingConstellation = undefined
+    }
     else void loadConstellationsPanel()
   }
   if (name === 'top-lists' && open) {
@@ -977,7 +986,7 @@ function openToolsMenu(): void {
   menu.querySelector<HTMLButtonElement>('[role="menuitem"]')!.focus({ preventScroll: true })
 }
 
-/** Opens what a glossary article links to: a tool, an Explore card, or one graph, paint setting, wavelength band or top list in its card. */
+/** Opens what a glossary or Info article links to: a tool, an Explore card, or one graph, paint setting, wavelength band or top list in its card. */
 function openGlossaryTool(tool: GlossaryTool): void {
   const [kind, id] = tool.split(':') as [string, string | undefined]
   if (kind === 'orbit') return openOrbitTool()
@@ -994,10 +1003,12 @@ function openGlossaryTool(tool: GlossaryTool): void {
       topLists.open(id)
       pendingTopList = undefined
     }
+    uncoverPanel(name)
     return
   }
   const name = kind === 'paint' ? 'paint' : kind === 'band' ? 'wavelength' : kind as 'motion' | 'constellations' | 'neighborhood' | 'wavelength'
   if (!panelIsOpen(name)) togglePanel(name)
+  uncoverPanel(name)
   if (kind === 'band') setWavelengthBand(id as WavelengthBandId)
   if (kind !== 'paint') return
   // The setting opens and turns on through its own buttons, as if clicked.
@@ -1022,17 +1033,32 @@ async function loadGlossaryPanel(): Promise<void> {
   pendingGlossaryTerm = undefined
 }
 
-function openGlossaryTerm(id: string): void {
-  if (!panelIsOpen('glossary')) togglePanel('glossary')
-  // A detail card can cover the glossary, so the term would open out of sight.
-  const panel = element('glossary-panel')
+/** A detail card can cover a panel, so what a link opens there would be out of sight. */
+function uncoverPanel(panelName: (typeof panelNames)[number]): void {
+  const panel = element(`${panelName}-panel`)
   for (const name of detailCardNames) {
     const card = element(`${name}-card`)
     if (!card.hidden && !cardsHaveClearance(card, panel)) detailCardClosers[name]()
   }
   syncPanelLayout()
+}
+
+function openGlossaryTerm(id: string): void {
+  if (!panelIsOpen('glossary')) togglePanel('glossary')
+  uncoverPanel('glossary')
   if (glossary) glossary.show(id)
   else pendingGlossaryTerm = id
+}
+
+function openConstellation(name: string): void {
+  // Opening the card, or its module still loading, takes the constellation from here.
+  pendingConstellation = name
+  if (!panelIsOpen('constellations')) togglePanel('constellations')
+  else if (constellationBrowser) {
+    constellationBrowser.open(name)
+    pendingConstellation = undefined
+  }
+  uncoverPanel('constellations')
 }
 
 async function loadConstellationsPanel(): Promise<void> {
@@ -1047,9 +1073,10 @@ async function loadConstellationsPanel(): Promise<void> {
   const routedName = routedExplorePage?.kind === 'constellations' ? [...constellationCharts.keys()].find((name) => constellationSlug(name) === routedExplorePage.id) : undefined
   constellationBrowser = result.value.initializeConstellationBrowser(events.signal,
     () => ({ objects: stars, colorMode: starColorMode, starLook: { style: starStyle, brightness: starBrightness }, distanceUnit, onSelect: (object) => { void selectConstellationStar(object) },
-      onShow: (name) => showExplorePage('constellations', explorePath('constellations', constellationSlug(name)), constellationPageTitle(name)) }),
+      infoLinks: infoLinks(null), onShow: (name) => showExplorePage('constellations', explorePath('constellations', constellationSlug(name)), constellationPageTitle(name)) }),
     routedName ?? starById(selectedId)?.constellation ?? undefined)
-  constellationBrowser.open()
+  constellationBrowser.open(pendingConstellation)
+  pendingConstellation = undefined
 }
 
 async function loadTopListsPanel(): Promise<void> {
@@ -1094,7 +1121,7 @@ function initializeGraphs({ module, overlayObjects }: Awaited<ReturnType<typeof 
     const options = { onFilter: setGraphFilter, sun, reference, referenceName: reference?.name ?? 'Sun', distanceUnit, colorMode: starColorMode,
       lock: () => { if (!lockedPanels.has('graphs')) togglePanelLock('graphs') } }
     if (graphsExcludeFiltered.getAttribute('aria-pressed') === 'true') {
-      return { ...options, items: objectList.mapItems(baseObjectListFilter()), systems: starSystems }
+      return { ...options, items: objectList.mapItems(baseMapFilter()), systems: starSystems }
     }
     const mapItems = objectList.mapItems(null)
     if (unfiltered?.mapItems !== mapItems) {
@@ -1109,6 +1136,11 @@ function initializeGraphs({ module, overlayObjects }: Awaited<ReturnType<typeof 
   return graphs
 }
 
+const overlayLoaders: ReadonlyMap<string, () => Promise<Star[]>> = new Map([
+  [compactOverlayManifest.id, loadCompactRemnants], [nebulaOverlayManifest.id, loadNebulae], [molecularCloudOverlayManifest.id, loadMolecularClouds],
+  [bubbleOverlayManifest.id, loadBubbles], [galaxyOverlayManifest.id, loadGalaxies], [starClusterOverlayManifest.id, loadStarClusters],
+])
+
 /** Prefer the loaded record of a merged identity; otherwise add the listed catalog record. */
 // Boltzmann constant: 1 keV of thermal energy corresponds to 11.6 million kelvin.
 const KELVIN_PER_KEV = 1.160452e7
@@ -1118,9 +1150,7 @@ async function selectTopListObject(object: import('./top-lists').TopListObject):
   const loaded = starById(object.id) ?? (hip === null ? undefined : stars.find((star) => objectHipNumbers(star).includes(hip)))
   if (loaded) await selectConstellationStar(loaded)
   else {
-    const payload = object.catalog === compactOverlayManifest.id ? await loadCompactRemnants()
-      : object.catalog === nebulaOverlayManifest.id ? await loadNebulae()
-      : await catalogs.find((catalog) => catalog.manifest.id === object.catalog)!.load()
+    const payload = await (overlayLoaders.get(object.catalog)?.() ?? catalogs.find((catalog) => catalog.manifest.id === object.catalog)!.load())
     const record = payload.find((star) => star.id === object.id)
     if (!record) return
     await selectConstellationStar(record, new Map(payload.map((star) => [star.id, star])))
@@ -1268,7 +1298,7 @@ function renderConstellationCard(star: Star): void {
   }
   constellationCardModule.renderConstellationCard(element('constellation-card'), star, activeConstellationChart, {
     objects: stars, colorMode: starColorMode, starLook: { style: starStyle, brightness: starBrightness }, distanceUnit, magnified: constellationMagnified, equatorialGrid: constellationEquatorialGrid,
-    onSelect: (object) => { void selectConstellationStar(object) },
+    onSelect: (object) => { void selectConstellationStar(object) }, infoLinks: infoLinks(null),
   })
   syncObjectTypeLayout()
 }
@@ -1489,7 +1519,7 @@ function showPlanetSection(section: typeof planetSections[number]): void {
     element(`planet-${candidate}`).hidden = candidate !== section
     element(`planet-${candidate}-toggle`).setAttribute('aria-expanded', String(candidate === section))
   }
-  void planetModules?.renderPlanetSection(element('planet-card'), section).then(syncObjectTypeLayout)
+  void planetModules?.renderPlanetSection(element('planet-card'), section, infoLinks(null)).then(syncObjectTypeLayout)
   const globe = element('planet-card').querySelector<HTMLCanvasElement>(section === 'specs' ? '#planet-globe' : `#planet-${section} canvas`)
   if (globe) planetModules?.resetPlanetGlobe(globe)
   element('planet-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
@@ -1575,6 +1605,18 @@ async function openSkyBody(id: string): Promise<void> {
   if (selectedId !== 'sun') selectStar('sun')
   if (!await openHostPlanet('sun', planetId)) return
   if (id === 'moon' && activePlanetId === 'earth' && !element('planet-card').hidden) showPlanetSection('moons')
+}
+
+/** Opens the Info of a Solar System body, or one of its moons, that an Info article links to. */
+async function openSolarSystemLink(planetId: string, moonId?: string): Promise<void> {
+  if (selectedId !== 'sun') selectStar('sun')
+  if (!await openHostPlanet('sun', planetId) || activePlanetId !== planetId || element('planet-card').hidden) return
+  if (!moonId) return showPlanetSection('info')
+  const moons = element('planet-moons')
+  moons.dataset.selectedMoonId = moonId
+  // Moons shown before keep their list; the link picks from it.
+  moons.querySelector<HTMLButtonElement>(`button[data-moon-id="${moonId}"]`)?.click()
+  showPlanetSection('moons')
 }
 
 /** Opens a planet card of the selected host; false when the selection moved on meanwhile. */
@@ -2592,7 +2634,7 @@ async function renderActiveObjectSection(): Promise<void> {
     if (section === 'specs') {
       renderSelection()
     } else if (section === 'info') {
-      starInfoModule!.renderStarInfo(container, star.id, clusterMentionLinks(star.id))
+      starInfoModule!.renderStarInfo(container, star.id, infoLinks(star.id))
       infoContentStarId = star.id
     } else {
       systemCardModule!.renderSystemCard(container, planetarySystemForStar(star.id), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool)
@@ -3217,15 +3259,38 @@ function clusterMentionLinks(selfId: string): (text: string) => (string | Node)[
 }
 const loadedClusters: { source: Star[] | null; clusters: Star[] } = { source: null, clusters: [] }
 
-/** A button that selects a named star of a bundled catalog. */
-function catalogStarButton(link: { catalog: string; id: string; name: string }): HTMLButtonElement {
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = 'constellation-info-link'
-  button.textContent = link.name
-  button.setAttribute('aria-label', `Select ${link.name}`)
-  button.addEventListener('click', () => void selectTopListObject({ catalog: link.catalog, id: link.id, designation: null }))
+/** A button that wraps with the text around it, which a button element cannot. */
+function inlineButton(label: string, title: string, activate: () => void): HTMLElement {
+  const button = Object.assign(document.createElement('span'), { className: 'constellation-info-link', textContent: label, title, role: 'button', tabIndex: 0 })
+  button.addEventListener('click', activate)
+  button.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    activate()
+  })
   return button
+}
+
+/** A button that selects a named star of a bundled catalog. */
+function catalogStarButton({ catalog, id, name }: { catalog: string; id: string; name: string }): HTMLElement {
+  return inlineButton(name, `Select ${name}`, () => { void selectTopListObject({ catalog, id, designation: null }) })
+}
+
+/** Turns the links of Info text into buttons. A link to the selected object stays plain. */
+function infoLinks(selfId: string | null): InfoInline {
+  return (text) => parseInfoLinks(text).map((part) => {
+    if (typeof part === 'string') return part
+    const [kind, target = ''] = part.reference.split(':') as [string, string | undefined]
+    if (kind === 'object') {
+      const [catalog, id] = target.split('/') as [string, string]
+      return id === selfId ? part.label : catalogStarButton({ catalog, id, name: part.label })
+    }
+    if (kind === 'term') return inlineButton(part.label, 'Open in the Glossary', () => openGlossaryTerm(target))
+    if (kind === 'planet') return inlineButton(part.label, `Open ${part.label}`, () => { void openSolarSystemLink(target) })
+    if (kind === 'moon') return inlineButton(part.label, `Open ${part.label}`, () => { void openSolarSystemLink(...target.split('/') as [string, string]) })
+    if (kind === 'constellation') return inlineButton(part.label, `Open ${target} in Constellations`, () => openConstellation(target))
+    return inlineButton(part.label, 'Open in Explore', () => openGlossaryTool(part.reference as GlossaryTool))
+  })
 }
 
 function renderStarClusterProperties(cluster: StarClusterDetails): void {
@@ -3273,17 +3338,23 @@ function renderStarClusterProperties(cluster: StarClusterDetails): void {
   source.href = cluster.distance_source.url
 }
 
+/** The Filter card's types, distance and neighborhood. Its brightness limit leaves the Objects list alone. */
 function baseObjectListFilter(selected = selectedId): ObjectListFilter {
-  const observer = hideFainterObjects ? starById(observerId) : undefined
+  const neighborhood = neighborhoodFilter
+  return (star, distancePc) => isObjectMapVisible(star, visibleKeys, selected, observerId, distancePc * LIGHT_YEARS_PER_PARSEC, objectDistanceLimitLy, milkyWayVisible)
+    && nakedEyeVisible(star) && (!neighborhood || neighborhood(star, distancePc))
+}
+
+/** The objects the Filter card leaves on the map: the listed ones, less any it hides as too faint. */
+function baseMapFilter(selected = selectedId): ObjectListFilter {
+  const base = baseObjectListFilter(selected), observer = hideFainterObjects ? starById(observerId) : undefined
+  if (!observer) return base
   // Brightness is seen from the observer, while list distances are from the reference. Compact objects stay, as on the map.
-  const brightEnough = (star: Star) => !observer || isCompactObject(star) || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapAbsoluteMagnitude(star), Math.hypot(
+  return (star, distancePc) => base(star, distancePc) && (isCompactObject(star) || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapAbsoluteMagnitude(star), Math.hypot(
     star.x_pc - observer.x_pc,
     star.y_pc - observer.y_pc,
     star.z_pc - observer.z_pc,
-  )) ?? Infinity, magnitudeLimit) !== 'background'
-  const neighborhood = neighborhoodFilter
-  return (star, distancePc) => isObjectMapVisible(star, visibleKeys, selected, observerId, distancePc * LIGHT_YEARS_PER_PARSEC, objectDistanceLimitLy, milkyWayVisible) && brightEnough(star)
-    && nakedEyeVisible(star) && (!neighborhood || neighborhood(star, distancePc))
+  )) ?? Infinity, magnitudeLimit) !== 'background')
 }
 
 function nakedEyeVisible(star: Star): boolean {
@@ -3506,9 +3577,9 @@ function renderSpaceshipTelemetry(force = false): void {
   text('spaceship-travelled', formatDistance(telemetry.travelledPc, distanceUnit))
 }
 
-/** The map filter narrowed by any Graphs selection, as the 3D view applies it. */
-function objectListFilter(selected = selectedId): ObjectListFilter {
-  const base = baseObjectListFilter(selected), graph = graphFilter
+/** The Objects list's filter, or another base filter, narrowed by any Graphs selection. */
+function objectListFilter(base = baseObjectListFilter()): ObjectListFilter {
+  const graph = graphFilter
   return graph ? (star, distancePc) => base(star, distancePc) && graph(star, distancePc) : base
 }
 
@@ -3527,6 +3598,11 @@ function graphHighlightActive(): boolean {
 
 function updateObjectListFilter(): void {
   objectList.setFilter(objectListFilter())
+  refreshMapObjects()
+}
+
+/** Paint and Graphs follow the objects on the map, which the brightness limit can change without changing the list. */
+function refreshMapObjects(): void {
   refitPaint()
   graphs?.refresh()
 }
@@ -3827,6 +3903,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setObjectFilter([...visibleKeys])
     created.setObjectPredicate(mapObjectPredicate())
     created.setObjectHighlight(graphHighlightActive())
+    created.setFaintHighlight(highlightFaintObjects)
     created.setOriginAlwaysVisible(originAlwaysVisible)
     created.setNeighborhood(viewerNeighborhood())
     created.setLabelLimit(labelLimit)
@@ -4343,7 +4420,7 @@ function resetAllFilters(): void {
   filterSubtypes.clear()
   DEFAULT_FILTER_SUBTYPES.forEach((subtype) => filterSubtypes.add(subtype))
   visibleKeys = effectiveFilterKeys(filterCategories, filterSubtypes, availableKeys)
-  objectDistanceLimitLy = 100
+  objectDistanceLimitLy = Infinity
   magnitudeLimit = 7
   hideFainterObjects = false
   syncFilterInputs()
@@ -5366,7 +5443,7 @@ function resizeCard(card: HTMLElement, change: () => void): void {
 }
 /** The objects the map filter shows, leaving out a selection it shows only because it is selected. */
 function paintableStars(): Star[] {
-  return objectList.mapItems(objectListFilter(null)).map(({ star }) => star)
+  return objectList.mapItems(objectListFilter(baseMapFilter(null))).map(({ star }) => star)
 }
 /** Paints by the enabled settings and shows the legends of painting or open settings, fitted to the visible objects; refitting gathers them again. */
 function paintVisible(refit = false): void {
@@ -5465,6 +5542,11 @@ element('faint-stars').addEventListener('change', () => {
   try { localStorage.setItem('star-view-faint-stars', faintStars) } catch {}
   viewer?.setFaintStars(faintStars)
 }, { signal: events.signal })
+element('highlight-faint-objects').addEventListener('change', () => {
+  highlightFaintObjects = element<HTMLInputElement>('highlight-faint-objects').checked
+  try { localStorage.setItem('star-view-highlight-faint-objects', String(highlightFaintObjects)) } catch {}
+  viewer?.setFaintHighlight(highlightFaintObjects)
+}, { signal: events.signal })
 element('theme').addEventListener('change', () => {
   const theme = element<HTMLSelectElement>('theme-select').value
   // The Glass rules apply only while the root names the theme.
@@ -5510,13 +5592,13 @@ element('magnitude-limit').addEventListener('input', () => {
 }, { signal: events.signal })
 element('magnitude-limit').addEventListener('change', () => {
   element<HTMLInputElement>('magnitude-limit').value = String(magnitudeLimit)
-  // The list follows once the slider settles; the map already updated while dragging.
-  if (hideFainterObjects) updateObjectListFilter()
+  // Paint and Graphs follow once the slider settles; the map already updated while dragging.
+  if (hideFainterObjects) refreshMapObjects()
 }, { signal: events.signal })
 element('hide-fainter-objects').addEventListener('change', () => {
   hideFainterObjects = element<HTMLInputElement>('hide-fainter-objects').checked
   viewer?.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
-  updateObjectListFilter()
+  refreshMapObjects()
 }, { signal: events.signal })
 element('object-distance-limit').addEventListener('input', () => {
   const input = element<HTMLInputElement>('object-distance-limit')
@@ -5800,7 +5882,7 @@ const tutorialHost: import('./tutorial').TutorialHost = {
   ensureSelection: () => { if (selectedId === null) selectStar(lastSelectedId ?? 'sirius-a') },
   openObjectMenu: (id, x, y) => selectedId !== null && id !== selectedId && id !== referenceId
     && starComparison.canCompare(id, selectedId) && openSceneContextMenu(id, x, y, null),
-  thousandLightYearsStep: OBJECT_DISTANCE_STEPS_LY.indexOf(1000),
+  hundredLightYearsStep: OBJECT_DISTANCE_STEPS_LY.indexOf(100),
 }
 element('tutorial-toggle').addEventListener('click', () => showWelcome(true), { signal: events.signal })
 element('welcome-no').addEventListener('click', answerWelcome, { signal: events.signal })
@@ -6208,7 +6290,7 @@ for (const zoom of ['telescope', 'observatory'] as const) {
       magnitudeLimit = nakedEyeMagnitudeLimit()
       syncFilterInputs()
       viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
-      updateObjectListFilter()
+      refreshMapObjects()
     }
     updateObserverControl()
   }, { signal: events.signal })

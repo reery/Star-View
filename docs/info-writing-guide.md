@@ -17,6 +17,16 @@ Read this before adding or editing Info text for a star, system or other object 
 - Multiple systems share one article. Key it by the reviewed system ID from `stellar-system-identities.json`, not by a component ID, so that A, B and every other component show the same Info. Name the components clearly (A, B, C) and explain how they relate to each other. A component with a story of its own, such as a star orbiting a black hole (S2 around Sagittarius A*), can have its own article keyed by its star ID; it takes precedence over the system article, which the other components keep.
 - If the same single star appears in another catalog under a different ID, add that exact ID to the article’s `aliases` list instead of writing a second article. Link only by an exact shared identifier, such as a HIP number, never by name or position.
 
+## Links
+
+`npm run catalog:generate` links articles by itself, so write plain text:
+
+- The first mention of an object links to it, by its catalog name, its article’s name or an exact designation such as Beta Centauri, M42 or HD 93129. So do constellations after a word such as “in” or “near”, and glossary terms.
+- Phrases link to Explore: “sixth-brightest star in the night sky” opens that top list when the object is on it, “one of the largest stars known” and “brightest X-ray sources in the sky” open theirs, and “will pass within 17 light-years of the Sun” opens Closest stellar encounters or Stellar motion.
+- Name an object instead of describing it: “Supernova 1987A exploded here” links, “a supernova exploded here in 1987” does not. Constellation articles can link such words themselves with `[supernova](id:sn-1987a)` or `[Rigel](hip:24436)`.
+- Planet and small-body articles (`src/planet-info.ts`, `src/small-body-info.ts`) are not generated, so write their links into the text: `[Neptune](planet:neptune)`, `[Triton](moon:neptune/triton)` or `[ecliptic](term:ecliptic)`, on the first mention only. `src/info-links.test.ts` checks that every target exists.
+- The names, phrases and exceptions are in `scripts/info-links.ts`. Add a name there when an article uses one the catalogs lack, or when a word links that should not.
+
 ## Sources
 
 - Every fact must be supported by the section’s source. A section without its own `source` falls back to the article’s Wikipedia page, so facts from any other page need an explicit section `source`. Each section has exactly one source, so group facts by source when planning sections.

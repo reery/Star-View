@@ -94,12 +94,21 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     ],
     related: ['hr-diagram', 'age', 'subtype-main-sequence', 'subtype-blue-straggler'],
   },
+  galaxy: {
+    source: wiki('Galaxy'), figure: objectFigure('galaxy'),
+    details: 'The smallest galaxies have fewer than a thousand stars, the largest around a hundred trillion. Yet stars and nebulae make up only a few percent of a typical galaxy’s mass; most of it is unseen dark matter. On a dark night, a few galaxies beyond our own are visible to the naked eye, including the Andromeda Galaxy and the two Magellanic Clouds.',
+    sections: [
+      { title: 'Pinwheels, eggs and everything else', text: 'Spiral galaxies, such as the Milky Way, are rotating disks with bright arms around a central bulge of older stars. Elliptical galaxies range from nearly round to highly elongated; they hold little gas, so they form few new stars. Irregular galaxies, such as the Magellanic Clouds, fit neither group.' },
+      { title: 'Island universes', text: 'In 1920, astronomers still debated whether the spiral “nebulae” were clouds inside the Milky Way or galaxies of their own. Edwin Hubble then found Cepheid variables in some of them and used these stars to estimate their distances. They were far too distant to be part of the Milky Way.' },
+    ],
+    related: ['milky-way', 'star-cluster', 'black_hole', 'distance-ladder'],
+  },
   'milky-way': {
     source: wiki('Milky_Way'),
     details: 'That pale band across a dark sky is our galaxy seen from inside its disk. It is a barred spiral about 87,000 light-years across, with the Sun about 27,000 light-years from the center. Almost every star in Star View belongs to it, and they are only a small nearby sample.',
     sections: [
       { title: 'A long galactic year', text: 'The Sun takes about 240 million years to orbit the center, moving at over 200 km per second. At the middle sits Sagittarius A*, a black hole of about 4 million solar masses.' },
     ],
-    related: ['galactic-coordinates', 'black_hole', 'space-velocity', 'star-cluster'],
+    related: ['galaxy', 'galactic-coordinates', 'black_hole', 'space-velocity', 'star-cluster'],
   },
 }

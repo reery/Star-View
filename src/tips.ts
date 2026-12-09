@@ -102,7 +102,7 @@ export const TIP_FEATURES: readonly Feature[] = [
   open('preferences', '#preferences-toggle'),
   deep('preferences', 'distance-units', '#distance-units'),
   deep('preferences', 'star-colors', '#star-colors, #color-blind-palette'),
-  deep('preferences', 'star-style', '#star-style, #star-brightness, #faint-stars'),
+  deep('preferences', 'star-style', '#star-style, #star-brightness, #faint-stars, #highlight-faint-objects'),
   deep('preferences', 'label-limit', '#label-limit'),
   deep('preferences', 'label-style', '#label-style'),
   deep('preferences', 'theme', '#theme'),
@@ -224,7 +224,7 @@ const PAST_USE: Readonly<Record<string, string>> = {
   'constellations-maximized': 'constellations', 'constellations-sidebar-collapsed': 'constellations', 'constellation-latitude': 'constellations',
   'top-lists-sidebar-collapsed': 'top-lists', 'top-lists-narrow': 'top-lists', 'magnitude-city': 'value-card:magnitude-toggle',
   'distance-unit': 'distance-units', 'color-mode': 'star-colors', 'color-blind-palette': 'star-colors',
-  'star-style': 'star-style', 'star-brightness': 'star-style', 'faint-stars': 'star-style', 'label-limit': 'label-limit', 'label-style': 'label-style', 'render-stats': 'preferences', 'theme': 'theme', 'shader': 'shader',
+  'star-style': 'star-style', 'star-brightness': 'star-style', 'faint-stars': 'star-style', 'highlight-faint-objects': 'star-style', 'label-limit': 'label-limit', 'label-style': 'label-style', 'render-stats': 'preferences', 'theme': 'theme', 'shader': 'shader',
   'observer-latitude': 'observer-latitude', 'observer-axial-tilt': 'observer-latitude', 'observer-cone': 'observer-cone', 'observer-cone-mode': 'observer-cone', 'observer-planets': 'observer-planets',
 }
 

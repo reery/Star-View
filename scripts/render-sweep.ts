@@ -27,7 +27,7 @@ const DIMENSIONS: Record<string, readonly string[]> = {
   'star-view-color-mode': ['exaggerated', 'real'],
   'star-view-shader': ['none', 'concept', 'exposure', 'atlas'],
   'star-view-star-brightness': ['normal', 'high'],
-  'star-view-faint-stars': ['normal', 'lifted'],
+  'star-view-faint-stars': ['natural', 'lifted'],
   catalog: ['nearest-100', 'nearest-5000'],
   band: ['visible', 'ultraviolet', 'radio'],
   camera: ['near', 'far'],
