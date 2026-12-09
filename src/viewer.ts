@@ -62,6 +62,8 @@ export interface StarViewer {
   /** Galactic north up, or standing on Earth at a latitude: up is the zenith, the view faces the celestial equator, and the roll resets. */
   setObserverFrame(frame: ObserverFrame): void
   reset(): void
+  /** Places the camera at the start view of the selection. */
+  showHome(): void
   setCameraView(view: 'top' | 'side' | 'front'): void
   /** Orbits the camera horizontally around its target; speed is in OrbitControls units (2 = one turn in 30 s), negative turns the camera right, 0 stops. */
   setAutoRotation(speed: number): void
@@ -159,6 +161,8 @@ const BAND_BOOST_NEBULA_EXPOSURE = 0.3
 const LABEL_COVERS_FAINTER_MAG = 2.5
 /** Stars this close to an extended visibility base's center share its place (Alniyat Aa1 in Sh 2-9, Sgr A* in the Milky Way). */
 const EXTENDED_BASE_PLACE_PC = 1
+/** How far the camera starts from an object too small to need more room. */
+const HOME_DISTANCE_PC = 50 / LIGHT_YEARS_PER_PARSEC
 /** RAF deltas measured after each cadence reset to estimate the display's refresh rate. */
 const REFRESH_SAMPLE_COUNT = 20
 
@@ -894,7 +898,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let visibilityBaseStar = sun
   let visibilityBaseIndex = sunIndex
   let visibilityLocked = false
-  let magnitudeLimit = 7
+  let magnitudeLimit = 15
   let hideFainterObjects = false
   let visibleKeys = new Set<FilterKey>(FILTER_KEYS)
   let objectPredicate: ((star: Star, distancePc: number) => boolean) | null = null
@@ -2529,51 +2533,51 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return Math.max(radius, 0.75) / Math.sin(fitAngle) * 1.6
   }
 
-  function fitHome(): void {
-    homeBounds.makeEmpty()
-    pickable.forEach(({ position }, index) => {
-      if (!mapVisible[index] || isGalaxy[index]) return
-      homeBounds.expandByPoint(position)
-      expandBoxByExtent(homeBounds, stars[index]!)
-    })
-    if (homeBounds.isEmpty()) homeBounds.expandByPoint(origin)
-    homeBounds.getBoundingSphere(homeSphere)
-    const distance = Math.min(controls.maxDistance, fitDistance(homeSphere.radius))
+  function expandHomeBounds(index: number): void {
+    const { position } = pickable[index]!
+    const { galaxy } = stars[index]!
+    homeBounds.expandByPoint(position)
+    expandBoxByExtent(homeBounds, stars[index]!)
+    if (galaxy) homeBounds.expandByPoint(galaxyPoint.copy(position).addScalar(galaxy.model_radius_pc))
+      .expandByPoint(galaxyPoint.copy(position).addScalar(-galaxy.model_radius_pc))
+  }
+
+  function placeHomeCamera(distance: number): void {
     controls.target.copy(homeSphere.center)
     camera.position.copy(homeSphere.center).addScaledVector(homeDirection, distance)
     camera.lookAt(controls.target)
     controls.update()
+    invalidateProjection()
+  }
+
+  /** The start view: the selection, or else the origin, with its surroundings. */
+  function fitHome(): void {
+    const index = selectedIndex >= 0 ? selectedIndex : referenceIndex
+    homeBounds.makeEmpty()
+    expandHomeBounds(index)
+    homeBounds.getBoundingSphere(homeSphere)
+    const distance = Math.max(HOME_DISTANCE_PC, fitDistance(homeSphere.radius))
+    if (stars[index]!.galaxy) extendReach(distance)
+    placeHomeCamera(Math.min(controls.maxDistance, distance))
     controls.saveState()
     home = true
-    invalidateProjection()
   }
 
   function fitResetView(): void {
     homeBounds.makeEmpty()
     homeBounds.expandByPoint(pickable[referenceIndex]!.position)
     const fitsSelection = selectedIndex >= 0 && selectedIndex !== referenceIndex
-    const galaxy = fitsSelection ? stars[selectedIndex]!.galaxy : undefined
-    if (fitsSelection) {
-      const position = pickable[selectedIndex]!.position
-      homeBounds.expandByPoint(position)
-      expandBoxByExtent(homeBounds, stars[selectedIndex]!)
-      if (galaxy) homeBounds.expandByPoint(galaxyPoint.copy(position).addScalar(galaxy.model_radius_pc))
-        .expandByPoint(galaxyPoint.copy(position).addScalar(-galaxy.model_radius_pc))
-    }
+    if (fitsSelection) expandHomeBounds(selectedIndex)
     homeBounds.getBoundingSphere(homeSphere)
-    let distance = 50 / LIGHT_YEARS_PER_PARSEC
+    let distance = HOME_DISTANCE_PC
     if (fitsSelection) {
       distance = fitDistance(homeSphere.radius)
-      if (galaxy) extendReach(distance)
+      if (stars[selectedIndex]!.galaxy) extendReach(distance)
       distance = Math.min(controls.maxDistance, distance)
     }
-    controls.target.copy(homeSphere.center)
-    camera.position.copy(homeSphere.center).addScaledVector(homeDirection, distance)
-    camera.lookAt(controls.target)
-    controls.update()
+    placeHomeCamera(distance)
     home = false
     captureFollowTarget('distance')
-    invalidateProjection()
   }
 
   function setObserverView(enabled: boolean, anchorId = selectedId ?? undefined, rollRadians = 0, animate = false): boolean {
@@ -2726,6 +2730,14 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     controls.reset()
     fitResetView()
     resize()
+    requestRender()
+  }
+
+  function showHome(): void {
+    if (observerViewEnabled || spaceshipCockpit || spaceshipFlight?.boarding) return
+    stopCameraMotion()
+    fitHome()
+    captureFollowTarget('star')
     requestRender()
   }
 
@@ -3382,6 +3394,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     setObserverZoom,
     setObserverFrame,
     reset,
+    showHome,
     setCameraView,
     setAutoRotation(speed) {
       controls.autoRotate = speed !== 0

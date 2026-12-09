@@ -54,7 +54,7 @@ import {
 } from './object-filter'
 import { ObjectList, type ObjectListFilter } from './object-list'
 import { SelectionHistory } from './selection-history'
-import { objectIdFromPath, objectPath, pageTitle, type ObjectPage, type ObjectPageAlias } from './object-page'
+import { HOME_TITLE, objectIdFromPath, objectPath, pageTitle, type ObjectPage, type ObjectPageAlias } from './object-page'
 import { constellationPageTitle, constellationSlug, explorePath, exploreRouteFromPath } from './explore-page'
 import { constellationCharts } from './data/constellations'
 import { loadDataShardEntry } from './data-shards'
@@ -170,37 +170,30 @@ function icon(id: string, shape: IconNode): void {
 
 appendConstellationContent(element('constellation-card'))
 
+for (const { id } of document.querySelectorAll('[id$="-lock-icon"]')) icon(id, Lock)
+for (const { id } of document.querySelectorAll('[id$="-close-icon"]')) icon(id, X)
 icon('discover-icon', Compass)
 icon('constellations-icon', ConstellationIcon)
 icon('insights-icon', InsightsIcon)
 icon('insights-active-icon', InsightsIcon)
-icon('insights-lock-icon', Lock)
-icon('insights-close-icon', X)
 icon('neighborhood-icon', NeighborhoodIcon)
 icon('neighborhood-active-icon', NeighborhoodIcon)
 icon('neighborhood-clear-icon', FunnelX)
 icon('neighborhood-birth-icon', Cake)
-icon('neighborhood-lock-icon', Lock)
-icon('neighborhood-close-icon', X)
 icon('tools-icon', PencilRuler)
 icon('tools-menu-orbit-icon', Orbit)
 icon('tools-reset-icon', RotateCcw)
-icon('tools-lock-icon', Lock)
-icon('tools-close-icon', X)
 icon('spaceship-icon', Rocket)
 icon('spaceship-active-icon', Rocket)
 icon('rotation-active-icon', Rotate3d)
 icon('spaceship-clear-icon', Trash2)
 icon('spaceship-help-icon', CircleHelp)
-icon('spaceship-close-icon', X)
 icon('spaceship-travelled-reset-icon', RotateCcw)
 icon('spaceship-throttle-up-icon', ChevronUp)
 icon('spaceship-throttle-down-icon', ChevronDown)
 for (const [key, shape] of [['q', RotateCcw], ['w', ArrowUp], ['e', RotateCw], ['a', ArrowLeft], ['s', ArrowDown], ['d', ArrowRight]] as const) icon(`spaceship-key-${key}-icon`, shape)
 const updateSpaceshipGizmo = createSpaceshipGizmo(element('spaceship-gizmo'))
 icon('top-lists-icon', Trophy)
-icon('top-lists-lock-icon', Lock)
-icon('top-lists-close-icon', X)
 icon('top-lists-minimize-icon', Minus)
 icon('top-lists-width-icon', ChevronsRightLeft)
 icon('top-lists-active-icon', Trophy)
@@ -215,22 +208,14 @@ icon('graph-filter-active-icon', ChartColumn)
 icon('objects-filter-active-icon', ListFilter)
 icon('paint-active-icon', Paintbrush)
 icon('motion-active-icon', Clock)
-icon('graphs-lock-icon', Lock)
-icon('graphs-close-icon', X)
 icon('paint-icon', Paintbrush)
 icon('paint-keep-size-icon', Expand)
 icon('paint-reset-icon', RotateCcw)
-icon('paint-lock-icon', Lock)
-icon('paint-close-icon', X)
 icon('wavelength-icon', WavelengthVisionIcon)
 icon('wavelength-active-icon', WavelengthVisionIcon)
 icon('wavelength-boost-icon', Sparkles)
-icon('wavelength-lock-icon', Lock)
-icon('wavelength-close-icon', X)
 icon('constellations-search-icon', Search)
 icon('constellations-maximize-icon', ChevronsUpDown)
-icon('constellations-lock-icon', Lock)
-icon('constellations-close-icon', X)
 icon('discover-constellation-magnify-icon', Search)
 icon('discover-constellation-grid-icon', Globe)
 icon('discover-constellation-info-icon', BookOpen)
@@ -242,15 +227,12 @@ icon('rotation-right-icon', Play)
 icon('rotation-reset-icon', RotateCcw)
 icon('rotation-faster-icon', Plus)
 icon('rotation-slower-icon', Minus)
-icon('rotation-lock-icon', Lock)
-icon('rotation-close-icon', X)
 icon('grid-icon', Grid2X2)
 icon('equatorial-grid-icon', Globe)
 icon('galactic-grid-icon', Galaxy)
 icon('views-icon', Save)
 icon('copy-view-link-icon', Copy)
 icon('save-view-icon', Save)
-icon('views-close-icon', X)
 icon('selection-back-icon', ArrowLeft)
 icon('selection-forward-icon', ArrowRight)
 icon('set-origin-icon', OriginIcon)
@@ -265,9 +247,7 @@ icon('observer-cone-icon', Cone)
 icon('observer-naked-eye-icon', Eye)
 icon('observer-telescope-icon', Telescope)
 icon('observer-observatory-icon', Dome)
-icon('observer-lock-icon', Lock)
 icon('observer-exit-icon', LogOut)
-icon('observer-close-icon', X)
 icon('observer-active-icon', Eye)
 icon('observer-roll-counterclockwise-icon', RotateCcw)
 icon('observer-roll-reset-icon', Crosshair)
@@ -277,8 +257,6 @@ icon('preferences-icon', Settings2)
 icon('objects-icon', List)
 icon('glossary-icon', BookOpen)
 icon('glossary-search-icon', Search)
-icon('glossary-lock-icon', Lock)
-icon('glossary-close-icon', X)
 icon('glossary-back-icon', ArrowLeft)
 icon('info-icon', CircleHelp)
 icon('info-brand-icon', Orbit)
@@ -287,26 +265,14 @@ icon('tutorial-icon', GraduationCap)
 icon('tips-icon', Lightbulb)
 icon('demo-icon', Clapperboard)
 icon('demo-active-icon', Clapperboard)
-icon('demo-lock-icon', Lock)
-icon('demo-close-icon', X)
 icon('tip-icon', Lightbulb)
-icon('tip-close-icon', X)
-icon('info-close-icon', X)
-icon('filter-lock-icon', Lock)
-icon('filter-close-icon', X)
 icon('filter-reset-icon', RotateCcw)
 icon('filter-save-icon', Save)
-icon('preferences-lock-icon', Lock)
-icon('preferences-close-icon', X)
-icon('objects-lock-icon', Lock)
-icon('objects-close-icon', X)
 icon('objects-expand-icon', ChevronsLeftRight)
 icon('objects-filter-icon', ListFilter)
 icon('objects-shrink-icon', ChevronsDownUp)
 icon('objects-maximize-icon', ChevronsUpDown)
 icon('motion-icon', Clock)
-icon('motion-lock-icon', Lock)
-icon('motion-close-icon', X)
 const detailCardClosers = {
   'object-type': closeObjectTypeCard,
   metallicity: closeMetallicityCard,
@@ -324,10 +290,6 @@ const detailCardClosers = {
 type DetailCardName = keyof typeof detailCardClosers
 const detailCardNames = Object.keys(detailCardClosers) as DetailCardName[]
 const lockedDetailCards = new Set<DetailCardName>()
-for (const name of detailCardNames) {
-  icon(`${name}-close-icon`, X)
-  icon(`${name}-lock-icon`, Lock)
-}
 icon('magnitude-absolute-icon', Sun)
 icon('magnitude-apparent-icon', Eye)
 icon('constellation-magnify-icon', Search)
@@ -352,7 +314,6 @@ icon('object-specs-icon', List)
 icon('object-info-icon', BookOpen)
 icon('object-system-icon', Orbit)
 icon('object-compare-icon', ArrowLeftRight)
-icon('visibility-lock-icon', Lock)
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const events = new AbortController()
@@ -367,7 +328,7 @@ initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden'
   if (hidden) element<HTMLDetailsElement>('object-card-details').open = false
   syncObjectTypeLayout()
 }, events.signal)
-for (const help of document.querySelectorAll<HTMLButtonElement>('.compact-property .mass-metric-help')) attachPopoverTooltip(help, help.nextElementSibling as HTMLElement)
+for (const help of document.querySelectorAll<HTMLButtonElement>('#object-specs .mass-metric-copy > .mass-metric-help')) attachPopoverTooltip(help, help.nextElementSibling as HTMLElement)
 for (const help of document.querySelectorAll<HTMLElement>(':is(.preferences, .filter-section) .mass-metric-help')) {
   // Tooltips sit outside labels so their text stays out of the control's accessible name.
   const label = help.closest('label')
@@ -467,7 +428,7 @@ let observerId = routedObjectId ?? 'sirius-a'
 let visibilityLockId: string | null = null
 let lastSelectedId = observerId
 let referenceId = 'sun'
-let magnitudeLimit = 7
+let magnitudeLimit = 15
 let hideFainterObjects = false
 let objectDistanceLimitLy = Infinity
 let showWesternConstellationStars = false
@@ -3648,7 +3609,7 @@ function syncRoute(): void {
   const star = routeFollowsSelection ? starById(selectedId) : undefined
   const path = explorePage?.path ?? (star ? objectPath(star.id) : '/')
   if (location.pathname !== path) history.replaceState(history.state, '', `${path}${location.search}${location.hash}`)
-  document.title = explorePage?.title ?? (star ? pageTitle(star.name) : 'Star View')
+  document.title = explorePage?.title ?? (star ? pageTitle(star.name) : HOME_TITLE)
   // The served summary describes only the linked page.
   if (path !== routedPath) document.getElementById('page-summary')?.remove()
 }
@@ -3666,6 +3627,8 @@ async function openRoutedObject(): Promise<void> {
     // The visitor may have selected another object meanwhile.
     if (page && 'catalog' in page && selectedId === null) await selectTopListObject({ catalog: page.catalog, id, designation: null })
     if (selectedId === null) selectStar('sirius-a')
+    // The map opened around the origin while the linked object loaded.
+    if (selectedId === id || selectedId === 'sirius-a') viewer?.showHome()
   }
   if (starById(selectedId)) syncObjectRoute()
 }
@@ -4421,7 +4384,7 @@ function resetAllFilters(): void {
   DEFAULT_FILTER_SUBTYPES.forEach((subtype) => filterSubtypes.add(subtype))
   visibleKeys = effectiveFilterKeys(filterCategories, filterSubtypes, availableKeys)
   objectDistanceLimitLy = Infinity
-  magnitudeLimit = 7
+  magnitudeLimit = 15
   hideFainterObjects = false
   syncFilterInputs()
   if (!milkyWayVisible) element<HTMLInputElement>('milky-way-visible').click()
@@ -5834,7 +5797,8 @@ for (const name of lockablePanelNames) {
 // Property and graph labels anywhere in the app open their glossary term.
 document.addEventListener('click', (event) => {
   const term = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-glossary-term]')?.dataset.glossaryTerm : undefined
-  if (!term) return
+  // A first tap that only shows the label's tooltip arrives prevented.
+  if (!term || event.defaultPrevented) return
   // A graph section's label sits in its summary, which must not toggle as well.
   event.preventDefault()
   openGlossaryTerm(term)
