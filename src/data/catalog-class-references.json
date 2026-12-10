@@ -19311,44 +19311,44 @@
       "count": 9,
       "metrics": {
         "mass": {
-          "value": 1.475,
+          "value": 1.48,
           "range": [
             1.32,
             1.63
           ],
-          "count": 2
+          "count": 3
         },
         "gravity": {
-          "value": 0.234012,
+          "value": 0.485994,
           "range": [
             0.234012,
-            0.234012
+            0.737975
           ],
-          "count": 1
+          "count": 2
         },
         "escapeKms": {
-          "value": 119.289,
+          "value": 137.362,
           "range": [
             119.289,
-            119.289
+            155.435
           ],
-          "count": 1
+          "count": 2
         },
         "density": {
-          "value": 0.0000275305,
+          "value": 0.0000943938,
           "range": [
             0.0000275305,
-            0.0000275305
+            0.000161257
           ],
-          "count": 1
+          "count": 2
         },
         "luminosityPerMass": {
-          "value": 249.269,
+          "value": 172.487,
           "range": [
-            249.269,
+            95.7047,
             249.269
           ],
-          "count": 1
+          "count": 2
         }
       }
     },

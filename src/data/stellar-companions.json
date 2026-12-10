@@ -145132,7 +145132,7 @@
         "Omega Lup",
         "Omega Lupi A"
       ],
-      "notes": "Western constellation line-figure star (HIP 76552; Stellarium Lup). SIMBAD identity * ome Lup; SIMBAD compiled Johnson V=4.33; wide-companion parallax (Omega Lupi B) distance; absolute V uses no extinction correction. Omega Lupi A is the bright giant. The system takes the Gaia DR4 parallax of its companion B, because A is too bright for a reliable parallax of its own (Gaia DR3 15.28 +/- 0.17 mas, Gaia DR4 14.61 +/- 0.10 mas, Hipparcos 14.92 +/- 0.27 mas). Reviewed individual literature: Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. No mass is given: published model values range from 1.0 to 1.5 solar masses. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Adopted common system motion from Omega Lup A: RV -6.8 km/s (Evans 1979; 1979IAUS...30...57E; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. One shared velocity for both stars, from A's Hipparcos-Gaia long-baseline proper motion at B's parallax. A's short-baseline Gaia proper motion differs from it, possibly because of an unseen close companion. The pair's own orbital motion is not modelled.",
+      "notes": "Western constellation line-figure star (HIP 76552; Stellarium Lup). SIMBAD identity * ome Lup; SIMBAD compiled Johnson V=4.33; wide-companion parallax (Omega Lupi B) distance; absolute V uses no extinction correction. Omega Lupi A is the bright giant. The system takes the Gaia DR4 parallax of its companion B, because A is too bright for a reliable parallax of its own (Gaia DR3 15.28 +/- 0.17 mas, Gaia DR4 14.61 +/- 0.10 mas, Hipparcos 14.92 +/- 0.27 mas). Reviewed individual literature: Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. The mass is a model value; published ones range from 1.0 to 1.5 solar masses. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Adopted common system motion from Omega Lup A: RV -6.8 km/s (Evans 1979; 1979IAUS...30...57E; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. One shared velocity for both stars, from A's Hipparcos-Gaia long-baseline proper motion at B's parallax. A's short-baseline Gaia proper motion differs from it, possibly because of an unseen close companion. The pair's own orbital motion is not modelled.",
       "raw_astrometry": {
         "ra_deg": 234.5133623464971,
         "dec_deg": -42.56733568869945,
@@ -145153,6 +145153,15 @@
       ],
       "known_planets": 0,
       "apparent_mag": 4.330000036,
+      "stellar_observations": {
+        "mass_model": {
+          "value_solar": 1.49,
+          "status": "model-derived",
+          "reference": "Kervella et al. 2022; 2022A&A...657A...7K",
+          "source_url": "https://arxiv.org/abs/2109.10912",
+          "scope": "Read from stellar-evolution models, not measured. Masses of single giants like this one are uncertain: another model gives 1.0 solar mass."
+        }
+      },
       "catalog_sources": [
         {
           "catalog_id": "constellation-literature-before-20261019",
@@ -145301,7 +145310,7 @@
               "Omega Lup",
               "Omega Lupi A"
             ],
-            "notes": "Western constellation line-figure star (HIP 76552; Stellarium Lup). SIMBAD identity * ome Lup; SIMBAD compiled Johnson V=4.33; wide-companion parallax (Omega Lupi B) distance; absolute V uses no extinction correction. Omega Lupi A is the bright giant. The system takes the Gaia DR4 parallax of its companion B, because A is too bright for a reliable parallax of its own (Gaia DR3 15.28 +/- 0.17 mas, Gaia DR4 14.61 +/- 0.10 mas, Hipparcos 14.92 +/- 0.27 mas). Reviewed individual literature: Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. No mass is given: published model values range from 1.0 to 1.5 solar masses. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+            "notes": "Western constellation line-figure star (HIP 76552; Stellarium Lup). SIMBAD identity * ome Lup; SIMBAD compiled Johnson V=4.33; wide-companion parallax (Omega Lupi B) distance; absolute V uses no extinction correction. Omega Lupi A is the bright giant. The system takes the Gaia DR4 parallax of its companion B, because A is too bright for a reliable parallax of its own (Gaia DR3 15.28 +/- 0.17 mas, Gaia DR4 14.61 +/- 0.10 mas, Hipparcos 14.92 +/- 0.27 mas). Reviewed individual literature: Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. The mass is a model value; published ones range from 1.0 to 1.5 solar masses. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
             "raw_astrometry": {
               "ra_deg": 234.5133623464971,
               "dec_deg": -42.56733568869945,
@@ -145321,7 +145330,16 @@
               "Giant"
             ],
             "known_planets": 0,
-            "apparent_mag": 4.330000036
+            "apparent_mag": 4.330000036,
+            "stellar_observations": {
+              "mass_model": {
+                "value_solar": 1.49,
+                "status": "model-derived",
+                "reference": "Kervella et al. 2022; 2022A&A...657A...7K",
+                "source_url": "https://arxiv.org/abs/2109.10912",
+                "scope": "Read from stellar-evolution models, not measured. Masses of single giants like this one are uncertain: another model gives 1.0 solar mass."
+              }
+            }
           }
         },
         {

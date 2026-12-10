@@ -2700,10 +2700,26 @@
               "source_distance_pc": 68.8209,
               "distance_pc": 65.184
             }
+          },
+          "mass_solar": {
+            "value": 1.49,
+            "uncertainty": 0.07,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Kervella et al. 2022; 2022A&A...657A...7K",
+            "sourceUrl": "https://arxiv.org/abs/2109.10912",
+            "section": "VizieR J/A+A/657/A7, HIP 76552, column M1, from the evolutionary models of Girardi et al. 2000",
+            "scope": "Read from stellar-evolution models, not measured. Masses of single giants like this one are uncertain: another model gives 1.0 solar mass.",
+            "alternativeMeasurements": [
+              {
+                "value": 1.0015,
+                "method": "Gaia DR4 FLAME, at 68.8 pc"
+              }
+            ]
           }
         },
         "retainPreviousRecord": true,
-        "note": "Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. No mass is given: published model values range from 1.0 to 1.5 solar masses.",
+        "note": "Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. The mass is a model value; published ones range from 1.0 to 1.5 solar masses.",
         "adopted": {
           "spectral_type": {
             "value": "K4.5III",
@@ -2746,6 +2762,22 @@
               "source_distance_pc": 68.8209,
               "distance_pc": 65.184
             }
+          },
+          "mass_solar": {
+            "value": 1.49,
+            "uncertainty": 0.07,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Kervella et al. 2022; 2022A&A...657A...7K",
+            "sourceUrl": "https://arxiv.org/abs/2109.10912",
+            "section": "VizieR J/A+A/657/A7, HIP 76552, column M1, from the evolutionary models of Girardi et al. 2000",
+            "scope": "Read from stellar-evolution models, not measured. Masses of single giants like this one are uncertain: another model gives 1.0 solar mass.",
+            "alternativeMeasurements": [
+              {
+                "value": 1.0015,
+                "method": "Gaia DR4 FLAME, at 68.8 pc"
+              }
+            ]
           }
         },
         "retained": {},
@@ -380339,7 +380371,7 @@
   },
   "inputSha256": {
     "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-    "src/data/object-designations.json": "7bb3407ff8a7e06c35293db05575b8c9ace60ab8a5afd7e0788f71038bd3bd8a",
+    "src/data/object-designations.json": "ae40a226a445046b6c9bfa5a000770a4aca0614958f2ecfe5e9ac886bb07c8e3",
     "src/data/object-stats.json": "3ec0a26e9cd39f8f93f13fefd785a9186e53f5697b79b4f45fde8fca653e2aae",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "6f2605c173ee9052cd83a19bc6f3ce79bf7887ccf4b07d1ae76e774a4426465b",
@@ -380365,7 +380397,7 @@
     "catalog-work/star-systems/naked-eye-components-gaia-20261120.adql": "d170df53fb5d612dc13b93860b4230e529ec43a08aee97ee836d8ae38d3861e2",
     "catalog-work/star-systems/catalog-companions-reviewed.json": "3cd99f868e29d4c683634e5d7d608b90a66c6c860f0ed98b4ad4605bdc1397d7",
     "catalog-work/star-systems/adhara-b-simbad.txt": "4392455cb01b0101e38dd2404558b26d1913c10daf5dd0bcf42322508b4b4c81",
-    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "450a710366912bbd3b171b8f3941acdb4b8feabb2039dd6a37ca5b92a88014b0",
+    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
     "src/data/compact-system-identities.json": "bfe57f79755bcba6a210525c6d0a52e769650ebe36e6fccc82d454accd003869",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
     "catalog-work/star-systems/reviewed-msc-parallaxes.json": "96c2e065e0987f6e88a0905c0403bd01eed6537c6c9bdcb51528a30683968bec",
@@ -380397,7 +380429,7 @@
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
     "catalog-work/star-systems/reviewed-component-splits.json": "d44a31bec7893b29cc4f5dc8b3d9c57b6d149488af1e72e7dc046095412ed8e4",
     "catalog-work/star-systems/literature-components/component-splits-20261102-selected.json": "50b5e748148b373860188cce8e3fdcc4b150cf58d404b82d692246baa21b49c8",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "237142ad3e53cd3f2b584a2e2ff76ff9ee58c20ffbdd389c96e4b3cff45dabf4",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "490c1592218de22f0b5283b3306e6788e20e1647b068a5f0a3144d5a1c350d7a",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",

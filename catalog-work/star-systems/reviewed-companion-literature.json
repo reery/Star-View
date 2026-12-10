@@ -35,7 +35,7 @@
     "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
     "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051",
     "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6",
-    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "450a710366912bbd3b171b8f3941acdb4b8feabb2039dd6a37ca5b92a88014b0"
+    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b"
   },
   "objects": {
     "cns5-4975": {
@@ -4136,10 +4136,26 @@
             "source_distance_pc": 68.8209,
             "distance_pc": 65.184
           }
+        },
+        "mass_solar": {
+          "value": 1.49,
+          "uncertainty": 0.07,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "Kervella et al. 2022; 2022A&A...657A...7K",
+          "sourceUrl": "https://arxiv.org/abs/2109.10912",
+          "section": "VizieR J/A+A/657/A7, HIP 76552, column M1, from the evolutionary models of Girardi et al. 2000",
+          "scope": "Read from stellar-evolution models, not measured. Masses of single giants like this one are uncertain: another model gives 1.0 solar mass.",
+          "alternativeMeasurements": [
+            {
+              "value": 1.0015,
+              "method": "Gaia DR4 FLAME, at 68.8 pc"
+            }
+          ]
         }
       },
       "retainPreviousRecord": true,
-      "note": "Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. No mass is given: published model values range from 1.0 to 1.5 solar masses."
+      "note": "Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. The mass is a model value; published ones range from 1.0 to 1.5 solar masses."
     },
     "omega-lupi-b": {
       "expectedName": "Omega Lup B",

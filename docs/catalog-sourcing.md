@@ -1043,11 +1043,11 @@ A is `hip-76552`, B is the new record `omega-lupi-b`. Source rows and decisions 
 | Luminosity | 142.6 L☉, Gaia DR4 FLAME 158.96 moved from 68.82 to 65.18 pc | 0.2075 L☉, Gaia DR3 FLAME |
 | Radius | 23.5 R☉, Stefan–Boltzmann | 0.756 R☉, Gaia DR3 FLAME |
 | V | 4.33 (unchanged) | 11.16, measured (Mermilliod 1987) |
-| Mass | blank | 0.72 M☉, greyed, mean dwarf sequence |
+| Mass | 1.49 M☉, greyed, Kervella et al. 2022 | 0.72 M☉, greyed, mean dwarf sequence |
 
 - **DR3 before DR4 for B:** the DR4 fit needs 0.23 mag of extinction at 65 pc and [M/H] = +0.41. The DR3 fit finds 0.06 mag and +0.13, A's measured value.
-- **No mass or age for A:** model masses range from 1.0 (DR4 FLAME, at 68.8 pc) to 1.5 M☉ (Kervella et al. 2022), and photometric FLAME masses of giants
-  are not used (see "New masses").
+- **A's mass is a model value** and uncertain: DR4 FLAME gives 1.0 M☉, but at 68.8 pc, and photometric FLAME masses of giants are not used
+  (see "New masses"). No age is given.
 - **Corrected article:** it said interferometers had measured A's disk at 40 times the Sun's width. The 40 R☉ rests on a wrong parallax of 8.97 mas,
   and the JMMC catalog of measured diameters has no entry for A. The quoted 3.39 mas would give 23.8 R☉ at 65.18 pc.
 - **Open:** A's proper-motion anomaly (10.8σ) may mean a close, unseen companion. DR4 lists no binary solution. VizieR was unreachable for the
