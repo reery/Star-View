@@ -10,7 +10,7 @@ import { FIRST_BIRTH_YEAR, NEIGHBORHOOD_RADIUS_LY, NeighborhoodIcon, neighborhoo
 import { initializeInsights, InsightsIcon } from './insights'
 import { BUBBLE_OBJECT_TYPES, clusterHasCatalogMembers, COMPACT_OBJECT_TYPES, describeObject, isBubbleObject, isCompactObject, isGalaxyObject, isMolecularCloudObject, isNebulaObject, isStarClusterObject, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES, type GalaxyDetails, type Star, type StarClusterDetails } from './catalog-model'
 import { catalogSelection, mergeCatalogStars } from './catalog-runtime'
-import { catalogMeasurement, catalogSourceFor } from './catalog-source'
+import { catalogMeasurement, catalogSourceFor, withoutRepeatedSentences } from './catalog-source'
 import { completeLoadedCompanions as completeCatalogCompanions } from './constellation-companions'
 import { hipNumber, objectDesignations, objectHipNumbers } from './designations'
 import { designationsAvailable, loadCatalogDesignations } from './catalog-designations'
@@ -47,6 +47,7 @@ import { indexStarSystems, reviewedCompactSystems, type StarSystem } from './sta
 import { loadStellarOrbits, type BinaryPair } from './stellar-orbits'
 import { loadPlanetarySystem, planetCountForStar, planetarySystemForStar, planetHostId } from './planetary-systems'
 import { loadStarDetails, starDetailsLoaded } from './selected-star-details'
+import { knownMass, massModel } from './stellar-mass'
 import { renderObjectLinks } from './object-links'
 import {
   availableFilterKeys, categoryAvailable, DEFAULT_FILTER_CATEGORIES, DEFAULT_FILTER_SUBTYPES, effectiveFilterKeys, FILTER_CATEGORIES, FILTER_KEYS,
@@ -2047,7 +2048,7 @@ function metallicityContext(star: Star): string {
   if (value <= -1) return 'This metal-poor composition is often found in older stellar populations formed from less enriched gas.'
   if (value < -0.3) return 'This subsolar composition can reflect formation from less enriched gas.'
   if (value < 0) {
-    if (star.type === 'star' && star.age_gyr !== null && star.age_gyr < 1 && star.mass_solar !== null && star.mass_solar > 1) {
+    if (star.type === 'star' && star.age_gyr !== null && star.age_gyr < 1 && (knownMass(star) ?? 0) > 1) {
       return 'This young star is more massive than the Sun and has a slightly subsolar composition.'
     }
     return 'This slightly subsolar composition lies within the range found among Milky Way disk stars.'
@@ -2974,15 +2975,15 @@ function renderSelection(): void {
   if (massRange) element('mass').setAttribute('aria-label', `Model mass: ${massRange.min_jupiter} to ${massRange.max_jupiter} Jupiter masses, assuming an age of ${massRange.assumed_age_min_gyr} to ${massRange.assumed_age_max_gyr} billion years.`)
   else element('mass').removeAttribute('aria-label')
   sourceCardTooltip('mass', star, false, false)
-  const massModel = star.mass_solar === null ? star.compact?.mass_model ?? star.stellar_observations?.mass_model : undefined
-  if (massModel) {
+  const modelledMass = massModel(star)
+  if (modelledMass) {
     element('mass-source-tooltip').hidden = false
     element('mass-source-tooltip').setAttribute('data-model-range', '')
-    text('mass-source-tooltip', `Modelled, not measured. ${massModel.scope}`)
+    text('mass-source-tooltip', `Modelled, not measured. ${modelledMass.scope}`)
     element('mass-row').tabIndex = 0
     element('mass-row').setAttribute('aria-describedby', 'mass-source-tooltip')
   }
-  element<HTMLButtonElement>('mass-toggle').disabled = catalogMeasurement(star, 'mass_solar') === null || !massCardAvailable(star)
+  element<HTMLButtonElement>('mass-toggle').disabled = (!modelledMass && catalogMeasurement(star, 'mass_solar') === null) || !massCardAvailable(star)
   element('mass-toggle').setAttribute('aria-label', `Explore mass of ${star.name}`)
   if (element<HTMLButtonElement>('mass-toggle').disabled) closeMassCard()
   else if (!element('mass-card').hidden) renderMassCard(star)
@@ -3158,11 +3159,10 @@ function renderSelection(): void {
   const rvSource = radialVelocitySource(star)
   if (rvSource) sourceNotes.add(rvSource)
   const observations = star.stellar_observations
-  const observationNotes = new Set([observations?.mass_range, observations?.mass_model, observations?.temperature_range, observations?.radius_range, observations?.radius_note, observations?.infrared_photometry, observations?.radial_velocity_review, observations?.atmosphere_temperature, observations?.modelled_values?.temperature_k, observations?.modelled_values?.radius_solar]
+  const observationNotes = new Set([observations?.mass_range, massModel(star), observations?.temperature_range, observations?.radius_range, observations?.radius_note, observations?.infrared_photometry, observations?.radial_velocity_review, observations?.atmosphere_temperature, observations?.modelled_values?.temperature_k, observations?.modelled_values?.radius_solar]
     .filter((observation) => observation !== undefined)
     .map((observation) => `${'scope' in observation ? observation.scope : observation.reason} ${observation.reference}: ${observation.source_url}`))
-  const notes = starDetailsLoaded(star) ? [star.notes, ...observationNotes, ...[...sourceNotes].map((source) => `${source.scope} ${source.record.notes}`)]
-    .filter(Boolean).join('\n\n') || 'No source notes available.' : 'Loading…'
+  const notes = starDetailsLoaded(star) ? withoutRepeatedSentences([star.notes, ...observationNotes, ...[...sourceNotes].map((source) => `${source.scope} ${source.record.notes ?? ''}`.trim())]) || 'No source notes available.' : 'Loading…'
   element('star-notes').replaceChildren(...clusterMentionLinks(star.id)(notes))
   specsContentStar = starDetailsLoaded(star) ? star : undefined
   starComparison.render()

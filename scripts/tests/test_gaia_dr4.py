@@ -1,5 +1,6 @@
 """Reviewed Gaia DR4 parallaxes: the row-level scaling and the shipped catalogs."""
 import csv
+import json
 import math
 import sys
 import unittest
@@ -70,6 +71,44 @@ class GaiaDr4Tests(unittest.TestCase):
         for row in csv.DictReader((ROOT / "src/data/stars.csv").open()):
             if row["id"].startswith("luyten-726-8"):
                 self.assertAlmostEqual(math.hypot(*(float(row[key]) for key in ("x_pc", "y_pc", "z_pc"))), 1000 / 370.7326, delta=1e-5)
+
+    def test_bright_queue_stars_adopted_on_20261210(self):
+        # 1.102 -> 1.3307 mas is the largest move; the McDonald luminosity follows the distance squared.
+        star = catalog_row("naked-eye-stars", "hip-32558")
+        self.assertEqual(star["parallax_mas"], "1.3307")
+        self.assertAlmostEqual(float(star["luminosity_solar"]), 32717.18072 * (1000 / 1.3307 / 945.5008) ** 2, delta=5)
+        # Held: over-fitted DR4 errors (Gamma Sge A), too bright for the control sample (Tarazed), neither value agrees (Delta Lup).
+        for identifier in ("hip-98337", "hip-97278", "hip-75141"):
+            self.assertNotIn(identifier, gaia_dr4.adopted()[0])
+        # Companions without astrometry of their own move with their primary.
+        pool = {star["id"]: star for star in json.loads((ROOT / "src/data/stellar-companions.json").read_text())["stars"]}
+        for pair in (("cns5-5833", "gamma-cephei-b"), ("hip-34693", "msc-07111+3015-b"), ("hip-83207", "msc-17003+3056-ab")):
+            distances = [math.hypot(*(pool[identifier][key] for key in ("x_pc", "y_pc", "z_pc"))) for identifier in pair]
+            self.assertAlmostEqual(distances[0], distances[1], delta=1e-3)
+
+    def test_reviewed_dr4_orbits(self):
+        load = lambda path: json.loads((ROOT / path).read_text())
+        adopted = load("catalog-work/gaia-dr4/adopted-orbits-20261210.json")
+        orbits = {system["systemId"]: system["orbits"] for system in load("src/data/stellar-orbits.json")["systems"]}
+        members = {component["starId"]: system["id"] for system in load("src/data/stellar-system-identities.json")["systems"] for component in system["components"]}
+        dr3 = {item["sourceId"] for item in load("catalog-work/star-systems/gaia-flags-review.json")["orbits"]}
+        for source, entry in adopted["withdrawnDr3"].items():
+            self.assertNotIn(source, dr3)
+            system = members.get(entry["starId"])
+            if entry["action"] == "companion withdrawn":
+                # A single star again; its catalog row was never changed.
+                self.assertIsNone(system)
+                continue
+            periods = [orbit["periodYears"] * 365.25 for orbit in orbits.get(system, [])]
+            self.assertEqual(len(periods), entry["action"] == "orbit replaced")
+            self.assertFalse(any(abs(period / entry["previousDr3Orbit"]["periodDays"] - 1) < 0.1 for period in periods))
+        for identifier in adopted["companions"]:
+            self.assertIn(identifier, members)
+        # ORB6 already had HD 15064's 142-day orbit, and DR4 agrees with it.
+        self.assertAlmostEqual(orbits[members[next(identifier for identifier, item in adopted["companions"].items() if item["name"] == "HD 15064")]][0]["periodYears"] * 365.25, 142.5, delta=1)
+        # Held: velocities or masses no star of this class can have.
+        self.assertEqual({item["name"] for item in adopted["held"]}, {"Tau1 Aqr", "HD 33541"})
+        self.assertFalse({item["id"] for item in adopted["held"]} & set(members))
 
     def test_radial_velocity_changes_only_the_line_of_sight_velocity(self):
         item = gaia_dr4.adopted_velocities()["10pc-0065"]

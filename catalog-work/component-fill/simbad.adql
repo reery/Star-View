@@ -1,0 +1,3 @@
+-- https://simbad.idia.ac.za/simbad/sim-tap/sync, 2026-12-10, CSV. IN lists in batches of 300 names or 400 object IDs.
+-- Names: 'WDS J<system><label>' for every stellar component. The table keeps only the Gaia DR3 IDs of ids.ids.
+SELECT i.id AS query_id,b.oid,b.main_id,b.otype,b.sp_type,b.sp_qual,b.sp_bibcode,f.V,f.K,x.ids FROM ident AS i JOIN basic AS b ON i.oidref=b.oid LEFT JOIN allfluxes AS f ON f.oidref=b.oid LEFT JOIN ids AS x ON x.oidref=b.oid WHERE i.id IN (<names>)

@@ -1,4 +1,4 @@
-"""Reviewed Gaia DR4 parallaxes and radial velocities (temp/gaia-dr4-plan.md, step 4; decisions of 2026-12-03, 2026-12-04 and 2026-12-05).
+"""Reviewed Gaia DR4 parallaxes and radial velocities (temp/gaia-dr4-plan.md, step 4; decisions of 2026-12-03 to 2026-12-10).
 
 Only the parallax changes. The sky direction and proper motion stay; the position moves along the line of
 sight, the transverse velocity and absolute magnitude follow the new distance, and the replaced parallax is
@@ -16,9 +16,9 @@ from .bright_system_motion import ROTATION
 from .snapshots import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
-# The pilot selection (2026-12-03), the low-S/N distances of naked-eye and Western stars (2026-12-04) and the resolved pairs of
-# nearby binaries (2026-12-05). A later file may supersede an earlier adoption only by naming its date.
-ADOPTED = tuple(ROOT / f"catalog-work/gaia-dr4/adopted-parallaxes-{day}.json" for day in ("20261203", "20261204", "20261205"))
+# The pilot selection (2026-12-03), the low-S/N distances of naked-eye and Western stars (2026-12-04), the resolved pairs of
+# nearby binaries (2026-12-05) and the bright queue stars that agree with DR3 (2026-12-10). A later file may supersede an earlier adoption only by naming its date.
+ADOPTED = tuple(ROOT / f"catalog-work/gaia-dr4/adopted-parallaxes-{day}.json" for day in ("20261203", "20261204", "20261205", "20261210"))
 ADOPTED_VELOCITIES = ROOT / "catalog-work/gaia-dr4/adopted-radial-velocities-20261205.json"
 PREFIX = "Gaia DR4 "
 
@@ -78,7 +78,8 @@ def scale_transverse_velocity(row, scale, item):
 
 def review(item, parallax, error, bibcode):
     agreement = item["agreesWithHipparcosSigma"]
-    basis = item["set"] + (f"; agrees with Hipparcos 2007 within {abs(agreement)} sigma" if agreement is not None else "")
+    basis = item["set"] + ("" if agreement is None else f"; agrees with Hipparcos 2007 within {abs(agreement)} sigma" if abs(agreement) < 3
+                           else f"; differs from Hipparcos 2007 by {abs(agreement)} sigma")
     return {"replaced": {"parallaxMas": parallax, "errorMas": error, "bibcode": bibcode or None},
             "reason": f"Reviewed Gaia DR4 parallax {item['parallaxMas']} +/- {item['parallaxErrorMas']} mas ({reference(item)}), adopted {item['decidedOn']} ({basis})",
             "adoptionSha256": sha256(item["adoptionFile"])}

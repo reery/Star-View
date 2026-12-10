@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { parseStarCatalog } from './catalog'
 import { parseObjectIdentities, supplementObjectIdentities } from './designations'
 import { parseObjectStats, supplementObjectStats } from './object-stats'
-import { supplementLongBaselineMotion, supplementStellarObservations, supplementSurfaceGravity } from './stellar-observations'
+import massData from './data/mass-models.json'
+import { knownMass, massModel } from './stellar-mass'
+import { supplementLongBaselineMotion, supplementMasses, supplementStellarObservations, supplementSurfaceGravity } from './stellar-observations'
 import longBaselineData from './data/long-baseline-motion.json'
 import type { Star } from './catalog-model'
 import { starComponentIdentity } from './star-systems'
@@ -152,6 +154,28 @@ describe('measured surface gravity', () => {
     const after = supplementSurfaceGravity(stars).find((star) => star.id === before.id)!
     expect(after.stellar_observations?.surface_gravity).toEqual({ log_g: 4.63, reference: '2025A&A...698A..93J', measurements: 27, scatter_dex: 0.105 })
     expect({ ...after, stellar_observations: undefined }).toEqual({ ...before, stellar_observations: undefined })
+  })
+})
+
+describe('model masses', () => {
+  it('moves evolution-model masses out of mass_solar and keeps measured ones', () => {
+    const stars = catalogs.flatMap(({ stars }) => stars)
+    const supplemented = supplementMasses(completeCatalogCompanions(stars))
+    const find = (id: string) => supplemented.find((star) => star.id === id)!
+    const vega = find('cns5-4607')
+    expect(vega.mass_solar).toBeNull()
+    expect(knownMass(vega)).toBe(2.51)
+    expect(massModel(vega)).toMatchObject({ value_solar: 2.51, reference: expect.stringContaining('Allende Prieto'), scope: expect.stringContaining('evolution models') })
+    // A binary orbit and the empirical Mann et al. relation are not evolution models.
+    expect(find('sirius-a').mass_solar).toBe(2.063)
+    expect(find('10pc-0102').mass_solar).toBe(0.4221)
+    expect(massModel(find('sirius-a'))).toBeUndefined()
+    // A TESS mass replaces a model value, which stays in the notes.
+    const [id, seismic] = Object.entries(massData.measured as Record<string, { value_solar: number; superseded?: { value_solar: number } }>).find(([, entry]) => entry.superseded)!
+    const replaced = supplementMasses([{ ...vega, id, stellar_observations: undefined, mass_solar: seismic.superseded!.value_solar }])[0]!
+    expect(replaced).toMatchObject({ mass_solar: seismic.value_solar, notes: expect.stringContaining(`replaces the stellar-evolution model value of ${seismic.superseded!.value_solar} M_sun`) })
+    expect(massModel(replaced)).toBeUndefined()
+    expect(() => supplementMasses([{ ...stars.find((star) => star.id === 'cns5-4607')!, mass_solar: 3 }])).toThrow('drifted')
   })
 })
 

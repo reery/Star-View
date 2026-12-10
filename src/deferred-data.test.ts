@@ -140,7 +140,7 @@ it('preserves supplemental notes for both deferred catalogs and already loaded c
     await loadStarDetails(additional)
     await loadStarDetails(merged)
     expect(merged.radius_solar).toBe(2)
-    expect(merged.notes).toBe(`${primary.notes} Additional catalog supplements radius_solar. ${additional.notes}`.trim())
+    expect(merged.notes).toBe(`${primary.notes} Filled in from another catalog: radius. ${additional.notes}`.trim())
   }
 })
 

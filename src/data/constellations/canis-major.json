@@ -71,7 +71,7 @@
         "vy_kms": -22.794417,
         "vz_kms": -10.571105,
         "temperature_k": 24072.0,
-        "mass_solar": 13.0,
+        "mass_solar": null,
         "luminosity_solar": 24234.2,
         "radius_solar": 8.9504,
         "metallicity_dex": -0.41,
@@ -102,6 +102,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 13.0,
+            "source": "shull-2025"
+          }
         }
       }
     },
@@ -162,19 +168,19 @@
       "magnitude_v": 3.95,
       "bayer": "ν2",
       "object": {
-        "x_pc": -13.225386636,
-        "y_pc": -15.047972584,
-        "z_pc": -4.183847496,
-        "vx_kms": 4.515332,
-        "vy_kms": -8.043724,
-        "vz_kms": 2.08591,
+        "x_pc": -13.205182414,
+        "y_pc": -15.024984025,
+        "z_pc": -4.177455896,
+        "vx_kms": 4.505897,
+        "vy_kms": -8.034323,
+        "vz_kms": 2.08192,
         "temperature_k": 4786.0,
-        "mass_solar": 1.32,
-        "luminosity_solar": 12.531479300014174,
+        "mass_solar": null,
+        "luminosity_solar": 12.493220245581192,
         "radius_solar": 4.897788193684462,
         "metallicity_dex": 0.24,
         "age_gyr": null,
-        "absolute_mag": 2.354836,
+        "absolute_mag": 2.358156,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-31592",
@@ -182,15 +188,15 @@
         "constellation": "Canis Major",
         "spectral_type": "K1.5III-IVFe1",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 31592; Stellarium CMa). SIMBAD identity * nu.02 CMa; SIMBAD compiled Johnson V=3.91; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2024A&A...691A..53S).",
+        "notes": "Western constellation line-figure star (HIP 31592; Stellarium CMa). SIMBAD identity * nu.02 CMa; SIMBAD compiled Johnson V=3.91; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2024A&A...691A..53S). Parallax: reviewed Gaia DR4 value, replacing 48.849 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 31592"
         ],
         "raw_astrometry": {
           "ra_deg": 99.17099032848041,
           "dec_deg": -19.25588040351555,
-          "parallax_mas": 48.849,
-          "parallax_error_mas": 0.1323,
+          "parallax_mas": 48.9363,
+          "parallax_error_mas": 0.0389,
           "pm_ra_cosdec_masyr": 62.66,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -69.816,
@@ -198,8 +204,14 @@
           "radial_velocity_kms": 2.57,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2939555954757140736 (all_source_astrometry; corrected by tentative_parallax_bias -0.0635 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.32,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -396,6 +408,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 12.5,
+            "source": "tetzlaff-2011"
+          }
         }
       }
     },
@@ -494,6 +512,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 12.3,
+            "source": "tetzlaff-2011"
+          }
         }
       }
     },
@@ -543,6 +567,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2921635736292220800 (all_source_astrometry; corrected by tentative_parallax_bias -0.0556 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 21.4,
+            "source": "tetzlaff-2011"
+          }
         }
       }
     },
@@ -610,7 +640,7 @@
         "vy_kms": -22.685005,
         "vz_kms": -7.924442,
         "temperature_k": 6599.0,
-        "mass_solar": 11.59,
+        "mass_solar": null,
         "luminosity_solar": 37477.1,
         "radius_solar": 148.1083,
         "metallicity_dex": -0.03,
@@ -641,6 +671,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 11.59,
+            "source": "hohle-2010"
+          }
         }
       }
     },
@@ -659,7 +695,7 @@
         "vy_kms": -10.35383,
         "vz_kms": -11.791942,
         "temperature_k": 17170.0,
-        "mass_solar": 10.1,
+        "mass_solar": null,
         "luminosity_solar": 8632.855848,
         "radius_solar": 10.5,
         "metallicity_dex": null,
@@ -690,6 +726,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 10.1,
+            "source": "tetzlaff-2011"
+          }
         }
       }
     },
@@ -708,7 +750,7 @@
         "vy_kms": -26.410019,
         "vz_kms": -7.518223,
         "temperature_k": 16000.0,
-        "mass_solar": 19.19,
+        "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
         "metallicity_dex": null,
@@ -739,6 +781,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5605797194566011520 (all_source_astrometry; corrected by tentative_parallax_bias -0.0559 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 19.19,
+            "source": "hohle-2010"
+          }
         }
       }
     }
@@ -1214,7 +1262,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

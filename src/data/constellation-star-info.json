@@ -8227,15 +8227,33 @@
         }
       ]
     },
-    "hip-76552": {
+    "omega-lupi": {
       "name": "Omega Lupi",
-      "introduction": "is a reddish giant in Lupus, just south of Gamma Lupi, about 213 light-years away, with a faint 11th-magnitude companion 11.4 arcseconds away.",
+      "introduction": "is a double star in Lupus, about 213 light-years away and just south of Gamma Lupi. The naked eye sees a single reddish point. It is an aging giant, and a much smaller orange star keeps it company.",
       "wikipedia": "https://en.wikipedia.org/wiki/Omega_Lupi",
       "sections": [
         {
           "id": "1",
-          "title": "Measured across",
-          "text": "Interferometers have measured its disk, showing that the giant is about 40 times as wide as the Sun. Its faint companion is most likely bound to it in a wide orbit."
+          "title": "A giant and a dwarf",
+          "text": "The giant, Omega Lupi A, is about 24 times as wide as the Sun and shines roughly 140 times as brightly. Its companion B is only three quarters of the Sun’s width and gives off a fifth of its light. In visible light, A outshines B more than 500 times."
+        },
+        {
+          "id": "2",
+          "title": "Holding on across a wide gap",
+          "text": "The two stars are at least 750 AU apart, 25 times Neptune’s distance from the Sun. They still move through space together: their speeds across the sky differ by less than 1 km/s, too little for B to escape A’s gravity.",
+          "source": {
+            "title": "Kervella et al. 2022: companions of nearby stars from Gaia",
+            "url": "https://arxiv.org/abs/2109.10912"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Is there a third star?",
+          "text": "Positions measured by the Hipparcos and Gaia satellites, a quarter of a century apart, show that the giant does not move in a perfectly straight line. An unseen companion close to it could be tugging at it, but none has been confirmed.",
+          "source": {
+            "title": "Kervella et al. 2022: companions of nearby stars from Gaia",
+            "url": "https://arxiv.org/abs/2109.10912"
+          }
         }
       ]
     },

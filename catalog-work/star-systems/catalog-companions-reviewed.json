@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "frozenInputs": [
-    "catalog-work/star-systems/adhara-b-simbad.txt"
+    "catalog-work/star-systems/adhara-b-simbad.txt",
+    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json"
   ],
   "systems": [
     {
@@ -82,6 +83,72 @@
           "label": "C",
           "designations": ["Wolf 1130 C"],
           "note": "Wolf 1130 C is the exact CNS5 4977 T8 subdwarf, a common-proper-motion companion at a projected 3150 +/- 40 au (Mace et al. 2018, section 4.3 and Table 5). Its own astrometry is retained."
+        }
+      ]
+    },
+    {
+      "id": "omega-lupi",
+      "name": "Omega Lup",
+      "parentStarId": "hip-76552",
+      "sourceRef": "omega-lupi-reviewed-ab",
+      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2022A%26A...657A...7K",
+      "evidence": {
+        "reviewedOn": "2026-12-10",
+        "source": "WDS 15381-4234 / HDO 250; Gaia DR4 astrometry; Kervella et al. 2022 (2022A&A...657A...7K), bound companion with a total score of 0.87",
+        "primaryMainId": "* ome Lup",
+        "secondaryMainId": "CD-42 10601B",
+        "secondaryGaiaDr3Id": "6001701610561013632",
+        "frozenInput": "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json",
+        "scope": "Bound common-proper-motion pair: equal parallaxes, radial velocities within 1 km/s and a tangential velocity difference of 0.82 +/- 0.11 km/s, below the escape velocity of 2.65 km/s. No orbit is known."
+      },
+      "components": [
+        {
+          "starId": "hip-76552",
+          "label": "A",
+          "designations": [
+            "Omega Lupi A"
+          ],
+          "astrometry": {
+            "ra_deg": 234.5133623464971,
+            "dec_deg": -42.56733568869945,
+            "epoch": 2000,
+            "parallax_mas": 15.3411,
+            "parallax_error_mas": 0.0096,
+            "pm_ra_cosdec_masyr": -150.455,
+            "pm_ra_error_masyr": 0.018,
+            "pm_dec_masyr": 57.935,
+            "pm_dec_error_masyr": 0.014,
+            "astrometry_ref": "2020yCat.1350....0G; SIMBAD ICRS coordinates propagated to J2000; parallax of companion B, Gaia DR4 6001701610561013632, bias-corrected; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+          },
+          "note": "Omega Lupi A is the bright giant. The system takes the Gaia DR4 parallax of its companion B, because A is too bright for a reliable parallax of its own (Gaia DR3 15.28 +/- 0.17 mas, Gaia DR4 14.61 +/- 0.10 mas, Hipparcos 14.92 +/- 0.27 mas)."
+        },
+        {
+          "starId": "omega-lupi-b",
+          "label": "B",
+          "designations": [
+            "Omega Lupi B",
+            "CD-42 10601B",
+            "CPD-42 7111B",
+            "HDO 250B",
+            "WDS J15381-4234B",
+            "Gaia DR3 6001701610561013632"
+          ],
+          "astrometry": {
+            "ra_deg": 234.5144277189232,
+            "dec_deg": -42.56422372668214,
+            "epoch": 2017.5,
+            "parallax_mas": 15.3411,
+            "parallax_error_mas": 0.0096,
+            "pm_ra_cosdec_masyr": -149.1216,
+            "pm_ra_error_masyr": 0.0048,
+            "pm_dec_masyr": 55.733,
+            "pm_dec_error_masyr": 0.0036,
+            "radial_velocity_kms": -5.856,
+            "radial_velocity_error_kms": 0.13,
+            "radial_velocity_ref": "Gaia DR3 6001701610561013632",
+            "astrometry_ref": "Gaia DR4 6001701610561013632; parallax corrected by tentative_parallax_bias -0.0588 mas"
+          },
+          "note": "Omega Lupi B lies 11.6 arcsec from A at position angle 28 degrees, a projected 757 au. No spectral type has been published."
         }
       ]
     }

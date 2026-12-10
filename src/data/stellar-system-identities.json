@@ -7941,6 +7941,20 @@
       ]
     },
     {
+      "id": "omega-lupi",
+      "name": "Omega Lup",
+      "components": [
+        {
+          "starId": "hip-76552",
+          "label": "A"
+        },
+        {
+          "starId": "omega-lupi-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "msc-00017+7337",
       "name": "HD 224890",
       "components": [
@@ -25368,34 +25382,6 @@
       ]
     },
     {
-      "id": "gaia-5482971089912992000",
-      "name": "HD 45450",
-      "components": [
-        {
-          "starId": "hip-30423",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-5482971089912992000-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
-      "id": "gaia-5570303756616874624",
-      "name": "HD 45983",
-      "components": [
-        {
-          "starId": "hip-30849",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-5570303756616874624-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "gaia-5480618860881598336",
       "name": "HD 51210",
       "components": [
@@ -25424,20 +25410,6 @@
       ]
     },
     {
-      "id": "gaia-5586717403640706304",
-      "name": "HD 62226",
-      "components": [
-        {
-          "starId": "hip-37450",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-5586717403640706304-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "gaia-5643129015942038144",
       "name": "HD 71622",
       "components": [
@@ -25447,48 +25419,6 @@
         },
         {
           "starId": "gaia-5643129015942038144-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
-      "id": "gaia-709596324640717568",
-      "name": "4 LMi",
-      "components": [
-        {
-          "starId": "hip-42538",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-709596324640717568-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
-      "id": "gaia-5310329351859038336",
-      "name": "HD 81157",
-      "components": [
-        {
-          "starId": "hip-45920",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-5310329351859038336-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
-      "id": "gaia-5192580796186293504",
-      "name": "Mu Cha",
-      "components": [
-        {
-          "starId": "hip-49065",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-5192580796186293504-b",
           "label": "B"
         }
       ]
@@ -25578,34 +25508,6 @@
       ]
     },
     {
-      "id": "gaia-3939784018997099904",
-      "name": "HD 115365",
-      "components": [
-        {
-          "starId": "hip-64779",
-          "label": "Aa"
-        },
-        {
-          "starId": "gaia-3939784018997099904-ab",
-          "label": "Ab"
-        }
-      ]
-    },
-    {
-      "id": "gaia-6065011902400559872",
-      "name": "HD 119727",
-      "components": [
-        {
-          "starId": "hip-67199",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-6065011902400559872-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "gaia-5900079042218195840",
       "name": "c Lup",
       "components": [
@@ -25648,20 +25550,6 @@
       ]
     },
     {
-      "id": "gaia-5963704000561744768",
-      "name": "HD 153234",
-      "components": [
-        {
-          "starId": "hip-83202",
-          "label": "A"
-        },
-        {
-          "starId": "gaia-5963704000561744768-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "gaia-6656769472772280320",
       "name": "Rho Tel",
       "components": [
@@ -25686,6 +25574,454 @@
         {
           "starId": "gaia-2085956970179064576-ab",
           "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5482971089912992000",
+      "name": "HD 45450",
+      "components": [
+        {
+          "starId": "hip-30423",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5482971089912992000-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5570303756616874624",
+      "name": "HD 45983",
+      "components": [
+        {
+          "starId": "hip-30849",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5570303756616874624-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5963704000561744768",
+      "name": "HD 153234",
+      "components": [
+        {
+          "starId": "hip-83202",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5963704000561744768-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5310329351859038336",
+      "name": "HD 81157",
+      "components": [
+        {
+          "starId": "hip-45920",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5310329351859038336-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5192580796186293504",
+      "name": "Mu Cha",
+      "components": [
+        {
+          "starId": "hip-49065",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5192580796186293504-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-2903754309959700224",
+      "name": "PM J05434-3041",
+      "components": [
+        {
+          "starId": "cns5-1422",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-2903754309959700224-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-6187271616797377152",
+      "name": "HD 113194",
+      "components": [
+        {
+          "starId": "cns5-3217",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-6187271616797377152-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5908372482296952064",
+      "name": "CD-43 9546",
+      "components": [
+        {
+          "starId": "cns5-3715",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5908372482296952064-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-1397434890417900544",
+      "name": "G 179-55",
+      "components": [
+        {
+          "starId": "cns5-3885",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-1397434890417900544-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5352174805905137920",
+      "name": "HD 92463",
+      "components": [
+        {
+          "starId": "hd-92463",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-5352174805905137920-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-6581920184349861120",
+      "name": "HD 201772",
+      "components": [
+        {
+          "starId": "hip-104738",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-6581920184349861120-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-6843863127265189760",
+      "name": "HD 207503",
+      "components": [
+        {
+          "starId": "hip-107750",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-6843863127265189760-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-6355644024247214720",
+      "name": "HD 208500",
+      "components": [
+        {
+          "starId": "hip-108759",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-6355644024247214720-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-4951246446383399040",
+      "name": "HD 15064",
+      "components": [
+        {
+          "starId": "hip-11231",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-4951246446383399040-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-137948237811161728",
+      "name": "HD 20210",
+      "components": [
+        {
+          "starId": "hip-15204",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-137948237811161728-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-161392093457919232",
+      "name": "HD 29867",
+      "components": [
+        {
+          "starId": "hip-22003",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-161392093457919232-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-2987823587494128256",
+      "name": "HD 32996",
+      "components": [
+        {
+          "starId": "hip-23777",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-2987823587494128256-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-4690231525639747072",
+      "name": "Theta Tuc",
+      "components": [
+        {
+          "starId": "hip-2629",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-4690231525639747072-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-3328124600957022592",
+      "name": "HD 46178",
+      "components": [
+        {
+          "starId": "hip-31168",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-3328124600957022592-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5562659161507580800",
+      "name": "C Pup",
+      "components": [
+        {
+          "starId": "hip-34081",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-5562659161507580800-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5668634627675287680",
+      "name": "HD 89911",
+      "components": [
+        {
+          "starId": "hip-50790",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5668634627675287680-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5449301299387283200",
+      "name": "Delta Ant",
+      "components": [
+        {
+          "starId": "hip-51376",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-5449301299387283200-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5398838560397608704",
+      "name": "HD 98993",
+      "components": [
+        {
+          "starId": "hip-55588",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-5398838560397608704-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-4031199992710183552",
+      "name": "HD 102713",
+      "components": [
+        {
+          "starId": "hip-57670",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-4031199992710183552-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-3528976341368900096",
+      "name": "VV Crv",
+      "components": [
+        {
+          "starId": "hip-61910b",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-3528976341368900096-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-1523092817316419712",
+      "name": "17 CVn",
+      "components": [
+        {
+          "starId": "hip-64246",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-1523092817316419712-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-3632431245852247808",
+      "name": "HD 119537",
+      "components": [
+        {
+          "starId": "hip-67004",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-3632431245852247808-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-6115831776496642304",
+      "name": "HD 120672",
+      "components": [
+        {
+          "starId": "hip-67648",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-6115831776496642304-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-5772879737424829184",
+      "name": "Eta Aps",
+      "components": [
+        {
+          "starId": "hip-69896",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-5772879737424829184-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-4253283779405787648",
+      "name": "HD 174005",
+      "components": [
+        {
+          "starId": "hip-92296",
+          "label": "Aa"
+        },
+        {
+          "starId": "gaia-4253283779405787648-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "gaia-2136367795902071808",
+      "name": "Iota1 Cyg",
+      "components": [
+        {
+          "starId": "hip-95656",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-2136367795902071808-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-6664987703715310592",
+      "name": "HD 183007",
+      "components": [
+        {
+          "starId": "hip-95823",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-6664987703715310592-b",
+          "label": "B"
         }
       ]
     }

@@ -15,19 +15,19 @@
       "magnitude_v": 4.04,
       "bayer": "ν",
       "object": {
-        "x_pc": -5.482413878,
-        "y_pc": -43.798436091,
-        "z_pc": 91.199269442,
-        "vx_kms": 30.65379,
-        "vy_kms": -96.31935,
-        "vz_kms": 11.444946,
+        "x_pc": -5.29820991,
+        "y_pc": -42.326849688,
+        "z_pc": 88.135059465,
+        "vx_kms": 29.53244,
+        "vy_kms": -93.813386,
+        "vz_kms": 12.581024,
         "temperature_k": 3738.0,
         "mass_solar": null,
         "luminosity_solar": 492.8629045,
         "radius_solar": 61.25,
         "metallicity_dex": -0.41,
         "age_gyr": null,
-        "absolute_mag": -0.988468,
+        "absolute_mag": -0.914255,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-57380",
@@ -35,15 +35,15 @@
         "constellation": "Virgo",
         "spectral_type": "M1III",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 57380; Stellarium Vir). SIMBAD identity * nu. Vir; SIMBAD compiled Johnson V=4.04; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed physical values describe Nu Vir. Exact * nu. Vir / HD 102212, HIP 57380. Source values describe this primary/individual; no companion, subsystem sum, or system-metallicity inference. Reviewed 151-target enrichment (2026-10-21). 2025AJ....169..293B. Existing non-null values retain their independent sources. Shared exact-identity physical supplements (radius_solar: 2025AJ....169..293B; luminosity_solar: 2025AJ....169..293B; temperature_k: 2023ApJS..266...41P; metallicity_dex: 2023ApJS..266...41P).",
+        "notes": "Western constellation line-figure star (HIP 57380; Stellarium Vir). SIMBAD identity * nu. Vir; SIMBAD compiled Johnson V=4.04; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Reviewed physical values describe Nu Vir. Exact * nu. Vir / HD 102212, HIP 57380. Source values describe this primary/individual; no companion, subsystem sum, or system-metallicity inference. Reviewed 151-target enrichment (2026-10-21). 2025AJ....169..293B. Existing non-null values retain their independent sources. Shared exact-identity physical supplements (radius_solar: 2025AJ....169..293B; luminosity_solar: 2025AJ....169..293B; temperature_k: 2023ApJS..266...41P; metallicity_dex: 2023ApJS..266...41P). Parallax: reviewed Gaia DR4 value, replacing 9.8446 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 57380"
         ],
         "raw_astrometry": {
           "ra_deg": 176.4648316583329,
           "dec_deg": 6.529374721233055,
-          "parallax_mas": 9.8446,
-          "parallax_error_mas": 0.2744,
+          "parallax_mas": 10.2129,
+          "parallax_error_mas": 0.0717,
           "pm_ra_cosdec_masyr": -21.086,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -182.903,
@@ -51,7 +51,7 @@
           "radial_velocity_kms": 50.28,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 3897724469419137664 (all_source_astrometry; corrected by tentative_parallax_bias -0.0610 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -71,7 +71,7 @@
         "vy_kms": 6.269925,
         "vz_kms": -9.59156,
         "temperature_k": 7943.0,
-        "mass_solar": 2.0,
+        "mass_solar": null,
         "luminosity_solar": 43.668163766921694,
         "radius_solar": 3.1622776601683795,
         "metallicity_dex": null,
@@ -102,6 +102,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.0,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -169,7 +175,7 @@
         "vy_kms": -75.351357,
         "vz_kms": -21.083951,
         "temperature_k": 3657.0,
-        "mass_solar": 2.97,
+        "mass_solar": null,
         "luminosity_solar": 3388.441561,
         "radius_solar": 158.3129918,
         "metallicity_dex": -0.06,
@@ -200,6 +206,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.97,
+            "source": "charbonnel-2020"
+          }
         }
       }
     },
@@ -218,7 +230,7 @@
         "vy_kms": -18.598226,
         "vz_kms": -11.058555,
         "temperature_k": 5012.0,
-        "mass_solar": 2.22,
+        "mass_solar": null,
         "luminosity_solar": 74.944361,
         "radius_solar": 11.481536214968829,
         "metallicity_dex": 0.15,
@@ -249,6 +261,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.22,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -316,7 +334,7 @@
         "vy_kms": -10.853357,
         "vz_kms": -4.22105,
         "temperature_k": 8511.0,
-        "mass_solar": 2.06,
+        "mass_solar": null,
         "luminosity_solar": 18.339869,
         "radius_solar": 1.9054607179632472,
         "metallicity_dex": -0.0,
@@ -347,6 +365,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.06,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -365,7 +389,7 @@
         "vy_kms": -1.280413,
         "vz_kms": -6.741533,
         "temperature_k": 8128.0,
-        "mass_solar": 2.54,
+        "mass_solar": null,
         "luminosity_solar": 70.4482542956339,
         "radius_solar": 4.265795188015927,
         "metallicity_dex": -0.12,
@@ -396,6 +420,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.54,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -407,19 +437,19 @@
       "magnitude_v": 4.18,
       "bayer": "κ",
       "object": {
-        "x_pc": 51.922191095,
-        "y_pc": -25.869686971,
-        "z_pc": 63.757562449,
-        "vx_kms": -22.453187,
-        "vy_kms": 43.092861,
-        "vz_kms": 29.848507,
+        "x_pc": 50.411851179,
+        "y_pc": -25.117175954,
+        "z_pc": 61.902949046,
+        "vx_kms": -21.876802,
+        "vy_kms": 41.877591,
+        "vz_kms": 28.88602,
         "temperature_k": 4266.0,
         "mass_solar": null,
-        "luminosity_solar": 119.18271545067606,
-        "radius_solar": 19.985618,
+        "luminosity_solar": 112.34986235913553,
+        "radius_solar": 19.404266,
         "metallicity_dex": -0.45,
         "age_gyr": null,
-        "absolute_mag": -0.467499,
+        "absolute_mag": -0.403397,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-69427",
@@ -427,15 +457,15 @@
         "constellation": "Virgo",
         "spectral_type": "K2.5IIIFe-0.5",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 69427; Stellarium Vir). SIMBAD identity * kap Vir; SIMBAD compiled Johnson V=4.21; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S).",
+        "notes": "Western constellation line-figure star (HIP 69427; Stellarium Vir). SIMBAD identity * kap Vir; SIMBAD compiled Johnson V=4.21; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S). Parallax: reviewed Gaia DR4 value, replacing 11.5878 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 69427"
         ],
         "raw_astrometry": {
           "ra_deg": 213.2239368859575,
           "dec_deg": -10.273703461482222,
-          "parallax_mas": 11.5878,
-          "parallax_error_mas": 0.1625,
+          "parallax_mas": 11.9487,
+          "parallax_error_mas": 0.0541,
           "pm_ra_cosdec_masyr": 6.674,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 138.987,
@@ -443,7 +473,7 @@
           "radial_velocity_kms": -4.38,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 6304988355324252928 (all_source_astrometry; corrected by tentative_parallax_bias -0.0589 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -463,7 +493,7 @@
         "vy_kms": -36.10517,
         "vz_kms": -13.105575,
         "temperature_k": 6310.0,
-        "mass_solar": 1.53,
+        "mass_solar": null,
         "luminosity_solar": 8.606214,
         "radius_solar": 2.4547089156850306,
         "metallicity_dex": -0.1282,
@@ -494,6 +524,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.53,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -505,19 +541,19 @@
       "magnitude_v": 3.87,
       "bayer": "μ",
       "object": {
-        "x_pc": 12.559715612,
-        "y_pc": -3.003508304,
-        "z_pc": 14.111168248,
-        "vx_kms": 19.384393,
-        "vy_kms": -14.749526,
-        "vz_kms": -18.183018,
+        "x_pc": 12.308756076,
+        "y_pc": -2.943494282,
+        "z_pc": 13.829208661,
+        "vx_kms": 19.018453,
+        "vy_kms": -14.459925,
+        "vz_kms": -17.795671,
         "temperature_k": 6918.0,
         "mass_solar": null,
-        "luminosity_solar": 10.983588115304206,
-        "radius_solar": 2.307085,
+        "luminosity_solar": 10.549040445580175,
+        "radius_solar": 2.260987,
         "metallicity_dex": -0.5229,
         "age_gyr": 1.31,
-        "absolute_mag": 2.471616,
+        "absolute_mag": 2.515444,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-71957",
@@ -525,15 +561,15 @@
         "constellation": "Virgo",
         "spectral_type": "F2V",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 71957; Stellarium Vir). SIMBAD identity * mu. Vir; SIMBAD compiled Johnson V=3.88; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B; age_gyr: 2011A&A...530A.138C).",
+        "notes": "Western constellation line-figure star (HIP 71957; Stellarium Vir). SIMBAD identity * mu. Vir; SIMBAD compiled Johnson V=3.88; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B; age_gyr: 2011A&A...530A.138C). Parallax: reviewed Gaia DR4 value, replacing 52.1815 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 71957"
         ],
         "raw_astrometry": {
           "ra_deg": 220.7650999448383,
           "dec_deg": -5.658201376752223,
-          "parallax_mas": 52.1815,
-          "parallax_error_mas": 0.3855,
+          "parallax_mas": 53.3444,
+          "parallax_error_mas": 0.1006,
           "pm_ra_cosdec_masyr": 110.002,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -316.139,
@@ -541,7 +577,7 @@
           "radial_velocity_kms": 1.63,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 6337717036911729024 (all_source_astrometry; corrected by tentative_parallax_bias -0.0559 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -561,7 +597,7 @@
         "vy_kms": -17.171938,
         "vz_kms": -2.498337,
         "temperature_k": 9550.0,
-        "mass_solar": 2.43,
+        "mass_solar": null,
         "luminosity_solar": 44.56567782785417,
         "radius_solar": 2.3988329190194904,
         "metallicity_dex": -0.2,
@@ -592,6 +628,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.43,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     }
@@ -1589,7 +1631,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

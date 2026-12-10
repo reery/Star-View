@@ -1,0 +1,4 @@
+-- Gaia DR4 binary masses of those sources. Retrieved 2026-12-10 from https://gea.esac.esa.int/tap-server/tap/sync, CSV, in batches of 1500 IDs.
+SELECT source_id, combination_method, m1_ref, flag, m1, m1_lower, m1_upper, m2, m2_lower, m2_upper, fluxratio FROM gaiadr4.nss_masses WHERE source_id IN ({ids});
+
+SELECT source_id, combination_method, m1_ref, flag, m1, m1_lower, m1_upper, m2, m2_lower, m2_upper, fluxratio FROM gaiadr4.nss_masses_supp WHERE source_id IN ({ids})

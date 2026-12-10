@@ -10,6 +10,7 @@ import { FILTER_CATEGORIES, filterKeyForObject, type FilterKey } from './object-
 import { superscript } from './planet-value'
 import { svgNode } from './spectral-chart'
 import type { StarSystem } from './star-systems'
+import { knownMass } from './stellar-mass'
 
 /** Distances are from the current reference, as in the object list. */
 type ObjectTest = (star: Star, distancePc: number) => boolean
@@ -885,9 +886,9 @@ const magnitudeRange = (low: number, high: number) => `${low === -Infinity ? 'Br
 const logValue = (value: number | null | undefined) => value && value > 0 ? Math.log10(value) : null
 
 /** A solar-unit property on a log axis, with the Sun marked. */
-const solarHistogram = (field: 'mass_solar' | 'radius_solar' | 'luminosity_solar', unit: string, missing: string) => (context: GraphContext): Node[] =>
-  propertyHistogram(context, (star) => logValue(star[field]), missing, {
-    label: logRange(unit), ticks: logTicks, tickLabels: logTickLabels, markers: sunMarker(logValue(context.sun?.[field])),
+const solarHistogram = (value: (star: Star) => number | null, unit: string, missing: string) => (context: GraphContext): Node[] =>
+  propertyHistogram(context, (star) => logValue(value(star)), missing, {
+    label: logRange(unit), ticks: logTicks, tickLabels: logTickLabels, markers: sunMarker(logValue(context.sun && value(context.sun))),
   })
 
 function temperatureHistogram(context: GraphContext): Node[] {
@@ -956,9 +957,9 @@ export const topics: GraphTopic[] = [
   ] },
   { id: 'physical-properties', title: 'Physical properties', icon: Gauge, sections: [
     { id: 'hr-diagram', glossaryTerm: 'hr-diagram', title: 'HR diagram', icon: ChartScatter, boxed: true, render: hrScatter },
-    { id: 'mass', glossaryTerm: 'mass', title: 'Mass (M☉)', icon: ChartColumn, binned: true, render: solarHistogram('mass_solar', 'M☉', 'a mass') },
-    { id: 'radius', glossaryTerm: 'radius', title: 'Radius (R☉)', icon: ChartColumn, binned: true, render: solarHistogram('radius_solar', 'R☉', 'a radius') },
-    { id: 'luminosity', glossaryTerm: 'solar-luminosity', title: 'Luminosity (L☉)', icon: ChartColumn, binned: true, render: solarHistogram('luminosity_solar', 'L☉', 'a luminosity') },
+    { id: 'mass', glossaryTerm: 'mass', title: 'Mass (M☉)', icon: ChartColumn, binned: true, render: solarHistogram(knownMass, 'M☉', 'a mass') },
+    { id: 'radius', glossaryTerm: 'radius', title: 'Radius (R☉)', icon: ChartColumn, binned: true, render: solarHistogram((star) => star.radius_solar, 'R☉', 'a radius') },
+    { id: 'luminosity', glossaryTerm: 'solar-luminosity', title: 'Luminosity (L☉)', icon: ChartColumn, binned: true, render: solarHistogram((star) => star.luminosity_solar, 'L☉', 'a luminosity') },
     { id: 'temperature', glossaryTerm: 'temperature', title: 'Temperature (K)', icon: ChartColumn, binned: true, render: temperatureHistogram },
     { id: 'metallicity', glossaryTerm: 'metallicity', title: 'Metallicity (dex)', icon: ChartColumn, binned: true, render: metallicityHistogram },
     { id: 'apparent-magnitude', glossaryTerm: 'apparent-magnitude', title: 'Apparent magnitude', icon: ChartColumn, binned: true, render: apparentMagnitudeHistogram },

@@ -30,6 +30,8 @@ MAXIMUM_PAIR_MASS = {"O": 200, "B": 50, "A": 12, "F": 8, "G": 12, "K": 15, "M": 
 # (period in days, largest plausible eccentricity): tides circularize very close pairs.
 CIRCULAR_ORBITS = ((1.5, 0.1), (5, 0.35))
 DOUBLE_LINED = ROOT / "catalog-work/star-systems/gaia-double-lined-review.json"
+# Reviewed Gaia DR4 orbits: the DR3 orbits they replaced or withdrew must not return (temp/gaia-dr4-plan.md, step 5).
+DR4_ORBITS = ROOT / "catalog-work/gaia-dr4/adopted-orbits-20261210.json"
 STELLAR_TYPES = {"star", "white_dwarf", "brown_dwarf", "sub_brown_dwarf"}
 # A pair wider than this multiple of the orbit's size cannot be the pair that orbit describes.
 MAXIMUM_SEPARATION_RATIO = 10
@@ -185,6 +187,9 @@ def main():
     orbit_rows = collections.defaultdict(list)
     for row in read_csv(files["orbits"]):
         orbit_rows[row["source_id"]].append(row)
+    withdrawn = json.loads(DR4_ORBITS.read_text())["withdrawnDr3"]
+    for source in withdrawn:
+        orbit_rows.pop(source, None)
     sources = {name: {"path": str(path.relative_to(ROOT)), "sha256": sha256(path)} for name, path in files.items()}
 
     merged = {identifier for identifier, identity in identities.items()
@@ -245,7 +250,7 @@ def main():
     adopted_orbits, held_orbits = [], []
     for system in identity_sets[0]:
         components = system["components"]
-        if any(orbit.get("catalog") != "Gaia DR3 NSS" for orbit in orbits.get(system["id"], [])) and orbits.get(system["id"]):
+        if any(orbit.get("catalog") not in ("Gaia DR3 NSS", "Gaia DR4 NSS") for orbit in orbits.get(system["id"], [])) and orbits.get(system["id"]):
             continue
         gaia_ids = {component["starId"]: objects.get(component["starId"], (None, None))[0] for component in components}
         hits = [row for gaia in set(gaia_ids.values()) for row in orbit_rows.get(gaia, [])]
@@ -308,9 +313,11 @@ def main():
         sorted_singles[group].append({"id": identifier, "name": rows[identifier]["name"], "solution": best["nss_solution_type"], "periodDays": number(best["period"]), "goodnessOfFit": number(best["goodness_of_fit"])})
 
     # Earlier adoptions stay once their stars have become system members.
-    previous = json.loads(DOUBLE_LINED.read_text())["adopted"] if DOUBLE_LINED.exists() else {}
+    previous = {identifier: entry for identifier, entry in json.loads(DOUBLE_LINED.read_text())["adopted"].items()
+                if entry["sourceId"] not in withdrawn} if DOUBLE_LINED.exists() else {}
     shared_sources = collections.Counter(gaia for identifier, gaia in ((i, objects.get(i, (None, None))[0]) for i in rows) if gaia)
-    decisions, double_held = dict(previous), {}
+    decisions = dict(previous)
+    double_held = {entry["starId"]: {"name": entry["name"], "reason": f"{entry['reason']} ({entry['action']} 2026-12-10)"} for entry in withdrawn.values()}
     for entry in sorted_singles.get("doubleLined", []):
         identifier, row = entry["id"], rows[entry["id"]]
         source = next(gaia for gaia in sorted(gaia_sets[identifier]) if gaia in orbit_rows)
@@ -322,7 +329,7 @@ def main():
             decisions[identifier] = {"name": row["name"], "sourceId": source, "solution": orbit["nss_solution_type"], "periodDays": number(orbit["period"]),
                 "periodErrorDays": number(orbit["period_error"]), "eccentricity": number(orbit["eccentricity"]), "systemicKms": number(orbit["center_of_mass_velocity"]),
                 "systemicErrorKms": number(orbit["center_of_mass_velocity_error"]), "minimumTotalMassSolar": round(minimum_total_mass(orbit), 3), "spectralType": row["spectral_type"]}
-    if not previous or decisions != previous:
+    if not DOUBLE_LINED.exists() or decisions != json.loads(DOUBLE_LINED.read_text())["adopted"]:
         DOUBLE_LINED.write_text(json.dumps({"schemaVersion": 1, "reviewedOn": REVIEWED_ON,
             "policy": "A Gaia DR3 double-lined orbit adds a stellar companion to an otherwise single star when it has one exact Gaia source, is not a component of a wider pair, has a plausible eccentricity for its period, and implies a total mass its spectral class allows.",
             "adopted": decisions, "held": {**(json.loads(DOUBLE_LINED.read_text())["held"] if DOUBLE_LINED.exists() else {}), **double_held}}, indent=1, ensure_ascii=False) + "\n")

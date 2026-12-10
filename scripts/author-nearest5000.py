@@ -48,6 +48,7 @@ SOURCES = [
     {"name": "CNS5, Golovin et al., corrected 2023-12-13; membership, adopted astrometry and multiple-system components", "url": "https://cdsarc.cds.unistra.fr/ftp/J/A+A/670/A19/ReadMe"},
     {"name": "SIMBAD TAP snapshot; exact CNS5 identity, classification, spectrum, Johnson V and mesFe_h spectroscopy", "url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"},
     {"name": "Gaia DR3 TAP snapshot; exact-ID radial velocities and GSP-Phot/FLAME physical estimates", "url": "https://gea.esac.esa.int/tap-server/tap/sync"},
+    {"name": "Gaia DR4 TAP snapshot; exact-ID binary and quality flags of red dwarfs without a spectral type", "url": "https://gea.esac.esa.int/tap-server/tap/sync"},
     {"name": "2MASS All-Sky Point Source Catalog Ks photometry (VizieR II/246)", "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/II/246"},
     {"name": "Nearest 1000 audited release; every shared row and its curation", "url": "https://cdsarc.cds.unistra.fr/ftp/J/A+A/670/A19/ReadMe"},
 ]

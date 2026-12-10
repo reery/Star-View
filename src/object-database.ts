@@ -4,6 +4,7 @@ import { formatDistance, type DistanceUnit } from './astronomy'
 import { companionIcon } from './companion-icon'
 import { spaceMotionForStar } from './space-motion'
 import { starInfoAvailable } from './star-info-availability'
+import { knownMass, massModel } from './stellar-mass'
 
 export const OBJECT_DATABASE_COLUMNS = [
   { key: 'name', label: 'Name', width: 190 },
@@ -62,7 +63,7 @@ export function objectDatabaseValue(item: ObjectDatabaseItem, column: ObjectData
     case 'spectral': return star.spectral_type
     case 'temperature': return star.temperature_k
     case 'luminosity': return star.luminosity_solar
-    case 'mass': return star.mass_solar
+    case 'mass': return knownMass(star)
     case 'radius': return star.radius_solar
     case 'metallicity': return star.metallicity_dex
     case 'age': return star.age_gyr
@@ -456,6 +457,11 @@ export class ObjectDatabase {
       } else {
         if (key === 'metallicity') cell.textContent = `${Number(value) > 0 ? '+' : ''}${cell.textContent} ${item.star.metallicity_kind ?? ''}`.trim()
         cell.title = cell.textContent
+        const model = key === 'mass' ? massModel(item.star) : undefined
+        if (model) {
+          cell.classList.add('unresolved-measurement')
+          cell.title = `Modelled, not measured. ${model.scope}`
+        }
       }
     }
     return row

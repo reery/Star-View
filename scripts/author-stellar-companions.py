@@ -25,7 +25,7 @@ from catalog_sources.ordinary_binaries import orbit_pairs, matching_members
 from catalog_sources.spectroscopic_binaries import FILES as SB9_FILES, best_orbit, sb9_systems
 from catalog_sources.companion_properties import apply_literature, property_coverage
 from catalog_sources.classification import contradicted, gcvs_labels, prune_subtypes, spectral_labels
-from catalog_sources.preservation import catalog_withheld, pool_losses, retain_frozen_source
+from catalog_sources.preservation import catalog_withheld, pool_losses, retain_frozen_source, reviewed_record_removal
 from catalog_sources.shared_objects import REVIEW as SHARED_OBJECT_REVIEW, reviewed_objects
 from catalog_sources.bright_system_motion import apply_bright_system_motion, bulk_vector
 from catalog_sources.constellation_motion import apply_constellation_motion
@@ -39,6 +39,8 @@ from catalog_sources.component_subtypes import apply_component_subtypes
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "catalog-work/star-systems"
+# Reviewed Gaia DR4 orbits (temp/gaia-dr4-plan.md, step 5).
+GAIA_DR4_ORBITS = ROOT / "catalog-work/gaia-dr4/adopted-orbits-20261210.json"
 OUTPUT = ROOT / "src/data/stellar-companions.json"
 IDENTITIES = ROOT / "src/data/stellar-system-identities.json"
 # Systems reviewed with the Notable distant stars catalog, such as Wolf–Rayet binaries, keep their own components.
@@ -198,7 +200,7 @@ def sb9_system_motion(parent, orbit):
     if velocity is None:
         return None
     adopted = {**raw, **({"radial_velocity_kms": fitted, "radial_velocity_error_kms": error,
-                          "radial_velocity_ref": f"{orbit['bibcode']}; SB9 systemic velocity"} if fitted is not None else {})}
+                          "radial_velocity_ref": f"{orbit['bibcode']}; {'orbital' if orbit['bibcode'].startswith('Gaia DR4') else 'SB9'} systemic velocity"} if fitted is not None else {})}
     # The transverse velocity uses the distance the position uses (a Bailer-Jones, reviewed or co-moving-group distance), not the raw parallax.
     distance = math.hypot(*(parent[axis] for axis in ("x_pc", "y_pc", "z_pc")))
     return adopted, bulk_vector({**raw, "parallax_mas": 1000 / distance}, velocity)
@@ -219,7 +221,7 @@ def build():
     catalog_sources = []
     # Naked-eye stars copies curated rows and adds unresolved single records; only reviewed SB9 parents are authored here.
     sb9_review = read_json(WORK / "spectroscopic-binaries-review.json")
-    naked_eye_parents = set(sb9_review["nakedEyeParents"]) | set(read_json(WORK / "gaia-double-lined-review.json")["adopted"])
+    naked_eye_parents = set(sb9_review["nakedEyeParents"]) | set(read_json(WORK / "gaia-double-lined-review.json")["adopted"]) | set(read_json(GAIA_DR4_ORBITS)["companions"])
     sources = [*sorted((ROOT / "src/data/catalogs").glob("*/stars.csv")),
                ROOT / "catalog-work/famous-cluster-stars/retired-catalog/stars.csv",
                ROOT / "catalog-work/bright-stars/retired-catalog/stars.csv"]
@@ -408,6 +410,7 @@ def build():
                         "hipparcos2007": {row["HIP"]: (row["Plx"], row["e_Plx"]) for row in frozen["hipparcos2007NakedEye"]},
                         "hipparcos1997": {},
                         "gaiaDr4": {item["dr4SourceId"]: (item["parallaxMas"], item["parallaxErrorMas"]) for item in gaia_dr4.adopted()[1].values()}}
+    gaia_dr4_dates = {item["dr4SourceId"]: item["decidedOn"] for item in gaia_dr4.adopted()[1].values()}
     inputs += gaia_dr4.ADOPTED
     for row in frozen["hipparcos"]:
         kind = {"I/239": "hipparcos1997", "I/311": "hipparcos2007"}[row["catalog"]]
@@ -415,7 +418,7 @@ def build():
             raise ValueError(f"Frozen Hipparcos rows disagree: HIP {row['HIP']}")
     source_names = {"gaiaDr3": "Gaia DR3 {}", "gaiaDr3Orbit": "Gaia DR3 orbital solution (nss_two_body_orbit) {}",
                     "hipparcos2007": "Hipparcos 2007 (van Leeuwen 2007) HIP {}", "hipparcos1997": "Hipparcos 1997 (ESA 1997) HIP {}",
-                    "gaiaDr4": "Gaia DR4 {} (bias-corrected; adopted 2026-12-03)"}
+                    "gaiaDr4": "Gaia DR4 {} (bias-corrected; adopted {})"}
 
     def reviewed_parallax(wds, label, record):
         review = parallax_review["systems"].get(wds, {}).get(label)
@@ -429,7 +432,7 @@ def build():
             return source["literature"]["parallaxMas"], source["literature"]["errorMas"], source["literature"]["reference"]
         (kind, identifier), = source.items()
         parallax, error = reviewed_sources[kind][identifier]
-        return float(parallax), float(error), source_names[kind].format(identifier)
+        return float(parallax), float(error), source_names[kind].format(identifier, gaia_dr4_dates.get(identifier))
 
     def component_position(wds, label, record):
         """MSC's position, or a reviewed measured one (Acrux B: MSC 1.5" from A, measured 4.0"), and its reference suffix."""
@@ -886,12 +889,14 @@ def build():
     sb9_binaries = sb9_systems(sb9_path, identity_ids, identities)
     # A reviewed Gaia double-lined orbit proves a stellar companion in the same way.
     gaia_review_path = WORK / 'gaia-double-lined-review.json'
-    inputs.append(gaia_review_path)
+    inputs += [gaia_review_path, GAIA_DR4_ORBITS]
+    gaia_companions = [(identifier, {'release': 'Gaia DR3', 'doubleLined': True, **entry}) for identifier, entry in read_json(gaia_review_path)['adopted'].items()]
+    gaia_companions += [(identifier, {'release': 'Gaia DR4', **entry}) for identifier, entry in read_json(GAIA_DR4_ORBITS)['companions'].items()]
     gaia_binaries = [{'sb9': None, 'systemId': f"gaia-{entry['sourceId']}", 'sourceRef': 'catalog-companions-gaia-nss', 'sourceUrl': 'https://gea.esac.esa.int/archive/',
-                      'component': '', 'spectra': [entry['spectralType'] if '+' not in (entry['spectralType'] or '') else '', ''], 'doubleLined': True, 'uniqueIdentity': True, 'catalogIds': [identifier],
-                      'orbits': [{'orbit': '1', 'periodDays': entry['periodDays'], 'periodErrorDays': entry['periodErrorDays'], 'grade': None, 'bibcode': 'Gaia DR3',
+                      'component': '', 'spectra': [entry['spectralType'] if '+' not in (entry['spectralType'] or '') else '', ''], 'doubleLined': entry['doubleLined'], 'astrometric': not entry['doubleLined'], 'uniqueIdentity': True, 'catalogIds': [identifier],
+                      'orbits': [{'orbit': '1', 'periodDays': entry['periodDays'], 'periodErrorDays': entry['periodErrorDays'], 'grade': None, 'bibcode': entry['release'],
                                   'systemicKms': entry['systemicKms'], 'systemicErrorKms': None if entry['systemicErrorKms'] is None else f"{entry['systemicErrorKms']:.6f}"}]}
-                     for identifier, entry in read_json(gaia_review_path)['adopted'].items()]
+                     for identifier, entry in gaia_companions]
     for binary in [*sb9_binaries, *gaia_binaries]:
         review = copy.deepcopy(binary)
         sb9_number = binary['sb9']
@@ -904,7 +909,7 @@ def build():
             review['decision'] = 'withheld-ambiguous-identity'
         elif binary['component'] not in ('', 'A'):
             review['decision'] = 'withheld-component-scope'
-        elif not binary['doubleLined'] and not binary['spectra'][1] and not classification:
+        elif not binary['doubleLined'] and not binary.get('astrometric') and not binary['spectra'][1] and not classification:
             review['decision'] = 'pending-companion-classification'
         else:
             parent_id, *alternates = binary['catalogIds']
@@ -936,7 +941,8 @@ def build():
                 if classification and label in classification['components']:
                     star.update(classification['components'][label])
                     evidence['reviewedSpectroscopicClassification'] = classification
-                star['notes'] = (f"{'SB9' if sb9_number else 'Gaia DR3'} {'double' if binary['doubleLined'] else 'single'}-lined spectroscopic binary {sb9_number or binary['systemId'][5:]}, component {label}. "
+                kind = 'astrometric' if binary.get('astrometric') else f"{'double' if binary['doubleLined'] else 'single'}-lined spectroscopic"
+                star['notes'] = (f"{'SB9' if sb9_number else binary['orbits'][0]['bibcode']} {kind} binary {sb9_number or binary['systemId'][5:]}, component {label}. "
                     "Unresolved parent photometry, physical parameters and space motion withheld. Shared parent position/distance is approximate; "
                     "no orbital phase or individual radial velocity inferred.")
                 enrich(star, None, evidence)
@@ -1078,6 +1084,12 @@ def build():
             raise ValueError(f"Unresolved photometry identity/source drifted: {identifier}")
         star["unresolved_photometry"] = review["observation"]
         audit["componentRecords"][identifier]["unresolvedPhotometry"]["reviewedObservation"] = review
+
+    # Orbital masses read from the papers MSC cites, or newer ones; they outrank the computed and estimated masses below.
+    inputs += apply_literature(ROOT, WORK / "reviewed-published-masses.json", definitions, pool, audit)
+    # Blank fields from each component's own Gaia DR4, SB9, 2MASS or SIMBAD source (scripts/author-component-fill.py);
+    # before the labels below, which follow a newly filled spectral type.
+    inputs += apply_literature(ROOT, WORK / "reviewed-component-fill.json", definitions, pool, audit)
 
     # Freshly split records have no inherited stats. Use only their own
     # classification, never the aggregate's variability or planetary labels.
@@ -1244,8 +1256,9 @@ def main():
         raise SystemExit('Stale companion coverage; run npm run catalog:companions and review the membership audit.')
     if args.write:
         previous = read_json(OUTPUT)
-        retirements = read_json(ROOT / "catalog-work/reviewed-data-retirements.json")["retirements"]
-        errors = pool_losses(previous, payload, retirements, catalog_withheld(ROOT))
+        ledger = read_json(ROOT / "catalog-work/reviewed-data-retirements.json")
+        removed = lambda star: reviewed_record_removal(str(OUTPUT.relative_to(ROOT)), star, ledger["recordRetirements"], lambda path: read_json(ROOT / path))
+        errors = pool_losses(previous, payload, ledger["retirements"], catalog_withheld(ROOT), removed)
         if errors:
             raise SystemExit("Refusing companion regeneration that loses existing data:\n" + "\n".join(errors))
         OUTPUT.write_text(json.dumps(payload, indent=2) + "\n")

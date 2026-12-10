@@ -10948,11 +10948,11 @@
     "absolute_mag": 657,
     "age_gyr": 39,
     "constellation": 1036,
-    "luminosity_solar": 718,
-    "mass_solar": 669,
+    "luminosity_solar": 720,
+    "mass_solar": 679,
     "metallicity_dex": 606,
     "radial_velocity_kms": 712,
-    "radius_solar": 738,
+    "radius_solar": 742,
     "spectral_type": 977,
     "temperature_k": 911
   },
@@ -57969,13 +57969,32 @@
       ],
       "physicalSupplements": {
         "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "2051",
           "gaia_dr2": "5699418131466175488",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "UPM J0815-2344",
           "twomass": "08151117-2344157"
+        },
+        "mann": {
+          "absoluteKs": 7.2382,
+          "absoluteKsError": 0.026,
+          "fields": [],
+          "ksErrorMag": 0.026,
+          "ksMag": 7.215,
+          "reasons": [
+            "Gaia DR4 binary or orbit solution"
+          ],
+          "status": "withheld",
+          "twomass": "08151117-2344157",
+          "untypedDwarf": {
+            "gaiaDr4Id": "5699418131466175488",
+            "gaiaDr4Ruwe": "1.0785956",
+            "sequenceOffsetMag": -0.291
+          }
         }
       },
       "radialVelocity": {
@@ -80834,26 +80853,76 @@
       "fieldStatus": {
         "absolute_mag": "unknown",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
-        "mass_solar": "unknown",
+        "luminosity_solar": "derived",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
+        "radius_solar": "empirical-relation",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "3496355755520065408",
       "id": "cns5-3124",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=9.0323+/-0.0230"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "12393641-2658111",
+          "status": "empirical-relation",
+          "uncertainty": 0.0025,
+          "value": 0.116
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=9.0323+/-0.0230"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "12393641-2658111",
+          "status": "empirical-relation",
+          "uncertainty": 0.0043,
+          "value": 0.1427
+        }
+      ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:12393641-2658111",
+          "radius_solar": "mann-2015:12393641-2658111"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "3124",
           "gaia_dr2": "3496355755520065408",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "LP  853-12",
           "twomass": "12393641-2658111"
+        },
+        "mann": {
+          "absoluteKs": 9.0323,
+          "absoluteKsError": 0.023,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.023,
+          "ksMag": 9.233,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "12393641-2658111",
+          "untypedDwarf": {
+            "gaiaDr4Id": "3496355755520065408",
+            "gaiaDr4Ruwe": "1.0118358",
+            "sequenceOffsetMag": 0.715
+          }
         }
       },
       "radialVelocity": {
@@ -80868,6 +80937,16 @@
         "status": "gaia-dr3-fallback"
       },
       "sharedPhysicalEnrichment": {
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.1427,
+            "temperature_k": 5497.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01675118768
+        },
         "metallicity_dex": {
           "field": "metallicity_dex",
           "identity": "LP 853-12",
@@ -92182,13 +92261,32 @@
       "physicalObservations": [],
       "physicalSupplements": {
         "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "4768",
           "gaia_dr2": "6743125734489663104",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "UCAC2  16493854",
           "twomass": "19123922-3614555"
+        },
+        "mann": {
+          "absoluteKs": 8.4685,
+          "absoluteKsError": 0.0191,
+          "fields": [],
+          "ksErrorMag": 0.019,
+          "ksMag": 8.769,
+          "reasons": [
+            "Too faint for its G-Ks colour; possible subdwarf"
+          ],
+          "status": "withheld",
+          "twomass": "19123922-3614555",
+          "untypedDwarf": {
+            "gaiaDr4Id": "6743125631414820224",
+            "gaiaDr4Ruwe": "1.1191508",
+            "sequenceOffsetMag": 1.272
+          }
         }
       },
       "radialVelocity": {
@@ -92229,10 +92327,10 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "model-derived",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "model-derived",
+        "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "3059182338820698624",
@@ -92282,17 +92380,66 @@
           "status": "model-derived",
           "uncertainty": 0.02103659999999996,
           "value": 0.4447672
+        },
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=6.5177+/-0.0200"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "07131123-0511482",
+          "status": "empirical-relation",
+          "uncertainty": 0.0078,
+          "value": 0.3584
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=6.5177+/-0.0200"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "07131123-0511482",
+          "status": "empirical-relation",
+          "uncertainty": 0.011,
+          "value": 0.3709
         }
       ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:07131123-0511482",
+          "radius_solar": "mann-2015:07131123-0511482"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "1798",
           "gaia_dr2": "3059182338820698624",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "RX J0713.1-0511",
           "twomass": "07131123-0511482"
+        },
+        "mann": {
+          "absoluteKs": 6.5177,
+          "absoluteKsError": 0.02,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.02,
+          "ksMag": 6.819,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "07131123-0511482",
+          "untypedDwarf": {
+            "gaiaDr4Id": "3059182338820698624",
+            "gaiaDr4Ruwe": "1.031112",
+            "sequenceOffsetMag": 0.36
+          }
         }
       },
       "radialVelocity": {
@@ -92408,10 +92555,10 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "model-derived",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "derived",
+        "radius_solar": "empirical-relation",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "392350008432819328",
@@ -92461,17 +92608,66 @@
           "status": "model-derived",
           "uncertainty": 0.055311449999999984,
           "value": 0.47647277
+        },
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=6.1654+/-0.0170"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "00153905+4735220",
+          "status": "empirical-relation",
+          "uncertainty": 0.0087,
+          "value": 0.4138
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=6.1654+/-0.0170"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "00153905+4735220",
+          "status": "empirical-relation",
+          "uncertainty": 0.0124,
+          "value": 0.4199
         }
       ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:00153905+4735220",
+          "radius_solar": "mann-2015:00153905+4735220"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "70",
           "gaia_dr2": "392350008429133184",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "PM J00156+4735",
           "twomass": "00153905+4735220"
+        },
+        "mann": {
+          "absoluteKs": 6.1654,
+          "absoluteKsError": 0.017,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.017,
+          "ksMag": 6.467,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "00153905+4735220",
+          "untypedDwarf": {
+            "gaiaDr4Id": "392350008432819328",
+            "gaiaDr4Ruwe": "0.99891704",
+            "sequenceOffsetMag": -0.477
+          }
         }
       },
       "radialVelocity": {
@@ -92486,16 +92682,6 @@
         "status": "gaia-dr3-fallback"
       },
       "sharedPhysicalEnrichment": {
-        "radius_solar": {
-          "field": "radius_solar",
-          "inputs": {
-            "luminosity_solar": 0.021863783,
-            "temperature_k": 3461.0
-          },
-          "reference": "Stefan-Boltzmann scaling",
-          "status": "derived",
-          "value": 0.4112558611
-        },
         "temperature_k": {
           "field": "temperature_k",
           "identity": "PM J00156+4735",
@@ -95157,13 +95343,32 @@
       ],
       "physicalSupplements": {
         "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "3453",
           "gaia_dr2": "6114232433761438208",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "SSSPM J1358-3938",
           "twomass": "13580529-3937545"
+        },
+        "mann": {
+          "absoluteKs": 8.6348,
+          "absoluteKsError": 0.02,
+          "fields": [],
+          "ksErrorMag": 0.02,
+          "ksMag": 8.948,
+          "reasons": [
+            "Too faint for its G-Ks colour; possible subdwarf"
+          ],
+          "status": "withheld",
+          "twomass": "13580529-3937545",
+          "untypedDwarf": {
+            "gaiaDr4Id": "6114232433761438208",
+            "gaiaDr4Ruwe": "1.0578337",
+            "sequenceOffsetMag": 1.585
+          }
         }
       },
       "radialVelocity": {
@@ -96106,26 +96311,76 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
-        "mass_solar": "unknown",
+        "luminosity_solar": "derived",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
+        "radius_solar": "empirical-relation",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "5550620058937466880",
       "id": "cns5-1571",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.0200+/-0.0290"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "06210665-4905379",
+          "status": "empirical-relation",
+          "uncertainty": 0.0043,
+          "value": 0.1781
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.0200+/-0.0290"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "06210665-4905379",
+          "status": "empirical-relation",
+          "uncertainty": 0.0065,
+          "value": 0.209
+        }
+      ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:06210665-4905379",
+          "radius_solar": "mann-2015:06210665-4905379"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "1571",
           "gaia_dr2": "5550620058937466880",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "L  308-57",
           "twomass": "06210665-4905379"
+        },
+        "mann": {
+          "absoluteKs": 8.02,
+          "absoluteKsError": 0.029,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.029,
+          "ksMag": 8.35,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "06210665-4905379",
+          "untypedDwarf": {
+            "gaiaDr4Id": "5550620058937466880",
+            "gaiaDr4Ruwe": "1.0964732",
+            "sequenceOffsetMag": 0.982
+          }
         }
       },
       "radialVelocity": {
@@ -96140,6 +96395,16 @@
         "status": "gaia-dr3-fallback"
       },
       "sharedPhysicalEnrichment": {
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.209,
+            "temperature_k": 3200.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.004126550799
+        },
         "temperature_k": {
           "field": "temperature_k",
           "identity": "L 308-57",
@@ -109147,25 +109412,75 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
+        "radius_solar": "empirical-relation",
         "temperature_k": "unknown"
       },
       "gaiaDr3Id": "5427791278545931264",
       "id": "cns5-2292",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.7027+/-0.0230"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "09141746-4134383",
+          "status": "empirical-relation",
+          "uncertainty": 0.0029,
+          "value": 0.1318
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.7027+/-0.0230"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "09141746-4134383",
+          "status": "empirical-relation",
+          "uncertainty": 0.0048,
+          "value": 0.1605
+        }
+      ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:09141746-4134383",
+          "radius_solar": "mann-2015:09141746-4134383"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "2292",
           "gaia_dr2": "5427791278545931264",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "SCR J0914-4134",
           "twomass": "09141746-4134383"
+        },
+        "mann": {
+          "absoluteKs": 8.7027,
+          "absoluteKsError": 0.023,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.023,
+          "ksMag": 9.12,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "09141746-4134383",
+          "untypedDwarf": {
+            "gaiaDr4Id": "5427791278545931264",
+            "gaiaDr4Ruwe": "1.0863822",
+            "sequenceOffsetMag": 0.452
+          }
         }
       },
       "radialVelocity": {
@@ -117031,10 +117346,10 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "model-derived",
         "radial_velocity_kms": "unknown",
-        "radius_solar": "model-derived",
+        "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5538156819768871552",
@@ -117084,17 +117399,66 @@
           "status": "model-derived",
           "uncertainty": 0.003431600000000007,
           "value": 0.17157948
+        },
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.6009+/-0.0190"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "07545484-3809381",
+          "status": "empirical-relation",
+          "uncertainty": 0.003,
+          "value": 0.1375
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.6009+/-0.0190"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "07545484-3809381",
+          "status": "empirical-relation",
+          "uncertainty": 0.005,
+          "value": 0.1668
         }
       ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:07545484-3809381",
+          "radius_solar": "mann-2015:07545484-3809381"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "1950",
           "gaia_dr2": "5538156819768871552",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "SCR J0754-3809",
           "twomass": "07545484-3809381"
+        },
+        "mann": {
+          "absoluteKs": 8.6009,
+          "absoluteKsError": 0.019,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.019,
+          "ksMag": 9.077,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "07545484-3809381",
+          "untypedDwarf": {
+            "gaiaDr4Id": "5538156819768871552",
+            "gaiaDr4Ruwe": "1.0568467",
+            "sequenceOffsetMag": -0.254
+          }
         }
       },
       "radialVelocity": {
@@ -118974,10 +119338,10 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "model-derived",
         "radial_velocity_kms": "unknown",
-        "radius_solar": "model-derived",
+        "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6709964635600548992",
@@ -119027,17 +119391,66 @@
           "status": "model-derived",
           "uncertainty": 0.0029381800000000124,
           "value": 0.14690885
+        },
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=9.1185+/-0.0210"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "18410977-4347327",
+          "status": "empirical-relation",
+          "uncertainty": 0.0024,
+          "value": 0.1125
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=9.1185+/-0.0210"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "18410977-4347327",
+          "status": "empirical-relation",
+          "uncertainty": 0.0041,
+          "value": 0.1387
         }
       ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:18410977-4347327",
+          "radius_solar": "mann-2015:18410977-4347327"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "4624",
           "gaia_dr2": "6709964635600548992",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "SCR J1841-4347",
           "twomass": "18410977-4347327"
+        },
+        "mann": {
+          "absoluteKs": 9.1185,
+          "absoluteKsError": 0.021,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.021,
+          "ksMag": 9.603,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "18410977-4347327",
+          "untypedDwarf": {
+            "gaiaDr4Id": "6709964635600548992",
+            "gaiaDr4Ruwe": "1.0004878",
+            "sequenceOffsetMag": 0.102
+          }
         }
       },
       "radialVelocity": {
@@ -122319,25 +122732,75 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
+        "radius_solar": "empirical-relation",
         "temperature_k": "unknown"
       },
       "gaiaDr3Id": "6343965492773694464",
       "id": "cns5-5794",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.4726+/-0.0250"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "23303802-8455189",
+          "status": "empirical-relation",
+          "uncertainty": 0.0033,
+          "value": 0.1452
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.4726+/-0.0250"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "23303802-8455189",
+          "status": "empirical-relation",
+          "uncertainty": 0.0053,
+          "value": 0.1751
+        }
+      ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:23303802-8455189",
+          "radius_solar": "mann-2015:23303802-8455189"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "5794",
           "gaia_dr2": "6343965492773694464",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "PM J23306-8455",
           "twomass": "23303802-8455189"
+        },
+        "mann": {
+          "absoluteKs": 8.4726,
+          "absoluteKsError": 0.025,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.025,
+          "ksMag": 8.995,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "23303802-8455189",
+          "untypedDwarf": {
+            "gaiaDr4Id": "6343965492773694464",
+            "gaiaDr4Ruwe": "1.0992942",
+            "sequenceOffsetMag": 0.821
+          }
         }
       },
       "radialVelocity": {
@@ -128950,13 +129413,32 @@
       ],
       "physicalSupplements": {
         "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "2632",
           "gaia_dr2": "3555173782156353536",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "LP  791-3",
           "twomass": "10442927-1838063"
+        },
+        "mann": {
+          "absoluteKs": 8.7359,
+          "absoluteKsError": 0.019,
+          "fields": [],
+          "ksErrorMag": 0.019,
+          "ksMag": 9.291,
+          "reasons": [
+            "Too faint for its G-Ks colour; possible subdwarf"
+          ],
+          "status": "withheld",
+          "twomass": "10442927-1838063",
+          "untypedDwarf": {
+            "gaiaDr4Id": "3555173782156353536",
+            "gaiaDr4Ruwe": "1.1655986",
+            "sequenceOffsetMag": 1.44
+          }
         }
       },
       "radialVelocity": {
@@ -132465,13 +132947,32 @@
       "physicalObservations": [],
       "physicalSupplements": {
         "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "142",
           "gaia_dr2": "564184743637112832",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "LP   12-382",
           "twomass": "00304867+7742338"
+        },
+        "mann": {
+          "absoluteKs": 8.9775,
+          "absoluteKsError": 0.1156,
+          "fields": [],
+          "ksErrorMag": 0.021,
+          "ksMag": 9.562,
+          "reasons": [
+            "Gaia DR4 RUWE missing or above 1.4"
+          ],
+          "status": "withheld",
+          "twomass": "00304867+7742338",
+          "untypedDwarf": {
+            "gaiaDr4Id": "564184743637987712",
+            "gaiaDr4Ruwe": "41.368973",
+            "sequenceOffsetMag": -0.463
+          }
         }
       },
       "radialVelocity": {
@@ -152408,13 +152909,32 @@
       ],
       "physicalSupplements": {
         "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "1567",
           "gaia_dr2": "2891695137006940544",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "L  524-15",
           "twomass": "06174711-3401118"
+        },
+        "mann": {
+          "absoluteKs": 6.6427,
+          "absoluteKsError": 0.017,
+          "fields": [],
+          "ksErrorMag": 0.017,
+          "ksMag": 7.329,
+          "reasons": [
+            "Gaia DR4 binary or orbit solution"
+          ],
+          "status": "withheld",
+          "twomass": "06174711-3401118",
+          "untypedDwarf": {
+            "gaiaDr4Id": "2891695137006940544",
+            "gaiaDr4Ruwe": "1.0982137",
+            "sequenceOffsetMag": 0.171
+          }
         }
       },
       "radialVelocity": {
@@ -153935,6 +154455,28 @@
         "temperature_k": "withheld-combined-record"
       },
       "gaiaDr3Id": "2281778105594488192",
+      "gaiaDr4Parallax": {
+        "adoptionSha256": "f8d31f556fcfd594c237d731e49c89c002f8b9c9d135500f1918a70904d5b9f8",
+        "distanceScale": 0.9952648936124873,
+        "previousValues": {
+          "absolute_mag": "",
+          "astrometry_ref": "2020yCat.1350....0G",
+          "parallax_error_mas": "0.1686558",
+          "parallax_mas": "72.51669209892496",
+          "vx_kms": "22.362708",
+          "vy_kms": "-38.563565",
+          "vz_kms": "0.166458",
+          "x_pc": "-6.446491681",
+          "y_pc": "11.633481805",
+          "z_pc": "3.642385842"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 72.8617 +/- 0.0851 mas (Gaia DR4 2281778105594488192 (all_source_astrometry; corrected by tentative_parallax_bias -0.0557 mas)), adopted 2026-12-10 (queue; differs from Hipparcos 2007 by 4.77 sigma)",
+        "replaced": {
+          "bibcode": "2020yCat.1350....0G",
+          "errorMas": "0.1686558",
+          "parallaxMas": 72.51669209892496
+        }
+      },
       "id": "cns5-5833",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
       "individualComponentReview": {
@@ -154153,6 +154695,28 @@
         "radius_solar": "unknown",
         "spectral_type": "estimated",
         "temperature_k": "estimated"
+      },
+      "gaiaDr4Parallax": {
+        "adoptionSha256": "f8d31f556fcfd594c237d731e49c89c002f8b9c9d135500f1918a70904d5b9f8",
+        "distanceScale": 0.9952648936124873,
+        "previousValues": {
+          "absolute_mag": "",
+          "astrometry_ref": "Shared system snapshot from cns5-5833: 2020yCat.1350....0G",
+          "parallax_error_mas": "0.1686558",
+          "parallax_mas": "72.51669209892496",
+          "vx_kms": "22.362708",
+          "vy_kms": "-38.563565",
+          "vz_kms": "0.166458",
+          "x_pc": "-6.446491681",
+          "y_pc": "11.633481805",
+          "z_pc": "3.642385842"
+        },
+        "reason": "Reviewed Gaia DR4 parallax 72.8617 +/- 0.0851 mas (Gaia DR4 2281778105594488192 (all_source_astrometry; corrected by tentative_parallax_bias -0.0557 mas)), adopted 2026-12-10 (queue; differs from Hipparcos 2007 by 4.77 sigma)",
+        "replaced": {
+          "bibcode": "Shared system snapshot from cns5-5833: 2020yCat.1350....0G",
+          "errorMas": "0.1686558",
+          "parallaxMas": 72.51669209892496
+        }
       },
       "id": "gamma-cephei-b",
       "individualComponentReview": {
@@ -155147,10 +155711,10 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "model-derived",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "model-derived",
+        "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5599170330597007360",
@@ -155200,17 +155764,66 @@
           "status": "model-derived",
           "uncertainty": 0.12654984000000002,
           "value": 0.2683759
+        },
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=7.7836+/-0.0210"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "07365666-3024160",
+          "status": "empirical-relation",
+          "uncertainty": 0.0045,
+          "value": 0.1991
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=7.7836+/-0.0210"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "07365666-3024160",
+          "status": "empirical-relation",
+          "uncertainty": 0.0069,
+          "value": 0.2295
         }
       ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:07365666-3024160",
+          "radius_solar": "mann-2015:07365666-3024160"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "1889",
           "gaia_dr2": "5599170330597007360",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "SCR J0736-3024",
           "twomass": "07365666-3024160"
+        },
+        "mann": {
+          "absoluteKs": 7.7836,
+          "absoluteKsError": 0.021,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.021,
+          "ksMag": 8.495,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "07365666-3024160",
+          "untypedDwarf": {
+            "gaiaDr4Id": "5599170330597007360",
+            "gaiaDr4Ruwe": "1.1361158",
+            "sequenceOffsetMag": 0.43
+          }
         }
       },
       "radialVelocity": {
@@ -156546,10 +157159,10 @@
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
-        "mass_solar": "unknown",
+        "mass_solar": "empirical-relation",
         "metallicity_dex": "model-derived",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "model-derived",
+        "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6734485286788609664",
@@ -156599,17 +157212,66 @@
           "status": "model-derived",
           "uncertainty": 0.062320330000000035,
           "value": 0.4470735
+        },
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=6.6081+/-0.0170"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "18292423-3457451",
+          "status": "empirical-relation",
+          "uncertainty": 0.0074,
+          "value": 0.3447
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=6.6081+/-0.0170"
+          ],
+          "reference": "2015ApJ...804...64M",
+          "source_id": "mann-2015",
+          "source_record_id": "18292423-3457451",
+          "status": "empirical-relation",
+          "uncertainty": 0.0106,
+          "value": 0.359
         }
       ],
       "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "adopted": {
+          "mass_solar": "mann-2019:18292423-3457451",
+          "radius_solar": "mann-2015:18292423-3457451"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
         "identity": {
           "cns5_id": "4569",
           "gaia_dr2": "6734485286788609664",
           "identity_method": "exact SIMBAD CNS5 identity",
           "simbad_id": "L  489-3",
           "twomass": "18292423-3457451"
+        },
+        "mann": {
+          "absoluteKs": 6.6081,
+          "absoluteKsError": 0.017,
+          "fields": [
+            "mass_solar",
+            "radius_solar"
+          ],
+          "ksErrorMag": 0.017,
+          "ksMag": 7.327,
+          "reasons": [],
+          "status": "adopted",
+          "twomass": "18292423-3457451",
+          "untypedDwarf": {
+            "gaiaDr4Id": "6734485286788609664",
+            "gaiaDr4Ruwe": "1.0020105",
+            "sequenceOffsetMag": 0.222
+          }
         }
       },
       "radialVelocity": {
@@ -157906,6 +158568,10 @@
     {
       "name": "Mann et al. 2015, absolute-Ks radius relation (2015ApJ...804...64M); ranks below Cifuentes, above Gaia DR3 radii",
       "url": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract"
+    },
+    {
+      "name": "Gaia DR4 TAP snapshot; exact-ID binary and quality flags of red dwarfs without a spectral type",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
     },
     {
       "name": "2MASS All-Sky Point Source Catalog Ks photometry (VizieR II/246)",

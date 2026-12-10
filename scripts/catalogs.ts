@@ -20,7 +20,7 @@ import { auditCatalogConsistency } from '../src/catalog-consistency.ts'
 import { completeCatalogCompanions } from '../src/stellar-companions.ts'
 import { missingCatalogMeasurements, withoutRetiredValues, type ReviewedRetirement } from '../src/catalog-source.ts'
 import { reviewedStarSystems } from '../src/star-systems.ts'
-import { supplementLongBaselineMotion, supplementStellarObservations, supplementSurfaceGravity } from '../src/stellar-observations.ts'
+import { supplementLongBaselineMotion, supplementMasses, supplementStellarObservations, supplementSurfaceGravity } from '../src/stellar-observations.ts'
 import companionData from '../src/data/stellar-companions.json' with { type: 'json' }
 import planetarySystems from '../src/data/planetary-systems.json' with { type: 'json' }
 import nearbyPlanets from '../src/data/nearby-planets.json' with { type: 'json' }
@@ -42,6 +42,7 @@ import { objectPath, type ObjectPage, type ObjectPageAlias } from '../src/object
 import { constellationPageTitle, constellationSlug, explorePath, type ExplorePage, type ExplorePages, type ExploreTable } from '../src/explore-page.ts'
 import { infoLink, parseInfoLinks } from '../src/info-links.ts'
 import { infoLinker, type LinkableObject } from './info-links.ts'
+import { REPOSITORY_REFERENCE, withReadableSources } from './source-text.ts'
 import topLists from '../src/data/top-lists.json' with { type: 'json' }
 import { mergeCatalogStarLayers } from '../src/catalog-merge.ts'
 import { catalogDetails, splitCatalogDetails } from '../src/catalog-detail-model.ts'
@@ -341,8 +342,17 @@ const WHITE_DWARF_REFERENCES = join(root, 'src/data/white-dwarf-class-references
 
 // Values retired as wrong by a reviewed correction stay in the ledger only.
 const retirements = (JSON.parse(readFileSync(join(root, 'catalog-work/reviewed-data-retirements.json'), 'utf8')) as { retirements: ReviewedRetirement[] }).retirements
-// Measured log g is attached after completion so that companion records receive it too.
-const shipped = (stars: Parameters<typeof completeCatalogCompanions>[0]) => withoutRetiredValues(supplementSurfaceGravity(completeCatalogCompanions(stars)), retirements)
+// Measured log g is attached, and model masses are set apart, after completion so that companion records are covered too.
+const supplementCompleted = (stars: readonly Star[]) => withoutRetiredValues(supplementMasses(supplementSurfaceGravity(stars)), retirements).map(withReadableSources)
+const shipped = (stars: Parameters<typeof completeCatalogCompanions>[0]) => supplementCompleted(completeCatalogCompanions(stars))
+
+/** The selected-object card shows these records' source texts. */
+function requirePublicText(files: Record<string, string>): void {
+  for (const [file, content] of Object.entries(files)) {
+    const found = REPOSITORY_REFERENCE.exec(content)
+    if (found) throw new Error(`${file} refers to a repository file: …${content.slice(Math.max(0, found.index - 80), found.index + 80)}…`)
+  }
+}
 
 function shippedStars(catalogs: { stars: Parameters<typeof completeCatalogCompanions>[0] }[]) {
   return catalogs.flatMap((catalog) => shipped(catalog.stars))
@@ -385,7 +395,7 @@ function generate(): void {
     const hash = createHash('sha256').update(content).digest('hex').slice(0, 16)
     const key = `${star.id}-${hash}`
     const { mapStar, record, details } = splitCatalogDetails(star, key)
-    const { catalog_detail_key: _key, catalog_flags: _flags, sky_position: _sky, hip_numbers: _hip, ...mapFields } = mapStar
+    const { catalog_detail_key: _key, sky_position: _sky, hip_numbers: _hip, ...mapFields } = mapStar
     if (!isDeepStrictEqual({ ...mapFields, ...details }, star)) throw new Error(`Catalog detail split lost data: ${star.id}`)
     const file = `catalog-detail-${key}.json`
     if (detailFiles[file] && detailFiles[file] !== content + '\n') throw new Error(`Catalog detail key collision: ${key}`)
@@ -420,6 +430,7 @@ function generate(): void {
       const { hash, designations } = split.get(id)!.get(row.id)!
       return designations ? [[hash, designations]] : []
     }))) + '\n'])))
+  requirePublicText(detailFiles)
   writeGeneratedData('catalog-details', detailFiles)
   const references = buildCatalogClassReferences(catalogs.map((catalog) => ({ ...catalog, stars: shipped(catalog.stars) })), (id) => components.get(id))
   requireWhiteDwarfReferences(catalogs)
@@ -435,13 +446,19 @@ function generate(): void {
     if (entry.isFile() && entry.name.endsWith('.json') && !Object.hasOwn(files, entry.name)) rmSync(join(output, entry.name))
   }
   console.log(`Generated ${Object.keys(files).length} browser catalog payloads.`)
+  const charts: Record<string, string> = {}
   const chartCompanions: Record<string, string> = {}
   for (const file of readdirSync(join(root, 'src/data/constellations')).filter((file) => file.endsWith('.json'))) {
     const chart = JSON.parse(readFileSync(join(root, 'src/data/constellations', file), 'utf8')) as ConstellationChart
+    // Chart records are compared with component records, so both need the same source texts.
+    charts[file] = JSON.stringify({ ...chart, stars: chart.stars.map((figure) => ({ ...figure, object: withReadableSources(figure.object) })),
+      sources: chart.sources.map(({ label, url }) => ({ label, url })) }) + '\n'
     const needed = new Set(completeCatalogCompanions(chart.stars.map((figure) => figure.object))
       .map((star) => starComponentIdentity(star.id)?.canonicalStarId ?? star.id))
-    chartCompanions[`${chart.name}.json`] = JSON.stringify(supplementObjectIdentities(withoutRetiredValues(supplementSurfaceGravity((companionData.stars as Star[]).filter((star) => needed.has(star.id))), retirements), identities, { preserveAuthoredNames: true })) + '\n'
+    chartCompanions[`${chart.name}.json`] = JSON.stringify(supplementObjectIdentities(supplementCompleted((companionData.stars as Star[]).filter((star) => needed.has(star.id))), identities, { preserveAuthoredNames: true })) + '\n'
   }
+  requirePublicText({ ...charts, ...chartCompanions })
+  writeGeneratedData('constellation-charts', charts)
   writeGeneratedData('constellation-companions', chartCompanions)
   // Retired IDs serve their article from the surviving record; component IDs already resolve by identity.
   const legacyIds: Record<string, string> = legacyStarIds.ids
@@ -479,14 +496,16 @@ function generate(): void {
   const bubbles = loadBubbleOverlay()
   const galaxies = loadGalaxyOverlay()
   const starClusters = loadStarClusterOverlay()
-  writeGeneratedData('overlays', {
-    [`${overlayManifest.id}.json`]: JSON.stringify({ schemaVersion: 1, overlayId: overlayManifest.id, objects }) + '\n',
+  const overlayFiles = {
+    [`${overlayManifest.id}.json`]: JSON.stringify({ schemaVersion: 1, overlayId: overlayManifest.id, objects: objects.map(withReadableSources) }) + '\n',
     [`${nebulae.manifest.id}.json`]: JSON.stringify({ schemaVersion: 1, overlayId: nebulae.manifest.id, objects: nebulae.objects }) + '\n',
     [`${molecularClouds.manifest.id}.json`]: JSON.stringify({ schemaVersion: 1, overlayId: molecularClouds.manifest.id, objects: molecularClouds.objects }) + '\n',
     [`${bubbles.manifest.id}.json`]: JSON.stringify({ schemaVersion: 1, overlayId: bubbles.manifest.id, objects: bubbles.objects }) + '\n',
     [`${galaxies.manifest.id}.json`]: JSON.stringify({ schemaVersion: 1, overlayId: galaxies.manifest.id, objects: galaxies.objects }) + '\n',
     [`${starClusters.manifest.id}.json`]: JSON.stringify({ schemaVersion: 1, overlayId: starClusters.manifest.id, objects: starClusters.objects }) + '\n',
-  })
+  }
+  requirePublicText(overlayFiles)
+  writeGeneratedData('overlays', overlayFiles)
   console.log(`Generated ${objects.length} compact-object, ${nebulae.objects.length} nebula, ${molecularClouds.objects.length} molecular-cloud, ${bubbles.objects.length} bubble, ${galaxies.objects.length} galaxy and ${starClusters.objects.length} star-cluster overlay rows.`)
   // Same resolution as starInfoArticleId: system, canonical component, then reviewed alias.
   const articles = new Map(articleEntries.map(({ id, article }) => [id, article as ArticleSummary]))

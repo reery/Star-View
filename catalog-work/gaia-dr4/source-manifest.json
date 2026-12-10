@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "retrieved": {
+    "20261203": "pilot",
+    "20261204": "low-S/N distances",
+    "20261205": "nearby systems",
+    "20261210": "orbits of every catalog star with a Gaia DR3 ID"
+  },
+  "scope": "Frozen Gaia DR4, Gaia DR3 and Hipparcos 2007 rows behind the DR4 baseline, the pilot and the reviewed adoptions. Each query is in the .adql or .txt file beside its rows.",
+  "identityPolicy": "Exact Gaia DR3 source_id, then the official gaiadr4.dr3_neighbourhood cross-match: exactly one probable_match that no other DR3 ID in use claims, or the same source_id without DR4 proper motion within 60 mas at J2017.5 and -0.25 <= G(DR4) - G(DR3) <= 0.35. Anything else is held for review. Rows of nearest_stars_dynamics use that table's own dr3_source_id, and nss_resolved_pair rows the two reviewed components. Only the 49 bright_source_astrometry rows, which have no DR3 counterpart, are matched by position (one object within 3 arcsec at J2017.5); see brightSource in baseline-20261203.json. Acrux's two solutions are held.",
+  "policyApproved": "2026-12-03",
+  "sources": {
+    "gaia-dr4": {
+      "release": "DR4",
+      "referenceEpoch": 2017.5,
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaia-dr3": {
+      "release": "DR3",
+      "referenceEpoch": 2016.0,
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "hipparcos-2007": {
+      "table": "I/311/hip2",
+      "referenceEpoch": 1991.25,
+      "url": "https://vizier.idia.ac.za/viz-bin/asu-tsv"
+    }
+  },
+  "checksumsSha256": {
+    "bright-source-20261203.adql": "fa77f6f77f453e0322d3790b40e1aaabcda0133883a21baf0b99747976663416",
+    "bright-source-20261203.csv": "0a88c642afaa0543c83ea0a3e4a8ab68c47d1f80860c55fca0bdb45fab1e608e",
+    "dr3-neighbourhood-pilot-20261203.adql": "4b819418db5f45cd12a4afdcb193a1a4900e85b81496487ee2d1fe12d926bce8",
+    "dr3-neighbourhood-pilot-20261203.csv": "fda02fc1e1051520d1ef6004ecae1922f50e1425892d378c50ecb85aa63592d6",
+    "low-snr-dr3-neighbourhood-20261204.adql": "25de8919a42c353eb0f83be1870a0ae55b1c63186ae13db6cb91eab790428c2d",
+    "low-snr-dr3-neighbourhood-20261204.csv": "590461700301c8e025028df370b4a58de161a1dc6a235628232ed8aadb111901",
+    "low-snr-gaia-dr3-20261204.adql": "b94851cdd8705ce9d7c4728e3997b6506dcde00d93043a528064c595f1b7b331",
+    "low-snr-gaia-dr3-20261204.csv": "c4ecff4a9c89a066364c4fb4e2afaa2465a39ae426538e98cf573de4e666409f",
+    "low-snr-gaia-dr4-20261204.adql": "f7d85d6f1df2d576a0436eecb0344872b5d3223dd1ec50bcb62f0baebae9fd8e",
+    "low-snr-gaia-dr4-20261204.csv": "b1d30d37516db5aa4ce7236a39b47bdffceaa487d81b28b2798b882282f9160a",
+    "low-snr-gaia-dr4-nss-20261204.adql": "6eb82bb43ccfe3738c20e5f2cde1e2d687f91b89f07f0d2caa6e09368602e738",
+    "low-snr-gaia-dr4-nss-20261204.csv": "1c88bfd571444a5162f775b872fd43eb630c40ac84a392483aac3eb5189d0793",
+    "nearby-systems-gaia-dr4-20261205.adql": "7945a78cb11e674fc29eff856e5dafe3e8dbb6811fa6e816306ea13660488657",
+    "nearby-systems-gaia-dr4-20261205.csv": "7d2ad1548d5ab66c574d361e94f4e216d11df6269a6eb6174a3bd29c9f6c78dd",
+    "nearby-systems-hipparcos-20261205.csv": "e8fccfcf9d94182f17e1e65dc10b9fda7b5a93446b89796e0c910c58964fbbf7",
+    "nearby-systems-hipparcos-20261205.txt": "2f2ba1660c2c882f3e3b9f47a855fedb4434381014070d4c485c209488fbc288",
+    "nearby-systems-nearest-stars-20261205.adql": "87f5ab80a3213e5de628c77ee257c9631132c97f2a205fc24142c544eeece06e",
+    "nearby-systems-nearest-stars-20261205.csv": "4f718bec80f824231281594cbf3e6fbce7657deb4bdb8e5c567d7d503b3d147f",
+    "nearby-systems-planets-20261205.adql": "1a2bf94f2e46f1d033d2f1ea1564827897b61cff87bdb208c70620adb24ee5f4",
+    "nearby-systems-planets-20261205.csv": "5d0a9a27e31e6c7b8a51eee41733415aae1b8efb5a11166da0eb18fc8e1a3920",
+    "nearby-systems-resolved-pair-20261205.adql": "b375241ef9b05ca10d18e0869990843cf0ce61a1bf2a70381e33bb0e937393c1",
+    "nearby-systems-resolved-pair-20261205.csv": "f482658774685718b528ae088dd75cc33e740d442551de7bbedab45f4521c7fa",
+    "pilot-gaia-dr3-20261203.adql": "8d5441f95e9d8e32d8fb23ae21b247c842a296a985d87b420f9c5f5b0a9f0437",
+    "pilot-gaia-dr3-20261203.csv": "5dcc7df86bb6aeb9d516a3b00d09ce7b12cc8134e5d5f8653986033db54790e5",
+    "pilot-gaia-dr4-20261203.adql": "a9569e7589b9af66b1a93e97063b1523134b4846c85420860cc6476bb8385515",
+    "pilot-gaia-dr4-20261203.csv": "a12302889297b6ba3e20fb9dd42ebc934ca33a0f79351679934b52be682505ce",
+    "pilot-gaia-dr4-nss-20261203.adql": "2d0e5454d2b60c6c1e86b9042c346f8d507cd10d5970a51019ddc73f60927d3e",
+    "pilot-gaia-dr4-nss-20261203.csv": "79323aadd40f728b7cffc1545820c4fbb679e922258a95ca23fd1a726a3c1bed",
+    "pilot-hipparcos-20261203.csv": "470f44ce4b9497656b98de1a5746f51264294bdfd749c1f1799062d0867aefa9",
+    "pilot-hipparcos-20261203.txt": "d010a37b70479caa2a5d1476107375350e35bd785353d9ea6159899f12feba37",
+    "system-orbits-identity-20261210.adql": "1a09c1e82325f3f67c3e0487b566c6a4c522c45f725b6026aaa6eaa0491b728a",
+    "system-orbits-identity-20261210.csv": "07fb59c39304009488962deb29f0c063a89a1c86910342246ec725923fc5f565",
+    "system-orbits-masses-20261210.adql": "0fb2fca2472563a8578d2cd2ea8f425db7c05fd35a861d1a3d4bcfd7ee6d3f3d",
+    "system-orbits-masses-20261210.csv": "00368041100dc5c49329aae72544c724b018d1e17336153aa7b847f2b58e80aa",
+    "system-orbits-rows-20261210.adql": "08e6ca63a9dffbfa61dc994490a99810a89d779ff85401fedb74f73274c09b99",
+    "system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062"
+  },
+  "issueLists": {
+    "url": "https://www.cosmos.esa.int/web/gaia/dr4-known-issues",
+    "files": {
+      "esbxtoReject.csv": "32b21420d2f59aee8556a12badd1641335f1db91ef3b99ceeb7333857562b73d",
+      "esbxtoSwap.csv": "33d91b652d4a73f511a388544e51191d3bf32143b97e2df5dc33aaccd81f8509"
+    }
+  }
+}

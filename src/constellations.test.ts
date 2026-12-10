@@ -1,16 +1,25 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { constellationSlug } from './explore-page'
 import { equatorialToGalacticPc, type Star } from './catalog-model'
 import { constellationCardAvailable, constellationStarObjects, loadConstellationChart, objectSkyPosition, projectConstellationPosition, type ConstellationChart } from './constellations'
 import culture from '../catalog-work/western-constellation-stars/stellarium-western-index.json'
 import { completeCatalogCompanions } from './stellar-companions'
 import { catalogMeasurement, missingCatalogMeasurements } from './catalog-source'
+import { withReadableSources } from '../scripts/source-text'
 import { luminosityCardAvailable } from './luminosity-properties'
 import { parseStarCatalog } from './catalog'
 import { starComponentIdentity } from './star-systems'
+import { knownMass } from './stellar-mass'
+import { supplementMasses } from './stellar-observations'
 import westernCsv from './data/catalogs/western-constellation-stars/stars.csv?raw'
 
 const constellationStarObject = (figure: ConstellationChart['stars'][number], objects: readonly Star[]) =>
   constellationStarObjects({ stars: [figure] } as ConstellationChart, objects).get(figure.hip)!
+
+// Shipped charts drop the repository paths and checksums of their sources.
+const authoredSources = (name: string) => (JSON.parse(readFileSync(new URL(`./data/constellations/${constellationSlug(name)}.json`, import.meta.url), 'utf8')) as
+  { sources: { label: string; path: string; sha256: string; inputs?: { path: string }[] }[] }).sources
 
 const object = (overrides: Partial<Star> = {}): Star => ({
   type: 'star', id: 'sirius-a', name: 'Sirius A', constellation: 'Canis Major', spectral_type: 'A1V',
@@ -74,7 +83,7 @@ describe('all 88 constellation charts', () => {
         expect(Number.isFinite(projected!.x) && Number.isFinite(projected!.y), name).toBe(true)
       }
       expect(chart.boundaries.every((boundary) => culture.constellations.some((neighbor) => neighbor.common_name.native === boundary.neighbor))).toBe(true)
-      expect(chart.sources.every((source) => /^[a-f0-9]{64}$/.test(source.sha256))).toBe(true)
+      expect(authoredSources(chart.name).every((source) => /^[a-f0-9]{64}$/.test(source.sha256))).toBe(true)
     }
   })
 
@@ -91,8 +100,8 @@ describe('all 88 constellation charts', () => {
 
   it('keeps unloaded chart science consistent with the current catalog for every figure star', async () => {
     const canonical = (id: string) => starComponentIdentity(id)?.canonicalStarId ?? id
-    const current = new Map(completeCatalogCompanions(parseStarCatalog(westernCsv))
-      .map((star) => [canonical(star.id), star]))
+    const current = new Map(supplementMasses(completeCatalogCompanions(parseStarCatalog(westernCsv)))
+      .map((star) => [canonical(star.id), JSON.parse(JSON.stringify(withReadableSources(star))) as Star]))
     const fields = ['temperature_k', 'mass_solar', 'radius_solar', 'luminosity_solar',
       'metallicity_dex', 'metallicity_kind', 'age_gyr', 'absolute_mag', 'spectral_type',
       'x_pc', 'y_pc', 'z_pc', 'vx_kms', 'vy_kms', 'vz_kms', 'raw_astrometry'] as const
@@ -104,6 +113,7 @@ describe('all 88 constellation charts', () => {
         expect(expected, `${chart.name}/${vertex.hip}`).toBeDefined()
         for (const field of fields) expect(unloaded.get(vertex.hip)?.[field], `${chart.name}/${vertex.hip}/${field}`)
           .toEqual(expected[field])
+        expect(knownMass(unloaded.get(vertex.hip)!), `${chart.name}/${vertex.hip}/model mass`).toBe(knownMass(expected))
       }
     }
   })
@@ -135,7 +145,7 @@ describe('all 88 constellation charts', () => {
       expect(boundary.points.every((point) => point.ra_deg > 90 && point.ra_deg < 113 && point.dec_deg > -34 && point.dec_deg < -10)).toBe(true)
     }
     expect(chart.boundaries.flatMap((border) => border.points)).toContainEqual({ ra_deg: 111.973399, dec_deg: -11.2521448 })
-    expect(chart.sources.find((source) => source.label.includes('boundaries'))?.path).toContain('boundaries-j2000')
+    expect(authoredSources(chart.name).find((source) => source.label.includes('boundaries'))?.path).toContain('boundaries-j2000')
   })
 
   it('selects the exact Sirius component and reuses Hipparcos aliases across catalogs', async () => {
@@ -193,7 +203,7 @@ describe('all 88 constellation charts', () => {
     }
     expect(contains(219.85892215, -60.83163195)).toBe(true) // Alpha Centauri.
     expect(contains(186.65, -63.10)).toBe(false) // Acrux, inside the Crux notch.
-    expect(chart!.sources.at(-1)!.inputs?.[0]!.path).toContain('boundary-contours-b1875')
+    expect(authoredSources(chart!.name).at(-1)!.inputs?.[0]!.path).toContain('boundary-contours-b1875')
   })
 
   it('caches small figure matches per catalog while preserving Centaurus component identities', async () => {

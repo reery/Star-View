@@ -71,7 +71,7 @@
         "vy_kms": -21.659887,
         "vz_kms": -18.757994,
         "temperature_k": 4571.0,
-        "mass_solar": 1.54,
+        "mass_solar": null,
         "luminosity_solar": 77.62379241326873,
         "radius_solar": 12.02264434617413,
         "metallicity_dex": -0.03,
@@ -102,6 +102,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.54,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -120,7 +126,7 @@
         "vy_kms": -3.366827,
         "vz_kms": -10.198999,
         "temperature_k": 12023.0,
-        "mass_solar": 2.89,
+        "mass_solar": null,
         "luminosity_solar": 77.91791553029583,
         "radius_solar": 2.041737944669529,
         "metallicity_dex": 0.1827,
@@ -151,6 +157,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.89,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     }
@@ -696,7 +708,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -1,0 +1,45 @@
+{
+  "adopted": {
+    "casagrande-2011": 129,
+    "david-2015": 89,
+    "gaia-dr4-photometric": 496,
+    "gaia-dr4-spectroscopic": 990,
+    "hohle-2010": 67,
+    "hon-2021": 663,
+    "tetzlaff-2011": 506,
+    "zorec-2012": 112
+  },
+  "replacedModelMasses": 196,
+  "withheld": {
+    "no source passes its quality limits": 624,
+    "no validated source for this spectral class": 943,
+    "not in any source": 1186,
+    "sources disagree by over 35 percent": 23,
+    "unresolved binary": 475
+  },
+  "disagreements": [
+    "cns5-1793",
+    "hd-165189",
+    "hip-102395",
+    "hip-105228",
+    "hip-107374",
+    "hip-114382",
+    "hip-117105",
+    "hip-26594",
+    "hip-2789",
+    "hip-42624",
+    "hip-43620",
+    "hip-45493",
+    "hip-50044",
+    "hip-55084",
+    "hip-60417",
+    "hip-61951",
+    "hip-7535",
+    "hip-79420",
+    "hip-84401",
+    "hip-85839",
+    "hip-88290",
+    "hip-95477",
+    "hip-99738"
+  ]
+}

@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,11 @@ def dr4_replaced(identifier):
     """Values that reviewed Gaia DR4 adoptions replaced. Provenance keeps them; the parallax adoption came first."""
     record = next(r for r in json.loads((ROOT / "src/data/catalogs/nearest-100/provenance.json").read_text())["objects"] if r["id"] == identifier)
     return {**record.get("gaiaDr4RadialVelocity", {}).get("previousValues", {}), **record.get("gaiaDr4Parallax", {}).get("previousValues", {})}
+
+
+def without_astropy_version(field):
+    """The constellation is recomputed with the astropy version of requirements.txt."""
+    return {**field, "sourceRefs": [re.sub(r"^astropy:[\d.]+:", "astropy:", reference) for reference in field["sourceRefs"]]}
 
 
 def as_number(value):
@@ -60,7 +66,7 @@ class EiCncTests(unittest.TestCase):
                             self.assertEqual(replaced.get(field, row[field]), value, field)
                     for field, value in previous[identifier]["provenance"].get("fields", {}).items():
                         if field not in {"mass_solar", "radius_solar", "luminosity_solar"}:
-                            self.assertEqual(provenance[identifier]["fields"][field], value, field)
+                            self.assertEqual(without_astropy_version(provenance[identifier]["fields"][field]), without_astropy_version(value), field)
 
     def test_effective_components_keep_photometry_motion_and_other_physical_data(self):
         for identifier, previous in self.review["previousEffectiveComponents"].items():

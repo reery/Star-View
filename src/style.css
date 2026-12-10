@@ -839,7 +839,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .object-database-table td[data-column="name"], .object-database-table th[data-column="name"] { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); }
 .object-database-table th[data-column="name"] { z-index: 3; }
 .object-database-table td[data-column="planets"], .object-database-table td[data-column="distance"], .object-database-table td[data-column="temperature"], .object-database-table td[data-column="luminosity"], .object-database-table td[data-column="mass"], .object-database-table td[data-column="radius"], .object-database-table td[data-column="metallicity"], .object-database-table td[data-column="age"], .object-database-table td[data-column="absolute"], .object-database-table td[data-column="apparent"] { text-align: right; }
-.object-database-table td.is-unavailable { color: var(--muted); }
+.object-database-table :is(td.is-unavailable, td.unresolved-measurement) { color: var(--muted); }
 .object-database-table td[data-column="info"] { text-align: center; }
 .object-info-dot { display: inline-block; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .is-unavailable > .object-info-dot { background: transparent; }
@@ -1174,7 +1174,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .panel-heading #constellation-info-toggle { right: 175px; border-radius: 0; }
 .panel-heading #constellation-grid { right: 131px; border-radius: 0; }
 .panel-heading #constellation-magnify { right: 87px; border-radius: 0; }
-.constellation-chart { position: relative; margin: 0; background: #090b10; }
+/* Isolated, so the star canvas blends with the chart alone: blending beyond it would cost the card's glass its blur in Chrome. */
+.constellation-chart { position: relative; isolation: isolate; margin: 0; background: #090b10; }
 .constellation-chart > svg { position: relative; width: 100%; height: auto; }
 .constellation-star-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
 .constellation-line { stroke: var(--muted); stroke-width: 1; stroke-opacity: 0.55; }
@@ -1391,7 +1392,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .luminosity-flux-row { grid-template-columns: minmax(0, 1fr) fit-content(56%); gap: 8px; padding-bottom: 0; }
 .luminosity-flux-row .mass-metric-ratio { grid-row: 1; }
 .luminosity-flux-copy { display: flex; align-items: center; gap: 8px; }
-.luminosity-flux-copy canvas { display: block; width: 32px; height: 32px; flex: 0 0 32px; mix-blend-mode: screen; pointer-events: none; }
+.luminosity-flux-copy canvas { display: block; width: 32px; height: 32px; flex: 0 0 32px; pointer-events: none; }
 .luminosity-distance-bar { margin: 14px 0 0; }
 .luminosity-flux-au { width: var(--luminosity-flux-au-position); opacity: 0.28; }
 .luminosity-flux-near { width: var(--luminosity-flux-near-position); }
@@ -2314,7 +2315,7 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 /* A sideways step: the frame and heading row stay while what they hold is exchanged. The neighbouring card shows just its heading contents over the row, and stays `hidden` to the app until the step commits. */
 .is-step-part { will-change: transform, opacity; }
 .dock-card.object-type-card.is-stepping { overflow: hidden; }
-.dock-card.object-type-card.is-step-peek { z-index: 2; display: block !important; max-height: none; overflow: hidden; pointer-events: none; background: none; border-color: transparent; box-shadow: none; }
+.dock-card.object-type-card.is-step-peek { z-index: 2; display: block !important; max-height: none; overflow: hidden; pointer-events: none; background: none; border-color: transparent; border-radius: var(--card-radius) var(--card-radius) 0 0; box-shadow: none; }
 .is-step-peek > :not(.panel-heading) { display: none !important; }
 .dock-card.is-step-peek > .panel-heading { background: none; border-bottom-color: transparent; }
 .dock-card.is-step-peek > .panel-heading::after { content: none !important; }

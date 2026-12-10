@@ -4,6 +4,7 @@ import { catalogMeasurement, catalogSourceFor } from './catalog-source'
 import { formatNumber, measurement, MISSING_VALUE, quantity } from './format'
 import { superscript } from './planet-value'
 import { planetCountForStar } from './planetary-systems'
+import { massModel } from './stellar-mass'
 import { spaceMotionForStar } from './space-motion'
 import { wavelengthBandData, type MeasuredEntry, type WavelengthBandId } from './wavelength-vision'
 
@@ -83,9 +84,9 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
 
   source('luminosity', 'luminosity_solar', (value) => quantity(value, 'L☉', 1))
   const massRange = star.mass_solar === null ? observations?.mass_range : undefined
-  const massModel = star.mass_solar === null ? compact?.mass_model ?? observations?.mass_model : undefined
+  const modelledMass = massModel(star)
   if (massRange) set('mass', modelRange(massRange.min_jupiter, massRange.max_jupiter, 'M♃'), `${massRange.reference}. ${massRange.scope}`, 'Mass (model)')
-  else if (massModel) values.mass = { text: quantity(massModel.value_solar, 'M☉', 2), unresolved: true, label: 'Mass (model)' }
+  else if (modelledMass) values.mass = { text: quantity(modelledMass.value_solar, 'M☉', 2), unresolved: true, label: 'Mass (model)' }
   else source('mass', 'mass_solar', (value) => compact ? measurement(value, compact.mass_error_solar, 'M☉', compactMassDigits(compact.mass_error_solar)) : quantity(value, 'M☉', 1), 'Mass')
   const radiusRange = star.radius_solar === null ? observations?.radius_range : undefined
   if (radiusRange) set('radius', modelRange(radiusRange.min_jupiter, radiusRange.max_jupiter, 'R♃'), radiusRange.summary, 'Radius (model)')

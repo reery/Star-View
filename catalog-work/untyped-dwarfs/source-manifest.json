@@ -1,0 +1,47 @@
+{
+  "checksumsSha256": {
+    "evidence.csv": "7ea4bf6be300d6fc5395ca33a935b0cb5f2453a9994fda3f765f9b0d16ce3611"
+  },
+  "identityPolicy": "Exact Gaia DR3 source identifiers of the nearby catalogs; DR4 sources from gaiadr4.dr3_neighbourhood rows with probable_match; neighbours are every other Gaia DR3 source within 5 arcsec of the target position",
+  "retrieved": "2026-12-10",
+  "rowCounts": {
+    "evidence": 448
+  },
+  "schemaVersion": 1,
+  "scope": "Single nearest-1000 and nearest-5000 stars without a spectral type or a mass on 2026-12-10, with one clean 2MASS Ks source and M_Ks 4.5-10.5. Brightest neighbour only.",
+  "sources": {
+    "gaia-dr3": {
+      "release": "DR3",
+      "tables": [
+        "gaiadr3.gaia_source"
+      ],
+      "columns": [
+        "phot_g_mean_mag",
+        "parallax"
+      ],
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaia-dr4": {
+      "release": "DR4",
+      "tables": [
+        "gaiadr4.dr3_neighbourhood",
+        "gaiadr4.gaia_source",
+        "gaiadr4.nss_multiplicity",
+        "gaiadr4.nss_acceleration_astro",
+        "gaiadr4.nss_two_body_orbit",
+        "gaiadr4.nss_multiple_orbits",
+        "gaiadr4.nss_vim_fl",
+        "gaiadr4.nss_non_linear_spectro",
+        "gaiadr4.nss_resolved_pair",
+        "gaiadr4.nss_masses",
+        "gaiadr4.rvs_two_body_orbit"
+      ],
+      "columns": [
+        "ruwe",
+        "ipd_frac_multi_peak",
+        "rv_assumed_sb2"
+      ],
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    }
+  }
+}

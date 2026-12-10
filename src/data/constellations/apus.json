@@ -15,19 +15,19 @@
       "magnitude_v": 3.83,
       "bayer": "α",
       "object": {
-        "x_pc": 90.485381497,
-        "y_pc": -113.785426133,
-        "z_pc": -45.701940289,
-        "vx_kms": -8.472185,
-        "vy_kms": -3.239925,
-        "vz_kms": -8.374117,
+        "x_pc": 90.176373731,
+        "y_pc": -113.396848667,
+        "z_pc": -45.545868068,
+        "vx_kms": -8.443455,
+        "vy_kms": -3.228606,
+        "vz_kms": -8.345417,
         "temperature_k": 4312.0,
         "mass_solar": null,
-        "luminosity_solar": 1148.790943067538,
-        "radius_solar": 60.731729,
+        "luminosity_solar": 1140.9580936273128,
+        "radius_solar": 60.52433,
         "metallicity_dex": -0.3,
         "age_gyr": null,
-        "absolute_mag": -2.116814,
+        "absolute_mag": -2.109386,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-72370",
@@ -35,15 +35,15 @@
         "constellation": "Apus",
         "spectral_type": "K3IIICN0.5",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 72370; Stellarium Aps). SIMBAD identity * alf Aps; SIMBAD compiled Johnson V=3.798; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2020A&A...633A..34C).",
+        "notes": "Western constellation line-figure star (HIP 72370; Stellarium Aps). SIMBAD identity * alf Aps; SIMBAD compiled Johnson V=3.798; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2020A&A...633A..34C). Parallax: reviewed Gaia DR4 value, replacing 6.5509 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 72370"
         ],
         "raw_astrometry": {
           "ra_deg": 221.96546289704744,
           "dec_deg": -79.04475355458166,
-          "parallax_mas": 6.5509,
-          "parallax_error_mas": 0.1133,
+          "parallax_mas": 6.5845,
+          "parallax_error_mas": 0.0379,
           "pm_ra_cosdec_masyr": -5.133,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -16.299,
@@ -51,7 +51,7 @@
           "radial_velocity_kms": -0.1,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5773473920382493440 (all_source_astrometry; corrected by tentative_parallax_bias -0.0591 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -71,7 +71,7 @@
         "vy_kms": -27.593539,
         "vz_kms": 8.469677,
         "temperature_k": 5012.0,
-        "mass_solar": 2.31,
+        "mass_solar": null,
         "luminosity_solar": 60.822251490992265,
         "radius_solar": 11.220184543019636,
         "metallicity_dex": 0.09,
@@ -102,6 +102,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.31,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -120,7 +126,7 @@
         "vy_kms": -51.979111,
         "vz_kms": 13.428009,
         "temperature_k": 4677.0,
-        "mass_solar": 1.76,
+        "mass_solar": null,
         "luminosity_solar": 51.827969,
         "radius_solar": 10.964781961431852,
         "metallicity_dex": -0.03,
@@ -151,6 +157,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.76,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     }
@@ -934,7 +946,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

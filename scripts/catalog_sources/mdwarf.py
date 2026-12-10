@@ -5,7 +5,7 @@ import io
 import json
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +30,16 @@ MANN2015_RANGE = (4.6, 9.8)
 # Spectral subclass numbers: K5 = -5, K7 = -3, M0 = 0, M9.5 = 9.5.
 SUPPLEMENT_SPECTRAL_RANGE = (-5.0, 9.5)
 MANN2015_SPECTRAL_RANGE = (-3.0, 7.0)
+# Stars without a spectral type must look like single main-sequence dwarfs instead (frozen Gaia evidence).
+UNTYPED_DWARFS = "untyped-dwarfs"
+# M_Ks of the dwarf sequence at G-Ks, highest power first: fit to 1,342 nearby stars with K5-M9.5 types, G-Ks 2.3-6.0.
+DWARF_SEQUENCE = (0.070615, -1.2435, 8.1026, -23.766, 31.665, -11.008)
+# An equal pair lies 0.75 mag above the sequence; subdwarfs lie below it.
+SEQUENCE_OFFSET_RANGE = (-0.75, 1.0)
+MAX_RUWE = 1.4
+MAX_MULTI_PEAK_PERCENT = 2
+NEIGHBOUR_DELTA_G = 2.5
+COMPANION_DELTA_G = 5.0
 BLEND_RADIUS_ARCSEC = 5.0
 DISTANCE_TOLERANCE = 0.05
 BLEND_EPOCH = 2016.0
@@ -170,6 +180,7 @@ class Supplements:
     manifest_sha256: str
     cifuentes_claims: dict[str, int]
     twomass_claims: dict[str, int]
+    untyped: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def cifuentes_candidates(self, entry: dict[str, str]) -> dict[str, tuple[NormalizedSourceRecord, str]]:
         candidates = {}
@@ -180,6 +191,35 @@ class Supplements:
             record = self.cifuentes_by_karmn[entry["karmn"]]
             candidates[record.identity.source_record_id] = (record, "Karmn")
         return candidates
+
+
+def load_untyped(folder: Path) -> dict[str, dict[str, str]]:
+    manifest = json.loads((folder / "source-manifest.json").read_text())
+    verify_sha256(folder / "evidence.csv", manifest["checksumsSha256"]["evidence.csv"])
+    return {row["star_view_id"]: row for row in csv.DictReader(io.StringIO((folder / "evidence.csv").read_text()))}
+
+
+def sequence_offset(evidence: dict[str, str], ks_mag: float, absolute_ks: float) -> float:
+    return absolute_ks - float(np.polyval(DWARF_SEQUENCE, float(evidence["g_mag"]) - ks_mag))
+
+
+def untyped_rejection(evidence: dict[str, str], offset: float, distance_pc: float) -> str | None:
+    """Why a star without a spectral type may not be a single K5-M9.5 dwarf, or None."""
+    if evidence["dr4_nss_tables"]:
+        return "Gaia DR4 binary or orbit solution"
+    if not evidence["dr4_ruwe"] or float(evidence["dr4_ruwe"]) > MAX_RUWE:
+        return f"Gaia DR4 RUWE missing or above {MAX_RUWE:g}"
+    if float(evidence["dr4_ipd_frac_multi_peak"] or 0) > MAX_MULTI_PEAK_PERCENT or evidence["dr4_rv_assumed_sb2"] == "true":
+        return "Gaia DR4 double image or double-lined spectrum"
+    if evidence["neighbour_delta_g"]:
+        delta, parallax = float(evidence["neighbour_delta_g"]), float(evidence["neighbour_parallax_mas"] or 0)
+        if delta < NEIGHBOUR_DELTA_G or delta < COMPANION_DELTA_G and abs(parallax * distance_pc / 1000 - 1) < 0.1:
+            return f"Bright or companion Gaia source within {BLEND_RADIUS_ARCSEC:g} arcsec; Ks may be blended"
+    if offset < SEQUENCE_OFFSET_RANGE[0]:
+        return "Too bright for its G-Ks colour; possible unresolved pair or young star"
+    if offset > SEQUENCE_OFFSET_RANGE[1]:
+        return "Too faint for its G-Ks colour; possible subdwarf"
+    return None
 
 
 def load_supplements(folder: Path, cns5_path: Path, extension: Path | None = None) -> Supplements:
@@ -209,7 +249,7 @@ def load_supplements(folder: Path, cns5_path: Path, extension: Path | None = Non
     supplements = Supplements(
         crossmatch, by_karmn, by_dr2, twomass,
         blended_cns5_ids(cns5_path, {row["cns5_id"] for row in crossmatch.values() if row["cns5_id"]}),
-        sha256(folder / "source-manifest.json"), {}, {},
+        sha256(folder / "source-manifest.json"), {}, {}, load_untyped(folder.parent / UNTYPED_DWARFS),
     )
     for entry in crossmatch.values():
         for karmn in supplements.cifuentes_candidates(entry):
@@ -225,7 +265,8 @@ def supplement_observations(context: RowContext, supplements: Supplements) -> tu
         return [], None
     audit: dict[str, Any] = {"identity": {key: value for key, value in entry.items() if key != "star_view_id" and value}}
     subclass = dwarf_subclass(context.spectral_type)
-    if context.object_type not in {"star", "brown_dwarf"} or subclass is None or not SUPPLEMENT_SPECTRAL_RANGE[0] <= subclass <= SUPPLEMENT_SPECTRAL_RANGE[1]:
+    untyped = context.object_type == "star" and not context.spectral_type and context.star_view_id in supplements.untyped
+    if not untyped and (context.object_type not in {"star", "brown_dwarf"} or subclass is None or not SUPPLEMENT_SPECTRAL_RANGE[0] <= subclass <= SUPPLEMENT_SPECTRAL_RANGE[1]):
         audit["eligibility"] = "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied."
         return [], audit
     observations: list[PhysicalObservation] = []
@@ -258,7 +299,7 @@ def supplement_observations(context: RowContext, supplements: Supplements) -> tu
     return observations, audit
 
 
-def _mann_observations(context: RowContext, supplements: Supplements, entry: dict[str, str], subclass: float, cifuentes_flags: set[str], observations: list[PhysicalObservation]) -> dict[str, Any]:
+def _mann_observations(context: RowContext, supplements: Supplements, entry: dict[str, str], subclass: float | None, cifuentes_flags: set[str], observations: list[PhysicalObservation]) -> dict[str, Any]:
     designation = entry["twomass"]
     photometry = supplements.twomass.get(designation) if designation else None
     reason = None
@@ -282,13 +323,20 @@ def _mann_observations(context: RowContext, supplements: Supplements, entry: dic
     sigma = absolute_ks_sigma(photometry["ks_error_mag"], context.parallax_fraction_error)
     flags = (f"2MASS Q={photometry['quality_flags']} B={photometry['blend_flags']} C={photometry['contamination_flags']}", f"MKs={absolute_ks:.4f}+/-{sigma:.4f}")
     audit: dict[str, Any] = {"twomass": designation, "ksMag": photometry["ks_mag"], "ksErrorMag": photometry["ks_error_mag"], "absoluteKs": round(absolute_ks, 4), "absoluteKsError": round(sigma, 4), "fields": [], "reasons": []}
+    if subclass is None:
+        # No spectral type: the colour and Gaia DR4 evidence replace it.
+        evidence = supplements.untyped[context.star_view_id]
+        offset = sequence_offset(evidence, photometry["ks_mag"], absolute_ks)
+        audit["untypedDwarf"] = {"sequenceOffsetMag": round(offset, 3), "gaiaDr4Id": evidence["gaia_dr4"], "gaiaDr4Ruwe": evidence["dr4_ruwe"] or None}
+        if reason := untyped_rejection(evidence, offset, context.distance_pc):
+            return {**audit, "status": "withheld", "reasons": [reason]}
     if MANN2019_RANGE[0] <= absolute_ks <= MANN2019_RANGE[1]:
         mass, error = mann2019_mass(absolute_ks, sigma)
         observations.append(PhysicalObservation("mann-2019", designation, "mass_solar", round(mass, 4), round(error, 4), "empirical-relation", MANN2019_REFERENCE, flags))
         audit["fields"].append("mass_solar")
     else:
         audit["reasons"].append(f"M_Ks outside Mann 2019 range {MANN2019_RANGE[0]:g}-{MANN2019_RANGE[1]:g}")
-    if not MANN2015_SPECTRAL_RANGE[0] <= subclass <= MANN2015_SPECTRAL_RANGE[1]:
+    if subclass is not None and not MANN2015_SPECTRAL_RANGE[0] <= subclass <= MANN2015_SPECTRAL_RANGE[1]:
         audit["reasons"].append("Spectral type outside Mann 2015 K7-M7 calibration")
     elif not MANN2015_RANGE[0] <= absolute_ks <= MANN2015_RANGE[1]:
         audit["reasons"].append(f"M_Ks outside Mann 2015 range {MANN2015_RANGE[0]:g}-{MANN2015_RANGE[1]:g}")

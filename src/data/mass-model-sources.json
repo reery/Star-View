@@ -1,0 +1,232 @@
+{
+  "allende-prieto-1999": {
+    "reference": "Allende Prieto & Lambert 1999, A&A 352, 555",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/1999A%26A...352..555A/abstract",
+    "scope": "Read from stellar-evolution models that match the star's colour and Hipparcos brightness."
+  },
+  "gaia-dr3-flame": {
+    "reference": "Gaia DR3 FLAME (Creevey et al. 2023, A&A 674, A26)",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2023A%26A...674A..26C/abstract",
+    "scope": "Read from stellar-evolution models that match Gaia's luminosity and temperature, assuming a Sun-like composition."
+  },
+  "hohle-2010": {
+    "reference": "Hohle et al. 2010, AN 331, 349",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2010AN....331..349H/abstract",
+    "scope": "Median of several sets of stellar-evolution models that match the star's luminosity and temperature."
+  },
+  "tetzlaff-2011": {
+    "reference": "Tetzlaff et al. 2011, MNRAS 410, 190",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.410..190T/abstract",
+    "scope": "Median of several sets of stellar-evolution models that match the star's luminosity and temperature."
+  },
+  "zorec-2012": {
+    "reference": "Zorec & Royer 2012, A&A 537, A120",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2012A%26A...537A.120Z/abstract",
+    "scope": "Read from stellar-evolution models that match the star's luminosity and temperature."
+  },
+  "david-2015": {
+    "reference": "David & Hillenbrand 2015, ApJ 804, 146",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804..146D/abstract",
+    "scope": "Read from stellar-evolution models of Sun-like composition that match the star's temperature and surface gravity."
+  },
+  "stock-2018": {
+    "reference": "Stock et al. 2018, A&A 616, A33",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...616A..33S/abstract",
+    "scope": "Most likely mass among stellar-evolution models of giants. It depends on the star's evolutionary stage."
+  },
+  "charbonnel-2020": {
+    "reference": "Charbonnel et al. 2020, A&A 633, A34",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...633A..34C/abstract",
+    "scope": "Most likely mass among stellar-evolution models. It depends on the star's evolutionary stage and distance."
+  },
+  "white-2017": {
+    "reference": "White et al. 2017, MNRAS 471, 2882",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2017MNRAS.471.2882W/abstract",
+    "scope": "Model mass compiled for the bright stars of the Pleiades."
+  },
+  "sanghi-2023": {
+    "reference": "Sanghi et al. 2023, ApJ 959, 63",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2023ApJ...959...63S/abstract",
+    "scope": "Read from models of cooling brown dwarfs. It depends on an assumed range of ages, so the uncertainty can be large."
+  },
+  "filippazzo-2015": {
+    "reference": "Filippazzo et al. 2015, ApJ 810, 158",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2015ApJ...810..158F/abstract",
+    "scope": "Read from models of cooling brown dwarfs. It depends on an assumed range of ages."
+  },
+  "dupuy-liu-2017": {
+    "reference": "Dupuy & Liu 2017, ApJS 231, 15",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2017ApJS..231...15D/abstract",
+    "scope": "The pair's total mass is measured from its orbit, but the split between the two comes from models of cooling brown dwarfs."
+  },
+  "fontanive-2023": {
+    "reference": "Fontanive et al. 2023, MNRAS 526, 1783",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2023MNRAS.526.1783F/abstract",
+    "scope": "Read from models of cooling brown dwarfs. It depends on an assumed range of ages."
+  },
+  "baines-2012": {
+    "reference": "Baines & Armstrong 2012, ApJ 744, 138",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...744..138B/abstract",
+    "scope": "Read from stellar-evolution models that match the star's measured size and temperature."
+  },
+  "carvalho-silva-2025": {
+    "reference": "Carvalho-Silva et al. 2025, ApJL 983, L31",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...983L..31C/abstract",
+    "scope": "Read from stellar-evolution models that match the star's spectrum, distance and brightness."
+  },
+  "bale-2025": {
+    "reference": "Bale et al. 2025, A&A 703, A128",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2025A%26A...703A.128B/abstract",
+    "scope": "Read from stellar-evolution models that match the spectrum of the brighter star."
+  },
+  "bazot-2018": {
+    "reference": "Bazot et al. 2018, A&A 619, A172",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...619A.172B/abstract",
+    "scope": "Best fit of stellar-evolution models to the star's vibrations, measured size and brightness."
+  },
+  "zhao-2009": {
+    "reference": "Zhao et al. 2009, ApJ 701, 209",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2009ApJ...701..209Z/abstract",
+    "scope": "Read from a model of the fast-spinning star fitted to interferometry."
+  },
+  "che-2011": {
+    "reference": "Che et al. 2011, as adopted by Zwintz et al. 2020",
+    "source_url": "https://arxiv.org/abs/2009.04784",
+    "scope": "Read from a model of the fast-spinning star fitted to interferometry."
+  },
+  "cheng-2025": {
+    "reference": "Cheng et al. 2025, Nature 641, 853",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2025Natur.641..853C/abstract",
+    "scope": "Published model value for the primary star."
+  },
+  "ramirez-2014": {
+    "reference": "Ramírez et al. 2014, A&A 561, A7",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...561A...7R/abstract",
+    "scope": "Read from stellar-evolution models that match the star's spectrum."
+  },
+  "dyachenko-2024": {
+    "reference": "Dyachenko et al. 2024, Astrophysical Bulletin 79, 445",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2024AstBu..79..445D/abstract",
+    "scope": "Read from stellar-evolution models. Only the pair's total mass is measured."
+  },
+  "massarotti-2008": {
+    "reference": "Massarotti et al. 2008, AJ 135, 209",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2008AJ....135..209M/abstract",
+    "scope": "Read from stellar-evolution models of giants, to about 0.1 M☉."
+  },
+  "wittkowski-2004": {
+    "reference": "Wittkowski et al. 2004, A&A 413, 711",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2004A%26A...413..711W/abstract",
+    "scope": "Read from stellar-evolution models that match the star's measured size and temperature."
+  },
+  "luck-2015": {
+    "reference": "Luck 2015, AJ 150, 88",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2015AJ....150...88L/abstract",
+    "scope": "Mean of several sets of stellar-evolution models that match the giant's luminosity and temperature."
+  },
+  "marr-2022": {
+    "reference": "Marr et al. 2022, ApJ 928, 145",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2022ApJ...928..145M/abstract",
+    "scope": "Read from a model of the fast-spinning star and its disk."
+  },
+  "hubrig-2008": {
+    "reference": "Hubrig et al. 2008, A&A 488, 287",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2008A%26A...488..287H/abstract",
+    "scope": "Read from stellar-evolution models that match the star's luminosity and temperature."
+  },
+  "shull-2025": {
+    "reference": "Shull et al. 2025",
+    "source_url": "https://arxiv.org/abs/2508.03800",
+    "scope": "Read from stellar-evolution models that match the star's luminosity and temperature."
+  },
+  "joyce-2020": {
+    "reference": "Joyce et al. 2020, ApJ 902, 63",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2020ApJ...902...63J/abstract",
+    "scope": "Midpoint of the present-day masses that stellar-evolution and pulsation models allow."
+  },
+  "waisberg-katz-2026": {
+    "reference": "Waisberg & Katz 2026",
+    "source_url": "https://arxiv.org/abs/2603.17011",
+    "scope": "Read from stellar-evolution models. Only the pair's total mass is measured."
+  },
+  "miroshnichenko-2013": {
+    "reference": "Miroshnichenko et al. 2013, ApJ 766, 119",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2013ApJ...766..119M/abstract",
+    "scope": "From the orbit combined with stellar-evolution models."
+  },
+  "kervella-2022-achernar": {
+    "reference": "Kervella et al. 2022, A&A 667, A111",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2022A%26A...667A.111K/abstract",
+    "scope": "Read from stellar-evolution models. Only the pair's total mass is measured."
+  },
+  "nieva-przybilla-2014": {
+    "reference": "Nieva & Przybilla 2014, A&A 566, A7",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...566A...7N/abstract",
+    "scope": "Read from stellar-evolution models that match the star's spectrum."
+  },
+  "schertl-2003": {
+    "reference": "Schertl et al. 2003, as listed by GRAVITY Collaboration 2018, A&A 620, A116",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...620A.116G/abstract",
+    "scope": "Approximate mass from the star's brightness and stellar-evolution models."
+  },
+  "guenther-2000": {
+    "reference": "Guenther et al. 2000, ApJ 530, L45",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2000ApJ...530L..45G/abstract",
+    "scope": "Read from stellar models that match the star's pulsations."
+  },
+  "el-badry-2023-bh1": {
+    "reference": "El-Badry et al. 2023",
+    "source_url": "https://arxiv.org/abs/2209.06833",
+    "scope": "Read from stellar-evolution models that match the star's brightness and spectrum."
+  },
+  "gaia-2024-bh3": {
+    "reference": "Gaia Collaboration, Panuzzo et al. 2024",
+    "source_url": "https://arxiv.org/abs/2404.10486",
+    "scope": "Read from stellar-evolution models that match the giant's brightness and colour, assuming its age."
+  },
+  "el-badry-2024-ns1": {
+    "reference": "El-Badry et al. 2024",
+    "source_url": "https://arxiv.org/abs/2402.06722",
+    "scope": "Read from stellar-evolution models that match the star's brightness and spectrum."
+  },
+  "mazeh-2026": {
+    "reference": "Gaia Collaboration, Mazeh et al. 2026",
+    "source_url": "https://arxiv.org/abs/2612.04279",
+    "scope": "Read from stellar-evolution models fitted to Gaia DR4 data."
+  },
+  "burdge-2024": {
+    "reference": "Burdge et al. 2024",
+    "source_url": "https://arxiv.org/abs/2404.03719",
+    "scope": "Read from stellar-evolution models."
+  },
+  "habibi-2017": {
+    "reference": "Habibi et al. 2017, Table 2",
+    "source_url": "https://arxiv.org/abs/1708.06353",
+    "scope": "The star's mass at birth, read from stellar-evolution models."
+  },
+  "wittkowski-2006": {
+    "reference": "Wittkowski et al. 2006, A&A 460, 855",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2006A%26A...460..855W/abstract",
+    "scope": "Read from stellar-evolution models that match the giant's measured size and temperature."
+  },
+  "suffak-2020": {
+    "reference": "Suffak et al. 2020, ApJ 890, 86",
+    "source_url": "https://arxiv.org/abs/2001.04966",
+    "scope": "Best fit of a model of the fast-spinning star and its disk."
+  },
+  "casagrande-2011": {
+    "reference": "Casagrande et al. 2011, A&A 530, A138",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2011A%26A...530A.138C/abstract",
+    "scope": "Read from stellar-evolution models that match the star's temperature, composition and brightness."
+  },
+  "gaia-dr4-spectroscopic": {
+    "reference": "Gaia DR4 FLAME with GSP-Spec inputs",
+    "source_url": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_flame.html",
+    "scope": "Read from stellar-evolution models that match Gaia's spectrum and luminosity. For giants, about one in six is off by more than 30%."
+  },
+  "gaia-dr4-photometric": {
+    "reference": "Gaia DR4 FLAME with GSP-Phot inputs",
+    "source_url": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_flame.html",
+    "scope": "Read from stellar-evolution models that match Gaia's colors and luminosity."
+  }
+}

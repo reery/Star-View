@@ -5,6 +5,7 @@ import { parseObjectIdentities, supplementObjectIdentities } from './designation
 import { parseObjectStats, supplementObjectStats } from './object-stats'
 import { supplementStellarObservations } from './stellar-observations'
 import { completeCatalogCompanions } from './stellar-companions'
+import { withReadableSources } from '../scripts/source-text'
 import type { Star } from './catalog-model'
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -36,7 +37,7 @@ describe('cluster catalog consolidation', () => {
     const identities = parseObjectIdentities(JSON.parse(read('./data/object-designations.json')))
     const stats = parseObjectStats(JSON.parse(read('./data/object-stats.json')))
     const original = supplementStellarObservations(supplementObjectStats(supplementObjectIdentities(cluster, identities), stats))
-    const expected = supplementObjectIdentities(completeCatalogCompanions(original), identities, { preserveAuthoredNames: true })
+    const expected = supplementObjectIdentities(completeCatalogCompanions(original), identities, { preserveAuthoredNames: true }).map(withReadableSources)
     const payload = JSON.parse(read('./data/generated/catalogs/western-constellation-stars.json'))
     const shipped = new Map<string, Star>(payload.stars.map((star: Star) => [star.id, {
       ...star, ...JSON.parse(read(`./data/generated/catalog-details/catalog-detail-${star.catalog_detail_key}.json`)),

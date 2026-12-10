@@ -69,7 +69,8 @@ are recorded in the outputs, `src/data/long-baseline-motion.json` and
   lists several Gaia sources or SB9 orbits, SB9 gives a different period, it is already
   a component of a wider pair, tides should have circularized its orbit, or its velocities
   imply a total mass its spectral class cannot have. Where SB9 also has the orbit, the
-  periods agree (GX Peg, HD 112014, Iota TrA), except 72 Psc, which is held.
+  periods agree (GX Peg, HD 112014, Iota TrA), except 72 Psc, which is held. Nine of these orbits were
+  corrected or withdrawn after Gaia DR4; see "Gaia DR4 orbits (2026-12-10)".
 - **Review lists:** `singleStarOrbits` sorts single stars with a Gaia orbit, and
   `distancesForGaiaDr4` lists Hipparcos and Gaia parallax conflicts for Gaia DR4.
   Neither changes any catalog value.
@@ -97,11 +98,134 @@ primary a white dwarf. Existing ORB6 and composite-spectrum rules author 69 of t
   17 Lep, 19 Lyn, b Gem, S Ant, Zeta Sct and HD 70442.
 
 A component without its own mass opens the Mass card with the retained source value
-that Specs shows, greyed, with the same tooltip. 49 Lib Aa keeps its model mass and no card.
+that Specs shows, greyed, with the same tooltip. A model mass opens the card too (see “Model masses”).
 
 Run `npm run catalog:regenerate` after changing reviewed companion data. It repeats
 the dependent authoring steps until their outputs stop changing, then generates and
 validates the catalogs.
+
+## Model masses (2026-12-10)
+
+A mass read from stellar-evolution tracks, isochrones or brown-dwarf cooling models never ships in
+`mass_solar`. Specs, the Mass card and the object table show it greyed as "Mass (model)"; the graphs,
+paint settings, class samples and orbit tool use it like any other mass (`knownMass` in `src/stellar-mass.ts`).
+
+- **Reviewed sources:** `catalog-work/stellar-masses/mass-methods.json` lists every model source with
+  its citation and tooltip, the statuses that count as measured, and single objects reviewed by hand.
+- **Author script:** `scripts/author-stellar-masses.py` traces each shipped mass to the recorded
+  observation with the same value and writes `src/data/mass-models.json`. A mass with an unknown or
+  contradictory source stops it, so a new source must be reviewed first.
+- **Source rows keep their values.** `supplementMasses` moves the mass during catalog generation,
+  after companion completion. Constellation charts apply the same split.
+- **Stay in `mass_solar`:** orbits, eclipses, lensing, asteroseismic and granulation scaling, surface
+  gravity with radius, and empirical relations (Mann 2019, Cifuentes 2020 and 2025, TIC). White dwarfs stay too:
+  their masses follow from a radius or gravity and the mass–radius relation.
+
+### Red dwarfs without a spectral type (2026-12-10)
+
+The Mann relations normally need a parsed K5–M9.5 type. 504 single nearest-1000 and nearest-5000 stars had
+neither a type nor a mass; 336 of them now have a Mann 2019 mass (0.094–0.557 M☉, typical uncertainty 2.4%)
+and a Mann 2015 radius. 148 radii fill blanks; 188 replace Gaia DR3 FLAME radii (159, kept in
+`physicalObservations`) or radii derived from Gaia luminosity and temperature (29). 17 stars also gain a
+luminosity derived from the new radius and their temperature. Masses count as measured (`empirical-relation`).
+
+- **Evidence:** `catalog-work/untyped-dwarfs/evidence.csv` freezes Gaia DR3 G, the DR4 quality and binary flags
+  and the brightest Gaia DR3 neighbour within 5″ for the 448 stars with one clean 2MASS Ks source and M_Ks 4.5–10.5.
+  Only listed stars are eligible; the rule is `untyped_rejection` in `scripts/catalog_sources/mdwarf.py`.
+- **Dwarf test:** M_Ks must lie between 0.75 mag above and 1.0 mag below the G−Ks sequence of 1,342 nearby
+  K5–M9.5 dwarfs. Applied to 4,202 nearby objects with known types, the colour and DR3 quality limits selected 1,573;
+  22 (1.4%) were not plainly typed K5–M9.5 dwarfs: subdwarfs, K2–K4 dwarfs, unusual type strings and two L0 objects.
+- **Withheld:** 70 with a DR4 binary or orbit solution, 17 with DR4 RUWE above 1.4, 14 too faint for their colour
+  (possible subdwarfs), 5 too bright (possible pairs or young stars), 4 with a double image or spectrum, 2 with a
+  bright neighbour. Another 36 have no unique 2MASS identifier, 14 no clean Ks and 6 lie outside M_Ks 4.5–10.5.
+- **DR4 over DR3:** 43 adopted stars fail the DR3 RUWE or multi-peak limit and pass in DR4, which covers more years.
+- **Limits:** an undetected companion still makes a mass too high, and 56 adopted stars lie over 0.6 mag below the
+  sequence, so a few may be metal-poor beyond the calibrated range.
+
+### New masses (2026-12-10)
+
+The same script fills single stars without a mass from seven frozen tables (`catalog-work/stellar-masses`,
+exact HIP, HD, TIC or Gaia DR3 identifiers) with the rules in `scripts/catalog_sources/mass_candidates.py`.
+It added 2,859 masses and replaced 196 model masses of giants; coverage of stars rose from 32% to 53%.
+
+| Source | Stars | Used for |
+|---|---|---|
+| Hon et al. 2021 (TESS) | 663 | G and K giants, as measured values (equation 1 with the published inputs) |
+| Gaia DR4 FLAME, GSP-Spec inputs | 989 | F, G and K giants up to 2,500 L☉; dwarfs as a last choice |
+| Gaia DR4 FLAME, GSP-Phot inputs | 500 | A–K non-giants, B5 and later |
+| Tetzlaff et al. 2011, Hohle et al. 2010 | 573 | O and B stars, bright giants, supergiants |
+| Casagrande 2011, David 2015, Zorec 2012 | 330 | F–K dwarfs; A and late B stars |
+
+- **Accuracy against 843 TESS giants:** GSP-Spec FLAME +1% (20% scatter, 18% of stars off by over 30%);
+  GSP-Phot FLAME +22%, so it is not used for giants. Against Casagrande, GSP-Phot FLAME of F–K dwarfs is +1% (5% scatter).
+- **Limits:** DR4 flags A = 3 and B = 1 excluded; temperature within 5% and luminosity within 25% of the adopted
+  values; TESS RUWE ≤ 1.4, typical-mass flag and uncertainty ≤ 35% (median 26%); source distance within 10% (Hohle and Tetzlaff 25%).
+- **Withheld:** unresolved binaries, system members, values a review retired, and 23 stars whose sources
+  disagree by over 35%. Counts per reason are in `selection-audit.json`.
+- **Not used:** Kervella et al. 2022 (+59% for giants, −27% against Tetzlaff for hot stars). Recomputing the TESS
+  masses with the adopted temperatures was also rejected: it put 56 giants below 0.8 M☉.
+- **Still missing:** M giants, most companions, and nearby red dwarfs without a spectral type.
+
+### Component values from Gaia DR4, SB9 and SIMBAD (2026-12-10)
+
+`scripts/author-component-fill.py` fills blank fields of multiple-star components from frozen tables in
+`catalog-work/component-fill` and writes `star-systems/reviewed-component-fill.json`, which `author-stellar-companions.py`
+applies through `apply_literature`. It never replaces a value. With the traced masses below it filled 1,354 fields of 682 components; 413 of the 1,247 stars
+without a spectral type, temperature, luminosity, radius or mass now have at least one (153 a value shown normally).
+
+| Source | Fields (components) | Shown |
+|---|---|---|
+| SB9 velocities with a measured inclination | mass (30) | normal |
+| Gaia DR4 `resolved_pair_orbit`; `nss_masses` with both masses from orbits | mass (10; 2) | normal |
+| Mann 2019/2015 with the component's own 2MASS Ks | mass (77), radius (36) | normal |
+| Gaia DR4 GSP-Spec/GSP-Phot/FLAME | temperature (99), luminosity (23), radius (22), [Fe/H] (9) | normal |
+| SIMBAD object of the exact component | spectral type (18), temperature (14), [Fe/H] (22) | normal |
+| V from Gaia G and BP−RP | apparent and absolute magnitude (33) | normal |
+| Gaia DR4 FLAME, F–K stars | mass (78) | greyed |
+| Mean dwarf sequence at the component's M_V | temperature, radius (266 each), mass (260) | greyed |
+
+Existing rules then derived 28 luminosities and 5 class temperatures from the new values.
+
+- **Shared light:** a component's "own" Gaia ID is often the whole pair's. 720 of 2,086 stars with a Gaia ID have a companion
+  within 1″ without a source of its own; they get nothing from Gaia. A companion 2 mag fainter still allows temperature and [Fe/H].
+- **DR3 gaps were not rejections:** of the 315 empty stars with a Gaia ID, 277 have no DR3 temperature at all.
+- **DR4 temperatures** (against spectroscopy of 9,300 single stars): GSP-Spec, calibrated, 1–2% scatter for G–M stars; GSP-Phot
+  1–2.5% for A–G but over 30% off for 24% of M dwarfs. A cool star's luminosity or radius needs both within 5%. With a comparably bright
+  neighbour within 3.5″ a temperature needs the same agreement (63 stars).
+- **Not used:** FLAME masses of dwarfs with BP−RP above 1.3 (10–14% above Mann) and [Fe/H] outside 4,000–7,000 K or with any of the
+  first 13 GSP-Spec flags set.
+- **Dynamical masses:** SB9 needs published velocity errors, a total error of at most 10%, an inclination with a listed error, from ORB6 where it
+  passes Kepler's law within 10% or from DR4, no disagreement over 15% between inclinations or with the visual orbit's total, and masses
+  within a factor 1.3 of the dwarf's type. Against other published masses the DR4-inclination values scatter by 1.7%. Checked against the velocity papers (2026-12-10): the six
+  readable ones give the same minimum masses (GJ 1029, GJ 3612, GJ 1182, HD 23626, HD 144253, HD 149632); EO Psc, Pi1 Cnc, c UMa,
+  16 Psc, HD 16399, HD 47703, Kui, HD 145849 and HD 179094 have no openly readable one. Totals of
+  the adopted `resolved_pair_orbit` pairs agree with the visual orbits within 8%.
+- **Held pairs** with their reasons are in `withheldPairs`, for example Omicron2 Cyg (velocities without errors) and 108 Her.
+  Kui and HD 47703, held on 2026-11-20 for a Kepler mismatch, pass with the current distance or the DR4 inclination.
+- **Main-sequence estimates** go only to stars left without any of the five values, at M_V 4–16. Against known values: temperature 3–4%,
+  radius 7%, mass 8% for single red dwarfs and 11–14% for 19 components. Brighter companions are often evolved. About 9% of typed
+  companions fainter than M_V 10 are white dwarfs, so a few estimates will be wrong. Luminosity and spectral type are not estimated.
+- **Held back:** `nss_masses` with a model primary mass (2 of 10 checks off by over 20%) and its ranges or limits, MSC masses
+  from brightness, type or mass ratio, and the Mann relation with MSC's K magnitudes (origin not recorded).
+- **Rerun:** values of an earlier run count as blank, so the script reproduces its file (`--check`). Run it, then
+  `npm run catalog:regenerate`.
+
+### Masses traced from MSC to their papers (2026-12-10)
+
+`star-systems/reviewed-published-masses.json` holds 89 orbital masses in 40 systems, applied before the automatic fill. They are
+the components that MSC marks as published ("r") in double-lined pairs with an inclination, and SB9 pairs held for velocities
+without errors. Each was read from the cited paper or a newer one: arXiv LaTeX sources or SIMBAD's abstract, hashed per value.
+
+- **MSC is not a substitute for the paper.** 11 values differ by over 3%: f Vel has MSC's evolutionary masses (20.2 and 11.5 M☉)
+  where the orbit gives 16.8 and 9.5, Eta Mus 3.05 for 3.30, and the masses of HD 93206 (QZ Car) Ac1 and Ac2 are swapped.
+- **SB9 velocities are not either.** V Puppis came out at 13.1 and 6.46 M☉ from SB9 and the DR4 inclination; Budding et al. (2021)
+  give 14.0 ± 0.5 and 7.3 ± 0.3. BD+11 2874 came out 15% too heavy (0.589 for 0.510 M☉): its nearly face-on ORB6 orbit lists no
+  inclination error, which the fill now requires. V1010 Oph was 4% too heavy. 64 Psc, UX Ari, V923 Sco, Omega Dra, HD 172088, HD 184467,
+  HD 195987 and Zaniah agreed within 3% and now take their papers' values and uncertainties.
+- **Two papers combined:** Wolf 1051 uses the minimum masses of Baroch et al. (2021) and the later visual inclination (84.2°).
+- **No uncertainty** is recorded where the paper gives none (G 152-50, G 237-78, HD 146836 B, Lambda Tau, Eta Mus, Saclateni).
+- **Held**, with reasons in `held`: Xi Tau, HD 173093 B, HD 196795 (estimates), SU Cyg's companions, H Cen, 55 UMa B, Dabih,
+  Psi Sgr, Delta Lib and eight SB9 pairs without a readable modern paper.
 
 ## 49 Lib binary review (2026-11-06)
 
@@ -838,6 +962,97 @@ which `gaia-dr4/pilot.py` writes from the frozen DR4 rows.
 - **Effect:** the 114 records and seven companions that share a system's distance or motion,
   such as HD 23626 B, HR CMa B and Fang Aa2. Nothing was removed, and preservation passes.
 
+## Gaia DR4 parallaxes of bright stars (2026-12-10)
+
+The remaining adoptable stars of the 2026-12-03 pilot, held until bright-star systematics were checked.
+`gaia-dr4/pilot.py` writes the selection to `gaia-dr4/adopted-parallaxes-20261210.json`; it is applied like
+the earlier ones.
+
+- **Control sample:** 7,982 Hipparcos stars with G < 6.5 that have one probable DR4 match, 6,044 of them with a clean DR4
+  solution (not frozen). The median DR4 − Hipparcos 2007 difference is between −0.16 and −0.04 mas in every magnitude bin.
+  The scatter, 0.5–0.8 mas, does not grow from G 6 to G 2.5, so it comes from Hipparcos.
+- **Adopted: 110 parallaxes for 112 records.** DR4 agrees with the replaced Gaia DR3 value within 3σ and G ≥ 2.5. All of them
+  differ from Hipparcos 2007 by more than 3σ or have no usable comparison. The median error falls to 29% of the old one.
+- **Held: 12.** Gamma Sge A is one of four sources whose DR4 errors are "much too small" (Hernandez et al. 2026,
+  arXiv:2612.03167, section 7.4). Tarazed (G 2.24) is brighter than the control sample can test. Ten stars agree with neither value:
+  Theta Psc, h Eri A, 11 Lyn, 30 Mon, Omega Car, HD 94491, HD 125490, HD 135263, Delta Lup and HD 162496.
+- **Reviewed: 12 stars whose distance moves by more than 5%.** McDonald luminosities follow the distance squared, and interferometric or
+  Stefan–Boltzmann radii follow the distance. HD 190056 keeps its published radius.
+
+  | Star | Distance (pc) | Luminosity (L☉) |
+  |---|---|---|
+  | HD 49331 | 945.5 → 751.5 | 32,717 → 20,668 |
+  | UU Aur | 489.3 → 431.5 | 19,181 → 14,914 |
+  | Fulu | 150.1 → 165.0 | 5,278 → 6,381 |
+  | Pipirima | 177.3 → 161.7 | none |
+  | Delta1 Aps | 191.3 → 207.6 | 3,996 → 4,708 |
+  | Chi Pup | 579.9 → 534.0 | 2,891 → 2,451 |
+  | HD 130942 | 443.8 → 409.1 | none |
+  | HD 51799 | 362.2 → 334.7 | 4,773 → 4,076 |
+  | Apamvatsa | 144.0 → 135.1 | 868 → 764 |
+  | HD 56779 | 282.1 → 297.3 | none |
+  | HD 190056 | 106.6 → 100.9 | 168 → 150 |
+  | Tau Gem A | 120.5 → 114.4 | 328 → 295 |
+
+- **Gaia DR3 FLAME values** at a replaced distance are withheld, as before. Psi2 Lup loses its luminosity and radius this way
+  (kept under `withheldSourceValues`); others now use Stefan–Boltzmann values. 106 Vir gains a model mass (2.01 M☉).
+- **Companions move with their primary:** Gamma Cep B shares A's adoption. Tau Gem B and Epsilon Her Ab take the DR4 value through
+  `reviewed-msc-parallaxes.json`. Five systems had their pins refreshed in `reviewed-constellation-motion.json`; only the
+  parallax, its error, its reference and the velocity changed.
+- **Wording:** a DR4 review now says "differs from Hipparcos 2007 by" above 3σ, not "agrees within".
+
+## Gaia DR4 orbits (2026-12-10)
+
+`gaia-dr4/system-orbits.py` checks every catalog star with one Gaia DR3 ID against the DR4 binary tables, including the `_supp`
+tables that hold mainly bright stars. The report is `gaia-dr4/system-orbits-20261210.json`, and the approved selection
+is `gaia-dr4/adopted-orbits-20261210.json`, which the companion and orbit scripts read. ESA's lists of rejected and
+swapped EclipsingSpectro solutions (DR4 known issues) are applied.
+
+- **Reliability:** DR4 periods were compared with independent SB9 orbits (within 10%, no poor-fit flag). Combined and double-lined solutions agree in
+  95–100% of cases, SB1 in 93%, OrbitalAlternative in 86% and Orbital in 77%; many misses are the outer orbit of a triple.
+- **DR3 double-lined orbits:** where SB9 confirms the DR3 orbit, DR4 repeats 27 of 30. Where SB9 contradicts it, DR4 repeats none of 8, and all 8 fitted
+  poorly in DR3 (goodness of fit above 22). Of the 35 adopted ones, DR4 confirms 18; HD 112014 (SB9), 76 Tau, HD 34557 and HD 38735 (ORB6) have other orbits.
+  - **Orbit replaced (3):** HD 45450 (1.79 → 16.80 days), HD 45983 (13.7 → 1,284 days) and HD 153234 (82.1 → 672.6 days).
+  - **Orbit withdrawn, companion kept (2):** HD 81157 and Mu Cha. DR4 finds only an astrometric orbit (826 and 484 days).
+  - **Companion withdrawn (4):** HD 62226, 4 LMi, HD 115365 and HD 119727. DR4 has no reliable orbit and the DR3 fit was poor (30–48).
+    Their former component records are kept in `reviewed-companion-withdrawals.json`; the catalog rows are unchanged.
+  - **Unchanged until a literature check (4):** 63 And, 110 Tau, Eta1 Dor and c Lup. DR4 has no orbit, but the DR3 fit was good.
+- **New companions (27):** single stars with a double-lined DR4 orbit. Two more are held. Tau1 Aqr's velocities imply at least 47 M☉ for a B9V star, and
+  HD 33541's solution gives an A0V star 8.5 M☉. As for SB9 pairs, values measured for both stars together, such as luminosity and radius, stay on
+  the system and are not given to a component. Ten model masses that assumed a single star are gone.
+- **New orbits for known systems (6):** m Pup (its 2.58 days match MSC's eclipsing 2.57), G Car, Delta Men, HD 24497, V829 Ara and BD+01 1148.
+- **Not adopted:** companions known only from a single-lined (391) or astrometric (433) DR4 orbit.
+
+## Omega Lupi system review (2026-12-10)
+
+Omega Lupi (HIP 76552) shipped as a single K3III star with astrometry and V only. It is now the reviewed pair `omega-lupi`:
+A is `hip-76552`, B is the new record `omega-lupi-b`. Source rows and decisions are frozen in
+`catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json`.
+
+- **Bound pair:** WDS 15381-4234 (HDO 250), 11.61″ at 28° (J2017.5), a projected 757 AU. Kervella et al. 2022 list B as bound (score 0.87;
+  0.82 ± 0.11 km/s against an escape velocity of 2.65 km/s). No orbit is known.
+- **Distance: 65.18 pc for both stars**, from B's Gaia DR4 parallax (15.3411 ± 0.0096 mas after the bias correction, RUWE 1.03), like 16 Sgr. A's own
+  values scatter: DR2 17.41 ± 0.46, DR3 15.28 ± 0.17 (RUWE 1.83), DR4 14.61 ± 0.10 (RUWE 1.32), Hipparcos 14.92 ± 0.27. The previous distance was 65.37 pc.
+- **Motion:** both stars share A's Hipparcos–Gaia long-baseline proper motion and compiled radial velocity.
+
+| Field | A | B |
+|---|---|---|
+| Spectral type | K4.5III, Landi Dessy & Keenan 1966 (was K3III, Houk 1978) | none published |
+| Temperature | 4,112 ± 120 K, FEROS spectrum (AMBRE) | 4,480 K, Gaia DR3 GSP-Phot |
+| [M/H] | +0.13 ± 0.10, same spectrum | blank |
+| Luminosity | 142.6 L☉, Gaia DR4 FLAME 158.96 moved from 68.82 to 65.18 pc | 0.2075 L☉, Gaia DR3 FLAME |
+| Radius | 23.5 R☉, Stefan–Boltzmann | 0.756 R☉, Gaia DR3 FLAME |
+| V | 4.33 (unchanged) | 11.16, measured (Mermilliod 1987) |
+| Mass | 1.49 M☉, greyed, Kervella et al. 2022 | 0.72 M☉, greyed, mean dwarf sequence |
+
+- **DR3 before DR4 for B:** the DR4 fit needs 0.23 mag of extinction at 65 pc and [M/H] = +0.41. The DR3 fit finds 0.06 mag and +0.13, A's measured value.
+- **A's mass is a model value** and uncertain: DR4 FLAME gives 1.0 M☉, but at 68.8 pc, and photometric FLAME masses of giants are not used
+  (see "New masses"). No age is given.
+- **Corrected article:** it said interferometers had measured A's disk at 40 times the Sun's width. The 40 R☉ rests on a wrong parallax of 8.97 mas,
+  and the JMMC catalog of measured diameters has no entry for A. The quoted 3.39 mas would give 23.8 R☉ at 65.18 pc.
+- **Open:** A's proper-motion anomaly (10.8σ) may mean a close, unseen companion. DR4 lists no binary solution. VizieR was unreachable for the
+  CHARM2, JSDC, Bordé and Cohen diameter tables, so the origin of the 3.39 mas is unchecked.
+
 ## System velocity from the adopted distance (2026-12-03)
 
 `sb9_system_motion` (`author-stellar-companions.py`) gave split SB9, Gaia double-lined and
@@ -1363,7 +1578,7 @@ Two frozen sources fill physical properties of K5–M9.5 dwarfs across the defau
 
 **Identity** uses exact identifiers only. The frozen `crossmatch.csv` maps each Star View ID to the 2MASS, CARMENES Karmn and Gaia DR2 aliases in its exact SIMBAD CNS5 record; nearest-100 components that share a CNS5 system record, or have none, use only their 10pc Gaia DR2 identifier. Cifuentes rows match by Karmn or Gaia DR2 primary identifier. An identifier or catalog row claimed by several objects, or a SIMBAD record listing several 2MASS designations, adopts nothing. No positional matching is used.
 
-**Eligibility** requires type `star` or `brown_dwarf` and a parsed K5–M9.5 dwarf spectral type: subdwarfs, giants/subgiants, composite, peculiar-abundance and unparsed types are excluded, as are white dwarfs and L/T/Y objects. `LM*` rows typed as brown dwarfs are eligible on their M spectral type; their type is unchanged. Cifuentes values are withheld for close multiples (`Multiple`), Gaia DR2 RUWE>1.41 (`RUWE`) or when the Cifuentes distance differs from the adopted distance by more than 5%; `Young` withholds only the mass. Mann relations are withheld when the 2MASS Ks quality is not A/B, the blend flag is not 1 or the contamination flag is not 0; when another CNS5 object lies within 5 arcsec after linear propagation to J2016.0; or when Cifuentes flags the star as multiple, RUWE or young. Metallicity is not used as a gate because nearest-1000 metallicities are GSP-Phot estimates.
+**Eligibility** (stars without a spectral type have [their own rule](#red-dwarfs-without-a-spectral-type-2026-12-10)) requires type `star` or `brown_dwarf` and a parsed K5–M9.5 dwarf spectral type: subdwarfs, giants/subgiants, composite, peculiar-abundance and unparsed types are excluded, as are white dwarfs and L/T/Y objects. `LM*` rows typed as brown dwarfs are eligible on their M spectral type; their type is unchanged. Cifuentes values are withheld for close multiples (`Multiple`), Gaia DR2 RUWE>1.41 (`RUWE`) or when the Cifuentes distance differs from the adopted distance by more than 5%; `Young` withholds only the mass. Mann relations are withheld when the 2MASS Ks quality is not A/B, the blend flag is not 1 or the contamination flag is not 0; when another CNS5 object lies within 5 arcsec after linear propagation to J2016.0; or when Cifuentes flags the star as multiple, RUWE or young. Metallicity is not used as a gate because nearest-1000 metallicities are GSP-Phot estimates.
 
 **Precedence** per field is: existing curated value (never overwritten, including class-estimated temperatures) > mass: Mann 2019 > Cifuentes > Gaia FLAME; radius: Cifuentes > Mann 2015 > Gaia FLAME; temperature and luminosity: Cifuentes > Gaia DR3. In nearest-1000 non-override rows, supplements therefore replace Gaia DR3 values; the replaced Gaia observation stays in `physicalObservations`. Each supplemented row appends a source sentence to its notes, and provenance records the identity, per-source audit, withholding reasons and adopted source per field under `physicalSupplements`.
 

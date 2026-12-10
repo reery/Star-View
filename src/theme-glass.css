@@ -13,8 +13,8 @@
 /* Cards: frosted glass. The sky behind shows through blurred, darkened and richer in color. The tint stops inside the rim,
    so the light rim brightens wherever the sky behind it is bright, taking on its color.
    A card that blurs the sky itself hides it from the blurs inside it and leaves the text behind a tooltip sharp, so a card's
-   glass sits on a layer behind its content. Motion and Spaceship scroll as a whole and would scroll the layer away, and a card
-   fading as it is swiped closed would lose the layer's blur, so those are glass themselves, like the tiles without tooltips. */
+   glass sits on a layer behind its content. Motion and Spaceship scroll as a whole and would scroll the layer away, so those are
+   glass themselves, like the tiles without tooltips. */
 :where(:root[data-theme="glass"] .dock-card) { position: relative; }
 :root[data-theme="glass"] :is(.selected-object, .dock-card, .spaceship-hud, .tip-tile, .tutorial-tile, .render-stats) {
   background: none;
@@ -22,19 +22,27 @@
   border-color: #ffffff33 #ffffff24 #ffffff1c;
   box-shadow: 0 18px 48px #00000099;
 }
-:root[data-theme="glass"] :is(.selected-object, .dock-card):not(.time-controls, .spaceship-card, .is-swiping)::before {
+:root[data-theme="glass"] :is(.selected-object, .dock-card):not(.time-controls, .spaceship-card)::before {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 0;
   pointer-events: none;
 }
-:root[data-theme="glass"] :is(.dock-card:is(.time-controls, .spaceship-card, .is-swiping), .spaceship-hud, .tip-tile, .tutorial-tile, .render-stats),
-:root[data-theme="glass"] :is(.selected-object, .dock-card):not(.time-controls, .spaceship-card, .is-swiping)::before {
+:root[data-theme="glass"] :is(.dock-card:is(.time-controls, .spaceship-card), .spaceship-hud, .tip-tile, .tutorial-tile, .render-stats),
+:root[data-theme="glass"] :is(.selected-object, .dock-card):not(.time-controls, .spaceship-card)::before {
   background-color: #0a0b0e8f;
   -webkit-backdrop-filter: blur(24px) saturate(2);
   backdrop-filter: blur(24px) saturate(2);
 }
+/* A sideways step shows two detail cards at once, and only the one underneath is glass: the old card while the next one's heading
+   shows over it, then the blank frame while the next card draws in over that. */
+:root[data-theme="glass"] :is(.is-step-peek, .card-swipe-frame:not([hidden]) ~ .object-type-card) { border-color: transparent; box-shadow: none; }
+:root[data-theme="glass"] :is(.is-step-peek, .card-swipe-frame:not([hidden]) ~ .object-type-card)::before { content: none; }
+/* A card swiped far enough to close dims its content alone: dimmed glass would show the sky behind it unblurred. */
+:root[data-theme="glass"] .dock-card.is-swiping[data-armed] { opacity: 1; }
+:root[data-theme="glass"] .dock-card.is-swiping > * { transition: opacity 120ms ease; }
+:root[data-theme="glass"] .dock-card.is-swiping[data-armed] > * { opacity: 0.6; }
 /* While a swipe retracts the selected object card, its header frosts the content sliding beneath it. A blur thins out at its
    layer's edge, so the layer reaches below the header and is clipped back to it. */
 :root[data-theme="glass"] #object-card-header::before {

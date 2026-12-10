@@ -14,7 +14,7 @@ export interface ConstellationChart {
   stars: ConstellationStar[]
   lines: [number, number][]
   boundaries: { neighbor: string; neighbor_abbreviation: string; points: SkyPosition[] }[]
-  sources: { label: string; url: string; path: string; sha256: string; inputs?: { path: string; sha256: string }[] }[]
+  sources: { label: string; url: string }[]
 }
 
 function resolveFigureObjects(figures: readonly ConstellationStar[], objects: readonly Star[]): ReadonlyMap<number, Star> {

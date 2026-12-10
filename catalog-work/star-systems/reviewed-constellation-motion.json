@@ -830,8 +830,8 @@
           "raw_astrometry": {
             "ra_deg": 354.83578083298244,
             "dec_deg": 77.63312481414683,
-            "parallax_mas": 72.51669209892496,
-            "parallax_error_mas": 0.1686558,
+            "parallax_mas": 72.8617,
+            "parallax_error_mas": 0.0851,
             "pm_ra_cosdec_masyr": -64.86017762406422,
             "pm_ra_error_masyr": 0.14331752061843872,
             "pm_dec_masyr": 171.15860250258777,
@@ -839,19 +839,19 @@
             "radial_velocity_kms": -42.943,
             "radial_velocity_error_kms": 0.046,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2281778105594488192 (all_source_astrometry; corrected by tentative_parallax_bias -0.0557 mas)",
             "radial_velocity_ref": "2007A&A...462..777N:Table 2; shared systemic velocity approximation"
           },
-          "vx_kms": 22.362708,
-          "vy_kms": -38.563565,
-          "vz_kms": 0.166458
+          "vx_kms": 22.351875,
+          "vy_kms": -38.552504,
+          "vz_kms": 0.111958
         },
         "gamma-cephei-b": {
           "raw_astrometry": {
             "ra_deg": 354.83578083298244,
             "dec_deg": 77.63312481414683,
-            "parallax_mas": 72.51669209892496,
-            "parallax_error_mas": 0.1686558,
+            "parallax_mas": 72.8617,
+            "parallax_error_mas": 0.0851,
             "pm_ra_cosdec_masyr": -64.86017762406422,
             "pm_ra_error_masyr": 0.14331752061843872,
             "pm_dec_masyr": 171.15860250258777,
@@ -859,20 +859,20 @@
             "radial_velocity_kms": -42.943,
             "radial_velocity_error_kms": 0.046,
             "epoch": 2016.0,
-            "astrometry_ref": "Shared system snapshot from cns5-5833: 2020yCat.1350....0G",
+            "astrometry_ref": "Shared system snapshot from cns5-5833: 2020yCat.1350....0G; parallax Gaia DR4 2281778105594488192 (all_source_astrometry; corrected by tentative_parallax_bias -0.0557 mas)",
             "radial_velocity_ref": "2007A&A...462..777N:Table 2; shared systemic velocity approximation"
           },
-          "vx_kms": 22.362708,
-          "vy_kms": -38.563565,
-          "vz_kms": 0.166458
+          "vx_kms": 22.351875,
+          "vy_kms": -38.552504,
+          "vz_kms": 0.111958
         }
       },
       "excludedComponents": {},
       "motionInputs": {
         "ra_deg": 354.83578083298244,
         "dec_deg": 77.63312481414683,
-        "parallax_mas": 72.51669209892496,
-        "parallax_error_mas": 0.1686558,
+        "parallax_mas": 72.8617,
+        "parallax_error_mas": 0.0851,
         "pm_ra_cosdec_masyr": -64.86017762406422,
         "pm_ra_error_masyr": 0.14331752061843872,
         "pm_dec_masyr": 171.15860250258777,
@@ -880,7 +880,7 @@
         "radial_velocity_kms": -42.943,
         "radial_velocity_error_kms": 0.046,
         "epoch": 2016.0,
-        "astrometry_ref": "2020yCat.1350....0G",
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2281778105594488192 (all_source_astrometry; corrected by tentative_parallax_bias -0.0557 mas)",
         "radial_velocity_ref": "2007A&A...462..777N:Table 2; shared systemic velocity approximation"
       },
       "radialVelocity": {
@@ -5470,8 +5470,8 @@
           "raw_astrometry": {
             "ra_deg": 107.78487630737042,
             "dec_deg": 30.24516376985388,
-            "parallax_mas": 8.3261,
-            "parallax_error_mas": 0.1591,
+            "parallax_mas": 8.7437,
+            "parallax_error_mas": 0.0421,
             "pm_ra_cosdec_masyr": -30.725,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -48.515,
@@ -5479,27 +5479,27 @@
             "radial_velocity_kms": 21.27,
             "radial_velocity_error_kms": null,
             "epoch": 2000.0,
-            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 886479673643853952 (all_source_astrometry; corrected by tentative_parallax_bias -0.0616 mas)",
             "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
           },
-          "vx_kms": -25.550395,
-          "vy_kms": -22.58561,
-          "vz_kms": -19.126456
+          "vx_kms": -25.275288,
+          "vy_kms": -21.563633,
+          "vz_kms": -17.829841
         },
         "msc-07111+3015-b": {
           "raw_astrometry": {
             "ra_deg": 107.78487,
             "dec_deg": 30.245149,
             "epoch": 2000,
-            "parallax_mas": 8.33,
-            "parallax_error_mas": null,
+            "parallax_mas": 8.7437,
+            "parallax_error_mas": 0.0421,
             "pm_ra_cosdec_masyr": -30.7,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -48.5,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 886479673643853952 (bias-corrected; adopted 2026-12-10), reviewed 2026-12-10; shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -5511,8 +5511,8 @@
       "motionInputs": {
         "ra_deg": 107.78487630737042,
         "dec_deg": 30.24516376985388,
-        "parallax_mas": 8.3261,
-        "parallax_error_mas": 0.1591,
+        "parallax_mas": 8.7437,
+        "parallax_error_mas": 0.0421,
         "pm_ra_cosdec_masyr": -30.725,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": -48.515,
@@ -5520,7 +5520,7 @@
         "radial_velocity_kms": 21.27,
         "radial_velocity_error_kms": null,
         "epoch": 2000.0,
-        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 886479673643853952 (all_source_astrometry; corrected by tentative_parallax_bias -0.0616 mas)",
         "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
       },
       "radialVelocity": {
@@ -8711,8 +8711,8 @@
           "raw_astrometry": {
             "ra_deg": 220.7650999448383,
             "dec_deg": -5.658201376752223,
-            "parallax_mas": 52.1815,
-            "parallax_error_mas": 0.3855,
+            "parallax_mas": 53.3444,
+            "parallax_error_mas": 0.1006,
             "pm_ra_cosdec_masyr": 110.002,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -316.139,
@@ -8720,12 +8720,12 @@
             "radial_velocity_kms": 1.63,
             "radial_velocity_error_kms": null,
             "epoch": 2000.0,
-            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 6337717036911729024 (all_source_astrometry; corrected by tentative_parallax_bias -0.0559 mas)",
             "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
           },
-          "vx_kms": 19.384393,
-          "vy_kms": -14.749526,
-          "vz_kms": -18.183018
+          "vx_kms": 19.018453,
+          "vy_kms": -14.459925,
+          "vz_kms": -17.795671
         },
         "msc-14431-0540-b": {
           "raw_astrometry": {
@@ -8752,8 +8752,8 @@
       "motionInputs": {
         "ra_deg": 220.7650999448383,
         "dec_deg": -5.658201376752223,
-        "parallax_mas": 52.1815,
-        "parallax_error_mas": 0.3855,
+        "parallax_mas": 53.3444,
+        "parallax_error_mas": 0.1006,
         "pm_ra_cosdec_masyr": 110.002,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": -316.139,
@@ -8761,7 +8761,7 @@
         "radial_velocity_kms": 1.63,
         "radial_velocity_error_kms": null,
         "epoch": 2000.0,
-        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 6337717036911729024 (all_source_astrometry; corrected by tentative_parallax_bias -0.0559 mas)",
         "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
       },
       "radialVelocity": {
@@ -10191,15 +10191,15 @@
             "ra_deg": 255.072394,
             "dec_deg": 30.926397,
             "epoch": 2000,
-            "parallax_mas": 19.763930047930945,
-            "parallax_error_mas": 0.15474604070186615,
+            "parallax_mas": 19.9471,
+            "parallax_error_mas": 0.0386,
             "pm_ra_cosdec_masyr": -48.7,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": 28.5,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 1310284059748155136, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 1310284059748155136 (bias-corrected; adopted 2026-12-10), reviewed 2026-12-10; shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -10211,15 +10211,15 @@
             "ra_deg": 255.072394,
             "dec_deg": 30.926397,
             "epoch": 2000,
-            "parallax_mas": 19.763930047930945,
-            "parallax_error_mas": 0.15474604070186615,
+            "parallax_mas": 19.9471,
+            "parallax_error_mas": 0.0386,
             "pm_ra_cosdec_masyr": -48.7,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": 28.5,
             "pm_dec_error_masyr": null,
             "radial_velocity_kms": null,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 1310284059748155136, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 1310284059748155136 (bias-corrected; adopted 2026-12-10), reviewed 2026-12-10; shared parent astrometry for unresolved members (approximate)",
             "radial_velocity_ref": null
           },
           "vx_kms": null,
@@ -10232,15 +10232,15 @@
         "ra_deg": 255.072394,
         "dec_deg": 30.926397,
         "epoch": 2000,
-        "parallax_mas": 19.763930047930945,
-        "parallax_error_mas": 0.15474604070186615,
+        "parallax_mas": 19.9471,
+        "parallax_error_mas": 0.0386,
         "pm_ra_cosdec_masyr": -48.7,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": 28.5,
         "pm_dec_error_masyr": null,
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
-        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 1310284059748155136, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR4 1310284059748155136 (bias-corrected; adopted 2026-12-10), reviewed 2026-12-10; shared parent astrometry for unresolved members (approximate)",
         "radial_velocity_ref": null
       },
       "radialVelocity": {
@@ -11394,8 +11394,8 @@
           "raw_astrometry": {
             "ra_deg": 299.07654932216917,
             "dec_deg": 35.08342288549805,
-            "parallax_mas": 23.5482,
-            "parallax_error_mas": 0.1078,
+            "parallax_mas": 23.5493,
+            "parallax_error_mas": 0.0319,
             "pm_ra_cosdec_masyr": -34.165,
             "pm_ra_error_masyr": null,
             "pm_dec_masyr": -28.393,
@@ -11403,12 +11403,12 @@
             "radial_velocity_kms": -25.87,
             "radial_velocity_error_kms": null,
             "epoch": 2000.0,
-            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2059372363884259072 (all_source_astrometry; corrected by tentative_parallax_bias -0.0496 mas)",
             "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
           },
-          "vx_kms": -0.477682,
-          "vy_kms": -27.328469,
-          "vz_kms": 1.406636
+          "vx_kms": -0.469214,
+          "vy_kms": -27.331576,
+          "vz_kms": 1.409762
         },
         "msc-19563+3505-b": {
           "raw_astrometry": {
@@ -11455,8 +11455,8 @@
       "motionInputs": {
         "ra_deg": 299.07654932216917,
         "dec_deg": 35.08342288549805,
-        "parallax_mas": 23.5482,
-        "parallax_error_mas": 0.1078,
+        "parallax_mas": 23.5493,
+        "parallax_error_mas": 0.0319,
         "pm_ra_cosdec_masyr": -34.165,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": -28.393,
@@ -11464,7 +11464,7 @@
         "radial_velocity_kms": -25.87,
         "radial_velocity_error_kms": null,
         "epoch": 2000.0,
-        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2059372363884259072 (all_source_astrometry; corrected by tentative_parallax_bias -0.0496 mas)",
         "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
       },
       "radialVelocity": {
@@ -16692,6 +16692,84 @@
         }
       },
       "scope": "Proper motion is the Hipparcos-Gaia long-baseline value (-630.554 +/- 0.055, -394.931 +/- 0.028 mas/yr; Brandt 2021), which averages over the 3.13-year orbit and agrees with Tycho-2. The Gaia DR3 value (-667.446, -378.224) is a short-baseline single-star fit shifted by the orbit (chi2 1134 in the same catalog) and stays in the retained source."
+    },
+    {
+      "systemId": "omega-lupi",
+      "expectedName": "Omega Lup",
+      "primaryStarId": "hip-76552",
+      "expectedComponents": {
+        "hip-76552": "A",
+        "omega-lupi-b": "B"
+      },
+      "expectedInputs": {
+        "hip-76552": {
+          "raw_astrometry": {
+            "ra_deg": 234.5133623464971,
+            "dec_deg": -42.56733568869945,
+            "epoch": 2000,
+            "parallax_mas": 15.3411,
+            "parallax_error_mas": 0.0096,
+            "pm_ra_cosdec_masyr": -150.455,
+            "pm_ra_error_masyr": 0.018,
+            "pm_dec_masyr": 57.935,
+            "pm_dec_error_masyr": 0.014,
+            "radial_velocity_kms": null,
+            "radial_velocity_error_kms": null,
+            "astrometry_ref": "2020yCat.1350....0G; SIMBAD ICRS coordinates propagated to J2000; parallax of companion B, Gaia DR4 6001701610561013632, bias-corrected; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": null
+          },
+          "vx_kms": -25.298137,
+          "vy_kms": -17.806805,
+          "vz_kms": 40.348594
+        },
+        "omega-lupi-b": {
+          "raw_astrometry": {
+            "ra_deg": 234.5144277189232,
+            "dec_deg": -42.56422372668214,
+            "epoch": 2017.5,
+            "parallax_mas": 15.3411,
+            "parallax_error_mas": 0.0096,
+            "pm_ra_cosdec_masyr": -149.1216,
+            "pm_ra_error_masyr": 0.0048,
+            "pm_dec_masyr": 55.733,
+            "pm_dec_error_masyr": 0.0036,
+            "radial_velocity_kms": -5.856,
+            "radial_velocity_error_kms": 0.13,
+            "astrometry_ref": "Gaia DR4 6001701610561013632; parallax corrected by tentative_parallax_bias -0.0588 mas",
+            "radial_velocity_ref": "Gaia DR3 6001701610561013632"
+          },
+          "vx_kms": null,
+          "vy_kms": null,
+          "vz_kms": null
+        }
+      },
+      "excludedComponents": {},
+      "motionInputs": {
+        "ra_deg": 234.5133623464971,
+        "dec_deg": -42.56733568869945,
+        "epoch": 2000,
+        "parallax_mas": 15.3411,
+        "parallax_error_mas": 0.0096,
+        "pm_ra_cosdec_masyr": -150.455,
+        "pm_ra_error_masyr": 0.018,
+        "pm_dec_masyr": 57.935,
+        "pm_dec_error_masyr": 0.014,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "2020yCat.1350....0G; SIMBAD ICRS coordinates propagated to J2000; parallax of companion B, Gaia DR4 6001701610561013632, bias-corrected; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+        "radial_velocity_ref": null
+      },
+      "radialVelocity": {
+        "valueKms": -6.8,
+        "uncertaintyKms": null,
+        "uncertaintyKind": "unreported",
+        "reference": "Evans 1979; 1979IAUS...30...57E",
+        "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+139127",
+        "section": "Compiled radial velocity of Omega Lupi A",
+        "status": "compiled-primary-proxy",
+        "scope": "Radial velocity of the dominant star A, used for the pair. A FEROS spectrum of 2006 gives -6.81 +/- 0.17 km/s. B's own Gaia DR3 value, -5.86 +/- 0.13 km/s, includes about 0.6 km/s more gravitational redshift than a giant's."
+      },
+      "scope": "One shared velocity for both stars, from A's Hipparcos-Gaia long-baseline proper motion at B's parallax. A's short-baseline Gaia proper motion differs from it, possibly because of an unseen close companion. The pair's own orbital motion is not modelled."
     }
   ],
   "unavailableSystems": [],

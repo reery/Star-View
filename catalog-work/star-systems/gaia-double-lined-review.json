@@ -135,30 +135,6 @@
    "minimumTotalMassSolar": 1.875,
    "spectralType": "F7V"
   },
-  "hip-30423": {
-   "name": "HD 45450",
-   "sourceId": "5482971089912992000",
-   "solution": "SB2",
-   "periodDays": 1.7929680174079423,
-   "periodErrorDays": 5.1996644e-06,
-   "eccentricity": 0.06313248062344368,
-   "systemicKms": 21.78365532245188,
-   "systemicErrorKms": 0.09891897,
-   "minimumTotalMassSolar": 0.37,
-   "spectralType": "A3V"
-  },
-  "hip-30849": {
-   "name": "HD 45983",
-   "sourceId": "5570303756616874624",
-   "solution": "SB2",
-   "periodDays": 13.733886830131052,
-   "periodErrorDays": 0.0016375459,
-   "eccentricity": 0.4211218300280905,
-   "systemicKms": 18.101256979955984,
-   "systemicErrorKms": 0.11846908,
-   "minimumTotalMassSolar": 0.046,
-   "spectralType": "F2/3V"
-  },
   "hip-33012": {
    "name": "HD 51210",
    "sourceId": "5480618860881598336",
@@ -183,18 +159,6 @@
    "minimumTotalMassSolar": 0.611,
    "spectralType": "A0V"
   },
-  "hip-37450": {
-   "name": "HD 62226",
-   "sourceId": "5586717403640706304",
-   "solution": "SB2",
-   "periodDays": 0.6357503390945157,
-   "periodErrorDays": 1.3426821e-06,
-   "eccentricity": 0.052746832179588976,
-   "systemicKms": 23.19285116137179,
-   "systemicErrorKms": 0.49301806,
-   "minimumTotalMassSolar": 0.538,
-   "spectralType": "B3V"
-  },
   "hip-41449": {
    "name": "HD 71622",
    "sourceId": "5643129015942038144",
@@ -206,42 +170,6 @@
    "systemicErrorKms": 0.028206445,
    "minimumTotalMassSolar": 2.432,
    "spectralType": "G8III"
-  },
-  "hip-42538": {
-   "name": "4 LMi",
-   "sourceId": "709596324640717568",
-   "solution": "SB2",
-   "periodDays": 111.97127559102653,
-   "periodErrorDays": 0.042855352,
-   "eccentricity": 0.1861707080833935,
-   "systemicKms": 22.200655131546664,
-   "systemicErrorKms": 0.080757745,
-   "minimumTotalMassSolar": 4.576,
-   "spectralType": "F5III"
-  },
-  "hip-45920": {
-   "name": "HD 81157",
-   "sourceId": "5310329351859038336",
-   "solution": "SB2",
-   "periodDays": 1.8962291726051672,
-   "periodErrorDays": 7.1272816e-06,
-   "eccentricity": 0.07457694057208132,
-   "systemicKms": 7.380550888988733,
-   "systemicErrorKms": 0.15929198,
-   "minimumTotalMassSolar": 0.902,
-   "spectralType": "A3IV(s)"
-  },
-  "hip-49065": {
-   "name": "Mu Cha",
-   "sourceId": "5192580796186293504",
-   "solution": "SB2",
-   "periodDays": 3.5165279039647097,
-   "periodErrorDays": 3.0220444e-05,
-   "eccentricity": 0.012891657219637078,
-   "systemicKms": 7.380130618596252,
-   "systemicErrorKms": 0.20614019,
-   "minimumTotalMassSolar": 2.559,
-   "spectralType": "A0IV"
   },
   "hip-52679": {
    "name": "HD 93502",
@@ -327,30 +255,6 @@
    "minimumTotalMassSolar": 0.047,
    "spectralType": "F3IV/V"
   },
-  "hip-64779": {
-   "name": "HD 115365",
-   "sourceId": "3939784018997099904",
-   "solution": "SB2",
-   "periodDays": 7.383405031365689,
-   "periodErrorDays": 0.00039110082,
-   "eccentricity": 0.4702454038225077,
-   "systemicKms": -21.869609341212065,
-   "systemicErrorKms": 0.3056861,
-   "minimumTotalMassSolar": 5.108,
-   "spectralType": "F0V"
-  },
-  "hip-67199": {
-   "name": "HD 119727",
-   "sourceId": "6065011902400559872",
-   "solution": "SB2",
-   "periodDays": 46.58152689917582,
-   "periodErrorDays": 0.0040321047,
-   "eccentricity": 0.27313598262886307,
-   "systemicKms": 7.645282087886753,
-   "systemicErrorKms": 0.088357635,
-   "minimumTotalMassSolar": 2.095,
-   "spectralType": "A1V"
-  },
   "hip-73095": {
    "name": "c Lup",
    "sourceId": "5900079042218195840",
@@ -386,18 +290,6 @@
    "systemicErrorKms": 0.056970745,
    "minimumTotalMassSolar": 2.272,
    "spectralType": "F0IV"
-  },
-  "hip-83202": {
-   "name": "HD 153234",
-   "sourceId": "5963704000561744768",
-   "solution": "SB2",
-   "periodDays": 82.12480746874503,
-   "periodErrorDays": 0.07156074,
-   "eccentricity": 0.10545265767146463,
-   "systemicKms": -14.292754428480539,
-   "systemicErrorKms": 0.1466295,
-   "minimumTotalMassSolar": 0.261,
-   "spectralType": "F3V"
   },
   "hip-93815": {
    "name": "Rho Tel",
@@ -455,7 +347,7 @@
   },
   "hip-34081": {
    "name": "C Pup",
-   "reason": "Another catalog star lists the same Gaia source."
+   "reason": "An eccentricity of 0.52 is implausible for a 1.43-day orbit, which tides should have circularized."
   },
   "hip-37819": {
    "name": "c Pup",
@@ -488,6 +380,42 @@
   "hip-69122": {
    "name": "V883 Cen",
    "reason": "An eccentricity of 0.45 is implausible for a 0.92-day orbit, which tides should have circularized."
+  },
+  "hip-30423": {
+   "name": "HD 45450",
+   "reason": "Gaia DR4 finds a double-lined orbit of 16.8 days. (orbit replaced 2026-12-10)"
+  },
+  "hip-30849": {
+   "name": "HD 45983",
+   "reason": "Gaia DR4 finds a double-lined orbit of 1284 days. (orbit replaced 2026-12-10)"
+  },
+  "hip-83202": {
+   "name": "HD 153234",
+   "reason": "Gaia DR4 finds a double-lined orbit of 672.6 days. (orbit replaced 2026-12-10)"
+  },
+  "hip-45920": {
+   "name": "HD 81157",
+   "reason": "Gaia DR4 finds only an astrometric orbit of 826 days; the companion stays, without an orbit. (orbit withdrawn 2026-12-10)"
+  },
+  "hip-49065": {
+   "name": "Mu Cha",
+   "reason": "Gaia DR4 finds only an astrometric orbit of 483.9 days; the companion stays, without an orbit. (orbit withdrawn 2026-12-10)"
+  },
+  "hip-37450": {
+   "name": "HD 62226",
+   "reason": "Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. (companion withdrawn 2026-12-10)"
+  },
+  "hip-42538": {
+   "name": "4 LMi",
+   "reason": "Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. (companion withdrawn 2026-12-10)"
+  },
+  "hip-64779": {
+   "name": "HD 115365",
+   "reason": "Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. (companion withdrawn 2026-12-10)"
+  },
+  "hip-67199": {
+   "name": "HD 119727",
+   "reason": "Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. (companion withdrawn 2026-12-10)"
   }
  }
 }

@@ -1,6 +1,7 @@
 import { isCompactObject, type Star } from './catalog-model.ts'
 import { massComparisonClass } from './mass-classification.ts'
 import { SOLAR_RADIUS_METERS as SOLAR_RADIUS_M } from './luminosity-properties.ts'
+import { knownMass } from './stellar-mass.ts'
 
 // IAU 2015 B3 nominal GM: https://arxiv.org/abs/1510.07674
 const SOLAR_GM = 1.3271244e20
@@ -22,8 +23,9 @@ function positive(value: number | null): number | null {
   return value !== null && Number.isFinite(value) && value > 0 ? value : null
 }
 
-export function massProperties(star: Pick<Star, 'type' | 'mass_solar' | 'radius_solar' | 'luminosity_solar'>) {
-  const mass = positive(star.mass_solar)
+/** Uses the model mass where none is measured; `massModel` tells which one it is. */
+export function massProperties(star: Pick<Star, 'type' | 'mass_solar' | 'radius_solar' | 'luminosity_solar'> & Partial<Pick<Star, 'compact' | 'stellar_observations'>>) {
+  const mass = positive(knownMass(star))
   // A horizon is not a photosphere; neutron-star surfaces require relativistic models.
   const radius = isCompactObject(star) ? null : positive(star.radius_solar)
   const luminosity = star.luminosity_solar !== null && Number.isFinite(star.luminosity_solar) && star.luminosity_solar >= 0 ? star.luminosity_solar : null

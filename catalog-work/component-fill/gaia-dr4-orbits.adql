@@ -1,0 +1,8 @@
+-- https://gea.esac.esa.int/tap-server/tap/sync, 2026-12-10, CSV. Uploaded (ids) in batches: every Gaia DR3 ID of src/data/stellar-companions.json (2,178).
+SELECT u.dr3, m.source_id, m.solution_type, m.period, m.period_error, m.eccentricity, m.inclination, m.inclination_error, m.semi_amplitude_primary, m.semi_amplitude_primary_error, m.semi_amplitude_secondary, m.semi_amplitude_secondary_error, m.mass_ratio, m.mass_ratio_error, m.significance, m.gof, m.flags FROM TAP_UPLOAD.ids AS u JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id=u.dr3 JOIN gaiadr4.nss_two_body_orbit AS m ON m.source_id=n.source_id WHERE n.probable_match='true';
+
+SELECT u.dr3, m.source_id, m.solution_type, m.period, m.period_error, m.eccentricity, m.inclination, m.inclination_error, m.semi_amplitude_primary, m.semi_amplitude_primary_error, m.semi_amplitude_secondary, m.semi_amplitude_secondary_error, m.mass_ratio, m.mass_ratio_error, m.significance, m.gof, m.flags FROM TAP_UPLOAD.ids AS u JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id=u.dr3 JOIN gaiadr4.nss_two_body_orbit_supp AS m ON m.source_id=n.source_id WHERE n.probable_match='true';
+
+SELECT u.dr3, m.* FROM TAP_UPLOAD.ids AS u JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id=u.dr3 JOIN gaiadr4.nss_multiple_orbits AS m ON m.source_id=n.source_id WHERE n.probable_match='true';
+
+SELECT u.dr3, m.* FROM TAP_UPLOAD.ids AS u JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id=u.dr3 JOIN gaiadr4.nss_multiple_orbits_supp AS m ON m.source_id=n.source_id WHERE n.probable_match='true';
