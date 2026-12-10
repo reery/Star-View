@@ -1,13 +1,15 @@
 """Print every quick source for one star in a single run: python3 scripts/lookup-star.py "ome Lup"
 
 Read-only. Shows what the app ships, SIMBAD, Gaia DR3/DR4 for the star and its co-moving neighbours, AMBRE spectroscopy,
-Kervella et al. 2022 and measured diameters. A source that does not answer is reported, never retried. See docs/update-star.md.
+Kervella et al. 2022 and measured diameters. A source that does not answer is reported; only Gaia, which often answers 503 for a moment, gets a second try. See docs/update-star.md.
 """
 import csv
 import io
 import json
 import math
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -25,7 +27,14 @@ def get(url, timeout, **query):
 
 
 def tap(url, query, timeout=45):
-    text = get(url, timeout, REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query)
+    arguments = dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query)
+    try:
+        text = get(url, timeout, **arguments)
+    except urllib.error.HTTPError as error:
+        if url != GAIA or error.code != 503:
+            raise
+        time.sleep(5)
+        text = get(url, timeout, **arguments)
     if text.lstrip().startswith("<"):
         raise ValueError("query rejected")
     return [{key: value for key, value in row.items() if value} for row in csv.DictReader(io.StringIO(text))]
@@ -52,7 +61,8 @@ def shipped(names):
     found = [{key: value for key, value in star.items() if key not in skip and value not in (None, [], "")} for star in pool["stars"] if star["id"] in ids]
     for path in sorted((ROOT / "src/data/catalogs").glob("*/stars.csv")):
         with path.open(newline="") as handle:
-            found += [{"catalog": path.parent.name, **{key: value for key, value in row.items() if value and key not in skip}} for row in csv.DictReader(handle) if row["id"] in ids]
+            keys = ("id", "name", "spectral_type", "temperature_k", "mass_solar", "luminosity_solar", "radius_solar", "metallicity_dex", "age_gyr", "absolute_mag", "parallax_mas")
+            found += [{"catalog": path.parent.name, **{key: row[key] for key in keys if row.get(key)}} for row in csv.DictReader(handle) if row["id"] in ids]
     return [{"system": system["id"], "components": {item["label"]: item["starId"] for item in system["components"]}} for system in systems] + found
 
 
@@ -87,7 +97,7 @@ def ambre(ra, dec):
 
 
 def kervella(ra, dec):
-    text = get("https://vizier.idia.ac.za/viz-bin/asu-tsv", 60, **{"-source": "J/A+A/657/A7", "-c": f"{ra:.5f}{dec:+.5f}", "-c.rs": 120, "-out.all": ""})
+    text = get("https://vizier.idia.ac.za/viz-bin/asu-tsv", 20, **{"-source": "J/A+A/657/A7", "-c": f"{ra:.5f}{dec:+.5f}", "-c.rs": 120, "-out.all": ""})
     rows, header = [], None
     for line in text.splitlines():
         cells = [cell.strip() for cell in line.split("\t")]
@@ -114,7 +124,7 @@ def main():
     oid, ra, dec, parallax, pmra, pmdec = (float(star.get(key, 0)) for key in ("oid", "ra", "dec", "plx_value", "pmra", "pmdec"))
     jobs = {"In the app": (shipped, names),
             "SIMBAD photometry": (simbad, f"SELECT filter, flux, flux_err, bibcode FROM flux WHERE oidref = {oid:.0f}"),
-            "SIMBAD spectroscopy": (simbad, f"SELECT teff, log_g, fe_h, bibcode FROM mesFe_h WHERE oidref = {oid:.0f} ORDER BY bibcode DESC"),
+            "SIMBAD spectroscopy": (simbad, f"SELECT TOP 10 teff, log_g, fe_h, bibcode FROM mesFe_h WHERE oidref = {oid:.0f} ORDER BY bibcode DESC"),
             "Gaia DR4 and co-moving neighbours": (gaia, "gaiadr4", ra, dec, parallax, pmra, pmdec),
             "Gaia DR3 and co-moving neighbours": (gaia, "gaiadr3", ra, dec, parallax, pmra, pmdec),
             "AMBRE spectra (check OBJECT)": (ambre, ra, dec), "Kervella et al. 2022 companions": (kervella, ra, dec), "Measured diameters (JMDC)": (diameters, names)}
