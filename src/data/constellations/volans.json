@@ -22,7 +22,7 @@
         "vy_kms": -10.146119,
         "vz_kms": 7.459058,
         "temperature_k": 4786.0,
-        "mass_solar": 1.27,
+        "mass_solar": null,
         "luminosity_solar": 54.507084689285,
         "radius_solar": 11.220184543019636,
         "metallicity_dex": -0.01,
@@ -53,6 +53,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.27,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -113,19 +119,19 @@
       "magnitude_v": 3.93,
       "bayer": "ζ",
       "object": {
-        "x_pc": 10.379921828,
-        "y_pc": -39.932065296,
-        "z_pc": -16.799775223,
-        "vx_kms": 11.5259,
-        "vy_kms": -46.386037,
-        "vz_kms": -11.229977,
+        "x_pc": 10.357718142,
+        "y_pc": -39.846646633,
+        "z_pc": -16.763838832,
+        "vx_kms": 11.525418,
+        "vy_kms": -46.379809,
+        "vz_kms": -11.24508,
         "temperature_k": 4786.0,
-        "mass_solar": 1.84,
-        "luminosity_solar": 56.663880748360846,
+        "mass_solar": null,
+        "luminosity_solar": 56.42172066518864,
         "radius_solar": 10.232929922807541,
         "metallicity_dex": -0.14,
         "age_gyr": null,
-        "absolute_mag": 0.699848,
+        "absolute_mag": 0.704498,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-37504",
@@ -133,15 +139,15 @@
         "constellation": "Volans",
         "spectral_type": "G9IIIb",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 37504; Stellarium Vol). SIMBAD identity * zet Vol; SIMBAD compiled Johnson V=3.944; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S).",
+        "notes": "Western constellation line-figure star (HIP 37504; Stellarium Vol). SIMBAD identity * zet Vol; SIMBAD compiled Johnson V=3.944; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S). Parallax: reviewed Gaia DR4 value, replacing 22.4377 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 37504"
         ],
         "raw_astrometry": {
           "ra_deg": 115.45524596810628,
           "dec_deg": -72.60609911449887,
-          "parallax_mas": 22.4377,
-          "parallax_error_mas": 0.0947,
+          "parallax_mas": 22.4957,
+          "parallax_error_mas": 0.0354,
           "pm_ra_cosdec_masyr": 33.006,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 14.816,
@@ -149,8 +155,14 @@
           "radial_velocity_kms": 48.5,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5263150888430619904 (all_source_astrometry; corrected by tentative_parallax_bias -0.0592 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.84,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -218,7 +230,7 @@
         "vy_kms": -18.203214,
         "vz_kms": -24.1339,
         "temperature_k": 4571.0,
-        "mass_solar": 1.1,
+        "mass_solar": null,
         "luminosity_solar": 57.708126839146566,
         "radius_solar": 10.715193052376065,
         "metallicity_dex": -0.01,
@@ -249,6 +261,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.1,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -803,7 +821,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -1214,7 +1214,7 @@
       "type": "white_dwarf",
       "spectral_type": "DA",
       "designations": [],
-      "note": "A cool DA white dwarf; its radius scales with the assumed distance.",
+      "note": "A cool DA white dwarf; its radius scales with the assumed distance. Its mass is an estimate, not a direct measurement: the orbit gives a minimum of 0.26 M_sun for a 1.35 M_sun pulsar, and the expected relation between orbital period and white dwarf mass suggests 0.24-0.27 M_sun.",
       "mass_solar": 0.3,
       "mass_source": {
         "label": "Swiggum et al. 2017",

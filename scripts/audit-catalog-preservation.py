@@ -69,7 +69,8 @@ def audit(base):
     old_pool = json.loads(previous(POOL))
     new_pool = json.loads((ROOT / POOL).read_text())
     rows += len(old_pool["stars"])
-    pool_errors = pool_losses(old_pool, new_pool, retirements, withheld)
+    removed = lambda star: reviewed_record_removal(POOL, star, retirement_review.get("recordRetirements", []), lambda review_path: json.loads((ROOT / review_path).read_text()))
+    pool_errors = pool_losses(old_pool, new_pool, retirements, withheld, removed)
     reviewed += len(pool_losses(old_pool, new_pool, [], withheld)) - len(pool_errors)
     errors.extend(f"{POOL}/{error}" for error in pool_errors)
     # A split row's labels must reach a component or the review queue; a retained source record alone hides them from the card.

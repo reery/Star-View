@@ -9,6 +9,7 @@ import { classRangePlacement } from './mass-classification'
 import { typicalMassClass, type TypicalMassClass } from './mass-comparison'
 import { JUPITER_MASS_SOLAR, massFuel, massProperties } from './mass-properties'
 import { renderPlotMarkers, type PlotPoint } from './plot-markers'
+import { massModel } from './stellar-mass'
 
 const rangeEnd = (value: number) => significant(Math.round(value * 100) / 100)
 const scientific = (value: number) => {
@@ -21,8 +22,15 @@ const duration = (gyr: number): [string, string] => gyr >= 1000 ? [significant(g
   : gyr >= 1 ? [significant(gyr, 2), 'billion years'] : [significant(gyr * 1000, 2), 'million years']
 const teaspoon = (grams: number) => grams >= 1e6 ? `${factor(grams / 1e6)}\u00a0t` : grams >= 1000 ? `${significant(grams / 1000)}\u00a0kg` : `${significant(grams)}\u00a0g`
 
-function massFact(star: Star, typical: TypicalMassClass | null, comparing: boolean, retainedScope: string | undefined): Fact {
+/** Why a greyed mass is not this object's own measurement. */
+function massNote(star: Star): string | undefined {
+  const model = massModel(star)
+  return model ? `Modelled, not measured. ${model.scope}` : catalogSourceFor(star, 'mass_solar')?.scope
+}
+
+function massFact(star: Star, typical: TypicalMassClass | null, comparing: boolean, unresolved: string | undefined): Fact {
   const { mass, kilograms } = massProperties(star)
+  const modelled = massModel(star) !== undefined
   const uncertainty = star.compact?.mass_error_solar
   const substellar = mass !== null && (mass < 0.08 || star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf')
   // A one-object sample only compares the object with itself.
@@ -30,15 +38,17 @@ function massFact(star: Star, typical: TypicalMassClass | null, comparing: boole
   const placement = range && classRangePlacement(mass!, range)
   const error = uncertainty !== null && uncertainty !== undefined && Number.isFinite(uncertainty) && uncertainty >= 0 ? [`± ${significant(uncertainty)} M☉`] : []
   return {
-    title: 'Mass', icon: Weight, value: mass === null ? MISSING_VALUE : significant(mass), unit: mass === null ? '' : 'M☉',
-    // The same note Specs shows for a retained value that is not this object's own measurement.
-    ...(retainedScope ? { unresolved: retainedScope } : {}),
+    // Paired tiles share one title, so each modelled cell carries its own note instead.
+    title: modelled && !comparing ? 'Mass (model)' : 'Mass', icon: Weight, value: mass === null ? MISSING_VALUE : significant(mass), unit: mass === null ? '' : 'M☉',
+    // The same note Specs shows for a value that is not this object's own measurement.
+    ...(unresolved ? { unresolved } : {}),
     bar: placement ? {
       from: placement.rangeLowPosition, to: placement.rangeHighPosition, marker: placement.position,
       caption: `Typical ${typical!.label.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())}`, ends: [rangeEnd(range![0]), `${rangeEnd(range![1])}\u00a0M☉`],
     } : undefined,
     notes: mass === null ? ['Catalog mass unavailable.'] : [
       ...error,
+      ...(modelled && comparing ? ['Modelled, not measured'] : []),
       // Paired cells are too narrow for a conversion; a range bar leaves room for one line.
       ...(comparing || (range && error.length) ? [] : [substellar ? `${significant(mass / JUPITER_MASS_SOLAR)} Jupiter masses` : `${scientific(kilograms!)} kg`]),
     ],
@@ -98,7 +108,7 @@ const REMNANT_SPECTRUM = {
 
 /** An object without its own mass shows the retained source value that Specs shows, greyed. */
 export function massCardStar(star: Star): Star {
-  const retained = catalogSourceFor(star, 'mass_solar')
+  const retained = massModel(star) ? undefined : catalogSourceFor(star, 'mass_solar')
   return retained ? { ...star, mass_solar: retained.record.mass_solar } : star
 }
 
@@ -109,10 +119,13 @@ export function renderMassCardContent(card: HTMLElement, selected: Star, origin:
   const set = (id: string, content: string) => { get(id).textContent = content }
   const comparing = other !== undefined
   const shown = comparing ? [star, other] : [star]
-  const retainedScopes = (compared ? [selected, compared] : [selected]).map((object) => catalogSourceFor(object, 'mass_solar')?.scope)
+  const massNotes = (compared ? [selected, compared] : [selected]).map(massNote)
   card.classList.toggle('has-comparison', comparing)
   const typical = shown.map((object) => typicalMassClass(object))
-  const facts = shown.map((object, index) => [massFact(object, typical[index] ?? null, comparing, retainedScopes[index]), gravityFact(object), fuelFact(object)])
+  // Quantities with a unit are calculated from the mass, so they are modelled whenever it is.
+  const derived = (object: Star) => [gravityFact(object), fuelFact(object)].map((fact) =>
+    massModel(object) && fact.unit ? { ...fact, unresolved: 'Calculated from the modelled mass.' } : fact)
+  const facts = shown.map((object, index) => [massFact(object, typical[index] ?? null, comparing, massNotes[index]), ...derived(object)])
   get('mass-facts').replaceChildren(...facts[0]!.map((_, row) => renderFact(facts.map((entry) => entry[row]!), shown, colorMode, row === 0)))
 
   const isRemnant = (object: Star) => object.type === 'white_dwarf' || isCompactObject(object)

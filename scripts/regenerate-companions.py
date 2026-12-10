@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STEPS = (["author-stellar-companions.py", "--write"], ["author-object-designations.py"], ["author-stellar-orbits.py"],
-         ["author-surface-gravity.py"], ["author-top-lists.py"])
+         ["author-surface-gravity.py"], ["author-stellar-masses.py"], ["author-top-lists.py"], ["author-constellations.py", "--write"])
 OUTPUTS = ("src/data/stellar-companions.json", "src/data/stellar-system-identities.json", "src/data/object-designations.json", "src/data/stellar-orbits.json",
-           "src/data/surface-gravity.json", "src/data/top-lists.json", "catalog-work/star-systems/catalog-companions-audit.json",
+           "src/data/surface-gravity.json", "src/data/mass-models.json", "src/data/top-lists.json", "catalog-work/star-systems/catalog-companions-audit.json",
            "catalog-work/star-systems/stellar-orbits-audit.json")
 MAX_PASSES = 6
 

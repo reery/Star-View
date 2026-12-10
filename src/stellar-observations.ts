@@ -3,6 +3,7 @@ import observationData from './data/stellar-observations.json' with { type: 'jso
 import longBaselineData from './data/long-baseline-motion.json' with { type: 'json' }
 import { starComponentIdentity } from './star-systems.ts'
 import gravityData from './data/surface-gravity.json' with { type: 'json' }
+import massData from './data/mass-models.json' with { type: 'json' }
 
 interface ReviewedObservation {
   expected_name: string
@@ -32,6 +33,33 @@ export function supplementSurfaceGravity(stars: readonly Star[]): Star[] {
     if (!Object.hasOwn(gravity, star.id)) return star
     const { source_record_id: _record, ...surface_gravity } = gravity[star.id]!
     return { ...star, stellar_observations: { ...star.stellar_observations, surface_gravity } }
+  })
+}
+
+interface MassEntry { value_solar: number; source: string }
+const massModels = massData.objects as Record<string, MassEntry & { fills_blank?: boolean }>
+const measuredMasses = massData.measured as Record<string, MassEntry & { error_solar: number; superseded?: MassEntry }>
+const measuredMassSources = massData.measuredSources as Record<string, { reference: string; source_url: string; scope: string }>
+
+/**
+ * Move masses read from stellar-evolution models out of `mass_solar`, and add the published masses adopted for stars without one.
+ * Every catalog ID of one star shares its component's entry.
+ */
+export function supplementMasses(stars: readonly Star[]): Star[] {
+  return stars.map((star) => {
+    const id = starComponentIdentity(star.id)?.canonicalStarId ?? star.id
+    const measured = Object.hasOwn(measuredMasses, id) ? measuredMasses[id] : undefined
+    const entry = measured ?? (Object.hasOwn(massModels, id) ? massModels[id] : undefined)
+    if (!entry) return star
+    const expected = measured ? measured.superseded?.value_solar ?? null : massModels[id]!.fills_blank ? null : entry.value_solar
+    // A component without its own mass keeps the retained system value.
+    if (star.mass_solar === null && expected !== null) return star
+    if (star.mass_solar !== expected) throw new Error(`Mass input drifted: ${star.id}`)
+    if (!measured) return { ...star, mass_solar: null, stellar_observations: { ...star.stellar_observations, mass_model: { value_solar: entry.value_solar, source: entry.source } } }
+    const { reference, source_url, scope } = measuredMassSources[measured.source]!
+    return { ...star, mass_solar: measured.value_solar,
+      notes: `${star.notes} Mass ${measured.value_solar} ± ${measured.error_solar} M_sun: ${scope}; ${reference}, ${source_url}.${measured.superseded
+        ? ` It replaces the stellar-evolution model value of ${measured.superseded.value_solar} M_sun (${measured.superseded.source}).` : ''}` }
   })
 }
 

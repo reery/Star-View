@@ -1,0 +1,1561 @@
+{
+ "schemaVersion": 1,
+ "reviewedOn": "2026-12-10",
+ "policy": "Orbital masses of double-lined components that MSC marks as published (\"r\"), or that SB9 lists without velocity errors, read from the cited paper or a newer one. documentSha256 hashes the downloaded arXiv source or the SIMBAD abstract export. Evolutionary and brightness-based masses are not adopted.",
+ "inputSha256": {},
+ "objects": {
+  "bright-beta-scorpii-a": {
+   "expectedName": "Acrab Aa",
+   "systemId": "msc-16054-1948",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 13.5,
+     "uncertainty": 0.9,
+     "status": "dynamical",
+     "reference": "Holmgren et al. 1997, 1997A&A...322..565H",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1997A%26A...322..565H/abstract",
+     "section": "Abstract: visual-spectroscopic orbit",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Holmgren et al. 1997, 1997A&A...322..565H."
+  },
+  "bright-shaula": {
+   "expectedName": "Shaula Aa1",
+   "systemId": "msc-17336-3706",
+   "component": "Aa1",
+   "fields": {
+    "mass_solar": {
+     "value": 10.4,
+     "uncertainty": 1.3,
+     "status": "empirical-relation",
+     "reference": "Tango et al. 2006, 2006MNRAS.370..884T",
+     "sourceUrl": "https://arxiv.org/abs/astro-ph/0605311",
+     "section": "Interferometric orbit of A and B with the spectroscopic mass function; the mass ratio comes from a mass-luminosity relation",
+     "documentSha256": "76c728fc05ca43e47e36dba061bb7febc20f762e6314ba9a2c9247524893c60a"
+    }
+   },
+   "note": "Mass from Tango et al. 2006, 2006MNRAS.370..884T."
+  },
+  "cns5-0236": {
+   "expectedName": "64 Psc Aa",
+   "systemId": "msc-00490+1656",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 1.223,
+     "uncertainty": 0.021,
+     "status": "dynamical",
+     "reference": "Boden et al. 1999, 1999ApJ...527..360B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1999ApJ...527..360B/abstract",
+     "section": "Abstract: interferometric orbit with radial velocities"
+    }
+   },
+   "note": "Mass from Boden et al. 1999, 1999ApJ...527..360B."
+  },
+  "cns5-3169": {
+   "expectedName": "G 237-78 Aa",
+   "systemId": "msc-12490+6607",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.26,
+     "status": "dynamical",
+     "reference": "Tokovinin et al. 2019, 2019AJ....158..167T",
+     "sourceUrl": "https://arxiv.org/abs/1908.11445",
+     "section": "Section on HIP 62556: visual orbit with radial velocities and the inner mass ratio; the paper gives no uncertainties",
+     "documentSha256": "7c3d3de5b6d95aa2ccd17647ccce63e173daf1bf2512aacdf64ea1571925b9ad"
+    }
+   },
+   "note": "Mass from Tokovinin et al. 2019, 2019AJ....158..167T."
+  },
+  "cns5-3884": {
+   "expectedName": "G 152-50 A",
+   "systemId": "msc-15474-1054",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.407,
+     "status": "dynamical",
+     "reference": "Tokovinin 2026, 2026AJ....171..109T",
+     "sourceUrl": "https://arxiv.org/abs/2512.14509",
+     "section": "Section on HIP 77349: SOAR orbit with radial velocities and the inner mass ratio; the paper gives no uncertainties. Ba is the heavier star, as in its Table and in Baroch et al. 2021; one sentence swaps the two",
+     "documentSha256": "c5f1e8b0732c3f7e6dc5432b97e2dec621af49da0631eb9deeb9938cbbe2ae2e"
+    }
+   },
+   "note": "Mass from Tokovinin 2026, 2026AJ....171..109T."
+  },
+  "cns5-3904": {
+   "expectedName": "BD+11 2874 A",
+   "systemId": "orb6-15521+1052-a-b",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.51,
+     "uncertainty": 0.029,
+     "status": "dynamical",
+     "reference": "Halbwachs et al. 2020, 2020MNRAS.496.1355H",
+     "sourceUrl": "https://arxiv.org/abs/2006.01467",
+     "section": "Table of combined visual and double-lined solutions",
+     "documentSha256": "486eb9f435ec7c504e95cfec0dba8dd507e57afebf27ef5d638aeedf12ce041c"
+    }
+   },
+   "note": "Mass from Halbwachs et al. 2020, 2020MNRAS.496.1355H."
+  },
+  "cns5-4346": {
+   "expectedName": "Omega Dra A",
+   "systemId": "orb6-17370+6845-a-b",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 1.46,
+     "uncertainty": 0.16,
+     "status": "dynamical",
+     "reference": "Konacki et al. 2010, 2010ApJ...719.1293K",
+     "sourceUrl": "https://arxiv.org/abs/0910.4482",
+     "section": "Section on HD 160922: interferometric orbit with radial velocities",
+     "documentSha256": "0a7ae04213fd3bf5219a7ab60b882f0e5cedb1e18f403fb00c77acd8838d80ef"
+    }
+   },
+   "note": "Mass from Konacki et al. 2010, 2010ApJ...719.1293K."
+  },
+  "cns5-4840": {
+   "expectedName": "HD 184467 A",
+   "systemId": "orb6-19311+5835-a-b",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.833,
+     "uncertainty": 0.031,
+     "status": "dynamical",
+     "reference": "Kiefer et al. 2018, 2018MNRAS.474..731K",
+     "sourceUrl": "https://arxiv.org/abs/1710.09604",
+     "section": "Table of combined visual and double-lined elements",
+     "documentSha256": "da22532761386d2ccbd96370e2a48cc6d7f6f19702245a5123e6f9db1953decc"
+    }
+   },
+   "note": "Mass from Kiefer et al. 2018, 2018MNRAS.474..731K."
+  },
+  "cns5-5072": {
+   "expectedName": "HD 195987 A",
+   "systemId": "orb6-20329+4154-a-b",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.842,
+     "uncertainty": 0.0014,
+     "status": "dynamical",
+     "reference": "Kiefer et al. 2018, 2018MNRAS.474..731K",
+     "sourceUrl": "https://arxiv.org/abs/1710.09604",
+     "section": "Table of combined visual and double-lined elements",
+     "documentSha256": "da22532761386d2ccbd96370e2a48cc6d7f6f19702245a5123e6f9db1953decc"
+    }
+   },
+   "note": "Mass from Kiefer et al. 2018, 2018MNRAS.474..731K."
+  },
+  "cns5-5920": {
+   "expectedName": "Wolf 1051 A",
+   "systemId": "msc-23585+0740",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.517,
+     "uncertainty": 0.017,
+     "status": "dynamical",
+     "reference": "Baroch et al. 2021, 2021A&A...653A..49B, with the inclination of 2026AJ....171..186V",
+     "sourceUrl": "https://arxiv.org/abs/2105.14770",
+     "section": "Minimum masses from radial velocities divided by the cube of the sine of 84.2 degrees; the inner pair from its mass ratio",
+     "documentSha256": "dacbc54f0e1cb555e4dfb46fe49addacbb69aaa21cd72f8ba8a41603515f689a"
+    }
+   },
+   "note": "Mass from Baroch et al. 2021, 2021A&A...653A..49B, with the inclination of 2026AJ....171..186V."
+  },
+  "hip-16042": {
+   "expectedName": "UX Ari Aa",
+   "systemId": "msc-03266+2843",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 1.3,
+     "uncertainty": 0.06,
+     "status": "dynamical",
+     "reference": "Hummel et al. 2017, 2017ApJ...844..115H",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2017ApJ...844..115H/abstract",
+     "section": "Abstract: CHARA orbit with radial velocities"
+    }
+   },
+   "note": "Mass from Hummel et al. 2017, 2017ApJ...844..115H."
+  },
+  "hip-18724": {
+   "expectedName": "Lambda Tau Aa",
+   "systemId": "msc-04007+1229",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 6.59,
+     "status": "dynamical",
+     "reference": "arXiv:2611.14269 (2026)",
+     "sourceUrl": "https://arxiv.org/abs/2611.14269",
+     "section": "Preliminary system properties: velocities of both stars with the light-curve inclination of 74.7 degrees; the paper gives no mass uncertainties",
+     "documentSha256": "3ba1a3d383715e765577762267d3dc802e8deb41c9a53c710b604cf22ac9626b"
+    }
+   },
+   "note": "Mass from arXiv:2611.14269 (2026)."
+  },
+  "hip-20042": {
+   "expectedName": "Upsilon4 Eri Aa1",
+   "systemId": "msc-04179-3348",
+   "component": "Aa1",
+   "fields": {
+    "mass_solar": {
+     "value": 3.17,
+     "uncertainty": 0.07,
+     "status": "dynamical",
+     "reference": "Hummel et al. 2017, 2017A&A...600L...5H",
+     "sourceUrl": "https://arxiv.org/abs/1703.07668",
+     "section": "Table of system parameters: interferometric orbit with radial velocities",
+     "documentSha256": "a0d334a73c817f0d8e6e6dc0413c45375b0fc3c9446e16a11b6c9dfbf7c197f9"
+    }
+   },
+   "note": "Mass from Hummel et al. 2017, 2017A&A...600L...5H."
+  },
+  "hip-21402": {
+   "expectedName": "88 Tau Aa1",
+   "systemId": "msc-04357+1010",
+   "component": "Aa1",
+   "fields": {
+    "mass_solar": {
+     "value": 2.06,
+     "uncertainty": 0.11,
+     "status": "dynamical",
+     "reference": "Lane et al. 2007, 2007ApJ...669.1209L",
+     "sourceUrl": "https://arxiv.org/abs/0710.2127",
+     "section": "Table of derived masses: PHASES astrometry with radial velocities",
+     "documentSha256": "6974d0215cd7d9cbdc9398bfcdb3a4c4177d72ebfbcb67d83052ac770998ca71"
+    }
+   },
+   "note": "Mass from Lane et al. 2007, 2007ApJ...669.1209L."
+  },
+  "hip-23453": {
+   "expectedName": "Saclateni A",
+   "systemId": "spectroscopic-hip-23453",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 5.8,
+     "status": "dynamical",
+     "reference": "Bennett et al. 1996, 1996ApJ...471..454B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1996ApJ...471..454B/abstract",
+     "section": "Quoted in Table 1 of Eaton et al. 2008 (arXiv:0802.2238), which gives no uncertainties",
+     "documentSha256": "d550ce00b24e945f63b8f14d18129898f03becd567e3cd8fe5705a24e296ab5b"
+    }
+   },
+   "note": "Mass from Bennett et al. 1996, 1996ApJ...471..454B."
+  },
+  "hip-23453-component-b": {
+   "expectedName": "Saclateni B",
+   "systemId": "spectroscopic-hip-23453",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 4.8,
+     "status": "dynamical",
+     "reference": "Bennett et al. 1996, 1996ApJ...471..454B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1996ApJ...471..454B/abstract",
+     "section": "Quoted in Table 1 of Eaton et al. 2008 (arXiv:0802.2238), which gives no uncertainties",
+     "documentSha256": "d550ce00b24e945f63b8f14d18129898f03becd567e3cd8fe5705a24e296ab5b"
+    }
+   },
+   "note": "Mass from Bennett et al. 1996, 1996ApJ...471..454B."
+  },
+  "hip-26063": {
+   "expectedName": "VV Ori Aa",
+   "systemId": "msc-05335-0109",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 11.56,
+     "uncertainty": 0.14,
+     "status": "dynamical",
+     "reference": "Budding et al. 2024, 2024MNRAS.527.6389B",
+     "sourceUrl": "https://arxiv.org/abs/2311.08247",
+     "section": "Table of absolute parameters: eclipses with radial velocities",
+     "documentSha256": "faa8e144e5e2c5e3e9f93ed56c4a074d4557ea8ecc058c7b57d87879a5ffd152"
+    }
+   },
+   "note": "Mass from Budding et al. 2024, 2024MNRAS.527.6389B."
+  },
+  "hip-26063-component-b": {
+   "expectedName": "VV Ori Ab",
+   "systemId": "msc-05335-0109",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 4.81,
+     "uncertainty": 0.06,
+     "status": "dynamical",
+     "reference": "Budding et al. 2024, 2024MNRAS.527.6389B",
+     "sourceUrl": "https://arxiv.org/abs/2311.08247",
+     "section": "Table of absolute parameters: eclipses with radial velocities",
+     "documentSha256": "faa8e144e5e2c5e3e9f93ed56c4a074d4557ea8ecc058c7b57d87879a5ffd152"
+    }
+   },
+   "note": "Mass from Budding et al. 2024, 2024MNRAS.527.6389B."
+  },
+  "hip-26549": {
+   "expectedName": "Sigma Ori Aa",
+   "systemId": "msc-05387-0236",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 16.99,
+     "uncertainty": 0.2,
+     "status": "dynamical",
+     "reference": "Schaefer et al. 2016, 2016AJ....152..213S",
+     "sourceUrl": "https://arxiv.org/abs/1610.01984",
+     "section": "Section on orbital parallax and masses, and table of properties: interferometric and visual orbits with radial velocities",
+     "documentSha256": "32601dab794895bf1c69429949ab8ccdfc818c65715dcb39b959786da5263bd6"
+    }
+   },
+   "note": "Mass from Schaefer et al. 2016, 2016AJ....152..213S."
+  },
+  "hip-26549-component-b": {
+   "expectedName": "Sigma Ori B",
+   "systemId": "msc-05387-0236",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 11.5,
+     "uncertainty": 1.2,
+     "status": "dynamical",
+     "reference": "Schaefer et al. 2016, 2016AJ....152..213S",
+     "sourceUrl": "https://arxiv.org/abs/1610.01984",
+     "section": "Section on orbital parallax and masses, and table of properties: interferometric and visual orbits with radial velocities",
+     "documentSha256": "32601dab794895bf1c69429949ab8ccdfc818c65715dcb39b959786da5263bd6"
+    }
+   },
+   "note": "Mass from Schaefer et al. 2016, 2016AJ....152..213S."
+  },
+  "hip-28614": {
+   "expectedName": "Mu Ori Aa",
+   "systemId": "msc-06024+0939",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 2.38,
+     "uncertainty": 0.11,
+     "status": "dynamical",
+     "reference": "Muterspaugh et al. 2008, 2008AJ....135..766M",
+     "sourceUrl": "https://arxiv.org/abs/0710.2126",
+     "section": "Combined PHASES astrometry and radial-velocity fit, first of two equivalent solutions",
+     "documentSha256": "9693625bc1c60280c963fbbf7d31c407d32b5749f3c63b615e3e2ed2a2905e31"
+    }
+   },
+   "note": "Mass from Muterspaugh et al. 2008, 2008AJ....135..766M."
+  },
+  "hip-38945": {
+   "expectedName": "BU CMi Aa",
+   "systemId": "msc-07581+0713",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 2.536,
+     "uncertainty": 0.125,
+     "status": "dynamical",
+     "reference": "Pribulla et al. 2023, 2023MNRAS.524.4220P",
+     "sourceUrl": "https://arxiv.org/abs/2307.01521",
+     "section": "Photodynamical model of eclipses, eclipse times and radial velocities",
+     "documentSha256": "71989e39f4c93f395dce1a80804cefd4e6b5e3b4f9dbf41eb2aeac595d8fb462"
+    }
+   },
+   "note": "Mass from Pribulla et al. 2023, 2023MNRAS.524.4220P."
+  },
+  "hip-38957": {
+   "expectedName": "V Pup A",
+   "systemId": "spectroscopic-hip-38957",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 14.0,
+     "uncertainty": 0.5,
+     "status": "dynamical",
+     "reference": "Budding et al. 2021, 2021MNRAS.502.6032B",
+     "sourceUrl": "https://arxiv.org/abs/2102.00362",
+     "section": "Table of absolute parameters: light curves with radial velocities",
+     "documentSha256": "808912ab17e641b115481b4eada5e0f93187b9915f4b6c98d605b42c89a5a12d"
+    }
+   },
+   "note": "Mass from Budding et al. 2021, 2021MNRAS.502.6032B."
+  },
+  "hip-38957-component-b": {
+   "expectedName": "V Pup B",
+   "systemId": "spectroscopic-hip-38957",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 7.3,
+     "uncertainty": 0.3,
+     "status": "dynamical",
+     "reference": "Budding et al. 2021, 2021MNRAS.502.6032B",
+     "sourceUrl": "https://arxiv.org/abs/2102.00362",
+     "section": "Table of absolute parameters: light curves with radial velocities",
+     "documentSha256": "808912ab17e641b115481b4eada5e0f93187b9915f4b6c98d605b42c89a5a12d"
+    }
+   },
+   "note": "Mass from Budding et al. 2021, 2021MNRAS.502.6032B."
+  },
+  "hip-43413": {
+   "expectedName": "f Vel Aa",
+   "systemId": "msc-08506-4632",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 16.8,
+     "uncertainty": 0.5,
+     "status": "dynamical",
+     "reference": "Mayer et al. 2014, 2014A&A...565A..86M",
+     "sourceUrl": "https://arxiv.org/abs/1404.1686",
+     "section": "Table of binary parameters: eclipses with radial velocities. MSC lists the evolutionary masses 20.2 and 11.5 instead",
+     "documentSha256": "f64de1d31d08166730c69c35beaff8592fa83b130a0a45b81a5a18db0e7969f3"
+    }
+   },
+   "note": "Mass from Mayer et al. 2014, 2014A&A...565A..86M."
+  },
+  "hip-60129": {
+   "expectedName": "Zaniah Aa",
+   "systemId": "msc-12199-0040",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 2.48,
+     "uncertainty": 0.12,
+     "status": "dynamical",
+     "reference": "Behr et al. 2011, 2011AJ....142....6B",
+     "sourceUrl": "https://arxiv.org/abs/1104.1447",
+     "section": "Section on eta Virginis: radial velocities with the interferometric inclination of Hummel et al. 2003",
+     "documentSha256": "67b614306e813c7c27296a9d89e8fb40c4e8d0c6671fd0aaa9b6c62f4a48e45a"
+    }
+   },
+   "note": "Mass from Behr et al. 2011, 2011AJ....142....6B."
+  },
+  "hip-64425": {
+   "expectedName": "HD 114529 Aa",
+   "systemId": "msc-13123-5955",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 4.08,
+     "uncertainty": 0.07,
+     "status": "dynamical",
+     "reference": "Budding et al. 2010, 2010MNRAS.403.1448B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2010MNRAS.403.1448B/abstract",
+     "section": "Abstract: light curves with radial velocities",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Budding et al. 2010, 2010MNRAS.403.1448B."
+  },
+  "hip-64661": {
+   "expectedName": "Eta Mus Aa",
+   "systemId": "msc-13152-6754",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 3.3,
+     "status": "dynamical",
+     "reference": "Bakış et al. 2007, 2007MNRAS.382..609B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2007MNRAS.382..609B/abstract",
+     "section": "Abstract: light curves with radial velocities. MSC lists 3.05 for both"
+    }
+   },
+   "note": "Mass from Bakış et al. 2007, 2007MNRAS.382..609B."
+  },
+  "hip-70090": {
+   "expectedName": "Psi Cen Aa",
+   "systemId": "msc-14206-3753",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 3.187,
+     "uncertainty": 0.031,
+     "status": "dynamical",
+     "reference": "Gallenne et al. 2019, 2019A&A...632A..31G",
+     "sourceUrl": "https://arxiv.org/abs/1910.03393",
+     "section": "Table of orbital parameters: interferometric orbit with radial velocities",
+     "documentSha256": "58f431fd4bc5d8f941f7e7cb3ecbb3526e059e210197467d25e6180192e35de7"
+    }
+   },
+   "note": "Mass from Gallenne et al. 2019, 2019A&A...632A..31G."
+  },
+  "hip-7601": {
+   "expectedName": "HD 10800 Aa",
+   "systemId": "msc-01379-8259",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 1.104,
+     "uncertainty": 0.027,
+     "status": "dynamical",
+     "reference": "Tokovinin 2016, 2016AJ....152...11T",
+     "sourceUrl": "https://arxiv.org/abs/1604.06395",
+     "section": "Section on HIP 7601: visual orbit with radial velocities and the inner mass ratio",
+     "documentSha256": "eb4bf1b4d8b7a02b4203663d40d353d3534c0d31e0f7c3ac4acd6534382e1be1"
+    }
+   },
+   "note": "Mass from Tokovinin 2016, 2016AJ....152...11T."
+  },
+  "hip-78168": {
+   "expectedName": "HD 142883 Aa",
+   "systemId": "msc-15577-2059",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 5.58,
+     "uncertainty": 0.2,
+     "status": "dynamical",
+     "reference": "David et al. 2019, 2019ApJ...872..161D",
+     "sourceUrl": "https://arxiv.org/abs/1901.05532",
+     "section": "Table of parameters of EPIC 204760247: K2 eclipses with Keck velocities",
+     "documentSha256": "303c203eed24552b96a58e779275c4e329b4a3606df6e49a56500f2b17359d84"
+    }
+   },
+   "note": "Mass from David et al. 2019, 2019ApJ...872..161D."
+  },
+  "hip-81702": {
+   "expectedName": "HD 150136 Aa1",
+   "systemId": "msc-16413-4846",
+   "component": "Aa1",
+   "fields": {
+    "mass_solar": {
+     "value": 42.8,
+     "uncertainty": 5.0,
+     "status": "dynamical",
+     "reference": "Mahy et al. 2018, 2018A&A...616A..75M",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2018A%26A...616A..75M/abstract",
+     "section": "Abstract: total 72.3 ± 8.5 from the outer orbit in three dimensions, divided by the spectroscopic mass ratio; the uncertainty is the total’s, scaled",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Mahy et al. 2018, 2018A&A...616A..75M."
+  },
+  "hip-81702-component-b": {
+   "expectedName": "HD 150136 Aa2",
+   "systemId": "msc-16413-4846",
+   "component": "Aa2",
+   "fields": {
+    "mass_solar": {
+     "value": 29.5,
+     "uncertainty": 3.5,
+     "status": "dynamical",
+     "reference": "Mahy et al. 2018, 2018A&A...616A..75M",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2018A%26A...616A..75M/abstract",
+     "section": "Abstract: total 72.3 ± 8.5 from the outer orbit in three dimensions, divided by the spectroscopic mass ratio; the uncertainty is the total’s, scaled",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Mahy et al. 2018, 2018A&A...616A..75M."
+  },
+  "hip-82339": {
+   "expectedName": "V1010 Oph A",
+   "systemId": "sb9-921",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 1.887,
+     "uncertainty": 0.019,
+     "status": "dynamical",
+     "reference": "Siwak et al. 2010, 2010AcA....60..305S",
+     "sourceUrl": "https://arxiv.org/abs/1011.5682",
+     "section": "Table of physical parameters: light curves with radial velocities",
+     "documentSha256": "7fcfd63523b68df3cbf3c6e941e0bc576d3d8454699da0c643e674d024e91aa4"
+    }
+   },
+   "note": "Mass from Siwak et al. 2010, 2010AcA....60..305S."
+  },
+  "hip-82691": {
+   "expectedName": "HD 152248 A",
+   "systemId": "spectroscopic-hip-82691",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 29.5,
+     "uncertainty": 0.5,
+     "status": "dynamical",
+     "reference": "Rosu et al. 2020, 2020A&A...635A.145R",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2020A%26A...635A.145R/abstract",
+     "section": "Abstract: light curves with radial velocities over seven decades",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Rosu et al. 2020, 2020A&A...635A.145R."
+  },
+  "hip-82691-component-b": {
+   "expectedName": "HD 152248 B",
+   "systemId": "spectroscopic-hip-82691",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 29.5,
+     "uncertainty": 0.5,
+     "status": "dynamical",
+     "reference": "Rosu et al. 2020, 2020A&A...635A.145R",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2020A%26A...635A.145R/abstract",
+     "section": "Abstract: light curves with radial velocities over seven decades",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Rosu et al. 2020, 2020A&A...635A.145R."
+  },
+  "hip-83491": {
+   "expectedName": "V923 Sco A",
+   "systemId": "orb6-17038-3809-a-b",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 1.4714,
+     "uncertainty": 0.0014,
+     "status": "dynamical",
+     "reference": "Pribulla et al. 2018, 2018A&A...616A..49P",
+     "sourceUrl": "https://arxiv.org/abs/1804.09917",
+     "section": "Table of absolute parameters: MOST eclipses with the velocities of Fekel et al. 2011",
+     "documentSha256": "b360ce55a5b9500542efdd4a12c968f72a81daa03dc6c340c45bf4896daf0501"
+    }
+   },
+   "note": "Mass from Pribulla et al. 2018, 2018A&A...616A..49P."
+  },
+  "hip-84573": {
+   "expectedName": "u Her Aa",
+   "systemId": "sb9-957",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 7.88,
+     "uncertainty": 0.26,
+     "status": "dynamical",
+     "reference": "Kolbas et al. 2014, 2014MNRAS.444.3118K",
+     "sourceUrl": "https://arxiv.org/abs/1408.2681",
+     "section": "Table of absolute parameters: light curves with radial velocities",
+     "documentSha256": "52a8c9be0d318528a36f87822a746b19d480800b4dc42ae357a11ed6ad7c2e24"
+    }
+   },
+   "note": "Mass from Kolbas et al. 2014, 2014MNRAS.444.3118K."
+  },
+  "hip-91394": {
+   "expectedName": "HD 172088 A",
+   "systemId": "orb6-18384-0312-a-b",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 1.2,
+     "uncertainty": 0.01,
+     "status": "dynamical",
+     "reference": "Anguita-Aguero et al. 2022, 2022AJ....163..118A",
+     "sourceUrl": "https://arxiv.org/abs/2201.04134",
+     "section": "Table of masses: visual orbit with radial velocities",
+     "documentSha256": "c172722783a8087700ac1ffa7759e605937e2879c2a3b9a2b1b153024c73e382"
+    }
+   },
+   "note": "Mass from Anguita-Aguero et al. 2022, 2022AJ....163..118A."
+  },
+  "hip-91880": {
+   "expectedName": "HD 173093 Aa",
+   "systemId": "msc-18439-0649",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 1.34,
+     "uncertainty": 0.06,
+     "status": "dynamical",
+     "reference": "Gardner et al. 2022, 2022AJ....164..184G",
+     "sourceUrl": "https://arxiv.org/abs/2209.00669",
+     "section": "Section on HD 173093: CHARA and speckle astrometry with radial velocities",
+     "documentSha256": "baf449b886d9d4a398679b8c44f05eaf5112e23b0821f1eb17da6ec2f595fb84"
+    }
+   },
+   "note": "Mass from Gardner et al. 2022, 2022AJ....164..184G."
+  },
+  "hip-96840": {
+   "expectedName": "QS Aql Aa",
+   "systemId": "msc-19411+1349",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 4.07,
+     "uncertainty": 0.09,
+     "status": "dynamical",
+     "reference": "Zasche et al. 2017, 2017AJ....153...36Z",
+     "sourceUrl": "https://arxiv.org/abs/1701.02537",
+     "section": "Table of light- and velocity-curve parameters",
+     "documentSha256": "d98d5059d2f731f10708bff22ca3b18cb595f895cc7f89a366e65acbea9128be"
+    }
+   },
+   "note": "Mass from Zasche et al. 2017, 2017AJ....153...36Z."
+  },
+  "hip-97150": {
+   "expectedName": "SU Cyg Aa",
+   "systemId": "msc-19448+2916",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 4.859,
+     "uncertainty": 0.058,
+     "status": "dynamical",
+     "reference": "Gallenne et al. 2025, 2025A&A...693A.111G",
+     "sourceUrl": "https://arxiv.org/abs/2411.06647",
+     "section": "Interferometric orbit with Cepheid and companion velocities",
+     "documentSha256": "d18b52344d56a12f76a85d42c4cddb846c43928a11a42a7589e31aa4844a7496"
+    }
+   },
+   "note": "Mass from Gallenne et al. 2025, 2025A&A...693A.111G."
+  },
+  "hip-97849": {
+   "expectedName": "V505 Sgr Aa",
+   "systemId": "msc-19531-1436",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 2.2,
+     "uncertainty": 0.09,
+     "status": "dynamical",
+     "reference": "Brož et al. 2010, 2010AJ....139.2258B",
+     "sourceUrl": "https://arxiv.org/abs/1002.1145",
+     "section": "Adopted from the eclipse and velocity studies of Tomkin 1992 and Chambliss et al. 1993",
+     "documentSha256": "09ebab4ba83d0d6d8f73ba246f5c9f4280c2bd1fd6c5a29c80efe30c61588f74"
+    }
+   },
+   "note": "Mass from Brož et al. 2010, 2010AJ....139.2258B."
+  },
+  "msc-01379-8259-ab": {
+   "expectedName": "HD 10800 Ab",
+   "systemId": "msc-01379-8259",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.929,
+     "uncertainty": 0.022,
+     "status": "dynamical",
+     "reference": "Tokovinin 2016, 2016AJ....152...11T",
+     "sourceUrl": "https://arxiv.org/abs/1604.06395",
+     "section": "Section on HIP 7601: visual orbit with radial velocities and the inner mass ratio",
+     "documentSha256": "eb4bf1b4d8b7a02b4203663d40d353d3534c0d31e0f7c3ac4acd6534382e1be1"
+    }
+   },
+   "note": "Mass from Tokovinin 2016, 2016AJ....152...11T."
+  },
+  "msc-01379-8259-b": {
+   "expectedName": "HD 10800 B",
+   "systemId": "msc-01379-8259",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 1.033,
+     "uncertainty": 0.026,
+     "status": "dynamical",
+     "reference": "Tokovinin 2016, 2016AJ....152...11T",
+     "sourceUrl": "https://arxiv.org/abs/1604.06395",
+     "section": "Section on HIP 7601: visual orbit with radial velocities and the inner mass ratio",
+     "documentSha256": "eb4bf1b4d8b7a02b4203663d40d353d3534c0d31e0f7c3ac4acd6534382e1be1"
+    }
+   },
+   "note": "Mass from Tokovinin 2016, 2016AJ....152...11T."
+  },
+  "msc-02020+0246-ba": {
+   "expectedName": "Alrescha Ba",
+   "systemId": "msc-02020+0246",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 1.668,
+     "uncertainty": 0.033,
+     "status": "dynamical",
+     "reference": "arXiv:2603.09489 (2026AJ....171..253A)",
+     "sourceUrl": "https://arxiv.org/abs/2603.09489",
+     "section": "Abstract and orbit table: CHARA astrometry with radial velocities",
+     "documentSha256": "32aefacaf3482078499831f0234cf4ede35d02dd650e106e39935a4b01406ca8"
+    }
+   },
+   "note": "Mass from arXiv:2603.09489 (2026AJ....171..253A)."
+  },
+  "msc-02020+0246-bb": {
+   "expectedName": "Alrescha Bb",
+   "systemId": "msc-02020+0246",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 1.646,
+     "uncertainty": 0.029,
+     "status": "dynamical",
+     "reference": "arXiv:2603.09489 (2026AJ....171..253A)",
+     "sourceUrl": "https://arxiv.org/abs/2603.09489",
+     "section": "Abstract and orbit table: CHARA astrometry with radial velocities",
+     "documentSha256": "32aefacaf3482078499831f0234cf4ede35d02dd650e106e39935a4b01406ca8"
+    }
+   },
+   "note": "Mass from arXiv:2603.09489 (2026AJ....171..253A)."
+  },
+  "msc-03266+2843-ab": {
+   "expectedName": "UX Ari Ab",
+   "systemId": "msc-03266+2843",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.14,
+     "uncertainty": 0.06,
+     "status": "dynamical",
+     "reference": "Hummel et al. 2017, 2017ApJ...844..115H",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2017ApJ...844..115H/abstract",
+     "section": "Abstract: CHARA orbit with radial velocities"
+    }
+   },
+   "note": "Mass from Hummel et al. 2017, 2017ApJ...844..115H."
+  },
+  "msc-04007+1229-ab": {
+   "expectedName": "Lambda Tau Ab",
+   "systemId": "msc-04007+1229",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.8,
+     "status": "dynamical",
+     "reference": "arXiv:2611.14269 (2026)",
+     "sourceUrl": "https://arxiv.org/abs/2611.14269",
+     "section": "Preliminary system properties: velocities of both stars with the light-curve inclination of 74.7 degrees; the paper gives no mass uncertainties",
+     "documentSha256": "3ba1a3d383715e765577762267d3dc802e8deb41c9a53c710b604cf22ac9626b"
+    }
+   },
+   "note": "Mass from arXiv:2611.14269 (2026)."
+  },
+  "msc-04179-3348-aa2": {
+   "expectedName": "Upsilon4 Eri Aa2",
+   "systemId": "msc-04179-3348",
+   "component": "Aa2",
+   "fields": {
+    "mass_solar": {
+     "value": 3.07,
+     "uncertainty": 0.07,
+     "status": "dynamical",
+     "reference": "Hummel et al. 2017, 2017A&A...600L...5H",
+     "sourceUrl": "https://arxiv.org/abs/1703.07668",
+     "section": "Table of system parameters: interferometric orbit with radial velocities",
+     "documentSha256": "a0d334a73c817f0d8e6e6dc0413c45375b0fc3c9446e16a11b6c9dfbf7c197f9"
+    }
+   },
+   "note": "Mass from Hummel et al. 2017, 2017A&A...600L...5H."
+  },
+  "msc-04357+1010-aa2": {
+   "expectedName": "88 Tau Aa2",
+   "systemId": "msc-04357+1010",
+   "component": "Aa2",
+   "fields": {
+    "mass_solar": {
+     "value": 1.361,
+     "uncertainty": 0.073,
+     "status": "dynamical",
+     "reference": "Lane et al. 2007, 2007ApJ...669.1209L",
+     "sourceUrl": "https://arxiv.org/abs/0710.2127",
+     "section": "Table of derived masses: PHASES astrometry with radial velocities",
+     "documentSha256": "6974d0215cd7d9cbdc9398bfcdb3a4c4177d72ebfbcb67d83052ac770998ca71"
+    }
+   },
+   "note": "Mass from Lane et al. 2007, 2007ApJ...669.1209L."
+  },
+  "msc-04357+1010-ab1": {
+   "expectedName": "88 Tau Ab1",
+   "systemId": "msc-04357+1010",
+   "component": "Ab1",
+   "fields": {
+    "mass_solar": {
+     "value": 1.069,
+     "uncertainty": 0.069,
+     "status": "dynamical",
+     "reference": "Lane et al. 2007, 2007ApJ...669.1209L",
+     "sourceUrl": "https://arxiv.org/abs/0710.2127",
+     "section": "Table of derived masses: PHASES astrometry with radial velocities",
+     "documentSha256": "6974d0215cd7d9cbdc9398bfcdb3a4c4177d72ebfbcb67d83052ac770998ca71"
+    }
+   },
+   "note": "Mass from Lane et al. 2007, 2007ApJ...669.1209L."
+  },
+  "msc-04357+1010-ab2": {
+   "expectedName": "88 Tau Ab2",
+   "systemId": "msc-04357+1010",
+   "component": "Ab2",
+   "fields": {
+    "mass_solar": {
+     "value": 1.057,
+     "uncertainty": 0.068,
+     "status": "dynamical",
+     "reference": "Lane et al. 2007, 2007ApJ...669.1209L",
+     "sourceUrl": "https://arxiv.org/abs/0710.2127",
+     "section": "Table of derived masses: PHASES astrometry with radial velocities",
+     "documentSha256": "6974d0215cd7d9cbdc9398bfcdb3a4c4177d72ebfbcb67d83052ac770998ca71"
+    }
+   },
+   "note": "Mass from Lane et al. 2007, 2007ApJ...669.1209L."
+  },
+  "msc-05387-0236-ab": {
+   "expectedName": "Sigma Ori Ab",
+   "systemId": "msc-05387-0236",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 12.81,
+     "uncertainty": 0.18,
+     "status": "dynamical",
+     "reference": "Schaefer et al. 2016, 2016AJ....152..213S",
+     "sourceUrl": "https://arxiv.org/abs/1610.01984",
+     "section": "Section on orbital parallax and masses, and table of properties: interferometric and visual orbits with radial velocities",
+     "documentSha256": "32601dab794895bf1c69429949ab8ccdfc818c65715dcb39b959786da5263bd6"
+    }
+   },
+   "note": "Mass from Schaefer et al. 2016, 2016AJ....152..213S."
+  },
+  "msc-06024+0939-ab": {
+   "expectedName": "Mu Ori Ab",
+   "systemId": "msc-06024+0939",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.652,
+     "uncertainty": 0.097,
+     "status": "dynamical",
+     "reference": "Muterspaugh et al. 2008, 2008AJ....135..766M",
+     "sourceUrl": "https://arxiv.org/abs/0710.2126",
+     "section": "Combined PHASES astrometry and radial-velocity fit, first of two equivalent solutions",
+     "documentSha256": "9693625bc1c60280c963fbbf7d31c407d32b5749f3c63b615e3e2ed2a2905e31"
+    }
+   },
+   "note": "Mass from Muterspaugh et al. 2008, 2008AJ....135..766M."
+  },
+  "msc-06024+0939-ba": {
+   "expectedName": "Mu Ori Ba",
+   "systemId": "msc-06024+0939",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 1.389,
+     "uncertainty": 0.019,
+     "status": "dynamical",
+     "reference": "Muterspaugh et al. 2008, 2008AJ....135..766M",
+     "sourceUrl": "https://arxiv.org/abs/0710.2126",
+     "section": "Combined PHASES astrometry and radial-velocity fit, first of two equivalent solutions",
+     "documentSha256": "9693625bc1c60280c963fbbf7d31c407d32b5749f3c63b615e3e2ed2a2905e31"
+    }
+   },
+   "note": "Mass from Muterspaugh et al. 2008, 2008AJ....135..766M."
+  },
+  "msc-06024+0939-bb": {
+   "expectedName": "Mu Ori Bb",
+   "systemId": "msc-06024+0939",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 1.356,
+     "uncertainty": 0.019,
+     "status": "dynamical",
+     "reference": "Muterspaugh et al. 2008, 2008AJ....135..766M",
+     "sourceUrl": "https://arxiv.org/abs/0710.2126",
+     "section": "Combined PHASES astrometry and radial-velocity fit, first of two equivalent solutions",
+     "documentSha256": "9693625bc1c60280c963fbbf7d31c407d32b5749f3c63b615e3e2ed2a2905e31"
+    }
+   },
+   "note": "Mass from Muterspaugh et al. 2008, 2008AJ....135..766M."
+  },
+  "msc-07581+0713-ab": {
+   "expectedName": "BU CMi Ab",
+   "systemId": "msc-07581+0713",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 2.384,
+     "uncertainty": 0.115,
+     "status": "dynamical",
+     "reference": "Pribulla et al. 2023, 2023MNRAS.524.4220P",
+     "sourceUrl": "https://arxiv.org/abs/2307.01521",
+     "section": "Photodynamical model of eclipses, eclipse times and radial velocities",
+     "documentSha256": "71989e39f4c93f395dce1a80804cefd4e6b5e3b4f9dbf41eb2aeac595d8fb462"
+    }
+   },
+   "note": "Mass from Pribulla et al. 2023, 2023MNRAS.524.4220P."
+  },
+  "msc-07581+0713-ba": {
+   "expectedName": "BU CMi Ba",
+   "systemId": "msc-07581+0713",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 2.521,
+     "uncertainty": 0.121,
+     "status": "dynamical",
+     "reference": "Pribulla et al. 2023, 2023MNRAS.524.4220P",
+     "sourceUrl": "https://arxiv.org/abs/2307.01521",
+     "section": "Photodynamical model of eclipses, eclipse times and radial velocities",
+     "documentSha256": "71989e39f4c93f395dce1a80804cefd4e6b5e3b4f9dbf41eb2aeac595d8fb462"
+    }
+   },
+   "note": "Mass from Pribulla et al. 2023, 2023MNRAS.524.4220P."
+  },
+  "msc-07581+0713-bb": {
+   "expectedName": "BU CMi Bb",
+   "systemId": "msc-07581+0713",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 2.32,
+     "uncertainty": 0.111,
+     "status": "dynamical",
+     "reference": "Pribulla et al. 2023, 2023MNRAS.524.4220P",
+     "sourceUrl": "https://arxiv.org/abs/2307.01521",
+     "section": "Photodynamical model of eclipses, eclipse times and radial velocities",
+     "documentSha256": "71989e39f4c93f395dce1a80804cefd4e6b5e3b4f9dbf41eb2aeac595d8fb462"
+    }
+   },
+   "note": "Mass from Pribulla et al. 2023, 2023MNRAS.524.4220P."
+  },
+  "msc-10444-6000-ac1": {
+   "expectedName": "HD 93206 Ac1",
+   "systemId": "msc-10444-6000",
+   "component": "Ac1",
+   "fields": {
+    "mass_solar": {
+     "value": 26.1,
+     "uncertainty": 2,
+     "status": "dynamical",
+     "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+     "sourceUrl": "https://arxiv.org/abs/2206.12160",
+     "section": "N-body model; the paper gives uncertainties of the order of 2 solar masses. Ac1 is the brighter, less massive star; MSC lists the two masses the other way round",
+     "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+    }
+   },
+   "note": "Mass from Brož et al. 2022, 2022A&A...666A..24B."
+  },
+  "msc-10444-6000-ac2": {
+   "expectedName": "HD 93206 Ac2",
+   "systemId": "msc-10444-6000",
+   "component": "Ac2",
+   "fields": {
+    "mass_solar": {
+     "value": 32.3,
+     "uncertainty": 2,
+     "status": "dynamical",
+     "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+     "sourceUrl": "https://arxiv.org/abs/2206.12160",
+     "section": "N-body model; the paper gives uncertainties of the order of 2 solar masses. Ac1 is the brighter, less massive star; MSC lists the two masses the other way round",
+     "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+    }
+   },
+   "note": "Mass from Brož et al. 2022, 2022A&A...666A..24B."
+  },
+  "msc-12199-0040-ab": {
+   "expectedName": "Zaniah Ab",
+   "systemId": "msc-12199-0040",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.87,
+     "uncertainty": 0.09,
+     "status": "dynamical",
+     "reference": "Behr et al. 2011, 2011AJ....142....6B",
+     "sourceUrl": "https://arxiv.org/abs/1104.1447",
+     "section": "Section on eta Virginis: radial velocities with the interferometric inclination of Hummel et al. 2003",
+     "documentSha256": "67b614306e813c7c27296a9d89e8fb40c4e8d0c6671fd0aaa9b6c62f4a48e45a"
+    }
+   },
+   "note": "Mass from Behr et al. 2011, 2011AJ....142....6B."
+  },
+  "msc-12490+6607-ab": {
+   "expectedName": "G 237-78 Ab",
+   "systemId": "msc-12490+6607",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.26,
+     "status": "dynamical",
+     "reference": "Tokovinin et al. 2019, 2019AJ....158..167T",
+     "sourceUrl": "https://arxiv.org/abs/1908.11445",
+     "section": "Section on HIP 62556: visual orbit with radial velocities and the inner mass ratio; the paper gives no uncertainties",
+     "documentSha256": "7c3d3de5b6d95aa2ccd17647ccce63e173daf1bf2512aacdf64ea1571925b9ad"
+    }
+   },
+   "note": "Mass from Tokovinin et al. 2019, 2019AJ....158..167T."
+  },
+  "msc-12490+6607-b": {
+   "expectedName": "G 237-78 B",
+   "systemId": "msc-12490+6607",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.25,
+     "status": "dynamical",
+     "reference": "Tokovinin et al. 2019, 2019AJ....158..167T",
+     "sourceUrl": "https://arxiv.org/abs/1908.11445",
+     "section": "Section on HIP 62556: visual orbit with radial velocities and the inner mass ratio; the paper gives no uncertainties",
+     "documentSha256": "7c3d3de5b6d95aa2ccd17647ccce63e173daf1bf2512aacdf64ea1571925b9ad"
+    }
+   },
+   "note": "Mass from Tokovinin et al. 2019, 2019AJ....158..167T."
+  },
+  "msc-13123-5955-ab": {
+   "expectedName": "HD 114529 Ab",
+   "systemId": "msc-13123-5955",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 3.35,
+     "uncertainty": 0.06,
+     "status": "dynamical",
+     "reference": "Budding et al. 2010, 2010MNRAS.403.1448B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2010MNRAS.403.1448B/abstract",
+     "section": "Abstract: light curves with radial velocities",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Budding et al. 2010, 2010MNRAS.403.1448B."
+  },
+  "msc-13152-6754-ab": {
+   "expectedName": "Eta Mus Ab",
+   "systemId": "msc-13152-6754",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 3.29,
+     "status": "dynamical",
+     "reference": "Bakış et al. 2007, 2007MNRAS.382..609B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2007MNRAS.382..609B/abstract",
+     "section": "Abstract: light curves with radial velocities. MSC lists 3.05 for both"
+    }
+   },
+   "note": "Mass from Bakış et al. 2007, 2007MNRAS.382..609B."
+  },
+  "msc-14206-3753-ab": {
+   "expectedName": "Psi Cen Ab",
+   "systemId": "msc-14206-3753",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.961,
+     "uncertainty": 0.015,
+     "status": "dynamical",
+     "reference": "Gallenne et al. 2019, 2019A&A...632A..31G",
+     "sourceUrl": "https://arxiv.org/abs/1910.03393",
+     "section": "Table of orbital parameters: interferometric orbit with radial velocities",
+     "documentSha256": "58f431fd4bc5d8f941f7e7cb3ecbb3526e059e210197467d25e6180192e35de7"
+    }
+   },
+   "note": "Mass from Gallenne et al. 2019, 2019A&A...632A..31G."
+  },
+  "msc-15474-1054-ba": {
+   "expectedName": "G 152-50 Ba",
+   "systemId": "msc-15474-1054",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.232,
+     "status": "dynamical",
+     "reference": "Tokovinin 2026, 2026AJ....171..109T",
+     "sourceUrl": "https://arxiv.org/abs/2512.14509",
+     "section": "Section on HIP 77349: SOAR orbit with radial velocities and the inner mass ratio; the paper gives no uncertainties. Ba is the heavier star, as in its Table and in Baroch et al. 2021; one sentence swaps the two",
+     "documentSha256": "c5f1e8b0732c3f7e6dc5432b97e2dec621af49da0631eb9deeb9938cbbe2ae2e"
+    }
+   },
+   "note": "Mass from Tokovinin 2026, 2026AJ....171..109T."
+  },
+  "msc-15474-1054-bb": {
+   "expectedName": "G 152-50 Bb",
+   "systemId": "msc-15474-1054",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.208,
+     "status": "dynamical",
+     "reference": "Tokovinin 2026, 2026AJ....171..109T",
+     "sourceUrl": "https://arxiv.org/abs/2512.14509",
+     "section": "Section on HIP 77349: SOAR orbit with radial velocities and the inner mass ratio; the paper gives no uncertainties. Ba is the heavier star, as in its Table and in Baroch et al. 2021; one sentence swaps the two",
+     "documentSha256": "c5f1e8b0732c3f7e6dc5432b97e2dec621af49da0631eb9deeb9938cbbe2ae2e"
+    }
+   },
+   "note": "Mass from Tokovinin 2026, 2026AJ....171..109T."
+  },
+  "msc-15577-2059-ab": {
+   "expectedName": "HD 142883 Ab",
+   "systemId": "msc-15577-2059",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 2.618,
+     "uncertainty": 0.07,
+     "status": "dynamical",
+     "reference": "David et al. 2019, 2019ApJ...872..161D",
+     "sourceUrl": "https://arxiv.org/abs/1901.05532",
+     "section": "Table of parameters of EPIC 204760247: K2 eclipses with Keck velocities",
+     "documentSha256": "303c203eed24552b96a58e779275c4e329b4a3606df6e49a56500f2b17359d84"
+    }
+   },
+   "note": "Mass from David et al. 2019, 2019ApJ...872..161D."
+  },
+  "msc-16054-1948-ab": {
+   "expectedName": "Acrab Ab",
+   "systemId": "msc-16054-1948",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 9.6,
+     "uncertainty": 0.4,
+     "status": "dynamical",
+     "reference": "Holmgren et al. 1997, 1997A&A...322..565H",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1997A%26A...322..565H/abstract",
+     "section": "Abstract: visual-spectroscopic orbit",
+     "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
+    }
+   },
+   "note": "Mass from Holmgren et al. 1997, 1997A&A...322..565H."
+  },
+  "msc-16195-3054-ba": {
+   "expectedName": "HD 146836 Ba",
+   "systemId": "msc-16195-3054",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 1.14,
+     "status": "dynamical",
+     "reference": "Tokovinin 2023, 2023AJ....165..160T",
+     "sourceUrl": "https://arxiv.org/abs/2304.01861",
+     "section": "Section on HIP 79980: radial velocities with the inclination of the visual orbit; the paper gives no uncertainties",
+     "documentSha256": "eeeb55b5537351e59add9b2ae4be79ad3aa15e08ea98b8a83e6434da1b3f6758"
+    }
+   },
+   "note": "Mass from Tokovinin 2023, 2023AJ....165..160T."
+  },
+  "msc-16195-3054-bb": {
+   "expectedName": "HD 146836 Bb",
+   "systemId": "msc-16195-3054",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.97,
+     "status": "dynamical",
+     "reference": "Tokovinin 2023, 2023AJ....165..160T",
+     "sourceUrl": "https://arxiv.org/abs/2304.01861",
+     "section": "Section on HIP 79980: radial velocities with the inclination of the visual orbit; the paper gives no uncertainties",
+     "documentSha256": "eeeb55b5537351e59add9b2ae4be79ad3aa15e08ea98b8a83e6434da1b3f6758"
+    }
+   },
+   "note": "Mass from Tokovinin 2023, 2023AJ....165..160T."
+  },
+  "msc-18439-0649-ab": {
+   "expectedName": "HD 173093 Ab",
+   "systemId": "msc-18439-0649",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.27,
+     "uncertainty": 0.06,
+     "status": "dynamical",
+     "reference": "Gardner et al. 2022, 2022AJ....164..184G",
+     "sourceUrl": "https://arxiv.org/abs/2209.00669",
+     "section": "Section on HD 173093: CHARA and speckle astrometry with radial velocities",
+     "documentSha256": "baf449b886d9d4a398679b8c44f05eaf5112e23b0821f1eb17da6ec2f595fb84"
+    }
+   },
+   "note": "Mass from Gardner et al. 2022, 2022AJ....164..184G."
+  },
+  "msc-19411+1349-ab": {
+   "expectedName": "QS Aql Ab",
+   "systemId": "msc-19411+1349",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.49,
+     "uncertainty": 0.05,
+     "status": "dynamical",
+     "reference": "Zasche et al. 2017, 2017AJ....153...36Z",
+     "sourceUrl": "https://arxiv.org/abs/1701.02537",
+     "section": "Table of light- and velocity-curve parameters",
+     "documentSha256": "d98d5059d2f731f10708bff22ca3b18cb595f895cc7f89a366e65acbea9128be"
+    }
+   },
+   "note": "Mass from Zasche et al. 2017, 2017AJ....153...36Z."
+  },
+  "msc-23585+0740-ba": {
+   "expectedName": "Wolf 1051 Ba",
+   "systemId": "msc-23585+0740",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.147,
+     "uncertainty": 0.005,
+     "status": "dynamical",
+     "reference": "Baroch et al. 2021, 2021A&A...653A..49B, with the inclination of 2026AJ....171..186V",
+     "sourceUrl": "https://arxiv.org/abs/2105.14770",
+     "section": "Minimum masses from radial velocities divided by the cube of the sine of 84.2 degrees; the inner pair from its mass ratio",
+     "documentSha256": "dacbc54f0e1cb555e4dfb46fe49addacbb69aaa21cd72f8ba8a41603515f689a"
+    }
+   },
+   "note": "Mass from Baroch et al. 2021, 2021A&A...653A..49B, with the inclination of 2026AJ....171..186V."
+  },
+  "msc-23585+0740-bb": {
+   "expectedName": "Wolf 1051 Bb",
+   "systemId": "msc-23585+0740",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.137,
+     "uncertainty": 0.005,
+     "status": "dynamical",
+     "reference": "Baroch et al. 2021, 2021A&A...653A..49B, with the inclination of 2026AJ....171..186V",
+     "sourceUrl": "https://arxiv.org/abs/2105.14770",
+     "section": "Minimum masses from radial velocities divided by the cube of the sine of 84.2 degrees; the inner pair from its mass ratio",
+     "documentSha256": "dacbc54f0e1cb555e4dfb46fe49addacbb69aaa21cd72f8ba8a41603515f689a"
+    }
+   },
+   "note": "Mass from Baroch et al. 2021, 2021A&A...653A..49B, with the inclination of 2026AJ....171..186V."
+  },
+  "orb6-00490+1656-aa-ab-ab": {
+   "expectedName": "64 Psc Ab",
+   "systemId": "msc-00490+1656",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.17,
+     "uncertainty": 0.018,
+     "status": "dynamical",
+     "reference": "Boden et al. 1999, 1999ApJ...527..360B",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1999ApJ...527..360B/abstract",
+     "section": "Abstract: interferometric orbit with radial velocities"
+    }
+   },
+   "note": "Mass from Boden et al. 1999, 1999ApJ...527..360B."
+  },
+  "orb6-15521+1052-a-b-b": {
+   "expectedName": "BD+11 2874 B",
+   "systemId": "orb6-15521+1052-a-b",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.508,
+     "uncertainty": 0.029,
+     "status": "dynamical",
+     "reference": "Halbwachs et al. 2020, 2020MNRAS.496.1355H",
+     "sourceUrl": "https://arxiv.org/abs/2006.01467",
+     "section": "Table of combined visual and double-lined solutions",
+     "documentSha256": "486eb9f435ec7c504e95cfec0dba8dd507e57afebf27ef5d638aeedf12ce041c"
+    }
+   },
+   "note": "Mass from Halbwachs et al. 2020, 2020MNRAS.496.1355H."
+  },
+  "orb6-17038-3809-a-b-b": {
+   "expectedName": "V923 Sco B",
+   "systemId": "orb6-17038-3809-a-b",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 1.4186,
+     "uncertainty": 0.0013,
+     "status": "dynamical",
+     "reference": "Pribulla et al. 2018, 2018A&A...616A..49P",
+     "sourceUrl": "https://arxiv.org/abs/1804.09917",
+     "section": "Table of absolute parameters: MOST eclipses with the velocities of Fekel et al. 2011",
+     "documentSha256": "b360ce55a5b9500542efdd4a12c968f72a81daa03dc6c340c45bf4896daf0501"
+    }
+   },
+   "note": "Mass from Pribulla et al. 2018, 2018A&A...616A..49P."
+  },
+  "orb6-17370+6845-a-b-b": {
+   "expectedName": "Omega Dra B",
+   "systemId": "orb6-17370+6845-a-b",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 1.18,
+     "uncertainty": 0.13,
+     "status": "dynamical",
+     "reference": "Konacki et al. 2010, 2010ApJ...719.1293K",
+     "sourceUrl": "https://arxiv.org/abs/0910.4482",
+     "section": "Section on HD 160922: interferometric orbit with radial velocities",
+     "documentSha256": "0a7ae04213fd3bf5219a7ab60b882f0e5cedb1e18f403fb00c77acd8838d80ef"
+    }
+   },
+   "note": "Mass from Konacki et al. 2010, 2010ApJ...719.1293K."
+  },
+  "orb6-18384-0312-a-b-b": {
+   "expectedName": "HD 172088 B",
+   "systemId": "orb6-18384-0312-a-b",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 1.15,
+     "uncertainty": 0.01,
+     "status": "dynamical",
+     "reference": "Anguita-Aguero et al. 2022, 2022AJ....163..118A",
+     "sourceUrl": "https://arxiv.org/abs/2201.04134",
+     "section": "Table of masses: visual orbit with radial velocities",
+     "documentSha256": "c172722783a8087700ac1ffa7759e605937e2879c2a3b9a2b1b153024c73e382"
+    }
+   },
+   "note": "Mass from Anguita-Aguero et al. 2022, 2022AJ....163..118A."
+  },
+  "orb6-19311+5835-a-b-b": {
+   "expectedName": "HD 184467 B",
+   "systemId": "orb6-19311+5835-a-b",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.812,
+     "uncertainty": 0.03,
+     "status": "dynamical",
+     "reference": "Kiefer et al. 2018, 2018MNRAS.474..731K",
+     "sourceUrl": "https://arxiv.org/abs/1710.09604",
+     "section": "Table of combined visual and double-lined elements",
+     "documentSha256": "da22532761386d2ccbd96370e2a48cc6d7f6f19702245a5123e6f9db1953decc"
+    }
+   },
+   "note": "Mass from Kiefer et al. 2018, 2018MNRAS.474..731K."
+  },
+  "orb6-20329+4154-a-b-b": {
+   "expectedName": "HD 195987 B",
+   "systemId": "orb6-20329+4154-a-b",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.66201,
+     "uncertainty": 0.00076,
+     "status": "dynamical",
+     "reference": "Kiefer et al. 2018, 2018MNRAS.474..731K",
+     "sourceUrl": "https://arxiv.org/abs/1710.09604",
+     "section": "Table of combined visual and double-lined elements",
+     "documentSha256": "da22532761386d2ccbd96370e2a48cc6d7f6f19702245a5123e6f9db1953decc"
+    }
+   },
+   "note": "Mass from Kiefer et al. 2018, 2018MNRAS.474..731K."
+  },
+  "sb9-1181-ab": {
+   "expectedName": "V505 Sgr Ab",
+   "systemId": "msc-19531-1436",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 1.15,
+     "uncertainty": 0.05,
+     "status": "dynamical",
+     "reference": "Brož et al. 2010, 2010AJ....139.2258B",
+     "sourceUrl": "https://arxiv.org/abs/1002.1145",
+     "section": "Adopted from the eclipse and velocity studies of Tomkin 1992 and Chambliss et al. 1993",
+     "documentSha256": "09ebab4ba83d0d6d8f73ba246f5c9f4280c2bd1fd6c5a29c80efe30c61588f74"
+    }
+   },
+   "note": "Mass from Brož et al. 2010, 2010AJ....139.2258B."
+  },
+  "sb9-1947-ab": {
+   "expectedName": "f Vel Ab",
+   "systemId": "msc-08506-4632",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 9.5,
+     "uncertainty": 0.3,
+     "status": "dynamical",
+     "reference": "Mayer et al. 2014, 2014A&A...565A..86M",
+     "sourceUrl": "https://arxiv.org/abs/1404.1686",
+     "section": "Table of binary parameters: eclipses with radial velocities. MSC lists the evolutionary masses 20.2 and 11.5 instead",
+     "documentSha256": "f64de1d31d08166730c69c35beaff8592fa83b130a0a45b81a5a18db0e7969f3"
+    }
+   },
+   "note": "Mass from Mayer et al. 2014, 2014A&A...565A..86M."
+  },
+  "sb9-921-b": {
+   "expectedName": "V1010 Oph B",
+   "systemId": "sb9-921",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.887,
+     "uncertainty": 0.015,
+     "status": "dynamical",
+     "reference": "Siwak et al. 2010, 2010AcA....60..305S",
+     "sourceUrl": "https://arxiv.org/abs/1011.5682",
+     "section": "Table of physical parameters: light curves with radial velocities",
+     "documentSha256": "7fcfd63523b68df3cbf3c6e941e0bc576d3d8454699da0c643e674d024e91aa4"
+    }
+   },
+   "note": "Mass from Siwak et al. 2010, 2010AcA....60..305S."
+  },
+  "sb9-957-ab": {
+   "expectedName": "u Her Ab",
+   "systemId": "sb9-957",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 2.79,
+     "uncertainty": 0.12,
+     "status": "dynamical",
+     "reference": "Kolbas et al. 2014, 2014MNRAS.444.3118K",
+     "sourceUrl": "https://arxiv.org/abs/1408.2681",
+     "section": "Table of absolute parameters: light curves with radial velocities",
+     "documentSha256": "52a8c9be0d318528a36f87822a746b19d480800b4dc42ae357a11ed6ad7c2e24"
+    }
+   },
+   "note": "Mass from Kolbas et al. 2014, 2014MNRAS.444.3118K."
+  }
+ },
+ "held": [
+  {
+   "components": "Xi Tau",
+   "bibcode": "2016A&A...594A..55N",
+   "reason": "Paper not openly readable. MSC lists 2.25, 2.12 and 3.89; its own velocities and inclinations give 2.24, 2.11 and 3.44, so Ac disagrees."
+  },
+  {
+   "components": "HD 173093 B",
+   "bibcode": "2022AJ....164..184G",
+   "reason": "The paper’s 1.65 contradicts its own velocity amplitudes, which give about 1.30; Horch et al. 2021 have 1.42."
+  },
+  {
+   "components": "HD 196795 Aa, Ab",
+   "bibcode": "2017AJ....153..212T",
+   "reason": "Masses estimated from brightness, not measured."
+  },
+  {
+   "components": "SU Cyg Ab1, Ab2",
+   "bibcode": "2025A&A...693A.111G",
+   "reason": "Only their sum (5.14) is measured; the split assumes coplanar orbits."
+  },
+  {
+   "components": "HD 150136 Ab",
+   "bibcode": "2018A&A...616A..75M",
+   "reason": "15.5 with an uncertainty of 32 percent."
+  },
+  {
+   "components": "Shaula Aa2",
+   "bibcode": "2006MNRAS.370..884T",
+   "reason": "No mass stated for the close companion."
+  },
+  {
+   "components": "H Cen",
+   "bibcode": "2010A&A...520A..73H",
+   "reason": "Paper not openly readable; seen almost pole-on (23-24 degrees), so the masses depend strongly on the inclination."
+  },
+  {
+   "components": "55 UMa B",
+   "bibcode": "1997ApJ...485..350L",
+   "reason": "The abstract states only masses close to 2 and asks for more observations."
+  },
+  {
+   "components": "Dabih Aa, Ab",
+   "bibcode": "1979ApJ...228..497E",
+   "reason": "No readable source. MSC’s 4.22 for Ab includes its own close companion."
+  },
+  {
+   "components": "Psi Sgr A",
+   "reason": "MSC cites an unpublished SOAR orbit."
+  },
+  {
+   "components": "Delta Lib",
+   "bibcode": "2018MNRAS.481.5660D",
+   "reason": "The abstract lowers the primary’s mass by 23 percent but gives no value."
+  },
+  {
+   "components": "AR Lac, Sigma Aql, b Gem, Omicron2 Cyg, HD 22468, HD 44780, HD 79763, HD 205539",
+   "reason": "No openly readable paper with masses found; SB9 gives no velocity errors."
+  }
+ ]
+}

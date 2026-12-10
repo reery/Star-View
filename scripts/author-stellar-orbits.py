@@ -358,16 +358,20 @@ def main():
         }, (9, 0))
 
     # Gaia solutions fill only systems without another orbit; their axis is the center of light.
-    for gaia in read('catalog-work/star-systems/gaia-flags-review.json')['orbits']:
+    # The first one for a pair wins, so a reviewed DR4 orbit precedes DR3.
+    gaia_orbits = [('Gaia DR4', orbit) for orbit in read('catalog-work/gaia-dr4/adopted-orbits-20261210.json')['orbits']]
+    gaia_orbits += [('Gaia DR3', orbit) for orbit in read('catalog-work/star-systems/gaia-flags-review.json')['orbits']]
+    for release, gaia in gaia_orbits:
         system = systems[gaia['systemId']]
         first, second = (component['label'] for component in system['components'][:2])
         astrometric = 'inclinationDeg' in gaia
         add(system['id'], first, second, {
             'periodYears': gaia['periodDays'] / 365.25, 'semiMajorAxisAu': None, 'eccentricity': gaia['eccentricity'],
             'inclinationDeg': gaia.get('inclinationDeg'), 'nodeDeg': gaia.get('nodeDeg'), 'argumentDeg': gaia.get('argumentDeg') if astrometric else gaia['argumentDeg'],
-            'periastronEpoch': None, 'epochKind': None, 'grade': 9 if astrometric else None, 'catalog': 'Gaia DR3 NSS',
-            'reference': f"Gaia DR3 nss_two_body_orbit, {gaia['solution']}, source {gaia['sourceId']}",
-            'sourceUrl': 'https://gea.esac.esa.int/archive/', 'nodeAmbiguous': astrometric, 'argumentComponent': first,
+            'periastronEpoch': None, 'epochKind': None, 'grade': 9 if astrometric else None, 'catalog': f'{release} NSS',
+            'reference': f"{release} {gaia.get('table', 'nss_two_body_orbit')}, {gaia['solution']}, source {gaia.get('dr4SourceId', gaia['sourceId'])}",
+            # Radial velocities settle which node is ascending; astrometry alone leaves it ambiguous by 180 degrees.
+            'sourceUrl': 'https://gea.esac.esa.int/archive/', 'nodeAmbiguous': astrometric and not (release == 'Gaia DR4' and gaia['solution'].startswith('AstroSpectro')), 'argumentComponent': first,
             'uncertainties': {'periodDays': gaia['periodErrorDays'], 'eccentricity': gaia['eccentricityError'], 'argumentDeg': gaia['argumentErrorDeg']},
             'velocitySemiAmplitudesKms': [gaia['k1Kms'], gaia['k2Kms']], 'goodnessOfFit': gaia['goodnessOfFit'],
             **({'photocenterAxisMas': gaia['photocenterAxisMas']} if astrometric else {}),

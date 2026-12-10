@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-10",
+  "selection": "Rows whose exact HIP, HD, TIC or Gaia DR3 identifier belongs to a bundled Star View object.",
+  "sources": {
+    "hon-2021": {
+      "label": "Hon et al. 2021, ApJ 919, 131",
+      "table": "J/ApJ/919/131/table1",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/919/131/table1&-out=TIC,numax,e_numax,Teff,e_Teff,Rstar,e_Rstar,Dist,RUWE,Flag&-out.max=unlimited",
+      "rows": 979
+    },
+    "tetzlaff-2011": {
+      "label": "Tetzlaff et al. 2011, MNRAS 410, 190",
+      "table": "J/MNRAS/410/190/table1",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/MNRAS/410/190/table1&-out=HIP,Mass,e_Mass,SpType&-out.max=unlimited",
+      "rows": 1674
+    },
+    "hohle-2010": {
+      "label": "Hohle et al. 2010, AN 331, 349",
+      "table": "J/AN/331/349",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AN/331/349&-out=HIP,plx,Mmed,e_Mmed,SpType&-out.max=unlimited",
+      "rows": 844
+    },
+    "david-2015": {
+      "label": "David & Hillenbrand 2015, ApJ 804, 146",
+      "table": "J/ApJ/804/146/table5",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/804/146/table5&-out=HIP,Mmed,M68lo,M68up,M68t&-out.max=unlimited",
+      "rows": 1305
+    },
+    "zorec-2012": {
+      "label": "Zorec & Royer 2012, A&A 537, A120",
+      "table": "J/A+A/537/A120/table1",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/537/A120/table1&-out=HD,Mass,e_Mass&-out.max=unlimited",
+      "rows": 792
+    },
+    "casagrande-2011": {
+      "label": "Casagrande et al. 2011, A&A 530, A138",
+      "table": "J/A+A/530/A138/catalog",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/530/A138/catalog&-out=HIP,m_Name,plx,M.MB,M.16B,M.84B&-out.max=unlimited",
+      "rows": 1214
+    },
+    "gaia-dr4": {
+      "label": "Gaia DR4 FLAME (ap_xp, ap_rvs), matched through dr3_neighbourhood",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "gaia-dr4.adql",
+      "rows": 9204
+    }
+  },
+  "checksumsSha256": {
+    "casagrande-2011.csv": "ee8554b7e1b669a7a0b76dbe033ea7368617cc827eb6b1c5427d88a181690360",
+    "david-2015.csv": "0fb5d9131735a286e9c443083637c4585ffcfde1555ba3855aad06987e6e4fb9",
+    "gaia-dr4.adql": "6f2c9b9202cd341c6c275393ddfacf20eda4da52212a31beff803e90256cea5d",
+    "gaia-dr4.csv": "5458308062222fedb0378994cab4c8ecbf80212e2466a9c4debe141b5613e77a",
+    "hohle-2010.csv": "deaff56812b32473e83d799d999565670bfcb33e1a3aba0eef0a72103ad14a52",
+    "hon-2021.csv": "043df939d1c452e033e8b0b74b10b63c1112164f47ceb39805215ce5078d2f2c",
+    "tetzlaff-2011.csv": "68c3bd45437fe7df8ab4dc020a175c1bd711fbff62a72ef4edbaa4afdf8b4377",
+    "zorec-2012.csv": "3be148c3647fe993dd00a273a6a1d7e639fe67d619efc4c00463bc1b1ec3dfdc"
+  }
+}

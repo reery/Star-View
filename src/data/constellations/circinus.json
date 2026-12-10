@@ -22,7 +22,7 @@
         "vy_kms": -19.32215,
         "vz_kms": -10.900941,
         "temperature_k": 7762.0,
-        "mass_solar": 1.81,
+        "mass_solar": null,
         "luminosity_solar": 11.460711831694727,
         "radius_solar": 1.8197008586099834,
         "metallicity_dex": 0.13,
@@ -53,6 +53,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.81,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -64,19 +70,19 @@
       "magnitude_v": 4.07,
       "bayer": "β",
       "object": {
-        "x_pc": 22.910965821,
-        "y_pc": -18.625885669,
-        "z_pc": -0.576854897,
-        "vx_kms": -6.332174,
-        "vy_kms": -22.727464,
-        "vz_kms": -9.134212,
+        "x_pc": 23.041615386,
+        "y_pc": -18.732099605,
+        "z_pc": -0.580144407,
+        "vx_kms": -6.410753,
+        "vy_kms": -22.822541,
+        "vz_kms": -9.18523,
         "temperature_k": 8710.0,
-        "mass_solar": 1.89,
-        "luminosity_solar": 16.568638403925853,
+        "mass_solar": null,
+        "luminosity_solar": 16.758142195913845,
         "radius_solar": 1.8197008586099834,
         "metallicity_dex": 0.2,
         "age_gyr": 0.533,
-        "absolute_mag": 1.705499,
+        "absolute_mag": 1.693151,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-74824",
@@ -84,15 +90,15 @@
         "constellation": "Circinus",
         "spectral_type": "A3Va",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 74824; Stellarium Cir). SIMBAD identity * bet Cir; SIMBAD compiled Johnson V=4.057; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2003A&A...398.1121E; age_gyr: 2015ApJ...804..146D).",
+        "notes": "Western constellation line-figure star (HIP 74824; Stellarium Cir). SIMBAD identity * bet Cir; SIMBAD compiled Johnson V=4.057; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2003A&A...398.1121E; age_gyr: 2015ApJ...804..146D). Parallax: reviewed Gaia DR4 value, replacing 33.8205 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 74824"
         ],
         "raw_astrometry": {
           "ra_deg": 229.37853938357503,
           "dec_deg": -58.80120701859055,
-          "parallax_mas": 33.8205,
-          "parallax_error_mas": 0.2515,
+          "parallax_mas": 33.669,
+          "parallax_error_mas": 0.0449,
           "pm_ra_cosdec_masyr": -97.182,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -136.055,
@@ -100,8 +106,14 @@
           "radial_velocity_kms": 9.6,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5877059048308526720 (all_source_astrometry; corrected by tentative_parallax_bias -0.0577 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.89,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -698,7 +710,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

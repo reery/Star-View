@@ -1,0 +1,2 @@
+-- https://simbad.idia.ac.za/simbad/sim-tap/sync, 2026-12-10, CSV. IN lists in batches of 300 names or 400 object IDs.
+SELECT oidref,teff,log_g,fe_h,flag,bibcode FROM mesFe_h WHERE oidref IN (<oid of simbad.csv>)

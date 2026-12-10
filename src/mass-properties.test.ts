@@ -24,6 +24,13 @@ describe('mass-derived physical properties', () => {
     expect(properties.luminosityPerMass).toBeCloseTo(11.99, 2)
   })
 
+  it('uses a model mass only where none is measured', () => {
+    const mass_model = { value_solar: 2, source: 'allende-prieto-1999' }
+    expect(massProperties(star({ mass_solar: null, stellar_observations: { mass_model } })).mass).toBe(2)
+    expect(massProperties(star({ stellar_observations: { mass_model } })).mass).toBe(2.063)
+    expect(massProperties(star({ mass_solar: null })).mass).toBeNull()
+  })
+
   it('anchors all relative quantities to the Sun', () => {
     const properties = massProperties(star({ id: 'sun', mass_solar: 1, radius_solar: 1, luminosity_solar: 1 }))
     expect(properties.gravityRatio).toBe(1)

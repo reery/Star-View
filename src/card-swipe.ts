@@ -21,6 +21,7 @@ const END_RESISTANCE = 0.2
 const WIGGLE_PX = 8
 const WIGGLE_MS = 420
 const HINT_FADE_MS = 200
+const STREAM_TIMING = { duration: STREAM_MS, easing: STREAM_EASING }
 
 /** Each line sits beside its arrows: sideways between the left and right ones, up or down under its own, above OK. */
 type SwipeHint = { key: string; lines: readonly (readonly ['sideways' | 'up' | 'down', string])[] }
@@ -48,7 +49,6 @@ type Swipe = {
   speed: number
   commitAt: number
   armed: boolean
-  radius: string
   /** The card's height as a retract begins, and the distance it covers. */
   height: number
   extent: number
@@ -85,6 +85,17 @@ const streamInParts = (parts: HTMLElement[]) => parts
   .map(streamIn)
 const isLoading = (card: HTMLElement) => card.matches('[aria-busy="true"], :has([aria-busy="true"]:not([hidden], [hidden] *, details:not([open]) *))')
 
+/** Runs `then` on the first frame on which the card is not waiting for its data; the result cancels the wait. */
+function onceLoaded(card: HTMLElement, then: () => void): () => void {
+  let request = 0
+  const check = () => {
+    if (!card.hidden && isLoading(card)) request = requestAnimationFrame(check)
+    else then()
+  }
+  request = requestAnimationFrame(check)
+  return () => cancelAnimationFrame(request)
+}
+
 /**
  * Touch swipes on the object cards: sideways steps through the detail cards or the selected object card's
  * sections, down closes a detail card, and up retracts the selected object card. A step keeps the card's
@@ -104,6 +115,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
   let reveal: Animation[] = []
   let endDrawIn: (() => void) | undefined
   let folds: Animation[] = []
+  let endFoldWait: (() => void) | undefined
   let foldedOpen = objectDetails.open
 
   // A lone keyframe animates from the inline value the finger left behind, on the compositor where it can.
@@ -115,12 +127,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     element.getAnimations().forEach((animation) => {
       if (animation.effect?.getTiming().fill === 'forwards') animation.cancel()
     })
-    element.style.removeProperty('transform')
-    element.style.removeProperty('opacity')
-    element.style.removeProperty('width')
-    element.style.removeProperty('height')
-    element.style.removeProperty('flex')
-    element.style.removeProperty('clip-path')
+    for (const property of ['transform', 'opacity', 'width', 'height', 'flex']) element.style.removeProperty(property)
     element.classList.remove('is-folding', 'is-retracting', 'is-swiping', 'is-step-part', 'is-stepping', 'is-step-peek')
     element.removeAttribute('data-armed')
   }
@@ -132,11 +139,23 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     objectBody.style.height = `${height}px`
   }
   const endFold = () => {
+    endFoldWait?.()
     folds.forEach((animation) => animation.cancel())
     folds = []
     release(objectBody)
     release(selectedCard)
     onFold()
+  }
+  /** Ends a fold that aimed for `height`; content that arrived meanwhile may have changed it. */
+  const endFoldAt = (height: number) => {
+    endFold()
+    const settled = selectedCard.offsetHeight
+    if (settled === height) return
+    // Still a fold, so a swipe or another fold that starts meanwhile takes over from it.
+    selectedCard.classList.add('is-folding')
+    const frame = selectedCard.animate({ height: [`${height}px`, `${settled}px`] }, { duration: SETTLE_MS, easing: EASING })
+    folds = [frame]
+    frame.onfinish = endFold
   }
   /**
    * Eases the selected object card's lower edge to the state its details are in, while the content fades in
@@ -172,12 +191,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
       objectBody.animate({ transform: [start.transform, open ? 'none' : start.transform] }, { duration, easing: EASING }),
       objectBody.animate({ opacity: [start.opacity, open ? '1' : '0'] }, { duration: open ? duration : FOLD_FADE_MS, easing: 'ease-out', fill: 'forwards' }),
     ]
-    frame.onfinish = () => {
-      endFold()
-      // Content that arrived meanwhile may have changed the height.
-      const settled = selectedCard.offsetHeight
-      if (open && settled !== height) folds = [selectedCard.animate({ height: [`${height}px`, `${settled}px`] }, { duration: SETTLE_MS, easing: EASING })]
-    }
+    frame.onfinish = () => (open ? endFoldAt(height) : endFold())
   }
   // Runs before the next paint, so the card never shows its new state ahead of the fold.
   const foldObserver = new MutationObserver(() => { if (objectDetails.open !== foldedOpen) fold() })
@@ -243,17 +257,15 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     hideTouchTooltip()
     if (selectedCard.classList.contains('is-folding')) endFold()
     active.kind = kind
-    active.radius = getComputedStyle(active.card).borderTopLeftRadius
-    const height = active.card.offsetHeight
     if (kind === 'retract') {
       active.moved = objectBody
-      active.height = height
-      active.extent = height - objectHeader.offsetHeight
+      active.height = active.card.offsetHeight
+      active.extent = active.height - objectHeader.offsetHeight
       holdBody()
       active.card.classList.add('is-folding', 'is-retracting')
       active.commitAt = Math.min(COMMIT_DISTANCE_PX, active.extent / 2)
     } else if (kind === 'close') {
-      active.commitAt = Math.min(COMMIT_DISTANCE_PX, height / 2)
+      active.commitAt = Math.min(COMMIT_DISTANCE_PX, active.card.offsetHeight / 2)
     } else {
       const sections = active.card === selectedCard
       const toggles = sections ? sectionToggles() : steppableToggles()
@@ -335,12 +347,13 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
   async function commitStep(active: Swipe): Promise<void> {
     const toggle = active.peeked!
     const opened = active.incoming!
-    const { card, radius, incomingWidth } = active
+    const { card, incomingWidth } = active
     const direction = Math.sign(active.position)
     // With only its heading laid out, this is the height the new card draws from.
     const headingHeight = opened.offsetHeight
     const { offsetWidth: oldWidth, offsetHeight: oldHeight } = card
-    if (incomingWidth !== card.offsetWidth) settle(opened, { width: `${incomingWidth}px` })
+    const radius = getComputedStyle(card).borderTopLeftRadius
+    if (incomingWidth !== oldWidth) settle(opened, { width: `${incomingWidth}px` })
     active.incomingHeading.forEach((part) => settle(part, { transform: 'none', opacity: 1 }))
     active.outgoingHeading.forEach((part) => settle(part, { transform: shift(direction * HEADING_SHIFT_PX), opacity: 0 }))
     // Rendering waits until the old content is gone, so even a heavy card cannot stutter its way out.
@@ -348,21 +361,34 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     // A card whose module is loaded renders during the click, and its charts measure themselves: the peek must be over.
     dropIncoming(active)
     if (!card.hidden) toggle.click()
-    endStep(active)
-    if (!opened.hidden && !reducedMotion.matches) drawIn(opened, oldWidth, oldHeight, `inset(0 0 calc(100% - ${headingHeight}px) 0 round ${radius})`, `inset(0 0 0 0 round ${radius})`)
+    // The lower edge crosses the card as it draws in, so only the top is rounded; the card rounds its own lower corners.
+    const corners = `round ${radius} ${radius} 0 0`
+    if (!opened.hidden && !reducedMotion.matches) drawIn(opened, oldWidth, oldHeight, `inset(0 0 calc(100% - ${headingHeight}px) 0 ${corners})`, `inset(0 0 0 0 ${corners})`)
   }
 
-  /** The section slides out, and the next one draws in from the top as a stepped-to card does. */
+  /** The section slides out and the next one takes its place. */
   async function commitSection(active: Swipe): Promise<void> {
-    const { card, radius } = active
-    const oldHeight = card.offsetHeight
-    await settle(objectBody, { transform: shift(Math.sign(active.position) * card.offsetWidth), opacity: 0 }).finished
+    await settle(objectBody, { transform: shift(Math.sign(active.position) * selectedCard.offsetWidth), opacity: 0 }).finished
     endStep(active)
     active.peeked!.click()
-    if (reducedMotion.matches) return
-    const timing = { duration: STREAM_MS, easing: STREAM_EASING }
-    reveal = [card.animate({ clipPath: [`inset(0 0 ${Math.max(0, card.offsetHeight - oldHeight)}px 0 round ${radius})`, `inset(0 0 0 0 round ${radius})`] }, timing)]
-    reveal.push(...streamInParts(shownSection()))
+  }
+
+  /**
+   * The stepped-to section draws in while the card keeps its old height until the section has its content, then eases to
+   * the new one. The card itself is never clipped, which would cost it its glass, rim and shadow.
+   */
+  function drawInSection(oldHeight: number): void {
+    reveal = streamInParts(shownSection())
+    selectedCard.classList.add('is-folding')
+    selectedCard.style.height = `${oldHeight}px`
+    endFoldWait = onceLoaded(selectedCard, () => {
+      selectedCard.style.removeProperty('height')
+      const height = selectedCard.offsetHeight
+      holdBody()
+      const frame = selectedCard.animate({ height: [`${oldHeight}px`, `${height}px`] }, STREAM_TIMING)
+      folds = [frame]
+      frame.onfinish = () => endFoldAt(height)
+    })
   }
 
   /** Nothing lies that way: the content springs back past its place and settles, so the swipe still answers. */
@@ -389,73 +415,69 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
       opened.style.removeProperty('clip-path')
       endDrawIn = undefined
     }
-    let frameRequest = 0
-    // A touch does not wait for a slow card: it shows as a tapped card would.
-    endDrawIn = () => {
-      cancelAnimationFrame(frameRequest)
-      clear()
-    }
-    const draw = () => {
+    const endWait = onceLoaded(opened, () => {
       if (opened.hidden) return clear()
-      if (isLoading(opened)) {
-        frameRequest = requestAnimationFrame(draw)
-        return
-      }
-      const timing = { duration: STREAM_MS, easing: STREAM_EASING }
       const frame = blankFrame.animate({
         width: [startWidth, `${opened.offsetWidth}px`],
         height: [startHeight, `${opened.offsetHeight}px`],
-      }, timing)
+      }, STREAM_TIMING)
       frame.onfinish = clear
       endDrawIn = undefined
       blankFrame.removeAttribute('aria-busy')
       opened.style.removeProperty('clip-path')
-      reveal = [frame, opened.animate({ clipPath: [closed, open] }, timing)]
       // Content that waited for its data is already streaming in.
-      reveal.push(...streamInParts(bodyParts(opened)))
+      reveal = [frame, opened.animate({ clipPath: [closed, open] }, STREAM_TIMING), ...streamInParts(bodyParts(opened))]
+    })
+    // A touch does not wait for a slow card: it shows as a tapped card would.
+    endDrawIn = () => {
+      endWait()
+      clear()
     }
-    frameRequest = requestAnimationFrame(draw)
   }
 
   async function finish(active: Swipe, commit: boolean): Promise<void> {
-    swipe = undefined
-    const { kind, card, moved, position } = active
+    const { kind, card, position } = active
     if (kind === 'retract') {
       if (commit) objectDetails.open = false
       fold()
       return
     }
     settling = true
+    const toSection = commit && kind === 'step' && card === selectedCard
+    const oldHeight = toSection ? card.offsetHeight : 0
     try {
       if (!commit) {
-        moved.removeAttribute('data-armed')
+        card.removeAttribute('data-armed')
         if (kind === 'step') {
           active.incomingHeading.forEach((part) => settle(part, { transform: shift(-Math.sign(position) * HEADING_SHIFT_PX), opacity: 0 }))
           active.outgoingHeading.forEach((part) => settle(part, { transform: 'none', opacity: 1 }))
           const end = !active.peeked && Math.abs(position) >= FLICK_DISTANCE_PX && !reducedMotion.matches
           await Promise.all(active.outgoingBody.map((part) => (end ? wiggle(part, Math.sign(position)) : settle(part, { transform: 'none', opacity: 1 })).finished))
-        } else await settle(moved, { transform: 'translate3d(0,0,0)' }).finished
+        } else await settle(card, { transform: 'translate3d(0,0,0)' }).finished
       } else if (kind === 'step') {
-        await (card === selectedCard ? commitSection(active) : commitStep(active))
+        await (toSection ? commitSection(active) : commitStep(active))
       } else {
-        await settle(card, { transform: `translate3d(0,${position + 120}px,0)`, opacity: 0 }).finished
+        // Out past the lower edge without fading: glass blurs what is behind it only while it is opaque.
+        const distance = window.innerHeight - card.getBoundingClientRect().top
+        await settle(card, { transform: `translate3d(0,${position + distance}px,0)` }).finished
         card.querySelector<HTMLButtonElement>('[id$="-close"]')!.click()
       }
     } finally {
       endStep(active)
-      release(moved)
       release(card)
       settling = false
     }
+    if (toSection && !reducedMotion.matches) drawInSection(oldHeight)
+  }
+
+  const cancel = () => {
+    if (swipe?.kind) void finish(swipe, false)
+    swipe = undefined
   }
 
   const options = { passive: true, signal }
   inspector.addEventListener('touchstart', (event) => {
-    if (event.touches.length > 1) {
-      if (swipe?.kind) void finish(swipe, false)
-      swipe = undefined
-      return
-    }
+    if (event.touches.length > 1) return cancel()
     if (settling || !touchInput.matches || !(event.target instanceof Element) || event.target.closest('.swipe-hint')) return
     const card = event.target.closest<HTMLElement>('.object-type-card, .selected-object')
     if (!card) return
@@ -467,7 +489,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     swipe = {
       card, target: event.target, startX: touch.clientX, startY: touch.clientY, moved: card,
       position: 0, lastRaw: 0, lastTime: event.timeStamp, speed: 0, commitAt: COMMIT_DISTANCE_PX,
-      armed: false, radius: '0', height: 0, extent: 0, incomingWidth: 0, incomingHeading: [], outgoingHeading: [], outgoingBody: [],
+      armed: false, height: 0, extent: 0, incomingWidth: 0, incomingHeading: [], outgoingHeading: [], outgoingBody: [],
     }
   }, options)
 
@@ -495,10 +517,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     if (active.kind) void finish(active, shouldCommit(active, event.timeStamp))
     swipe = undefined
   }, options)
-  inspector.addEventListener('touchcancel', () => {
-    if (swipe?.kind) void finish(swipe, false)
-    swipe = undefined
-  }, options)
+  inspector.addEventListener('touchcancel', cancel, options)
 
   initializeSwipeHints()
 

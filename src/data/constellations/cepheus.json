@@ -22,7 +22,7 @@
         "vy_kms": -16.37662,
         "vz_kms": -7.777783,
         "temperature_k": 7300.0,
-        "mass_solar": 1.92,
+        "mass_solar": null,
         "luminosity_solar": 18.1,
         "radius_solar": 2.51311324,
         "metallicity_dex": -0.4,
@@ -53,6 +53,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.92,
+            "source": "zhao-2009"
+          }
         }
       }
     },
@@ -151,6 +157,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 10.1,
+            "source": "tetzlaff-2011"
+          }
         }
       }
     },
@@ -162,19 +174,19 @@
       "magnitude_v": 3.5,
       "bayer": "ι",
       "object": {
-        "x_pc": -13.08937376,
-        "y_pc": 33.983443577,
-        "z_pc": 3.940099462,
-        "vx_kms": 22.721155,
-        "vy_kms": -3.215543,
-        "vz_kms": -15.436968,
+        "x_pc": -13.07294685,
+        "y_pc": 33.940795015,
+        "z_pc": 3.935154714,
+        "vx_kms": 22.698364,
+        "vy_kms": -3.226368,
+        "vz_kms": -15.419318,
         "temperature_k": 4786.0,
-        "mass_solar": 1.85,
-        "luminosity_solar": 54.93093613251549,
+        "mass_solar": null,
+        "luminosity_solar": 54.79314813030886,
         "radius_solar": 11.220184543019636,
         "metallicity_dex": 0.01,
         "age_gyr": null,
-        "absolute_mag": 0.720837,
+        "absolute_mag": 0.723564,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-112724",
@@ -182,15 +194,15 @@
         "constellation": "Cepheus",
         "spectral_type": "K0-III",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 112724; Stellarium Cep). SIMBAD identity * iot Cep; SIMBAD compiled Johnson V=3.54; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S).",
+        "notes": "Western constellation line-figure star (HIP 112724; Stellarium Cep). SIMBAD identity * iot Cep; SIMBAD compiled Johnson V=3.54; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S). Parallax: reviewed Gaia DR4 value, replacing 27.2869 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 112724"
         ],
         "raw_astrometry": {
           "ra_deg": 342.4200728828125,
           "dec_deg": 66.20040505350917,
-          "parallax_mas": 27.2869,
-          "parallax_error_mas": 0.1309,
+          "parallax_mas": 27.3346,
+          "parallax_error_mas": 0.0493,
           "pm_ra_cosdec_masyr": -65.947,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -124.967,
@@ -198,8 +210,14 @@
           "radial_velocity_kms": -12.763,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2211820991085587584 (all_source_astrometry; corrected by tentative_parallax_bias -0.0561 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.85,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -211,12 +229,12 @@
       "magnitude_v": 3.21,
       "bayer": "γ",
       "object": {
-        "x_pc": -6.446491681,
-        "y_pc": 11.633481805,
-        "z_pc": 3.642385842,
-        "vx_kms": 22.362708,
-        "vy_kms": -38.563565,
-        "vz_kms": 0.166458,
+        "x_pc": -6.415966857,
+        "y_pc": 11.578396031,
+        "z_pc": 3.625138758,
+        "vx_kms": 22.351875,
+        "vy_kms": -38.552504,
+        "vz_kms": 0.111958,
         "temperature_k": null,
         "mass_solar": 1.4,
         "luminosity_solar": null,
@@ -231,7 +249,7 @@
         "constellation": "Cepheus",
         "spectral_type": "K1III-IV",
         "metallicity_kind": null,
-        "notes": "Corrected CNS5 5833; exact source identity * gam Cep. Former system source snapshot, shared as an approximate component position and proper motion. No resolved orbital trajectory is claimed. The orbit analysis identifies a stellar secondary. Its inferred M4 class and mass depend on the primary model and are withheld here. The planet remains outside this stellar-component card. Reviewed membership and individual physical parameters: arXiv:astro-ph/0609638. Individually reviewed physical values/withholding: arXiv:astro-ph/0609638; supersedes blended-source values for these fields. Withheld individual fields: temperature_k, luminosity_solar, radius_solar, metallicity_dex, age_gyr, absolute_mag. Reviewed component supplement: Component-specific published measurements supersede earlier withholding of aggregate measurements. No parent flux or unreviewed individual velocity is copied. The binary orbital gamma is adopted as shared bulk RV; individual orbital velocities and phase are not represented. Adopted fields: mass_solar: 2007A&A...462..777N:Table 2 (dynamical); radial_velocity_kms: 2007A&A...462..777N:Table 2 (systemic-approximation). Reviewed companion expansion of western-constellation-stars: Gamma Cephei A; adopted nearest-1000:cns5-5833.",
+        "notes": "Corrected CNS5 5833; exact source identity * gam Cep. Former system source snapshot, shared as an approximate component position and proper motion. No resolved orbital trajectory is claimed. The orbit analysis identifies a stellar secondary. Its inferred M4 class and mass depend on the primary model and are withheld here. The planet remains outside this stellar-component card. Reviewed membership and individual physical parameters: arXiv:astro-ph/0609638. Individually reviewed physical values/withholding: arXiv:astro-ph/0609638; supersedes blended-source values for these fields. Withheld individual fields: temperature_k, luminosity_solar, radius_solar, metallicity_dex, age_gyr, absolute_mag. Reviewed component supplement: Component-specific published measurements supersede earlier withholding of aggregate measurements. No parent flux or unreviewed individual velocity is copied. The binary orbital gamma is adopted as shared bulk RV; individual orbital velocities and phase are not represented. Adopted fields: mass_solar: 2007A&A...462..777N:Table 2 (dynamical); radial_velocity_kms: 2007A&A...462..777N:Table 2 (systemic-approximation). Parallax: reviewed Gaia DR4 value, replacing 72.51669209892496 mas; distance-dependent values scaled with it. Reviewed companion expansion of western-constellation-stars: Gamma Cephei A; adopted nearest-1000:cns5-5833.",
         "designations": [
           "Errai",
           "HIP 116727"
@@ -239,8 +257,8 @@
         "raw_astrometry": {
           "ra_deg": 354.83578083298244,
           "dec_deg": 77.63312481414683,
-          "parallax_mas": 72.51669209892496,
-          "parallax_error_mas": 0.1686558,
+          "parallax_mas": 72.8617,
+          "parallax_error_mas": 0.0851,
           "pm_ra_cosdec_masyr": -64.86017762406422,
           "pm_ra_error_masyr": 0.14331752061843872,
           "pm_dec_masyr": 171.15860250258777,
@@ -248,7 +266,7 @@
           "radial_velocity_kms": -42.943,
           "radial_velocity_error_kms": 0.046,
           "epoch": 2016.0,
-          "astrometry_ref": "2020yCat.1350....0G",
+          "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2281778105594488192 (all_source_astrometry; corrected by tentative_parallax_bias -0.0557 mas)",
           "radial_velocity_ref": "2007A&A...462..777N:Table 2; shared systemic velocity approximation"
         }
       }
@@ -2535,7 +2553,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-10",
+  "selection": "Rows of the multiple-star components in src/data/stellar-companions.json, by their own Gaia DR3 ID (through gaiadr4.dr3_neighbourhood, probable_match) or exact SIMBAD component name.",
+  "sources": {
+    "gaia-dr4": {
+      "label": "Gaia DR4 gaia_source with GSP-Phot, GSP-Spec and FLAME parameters (ap_xp, ap_rvs)",
+      "rows": 1953,
+      "query": "gaia-dr4.adql",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaia-dr4-neighbours": {
+      "label": "Gaia DR4 sources within 6 arcsec",
+      "rows": 1043,
+      "query": "gaia-dr4-neighbours.adql",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaia-dr4-orbits": {
+      "label": "Gaia DR4 non-single-star orbits",
+      "rows": 939,
+      "query": "gaia-dr4-orbits.adql",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaia-dr4-nss-masses": {
+      "label": "Gaia DR4 nss_masses and nss_masses_supp",
+      "rows": 680,
+      "query": "gaia-dr4-nss-masses.adql",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaia-dr4-resolved-pairs": {
+      "label": "Gaia DR4 resolved_pair_orbit",
+      "rows": 34,
+      "query": "gaia-dr4-resolved-pairs.adql",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaia-2mass": {
+      "label": "2MASS Ks through the Gaia DR3 cross-match",
+      "rows": 1871,
+      "query": "gaia-2mass.adql",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "simbad": {
+      "label": "SIMBAD objects with an exact WDS component name (IDIA mirror)",
+      "rows": 2107,
+      "query": "simbad.adql",
+      "url": "https://simbad.idia.ac.za/simbad/sim-tap/sync"
+    },
+    "simbad-atmospheres": {
+      "label": "SIMBAD mesFe_H measurements of those objects (IDIA mirror)",
+      "rows": 10432,
+      "query": "simbad-atmospheres.adql",
+      "url": "https://simbad.idia.ac.za/simbad/sim-tap/sync"
+    },
+    "mean-dwarf-sequence": {
+      "label": "Pecaut & Mamajek mean dwarf sequence, version 2022.04.16",
+      "url": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt"
+    }
+  },
+  "checksumsSha256": {
+    "gaia-2mass.adql": "ae9c35b7f0feb217a81349f65dc8076971aa9840ee8d968ab1e0e76bfb48ed71",
+    "gaia-2mass.csv": "4db56bfa62151a23fe0f65a0a2a1f4a5d631232fcc3b1b516086afce8d1ff703",
+    "gaia-dr4-neighbours.adql": "b59114ac62164acbf7aa9a8af21233a1899f81e917e3ac93e6527941d938e465",
+    "gaia-dr4-neighbours.csv": "4636041ef3d134c6b916b6751dfa7dee207a523620edbc5f1a2929a04d19c0cb",
+    "gaia-dr4-nss-masses.adql": "9de5fa22bb17d7dc19b5a4b9551e823ae5a42889ac4f20d865ebdb98c172ddee",
+    "gaia-dr4-nss-masses.csv": "4dc4866c07bb8343290aeceb9fcc868646089f2fc5b5c40d81df2d8f25cf2317",
+    "gaia-dr4-orbits.adql": "e49155bf7a27ee5d59c2f4b92aa16896fcb823c4bac426eca0c888990a7e0a21",
+    "gaia-dr4-orbits.csv": "31a68af4de084d5b359d6cad770136dacd2e939230b63a3394576b54526cedaa",
+    "gaia-dr4-resolved-pairs.adql": "ec7fcc6886ae10353db3df31bacda47ebb776067e0a4ab9e123aef143b6d5aa8",
+    "gaia-dr4-resolved-pairs.csv": "ba808dd53ab20bdfffc3685c365164c6e5d1548e2e7be116048a508ac147dfeb",
+    "gaia-dr4.adql": "dc38620511bb75d356319c567108360ef8ff4ac319d99605e7d8a3c7cf4d64f9",
+    "gaia-dr4.csv": "d17df26265bffcd5c3387c9add4a3adc26b3a0ac220735a9eb1aa81c5df6f2b4",
+    "mean-dwarf-sequence.txt": "1de2edeec17bb3346e0e4e70b999de5ee29947df38474e64cddb7cfacc164b7f",
+    "simbad-atmospheres.adql": "a43b974458242687ffbffe9d709bab5f8206edb7e05e72dc139e8e0161c6a492",
+    "simbad-atmospheres.csv": "5889ee57cac391d7440fe2f606862dd1af8807ce71db6184f84e5650a11d2fdd",
+    "simbad.adql": "3a28d432134bfe72dc1d108592b13d40ef8eb53e3f34685bd0ba008fb075c41a",
+    "simbad.csv": "8b929748532e07f9653e2d362c12897701476ff33a10741bedf085f0573713b4"
+  }
+}

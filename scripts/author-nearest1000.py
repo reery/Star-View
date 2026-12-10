@@ -73,6 +73,7 @@ SOURCES = [
     {"name": "Cifuentes et al. 2020, CARMENES M-dwarf luminosities, temperatures, radii and masses (J/A+A/642/A115); ranks above Gaia DR3", "url": "https://cdsarc.cds.unistra.fr/ftp/J/A+A/642/A115/ReadMe"},
     {"name": "Mann et al. 2019, absolute-Ks mass relation (2019ApJ...871...63M); ranks above Cifuentes and Gaia DR3 masses", "url": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract"},
     {"name": "Mann et al. 2015, absolute-Ks radius relation (2015ApJ...804...64M); ranks below Cifuentes, above Gaia DR3 radii", "url": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract"},
+    {"name": "Gaia DR4 TAP snapshot; exact-ID binary and quality flags of red dwarfs without a spectral type", "url": "https://gea.esac.esa.int/tap-server/tap/sync"},
     {"name": "2MASS All-Sky Point Source Catalog Ks photometry (VizieR II/246)", "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/II/246"},
     {"name": "Maldonado et al. 2010 radial velocity for Tabit (HIP 22449)", "url": "https://doi.org/10.1051/0004-6361/201014948"},
     {"name": "Chubak et al. 2012 preprint, Table 3 resolved HD 4614 (Achird A) radial velocity", "url": "https://arxiv.org/abs/1207.6212"},

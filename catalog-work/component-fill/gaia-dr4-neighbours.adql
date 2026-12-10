@@ -1,0 +1,2 @@
+-- https://gea.esac.esa.int/tap-server/tap/sync, 2026-12-10, CSV. Uploaded (ids) in batches: the DR4 source_id, ra and dec of each row in gaia-dr4.csv (1,953).
+SELECT u.dr3, u.own, g.source_id, g.phot_g_mean_mag, g.bp_rp, g.parallax, g.parallax_error, g.pmra, g.pmdec, DISTANCE(u.ra,u.dec,g.ra,g.dec)*3600 AS sep FROM TAP_UPLOAD.ids AS u JOIN gaiadr4.gaia_source AS g ON DISTANCE(u.ra,u.dec,g.ra,g.dec)<0.0016666667 WHERE g.source_id<>u.own;

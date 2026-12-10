@@ -5,6 +5,7 @@ import { formatNumber } from './format'
 import { clamp } from './math'
 import { scientificPlanetValue } from './planet-value'
 import { radialVelocityKms } from './spec-values'
+import { knownMass } from './stellar-mass'
 
 /** Overrides for one object's 3D-view appearance; magnitude drives core size and halo like an apparent magnitude. */
 export interface StarPaint {
@@ -456,7 +457,7 @@ export const PAINT_SETTINGS = [
     (star) => star.absolute_mag !== null && Number.isFinite(star.absolute_mag) ? -star.absolute_mag : null),
   keyedSetting('mass', 'Mass', 'a mass',
     'Rank spreads the visible objects evenly from lightest to heaviest; Linear uses the fixed logarithmic mass scale. Objects without a mass are painted darkest.',
-    MASS_POWERS, solar('M☉'), (star) => logPositive(star.mass_solar)),
+    MASS_POWERS, solar('M☉'), (star) => logPositive(knownMass(star))),
   keyedSetting('bolometric-luminosity', 'Bolometric luminosity', 'a bolometric luminosity',
     'Rank spreads the visible objects evenly from faintest to most luminous; Linear uses the fixed logarithmic luminosity scale. Objects without a bolometric luminosity are painted darkest.',
     LUMINOSITY_POWERS, solar('L☉'), (star) => logPositive(star.luminosity_solar)),
@@ -480,12 +481,15 @@ export const PAINT_SETTINGS = [
   keyedSetting('density', 'Density', 'a mass and radius',
     'Mean density from mass and radius. Rank spreads the visible objects evenly from most tenuous to densest; Linear uses the fixed logarithmic density scale. Objects without a mass or radius are painted darkest.',
     DENSITY_POWERS, (power) => `${Math.abs(power) < 4 ? decimal(power) : scientificPlanetValue(10 ** power, 3)} g/cm³`,
-    ({ mass_solar: mass, radius_solar: radius }) => mass === null || radius === null ? null : logPositive(SOLAR_DENSITY_G_CM3 * mass / radius ** 3)),
+    (star) => {
+      const mass = knownMass(star), radius = star.radius_solar
+      return mass === null || radius === null ? null : logPositive(SOLAR_DENSITY_G_CM3 * mass / radius ** 3)
+    }),
   temperatureSetting,
   keyedSetting('data-gaps', 'Data gaps', 'catalog data',
     `Objects lacking more of ${KNOWN_PROPERTY_COUNT} catalog properties are brighter: spectral type, temperature, mass, radius, luminosity, metallicity, age, absolute magnitude and radial velocity. Rank spreads the visible objects evenly from best to least known; Linear uses the fixed count.`,
     [0, KNOWN_PROPERTY_COUNT], (key) => `${formatNumber(key, 1)} of ${KNOWN_PROPERTY_COUNT} unknown`,
-    (star) => KNOWN_FIELDS.filter((field) => star[field] === null).length + Number(radialVelocityKms(star) === null)),
+    (star) => KNOWN_FIELDS.filter((field) => (field === 'mass_solar' ? knownMass(star) : star[field]) === null).length + Number(radialVelocityKms(star) === null)),
 ] as const
 
 export type PaintSettingId = typeof PAINT_SETTINGS[number]['id']

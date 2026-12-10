@@ -287,10 +287,11 @@
       "A": {
         "mscParallax": 19.97,
         "source": {
-          "gaiaDr3": "1310284059748155136"
+          "gaiaDr4": "1310284059748155136"
         },
         "decision": "replace",
-        "evidence": "Epsilon Her. Gaia DR3 19.764 +/- 0.155 (RUWE 2.47) agrees with Gaia DR2 19.97 and Hipparcos 1997 20.04 +/- 0.65; Hipparcos 2007 21.04 +/- 0.14 is the outlier. The 4.0-d orbit is too small to bias the parallax. No companion (AB is spurious, MSC note)."
+        "evidence": "Epsilon Her. Gaia DR4 19.9471 +/- 0.0386 mas (RUWE 0.81, bias-corrected; adopted 2026-12-10) replaces Gaia DR3 19.764 +/- 0.155 (RUWE 2.47) and agrees with it, with Gaia DR2 19.97 and with Hipparcos 1997 20.04 +/- 0.65; Hipparcos 2007 21.04 +/- 0.14 is the outlier. The 4.0-d orbit is too small to bias the parallax. No companion (AB is spurious, MSC note).",
+        "reviewedOn": "2026-12-10"
       }
     },
     "17237+3709": {
@@ -423,6 +424,17 @@
         "decision": "replace",
         "reviewedOn": "2026-12-04",
         "evidence": "16 Sgr B's own Gaia DR3 parallax, zero-point corrected; MSC's 0.57 is its Gaia DR2 value."
+      }
+    },
+    "07111+3015": {
+      "A": {
+        "mscParallax": 8.33,
+        "source": {
+          "gaiaDr4": "886479673643853952"
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-10",
+        "evidence": "Tau Gem. MSC's 8.33 is A's Gaia DR3 parallax (8.326 +/- 0.159, RUWE 2.35). Its Gaia DR4 value, 8.7437 +/- 0.0421 mas (RUWE 1.01, bias-corrected; adopted 2026-12-10), agrees within 2.5 sigma and replaces it on the catalog row; B (1.75\" away) takes the same distance, so the pair stays together."
       }
     }
   }

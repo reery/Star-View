@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "retrievedOn": "2026-12-10",
+ "purpose": "Selected source values for the Omega Lupi A/B review (docs/catalog-sourcing.md, \"Omega Lupi system review (2026-12-10)\").",
+ "sources": {
+  "gaia": "https://gea.esac.esa.int/tap-server/tap/sync (gaiadr3.gaia_source, gaiadr3.astrophysical_parameters, gaiadr4.gaia_source, gaiadr4.ap_xp, gaiadr4.dr3_neighbourhood, public.hipparcos)",
+  "ambre": "https://archive.eso.org/tap_cat/sync (safcat.AMBRE_V1)",
+  "wds": "http://www.astro.gsu.edu/wds/Webtextfiles/wdsweb_summ2.txt",
+  "simbad": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+  "kervella2022": "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/657/A7",
+  "jmdc": "https://jmdc.jmmc.fr/export_csv"
+ },
+ "identity": {
+  "A": {
+   "gaiaDr3": "6001701610563428224",
+   "gaiaDr4": "6001701610563428224",
+   "hip": 76552,
+   "hd": 139127
+  },
+  "B": {
+   "gaiaDr3": "6001701610561013632",
+   "gaiaDr4": "6001701610561013632",
+   "simbad": [
+    "CD-42 10601B",
+    "Gaia DR3 6001701610561013632"
+   ]
+  },
+  "dr3Neighbourhood": "Both DR3 sources have exactly one probable DR4 match, with the same source_id: A 0.30 mas and dG 0.041; B 0.17 mas and dG 0.022.",
+  "wds": "15381-4234 HDO 250, 1891-2016, 13 observations, last 30 deg, 11.8 arcsec, 4.33 and 11.16 mag. The catalogue's first separation of 15.0 arcsec is from 1891."
+ },
+ "gaiaDr4": {
+  "A": {
+   "source_id": "6001701610563428224",
+   "ref_epoch": "2017.5",
+   "ra": "234.51235079579982",
+   "dec": "-42.56706309875161",
+   "parallax": "14.554320630373903",
+   "parallax_error": "0.09663681",
+   "tentative_parallax_bias": "-0.05896709743996115",
+   "pmra": "-154.16741396369605",
+   "pmra_error": "0.047900967",
+   "pmdec": "57.0730996566855",
+   "pmdec_error": "0.039994016",
+   "ruwe": "1.3238128",
+   "astrometry_origin": "all_source_astrometry",
+   "unreliable_astrometry": "false",
+   "phot_g_mean_mag": "3.8692918",
+   "phot_bp_mean_mag": "4.6134677",
+   "phot_rp_mean_mag": "3.0374062"
+  },
+  "B": {
+   "source_id": "6001701610561013632",
+   "ref_epoch": "2017.5",
+   "ra": "234.5144277189232",
+   "dec": "-42.56422372668214",
+   "parallax": "15.28235776924022",
+   "parallax_error": "0.009625328",
+   "tentative_parallax_bias": "-0.058762798208757315",
+   "pmra": "-149.12163980622438",
+   "pmra_error": "0.0047621317",
+   "pmdec": "55.73301411017586",
+   "pmdec_error": "0.0036466408",
+   "ruwe": "1.0252155",
+   "astrometry_origin": "all_source_astrometry",
+   "unreliable_astrometry": "false",
+   "phot_g_mean_mag": "10.775333",
+   "phot_bp_mean_mag": "11.379941",
+   "phot_rp_mean_mag": "9.996135"
+  }
+ },
+ "gaiaDr4ApXp": {
+  "A": {
+   "teff_gspphot": 4160.7407,
+   "mh_gspphot": -0.0524,
+   "azero_gspphot": 0.1216,
+   "distance_gspphot": 68.8209,
+   "radius_gspphot": 24.2274,
+   "lum_flame": 158.95502,
+   "lum_flame_lower": 148.34637,
+   "lum_flame_upper": 172.83446,
+   "mass_flame": 1.0014787,
+   "age_flame": 12.069862,
+   "flags_flame": "2010"
+  },
+  "B": {
+   "teff_gspphot": 4638.7695,
+   "mh_gspphot": 0.411,
+   "azero_gspphot": 0.2327,
+   "distance_gspphot": 65.18,
+   "radius_flame": 0.72740483,
+   "lum_flame": 0.2198939,
+   "mass_flame": 0.7961508,
+   "mcmcaccept_gspphot": 0.0423,
+   "logpost_spread_gspphot": 23.71,
+   "flags_flame": "2010"
+  }
+ },
+ "gaiaDr3": {
+  "A": {
+   "source_id": "6001701610563428224",
+   "ref_epoch": "2016.0",
+   "ra": "234.51243809068475",
+   "dec": "-42.567086941005236",
+   "parallax": "15.283840802055712",
+   "parallax_error": "0.17257094",
+   "pmra": "-153.15717572359418",
+   "pmra_error": "0.24041542",
+   "pmdec": "55.96906682360425",
+   "pmdec_error": "0.18009894",
+   "ruwe": "1.8346655",
+   "radial_velocity": "",
+   "radial_velocity_error": "",
+   "phot_g_mean_mag": "3.828281",
+   "phot_bp_mean_mag": "4.602877",
+   "phot_rp_mean_mag": "2.9940917",
+   "non_single_star": "0"
+  },
+  "B": {
+   "source_id": "6001701610561013632",
+   "ref_epoch": "2016.0",
+   "ra": "234.51451201810883",
+   "dec": "-42.564246942687625",
+   "parallax": "15.319626096864672",
+   "parallax_error": "0.020410797",
+   "pmra": "-149.09455631519467",
+   "pmra_error": "0.02699443",
+   "pmdec": "55.80470879375639",
+   "pmdec_error": "0.0246171",
+   "ruwe": "1.1690937",
+   "radial_velocity": "-5.855648",
+   "radial_velocity_error": "0.13036053",
+   "phot_g_mean_mag": "10.753217",
+   "phot_bp_mean_mag": "11.363504",
+   "phot_rp_mean_mag": "9.987235",
+   "non_single_star": "0"
+  }
+ },
+ "gaiaDr3AstrophysicalParameters": {
+  "B": {
+   "teff_gspphot": "4479.6978",
+   "teff_gspphot_lower": "4459.4277",
+   "teff_gspphot_upper": "4497.738",
+   "logg_gspphot": "4.5613",
+   "mh_gspphot": "0.1345",
+   "azero_gspphot": "0.0634",
+   "distance_gspphot": "65.4871",
+   "radius_gspphot": "0.7608",
+   "radius_flame": "0.7560716",
+   "radius_flame_lower": "0.7381534",
+   "radius_flame_upper": "0.77391076",
+   "lum_flame": "0.207483",
+   "lum_flame_lower": "0.2022071",
+   "lum_flame_upper": "0.21267752",
+   "flags_flame": "20",
+   "teff_gspspec": "3988.0",
+   "flags_gspspec": "00000020000009999999999999999999999999999"
+  }
+ },
+ "ambre": {
+  "DP_ID": "FEROS.2006-05-18T07:42:03.199",
+  "OBJECT": "HD139127",
+  "TARGNAME": "HD139127",
+  "RAJ2000": "234.48676",
+  "DEJ2000": "-42.56706",
+  "MJD_OBS": "53873.3203125",
+  "EXPTIME": "300.0",
+  "SNR": "60.0",
+  "SNR_FLAG": "R",
+  "EXTREME_EMISSION_LINE_FLAG": "F",
+  "EMISSION_LINE_FLAG": "F",
+  "MEANFWHM_LINES": "0.18",
+  "MEANFWHM_LINES_FLAG": "T",
+  "VRAD": "-6.81",
+  "ERR_VRAD": "0.17",
+  "VRAD_CCF_FWHM": "11.67",
+  "VRAD_FLAG": "1",
+  "TEFF": "4112.0",
+  "ERR_INT_TEFF": "12.3",
+  "ERR_EXT_TEFF": "120.0",
+  "LOG_G": "1.957",
+  "ERR_INT_LOG_G": "0.139",
+  "ERR_EXT_LOG_G": "0.37",
+  "M_H": "0.129",
+  "ERR_INT_M_H": "0.054",
+  "ERR_EXT_M_H": "0.1",
+  "ALPHA": "-0.088",
+  "ERR_INT_ALPHA": "0.033",
+  "ERR_EXT_ALPHA": "0.1",
+  "CHI2": "-1.598",
+  "CHI2_FLAG": "1",
+  "ORIGFILE": "r.FEROS.2006-05-18T07:42:03.199.1081.fits",
+  "PROG_ID": "077.C-0573(A)"
+ },
+ "hipparcos1997": {
+  "HIP": 76552,
+  "Vmag": 4.34,
+  "plx": 14.19,
+  "e_plx": 0.73,
+  "sptype": "K4.5III",
+  "r_sptype": "X"
+ },
+ "hipparcos2007": {
+  "HIP": 76552,
+  "Plx": 14.92,
+  "e_Plx": 0.27,
+  "pmRA": -149.8,
+  "pmDE": 57.37
+ },
+ "simbad": {
+  "A": {
+   "V": 4.33,
+   "B": 5.75,
+   "K": 1.07,
+   "fluxBibcode": "2002yCat.2237....0D",
+   "spType": "K3III",
+   "spBibcode": "1978MSS...C02....0H",
+   "rv": -6.8,
+   "rvError": 2.0,
+   "rvBibcode": "1979IAUS...30...57E"
+  },
+  "B": {
+   "V": 11.16,
+   "B": 12.26,
+   "photometry": "1987A&AS...71..413M, UBV 13335"
+  }
+ },
+ "kervella2022": {
+  "reference": "2022A&A...657A...7K",
+  "boundScore": 0.871,
+  "tangentialVelocityDifferenceKms": 0.82,
+  "tangentialVelocityDifferenceErrorKms": 0.11,
+  "escapeVelocityKms": 2.65,
+  "bound": 1,
+  "properMotionAnomalySnrOfA": 10.83
+ },
+ "hgca": {
+  "reference": "2021ApJS..254...42B",
+  "pm_ra_cosdec_masyr": -150.455,
+  "pm_dec_masyr": 57.935,
+  "chi2": 168.2
+ },
+ "distance": {
+  "parallaxMas": 15.3411,
+  "errorMas": 0.0096,
+  "distancePc": 65.184,
+  "decision": "B's Gaia DR4 parallax, corrected by its tentative_parallax_bias, for the whole system. B is a single G 10.8 star with RUWE 1.03. A's own values scatter with epoch and reduction: Gaia DR2 17.41 +/- 0.46, DR3 15.28 +/- 0.17 (RUWE 1.83), DR4 14.61 +/- 0.10 (RUWE 1.32), Hipparcos 2007 14.92 +/- 0.27. A's DR4 value is 7.5 sigma from B's, which would put A 3 pc behind a bound companion."
+ },
+ "derived": {
+  "projectedSeparationArcsec": 11.61,
+  "positionAngleDeg": 28.3,
+  "epoch": 2017.5,
+  "projectedSeparationAu": 757,
+  "luminosityA": {
+   "value": 142.6,
+   "lower": 133.1,
+   "upper": 155.1,
+   "method": "lum_flame x (65.184 / 68.8209)^2"
+  },
+  "massB": {
+   "value": 0.72,
+   "method": "Mean dwarf sequence (Pecaut & Mamajek 2013, table of 2022.04.16) interpolated at M_V 7.09"
+  }
+ },
+ "notAdopted": {
+  "spectralTypeA": "K3III (Houk 1978, objective-prism survey with whole subclasses) is kept as the superseded catalogue value. K4.5III is an MK slit classification and fits the 4,112 K temperature and V-K 3.26.",
+  "massA": "DR4 FLAME 1.00 and Kervella et al. 2022 1.49 +/- 0.07 solar masses are model values that disagree by half. Photometric FLAME masses of giants run 22 percent high on average, this one assumes 68.8 pc, and the spectroscopic log g (1.96 +/- 0.37) allows 0.8-4.",
+  "ageA": "DR4 FLAME 12 Gyr follows from the rejected mass.",
+  "dr4ParametersB": "The DR4 GSP-Phot fit needs A0 = 0.23 mag at 65 pc and [M/H] = +0.41, against A's measured +0.13 +/- 0.10; its Markov chain barely moved (acceptance 0.04). The DR3 fit finds A0 = 0.06 and [M/H] = +0.13, and its 4,480 K agrees with B-V = 1.10.",
+  "massB": "DR4 FLAME 0.80: these masses run 10-14 percent high for dwarfs with BP-RP above 1.3 (B has 1.38).",
+  "diameterA": "The 3.39 +/- 0.04 mas listed for A in calibrator compilations could not be traced to a direct measurement. The JMMC catalogue of measured stellar diameters (2,423 rows, 2026-12-10) has no entry for A. At 65.18 pc it would give 23.8 solar radii.",
+  "closeCompanionOfA": "A's proper motion differs between Hipparcos and Gaia (Kervella et al. 2022, 10.8 sigma). It may have an unseen close companion; DR4 lists no binary solution, so none is added."
+ }
+}

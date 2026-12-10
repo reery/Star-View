@@ -200,7 +200,7 @@
     "metallicity_dex": 34,
     "age_gyr": 7
   },
-  "sharedEnrichmentManifestSha256": "869f4f4f6ff271a3c3bab6a0007e00327e6a70881d2f3a17ca498a0316aa1464",
+  "sharedEnrichmentManifestSha256": "ab25a68e350b02ca5d4ce08602ada6e287975503cd78c9bd1b574927ed268412",
   "objects": {
     "sun": {
       "id": "sun",
@@ -1569,12 +1569,20 @@
       "simbadId": "* gam Tau",
       "selection": "Eight brightest SIMBAD Melotte 25 members with cluster-consistent parallaxes; foreground Aldebaran is deliberately excluded.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 46.27414,
-        "lowerPc": 45.795895,
-        "upperPc": 46.67814,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3312052249215275904"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 45.74167844514887,
+        "parallaxSignalToNoise": 419.6142034548944,
+        "source": "Gaia DR4 3312052249215275904 (all_source_astrometry; corrected by tentative_parallax_bias -0.0620 mas)",
+        "sourceId": "* gam Tau",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 21.6645,
+            "errorMas": 0.1831,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 21.8619 +/- 0.0521 mas (Gaia DR4 3312052249215275904 (all_source_astrometry; corrected by tentative_parallax_bias -0.0620 mas)), adopted 2026-12-10 (queue; differs from Hipparcos 2007 by 5.16 sigma)",
+          "adoptionSha256": "f8d31f556fcfd594c237d731e49c89c002f8b9c9d135500f1918a70904d5b9f8"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -1602,7 +1610,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 78.82716339026513,
+          "value": 77.0235230686765,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -1629,7 +1637,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 12.329714845614673,
+          "value": 12.187840806733192,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },

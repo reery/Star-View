@@ -34,7 +34,8 @@
     "catalog-work/naked-eye-stars/spectroscopy.csv": "688c4331bcca6a6bda4252ac43bc64b6d8f9c2a2890d65e4a8e1618dfed550df",
     "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
     "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051",
-    "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6"
+    "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6",
+    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "450a710366912bbd3b171b8f3941acdb4b8feabb2039dd6a37ca5b92a88014b0"
   },
   "objects": {
     "cns5-4975": {
@@ -4088,6 +4089,129 @@
         }
       },
       "note": "The measurement resolves A alone; B is 4.6 arcsec away. Benson et al. 1991 give 33.0 +/- 0.8 mas at 2.2 micron, within 10 percent."
+    },
+    "hip-76552": {
+      "expectedName": "Omega Lup A",
+      "systemId": "omega-lupi",
+      "component": "A",
+      "fields": {
+        "spectral_type": {
+          "value": "K4.5III",
+          "status": "spectroscopic",
+          "reference": "Landi Dessy & Keenan 1966; 1966ApJ...146..587L",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1966ApJ...146..587L",
+          "section": "MK classification of 43 bright southern stars, as adopted by the Hipparcos Catalogue (HIP 76552)",
+          "replaces": {
+            "value": "K3III"
+          }
+        },
+        "temperature_k": {
+          "value": 4112,
+          "uncertainty": 120,
+          "status": "spectroscopic",
+          "reference": "AMBRE:FEROS; Worley et al. 2012; 2012A&A...542A..48W",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2012A%26A...542A..48W",
+          "section": "ESO catalogue AMBRE_V1, spectrum FEROS.2006-05-18T07:42:03.199; internal error 12 K, external error 120 K"
+        },
+        "metallicity_dex": {
+          "value": 0.13,
+          "uncertainty": 0.1,
+          "quantity": "[M/H]",
+          "status": "spectroscopic",
+          "reference": "AMBRE:FEROS; Worley et al. 2012; 2012A&A...542A..48W",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2012A%26A...542A..48W",
+          "section": "ESO catalogue AMBRE_V1, spectrum FEROS.2006-05-18T07:42:03.199; [M/H] = 0.129, internal error 0.05, external error 0.10"
+        },
+        "luminosity_solar": {
+          "value": 142.6,
+          "uncertaintyMinus": 9.5,
+          "uncertaintyPlus": 12.5,
+          "status": "model-derived",
+          "reference": "Gaia DR4 6001701610563428224",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+          "section": "ap_xp, lum_flame 158.96 at 68.82 pc",
+          "method": "Scaled to the adopted distance of 65.18 pc",
+          "inputs": {
+            "lum_flame": 158.95502,
+            "source_distance_pc": 68.8209,
+            "distance_pc": 65.184
+          }
+        }
+      },
+      "retainPreviousRecord": true,
+      "note": "Temperature and metallicity come from a high-resolution FEROS spectrum of 2006, whose radial velocity of -6.81 +/- 0.17 km/s matches the compiled one. The luminosity is the Gaia DR4 value moved from 68.8 to 65.2 pc. No mass is given: published model values range from 1.0 to 1.5 solar masses."
+    },
+    "omega-lupi-b": {
+      "expectedName": "Omega Lup B",
+      "systemId": "omega-lupi",
+      "component": "B",
+      "gaiaDr3Id": "6001701610561013632",
+      "fields": {
+        "apparent_mag": {
+          "value": 11.16,
+          "status": "photometric",
+          "reference": "Mermilliod 1987; 1987A&AS...71..413M",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1987A%26AS...71..413M",
+          "section": "UBV 13335, CD-42 10601B: V = 11.16, B-V = 1.10; Gaia DR4 G and BP-RP predict V = 11.16"
+        },
+        "temperature_k": {
+          "value": 4480,
+          "status": "model-derived",
+          "reference": "Gaia DR3 6001701610561013632",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameter_tables/ssec_dm_astrophysical_parameters.html",
+          "section": "GSP-Phot teff_gspphot, 4459-4498 K",
+          "alternativeMeasurements": [
+            {
+              "value": 4639,
+              "method": "Gaia DR4 GSP-Phot, with an implausible extinction of 0.23 mag and [M/H] = +0.41"
+            }
+          ]
+        },
+        "luminosity_solar": {
+          "value": 0.2075,
+          "uncertainty": 0.0052,
+          "status": "model-derived",
+          "reference": "Gaia DR3 6001701610561013632",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameter_tables/ssec_dm_astrophysical_parameters.html",
+          "section": "FLAME lum_flame",
+          "alternativeMeasurements": [
+            {
+              "value": 0.2199,
+              "method": "Gaia DR4 FLAME"
+            }
+          ]
+        },
+        "radius_solar": {
+          "value": 0.756,
+          "uncertainty": 0.018,
+          "status": "model-derived",
+          "reference": "Gaia DR3 6001701610561013632",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameter_tables/ssec_dm_astrophysical_parameters.html",
+          "section": "FLAME radius_flame",
+          "alternativeMeasurements": [
+            {
+              "value": 0.7274,
+              "method": "Gaia DR4 FLAME"
+            }
+          ]
+        },
+        "mass_solar": {
+          "value": 0.72,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+          "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+          "section": "Mean dwarf sequence at M_V = 7.09",
+          "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star.",
+          "alternativeMeasurements": [
+            {
+              "value": 0.796,
+              "method": "Gaia DR4 FLAME, which runs 10-14 percent high for dwarfs this red"
+            }
+          ]
+        }
+      },
+      "note": "Gaia DR3 values are preferred over the DR4 ones: the DR4 fit needs 0.23 mag of extinction at only 65 pc and a metallicity of +0.41, while the DR3 fit agrees with the measured +0.13 of Omega Lupi A."
     }
   },
   "sourceReviews": {

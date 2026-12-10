@@ -263,6 +263,28 @@ class CatalogSourceTests(unittest.TestCase):
         self.assertEqual(brown, [])
         self.assertIn("eligibility", audit)
 
+    def test_untyped_dwarfs_need_clean_gaia_evidence_and_a_matching_colour(self):
+        twomass = [{"2MASS": "17574849+0441405", "Kmag": "9.0", "e_Kmag": "0.02", "Qflg": "AAA", "Bflg": "111", "Cflg": "000"}]
+        evidence = {"g_mag": "12.8", "gaia_dr4": "1", "dr4_ruwe": "1.1", "dr4_ipd_frac_multi_peak": "0", "dr4_rv_assumed_sb2": "false",
+                    "dr4_nss_tables": "", "neighbour_delta_g": "", "neighbour_sep_arcsec": "", "neighbour_parallax_mas": ""}
+
+        def mann(changes, spectral_type="", distance=20.0):
+            supplements = self.supplements([cifuentes_line("J00000+000", "9", "1E-3", "3200", "0.2", "0.2")], twomass, {"x": self.entry("x", karmn="")})
+            supplements.untyped["x"] = evidence | changes
+            observations, audit = supplement_observations(RowContext("x", "star", spectral_type, distance, 0.001), supplements)
+            return [item.field for item in observations], audit
+
+        fields, audit = mann({})
+        self.assertEqual(fields, ["mass_solar", "radius_solar"])
+        self.assertEqual(audit["mann"]["status"], "adopted")
+        for changes in ({"dr4_nss_tables": "nss_masses"}, {"dr4_ruwe": "1.5"}, {"dr4_ruwe": ""}, {"dr4_ipd_frac_multi_peak": "3"}, {"dr4_rv_assumed_sb2": "true"},
+                        {"neighbour_delta_g": "2"}, {"neighbour_delta_g": "4", "neighbour_parallax_mas": "50"}, {"g_mag": "14.5"}, {"g_mag": "12"}):
+            fields, audit = mann(changes)
+            self.assertEqual((fields, audit["mann"]["status"]), ([], "withheld"), changes)
+        # A background neighbour this faint adds under 3 percent to Ks, and a typed star never takes this path.
+        self.assertEqual(mann({"neighbour_delta_g": "4", "neighbour_parallax_mas": "1"})[0], ["mass_solar", "radius_solar"])
+        self.assertIn("eligibility", mann({}, spectral_type="sdM3")[1])
+
     def test_frozen_crossmatch_regenerates_from_frozen_identities(self):
         self.assertEqual(build_crossmatch(ROOT), (ROOT / "catalog-work/physical-supplements/crossmatch.csv").read_text())
 

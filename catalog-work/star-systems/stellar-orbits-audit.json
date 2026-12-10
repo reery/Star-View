@@ -33,16 +33,16 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "9346289b08f5c38f64bea9bc7ef37b7e8aa59c3e617be310ef39dd11811afe51"
+      "sha256": "cdb4f769f93df28618f829290ed5d3bd6d9a3516fd4681d2c3289785bbae23ae"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "37b5ffee4c53c30a8199a639050071a44b1c73d33988bb7a23d62f32eb28be05"
+      "sha256": "7bb3407ff8a7e06c35293db05575b8c9ace60ab8a5afd7e0788f71038bd3bd8a"
     }
   ],
-  "systemsReviewed": 1643,
-  "systemsWithSolutions": 1000,
-  "orbitCount": 1156,
+  "systemsReviewed": 1667,
+  "systemsWithSolutions": 1027,
+  "orbitCount": 1183,
   "reconciled": [
     {
       "systemId": "msc-00084+2905",
@@ -4440,6 +4440,10 @@
       "name": "Adhara"
     },
     {
+      "systemId": "omega-lupi",
+      "name": "Omega Lup"
+    },
+    {
       "systemId": "msc-00304-4813",
       "name": "HD 2726"
     },
@@ -4630,10 +4634,6 @@
     {
       "systemId": "msc-07359+4302",
       "name": "HD 60335"
-    },
-    {
-      "systemId": "msc-07383-2522",
-      "name": "m Pup"
     },
     {
       "systemId": "msc-07431+0011",
@@ -5136,16 +5136,8 @@
       "name": "HD 147553"
     },
     {
-      "systemId": "spectroscopic-hip-44599",
-      "name": "G Car"
-    },
-    {
       "systemId": "spectroscopic-hip-68763",
       "name": "HD 122837"
-    },
-    {
-      "systemId": "spectroscopic-hip-20049",
-      "name": "Delta Men"
     },
     {
       "systemId": "spectroscopic-hip-112259",
@@ -5174,10 +5166,6 @@
     {
       "systemId": "spectroscopic-hip-28820",
       "name": "HD 41162"
-    },
-    {
-      "systemId": "spectroscopic-hip-18173",
-      "name": "HD 24497"
     },
     {
       "systemId": "spectroscopic-hip-96957",
@@ -5216,10 +5204,6 @@
       "name": "HD 22764"
     },
     {
-      "systemId": "spectroscopic-hip-84311",
-      "name": "V829 Ara"
-    },
-    {
       "systemId": "spectroscopic-hip-7251",
       "name": "HD 9353"
     },
@@ -5230,10 +5214,6 @@
     {
       "systemId": "spectroscopic-hip-77058",
       "name": "T Nor"
-    },
-    {
-      "systemId": "spectroscopic-hip-27588",
-      "name": "BD+01 1148"
     },
     {
       "systemId": "spectroscopic-hip-65970",
@@ -5326,6 +5306,14 @@
     {
       "systemId": "spectroscopic-hip-111022",
       "name": "5 Lac"
+    },
+    {
+      "systemId": "gaia-5310329351859038336",
+      "name": "HD 81157"
+    },
+    {
+      "systemId": "gaia-5192580796186293504",
+      "name": "Mu Cha"
     }
   ]
 }

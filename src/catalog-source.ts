@@ -56,3 +56,20 @@ export function withoutRetiredValues(stars: readonly Star[], retirements: readon
     return sources?.some((source, index) => source !== star.catalog_sources![index]) ? { ...star, catalog_sources: sources } : star
   })
 }
+
+export const FIELD_LABELS: Readonly<Record<string, string>> = {
+  spectral_type: 'spectral type', temperature_k: 'temperature', mass_solar: 'mass', luminosity_solar: 'luminosity', radius_solar: 'radius',
+  metallicity_dex: 'metallicity', age_gyr: 'age', absolute_mag: 'absolute magnitude', apparent_mag: 'apparent magnitude', radial_velocity_kms: 'radial velocity',
+}
+
+/** Source notes of a record that another catalog's record fills in. */
+export const supplementedNotes = (notes: string, fields: readonly string[], supplement: string) =>
+  `${notes} Filled in from another catalog: ${fields.map((field) => FIELD_LABELS[field] ?? field).join(', ')}. ${supplement}`.trim()
+
+/** Source notes of one object overlap, so a sentence is shown only where it first appears. */
+export function withoutRepeatedSentences(notes: readonly string[]): string {
+  const seen = new Set<string>()
+  // A citation's "et al." does not end a sentence, and short fragments may belong to different ones.
+  return notes.map((text) => text.split(/(?<=(?<!\bal)\.)\s+(?=[A-Z])/)
+    .filter((sentence) => sentence.length < 25 || !seen.has(sentence) && seen.add(sentence)).join(' ')).filter(Boolean).join('\n\n')
+}

@@ -71,7 +71,7 @@
         "vy_kms": -20.698875,
         "vz_kms": -12.456229,
         "temperature_k": 7586.0,
-        "mass_solar": 1.91,
+        "mass_solar": null,
         "luminosity_solar": 25.986397,
         "radius_solar": 2.9512092266663856,
         "metallicity_dex": 0.26,
@@ -102,6 +102,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.91,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -218,7 +224,7 @@
         "vy_kms": -22.721497,
         "vz_kms": -5.591547,
         "temperature_k": 22000.0,
-        "mass_solar": 12.5,
+        "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
         "metallicity_dex": null,
@@ -249,6 +255,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 12.5,
+            "source": "tetzlaff-2011"
+          }
         }
       }
     },
@@ -316,7 +328,7 @@
         "vy_kms": -9.705457,
         "vz_kms": -3.885832,
         "temperature_k": 10233.0,
-        "mass_solar": 2.26,
+        "mass_solar": null,
         "luminosity_solar": 22.411901838695936,
         "radius_solar": 1.7378008287493754,
         "metallicity_dex": -0.3366,
@@ -347,6 +359,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 2.26,
+            "source": "allende-prieto-1999"
+          }
         }
       }
     },
@@ -365,7 +383,7 @@
         "vy_kms": -13.472607,
         "vz_kms": -15.090638,
         "temperature_k": 5571.0,
-        "mass_solar": 1.07,
+        "mass_solar": null,
         "luminosity_solar": 1.24,
         "radius_solar": 1.197,
         "metallicity_dex": 0.371,
@@ -396,6 +414,12 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.07,
+            "source": "carvalho-silva-2025"
+          }
         }
       }
     },
@@ -543,6 +567,12 @@
           "epoch": 2016.0,
           "astrometry_ref": "2020yCat.1350....0G",
           "radial_velocity_ref": "2020yCat.1350....0G"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.02,
+            "source": "casagrande-2011"
+          }
         }
       }
     }
@@ -1316,7 +1346,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "84ce837a722ecced1dbb2d21076c45b82ca0b169d19f1febc14b53931e2244c4"
+      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

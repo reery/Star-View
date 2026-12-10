@@ -7278,6 +7278,54 @@
       "id": "asas-j091626-6728-7",
       "reviewPath": "catalog-work/naked-eye-stars/reviewed-photometry-exclusions.json",
       "reason": "Not a naked-eye star: The compiled V = 3.27 (2017MNRAS.469.3688D) is this Mira variable's amplitude in a periodic-variable catalogue, not its brightness: B = 15.96, Gaia DR3 G = 13.17 and 2MASS J = 9.50. Even at maximum the star stays far below naked-eye visibility. The full former row is retained in the photometry review."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-37450",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "HD 62226 is shown as a single star again: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. Its catalog row keeps every measurement."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "gaia-5586717403640706304-b",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "HD 62226 B is not a confirmed star: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. The full former record is kept in the review."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-42538",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "4 LMi is shown as a single star again: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. Its catalog row keeps every measurement."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "gaia-709596324640717568-b",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "4 LMi B is not a confirmed star: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. The full former record is kept in the review."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-64779",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "HD 115365 is shown as a single star again: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. Its catalog row keeps every measurement."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "gaia-3939784018997099904-ab",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "HD 115365 Ab is not a confirmed star: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. The full former record is kept in the review."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-67199",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "HD 119727 is shown as a single star again: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. Its catalog row keeps every measurement."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "gaia-6065011902400559872-b",
+      "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
+      "reason": "HD 119727 B is not a confirmed star: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. The full former record is kept in the review."
     }
   ]
 }

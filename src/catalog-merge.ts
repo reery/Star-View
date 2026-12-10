@@ -1,6 +1,8 @@
 import type { Star } from './catalog-model.ts'
 import { combinedDesignations, uniqueDesignations } from './designations.ts'
 import { catalogFlags } from './catalog-detail-model.ts'
+import { supplementedNotes } from './catalog-source.ts'
+import { knownMass } from './stellar-mass.ts'
 
 const OVERLAY_PHYSICAL_FIELDS = [
   'temperature_k', 'mass_solar', 'luminosity_solar', 'radius_solar', 'metallicity_dex', 'age_gyr',
@@ -17,6 +19,11 @@ function supplementPhysicalFields(primary: Star, additional: Star): Star {
   const withheld = new Set(catalogFlags(primary).withheld ?? [])
   supplemented.apparent_mag = primary.apparent_mag ?? (withheld.has('absolute_mag') ? null : additional.apparent_mag ?? null)
   const fields = OVERLAY_PHYSICAL_FIELDS.filter((field) => !withheld.has(field) && primary[field] === null && additional[field] !== null)
+  // A model mass fills in like the scalar fields, but only where neither record has a measured one.
+  const mass_model = additional.stellar_observations?.mass_model
+  if (mass_model && !withheld.has('mass_solar') && knownMass(primary) === null && additional.mass_solar === null) {
+    supplemented.stellar_observations = { ...supplemented.stellar_observations, mass_model }
+  }
   for (const field of fields) {
     supplemented[field] = additional[field]
     if (field === 'metallicity_dex') supplemented.metallicity_kind = additional.metallicity_kind
@@ -27,7 +34,7 @@ function supplementPhysicalFields(primary: Star, additional: Star): Star {
         { ...(additional.catalog_detail_key ? { key: additional.catalog_detail_key } : { notes: additional.notes }), fields },
         ...additional.catalog_note_supplements ?? []]
     } else {
-      supplemented.notes = `${primary.notes} Additional catalog supplements ${fields.join(', ')}. ${additional.notes}`.trim()
+      supplemented.notes = supplementedNotes(primary.notes, fields, additional.notes)
     }
   }
   return supplemented

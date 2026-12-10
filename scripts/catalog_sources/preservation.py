@@ -99,7 +99,7 @@ def reviewed_record_removal(path, previous, retirements, load_review):
     return False
 
 
-def pool_losses(previous, proposed, retirements, withheld=None):
+def pool_losses(previous, proposed, retirements, withheld=None, removed=None):
     path = "src/data/stellar-companions.json"
     current = {star["id"]: star for star in proposed["stars"]}
     errors = []
@@ -107,6 +107,8 @@ def pool_losses(previous, proposed, retirements, withheld=None):
         identifier = star["id"]
         adopted = current.get(identifier)
         if adopted is None:
+            if removed and removed(star):
+                continue
             # A merged duplicate may retire only while its complete record and
             # native sources survive, scoped, on one remaining record.
             record = {key: value for key, value in star.items() if key != "catalog_sources"}

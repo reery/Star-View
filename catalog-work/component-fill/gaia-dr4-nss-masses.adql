@@ -1,0 +1,4 @@
+-- https://gea.esac.esa.int/tap-server/tap/sync, 2026-12-10, CSV. Uploaded (ids) in batches: every Gaia DR3 ID of src/data/stellar-companions.json (2,178).
+SELECT u.dr3, m.* FROM TAP_UPLOAD.ids AS u JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id=u.dr3 JOIN gaiadr4.nss_masses AS m ON m.source_id=n.source_id WHERE n.probable_match='true';
+
+SELECT u.dr3, m.* FROM TAP_UPLOAD.ids AS u JOIN gaiadr4.dr3_neighbourhood AS n ON n.dr3_source_id=u.dr3 JOIN gaiadr4.nss_masses_supp AS m ON m.source_id=n.source_id WHERE n.probable_match='true';

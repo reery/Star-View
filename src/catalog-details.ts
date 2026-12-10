@@ -1,5 +1,6 @@
 import type { Star } from './catalog-model'
 import type { CatalogDetails } from './catalog-detail-model'
+import { supplementedNotes } from './catalog-source'
 import { loadDataShardEntry } from './data-shards'
 import { uniqueDesignations } from './designations'
 
@@ -30,7 +31,7 @@ export async function hydrateStarDetails(star: Star): Promise<void> {
   ])
   let notes = details.notes
   supplements.forEach((supplement, index) => {
-    notes = `${notes} Additional catalog supplements ${star.catalog_note_supplements![index]!.fields.join(', ')}. ${supplement.notes}`.trim()
+    notes = supplementedNotes(notes, star.catalog_note_supplements![index]!.fields, supplement.notes)
   })
   star.notes = notes
   if (details.catalog_sources) star.catalog_sources = details.catalog_sources

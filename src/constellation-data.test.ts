@@ -4,6 +4,7 @@ import type { Star } from './catalog-model'
 import { displayMotionForStar } from './astronomy'
 import { spaceMotionForStar } from './space-motion'
 import { completeCatalogCompanions } from './stellar-companions'
+import { withReadableSources } from '../scripts/source-text'
 import { parseStarCatalog } from './catalog'
 import { starComponentIdentity } from './star-systems'
 import motionReview from '../catalog-work/star-systems/reviewed-constellation-motion.json'
@@ -14,8 +15,8 @@ const pool = new Map(data.stars.map((star) => [star.id, star]))
 const velocityFields = ['vx_kms', 'vy_kms', 'vz_kms'] as const
 
 describe('constellation data and common system motion', () => {
-  it('propagates all 198 reviewed systems together in both motion frames', () => {
-    expect(motionReview.systems).toHaveLength(198)
+  it('propagates all 199 reviewed systems together in both motion frames', () => {
+    expect(motionReview.systems).toHaveLength(199)
     let members = 0
     for (const review of motionReview.systems) {
       const primary = pool.get(review.primaryStarId)!
@@ -36,7 +37,7 @@ describe('constellation data and common system motion', () => {
         expect(spaceMotionForStar(star).title, id).toContain(review.radialVelocity.status.includes('proxy') && !review.primaryStarId.startsWith('hip-17847') ? 'as a proxy' : 'center-of-mass')
       }
     }
-    expect(members).toBe(521)
+    expect(members).toBe(523)
   })
 
   it('preserves every native component motion bundle and its uncertainties as source data', () => {
@@ -98,7 +99,7 @@ describe('constellation data and common system motion', () => {
   it('ships the same adopted motion through raw catalog completion and generated browser data', () => {
     for (const catalog of ['western-constellation-stars','nearest-1000']) {
       const raw = parseStarCatalog(readFileSync(new URL(`./data/catalogs/${catalog}/stars.csv`, import.meta.url),'utf8'))
-      const completed = completeCatalogCompanions(raw)
+      const completed = completeCatalogCompanions(raw).map(withReadableSources)
       const browser = JSON.parse(readFileSync(new URL(`./data/generated/catalogs/${catalog}.json`,import.meta.url),'utf8')).stars as Star[]
       for (const star of completed) {
         const id=starComponentIdentity(star.id)?.canonicalStarId

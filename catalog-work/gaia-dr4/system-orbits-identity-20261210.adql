@@ -1,0 +1,6 @@
+-- Probable DR4 matches of the 12795 Gaia DR3 IDs of the catalog stars, and both releases' rows of the IDs without one. Retrieved 2026-12-10 from https://gea.esac.esa.int/tap-server/tap/sync, CSV, in batches of 1500 IDs.
+SELECT dr3_source_id, source_id, angular_distance, magnitude_difference, probable_match FROM gaiadr4.dr3_neighbourhood WHERE probable_match = 'true' AND dr3_source_id IN ({ids});
+
+SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE source_id IN ({ids});
+
+SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM gaiadr4.gaia_source WHERE source_id IN ({ids})

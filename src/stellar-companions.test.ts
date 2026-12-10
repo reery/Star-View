@@ -104,6 +104,7 @@ describe('component coverage shared by every catalog', () => {
     const input = parseStarCatalog(readFileSync(new URL(`./data/catalogs/${catalog}/stars.csv`, import.meta.url), 'utf8'))
     const expanded = completeCatalogCompanions(input)
     const review = JSON.parse(readFileSync(new URL('../catalog-work/shared-enrichment/kruger-60-review.json', import.meta.url), 'utf8'))
+    const provenance = JSON.parse(readFileSync(new URL('./data/catalogs/nearest-100/provenance.json', import.meta.url), 'utf8'))
     const a = expanded.find((star) => star.id === '10pc-0061')!
     const b = expanded.find((star) => star.id === '10pc-0062')!
     expect(a).toMatchObject({ name: 'Kruger 60 A', spectral_type: 'M3V', temperature_k: 3342,
@@ -113,10 +114,17 @@ describe('component coverage shared by every catalog', () => {
       metallicity_dex: -.25, metallicity_kind: '[Fe/H]' })
     for (const star of [a, b]) {
       const before = review.objects[star.id].previousEffectiveComponent
-      expect(star.raw_astrometry).toEqual(before.raw_astrometry)
-      for (const field of ['x_pc', 'y_pc', 'z_pc', 'vx_kms', 'vy_kms', 'vz_kms'] as const) {
-        expect(star[field]).toBe(before[field])
-      }
+      // The reviewed Gaia DR4 pair parallax (2026-12-05) moved both stars along the line of sight; provenance keeps the replaced values.
+      const { distanceScale, previousValues } = provenance.objects.find((object: { id: string }) => object.id === star.id).gaiaDr4Parallax
+      expect(star.raw_astrometry).toEqual({ ...before.raw_astrometry, parallax_mas: 247.1034, parallax_error_mas: .0744,
+        astrometry_ref: expect.stringMatching(/^2018yCat\.1345\.\.\.\.0G; parallax Gaia DR4 /) })
+      for (const field of ['parallax_mas', 'parallax_error_mas'] as const) expect(Number(previousValues[field])).toBe(before.raw_astrometry[field])
+      for (const field of ['x_pc', 'y_pc', 'z_pc', 'vx_kms', 'vy_kms', 'vz_kms'] as const) expect(Number(previousValues[field])).toBe(before[field])
+      for (const field of ['x_pc', 'y_pc', 'z_pc'] as const) expect(star[field]).toBeCloseTo(before[field] * distanceScale, 6)
+      // The line-of-sight velocity does not depend on distance.
+      const radial = (value: typeof star) => (value.x_pc * value.vx_kms! + value.y_pc * value.vy_kms! + value.z_pc * value.vz_kms!)
+        / Math.hypot(value.x_pc, value.y_pc, value.z_pc)
+      expect(radial(star)).toBeCloseTo(radial(before), 4)
       expect(star.subtypes).toContain('Main-sequence')
       expect(star.notes).not.toContain('multi-star system V withheld')
       const source = input.find((candidate) => candidate.id === star.id)!
@@ -331,10 +339,10 @@ describe('component coverage shared by every catalog', () => {
       expect(expanded[0]!.name).toBe('Adhara A')
       expect(indexStarSystems(expanded).get(expanded[0]!.id)?.components.map((member) => member.label)).toEqual(['A', 'B'])
       const b = expanded.find((star) => star.id === 'adhara-b')!
+      // B's values come from its own Gaia source, never from the 22,000 K primary.
       expect(b).toMatchObject({ name: 'Adhara B', spectral_type: null,
-        temperature_k: null, mass_solar: null, radius_solar: null,
-        luminosity_solar: null, metallicity_dex: null, age_gyr: null,
-        apparent_mag: null, absolute_mag: null })
+        temperature_k: 7013, mass_solar: null, radius_solar: 1.591,
+        luminosity_solar: 5.504, metallicity_dex: null, age_gyr: null, apparent_mag: 8.452 })
       expect(b.raw_astrometry).toMatchObject({ parallax_mas: 7.6159, radial_velocity_kms: 27.3 })
       expect(spaceMotionForStar(b).label).toBe('System bulk motion')
       expect(b.designations).toContain('Gaia DR3 5608832155887268480')
@@ -465,6 +473,36 @@ describe('reviewed naked-eye binaries', () => {
       expect(star(id).stellar_observations?.mass_model?.value_solar).toBe(mass)
     }
     expect(star('sb9-3221-ab').type).toBe('white_dwarf')
+  })
+
+  it('fills empty components from their own sources and greys what is only estimated', () => {
+    // c UMa B: both masses from velocities and a measured inclination.
+    expect(star('sb9-558-b').mass_solar).toBe(0.619)
+    expect(star('sb9-558-b').stellar_observations?.mass_model).toBeUndefined()
+    const plan = JSON.parse(readFileSync(new URL('../catalog-work/star-systems/reviewed-component-fill.json', import.meta.url), 'utf8')) as {
+      objects: Record<string, { fields: Record<string, { value: number; source: string }> }> }
+    const estimated = Object.entries(plan.objects).filter(([, { fields }]) => fields.mass_solar?.source === 'Main-sequence estimate')
+    expect(estimated).toHaveLength(260)
+    for (const [id, { fields }] of estimated) {
+      const { absolute_mag, mass_solar, luminosity_solar, spectral_type, stellar_observations } = star(id)
+      expect(absolute_mag).toBeGreaterThanOrEqual(4)
+      expect([mass_solar, luminosity_solar, spectral_type]).toEqual([null, null, null])
+      expect(stellar_observations?.mass_model).toMatchObject({ value_solar: fields.mass_solar!.value })
+      expect(Object.keys(stellar_observations?.modelled_values ?? {}).sort()).toEqual(['radius_solar', 'temperature_k'])
+    }
+    // Gaia's source for HD 224890 Aa also holds Ab, so its size and brightness stay blank.
+    expect(star('hip-128')).toMatchObject({ luminosity_solar: null, radius_solar: null, mass_solar: null })
+  })
+
+  it('takes orbital masses from the papers, not from MSC’s copy or an estimate', () => {
+    // MSC has Sigma Ori Aa at 16.70, f Vel at its evolutionary 20.2, and QZ Car's eclipsing pair the wrong way round.
+    for (const [id, mass] of [['hip-26549', 16.99], ['hip-43413', 16.8], ['msc-10444-6000-ac1', 26.1], ['msc-10444-6000-ac2', 32.3], ['hip-38957', 14]] as const) {
+      expect(star(id).mass_solar).toBe(mass)
+      expect(star(id).stellar_observations?.mass_model).toBeUndefined()
+    }
+    // HD 10800 B: the measured mass replaces the estimate; temperature and radius stay estimated.
+    expect(star('msc-01379-8259-b').mass_solar).toBe(1.033)
+    expect(Object.keys(star('msc-01379-8259-b').stellar_observations?.modelled_values ?? {}).sort()).toEqual(['radius_solar', 'temperature_k'])
   })
 
   it('shows Leepwal’s isochrone values as models without deriving a luminosity', () => {

@@ -6,10 +6,11 @@ Identity follows the approved cross-match policy (temp/gaia-dr4-plan.md):
           position moved to J2017.5 and -0.25 <= G(DR4) - G(DR3) <= 0.35; astrometry from the NSS table it names
   bright  bright_source_astrometry rows reviewed by position in the baseline; Acrux's two solutions are held
 Outcomes per pilot object and set: adoptable, held, ambiguous cross-match, no DR4 match. The step-4 selection approved on
-2026-12-03 is written to adopted-parallaxes-20261203.json, which scripts/catalog_sources/gaia_dr4.py applies.
+2026-12-03 is written to adopted-parallaxes-20261203.json, and the bright stars approved on 2026-12-10 to
+adopted-parallaxes-20261210.json; scripts/catalog_sources/gaia_dr4.py applies both.
 
   python3 catalog-work/gaia-dr4/pilot.py --fetch   query ESA (Gaia) and the VizieR IDIA mirror (Hipparcos); freeze the rows
-  python3 catalog-work/gaia-dr4/pilot.py           write pilot-20261203.json and the approved adopted-parallaxes-20261203.json from the frozen rows
+  python3 catalog-work/gaia-dr4/pilot.py           write pilot-20261203.json and the two approved adoption files from the frozen rows
 """
 
 import argparse
@@ -31,6 +32,7 @@ NSS = HERE / "pilot-gaia-dr4-nss-20261203"
 HIPPARCOS = HERE / "pilot-hipparcos-20261203"
 OUTPUT = HERE / "pilot-20261203.json"
 ADOPTED = HERE / "adopted-parallaxes-20261203.json"
+ADOPTED_BRIGHT = HERE / "adopted-parallaxes-20261210.json"
 SHARED_REVIEW = HERE.parents[1] / "catalog-work/shared-enrichment/reviewed-objects.json"
 WEZEN_REVIEW = ("Held. Wezen is an F8Ia yellow supergiant, whose own parallax the catalogs treat as unreliable at any signal-to-noise "
                 "(surface convection moves its photocentre). DR4's 1.46 +/- 0.29 mas agrees with Hipparcos 2007 (2.03 +/- 0.38 mas) "
@@ -46,6 +48,12 @@ G_RANGE = (-0.25, 0.35)
 RUWE_LIMIT = 1.4
 SIGNIFICANCE_LIMIT = 5
 AGREE_SIGMA = 3
+# The 2026-12-10 control sample (Hipparcos stars with G < 6.5) holds too few stars brighter than this to exclude a bias.
+BRIGHT_LIMIT = 2.5
+# A companion without astrometry of its own ships its primary's (nearest-1000/reviewed-companions.json) and must move with it.
+SHARED_ASTROMETRY = {"cns5-5833": ["gamma-cephei-b"]}
+# Hernandez et al. 2026 (arXiv:2612.03167), section 7.4: over-fitted calibration makes errors and RUWE "much too small".
+OVERFITTED = {"205499655244862208", "1823067317718285440", "4049506483413484672", "6227443304915069056"}
 
 
 def tap(query):
@@ -265,6 +273,18 @@ def build():
     adopt(report)
 
 
+def adoption(entry, pilot_set, result, objects, aliases):
+    now = entry["current"]
+    return {
+        "starIds": sorted({entry["id"], *aliases.get(entry["id"], [])}), "name": entry["name"], "set": pilot_set,
+        "dr3SourceId": str(objects[entry["id"]]["identifiers"]["Gaia DR3"]), "dr4SourceId": result["dr4SourceId"], "identityRule": result["rule"], "astrometryOrigin": result["astrometryOrigin"],
+        "parallaxMas": round(result["correctedParallaxMas"], 4), "parallaxErrorMas": round(result["parallaxErrorMas"], 4),
+        "publishedParallaxMas": round(result["parallaxMas"], 4), "tentativeParallaxBiasMas": round(result["parallaxBiasMas"], 4),
+        "ruwe": result["ruwe"], "agreesWithHipparcosSigma": result.get("agreesWithHipparcosSigma"), "agreesWithReplacedSigma": result["agreesWithCurrentSigma"],
+        "replaces": {"parallaxMas": now["parallaxMas"], "parallaxErrorMas": now["parallaxErrorMas"], "astrometryRef": now["ref"]},
+    }
+
+
 def adopt(report):
     """The approved step-4 selection (2026-12-03): queue stars whose DR4 parallax agrees with Hipparcos 2007, and every
     adoptable nearest-100 parallax. Records sharing a reviewed astrometry bundle with a selected record take the same value."""
@@ -281,15 +301,7 @@ def adopt(report):
             selected = result["outcome"] == "adoptable" and (pilot_set == "nearest100" or (pilot_set == "queue" and hipparcos is not None and abs(hipparcos) < AGREE_SIGMA))
             if not selected or result["dr4SourceId"] in adopted:
                 continue
-            now = entry["current"]
-            adopted[result["dr4SourceId"]] = {
-                "starIds": sorted({entry["id"], *aliases.get(entry["id"], [])}), "name": entry["name"], "set": pilot_set,
-                "dr3SourceId": str(objects[entry["id"]]["identifiers"]["Gaia DR3"]), "dr4SourceId": result["dr4SourceId"], "identityRule": result["rule"], "astrometryOrigin": result["astrometryOrigin"],
-                "parallaxMas": round(result["correctedParallaxMas"], 4), "parallaxErrorMas": round(result["parallaxErrorMas"], 4),
-                "publishedParallaxMas": round(result["parallaxMas"], 4), "tentativeParallaxBiasMas": round(result["parallaxBiasMas"], 4),
-                "ruwe": result["ruwe"], "agreesWithHipparcosSigma": hipparcos, "agreesWithReplacedSigma": result["agreesWithCurrentSigma"],
-                "replaces": {"parallaxMas": now["parallaxMas"], "parallaxErrorMas": now["parallaxErrorMas"], "astrometryRef": now["ref"]},
-            }
+            adopted[result["dr4SourceId"]] = adoption(entry, pilot_set, result, objects, aliases)
     for item in adopted.values():
         item["starIds"] = sorted({identifier for other in adopted.values() if set(other["starIds"]) & set(item["starIds"]) for identifier in other["starIds"]})
     output = {
@@ -303,6 +315,37 @@ def adopt(report):
     }
     ADOPTED.write_text(json.dumps(output, indent=1, ensure_ascii=False) + "\n")
     print(f"adopted {len(adopted)} DR4 parallaxes for {sum(len(item['starIds']) for item in adopted.values())} records; held {len(held)}")
+    adopt_bright(report, objects, aliases, adopted)
+
+
+def adopt_bright(report, objects, aliases, earlier):
+    """The queue stars held on 2026-12-03, approved on 2026-12-10: DR4 agrees with the current value and the control sample shows no bias."""
+    magnitudes = {row["source_id"]: float(row["phot_g_mean_mag"]) for row in rows(DR4.with_suffix(".csv"))}
+    taken = {identifier for item in earlier.values() for identifier in item["starIds"]}
+    adopted, held = {}, []
+    for entry in report:
+        result = entry["results"].get("queue")
+        if not result or result["outcome"] != "adoptable" or entry["id"] in taken:
+            continue
+        source = result["dr4SourceId"]
+        reason = ("DR4 errors and RUWE of this source are far too small (Hernandez et al. 2026, section 7.4)" if source in OVERFITTED
+                  else f"G {magnitudes[source]:.2f}: the control sample holds too few stars this bright" if magnitudes[source] < BRIGHT_LIMIT
+                  else "DR4 agrees with neither the current value nor Hipparcos 2007" if abs(result["agreesWithCurrentSigma"]) >= AGREE_SIGMA else None)
+        if reason:
+            held.append({"id": entry["id"], "name": entry["name"], "dr4SourceId": source, "parallaxMas": round(result["correctedParallaxMas"], 4),
+                         "parallaxErrorMas": round(result["parallaxErrorMas"], 4), "reason": reason})
+            continue
+        item = adoption(entry, "queue", result, objects, aliases)
+        item["starIds"] = sorted({*item["starIds"], *SHARED_ASTROMETRY.get(entry["id"], []), *adopted.get(source, {"starIds": []})["starIds"]})
+        adopted[source] = item
+    ADOPTED_BRIGHT.write_text(json.dumps({
+        "schemaVersion": 1, "decidedOn": "2026-12-10", "pilotReport": OUTPUT.name,
+        "decision": f"Adopt the bias-corrected Gaia DR4 parallax of the adoptable queue stars that agree with the current value within {AGREE_SIGMA} sigma, "
+                    f"from G {BRIGHT_LIMIT}. 6,044 bright Hipparcos stars with clean DR4 solutions show no bias against Hipparcos 2007.",
+        "scope": "Parallax only. The sky direction and proper motion stay; the position is moved along the line of sight to 1000 / parallax, "
+                 "the transverse velocity and absolute magnitude follow the new distance, and the replaced parallax is kept in provenance.",
+        "objects": sorted(adopted.values(), key=lambda item: item["starIds"][0]), "held": held}, indent=1, ensure_ascii=False) + "\n")
+    print(f"adopted {len(adopted)} bright-star DR4 parallaxes for {sum(len(item['starIds']) for item in adopted.values())} records; held {len(held)}")
 
 
 def main():

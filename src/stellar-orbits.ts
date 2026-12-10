@@ -1,5 +1,6 @@
 import type { Star } from './catalog-model'
 import { starComponentIdentity, type StarSystem } from './star-systems'
+import { knownMass, massModel } from './stellar-mass'
 
 export interface StellarOrbit {
   id: string
@@ -87,8 +88,9 @@ export function orbitMassFraction(system: StarSystem, orbit: StellarOrbit): numb
     let total = 0
     for (const id of ids) {
       const star = system.components.find(({ star }) => (starComponentIdentity(star.id)?.canonicalStarId ?? star.id) === id)?.star
-      if (!star?.mass_solar || star.mass_solar <= 0) return null
-      total += star.mass_solar
+      const value = star && knownMass(star)
+      if (!value || value <= 0) return null
+      total += value
     }
     return total
   }
@@ -125,9 +127,8 @@ export interface BinaryPair {
 export interface PairMass { value: number; modelScope: string | null }
 
 function pairMass(star: Star): PairMass | null {
-  if (star.mass_solar && star.mass_solar > 0) return { value: star.mass_solar, modelScope: null }
-  const model = star.compact?.mass_model ?? star.stellar_observations?.mass_model
-  return model && model.value_solar > 0 ? { value: model.value_solar, modelScope: model.scope } : null
+  const value = knownMass(star)
+  return value && value > 0 ? { value, modelScope: massModel(star)?.scope ?? null } : null
 }
 
 export function binaryForOrbit(system: StarSystem, orbit: StellarOrbit): BinaryPair | null {
