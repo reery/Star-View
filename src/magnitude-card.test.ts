@@ -70,15 +70,14 @@ describe('individual visual magnitude comparisons', () => {
     expect(magnitudePoints('apparent', sirius, otherOrigin, sun).find(({ origin }) => origin)?.value).toBe(7)
   })
 
-  it('never substitutes unresolved photometry or preserved parent records for a missing component', () => {
+  it('plots unresolved system magnitudes with their scope when a component has none of its own', () => {
     const component: Star = { ...sun, id: 'component-b', name: 'Component B', absolute_mag: null, apparent_mag: null,
       unresolved_photometry: { magnitude_v: 2, error_mag: 0.1, scope: 'Combined A+B', source: 'Source', source_url: null },
-      catalog_sources: [{ catalog_id: 'test', scope: 'Combined A+B', record: sun }],
+      catalog_sources: [{ catalog_id: 'test', scope: 'Catalog A+B', record: sun }],
     }
-    expect(magnitudeCardAvailable(component)).toBe(false)
-    for (const kind of ['absolute', 'apparent'] as const) {
-      expect(magnitudePoints(kind, component, sun, sun).some(({ id }) => id === component.id)).toBe(false)
-      expect(magnitudePoints(kind, sirius, component, sun).some(({ id }) => id === component.id)).toBe(false)
-    }
+    expect(magnitudeCardAvailable(component)).toBe(true)
+    expect(magnitudePoints('apparent', component, sun, sun).find(({ id }) => id === component.id)).toMatchObject({ value: 2, scope: 'Combined A+B' })
+    expect(magnitudePoints('absolute', sirius, component, sun).find(({ id }) => id === component.id)).toMatchObject({ value: sun.absolute_mag, scope: 'Catalog A+B' })
+    expect(magnitudeCardAvailable({ ...component, unresolved_photometry: undefined, catalog_sources: undefined })).toBe(false)
   })
 })

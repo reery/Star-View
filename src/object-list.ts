@@ -1,14 +1,8 @@
-import { createElement } from 'lucide'
-import { OriginIcon } from './origin-icon'
 import type { Star } from './catalog-model'
 import { searchableDesignations } from './catalog-designations'
-import { formatDistance, starDisplayColor, sunRelativeMetrics, type DistanceUnit, type StarColorMode } from './astronomy'
-import { ObjectDatabase } from './object-database'
-import { companionIcon } from './companion-icon'
+import { formatDistance, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
+import { ObjectDatabase, objectRowParts, revealRow, ROW_HEIGHT, VIRTUAL_THRESHOLD, virtualRange, type ObjectDatabaseItem } from './object-database'
 
-const VIRTUAL_THRESHOLD = 200
-const ROW_HEIGHT = 36
-const OVERSCAN = 4
 const GREEK_SEARCH_NAMES: Record<string, string> = Object.fromEntries(
   [...'αβγδεζηθικλμνξοπρστυφχψω'].map((letter, index) => [letter,
     'alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega'.split(' ')[index]!]),
@@ -26,19 +20,11 @@ export function objectSearchText(star: Star): string {
   return normalizeObjectSearch([star.name, star.id, star.spectral_type ?? '', ...(star.subtypes ?? []), ...searchableDesignations(star), star.molecular_cloud?.complex_name ?? '', star.molecular_cloud?.association?.name ?? ''].join(' '))
 }
 
-export function virtualRange(scrollTop: number, viewportHeight: number, count: number): { start: number; end: number } {
-  const start = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN)
-  const end = Math.min(count, Math.ceil((scrollTop + viewportHeight) / ROW_HEIGHT) + OVERSCAN)
-  return { start, end }
-}
+const distanceBetween = (first: Star, second: Star) => Math.hypot(first.x_pc - second.x_pc, first.y_pc - second.y_pc, first.z_pc - second.z_pc)
 
-interface ObjectListItem {
-  star: Star
-  distancePc: number
-  sunDistancePc: number
+interface ObjectListItem extends ObjectDatabaseItem {
   /** Built on the first search: normalizing every designation is the list's largest startup cost. */
   search?: { text: string; compact: string }
-  color: string
 }
 
 export function sortObjectListItemsByDistance<T extends { distancePc: number }>(items: readonly T[]): T[] {
@@ -83,12 +69,15 @@ export class ObjectList {
   setStars(stars: readonly Star[], unit: DistanceUnit, selectedId: string | null, referenceId = 'sun', filter?: ObjectListFilter): void {
     const sun = stars.find((star) => star.id === 'sun')!
     const reference = stars.find((star) => star.id === referenceId) ?? sun
-    this.items = sortObjectListItemsByDistance(stars.map((star) => ({
-      star,
-      distancePc: sunRelativeMetrics(star, reference).distancePc,
-      sunDistancePc: sunRelativeMetrics(star, sun).distancePc,
-      color: starDisplayColor(star, this.colorMode).getStyle(),
-    })))
+    this.items = sortObjectListItemsByDistance(stars.map((star) => {
+      const sunDistancePc = distanceBetween(star, sun)
+      return {
+        star,
+        distancePc: reference === sun ? sunDistancePc : distanceBetween(star, reference),
+        sunDistancePc,
+        color: starDisplayColor(star, this.colorMode).getStyle(),
+      }
+    }))
     this.query = ''
     this.compactQuery = ''
     this.unit = unit
@@ -111,7 +100,7 @@ export class ObjectList {
     this.database?.setReference(id, reference.name)
     this.items = sortObjectListItemsByDistance(this.items.map((item) => ({
       ...item,
-      distancePc: sunRelativeMetrics(item.star, reference).distancePc,
+      distancePc: distanceBetween(item.star, reference),
     })))
     if (filter) this.filter = filter
     this.refresh()
@@ -192,50 +181,24 @@ export class ObjectList {
     if (this.expanded && reveal && id) this.database!.reveal(id)
     if (reveal && id) {
       const index = this.filtered.findIndex((item) => item.star.id === id)
-      if (index >= 0 && this.filtered.length > VIRTUAL_THRESHOLD) {
-        const top = index * ROW_HEIGHT
-        if (top < this.container.scrollTop || top + ROW_HEIGHT > this.container.scrollTop + this.container.clientHeight) {
-          this.container.scrollTop = Math.max(0, top - this.container.clientHeight / 2 + ROW_HEIGHT / 2)
-        }
-      }
+      if (index >= 0 && this.filtered.length > VIRTUAL_THRESHOLD) revealRow(this.container, index)
     }
     this.render(true)
   }
 
   private button(item: ObjectListItem, index: number, virtual: boolean): HTMLButtonElement {
     const button = document.createElement('button')
-    button.type = 'button'
     button.className = 'catalog-entry'
     button.classList.toggle('is-selected', item.star.id === this.selectedId)
     button.classList.toggle('is-reference', item.star.id === this.referenceId)
-    button.dataset.star = item.star.id
-    button.setAttribute('aria-label', `Select ${item.star.name}`)
-    button.setAttribute('aria-pressed', String(item.star.id === this.selectedId))
-    if (item.star.id === this.referenceId) button.setAttribute('aria-current', 'true')
     if (virtual) {
       button.style.position = 'absolute'
       button.style.transform = `translateY(${index * ROW_HEIGHT}px)`
     }
-    const swatch = document.createElement('span')
-    swatch.className = 'star-swatch'
-    swatch.style.background = item.color
-    if (item.star.type === 'black_hole') swatch.dataset.remnant = 'black_hole'
-    swatch.setAttribute('aria-hidden', 'true')
+    const { swatch, name, companion, origin } = objectRowParts(button, item, this.selectedId, this.referenceId)
     const marker = document.createElement('span')
     marker.className = 'catalog-marker'
-    marker.append(swatch)
-    if (item.star.id === this.referenceId) {
-      const reference = document.createElement('span')
-      reference.className = 'reference-target'
-      reference.append(createElement(OriginIcon, { width: 11, height: 11, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
-      reference.title = 'Origin object'
-      reference.setAttribute('aria-hidden', 'true')
-      marker.append(reference)
-    }
-    const name = document.createElement('span')
-    name.className = 'catalog-name'
-    name.textContent = item.star.name
-    const companion = companionIcon(item.star.id)
+    marker.append(swatch, ...origin ? [origin] : [])
     if (companion) name.prepend(companion)
     const distance = document.createElement('span')
     distance.className = 'catalog-distance'
@@ -258,7 +221,7 @@ export class ObjectList {
       cancelAnimationFrame(this.scrollFrame)
       this.scrollFrame = null
     }
-    if (this.database) this.database.setVisible(this.expanded)
+    this.database?.setVisible(this.expanded)
     if (this.expanded) {
       this.database!.render(this.filtered, this.selectedId, this.unit, force)
       return

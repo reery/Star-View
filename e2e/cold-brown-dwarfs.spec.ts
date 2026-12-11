@@ -31,8 +31,8 @@ test('cold brown dwarfs retain sourced model ranges and the adopted 2023 velocit
         await expect(page.locator('#temperature-source-tooltip')).toContainText('assumed ages of 1 and 5 Gyr')
         const bounds = await page.locator('#temperature-source-tooltip').boundingBox()
         const rowBounds = await page.locator('#temperature-row').boundingBox()
-        expect(bounds!.y).toBeGreaterThan(rowBounds!.y + rowBounds!.height)
-        expect(bounds!.y + bounds!.height).toBeLessThan(page.viewportSize()!.height)
+        expect(bounds!.y).toBeGreaterThanOrEqual(0)
+        expect(bounds!.y + bounds!.height).toBeLessThan(rowBounds!.y + rowBounds!.height)
         await page.screenshot({ path: testInfo.outputPath(`${catalog}-${id}-range-tooltip.png`) })
         await expect(page.locator('#infrared-magnitude')).toHaveText('12.02 ± 0.01')
       } else {

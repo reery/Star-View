@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+  <title id="title">Type II-P and Type II-L light curves</title>
+  <desc id="desc">After its peak, a Type II-P supernova holds a nearly level plateau before dropping, while a Type II-L supernova fades steadily. Both end in a slow decline.</desc>
+  <rect width="840" height="360" fill="#101112"/>
+  <path d="M65 30V318H800" fill="none" stroke="#77736e" stroke-width="2"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 300C98 190 110 72 132 72 158 72 168 112 205 116L455 128C505 132 505 222 545 230L785 262" stroke="#ffba68"/>
+    <path d="M90 300C98 180 108 54 132 54 146 54 154 66 166 80L392 244C410 257 425 262 445 266L785 296" stroke="#8fb8e8"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="25">
+    <text x="300" y="98" fill="#ffba68">II-P: plateau</text>
+    <text x="118" y="226" fill="#8fb8e8">II-L: steady fade</text>
+    <text x="80" y="26" font-size="23" fill="#a5a29e">Brightness</text>
+    <text x="432" y="346" fill="#a5a29e" text-anchor="middle">Time →</text>
+  </g>
+</svg>

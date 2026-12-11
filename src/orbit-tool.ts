@@ -4,6 +4,7 @@ import type { Star } from './catalog-model'
 import { drawing, note, number, player, readouts, slider, svgNode, text } from './glossary-widget'
 import type { StarSystem } from './star-systems'
 import { barycenterMarker, orbitScaleBar, stellarMarker } from './stellar-system-card'
+import { TILE_ICON_SIZE, tile, tileGrid, tileHeading } from './tool-tiles'
 import { binaryForOrbit, eccentricAnomaly, loadStellarOrbits, orbitalPlanePoint, stellarOrbitsForSystem, type BinaryPair } from './stellar-orbits'
 
 /** Notable pairs with well-measured orbits; their values come from the catalog's orbit and star records. */
@@ -27,7 +28,6 @@ const NORMAL_SPEED = 1
 const CENTER = { x: 220, y: 118 }
 const TRAIL_SAMPLES = 32
 
-const ICON_SIZE = { width: 20, height: 20, 'stroke-width': 1.7, 'aria-hidden': 'true' } as const
 /** Three columns rising left to right, one more filled per faster speed. */
 const speedIcon = (speed: number): IconNode => [4, 10, 16].map((x, index) =>
   ['rect', { x, y: 15 - 5 * index, width: 4, height: 5 + 5 * index, rx: 1, fill: index <= speed ? 'currentColor' : 'none' }])
@@ -102,24 +102,11 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   let opened: BinaryPair | null = null
   const notable = new Map<string, BinaryPair>()
 
-  /** A row naming a part of the tool by an icon and a title, as the detail cards' fact tiles do. */
-  const heading = (host: HTMLElement, icon: IconNode, title: HTMLElement) => {
-    const row = Object.assign(document.createElement('div'), { className: 'orbit-tool-tile-heading' })
-    title.classList.add('luminosity-factor-title')
-    const symbol = createElement(icon, ICON_SIZE)
-    symbol.classList.add('luminosity-factor-icon')
-    row.append(symbol, title)
-    host.append(row)
-    return row
-  }
-  const tiles = () => container.appendChild(Object.assign(document.createElement('div'), { className: 'planet-facts-grid orbit-tool-tiles' }))
-  const tile = (host: HTMLElement, className: string) => host.appendChild(Object.assign(document.createElement('section'), { className: `planet-fact-tile ${className}` }))
-
   // The system and its orbit's size side by side.
-  const summary = tile(tiles(), 'orbit-tool-summary')
+  const summary = tile(tileGrid(container), 'orbit-tool-summary')
   const system = summary.appendChild(Object.assign(document.createElement('div'), { className: 'orbit-tool-system' }))
   const select = Object.assign(document.createElement('select'), { id: 'orbit-tool-system' })
-  heading(system, Telescope, Object.assign(document.createElement('label'), { htmlFor: select.id, textContent: 'System' }))
+  tileHeading(system, Telescope, Object.assign(document.createElement('label'), { htmlFor: select.id, textContent: 'System' }))
   system.append(select)
   const [periodValue, axisValue, closest, farthest] = readouts(summary, ['Orbit', 'Semi-major axis', 'Closest approach', 'Farthest apart'])
 
@@ -149,12 +136,12 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   timeline.append(speedButton)
   speedButton.addEventListener('click', () => setSpeed((speed + 1) % SPEEDS.length), { signal })
 
-  const groups = tiles()
+  const groups = tileGrid(container)
   const starsGroup = tile(groups, 'orbit-tool-group')
-  heading(starsGroup, Sparkles, Object.assign(document.createElement('h3'), { textContent: 'Stars' }))
+  tileHeading(starsGroup, Sparkles, Object.assign(document.createElement('h3'), { textContent: 'Stars' }))
   const orbitGroup = tile(groups, 'orbit-tool-group')
   const setByButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock orbit-tool-set-by' })
-  heading(orbitGroup, Orbit, Object.assign(document.createElement('h3'), { textContent: 'Orbit' })).append(setByButton)
+  tileHeading(orbitGroup, Orbit, Object.assign(document.createElement('h3'), { textContent: 'Orbit' })).append(setByButton)
   setByButton.addEventListener('click', () => setSetBy(setBy === 'axis' ? 'period' : 'axis'), { signal })
   const massSliders = members.map((member, index) => slider(starsGroup, {
     label: `Mass of star ${index ? 'B' : 'A'}`, term: 'mass', min: MASS_RANGE[0], max: MASS_RANGE[1], log: true, value: member.mass, unit: 'M☉',
@@ -180,7 +167,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     speed = next
     const [id, label] = SPEEDS[speed]!
     speedButton.dataset.speed = id
-    speedButton.replaceChildren(createElement(speedIcon(speed), ICON_SIZE))
+    speedButton.replaceChildren(createElement(speedIcon(speed), TILE_ICON_SIZE))
     speedButton.title = `${label} playback`
     speedButton.setAttribute('aria-label', `Playback speed: ${label.toLowerCase()}. Change speed`)
   }
@@ -191,7 +178,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     axisSlider.row.hidden = setBy !== 'axis'
     periodSlider.row.hidden = setBy !== 'period'
     const [name, icon] = SET_BY[setBy]
-    setByButton.replaceChildren(createElement(icon, ICON_SIZE))
+    setByButton.replaceChildren(createElement(icon, TILE_ICON_SIZE))
     setByButton.title = `Orbit set by ${name}`
     setByButton.setAttribute('aria-label', `Orbit set by ${name}. Set it by ${SET_BY[setBy === 'axis' ? 'period' : 'axis'][0]} instead`)
   }
@@ -232,7 +219,6 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     periodSlider.set(period)
     eccentricitySlider.set(eccentricity)
     phase = 0
-    time.set(0)
     select.value = pair?.orbit.id ?? 'basic'
     render()
   }
@@ -271,10 +257,11 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     scaleLayer.replaceChildren(orbitScaleBar(pixelsPerAu, 'Distance scale in the orbital plane, in astronomical units.', 432, 190))
     markers.splice(0, markers.length, ...members.map((member, index) => {
       const label = index ? 'B' : 'A'
-      return stellarMarker(memberColor(member), member.star?.name ?? `Star ${label}`, label, 0, 0)
+      const color = memberColor(member)
+      trails[index]!.setAttribute('stroke', color)
+      return stellarMarker(color, member.star?.name ?? `Star ${label}`, label, 0, 0)
     }))
     markerLayer.replaceChildren(...markers)
-    members.forEach((member, index) => trails[index]!.setAttribute('stroke', memberColor(member)))
 
     periodValue!(formatDuration(period))
     axisValue!(`${number(axis)} AU`)
@@ -301,14 +288,15 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
 
   function renderPositions(): void {
     const factorPair = factors()
-    const point = relative(phase)
+    // The trail covers the last fifth of an orbit, ending at the star; both stars trace the same relative orbit.
+    const trail = Array.from({ length: TRAIL_SAMPLES + 1 }, (_, i) => relative(phase - 0.2 * (1 - i / TRAIL_SAMPLES)))
+    const point = trail[TRAIL_SAMPLES]!
     const positions = factorPair.map((factor) => screen(point, factor))
     positions.forEach(({ x, y }, index) => {
       markers[index]?.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`)
-      // The trail covers the last fifth of an orbit, ending at the star.
-      trails[index]!.setAttribute('d', Array.from({ length: TRAIL_SAMPLES + 1 }, (_, i) => {
-        const point = screen(relative(phase - 0.2 * (1 - i / TRAIL_SAMPLES)), factorPair[index]!)
-        return `${i ? 'L' : 'M'}${point.x.toFixed(2)},${point.y.toFixed(2)}`
+      trails[index]!.setAttribute('d', trail.map((sample, i) => {
+        const { x, y } = screen(sample, factorPair[index]!)
+        return `${i ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`
       }).join(' '))
     })
     link.setAttribute('x1', positions[0]!.x.toFixed(2))
@@ -328,8 +316,10 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     const pairs = [...notable.values()]
     if (opened && !notable.has(opened.orbit.id)) pairs.unshift(opened)
     real.append(...pairs.map((pair) => option(pair.orbit.id, pair.name)))
+    // New options select the first one that can be chosen, so the current choice is read first.
+    const current = loaded?.orbit.id ?? select.value
     select.replaceChildren(option('', 'Custom', true), option('basic', 'Basic setup'), real)
-    select.value = loaded?.orbit.id ?? (select.value || '')
+    select.value = current
   }
 
   select.addEventListener('change', () => {
@@ -361,8 +351,8 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
 
   setSpeed(NORMAL_SPEED)
   setSetBy('axis')
-  apply(null)
   renderOptions()
+  apply(null)
   return {
     /** Back to the chosen pair, or the basic setup, at closest approach, paused, at normal speed. */
     reset() {

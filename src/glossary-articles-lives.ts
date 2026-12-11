@@ -1,6 +1,6 @@
 import { NASA_STAR_TYPES, simbad, STSCI_CLASSES } from './glossary-article-helpers'
 import { subtypeId, wiki, type GlossaryArticle } from './glossary-index'
-import { fusion, youngStar } from './glossary-schematics'
+import { fusion, supernovaLightCurves, youngStar } from './glossary-schematics'
 
 
 export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
@@ -41,12 +41,28 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     source: wiki('Supernova'),
     details: 'For a few weeks a single exploding star can outshine a galaxy of billions. The blast spreads newly made elements through space, and its shock wave can trigger the birth of new stars.',
     sections: [
-      { title: 'Two ways to explode', text: 'In a core-collapse supernova, a massive star runs out of fuel and its core falls in on itself within a second, then rebounds. In a Type Ia supernova, a white dwarf gains too much mass from a companion, or merges with one, and blows apart in a runaway nuclear explosion.' },
+      { title: 'Two ways to explode', text: 'In a core-collapse supernova, a massive star runs out of fuel and its core falls in on itself within a second, then rebounds. In a Type Ia supernova, a white dwarf gains too much mass from a companion, or merges with one, and blows apart in a runaway nuclear explosion. Astronomers divide both kinds further into supernova types.' },
       { title: 'Seen with the naked eye', text: 'None has been seen in the Milky Way since 1604, when Kepler’s supernova appeared. In 1987 a star exploded in the Large Magellanic Cloud and was visible without a telescope. Astronomers expect a few per century in our galaxy, many of them hidden by dust. Betelgeuse should explode within about the next 100,000 years.' },
     ],
     deeper: 'Type Ia events peak at similar brightness, around absolute magnitude −19.3, which makes them standard candles for measuring the expansion of the universe. Types II, Ib and Ic arise from core collapse in massive stars and are classified by which spectral lines appear.',
     tools: ['list:supernova'],
     related: ['supernova_remnant', 'neutron_star', 'chandrasekhar-limit', 'distance-ladder', 'black_hole'],
+  },
+  'supernova-types': {
+    also: ['Type_Ia_supernova', 'Type_II_supernova', 'Type_Ib_and_Ic_supernovae'],
+    source: wiki('Supernova'),
+    details: 'The first question is whether the light shows hydrogen. Type I has none, Type II does, and the letters after the numeral add detail. The numerals do not tell the cause, though. Type Ia is an exploding white dwarf. All the other common types are massive stars whose cores collapse, and what sets them apart is mostly how much of their outer layers they had lost by then.',
+    sections: [
+      { title: 'Type Ia: a white dwarf destroyed', text: 'A white dwarf gains mass from a companion star or merges with another white dwarf. Carbon in its core ignites, much of the star fuses within seconds, and only debris is left. The light shows silicon but no hydrogen. These explosions peak at nearly the same brightness, about 5 billion Suns, so astronomers use them to measure the distances of far-off galaxies.' },
+      { title: 'Type II-P and II-L: plateau or steady fade', text: 'P stands for plateau. The exploding star, usually a red supergiant, still has a thick layer of hydrogen. The blast heats it, and as it cools it keeps the supernova almost equally bright for several months. This is the most common fate of a massive star. L stands for linear: with little hydrogen left, there is no plateau and the light fades steadily. Plain Type II in a list leaves the kind open.', figure: supernovaLightCurves },
+      { title: 'Type IIn: a crash into its own gas', text: 'The n stands for narrow, after the sharp, narrow hydrogen lines in its light. The star threw off a dense cloud of gas not long before it died, and the explosion slams into it. The crash turns motion into light, so some of these supernovae shine for a very long time or are extremely bright. Luminous blue variables, which shed huge amounts of gas, are likely candidates.' },
+      { title: 'Type IIb: the one that changes type', text: 'It starts with hydrogen in its light like a Type II, then loses it over weeks to months and comes to look like a Type Ib. The star had only a thin skin of hydrogen left, probably because a companion had pulled off the rest. The explosion that left the remnant Cassiopeia A was one.' },
+      { title: 'Type Ib and Ic: stripped stars', text: 'These massive stars lost all their hydrogen before they exploded, blown away by their own strong winds or pulled off by a companion. A Type Ib still has its helium. A Type Ic has lost most of that too. Wolf–Rayet stars, which have already shed their hydrogen, are expected to end this way. Ib/Ic or Ib/c means it could be either.' },
+      { title: 'Not the Ia in a star’s class', text: 'The spectral class of Rigel is B8 Ia, yet it will not become a Type Ia supernova. There, Ia is a luminosity class and marks the brightest supergiants. The two systems only happen to share their letters.', source: wiki('Stellar_classification') },
+    ],
+    deeper: 'Type Ia is recognized by a line of ionized silicon near 615 nm and peaks around absolute magnitude −19.3. Type Ib shows neutral helium at 587.6 nm, and Type Ic shows little or none. By one estimate, II-P makes up about 56% of core-collapse supernovae, Ic 17%, IIb 12%, Ib 9%, II-L 3% and IIn 2%. The suffix pec marks a peculiar supernova that fits no class well: Supernova 1987A, the explosion of a blue supergiant, was a peculiar Type II. A small share of Type Ic supernovae, those with very fast debris, are linked to gamma-ray bursts (GRBs).',
+    tools: ['list:supernova'],
+    related: ['supernova', 'white_dwarf', subtypeId('Red supergiant'), subtypeId('Wolf–Rayet'), 'luminosity-class'],
   },
   [subtypeId('Pre-main-sequence')]: {
     source: wiki('Pre-main-sequence_star'), reference: simbad('pMS*'), figure: youngStar,

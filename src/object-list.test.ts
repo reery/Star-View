@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeObjectSearch, sortObjectListItemsByDistance, virtualRange } from './object-list'
+import { normalizeObjectSearch, sortObjectListItemsByDistance } from './object-list'
+import { virtualRange } from './object-database'
 
 describe('virtual object list', () => {
   it('normalizes names and identifiers for search', () => {

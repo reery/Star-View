@@ -13,7 +13,9 @@ import barycenterImage from './assets/glossary/barycenter.svg?no-inline'
 import tidalLockingImage from './assets/glossary/tidal-locking.svg?no-inline'
 import dustReddeningImage from './assets/glossary/dust-reddening.svg?no-inline'
 import galacticCoordinatesImage from './assets/glossary/galactic-coordinates.svg?no-inline'
+import supernovaLightCurvesImage from './assets/glossary/supernova-light-curves.svg?no-inline'
 import stellarBalanceImage from './assets/glossary/stellar-balance.svg?no-inline'
+import telescopeMountsImage from './assets/glossary/telescope-mounts.svg?no-inline'
 
 const schematic = (image: string, caption: string, alt: string): GlossaryFigure => ({ image, caption, alt, fit: 'contain', credit: 'Star View · original schematic' })
 
@@ -45,5 +47,9 @@ export const dustReddening = schematic(dustReddeningImage, 'Dust scatters blue l
   'White starlight enters a dust cloud. Blue light scatters aside while redder light carries on, so the star looks fainter and redder.')
 export const galacticCoordinates = schematic(galacticCoordinatesImage, 'Galactic longitude starts at the galactic center; latitude measures height above the plane · schematic, not to scale',
   'The Milky Way edge-on with the Sun offset from the center. Longitude zero points at the center, and latitude measures angle above the plane.')
+export const supernovaLightCurves = schematic(supernovaLightCurvesImage, 'A plateau sets Type II-P apart from the steady fade of Type II-L · schematic',
+  'Two brightness curves rise to a peak. The Type II-P curve stays nearly level for a while before dropping; the Type II-L curve fades steadily from its peak.')
 export const stellarBalance = schematic(stellarBalanceImage, 'Gravity pulls in, hot gas pushes out, and the star holds steady · schematic',
   'Cross-section of a star with gravity arrows pointing inward and pressure arrows pointing outward, balanced around a fusing core.')
+export const telescopeMounts = schematic(telescopeMountsImage, 'An altazimuth mount needs two motions to follow a star; an equatorial mount needs one · schematic',
+  'On the left, a telescope in a rocker box turns around and tilts up and down. On the right, an equatorial mount turns the telescope around one axis pointed at the celestial pole, balanced by a counterweight.')

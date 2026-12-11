@@ -100,7 +100,8 @@ export function note(host: HTMLElement, content: string): HTMLElement {
   return element
 }
 
-export function choices<T extends string>(host: HTMLElement, label: string, options: readonly (readonly [value: T, title: string])[], selected: T, signal: AbortSignal, onSelect: (value: T) => void): void {
+/** A row of exclusive buttons; returns a function that marks a value as chosen. */
+export function choices<T extends string>(host: HTMLElement, label: string, options: readonly (readonly [value: T, title: string])[], selected: T, signal: AbortSignal, onSelect: (value: T) => void): (value: T) => void {
   const group = Object.assign(document.createElement('div'), { className: 'glossary-widget-choices' })
   group.setAttribute('role', 'group')
   group.setAttribute('aria-label', label)
@@ -113,6 +114,7 @@ export function choices<T extends string>(host: HTMLElement, label: string, opti
   }
   sync(selected)
   host.append(group)
+  return sync
 }
 
 /**

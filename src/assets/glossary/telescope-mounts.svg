@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+  <title id="title">An altazimuth and an equatorial telescope mount</title>
+  <desc id="desc">On the left, a telescope in a rocker box turns around and tilts up and down, like a camera on a tripod. On the right, a telescope on an equatorial mount turns around one axis pointed at the celestial pole, balanced by a counterweight, so one motion follows the stars.</desc>
+  <rect width="840" height="360" fill="#101112"/>
+  <path d="M40 304H380M460 304H800" stroke="#4a4744" stroke-width="2"/>
+  <!-- Altazimuth: the tube tilts between the sides of a rocker box that turns on its base. -->
+  <ellipse cx="200" cy="292" rx="86" ry="10" fill="#2a2928" stroke="#a5a29e" stroke-width="2"/>
+  <g transform="rotate(-35 200 200)"><rect x="100" y="174" width="200" height="52" rx="4" fill="#2e2d2b" stroke="#c9c3b8" stroke-width="2"/><rect x="286" y="170" width="18" height="60" rx="3" fill="#3a3835" stroke="#c9c3b8" stroke-width="2"/></g>
+  <path d="M155 284V190H245V284Z" fill="#1d1c1bd0" stroke="#a5a29e" stroke-width="2"/>
+  <circle cx="200" cy="200" r="8" fill="#ffba68"/>
+  <g fill="none" stroke="#ffba68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 318Q200 340 282 318"/><path d="M270 314L282 318L274 328"/>
+    <path d="M316 169A120 120 0 0 0 277 108"/><path d="M290 110L277 108L281 120"/>
+  </g>
+  <!-- Equatorial: the polar axis points at the celestial pole; the tube and a counterweight sit on the axis across it. -->
+  <path d="M600 240L540 302M600 240L660 302M600 240V304" stroke="#a5a29e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M600 240L628 212" stroke="#c9c3b8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M628 212L724 116" stroke="#ffba68" stroke-width="2" stroke-dasharray="9 8"/>
+  <path d="M734 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#ffc979"/>
+  <path d="M588 172L678 262" stroke="#a5a29e" stroke-width="5" stroke-linecap="round"/>
+  <rect x="668" y="252" width="28" height="28" rx="4" transform="rotate(45 682 266)" fill="#77736e"/>
+  <g transform="rotate(-45 572 156)"><rect x="492" y="136" width="164" height="40" rx="4" fill="#2e2d2b" stroke="#c9c3b8" stroke-width="2"/><rect x="642" y="132" width="16" height="48" rx="3" fill="#3a3835" stroke="#c9c3b8" stroke-width="2"/></g>
+  <g transform="translate(684 156) rotate(45)" fill="none" stroke="#ffba68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-30 -6A34 12 0 1 0 30 -6"/><path d="M20 -10L30 -6L30 -17"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="25" fill="#ded8ce">
+    <text x="40" y="42">Altazimuth</text>
+    <text x="460" y="42">Equatorial</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="20" fill="#a5a29e">
+    <text x="40" y="72">Tilts up and down, turns around</text>
+    <text x="460" y="72">One turn follows the stars</text>
+    <text x="754" y="104">Toward</text>
+    <text x="754" y="128">the pole</text>
+    <text x="702" y="274">Counterweight</text>
+  </g>
+</svg>

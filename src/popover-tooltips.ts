@@ -6,8 +6,9 @@ let hideActiveTooltip: (() => void) | undefined
  * Tooltips prefer the space above their label and stay within the card. With `extend`, they may reach past
  * the card's edge on that side, staying within the viewport; 'below' also makes below the preferred side.
  * With `control`, label text that cannot take focus opens its tooltip when the keyboard reaches its control.
+ * With `target`, the tooltip points at that part of the button. A `hidden` tooltip never opens.
  */
-export function attachPopoverTooltip(button: HTMLElement, tooltip: HTMLElement, extend?: 'above' | 'below', control?: HTMLElement): void {
+export function attachPopoverTooltip(button: HTMLElement, tooltip: HTMLElement, extend?: 'above' | 'below', control?: HTMLElement, target = button): void {
   const preferBelow = extend === 'below'
   tooltip.setAttribute('popover', 'manual')
   button.setAttribute('aria-describedby', tooltip.id)
@@ -23,14 +24,14 @@ export function attachPopoverTooltip(button: HTMLElement, tooltip: HTMLElement, 
     if (hideActiveTooltip === hide) hideActiveTooltip = undefined
   }
   const position = () => {
-    if (!button.isConnected || !button.checkVisibility()) {
+    if (tooltip.hidden || !button.isConnected || !button.checkVisibility()) {
       hide()
       return
     }
     const card = button.closest<HTMLElement>('.dock-card, .selected-object')!
     // Buttons outside a scroll area, such as in card headings, never scroll out of view.
     const scroller = button.closest<HTMLElement>('.card-scroll-content, .object-card-body')
-    const anchor = button.getBoundingClientRect()
+    const anchor = target.getBoundingClientRect()
     const scrollBounds = scroller?.getBoundingClientRect()
     if (scrollBounds && (anchor.bottom <= scrollBounds.top || anchor.top >= scrollBounds.bottom)) {
       hide()
@@ -64,7 +65,7 @@ export function attachPopoverTooltip(button: HTMLElement, tooltip: HTMLElement, 
     tooltip.style.setProperty('--popover-tooltip-arrow', `${Math.max(10, Math.min((anchor.left + anchor.right) / 2 - left - 4, size.width - 18))}px`)
   }
   const show = () => {
-    if (tooltip.matches(':popover-open')) return
+    if (tooltip.hidden || tooltip.matches(':popover-open')) return
     hideActiveTooltip?.()
     hideActiveTooltip = hide
     // The top layer escapes both the scroll area's clipping and the sticky headers.
@@ -79,11 +80,12 @@ export function attachPopoverTooltip(button: HTMLElement, tooltip: HTMLElement, 
     document.addEventListener('pointerdown', (event) => { if (!button.contains(event.target as Node)) hide() }, { signal })
     const card = button.closest<HTMLElement>('.dock-card, .selected-object')!
     observer = new MutationObserver(() => {
-      if (!button.isConnected || !button.checkVisibility()) hide()
+      if (tooltip.hidden || !button.isConnected || !button.checkVisibility()) hide()
     })
     observer.observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] })
     resizeObserver = new ResizeObserver(position)
     resizeObserver.observe(card)
+    resizeObserver.observe(tooltip)
   }
   button.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'touch' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
@@ -93,10 +95,10 @@ export function attachPopoverTooltip(button: HTMLElement, tooltip: HTMLElement, 
   button.addEventListener('pointerleave', (event) => {
     if (event.pointerType === 'touch') return
     hovered = false
-    if (document.activeElement !== button) hide()
+    if (document.activeElement !== button || (control && !control.matches(':focus-visible'))) hide()
   })
   const focusTarget = control ?? button
-  focusTarget.addEventListener('focus', () => { if (!usingTouchTooltips() && (!control || control.matches(':focus-visible'))) show() })
-  focusTarget.addEventListener('blur', () => { if (!hovered && !usingTouchTooltips()) hide() })
+  focusTarget.addEventListener('focusin', (event) => { if (!usingTouchTooltips() && (!control || (event.target as Element).matches(':focus-visible'))) show() })
+  focusTarget.addEventListener('focusout', () => { if (!hovered && !usingTouchTooltips()) hide() })
   registerTouchTooltip(button, { show, hide })
 }

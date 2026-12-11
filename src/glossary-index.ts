@@ -1,7 +1,7 @@
 import type { GlossaryTool } from './glossary'
 import { OBJECT_SUBTYPE_LABELS, objectSubtypeDescription, type ObjectSubtypeLabel } from './object-subtype-info.ts'
 
-export const GLOSSARY_GROUPS = ['Stars', 'Star lives', 'Stellar remnants', 'Double & multiple stars', 'Variable stars', 'Nebulae & interstellar space', 'Distance & size', 'Light & brightness', 'Spectra', 'Stellar properties', 'Sky & coordinates', 'Motion & orbits', 'Planets', 'Catalogs & data'] as const
+export const GLOSSARY_GROUPS = ['Stars', 'Star lives', 'Stellar remnants', 'Double & multiple stars', 'Variable stars', 'Nebulae & interstellar space', 'Distance & size', 'Light & brightness', 'Spectra', 'Stellar properties', 'Sky & coordinates', 'Telescopes & observing', 'Motion & orbits', 'Planets', 'Catalogs & data'] as const
 export type GlossaryGroup = typeof GLOSSARY_GROUPS[number]
 
 /** What the list, search and the first line of an article need; loaded when the glossary opens. */
@@ -23,7 +23,7 @@ export interface GlossaryFigure {
   creditUrl?: string
 }
 
-export type GlossaryWidget = 'temperature' | 'parallax' | 'magnitude' | 'orbit' | 'lightcurve' | 'hr' | 'fate' | 'habitable' | 'velocity' | 'angular' | 'coordinates'
+export type GlossaryWidget = 'temperature' | 'parallax' | 'magnitude' | 'orbit' | 'lightcurve' | 'hr' | 'fate' | 'habitable' | 'velocity' | 'angular' | 'coordinates' | 'telescope'
 
 export interface GlossarySection {
   title: string
@@ -144,6 +144,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     ['nuclear-fusion', 'Nuclear fusion', 'Nuclear fusion joins light atomic nuclei into heavier ones, releasing the energy that makes stars shine.', 'hydrogen helium proton-proton CNO burning'],
     ['stellar-wind', 'Stellar wind', 'A stellar wind is the steady stream of gas a star blows into space.', 'solar wind mass loss'],
     ['supernova', 'Supernova', 'A supernova is the explosion of a star, briefly as bright as a whole galaxy.', 'supernovae explosion type Ia II core collapse'],
+    ['supernova-types', 'Supernova types', 'Supernova types such as Ia, II-P and Ic sort exploding stars by the light they give off, which reveals what kind of star blew up.', 'type I II Ia Ib Ic Ib/c II-P II-L IIP IIL IIn IIb pec classification core collapse thermonuclear'],
   ]),
   ...terms('Stellar remnants', [
     ['white_dwarf', 'White dwarf', 'A white dwarf is the dense remnant left when a star like the Sun sheds its outer layers.'],
@@ -235,6 +236,32 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     ['galactic-coordinates', 'Galactic coordinates', 'Galactic coordinates locate objects relative to the plane and center of the Milky Way.', 'galactic longitude latitude l b'],
     ['precession', 'Precession', 'Precession is the slow wobble of Earth’s axis, which gradually shifts all star coordinates.', 'axial wobble 26000 pole star Thuban equinoxes'],
   ]),
+  ...terms('Telescopes & observing', [
+    ['telescope', 'Telescope', 'A telescope gathers far more light than your eye and focuses it into an image that an eyepiece magnifies.', 'types refractor reflector catadioptric optical instrument'],
+    ['refractor', 'Refractor', 'A refractor is a telescope that gathers and focuses light with a lens at the front of its tube.', 'refracting telescope lens achromat apochromat APO ED'],
+    ['reflector', 'Reflector', 'A reflector is a telescope that gathers and focuses light with a curved mirror at the bottom of its tube.', 'reflecting telescope Newtonian Dobsonian mirror'],
+    ['catadioptric', 'Catadioptric telescope', 'A catadioptric telescope combines mirrors with a thin corrector lens to fold a long focal length into a short tube.', 'Schmidt Cassegrain SCT Maksutov Mak compact'],
+    ['aperture', 'Aperture', 'Aperture is the width of a telescope’s main lens or mirror, which sets how much light it gathers and how fine a detail it can show.', 'diameter light grasp light gathering opening'],
+    ['focal-length', 'Focal length', 'Focal length is the distance over which a lens or mirror brings light to a focus and forms an image.', 'focus focal point millimetres mm'],
+    ['focal-ratio', 'Focal ratio', 'The focal ratio is a telescope’s focal length divided by its aperture, written as f/5 or f/10.', 'f-number f/ ratio fast slow speed'],
+    ['eyepiece', 'Eyepiece', 'An eyepiece is the small set of lenses you look into, which magnifies the image the telescope forms.', 'ocular Plössl eye relief barrel 1.25 2 inch'],
+    ['barlow-lens', 'Barlow lens', 'A Barlow lens sits before the eyepiece and multiplies the telescope’s focal length, and with it the magnification.', 'Barlow 2x 3x focal extender negative lens'],
+    ['magnification', 'Magnification', 'Magnification is how many times larger something looks through a telescope than without it.', 'power zoom times ×'],
+    ['field-of-view', 'Field of view', 'The field of view is the patch of sky you see in the eyepiece at once.', 'true field apparent field FOV AFOV TFOV'],
+    ['exit-pupil', 'Exit pupil', 'The exit pupil is the width of the beam of light that leaves the eyepiece and enters your eye.', 'exit beam pupil surface brightness'],
+    ['resolving-power', 'Resolving power', 'Resolving power is the finest detail a telescope can show, such as the closest pair of stars it can split.', 'Dawes’ limit Dawes limit angular resolution Airy disk Rayleigh criterion'],
+    ['seeing', 'Astronomical seeing', 'Seeing is the blurring and shimmering of stars caused by turbulence in the air.', 'seeing turbulence twinkling scintillation steadiness atmosphere'],
+    ['limiting-magnitude', 'Limiting magnitude', 'The limiting magnitude is the faintest star you can see, with the naked eye or through a telescope.', 'faintest star visual limit naked eye limit'],
+    ['light-pollution', 'Light pollution', 'Light pollution is artificial light that brightens the night sky and hides faint stars.', 'Bortle scale sky glow city suburbs dark sky SQM'],
+    ['telescope-mount', 'Telescope mount', 'A telescope mount holds the telescope steady and lets it turn to follow the sky.', 'mount altazimuth alt-az equatorial German GoTo tracking tripod Dobsonian'],
+    ['finder', 'Finder', 'A finder is a small sighting aid on the side of a telescope for aiming it at the right spot in the sky.', 'finderscope finder scope red dot Telrad reflex sight'],
+    ['star-diagonal', 'Star diagonal', 'A star diagonal is a mirror or prism that turns the light by a right angle, so you can look into the telescope comfortably.', 'diagonal 90 degree mirror prism mirror-reversed image'],
+    ['collimation', 'Collimation', 'Collimation is the alignment of a telescope’s mirrors or lenses, so that they bring light to a sharp focus.', 'alignment Cheshire laser star test'],
+    ['dark-adaptation', 'Dark adaptation', 'Dark adaptation is how your eyes grow more sensitive in the dark, over about half an hour.', 'night vision averted vision red light rods'],
+    ['telescope-filter', 'Telescope filter', 'A telescope filter lets only some light through: to dim the Moon, to darken a city sky around nebulae, or to make the Sun safe to look at.', 'filters solar filter nebula UHC OIII O III Moon filter light pollution filter'],
+    ['binoculars', 'Binoculars', 'Binoculars are two small telescopes side by side, one for each eye, labelled by magnification and aperture, such as 10×50.', 'binocular 7x50 10x50 field glasses'],
+    ['observing-gear', 'Observing gear', 'Observing gear is what you take out for a night under the stars, from a star chart and a red flashlight to a telescope and its eyepieces.', 'equipment beginner accessories red flashlight star chart planisphere dew'],
+  ]),
   ...terms('Motion & orbits', [
     ['proper-motion', 'Proper motion', 'Proper motion is how fast a star creeps across the sky, seen as a tiny change in its position over the years.', 'RA Dec mas/yr transverse velocity'],
     ['radial-velocity', 'Radial velocity', 'Radial velocity is how fast an object moves toward or away from us, measured from the color shift of its light.', 'km/s line of sight velocity'],
@@ -279,6 +306,7 @@ const loaders: Record<GlossaryGroup, () => Promise<{ glossaryArticles: Readonly<
   'Spectra': () => import('./glossary-articles-spectra'),
   'Stellar properties': () => import('./glossary-articles-properties'),
   'Sky & coordinates': () => import('./glossary-articles-sky'),
+  'Telescopes & observing': () => import('./glossary-articles-telescopes'),
   'Motion & orbits': () => import('./glossary-articles-motion'),
   'Planets': () => import('./glossary-articles-planets'),
   'Catalogs & data': () => import('./glossary-articles-catalogs'),
@@ -305,7 +333,7 @@ export function searchGlossary(query: string): GlossaryTerm[] {
 const UNLINKED_TITLES = new Set(['Star', 'Sun', 'Giant', 'Bubble', 'Galaxy'])
 const LINK_NAMES: [name: string, id: string][] = [
   ...GLOSSARY_TERMS.filter(({ title }) => !UNLINKED_TITLES.has(title)).map(({ title, id }): [string, string] => [title.toLowerCase(), id]),
-  ['light-year', 'lightyear'], ['main sequence', 'subtype-main-sequence'], ['supernovae', 'supernova'], ['spectral class', 'spectral-type'], ['cepheid', 'subtype-cepheid-variable'], ['spectra', 'spectrum'],
+  ['light-year', 'lightyear'], ['main sequence', 'subtype-main-sequence'], ['supernovae', 'supernova'], ['spectral class', 'spectral-type'], ['cepheid', 'subtype-cepheid-variable'], ['spectra', 'spectrum'], ['barlow', 'barlow-lens'], ['dobsonian', 'reflector'], ['schmidt–cassegrain', 'catadioptric'],
 ]
 LINK_NAMES.sort((first, second) => second[0].length - first[0].length)
 const linkIds = new Map(LINK_NAMES)

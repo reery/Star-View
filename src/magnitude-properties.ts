@@ -1,4 +1,5 @@
 import { Binoculars, Building2, Eye, Telescope, type IconNode } from 'lucide'
+import { catalogSourceFor } from './catalog-source'
 import type { Star } from './catalog-model'
 
 export const NAKED_EYE_MAGNITUDE = 6
@@ -20,7 +21,18 @@ export const MAGNITUDE_VISIBILITY_GUIDES = [
 
 export const finiteMagnitude = (value: number | null | undefined): value is number => typeof value === 'number' && Number.isFinite(value)
 
+/** The component's own magnitude, otherwise the unresolved system value, with the scope that marks it as combined light. */
+export function magnitudeValue(star: Star, field: 'absolute_mag' | 'apparent_mag'): { value: number; scope?: string } | null {
+  const own = star[field]
+  if (finiteMagnitude(own)) return { value: own }
+  const unresolved = field === 'apparent_mag' ? star.unresolved_photometry : undefined
+  if (unresolved && finiteMagnitude(unresolved.magnitude_v)) return { value: unresolved.magnitude_v, scope: unresolved.scope }
+  const source = catalogSourceFor(star, field)
+  const value = source?.record[field]
+  return source && finiteMagnitude(value) ? { value, scope: source.scope } : null
+}
+
 export function magnitudeCardAvailable(star: Star): boolean {
-  return finiteMagnitude(star.absolute_mag) || finiteMagnitude(star.apparent_mag)
+  return magnitudeValue(star, 'absolute_mag') !== null || magnitudeValue(star, 'apparent_mag') !== null
 }
 

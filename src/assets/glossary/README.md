@@ -22,7 +22,9 @@ alternatives. Images use `contain` so labels and diagrams are not cropped.
 | `tidal-locking.svg` | A moon keeping the same side toward the body it orbits. |
 | `dust-reddening.svg` | Dust scattering blue light more than red, so a star looks fainter and redder. |
 | `galactic-coordinates.svg` | The Milky Way edge-on, with galactic longitude and latitude. Not to scale. |
+| `supernova-light-curves.svg` | Type II-P plateau against the steady fade of Type II-L. Curve shapes are simplified; axes carry no scale. |
 | `stellar-balance.svg` | Gravity and gas pressure balancing inside a star. |
+| `telescope-mounts.svg` | A Dobsonian-style altazimuth mount beside a German equatorial mount whose polar axis points at the celestial pole. Proportions are simplified. |
 
 Definitions and class names follow the linked references in
 `src/glossary-article-helpers.ts`, including [SIMBAD](https://simbad.cds.unistra.fr/simbad/otypes),

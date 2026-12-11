@@ -2,6 +2,7 @@ import { ArrowDown, ArrowLeftRight, ArrowUp, ArrowUpDown, Filter, createElement,
 import { OBJECT_TYPES, objectTypeLabel, type Star } from './catalog-model'
 import { formatDistance, type DistanceUnit } from './astronomy'
 import { companionIcon } from './companion-icon'
+import { OriginIcon } from './origin-icon'
 import { spaceMotionForStar } from './space-motion'
 import { starInfoAvailable } from './star-info-availability'
 import { knownMass, massModel } from './stellar-mass'
@@ -40,11 +41,55 @@ export interface ObjectDatabaseState {
   filters: Record<ObjectDatabaseFilter, ReadonlySet<string> | null>
 }
 
-const ROW_HEIGHT = 36
-const HEADER_HEIGHT = 50
-const VIRTUAL_THRESHOLD = 200
+/** Shared with the compact object list. */
+export const ROW_HEIGHT = 36
+export const VIRTUAL_THRESHOLD = 200
 const OVERSCAN = 4
+const HEADER_HEIGHT = 50
 const nameOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
+const numberFormat = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 5 })
+
+/** The rows a virtualized list draws, with a few extra on either side. */
+export function virtualRange(scrollTop: number, viewportHeight: number, count: number): { start: number; end: number } {
+  const start = Math.min(count, Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN))
+  const end = Math.min(count, Math.ceil((scrollTop + viewportHeight) / ROW_HEIGHT) + OVERSCAN)
+  return { start, end }
+}
+
+/** Centers a row that lies outside the visible height of a virtualized list. */
+export function revealRow(container: HTMLElement, index: number, height = container.clientHeight): void {
+  const top = index * ROW_HEIGHT
+  if (top < container.scrollTop || top + ROW_HEIGHT > container.scrollTop + height) {
+    container.scrollTop = Math.max(0, top - height / 2 + ROW_HEIGHT / 2)
+  }
+}
+
+/** Gives a row's select button its state and returns the parts both lists show: swatch, name, companion icon and origin marker. */
+export function objectRowParts(button: HTMLButtonElement, item: ObjectDatabaseItem, selectedId: string | null, referenceId: string) {
+  const { star } = item
+  button.type = 'button'
+  button.dataset.star = star.id
+  button.setAttribute('aria-label', `Select ${star.name}`)
+  button.setAttribute('aria-pressed', String(star.id === selectedId))
+  const swatch = document.createElement('span')
+  swatch.className = 'star-swatch'
+  swatch.style.background = item.color
+  if (star.type === 'black_hole') swatch.dataset.remnant = 'black_hole'
+  swatch.setAttribute('aria-hidden', 'true')
+  const name = document.createElement('span')
+  name.className = 'catalog-name'
+  name.textContent = star.name
+  let origin: HTMLSpanElement | null = null
+  if (star.id === referenceId) {
+    button.setAttribute('aria-current', 'true')
+    origin = document.createElement('span')
+    origin.className = 'reference-target'
+    origin.append(createElement(OriginIcon, { width: 11, height: 11, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
+    origin.title = 'Origin object'
+    origin.setAttribute('aria-hidden', 'true')
+  }
+  return { swatch, name, companion: companionIcon(star.id), origin }
+}
 
 export function objectSpectralClass(star: Pick<Star, 'spectral_type'>): string {
   if (!star.spectral_type) return 'unavailable'
@@ -79,28 +124,30 @@ function missing(value: string | number | null): boolean {
 
 export function filterAndSortObjectDatabaseItems<T extends ObjectDatabaseItem>(items: readonly T[], state: ObjectDatabaseState): T[] {
   const { type, subtype, spectral, motion, info } = state.filters
+  // Each sort value is computed once, not once per comparison.
   return items.filter(({ star }) =>
     (!type || type.has(star.type)) &&
     (!subtype || (star.subtypes?.length ? star.subtypes : ['unavailable']).some((label) => subtype.has(label))) &&
     (!spectral || spectral.has(objectSpectralClass(star))) &&
     (!motion || motion.has(spaceMotionForStar(star).label ?? 'unavailable')) &&
     (!info || info.has(starInfoAvailable(star.id) ? 'available' : 'unavailable')),
-  ).sort((first, second) => {
-    const a = objectDatabaseValue(first, state.sort, state.distance)
-    const b = objectDatabaseValue(second, state.sort, state.distance)
+  ).map((item) => {
+    const value = objectDatabaseValue(item, state.sort, state.distance)
+    return { item, value, missing: missing(value) }
+  }).sort((first, second) => {
+    const { value: a, missing: aMissing } = first
+    const { value: b, missing: bMissing } = second
     // Missing measurements remain last in both directions; zero is a known value.
-    const aMissing = missing(a)
-    const bMissing = missing(b)
     if (aMissing !== bMissing) return aMissing ? 1 : -1
     const order = aMissing ? 0 : typeof a === 'number' && typeof b === 'number' ? a - b : nameOrder.compare(String(a), String(b))
-    return (state.direction === 'ascending' ? order : -order) || nameOrder.compare(first.star.name, second.star.name) || nameOrder.compare(first.star.id, second.star.id)
-  })
+    return (state.direction === 'ascending' ? order : -order) || nameOrder.compare(first.item.star.name, second.item.star.name) || nameOrder.compare(first.item.star.id, second.item.star.id)
+  }).map(({ item }) => item)
 }
 
 function numberLabel(value: number): string {
   const magnitude = Math.abs(value)
   if (magnitude !== 0 && (magnitude < 0.001 || magnitude >= 1_000_000)) return value.toExponential(2)
-  return value.toLocaleString('en-US', { maximumSignificantDigits: 5 })
+  return numberFormat.format(value)
 }
 
 function smallIcon(shape: IconNode): SVGElement {
@@ -266,12 +313,7 @@ export class ObjectDatabase {
 
   reveal(id: string): void {
     const index = this.items.findIndex((item) => item.star.id === id)
-    if (index < 0) return
-    const top = index * ROW_HEIGHT
-    const height = this.container.clientHeight - HEADER_HEIGHT
-    if (top < this.container.scrollTop || top + ROW_HEIGHT > this.container.scrollTop + height) {
-      this.container.scrollTop = Math.max(0, top - height / 2 + ROW_HEIGHT / 2)
-    }
+    if (index >= 0) revealRow(this.container, index, this.container.clientHeight - HEADER_HEIGHT)
   }
 
   setVisible(visible: boolean): void {
@@ -292,12 +334,12 @@ export class ObjectDatabase {
   private updateHeaders(): void {
     for (const [key, th] of this.headers) {
       const sort = th.querySelector<HTMLButtonElement>('.object-column-sort')!
+      const labelElement = sort.querySelector('.object-column-label')!
       const selected = this.state.sort === key
       th.setAttribute('aria-sort', selected ? this.state.direction : 'none')
       sort.querySelector('svg')!.replaceWith(smallIcon(selected ? this.state.direction === 'ascending' ? ArrowUp : ArrowDown : ArrowUpDown))
       if (key === 'distance') {
-        const label = `Distance from ${this.state.distance === 'sun' ? 'Sun' : this.referenceName}`
-        sort.querySelector('.object-column-label')!.textContent = label
+        labelElement.textContent = `Distance from ${this.state.distance === 'sun' ? 'Sun' : this.referenceName}`
         th.querySelector('.object-column-unit')!.textContent = this.unit
         const swap = th.querySelector<HTMLButtonElement>('.object-distance-swap')!
         const next = this.state.distance === 'sun' ? this.referenceName : 'Sun'
@@ -306,7 +348,7 @@ export class ObjectDatabase {
         swap.setAttribute('aria-label', swap.title)
         swap.setAttribute('aria-pressed', String(this.state.distance === 'origin'))
       }
-      const label = sort.querySelector('.object-column-label')!.textContent!
+      const label = labelElement.textContent!
       sort.setAttribute('aria-label', `Sort by ${label.toLowerCase()}, ${selected && this.state.direction === 'ascending' ? 'descending' : 'ascending'}`)
       sort.title = sort.getAttribute('aria-label')!
       const filter = th.querySelector<HTMLButtonElement>('button[data-filter]')
@@ -411,31 +453,9 @@ export class ObjectDatabase {
       cell.dataset.column = key
       if (key === 'name') {
         const button = document.createElement('button')
-        button.type = 'button'
         button.className = 'object-database-select'
-        button.dataset.star = item.star.id
-        button.setAttribute('aria-label', `Select ${item.star.name}`)
-        button.setAttribute('aria-pressed', String(item.star.id === this.selectedId))
-        if (item.star.id === this.referenceId) button.setAttribute('aria-current', 'true')
-        const swatch = document.createElement('span')
-        swatch.className = 'star-swatch'
-        swatch.style.background = item.color
-        if (item.star.type === 'black_hole') swatch.dataset.remnant = 'black_hole'
-        swatch.setAttribute('aria-hidden', 'true')
-        const name = document.createElement('span')
-        name.className = 'catalog-name'
-        name.textContent = item.star.name
-        button.append(swatch, name)
-        const companion = companionIcon(item.star.id)
-        if (companion) button.insertBefore(companion, name)
-        if (item.star.id === this.referenceId) {
-          const marker = document.createElement('span')
-          marker.className = 'reference-star'
-          marker.textContent = '★'
-          marker.title = 'Origin object'
-          marker.setAttribute('aria-hidden', 'true')
-          button.append(marker)
-        }
+        const { swatch, name, companion, origin } = objectRowParts(button, item, this.selectedId, this.referenceId)
+        button.append(swatch, ...companion ? [companion] : [], name, ...origin ? [origin] : [])
         button.title = item.star.name
         cell.append(button)
         continue
@@ -450,8 +470,9 @@ export class ObjectDatabase {
         cell.classList.toggle('is-unavailable', !value)
         continue
       }
-      cell.textContent = missing(value) ? '—' : key === 'distance' ? formatDistance(value as number, this.unit).replace(/\s\S+$/, '') : typeof value === 'number' ? numberLabel(value) : String(value)
-      if (missing(value)) {
+      const isMissing = missing(value)
+      cell.textContent = isMissing ? '—' : key === 'distance' ? formatDistance(value as number, this.unit).replace(/\s\S+$/, '') : typeof value === 'number' ? numberLabel(value) : String(value)
+      if (isMissing) {
         cell.classList.add('is-unavailable')
         cell.title = key === 'planets' ? 'Confirmed planet count not available in the adopted catalog.' : 'Not available'
       } else {
@@ -470,8 +491,7 @@ export class ObjectDatabase {
   private renderRows(force = false): void {
     const count = this.items.length
     const virtual = count > VIRTUAL_THRESHOLD
-    const start = virtual ? Math.min(count, Math.max(0, Math.floor(this.container.scrollTop / ROW_HEIGHT) - OVERSCAN)) : 0
-    const end = virtual ? Math.min(count, Math.ceil((this.container.scrollTop + (this.container.clientHeight || 340)) / ROW_HEIGHT) + OVERSCAN) : count
+    const { start, end } = virtual ? virtualRange(this.container.scrollTop, this.container.clientHeight || 340, count) : { start: 0, end: count }
     if (!force && start === this.start && end === this.end) return
     const rows: HTMLTableRowElement[] = []
     if (start > 0) rows.push(this.spacer(start * ROW_HEIGHT))

@@ -141,7 +141,6 @@ function sourceCardTooltip(metric: keyof typeof SOURCE_FIELDS, star: Star, prope
   const source = catalogSourceFor(star, SOURCE_FIELDS[metric])
   const visible = source !== undefined && !propertiesHidden
   const row = element(`${metric}-row`)
-  element(`${metric}-source-tooltip`).removeAttribute('data-model-range')
   element(`${metric}-source-tooltip`).hidden = !visible
   // The same scope Specs shows says why the value is not this object's own.
   text(`${metric}-source-tooltip`, visible
@@ -159,7 +158,6 @@ function modelledValueTooltip(metric: 'radius' | 'temperature', star: Star, prop
   if (!modelled || propertiesHidden) return
   element(metric).removeAttribute('title')
   element(`${metric}-source-tooltip`).hidden = false
-  element(`${metric}-source-tooltip`).setAttribute('data-model-range', '')
   text(`${metric}-source-tooltip`, `Modelled, not measured. ${modelled.scope}`)
   element(`${metric}-row`).tabIndex = 0
   element(`${metric}-row`).setAttribute('aria-describedby', `${metric}-source-tooltip`)
@@ -183,6 +181,7 @@ icon('neighborhood-clear-icon', FunnelX)
 icon('neighborhood-birth-icon', Cake)
 icon('tools-icon', PencilRuler)
 icon('tools-menu-orbit-icon', Orbit)
+icon('tools-menu-telescope-icon', Telescope)
 icon('tools-reset-icon', RotateCcw)
 icon('spaceship-icon', Rocket)
 icon('spaceship-active-icon', Rocket)
@@ -330,6 +329,10 @@ initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden'
   syncObjectTypeLayout()
 }, events.signal)
 for (const help of document.querySelectorAll<HTMLButtonElement>('#object-specs .mass-metric-copy > .mass-metric-help')) attachPopoverTooltip(help, help.nextElementSibling as HTMLElement)
+for (const metric of Object.keys(SOURCE_FIELDS)) {
+  const row = element(`${metric}-row`)
+  attachPopoverTooltip(row, element(`${metric}-source-tooltip`), undefined, row, element(`${metric}-toggle`))
+}
 for (const help of document.querySelectorAll<HTMLElement>(':is(.preferences, .filter-section) .mass-metric-help')) {
   // Tooltips sit outside labels so their text stays out of the control's accessible name.
   const label = help.closest('label')
@@ -345,6 +348,10 @@ const graphsHighlight = element('graphs-highlight')
 // The direction globe in Graphs turns with the scene camera.
 let cameraOrientation: Quaternion | undefined
 let orbitTool: ReturnType<typeof import('./orbit-tool').initializeOrbitTool> | undefined
+let telescopeTool: ReturnType<typeof import('./telescope-tool').initializeTelescopeTool> | undefined
+let telescopeStars: Promise<readonly Star[]> | undefined
+/** The tool the Tools card shows. */
+let activeTool: 'orbit' | 'telescope' = 'orbit'
 let pendingOrbitPair: BinaryPair | undefined
 // A glossary link opens Graphs or Top lists at this graph or list once the card has loaded.
 let pendingGraphSection: string | undefined
@@ -862,7 +869,8 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
     else setNeighborhoodCenter(defaultNeighborhoodCenter())
   }
   if (name === 'tools' && open) {
-    if (!orbitTool) void loadOrbitTool()
+    if (activeTool === 'telescope') openTelescope()
+    else if (!orbitTool) void loadOrbitTool()
     else {
       orbitTool.open(pendingOrbitPair)
       pendingOrbitPair = undefined
@@ -881,15 +889,60 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
   }
 }
 
+/** Shows one tool in the Tools card, which all of them share. */
+function showTool(tool: typeof activeTool): void {
+  activeTool = tool
+  const telescope = tool === 'telescope'
+  element('tools-panel').dataset.tool = tool
+  element('tools-heading').textContent = telescope ? 'Telescope and eyepiece' : 'Binary star orbit'
+  element('tools-reset').setAttribute('aria-label', telescope ? 'Reset the telescope' : 'Reset the orbit')
+  element('tools-body').hidden = telescope
+  element('tools-telescope-body').hidden = !telescope
+}
+
+function openTelescopeTool(): void {
+  showTool('telescope')
+  if (!panelIsOpen('tools')) return togglePanel('tools')
+  openTelescope()
+  syncPanelLayout()
+}
+
+function openTelescope(): void {
+  if (telescopeTool) telescopeTool.open()
+  else void loadTelescopeTool()
+}
+
+async function loadTelescopeTool(): Promise<void> {
+  const body = element('tools-telescope-body')
+  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => import('./telescope-tool'), {
+    label: 'the telescope tool', silent: true, retry: () => { void loadTelescopeTool() },
+    isCurrent: () => !events.signal.aborted && panelIsOpen('tools') && activeTool === 'telescope',
+    focusTarget: element('tools-close'), onChange: syncPanelLayout,
+  }))
+  if (!result || telescopeTool) return
+  telescopeTool = result.value.initializeTelescopeTool(body, events.signal, {
+    selectedObject: () => selectedId === null ? undefined : starById(selectedId),
+    // The landmark catalogs cover the whole sky; the map's own stars add the neighborhood it shows.
+    skyStars: () => telescopeStars ??= Promise.all(catalogs.filter(({ manifest }) => ADDITIVE_CATALOG_IDS.includes(manifest.id)).map((catalog) => catalog.load()))
+      .then((loaded) => [stars, ...loaded].reduce((merged, catalog) => mergeCatalogStars(merged, catalog)),
+        (error: unknown) => { telescopeStars = undefined; throw error }),
+    colorMode: () => starColorMode,
+  })
+  syncPanelLayout()
+}
+
 /** Opens the binary star orbit tool, replaying a catalog pair when one is given. */
 function openOrbitTool(pair?: BinaryPair): void {
+  const switched = activeTool !== 'orbit'
+  showTool('orbit')
   // Opening the card, or a module still loading, takes the pair from here.
   pendingOrbitPair = pair
   if (!panelIsOpen('tools')) togglePanel('tools')
   else if (orbitTool) {
     orbitTool.open(pair)
     pendingOrbitPair = undefined
-  }
+  } else if (switched) void loadOrbitTool()
+  if (switched) syncPanelLayout()
 }
 
 async function loadOrbitTool(): Promise<void> {
@@ -952,6 +1005,7 @@ function openToolsMenu(): void {
 function openGlossaryTool(tool: GlossaryTool): void {
   const [kind, id] = tool.split(':') as [string, string | undefined]
   if (kind === 'orbit') return openOrbitTool()
+  if (kind === 'telescope') return openTelescopeTool()
   if (kind === 'graph' || kind === 'list') {
     const name = kind === 'graph' ? 'graphs' : 'top-lists'
     // Opening the card, or a module still loading, takes the graph or list from here.
@@ -2957,7 +3011,6 @@ function renderSelection(): void {
     // The row tooltip carries the model or atmosphere scope instead of a native title.
     element('temperature').removeAttribute('title')
     element('temperature-source-tooltip').hidden = false
-    element('temperature-source-tooltip').toggleAttribute('data-model-range', Boolean(temperatureRange))
     text('temperature-source-tooltip', temperatureRange?.summary ?? atmosphereTemperature!.scope)
     element('temperature-row').tabIndex = 0
     element('temperature-row').setAttribute('aria-describedby', 'temperature-source-tooltip')
@@ -2978,7 +3031,6 @@ function renderSelection(): void {
   const modelledMass = massModel(star)
   if (modelledMass) {
     element('mass-source-tooltip').hidden = false
-    element('mass-source-tooltip').setAttribute('data-model-range', '')
     text('mass-source-tooltip', `Modelled, not measured. ${modelledMass.scope}`)
     element('mass-row').tabIndex = 0
     element('mass-row').setAttribute('aria-describedby', 'mass-source-tooltip')
@@ -2993,7 +3045,6 @@ function renderSelection(): void {
   if (radiusTooltip && !stellarPropertiesHidden) {
     element('radius').removeAttribute('title')
     element('radius-source-tooltip').hidden = false
-    element('radius-source-tooltip').setAttribute('data-model-range', '')
     text('radius-source-tooltip', radiusTooltip)
     element('radius-row').tabIndex = 0
     element('radius-row').setAttribute('aria-describedby', 'radius-source-tooltip')
@@ -5444,7 +5495,7 @@ function setPaintZoomShrink(enabled: boolean): void {
   viewer?.setStarPaintZoomShrink(enabled)
 }
 element('paint-keep-size').addEventListener('click', () => setPaintZoomShrink(!paintZoomShrink), { signal: events.signal })
-element('tools-reset').addEventListener('click', () => orbitTool?.reset(), { signal: events.signal })
+element('tools-reset').addEventListener('click', () => (activeTool === 'telescope' ? telescopeTool : orbitTool)?.reset(), { signal: events.signal })
 element('paint-reset').addEventListener('click', () => resizeCard(element('paint-panel'), () => applyPaint([])), { signal: events.signal })
 element('paint-expand').addEventListener('click', () => resizeCard(element('paint-panel'), () => setPaintCompact(!element('paint-panel').classList.contains('is-compact'))), { signal: events.signal })
 element('filter-save').addEventListener('click', saveCurrentFilter, { signal: events.signal })
@@ -5768,6 +5819,10 @@ element('info-close').addEventListener('click', () => {
 element('tools-menu-orbit').addEventListener('click', () => {
   closeToolsMenu()
   openOrbitTool()
+}, { signal: events.signal })
+element('tools-menu-telescope').addEventListener('click', () => {
+  closeToolsMenu()
+  openTelescopeTool()
 }, { signal: events.signal })
 // A press outside the Tools menu only closes it and does nothing more, as the other context menus' backdrops do.
 // Among the Explore icons it keeps them out, faded no longer, so the next press can choose another card.

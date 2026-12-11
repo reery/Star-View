@@ -58,6 +58,7 @@ function replaceAfter(html: string, prefix: string, terminator: string, value: s
   const start = html.indexOf(prefix)
   if (start === -1) throw new Error(`Missing page tag: ${prefix}`)
   const end = html.indexOf(terminator, start + prefix.length)
+  if (end === -1) throw new Error(`Unterminated page tag: ${prefix}`)
   return html.slice(0, start + prefix.length) + value + html.slice(end)
 }
 
