@@ -439,6 +439,7 @@
             <section id="magnitude-card" class="dock-card object-type-card magnitude-card" aria-labelledby="magnitude-heading" data-scene-obstacle hidden>
               <div class="panel-heading"><h2 id="magnitude-heading"><button type="button" class="mass-metric-help" data-glossary-term="apparent-magnitude">Magnitude</button></h2><button id="magnitude-lock" class="panel-lock" type="button" aria-label="Keep Magnitude open" aria-pressed="false"><span id="magnitude-lock-icon"></span></button><button id="magnitude-close" class="panel-lock" type="button" aria-label="Close magnitude card"><span id="magnitude-close-icon"></span></button></div>
               <div class="card-scroll-content mass-body magnitude-body">
+                <p id="magnitude-system-note" class="mass-benchmark" hidden>System values include the companions’ light.</p>
                 <section class="magnitude-section" aria-labelledby="magnitude-absolute-heading">
                   <div class="magnitude-value-heading">
                     <span id="magnitude-absolute-icon" class="magnitude-heading-icon" aria-hidden="true"></span>
@@ -465,7 +466,7 @@
                 <details class="mass-method"><summary>About the scales &amp; sources</summary>
                   <p>Lower magnitudes mean brighter light. A difference of 5 magnitudes means 100 times the visible brightness. The equal-distance visible brightness ratio is 10<sup>0.4(M<sub>Sun</sub> − M<sub>selected</sub>)</sup>, using the adopted absolute V magnitudes. V measures visible light in the Johnson V band, rather than total bolometric luminosity.</p>
                   <p>Each bar uses equal steps in magnitude, with fainter objects on the left and brighter ones on the right. The apparent bar focuses on nighttime objects, normally +16 to −6, and expands for outliers or the selected visibility guide. The Sun is omitted from that bar.</p>
-                  <p>Absolute magnitude compares stars at the same distance. Apparent values remain Earth-view catalog snapshots when the origin changes; they do not predict current variable-star brightness. Missing individual measurements are left unavailable. Unresolved system photometry is not plotted as an individual component.</p>
+                  <p>Absolute magnitude compares stars at the same distance. Apparent values remain Earth-view catalog snapshots when the origin changes; they do not predict current variable-star brightness. Missing individual measurements are left unavailable. When a star’s light is only measured together with its companions, the combined system value is shown greyed and plotted with the label “system”; it is brighter than either star alone.</p>
                   <p>For known variable stars, the brightest and faintest magnitudes, the variability class and the period come from the General Catalogue of Variable Stars (GCVS 5.1). V-band ranges are drawn as a colored band on the apparent scale; ranges in other passbands, such as Hipparcos Hp, are listed but not plotted. A range for an unresolved system includes all of its light. For eclipsing binaries the period is orbital; for spotted stars it follows their rotation. <a href="https://ui.adsabs.harvard.edu/abs/2017ARep...61...80S" target="_blank" rel="noreferrer">GCVS 5.1: Samus et al. 2017 ↗</a></p>
                   <p>Venus is shown near its brightest (−4.9); Sirius at −1.46. The icon buttons select approximate stellar visibility limits: city naked eye +4.5, dark-sky naked eye +6, typical 40–50 mm binoculars +10, a 100–150 mm amateur telescope +13, or a large professional observatory near +27 with long-exposure imaging. These are representative guides, not universal averages. The city band is solid through +4 (Bortle 9, inner-city skies: +4 or less) and fades to the +4.5 marker (Bortle 8, city skies: +4.5 at best). Other bands fade over the two magnitudes approaching their limit. Actual detection depends on sky brightness, equipment, exposure, eyesight and an object's extent. Observatory imaging is a camera detection limit, rather than an eyepiece view. Marker colors follow the app's stellar color setting.</p>
                   <a href="https://promenade.imcce.fr/en/pages1/101.html" target="_blank" rel="noreferrer">IMCCE: magnitude scales ↗</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noreferrer">NASA: Sun ↗</a> · <a href="https://www.jpl.nasa.gov/videos/whats-up-for-december-2013/" target="_blank" rel="noreferrer">NASA/JPL: Venus ↗</a> · <a href="https://www.eso.org/~hboffin/Teaching/CMD_notebook.pdf" target="_blank" rel="noreferrer">ESO: Sirius ↗</a>
@@ -1147,6 +1148,7 @@
                         <tbody id="top-lists-rows"></tbody>
                       </table>
                       <div id="top-lists-groups" class="top-list-groups" hidden></div>
+                      <p id="top-lists-glossary" class="glossary-description top-list-glossary" hidden></p>
                       <p class="glossary-attribution top-list-source"><span id="top-lists-notes" class="top-list-notes" hidden></span><span id="top-lists-method"></span><span id="top-lists-missing">Dimmed stars are not in Star View’s catalogs. </span><span id="top-lists-attribution">Source: <a id="top-lists-source" target="_blank" rel="noreferrer"></a></span></p>
                     </div>
                   </article>
@@ -1243,6 +1245,7 @@
                   <button id="tools-close" class="panel-lock" type="button" aria-label="Close tools card"><span id="tools-close-icon"></span></button>
                 </div>
                 <div id="tools-body" class="filter-controls card-scroll-content orbit-tool"></div>
+                <div id="tools-telescope-body" class="filter-controls card-scroll-content orbit-tool telescope-tool" hidden></div>
               </section>
               <section id="spaceship-panel" class="dock-card spaceship-card" aria-labelledby="spaceship-heading" data-scene-obstacle hidden>
                 <div class="panel-heading spaceship-heading">
@@ -1447,6 +1450,7 @@
     <div id="tools-menu" class="saved-view-context-menu" role="menu" aria-labelledby="tools-menu-title" hidden>
       <p id="tools-menu-title" class="tools-menu-title">Tools</p>
       <button id="tools-menu-orbit" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-orbit-icon"></span>Binary star orbit</button>
+      <button id="tools-menu-telescope" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-telescope-icon"></span>Telescope and eyepiece</button>
     </div>
     <div id="scene-context-backdrop" class="saved-view-context-backdrop" aria-hidden="true" hidden></div>
     <div id="scene-context-menu" class="saved-view-context-menu" role="menu" aria-label="Object actions" tabindex="-1" hidden>

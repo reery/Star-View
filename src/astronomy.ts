@@ -1,10 +1,11 @@
 import { Color, Matrix3, Vector3 } from 'three'
-import { apparentVisualMagnitude } from './photometry.ts'
 export { apparentVisualMagnitude, mapAbsoluteMagnitude } from './photometry.ts'
-import { ICRS_TO_GALACTIC_ROWS, isBubbleObject, isCompactObject, isGalaxyObject, isMolecularCloudObject, isNebulaObject, isStarClusterObject, type RawAstrometry, type Star } from './catalog-model'
+import { ICRS_TO_GALACTIC_ROWS, type RawAstrometry, type Star } from './catalog-model'
 
 export const LIGHT_YEARS_PER_PARSEC = 3.261563777
 export const SOLAR_GALACTIC_VELOCITY_KMS = Object.freeze({ vx_kms: 12.9, vy_kms: 245.6, vz_kms: 7.78 })
+/** Kilometres per second for one milliarcsecond per year at one milliarcsecond of parallax: one astronomical unit per year. */
+const KMS_PER_AU_PER_YEAR = 4.74047
 /** The Sun's peculiar velocity relative to the Local Standard of Rest (Schönrich, Binney & Dehnen 2010). */
 export const SOLAR_PECULIAR_VELOCITY_KMS = Object.freeze({ vx_kms: 11.1, vy_kms: 12.24, vz_kms: 7.25 })
 const ICRS_TO_GALACTIC = new Matrix3().set(...ICRS_TO_GALACTIC_ROWS.flat() as [number, number, number, number, number, number, number, number, number])
@@ -12,7 +13,7 @@ export type Position = Pick<Star, 'x_pc' | 'y_pc' | 'z_pc'>
 export type MotionMode = 'full' | 'transverse'
 export type MotionFrame = 'galactic' | 'solar'
 
-export interface DisplayMotion {
+interface DisplayMotion {
   velocity: Vector3
   mode: MotionMode
 }
@@ -106,21 +107,6 @@ export function isMapVisibilityBase(target: Pick<Star, 'id'> & Position, observe
 
 export type VisibilityTier = 'base' | 'eligible' | 'background'
 
-export function visibilityTier(target: Pick<Star, 'id' | 'absolute_mag'> & Partial<Pick<Star, 'type'>> & Position, observer: Pick<Star, 'id'> & Position, limit: number): VisibilityTier {
-  if (isMapVisibilityBase(target, observer)) return 'base'
-  if (target.type && (
-    isCompactObject(target as Pick<Star, 'type'>)
-    || isNebulaObject(target as Pick<Star, 'type'>)
-    || isMolecularCloudObject(target as Pick<Star, 'type'>)
-    || isBubbleObject(target as Pick<Star, 'type'>)
-    || isGalaxyObject(target as Pick<Star, 'type'>)
-    || isStarClusterObject(target as Pick<Star, 'type'>)
-  )) return 'eligible'
-  const distance = Math.hypot(target.x_pc - observer.x_pc, target.y_pc - observer.y_pc, target.z_pc - observer.z_pc)
-  const magnitude = apparentVisualMagnitude(target.absolute_mag, distance)
-  return magnitude !== null && magnitude <= limit ? 'eligible' : 'background'
-}
-
 export function galacticToWorld(position: Position): Vector3 {
   return new Vector3(position.x_pc, position.z_pc, -position.y_pc)
 }
@@ -133,8 +119,10 @@ export function galacticVelocityToWorld(star: Pick<Star, 'vx_kms' | 'vy_kms' | '
   return new Vector3(vx_kms, vz_kms, -vy_kms)
 }
 
+const SOLAR_GALACTIC_VELOCITY_WORLD = galacticVelocityToWorld(SOLAR_GALACTIC_VELOCITY_KMS)!
+
 export function galactocentricVelocityToWorld(star: Pick<Star, 'id' | 'vx_kms' | 'vy_kms' | 'vz_kms'>): Vector3 | null {
-  if (star.id === 'sun') return galacticVelocityToWorld(SOLAR_GALACTIC_VELOCITY_KMS)
+  if (star.id === 'sun') return SOLAR_GALACTIC_VELOCITY_WORLD.clone()
   const { vx_kms, vy_kms, vz_kms } = star
   if (vx_kms === null || vy_kms === null || vz_kms === null) return null
   return galacticVelocityToWorld({
@@ -146,18 +134,16 @@ export function galactocentricVelocityToWorld(star: Pick<Star, 'id' | 'vx_kms' |
 
 export function rawAstrometryVelocityToWorld(raw: RawAstrometry, includeRadial = raw.radial_velocity_kms !== null): Vector3 | null {
   if (!Number.isFinite(raw.parallax_mas) || raw.parallax_mas <= 0) return null
+  const radialKms = raw.radial_velocity_kms
+  if (includeRadial && (radialKms === null || !Number.isFinite(radialKms))) return null
   const alpha = raw.ra_deg * Math.PI / 180
   const delta = raw.dec_deg * Math.PI / 180
-  const radial = new Vector3(Math.cos(delta) * Math.cos(alpha), Math.cos(delta) * Math.sin(alpha), Math.sin(delta))
-  const east = new Vector3(-Math.sin(alpha), Math.cos(alpha), 0)
-  const north = new Vector3(-Math.sin(delta) * Math.cos(alpha), -Math.sin(delta) * Math.sin(alpha), Math.cos(delta))
-  const scale = 4.74047 / raw.parallax_mas
-  const equatorial = east.multiplyScalar(scale * raw.pm_ra_cosdec_masyr)
-    .add(north.multiplyScalar(scale * raw.pm_dec_masyr))
-  if (includeRadial) {
-    if (raw.radial_velocity_kms === null || !Number.isFinite(raw.radial_velocity_kms)) return null
-    equatorial.add(radial.multiplyScalar(raw.radial_velocity_kms))
-  }
+  const cosAlpha = Math.cos(alpha), sinAlpha = Math.sin(alpha), cosDelta = Math.cos(delta), sinDelta = Math.sin(delta)
+  const scale = KMS_PER_AU_PER_YEAR / raw.parallax_mas
+  const east = new Vector3(-sinAlpha, cosAlpha, 0).multiplyScalar(scale * raw.pm_ra_cosdec_masyr)
+  const north = new Vector3(-sinDelta * cosAlpha, -sinDelta * sinAlpha, cosDelta).multiplyScalar(scale * raw.pm_dec_masyr)
+  const equatorial = east.add(north)
+  if (includeRadial) equatorial.add(new Vector3(cosDelta * cosAlpha, cosDelta * sinAlpha, sinDelta).multiplyScalar(radialKms!))
   const galactic = equatorial.applyMatrix3(ICRS_TO_GALACTIC)
   return galacticVelocityToWorld({ vx_kms: galactic.x, vy_kms: galactic.y, vz_kms: galactic.z })
 }
@@ -179,9 +165,7 @@ export function displayMotionForStar(
   const mode = raw.radial_velocity_kms === null ? 'transverse' : 'full'
   if (frame === 'solar') return { velocity, mode }
   // Transverse-only stars share the Sun's orbit too, so their Sun-relative motion is the same in both frames.
-  const solar = galacticVelocityToWorld(SOLAR_GALACTIC_VELOCITY_KMS)
-  if (!solar) return null
-  velocity.add(solar)
+  velocity.add(SOLAR_GALACTIC_VELOCITY_WORLD)
   return velocity.lengthSq() === 0 ? null : { velocity, mode }
 }
 
@@ -267,7 +251,9 @@ export function temperatureToColor(kelvin: number | null, mode: StarColorMode = 
 
 /** A vivid spectrum from brown through red, orange, yellow and white to blue, blending the brown dwarf colors into the exaggerated stellar ones. */
 export function temperatureSpectrumColor(kelvin: number): Color {
-  return interpolateColor(BROWN_DWARF_COLORS, kelvin).lerp(temperatureToColor(kelvin, 'exaggerated'), Math.max(0, Math.min(1, (kelvin - 1300) / 500)))
+  if (kelvin <= 1300) return interpolateColor(BROWN_DWARF_COLORS, kelvin)
+  const stellar = temperatureToColor(kelvin, 'exaggerated')
+  return kelvin >= 1800 ? stellar : interpolateColor(BROWN_DWARF_COLORS, kelvin).lerp(stellar, (kelvin - 1300) / 500)
 }
 
 const DARK_NEBULA_RIM = { real: '#7e7c78', exaggerated: '#a9a19a' } as const
@@ -289,16 +275,23 @@ export function starDisplayColor(
   if (star.type === 'pulsar') return new Color(0x42d9ff)
   if (star.type === 'neutron_star') return new Color(0xa78bfa)
   if (star.type === 'black_hole') return new Color(0xff9f43)
-  if (star.type !== 'brown_dwarf' && star.type !== 'sub_brown_dwarf') return temperatureToColor(appearanceKelvin(star), mode)
-  return interpolateColor(BROWN_DWARF_COLORS, brownDwarfAppearanceKelvin(star))
+  if (star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf') return interpolateColor(BROWN_DWARF_COLORS, brownDwarfAppearanceKelvin(star))
+  return temperatureToColor(appearanceKelvin(star), mode)
+}
+
+function measuredKelvin(star: Pick<Star, 'temperature_k'>): number | null {
+  const temperature = star.temperature_k
+  return temperature !== null && Number.isFinite(temperature) && temperature > 0 ? temperature : null
 }
 
 /** The temperature a stellar object's shade is drawn from: measured, or a class stand-in; never show or store it as a temperature. */
 export function appearanceKelvin(star: Pick<Star, 'type' | 'temperature_k' | 'spectral_type'>): number | null {
   if (star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf') return brownDwarfAppearanceKelvin(star)
+  const measured = measuredKelvin(star)
+  if (measured !== null || star.type !== 'star') return measured
   // Wolf–Rayet stars (WN, WC, WO) are hotter than O stars; the O shade is the closest stand-in.
-  const spectralClass = star.type === 'star' ? (/^W[NCO]/.test(star.spectral_type ?? '') ? 'O' : star.spectral_type?.match(/([OBAFGKM])/)?.[1] as keyof typeof STAR_CLASS_KELVIN | undefined) : undefined
-  return star.temperature_k ?? (spectralClass ? STAR_CLASS_KELVIN[spectralClass] : null)
+  const spectralClass = /^W[NCO]/.test(star.spectral_type ?? '') ? 'O' : star.spectral_type?.match(/[OBAFGKM]/)?.[0] as keyof typeof STAR_CLASS_KELVIN | undefined
+  return spectralClass ? STAR_CLASS_KELVIN[spectralClass] : null
 }
 
 /** G stars and cooler. */
@@ -319,8 +312,8 @@ export function isDimStar(star: Pick<Star, 'type' | 'temperature_k' | 'spectral_
 
 /** The measured temperature, or a class stand-in for choosing a shade only; never show or store the result as a temperature. */
 export function brownDwarfAppearanceKelvin(star: Pick<Star, 'temperature_k' | 'spectral_type'>): number {
-  const temperature = star.temperature_k
-  if (temperature !== null && Number.isFinite(temperature) && temperature > 0) return temperature
+  const measured = measuredKelvin(star)
+  if (measured !== null) return measured
   const spectralClass = star.spectral_type?.match(/([MLTY])\d/)?.[1] as keyof typeof BROWN_DWARF_CLASS_KELVIN | undefined
   return spectralClass ? BROWN_DWARF_CLASS_KELVIN[spectralClass] : 1300
 }

@@ -63,6 +63,8 @@ export type FilterKey = typeof FILTER_CATEGORIES[number]['subtypes'][number]['ke
 export const FILTER_KEYS: readonly FilterKey[] = FILTER_CATEGORIES.flatMap((category) => category.subtypes.map((subtype) => subtype.key))
 export const FILTER_CATEGORY_IDS: readonly FilterCategoryId[] = FILTER_CATEGORIES.map((category) => category.id)
 
+const categorySubtypes = (id: FilterCategoryId) => FILTER_CATEGORIES.find((category) => category.id === id)!.subtypes
+
 // Bundled stellar catalogs always contain these; overlay keys come from manifest counts.
 const CATALOG_FILTER_KEYS: readonly FilterKey[] = ['sun', 'star', 'brown_dwarf', 'white_dwarf']
 
@@ -83,7 +85,7 @@ export function restoredFilterSubtypes(saved: readonly FilterKey[], known: reado
 export function restoredFilterCategories(saved: readonly FilterCategoryId[], known: readonly FilterKey[] | undefined, available: ReadonlySet<FilterKey>): Set<FilterCategoryId> {
   const knownWhenSaved = new Set(known ?? LEGACY_KNOWN_FILTER_KEYS)
   return new Set([...saved, ...DEFAULT_FILTER_CATEGORIES.filter((id) => {
-    const keys = FILTER_CATEGORIES.find((category) => category.id === id)!.subtypes.map(({ key }) => key)
+    const keys = categorySubtypes(id).map(({ key }) => key)
     return keys.some((key) => available.has(key)) && keys.every((key) => !knownWhenSaved.has(key))
   })])
 }
@@ -112,7 +114,7 @@ export function availableFilterKeys(...overlayCounts: Readonly<Record<string, nu
 }
 
 export function categoryAvailable(id: FilterCategoryId, available: ReadonlySet<FilterKey>): boolean {
-  return FILTER_CATEGORIES.find((category) => category.id === id)!.subtypes.some((subtype) => available.has(subtype.key))
+  return categorySubtypes(id).some((subtype) => available.has(subtype.key))
 }
 
 export function effectiveFilterKeys(

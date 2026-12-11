@@ -25,7 +25,9 @@ import compactPayloadRaw from './data/overlays/compact-remnants/objects.json?raw
 import notableCsv from './data/catalogs/notable-distant-stars/stars.csv?raw'
 import { buildCatalog, catalogCoverage, catalogSelection, DEFAULT_CATALOG_MANIFEST, loadCatalog, parseCatalogManifest } from './catalogs'
 import { CONSTELLATIONS, parseStarCatalog } from './catalog'
-import { apparentVisualMagnitude, displayMotionForStar, formatDistance, rawAstrometryVelocityToWorld, temperatureToColor, visibilityTier } from './astronomy'
+import { apparentVisualMagnitude, displayMotionForStar, formatDistance, isMapVisibilityBase, rawAstrometryVelocityToWorld, temperatureToColor } from './astronomy'
+import { mapVisibilityTier } from './viewer-primitives'
+import type { Star } from './catalog-model'
 import { catalogLoader, mergeCatalogStars, parseCatalogPayload } from './catalog-runtime'
 import { mapComponentVisibility, indexStarSystems } from './star-systems'
 import { completeCatalogCompanions } from './stellar-companions'
@@ -418,9 +420,9 @@ describe('catalog packages and display settings', () => {
     const secondary = nearest1000.find((star) => star.id === 'mu-cassiopeiae-b')!
     // Deselecting leaves the last chosen component as the visibility reference.
     // Neither direction may demote a co-located primary/companion to background.
-    expect(visibilityTier(primary, secondary, 0)).toBe('base')
-    expect(visibilityTier(secondary, primary, 0)).toBe('base')
-    expect(visibilityTier(primary, { ...secondary, x_pc: secondary.x_pc + 10 }, 0)).toBe('background')
+    expect(isMapVisibilityBase(primary, secondary)).toBe(true)
+    expect(isMapVisibilityBase(secondary, primary)).toBe(true)
+    expect(isMapVisibilityBase(primary, { ...secondary, x_pc: secondary.x_pc + 10 })).toBe(false)
   })
 
   it('draws one close component while retaining wide Alpha Centauri members', () => {
@@ -818,14 +820,12 @@ describe('catalog packages and display settings', () => {
     expect(apparentVisualMagnitude(-1, 10)).toBe(-1)
     for (const distance of [0, -1, NaN, Infinity]) expect(apparentVisualMagnitude(7, distance)).toBeNull()
     for (const magnitude of [null, NaN, Infinity]) expect(apparentVisualMagnitude(magnitude, 10)).toBeNull()
-    const observer = { id: 'base', x_pc: 100, y_pc: 0, z_pc: 0 }
-    const target = { id: 'target', x_pc: 110, y_pc: 0, z_pc: 0, absolute_mag: 7 }
-    expect(visibilityTier(target, observer, 7)).toBe('eligible')
-    expect(visibilityTier({ ...target, absolute_mag: 7.00001 }, observer, 7)).toBe('background')
-    expect(visibilityTier({ ...target, absolute_mag: null }, observer, 12)).toBe('background')
-    expect(visibilityTier({ ...target, x_pc: 100 }, observer, 12)).toBe('base')
-    expect(visibilityTier({ ...target, id: 'base' }, observer, 0)).toBe('base')
-    expect(visibilityTier(target, { ...observer, x_pc: 0 }, 7)).toBe('background')
-    expect(visibilityTier(target, observer, 8)).toBe('eligible')
+    const observer = { id: 'base', type: 'star', x_pc: 100, y_pc: 0, z_pc: 0 } as Star
+    const target = { ...observer, id: 'target', x_pc: 110 }
+    const tier = (star: Star, base: Star, magnitude: number, limit: number) => mapVisibilityTier(star, base, null, 'sun', magnitude, limit)
+    expect(tier(target, observer, 7, 7)).toBe('eligible')
+    expect(tier(target, observer, 7.00001, 7)).toBe('background')
+    expect(tier({ ...target, x_pc: 100 }, observer, 12, 0)).toBe('base')
+    expect(tier({ ...target, id: 'base' }, observer, 12, 0)).toBe('base')
   })
 })

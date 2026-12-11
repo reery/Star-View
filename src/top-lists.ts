@@ -56,6 +56,10 @@ const listIcons: Record<string, IconNode> = {
   largest: Maximize, brightest: StarIcon, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
   'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, 'fastest-stars': Rocket, metallicity: Atom, planets: Orbit, 'fastest-pulsars': Gauge,
 }
+// Glossary term that explains a list's values, linked below the list after a question.
+const listTerms: Record<string, { question: string; id: string; title: string }> = {
+  supernova: { question: 'What do Ia, II-P and IIn mean? See ', id: 'supernova-types', title: 'Supernova types' },
+}
 const solarRadiiPerAu = AU_METERS / SOLAR_RADIUS_METERS
 const solarOrbits = planetarySystems.systems.find(({ hostStarId }) => hostStarId === 'sun')!.planets
   .map((planet) => ({ name: planet.name, radius: planet.semiMajorAxisAu * solarRadiiPerAu }))
@@ -89,6 +93,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   const head = document.getElementById('top-lists-head')!
   const body = document.getElementById('top-lists-rows')!
   const groups = document.getElementById('top-lists-groups')!
+  const glossary = document.getElementById('top-lists-glossary')!
   const source = document.getElementById('top-lists-source') as HTMLAnchorElement
   const attribution = document.getElementById('top-lists-attribution')!
   const method = document.getElementById('top-lists-method')!
@@ -205,6 +210,13 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       }))
     } else {
       fillTable({ cols, head, body }, selected, selected.entries!)
+    }
+    const term = listTerms[selected.id]
+    glossary.hidden = !term
+    if (term) {
+      const link = Object.assign(document.createElement('button'), { type: 'button', className: 'constellation-info-link', textContent: term.title })
+      link.dataset.glossaryTerm = term.id
+      glossary.replaceChildren(term.question, link, ' in the Glossary.')
     }
     const entries = selected.groups?.flatMap((group) => group.entries) ?? selected.entries!
     const noted = entries.filter((entry) => entry.note)

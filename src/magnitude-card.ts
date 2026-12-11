@@ -1,9 +1,8 @@
-import { finiteMagnitude, MAGNITUDE_VISIBILITY_GUIDES } from './magnitude-properties'
+import { finiteMagnitude, MAGNITUDE_VISIBILITY_GUIDES, magnitudeValue } from './magnitude-properties'
 export { magnitudeCardAvailable, MAGNITUDE_VISIBILITY_GUIDES, NAKED_EYE_MAGNITUDE } from './magnitude-properties'
 import { Eye, Sun, createElement } from 'lucide'
 import { starDisplayColor, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
-import { catalogSourceFor } from './catalog-source'
 import { renderComparisonName } from './comparison-tiles'
 import { MISSING_VALUE } from './format'
 import { attachPopoverTooltip } from './popover-tooltips'
@@ -98,12 +97,14 @@ export interface MagnitudePoint {
   id: string
   name: string
   value: number
+  /** Set when the value is the combined light of an unresolved system. */
+  scope?: string
   object?: Star
   selected?: boolean
   origin?: boolean
 }
 
-/** Only adopted individual magnitudes can enter a comparison scale. */
+/** Unresolved system magnitudes enter a scale labeled as system values. */
 /** With a comparison star, it replaces the origin and is never labeled as the origin. */
 export function magnitudePoints(kind: MagnitudeKind, star: Star, mapOrigin: Star, sun: Star, sirius?: Star, other?: Star): MagnitudePoint[] {
   const comparing = other !== undefined
@@ -113,9 +114,9 @@ export function magnitudePoints(kind: MagnitudeKind, star: Star, mapOrigin: Star
   const points = new Map<string, MagnitudePoint>()
   for (const object of objects) {
     if (kind === 'apparent' && object.id === sun.id && (!comparing || star.id !== sun.id && origin.id !== sun.id)) continue
-    const value = object[field]
-    if (!finiteMagnitude(value)) continue
-    points.set(object.id, { id: object.id, name: object.name, value, object,
+    const measured = magnitudeValue(object, field)
+    if (!measured) continue
+    points.set(object.id, { id: object.id, name: object.name, value: measured.value, scope: measured.scope, object,
       selected: object.id === star.id, origin: !comparing && object.id === origin.id && origin.id !== sun.id })
   }
   if (kind === 'apparent') {
@@ -192,7 +193,8 @@ function renderScale(card: HTMLElement, kind: MagnitudeKind, points: MagnitudePo
     tick.style.setProperty('--magnitude-marker-color', object ? starDisplayColor(object, colorMode).getStyle() : 'var(--ink)')
     const label = document.createElement('span')
     const name = document.createElement('span')
-    name.textContent = `${point.name}${point.origin ? ' · origin' : ''}`
+    name.textContent = `${point.name}${point.scope ? ' · system' : ''}${point.origin ? ' · origin' : ''}`
+    if (point.scope) label.title = point.scope
     label.append(name)
     if (!point.selected) {
       const value = document.createElement('small')
@@ -220,7 +222,15 @@ function renderScale(card: HTMLElement, kind: MagnitudeKind, points: MagnitudePo
     tick.style.setProperty('--magnitude-label-lane', String(lane))
   }
   scale.style.setProperty('--magnitude-label-lanes', String(Math.max(1, occupied.length)))
-  scale.setAttribute('aria-label', `${kind === 'absolute' ? 'Absolute V magnitude at 10 parsecs' : 'Apparent V magnitude from Earth'}. ${kind === 'apparent' ? 'Nighttime scale: ' : ''}fainter ${magnitudeNumber(axis.faint)} to brighter ${magnitudeNumber(axis.bright)}. ${points.map((point) => `${point.name}${point.selected ? ', selected' : ''}${point.origin ? ', origin' : ''}: ${magnitudeNumber(point.value)}`).join('; ')}.${ranges.map(({ point, range: [bright, faint] }) => ` ${point.name} varies from ${magnitudeNumber(bright)} to ${magnitudeNumber(faint)}.`).join('')}${kind === 'apparent' ? ` ${visibility.name} brightness band: approximately +${visibility.limit} or brighter, fading between +${visibility.fadeStart} and +${visibility.limit}. ${visibility.detail}` : ''}`)
+  scale.setAttribute('aria-label', `${kind === 'absolute' ? 'Absolute V magnitude at 10 parsecs' : 'Apparent V magnitude from Earth'}. ${kind === 'apparent' ? 'Nighttime scale: ' : ''}fainter ${magnitudeNumber(axis.faint)} to brighter ${magnitudeNumber(axis.bright)}. ${points.map((point) => `${point.name}${point.scope ? ', unresolved system' : ''}${point.selected ? ', selected' : ''}${point.origin ? ', origin' : ''}: ${magnitudeNumber(point.value)}`).join('; ')}.${ranges.map(({ point, range: [bright, faint] }) => ` ${point.name} varies from ${magnitudeNumber(bright)} to ${magnitudeNumber(faint)}.`).join('')}${kind === 'apparent' ? ` ${visibility.name} brightness band: approximately +${visibility.limit} or brighter, fading between +${visibility.fadeStart} and +${visibility.limit}. ${visibility.detail}` : ''}`)
+}
+
+/** System values are greyed, with their scope as the tooltip, like the Specs rows. */
+function showMagnitude(target: HTMLElement, measured: ReturnType<typeof magnitudeValue>): void {
+  target.textContent = magnitudeNumber(measured?.value)
+  target.classList.toggle('unresolved-measurement', Boolean(measured?.scope))
+  if (measured?.scope) target.title = measured.scope
+  else target.removeAttribute('title')
 }
 
 function renderComparisonValues(card: HTMLElement, kind: MagnitudeKind, star: Star, other: Star | undefined, colorMode: StarColorMode): void {
@@ -243,7 +253,7 @@ function renderComparisonValues(card: HTMLElement, kind: MagnitudeKind, star: St
     const quantity = document.createElement('div')
     quantity.className = 'magnitude-tile-quantity'
     const value = document.createElement('strong')
-    value.textContent = magnitudeNumber(object[kind === 'absolute' ? 'absolute_mag' : 'apparent_mag'])
+    showMagnitude(value, magnitudeValue(object, kind === 'absolute' ? 'absolute_mag' : 'apparent_mag'))
     quantity.append(createElement(kind === 'absolute' ? Sun : Eye, { width: 20, height: 20, 'stroke-width': 1.7, 'aria-hidden': 'true' }), value)
     tile.append(heading, quantity)
     grid.append(tile)
@@ -283,19 +293,16 @@ export function renderMagnitudeCard(card: HTMLElement, star: Star, mapOrigin: St
     card.querySelector<HTMLElement>('#magnitude-visible-ratio')!.textContent = ratio! >= 1 ? `${value}×` : `1/${value}`
     card.querySelector<HTMLElement>('#magnitude-visible-reference')!.textContent = `${ratio! >= 1 ? ' ' : ' of '}${comparing ? `${origin.name}’s` : 'the Sun’s'} visible brightness`
   }
+  // One card-wide note covers every system value; each value's scope stays in its tooltip.
+  card.querySelector<HTMLElement>('#magnitude-system-note')!.hidden = !(['absolute_mag', 'apparent_mag'] as const)
+    .some((field) => [star, origin].some((object) => magnitudeValue(object, field)?.scope))
   for (const kind of ['absolute', 'apparent'] as const) {
     const field = kind === 'absolute' ? 'absolute_mag' : 'apparent_mag'
-    if (!other) card.querySelector<HTMLElement>(`#magnitude-${kind}-value`)!.textContent = magnitudeNumber(star[field])
+    if (!other) showMagnitude(card.querySelector<HTMLElement>(`#magnitude-${kind}-value`)!, magnitudeValue(star, field))
     renderComparisonValues(card, kind, star, other, colorMode)
     const notes: string[] = []
-    if (!finiteMagnitude(star[field])) {
-      notes.push(`Individual ${kind} V magnitude unavailable.`)
-      const unresolved = kind === 'apparent' ? star.unresolved_photometry : undefined
-      const source = catalogSourceFor(star, field)
-      if (unresolved) notes.push(`Preserved system photometry: ${magnitudeNumber(unresolved.magnitude_v)}. ${unresolved.scope}.`)
-      else if (source) notes.push(`Preserved catalog value: ${magnitudeNumber(source.record[field])}. ${source.scope}.`)
-    }
-    if (origin.id !== sun.id && origin.id !== star.id && !finiteMagnitude(origin[field])) notes.push(`${origin.name}: ${kind} V magnitude unavailable.`)
+    if (!magnitudeValue(star, field)) notes.push(`Individual ${kind} V magnitude unavailable.`)
+    if (origin.id !== sun.id && origin.id !== star.id && !magnitudeValue(origin, field)) notes.push(`${origin.name}: ${kind} V magnitude unavailable.`)
     if (kind === 'apparent') renderVariability(card, star, other)
     const note = card.querySelector<HTMLElement>(`#magnitude-${kind}-note`)!
     note.textContent = notes.join(' ')

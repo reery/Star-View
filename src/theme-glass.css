@@ -357,5 +357,24 @@
   -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(0.9);
   backdrop-filter: blur(18px) saturate(1.8) brightness(0.9);
 }
+/* A pane with an arrow frosts in two layers, the pane and the arrow, both drawn behind the text. The arrow frosts a large box reaching
+   well into the pane, so it blurs what the pane blurs and takes its tone, then shows only a small triangle with the pane's rim,
+   laid over the rim where it joins. The pane itself must not frost: that would hide the page from the arrow. */
+:root[data-theme="glass"] :is(.mass-metric-tooltip, .observer-popover) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="glass"] :is(.mass-metric-tooltip, .observer-popover)::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: linear-gradient(180deg, #ffffff06, #ffffff00 45%), #1112159e; -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(0.9); backdrop-filter: blur(18px) saturate(1.8) brightness(0.9); }
+:root[data-theme="glass"] .observer-popover::after { border-radius: 9px; }
+:root[data-theme="glass"] :is(.mass-metric-tooltip, .observer-popover)::before {
+  top: auto; bottom: -6px; z-index: -1; width: 80px; height: 48px; margin: 0 -36px; border: 0; transform: none;
+  background: linear-gradient(to top right, #0000 50%, #ffffff1a 50% calc(50% + 1px), #0000 0) 34px 42px / 6px 6px no-repeat,
+    linear-gradient(to top left, #0000 50%, #ffffff1a 50% calc(50% + 1px), #0000 0) 40px 42px / 6px 6px no-repeat, #1112159e;
+  clip-path: polygon(34px 42px, 46px 42px, 40px 48px);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(0.9); backdrop-filter: blur(18px) saturate(1.8) brightness(0.9);
+}
+:root[data-theme="glass"] :is(.mass-metric-tooltip[popover][data-placement="below"], .observer-popover[data-placement="below"], .mass-reference-option .mass-metric-tooltip, .mass-scale-help .mass-metric-tooltip)::before {
+  top: -6px; bottom: auto;
+  background: linear-gradient(to bottom right, #0000 50%, #ffffff33 50% calc(50% + 1px), #0000 0) 34px 0 / 6px 6px no-repeat,
+    linear-gradient(to bottom left, #0000 50%, #ffffff33 50% calc(50% + 1px), #0000 0) 40px 0 / 6px 6px no-repeat, linear-gradient(#ffffff06, #ffffff06), #1112159e;
+  clip-path: polygon(40px 0, 46px 6px, 34px 6px);
+}
 :root[data-theme="glass"] :is(.saved-view-context-menu, .object-column-filter, .browser-data-dialog) { border-radius: 10px; }
 :root[data-theme="glass"] .saved-view-context-menu > :is(.scene-context-item, .saved-view-context-delete) { border-radius: 6px; }

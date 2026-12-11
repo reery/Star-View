@@ -229,6 +229,66 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 /* Playback speed: the usual color at normal, the reference blue when slow, red when fast. */
 .orbit-tool .panel-lock.orbit-tool-speed[data-speed="slow"] { color: var(--stat-bar-reference); }
 .orbit-tool .panel-lock.orbit-tool-speed[data-speed="fast"] { color: var(--danger); }
+/* Telescope and eyepiece: the pictures beside the controls, which wrap below them in a narrow card. */
+#tools-panel[data-tool="telescope"] { width: min(900px, calc(var(--ui-width) - var(--dock-gutter))); }
+.telescope-tool svg:is([role="img"], [role="group"]) { display: block; width: 100%; height: auto; }
+.telescope-tool-pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 24px; align-items: center; }
+.telescope-tool-path { display: grid; gap: 10px; min-width: 0; }
+.telescope-tool-target { display: flex; align-items: center; gap: 12px; }
+.telescope-tool-target > select { flex: 1; }
+/* Three lines held open, so a verdict that grows by a line while a slider moves does not shift the card. */
+.telescope-tool-verdict { display: grid; align-content: center; min-height: 4.5em; font-size: 12px; line-height: 1.5; }
+.telescope-tool .planet-facts-grid.orbit-tool-tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+:is(.telescope-tool, .glossary-widget) .gw-strong { fill: var(--ink); }
+.telescope-view-icon { color: var(--accent-strong); }
+.telescope-body { fill: #ffffff0a; stroke: var(--muted); stroke-width: 1.2; }
+/* A tube's outline has openings; a fill would close them with a slanted edge. */
+.telescope-tube { fill: none; }
+.telescope-arrow { fill: none; stroke: var(--accent-vibrant); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.telescope-dimension { fill: none; stroke: var(--muted); }
+.telescope-part { cursor: help; }
+.telescope-part:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.telescope-underline { stroke: var(--muted); stroke-dasharray: 1 2; }
+.telescope-pointer { stroke: var(--ink); stroke-width: 1; }
+.telescope-mirror { fill: none; stroke: var(--stat-bar-reference); stroke-width: 3; stroke-linecap: round; }
+.telescope-badge { fill: var(--panel-selected); stroke: var(--border-active); }
+:is(.telescope-tool, .glossary-widget) .telescope-badge-number { fill: var(--accent-strong); font-size: 11px; font-weight: 600; }
+.telescope-tool-value { margin-left: auto; color: var(--accent-strong); font-weight: 600; font-variant-numeric: tabular-nums; }
+.telescope-sky { fill: #050608; }
+.telescope-sky-glow { fill: #8f9bb0; }
+.telescope-rim { fill: none; stroke: var(--line); stroke-width: 2; }
+.telescope-patch { fill: none; stroke: var(--accent-vibrant); stroke-width: 1; }
+.telescope-stars { fill: none; stroke-linecap: round; }
+.telescope-point { fill: var(--accent-strong); }
+.telescope-tool-caption { margin-bottom: -6px; color: var(--muted); font-size: 12px; }
+.telescope-plain-disc { fill: var(--muted); }
+.telescope-outline { fill: #ffffff24; stroke: var(--ink); stroke-dasharray: 3 3; }
+.telescope-lens { fill: #a7bdcc40; stroke: var(--stat-bar-reference); }
+.telescope-beam { stroke-width: 0.8; stroke-linejoin: round; }
+.telescope-beam.is-center { fill: #ffd09a4d; stroke: var(--accent-strong); }
+.telescope-eye { fill: #ffffff0a; stroke: var(--muted); stroke-width: 1.5; }
+.telescope-iris { stroke: var(--ink); stroke-width: 4; }
+.telescope-band { rx: 2px; }
+.telescope-band.is-useful { fill: var(--accent); }
+.telescope-band:is(.is-lossy, .is-empty) { fill: var(--graph-full-fill); }
+.telescope-used { fill: var(--accent-strong); }
+.telescope-unused { fill: #f0808040; stroke: var(--danger); }
+.telescope-blob.is-center { fill: var(--accent-strong); }
+.telescope-blob.is-edge { fill: var(--stat-bar-reference); }
+.telescope-blob.is-both { fill: var(--ink); }
+/* On a phone the controls follow the view they change. */
+@media (max-width: 600px) {
+  .telescope-tool-pictures { display: contents; }
+  .telescope-tool .telescope-tool-result .planet-diagram-label { font-size: 10px; }
+  .telescope-tool > * { order: 4; }
+  .telescope-tool-pictures > * { order: 0; }
+  .telescope-tool-pictures > .telescope-tool-verdict { order: 1; }
+  .telescope-tool > .telescope-tool-controls { order: 2; }
+  .telescope-tool-pictures > .telescope-tool-path { order: 3; }
+  .telescope-tool-pictures .planet-diagram-label { font-size: 14px; }
+  /* Stacked tiles need not line up with their neighbors, so the scale's empty margins go. */
+  .telescope-tool-result:first-child > svg { margin-block: -20px -14px; }
+}
 /* A slider's value the reader can also type. */
 .range-value { display: inline-flex; align-items: baseline; gap: 4px; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
 .range-value > input { width: 8ch; padding: 1px 4px; color: inherit; text-align: right; background: transparent; border: 1px solid transparent; border-radius: 6px; font-variant-numeric: tabular-nums; }
@@ -1023,7 +1083,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* Long remnant descriptions wrap beside their label instead of squeezing it. */
 .properties > :is(.remnant-property, .galaxy-property, .cluster-property) { grid-template-columns: auto minmax(0, 1fr); }
 .properties dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
-.properties .unresolved-measurement, .mass-fact .unresolved-measurement, .range-value.unresolved-measurement, .selected-object .missing-value { color: var(--muted); }
+.properties .unresolved-measurement, .mass-fact .unresolved-measurement, .magnitude-body .unresolved-measurement, .range-value.unresolved-measurement, .selected-object .missing-value { color: var(--muted); }
 .properties > :is(.object-type-row, .metallicity-row, .radius-row, .spectral-row, .temperature-row, .distance-row, .mass-row, .luminosity-row, .magnitude-row, .constellation-row, #known-planets-row, #rotation-row, :has(> dd > .object-type-toggle)) { position: relative; isolation: isolate; }
 .magnitude-row dt, .magnitude-row .object-type-toggle { display: grid; gap: 6px; }
 .properties > div:has(.object-type-toggle:not(:disabled)) { cursor: pointer; }
@@ -1262,28 +1322,20 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .compact-property .mass-metric-help { overflow-wrap: normal; }
 .mass-metric-tooltip { bottom: calc(100% + 8px); right: auto; left: 0; width: max-content; max-width: 100%; white-space: normal; line-height: 1.4; text-align: left; font-variant-numeric: normal; }
 .mass-metric-tooltip::before, .observer-popover::before { content: ""; position: absolute; bottom: -5px; left: 14px; width: 8px; height: 8px; background: var(--panel); border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); transform: rotate(45deg); }
-.mass-metric-tooltip[data-model-range] { top: calc(100% + 8px); bottom: auto; }
 /* Tooltips placed below their trigger point the arrow up. */
-.mass-metric-tooltip[data-model-range]::before, .mass-metric-tooltip[popover][data-placement="below"]::before, .observer-popover[data-placement="below"]::before, .mass-reference-option .mass-metric-tooltip::before, .mass-scale-help .mass-metric-tooltip::before { top: -5px; bottom: auto; border: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.mass-metric-tooltip[popover][data-placement="below"]::before, .observer-popover[data-placement="below"]::before, .mass-reference-option .mass-metric-tooltip::before, .mass-scale-help .mass-metric-tooltip::before { top: -5px; bottom: auto; border: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .mass-metric-tooltip[popover] { position: fixed; inset: auto; margin: 0; max-width: none; overflow: visible; font-size: 12px; font-weight: 400; }
 .mass-metric-tooltip[popover]:not(:popover-open) { display: none !important; }
 .mass-metric-tooltip:popover-open { display: block; }
 .mass-metric-tooltip[popover]::before, .observer-popover::before { left: var(--popover-tooltip-arrow); right: auto; }
-/* Only the row whose value tooltip shows rises, so a hovered neighbour cannot cover it. */
-.properties > :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):has(> dd > .mass-metric-tooltip:not([hidden])):is(:hover, :focus-visible, :has(:focus-visible), :has([data-touch-tooltip-open])) { z-index: 6; }
-/* Value tooltips point at the value, not the label. */
-.properties > :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row) > dd > .mass-metric-tooltip { left: auto; right: 0; }
-.properties > :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row) > dd > .mass-metric-tooltip::before { left: auto; right: 14px; }
 .mass-scale-help:focus-within, .mass-scale-help:hover { z-index: 6; }
 .mass-scale-help .mass-metric-tooltip { top: calc(100% + 8px); bottom: auto; left: var(--mass-tooltip-offset, 0px); width: var(--mass-tooltip-width, 220px); max-width: none; }
 .mass-scale-help .mass-metric-tooltip::before { left: var(--mass-tooltip-arrow, 14px); }
 .mass-metric-copy:focus-within .mass-metric-tooltip { display: block; }
 :is(.luminosity-row, .radius-row, .temperature-row)[tabindex="0"] { cursor: help; }
 :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
-:is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):is(:focus-visible, :has(:focus-visible)) .mass-metric-tooltip:not([hidden]) { display: block; }
 @media (hover: hover) and (pointer: fine) {
   .mass-metric-copy:has(.mass-metric-help:hover) .mass-metric-tooltip { display: block; }
-  :is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):hover .mass-metric-tooltip:not([hidden]) { display: block; }
 }
 .mass-ratio-bar { grid-column: 1; min-width: 0; padding-top: 5px; }
 .mass-ratio-track, .metallicity-track, .temperature-track { position: relative; height: var(--stat-bar-height); background: #ffffff24; border-radius: var(--stat-bar-radius); }
@@ -1424,6 +1476,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .luminosity-body .mass-metric:has(> #luminosity-class-bar) { margin-top: 8px; padding-top: 10px; }
 .magnitude-card { --magnitude-visible-color: var(--accent-strong); }
 .magnitude-body { container-type: inline-size; padding-bottom: 14px; }
+#magnitude-system-note { margin-bottom: 10px; }
 .magnitude-section + .magnitude-section { margin-top: 12px; padding-top: 12px; border-top: var(--mass-metric-divider); }
 .magnitude-value-heading { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: 10px; font-variant-numeric: tabular-nums; }
 .magnitude-value-heading h3 { font-size: 18px; font-weight: 700; color: var(--ink); }
@@ -2136,6 +2189,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .top-list-select { padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; color: var(--accent-strong); background: transparent; border: 0; font: inherit; text-align: left; }
 .top-list-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .top-list-marker td { padding: 4px 12px; color: var(--accent-vibrant); font-size: 10px; letter-spacing: 0.04em; border-top: var(--mass-metric-divider); border-bottom: var(--mass-metric-divider); }
+.top-list-glossary { margin: 14px 12px 0; }
 .top-list-source { margin: 14px 12px 16px; }
 .top-list-notes:not([hidden]) { display: block; margin-bottom: 6px; white-space: pre-line; }
 /* Graphs reuse the Top lists shell; each graph collapses like the planet Atmosphere section and sits beside the next one when the card is wide enough. */

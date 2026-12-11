@@ -487,7 +487,7 @@ function galaxyModel(galaxy: GalaxyModelSource): GalaxyModel | undefined {
 }
 
 /** World directions of east, north and away from the Sun at a galaxy's center. */
-function skyFrame(details: Pick<GalaxyDetails, 'ra_deg' | 'dec_deg'>): [Vector3, Vector3, Vector3] {
+export function skyFrame(details: Pick<GalaxyDetails, 'ra_deg' | 'dec_deg'>): [Vector3, Vector3, Vector3] {
   const toWorld = (equatorial: Vec3) => {
     const [x, y, z] = ICRS_TO_GALACTIC_ROWS.map((row) => row[0] * equatorial[0] + row[1] * equatorial[1] + row[2] * equatorial[2])
     return galacticToWorld({ x_pc: x!, y_pc: y!, z_pc: z! })
@@ -532,6 +532,19 @@ function localGalaxySource(galaxy: Star & { galaxy: GalaxyDetails }, kind: 'emis
   }
 }
 
+/** A galaxy's starlight and, where its model has any, its dust, placed at its center; none without a model. */
+export function createLocalGalaxyLayers(galaxy: Star, mode: StarColorMode): NebulaLayer[] {
+  const model = galaxy.galaxy && galaxyModel(galaxy as Star & { galaxy: GalaxyDetails })
+  if (!model) return []
+  // Dust-free models draw starlight only.
+  return (['emission', 'dust'] as const).filter((kind) => model[kind] > 0).map((kind) => {
+    const layer = createPuffLayer([localGalaxySource(galaxy as Star & { galaxy: GalaxyDetails }, kind, model[kind])], mode, { absorb: kind === 'dust', maxScreenFraction: 0.25 })
+    // Puffs are stored relative to the center, which keeps them precise millions of light-years out.
+    layer.mesh.position.copy(galacticToWorld(galaxy))
+    return layer
+  })
+}
+
 export interface GalaxyLayer {
   group: Group
   /** The Milky Way model and the other galaxies fade on their own schedules. */
@@ -558,17 +571,8 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
     ],
   }
   const others = galaxies.flatMap((galaxy) => {
-    const model = galaxy.galaxy && galaxyModel(galaxy as Star & { galaxy: GalaxyDetails })
-    if (!model) return []
-    const center = galacticToWorld(galaxy)
-    // Dust-free models draw starlight only.
-    const layers = (['emission', 'dust'] as const).filter((kind) => model[kind] > 0).map((kind) => {
-      const layer = createPuffLayer([localGalaxySource(galaxy as Star & { galaxy: GalaxyDetails }, kind, model[kind])], mode, { absorb: kind === 'dust', maxScreenFraction: 0.25 })
-      // Puffs are stored relative to the center, which keeps them precise millions of light-years out.
-      layer.mesh.position.copy(center)
-      return layer
-    })
-    return [{ center, layers }]
+    const layers = createLocalGalaxyLayers(galaxy, mode)
+    return layers.length > 0 ? [{ center: galacticToWorld(galaxy), layers }] : []
   })
   const all = [milkyWay, ...others]
   const renderOrderStep = 0.8 / all.length

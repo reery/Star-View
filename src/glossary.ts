@@ -17,6 +17,7 @@ const WIDGETS: Record<GlossaryWidget, () => Promise<{ mount: WidgetMount }>> = {
   velocity: () => import('./glossary-widget-velocity'),
   angular: () => import('./glossary-widget-angular'),
   coordinates: () => import('./glossary-widget-coordinates'),
+  telescope: () => import('./glossary-widget-telescope'),
 }
 
 export interface GlossaryBrowser {
@@ -36,6 +37,7 @@ const list = (name: string): ToolLine => ['Open the ', name, ' top list.']
  */
 export const GLOSSARY_TOOLS = {
   orbit: ['Set two stars of your own, or replay a real pair such as Sirius A and B, in the ', 'Binary star orbit', ' tool.'],
+  telescope: ['Point any telescope and eyepiece at the Moon, planets, nebulae or the selected star in the ', 'Telescope and eyepiece', ' tool.'],
   motion: ['Run the clock up to 500,000 years into the past or future in ', 'Stellar motion', '.'],
   constellations: ['Chart all 88 and see when each one is up in ', 'Constellations', '.'],
   neighborhood: ['Find the stars whose light set out in the year you were born in ', 'Neighborhood', '.'],

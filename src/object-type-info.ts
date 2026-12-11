@@ -114,23 +114,25 @@ const stellarIntroductions: Record<string, string> = {
   'Red dwarf': 'A red dwarf is a small, cool main-sequence star. These faint stars consume hydrogen very slowly and can live far longer than the universe’s present age. They are the most common stars in the Milky Way, but none are bright enough to be seen from Earth with the unaided eye.',
 }
 
+const WHITE_STAR_TITLES = new Set(['Blue star', 'Blue-white star', 'White star', 'Yellow-white star'])
+
 export function objectTypeIntroduction(star: Pick<Star, 'type' | 'spectral_type'>) {
   const title = describeObject(star)
   const introduction = introductions[star.type]
   const stellarDescription = star.type === 'star' ? stellarIntroductions[title] : undefined
-  const stellarImage = stellarDescription && ['Blue star', 'Blue-white star', 'White star', 'Yellow-white star'].includes(title)
-    ? { image: whiteStarImage, caption: 'Sirius A, a main-sequence star · Hubble', ...credits.white_star }
-    : stellarDescription && title === 'Red dwarf'
-      ? { image: redDwarfImage, caption: 'Proxima Centauri · Hubble', ...credits.red_dwarf }
-      : undefined
+  const stellarImage = !stellarDescription ? undefined
+    : WHITE_STAR_TITLES.has(title) ? { image: whiteStarImage, caption: 'Sirius A, a main-sequence star · Hubble', ...credits.white_star }
+    : title === 'Red dwarf' ? { image: redDwarfImage, caption: 'Proxima Centauri · Hubble', ...credits.red_dwarf }
+    : undefined
+  const { image, caption, credit, source } = stellarImage ?? { image: introduction.image, caption: introduction.caption, ...credits[star.type] }
   return {
-    ...introduction,
     title,
     description: stellarDescription ?? introduction.description,
     source: `https://en.wikipedia.org/wiki/${stellarDescription ? 'Stellar_classification' : introduction.article}`,
-    image: stellarImage?.image ?? introduction.image,
-    caption: stellarImage?.caption ?? introduction.caption,
-    imageCredit: stellarImage?.credit ?? credits[star.type].credit,
-    imageSource: stellarImage?.source ?? credits[star.type].source,
+    image,
+    caption,
+    imagePosition: introduction.imagePosition,
+    imageCredit: credit,
+    imageSource: source,
   }
 }

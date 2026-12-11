@@ -23,13 +23,15 @@ function loadObjectLinks(): Promise<Record<string, ObjectLinkData>> {
   return payload
 }
 
+const angularDiameterDeg = (radiusPc: number, distancePc: number) => 2 * Math.atan(radiusPc / distancePc) * 180 / Math.PI
+
 /** Sky-survey field sized to the object; extended objects get their catalogued extent. */
 function aladinFieldDeg(star: Star): number {
   const cloud = star.molecular_cloud
   const extent = star.nebula ? Math.max(...star.nebula.angular_size_arcmin) / 60
     : star.dark_nebula ? star.dark_nebula.angular_diameter_arcmin / 60
-    : cloud ? 2 * Math.atan(cloud.equivalent_radius_pc / cloud.distance_pc) * 180 / Math.PI
-      : star.galaxy?.angular_size_deg?.[0] ?? (star.cluster ? 2 * Math.atan(clusterExtentPc(star.cluster) / star.cluster.distance_pc) * 180 / Math.PI : 0)
+    : cloud ? angularDiameterDeg(cloud.equivalent_radius_pc, cloud.distance_pc)
+      : star.galaxy?.angular_size_deg?.[0] ?? (star.cluster ? angularDiameterDeg(clusterExtentPc(star.cluster), star.cluster.distance_pc) : 0)
   return Number(Math.min(60, Math.max(0.25, extent * 1.6)).toPrecision(2))
 }
 

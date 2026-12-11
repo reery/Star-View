@@ -1,6 +1,6 @@
 import { Camera, Matrix4, Vector3, Vector4 } from 'three'
 import type { Star } from './catalog-model'
-import { isMapVisibilityBase, LIGHT_YEARS_PER_PARSEC, type VisibilityTier } from './astronomy'
+import { appearanceKelvin, isMapVisibilityBase, LIGHT_YEARS_PER_PARSEC, type VisibilityTier } from './astronomy'
 import type { LabelRect, LayoutViewport } from './label-layout'
 import { filterKeyForObject, type FilterKey } from './object-filter'
 
@@ -86,9 +86,8 @@ export function starCoreShape({ type }: Pick<Star, 'type'>): number {
 export function starCoreWhiteStrength(star: Pick<Star, 'type' | 'temperature_k' | 'spectral_type'>): number {
   if (star.type === 'pulsar' || star.type === 'neutron_star' || star.type === 'black_hole') return 0.2
   if (star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf') return 0.08
-  const classM = star.type === 'star' && star.spectral_type?.match(/[OBAFGKM]/)?.[0] === 'M'
-  const temperature = star.temperature_k ?? (classM ? 3500 : null)
-  if (temperature === null || !Number.isFinite(temperature) || temperature >= 5000) return 1
+  const temperature = appearanceKelvin(star)
+  if (temperature === null || temperature >= 5000) return 1
   if (temperature <= 4000) {
     return 0.15 + 0.25 * Math.max(0, Math.min(1, (temperature - 2500) / 1500))
   }
