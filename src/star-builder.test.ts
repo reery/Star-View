@@ -17,7 +17,7 @@ describe('Star builder', () => {
     expect(poor.star(2).radius).toBeCloseTo(1.123, 3)
     expect(poor.star(2).luminosity).toBeCloseTo(25.88, 2)
     expect(poor.star(2).temperature).toBeGreaterThan(rich.star(2).temperature)
-    expect(poor.lifetimeMyr(2)).toBeLessThan(rich.lifetimeMyr(2))
+    expect(poor.lifetimeMyr(2)).toBeLessThan(rich.lifetimeMyr(2)!)
   })
 
   it('matches the 1 M☉ PARSEC landmarks and measures time from hydrogen burning to exhaustion', () => {
