@@ -480,19 +480,19 @@
       "magnitude_v": 3.39,
       "bayer": "λ",
       "object": {
-        "x_pc": -318.049040528,
-        "y_pc": -85.529796326,
-        "z_pc": -69.975556338,
-        "vx_kms": -26.882262,
-        "vy_kms": -11.120813,
-        "vz_kms": -9.055185,
+        "x_pc": -374.650437654,
+        "y_pc": -100.751052646,
+        "z_pc": -82.428712137,
+        "vx_kms": -26.606352,
+        "vy_kms": -11.739187,
+        "vz_kms": -9.55341,
         "temperature_k": 20001.0,
         "mass_solar": null,
-        "luminosity_solar": 20491.040982061477,
-        "radius_solar": 11.921509,
+        "luminosity_solar": 28433.369634482617,
+        "radius_solar": 14.043113,
         "metallicity_dex": 0.01,
         "age_gyr": null,
-        "absolute_mag": -3.976218,
+        "absolute_mag": -4.331879,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-26207",
@@ -500,7 +500,7 @@
         "constellation": "Orion",
         "spectral_type": "O8IIIf+B0.5V",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 26207; Stellarium Ori). SIMBAD identity * lam Ori; SIMBAD compiled Johnson V=3.66; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...530A..19B).",
+        "notes": "Western constellation line-figure star (HIP 26207; Stellarium Ori). SIMBAD identity * lam Ori; SIMBAD compiled Johnson V=3.66; bound-companion parallax (lambda Ori B) distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...530A..19B).",
         "designations": [
           "HIP 26207"
         ],
@@ -1899,7 +1899,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e"
+      "sha256": "d2f1336994810928246540fd7622a4f3cb29360390e10c1c657e4ae8cf284c78"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

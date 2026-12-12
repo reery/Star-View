@@ -567,6 +567,40 @@
         "label": "Steeghs et al. 2013",
         "url": "https://arxiv.org/abs/1304.1808"
       }
+    },
+    {
+      "host": "ls-5039",
+      "type": "star",
+      "spectral_type": "ON6V((f))z",
+      "designations": [
+        "V479 Sct",
+        "Gaia DR3 4104196427943626624"
+      ],
+      "note": "The O star whose wind meets the compact object's outflow; spectral type from Maíz Apellániz et al. 2016 (GOSSS). The published mass interval is +3.4/−2.9 M_sun and the larger side is stored.",
+      "mass_solar": 22.9,
+      "mass_error_solar": 3.4,
+      "mass_source": {
+        "label": "Casares et al. 2005",
+        "url": "https://arxiv.org/abs/astro-ph/0507549"
+      }
+    },
+    {
+      "host": "1fgl-j1018m5856",
+      "type": "star",
+      "spectral_type": "O6V((f))",
+      "designations": [
+        "Gaia DR3 5255509901121774976"
+      ],
+      "note": "The O star of the gamma-ray binary (Fermi LAT Collaboration 2012, https://arxiv.org/abs/1202.3164)."
+    },
+    {
+      "host": "cygnus-x-3",
+      "type": "star",
+      "spectral_type": "WN4/5-6/7",
+      "designations": [
+        "V1521 Cyg"
+      ],
+      "note": "The Wolf–Rayet star whose dense wind feeds the compact object; spectral type from van Kerkwijk et al. 1996. Its mass, 10.3 +3.9/−2.8 M_sun in Zdziarski et al. 2013 (https://arxiv.org/abs/1208.5455), rests on a wind model and is not adopted."
     }
   ]
 }

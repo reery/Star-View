@@ -200,7 +200,7 @@
     "metallicity_dex": 34,
     "age_gyr": 7
   },
-  "sharedEnrichmentManifestSha256": "ab25a68e350b02ca5d4ce08602ada6e287975503cd78c9bd1b574927ed268412",
+  "sharedEnrichmentManifestSha256": "2ea3fc6f75e0eadc1ce66fd76fd8b937776860f36a5e91165cbf90859df447bf",
   "objects": {
     "sun": {
       "id": "sun",
@@ -411,12 +411,13 @@
       "simbadId": "*  17 Tau",
       "selection": "The Seven Sisters plus Atlas and Pleione; exact Hipparcos identifiers with SIMBAD Melotte 22 membership aliases.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 121.61213,
-        "lowerPc": 115.70918,
-        "upperPc": 128.88344,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "65271996684817280"
+        "method": "bias-corrected Gaia DR4 parallax",
+        "distancePc": 134.564,
+        "lowerPc": 133.301,
+        "upperPc": 135.851,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 65271996684817280",
+        "note": "Electra in the Pleiades. Gaia DR4 7.374 +/- 0.070 mas (RUWE 0.72) corrected by its tentative bias of -0.057 mas; agrees with the Pleiades cluster distance of 135.7 pc. Gaia DR3 8.35 +/- 0.44 mas (RUWE 2.77) placed it 14 pc in front of the cluster"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -444,7 +445,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 449.91019599579215,
+          "value": 550.8455202380657,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -453,7 +454,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 7.358061461520922,
+          "value": 8.1417057863233,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -479,12 +480,13 @@
       "simbadId": "* q Tau",
       "selection": "The Seven Sisters plus Atlas and Pleione; exact Hipparcos identifiers with SIMBAD Melotte 22 membership aliases.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 105.301414,
-        "lowerPc": 101.37064,
-        "upperPc": 110.23529,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "65296907494549120"
+        "method": "open-cluster distance (Pleiades)",
+        "distancePc": 135.74,
+        "lowerPc": 135.64,
+        "upperPc": 135.84,
+        "source": "Alfonso & Garc\u00eda-Varela 2023",
+        "sourceId": "2023A&A...677A.163A",
+        "note": "Taygeta, a Pleiades member. Gaia DR3 cluster distance 135.74 +/- 0.10 pc; a member can lie a few parsecs from the centre. The star's own parallaxes are unusable or imprecise: Gaia DR3 9.54 +/- 0.40 mas (RUWE 2.31, 105 pc), no Gaia DR4 parallax, Hipparcos 2007 7.97 +/- 0.33 mas"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -512,7 +514,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 237.18286872119367,
+          "value": 394.12193039794033,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -548,7 +550,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 4.405451559506375,
+          "value": 5.678898050575041,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         }
@@ -641,12 +643,13 @@
       "simbadId": "*  20 Tau",
       "selection": "The Seven Sisters plus Atlas and Pleione; exact Hipparcos identifiers with SIMBAD Melotte 22 membership aliases.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 130.64438,
-        "lowerPc": 126.17799,
-        "upperPc": 136.38568,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "65283232316451328"
+        "method": "bias-corrected Gaia DR4 parallax",
+        "distancePc": 133.193,
+        "lowerPc": 132.081,
+        "upperPc": 134.324,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 65283232316451328",
+        "note": "Maia in the Pleiades. Gaia DR4 7.451 +/- 0.063 mas (RUWE 0.75) corrected by its tentative bias of -0.057 mas. Gaia DR3 7.67 +/- 0.31 mas has RUWE 3.54"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -675,7 +678,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 432.67509113076716,
+          "value": 449.72106592560743,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -684,7 +687,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 7.630408528087764,
+          "value": 7.779263088711458,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -768,12 +771,13 @@
       "simbadId": "*  23 Tau",
       "selection": "The Seven Sisters plus Atlas and Pleione; exact Hipparcos identifiers with SIMBAD Melotte 22 membership aliases.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 142.66064,
-        "lowerPc": 137.17679,
-        "upperPc": 148.65869,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "65205373152172032"
+        "method": "bias-corrected Gaia DR4 parallax",
+        "distancePc": 141.399,
+        "lowerPc": 139.554,
+        "upperPc": 143.293,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 65205373152172032",
+        "note": "Merope in the Pleiades. Gaia DR4 7.015 +/- 0.094 mas (RUWE 1.20) corrected by its tentative bias of -0.057 mas; agrees with Gaia DR3 7.07 +/- 0.29 mas (RUWE 2.33) at three times the precision"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -801,7 +805,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 396.55634790921664,
+          "value": 389.57335578348574,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -810,7 +814,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 7.567894187091117,
+          "value": 7.500966420454141,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -836,11 +840,13 @@
       "simbadId": "* eta Tau",
       "selection": "The Seven Sisters plus Atlas and Pleione; exact Hipparcos identifiers with SIMBAD Melotte 22 membership aliases.",
       "adoptedDistance": {
-        "method": "inverse SIMBAD compiled parallax",
-        "distancePc": 123.60939431396787,
-        "parallaxSignalToNoise": 19.261904761904763,
-        "source": "SIMBAD TAP snapshot 2026-10-01",
-        "sourceId": "* eta Tau"
+        "method": "open-cluster distance (Pleiades)",
+        "distancePc": 135.74,
+        "lowerPc": 135.64,
+        "upperPc": 135.84,
+        "source": "Alfonso & Garc\u00eda-Varela 2023",
+        "sourceId": "2023A&A...677A.163A",
+        "note": "Alcyone, the brightest Pleiad. Gaia DR3 cluster distance 135.74 +/- 0.10 pc; a member can lie a few parsecs from the centre. The star has no Gaia DR3 or DR4 parallax; Hipparcos 2007 gives 8.09 +/- 0.42 mas (124 pc), and Hipparcos parallaxes of the bright Pleiades are known to be biased high"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -868,7 +874,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 1161.86861365969,
+          "value": 1401.1019996933005,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -877,7 +883,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 10.983988758133966,
+          "value": 12.061920069295457,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },

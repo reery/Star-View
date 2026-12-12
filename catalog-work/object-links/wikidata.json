@@ -6227,6 +6227,11 @@
   "badge": "Q17437796"
  },
  {
+  "item": "Q1147725",
+  "article": "Cygnus X-3",
+  "sim": "V* V1521 Cyg"
+ },
+ {
   "item": "Q1091491",
   "article": "D Centauri",
   "sim": "* D Cen"
@@ -9459,6 +9464,11 @@
   "article": "HD 117566"
  },
  {
+  "item": "Q27989883",
+  "article": "HD 117939",
+  "sim": "HD 117939"
+ },
+ {
   "item": "Q10847750",
   "sim": "HD 118285",
   "article": "HD 118285"
@@ -9758,6 +9768,11 @@
   "article": "HD 129132"
  },
  {
+  "item": "Q5097232",
+  "article": "HD 129357",
+  "sim": "HD 129357"
+ },
+ {
   "item": "Q282307",
   "article": "HD 129456",
   "sim": "* c01 Cen"
@@ -9821,6 +9836,11 @@
   "item": "Q1748813",
   "sim": "HD 132029",
   "article": "HD 132029"
+ },
+ {
+  "item": "Q14914795",
+  "article": "HD 133600",
+  "sim": "HD 133600"
  },
  {
   "item": "Q4633327",
@@ -9912,6 +9932,11 @@
   "article": "HD 138289"
  },
  {
+  "item": "Q14788077",
+  "article": "HD 138573",
+  "sim": "HD 138573"
+ },
+ {
   "item": "Q10848041",
   "sim": "HD 138867",
   "article": "HD 138867"
@@ -9966,6 +9991,11 @@
   "item": "Q10848112",
   "article": "HD 143346",
   "sim": "HD 143346"
+ },
+ {
+  "item": "Q2564593",
+  "article": "HD 143436",
+  "sim": "HD 143436"
  },
  {
   "item": "Q5629292",
@@ -10083,6 +10113,11 @@
   "item": "Q846854",
   "article": "HD 150136",
   "sim": "HD 150136"
+ },
+ {
+  "item": "Q27989882",
+  "article": "HD 150248",
+  "sim": "HD 150248"
  },
  {
   "item": "Q1747862",
@@ -10849,6 +10884,11 @@
   "item": "Q10848909",
   "sim": "HD 185351",
   "article": "HD 185351"
+ },
+ {
+  "item": "Q59121867",
+  "article": "HD 186302",
+  "sim": "HD 186302"
  },
  {
   "item": "Q10848939",
@@ -13578,14 +13618,29 @@
   "article": "HD 98617"
  },
  {
+  "item": "Q5629385",
+  "article": "HD 98649",
+  "sim": "HD 98649"
+ },
+ {
   "item": "Q10850803",
   "sim": "HD 99015",
   "article": "HD 99015"
  },
  {
+  "item": "Q14914797",
+  "article": "HIP 100963",
+  "sim": "HD 195034"
+ },
+ {
   "item": "Q10849321",
   "sim": "HD 207229",
   "article": "HIP 107773"
+ },
+ {
+  "item": "Q20671174",
+  "article": "HIP 11915",
+  "sim": "HD 16008"
  },
  {
   "item": "Q3124864",
@@ -13596,6 +13651,11 @@
   "item": "Q10849687",
   "sim": "HD 23258",
   "article": "HIP 17453"
+ },
+ {
+  "item": "Q59370",
+  "article": "HIP 56948",
+  "sim": "HD 101364"
  },
  {
   "parent": "Q77835575",
@@ -14844,6 +14904,11 @@
   "sim": "NAME Kelu-1"
  },
  {
+  "item": "Q20726336",
+  "article": "Kepler-452",
+  "sim": "Kepler-452"
+ },
+ {
   "parent": "Q5178560",
   "parentArticle": "The Indestructibles",
   "item": "Q14059",
@@ -15007,6 +15072,11 @@
   "item": "Q92360509",
   "article": "LQ Hydrae",
   "sim": "V* LQ Hya"
+ },
+ {
+  "item": "Q1738552",
+  "article": "LS 5039",
+  "sim": "V* V479 Sct"
  },
  {
   "item": "Q3781263",
@@ -22039,6 +22109,14 @@
   "item": "Q5177836",
   "sim": "V* Y Sgr",
   "article": "Y Sagittarii"
+ },
+ {
+  "parent": "Q13997",
+  "parentArticle": "Messier 67",
+  "item": "Q16532001",
+  "parentClass": "Q11387",
+  "article": "YBP 1194",
+  "sim": "Cl* NGC 2682 YBP 1194"
  },
  {
   "item": "Q5174399",
@@ -60720,6 +60798,10 @@
   "sim": "PSR J1846+0919"
  },
  {
+  "sim": "1FGL J1018.6-5856",
+  "item": "Q83615600"
+ },
+ {
   "item": "Q83615863",
   "sim": "PSR J1429-5911"
  },
@@ -73689,6 +73771,10 @@
  {
   "item": "Q94407579",
   "sim": "LP 927-32"
+ },
+ {
+  "item": "Q94408267",
+  "sim": "HD 197027"
  },
  {
   "item": "Q94421226",

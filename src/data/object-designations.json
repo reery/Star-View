@@ -12,32 +12,32 @@
     "catalog-work/nearest-1000/simbad.csv": "0d1ab9881afdfbbac62ea7d05d31cb0d8ca4c4235a4b14eb3d0e5b789a932dbd",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/object-designations/components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
-    "catalog-work/object-designations/extended.csv": "39d474f754c4dfad536b85342b25c6fb672adec667143073cbbb16b0430fd9e9",
+    "catalog-work/object-designations/extended.csv": "7b45e1380a59857e07667006ed988b7c968dc8097d5ab31693e261f74b4d423e",
     "catalog-work/object-designations/iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9",
-    "catalog-work/object-designations/preferred-names.json": "5bb6b74f1353e9aed559ac2924ba9eb4f6ce9c2c228a0ec930efdb70921b6ee9",
+    "catalog-work/object-designations/preferred-names.json": "a80097523c15ba3e0af275e76ba404194efdb096802203cd82b8ba3886ae3d6a",
     "catalog-work/object-designations/simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
-    "catalog-work/object-designations/source-manifest.json": "6f0260fccd4f0a30ebd6d32e2818fe1b9c957eda2578733ebe27f1c426f67996",
+    "catalog-work/object-designations/source-manifest.json": "734c6c45c99f04fe692a14a36e1500d92174d2f20523792e7f3d7d51fe701db5",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
-    "src/data/catalogs/naked-eye-stars/provenance.json": "f87d1638f576f8d89de358dc6e4d5724625d62e35c1c39c8ec8370916a66bfe3",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "de739de10b032280b0dce09746bfb33cbca163d69732a071f36771010ba5ede6",
-    "src/data/catalogs/nearest-100/provenance.json": "bc05bf3685cfc4557deb272e63008ae7fbf139b7516a10dee8cdc9186b9a0cb9",
+    "src/data/catalogs/naked-eye-stars/provenance.json": "8526072760f05723bee3c86e9fdf1bc4e0ebb29db62e3113f92b4f0aa06aa29b",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "3b4d25621a23d98b20f9676a93cf6e95487e863cc1226fbc50d08499b8a38325",
+    "src/data/catalogs/nearest-100/provenance.json": "7cb6af50d2ae4996697a261eeb20cd9b9556fdc0dd525eaf90f9bab0cd955c50",
     "src/data/catalogs/nearest-100/stars.csv": "ddca6dd39266de1d23eaef52aa72269d05da45eddc3982138f3206f024db0045",
-    "src/data/catalogs/nearest-1000/provenance.json": "0fbe223b7b5dbe35f350b3c01b863a9cdbe0141a7180ac5165b8e6e9d6d921e4",
+    "src/data/catalogs/nearest-1000/provenance.json": "1bd9d7349b40e60d0abd38d4ede0268f799adcfab6c4199116126bb8c730203c",
     "src/data/catalogs/nearest-1000/stars.csv": "ac6a1ec16798c5ced9fc62670932eaa2e2935a5b732add27854a1eab7aa252ab",
     "src/data/catalogs/nearest-5000/provenance.json": "73d91b41ee407e54c24dfec18432b57fbd2f9c589d4f4914deb1fb8f94f4db9d",
     "src/data/catalogs/nearest-5000/stars.csv": "1216455ad9989161afa077a56b1cd01866a13756b99ff2e9ce525adedb36438b",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "dfad7178d5ae60d8a0914f1a6982408c9c4a261891849aa5bce82300f5620306",
-    "src/data/catalogs/western-constellation-stars/provenance.json": "aeae0ac102e3d62c607a0089baf10c896391a8c95b7efad8bd0801ad8de98c5f",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "2baa0526c7711951625305aae341d4379b54442100ceaa6d4046ae0dad51d32e",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "5d9417f389a05395d63f90cc91924b64afe22aa741682e1c46fd448595b181ea",
+    "src/data/catalogs/western-constellation-stars/provenance.json": "3dd1e20d6eeaa9ce83b99960a84af8d375dfecf8f3fbff591709c294b3f7a6eb",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "d2f1336994810928246540fd7622a4f3cb29360390e10c1c657e4ae8cf284c78",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
-    "src/data/overlays/compact-remnants/objects.json": "f86b9c02ea187b9dffc4210bac9c241862a20f9f774fb68b441bf4c8f73c6bf9",
+    "src/data/overlays/compact-remnants/objects.json": "f16d33f21af88cd20a33451a82596cf686dde3f5fd6e49f43f9049e9239f8b68",
     "src/data/overlays/galaxies/objects.json": "7c142945a281784cc319eae2a55b6def16f234c5b86f016b51909e015cc7bb7c",
     "src/data/overlays/molecular-clouds/objects.json": "4c223b3cbd9686e2e9a91ad7607dd65f674f292c54287b9146ef5c29c9977225",
-    "src/data/overlays/nebulae/objects.json": "3442bdde3db4537c65d4bd90bd352a08be8125493566b143649444cb7cab8be6",
+    "src/data/overlays/nebulae/objects.json": "6f61a5852d7e81f213522df0bcb9e6abb7157711956474397ab97da5f6c86770",
     "src/data/overlays/star-clusters/objects.json": "425908467313075c8c86e2fce12724d803fe86fab7d9441e65e8fe1459627a95",
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
-    "src/data/stellar-companions.json": "27436da9b5581e0767d758d1c6e1109476fb5dd32588872abef1d04893945bf9"
+    "src/data/stellar-companions.json": "5f799eb50200ecbc1539176f836ae6e96ada003872fdf67ed7f129318e6a7cb3"
   },
   "objects": {
     "10pc-0029": {
@@ -3784,6 +3784,45 @@
       ],
       "simbadId": "*  14 Cap A"
     },
+    "1fgl-j1018m5856": {
+      "name": "1FGL J1018.6-5856",
+      "designations": [
+        "0FGL J1018.2-5858",
+        "1FHL J1018.9-5855",
+        "2AGL J1020-5906",
+        "2CXO J101855.6-585645",
+        "2FGL J1019.0-5856",
+        "2MASS J10185560-5856459",
+        "2SXPS J101855.6-585646",
+        "3FGL J1018.9-5856",
+        "3FHL J1018.8-5857",
+        "4FGL J1018.9-5856",
+        "4XMM J101855.5-585646",
+        "Gaia DR2 5255509901121774976",
+        "Gaia DR3 5255509901121774976",
+        "HESS J1018-589A",
+        "TIC 463753159",
+        "UCAC4 156-043493",
+        "USNO-B1.0 0310-00164673",
+        "WISE J101855.59-585646.0",
+        "XMMU J101855.4-585645"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://arxiv.org/abs/1202.3164",
+        "src/data/overlays/compact-remnants/objects.json"
+      ],
+      "simbadId": "1FGL J1018.6-5856"
+    },
+    "1fgl-j1018m5856-b": {
+      "name": "1FGL J1018.6-5856 B",
+      "designations": [
+        "Gaia DR3 5255509901121774976"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "1wga-j1713": {
       "name": "1WGA J1713.4-3949",
       "designations": [],
@@ -4409,6 +4448,17 @@
       ],
       "sources": [
         "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ant-nebula": {
+      "name": "Ant Nebula",
+      "designations": [
+        "Menzel 3",
+        "Mz 3",
+        "PN G331.7-01.0"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
       ]
     },
     "arches-cluster": {
@@ -7315,6 +7365,17 @@
       ],
       "simbadId": "* alf Vir"
     },
+    "butterfly-nebula": {
+      "name": "Butterfly Nebula",
+      "designations": [
+        "Bug Nebula",
+        "Caldwell 69",
+        "NGC 6302"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "cahlon-cloud-0": {
       "name": "MBM 12",
       "designations": [
@@ -7900,6 +7961,18 @@
         "src/data/overlays/molecular-clouds/objects.json"
       ]
     },
+    "calabash-nebula": {
+      "name": "Calabash Nebula",
+      "designations": [
+        "OH 231.8+04.2",
+        "OH 231.84 +4.22",
+        "QX Puppis",
+        "Rotten Egg Nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "california-nebula": {
       "name": "California Nebula",
       "designations": [
@@ -7958,6 +8031,17 @@
       "designations": [
         "3C 461",
         "SNR G111.7-02.1"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "cats-eye-nebula": {
+      "name": "Cat’s Eye Nebula",
+      "designations": [
+        "Caldwell 6",
+        "Cat's Eye Nebula",
+        "NGC 6543"
       ],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
@@ -141540,6 +141624,17 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "crescent-nebula": {
+      "name": "Crescent Nebula",
+      "designations": [
+        "Caldwell 27",
+        "NGC 6888",
+        "Sh 2-105"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "cxou-j061705": {
       "name": "CXOU J061705.3+222127",
       "designations": [
@@ -141668,6 +141763,75 @@
         "HIP 98298",
         "Gaia DR3 2059383668236814720",
         "V1357 Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cygnus-x-3": {
+      "name": "Cygnus X-3",
+      "designations": [
+        "18P 57",
+        "19P 17",
+        "1ES 2030+40.7",
+        "1FGL J2032.4+4057",
+        "1H 2030+407",
+        "1M 2030+407",
+        "1RXS J203226.2+405725",
+        "1WGA J2032.4+4057",
+        "1XRS 20305+407",
+        "2AGL J2033+4100",
+        "2CXO J203225.7+405728",
+        "2E 2030.5+4047",
+        "2E 4376",
+        "2FGL J2032.1+4049",
+        "2MASS J20322578+4057279",
+        "2SXPS J203225.7+405727",
+        "2U 2030+40",
+        "3A 2030+407",
+        "3U 2030+40",
+        "4FGL J2032.6+4053",
+        "4U 2030+40",
+        "4XMM J203225.7+405730",
+        "87GB 203037.0+404726",
+        "[AAA2018] FGL J2032.1+4058",
+        "[BM83] X2030+407",
+        "[BSF97] J203225.77+405728.0",
+        "[FS2003] 1076",
+        "[KRL2007b] 376",
+        "[WBC2013] J203225.6+405726",
+        "ECX6-23",
+        "GB6 B2030+4047",
+        "GPS 2030+407",
+        "GPSR 079.846+0.700",
+        "GT 2030+407",
+        "H 2030+407",
+        "INTEGRAL1 118",
+        "PBC J2032.4+4057",
+        "RGB J2032+409",
+        "RX J2032.3+4057",
+        "SPICY 112094",
+        "SRGA J203225.6+405729",
+        "SSTCYGXC G079.8455+00.7000",
+        "SWIFT J2032.4+4057",
+        "SWIFT J2032.5+4055",
+        "TIC 17032547",
+        "UGPS J203225.77+405728.0",
+        "V1521 Cyg",
+        "WR 145a",
+        "X Cyg X-3"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://en.wikipedia.org/wiki/Cygnus_X-3",
+        "src/data/overlays/compact-remnants/objects.json"
+      ],
+      "simbadId": "V* V1521 Cyg"
+    },
+    "cygnus-x-3-b": {
+      "name": "Cygnus X-3 B",
+      "designations": [
+        "V1521 Cyg"
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
@@ -142203,6 +142367,17 @@
       ],
       "simbadId": "M  16"
     },
+    "egg-nebula": {
+      "name": "Egg Nebula",
+      "designations": [
+        "CRL 2688",
+        "RAFGL 2688",
+        "V1610 Cygni"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "epsilon-eridani": {
       "name": "Epsilon Eridani",
       "designations": [
@@ -142292,6 +142467,28 @@
         "src/data/stars.csv"
       ],
       "simbadId": "* eps Eri"
+    },
+    "eta-carinae-a": {
+      "name": "Eta Carinae A",
+      "designations": [
+        "HD 93308",
+        "Eta Car",
+        "Eta Carinae",
+        "η Car",
+        "η Carinae"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "eta-carinae-b": {
+      "name": "Eta Carinae B",
+      "designations": [
+        "η Car B"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "eta-ori-a": {
       "name": "Eta Ori A",
@@ -145556,6 +145753,53 @@
       "sourceName": "HD 113415B",
       "simbadId": "HD 113415B"
     },
+    "hd-117939": {
+      "name": "GJ 9450",
+      "designations": [
+        "HD 117939",
+        "HIP 66238",
+        "2MASS J13343261-3854257",
+        "CD-38 8635",
+        "Ci 20 787",
+        "CPC 18 6515",
+        "CPD-38 5542",
+        "Gaia DR1 6161806510886644992",
+        "Gaia DR2 6161806515182527616",
+        "Gaia DR3 6161806515182527616",
+        "GCRV 8036",
+        "GEN# +1.00117939",
+        "HIC 66238",
+        "LFT 1020",
+        "LHS 2760",
+        "LPM 486",
+        "LTT 5246",
+        "NLTT 34486",
+        "NSN 411A",
+        "PLX 3096",
+        "PLX 3096.00",
+        "PM 13316-3839",
+        "PPM 291549",
+        "SAO 204606",
+        "SKY# 24980",
+        "SPOCS 572",
+        "TIC 165661146",
+        "TYC 7788-2027-1",
+        "UBV 12173",
+        "UBV M 19504",
+        "UCAC4 256-064190",
+        "uvby98 100117939",
+        "WDS J13345-3854A",
+        "WEB 11703",
+        "WISEA J133433.03-385429.9"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+117939",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "sourceName": "HD 117939",
+      "simbadId": "HD 117939"
+    },
     "hd-118623a": {
       "name": "25 CVn A",
       "designations": [
@@ -145853,6 +146097,39 @@
       ],
       "simbadId": "* pi.02 Boo"
     },
+    "hd-129357": {
+      "name": "HD 129357",
+      "designations": [
+        "HIP 71813",
+        "2MASS J14412239+2903318",
+        "AG+29 1427",
+        "ASCC 688817",
+        "BD+29 2568",
+        "Gaia DR2 1282471810042948864",
+        "Gaia DR3 1282471810042948864",
+        "GCRV 64954",
+        "GEN# +1.00129357",
+        "GSC 02021-00413",
+        "HIC 71813",
+        "LSPM J1441+2903",
+        "PPM 103504",
+        "SAO 83469",
+        "SKY# 26695",
+        "TIC 158075492",
+        "TYC 2021-413-1",
+        "UBV 12810",
+        "USNO-B1.0 1190-00223412",
+        "uvby98 100129357",
+        "WISEA J144122.40+290330.1",
+        "YZ 29 6937"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+129357",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 129357"
+    },
     "hd-129926a": {
       "name": "m Hya A",
       "designations": [
@@ -145898,6 +146175,39 @@
       ],
       "simbadId": "HD 131657A"
     },
+    "hd-133600": {
+      "name": "HD 133600",
+      "designations": [
+        "HIP 73815",
+        "2MASS J15051325+0617235",
+        "[K37] 1-25",
+        "AG+06 1772",
+        "ASCC 1048730",
+        "BD+06 2987",
+        "Ci 18 2000",
+        "Gaia DR2 1160260989536170880",
+        "Gaia DR3 1160260989536170880",
+        "GC 20290",
+        "HIC 73815",
+        "LSPM J1505+0617",
+        "LTT 14484",
+        "NLTT 39253",
+        "PPM 161240",
+        "SAO 120828",
+        "TIC 366441203",
+        "TYC 346-382-1",
+        "UCAC2 33943003",
+        "USNO-B1.0 0962-00239675",
+        "WISEA J150513.24+061721.1",
+        "YZ 6 6890"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+133600",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 133600"
+    },
     "hd-137919a": {
       "name": "HD 137919A",
       "designations": [
@@ -145920,6 +146230,44 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD 137919A"
+    },
+    "hd-138573": {
+      "name": "HD 138573",
+      "designations": [
+        "HIP 76114",
+        "2MASS J15324365+1058058",
+        "[HFE83] 1113",
+        "AG+11 1678",
+        "AGKR 13874",
+        "ASCC 959511",
+        "BD+11 2816",
+        "Gaia DR1 1166216249454102272",
+        "Gaia DR2 1166216253750406144",
+        "Gaia DR3 1166216253750406144",
+        "GC 20895",
+        "GCRV 8970",
+        "GEN# +1.00138573",
+        "GSC 00932-00962",
+        "HIC 76114",
+        "LSPM J1532+1058",
+        "PPM 131488",
+        "Pul -3 1280001",
+        "SAO 101603",
+        "SKY# 28122",
+        "SPOCS 660",
+        "TIC 393055414",
+        "TYC 932-962-1",
+        "USNO-B1.0 1009-00242973",
+        "uvby98 100138573",
+        "WEB 12931",
+        "YZ 11 5418"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+138573",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 138573"
     },
     "hd-139891": {
       "name": "7 CrB B",
@@ -146095,6 +146443,38 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "*  47 Lib A"
+    },
+    "hd-143436": {
+      "name": "HD 143436",
+      "designations": [
+        "HIP 78399",
+        "2MASS J16001884+0008132",
+        "AG+00 1910",
+        "ASCC 1144847",
+        "BD+00 3441",
+        "G 16-24",
+        "Gaia DR1 4409935083663618560",
+        "Gaia DR2 4409935087954141056",
+        "Gaia DR3 4409935087954141056",
+        "GSC 00366-00451",
+        "HIC 78399",
+        "LSPM J1600+0008",
+        "LTT 14757",
+        "NLTT 41715",
+        "PPM 162138",
+        "SAO 121307",
+        "TIC 462159266",
+        "TYC 366-451-1",
+        "USNO-B1.0 0901-00257059",
+        "YZ 0 4033",
+        "YZC 21 4033"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+143436",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 143436"
     },
     "hd-144069": {
       "name": "Xi Sco B",
@@ -146363,6 +146743,42 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "*  17 Dra B"
+    },
+    "hd-150248": {
+      "name": "HD 150248",
+      "designations": [
+        "HIP 81746",
+        "2MASS J16414979-4522075",
+        "CD-45 10847",
+        "CPC 0 15120",
+        "CPD-45 8085",
+        "Gaia DR1 5943191232411634048",
+        "Gaia DR2 5943191236735787520",
+        "Gaia DR3 5943191236735787520",
+        "GC 22431",
+        "GCRV 66403",
+        "GEN# +1.00150248",
+        "GSC 08326-03248",
+        "HIC 81746",
+        "PPM 322046",
+        "SAO 227066",
+        "SKY# 30073",
+        "SPOCS 717",
+        "SSTGLMC G339.3159+00.6042",
+        "TIC 233438010",
+        "TYC 8326-3248-1",
+        "UBV 14100",
+        "UBV M 21584",
+        "uvby98 100150248",
+        "WEB 13813",
+        "WISEA J164149.87-452208.0"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+150248",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 150248"
     },
     "hd-15089a": {
       "name": "Iota Cas A",
@@ -147068,6 +147484,33 @@
       ],
       "simbadId": "V* R Cyg"
     },
+    "hd-186302": {
+      "name": "HD 186302",
+      "designations": [
+        "HIP 97507",
+        "2MASS J19490644-7011167",
+        "CD-70 1724",
+        "CPC 21.1 3826",
+        "CPD-70 2711",
+        "Gaia DR1 6423349575169700992",
+        "Gaia DR2 6423349579465419392",
+        "Gaia DR3 6423349579465419392",
+        "GEN# +1.00186302",
+        "GSC 09310-01423",
+        "HIC 97507",
+        "PPM 374365",
+        "SAO 257737",
+        "TIC 396042448",
+        "TYC 9310-1423-1",
+        "uvby98 100186302"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+186302",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 186302"
+    },
     "hd-186957a": {
       "name": "HD 186957A",
       "designations": [
@@ -147245,6 +147688,40 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "* rho Cap A"
+    },
+    "hd-195034": {
+      "name": "HD 195034",
+      "designations": [
+        "HIP 100963",
+        "2MASS J20281181+2207446",
+        "AG+21 2180",
+        "ASCC 811771",
+        "BD+21 4221",
+        "Gaia DR1 1818697201342237824",
+        "Gaia DR2 1818697205647102720",
+        "Gaia DR3 1818697205647102720",
+        "GEN# +1.00195034",
+        "HIC 100963",
+        "LSPM J2028+2207",
+        "LTT 15980",
+        "NLTT 49310",
+        "PPM 111203",
+        "SAO 88711",
+        "SKY# 38704",
+        "SPOCS 3145",
+        "TIC 210119810",
+        "TYC 1644-1157-1",
+        "USNO-B1.0 1121-00567060",
+        "uvby98 100195034",
+        "WISEA J202811.80+220742.1",
+        "YZ 21 7719"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+195034",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 195034"
     },
     "hd-195325a": {
       "name": "1 Del A",
@@ -149986,6 +150463,41 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "CD-70   756A"
+    },
+    "hd-98649": {
+      "name": "HD 98649",
+      "designations": [
+        "HIP 55409",
+        "2MASS J11205179-2313021",
+        "BD-22 3121",
+        "CD-22 8830",
+        "CPD-22 4933",
+        "DENIS J112051.7-231302",
+        "Gaia DR2 3538141457982396928",
+        "Gaia DR3 3538141457982396928",
+        "GC 15598",
+        "GEN# +1.00098649",
+        "GSC 06650-00498",
+        "HIC 55409",
+        "LTT 4199",
+        "NLTT 27099",
+        "PPM 258875",
+        "SAO 179793",
+        "SKY# 21585",
+        "TIC 437258837",
+        "TYC 6650-498-1",
+        "UBV M 16993",
+        "UCAC2 22467048",
+        "UCAC3 134-142019",
+        "uvby98 100098649",
+        "YZ 112 8759"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=HD+98649",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD  98649"
     },
     "hd-98718a": {
       "name": "Pi Cen A",
@@ -156919,6 +157431,33 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  13456"
+    },
+    "hip-102152": {
+      "name": "HIP 102152",
+      "designations": [
+        "HD 197027",
+        "2MASS J20415462-2712574",
+        "CD-27 14976",
+        "CPD-27 7079",
+        "Gaia DR1 6799090219213000576",
+        "Gaia DR2 6799090223510802176",
+        "Gaia DR3 6799090223510802176",
+        "GEN# +1.00197027",
+        "GSC 06929-00846",
+        "HIC 102152",
+        "LTT 8184",
+        "PPM 271498",
+        "SAO 189585",
+        "TIC 212354618",
+        "TYC 6929-846-1",
+        "uvby98 100197027",
+        "YZ 117 13626"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 197027"
     },
     "hip-102155": {
       "name": "HD 197392",
@@ -202181,6 +202720,32 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD   1064"
+    },
+    "hip-11915": {
+      "name": "HIP 11915",
+      "designations": [
+        "HD 16008",
+        "2MASS J02334900-1936425",
+        "BD-20 481",
+        "CPD-20 285",
+        "Gaia DR1 5130377192857278976",
+        "Gaia DR2 5130377231512290816",
+        "Gaia DR3 5130377231512290816",
+        "HIC 11915",
+        "LTT 1254",
+        "NLTT 8348",
+        "PPM 211694",
+        "SAO 148468",
+        "TIC 64053723",
+        "TYC 5862-2032-1",
+        "YZ 0 6818",
+        "YZ 109 678"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD  16008"
     },
     "hip-11918": {
       "name": "Omega For",
@@ -349263,6 +349828,31 @@
       ],
       "simbadId": "HD 101391"
     },
+    "hip-56948": {
+      "name": "HIP 56948",
+      "designations": [
+        "HD 101364",
+        "2MASS J11402848+6900306",
+        "AG+69 486",
+        "BD+69 620",
+        "Gaia DR1 1061266009159964672",
+        "Gaia DR2 1061266013453102080",
+        "Gaia DR3 1061266013453102080",
+        "GEN# +1.00101364",
+        "GSC 04392-00272",
+        "HIC 56948",
+        "PPM 17963",
+        "SAO 15590",
+        "TIC 142862936",
+        "TYC 4392-272-1",
+        "uvby98 100101364"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "HD 101364"
+    },
     "hip-56961": {
       "name": "HD 101545",
       "designations": [
@@ -475213,6 +475803,27 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "homunculus-nebula": {
+      "name": "Homunculus Nebula",
+      "designations": [
+        "Eta Carinae Nebula (Homunculus)",
+        "Little Man Nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "hourglass-nebula": {
+      "name": "Engraved Hourglass Nebula",
+      "designations": [
+        "Hourglass Nebula",
+        "MyCn 18",
+        "PN G307.5-04.9"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "hr-1704": {
       "name": "HD 33948",
       "designations": [
@@ -476108,6 +476719,26 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "* kap01 Scl B"
+    },
+    "kepler-452": {
+      "name": "Kepler-452",
+      "designations": [
+        "2MASS J19440088+4416392",
+        "Gaia DR2 2079597124345617280",
+        "Gaia DR3 2079597124345617280",
+        "KIC 8311864",
+        "KOI-7016",
+        "LAMOST J194400.88+441639.2",
+        "SPOCS 2400",
+        "SPOCS 3104",
+        "TIC 272174474"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=KIC+8311864",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "Kepler-452"
     },
     "keplers-supernova-remnant": {
       "name": "Kepler’s Supernova Remnant",
@@ -481328,6 +481959,73 @@
       ],
       "simbadId": "PN LoTr    5"
     },
+    "ls-5039": {
+      "name": "LS 5039",
+      "designations": [
+        "0FGL J1826.3-1451",
+        "1FGL J1826.2-1450",
+        "1FHL J1826.2-1450",
+        "1RXS J182615.1-145034",
+        "1WGA J1826.2-1450",
+        "2AGL J1826-1438",
+        "2CXO J182615.0-145055",
+        "2FGL J1826.3-1450",
+        "2FHL J1826.3-1450",
+        "2MASS J18261505-1450542",
+        "2SXPS J182615.1-145054",
+        "2XMM J182615.0-145053",
+        "3EG J1824-1514",
+        "3FGL J1826.2-1450",
+        "3FHL J1826.2-1451",
+        "4FGL J1826.2-1450",
+        "4XMM J182615.0-145054",
+        "[KRL2007b] 321",
+        "[LH92] 78",
+        "ALS 5039",
+        "ALS 9609",
+        "CSI-14-18234",
+        "Gaia DR1 4104196427943626624",
+        "Gaia DR2 4104196427943626624",
+        "Gaia DR3 4104196427943626624",
+        "GEN# +6.10005039",
+        "GSC 05702-01197",
+        "HESS J1826-148",
+        "INTREF 904",
+        "INTREF 909",
+        "LS IV -14 59",
+        "NVSS J182614-145054",
+        "PBC J1826.3-1450",
+        "RFC J1826-1450",
+        "RX J1826.2-1450",
+        "SBC9 2475",
+        "SWIFT J1826.2-1452",
+        "TeV J1826-148",
+        "TIC 176407988",
+        "TYC 5702-1197-1",
+        "UBV M 42914",
+        "UCAC2 26514948",
+        "UCAC4 376-114775",
+        "USNO-A2.0 0750-13160226",
+        "uvby98 610005039",
+        "V479 Sct"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://en.wikipedia.org/wiki/LS_5039",
+        "src/data/overlays/compact-remnants/objects.json"
+      ],
+      "simbadId": "V* V479 Sct"
+    },
+    "ls-5039-b": {
+      "name": "LS 5039 B",
+      "designations": [
+        "Gaia DR3 4104196427943626624",
+        "V479 Sct"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "ls-i-61-303": {
       "name": "LS I +61 303",
       "designations": [
@@ -481542,6 +482240,17 @@
         "src/data/stars.csv"
       ],
       "simbadId": "G 272-61B"
+    },
+    "m1-67": {
+      "name": "M1-67",
+      "designations": [
+        "M 1-67",
+        "Merrill’s Star Nebula",
+        "WR 124 nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
     },
     "maxi-j1820p070": {
       "name": "MAXI J1820+070",
@@ -481884,6 +482593,18 @@
       ],
       "simbadId": "NGC  2071"
     },
+    "ngc-2392": {
+      "name": "NGC 2392",
+      "designations": [
+        "Caldwell 39",
+        "Clown Face Nebula",
+        "Eskimo Nebula",
+        "Lion Nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "ngc-3532": {
       "name": "NGC 3532",
       "designations": [
@@ -482212,6 +482933,15 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "* pi. Cep A"
+    },
+    "pistol-nebula": {
+      "name": "Pistol Nebula",
+      "designations": [
+        "Pistol Star Nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
     },
     "pistol-star": {
       "name": "Pistol Star",
@@ -488510,6 +489240,17 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "red-rectangle-nebula": {
+      "name": "Red Rectangle Nebula",
+      "designations": [
+        "HD 44179",
+        "Red Rectangle",
+        "V777 Monocerotis"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "rigel-ba": {
       "name": "Rigel Ba",
       "designations": [],
@@ -488535,6 +489276,17 @@
         "catalog-work/bright-stars/retired-catalog/stars.csv",
         "src/data/catalogs/naked-eye-stars/stars.csv",
         "src/data/catalogs/western-constellation-stars/stars.csv"
+      ]
+    },
+    "ring-nebula": {
+      "name": "Ring Nebula",
+      "designations": [
+        "M 57",
+        "Messier 57",
+        "NGC 6720"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
       ]
     },
     "rosette-nebula": {
@@ -489201,6 +489953,26 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "sher-25": {
+      "name": "Sher 25",
+      "designations": [
+        "NGC 3603 25",
+        "Sher25"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "sher-25-nebula": {
+      "name": "Sher 25 Nebula",
+      "designations": [
+        "Sher 25 hourglass",
+        "Sher 25 ring"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "sigma-cas-a": {
       "name": "Sigma Cas A",
       "designations": [
@@ -489431,6 +490203,17 @@
       ],
       "simbadId": "IC 1848"
     },
+    "southern-crab-nebula": {
+      "name": "Southern Crab Nebula",
+      "designations": [
+        "He 2-104",
+        "Hen 2-104",
+        "WRAY 16-147"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "ss-433": {
       "name": "SS 433",
       "designations": [
@@ -489548,6 +490331,17 @@
       ],
       "simbadId": "Cl* Stephenson    2    DFK       1"
     },
+    "stingray-nebula": {
+      "name": "Stingray Nebula",
+      "designations": [
+        "Hen 1357",
+        "Hen 3-1357",
+        "SAO 244567"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "sun": {
       "name": "Sun",
       "designations": [],
@@ -489636,6 +490430,18 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "Cl Terzan    5"
+    },
+    "thors-helmet": {
+      "name": "Thor’s Helmet",
+      "designations": [
+        "Duck Nebula",
+        "NGC 2359",
+        "Thor's Helmet Nebula",
+        "WR 7 nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
     },
     "tk-1": {
       "name": "TK 1",
@@ -490023,6 +490829,17 @@
       ],
       "simbadId": "Cl Trumpler   14"
     },
+    "twin-jet-nebula": {
+      "name": "Twin Jet Nebula",
+      "designations": [
+        "M 2-9",
+        "Minkowski 2-9",
+        "PN M2-9"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "tychos-supernova-remnant": {
       "name": "Tycho’s Supernova Remnant",
       "designations": [
@@ -490152,6 +490969,26 @@
       "designations": [],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "v838-monocerotis": {
+      "name": "V838 Monocerotis",
+      "designations": [
+        "Nova Monocerotis 2002",
+        "V838 Mon"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "v838-monocerotis-light-echo": {
+      "name": "V838 Monocerotis Light Echo",
+      "designations": [
+        "V838 Mon light echo",
+        "V838 Monocerotis nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
       ]
     },
     "vdb-1": {
@@ -490879,6 +491716,38 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "wr-104-pinwheel": {
+      "name": "WR 104 Pinwheel",
+      "designations": [
+        "Pinwheel Nebula",
+        "WR 104 dust spiral",
+        "WR104 pinwheel"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "wr-124": {
+      "name": "WR 124",
+      "designations": [
+        "Hen 2-427",
+        "Merrill’s Star",
+        "WR124"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-136": {
+      "name": "WR 136",
+      "designations": [
+        "HD 192163",
+        "WR136"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "wr-140-a": {
       "name": "WR 140 A",
       "designations": [
@@ -490942,6 +491811,16 @@
     "wr-140-b": {
       "name": "WR 140 B",
       "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-7": {
+      "name": "WR 7",
+      "designations": [
+        "HD 56925",
+        "WR7"
+      ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
@@ -491096,6 +491975,35 @@
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
+    },
+    "ybp-1194": {
+      "name": "YBP 1194",
+      "designations": [
+        "2MASS J08510080+1148527",
+        "[GLM2015] WOCS 16011",
+        "[SLB2011b] 132.75347+11.81472",
+        "Cl* NGC 2682 ES 4063",
+        "Cl* NGC 2682 ES IV-63",
+        "Cl* NGC 2682 FBC 2867",
+        "Cl* NGC 2682 MMJ 5357",
+        "Cl* NGC 2682 SAND 770",
+        "Cl* NGC 2682 YBP 1194",
+        "EPIC 211411531",
+        "Gaia DR2 604914949295282816",
+        "Gaia DR3 604914949295282816",
+        "GES J08510080+1148527",
+        "LAMOST J085100.80+114852.7",
+        "PM2000 912822",
+        "SDSS J085100.79+114852.7",
+        "TIC 437034946",
+        "UCAC2 35931642"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=Cl%2A+NGC+2682+YBP+1194",
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ],
+      "simbadId": "Cl* NGC 2682    YBP    1194"
     },
     "zeta-herculis-b": {
       "name": "Zeta Herculis B",

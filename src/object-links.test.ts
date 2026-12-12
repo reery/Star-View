@@ -25,6 +25,11 @@ describe('selected-object links', () => {
     expect(links[3]!.url).toContain('pulsar_names=J0437-4715&')
   })
 
+  it('keeps the language of a reviewed Wikipedia source in the link and its tooltip', () => {
+    const [link] = objectLinks(object(), { wikipedia: 'VdB 152', wikipediaLanguage: 'it' })
+    expect(link).toMatchObject({ title: 'Wikipedia (Italian): VdB 152', url: 'https://it.wikipedia.org/wiki/VdB_152' })
+  })
+
   it('shows only links that exist for the object', () => {
     expect(objectLinks(object({ id: 'sun', x_pc: 0, y_pc: 0, z_pc: 0 }), undefined)).toEqual([])
     expect(objectLinks(object({ type: 'bubble', bubble: {} as Star['bubble'] }), undefined)).toEqual([])
@@ -34,6 +39,6 @@ describe('selected-object links', () => {
 
   it('keeps the shipped data to known link fields', () => {
     const fields = new Set(Object.values(objectLinkData.objects).flatMap((entry) => Object.keys(entry)))
-    expect([...fields].every((field) => ['wikipedia', 'kaler', 'atnf', 'esaHubble'].includes(field))).toBe(true)
+    expect([...fields].every((field) => ['wikipedia', 'wikipediaLanguage', 'kaler', 'atnf', 'esaHubble'].includes(field))).toBe(true)
   })
 })

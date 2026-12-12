@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-18",
+  "reviewedAt": "2026-12-12",
   "articles": {
     "pleiades-nebula": {
       "name": "Pleiades Nebula",
@@ -834,7 +834,7 @@
         "title": "Wikipedia (Italian): Sh2-1",
         "url": "https://it.wikipedia.org/wiki/Sh2-1"
       },
-      "introduction": "is a faint cloud about 2.5 degrees across, about 590 light-years away in Scorpius, arcing around the bright star Pi Scorpii. It both glows and reflects, and it is a remnant of the giant cloud that formed the blue stars in the scorpion’s head.",
+      "introduction": "is a faint cloud about 2.5 degrees across, about 450 light-years away in Scorpius, arcing around the bright star Pi Scorpii. It both glows and reflects, and it is a remnant of the giant cloud that formed the blue stars in the scorpion’s head.",
       "image": {
         "file": "sh-2-1.avif",
         "width": 600,
@@ -4252,6 +4252,696 @@
           "source": {
             "title": "Distance to Sh2-106 from Gaia DR3 and its embedded radio population (preprint, 2026)",
             "url": "https://arxiv.org/abs/2606.31835"
+          }
+        }
+      ]
+    },
+    "ring-nebula": {
+      "name": "Ring Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Ring_Nebula",
+      "introduction": "is a planetary nebula about 2,600 light-years away in Lyra. Also called Messier 57 or NGC 6720, it looks like a smoke ring with a star in the hole. That bright point is the hot core left behind when the star shed its outer layers.",
+      "image": {
+        "file": "ring-nebula.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A white star at the center of a blue oval with a ragged orange rim.",
+        "caption": "Hubble · visible light · released 2013",
+        "credit": "NASA, ESA, and C. Robert O’Dell (Vanderbilt University). Visible light, released 2013. Scaled to 600 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic1310a",
+          "url": "https://esahubble.org/images/heic1310a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "What fills the hole?",
+          "text": "We see the thick rim almost face on. Through the middle runs a fainter bubble shaped like a rugby ball, with one end pointing toward us and the other pointing away. Its gas is much thinner than the gas in the ring.",
+          "source": {
+            "title": "ESA/Hubble · heic1310a",
+            "url": "https://esahubble.org/images/heic1310a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Between two stars",
+          "text": "Look halfway between Beta Lyrae and Gamma Lyrae. The tiny oval there is too faint to see with the naked eye. Charles Messier recorded it in 1779 while compiling his catalogue of fuzzy objects in the sky."
+        }
+      ]
+    },
+    "twin-jet-nebula": {
+      "name": "Twin Jet Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/M2-9",
+      "source": {
+        "title": "Corradi et al. (2011) · The evolution of M 2-9",
+        "url": "https://arxiv.org/abs/1102.5634"
+      },
+      "introduction": "is a two-lobed nebula in Ophiuchus, about 4,200 light-years away. Inside the wings of this nebula, also called M 2-9, bright patches sweep around the walls in step with one another.",
+      "image": {
+        "file": "twin-jet-nebula.avif",
+        "width": 600,
+        "height": 501,
+        "alt": "Two long iridescent lobes with narrow bright rims meet at a small waist.",
+        "caption": "Hubble · visible light · released 2015",
+        "credit": "ESA/Hubble & NASA Acknowledgement: Judy Schmidt. Visible light, released 2015. Scaled to 600 × 501 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic1518a",
+          "url": "https://esahubble.org/images/heic1518a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A moving spotlight",
+          "text": "A narrow jet of particles may be lighting up one stretch of the wall after another as it turns. Watching the patches move gives astronomers a way to follow the changing direction of a jet they cannot see directly."
+        },
+        {
+          "id": "2",
+          "title": "Beyond the wings",
+          "text": "Two dusty knots lie far beyond the bright lobes. They fly away from the center at about 147 kilometers a second. By measuring how fast the gap between them widens on the sky, astronomers estimated that the whole outflow spans about 2.6 light-years."
+        }
+      ]
+    },
+    "red-rectangle-nebula": {
+      "name": "Red Rectangle Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Red_Rectangle",
+      "introduction": "is a cloud around a pair of stars about 2,300 light-years away in Monoceros. Inside the rectangle lies a bright red X. Dust hides both stars of the central binary, HD 44179, from direct view.",
+      "image": {
+        "file": "red-rectangle-nebula.avif",
+        "width": 600,
+        "height": 457,
+        "alt": "Orange diagonal beams with evenly spaced bars cross at a bright center.",
+        "caption": "Hubble · visible light · released 2004",
+        "credit": "NASA/ESA, Hans Van Winckel (Catholic University of Leuven, Belgium) and Martin Cohen (University of California, USA). Visible light, released 2004. Scaled to 600 × 457 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic0408a",
+          "url": "https://esahubble.org/images/heic0408a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A discovery by rocket",
+          "text": "Robert Aitken identified the double star in 1915. The cloud around it escaped notice for nearly six decades. In 1973 a rocket carried an infrared telescope above the atmosphere to survey the sky, and the Red Rectangle turned up in the survey."
+        },
+        {
+          "id": "2",
+          "title": "Two kinds of dust",
+          "text": "The arms of the X are rich in large molecules made of carbon and hydrogen. Around the middle, astronomers find grains of silicate, the family of minerals that makes up much of Earth’s rock. The two regions preserve very different chemistry."
+        }
+      ]
+    },
+    "cats-eye-nebula": {
+      "name": "Cat’s Eye Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Cat%27s_Eye_Nebula",
+      "introduction": "is a planetary nebula about 4,500 light-years away in Draco. In 1864 its light gave William Huggins the first clear evidence that some of the fuzzy patches in the sky were clouds of gas. It is also called NGC 6543 or Caldwell 6.",
+      "image": {
+        "file": "cats-eye-nebula.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "Intertwined bright shells enclosed by a succession of faint circular rings.",
+        "caption": "Hubble · visible light · released 2004",
+        "credit": "ESA, NASA, HEIC and The Hubble Heritage Team (STScI/AURA). Visible light, released 2004. Scaled to 600 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic0414a",
+          "url": "https://esahubble.org/images/heic0414a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A rainbow with most colors missing",
+          "text": "On August 29, 1864, Huggins spread the light of the Cat’s Eye into a spectrum. A crowd of faint stars would have given him a nearly continuous band of colors. He saw only a few bright lines, the signature of atoms glowing in thin gas."
+        },
+        {
+          "id": "2",
+          "title": "Rings outside the eye",
+          "text": "Faint circles surround the much brighter loops in the middle. They mark successive shells of material that the star released before its hot core became exposed. Looking farther out from the center takes us back to earlier episodes of the star’s mass loss."
+        }
+      ]
+    },
+    "egg-nebula": {
+      "name": "Egg Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Egg_Nebula",
+      "introduction": "is a cloud of dust and gas about 3,000 light-years away in Cygnus. It hides the very star whose light draws bright arcs across it. Also known as CRL 2688, it was once catalogued as a pair of galaxies.",
+      "image": {
+        "file": "egg-nebula.avif",
+        "width": 600,
+        "height": 564,
+        "alt": "Two pale beams cross a stack of curved dust shells on either side of a dark band.",
+        "caption": "Hubble · visible light · released 2012",
+        "credit": "ESA/Hubble & NASA. Visible light, released 2012. Scaled to 600 × 564 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · potw1217a",
+          "url": "https://esahubble.org/images/potw1217a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Reading a hidden star",
+          "text": "The light of V1610 Cygni reaches us by a roundabout route. It escapes through thinner parts of the dusty cocoon and bounces off dust farther out. By separating that reflected light into its colors, astronomers could tell what kind of star lay inside."
+        }
+      ]
+    },
+    "wr-104-pinwheel": {
+      "name": "WR 104 Pinwheel",
+      "wikipedia": "https://en.wikipedia.org/wiki/WR_104",
+      "source": {
+        "title": "Soulain et al. (2018) · The dusty pinwheel of WR 104",
+        "url": "https://arxiv.org/abs/1806.08525"
+      },
+      "introduction": "is a spiral of dust about 8,400 light-years away in Sagittarius. Each turn records one orbit of the two massive stars in WR 104. The dust forms where their winds collide.",
+      "image": {
+        "file": "wr-104-pinwheel.avif",
+        "width": 250,
+        "height": 250,
+        "alt": "A single curl of glowing dust wraps around the bright core.",
+        "caption": "Keck · infrared · 1999",
+        "credit": "W. M. Keck Observatory, via Wikimedia Commons. First frame of the infrared sequence. Delivered at 250 × 250 in AVIF.",
+        "source": {
+          "title": "Wikimedia Commons · WR 104",
+          "url": "https://commons.wikimedia.org/wiki/File:WR_104.gif"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Counting years in dust",
+          "text": "In near-infrared light, astronomers could trace five turns of the spiral. The gap between one winding and the next measures just 66 thousandths of an arcsecond. The dust travels outward while the place where new grains form swings around with the stars."
+        },
+        {
+          "id": "2",
+          "title": "A distance that depends on the wind",
+          "text": "Watching the spiral grow tells us how quickly it spreads across the sky. To turn that into a distance, astronomers also need the dust’s speed through space. A speed of 1,220 kilometers a second gives about 8,400 light-years. A speed of 1,600 gives about 11,000."
+        }
+      ]
+    },
+    "ant-nebula": {
+      "name": "Ant Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Mz_3",
+      "introduction": "is a bipolar nebula in Norma, roughly 8,000 light-years away. The apparent head and body of this celestial ant are two bubbles of gas flowing in opposite directions. Its catalogue name is Menzel 3, or Mz 3.",
+      "image": {
+        "file": "ant-nebula.avif",
+        "width": 600,
+        "height": 396,
+        "alt": "Two pearly lobes with long strands reaching into the surrounding star field.",
+        "caption": "Hubble · visible light · released 2001",
+        "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Visible light, released 2001. Scaled to 600 × 396 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic0101a",
+          "url": "https://esahubble.org/images/heic0101a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Four ways out",
+          "text": "Beyond the two round lobes, long columns of fine strands run along the same axis. Farther out, the gas spreads into a pair of broad cones. A fourth flow expands sideways in a thin sheet around the waist, tracing an ellipse on the sky."
+        }
+      ]
+    },
+    "crescent-nebula": {
+      "name": "Crescent Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Crescent_Nebula",
+      "introduction": "is a glowing shell about 5,700 light-years away in Cygnus. It formed when a fast wind from WR 136 overtook a slower wind from the same star. The shell is also known as NGC 6888 or Caldwell 27.",
+      "image": {
+        "file": "crescent-nebula.avif",
+        "width": 592,
+        "height": 600,
+        "alt": "Blue ripples run along the edge of a tangled yellow cloud.",
+        "caption": "Hubble · detail of the shell · 2000",
+        "credit": "NASA/ESA, Brian D. Moore, Jeff Hester, Paul Scowen (Arizona State University), Reginald Dufour (Rice University). Delivered at 592 × 600 in AVIF.",
+        "source": {
+          "title": "ESA/Hubble · The shell around WR 136",
+          "url": "https://esahubble.org/images/opo0023b/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two shocks from one collision",
+          "text": "As a giant, the star lost gas in a slow wind. Now a Wolf–Rayet star, it blows a much faster wind into that older gas. The collision sends one shock outward through the shell and another back into the fast wind, heating it until it gives off X-rays."
+        }
+      ]
+    },
+    "ngc-2392": {
+      "name": "NGC 2392",
+      "wikipedia": "https://en.wikipedia.org/wiki/Eskimo_Nebula",
+      "introduction": "is a planetary nebula about 6,000 light-years away in Gemini. A bright bubble sits inside a much larger shell edged with long strands of gas. Observers also know it as the Clown Face Nebula or Caldwell 39.",
+      "image": {
+        "file": "ngc-2392.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "An orange fringe surrounds a blue outer shell and a bright round inner bubble.",
+        "caption": "Hubble · visible light · released 2000",
+        "credit": "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF). Visible light, released 2000. Scaled to 600 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic9910a",
+          "url": "https://esahubble.org/images/heic9910a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A wind inside a shell",
+          "text": "William Herschel discovered the nebula in 1787. Its gas once belonged to the outer layers of a star like the Sun. A powerful wind from the surviving core now drives the filaments inside the bright central bubble, while much longer strands fringe the outer shell."
+        }
+      ]
+    },
+    "butterfly-nebula": {
+      "name": "Butterfly Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6302",
+      "introduction": "is a planetary nebula about 3,400 light-years away in Scorpius. Its wings span more than two light-years, yet the star that made them stayed hidden until 2009. NGC 6302 is also called the Bug Nebula.",
+      "image": {
+        "file": "butterfly-nebula.avif",
+        "width": 514,
+        "height": 600,
+        "alt": "A dark waist divides wide, intricately folded wings of glowing gas.",
+        "caption": "Hubble · visible light · released 2009",
+        "credit": "NASA, ESA and the Hubble SM4 ERO Team. Visible light, released 2009. Scaled to 514 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic0910h",
+          "url": "https://esahubble.org/images/heic0910h/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The star in the dark lane",
+          "text": "A thick disk of gas and dust wraps around the white dwarf at the waist of the butterfly. It blocks our view and may also have steered gas out along the poles. Astronomers finally picked out the star with Hubble’s newly installed Wide Field Camera 3."
+        },
+        {
+          "id": "2",
+          "title": "Racing across the wings",
+          "text": "Gas in the wings rushes outward at more than 950,000 kilometers an hour. At that speed a trip from Earth to the Moon would take just 24 minutes. The wings hold the outer layers the star shed over thousands of years.",
+          "source": {
+            "title": "ESA/Hubble · heic0910h",
+            "url": "https://esahubble.org/images/heic0910h/"
+          }
+        }
+      ]
+    },
+    "calabash-nebula": {
+      "name": "Calabash Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Calabash_Nebula",
+      "introduction": "is a long, narrow cloud about 4,200 light-years away in Puppis. A pulsating giant and its companion, together called QX Puppis, sit inside this young outflow. It also goes by the name Rotten Egg Nebula.",
+      "image": {
+        "file": "calabash-nebula.avif",
+        "width": 600,
+        "height": 550,
+        "alt": "Two uneven streams of yellow and blue gas extend from a dusty center.",
+        "caption": "Hubble · visible light · released 2017",
+        "credit": "ESA/Hubble & NASA Acknowledgement: Judy Schmidt. Visible light, released 2017. Scaled to 600 × 550 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · potw1705a",
+          "url": "https://esahubble.org/images/potw1705a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A misleading neighbor",
+          "text": "The Calabash lies close on the sky to the planetary nebula NGC 2438 and the star cluster Messier 46. The Calabash moves with the cluster and lies at much the same distance. The much more conspicuous NGC 2438 appears to be closer to us."
+        },
+        {
+          "id": "2",
+          "title": "Where the nickname came from",
+          "text": "The cloud is rich in sulfur. Some compounds of sulfur give rotten eggs their familiar smell. The giant is still shedding its outer layers, and over the next thousand years the cloud may begin to shine as a planetary nebula.",
+          "source": {
+            "title": "ESA/Hubble · potw1705a",
+            "url": "https://esahubble.org/images/potw1705a/"
+          }
+        }
+      ]
+    },
+    "southern-crab-nebula": {
+      "name": "Southern Crab Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Southern_Crab_Nebula",
+      "source": {
+        "title": "Santander-García et al. (2008) · A close-up look at the Southern Crab",
+        "url": "https://arxiv.org/abs/0803.0448"
+      },
+      "introduction": "is a pair of hourglasses, one inside the other, about 11,000 light-years away in Centaurus. A red giant and a white dwarf share the waist of this nebula, also known as Hen 2-104.",
+      "image": {
+        "file": "southern-crab-nebula.avif",
+        "width": 512,
+        "height": 600,
+        "alt": "A tiny bright hourglass sits inside two much larger lobes tipped with bright knots.",
+        "caption": "Hubble · visible light · released 2019",
+        "credit": "NASA, ESA, and STScI. Visible light, released 2019. Scaled to 512 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic1907a",
+          "url": "https://esahubble.org/images/heic1907a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A second hourglass",
+          "text": "Early observations showed only the outer pair of bubbles and a bright spot in the middle. In 1999 Hubble resolved that spot into a second pair. The two stars appear to have repeated the process that shaped the larger bubbles.",
+          "source": {
+            "title": "ESA/Hubble · The Southern Crab",
+            "url": "https://esahubble.org/news/heic1907/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A ruler made of moving gas",
+          "text": "Astronomers measured how quickly the lobes grew on the sky and how fast the gas traveled through space. Combining the two gave them a distance. At that distance the glowing gas alone amounts to about a tenth of the mass of the Sun."
+        }
+      ]
+    },
+    "homunculus-nebula": {
+      "name": "Homunculus Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Homunculus_Nebula",
+      "introduction": "is a pair of hollow lobes around Eta Carinae, about 7,500 light-years away in Carina. The Great Eruption of the 1840s blew these bubbles inside the much larger Carina Nebula. Dust in the debris absorbs much of the stars’ light and gives it back as infrared radiation.",
+      "image": {
+        "file": "homunculus-nebula.avif",
+        "width": 591,
+        "height": 600,
+        "alt": "Two pink lobes surrounded by a blue glow and thin red streaks.",
+        "caption": "Hubble · ultraviolet and visible light · released 2019",
+        "credit": "NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York). Ultraviolet and visible light, released 2019. Scaled to 591 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic1912a",
+          "url": "https://esahubble.org/images/heic1912a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A light-year from end to end",
+          "text": "During the Great Eruption, Eta Carinae threw at least ten Suns’ worth of gas into space. The cloud now stretches about a light-year from tip to tip. The lobes are still expanding at over two million kilometers an hour.",
+          "source": {
+            "title": "NASA Goddard · Eta Carinae’s Homunculus Nebula in 3D",
+            "url": "https://svs.gsfc.nasa.gov/11568/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Why “little man”?",
+          "text": "In 1944 and 1945, astronomers could make out a central bulge with one large bump on one side and two smaller ones on the other. The figure suggested a homunculus, Latin for “little man”. They could already see it growing fast enough to trace its beginnings back to the middle of the previous century."
+        },
+        {
+          "id": "3",
+          "title": "One lobe comes toward us",
+          "text": "The southeast lobe expands toward Earth, shifting its light toward blue. The northwest lobe recedes, shifting its light toward red. Most of the gas lies in the thin walls of these two bubbles. A ragged skirt around their waist catches starlight escaping between them."
+        },
+        {
+          "id": "4",
+          "title": "Looking through the far wall",
+          "text": "Molecules of hydrogen in the walls give off infrared light at a particular wavelength. In 2014 astronomers used tiny shifts in that wavelength to map how fast each patch of gas was moving. They could even trace the far side through the dust. Their three-dimensional map revealed deep grooves and a pair of bumps near the waist.",
+          "source": {
+            "title": "NASA Goddard · Mapping the Homunculus in infrared light",
+            "url": "https://svs.gsfc.nasa.gov/11568/"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A smaller pair inside",
+          "text": "Glowing iron atoms trace a second pair of lobes inside the first. Astronomers call this inner shell the Little Homunculus. It probably dates from a smaller outburst around 1890. The stars appear to have thrown off only about a tenth of the Sun’s mass that time, yet the gas took much the same shape.",
+          "source": {
+            "title": "Nathan Smith (2005) · Doppler tomography of the Little Homunculus",
+            "url": "https://academic.oup.com/mnras/article/357/4/1330/1054180"
+          }
+        },
+        {
+          "id": "6",
+          "title": "Shadows longer than the dust clouds",
+          "text": "In ultraviolet light, Hubble picked up the glow of magnesium between the dusty lobes and the outer strands of nitrogen-rich gas. Thin dark streaks cross that glow. Clumps of dust on the surface of a lobe block ultraviolet light from the stars, casting long shadows into the gas beyond.",
+          "source": {
+            "title": "ESA/Hubble · heic1912a",
+            "url": "https://esahubble.org/images/heic1912a/"
+          }
+        }
+      ]
+    },
+    "hourglass-nebula": {
+      "name": "Engraved Hourglass Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Engraved_Hourglass_Nebula",
+      "introduction": "is a young planetary nebula about 8,000 light-years away in Musca. Fine patterns run across the walls of its two cups as if someone had etched them into glass. Its catalogue name is MyCn 18.",
+      "image": {
+        "file": "hourglass-nebula.avif",
+        "width": 600,
+        "height": 596,
+        "alt": "Ridges of orange gas curl around a blue-green ring at the waist of an hourglass.",
+        "caption": "Hubble · visible light · released 1996",
+        "credit": "Raghvendra Sahai and John Trauger (JPL), the WFPC2 science team, and NASA/ESA. Visible light, released 1996. Scaled to 600 × 596 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · opo9607a",
+          "url": "https://esahubble.org/images/opo9607a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "From three rings to two cups",
+          "text": "Early views showed a little ring between two larger ones. Hubble resolved their edges into the curved walls of an hourglass. Astronomers separated the glow of nitrogen, hydrogen and oxygen to trace the fine markings that give the nebula its name.",
+          "source": {
+            "title": "ESA/Hubble · opo9607a",
+            "url": "https://esahubble.org/images/opo9607a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A place on a record sleeve",
+          "text": "Annie Jump Cannon and Margaret Mayall found the nebula while extending a catalogue of stars. Decades later it reached a different audience. A modified view of the Hourglass appeared on the cover of Pearl Jam’s album Binaural in 2000."
+        }
+      ]
+    },
+    "thors-helmet": {
+      "name": "Thor’s Helmet",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_2359",
+      "introduction": "is a wind-blown bubble in Canis Major, about 16,000 light-years away at the distance of WR 7. The star has swept up hundreds of times the Sun’s mass in glowing gas. The nebula is also called NGC 2359.",
+      "image": {
+        "file": "thors-helmet.avif",
+        "width": 597,
+        "height": 600,
+        "alt": "A blue bubble of gas with bright curved edges in a field of stars.",
+        "caption": "ESO · Very Large Telescope · 2012",
+        "credit": "ESO/B. Bailleul. Delivered at 597 × 600 in AVIF.",
+        "source": {
+          "title": "ESO · Thor’s Helmet",
+          "url": "https://www.eso.org/public/images/eso1238a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Where the helmet came from",
+          "text": "Most of the gas was already drifting between the stars when the wind from WR 7 swept through it. Some of it carries the chemical traces of nuclear reactions inside the star. A nearby molecular cloud may have helped bend the bubble into its unusual shape."
+        }
+      ]
+    },
+    "m1-67": {
+      "name": "M1-67",
+      "wikipedia": "https://en.wikipedia.org/wiki/M1-67",
+      "introduction": "is a shell of knots around the runaway star WR 124, about 21,000 light-years away in Sagitta. Paul Merrill discovered both the star and the cloud in 1938. The cloud is also called Merrill’s Star Nebula.",
+      "image": {
+        "file": "m1-67.avif",
+        "width": 572,
+        "height": 600,
+        "alt": "A bright star surrounded by a mottled red and yellow cloud of knots.",
+        "caption": "Hubble · visible light · released 1998",
+        "credit": "Yves Grosdidier (University of Montreal and Observatoire de Strasbourg), Anthony Moffat (Universitie de Montreal), Gilles Joncas(Universite Laval), Agnes Acker (Observatoire de Strasbourg), and NASA/ESA. Visible light, released 1998. Scaled to 572 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · opo9838a",
+          "url": "https://esahubble.org/images/opo9838a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A knotty wind",
+          "text": "The star is racing through the gas between stars. Its wind piles up against that gas and drives a curved shock ahead of it. Closer to the star, the gas has broken up into knots that give the shell its mottled appearance."
+        }
+      ]
+    },
+    "stingray-nebula": {
+      "name": "Stingray Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Stingray_Nebula",
+      "introduction": "is a planetary nebula in Ara, roughly 18,000 light-years away. Within a human lifetime, astronomers watched it light up and then fade. The star SAO 244567 sits at the center of this tiny nebula, also called Hen 3-1357.",
+      "image": {
+        "file": "stingray-nebula.avif",
+        "width": 598,
+        "height": 600,
+        "alt": "The Stingray’s bright blue shells and winglike edges in 1996, before it faded.",
+        "caption": "Hubble · visible light · released 2020",
+        "credit": "NASA, ESA, B. Balick (University of Washington), M. Guerrero (Instituto de Astrofísica de Andalucía), and G. Ramos-Larios (Universidad de Guadalajara). Visible light, released 2020. Scaled to 598 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic2020b",
+          "url": "https://esahubble.org/images/heic2020b/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A thousandfold change",
+          "text": "Between 1996 and 2016, the light from glowing oxygen fell to about a thousandth of its former brightness. The crisp blue shells in the center grew hard to see, and the edges that gave the Stingray its shape all but disappeared.",
+          "source": {
+            "title": "NASA · Hubble captures the fading Stingray",
+            "url": "https://science.nasa.gov/missions/hubble/hubble-captures-unprecedented-fading-of-stingray-nebula/"
+          }
+        }
+      ]
+    },
+    "v838-monocerotis-light-echo": {
+      "name": "V838 Monocerotis Light Echo",
+      "wikipedia": "https://en.wikipedia.org/wiki/V838_Monocerotis",
+      "source": {
+        "title": "ESA/Hubble · heic0405a",
+        "url": "https://esahubble.org/images/heic0405a/"
+      },
+      "introduction": "is the glow of a 2002 outburst reflected by dust about 20,000 light-years away in Monoceros. The widening rings around V838 Monocerotis trace the path of a flash of light through an older cloud.",
+      "image": {
+        "file": "v838-monocerotis-light-echo.avif",
+        "width": 548,
+        "height": 600,
+        "alt": "Copper-colored whorls of dust lit around a red star in February 2004.",
+        "caption": "Hubble · visible light · released 2004",
+        "credit": "NASA, the Hubble Heritage Team (AURA/STScI) and ESA. Visible light, released 2004. Scaled to 548 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · heic0405a",
+          "url": "https://esahubble.org/images/heic0405a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The long way home",
+          "text": "The first light we saw traveled straight from the star to Earth. Light that bounced off dust took a longer route. As the months went by, light arriving by ever longer routes picked out new parts of the cloud, giving the impression of a rapidly expanding shell.",
+          "source": {
+            "title": "Wikipedia · V838 Monocerotis",
+            "url": "https://en.wikipedia.org/wiki/V838_Monocerotis#Light_echo"
+          }
+        }
+      ]
+    },
+    "sher-25-nebula": {
+      "name": "Sher 25 Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sher_25",
+      "introduction": "is a ring with two streams of gas around a blue supergiant about 17,700 light-years away in Carina. Its shape recalls the rings around Supernova 1987A in the Large Magellanic Cloud.",
+      "image": {
+        "file": "sher-25-nebula.avif",
+        "width": 591,
+        "height": 600,
+        "alt": "Sher 25 sits above and left of the bright cluster, inside a small tilted ring.",
+        "caption": "Hubble · Sher 25 above and left of the cluster · 1999",
+        "credit": "Wolfgang Brandner (JPL/IPAC), Eva K. Grebel (University of Washington), You-Hua Chu (University of Illinois Urbana-Champaign), and NASA. Delivered at 591 × 600 in AVIF.",
+        "source": {
+          "title": "NASA · Sher 25 in the field of NGC 3603",
+          "url": "https://science.nasa.gov/asset/hubble/nebula-ngc-3603-shows-life-cycle-of-stars/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two speeds in one outflow",
+          "text": "The ring around Sher 25 widens at about 20 kilometers a second. One of the filaments that sticks out on either side races away at about 83 kilometers a second. The gas is rich in nitrogen, a clue that it came from inside the star.",
+          "source": {
+            "title": "Brandner et al. (1997) · The ring around Sher 25",
+            "url": "https://doi.org/10.1086/310460"
+          }
+        }
+      ]
+    },
+    "pistol-nebula": {
+      "name": "Pistol Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Pistol_Nebula",
+      "introduction": "is a cloud of gas thrown off by the Pistol Star in Sagittarius, about 27,000 light-years away near the center of the Milky Way. The star takes its name from the shape of the cloud as it first appeared to radio astronomers.",
+      "image": {
+        "file": "pistol-nebula.avif",
+        "width": 596,
+        "height": 600,
+        "alt": "A brilliant white star inside a ragged pink shell among the stars of the Galactic center.",
+        "caption": "Hubble · near infrared · released 1997",
+        "credit": "Don F. Figer (UCLA), and NASA/ESA. Near infrared, released 1997. Scaled to 596 × 600 and converted to AVIF.",
+        "source": {
+          "title": "ESA/Hubble · opo9733a",
+          "url": "https://esahubble.org/images/opo9733a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The neighbors light it up",
+          "text": "Two roughly rectangular shells surround the star, one about twice as wide as the other. The hot stars of the nearby Quintuplet cluster help light up the far side of the cloud. Their winds may even have slowed some of the gas.",
+          "source": {
+            "title": "Figer et al. (1999) · Infrared observations of the Pistol Nebula",
+            "url": "https://arxiv.org/abs/astro-ph/9906479"
           }
         }
       ]

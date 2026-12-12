@@ -4,12 +4,21 @@ import { Vector3 } from 'three'
 import manifestRaw from './data/overlays/nebulae/manifest.json?raw'
 import payloadRaw from './data/overlays/nebulae/objects.json?raw'
 import compactPayloadRaw from './data/overlays/compact-remnants/objects.json?raw'
+import objectLinks from './data/object-links.json'
 import compactInfo from './data/compact-object-info.json'
 import { equatorialToGalacticPc, type Star } from './catalog-model'
 import { galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor } from './astronomy'
 import { decodeNebulaMask, parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-overlay-model'
 import { detailPuffCount, generateNebulaDust, generateNebulaPuffs, nebulaBasis, nebulaExposure, packNebulaInstances, puffSource, seededRandom } from './nebula-layer'
+import { nebulaObjects } from './nebula-objects'
+import { nebulaReferenceInBand, shownInBand, WAVELENGTH_BANDS } from './wavelength-vision'
 
+const stellarOutflows = [
+  'ring-nebula', 'twin-jet-nebula', 'red-rectangle-nebula', 'cats-eye-nebula', 'egg-nebula',
+  'wr-104-pinwheel', 'ant-nebula', 'crescent-nebula', 'ngc-2392', 'butterfly-nebula',
+  'calabash-nebula', 'southern-crab-nebula', 'homunculus-nebula', 'hourglass-nebula', 'thors-helmet',
+  'm1-67', 'stingray-nebula', 'v838-monocerotis-light-echo', 'sher-25-nebula', 'pistol-nebula',
+]
 const manifest = parseNebulaOverlayManifest(manifestRaw)
 const nebulae = parseNebulaOverlayPayload(JSON.parse(payloadRaw), manifest)
 const byId = (id: string) => nebulae.find((nebula) => nebula.id === id)!
@@ -42,8 +51,8 @@ describe('nebula overlay data', () => {
       ['pleiades-nebula', 'reflection_nebula'],
       ['orion-nebula', 'hii_region'],
     ])
-    expect(nebulae).toHaveLength(125)
-    expect(manifest.counts).toEqual({ reflection_nebula: 59, hii_region: 30, planetary_nebula: 16, supernova_remnant: 20 })
+    expect(nebulae).toHaveLength(145)
+    expect(manifest.counts).toEqual({ reflection_nebula: 65, hii_region: 36, planetary_nebula: 24, supernova_remnant: 20 })
     expect(byId('sh-2-216').type).toBe('planetary_nebula')
   })
 
@@ -68,7 +77,7 @@ describe('nebula overlay data', () => {
   it('keeps every census nebula within 1 sigma of 2000 ly and at least 5 arcmin across', () => {
     const cutoffPc = 2000 / LIGHT_YEARS_PER_PARSEC
     // Showcases, the remnants of supernovae with recorded dates, the most important far nebulae and landmark H II regions lie beyond the census.
-    const showcases = ['orion-nebula', 'crab-nebula', 'rcw-86', 'rx-j1713-3946', 'sn-1006', 'pa-30', 'tychos-supernova-remnant',
+    const showcases = [...stellarOutflows, 'orion-nebula', 'crab-nebula', 'rcw-86', 'rx-j1713-3946', 'sn-1006', 'pa-30', 'tychos-supernova-remnant',
       'keplers-supernova-remnant', 'cassiopeia-a', 'sn-1987a', 'lagoon-nebula', 'trifid-nebula', 'eagle-nebula', 'omega-nebula',
       'rosette-nebula', 'carina-nebula', 'north-america-nebula', 'veil-nebula', 'tarantula-nebula', 'simeis-147', 'ic-443', 'puppis-a', 'w44',
       'g1-9p0-3', 'w50', '3c-58', 'w49a', 'w51', 'cygnus-x', 'rcw-49', 'heart-nebula', 'soul-nebula', 'sh-2-106']
@@ -131,7 +140,71 @@ describe('nebula overlay data', () => {
   })
 })
 
+it('links the nebulae and their stars to Wikipedia in the selected-object Links row', () => {
+  const links = objectLinks.objects as Record<string, { wikipedia?: string }>
+  for (const id of [...stellarOutflows, 'helix-nebula', 'wr-7', 'wr-104-a', 'wr-104-b', 'wr-124', 'wr-136',
+    'eta-carinae-a', 'eta-carinae-b', 'sher-25', 'pistol-star', 'v838-monocerotis', 'v838-monocerotis-component-b']) {
+    expect(links[id]?.wikipedia, id).toBeTruthy()
+  }
+  expect(links['hourglass-nebula']?.wikipedia).toBe('Engraved Hourglass Nebula')
+})
+
+describe('modeled extent object labels', () => {
+  it('disables empty models and defers loading a linked pulsar until labels are enabled', async () => {
+    const loads: string[] = []
+    const load = async (id: string) => {
+      loads.push(id)
+      return JSON.parse(compactPayloadRaw).objects as Star[]
+    }
+    expect(nebulaObjects(byId('veil-nebula'), nebulae, load)).toBeNull()
+    const resolve = nebulaObjects(byId('crab-nebula'), nebulae, load)
+    expect(loads).toEqual([])
+    const objects = await resolve!()
+    expect(loads).toEqual(['compact-remnants'])
+    expect(objects.map((o) => o.name)).toEqual(['Crab Pulsar'])
+  })
+
+  it('maps pillar tips and sky positions into the same local axes as the card', async () => {
+    const objects = (id: string) => nebulaObjects(byId(id), [], async () => [])!()
+    const eagle = await objects('eagle-nebula')
+    const [north, east, depth] = byId('eagle-nebula').nebula!.shape.pillars!.columns[0]!.points.at(-1)!
+    expect(eagle.find((o) => o.name === 'Pillar 1')!.position.toArray()).toEqual([depth, north, -east])
+    const [a, b] = await objects('w51')
+    expect(a!.position.z).toBeLessThan(0)
+    expect(b!.position.z).toBe(-a!.position.z)
+    const [iris] = await objects('iris-nebula')
+    expect(iris!.name).toBe('HD 200775')
+    expect(iris!.position.length()).toBeLessThan(0.01)
+  })
+})
+
 describe('nebula puff volumes', () => {
+  it('keeps the stellar outflows available in all seven bands and distinguishes reference shapes', () => {
+    for (const id of [...stellarOutflows, 'helix-nebula']) {
+      const nebula = byId(id)
+      for (const { id: band } of WAVELENGTH_BANDS) {
+        expect(shownInBand(nebula, band), `${id} in ${band}`).toBe(true)
+        const puffs = generateNebulaPuffs(nebula, sun, 16, band)
+        expect(puffs.count).toBe(16)
+        expect(puffs.centers.every(Number.isFinite) && puffs.shapes.every(Number.isFinite)).toBe(true)
+      }
+      expect(nebulaReferenceInBand(nebula, 'visible')).toBe(false)
+      expect(nebulaReferenceInBand(nebula, 'gamma')).toBe(true)
+    }
+    expect(nebulaReferenceInBand(byId('pistol-nebula'), 'radio')).toBe(false)
+    expect(nebulaReferenceInBand(byId('egg-nebula'), 'radio')).toBe(true)
+    expect(shownInBand(byId('pleiades-nebula'), 'gamma')).toBe(false)
+  })
+
+  it('keeps a hole in the Ring and places the light echo on an equal-delay surface', () => {
+    const ring = byId('ring-nebula')
+    const [, major, minor] = ring.nebula!.shape.semi_axes_pc
+    const rim = localOffsets(ring, (near) => generateNebulaPuffs(near, sun))
+    expect(Math.min(...rim.map(([, u, v]) => Math.hypot(u / major, v / minor)))).toBeGreaterThan(0.5)
+    const echo = localOffsets(byId('v838-monocerotis-light-echo'), (near) => generateNebulaPuffs(near, sun))
+    for (const [d, u, v] of echo) expect(Math.hypot(d, u, v) + d).toBeCloseTo(2 / LIGHT_YEARS_PER_PARSEC, 3)
+  })
+
   it('builds an orthonormal sky basis around the line of sight', () => {
     const center = galacticToWorld(byId('orion-nebula'))
     const basis = nebulaBasis(center, sun, 30)
@@ -360,6 +433,15 @@ describe('nebula puff volumes', () => {
     expect(target.shapes[1]).toBeCloseTo(0.5 * first.shapes[1]!)
     expect(target.shapes.subarray(2, 4)).toEqual(first.shapes.subarray(2, 4))
     expect(target.shapes.subarray(half * 4, half * 4 + 4)).toEqual(second.shapes.subarray(0, 4))
+    // Sparse visibility must keep the original volume rows, including row zero.
+    const seed = first.shapes[3]
+    packNebulaInstances([
+      { puffs: first, count: half, radiusScale: 2, alphaScale: 0.5, volumeIndex: 0 },
+      { puffs: second, count: 1, radiusScale: 1, alphaScale: 1, volumeIndex: 17 },
+    ], target)
+    expect(target.shapes[half * 4 - 1]).toBe(0)
+    expect(target.shapes[half * 4 + 3]).toBe(17)
+    expect(first.shapes[3]).toBe(seed)
     expect(packNebulaInstances([], target)).toBe(0)
   })
 
@@ -387,7 +469,7 @@ describe('nebula puff volumes', () => {
   })
 
   it('generates any prefix of a nebula identically', () => {
-    for (const id of ['crab-nebula', 'vela-supernova-remnant', 'orion-nebula', 'pleiades-nebula']) {
+    for (const id of ['crab-nebula', 'vela-supernova-remnant', 'orion-nebula', 'pleiades-nebula', ...stellarOutflows]) {
       const full = generateNebulaPuffs(byId(id), sun)
       const prefix = generateNebulaPuffs(byId(id), sun, 16)
       expect(prefix.count, id).toBe(16)

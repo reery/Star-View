@@ -129,6 +129,10 @@
                             <div id="metallicity-row" class="stellar-property metallicity-row"><dt id="metallicity-label">Metallicity</dt><dd><button id="metallicity-toggle" class="object-type-toggle" type="button" aria-controls="metallicity-card" aria-expanded="false" aria-describedby="metallicity"><span id="metallicity"></span></button><span id="metallicity-source-tooltip" class="tooltip mass-metric-tooltip" role="tooltip" hidden></span></dd></div>
                             <div class="stellar-property"><dt><button type="button" class="mass-metric-help" data-glossary-term="age">Age</button></dt><dd id="age"></dd></div>
                             <div id="magnitude-row" class="stellar-property magnitude-row"><dt><span>Absolute mag. (V)</span><span id="apparent-mag-label">Apparent mag. (V)</span></dt><dd><button id="magnitude-toggle" class="object-type-toggle" type="button" aria-controls="magnitude-card" aria-expanded="false" aria-describedby="absolute-mag apparent-mag"><span id="absolute-mag"></span><span id="apparent-mag" title="Earth-view catalog V magnitude; a snapshot, not current variable-star photometry."></span></button></dd></div>
+                            <div class="system-magnitudes" hidden><dt>System · U / B</dt><dd id="system-mag-UB"></dd></div>
+                            <div class="system-magnitudes" hidden><dt>System · R / I</dt><dd id="system-mag-RI"></dd></div>
+                            <div class="system-magnitudes" hidden><dt>System · J / H / K</dt><dd id="system-mag-JHK"></dd></div>
+                            <div class="system-magnitudes" hidden><dt>System · L / M</dt><dd id="system-mag-LM"></dd></div>
                             <div id="infrared-magnitude-row" class="stellar-property" hidden><dt id="infrared-magnitude-label"></dt><dd id="infrared-magnitude"></dd></div>
                             <div id="band-value-row" hidden><dt></dt><dd id="band-value"></dd></div>
                             <div id="parent-remnant-row" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="supernova_remnant">Supernova remnant</button></dt><dd><button id="parent-remnant" class="object-type-toggle" type="button"></button></dd></div>
@@ -151,7 +155,8 @@
                             <div class="compact-property" hidden><dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Detection</button><span id="detection-method-term" class="tooltip mass-metric-tooltip" role="tooltip">How astronomers found the object or worked out what it is.</span></dt><dd id="detection-method"></dd></div>
                             <div class="compact-property" hidden><dt>Source</dt><dd><a id="compact-source" target="_blank" rel="noreferrer"></a></dd></div>
                             <div class="nebula-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="apparent-size">Apparent size</button></dt><dd id="nebula-angular-size"></dd></div>
-                            <div class="nebula-property" hidden><dt>Modeled extent</dt><dd id="nebula-extent"></dd></div>
+                            <div id="nebula-row" class="nebula-property" hidden><dt>Modeled extent</dt><dd><button id="nebula-toggle" class="object-type-toggle" type="button" aria-controls="nebula-card" aria-expanded="false" aria-describedby="nebula-extent"><span id="nebula-extent"></span></button></dd></div>
+                            <div id="nebula-model-row" class="nebula-property" hidden><dt>Drawn as</dt><dd id="nebula-model"></dd></div>
                             <div id="nebula-illumination-row" class="nebula-property" hidden><dt>Illuminated by</dt><dd id="nebula-illumination"></dd></div>
                             <div class="remnant-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="age">Age</button></dt><dd id="remnant-age"></dd></div>
                             <div id="remnant-neutron-star-row" class="remnant-property" hidden><dt><button id="remnant-compact-label" type="button" class="mass-metric-help" data-glossary-term="neutron_star">Neutron star</button></dt><dd><button id="remnant-neutron-star" class="object-type-toggle" type="button"></button><span id="remnant-neutron-star-missing" class="missing-value" hidden></span></dd></div>
@@ -369,6 +374,32 @@
                   <p>Temperature ratios use kelvin: 2× means twice the absolute temperature.</p>
                   <a href="https://asd.gsfc.nasa.gov/archive/mwmw/mmw_bbody.html" target="_blank" rel="noreferrer">NASA: radiation laws ↗</a> · <a href="https://arxiv.org/abs/1510.07674" target="_blank" rel="noreferrer">IAU: nominal solar constants ↗</a>
                 </details>
+              </div>
+            </section>
+            <section id="nebula-card" class="dock-card object-type-card" aria-labelledby="nebula-heading" data-scene-obstacle hidden>
+              <div class="panel-heading">
+                <h2 id="nebula-heading">Modeled extent</h2>
+                <button id="nebula-objects" class="panel-lock" type="button" disabled aria-label="Show nearby objects" aria-pressed="false" aria-controls="nebula-labels" title="Show nearby objects"></button>
+                <button id="nebula-lock" class="panel-lock" type="button" aria-label="Keep modeled extent open" aria-pressed="false"><span id="nebula-lock-icon"></span></button>
+                <button id="nebula-close" class="panel-lock" type="button" aria-label="Close modeled extent card"><span id="nebula-close-icon"></span></button>
+              </div>
+              <div class="mass-body card-scroll-content">
+                <div class="planet-globe-frame">
+                  <canvas id="nebula-view" role="img" tabindex="0"></canvas>
+                  <svg id="nebula-labels" aria-label="Nearby objects"></svg>
+                  <span id="nebula-scale"></span>
+                  <button id="nebula-reset" class="panel-lock" type="button" aria-label="Reset 3D view" title="Reset 3D view"></button>
+                </div>
+                <dl class="nebula-dimensions">
+                  <div><dt>Major axis</dt><dd id="nebula-major"></dd></div>
+                  <div><dt>Minor axis</dt><dd id="nebula-minor"></dd></div>
+                  <div><dt>Depth</dt><dd id="nebula-depth"></dd></div>
+                </dl>
+                <div id="nebula-bands" class="wavelength-bands" role="group" aria-label="Nebula wavelength">
+                  <div id="nebula-spectrum" class="wavelength-spectrum" aria-hidden="true"></div>
+                </div>
+                <div class="range-heading" aria-live="polite"><strong id="nebula-band-name"></strong><output id="nebula-band-range"></output></div>
+                <p id="nebula-band-note"></p>
               </div>
             </section>
             <section id="luminosity-card" class="dock-card object-type-card luminosity-card" aria-labelledby="luminosity-heading" data-scene-obstacle hidden>
@@ -1187,10 +1218,15 @@
                 <div class="panel-heading wavelength-heading">
                   <h2 id="wavelength-heading">Wavelength vision</h2>
                   <button id="wavelength-boost" class="panel-lock" type="button" aria-label="Increase visibility of faint sources outside visible light" title="Increase visibility of faint sources outside visible light" aria-pressed="false"><span id="wavelength-boost-icon"></span></button>
-                  <button id="wavelength-lock" class="panel-lock" type="button" aria-label="Keep Wavelength vision open" aria-pressed="false"><span id="wavelength-lock-icon"></span></button>
+                  <button id="wavelength-telescope" class="panel-lock" type="button" aria-label="Telescope colors: show each band from blue to red, as in space telescope images" title="Telescope colors: show each band from blue to red, as in space telescope images" aria-pressed="false"><span id="wavelength-telescope-icon"></span></button>
+                  <button id="wavelength-lock"class="panel-lock" type="button" aria-label="Keep Wavelength vision open" aria-pressed="false"><span id="wavelength-lock-icon"></span></button>
                   <button id="wavelength-close" class="panel-lock" type="button" aria-label="Close wavelength vision card"><span id="wavelength-close-icon"></span></button>
                 </div>
                 <div class="filter-controls card-scroll-content">
+                  <div id="wavelength-telescope-key" hidden>
+                    <div id="wavelength-telescope-ramp" class="wavelength-telescope-ramp" aria-hidden="true"></div>
+                    <div class="range-bounds"><span>Shorter wavelengths in the band</span><span>Longer wavelengths in the band</span></div>
+                  </div>
                   <div>
                     <div id="wavelength-spectrum" class="wavelength-spectrum" aria-hidden="true"></div>
                     <div id="wavelength-bands" class="wavelength-bands" role="group" aria-label="Wavelength band"></div>
@@ -1246,6 +1282,7 @@
                 </div>
                 <div id="tools-body" class="filter-controls card-scroll-content orbit-tool"></div>
                 <div id="tools-telescope-body" class="filter-controls card-scroll-content orbit-tool telescope-tool" hidden></div>
+                <div id="tools-builder-body" class="filter-controls card-scroll-content orbit-tool star-builder" hidden></div>
               </section>
               <section id="spaceship-panel" class="dock-card spaceship-card" aria-labelledby="spaceship-heading" data-scene-obstacle hidden>
                 <div class="panel-heading spaceship-heading">
@@ -1383,7 +1420,7 @@
                     <div><dt>License</dt><dd>MIT</dd></div>
                     <div><dt>Sky image</dt><dd><a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noreferrer">ESO/S. Brunier</a><br><span class="attribution-note">resized and dimmed · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></span></dd></div>
                     <div><dt>Wavelength skies</dt><dd>Fermi LAT (NASA) · ROSAT, Snowden et al. 1997 · IRIS, Miville-Deschênes &amp; Lagache 2005 · 408 MHz, Haslam et al. 1982 · CO, Dame et al. 2001<br><span class="attribution-note">via <a href="https://skyview.gsfc.nasa.gov" target="_blank" rel="noreferrer">NASA SkyView</a> · resampled and stretched</span></dd></div>
-                    <div><dt>Catalog updated</dt><dd><time datetime="2026-12-10">10 December 2026</time></dd></div>
+                    <div><dt>Catalog updated</dt><dd><time datetime="2026-12-12">12 December 2026</time></dd></div>
                     <div><dt>Build date</dt><dd><time datetime="%BUILD_DATE_ISO%">%BUILD_DATE%</time></dd></div>
                     <div><dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="catalog-epoch-tooltip">Position reference epoch</button><span id="catalog-epoch-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Catalog positions use the year 2000 as their reference time.</span></dt><dd id="catalog-epoch">J2000.0</dd></div>
                     <div><dt>Version</dt><dd>%APP_VERSION%</dd></div>
@@ -1451,6 +1488,7 @@
       <p id="tools-menu-title" class="tools-menu-title">Tools</p>
       <button id="tools-menu-orbit" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-orbit-icon"></span>Binary star orbit</button>
       <button id="tools-menu-telescope" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-telescope-icon"></span>Telescope and eyepiece</button>
+      <button id="tools-menu-builder" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-builder-icon"></span>Star builder</button>
     </div>
     <div id="scene-context-backdrop" class="saved-view-context-backdrop" aria-hidden="true" hidden></div>
     <div id="scene-context-menu" class="saved-view-context-menu" role="menu" aria-label="Object actions" tabindex="-1" hidden>

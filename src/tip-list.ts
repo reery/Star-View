@@ -52,6 +52,17 @@ export const TIPS: readonly Tip[] = [
     },
   },
   {
+    id: 'nebula-extent', feature: 'nebula-extent', level: 'novice',
+    // The row sits in the Specs tab, which may be closed; it is hidden for objects without a modeled shape.
+    when: () => usable('#object-specs-toggle') && query('#nebula-row')?.hidden === false,
+    text: 'Turn {selected} around in 3D: its [Modeled extent] shows its shape and depth.',
+    step: {
+      title: 'Modeled extent',
+      body: 'A 3D model of the *nebula* at its true size. Drag to turn it, compare its axes and see how it looks in other *wavelengths*.',
+      target: '#nebula-toggle', avoid: '#selected-object-card', ...opening('#object-specs-toggle'),
+    },
+  },
+  {
     id: 'solar-system', feature: 'solar-system', level: 'novice', select: 'sun',
     text: 'The {sun} has eight *planets*, each with a card of its own.',
     step: {

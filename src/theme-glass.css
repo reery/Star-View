@@ -102,10 +102,21 @@
   :root[data-theme="glass"] :is(.object-card-footer > .object-section-button, .planet-heading .planet-section-button, .panel-heading .distance-reference-button), :root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle)::after { transition: none; }
 }
 
-/* Glossary topics are faint grey bars like closed tiles, warmed faintly amber while open. They stay pinned over the terms
-   scrolling beneath them, so their dark tint is nearly opaque. */
-:root[data-theme="glass"] .glossary-group-heading { background: #1c1d1fec; border-bottom-color: #ffffff1a; }
-:root[data-theme="glass"] .glossary-group[open] > .glossary-group-heading { background: linear-gradient(90deg, #e7a05b1f, #e7a05b0a 50%, #e7a05b03), #191a1ceb; }
+/* Sidebar groups (Glossary, Top lists) are glass bands. A closed group has nothing beneath it, so its faint sheen, fading from the
+   left, lets the card's blurred sky show through. An open group is warmed amber and lit at its left edge like a section heading.
+   It stays pinned over the terms scrolling beneath it and frosts them, like the Objects table's sticky header. */
+:root[data-theme="glass"] .glossary-group-heading { background: linear-gradient(90deg, #ffffff0a, #ffffff00 70%); border-bottom-color: #ffffff12; transition: background-color 160ms ease-out; }
+:root[data-theme="glass"] .glossary-group-heading > svg { color: var(--muted); }
+:root[data-theme="glass"] .glossary-group[open] > .glossary-group-heading {
+  color: #f3cf98;
+  background: linear-gradient(#f0b878b3, #f0b878b3) left / 1px 100% no-repeat, linear-gradient(90deg, #e7a05b29, #e7a05b0a 60%, #e7a05b00), #ffffff05;
+  border-bottom-color: #ffffff1a;
+  -webkit-backdrop-filter: blur(14px) brightness(0.7);
+  backdrop-filter: blur(14px) brightness(0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="glass"] .glossary-group:not([open]) > .glossary-group-heading:hover { background-color: #ffffff0a; }
+}
 
 /* The selected item in a sidebar (Glossary, Constellations, Top lists, Graphs) lights up like an open tab, from its left edge. */
 :root[data-theme="glass"] .glossary-term[aria-current="true"] { background: linear-gradient(90deg, #e7a05b4d, #e7a05b14 55%, #e7a05b00); }

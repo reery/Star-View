@@ -18,6 +18,7 @@ export interface InfoParagraph {
   text: string
   label?: string
   source?: InfoSource
+  citation?: InfoSource
 }
 
 export interface ObjectInfo {
@@ -41,6 +42,14 @@ function sourceLink(source: InfoSource): HTMLAnchorElement {
   return link
 }
 
+function sourceMarker(source: InfoSource, subject: string): HTMLAnchorElement {
+  const link = sourceLink(source)
+  link.className = 'planet-info-source'
+  link.setAttribute('aria-label', `Source for ${subject}: ${source.title}`)
+  link.textContent = '↗'
+  return link
+}
+
 export type InfoInline = (text: string) => (string | Node)[]
 
 function infoParagraph(paragraph: InfoParagraph, inline?: InfoInline): HTMLParagraphElement {
@@ -55,6 +64,7 @@ function infoParagraph(paragraph: InfoParagraph, inline?: InfoInline): HTMLParag
     element.append(label, ' ')
   }
   element.append(...(inline ? inline(paragraph.text) : [paragraph.text]))
+  if (paragraph.citation) element.append(sourceMarker(paragraph.citation, paragraph.label ?? 'introduction'))
   return element
 }
 
@@ -100,13 +110,7 @@ export function renderObjectInfoContent(container: HTMLElement, info: ObjectInfo
     heading.className = 'card-subgroup-heading'
     heading.textContent = entry.title
     section.setAttribute('aria-labelledby', heading.id)
-    if (entry.source) {
-      const link = sourceLink(entry.source)
-      link.className = 'planet-info-source'
-      link.setAttribute('aria-label', `Source for ${entry.title}: ${entry.source.title}`)
-      link.textContent = '↗'
-      heading.append(link)
-    }
+    if (entry.source) heading.append(sourceMarker(entry.source, entry.title))
     section.append(heading, ...entry.paragraphs.map((paragraph) => infoParagraph(paragraph, inline)))
     if (entry.image) section.append(infoFigure(entry.image))
     container.append(section)

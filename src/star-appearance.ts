@@ -1,4 +1,4 @@
-import { AdditiveBlending, CanvasTexture, CustomBlending, LessDepth, NoBlending, OneFactor, OneMinusSrcAlphaFactor, PointsMaterial, ShaderChunk, SRGBColorSpace } from 'three'
+import { AdditiveBlending, CanvasTexture, CustomBlending, LessDepth, NoBlending, OneFactor, OneMinusSrcAlphaFactor, PointsMaterial, ShaderChunk, SRGBColorSpace, type Texture } from 'three'
 import {
   STAR_CORE_FULL_STRENGTH_DISTANCE_PC, STAR_CORE_MIN_DIAMETER_PX, STAR_CORE_MIN_VIEW_SCALE,
   STAR_CORE_VIEW_DISTANCE_FALLOFF_POWER,
@@ -6,6 +6,7 @@ import {
   starCoreShape,
 } from './viewer-primitives'
 import type { Star } from './catalog-model'
+import { GAS_DEPTH_SCALE, OFFSCREEN_DEPTH_RANGE } from './nebula-layer'
 
 export type StarStyle = 'exaggerated' | 'realistic'
 export const STAR_STYLES: readonly StarStyle[] = ['exaggerated', 'realistic']
@@ -96,6 +97,8 @@ export function createStarAppearance(starViewDistance: { value: number }, select
   // Only the map switches to realistic stars; the distance card keeps the defaults.
   // A magnifying view gathers light like an aperture: zoom² more flux per star, while the sky's surface brightness stays.
   // Uncapped, very bright stars keep their full flux; the exposure then stands in for the eye adapting to them.
+  const gasMap = { value: null as Texture | null }
+  const gasEnabled = { value: false }
   const realism = {
     starRealism: { value: 0 }, starCrowdCoverage: { value: 1 }, starPixelRatio: { value: 1 }, starZoomGain: { value: 1 }, starFaintLift: { value: 0 },
     starBrightCap: { value: 1 }, starExposure: { value: 1 }, starMaxRadius: { value: PSF.maxRadius },
@@ -219,6 +222,24 @@ export function createStarAppearance(starViewDistance: { value: number }, select
       }
       }`,
     )
+    if (selectionEnabled) {
+      // The PSF's transparent wings cannot write depth. Compare each surviving
+      // fragment against the resolved gas in the same camera-space units.
+      Object.assign(shader.uniforms, { gasMap, gasEnabled })
+      shader.fragmentShader = `uniform sampler2D gasMap;
+        uniform bool gasEnabled;
+        ${shader.fragmentShader}`.replace('#include <premultiplied_alpha_fragment>', `
+          #include <premultiplied_alpha_fragment>
+          if (gasEnabled) {
+            ivec2 size = textureSize(gasMap, 0);
+            float depth = texelFetch(gasMap, ivec2(gl_FragCoord.xy * .5), 0).a;
+            if (depth < 1. && depth * ${OFFSCREEN_DEPTH_RANGE}.0 < 1. / gl_FragCoord.w) {
+              vec3 gas = texture2D(gasMap, gl_FragCoord.xy * .5 / vec2(size)).rgb;
+              gl_FragColor *= pow(1. - max(gas.r, max(gas.g, gas.b)), ${GAS_DEPTH_SCALE}.0);
+            }
+          }
+        `)
+    }
   }
   const haloCanvas = haloGlowCanvas()
   const haloContext = haloCanvas.getContext('2d')!
@@ -275,5 +296,9 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     starMaterial.depthWrite = !realistic
     starMaterial.alphaTest = realistic ? 0.002 : 0.2
   }
-  return { dotTexture, haloTexture, starMaterial, haloMaterial, setStyle, pixelRatio: realism.starPixelRatio, crowdCoverage: realism.starCrowdCoverage, zoomGain: realism.starZoomGain, faintLift: realism.starFaintLift, brightCap: realism.starBrightCap, exposure: realism.starExposure, maxRadius: realism.starMaxRadius, fade: realism.starFade }
+  const setResolvedGas = (texture: Texture | null) => {
+    gasMap.value = texture
+    gasEnabled.value = !!texture
+  }
+  return { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle, pixelRatio: realism.starPixelRatio, crowdCoverage: realism.starCrowdCoverage, zoomGain: realism.starZoomGain, faintLift: realism.starFaintLift, brightCap: realism.starBrightCap, exposure: realism.starExposure, maxRadius: realism.starMaxRadius, fade: realism.starFade }
 }

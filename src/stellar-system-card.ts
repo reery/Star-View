@@ -136,18 +136,32 @@ const terms = [
 function orbitDetails(orbit: StellarOrbit | undefined): HTMLElement {
   const list = document.createElement('dl')
   list.className = 'properties stellar-orbit-properties'
-  const format = (value: number | null | undefined, unit = '') => value === null || value === undefined ? 'Not available'
-    : `${value.toLocaleString('en-US', { maximumSignificantDigits: 6 })}${unit}`
-  const epochNumber = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 6, useGrouping: false })
-  const epoch = !orbit || orbit.periastronEpoch === null ? 'Not available'
-    : orbit.epochKind === 'Besselian year' ? `B${epochNumber(orbit.periastronEpoch)}`
-    : orbit.epochKind === 'Julian year' ? `J${epochNumber(orbit.periastronEpoch)}`
-    : orbit.epochKind === 'JD − 2400000' ? `JD ${epochNumber(orbit.periastronEpoch + 2400000)}`
-    : orbit.epochKind === 'MJD' ? `MJD ${epochNumber(orbit.periastronEpoch)}` : epochNumber(orbit.periastronEpoch)
-  const values = [orbit?.primary ?? 'Not available', orbit ? format(orbit.periodYears < 1 ? orbit.periodYears * 365.25 : orbit.periodYears, orbit.periodYears < 1 ? ' d' : ' yr') : 'Not available',
-    format(orbit?.semiMajorAxisAu, ' AU'), format(orbit?.eccentricity), format(orbit?.inclinationDeg, '°'), format(orbit?.nodeDeg, '°'),
-    epoch,
-    format(orbit?.argumentDeg, '°')]
+  // The card shows three significant figures; the tooltip keeps the published precision and uncertainty.
+  const format = (value: number | null | undefined, unit = '', digits = 6) => value === null || value === undefined ? 'Not available'
+    : `${value.toLocaleString('en-US', { maximumSignificantDigits: Math.max(digits, Math.floor(Math.log10(Math.abs(value))) + 1) })}${unit}`
+  const short = (value: number | null | undefined, unit = '') => format(value, unit, 3)
+  const epochText = (fractionDigits: number) => {
+    if (!orbit || orbit.periastronEpoch === null) return 'Not available'
+    const number = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: fractionDigits, useGrouping: false })
+    return orbit.epochKind === 'Besselian year' ? `B${number(orbit.periastronEpoch)}`
+      : orbit.epochKind === 'Julian year' ? `J${number(orbit.periastronEpoch)}`
+      : orbit.epochKind === 'JD' ? `JD ${number(orbit.periastronEpoch)}`
+      : orbit.epochKind === 'JD − 2400000' ? `JD ${number(orbit.periastronEpoch + 2400000)}`
+      : orbit.epochKind === 'MJD' ? `MJD ${number(orbit.periastronEpoch)}` : number(orbit.periastronEpoch)
+  }
+  const errors = orbit?.fitErrors
+  const asymmetric = ([minus, plus]: [number, number]) => ` +${plus}/−${minus}`
+  const periodText = (formatter: typeof short) => !orbit ? 'Not available'
+    : orbit.periodYears < 1 ? formatter(orbit.periodYears * 365.25, ' d') : formatter(orbit.periodYears, ' yr')
+  const inclination = orbit?.inclinationRangeDeg ? `${orbit.inclinationRangeDeg.join('–')}° (model)` : undefined
+  const shown = [orbit?.primary ?? 'Not available', periodText(short), short(orbit?.semiMajorAxisAu, ' AU'),
+    short(orbit?.eccentricity), inclination ?? short(orbit?.inclinationDeg, '°'), short(orbit?.nodeDeg, '°'), epochText(1), short(orbit?.argumentDeg, '°')]
+  const published = [shown[0], orbit?.periodDays !== undefined && orbit.periodErrorDays !== undefined
+    ? `${format(orbit.periodDays)} ± ${orbit.periodErrorDays} d` : periodText(format), format(orbit?.semiMajorAxisAu, ' AU'),
+    format(orbit?.eccentricity) + (errors ? ` ± ${errors.eccentricity}` : ''),
+    inclination ?? format(orbit?.inclinationDeg, '°'), format(orbit?.nodeDeg, '°'),
+    epochText(6) + (errors ? asymmetric(errors.periastronDays) + ' d' : ''),
+    format(orbit?.argumentDeg, '°') + (errors ? asymmetric(errors.argumentDeg) + '°' : '')]
   for (const [index, [id, label, detail]] of terms.entries()) {
     const row = document.createElement('div')
     row.dataset.orbitSpec = id
@@ -163,6 +177,8 @@ function orbitDetails(orbit: StellarOrbit | undefined): HTMLElement {
     tooltip.className = 'tooltip mass-metric-tooltip stellar-orbit-tooltip'
     tooltip.setAttribute('role', 'tooltip')
     tooltip.textContent = detail
+    if (published[index] !== shown[index]) tooltip.textContent += ` Full value: ${published[index]}.`
+    if (id === 'period' && orbit?.periodDays) tooltip.textContent += ` About ${short(orbit.periodYears, ' years')}.`
     if (id === 'axis' && orbit?.axisDerivation) tooltip.textContent += ' Converted from the published angular axis using the catalog parallax.'
     if (id === 'axis' && orbit?.axisSource) tooltip.textContent += ` Published physical axis at an adopted distance of ${orbit.axisSource.adoptedDistancePc} pc.`
     if (id === 'axis' && orbit?.axisModel) tooltip.textContent += ` Modelled, not measured. ${orbit.axisModel.scope}`
@@ -172,7 +188,7 @@ function orbitDetails(orbit: StellarOrbit | undefined): HTMLElement {
     help.setAttribute('aria-describedby', tooltip.id)
     term.append(help, tooltip)
     const value = document.createElement('dd')
-    value.textContent = values[index]!
+    value.textContent = shown[index]!
     if (id === 'axis' && orbit?.axisModel) value.className = 'unresolved-measurement'
     row.append(term, value)
     list.append(row)
@@ -180,15 +196,19 @@ function orbitDetails(orbit: StellarOrbit | undefined): HTMLElement {
   if (orbit) {
     const source = document.createElement('div')
     const label = document.createElement('dt')
-    label.textContent = 'Source'
+    label.textContent = orbit.additionalSources ? 'Sources' : 'Source'
     const value = document.createElement('dd')
-    const link = document.createElement('a')
-    link.href = orbit.sourceUrl
-    link.target = '_blank'
-    link.rel = 'noreferrer'
-    link.textContent = orbit.reference
-    link.title = `${orbit.catalog}${orbit.grade === 9 ? ' · photocenter solution' : orbit.grade === 8 ? ' · interferometric solution' : orbit.grade === 7 ? ' · incomplete orbital elements' : orbit.grade ? ` · orbit grade ${orbit.grade}/5 (1 definitive, 5 indeterminate)` : ''}`
-    value.append(link)
+    const references = [{ label: orbit.reference, url: orbit.sourceUrl }, ...orbit.additionalSources ?? []]
+    for (const [index, reference] of references.entries()) {
+      const link = document.createElement('a')
+      link.href = reference.url
+      link.target = '_blank'
+      link.rel = 'noreferrer'
+      link.textContent = reference.label
+      if (index) value.append(document.createElement('br'))
+      else link.title = `${orbit.catalog}${orbit.grade === 9 ? ' · photocenter solution' : orbit.grade === 8 ? ' · interferometric solution' : orbit.grade === 7 ? ' · incomplete orbital elements' : orbit.grade ? ` · orbit grade ${orbit.grade}/5 (1 definitive, 5 indeterminate)` : ''}`
+      value.append(link)
+    }
     source.append(label, value)
     list.append(source)
   }
@@ -258,8 +278,11 @@ export function renderStellarSystem(system: StarSystem, selectedId: string, colo
     if (!orbit) notice.textContent = 'Orbital elements are not available in the adopted sources.'
     else if (orbit.grade === 9) notice.textContent = 'Photocenter solution; the relative stellar axis is unavailable.'
     else if (!orbitHasPlaneGeometry(orbit)) notice.textContent = 'A complete relative orbit is not available for this pair.'
-    else if (!orbitHasGeometry(orbit)) notice.textContent = 'The orbit’s orientation on the sky is not available, so it is shown from above.'
+    else if (!orbitHasGeometry(orbit)) notice.textContent = orbit.inclinationRangeDeg
+      ? 'Top view. The tilt is estimated, but the node is uncertain.'
+      : 'The orbit’s orientation on the sky is not available, so it is shown from above.'
     else if (orbit.grade === 4 || orbit.grade === 5) notice.textContent = orbit.grade === 5 ? 'Orbit is poorly constrained (grade 5).' : 'Orbit is preliminary (grade 4).'
+    if (orbit?.additionalSources && orbit.scope) notice.textContent = `${notice.textContent} ${orbit.scope}`.trim()
     if (notice.textContent) details.append(notice)
   }
   for (const orbit of orbits) {

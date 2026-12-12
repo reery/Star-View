@@ -28,7 +28,8 @@ export function equatorialToGalacticPc(raDeg: number, decDeg: number, distancePc
   return { x_pc: x!, y_pc: y!, z_pc: z! }
 }
 
-export const NEBULA_SHAPE_KINDS = ['ellipsoid', 'blister', 'layers', 'shell', 'filaments', 'points'] as const
+export const CIRCUMSTELLAR_SHAPES = ['ring', 'double-shell', 'bipolar', 'hourglass', 'nested-hourglass', 'cones', 'spiral', 'echo', 'wind-shell', 'belt'] as const
+export const NEBULA_SHAPE_KINDS = ['ellipsoid', 'blister', 'layers', 'shell', 'filaments', 'points', ...CIRCUMSTELLAR_SHAPES] as const
 export type NebulaShapeKind = typeof NEBULA_SHAPE_KINDS[number]
 
 export interface NebulaShape {
@@ -384,6 +385,16 @@ export interface RawAstrometry {
   radial_velocity_ref: string | null
 }
 
+interface StellarModelSource {
+  status: 'model-derived'
+  reference: string
+  source_url: string
+  scope: string
+}
+
+type SolarRange = { min_solar: number; max_solar: number }
+type JupiterRange = { min_jupiter: number; max_jupiter: number }
+
 /** Observations whose passband or conditional scope prevents scalar adoption. */
 export interface StellarObservations {
   atmosphere_temperature?: {
@@ -395,36 +406,14 @@ export interface StellarObservations {
     source_url: string
     scope: string
   }
-  mass_range?: {
-    min_jupiter: number
-    max_jupiter: number
-    assumed_age_min_gyr: number
-    assumed_age_max_gyr: number
-    status: 'model-derived'
-    reference: string
-    source_url: string
-    scope: string
-  }
-  temperature_range?: {
-    min_k: number
-    max_k: number
-    summary: string
-    status: 'model-derived'
-    reference: string
-    source_url: string
-    scope: string
-  }
-  radius_range?: {
-    min_jupiter: number
-    max_jupiter: number
-    summary: string
-    status: 'model-derived'
-    reference: string
-    source_url: string
-    scope: string
-  }
+  mass_range?: StellarModelSource & (SolarRange | (JupiterRange & { assumed_age_min_gyr: number; assumed_age_max_gyr: number }))
+  temperature_range?: StellarModelSource & { min_k: number; max_k: number; summary: string; spectral_class?: string }
+  // An opaque wind can have distinct radii at a deep layer and at its photosphere.
+  radius_range?: StellarModelSource & { summary: string } & (SolarRange | JupiterRange | { inner_solar: number; photosphere_solar: number })
+  luminosity_model?: StellarModelSource & ({ value_solar: number } | { upper_solar: number })
+  age_range?: StellarModelSource & { min_myr: number; max_myr: number }
   /** A published model mass, never a measurement; mass_solar stays null. Bulk sources are named by their key in mass-model-sources.json. */
-  mass_model?: { value_solar: number; status: 'model-derived'; reference: string; source_url: string; scope: string } | { value_solar: number; source: string }
+  mass_model?: (StellarModelSource & { value_solar: number }) | { value_solar: number; source: string }
   /** Scalars that charts and cards need, but which come from models rather than measurement. */
   modelled_values?: Partial<Record<'temperature_k' | 'radius_solar', {
     status: 'model-derived'
@@ -532,6 +521,9 @@ export interface Star {
   // Observed parent-source flux, kept separate from individual component V.
   // Never use for stellar luminosity, absolute magnitude or observer rendering.
   unresolved_photometry?: {
+    // When several component cards share the same source, only one point draws its light.
+    map_star_id?: string
+    johnson_magnitudes?: Record<string, number>
     magnitude_v: number
     error_mag: number | null
     scope: string

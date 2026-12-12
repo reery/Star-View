@@ -479,7 +479,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   scene.add(milkyWay.group)
 
   const starViewDistance = { value: camera.position.distanceTo(controls.target) }
-  const { dotTexture, haloTexture, starMaterial, haloMaterial, setStyle: setStarAppearanceStyle, pixelRatio: starPixelRatio, crowdCoverage, zoomGain: starZoomGain, faintLift,
+  const { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle: setStarAppearanceStyle, pixelRatio: starPixelRatio, crowdCoverage, zoomGain: starZoomGain, faintLift,
     brightCap: starBrightCap, exposure: starExposure, maxRadius: starMaxRadius, fade: starFade } = createStarAppearance(starViewDistance, true)
   const cappedStarMaxRadius = starMaxRadius.value
   const maxPointSize = (renderer.getContext().getParameter(renderer.getContext().ALIASED_POINT_SIZE_RANGE) as Float32Array)[1]!
@@ -3024,6 +3024,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   /** Draws the frame's passes; returns the draw calls of the offscreen nebula pass. */
   function drawPasses(): number {
     nebulaLayer?.renderOffscreen(renderer, camera)
+    // Transparent stars sample gas depth after the resolved pass (2.4).
+    // Opaque cores write their own depth before either nebula pass.
+    const gas = starStyle === 'realistic' && nebulaLayer ? nebulaLayer.resolvedGas : null
+    setResolvedGas(gas)
+    starPoints.renderOrder = gas ? 2.45 : 2
     const offscreenCalls = renderer.info.render.calls
     if (molecularCloudLayer) molecularCloudLayer.render(renderer, scene, camera)
     else renderer.render(scene, camera)

@@ -590,7 +590,7 @@ def render():
     objects.extend(curated_object(source) for source in curated)
     if len({item["id"] for item in objects}) != len(objects):
         raise ValueError("Compact-object IDs must be unique")
-    # Reviewed landmarks may lie beyond the radius: neutron stars of historical remnants, magnetars, microquasars and Sagittarius A*; each names its reason.
+    # Reviewed landmarks may lie beyond the radius: neutron stars of historical remnants, magnetars, microquasars, gamma-ray binaries and Sagittarius A*; each names its reason.
     outside = {source["id"]: source["name"] for source in curated if source.get("outside_radius")}
     outside.update({object_id(psrj): f"PSR {psrj}" for psrj in landmark_reasons})
     for item in objects:
@@ -602,7 +602,7 @@ def render():
         "schemaVersion": 1,
         "id": "compact-remnants",
         "label": "Compact remnants",
-        "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, the fastest-spinning pulsar and the Galactic Center black hole.",
+        "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, gamma-ray binaries, the fastest-spinning pulsar and the Galactic Center black hole.",
         "epoch": 2000,
         "objectCount": len(objects),
         "radiusLy": RADIUS_LY,

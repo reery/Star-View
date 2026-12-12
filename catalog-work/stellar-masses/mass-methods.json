@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-10",
+  "reviewedOn": "2026-12-12",
   "policy": "A mass read from stellar-evolution tracks, isochrones or brown-dwarf cooling models is a model value: it ships as stellar_observations.mass_model and leaves mass_solar empty. Masses from orbits, eclipses, lensing, asteroseismic or granulation scaling, surface gravity with radius, and empirical mass-luminosity relations stay in mass_solar. White-dwarf masses stay there too: they follow from a measured radius or gravity and the mass-radius relation, not from an evolutionary track.",
   "measuredStatuses": [
     "dynamical",
@@ -381,6 +381,36 @@
       "source_url": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_flame.html",
       "scope": "Read from stellar-evolution models that match Gaia's colors and luminosity.",
       "matches": []
+    },
+    "spina-2018": {
+      "reference": "Spina et al. 2018, MNRAS 474, 2580",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.474.2580S/abstract",
+      "scope": "Read from stellar-evolution models that match the star's spectrum.",
+      "matches": []
+    },
+    "bensby-2014": {
+      "reference": "Bensby et al. 2014, A&A 562, A71",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...562A..71B/abstract",
+      "scope": "Read from stellar-evolution models that match the star's spectrum.",
+      "matches": []
+    },
+    "brewer-2016": {
+      "reference": "Brewer et al. 2016, ApJS 225, 32",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2016ApJS..225...32B/abstract",
+      "scope": "Read from stellar-evolution models that match the star's spectrum.",
+      "matches": []
+    },
+    "melendez-2012": {
+      "reference": "Meléndez et al. 2012, A&A 543, A29",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2012A%26A...543A..29M/abstract",
+      "scope": "Read from stellar-evolution models that match the star's spectrum.",
+      "matches": []
+    },
+    "jenkins-2015": {
+      "reference": "Jenkins et al. 2015, AJ 150, 56",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2015AJ....150...56J/abstract",
+      "scope": "Read from stellar-evolution models that match the star's spectrum.",
+      "matches": []
     }
   },
   "reviewed": {
@@ -524,6 +554,33 @@
     },
     "bright-achernar": {
       "basis": "Dynamical total mass minus the companion's model mass, Kervella et al. 2022"
+    },
+    "hd-150248": {
+      "source": "spina-2018"
+    },
+    "hd-138573": {
+      "source": "spina-2018"
+    },
+    "hd-133600": {
+      "source": "spina-2018"
+    },
+    "hip-11915": {
+      "source": "spina-2018"
+    },
+    "hip-102152": {
+      "source": "spina-2018"
+    },
+    "hd-195034": {
+      "source": "brewer-2016"
+    },
+    "hd-117939": {
+      "source": "bensby-2014"
+    },
+    "hip-56948": {
+      "source": "melendez-2012"
+    },
+    "kepler-452": {
+      "source": "jenkins-2015"
     }
   },
   "measuredSources": {

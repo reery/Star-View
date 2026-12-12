@@ -29,6 +29,7 @@ CATALOGS = ROOT / "src/data/generated/catalog-records"
 CATALOG_ORDER = ["western-constellation-stars", "nearest-1000", "nearest-5000", "nearest-100", "naked-eye-stars",
                  "nearest-neighbors", "notable-distant-stars"]
 COMPACT_REMNANTS = ROOT / "src/data/generated/overlays/compact-remnants.json"
+NEBULAE = ROOT / "src/data/generated/overlays/nebulae.json"
 COMPANIONS = ROOT / "src/data/stellar-companions.json"
 PLANETS = ROOT / "src/data/nearby-planets.json"
 DESIGNATIONS = ROOT / "src/data/object-designations.json"
@@ -476,6 +477,27 @@ def fastest_pulsars(remnants):
     return [remnant_entry(remnant, round(1 / remnant["compact"]["rotation_period_s"], 1)) for remnant in spinning[:20]]
 
 
+def black_holes(remnants):
+    # Candidates stay out, as in the nearest-of-each-kind list.
+    confirmed = sorted((remnant for remnant in remnants if remnant["type"] == "black_hole" and remnant["compact"]["confidence"] == "confirmed"), key=distance)
+    return [{**remnant_entry(remnant, remnant["mass_solar"]), "fields": [remnant["compact"]["detection_method"]]} for remnant in confirmed]
+
+
+# From star birth to star death; titles follow the object filter.
+NEBULA_KINDS = (("hii_region", "H II regions"), ("reflection_nebula", "Reflection nebulae"),
+                ("planetary_nebula", "Planetary nebulae"), ("supernova_remnant", "Supernova remnants"))
+
+
+def nebula_groups():
+    nebulae = json.loads(NEBULAE.read_text())["objects"]
+    # The largest angular extent spans this many parsecs at the nebula's distance.
+    size = lambda nebula: 2 * distance(nebula) * math.tan(math.radians(max(nebula["nebula"]["angular_size_arcmin"]) / 120))
+    # Nearest first; the size column is not the ranking.
+    return [{"title": title, "metric": "Size", "unit": "distance", "order": "distance", "entries": [
+        computed({"catalog": "nebulae", "id": nebula["id"], "designation": None}, nebula, float(f"{size(nebula):.4g}"))
+        for nebula in sorted((nebula for nebula in nebulae if nebula["type"] == kind), key=distance)]} for kind, title in NEBULA_KINDS]
+
+
 def spectral_class(star):
     match = re.search(r"([OBAFGKM])\d", star.get("spectral_type") or "")
     return match and match[1]
@@ -735,11 +757,20 @@ def build():
                    "of Kopparapu et al. (2014) drawn in each system diagram.",
          "source": {"label": "NASA Exoplanet Archive", "url": "https://exoplanetarchive.ipac.caltech.edu/"},
          "groups": planet_groups(objects)},
+        {"id": "nebulae", "title": "Nebulae",
+         "description": "Every nebula in Star View: the H II regions and reflection nebulae around young stars, and the planetary nebulae and supernova remnants that dying stars leave behind, nearest first.",
+         "method": "From Star View’s nebula overlay, nearest first. Size is the largest angular extent at the nebula’s distance.",
+         "groups": nebula_groups()},
         {"id": "fastest-pulsars", "title": "Fastest pulsars",
          "description": "The fastest-spinning pulsars known, ranked by rotations per second, with each pulsar’s distance and constellation.",
          "metric": "Spin rate", "unit": "rotations/s",
          "source": {"label": "ATNF Pulsar Catalogue v2.9.0", "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/"},
          "entries": fastest_pulsars(overlay)},
+        {"id": "black-holes", "title": "Black holes",
+         "description": "Every confirmed black hole in Star View, nearest first, with its mass and how it was found.",
+         "metric": "Mass", "unit": "M☉", "digits": 1, "order": "distance", "columns": ["Detection"],
+         "method": "From Star View’s compact-object overlay, nearest first. Candidates are not included.",
+         "entries": black_holes(overlay)},
     ]}
 
 

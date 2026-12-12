@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-12",
   "articles": {
     "psr-j0835m4510": {
       "name": "Vela Pulsar",
@@ -1785,7 +1785,7 @@
         {
           "id": "1",
           "title": "A cosmic pinwheel",
-          "text": "Aperture-masking images from the Keck telescope show a spiral of dust that turns once every 241.5 days with the orbit. Dust forms where the two winds collide and streams outward, so the spiral looks like water from a rotating lawn sprinkler. The images suggested that we look almost straight down onto the orbit, within 16° of its pole.",
+          "text": "Aperture-masking images from the Keck telescope show the WR 104 Pinwheel, a spiral of dust that turns once every 241.5 days with the orbit. Dust forms where the two winds collide and streams outward, so the spiral looks like water from a rotating lawn sprinkler. The images suggested that we look almost straight down onto the orbit, within 16° of its pole.",
           "source": {
             "title": "Tuthill et al. (2008): The prototype colliding-wind pinwheel WR 104",
             "url": "https://arxiv.org/abs/0712.2111"
@@ -1886,6 +1886,299 @@
           "id": "3",
           "title": "Found in 2004",
           "text": "Jason Hessels of McGill University discovered the pulsar on 10 November 2004 and confirmed it on 8 January 2005. Its discoverers have suggested that gravitational waves from the spinning pulsar might one day be detectable by LIGO."
+        }
+      ]
+    },
+    "eta-carinae-system": {
+      "name": "Eta Carinae",
+      "wikipedia": "https://en.wikipedia.org/wiki/Eta_Carinae",
+      "introduction": "is a pair of massive stars in the cluster Trumpler 16, about 7,500 light-years away in Carina. For a few nights in March 1843, only Sirius shone brighter in the night sky. Both stars survived the Great Eruption that made the Homunculus Nebula.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The night it overtook Rigel",
+          "text": "On 16 December 1837, John Herschel looked up from South Africa and found that Eta Carinae had edged past Rigel in brightness. By late January it matched Alpha Centauri. Five years later it overtook even Canopus. Then dust formed in the gas the stars had thrown out. By 1886, a star that had ranked second in the night sky had vanished from naked-eye view."
+        },
+        {
+          "id": "2",
+          "title": "Five million Suns",
+          "text": "Astronomers estimate that Eta Carinae A alone gives off as much energy each second as five million Suns. One estimate puts its mass at about 90 times the Sun’s and that of Eta Carinae B at about 30. Even the smaller star may shine as brightly as a million Suns.",
+          "source": {
+            "title": "NASA Goddard · The two stars of Eta Carinae",
+            "url": "https://svs.gsfc.nasa.gov/11568/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "How the companion gave itself away",
+          "text": "The wind from Eta Carinae A is so dense that it hides the star’s surface. In 1996, Brazilian astronomer Augusto Damineli noticed that changes in the spectrum repeated every five and a half years. He proposed that a companion was circling the star. When the next close pass fell due in late 1997, the spectrum changed on cue and the X-rays from the system all but disappeared."
+        },
+        {
+          "id": "4",
+          "title": "When the winds collide",
+          "text": "Gas streams away from Eta Carinae A at about 420 kilometers a second. The hotter companion’s wind races out at about 3,000 kilometers a second and carves a cavity in the denser flow. In one model of their long, narrow orbit, the gap between the stars shrinks from about 29 times the Earth–Sun distance to just one and a half. As they swing past each other, the collision changes shape and the X-rays from the hot gas vary sharply.",
+          "source": {
+            "title": "Madura et al. (2013) · Colliding winds in Eta Carinae",
+            "url": "https://arxiv.org/abs/1310.0487"
+          }
+        },
+        {
+          "id": "5",
+          "title": "Light from the 1840s arrives again",
+          "text": "Nobody recorded a spectrum of the Great Eruption at the time. But some of its light took a detour, bouncing off distant dust before reaching Earth. In 2012 astronomers reported that they had split this light echo into its colors. It resembled the light of a star with a surface temperature of about 5,000 K, surprisingly cool for an eruption so bright.",
+          "source": {
+            "title": "Rest et al. (2012) · Light echoes of the Great Eruption",
+            "url": "https://arxiv.org/abs/1112.2210"
+          }
+        },
+        {
+          "id": "6",
+          "title": "A distance written in the gas",
+          "text": "Eta Carinae sits inside the much larger Carina Nebula. The expanding Homunculus gives us a way to measure the distance to the stars. Astronomers track how quickly the lobes widen on the sky. From shifts in the light of the gas they can work out how fast it moves. Fitting the two measurements together gives the distance.",
+          "source": {
+            "title": "Wikipedia · Homunculus Nebula, distance",
+            "url": "https://en.wikipedia.org/wiki/Homunculus_Nebula#Distance"
+          }
+        }
+      ]
+    },
+    "wr-7": {
+      "name": "WR 7",
+      "wikipedia": "https://en.wikipedia.org/wiki/WR_7",
+      "introduction": "is a Wolf–Rayet star about 16,000 light-years away in Canis Major. Its fierce wind has hollowed out the bubble called Thor’s Helmet. The star also goes by HD 56925.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hot enough for X-rays",
+          "text": "The bubble shines from radio waves all the way to X-rays. The XMM-Newton observatory picked up diffuse X-rays from the hot gas inside NGC 2359. The star’s wind heats the gas as it runs into the material around the star.",
+          "source": {
+            "title": "Zhekov (2014) · X-rays from NGC 2359",
+            "url": "https://arxiv.org/abs/1406.2463"
+          }
+        }
+      ]
+    },
+    "wr-124": {
+      "name": "WR 124",
+      "wikipedia": "https://en.wikipedia.org/wiki/WR_124",
+      "introduction": "is a runaway Wolf–Rayet star in Sagitta, about 21,000 light-years away. It is moving away from us at about 200 kilometers a second and has surrounded itself with the clumps of gas that make up M1-67.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "How far did the knots move?",
+          "text": "Astronomers compared Hubble observations taken 11 years apart to see how quickly the shell grew. They got a distance of about 3,350 parsecs by combining that growth with the speed of the gas. Gaia’s measurement of the star’s tiny annual shift on the sky puts it almost twice as far away."
+        }
+      ]
+    },
+    "wr-136": {
+      "name": "WR 136",
+      "wikipedia": "https://en.wikipedia.org/wiki/WR_136",
+      "source": {
+        "title": "SIMBAD · WR 136, Gaia parallax and classification",
+        "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+136"
+      },
+      "introduction": "is the Wolf–Rayet star inside the Crescent Nebula, about 5,700 light-years away in Cygnus. Also called HD 192163, it has blown two very different winds into the same patch of space.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A record of a slower wind",
+          "text": "The star was once a giant with a much gentler wind. Gas from that time still surrounds it. The fast wind that now pours off the star plows into the older material, piling it up into the bright arc that William Herschel discovered in 1792.",
+          "source": {
+            "title": "Wikipedia · Crescent Nebula",
+            "url": "https://en.wikipedia.org/wiki/Crescent_Nebula"
+          }
+        }
+      ]
+    },
+    "spectroscopic-v838-monocerotis": {
+      "name": "V838 Monocerotis",
+      "wikipedia": "https://en.wikipedia.org/wiki/V838_Monocerotis",
+      "introduction": "is a stellar system in Monoceros about 20,000 light-years away. In 2002 its cool red component swelled to an enormous size. The flash lit up dust far beyond the stars, creating the V838 Monocerotis Light Echo.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two stars became one",
+          "text": "At first astronomers thought they were seeing an ordinary nova. A collision now looks more likely. In this account two stars merged to form the cool remnant, component A. A third star, the hot blue component B, survived the encounter.",
+          "source": {
+            "title": "Kamiński et al. (2021) · A merger in a triple system",
+            "url": "https://arxiv.org/abs/2106.07427"
+          }
+        }
+      ]
+    },
+    "sher-25": {
+      "name": "Sher 25",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sher_25",
+      "introduction": "is a blue supergiant about 17,700 light-years away in Carina. It appears to belong to the rich cluster NGC 3603, but the delicate ring of the Sher 25 Nebula helped give away its true position.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Winds that missed their target",
+          "text": "If Sher 25 lay among the cluster’s hot stars, their winds should buffet its hourglass of gas. The hourglass looks undisturbed. A study of the star’s spectrum in 2023 put it in front of the cluster, about 2,600 light-years closer to Earth.",
+          "source": {
+            "title": "Weßmayer et al. (2023) · Sher 25 in the Gaia era",
+            "url": "https://arxiv.org/abs/2308.06164"
+          }
+        }
+      ]
+    },
+    "hip-56948": {
+      "name": "HIP 56948",
+      "wikipedia": "https://en.wikipedia.org/wiki/HIP_56948",
+      "introduction": "is a yellow dwarf in Draco, about 194 light-years away, and one of the most Sun-like stars known. In 2012 astronomers called it the best solar twin found so far. Its other designation is HD 101364.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Almost a copy of the Sun",
+          "text": "Spectra taken with the Keck telescope and compared line by line with sunlight show a surface only 17 K hotter than the Sun’s. Its gravity and iron content differ from the Sun’s by just 0.02 dex, and its mass is 1.02 times the Sun’s. It is about a billion years younger than the Sun.",
+          "source": {
+            "title": "Meléndez et al. 2012: The remarkable solar twin HIP 56948",
+            "url": "https://arxiv.org/abs/1204.2766"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Lithium like the Sun",
+          "text": "The Sun holds very little lithium, and for a long time that looked unusual: 18 Scorpii, then the best-known solar twin, has about three times as much. In 2007 HIP 56948 turned out to share the Sun’s low lithium, along with its lack of hot Jupiters. The team proposed it as a prime target for SETI.",
+          "source": {
+            "title": "Meléndez & Ramírez 2007: HIP 56948, a solar twin with a low lithium abundance",
+            "url": "https://arxiv.org/abs/0709.4290"
+          }
+        }
+      ]
+    },
+    "hip-102152": {
+      "name": "HIP 102152",
+      "source": {
+        "title": "Monroe et al. 2013: High-precision abundances of the old solar twin HIP 102152",
+        "url": "https://arxiv.org/abs/1308.5744"
+      },
+      "introduction": "is a yellow dwarf in Capricornus, about 255 light-years away, and a solar twin some 8 billion years old. It shows what the Sun may look like billions of years from now.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The most solar composition",
+          "text": "In 2013 a team measured 21 elements in its spectrum from ESO’s Very Large Telescope with a precision near 1%. Its pattern of elements was the most similar to the Sun’s of any known solar twin, and it has no giant planets in the zone where rocky planets would orbit. Its surface is 54 K cooler than the Sun’s.",
+          "source": {
+            "title": "Monroe et al. 2013: High-precision abundances of the old solar twin HIP 102152",
+            "url": "https://arxiv.org/abs/1308.5744"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The Sun’s future spin",
+          "text": "Repeated HARPS spectra track its magnetic activity as the star turns, once every 35.7 days. That matches what models predict for the Sun near the end of its hydrogen-burning life, and supports dating old stars by their rotation.",
+          "source": {
+            "title": "Lorenzo-Oliveira et al. 2020: The ancient main-sequence solar proxy HIP 102152",
+            "url": "https://arxiv.org/abs/2003.13871"
+          }
+        }
+      ]
+    },
+    "hip-11915": {
+      "name": "HIP 11915",
+      "wikipedia": "https://en.wikipedia.org/wiki/HIP_11915",
+      "introduction": "is a solar twin in Cetus, about 175 light-years away, with a Jupiter-like planet candidate: a rare look at a system that may resemble our own. Its other designation is HD 16008.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A Jupiter twin around a solar twin",
+          "text": "In 2015 the HARPS spectrograph revealed a slow wobble that points to a planet of about Jupiter’s mass on a nearly circular orbit of about 3,800 days. A long magnetic cycle of the star could mimic the signal, but a planet is the likelier explanation.",
+          "source": {
+            "title": "Bedell et al. 2015: A Jupiter twin around a solar twin",
+            "url": "https://arxiv.org/abs/1507.03998"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A test for the finest spectrograph",
+          "text": "In 2021 astronomers used it to test ESPRESSO on ESO’s Very Large Telescope. Over 60 nights, its measured speed scattered by only about 20 cm/s after correcting for its activity, about 0.7 km/h.",
+          "source": {
+            "title": "2021: Radial velocity precision of ESPRESSO through the analysis of the solar twin HIP 11915",
+            "url": "https://arxiv.org/abs/2108.04061"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Ashes of an ancient supernova",
+          "text": "Its elements show a stronger odd–even pattern than the Sun’s: elements with an odd atomic number are scarcer than their even neighbors. The pattern fits the debris of one supernova, a metal-poor star of about 13 solar masses, mixed into the gas that later formed HIP 11915.",
+          "source": {
+            "title": "2021: Explosive nucleosynthesis of a metal-deficient star as the source of a distinct odd-even effect in the solar twin HIP 11915",
+            "url": "https://arxiv.org/abs/2101.10182"
+          }
+        }
+      ]
+    },
+    "kepler-452": {
+      "name": "Kepler-452",
+      "wikipedia": "https://en.wikipedia.org/wiki/Kepler-452",
+      "introduction": "is a Sun-like star in Cygnus, about 1,780 light-years away. In 2015 it became famous as the host of Kepler-452b, announced as a possibly rocky planet in the habitable zone of a Sun-like star.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A year of 385 days",
+          "text": "NASA’s Kepler telescope saw the star dim slightly once every 384.8 days. The planet behind the dips is about 1.6 times Earth’s size, receives about 10% more light than Earth gets from the Sun, and has roughly even odds of being rocky. The star is about 6 billion years old, a little larger and older than the Sun.",
+          "source": {
+            "title": "Jenkins et al. 2015: Discovery and validation of Kepler-452b",
+            "url": "https://arxiv.org/abs/1507.06723"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A planet in doubt",
+          "text": "In 2018 a team showed that Kepler’s data alone cannot prove the planet is real. At this faint signal, Kepler produces many periodic glitches that look like transits, so an artifact cannot be ruled out with 99% confidence. They argued that Kepler-452b should still count as a candidate until another instrument confirms it.",
+          "source": {
+            "title": "Mullally et al. 2018: The case of Kepler-452b",
+            "url": "https://arxiv.org/abs/1803.11307"
+          }
+        }
+      ]
+    },
+    "ybp-1194": {
+      "name": "YBP 1194",
+      "wikipedia": "https://en.wikipedia.org/wiki/YBP_1194",
+      "introduction": "is a solar twin in the open cluster Messier 67 in Cancer, about 2,740 light-years away. Its cluster has nearly the Sun’s age and composition. It is also called M67-1194.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A Sun in a crowd",
+          "text": "Spectra from ESO’s Very Large Telescope give a temperature, gravity and composition indistinguishable from the Sun’s, with slightly more iron. Its age, from models of stellar evolution, is about 4.2 billion years. Most surprisingly, the mix of its elements closely matches the Sun’s, unlike most solar twins near the Sun.",
+          "source": {
+            "title": "Önehag et al. 2011: M67-1194, an unusually Sun-like solar twin in M67",
+            "url": "https://arxiv.org/abs/1009.4579"
+          }
+        }
+      ]
+    },
+    "hd-186302": {
+      "name": "HD 186302",
+      "wikipedia": "https://en.wikipedia.org/wiki/HD_186302",
+      "introduction": "is a yellow dwarf in Pavo, about 185 light-years away, and the most probable known solar sibling: a star that may have formed in the same cluster as the Sun.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Searching for the Sun’s siblings",
+          "text": "Stars born in the same cluster as the Sun, its siblings, should share its age and composition. In 2018 a team searched the spectra of about 17,000 nearby stars: 55 had nearly the Sun’s metallicity, 12 matched its chemistry closely, and 4 had a compatible age. HD 186302 was the best characterized and the most probable of the four.",
+          "source": {
+            "title": "Adibekyan et al. 2018: The AMBRE Project: searching for the closest solar siblings",
+            "url": "https://arxiv.org/abs/1810.01813"
+          }
+        }
+      ]
+    },
+    "hd-98649": {
+      "name": "HD 98649",
+      "wikipedia": "https://en.wikipedia.org/wiki/HD_98649",
+      "introduction": "is a solar twin candidate in Crater, about 138 light-years away, circled by a planet almost ten times as massive as Jupiter.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A heavyweight planet",
+          "text": "Doppler measurements alone give only a minimum mass for HD 98649 b. In 2021 astronomers combined them with the star’s motion measured by the Hipparcos and Gaia satellites and weighed the planet at about 9.7 times Jupiter’s mass, confirming that it is a planet rather than a brown dwarf.",
+          "source": {
+            "title": "Li et al. 2021: Precise masses and orbits for nine radial velocity exoplanets",
+            "url": "https://arxiv.org/abs/2109.10422"
+          }
         }
       ]
     }

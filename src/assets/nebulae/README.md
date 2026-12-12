@@ -1,6 +1,6 @@
 # Nebula Info images
 
-Retrieved and reviewed on 2026-11-04; the Vela Supernova Remnant and Crab Nebula images were added on 2026-11-13, the images of the eight historical supernova remnants on 2026-11-15, those of Barnard’s Loop and eight dark nebulae and molecular clouds on 2026-11-17, and those of the nine far nebulae of batch 8 the same day, those of the seven landmark remnants of batch 9 on 2026-11-18, and those of the seven H II regions of batch 10 the same day. 123 images for the articles in `src/data/nebula-info.json` and `src/data/dark-cloud-info.json`, 4.1 MB in total (mean 34 KB). They load only when a visitor opens that object’s Info, so they add nothing to startup.
+Retrieved and reviewed on 2026-11-04; the Vela Supernova Remnant and Crab Nebula images were added on 2026-11-13, the images of the eight historical supernova remnants on 2026-11-15, those of Barnard’s Loop and eight dark nebulae and molecular clouds on 2026-11-17, and those of the nine far nebulae of batch 8 the same day, those of the seven landmark remnants of batch 9 on 2026-11-18, and those of the seven H II regions of batch 10 the same day. Batch 11 added 20 stellar outflows and circumstellar nebulae on 2026-12-12. 143 images for the articles in `src/data/nebula-info.json` and `src/data/dark-cloud-info.json`, 4.5 MB in total (mean 32 KB). They load only when a visitor opens that object’s Info, so they add nothing to startup.
 
 ## Delivery
 
@@ -12,7 +12,7 @@ Credits, captions and licenses are stored with each article in `nebula-info.json
 
 Visible light comes first. Six images use other wavelengths because the nebula is hidden or far more striking there: W40 (Spitzer infrared), IC 348 (Webb near-infrared), NGC 2071 (Euclid near-infrared), and W49A (UKIDSS near-infrared), W51 and Cygnus X (Spitzer infrared), which dust hides in visible light. The Heart Nebula is shown through narrowband filters. The Tarantula Nebula’s Hubble mosaic adds the near-infrared I band to ground-based [O III] and hydrogen-alpha images. Supernova remnants that are faint or invisible in visible light are shown in X-rays or radio waves, alone or in false-color composites: SN 1006, RX J1713.7-3946, Tycho’s and Kepler’s remnants, G1.9+0.3 and 3C 58 in X-rays, W44 in gamma rays, X-rays, infrared and radio, and the Manatee Nebula (W50) in radio waves over infrared. Narrowband filter images are labeled in their captions. Where no published image exists, the image is a cutout from the Digitized Sky Survey.
 
-## Published images (97)
+## Published images (117)
 
 | File | Credit | Pixels (source → delivered) | Bytes | Source | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -115,6 +115,33 @@ Visible light comes first. Six images use other wavelengths because the nebula i
 | `sh-2-106.avif` | NASA & ESA | 1280 × 941 Commons rendition → 600 × 441 | 30,969 | [Wikimedia Commons: Star-forming region S106 (captured by the Hubble Space Telescope)](https://commons.wikimedia.org/wiki/File:Star-forming_region_S106_(captured_by_the_Hubble_Space_Telescope).jpg) | CC BY 4.0 |
 
 Source pixels are the rendition downloaded, usually the publisher’s web size. `ic-4812.avif` and `ic-426.avif` are crops of the full `eso1027a` and `noao-ic426` frames. `ngc-6726.avif` and `ic-4812.avif` show the same ESO field. Pixels marked as crops in the article credits were trimmed to the 5:4 limit. The dark-cloud images were converted with macOS `sips`; Barnard 68 and the Snake Nebula, dense star fields, needed quality 26 and 30 to stay within 45 KB. The seven batch 9 remnant images were converted the same way; Simeis 147 uses Rogelio Bernal Andreo’s wide frame cropped to the remnant, because the denser star field of Giuseppe Donatiello’s CC0 close-up needed quality 22 and showed blocking.
+
+### Stellar outflows and circumstellar nebulae
+
+The Hubble and ESO frames use the publishers’ web renditions. The view of Sher 25 includes the cluster behind it. The WR 104 still is the first frame of the Keck infrared sequence. The Pistol Nebula uses near infrared and the Homunculus combines ultraviolet and visible light.
+
+| File | Credit | Delivered pixels | Bytes | Source | Rights |
+| --- | --- | --- | ---: | --- | --- |
+| `ring-nebula.avif` | NASA, ESA, and C. Robert O’Dell (Vanderbilt University) | 600 × 600 | 14,619 | [ESA/Hubble · heic1310a](https://esahubble.org/images/heic1310a/) | CC BY 4.0 |
+| `twin-jet-nebula.avif` | ESA/Hubble & NASA Acknowledgement: Judy Schmidt | 600 × 501 | 12,032 | [ESA/Hubble · heic1518a](https://esahubble.org/images/heic1518a/) | CC BY 4.0 |
+| `red-rectangle-nebula.avif` | NASA/ESA, Hans Van Winckel (Catholic University of Leuven, Belgium) and Martin Cohen (University of California, USA) | 600 × 457 | 9,031 | [ESA/Hubble · heic0408a](https://esahubble.org/images/heic0408a/) | CC BY 4.0 |
+| `cats-eye-nebula.avif` | ESA, NASA, HEIC and The Hubble Heritage Team (STScI/AURA) | 600 × 600 | 10,219 | [ESA/Hubble · heic0414a](https://esahubble.org/images/heic0414a/) | CC BY 4.0 |
+| `egg-nebula.avif` | ESA/Hubble & NASA | 600 × 564 | 13,110 | [ESA/Hubble · potw1217a](https://esahubble.org/images/potw1217a/) | CC BY 4.0 |
+| `wr-104-pinwheel.avif` | W. M. Keck Observatory, via Wikimedia Commons. First frame of the infrared sequence | 250 × 250 | 1,580 | [Wikimedia Commons · WR 104](https://commons.wikimedia.org/wiki/File:WR_104.gif) | public domain per Commons |
+| `ant-nebula.avif` | NASA, ESA and the Hubble Heritage Team (STScI/AURA) | 600 × 396 | 37,703 | [ESA/Hubble · heic0101a](https://esahubble.org/images/heic0101a/) | CC BY 4.0 |
+| `crescent-nebula.avif` | NASA/ESA, Brian D. Moore, Jeff Hester, Paul Scowen (Arizona State University), Reginald Dufour (Rice University) | 592 × 600 | 35,151 | [ESA/Hubble · The shell around WR 136](https://esahubble.org/images/opo0023b/) | CC BY 4.0 |
+| `ngc-2392.avif` | NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) | 600 × 600 | 11,813 | [ESA/Hubble · heic9910a](https://esahubble.org/images/heic9910a/) | CC BY 4.0 |
+| `butterfly-nebula.avif` | NASA, ESA and the Hubble SM4 ERO Team | 514 × 600 | 27,044 | [ESA/Hubble · heic0910h](https://esahubble.org/images/heic0910h/) | CC BY 4.0 |
+| `calabash-nebula.avif` | ESA/Hubble & NASA Acknowledgement: Judy Schmidt | 600 × 550 | 12,740 | [ESA/Hubble · potw1705a](https://esahubble.org/images/potw1705a/) | CC BY 4.0 |
+| `southern-crab-nebula.avif` | NASA, ESA, and STScI | 512 × 600 | 13,735 | [ESA/Hubble · heic1907a](https://esahubble.org/images/heic1907a/) | CC BY 4.0 |
+| `homunculus-nebula.avif` | NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York) | 591 × 600 | 25,021 | [ESA/Hubble · heic1912a](https://esahubble.org/images/heic1912a/) | CC BY 4.0 |
+| `hourglass-nebula.avif` | Raghvendra Sahai and John Trauger (JPL), the WFPC2 science team, and NASA/ESA | 600 × 596 | 10,518 | [ESA/Hubble · opo9607a](https://esahubble.org/images/opo9607a/) | CC BY 4.0 |
+| `thors-helmet.avif` | ESO/B. Bailleul | 597 × 600 | 42,257 | [ESO · Thor’s Helmet](https://www.eso.org/public/images/eso1238a/) | CC BY 4.0 |
+| `m1-67.avif` | Yves Grosdidier (University of Montreal and Observatoire de Strasbourg), Anthony Moffat (Universitie de Montreal), Gilles Joncas(Universite Laval), Agnes Acker (Observatoire de Strasbourg), and NASA/ESA | 572 × 600 | 42,232 | [ESA/Hubble · opo9838a](https://esahubble.org/images/opo9838a/) | CC BY 4.0 |
+| `stingray-nebula.avif` | NASA, ESA, B. Balick (University of Washington), M. Guerrero (Instituto de Astrofísica de Andalucía), and G. Ramos-Larios (Universidad de Guadalajara) | 598 × 600 | 7,447 | [ESA/Hubble · heic2020b](https://esahubble.org/images/heic2020b/) | CC BY 4.0 |
+| `v838-monocerotis-light-echo.avif` | NASA, the Hubble Heritage Team (AURA/STScI) and ESA | 548 × 600 | 29,983 | [ESA/Hubble · heic0405a](https://esahubble.org/images/heic0405a/) | CC BY 4.0 |
+| `sher-25-nebula.avif` | Wolfgang Brandner (JPL/IPAC), Eva K. Grebel (University of Washington), You-Hua Chu (University of Illinois Urbana-Champaign), and NASA | 591 × 600 | 22,298 | [NASA · Sher 25 in the field of NGC 3603](https://science.nasa.gov/asset/hubble/nebula-ngc-3603-shows-life-cycle-of-stars/) | NASA |
+| `pistol-nebula.avif` | Don F. Figer (UCLA), and NASA/ESA | 596 × 600 | 29,423 | [ESA/Hubble · opo9733a](https://esahubble.org/images/opo9733a/) | CC BY 4.0 |
 
 ## Digitized Sky Survey cutouts (26)
 

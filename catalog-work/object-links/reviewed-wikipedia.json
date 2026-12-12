@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-07",
-  "policy": "English Wikipedia articles for objects that exact SIMBAD identities cannot reach. Each entry was checked on Wikipedia and states why the automatic Wikidata match misses it. Automatic links always win.",
+  "reviewed": "2026-12-12",
+  "policy": "Wikipedia articles for objects that exact SIMBAD identities cannot reach. Each entry was checked on Wikipedia and states why the automatic Wikidata match misses it. Automatic links always win. Articles are in English unless a language is specified.",
   "objects": {
     "gaia-bh21": {
       "article": "Gaia BH21",
@@ -117,6 +117,57 @@
     "per-tau-shell": {
       "article": "Perseus-Taurus Shell",
       "reason": "Bubble records carry no SIMBAD identifier, so no Wikidata match reaches them; the article is the object’s Wikidata item, Q130711684."
+    },
+    "wr-136": {
+      "article": "WR 136",
+      "reason": "This landmark star has no automatic article match in the frozen link catalog."
+    },
+    "wr-124": {
+      "article": "WR 124",
+      "reason": "This landmark star has no automatic article match in the frozen link catalog."
+    },
+    "wr-7": {
+      "article": "WR 7",
+      "reason": "This landmark star has no automatic article match in the frozen link catalog."
+    },
+    "sher-25": {
+      "article": "Sher 25",
+      "reason": "This landmark star has no automatic article match in the frozen link catalog."
+    },
+    "v838-monocerotis": {
+      "article": "V838 Monocerotis",
+      "reason": "The component has no automatic match. The article covers the binary system."
+    },
+    "v838-monocerotis-component-b": {
+      "article": "V838 Monocerotis",
+      "reason": "The component has no automatic match. The article covers the binary system."
+    },
+    "eta-carinae-a": {
+      "article": "Eta Carinae",
+      "reason": "The component has no automatic match. The article covers the binary system."
+    },
+    "eta-carinae-b": {
+      "article": "Eta Carinae",
+      "reason": "The component has no automatic match. The article covers the binary system."
+    },
+    "vdb-38": {
+      "article": "HD 34989",
+      "reason": "No automatic match for the reflection nebula. The article on its illuminating star describes the surrounding nebulosity."
+    },
+    "vdb-152": {
+      "article": "VdB 152",
+      "language": "it",
+      "reason": "No automatic match for the nebula. Italian Wikipedia covers this reflection nebula in Cepheus."
+    },
+    "ic-426": {
+      "article": "IC 426",
+      "language": "de",
+      "reason": "No automatic match for the nebula. German Wikipedia covers this reflection nebula in Orion."
+    },
+    "vdbh-7": {
+      "article": "VdBH 7",
+      "language": "it",
+      "reason": "No automatic match for the nebula. Italian Wikipedia covers this reflection nebula in Puppis."
     }
   }
 }

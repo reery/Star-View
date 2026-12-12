@@ -1,4 +1,5 @@
 import type { Star, StellarObservations } from './catalog-model.ts'
+import systemPhotometry from '../catalog-work/wavelength-photometry/reviewed-systems.json' with { type: 'json' }
 import observationData from './data/stellar-observations.json' with { type: 'json' }
 import longBaselineData from './data/long-baseline-motion.json' with { type: 'json' }
 import { starComponentIdentity } from './star-systems.ts'
@@ -13,6 +14,13 @@ interface ReviewedObservation {
 
 const reviewed = observationData.objects as Record<string, ReviewedObservation>
 
+const systemLight = new Map(Object.entries(systemPhotometry).map(([systemId, { map_star_id, johnson }]) => {
+  const { magnitude_v, colors_minus_v, source, source_url, scope } = johnson
+  const johnson_magnitudes = Object.fromEntries(Object.entries(colors_minus_v).map(([band, color]) =>
+    [band, Math.round((magnitude_v + color) * 100) / 100]))
+  return [systemId, { map_star_id, magnitude_v, error_mag: null, johnson_magnitudes, source, source_url, scope }]
+}))
+
 /** Preserve scoped observations without turning them into physical/motion inputs. */
 export function supplementStellarObservations(stars: readonly Star[]): Star[] {
   return stars.map((star) => {
@@ -21,7 +29,13 @@ export function supplementStellarObservations(stars: readonly Star[]): Star[] {
     if (star.name !== entry.expected_name || !star.designations?.includes(entry.expected_designation)) {
       throw new Error(`Reviewed observation identity drifted: ${star.id}`)
     }
-    return { ...star, stellar_observations: { ...star.stellar_observations, ...entry.observations } }
+    const light = systemLight.get(starComponentIdentity(star.id)?.systemId ?? '')
+    if (light && star.unresolved_photometry) throw new Error(`Conflicting system photometry: ${star.id}`)
+    return {
+      ...star,
+      ...(light && { unresolved_photometry: light }),
+      stellar_observations: { ...star.stellar_observations, ...entry.observations },
+    }
   })
 }
 

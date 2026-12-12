@@ -34,7 +34,7 @@ const compactMassDigits = (error: number | null) => error === null ? 1 : Math.ma
 const modelRange = (min: number, max: number, unit: string) => `${quantity(min, '', 1)}–${quantity(max, '', 1)} ${unit}`
 
 const BAND_VALUE_LABELS: Partial<Record<WavelengthBandId, string>> = {
-  gamma: 'Gamma-ray flux', 'x-ray': 'X-ray flux', 'near-infrared': 'Apparent mag. (K)', 'far-infrared': 'Apparent mag. (60 µm)', radio: 'Radio flux density',
+  gamma: 'Gamma-ray flux', 'x-ray': 'X-ray flux', ultraviolet: 'Apparent mag. (U)', 'near-infrared': 'Apparent mag. (K)', 'far-infrared': 'Apparent mag. (60 µm)', radio: 'Radio flux density',
 }
 
 /** A measured band value in its file's unit: magnitudes, flux densities in mJy or energy fluxes in erg cm⁻² s⁻¹. */
@@ -73,30 +73,43 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
   set('known-planets', String(planetCountForStar(star.id) ?? star.known_planets ?? 0))
   set('object-subtypes-empty', star.subtypes?.length ? String(star.subtypes.length) : MISSING_VALUE, star.subtypes?.join(', '))
   set('constellation', star.id === 'sun' ? MISSING_VALUE : star.constellation ?? MISSING_VALUE, star.constellation ?? undefined)
-  source('spectral-type', 'spectral_type', (value) => value ?? MISSING_VALUE)
-
   const temperatureRange = star.temperature_k === null ? observations?.temperature_range : undefined
+  if (star.spectral_type === null && temperatureRange?.spectral_class) {
+    set('spectral-type', `${temperatureRange.spectral_class} (model)`, temperatureRange.scope)
+  } else source('spectral-type', 'spectral_type', (value) => value ?? MISSING_VALUE)
+
   const atmosphere = star.temperature_k === null ? observations?.atmosphere_temperature : undefined
   if (temperatureRange) set('temperature', `${quantity(temperatureRange.min_k, '', 0)}–${quantity(temperatureRange.max_k, 'K', 0)}`, temperatureRange.summary, 'Temperature (model)')
   else if (atmosphere) set('temperature', `${atmosphere.value_k.toLocaleString('en-US')} ± ${quantity(atmosphere.error_k, 'K', 0)}`, atmosphere.scope, 'Temperature T*')
   else source('temperature', 'temperature_k', (value) => quantity(value, 'K', 0), 'Temperature')
   markModelled('temperature', 'temperature_k', 'Temperature (model)')
 
-  source('luminosity', 'luminosity_solar', (value) => quantity(value, 'L☉', 1))
+  const luminosityModel = star.luminosity_solar === null ? observations?.luminosity_model : undefined
+  if (luminosityModel) {
+    const value = 'upper_solar' in luminosityModel ? `≲ ${quantity(luminosityModel.upper_solar, 'L☉')}` : quantity(luminosityModel.value_solar, 'L☉')
+    set('luminosity', value, luminosityModel.scope, 'Luminosity (model)')
+  } else source('luminosity', 'luminosity_solar', (value) => quantity(value, 'L☉', 1), 'Bolometric luminosity')
   const massRange = star.mass_solar === null ? observations?.mass_range : undefined
   const modelledMass = massModel(star)
-  if (massRange) set('mass', modelRange(massRange.min_jupiter, massRange.max_jupiter, 'M♃'), `${massRange.reference}. ${massRange.scope}`, 'Mass (model)')
+  if (massRange) set('mass', 'min_solar' in massRange ? modelRange(massRange.min_solar, massRange.max_solar, 'M☉')
+    : modelRange(massRange.min_jupiter, massRange.max_jupiter, 'M♃'), `${massRange.reference}. ${massRange.scope}`, 'Mass (model)')
   else if (modelledMass) values.mass = { text: quantity(modelledMass.value_solar, 'M☉', 2), unresolved: true, label: 'Mass (model)' }
   else source('mass', 'mass_solar', (value) => compact ? measurement(value, compact.mass_error_solar, 'M☉', compactMassDigits(compact.mass_error_solar)) : quantity(value, 'M☉', 1), 'Mass')
   const radiusRange = star.radius_solar === null ? observations?.radius_range : undefined
-  if (radiusRange) set('radius', modelRange(radiusRange.min_jupiter, radiusRange.max_jupiter, 'R♃'), radiusRange.summary, 'Radius (model)')
-  else source('radius', 'radius_solar', (value) => quantity(value, 'R☉', 1), 'Radius')
+  if (radiusRange) {
+    const value = 'inner_solar' in radiusRange ? `${formatNumber(radiusRange.inner_solar)} / ${quantity(radiusRange.photosphere_solar, 'R☉')}`
+      : 'min_solar' in radiusRange ? modelRange(radiusRange.min_solar, radiusRange.max_solar, 'R☉')
+        : modelRange(radiusRange.min_jupiter, radiusRange.max_jupiter, 'R♃')
+    set('radius', value, radiusRange.summary, 'inner_solar' in radiusRange ? 'Wind radii (model)' : 'Radius (model)')
+  } else source('radius', 'radius_solar', (value) => quantity(value, 'R☉', 1), 'Radius')
   markModelled('radius', 'radius_solar', 'Radius (model)')
   if (star.radius_solar !== null && observations?.radius_note) values.radius!.title = observations.radius_note.scope
   const metallicitySource = source('metallicity', 'metallicity_dex', (value) => quantity(value, 'dex'))
   values.metallicity!.label = `Metallicity ${(metallicitySource ? metallicitySource.record.metallicity_kind : star.metallicity_kind) ?? ''}`.trim()
   // Ages below 10 Myr would round away in Gyr.
-  source('age', 'age_gyr', (value) => value !== null && value < 0.01 ? quantity(value * 1000, 'Myr', 2) : quantity(value, 'Gyr'))
+  const ageRange = star.age_gyr === null ? observations?.age_range : undefined
+  if (ageRange) set('age', `≈ ${modelRange(ageRange.min_myr, ageRange.max_myr, 'Myr')}`, ageRange.scope)
+  else source('age', 'age_gyr', (value) => value !== null && value < 0.01 ? quantity(value * 1000, 'Myr', 2) : quantity(value, 'Gyr'))
 
   source('absolute-mag', 'absolute_mag', (value) => quantity(value, '', 2))
   const resolved = star.resolved_photometry
@@ -109,19 +122,25 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
   }
   else if (star.apparent_mag != null) set('apparent-mag', quantity(star.apparent_mag, '', 2), 'Earth-view catalog V magnitude; a snapshot, not current variable-star photometry.')
   else source('apparent-mag', 'apparent_mag', (value) => quantity(value, '', 2))
+  const johnson = unresolved?.johnson_magnitudes
+  for (const filters of ['UB', 'RI', 'JHK', 'LM']) {
+    const magnitudes = johnson && [...filters].map((filter) => johnson[filter]!.toFixed(2)).join(' / ')
+    set(`system-mag-${filters}`, magnitudes ?? MISSING_VALUE, johnson ? values['apparent-mag']!.title : undefined)
+  }
   const infrared = observations?.infrared_photometry
   set('infrared-magnitude', infrared ? measurement(infrared.magnitude, infrared.error_mag, '', 2).trim() : MISSING_VALUE,
     infrared ? `${infrared.instrument} ${infrared.band}, ${infrared.wavelength_microns} μm, ${infrared.system} system; ${infrared.observed_on.join(', ')}. ${infrared.reference}. ${infrared.scope}` : undefined,
     infrared ? `Apparent mag. (${infrared.band})` : '')
   // The measured value in the band the map shows, while one other than visible light is chosen.
   const bandData = wavelengthBandData(band)
-  const bandEntry = bandData?.objects[star.id]
+  const mapStarId = unresolved?.map_star_id
+  const bandEntry = bandData?.objects[mapStarId ?? star.id]
   // A source key can name the cited paper after a colon, as in simbad:<bibcode>.
   const [sourceKey, citation] = bandEntry?.[2].split(':') ?? []
   const bandSource = sourceKey && bandData!.sources[sourceKey]
   set('band-value', bandEntry ? bandValueText(bandEntry, bandData!.unit) : MISSING_VALUE,
     bandEntry && bandSource ? [bandEntry[3], `${bandSource.label}, ${bandSource.reference}`, bandSource.note, citation, bandEntry[4]].filter(Boolean).join('. ') + '.' : undefined,
-    BAND_VALUE_LABELS[band] ?? '')
+    (mapStarId && bandEntry ? 'A+B · ' : '') + (BAND_VALUE_LABELS[band] ?? ''))
 
   for (const axis of ['x', 'y', 'z'] as const) {
     set(`coordinate-${axis}`, formatDistance(star[`${axis}_pc`], unit, 3))

@@ -341,9 +341,20 @@ def build():
                 for member in members:
                     links[member].setdefault(field, value)
 
-    # Reviewed articles for objects exact identities cannot reach, such as a component without a SIMBAD record.
-    for identifier, entry in json.loads((WORK / "reviewed-wikipedia.json").read_text())["objects"].items():
-        links[identifier].setdefault("wikipedia", entry["article"])
+    # Keep Specs in step with reviewed Info articles. Exact matches and explicit reviews take precedence.
+    reviewed = json.loads((WORK / "reviewed-wikipedia.json").read_text())["objects"]
+    articles = json.loads((ROOT / "src/data/nebula-info.json").read_text())["articles"]
+    for identifier, article in articles.items():
+        url = article.get("wikipedia") or article.get("source", {}).get("url", "")
+        match = re.fullmatch(r"https://(en|it|de)\.wikipedia\.org/wiki/([^?]+)", url)
+        if match:
+            language, title = match.groups()
+            reviewed.setdefault(identifier, {"article": urllib.parse.unquote(title).replace("_", " "), "language": language})
+    for identifier, entry in reviewed.items():
+        if "wikipedia" not in links[identifier]:
+            links[identifier]["wikipedia"] = entry["article"]
+            if entry.get("language", "en") != "en":
+                links[identifier]["wikipediaLanguage"] = entry["language"]
 
     atnf = re.findall(r"^PSRJ\s+(\S+)", "".join((ROOT / f"catalog-work/compact-remnants/{name}").read_text() for name in ("atnf-subset.db", "atnf-landmarks.db")), re.M)
     pulsars = {row["id"] for row in json.loads((ROOT / "src/data/overlays/compact-remnants/objects.json").read_text())["objects"] if row["type"] == "pulsar"}
@@ -368,7 +379,7 @@ def build():
             rank.get(re.match(r"[a-z]+", image["id"])[0], 3), len(image["names"]), image["id"]))
         links[identifier]["esaHubble"] = {"image": best["id"], "title": best["title"]}
 
-    entries = {identifier: {field: links[identifier][field] for field in ["wikipedia", "kaler", "atnf", "esaHubble"] if links[identifier].get(field)}
+    entries = {identifier: {field: links[identifier][field] for field in ["wikipedia", "wikipediaLanguage", "kaler", "atnf", "esaHubble"] if links[identifier].get(field)}
                for identifier in sorted(links)}
     return {"schemaVersion": 1, "retrieved": manifest["retrieved"],
             "objects": {identifier: entry for identifier, entry in entries.items() if entry}}, review

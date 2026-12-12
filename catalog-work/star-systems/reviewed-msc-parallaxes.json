@@ -436,6 +436,21 @@
         "reviewedOn": "2026-12-10",
         "evidence": "Tau Gem. MSC's 8.33 is A's Gaia DR3 parallax (8.326 +/- 0.159, RUWE 2.35). Its Gaia DR4 value, 8.7437 +/- 0.0421 mas (RUWE 1.01, bias-corrected; adopted 2026-12-10), agrees within 2.5 sigma and replaces it on the catalog row; B (1.75\" away) takes the same distance, so the pair stays together."
       }
+    },
+    "05354-0450": {
+      "A": {
+        "mscParallax": 3.69,
+        "source": {
+          "literature": {
+            "parallaxMas": 2.55,
+            "errorMas": 0.069,
+            "reference": "NGC 1977 cluster parallax 2.521 +/- 0.069 mas (Cantat-Gaudin et al. 2020, 2020A&A...640A...1C) corrected by the Gaia DR2 zero-point of -0.029 mas"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-12",
+        "evidence": "42 Orionis (c Ori), the B1 V star that lights the Running Man Nebula (NGC 1977); the cluster's proplyds point toward it (Kim et al. 2016, 2016ApJ...826L..15K). Its own parallaxes are unusable: Gaia DR3 6.52 +/- 1.52 mas (RUWE 5.95), Gaia DR4 4.75 +/- 0.71 mas bias-corrected (RUWE 7.47). MSC's 3.69 is Hipparcos 2007 (+/- 1.20 mas) and placed the star 125 pc in front of its nebula. The naked-eye row adopts the same distance (landmark-stars/distance-overrides.csv)."
+      }
     }
   }
 }

@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "compact-remnants",
   "label": "Compact remnants",
-  "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, the fastest-spinning pulsar and the Galactic Center black hole.",
+  "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, gamma-ray binaries, the fastest-spinning pulsar and the Galactic Center black hole.",
   "epoch": 2000,
-  "objectCount": 481,
+  "objectCount": 484,
   "radiusLy": 10000,
   "counts": {
     "pulsar": 425,
-    "neutron_star": 18,
-    "black_hole": 38
+    "neutron_star": 20,
+    "black_hole": 39
   },
   "sources": [
     {
@@ -181,12 +181,20 @@
       "url": "https://arxiv.org/abs/astro-ph/0107343"
     },
     {
+      "name": "Strader et al. 2015",
+      "url": "https://arxiv.org/abs/1510.06031"
+    },
+    {
       "name": "Torres et al. 2020",
       "url": "https://arxiv.org/abs/2003.02360"
     },
     {
       "name": "Weng et al. 2022",
       "url": "https://arxiv.org/abs/2203.09423"
+    },
+    {
+      "name": "Yoneda et al. 2020",
+      "url": "https://arxiv.org/abs/2009.02075"
     },
     {
       "name": "van Grunsven et al. 2017",
@@ -253,6 +261,6 @@
       "url": "https://arxiv.org/abs/1510.08869"
     }
   ],
-  "cutoffPolicy": "ATNF v2.9.0 non-candidate, non-interim pulsars within 10000 light-years; beyond 3000 light-years (0.9198041814 kpc) only those with a distance independent of the dispersion-measure model. Reviewed distances replace superseded ATNF values. Their reviewed neutron-star companions with measured masses, plus reviewed black-hole and non-pulsar neutron-star systems within 10000 light-years. Beyond the radius, only reviewed landmarks, each with its reason: CXOU J232327.9+584842; NS 1987A; SS 433; GRS 1915+105; SGR 1806-20; SGR 1900+14; Sagittarius A*; PSR J1748-2446ad. Candidate status is explicit.",
+  "cutoffPolicy": "ATNF v2.9.0 non-candidate, non-interim pulsars within 10000 light-years; beyond 3000 light-years (0.9198041814 kpc) only those with a distance independent of the dispersion-measure model. Reviewed distances replace superseded ATNF values. Their reviewed neutron-star companions with measured masses, plus reviewed black-hole and non-pulsar neutron-star systems within 10000 light-years. Beyond the radius, only reviewed landmarks, each with its reason: CXOU J232327.9+584842; NS 1987A; SS 433; GRS 1915+105; 1FGL J1018.6-5856; Cygnus X-3; SGR 1806-20; SGR 1900+14; Sagittarius A*; PSR J1748-2446ad. Candidate status is explicit.",
   "snapshot": "J2000 map positions; ATNF package downloaded 2026-10-26; binary masses reviewed 2026-11-18; curated literature reviewed 2026-11-18."
 }

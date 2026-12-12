@@ -8,7 +8,8 @@ import { knownMass, massModel } from './stellar-mass'
 import { supplementLongBaselineMotion, supplementMasses, supplementStellarObservations, supplementSurfaceGravity } from './stellar-observations'
 import longBaselineData from './data/long-baseline-motion.json'
 import type { Star } from './catalog-model'
-import { starComponentIdentity } from './star-systems'
+import { mapComponentVisibility, starComponentIdentity } from './star-systems'
+import { registerWavelengthBandData, shownInBand, WAVELENGTH_BANDS, wavelengthAbsoluteMagnitude } from './wavelength-vision'
 import { specValues } from './spec-values'
 import { completeCatalogCompanions } from './stellar-companions'
 import { mergeCatalogStars, parseCatalogPayload } from './catalog-runtime'
@@ -26,6 +27,54 @@ const stats = parseObjectStats(JSON.parse(readFileSync(new URL('./data/object-st
 const catalogs = ['stars.csv', 'catalogs/nearest-100/stars.csv', 'catalogs/nearest-1000/stars.csv'].map((path) => {
   const parsed = parseStarCatalog(readFileSync(new URL(`./data/${path}`, import.meta.url), 'utf8'))
   return { path, stars: supplementObjectStats(supplementObjectIdentities(parsed, identities), stats) }
+})
+
+describe('Eta Carinae', () => {
+  const stars = supplementStellarObservations(parseStarCatalog(readFileSync(new URL('./data/catalogs/notable-distant-stars/stars.csv', import.meta.url), 'utf8')))
+  const [sun, a, b] = ['sun', 'eta-carinae-a', 'eta-carinae-b'].map((id) => stars.find((star) => star.id === id)!) as [Star, Star, Star]
+
+  it('shows historical system light on both cards and draws it only once in each band', () => {
+    expect([...mapComponentVisibility([a, b])]).toEqual([1, 0])
+    for (const component of [a, b]) {
+      expect(component.absolute_mag).toBeNull()
+      expect(component.apparent_mag).toBeNull()
+      expect(magnitudeCardAvailable(component)).toBe(true)
+      expect(specValues(component, sun, 'ly')).toMatchObject({
+        'apparent-mag': { text: '6.21', unresolved: true, title: expect.stringContaining('A+B') },
+        'system-mag-UB': { text: '6.37 / 6.82' }, 'system-mag-RI': { text: '4.90 / 4.41' },
+        'system-mag-JHK': { text: '3.39 / 2.51 / 0.94' }, 'system-mag-LM': { text: '-1.71 / -3.20' },
+      })
+    }
+    for (const { id } of WAVELENGTH_BANDS) {
+      if (id !== 'visible') {
+        registerWavelengthBandData(id, JSON.parse(readFileSync(new URL(`./data/wavelength/${id}.json`, import.meta.url), 'utf8')))
+        const measurement = specValues(a, sun, 'ly', id)['band-value']!
+        expect(measurement.text).not.toBe('—')
+        expect(measurement.title).toContain('Eta Carinae')
+        expect(specValues(b, sun, 'ly', id)['band-value']).toEqual(measurement)
+      }
+      expect(shownInBand(a, id)).toBe(true)
+      expect(Number.isFinite(wavelengthAbsoluteMagnitude(a, id)), id).toBe(true)
+      expect(wavelengthAbsoluteMagnitude(b, id), id).toBeNull()
+    }
+  })
+
+  it('keeps wind layers, model ranges and luminosity limit separate from measured scalars', () => {
+    for (const star of [a, b]) {
+      expect(star).toMatchObject({ mass_solar: null, radius_solar: null, luminosity_solar: null, temperature_k: null, age_gyr: null })
+      expect(specValues(star, sun, 'ly').age?.text).toBe('≈ 2–3 Myr')
+    }
+    expect(knownMass(a)).toBe(100)
+    expect(knownMass(b)).toBeNull()
+    expect(specValues(a, sun, 'ly')).toMatchObject({
+      mass: { text: '100 M☉', label: 'Mass (model)' }, luminosity: { text: '4,000,000 L☉' },
+      radius: { text: '128 / 742 R☉', label: 'Wind radii (model)' },
+    })
+    expect(specValues(b, sun, 'ly')).toMatchObject({
+      mass: { text: '30–80 M☉' }, luminosity: { text: '≲ 1,000,000 L☉' },
+      radius: { text: '14.3–23.6 R☉' }, 'spectral-type': { text: 'O (model)' },
+    })
+  })
 })
 
 describe('scoped WISE 0855-0714 observations', () => {

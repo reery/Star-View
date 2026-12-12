@@ -89,16 +89,20 @@ interface ArticlePayload {
 
 function articleContent(id: string, dataset: ArticlePayload): ObjectInfo {
   const { article } = dataset
+  const wikipedia = article.wikipedia
+    ? { title: `Wikipedia: ${article.name} · reviewed ${dataset.reviewedAt}`, url: article.wikipedia }
+    : undefined
   const source = article.source
     ? { ...article.source, title: `${article.source.title} · reviewed ${dataset.reviewedAt}` }
-    : article.wikipedia
-      ? { title: `Wikipedia: ${article.name} · reviewed ${dataset.reviewedAt}`, url: article.wikipedia }
-      : undefined
+    : wikipedia
   const file = article.image?.file
   const image = article.image && { ...article.image, src: ['nebulae', 'galaxies', 'star-clusters', 'compact-objects'].map((folder) => articleImages[`./assets/${folder}/${file}`]).find(Boolean)! }
   return {
     image: images[id] ?? image,
-    introduction: { label: article.name, text: article.introduction, source },
+    introduction: {
+      label: article.name, text: article.introduction, source: wikipedia ?? source,
+      citation: wikipedia && article.source ? source : undefined,
+    },
     sections: article.sections.map((section) => ({
       id: section.id, title: section.title,
       source: section.source ?? source,

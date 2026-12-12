@@ -272,7 +272,7 @@ export function starDisplayColor(
   if (star.bubble) return new Color(star.bubble.palette[mode])
   if (star.galaxy) return new Color(star.galaxy.palette[mode])
   if (star.cluster) return new Color(star.cluster.palette[mode])
-  if (star.type === 'pulsar') return new Color(0x42d9ff)
+  if (star.type === 'pulsar') return new Color(0x7aa3bf)
   if (star.type === 'neutron_star') return new Color(0xa78bfa)
   if (star.type === 'black_hole') return new Color(0xff9f43)
   if (star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf') return interpolateColor(BROWN_DWARF_COLORS, brownDwarfAppearanceKelvin(star))

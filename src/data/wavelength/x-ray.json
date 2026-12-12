@@ -4,7 +4,7 @@
 "retrieved":"2026-11-18",
 "unit":"erg cm-2 s-1",
 "entry":["value","error","source","identifier","scope"],
-"sources":{"1rxs":{"label":"ROSAT All-Sky Survey (1RXS)","reference":"Voges et al. 1999, 2000; flux from count rate and HR1 after Schmitt et al. 1995","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=IX/10A","note":"0.1–2.4 keV flux, ROSAT 1990–1991; SIMBAD’s 1RXS identification of the star or its system"},"2rxs":{"label":"2RXS stellar counterparts","reference":"Freund et al. 2022, A&A 664, A105","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/664/A105/main","note":"0.1–2.4 keV flux, ROSAT 1990–1991; unresolved within about 30″"},"erass1":{"label":"eRASS1 coronal counterparts","reference":"Freund et al. 2024, A&A 684, A121","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/684/A121/like_ctp","note":"0.2–2.3 keV flux, SRG/eROSITA 2019–2020; unresolved within about 15″"},"erass1-main":{"label":"eRASS1 main catalog","reference":"Merloni et al. 2024, A&A 682, A34","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/682/A34","note":"0.2–2.3 keV flux for a power-law spectrum; nearest source within 15″ of the catalogued position"}},
+"sources":{"1rxs":{"label":"ROSAT All-Sky Survey (1RXS)","reference":"Voges et al. 1999, 2000; flux from count rate and HR1 after Schmitt et al. 1995","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=IX/10A","note":"0.1–2.4 keV flux, ROSAT 1990–1991; SIMBAD’s 1RXS identification of the star or its system"},"2rxs":{"label":"2RXS stellar counterparts","reference":"Freund et al. 2022, A&A 664, A105","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/664/A105/main","note":"0.1–2.4 keV flux, ROSAT 1990–1991; unresolved within about 30″"},"chandra-sgra":{"label":"Chandra","reference":"Baganoff et al. 2003, ApJ 591, 891","url":"https://arxiv.org/abs/astro-ph/0102151","note":"Quiescent 2–10 keV observed flux of Sgr A* within 1.5″, without its flares"},"erass1":{"label":"eRASS1 coronal counterparts","reference":"Freund et al. 2024, A&A 684, A121","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/684/A121/like_ctp","note":"0.2–2.3 keV flux, SRG/eROSITA 2019–2020; unresolved within about 15″"},"erass1-main":{"label":"eRASS1 main catalog","reference":"Merloni et al. 2024, A&A 682, A34","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/682/A34","note":"0.2–2.3 keV flux for a power-law spectrum; nearest source within 15″ of the catalogued position"},"xmm-eta":{"label":"XMM-Newton","reference":"Hamaguchi et al. 2007, Table 4","url":"https://asd.gsfc.nasa.gov/Michael.Corcoran/papers/2007ApJ_663_522.pdf","note":"January 2003 observed 2–10 keV flux after subtraction of the constant central emission and the Homunculus"}},
 "objects":{
 "10pc-0030":[2.31e-12,null,"2rxs","2RXS J210652.0+384418"],
 "10pc-0034":[1.93e-13,null,"2rxs","2RXS J184248.5+593722"],
@@ -1645,6 +1645,7 @@
 "hip-118268":[5.85e-13,null,"2rxs","2RXS J235919.3+065145"],
 "hip-118322":[4.6e-14,null,"erass1","1eRASS J235955.3-653435"],
 "hip-11843":[1.8e-12,null,"2rxs","2RXS J023252.9+150219"],
+"hip-11915":[1.91e-14,null,"erass1","1eRASS J023349.5-193637"],
 "hip-11925":[3.38e-13,null,"erass1","1eRASS J023354.6-510538"],
 "hip-1196":[3.34e-13,null,"2rxs","2RXS J001459.2+084916"],
 "hip-12086":[1.26e-12,null,"2rxs","2RXS J023548.1+344103"],
@@ -3618,6 +3619,15 @@
 "psr-j1740m5340b":[2.93633011e-13,5.28996436e-14,"erass1-main","1eRASS J174042.0-534022"],
 "psr-j1856m3754":[7.37033091e-12,3.01014015e-13,"erass1-main","1eRASS J185636.3-375437"],
 "vela-x-1":[3.58444108e-11,5.69148981e-12,"erass1-main","1eRASS J090206.7-403316"],
-"xmmu-j173203":[6.71571577e-13,8.02029003e-14,"erass1-main","1eRASS J173203.3-344519"]
+"xmmu-j173203":[6.71571577e-13,8.02029003e-14,"erass1-main","1eRASS J173203.3-344519"],
+"cygnus-x-1":[8.264448000000001e-10,4.25376e-12,"1rxs","1RXS J195821.9+351156"],
+"cygnus-x-3":[3.8486400000000004e-11,8.764096000000001e-13,"1rxs","1RXS J203226.2+405725"],
+"ls-5039":[8.805669999999998e-13,2.1775999999999997e-13,"1rxs","1RXS J182615.1-145034"],
+"ls-i-61-303":[7.33579e-13,1.46988e-13,"1rxs","1RXS J024033.5+611358"],
+"rx-j1605":[4.025000000000001e-12,1.9090000000000008e-13,"1rxs","1RXS J160518.8+324907"],
+"ss-433":[7.047348e-12,4.984056e-13,"1rxs","1RXS J191149.7+045857"],
+"x-persei":[3.808128e-11,1.3004352e-12,"1rxs","1RXS J035522.4+310257"],
+"eta-carinae-a":[1.5e-10,null,"xmm-eta","XMM0301","Unresolved Eta Carinae system"],
+"sgr-a-star":[1.3e-13,null,"chandra-sgra","CXOGC J174540.0-290027","Quiescent 2–10 keV observed flux, without flares"]
 }
 }

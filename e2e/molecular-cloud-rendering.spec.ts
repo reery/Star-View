@@ -373,6 +373,37 @@ test('matches Earth-chart brightness for Heka A and the Orion belt from the Sun 
   }
 })
 
+test('keeps foreground stars visible through the projected Orion core', { tag: '@mobile' }, async ({ page }, testInfo) => {
+  const orion = nebulae.find((star) => star.id === 'orion-nebula')!
+  // Look across the bowl. Move the same star to either side without changing its sky position.
+  const render = async (offsetPc: number) => {
+    const source = {
+      ...landmarks.find((star) => star.id === 'bright-alnilam')!,
+      x_pc: orion.x_pc + offsetPc, y_pc: orion.y_pc, z_pc: orion.z_pc,
+    }
+    const points = await page.evaluate((input) =>
+      (window as unknown as { renderViewer(options: ViewerRenderOptions): Promise<Record<string, { x: number; y: number }>> }).renderViewer(input),
+    { stars: offsetPc ? [sun, orion, source] : [sun, orion], targetId: orion.id, cameraOffsetPc: [-19, 0, 0],
+      mode: 'exaggerated', starStyle: 'realistic', observerView: false, showClouds: false } satisfies ViewerRenderOptions)
+    const image = PNG.sync.read(await page.locator('div canvas').screenshot({
+      scale: 'css', style: '.projected-labels, .projected-axes { visibility: hidden !important; }',
+      path: testInfo.outputPath(`orion-depth-${offsetPc}.png`),
+    }))
+    const center = points[orion.id]!
+    if (!offsetPc) {
+      // The bright center should retain color instead of saturating all channels together.
+      const pixel = (Math.floor(center.y) * image.width + Math.floor(center.x)) * 4
+      const rgb = image.data.subarray(pixel, pixel + 3)
+      expect(Math.max(...rgb) - Math.min(...rgb)).toBeGreaterThan(10)
+    }
+    return regionLight(image, center, 4)
+  }
+  const gas = await render(0)
+  expect(gas).toBeGreaterThan(3000)
+  expect(await render(-6)).toBeGreaterThan(gas * 1.5)
+  expect(await render(6)).toBeLessThan(gas * 1.2)
+})
+
 test('renders a continuous long-exposure nebula with a bright core and faint wings', { tag: '@mobile' }, async ({ page }, testInfo) => {
   const orion = nebulae.find((star) => star.id === 'orion-nebula')!
   const render = (powerSaving: boolean) => page.evaluate((input) =>

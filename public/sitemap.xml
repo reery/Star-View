@@ -16,7 +16,9 @@
   <url><loc>https://starview-app.com/lists/fastest-stars</loc></url>
   <url><loc>https://starview-app.com/lists/metallicity</loc></url>
   <url><loc>https://starview-app.com/lists/planets</loc></url>
+  <url><loc>https://starview-app.com/lists/nebulae</loc></url>
   <url><loc>https://starview-app.com/lists/fastest-pulsars</loc></url>
+  <url><loc>https://starview-app.com/lists/black-holes</loc></url>
   <url><loc>https://starview-app.com/constellations/andromeda</loc></url>
   <url><loc>https://starview-app.com/constellations/antlia</loc></url>
   <url><loc>https://starview-app.com/constellations/apus</loc></url>
@@ -184,6 +186,7 @@
   <url><loc>https://starview-app.com/objects/10pc-0136</loc></url>
   <url><loc>https://starview-app.com/objects/10pc-0137</loc></url>
   <url><loc>https://starview-app.com/objects/10pc-0138</loc></url>
+  <url><loc>https://starview-app.com/objects/1fgl-j1018m5856-b</loc></url>
   <url><loc>https://starview-app.com/objects/1wga-j1713</loc></url>
   <url><loc>https://starview-app.com/objects/a0535p26</loc></url>
   <url><loc>https://starview-app.com/objects/a0535p26-b</loc></url>
@@ -596,7 +599,10 @@
   <url><loc>https://starview-app.com/objects/cxou-j232327</loc></url>
   <url><loc>https://starview-app.com/objects/cygnus-x-1</loc></url>
   <url><loc>https://starview-app.com/objects/cygnus-x-1-b</loc></url>
+  <url><loc>https://starview-app.com/objects/cygnus-x-3-b</loc></url>
   <url><loc>https://starview-app.com/objects/epsilon-eridani</loc></url>
+  <url><loc>https://starview-app.com/objects/eta-carinae-a</loc></url>
+  <url><loc>https://starview-app.com/objects/eta-carinae-b</loc></url>
   <url><loc>https://starview-app.com/objects/ez-aquarii-a</loc></url>
   <url><loc>https://starview-app.com/objects/ez-aquarii-b</loc></url>
   <url><loc>https://starview-app.com/objects/ez-aquarii-c</loc></url>
@@ -665,6 +671,15 @@
   <url><loc>https://starview-app.com/objects/grs-1915p105-b</loc></url>
   <url><loc>https://starview-app.com/objects/gs-2000p25</loc></url>
   <url><loc>https://starview-app.com/objects/gs-2000p25-b</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-117939</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-129357</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-133600</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-138573</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-143436</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-150248</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-186302</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-195034</loc></url>
+  <url><loc>https://starview-app.com/objects/hd-98649</loc></url>
   <url><loc>https://starview-app.com/objects/hip-100044</loc></url>
   <url><loc>https://starview-app.com/objects/hip-100064</loc></url>
   <url><loc>https://starview-app.com/objects/hip-100345</loc></url>
@@ -677,6 +692,7 @@
   <url><loc>https://starview-app.com/objects/hip-101958</loc></url>
   <url><loc>https://starview-app.com/objects/hip-102098</loc></url>
   <url><loc>https://starview-app.com/objects/hip-102125</loc></url>
+  <url><loc>https://starview-app.com/objects/hip-102152</loc></url>
   <url><loc>https://starview-app.com/objects/hip-102281</loc></url>
   <url><loc>https://starview-app.com/objects/hip-102395</loc></url>
   <url><loc>https://starview-app.com/objects/hip-102485</loc></url>
@@ -807,6 +823,7 @@
   <url><loc>https://starview-app.com/objects/hip-11791</loc></url>
   <url><loc>https://starview-app.com/objects/hip-118188</loc></url>
   <url><loc>https://starview-app.com/objects/hip-118268</loc></url>
+  <url><loc>https://starview-app.com/objects/hip-11915</loc></url>
   <url><loc>https://starview-app.com/objects/hip-12093</loc></url>
   <url><loc>https://starview-app.com/objects/hip-12186</loc></url>
   <url><loc>https://starview-app.com/objects/hip-12247</loc></url>
@@ -1185,6 +1202,7 @@
   <url><loc>https://starview-app.com/objects/hip-56561</loc></url>
   <url><loc>https://starview-app.com/objects/hip-56633</loc></url>
   <url><loc>https://starview-app.com/objects/hip-56647</loc></url>
+  <url><loc>https://starview-app.com/objects/hip-56948</loc></url>
   <url><loc>https://starview-app.com/objects/hip-57283</loc></url>
   <url><loc>https://starview-app.com/objects/hip-57363</loc></url>
   <url><loc>https://starview-app.com/objects/hip-57380</loc></url>
@@ -1521,8 +1539,10 @@
   <url><loc>https://starview-app.com/objects/hip-99894</loc></url>
   <url><loc>https://starview-app.com/objects/iota-pegasi-b</loc></url>
   <url><loc>https://starview-app.com/objects/iras-00500p6713</loc></url>
+  <url><loc>https://starview-app.com/objects/kepler-452</loc></url>
   <url><loc>https://starview-app.com/objects/lacaille-9352</loc></url>
   <url><loc>https://starview-app.com/objects/lalande-21185</loc></url>
+  <url><loc>https://starview-app.com/objects/ls-5039-b</loc></url>
   <url><loc>https://starview-app.com/objects/ls-i-61-303</loc></url>
   <url><loc>https://starview-app.com/objects/ls-i-61-303-b</loc></url>
   <url><loc>https://starview-app.com/objects/luhman-16-a</loc></url>
@@ -1968,6 +1988,7 @@
   <url><loc>https://starview-app.com/objects/sgr-1806m20</loc></url>
   <url><loc>https://starview-app.com/objects/sgr-1900p14</loc></url>
   <url><loc>https://starview-app.com/objects/sgr-a-star</loc></url>
+  <url><loc>https://starview-app.com/objects/sher-25</loc></url>
   <url><loc>https://starview-app.com/objects/sirius-a</loc></url>
   <url><loc>https://starview-app.com/objects/sirius-b</loc></url>
   <url><loc>https://starview-app.com/objects/ss-433</loc></url>
@@ -1983,6 +2004,8 @@
   <url><loc>https://starview-app.com/objects/v404-cygni</loc></url>
   <url><loc>https://starview-app.com/objects/v404-cygni-b</loc></url>
   <url><loc>https://starview-app.com/objects/v404-cygni-c</loc></url>
+  <url><loc>https://starview-app.com/objects/v838-monocerotis</loc></url>
+  <url><loc>https://starview-app.com/objects/v838-monocerotis-component-b</loc></url>
   <url><loc>https://starview-app.com/objects/vela-x-1</loc></url>
   <url><loc>https://starview-app.com/objects/vela-x-1-b</loc></url>
   <url><loc>https://starview-app.com/objects/vy-canis-majoris</loc></url>
@@ -1993,12 +2016,16 @@
   <url><loc>https://starview-app.com/objects/wolf-359</loc></url>
   <url><loc>https://starview-app.com/objects/wr-104-a</loc></url>
   <url><loc>https://starview-app.com/objects/wr-104-b</loc></url>
+  <url><loc>https://starview-app.com/objects/wr-124</loc></url>
+  <url><loc>https://starview-app.com/objects/wr-136</loc></url>
   <url><loc>https://starview-app.com/objects/wr-140-a</loc></url>
   <url><loc>https://starview-app.com/objects/wr-140-b</loc></url>
+  <url><loc>https://starview-app.com/objects/wr-7</loc></url>
   <url><loc>https://starview-app.com/objects/x-persei</loc></url>
   <url><loc>https://starview-app.com/objects/x-persei-b</loc></url>
   <url><loc>https://starview-app.com/objects/xmmu-j173203</loc></url>
   <url><loc>https://starview-app.com/objects/xte-j1118p480</loc></url>
   <url><loc>https://starview-app.com/objects/xte-j1118p480-b</loc></url>
+  <url><loc>https://starview-app.com/objects/ybp-1194</loc></url>
   <url><loc>https://starview-app.com/objects/zeta-herculis-b</loc></url>
 </urlset>
