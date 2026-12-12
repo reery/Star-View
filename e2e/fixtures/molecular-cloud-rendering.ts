@@ -3,6 +3,7 @@ import {
   PerspectiveCamera, Points, PointsMaterial, Scene, Vector3, WebGLRenderer,
 } from 'three'
 import type { Star } from '../../src/catalog-model'
+import type { StarStyle } from '../../src/star-appearance'
 import type { StarColorMode } from '../../src/astronomy'
 import { createMolecularCloudLayer } from '../../src/molecular-cloud-layer'
 import { galacticToWorld } from '../../src/astronomy'
@@ -14,6 +15,7 @@ import type { WavelengthBandId } from '../../src/wavelength-vision'
 export interface ViewerRenderOptions {
   stars: Star[]
   targetId: string
+  starStyle?: StarStyle
   observerView: boolean
   mode: StarColorMode
   showClouds: boolean
@@ -65,7 +67,7 @@ Object.assign(window, {
     viewerContainer.hidden = false
     const stars = options.stars.filter((star) => options.showClouds || !star.molecular_cloud)
     viewer = createStarViewer(viewerContainer, stars, {
-      colorMode: options.mode, milkyWayVisible: false, earthOrbitDate: null, wavelengthBand: options.wavelengthBand,
+      colorMode: options.mode, starStyle: options.starStyle, milkyWayVisible: false, earthOrbitDate: null, wavelengthBand: options.wavelengthBand,
       onInteraction() {}, onSelect() {}, onStatus() {},
     })
     viewer.setObjectDistanceLimit(2000)

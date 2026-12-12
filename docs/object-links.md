@@ -37,7 +37,10 @@ Only exact identifiers are used; there is no positional or fuzzy matching.
   article, `catalog-work/object-links/reviewed-wikipedia.json` names it with
   the reason, for example WR 140, whose article’s Wikidata item has no SIMBAD
   identifier, and the companions WR 140 B and WR 104 B, which have no SIMBAD
-  record. Automatic links always win over these entries.
+  record. Automatic links always win over these entries. When a nebula
+  still has no link, the generator reuses the reviewed Wikipedia article
+  from its Info tab. This can cover the illuminating star or parent cloud.
+  Tooltips identify Italian and German editions where those are used.
 - **Aladin Lite.** Built at runtime from the catalogue sky position, so every
   object with one gets a sky-survey view. Nebulae and molecular clouds open at
   their catalogued extent. The Sun and the Local Bubble have no link.

@@ -351,12 +351,14 @@ export function createMilkyWayLayer(
       galaxy?.setColorMode(next)
     },
     setBand(next) {
+      // The same band again only recolors; reloading would blank the panorama until its texture is back.
+      const reload = next !== band || !uniforms.bandMap.value
       band = next
       uniforms.bandMix.value = next === 'visible' ? 0 : 1
       wavelengthBandColor(next, 0, uniforms.bandShort.value)
       wavelengthBandColor(next, 1, uniforms.bandLong.value)
       galaxy?.setBand(next)
-      if (visible) loadBand()
+      if (visible && reload) loadBand()
     },
     setStarStyle(next) {
       uniforms.peakSuppression.value = next === 'exaggerated' ? 0.25 : 1

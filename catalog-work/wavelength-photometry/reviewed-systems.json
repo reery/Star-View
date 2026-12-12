@@ -1,0 +1,19 @@
+{
+  "eta-carinae-system": {
+    "reviewed": "2026-12-12",
+    "map_star_id": "eta-carinae-a",
+    "johnson": {
+      "identifier": "HD 93308",
+      "source": "Ducati (2002), VizieR II/237/colors, row 1889",
+      "source_url": "https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=II/237/colors&recno=1889",
+      "scope": "Combined light of Eta Carinae A+B including light from the Homunculus. Historical magnitudes of a variable system",
+      "magnitude_v": 6.21,
+      "colors_minus_v": { "U": 0.16, "B": 0.61, "R": -1.31, "I": -1.80, "J": -2.82, "H": -3.70, "K": -5.27, "L": -7.92, "M": -9.41 },
+      "dispersion_codes": { "J": 9, "H": 9, "K": 9, "L": 9, "M": 9 }
+    },
+    "gamma": { "source": "4FGL J1045.1-5940", "flux": 1.803126e-10, "error": 5.559099e-12 },
+    "xray": { "source": "XMM0301", "flux": 1.50e-10 },
+    "iras": { "source": "IRAS 10431-5925", "f60": 13500, "q60": 3, "f100": 8190, "q100": 3 },
+    "radio": { "source": "ATCA, December 1995", "flux_jy": 2.9 }
+  }
+}

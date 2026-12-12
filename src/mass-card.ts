@@ -3,7 +3,7 @@ import type { StarColorMode } from './astronomy'
 import { isCompactObject, type Star } from './catalog-model'
 import { renderFact, type Fact } from './comparison-tiles'
 import { catalogSourceFor } from './catalog-source'
-import { MISSING_VALUE, significant } from './format'
+import { MISSING_VALUE, significant, stellarDuration } from './format'
 import { superscript } from './planet-value'
 import { classRangePlacement } from './mass-classification'
 import { typicalMassClass, type TypicalMassClass } from './mass-comparison'
@@ -18,8 +18,6 @@ const scientific = (value: number) => {
 }
 const factor = (value: number) => value !== 0 && (value < 0.001 || value >= 1e12) ? scientific(value)
   : value >= 1000 ? value.toLocaleString('en-US', { notation: 'compact', maximumSignificantDigits: 3 }).replace('K', 'k') : significant(value)
-const duration = (gyr: number): [string, string] => gyr >= 1000 ? [significant(gyr / 1000, 2), 'trillion years']
-  : gyr >= 1 ? [significant(gyr, 2), 'billion years'] : [significant(gyr * 1000, 2), 'million years']
 const teaspoon = (grams: number) => grams >= 1e6 ? `${factor(grams / 1e6)}\u00a0t` : grams >= 1000 ? `${significant(grams / 1000)}\u00a0kg` : `${significant(grams)}\u00a0g`
 
 /** Why a greyed mass is not this object's own measurement. */
@@ -67,7 +65,7 @@ function gravityFact(star: Star): Fact {
 function fuelFact(star: Star): Fact {
   const fuel = massFuel(star)
   if (fuel.kind === 'lifetime') {
-    const [value, unit] = duration(fuel.gyr)
+    const [value, unit] = stellarDuration(fuel.gyr)
     const age = star.age_gyr !== null && Number.isFinite(star.age_gyr) && star.age_gyr > 0 ? star.age_gyr : null
     return {
       title: 'Fuel lifetime', icon: Hourglass, value: `${fuel.lowerBound ? '>' : '~'}${value}`, unit,

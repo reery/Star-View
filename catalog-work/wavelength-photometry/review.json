@@ -9,6 +9,18 @@
    "id": "vela-x-1-b",
    "name": "Vela X-1 B",
    "source": "1eRASS J090206.7-403316"
+  },
+  {
+   "id": "wr-140-a",
+   "name": "WR 140 A",
+   "source": "1RXS J202028.5+435111"
+  }
+ ],
+ "X-ray transient": [
+  {
+   "id": "v404-cygni",
+   "name": "V404 Cygni",
+   "source": "1RXS J202405.3+335157"
   }
  ],
  "UltracoolSheet row shared by several objects": [
@@ -653,6 +665,43 @@
    "name": "HD 190603",
    "source": "IRAS 20026+3204",
    "f100": 68.1
+  }
+ ],
+ "Radio detections from outbursts or flares": [
+  {
+   "id": "centaurus-x-4",
+   "name": "Centaurus X-4",
+   "median_mjy": 4.5
+  },
+  {
+   "id": "cygnus-x-3",
+   "name": "Cygnus X-3",
+   "median_mjy": 3900.0
+  },
+  {
+   "id": "gro-j0422p32",
+   "name": "GRO J0422+32",
+   "median_mjy": 6.0
+  },
+  {
+   "id": "grs-1915p105",
+   "name": "GRS 1915+105",
+   "median_mjy": 340.0
+  },
+  {
+   "id": "gs-2000p25",
+   "name": "GS 2000+25",
+   "median_mjy": 2.6500000000000004
+  },
+  {
+   "id": "ls-i-61-303",
+   "name": "LS I +61 303",
+   "median_mjy": 185.5
+  },
+  {
+   "id": "v404-cygni",
+   "name": "V404 Cygni",
+   "median_mjy": 1640.0
   }
  ],
  "near-infrared source shared by several objects": [

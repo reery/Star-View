@@ -5970,6 +5970,10 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hd-117939": {
+      "value_solar": 0.91,
+      "source": "bensby-2014"
+    },
     "hd-118991a": {
       "value_solar": 3.0033689,
       "source": "gaia-dr3-flame"
@@ -5988,6 +5992,14 @@
       "value_solar": 1.5330191,
       "source": "gaia-dr3-flame"
     },
+    "hd-133600": {
+      "value_solar": 1.01,
+      "source": "spina-2018"
+    },
+    "hd-138573": {
+      "value_solar": 0.98,
+      "source": "spina-2018"
+    },
     "hd-142114a": {
       "value_solar": 4.5128036,
       "source": "gaia-dr3-flame"
@@ -6001,6 +6013,10 @@
       "value_solar": 1.24,
       "source": "gaia-dr4-photometric",
       "fills_blank": true
+    },
+    "hd-150248": {
+      "value_solar": 0.96,
+      "source": "spina-2018"
     },
     "hd-157661a": {
       "value_solar": 3.94,
@@ -6026,6 +6042,10 @@
       "value_solar": 2.43,
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
+    },
+    "hd-195034": {
+      "value_solar": 1.04,
+      "source": "brewer-2016"
     },
     "hd-198513a": {
       "value_solar": 3.72,
@@ -6522,6 +6542,10 @@
     "hip-10215": {
       "value_solar": 1.53,
       "source": "allende-prieto-1999"
+    },
+    "hip-102152": {
+      "value_solar": 0.98,
+      "source": "spina-2018"
     },
     "hip-102158": {
       "value_solar": 1.46,
@@ -9040,6 +9064,10 @@
       "value_solar": 3.55,
       "source": "zorec-2012",
       "fills_blank": true
+    },
+    "hip-11915": {
+      "value_solar": 0.99,
+      "source": "spina-2018"
     },
     "hip-11918": {
       "value_solar": 3.4220223,
@@ -17464,6 +17492,10 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hip-56948": {
+      "value_solar": 1.02,
+      "source": "melendez-2012"
+    },
     "hip-56975": {
       "value_solar": 1.18,
       "source": "allende-prieto-1999"
@@ -24402,6 +24434,10 @@
     "hr-7294": {
       "value_solar": 0.9439248,
       "source": "gaia-dr3-flame"
+    },
+    "kepler-452": {
+      "value_solar": 1.037,
+      "source": "jenkins-2015"
     },
     "msc-02318+8916-b": {
       "value_solar": 1.4152545,

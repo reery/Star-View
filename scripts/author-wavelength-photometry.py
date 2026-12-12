@@ -48,6 +48,10 @@ STELLAR_TYPES = {'star', 'white_dwarf', 'brown_dwarf', 'sub_brown_dwarf'}
 MATCH_PROBABILITY = 0.5
 # Compact objects' eRASS1 counterparts: search radius in arcsec around their catalogued positions.
 COMPACT_RADIUS_ARCSEC = 15
+# X-ray transients: their Wendker radio and 1RXS detections may come from outbursts, which never stand for the object.
+X_RAY_TRANSIENTS = {'a0535p26', 'a0620-00', 'centaurus-x-4', 'gro-j0422p32', 'grs-1915p105', 'gs-2000p25', 'maxi-j1820p070', 'v404-cygni', 'xte-j1118p480'}
+# Flares dominate the Wendker radio detections of Cygnus X-3 (giant flares) and LS I +61 303 (outbursts every 26.5 days).
+FLARE_DOMINATED_RADIO = {'cygnus-x-3', 'ls-i-61-303'}
 # Plausible V − K for stars and brown dwarfs (late T dwarfs reach about 13); outside it a K value is a likely mismatch.
 V_MINUS_K_RANGE = (-1.5, 15)
 # An UltracoolSheet K further than this from a 2MASS quality-A Ks is likely saturated (VISTA and UKIRT saturate near
@@ -57,7 +61,8 @@ ULTRACOOL_TWO_MASS_TOLERANCE = 0.25
 RADIO_STAR_FREQUENCIES_MHZ = (4000, 6000)
 
 # Reviewed exact identities of our remnants in Green's catalog and in 4FGL-DR4. The Vela entry is Vela X, the
-# remnant's pulsar wind nebula; the Crab's is its inverse-Compton and synchrotron components.
+# remnant's pulsar wind nebula; the Crab's is its inverse-Compton and synchrotron components. Unresolved binaries
+# that 4FGL-DR4 associates by name are registered once, at the object that carries the system's light.
 GREEN_REMNANTS = {
     'cassiopeia-a': 'G111.7-02.1', 'crab-nebula': 'G184.6-05.8', 'vela-supernova-remnant': 'G263.9-03.3',
     'tychos-supernova-remnant': 'G120.1+01.4', 'keplers-supernova-remnant': 'G004.5+06.8', 'sn-1006': 'G327.6+14.6',
@@ -65,21 +70,33 @@ GREEN_REMNANTS = {
     'simeis-147': 'G180.0-01.7', 'ic-443': 'G189.1+03.0', 'puppis-a': 'G260.4-03.4', 'w44': 'G034.7-00.4', 'g1-9p0-3': 'G001.9+00.3',
     'w50': 'G039.7-02.0', '3c-58': 'G130.7+03.1',
 }
-FERMI_REMNANTS = {
+FERMI_SOURCES = {
     'cassiopeia-a': ['4FGL J2323.4+5849'], 'crab-nebula': ['4FGL J0534.5+2201i', '4FGL J0534.5+2201s'],
     'vela-supernova-remnant': ['4FGL J0834.3-4542e'], 'tychos-supernova-remnant': ['4FGL J0025.3+6408'],
     'keplers-supernova-remnant': ['4FGL J1730.4-2131'], 'rx-j1713-3946': ['4FGL J1713.5-3945e'], 'rcw-86': ['4FGL J1443.0-6227e'],
     'veil-nebula': ['4FGL J2051.0+3049e'], 'ic-443': ['4FGL J0617.2+2234e'], 'w44': ['4FGL J1855.9+0121e'], 'puppis-a': ['4FGL J0822.1-4253e'],
-    '3c-58': ['4FGL J0205.6+6449e'],
+    '3c-58': ['4FGL J0205.6+6449e'], 'cygnus-x-1': ['4FGL J1958.5+3512'], 'hip-39953': ['4FGL J0809.5-4714'],
+    'cygnus-x-3': ['4FGL J2032.4+4056'], 'ls-5039': ['4FGL J1826.2-1450'], 'ls-i-61-303': ['4FGL J0240.5+6113'],
+    'psr-j1302m6350': ['4FGL J1302.9-6349'], '1fgl-j1018m5856': ['4FGL J1018.9-5856'],
 }
-REMNANT_SCOPES = {
+FERMI_SCOPES = {
     'vela-supernova-remnant': 'Vela X, the pulsar wind nebula inside the remnant',
     'crab-nebula': 'The nebula’s inverse-Compton and synchrotron components, without the pulsar',
     '3c-58': 'The pulsar wind nebula, without PSR J0205+6449',
+    'cygnus-x-1': 'Unresolved Cygnus X-1 system', 'hip-39953': 'Unresolved Regor system',
+    'cygnus-x-3': 'Unresolved Cygnus X-3 system', 'ls-5039': 'Unresolved LS 5039 system', 'ls-i-61-303': 'Unresolved LS I +61 303 system',
+    'psr-j1302m6350': 'Unresolved PSR B1259-63 system', '1fgl-j1018m5856': 'Unresolved 1FGL J1018.6-5856 system',
 }
 
 # Shipped sources: label, reference, catalog URL and what the value covers.
 SOURCES = {
+    'xmm-eta': ('XMM-Newton', 'Hamaguchi et al. 2007, Table 4', 'https://asd.gsfc.nasa.gov/Michael.Corcoran/papers/2007ApJ_663_522.pdf',
+                'January 2003 observed 2–10 keV flux after subtraction of the constant central emission and the Homunculus'),
+    'chandra-sgra': ('Chandra', 'Baganoff et al. 2003, ApJ 591, 891', 'https://arxiv.org/abs/astro-ph/0102151',
+                     'Quiescent 2–10 keV observed flux of Sgr A* within 1.5″, without its flares'),
+    'vla-sgra': ('VLA', 'Bower et al. 2015, Table 7', 'https://arxiv.org/abs/1502.06534', 'Mean 5.4 GHz flux density of Sgr A*, 12 epochs from 2012 to 2014'),
+    'atca-eta': ('ATCA', 'Duncan & White 2003', 'https://academic.oup.com/mnras/article/338/2/425/967944',
+                 'Total 3 cm flux density at the December 1995 maximum, including surrounding ionized gas'),
     'erass1': ('eRASS1 coronal counterparts', 'Freund et al. 2024, A&A 684, A121', f'{VIZIER}?-source=J/A+A/684/A121/like_ctp',
                '0.2–2.3 keV flux, SRG/eROSITA 2019–2020; unresolved within about 15″'),
     '2rxs': ('2RXS stellar counterparts', 'Freund et al. 2022, A&A 664, A105', f'{VIZIER}?-source=J/A+A/664/A105/main',
@@ -107,6 +124,7 @@ SOURCES = {
              'Energy flux 100 MeV–100 GeV'),
 }
 BAND_UNITS = {
+    'ultraviolet': 'mag',
     'x-ray': 'erg cm-2 s-1', 'near-infrared': 'mag', 'far-infrared': 'mag', 'radio': 'mJy', 'gamma': 'erg cm-2 s-1',
 }
 
@@ -191,6 +209,10 @@ def number(value: str | None) -> float | None:
 
 def refresh(retrieved: str) -> None:
     stellar, compact, nebulae = load_objects()
+    # Exact designations of the compact objects other than pulsars, whose radio and X-rays have their own sources.
+    identities = read_json(ROOT / 'src/data/object-designations.json')['objects']
+    compact_names = {object_id: [star['name'], *identities.get(object_id, {}).get('designations', [])]
+                     for object_id, star in compact.items() if star['type'] != 'pulsar'}
     by_gaia = {name[9:]: star['id'] for star in stellar.values() if (name := designation(star, r'^Gaia DR3 \d+$'))}
     frozen: dict[str, object] = {}
 
@@ -211,6 +233,7 @@ def refresh(retrieved: str) -> None:
     # 1RXS for stars without a Gaia-based match, by SIMBAD's 1RXS identifier.
     wanted = {name[5:]: star['id'] for star in stellar.values() if star['id'] not in xray_2rxs and star['id'] not in xray_erass1
               and (name := designation(star, r'^1RXS J'))}
+    wanted.update({name[5:]: object_id for object_id, names in compact_names.items() for name in names if name.startswith('1RXS J')})
     xray_1rxs = {}
     for name, source in (('1rxs-bright.tsv', 'IX/10A/1rxs'), ('1rxs-faint.tsv', 'IX/29/rass_fsc')):
         for row in vizier(name, source, ['1RXS', 'Count', 'e_Count', 'HR1']):
@@ -293,12 +316,19 @@ def refresh(retrieved: str) -> None:
                                for row in vizier('iras-psc.tsv', 'II/125/main', ['IRAS', 'Fnu_60', 'q_Fnu_60', 'Fnu_100', 'q_Fnu_100'])
                                if row['IRAS'] in iras_ids}
 
-    # Radio: Wendker detections of our stars by designation; Green's remnants by reviewed name.
+    # Radio: Wendker detections of our stars and compact objects by designation; Green's remnants by reviewed name.
+    # Wendker writes variable stars as "V 1357 Cyg". A single-letter name keeps its case: "T Tau" (T Tauri) is not
+    # Bayer's "t Tau" (6 Tau). An X-ray binary's radio comes from its compact object, so a companion's row belongs to its host.
+    hosts = {component['starId']: system['components'][0]['starId'] for system in read_json(ROOT / 'src/data/compact-system-identities.json')['systems']
+             for component in system['components'][1:] if system['components'][0]['starId'] in compact}
+    wendker_name = lambda name: re.sub(r'^([A-Za-z]) ', lambda letter: name.strip()[0] + ' ', re.sub(r'^V (\d)', r'V\1', normalized(name)))
+    radio_names = {wendker_name(name): hosts.get(star['id'], star['id']) for star in stellar.values() for name in star['all_designations'] + [star['name']]}
+    radio_names.update({wendker_name(name): object_id for object_id, names in compact_names.items() for name in names})
     wendker_stars = vizier('wendker-stars.tsv', 'II/199A/stars', ['Seq', 'Name', 'Alias', 'Det'])
     references = {row['Ref']: row['Bibcode'] for row in vizier('wendker-refs.tsv', 'II/199A/refs', ['Ref', 'Bibcode'])}
     sequence = {}
     for row in wendker_stars:
-        star = next((names[normalized(n)] for n in (row['Name'], row['Alias']) if n and normalized(n) in names), None)
+        star = next((radio_names[wendker_name(n)] for n in (row['Name'], row['Alias']) if n and wendker_name(n) in radio_names), None)
         if star:
             sequence[row['Seq']] = star
     radio_stars: dict[str, list] = {}
@@ -327,12 +357,12 @@ def refresh(retrieved: str) -> None:
         found = [name for association in star['compact']['associations'] for name in re.findall(r'4FGL J\d{4}\.\d[+-]\d{4}[a-z]?', association) if name in fermi]
         if found:
             gamma[star['id']] = {'sources': found[:1], 'flux': fermi[found[0]][0], 'error': fermi[found[0]][1]}
-    for nebula, sources in FERMI_REMNANTS.items():
+    for object_id, sources in FERMI_SOURCES.items():
         missing = [name for name in sources if name not in fermi]
         if missing:
             raise SystemExit(f'4FGL sources not found: {missing}')
         errors = [fermi[name][1] for name in sources]
-        gamma[nebula] = {'sources': sources, 'flux': sum(fermi[name][0] for name in sources),
+        gamma[object_id] = {'sources': sources, 'flux': sum(fermi[name][0] for name in sources),
                          'error': math.sqrt(sum(error ** 2 for error in errors)) if None not in errors else None}
     frozen['gamma-4fgl.json'] = gamma
 
@@ -343,6 +373,12 @@ def refresh(retrieved: str) -> None:
         'checksumsSha256': {name: hashlib.sha256(content.encode()).hexdigest() for name, content in sorted(files.items())},
     }, indent=1) + '\n'
     write_managed_files(WORK, files, force=True)
+
+
+def rosat_flux(rxs1: dict) -> list:
+    """A 1RXS count rate as flux, with the hardness-ratio conversion of Schmitt et al. 1995."""
+    conversion = (5.30 * rxs1['hr1'] + 8.31) * 1e-12
+    return [rxs1['count'] * conversion, rxs1['countError'] * conversion if rxs1['countError'] else None, '1rxs', rxs1['source']]
 
 
 def magnitude(flux: float, zero_point: float) -> float:
@@ -377,9 +413,7 @@ def build() -> tuple[dict[str, dict], dict]:
         elif rosat:
             xray[star] = [rosat['flux'], None, '2rxs', rosat['source']]
         elif rxs1['count'] and rxs1['hr1'] is not None:
-            conversion = (5.30 * rxs1['hr1'] + 8.31) * 1e-12
-            error = rxs1['countError'] * conversion if rxs1['countError'] else None
-            xray[star] = [rxs1['count'] * conversion, error, '1rxs', rxs1['source']]
+            xray[star] = rosat_flux(rxs1)
         else:
             flag('1RXS source without count rate or HR1', star, {'source': rxs1['source']})
     for object_id, match in sorted(frozen['xray-erass1-compact.json'].items()):
@@ -387,6 +421,14 @@ def build() -> tuple[dict[str, dict], dict]:
             flag('Several eRASS1 sources near a compact object', object_id, {'source': match['source'], 'within': match['within']})
         elif match['flux']:
             xray[object_id] = [match['flux'], match['error'], 'erass1-main', match['source']]
+    # Compact objects without an eRASS1 counterpart take their own 1RXS source.
+    for object_id, rxs1 in sorted(frozen['xray-1rxs.json'].items()):
+        if object_id not in compact or object_id in xray:
+            continue
+        if object_id in X_RAY_TRANSIENTS:
+            flag('X-ray transient', object_id, {'source': rxs1['source']})
+        elif rxs1['count'] and rxs1['hr1'] is not None:
+            xray[object_id] = rosat_flux(rxs1)
 
     # Near infrared: the value with the smallest stated error; DIRBE and SIMBAD values without one count as 0.1 and 0.05 mag.
     nir = bands['near-infrared']
@@ -448,7 +490,9 @@ def build() -> tuple[dict[str, dict], dict]:
     low, high = RADIO_STAR_FREQUENCIES_MHZ
     for star, detections in sorted(frozen['radio-wendker.json'].items()):
         fluxes = [value for row in detections if low <= row['frequency'] <= high for value in (row['max'], row['min']) if value is not None and value > 0]
-        if fluxes:
+        if fluxes and star in X_RAY_TRANSIENTS | FLARE_DOMINATED_RADIO:
+            flag('Radio detections from outbursts or flares', star, {'median_mjy': statistics.median(fluxes)})
+        elif fluxes:
             radio[star] = [statistics.median(fluxes), None, 'wendker']
     for nebula, row in sorted(frozen['radio-green.json'].items()):
         if row['flux']:
@@ -456,7 +500,31 @@ def build() -> tuple[dict[str, dict], dict]:
 
     gamma = bands['gamma']
     for object_id, row in sorted(frozen['gamma-4fgl.json'].items()):
-        gamma[object_id] = [row['flux'], row['error'], '4fgl', ' + '.join(row['sources'])] + ([REMNANT_SCOPES[object_id]] if object_id in REMNANT_SCOPES else [])
+        gamma[object_id] = [row['flux'], row['error'], '4fgl', ' + '.join(row['sources'])] + ([FERMI_SCOPES[object_id]] if object_id in FERMI_SCOPES else [])
+
+    # Both component cards share the source. Register the light only once, at the system's primary.
+    eta = frozen['reviewed-systems.json']['eta-carinae-system']
+    primary = eta['map_star_id']
+    phot = eta['johnson']
+    light = stellar[primary].get('unresolved_photometry', {})
+    if (phot['identifier'] not in stellar[primary]['all_designations'] or light.get('map_star_id') != primary
+            or any(primary in objects for objects in bands.values())):
+        raise SystemExit('Check identity or competing photometry for Eta Carinae and regenerate the catalogs.')
+    scope = 'Unresolved Eta Carinae system'
+    for band, color in [('ultraviolet', 'U'), ('near-infrared', 'K')]:
+        value = light['johnson_magnitudes'][color]
+        bands[band][primary] = [value, None, 'ducati', phot['identifier'], f'Johnson {color}']
+    gamma[primary] = [eta['gamma']['flux'], eta['gamma']['error'], '4fgl', eta['gamma']['source'], scope]
+    xray[primary] = [eta['xray']['flux'], None, 'xmm-eta', eta['xray']['source'], scope]
+    fir[primary] = [round(magnitude(eta['iras']['f60'], 1.19), 3), None, 'iras-60', eta['iras']['source'], scope + ' including the Homunculus']
+    bands['radio'][primary] = [eta['radio']['flux_jy'] * 1000, None, 'atca-eta', eta['radio']['source'], scope]
+
+    # Reviewed single measurements of objects no catalog source covers; they never replace a catalog value.
+    for object_id, values in sorted(frozen['reviewed-values.json']['objects'].items()):
+        for band, value in values.items():
+            if object_id not in stellar and object_id not in compact or object_id in bands[band]:
+                raise SystemExit(f'Check the reviewed {band} value of {object_id}: unknown object or competing value.')
+            bands[band][object_id] = [value['value'], value['error'], value['source'], value['identifier'], value['scope']]
 
     # One unresolved source measured for several of our objects (a close pair, or a component and its system) cannot
     # be adopted for any one of them.
@@ -479,6 +547,8 @@ def build() -> tuple[dict[str, dict], dict]:
     for band, objects in bands.items():
         used = sorted({entry[2].split(':')[0] for entry in objects.values()})
         sources = {key: dict(zip(('label', 'reference', 'url', 'note'), SOURCES[key])) for key in used if key in SOURCES}
+        if 'ducati' in used:
+            sources['ducati'] = {'label': 'Johnson photometry', 'reference': phot['source'], 'url': phot['source_url'], 'note': phot['scope']}
         if 'simbad' in used:
             sources['simbad'] = {'label': 'SIMBAD adopted K', 'reference': 'Wenger et al. 2000',
                                  'url': SIMBAD_TAP, 'note': 'K magnitude from the source cited last'}

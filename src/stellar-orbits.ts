@@ -9,6 +9,13 @@ export interface StellarOrbit {
   primaryIds: string[]
   secondaryIds: string[]
   periodYears: number
+  periodDays?: number
+  periodErrorDays?: number
+  inclinationRangeDeg?: [number, number]
+  /** Asymmetric fit errors are positive magnitudes, lower then upper. */
+  fitErrors?: { eccentricity: number; argumentDeg: [number, number]; periastronDays: [number, number] }
+  additionalSources?: { label: string; url: string }[]
+  scope?: string
   semiMajorAxisAu: number | null
   eccentricity: number | null
   inclinationDeg: number | null

@@ -1,5 +1,5 @@
 import {
-  AddEquation, Color, CustomBlending, DataTexture, Float32BufferAttribute, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry,
+  AddEquation, Color, CustomBlending, Data3DTexture, DataTexture, Float32BufferAttribute, FloatType, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry,
   LinearFilter, Mesh, MinEquation, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, RedFormat, RepeatWrapping, Scene,
   ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, ZeroFactor,
   type Camera, type Texture, type WebGLRenderer,
@@ -8,7 +8,7 @@ import type { NebulaDetails, Star } from './catalog-model'
 import { galacticToWorld, type StarColorMode } from './astronomy'
 import { decodeNebulaMask } from './nebula-overlay-model'
 import {
-  MOLECULAR_CLOUD_BANDS, nebulaBandSurfaceBrightness, remnantBandShape, wavelengthBandColor, type RemnantBandShape, type WavelengthBandId,
+  isCircumstellarNebula, MOLECULAR_CLOUD_BANDS, nebulaBandSurfaceBrightness, remnantBandShape, wavelengthBandColor, type RemnantBandShape, type WavelengthBandId,
 } from './wavelength-vision'
 
 // Each puff is one camera-facing quad: all nebulae share a single instanced draw call.
@@ -68,6 +68,10 @@ export function nebulaBasis(center: Vector3, observer: Vector3, positionAngleDeg
   return { lineOfSight, major, minor }
 }
 
+function nebulaNoiseOffset(details: NebulaDetails): number {
+  return (details.seed % 997) / 997
+}
+
 /** The instance data every puff layer draws. */
 export interface PuffInstances {
   count: number
@@ -85,7 +89,7 @@ export interface PuffInstances {
 function nebulaPuffWriter(star: Star, observer: Vector3, count: number, oneColor = false) {
   const center = galacticToWorld(star)
   const { lineOfSight, major, minor } = nebulaBasis(center, observer, star.nebula!.shape.position_angle_deg)
-  const noiseOffset = (star.nebula!.seed % 997) / 997
+  const noiseOffset = nebulaNoiseOffset(star.nebula!)
   const realColors = new Float32Array(count * 3)
   const puffs: PuffInstances = {
     count,
@@ -121,13 +125,21 @@ interface MaskPixels { values: Uint8Array; lit: number[]; peak: number }
 function maskPixels(mask: { values: string }, random: () => number): MaskPixels {
   const values = decodeNebulaMask(mask)
   const lit: number[] = []
-  values.forEach((value, index) => { if (value > 0) lit.push(index) })
+  let peak = 0
+  values.forEach((value, index) => {
+    if (value === 0) return
+    lit.push(index)
+    peak = Math.max(peak, value)
+  })
   for (let index = lit.length - 1; index > 0; index--) {
     const swap = Math.floor(random() * (index + 1))
     ;[lit[index], lit[swap]] = [lit[swap]!, lit[index]!]
   }
-  return { values, lit, peak: values.reduce((peak, value) => Math.max(peak, value), 0) }
+  return { values, lit, peak }
 }
+
+// Whether puff `index` falls in the interleaved share, spread evenly so every prefix keeps it.
+const inShare = (index: number, share: number) => Math.floor((index + 1) * share) > Math.floor(index * share)
 
 // Opacity follows the observed brightness pixel by pixel, which avoids the speckle of random placement.
 function maskSampler(details: NebulaDetails, { values, lit, peak }: MaskPixels, random: () => number): () => Sample {
@@ -299,9 +311,7 @@ function pointSampler(details: NebulaDetails, random: () => number): () => Sampl
   let index = 0
   let next = 0
   return () => {
-    const body = Math.floor((index + 1) * bodyShare) > Math.floor(index * bodyShare)
-    index++
-    if (body || next >= measured) {
+    if (inShare(index++, bodyShare) || next >= measured) {
       for (;;) {
         const d = random() * 2 - 1
         const u = random() * 2 - 1
@@ -320,6 +330,86 @@ function pointSampler(details: NebulaDetails, random: () => number): () => Sampl
       d: offset(values[at]!) * depth, u: offset(values[at + 1]!) * major, v: offset(values[at + 2]!) * minor,
       t: (1 - brightness) / 3, size: points!.radius_pc, alpha: POINT_ALPHA * brightness,
     }
+  }
+}
+
+// Sample the surfaces directly. Axes come from the overlay, the small-scale structure is
+// illustrative. The same seed keeps each knot in place when the band changes its brightness.
+function circumstellarSampler(star: Star, random: () => number, infrared: boolean): () => Sample {
+  const { kind, semi_axes_pc: [depth, major, minor] } = star.nebula!.shape
+  return () => {
+    const phi = 2 * Math.PI * random()
+    const x = Math.cos(phi), y = Math.sin(phi)
+    const jitter = 0.94 + 0.06 * random()
+    if (kind === 'spiral') {
+      // WR 104, five turns resolved in K. Nearly pole-on, with a flaring dust sheet.
+      const r = Math.sqrt(random())
+      const angle = 10 * Math.PI * r
+      return { u: major * r * Math.cos(angle), v: minor * r * Math.sin(angle), d: depth * r * x,
+        t: r, size: 0.47, alpha: (infrared ? 4 : 2) * (1.2 - r) }
+    }
+    if (kind === 'echo') {
+      // V838 Mon, early 2004. Equal delay ct = distance from the star + depth toward the far side.
+      const delay = 0.613 // two light-years in pc
+      // Uneven arcs of dust, with gaps where the outburst lit little material.
+      const arc = Math.floor(random() * 5)
+      const r = (arc + 0.55 + 0.22 * Math.sin(3 * phi + arc) + 0.22 * random()) / 5
+      const u = major * r * x, v = minor * r * y
+      return { u, v, d: (delay ** 2 - u ** 2 - v ** 2) / (2 * delay), t: 1 - r, size: 0.92, alpha: jitter * (1.3 + Math.sin(2 * phi + arc)) }
+    }
+    if (kind === 'ring') {
+      const theta = 2 * Math.PI * random()
+      const r = (0.77 + 0.21 * Math.cos(theta)) * jitter
+      const halo = star.id === 'helix-nebula' && random() < 0.28
+      const radius = halo ? jitter : r
+      return { u: major * radius * x, v: minor * radius * y, d: depth * (halo ? x : Math.sin(theta) * 0.75),
+        t: (radius - 0.56) / 0.42, size: 0.76, alpha: (halo ? 0.5 : 1.4) * (infrared ? r : 1.3 - r * 0.6) }
+    }
+    if (kind === 'double-shell' || kind === 'wind-shell') {
+      const inner = kind === 'double-shell' && random() < 0.37
+      const z = 2 * random() - 1
+      const r = jitter * (inner ? 0.51 : 1)
+      const plane = r * Math.sqrt(1 - z * z)
+      // The inner shell of the Cat’s Eye is distinctly elongated.
+      const elongate = inner && star.id === 'cats-eye-nebula'
+      const rim = star.id === 'crescent-nebula' ? 0.65 + 0.55 * y : 1
+      return { u: major * plane * x * (elongate ? 1.48 : 1), v: minor * plane * y * (elongate ? 0.74 : 1), d: depth * r * z, t: inner ? 0.12 : jitter - 0.4 * Math.abs(z),
+        size: inner ? 0.58 : 0.8, alpha: rim * (infrared && inner ? 0.6 : 1.6) }
+    }
+    // A cross-section perpendicular to the outflow. Opposite signs of u select opposite lobes.
+    const sign = random() < 0.5 ? -1 : 1
+    let h = random()
+    const inner = kind === 'nested-hourglass' && random() < 0.32
+    const scale = inner ? 0.38 : 1
+    let width: number
+    if (kind === 'cones') {
+      // Dust ridges on the walls of the Red Rectangle and the Egg.
+      if (random() < 0.55) h = Math.ceil(h * 8) / 8
+      width = h
+      if (star.id === 'egg-nebula') {
+        // Two pairs of narrow beams pierce the arcs of dust.
+        if (random() < 0.56) width *= 0.32
+        else h *= 1 - 0.34 * y * y
+      }
+    } else if (kind === 'hourglass' || kind === 'nested-hourglass') {
+      width = star.id === 'butterfly-nebula' ? 0.06 + 0.94 * h : 0.12 + 0.87 * Math.sqrt(h)
+    } else {
+      width = 2 * Math.sqrt(h * (1 - h))
+      if (star.id === 'ant-nebula' && random() < 0.6) h *= 0.47
+      if (star.id === 'calabash-nebula' && sign > 0) h *= 0.65
+    }
+    if (kind === 'belt') {
+      const skirt = random() < (star.id === 'sher-25-nebula' ? 0.6 : 0.15)
+      const tilt = star.id === 'sher-25-nebula' ? 0.44 : 0.72
+      if (skirt) return { u: minor * tilt * x, v: minor * y, d: minor * Math.sqrt(1 - tilt ** 2) * x,
+        t: 0.62, size: 0.52, alpha: 1.8 }
+      // The southeast lobe of the Homunculus is nearer to Earth.
+      return { u: sign * major * h, v: minor * width * y, d: depth * (0.34 * width * x - sign * 0.78 * h),
+        t: h, size: 0.73, alpha: 1.5 }
+    }
+    const r = width * scale * jitter
+    return { u: sign * major * h * scale, v: minor * r * y, d: depth * r * x,
+      t: h * scale, size: inner ? 0.45 : 0.68, alpha: (infrared ? 0.7 + h : 1.6 - h * 0.6) * jitter }
   }
 }
 
@@ -420,6 +510,8 @@ const PILLAR_MIN_DUST = 0.045
 const PILLAR_HEAD = 0.2
 // A tinted column absorbs each channel in proportion to one minus half its tint, the colour its dust lets through.
 const PILLAR_TINT = 0.5
+// Untinted dust absorbs every channel alike. Read only.
+const NEUTRAL = new Color(1, 1, 1)
 type Pillars = NonNullable<NebulaDetails['shape']['pillars']>
 
 interface PillarSample { d: number; u: number; v: number; brightness: number; radius: number; absorption: Color }
@@ -428,15 +520,15 @@ interface PillarSample { d: number; u: number; v: number; brightness: number; ra
 function pillarSampler(pillars: Pillars, volume: boolean, random: () => number): { area: number; next: () => PillarSample } {
   const local = ([north, east, depth]: readonly number[]) => new Vector3(depth, north, east)
   const light = local(pillars.light_pc)
-  const neutral = new Color(1, 1, 1)
   const segments = pillars.columns.flatMap(({ points, opacity = 1, lit = true, tint, fade = false }) => {
-    const absorption = tint ? new Color(1, 1, 1).sub(new Color(tint).multiplyScalar(PILLAR_TINT)) : neutral
-    const lengths = points.slice(1).map((point, index) => local(point).distanceTo(local(points[index]!)))
+    const absorption = tint ? new Color(1, 1, 1).sub(new Color(tint).multiplyScalar(PILLAR_TINT)) : NEUTRAL
+    const positions = points.map(local)
+    const lengths = positions.slice(1).map((position, index) => position.distanceTo(positions[index]!))
     const total = lengths.reduce((sum, length) => sum + length, 0)
     let along = 0
     return lengths.map((length, index) => {
-      const a = local(points[index]!)
-      const dir = local(points[index + 1]!).sub(a).normalize()
+      const a = positions[index]!
+      const dir = positions[index + 1]!.clone().sub(a).normalize()
       const n1 = new Vector3(1, 0, 0).cross(dir)
       if (n1.lengthSq() < 0.01) n1.set(0, 1, 0).cross(dir)
       n1.normalize()
@@ -502,16 +594,15 @@ export function generateNebulaDust(star: Star, observer: Vector3, limit?: number
   const columns = pillars ? pillarSampler(pillars, true, random) : null
   // Lanes lie at the front of the nebula, where they are seen against its glow.
   const lanes = dust ? maskPixels(dust, random) : null
-  const [cells] = dust?.size ?? [1]
-  const laneRadius = MASK_PUFF_PIXELS * 2 * major / cells
-  const laneOverlap = dust && lanes ? dust.puffs * Math.PI * MASK_PUFF_PIXELS ** 2 / lanes.lit.length : 1
+  const [columnCells, rowCells] = dust?.size ?? [1, 1]
+  const laneRadius = MASK_PUFF_PIXELS * Math.max(2 * major / rowCells, 2 * minor / columnCells)
+  const laneOverlap = lanes ? dust!.puffs * Math.PI * MASK_PUFF_PIXELS ** 2 / lanes.lit.length : 1
   const { puffs, place } = nebulaPuffWriter(star, observer, generated, true)
-  const neutral = new Color(1, 1, 1)
   let lane = 0
   for (let index = 0; index < generated; index++) {
     let d: number, u: number, v: number, radius: number, alpha: number
-    let absorption = neutral
-    if (columns && Math.floor((index + 1) * pillarShare) > Math.floor(index * pillarShare)) {
+    let absorption = NEUTRAL
+    if (columns && inShare(index, pillarShare)) {
       const sample = columns.next()
       ;({ d, u, v, absorption } = sample)
       radius = sample.radius
@@ -519,8 +610,8 @@ export function generateNebulaDust(star: Star, observer: Vector3, limit?: number
       alpha = PILLAR_DUST_DEPTH * sample.brightness * columns.area / (pillars!.dust_puffs * Math.PI * sample.radius ** 2)
     } else {
       const pixel = lanes!.lit[lane++ % lanes!.lit.length]!
-      u = ((Math.floor(pixel / cells) + random()) / cells * 2 - 1)
-      v = ((pixel % cells + random()) / cells * 2 - 1)
+      u = (Math.floor(pixel / columnCells) + random()) / rowCells * 2 - 1
+      v = (pixel % columnCells + random()) / columnCells * 2 - 1
       d = -(0.6 + 0.4 * random()) * Math.sqrt(Math.max(0, 1 - u * u - v * v)) * depth
       u *= major
       v *= minor
@@ -551,7 +642,9 @@ export function generateNebulaPuffs(star: Star, observer: Vector3, limit?: numbe
   const pixels = mask ? maskPixels(mask, random) : null
   // A filament shell keeps its threads; its mask only says where they are.
   const maskShaped = pixels !== null && details.shape.kind !== 'filaments'
-  const sample = maskShaped ? maskSampler(details, pixels, random) : shapeSampler(details, random, pixels)
+  const sample = maskShaped ? maskSampler(details, pixels, random)
+    : !bandShape && isCircumstellarNebula(star) ? circumstellarSampler(star, random, dustEmissionBand(band))
+      : shapeSampler(details, random, pixels)
   // Pillar puffs are interleaved with the nebula's, so every prefix keeps both.
   const pillars = details.shape.pillars
   const pillarShare = pillars ? pillars.rim_puffs / count : 0
@@ -577,7 +670,7 @@ export function generateNebulaPuffs(star: Star, observer: Vector3, limit?: numbe
   // Puffs are independent draws, so any prefix is an unbiased level-of-detail subset.
   for (let index = 0; index < generated; index++) {
     let t: number
-    if (columns && Math.floor((index + 1) * pillarShare) > Math.floor(index * pillarShare)) {
+    if (columns && inShare(index, pillarShare)) {
       const { d, u, v, brightness, radius } = columns.next()
       place(index, d, u, v, radius * (0.9 + 0.2 * random()), brightness * PILLAR_GAIN * PUFF_ALPHA * (0.8 + 0.2 * random()), PILLAR_NOISE)
       t = 1 - brightness
@@ -596,17 +689,19 @@ export function generateNebulaPuffs(star: Star, observer: Vector3, limit?: numbe
 // source widens its puffs by `radiusScale`, so fewer puffs cover the same area with the same light;
 // `alphaScale` applies the source's exposure.
 export function packNebulaInstances(
-  drawn: readonly { puffs: PuffInstances; count: number; radiusScale: number; alphaScale: number }[],
+  drawn: readonly { puffs: PuffInstances; count: number; radiusScale: number; alphaScale: number; volumeIndex?: number }[],
   target: { centers: Float32Array; shapes: Float32Array; realColors: Float32Array; vividColors: Float32Array },
 ): number {
   let offset = 0
-  for (const { puffs, count, radiusScale, alphaScale } of drawn) {
+  for (const { puffs, count, radiusScale, alphaScale, volumeIndex } of drawn) {
     target.centers.set(puffs.centers.subarray(0, count * 3), offset * 3)
     target.shapes.set(puffs.shapes.subarray(0, count * 4), offset * 4)
-    if (radiusScale !== 1 || alphaScale !== 1) {
+    if (radiusScale !== 1 || alphaScale !== 1 || volumeIndex !== undefined) {
       for (let index = offset; index < offset + count; index++) {
         target.shapes[index * 4]! *= radiusScale
         target.shapes[index * 4 + 1]! *= alphaScale
+        // The map stores the noise seed once per nebula, freeing this slot for its row.
+        if (volumeIndex !== undefined) target.shapes[index * 4 + 3] = volumeIndex
       }
     }
     target.realColors.set(puffs.realColors.subarray(0, count * 3), offset * 3)
@@ -642,13 +737,22 @@ export function puffSource(instances: PuffInstances): PuffSource {
 // The coarsest level of detail: a nebula only a few pixels across draws just this prefix.
 const MIN_DETAIL_PUFFS = 16
 
+const dustEmissionBand = (band: WavelengthBandId) => band === 'near-infrared' || band === 'far-infrared'
+
+/** Bands with the same variant draw the same puffs. */
+export function nebulaPuffVariant(star: Star, band: WavelengthBandId): string {
+  const bandShape = remnantBandShape(star.id, band)
+  // Pillars draw their dust as light where dust glows.
+  const glow = isCircumstellarNebula(star) ? dustEmissionBand(band) : !!star.nebula!.shape.pillars && MOLECULAR_CLOUD_BANDS[band].glow > 0
+  return `${bandShape?.kind}:${bandShape?.scale}:${glow}`
+}
+
 // Generates a nebula's puffs only as far as the view has needed them.
-function nebulaPuffSource(star: Star, observer: Vector3): PuffSource {
+export function nebulaPuffSource(star: Star, observer: Vector3): PuffSource {
   const { puff_count: count, shape } = star.nebula!
   const [first, second] = [...shape.semi_axes_pc].sort((a, b) => b - a)
   let puffs: PuffInstances | null = null
-  let puffShape: RemnantBandShape | undefined
-  let puffGlow = false
+  let puffVariant = ''
   let dustPuffs: PuffInstances | null = null
   return {
     count,
@@ -666,12 +770,9 @@ function nebulaPuffSource(star: Star, observer: Vector3): PuffSource {
       return surfaceBrightness === null ? 0 : nebulaExposure(surfaceBrightness, lift)
     },
     instances(limit, band = 'visible') {
-      const bandShape = remnantBandShape(star.id, band)
-      // Pillars draw their dust as light where dust glows.
-      const glow = !!shape.pillars && MOLECULAR_CLOUD_BANDS[band].glow > 0
-      if (!puffs || puffs.count < limit || bandShape !== puffShape || glow !== puffGlow) puffs = generateNebulaPuffs(star, observer, limit, band)
-      puffShape = bandShape
-      puffGlow = glow
+      const variant = nebulaPuffVariant(star, band)
+      if (!puffs || puffs.count < limit || variant !== puffVariant) puffs = generateNebulaPuffs(star, observer, limit, band)
+      puffVariant = variant
       return puffs
     },
   }
@@ -689,6 +790,51 @@ export function detailPuffCount(source: PuffSource, puffRadiusPc: number, pixels
   while (level > MIN_DETAIL_PUFFS && level / 4 >= needed) level /= 4
   return Math.max(Math.min(source.count, MIN_DETAIL_PUFFS), Math.ceil(level))
 }
+
+// The extent card and the map use the same seeded 32 KiB density field.
+export function nebulaVolumeTexture(): Data3DTexture {
+  const random = seededRandom(0x5eed)
+  const size = 32
+  const noise = new Data3DTexture(Uint8Array.from({ length: size ** 3 }, () => random() * 256), size, size, size)
+  noise.format = RedFormat
+  noise.wrapS = noise.wrapT = noise.wrapR = RepeatWrapping
+  noise.minFilter = noise.magFilter = LinearFilter
+  noise.needsUpdate = true
+  return noise
+}
+
+export const nebulaVolumeShader = `
+      uniform highp sampler3D volumeMap;
+      float density(vec3 p) {
+        return textureLod(volumeMap, p, 0.).r - .5;
+      }
+
+      float nebulaLight(vec3 local, float seed, float depth, float r2, float width, out float edge) {
+        // The same gas keeps its structure at every viewing angle.
+        vec3 p = local * .14 + seed;
+        vec3 drift = vec3(density(p * .61), density(p * .61 + .3), density(p * .61 + .6));
+        p += .025 * drift;
+        float broad = density(p);
+        // The wings of large camera-facing puffs sweep across more of the
+        // volume during an orbit. Filter fine detail there before amplifying it.
+        float distanceFromCenter = length(local);
+        float fringe = smoothstep(.62, .99, distanceFromCenter) * smoothstep(.005, .08, r2 * width * width);
+        float fine = 1. - fringe;
+        float cloud = .38 * broad + .25 * density(p * 2.13) + .18 * density(p * 4.65)
+                    + fine * (.12 * density(p * 9.7) + .07 * density(p * 20.3));
+        float nearSide = smoothstep(-.85, .85, depth);
+        // A soft key light picks out the sides of knots facing the light.
+        float relief = broad - density(p + vec3(-.011, .015, -.009));
+        float knots = exp(13. * cloud - .39 + .85 * relief);
+        knots = mix(knots, 1., .35 * fringe);
+        edge = smoothstep(.34, .86, distanceFromCenter - 1.65 * cloud);
+        // Distant layers recede into a softer glow. Dust absorbs most strongly on the near side.
+        float transmission = mix(.24, 1.58, nearSide);
+        float falloff = exp(-4. * r2) * (1. - smoothstep(.6, 1., r2));
+        float light = mix(.62, knots, .55 + .42 * nearSide);
+        return transmission * falloff * light;
+      }
+`
 
 // Every puff layer samples the same noise; it is built once and kept, as layers come and go.
 let sharedNoise: DataTexture | null = null
@@ -729,6 +875,8 @@ function noiseTexture(): DataTexture {
 
 export interface NebulaLayer {
   mesh: Mesh
+  /** Resolved gas for transparent stars that cannot write sprite depth. */
+  readonly resolvedGas: Texture | null
   setVisible(visible: readonly boolean[]): void
   setLevelOfDetail(fraction: number): void
   setColorMode(mode: StarColorMode): void
@@ -761,8 +909,32 @@ export interface NebulaLayer {
   dispose(): void
 }
 
-export function createNebulaLayer(nebulae: readonly Star[], observer: Vector3, mode: StarColorMode): NebulaLayer {
-  return createPuffLayer(nebulae.map((nebula) => nebulaPuffSource(nebula, observer)), mode, { halfResolution: true })
+export function createNebulaLayer(nebulae: readonly Star[], observer: Vector3, mode: StarColorMode, view: 'map' | 'portrait' = 'map'): NebulaLayer {
+  const sources = nebulae.map((nebula) => nebulaPuffSource(nebula, observer))
+  if (view === 'portrait') return createPuffLayer(sources, mode, { halfResolution: true })
+  // Three texels per nebula, shared by every gas and dust instance. Use the same
+  // local frame as the extent card, independent of the camera's orbit.
+  const data = new Float32Array(12 * Math.max(1, sources.length))
+  sources.forEach(({ extent }, i) => {
+    const { center, semiAxes } = extent!
+    const { lineOfSight, major } = nebulaBasis(center, observer, 0)
+    const details = nebulae[i]!.nebula!
+    center.toArray(data, i * 12)
+    data[i * 12 + 3] = semiAxes[0]
+    lineOfSight.toArray(data, i * 12 + 4)
+    data[i * 12 + 7] = nebulaNoiseOffset(details)
+    major.toArray(data, i * 12 + 8)
+    // Analytic profiles are 0, traced masks 1. The diffuse Loop and bright
+    // Orion core have separate exposure adjustments in the detailed map.
+    const id = nebulae[i]!.id
+    let profile = details.shape.mask ? 1 : 0
+    if (id === 'barnards-loop') profile = 2
+    if (id === 'orion-nebula') profile = -1
+    data[i * 12 + 11] = profile
+  })
+  const frames = new DataTexture(data, 3, data.length / 12, undefined, FloatType)
+  frames.needsUpdate = true
+  return createPuffLayer(sources, mode, { halfResolution: true, frames })
 }
 
 interface PuffLayerOptions {
@@ -774,14 +946,24 @@ interface PuffLayerOptions {
    * in the scene with the nearest puff depth so opaque objects and cloud absorption still sort.
    */
   halfResolution?: boolean
+  /** Per-source frames for the interactive nebula map. */
+  frames?: DataTexture
 }
 
 // View depth (pc) stored as a fraction of this range in the half-resolution alpha channel.
-const OFFSCREEN_DEPTH_RANGE = 4096
+export const OFFSCREEN_DEPTH_RANGE = 4096
 
-function createHalfResolutionComposite(texture: Texture): Mesh {
-  const material = new ShaderMaterial({
-    uniforms: { nebulaMap: { value: texture } },
+// Leave headroom for overlapping knots in the half-float screen blend.
+// Eight times the stored optical depth recovers the original opacity.
+export const GAS_DEPTH_SCALE = 8
+
+// Start resolving the volume when it spans this fraction of the viewport height.
+const VOLUME_START = 0.06
+
+function createHalfResolutionComposite(target: WebGLRenderTarget) {
+  const lightMap = { value: target.texture }
+  const materialParameters = {
+    uniforms: { nebulaMap: { value: target.texture }, lightMap },
     transparent: true,
     // The same screen compositing as full-resolution puffs; screening is order independent.
     blending: CustomBlending,
@@ -803,37 +985,81 @@ function createHalfResolutionComposite(texture: Texture): Mesh {
     `,
     fragmentShader: `
       uniform sampler2D nebulaMap;
+      uniform sampler2D lightMap;
       varying vec2 vUv;
       varying vec2 vDepthProjection;
       void main() {
-        vec3 color = texture2D(nebulaMap, vUv).rgb;
-        float coverage = max(color.r, max(color.g, color.b));
-        if (coverage < 0.0005) discard;
+        #ifdef DETAIL
+          vec3 encoded = texture2D(nebulaMap, vUv).rgb;
+          if (max(encoded.r, max(encoded.g, encoded.b)) < 0.0005 / ${GAS_DEPTH_SCALE}.0) discard;
+          // Recover channel ratios before dense gas saturates to neutral gray.
+          vec3 optical = -${GAS_DEPTH_SCALE}.0 * log(max(vec3(.0001), 1. - encoded));
+          float peak = max(optical.r, max(optical.g, optical.b));
+          vec3 color = 1. - exp(-optical);
+          float coverage = max(color.r, max(color.g, color.b));
+          color = mix(color, optical * (coverage / peak), .78 * smoothstep(.75, 5., peak));
+
+          // Compress highlights independently of opacity. Keep some contrast in
+          // the Loop even when many overlapping knots reach full coverage.
+          float luma = dot(color, vec3(.2126, .7152, .0722));
+          float arc = smoothstep(0., 0.25 * coverage, 1. - texture2D(lightMap, vUv).a);
+          color = mix(color, vec3(luma), 0.16 + 0.14 * arc) * (0.90 / (1.0 + 1.05 * coverage));
+          color *= 1. - arc * (0.25 + 0.15 * coverage);
+          color *= 1. + mix(.44, .12, arc) * smoothstep(1., mix(14., 4., arc), peak);
+        #else
+          vec3 color = texture2D(lightMap, vUv).rgb;
+          float coverage = max(color.r, max(color.g, color.b));
+          if (coverage < 0.0005) discard;
+        #endif
         // Nearest-texel depth: filtering would blend gas depth with the empty-sky sentinel.
         ivec2 size = textureSize(nebulaMap, 0);
         float viewDepth = texelFetch(nebulaMap, min(ivec2(vUv * vec2(size)), size - 1), 0).a * ${OFFSCREEN_DEPTH_RANGE}.0;
         gl_FragDepth = clamp((vDepthProjection.y / viewDepth - vDepthProjection.x) * 0.5 + 0.5, 0.0, 1.0);
-        // Already display-encoded and premultiplied; coverage is the least opacity that keeps it valid.
         gl_FragColor = vec4(color, coverage);
       }
     `,
-  })
+  } as const
+  const material = new ShaderMaterial(materialParameters)
   const mesh = new Mesh(new PlaneGeometry(2, 2), material)
   mesh.frustumCulled = false
-  return mesh
+  // Screen blending ties transmission to RGB. Composite resolved gas separately
+  // with premultiplied alpha so dimming it cannot reveal more of the sky.
+  const detail = target.textures[1] && new Mesh(mesh.geometry, new ShaderMaterial({
+    ...materialParameters,
+    defines: { DETAIL: '' },
+    blendDst: OneMinusSrcAlphaFactor,
+  }))
+  if (detail) {
+    detail.frustumCulled = false
+    detail.renderOrder = 2.4 // Between opaque star cores and transparent star sprites.
+    mesh.add(detail)
+  }
+  return {
+    mesh,
+    setDetail(visible: boolean) {
+      if (!detail) return
+      detail.visible = visible
+      lightMap.value = visible ? target.textures[1]! : target.texture
+    },
+    dispose() {
+      mesh.geometry.dispose()
+      material.dispose()
+      detail?.material.dispose()
+    },
+  }
 }
 
 /** Instanced quads with per-puff attributes; `update` uploads the first `count` puffs packed into `buffers`. */
-function puffInstances(capacity: number) {
+export function puffInstances(capacity: number | PuffInstances) {
   const geometry = new InstancedBufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3))
   geometry.setIndex([0, 1, 2, 0, 2, 3])
-  const buffers = {
+  const buffers = typeof capacity === 'number' ? {
     centers: new Float32Array(capacity * 3),
     shapes: new Float32Array(capacity * 4),
     realColors: new Float32Array(capacity * 3),
     vividColors: new Float32Array(capacity * 3),
-  }
+  } : capacity
   const attributes = [
     ['puffCenter', new InstancedBufferAttribute(buffers.centers, 3)],
     ['puffShape', new InstancedBufferAttribute(buffers.shapes, 4)],
@@ -861,13 +1087,18 @@ function puffInstances(capacity: number) {
 export function createPuffLayer(
   sources: readonly PuffSource[],
   mode: StarColorMode,
-  { absorb = false, maxScreenFraction = NEBULA_MAX_SCREEN_FRACTION, halfResolution = false }: PuffLayerOptions = {},
+  { absorb = false, maxScreenFraction = NEBULA_MAX_SCREEN_FRACTION, halfResolution = false, frames }: PuffLayerOptions = {},
 ): NebulaLayer {
   const gas = puffInstances(sources.reduce((sum, source) => sum + source.count, 0))
   // Absorbing dust only darkens the light of a half-resolution target; elsewhere the layer has none.
   const dustCapacity = halfResolution ? sources.reduce((sum, source) => sum + (source.dust?.count ?? 0), 0) : 0
   const dust = dustCapacity > 0 ? puffInstances(dustCapacity) : null
+  const volume = frames && nebulaVolumeTexture()
   const uniforms = {
+    volumeMap: { value: volume },
+    frames: { value: frames },
+    showVolume: { value: true },
+    resolveGas: { value: false },
     noiseMap: { value: noiseTexture() },
     colorMix: { value: 0 },
     gain: { value: 0 },
@@ -884,8 +1115,21 @@ export function createPuffLayer(
     uniforms.gain.value = next === 'exaggerated' ? 2.6 : 2.3
   }
   setColorMode(mode)
+  const volumeVaryings = `
+      #ifdef NEBULA_VOLUME
+        varying vec4 vLocal; // position in nebula radii, detail weight
+        varying vec4 vLight; // seed, depth toward camera, mask profile, puff radius
+      #endif
+  `
   const shaders = {
     vertexShader: `
+      ${volumeVaryings}
+      #ifdef NEBULA_VOLUME
+        uniform highp sampler2D frames;
+        uniform bool showVolume;
+      #else
+        const bool showVolume = false;
+      #endif
       attribute vec3 puffCenter;
       attribute vec4 puffShape;
       attribute vec3 puffRealColor;
@@ -908,10 +1152,13 @@ export function createPuffLayer(
         float depth = -viewCenter.z;
         vViewDepth = depth;
         float radius = puffShape.x;
-        // Fade puffs the camera is inside or about to enter; bounds overdraw when flying through.
-        float nearFade = smoothstep(radius, radius * 4.0, depth);
+        // Keep nearby volume detail until the camera enters the gas. Cap the
+        // projected radius so a close fly-through still bounds overdraw.
+        vec2 fadeRange = showVolume ? vec2(.55, 2.8) : vec2(1., 4.);
+        float nearFade = smoothstep(fadeRange.x * radius, fadeRange.y * radius, depth);
+        float screenLimit = maxScreenFraction * (showVolume ? 1.1 : 1.);
         float pixelRadius = radius * projectionMatrix[1][1] * 0.5 * viewportHeight / max(depth, 1e-6);
-        float scale = min(1.0, viewportHeight * maxScreenFraction / max(pixelRadius, 1e-6));
+        float scale = min(1.0, viewportHeight * screenLimit / max(pixelRadius, 1e-6));
         // Subpixel puffs grow to a stable minimum size with energy-preserving alpha.
         float grow = max(1.0, minPixels / max(pixelRadius, 1e-6));
         vAlpha = puffShape.y * alphaScale * nearFade / (grow * grow);
@@ -926,6 +1173,24 @@ export function createPuffLayer(
         vColor = mix(vColor, mix(bandLong, bandShort, brightness), bandMix);
         #endif
         vUv = position.xy;
+        float seed = puffShape.w;
+        #ifdef NEBULA_VOLUME
+          int row = int(puffShape.w);
+          vec4 axis = texelFetch(frames, ivec2(1, row), 0);
+          seed = axis.w;
+          vec4 origin = texelFetch(frames, ivec2(0, row), 0);
+          vec3 toEye = cameraPosition - origin.xyz;
+          // Projected diameter as a fraction of viewport height. No per-frame repacking.
+          float eyeDistance = max(length(toEye), 1e-6);
+          float diameter = origin.w * projectionMatrix[1][1] / eyeDistance;
+          float detail = showVolume ? smoothstep(${VOLUME_START}, .32, diameter) : 0.;
+          vec4 north = texelFetch(frames, ivec2(2, row), 0);
+          // Tighter footprints bound overdraw. Keep extra spread on fine filaments.
+          float fine = 1. - smoothstep(.02, .07, radius / origin.w);
+          float spread = mix(1., (north.w > 0. ? .94 : .80) + .38 * fine, detail);
+          scale *= spread;
+          vAlpha /= spread * spread;
+        #endif
         vec2 offset = position.xy * radius * scale * grow;
         // Sample one continuous field across overlapping puffs. Billboard
         // offsets use the camera's world-space right/up directions so the
@@ -933,11 +1198,23 @@ export function createPuffLayer(
         vec3 cameraRight = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
         vec3 cameraUp = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
         vec3 worldPosition = (modelMatrix * vec4(puffCenter, 1.0)).xyz + cameraRight * offset.x + cameraUp * offset.y;
-        vNoisePosition = worldPosition * puffShape.z + puffShape.w;
+        vNoisePosition = worldPosition * puffShape.z + seed;
+        #ifdef NEBULA_VOLUME
+          vec3 local = (worldPosition - origin.xyz) / origin.w;
+          mat3 basis = mat3(axis.xyz, north.xyz, cross(axis.xyz, north.xyz));
+          vLocal = vec4(local * basis, detail);
+          vLight = vec4(seed, dot(local, toEye) / eyeDistance, north.w, radius * spread / origin.w);
+        #endif
         gl_Position = projectionMatrix * (viewCenter + vec4(offset, 0.0, 0.0));
       }
     `,
     fragmentShader: `
+      ${volumeVaryings}
+      #ifdef NEBULA_VOLUME
+        layout(location = 1) out vec4 distantLight;
+        uniform bool resolveGas;
+        ${nebulaVolumeShader}
+      #endif
       uniform sampler2D noiseMap;
       uniform float gain;
       varying vec2 vUv;
@@ -948,6 +1225,38 @@ export function createPuffLayer(
       void main() {
         float r2 = dot(vUv, vUv);
         if (r2 >= 1.0) discard;
+        #ifdef NEBULA_VOLUME
+          vec3 volumeColor = vec3(0.);
+          float arc = 0.;
+          if (vLocal.w > 0.) {
+            float edge;
+            float light = nebulaLight(vLocal.xyz, vLight.x, vLight.y, r2, vLight.w, edge);
+            #ifdef DUST
+              volumeColor = 1. - exp(-vColor * vAlpha * 3. * light);
+            #else
+              // Peak-normalized sky masks have fainter outskirts than analytic shapes.
+              float volumeGain = vLight.z > 0. ? 3.2 : 1.;
+              if (resolveGas && vLight.z < 0.) volumeGain = 1.6;
+              vec3 optical = vColor * vAlpha * gain * volumeGain * light;
+              volumeColor = 1. - exp(-optical * (resolveGas ? vLocal.w / ${GAS_DEPTH_SCALE}.0 : 1.));
+              // The second target needs no depth. Its MIN blend records the
+              // strongest red contribution of the Loop as inverse intensity.
+              if (vLight.z > 1.5) arc = (1. - exp(-optical.r)) * vLocal.w;
+            #endif
+            // At full detail skip the distant shader, retaining the depth sentinel.
+            if (vLocal.w >= .999) {
+              float coverage = max(volumeColor.r, max(volumeColor.g, volumeColor.b));
+              float cutoff = resolveGas ? .002 / ${GAS_DEPTH_SCALE}.0 : .002;
+              gl_FragColor = vec4(volumeColor, coverage > cutoff ? vViewDepth / ${OFFSCREEN_DEPTH_RANGE}.0 : 1.);
+              #ifdef DUST
+                distantLight = gl_FragColor;
+              #else
+                distantLight = vec4(0., 0., 0., 1. - arc);
+              #endif
+              return;
+            }
+          }
+        #endif
         // A soft outer wing reveals faint gas like a stretched long exposure,
         // while the smooth cutoff avoids individual circular sprite outlines.
         float falloff = (0.82 * exp(-4.0 * r2) + 0.18 * exp(-1.4 * r2)) * (1.0 - smoothstep(0.55, 1.0, r2));
@@ -969,13 +1278,25 @@ export function createPuffLayer(
           #include <colorspace_fragment>
           gl_FragColor.rgb *= gl_FragColor.a;
         #endif
+        #ifdef NEBULA_VOLUME
+          #ifdef DUST
+            // Dust absorbs both contributions equally.
+            gl_FragColor.rgb = mix(gl_FragColor.rgb, volumeColor, vLocal.w);
+            distantLight = gl_FragColor;
+          #else
+            // Keep the distant light out of the optical depth decoded for stars.
+            distantLight = vec4(gl_FragColor.rgb * (1. - vLocal.w), 1. - arc);
+            gl_FragColor.rgb = resolveGas ? volumeColor : mix(gl_FragColor.rgb, volumeColor, vLocal.w);
+          #endif
+        #endif
       }
     `,
   }
+  const defines = { ...(halfResolution && { HALF_RESOLUTION_TARGET: '' }), ...(frames && { NEBULA_VOLUME: '' }) }
   const material = new ShaderMaterial({
     uniforms,
     ...shaders,
-    defines: halfResolution ? { HALF_RESOLUTION_TARGET: '' } : {},
+    defines,
     transparent: true,
     // Screen compositing gives overlapping emission a gentle highlight rolloff
     // instead of clipping large areas to white and overwhelming stellar marks.
@@ -996,7 +1317,7 @@ export function createPuffLayer(
   const dustMaterial = dust && new ShaderMaterial({
     uniforms,
     ...shaders,
-    defines: { HALF_RESOLUTION_TARGET: '', DUST: '' },
+    defines: { ...defines, DUST: '' },
     transparent: true,
     blending: CustomBlending,
     blendSrc: ZeroFactor,
@@ -1009,7 +1330,7 @@ export function createPuffLayer(
   })
   const puffs = new Mesh(gas.geometry, material)
   puffs.frustumCulled = false
-  const target = halfResolution ? new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false }) : null
+  const target = halfResolution ? new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false, count: frames ? 2 : 1 }) : null
   const offscreen = target ? new Scene().add(puffs) : null
   if (offscreen && dust && dustMaterial) {
     const dustMesh = new Mesh(dust.geometry, dustMaterial)
@@ -1017,7 +1338,8 @@ export function createPuffLayer(
     dustMesh.renderOrder = 1
     offscreen.add(dustMesh)
   }
-  const mesh = target ? createHalfResolutionComposite(target.texture) : puffs
+  const composite = target && createHalfResolutionComposite(target)
+  const mesh = composite?.mesh ?? puffs
   // After opaque-like star cores (2), before additive stellar halos (3).
   mesh.renderOrder = 2.5
   mesh.visible = false
@@ -1045,6 +1367,7 @@ export function createPuffLayer(
   function repack(): void {
     if (!dirty) return
     dirty = false
+    uniforms.showVolume.value = band === 'visible' && fraction === 1
     const drawnDust: Parameters<typeof packNebulaInstances>[0][number][] = []
     const drawn = sources.flatMap((source, index) => {
       if (!visibility[index]) return []
@@ -1055,13 +1378,14 @@ export function createPuffLayer(
       const screenCount = screenCounts[index]!
       const count = Math.max(1, Math.ceil(screenCount * fraction))
       const radiusScale = Math.sqrt(source.count / screenCount)
+      const volumeIndex = frames ? index : undefined
       const absorption = dust && source.dust ? source.dust.exposure?.(exposureLift, band) ?? 1 : 0
       if (absorption > 0) {
         // Dust thins with its source, so it stays matched to the light it absorbs.
         const dustCount = Math.max(1, Math.ceil(source.dust!.count * count / source.count))
-        drawnDust.push({ puffs: source.dust!.instances(dustCount, band), count: dustCount, radiusScale, alphaScale: absorption })
+        drawnDust.push({ puffs: source.dust!.instances(dustCount, band), count: dustCount, radiusScale, volumeIndex, alphaScale: absorption })
       }
-      return [{ puffs: source.instances(count, band), count, radiusScale, alphaScale }]
+      return [{ puffs: source.instances(count, band), count, radiusScale, volumeIndex, alphaScale }]
     })
     const count = gas.update(packNebulaInstances(drawn, gas.buffers))
     dust?.update(packNebulaInstances(drawnDust, dust.buffers))
@@ -1071,7 +1395,9 @@ export function createPuffLayer(
 
   function updateDetail(camera: Camera, height: number): void {
     cameraPosition.setFromMatrixPosition(camera.matrixWorld)
-    const pixelsPerPcAtUnitDistance = camera.projectionMatrix.elements[5]! * 0.5 * height
+    let hasDetail = false
+    const projection = camera.projectionMatrix.elements[5]!
+    const pixelsPerPcAtUnitDistance = projection * 0.5 * height
     sources.forEach((source, index) => {
       if (!source.extent || !visibility[index]) return
       if (puffRadii[index] === 0) {
@@ -1080,17 +1406,23 @@ export function createPuffLayer(
         for (let puff = 0; puff < floor; puff++) puffRadii[index] = Math.max(puffRadii[index]!, shapes[puff * 4]!)
       }
       // The nearest point of the nebula sets its detail; from inside it, everything is drawn.
-      const distance = cameraPosition.distanceTo(source.extent.center) - source.extent.semiAxes[0]
+      const centerDistance = cameraPosition.distanceTo(source.extent.center)
+      const radius = source.extent.semiAxes[0]
+      if (radius * projection > VOLUME_START * centerDistance) hasDetail = true
+      const distance = centerDistance - radius
       const screenCount = distance > 0 ? detailPuffCount(source, puffRadii[index]!, pixelsPerPcAtUnitDistance / distance) : source.count
       if (screenCount === screenCounts[index]) return
       screenCounts[index] = screenCount
       dirty = true
     })
     repack()
+    uniforms.resolveGas.value = !!frames && hasDetail && uniforms.showVolume.value && uniforms.colorMix.value === 1
+    composite?.setDetail(uniforms.resolveGas.value)
   }
 
   return {
     mesh,
+    get resolvedGas() { return target && mesh.visible && uniforms.resolveGas.value ? target.texture : null },
     setVisible(next) {
       sources.forEach((_, index) => {
         const shown = next[index] === true
@@ -1164,15 +1496,14 @@ export function createPuffLayer(
     puffCount: () => sources.reduce((sum, source, index) => sum + (visibility[index] ? Math.max(1, Math.ceil(source.count * fraction)) : 0), 0),
     instanceCount: () => gas.geometry.instanceCount,
     dispose() {
+      frames?.dispose()
+      volume?.dispose()
       gas.geometry.dispose()
       material.dispose()
       dust?.geometry.dispose()
       dustMaterial?.dispose()
-      if (target) {
-        target.dispose()
-        mesh.geometry.dispose()
-        ;(mesh.material as ShaderMaterial).dispose()
-      }
+      target?.dispose()
+      composite?.dispose()
     },
   }
 }

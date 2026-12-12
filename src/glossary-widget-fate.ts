@@ -13,6 +13,8 @@ const FATES: readonly Fate[] = [
   { below: Infinity, kind: 'Very massive star', ending: 'Black hole', steps: [['Young star', 'subtype-pre-main-sequence'], ['Main sequence', 'subtype-main-sequence'], ['Supergiant', 'subtype-supergiant'], ['Collapse', 'supernova'], ['Black hole', 'black_hole']] },
 ]
 
+export const stellarFate = (mass: number) => FATES.find(({ below }) => mass < below)!
+
 function lifetime(mass: number): string {
   if (mass < 0.08) return 'Never fuses hydrogen'
   const years = 1e10 * mass ** -2.5
@@ -23,7 +25,7 @@ export const mount: WidgetMount = (host, signal) => {
   const [kind, life, ending] = readouts(host, ['This is a', 'Hydrogen-burning life', 'Ends as'])
   const path = Object.assign(document.createElement('p'), { className: 'glossary-widget-detail glossary-widget-path' })
   const render = (mass: number) => {
-    const fate = FATES.find(({ below }) => mass < below)!
+    const fate = stellarFate(mass)
     kind!(fate.kind)
     life!(lifetime(mass))
     ending!(fate.ending)

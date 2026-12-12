@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-11-18",
+  "reviewed": "2026-12-12",
   "policy": "Exact reviewed object identities only. Passband-specific photometry, conditional model ranges, withheld radial-velocity evidence, published rotation models and GCVS variability are display metadata; they never fill Johnson V, scalar mass, radius or the space-motion astrometry bundle.",
   "objects": {
     "wise-0855-0714": {
@@ -4084,6 +4084,100 @@
           "reference": "Howarth et al. 2023, MNRAS 520, 1193, Table 5 (adopted base model)",
           "source_url": "https://arxiv.org/abs/2301.05018",
           "scope": "Roche model with omega-model gravity darkening fitted to photopolarimetry, flux distribution and line profiles: equatorial radius 2.82 and polar radius 2.21 +/- 0.02 solar radii, inclination 84.9 deg (85 +5/-7), rotation rate 0.946 of critical, equatorial rotation period 11.12 h matched to the TESS photometric period. Equatorial velocity is derived as 2 pi R_eq / P."
+        }
+      }
+    },
+    "eta-carinae-a": {
+      "expected_name": "Eta Carinae A",
+      "expected_designation": "HD 93308",
+      "observations": {
+        "temperature_range": {
+          "min_k": 15000,
+          "max_k": 18000,
+          "status": "model-derived",
+          "reference": "Verner, Bruhweiler & Gull (2005), ApJ 624, 973",
+          "source_url": "https://arxiv.org/abs/astro-ph/0502106",
+          "summary": "Range for the primary in the ionization study. The apparent temperature depends on where light escapes its dense wind.",
+          "scope": "Range for the primary in the ionization study. The apparent temperature depends on where light escapes its dense wind. The range describes model choices, not a statistical uncertainty."
+        },
+        "mass_model": {
+          "value_solar": 100,
+          "status": "model-derived",
+          "reference": "Mehner et al. (2019)",
+          "source_url": "https://arxiv.org/abs/1908.09154",
+          "scope": "The primary’s present mass is roughly 100 solar masses. The wind simulation used 90 solar masses for A and 30 for B as inputs."
+        },
+        "radius_range": {
+          "inner_solar": 128,
+          "photosphere_solar": 742,
+          "summary": "The model gives 128 solar radii deep in the wind and 742 at the visible photosphere. Their luminosity and radii imply temperatures of about 22,800 K and 9,500 K, respectively.",
+          "status": "model-derived",
+          "reference": "Gull et al. (2022), Table 3",
+          "source_url": "https://arxiv.org/abs/2205.15116",
+          "scope": "The wind model places optical depth 10 at 128 solar radii and optical depth ⅔ at 742. At the adopted luminosity these correspond to about 22,800 K and 9,500 K by the Stefan–Boltzmann law."
+        },
+        "luminosity_model": {
+          "value_solar": 4000000,
+          "status": "model-derived",
+          "reference": "Gull et al. (2022), Table 3",
+          "source_url": "https://arxiv.org/abs/2205.15116",
+          "scope": "Bolometric luminosity adopted for the primary in the wind model at 2,300 pc. Estimates vary between models."
+        },
+        "age_range": {
+          "min_myr": 2,
+          "max_myr": 3,
+          "status": "model-derived",
+          "reference": "Mehner et al. (2010), section 5",
+          "source_url": "https://arxiv.org/abs/0912.1067",
+          "scope": "Likely age of the primary based on its instability and association with Trumpler 16."
+        }
+      }
+    },
+    "eta-carinae-b": {
+      "expected_name": "Eta Carinae B",
+      "expected_designation": "η Car B",
+      "observations": {
+        "temperature_range": {
+          "min_k": 34600,
+          "max_k": 37200,
+          "spectral_class": "O",
+          "status": "model-derived",
+          "reference": "Verner, Bruhweiler & Gull (2005), ApJ 624, 973",
+          "source_url": "https://arxiv.org/abs/astro-ph/0502106",
+          "summary": "Models of the hot companion that reproduce the ratio of argon to neon emission in nearby gas in 1999. The result depends on the assumed gas density and stellar spectrum.",
+          "scope": "An O star can account for the ionization of nearby gas. Its precise subtype is uncertain. Models of the hot companion that reproduce the ratio of argon to neon emission in nearby gas in 1999. The result depends on the assumed gas density and stellar spectrum. The range describes model choices, not a statistical uncertainty."
+        },
+        "mass_range": {
+          "min_solar": 30,
+          "max_solar": 80,
+          "status": "model-derived",
+          "reference": "Kashi & Soker (2010), Table 1",
+          "source_url": "https://arxiv.org/abs/0912.1439",
+          "scope": "The eruption models tested companion masses of 30 and 80 solar masses. These are alternative assumptions, not statistical bounds."
+        },
+        "radius_range": {
+          "min_solar": 14.3,
+          "max_solar": 23.6,
+          "summary": "Range of companion radii tested in models of the eruptions.",
+          "status": "model-derived",
+          "reference": "Kashi & Soker (2010), Table 1",
+          "source_url": "https://arxiv.org/abs/0912.1439",
+          "scope": "The models tested companion radii of 14.3, 20 and 23.6 solar radii. They do not measure the stellar diameter."
+        },
+        "luminosity_model": {
+          "upper_solar": 1000000,
+          "status": "model-derived",
+          "reference": "Mehner et al. (2010), section 5",
+          "source_url": "https://arxiv.org/abs/0912.1067",
+          "scope": "Approximate upper limit on the companion’s luminosity from its absence as a distinct source in ultraviolet spectra."
+        },
+        "age_range": {
+          "min_myr": 2,
+          "max_myr": 3,
+          "status": "model-derived",
+          "reference": "Mehner et al. (2010), section 5",
+          "source_url": "https://arxiv.org/abs/0912.1067",
+          "scope": "The companion shares this age estimate only if the two stars formed together."
         }
       }
     },

@@ -103798,12 +103798,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 196.5875,
-        "lowerPc": 141.85107,
-        "upperPc": 286.1831,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3209572852067563392"
+        "method": "open-cluster parallax (NGC 1977)",
+        "distancePc": 392.157,
+        "lowerPc": 381.825,
+        "upperPc": 403.064,
+        "source": "Cantat-Gaudin et al. 2020",
+        "sourceId": "2020A&A...640A...1C",
+        "note": "42 Orionis is the B1 V star that lights the NGC 1977 reflection nebula; the cluster's proplyds point toward it (Kim et al. 2016, 2016ApJ...826L..15K). Cluster parallax 2.521 +/- 0.069 mas corrected by the Gaia DR2 zero-point of -0.029 mas. The star's own parallaxes are unusable: Gaia DR3 6.52 +/- 1.52 mas (RUWE 5.95), Gaia DR4 4.75 +/- 0.71 mas (RUWE 7.47), Hipparcos 2007 3.69 +/- 1.20 mas; the last placed it 125 pc in front of its own nebula"
       },
       "radialVelocity": {
         "status": "simbad-compiled",

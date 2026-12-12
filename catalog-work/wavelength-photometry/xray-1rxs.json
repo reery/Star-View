@@ -23,11 +23,23 @@
   "hr1": -0.37,
   "source": "1RXS J195354.7+442454"
  },
+ "a0535p26": {
+  "count": 0.273,
+  "countError": 0.0248,
+  "hr1": 1.0,
+  "source": "1RXS J053855.1+261843"
+ },
  "bright-lesath": {
   "count": 0.0659,
   "countError": 0.0181,
   "hr1": -0.11,
   "source": "1RXS J173047.4-371727"
+ },
+ "centaurus-x-4": {
+  "count": 0.0922,
+  "countError": 0.0199,
+  "hr1": 0.68,
+  "source": "1RXS J145821.8-314010"
  },
  "cns5-0006": {
   "count": 0.0291,
@@ -490,6 +502,18 @@
   "countError": 0.0299,
   "hr1": -0.29,
   "source": "1RXS J235720.0-125852"
+ },
+ "cygnus-x-1": {
+  "count": 61.2,
+  "countError": 0.315,
+  "hr1": 0.98,
+  "source": "1RXS J195821.9+351156"
+ },
+ "cygnus-x-3": {
+  "count": 2.85,
+  "countError": 0.0649,
+  "hr1": 0.98,
+  "source": "1RXS J203226.2+405725"
  },
  "epsilon-eridani": {
   "count": 2.82,
@@ -1619,11 +1643,29 @@
   "hr1": -0.02,
   "source": "1RXS J201524.1+334339"
  },
+ "ls-5039": {
+  "count": 0.0647,
+  "countError": 0.016,
+  "hr1": 1.0,
+  "source": "1RXS J182615.1-145034"
+ },
+ "ls-i-61-303": {
+  "count": 0.0539,
+  "countError": 0.0108,
+  "hr1": 1.0,
+  "source": "1RXS J024033.5+611358"
+ },
  "msc-05123-1152-b": {
   "count": 0.826,
   "countError": 0.0683,
   "hr1": 0.0,
   "source": "1RXS J051217.7-115154"
+ },
+ "rx-j1605": {
+  "count": 0.875,
+  "countError": 0.0415,
+  "hr1": -0.7,
+  "source": "1RXS J160518.8+324907"
  },
  "sirius-b": {
   "count": 12.7,
@@ -1631,10 +1673,40 @@
   "hr1": -0.99,
   "source": "1RXS J064509.3-164241"
  },
+ "ss-433": {
+  "count": 0.526,
+  "countError": 0.0372,
+  "hr1": 0.96,
+  "source": "1RXS J191149.7+045857"
+ },
  "trapezium-theta1-orionis-c": {
   "count": 2.39,
   "countError": 0.15,
   "hr1": 1.0,
   "source": "1RXS J053516.6-052320"
+ },
+ "v404-cygni": {
+  "count": 0.0211,
+  "countError": 0.00642,
+  "hr1": 1.0,
+  "source": "1RXS J202405.3+335157"
+ },
+ "vela-x-1": {
+  "count": 1.46,
+  "countError": 0.107,
+  "hr1": 1.0,
+  "source": "1RXS J090207.0-403311"
+ },
+ "wr-140-a": {
+  "count": 0.84,
+  "countError": 0.0327,
+  "hr1": 0.98,
+  "source": "1RXS J202028.5+435111"
+ },
+ "x-persei": {
+  "count": 2.82,
+  "countError": 0.0963,
+  "hr1": 0.98,
+  "source": "1RXS J035522.4+310257"
  }
 }

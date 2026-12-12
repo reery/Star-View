@@ -97,9 +97,32 @@ describe('nebula articles', () => {
     }
   })
 
+  it('links names to Wikipedia and keeps explicit references for the text', () => {
+    for (const dataset of [nebulaDefinitions, compactDefinitions]) {
+      for (const [id, article] of Object.entries(dataset.articles)) {
+        if (!('wikipedia' in article)) continue
+        const info = starInfoForId(id)!
+        expect(info.introduction.source?.url, id).toBe(article.wikipedia)
+        if (!('source' in article)) continue
+        expect(info.introduction.citation?.url, id).toBe(article.source.url)
+        for (const [index, section] of article.sections.entries()) {
+          if (!('source' in section)) expect(info.sections[index]?.source?.url, id).toBe(article.source.url)
+        }
+      }
+    }
+  })
+
+  it('shares the Eta Carinae article across both stars and keeps the Homunculus separate', () => {
+    const system = starInfoForId('eta-carinae-system')
+    expect(system).toBeDefined()
+    expect(starInfoForId('eta-carinae-a')).toBe(system)
+    expect(starInfoForId('eta-carinae-b')).toBe(system)
+    expect(starInfoForId('homunculus-nebula')).not.toBe(system)
+  })
+
   it('resolve every local image with its dimensions and credit', () => {
     const illustrated = Object.keys(nebulaDefinitions.articles).filter((id) => 'image' in nebulaDefinitions.articles[id as keyof typeof nebulaDefinitions.articles])
-    expect(illustrated).toHaveLength(115)
+    expect(illustrated).toHaveLength(135)
     for (const id of illustrated) {
       const image = starInfoForId(id)?.image
       expect(image?.src, id).toContain(`${id}`)

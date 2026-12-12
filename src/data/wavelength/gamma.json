@@ -6,11 +6,17 @@
 "entry":["value","error","source","identifier","scope"],
 "sources":{"4fgl":{"label":"Fermi LAT 14-year Source Catalog (4FGL-DR4)","reference":"Ballet et al. 2023, arXiv:2307.12546","url":"https://fermi.gsfc.nasa.gov/ssc/data/access/lat/14yr_catalog/gll_psc_v35.fit","note":"Energy flux 100 MeV–100 GeV"}},
 "objects":{
+"1fgl-j1018m5856":[2.3724495e-10,8.457479e-12,"4fgl","4FGL J1018.9-5856","Unresolved 1FGL J1018.6-5856 system"],
 "3c-58":[1.4907839e-11,6.2921153e-12,"4fgl","4FGL J0205.6+6449e","The pulsar wind nebula, without PSR J0205+6449"],
 "cassiopeia-a":[6.182081e-11,1.6620434e-12,"4fgl","4FGL J2323.4+5849"],
 "crab-nebula":[4.97726856e-10,null,"4fgl","4FGL J0534.5+2201i + 4FGL J0534.5+2201s","The nebula’s inverse-Compton and synchrotron components, without the pulsar"],
+"cygnus-x-1":[7.401527e-12,1.2078971e-12,"4fgl","4FGL J1958.5+3512","Unresolved Cygnus X-1 system"],
+"cygnus-x-3":[6.116328e-11,6.014711e-12,"4fgl","4FGL J2032.4+4056","Unresolved Cygnus X-3 system"],
+"hip-39953":[4.991919e-12,7.7791473e-13,"4fgl","4FGL J0809.5-4714","Unresolved Regor system"],
 "ic-443":[4.5278767e-10,7.47081e-12,"4fgl","4FGL J0617.2+2234e"],
 "keplers-supernova-remnant":[4.068268e-12,1.1485615e-12,"4fgl","4FGL J1730.4-2131"],
+"ls-5039":[2.9555933e-10,8.586643e-12,"4fgl","4FGL J1826.2-1450","Unresolved LS 5039 system"],
+"ls-i-61-303":[4.559509e-10,4.291552e-12,"4fgl","4FGL J0240.5+6113","Unresolved LS I +61 303 system"],
 "psr-j0007p7303":[4.3272858e-10,3.0444221e-12,"4fgl","4FGL J0007.0+7303"],
 "psr-j0023p0923":[7.969599e-12,4.9869614e-13,"4fgl","4FGL J0023.4+0920"],
 "psr-j0030p0451":[6.066861e-11,1.0250205e-12,"4fgl","4FGL J0030.4+0451"],
@@ -49,6 +55,7 @@
 "psr-j1057m5226":[2.973591e-10,2.4699867e-12,"4fgl","4FGL J1057.9-5227"],
 "psr-j1227m4853":[2.461158e-11,1.0385191e-12,"4fgl","4FGL J1228.0-4853"],
 "psr-j1231m1411":[1.0074083e-10,1.211911e-12,"4fgl","4FGL J1231.1-1412"],
+"psr-j1302m6350":[4.3963054e-12,1.1366505e-12,"4fgl","4FGL J1302.9-6349","Unresolved PSR B1259-63 system"],
 "psr-j1400m1431":[6.429335e-12,4.529843e-13,"4fgl","4FGL J1400.6-1432"],
 "psr-j1402p1306":[1.6842554e-12,2.0472446e-13,"4fgl","4FGL J1402.7+1306"],
 "psr-j1413m6205":[1.7294488e-10,6.117086e-12,"4fgl","4FGL J1413.5-6205"],
@@ -115,6 +122,7 @@
 "tychos-supernova-remnant":[1.0946713e-11,1.0050801e-12,"4fgl","4FGL J0025.3+6408"],
 "veil-nebula":[9.971673e-11,1.7875767e-12,"4fgl","4FGL J2051.0+3049e"],
 "vela-supernova-remnant":[1.6661125e-10,8.54052e-12,"4fgl","4FGL J0834.3-4542e","Vela X, the pulsar wind nebula inside the remnant"],
-"w44":[4.6173954e-10,2.160302e-11,"4fgl","4FGL J1855.9+0121e"]
+"w44":[4.6173954e-10,2.160302e-11,"4fgl","4FGL J1855.9+0121e"],
+"eta-carinae-a":[1.803126e-10,5.559099e-12,"4fgl","4FGL J1045.1-5940","Unresolved Eta Carinae system"]
 }
 }

@@ -7,6 +7,7 @@ import objectLinksUrl from './data/object-links.json?url&no-inline'
 
 interface ObjectLinkData {
   wikipedia?: string
+  wikipediaLanguage?: 'it' | 'de'
   kaler?: { page: string; title: string }
   atnf?: string
   esaHubble?: { image: string; title: string }
@@ -35,16 +36,20 @@ function aladinFieldDeg(star: Star): number {
   return Number(Math.min(60, Math.max(0.25, extent * 1.6)).toPrecision(2))
 }
 
-function wikipediaUrl(article: string): string {
+function wikipediaUrl(article: string, language = 'en'): string {
   const [title, fragment] = article.split('#')
   const path = (value: string) => encodeURIComponent(value.replaceAll(' ', '_'))
-  return `https://en.wikipedia.org/wiki/${path(title!)}${fragment ? `#${path(fragment)}` : ''}`
+  return `https://${language}.wikipedia.org/wiki/${path(title!)}${fragment ? `#${path(fragment)}` : ''}`
 }
 
 /** Most important first: Wikipedia, Aladin Lite, Kaler's STARS, ATNF, ESA/Hubble. */
 export function objectLinks(star: Star, data: ObjectLinkData | undefined): ObjectLink[] {
   const links: ObjectLink[] = []
-  if (data?.wikipedia) links.push({ title: `Wikipedia: ${data.wikipedia.split('#')[0]}`, url: wikipediaUrl(data.wikipedia), icon: 'W' })
+  if (data?.wikipedia) {
+    const language = data.wikipediaLanguage
+    const edition = language === 'it' ? ' (Italian)' : language === 'de' ? ' (German)' : ''
+    links.push({ title: `Wikipedia${edition}: ${data.wikipedia.split('#')[0]}`, url: wikipediaUrl(data.wikipedia, language), icon: 'W' })
+  }
   // The Local Bubble surrounds the Sun, so it has no single sky position.
   const sky = star.bubble ? null : objectSkyPosition(star)
   if (sky) {

@@ -20246,6 +20246,20 @@
       ]
     },
     {
+      "id": "spectroscopic-v838-monocerotis",
+      "name": "V838 Monocerotis",
+      "components": [
+        {
+          "starId": "v838-monocerotis",
+          "label": "A"
+        },
+        {
+          "starId": "v838-monocerotis-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "spectroscopic-hip-45336",
       "name": "Theta Hya",
       "components": [

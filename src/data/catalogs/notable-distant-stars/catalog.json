@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "notable-distant-stars",
   "label": "Notable distant stars",
-  "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, Wolf–Rayet binaries and hypervelocity stars leaving the Milky Way, plus the Sun.",
+  "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, stars with distinctive nebulae, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
   "epoch": 2000,
-  "objectCount": 96,
+  "objectCount": 120,
   "sources": [
     {
       "name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry",
@@ -95,6 +95,14 @@
       "url": "https://arxiv.org/abs/2309.15027"
     },
     {
+      "name": "Yoneda et al. 2020; system orbit and astrometry",
+      "url": "https://arxiv.org/abs/2009.02075"
+    },
+    {
+      "name": "Strader et al. 2015; system orbit and astrometry",
+      "url": "https://arxiv.org/abs/1510.06031"
+    },
+    {
       "name": "GRAVITY Collaboration 2022; system orbit and astrometry",
       "url": "https://arxiv.org/abs/2112.07478"
     },
@@ -119,12 +127,28 @@
       "url": "https://arxiv.org/abs/2103.02609"
     },
     {
+      "name": "Bensby et al. 2014, A&A 562, A71",
+      "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...562A..71B"
+    },
+    {
       "name": "Brands et al. 2022",
       "url": "https://arxiv.org/abs/2202.11080"
     },
     {
+      "name": "Brewer et al. 2016, ApJS 225, 32",
+      "url": "https://ui.adsabs.harvard.edu/abs/2016ApJS..225...32B"
+    },
+    {
       "name": "Burdge et al. 2024",
       "url": "https://arxiv.org/abs/2404.03719"
+    },
+    {
+      "name": "Casali et al. 2020, A&A 639, A127",
+      "url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...639A.127C"
+    },
+    {
+      "name": "Casares et al. 2005",
+      "url": "https://arxiv.org/abs/astro-ph/0507549"
     },
     {
       "name": "Crawford et al. 2013",
@@ -175,6 +199,10 @@
       "url": "https://arxiv.org/abs/2208.00211"
     },
     {
+      "name": "Gaia DR4; parallaxes, FLAME luminosities and synthetic V of solar twin candidates",
+      "url": "https://arxiv.org/abs/2612.04279"
+    },
+    {
       "name": "Geier et al. 2015",
       "url": "https://arxiv.org/abs/1503.01650"
     },
@@ -189,6 +217,14 @@
     {
       "name": "Hey et al. 2025",
       "url": "https://arxiv.org/abs/2503.09690"
+    },
+    {
+      "name": "Hipparcos Catalogue (ESA 1997); Johnson V of solar twin candidates",
+      "url": "https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E"
+    },
+    {
+      "name": "Jenkins et al. 2015, AJ 150, 56",
+      "url": "https://arxiv.org/abs/1507.06723"
     },
     {
       "name": "Kaplan et al. 2014",
@@ -219,8 +255,16 @@
       "url": "https://arxiv.org/abs/1502.01465"
     },
     {
+      "name": "Madura et al. (2013), Table 1",
+      "url": "https://arxiv.org/abs/1310.0487"
+    },
+    {
       "name": "Mata Sánchez et al. 2020",
       "url": "https://arxiv.org/abs/2004.02901"
+    },
+    {
+      "name": "Meléndez et al. 2012, A&A 543, A29",
+      "url": "https://arxiv.org/abs/1204.2766"
     },
     {
       "name": "Mikolajewska et al. 2022",
@@ -255,12 +299,32 @@
       "url": "https://arxiv.org/abs/2207.02142"
     },
     {
+      "name": "Ramírez et al. 2014, A&A 572, A48",
+      "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...572A..48R"
+    },
+    {
       "name": "Reardon et al. 2024",
       "url": "https://arxiv.org/abs/2407.07132"
     },
     {
       "name": "Richardson et al. 2026",
       "url": "https://arxiv.org/abs/2602.23606"
+    },
+    {
+      "name": "SIMBAD, V* V838 Mon spectrum and astrometry",
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=V%2A+V838+Mon"
+    },
+    {
+      "name": "SIMBAD, WR 124 spectrum and astrometry",
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+124"
+    },
+    {
+      "name": "SIMBAD, WR 136 spectrum and astrometry",
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+136"
+    },
+    {
+      "name": "SIMBAD, WR 7 spectrum and astrometry",
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+7"
     },
     {
       "name": "Saffer et al. 2024",
@@ -283,6 +347,14 @@
       "url": "https://arxiv.org/abs/2609.31362"
     },
     {
+      "name": "Soubiran et al. 2022, A&A 663, A4",
+      "url": "https://ui.adsabs.harvard.edu/abs/2022A%26A...663A...4S"
+    },
+    {
+      "name": "Spina et al. 2018, MNRAS 474, 2580",
+      "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.474.2580S"
+    },
+    {
       "name": "Steeghs et al. 2013",
       "url": "https://arxiv.org/abs/1304.1808"
     },
@@ -293,6 +365,10 @@
     {
       "name": "Thomas et al. 2021",
       "url": "https://arxiv.org/abs/2101.10563"
+    },
+    {
+      "name": "Weßmayer et al. (2023), Table 2",
+      "url": "https://arxiv.org/abs/2308.06164"
     },
     {
       "name": "Wittkowski et al. 2012",
@@ -313,8 +389,12 @@
     {
       "name": "van Kerkwijk et al. 1996",
       "url": "https://arxiv.org/abs/astro-ph/9606045"
+    },
+    {
+      "name": "Önehag et al. 2011, A&A 528, A85",
+      "url": "https://arxiv.org/abs/1009.4579"
     }
   ],
-  "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and Wolf–Rayet binaries are placed at the distance of their adopted values. Hypervelocity stars are placed at their spectroscopic distances. Sun is included only as the map origin.",
-  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-12-03."
+  "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and massive binaries are placed at the distance of their adopted values. Stars with distinctive nebulae share their adopted distances. Hypervelocity stars are placed at their spectroscopic distances. Solar twin candidates are placed at their own Gaia parallax distances. Sun is included only as the map origin.",
+  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-12-12."
 }

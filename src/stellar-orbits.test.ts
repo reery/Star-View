@@ -95,6 +95,18 @@ describe('reviewed stellar orbits', () => {
     }
   })
 
+  it('retains the Eta Carinae fit without assuming a unique sky projection', () => {
+    const orbit = compactData.systems.find((system) => system.systemId === 'eta-carinae-system')!.orbits[0] as unknown as StellarOrbit
+    expect(orbit).toMatchObject({
+      periodDays: 2022.7, periodErrorDays: 1.3, semiMajorAxisAu: 15.45, eccentricity: 0.9,
+      inclinationRangeDeg: [130, 145], nodeDeg: null, argumentDeg: 248, argumentComponent: 'A',
+      periastronEpoch: 2454850.1, epochKind: 'JD', fitErrors: { periastronDays: [2.6, 2.3], argumentDeg: [5, 4] },
+    })
+    expect(orbit.periodYears * 365.25).toBeCloseTo(2022.7, 2)
+    expect(orbitHasPlaneGeometry(orbit)).toBe(true)
+    expect(orbitHasGeometry(orbit)).toBe(false)
+  })
+
   it('uses the Sirius relative axis, not either individual barycentric axis', () => {
     const system = systems.get('sirius-b')!
     const [orbit] = stellarOrbitsForSystem(system)

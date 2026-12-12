@@ -2,6 +2,39 @@
   "schemaVersion": 1,
   "systems": [
     {
+      "systemId": "1fgl-j1018m5856-system",
+      "name": "1FGL J1018.6-5856",
+      "orbits": [
+        {
+          "id": "1fgl-j1018m5856-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "1fgl-j1018m5856"
+          ],
+          "secondaryIds": [
+            "1fgl-j1018m5856-b"
+          ],
+          "periodYears": 0.04544832306639288,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Strader et al. 2015",
+          "sourceUrl": "https://arxiv.org/abs/1510.06031",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "a0535p26-system",
       "name": "A0535+26",
       "orbits": [
@@ -129,6 +162,39 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "cygnus-x-3-system",
+      "name": "Cygnus X-3",
+      "orbits": [
+        {
+          "id": "cygnus-x-3-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "cygnus-x-3"
+          ],
+          "secondaryIds": [
+            "cygnus-x-3-b"
+          ],
+          "periodYears": 0.000546694045174538,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Reid & Miller-Jones 2023",
+          "sourceUrl": "https://arxiv.org/abs/2309.15027",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -1149,6 +1215,39 @@
           "catalog": "Reviewed literature",
           "reference": "Casares & Jonker 2014",
           "sourceUrl": "https://arxiv.org/abs/1311.5118",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "ls-5039-system",
+      "name": "LS 5039",
+      "orbits": [
+        {
+          "id": "ls-5039-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "ls-5039"
+          ],
+          "secondaryIds": [
+            "ls-5039-b"
+          ],
+          "periodYears": 0.0106941273100616,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.35,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Yoneda et al. 2020",
+          "sourceUrl": "https://arxiv.org/abs/2009.02075",
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
@@ -2850,6 +2949,70 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period 241.5 \u00b1 0.5 days from the rotation of the dust pinwheel (Tuthill et al. 2008, https://arxiv.org/abs/0712.2111). Inclination 41.8 +13.0/\u221214.9\u00b0 from the dust eclipses in its light curve (Richardson et al. 2026), in line with the spectroscopic orbit of Hill 2024 but not with the face-on spiral seen in images, which suggested less than 16\u00b0. The relative semi-major axis follows from Kepler's third law with both component masses, and inherits their large uncertainty.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "eta-carinae-system",
+      "name": "Eta Carinae",
+      "orbits": [
+        {
+          "id": "eta-carinae-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "eta-carinae-a"
+          ],
+          "secondaryIds": [
+            "eta-carinae-b"
+          ],
+          "periodYears": 5.53785,
+          "semiMajorAxisAu": 15.45,
+          "eccentricity": 0.9,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": 248,
+          "periastronEpoch": 2454850.1,
+          "epochKind": "JD",
+          "periodDays": 2022.7,
+          "periodErrorDays": 1.3,
+          "fitErrors": {
+            "eccentricity": 0.01,
+            "argumentDeg": [
+              5,
+              4
+            ],
+            "periastronDays": [
+              2.6,
+              2.3
+            ]
+          },
+          "inclinationRangeDeg": [
+            130,
+            145
+          ],
+          "additionalSources": [
+            {
+              "label": "Period \u00b7 Damineli",
+              "url": "https://arxiv.org/abs/0711.4250"
+            },
+            {
+              "label": "Tilt \u00b7 Madura 2012",
+              "url": "https://arxiv.org/abs/1111.2226"
+            },
+            {
+              "label": "Axis \u00b7 Madura 2013",
+              "url": "https://arxiv.org/abs/1310.0487"
+            }
+          ],
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Grant & Blundell",
+          "sourceUrl": "https://arxiv.org/abs/2110.10537",
+          "nodeAmbiguous": true,
+          "argumentComponent": "A",
+          "scope": "Grant & Blundell (Table 4) fitted A\u2019s spectrum using a fixed period of about 5.54 years. The 68% intervals cover eccentricity, the January 2009 close pass and A\u2019s argument of periastron. The axis comes from a wind model with a 2,024-day period and assumed masses of 90 and 30 Suns.",
           "axisDerivation": null
         }
       ]

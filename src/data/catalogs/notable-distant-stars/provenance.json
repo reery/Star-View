@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogId": "notable-distant-stars",
-  "policy": "Individually measured stellar companions of pulsars in the compact-remnant overlay. Each value comes from the cited paper; nothing is copied from the pulsar except its system position and astrometry, which the companion shares. Upper limits are kept in notes, not stored as measurements. The luminous stars of the dormant compact-object systems in the compact-remnant overlay, with each physical value from the cited discovery paper. A star shares its system's plotted position and the reviewed system astrometry of the unresolved binary. The visible stars of X-ray and gamma-ray binaries, of Gaia BH2 and of pulsars with a recorded optical counterpart or a main-sequence companion in the compact-remnant overlay, with each value from the cited paper. A value stays empty when no individual measurement was verified; none is inferred from a mass ratio. Very low-mass, ablated black-widow companions are classed as brown dwarfs. The S-stars whose orbits weigh Sagittarius A*, with orbital elements and physical values from the cited papers, and the red supergiant GCIRS 7 of the central parsec. An S-star shares the black hole's plotted position and system astrometry, because its orbit, well under a light-year across, is part of the system; GCIRS 7 is placed at the black hole's distance in its own direction, because its depth along the line of sight is unmeasured. Single stars that survived a historical supernova and stand at the centre of its remnant in the nebula overlay. Each star is placed at its own Gaia DR3 distance, which also places its remnant, and every physical value comes from an analysis made at that distance. Extreme giants, the most massive known stars and Wolf–Rayet binaries. Each star is placed at the distance its adopted physical values were derived for: a maser or Gaia parallax, an orbital parallax, its cluster's distance, or the distance of the Galactic Center or the Large Magellanic Cloud. Where published values disagree, the notes give the spread with ± ranges and name every source; values that follow from a spectral-type temperature scale or a stellar model are flagged as modelled in stellar-observations.json. Runaway and hypervelocity stars fast enough to leave the Milky Way. Gaia DR3 parallaxes cannot place them, so each is placed at its spectroscopic distance; that distance stands in for the parallax, so that its Gaia DR3 proper motion and measured radial velocity give its motion through space.",
+  "policy": "Individually measured stellar companions of pulsars in the compact-remnant overlay. Each value comes from the cited paper; nothing is copied from the pulsar except its system position and astrometry, which the companion shares. Upper limits are kept in notes, not stored as measurements. The luminous stars of the dormant compact-object systems in the compact-remnant overlay, with each physical value from the cited discovery paper. A star shares its system's plotted position and the reviewed system astrometry of the unresolved binary. The visible stars of X-ray and gamma-ray binaries, of Gaia BH2 and of pulsars with a recorded optical counterpart or a main-sequence companion in the compact-remnant overlay, with each value from the cited paper. A value stays empty when no individual measurement was verified; none is inferred from a mass ratio. Very low-mass, ablated black-widow companions are classed as brown dwarfs. The S-stars whose orbits weigh Sagittarius A*, with orbital elements and physical values from the cited papers, and the red supergiant GCIRS 7 of the central parsec. An S-star shares the black hole's plotted position and system astrometry, because its orbit, well under a light-year across, is part of the system; GCIRS 7 is placed at the black hole's distance in its own direction, because its depth along the line of sight is unmeasured. Single stars that survived a historical supernova and stand at the centre of its remnant in the nebula overlay. Each star is placed at its own Gaia DR3 distance, which also places its remnant, and every physical value comes from an analysis made at that distance. Extreme giants, the most massive known stars and Wolf–Rayet binaries. Each star is placed at the distance its adopted physical values were derived for: a maser or Gaia parallax, an orbital parallax, its cluster's distance, or the distance of the Galactic Center or the Large Magellanic Cloud. Where published values disagree, the notes give the spread with ± ranges and name every source; values that follow from a spectral-type temperature scale or a stellar model are flagged as modelled in stellar-observations.json. Includes the central stars of selected nebulae. SIMBAD positions at J2000 and classifications reviewed 2026-12-12. Unsuitable or composite atmosphere parameters are left unset. Runaway and hypervelocity stars fast enough to leave the Milky Way. Gaia DR3 parallaxes cannot place them, so each is placed at its spectroscopic distance; that distance stands in for the parallax, so that its Gaia DR3 proper motion and measured radial velocity give its motion through space. Solar twin candidates from the Wikipedia solar-twin table that lie beyond the nearby catalogs. Each is placed at its own Gaia parallax, from DR4 where it is cleaner than DR3, with Johnson V from Hipparcos or, for faint stars, synthesized from the Gaia DR4 XP spectrum. Temperature, metallicity, age and mass come from one spectroscopic study per star, a differential analysis against the Sun where available; luminosity is the Gaia FLAME value scaled to the adopted distance, and radius follows from luminosity and temperature.",
   "objects": {
     "psr-j0437m4715-b": {
       "hostId": "psr-j0437m4715",
@@ -1335,6 +1335,43 @@
         "url": "https://arxiv.org/abs/1304.1808"
       }
     },
+    "ls-5039-b": {
+      "hostId": "ls-5039",
+      "host": "ls-5039",
+      "type": "star",
+      "spectral_type": "ON6V((f))z",
+      "designations": [
+        "V479 Sct",
+        "Gaia DR3 4104196427943626624"
+      ],
+      "note": "The O star whose wind meets the compact object's outflow; spectral type from Maíz Apellániz et al. 2016 (GOSSS). The published mass interval is +3.4/−2.9 M_sun and the larger side is stored.",
+      "mass_solar": 22.9,
+      "mass_error_solar": 3.4,
+      "mass_source": {
+        "label": "Casares et al. 2005",
+        "url": "https://arxiv.org/abs/astro-ph/0507549"
+      }
+    },
+    "1fgl-j1018m5856-b": {
+      "hostId": "1fgl-j1018m5856",
+      "host": "1fgl-j1018m5856",
+      "type": "star",
+      "spectral_type": "O6V((f))",
+      "designations": [
+        "Gaia DR3 5255509901121774976"
+      ],
+      "note": "The O star of the gamma-ray binary (Fermi LAT Collaboration 2012, https://arxiv.org/abs/1202.3164)."
+    },
+    "cygnus-x-3-b": {
+      "hostId": "cygnus-x-3",
+      "host": "cygnus-x-3",
+      "type": "star",
+      "spectral_type": "WN4/5-6/7",
+      "designations": [
+        "V1521 Cyg"
+      ],
+      "note": "The Wolf–Rayet star whose dense wind feeds the compact object; spectral type from van Kerkwijk et al. 1996. Its mass, 10.3 +3.9/−2.8 M_sun in Zdziarski et al. 2013 (https://arxiv.org/abs/1208.5455), rests on a wind model and is not adopted."
+    },
     "s2": {
       "hostId": "sgr-a-star",
       "host": "sgr-a-star",
@@ -1892,6 +1929,174 @@
       },
       "note": "Red supergiant on the outskirts of Westerlund 1, the most massive young cluster known in the Milky Way. It is the only red supergiant known inside an ionized nebula: a shell about 0.1 pc across plus a filamentary triangular nebula, whose source of ionizing light is unclear because the star is too cool to provide it (Wright et al. 2014, https://arxiv.org/abs/1309.4086). Its spectral type varies between M2 and M5 Ia as its TiO bands change. Beasor et al. 2021 date the cluster to 10.4 +1.3/−1.2 Myr. No mass is adopted."
     },
+    "wr-7": {
+      "id": "wr-7",
+      "type": "star",
+      "name": "WR 7",
+      "designations": [
+        "HD 56925",
+        "WR7"
+      ],
+      "spectral_type": "WN4b",
+      "constellation": "Canis Major",
+      "distance_pc": 4770.99,
+      "distance_note": "4770.99 pc from Gaia EDR3 parallax 0.2096 ± 0.0268 mas via SIMBAD",
+      "astrometry": {
+        "ra_deg": 109.62137976487001,
+        "dec_deg": -13.21708720348,
+        "epoch": 2000.0,
+        "parallax_mas": 0.2096,
+        "parallax_error_mas": 0.0268,
+        "pm_ra_cosdec_masyr": -3.601,
+        "pm_ra_error_masyr": 0.021,
+        "pm_dec_masyr": 2.998,
+        "pm_dec_error_masyr": 0.02,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "SIMBAD WR 7 (ICRS J2000), 2020yCat.1350....0G",
+        "radial_velocity_ref": null
+      },
+      "atmosphere_source": {
+        "label": "SIMBAD, WR 7 spectrum and astrometry",
+        "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+7"
+      },
+      "note": "Nitrogen-rich Wolf–Rayet star at the center of Thor’s Helmet."
+    },
+    "wr-124": {
+      "id": "wr-124",
+      "type": "star",
+      "name": "WR 124",
+      "designations": [
+        "Hen 2-427",
+        "Merrill’s Star",
+        "WR124"
+      ],
+      "spectral_type": "WN8h",
+      "constellation": "Sagitta",
+      "distance_pc": 6377.55,
+      "distance_note": "6377.55 pc from Gaia EDR3 parallax 0.1568 ± 0.014 mas via SIMBAD",
+      "astrometry": {
+        "ra_deg": 287.87864548657,
+        "dec_deg": 16.860611371739996,
+        "epoch": 2000.0,
+        "parallax_mas": 0.1568,
+        "parallax_error_mas": 0.014,
+        "pm_ra_cosdec_masyr": -2.517,
+        "pm_ra_error_masyr": 0.012,
+        "pm_dec_masyr": -5.671,
+        "pm_dec_error_masyr": 0.012,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "SIMBAD WR 124 (ICRS J2000), 2020yCat.1350....0G",
+        "radial_velocity_ref": null
+      },
+      "atmosphere_source": {
+        "label": "SIMBAD, WR 124 spectrum and astrometry",
+        "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+124"
+      },
+      "note": "Hydrogen-bearing Wolf–Rayet star surrounded by the ejecta nebula M1-67."
+    },
+    "wr-136": {
+      "id": "wr-136",
+      "type": "star",
+      "name": "WR 136",
+      "designations": [
+        "HD 192163",
+        "WR136"
+      ],
+      "spectral_type": "WN6(h)-s",
+      "constellation": "Cygnus",
+      "distance_pc": 1732.5,
+      "distance_note": "1732.5 pc from Gaia EDR3 parallax 0.5772 ± 0.016 mas via SIMBAD",
+      "astrometry": {
+        "ra_deg": 303.02725786560995,
+        "dec_deg": 38.35494005028,
+        "epoch": 2000.0,
+        "parallax_mas": 0.5772,
+        "parallax_error_mas": 0.016,
+        "pm_ra_cosdec_masyr": -7.902,
+        "pm_ra_error_masyr": 0.016,
+        "pm_dec_masyr": -6.679,
+        "pm_dec_error_masyr": 0.017,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "SIMBAD WR 136 (ICRS J2000), 2020yCat.1350....0G",
+        "radial_velocity_ref": null
+      },
+      "atmosphere_source": {
+        "label": "SIMBAD, WR 136 spectrum and astrometry",
+        "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+136"
+      },
+      "note": "Wolf–Rayet star whose wind shapes the Crescent Nebula."
+    },
+    "v838-monocerotis": {
+      "id": "v838-monocerotis",
+      "type": "star",
+      "name": "V838 Monocerotis",
+      "designations": [
+        "V838 Mon",
+        "Nova Monocerotis 2002"
+      ],
+      "spectral_type": "M10+B3V",
+      "constellation": "Monoceros",
+      "distance_pc": 6134.97,
+      "distance_note": "6134.97 pc from Gaia EDR3 parallax 0.163 ± 0.016 mas via SIMBAD",
+      "astrometry": {
+        "ra_deg": 106.02009228958,
+        "dec_deg": -3.84740247067,
+        "epoch": 2000.0,
+        "parallax_mas": 0.163,
+        "parallax_error_mas": 0.016,
+        "pm_ra_cosdec_masyr": -0.403,
+        "pm_ra_error_masyr": 0.067,
+        "pm_dec_masyr": 0.807,
+        "pm_dec_error_masyr": 0.058,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "SIMBAD V* V838 Mon (ICRS J2000), 2020yCat.1350....0G",
+        "radial_velocity_ref": null
+      },
+      "atmosphere_source": {
+        "label": "SIMBAD, V* V838 Mon spectrum and astrometry",
+        "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=V%2A+V838+Mon"
+      },
+      "note": "Eruptive system responsible for the 2002 light echo. The composite spectrum and Gaia astrometry describe the unresolved source."
+    },
+    "sher-25": {
+      "id": "sher-25",
+      "type": "star",
+      "name": "Sher 25",
+      "designations": [
+        "NGC 3603 25",
+        "Sher25"
+      ],
+      "spectral_type": "B1.5Iab",
+      "constellation": "Carina",
+      "distance_pc": 5440,
+      "distance_note": "5440 ± 700 pc from spectroscopy, Weßmayer et al. (2023), https://arxiv.org/abs/2308.06164. Gaia EDR3 parallax 0.156 ± 0.0166 mas and proper motion (−5.387 ± 0.020, +2.116 ± 0.015) mas/yr via SIMBAD are alternative astrometry, not used to set this distance",
+      "astrometry": {
+        "ra_deg": 168.78185301904,
+        "dec_deg": -61.254892063430006,
+        "epoch": 2000.0,
+        "parallax_mas": null,
+        "parallax_error_mas": null,
+        "pm_ra_cosdec_masyr": null,
+        "pm_ra_error_masyr": null,
+        "pm_dec_masyr": null,
+        "pm_dec_error_masyr": null,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "SIMBAD NGC 3603 25 (ICRS J2000), 2020yCat.1350....0G",
+        "radial_velocity_ref": null
+      },
+      "atmosphere_source": {
+        "label": "Weßmayer et al. (2023), Table 2",
+        "url": "https://arxiv.org/abs/2308.06164"
+      },
+      "note": "Blue supergiant with a ring and bipolar outflows. Its projection against NGC 3603 led to a proposed cluster membership.",
+      "temperature_k": 20900,
+      "temperature_note": "20,900 ± 500 K from spectroscopy"
+    },
     "wr-140-a": {
       "constellation": "Cygnus",
       "distance_pc": 1518,
@@ -2035,6 +2240,76 @@
       },
       "note": "OB companion of the Wolf–Rayet star WR 104 A, seen through its absorption lines. Hill 2024 suggested type B1 III, though that type might belong to the wider third star. No temperature or luminosity is adopted."
     },
+    "eta-carinae-a": {
+      "constellation": "Carina",
+      "distance_pc": 2300,
+      "distance_note": "2300 ± 100 pc for the system and its Homunculus Nebula (Grant et al. 2021, https://arxiv.org/abs/2110.10537)",
+      "astrometry": {
+        "ra_deg": 161.26477419999998,
+        "dec_deg": -59.684430899999995,
+        "epoch": 2000.0,
+        "parallax_mas": null,
+        "parallax_error_mas": null,
+        "pm_ra_cosdec_masyr": null,
+        "pm_ra_error_masyr": null,
+        "pm_dec_masyr": null,
+        "pm_dec_error_masyr": null,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "SIMBAD * eta Car (ICRS J2000), 2012yCat.1322....0Z",
+        "radial_velocity_ref": null
+      },
+      "id": "eta-carinae-a",
+      "component": "A",
+      "type": "star",
+      "name": "Eta Carinae A",
+      "designations": [
+        "Eta Carinae",
+        "η Carinae",
+        "Eta Car",
+        "η Car",
+        "HD 93308"
+      ],
+      "spectral_type": "LBV",
+      "atmosphere_source": {
+        "label": "Madura et al. (2013), Table 1",
+        "url": "https://arxiv.org/abs/1310.0487"
+      },
+      "note": "Luminous blue variable. Its Great Eruption formed the Homunculus Nebula. Position shared with the unresolved binary. Wind temperatures and assumed masses in the hydrodynamic model are not component measurements."
+    },
+    "eta-carinae-b": {
+      "constellation": "Carina",
+      "distance_pc": 2300,
+      "distance_note": "2300 ± 100 pc for the system and its Homunculus Nebula (Grant et al. 2021, https://arxiv.org/abs/2110.10537)",
+      "astrometry": {
+        "ra_deg": 161.26477419999998,
+        "dec_deg": -59.684430899999995,
+        "epoch": 2000.0,
+        "parallax_mas": null,
+        "parallax_error_mas": null,
+        "pm_ra_cosdec_masyr": null,
+        "pm_ra_error_masyr": null,
+        "pm_dec_masyr": null,
+        "pm_dec_error_masyr": null,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "SIMBAD * eta Car (ICRS J2000), 2012yCat.1322....0Z",
+        "radial_velocity_ref": null
+      },
+      "id": "eta-carinae-b",
+      "component": "B",
+      "type": "star",
+      "name": "Eta Carinae B",
+      "designations": [
+        "η Car B"
+      ],
+      "spectral_type": null,
+      "atmosphere_source": {
+        "label": "Madura et al. (2013), Table 1",
+        "url": "https://arxiv.org/abs/1310.0487"
+      },
+      "note": "Hot companion detected through its interaction with the primary wind. Its spectral subtype remains uncertain. Position shared with the unresolved binary. Wind temperatures and assumed masses in the hydrodynamic model are not component measurements."
+    },
     "s5-hvs1": {
       "id": "s5-hvs1",
       "type": "star",
@@ -2108,6 +2383,707 @@
         "radial_velocity_ref": "Coadded Keck/ESI spectrum, Geier et al. 2015"
       },
       "note": "A helium-rich hot subdwarf (spectral class He-sdO) and one of the fastest stars known to be leaving the Milky Way. It is probably the surviving companion of a thermonuclear supernova: it fed a white dwarf in an orbit of about 10 minutes until the white dwarf exploded and released it at its orbital speed. Tides in that tight orbit spun it up; it still rotates at 115 ± 8 km/s (projected). Its surface gravity is log g = 5.69 ± 0.09. Geier et al. 2015 derived 1157 ± 53 km/s in the Galactic rest frame from ground-based proper motions (−8.0 ± 1.8, +9.1 ± 1.6 mas/yr). Gaia DR3 measures a smaller, far more precise proper motion, which lowers its speed across the sky; a 2023 reanalysis with Gaia still finds it unbound (Heber et al., https://arxiv.org/abs/2304.02969). The mass of 0.3 M_sun is assumed for a helium star, not measured, and is not adopted."
+    },
+    "hd-150248": {
+      "id": "hd-150248",
+      "type": "star",
+      "name": "HD 150248",
+      "designations": [
+        "HD 150248",
+        "HIP 81746",
+        "2MASS J16414979-4522075",
+        "TYC 8326-3248-1",
+        "WISEA J164149.87-452208.0",
+        "Gaia DR3 5943191236735787520"
+      ],
+      "spectral_type": "G3V",
+      "constellation": "Scorpius",
+      "distance_pc": 27.81,
+      "distance_note": "27.81 ± 0.04 pc from the parallax 35.957961247038895 ± 0.050101448 mas: Gaia DR3, https://arxiv.org/abs/2208.00211",
+      "magnitude_v": 7.03,
+      "magnitude_v_note": "Johnson V 7.03: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5715,
+      "temperature_note": "5715 ± 3 K from differential analysis of HARPS spectra against the Sun; age and mass from isochrones",
+      "luminosity_solar": 0.998,
+      "luminosity_note": "0.998 L_sun: Gaia DR4 FLAME luminosity 0.976 L_sun at the GSP-Phot distance of 27.5 pc, scaled to the adopted distance",
+      "radius_solar": 1.019,
+      "radius_note": "Radius 1.019 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 0.96,
+      "mass_note": "0.96 M_sun, read from stellar-evolution models",
+      "metallicity_dex": -0.091,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.091 ± 0.003",
+      "age_gyr": 8.1,
+      "age_note": "8.1 Gyr (1σ range 7.8–8.4 Gyr)",
+      "atmosphere_source": {
+        "label": "Spina et al. 2018, MNRAS 474, 2580",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.474.2580S"
+      },
+      "astrometry": {
+        "ra_deg": 250.45786529694,
+        "dec_deg": -45.36916905465,
+        "epoch": 2016.0,
+        "parallax_mas": 35.957961247038895,
+        "parallax_error_mas": 0.050101448,
+        "pm_ra_cosdec_masyr": 62.016,
+        "pm_ra_error_masyr": 0.056,
+        "pm_dec_masyr": -93.481,
+        "pm_dec_error_masyr": 0.042,
+        "radial_velocity_kms": 65.69,
+        "radial_velocity_error_kms": 0.122,
+        "astrometry_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate. Gaia finds a poor single-star fit (RUWE 2.1 in DR3 and 10.6 in DR4), a sign of an unresolved companion; the DR3 parallax is adopted."
+    },
+    "hd-195034": {
+      "id": "hd-195034",
+      "type": "star",
+      "name": "HD 195034",
+      "designations": [
+        "HD 195034",
+        "HIP 100963",
+        "2MASS J20281181+2207446",
+        "TYC 1644-1157-1",
+        "WISEA J202811.80+220742.1",
+        "Gaia DR3 1818697205647102720"
+      ],
+      "spectral_type": "G5",
+      "constellation": "Vulpecula",
+      "distance_pc": 28.124,
+      "distance_note": "28.12 ± 0.01 pc from the parallax 35.5563 ± 0.0102 mas: Gaia DR4 1818697205647102720 (all_source_astrometry; corrected by tentative_parallax_bias -0.0488 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 7.09,
+      "magnitude_v_note": "Johnson V 7.09: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5809,
+      "temperature_note": "5809 K from Keck HIRES spectroscopy; age and mass from isochrones",
+      "luminosity_solar": 0.971,
+      "luminosity_note": "0.971 L_sun: Gaia DR4 FLAME luminosity 0.971 L_sun at the GSP-Phot distance of 28.1 pc, scaled to the adopted distance",
+      "radius_solar": 0.973,
+      "radius_note": "Radius 0.973 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 1.04,
+      "mass_note": "1.04 M_sun, read from stellar-evolution models",
+      "metallicity_dex": 0.0,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] +0",
+      "age_gyr": 2.3,
+      "age_note": "2.3 Gyr",
+      "atmosphere_source": {
+        "label": "Brewer et al. 2016, ApJS 225, 32",
+        "url": "https://ui.adsabs.harvard.edu/abs/2016ApJS..225...32B"
+      },
+      "astrometry": {
+        "ra_deg": 307.04912240843,
+        "dec_deg": 22.1279075382,
+        "epoch": 2016.0,
+        "parallax_mas": 35.5563,
+        "parallax_error_mas": 0.0102,
+        "pm_ra_cosdec_masyr": -22.644,
+        "pm_ra_error_masyr": 0.018,
+        "pm_dec_masyr": -244.007,
+        "pm_dec_error_masyr": 0.02,
+        "radial_velocity_kms": -0.953,
+        "radial_velocity_error_kms": 0.121,
+        "astrometry_ref": "Gaia DR4 1818697205647102720 (all_source_astrometry; corrected by tentative_parallax_bias -0.0488 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate."
+    },
+    "hd-117939": {
+      "id": "hd-117939",
+      "type": "star",
+      "name": "HD 117939",
+      "designations": [
+        "HD 117939",
+        "HIP 66238",
+        "2MASS J13343261-3854257",
+        "TYC 7788-2027-1",
+        "WISEA J133433.03-385429.9",
+        "Gaia DR3 6161806515182527616"
+      ],
+      "spectral_type": "G4V",
+      "constellation": "Centaurus",
+      "distance_pc": 30.183,
+      "distance_note": "30.18 ± 0.01 pc from the parallax 33.1307 ± 0.0102 mas: Gaia DR4 6161806515182527616 (all_source_astrometry; corrected by tentative_parallax_bias -0.0576 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 7.29,
+      "magnitude_v_note": "Johnson V 7.29: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5660,
+      "temperature_note": "5660 K from high-resolution spectroscopy; age and mass from isochrones",
+      "luminosity_solar": 0.948,
+      "luminosity_note": "0.948 L_sun: Gaia DR4 FLAME luminosity 0.948 L_sun at the GSP-Phot distance of 30.2 pc, scaled to the adopted distance",
+      "radius_solar": 1.013,
+      "radius_note": "Radius 1.013 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 0.91,
+      "mass_note": "0.91 M_sun, read from stellar-evolution models",
+      "metallicity_dex": -0.22,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.22",
+      "age_gyr": 8.7,
+      "age_note": "8.7 Gyr",
+      "atmosphere_source": {
+        "label": "Bensby et al. 2014, A&A 562, A71",
+        "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...562A..71B"
+      },
+      "astrometry": {
+        "ra_deg": 203.63858343699,
+        "dec_deg": -38.90896389343,
+        "epoch": 2016.0,
+        "parallax_mas": 33.1307,
+        "parallax_error_mas": 0.0102,
+        "pm_ra_cosdec_masyr": 445.183,
+        "pm_ra_error_masyr": 0.024,
+        "pm_dec_masyr": -393.88,
+        "pm_dec_error_masyr": 0.023,
+        "radial_velocity_kms": 82.232,
+        "radial_velocity_error_kms": 0.121,
+        "astrometry_ref": "Gaia DR4 6161806515182527616 (all_source_astrometry; corrected by tentative_parallax_bias -0.0576 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate, somewhat poorer in metals than the Sun."
+    },
+    "hd-138573": {
+      "id": "hd-138573",
+      "type": "star",
+      "name": "HD 138573",
+      "designations": [
+        "HD 138573",
+        "HIP 76114",
+        "2MASS J15324365+1058058",
+        "TYC 932-962-1",
+        "Gaia DR3 1166216253750406144"
+      ],
+      "spectral_type": "G5IV-V",
+      "constellation": "Serpens",
+      "distance_pc": 30.161,
+      "distance_note": "30.16 ± 0.01 pc from the parallax 33.1559 ± 0.0125 mas: Gaia DR4 1166216253750406144 (nss_acceleration_astro; corrected by tentative_parallax_bias -0.0551 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 7.22,
+      "magnitude_v_note": "Johnson V 7.22: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5740,
+      "temperature_note": "5740 ± 3 K from differential analysis of HARPS spectra against the Sun; age and mass from isochrones",
+      "luminosity_solar": 0.983,
+      "luminosity_note": "0.983 L_sun: Gaia DR4 FLAME luminosity 0.982 L_sun at the GSP-Phot distance of 30.1 pc, scaled to the adopted distance",
+      "radius_solar": 1.003,
+      "radius_note": "Radius 1.003 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 0.98,
+      "mass_note": "0.98 M_sun, read from stellar-evolution models",
+      "metallicity_dex": -0.024,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.024 ± 0.003",
+      "age_gyr": 6.6,
+      "age_note": "6.6 Gyr (1σ range 6.3–6.9 Gyr)",
+      "atmosphere_source": {
+        "label": "Spina et al. 2018, MNRAS 474, 2580",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.474.2580S"
+      },
+      "astrometry": {
+        "ra_deg": 233.18186137431,
+        "dec_deg": 10.9690041198,
+        "epoch": 2016.0,
+        "parallax_mas": 33.1559,
+        "parallax_error_mas": 0.0125,
+        "pm_ra_cosdec_masyr": -5.88,
+        "pm_ra_error_masyr": 0.02,
+        "pm_dec_masyr": 158.609,
+        "pm_dec_error_masyr": 0.023,
+        "radial_velocity_kms": -35.672,
+        "radial_velocity_error_kms": 0.123,
+        "astrometry_ref": "Gaia DR4 1166216253750406144 (nss_acceleration_astro; corrected by tentative_parallax_bias -0.0551 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate. Gaia DR4 fits an accelerating motion, a sign of an unseen companion; its parallax comes from that fit."
+    },
+    "hd-98649": {
+      "id": "hd-98649",
+      "type": "star",
+      "name": "HD 98649",
+      "designations": [
+        "HD 98649",
+        "HIP 55409",
+        "2MASS J11205179-2313021",
+        "TYC 6650-498-1",
+        "Gaia DR3 3538141457982396928"
+      ],
+      "spectral_type": "G3/5V",
+      "constellation": "Crater",
+      "distance_pc": 42.162,
+      "distance_note": "42.16 ± 0.03 pc from the parallax 23.7178 ± 0.0141 mas: Gaia DR4 3538141457982396928 (nss_acceleration_astro; corrected by tentative_parallax_bias -0.0553 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 8.0,
+      "magnitude_v_note": "Johnson V 8.0: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5700,
+      "temperature_note": "5700 K from differential analysis of high-resolution spectra against the Sun",
+      "luminosity_solar": 0.953,
+      "luminosity_note": "0.953 L_sun: Gaia DR4 FLAME luminosity 0.955 L_sun at the GSP-Phot distance of 42.2 pc, scaled to the adopted distance",
+      "radius_solar": 1.001,
+      "radius_note": "Radius 1.001 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "metallicity_dex": -0.08,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.08",
+      "atmosphere_source": {
+        "label": "Ramírez et al. 2014, A&A 572, A48",
+        "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...572A..48R"
+      },
+      "astrometry": {
+        "ra_deg": 170.21473633539,
+        "dec_deg": -23.21813096214,
+        "epoch": 2016.0,
+        "parallax_mas": 23.7178,
+        "parallax_error_mas": 0.0141,
+        "pm_ra_cosdec_masyr": -199.735,
+        "pm_ra_error_masyr": 0.022,
+        "pm_dec_masyr": -177.62,
+        "pm_dec_error_masyr": 0.017,
+        "radial_velocity_kms": 4.252,
+        "radial_velocity_error_kms": 0.124,
+        "astrometry_ref": "Gaia DR4 3538141457982396928 (nss_acceleration_astro; corrected by tentative_parallax_bias -0.0553 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate with a planet, HD 98649 b, of about 9.7 Jupiter masses (Li et al. 2021, https://arxiv.org/abs/2109.10422). Gaia DR4 fits an accelerating motion; its parallax comes from that fit."
+    },
+    "hd-143436": {
+      "id": "hd-143436",
+      "type": "star",
+      "name": "HD 143436",
+      "designations": [
+        "HD 143436",
+        "HIP 78399",
+        "2MASS J16001884+0008132",
+        "TYC 366-451-1",
+        "Gaia DR3 4409935087954141056"
+      ],
+      "spectral_type": "G3V",
+      "constellation": "Serpens",
+      "distance_pc": 44.548,
+      "distance_note": "44.55 ± 0.02 pc from the parallax 22.4478 ± 0.0125 mas: Gaia DR4 4409935087954141056 (all_source_astrometry; corrected by tentative_parallax_bias -0.0546 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 8.05,
+      "magnitude_v_note": "Johnson V 8.05: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5815,
+      "temperature_note": "5815 K from differential analysis of HARPS spectra against the Sun; age from isochrones",
+      "luminosity_solar": 0.993,
+      "luminosity_note": "0.993 L_sun: Gaia DR4 FLAME luminosity 0.993 L_sun at the GSP-Phot distance of 44.6 pc, scaled to the adopted distance",
+      "radius_solar": 0.982,
+      "radius_note": "Radius 0.982 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "metallicity_dex": 0.037,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] +0.037",
+      "age_gyr": 1.8,
+      "age_note": "1.8 Gyr",
+      "atmosphere_source": {
+        "label": "Casali et al. 2020, A&A 639, A127",
+        "url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...639A.127C"
+      },
+      "astrometry": {
+        "ra_deg": 240.07788139056,
+        "dec_deg": 0.13652498815,
+        "epoch": 2016.0,
+        "parallax_mas": 22.4478,
+        "parallax_error_mas": 0.0125,
+        "pm_ra_cosdec_masyr": -136.573,
+        "pm_ra_error_masyr": 0.023,
+        "pm_dec_masyr": -108.764,
+        "pm_dec_error_masyr": 0.018,
+        "radial_velocity_kms": -24.53,
+        "radial_velocity_error_kms": 0.141,
+        "astrometry_ref": "Gaia DR4 4409935087954141056 (all_source_astrometry; corrected by tentative_parallax_bias -0.0546 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate."
+    },
+    "hd-129357": {
+      "id": "hd-129357",
+      "type": "star",
+      "name": "HD 129357",
+      "designations": [
+        "HD 129357",
+        "HIP 71813",
+        "2MASS J14412239+2903318",
+        "TYC 2021-413-1",
+        "WISEA J144122.40+290330.1",
+        "Gaia DR3 1282471810042948864"
+      ],
+      "spectral_type": "G2V",
+      "constellation": "Bootes",
+      "distance_pc": 47.486,
+      "distance_note": "47.49 ± 0.06 pc from the parallax 21.05866069491649 ± 0.02636979 mas: Gaia DR3, https://arxiv.org/abs/2208.00211",
+      "magnitude_v": 7.81,
+      "magnitude_v_note": "Johnson V 7.81: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5720,
+      "temperature_note": "5720 K from mean of published high-resolution spectroscopic analyses",
+      "luminosity_solar": 1.415,
+      "luminosity_note": "1.415 L_sun: Gaia DR4 FLAME luminosity 1.4 L_sun at the GSP-Phot distance of 47.2 pc, scaled to the adopted distance",
+      "radius_solar": 1.211,
+      "radius_note": "Radius 1.211 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "metallicity_dex": -0.01,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.01",
+      "atmosphere_source": {
+        "label": "Soubiran et al. 2022, A&A 663, A4",
+        "url": "https://ui.adsabs.harvard.edu/abs/2022A%26A...663A...4S"
+      },
+      "astrometry": {
+        "ra_deg": 220.34340167064,
+        "dec_deg": 29.05809447098,
+        "epoch": 2016.0,
+        "parallax_mas": 21.05866069491649,
+        "parallax_error_mas": 0.02636979,
+        "pm_ra_cosdec_masyr": 12.418,
+        "pm_ra_error_masyr": 0.024,
+        "pm_dec_masyr": -159.824,
+        "pm_dec_error_masyr": 0.025,
+        "radial_velocity_kms": -32.2,
+        "radial_velocity_error_kms": 0.129,
+        "astrometry_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate, slightly more luminous than the Sun. Gaia DR4 fits it worse than DR3 (RUWE 1.86 against 1.23), so the DR3 parallax is adopted."
+    },
+    "hd-133600": {
+      "id": "hd-133600",
+      "type": "star",
+      "name": "HD 133600",
+      "designations": [
+        "HD 133600",
+        "HIP 73815",
+        "2MASS J15051325+0617235",
+        "TYC 346-382-1",
+        "WISEA J150513.24+061721.1",
+        "Gaia DR3 1160260989536170880"
+      ],
+      "spectral_type": "G0",
+      "constellation": "Virgo",
+      "distance_pc": 54.783,
+      "distance_note": "54.78 ± 0.04 pc from the parallax 18.2537 ± 0.0127 mas: Gaia DR4 1160260989536170880 (all_source_astrometry; corrected by tentative_parallax_bias -0.0559 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 8.18,
+      "magnitude_v_note": "Johnson V 8.18: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5790,
+      "temperature_note": "5790 ± 3 K from differential analysis of HARPS spectra against the Sun; age and mass from isochrones",
+      "luminosity_solar": 1.35,
+      "luminosity_note": "1.35 L_sun: Gaia DR4 FLAME luminosity 1.35 L_sun at the GSP-Phot distance of 54.8 pc, scaled to the adopted distance",
+      "radius_solar": 1.155,
+      "radius_note": "Radius 1.155 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 1.01,
+      "mass_note": "1.01 M_sun, read from stellar-evolution models",
+      "metallicity_dex": 0.023,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] +0.023 ± 0.003",
+      "age_gyr": 7.2,
+      "age_note": "7.2 Gyr (1σ range 6.9–7.5 Gyr)",
+      "atmosphere_source": {
+        "label": "Spina et al. 2018, MNRAS 474, 2580",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.474.2580S"
+      },
+      "astrometry": {
+        "ra_deg": 226.30518409709,
+        "dec_deg": 6.28881863372,
+        "epoch": 2016.0,
+        "parallax_mas": 18.2537,
+        "parallax_error_mas": 0.0127,
+        "pm_ra_cosdec_masyr": -3.524,
+        "pm_ra_error_masyr": 0.029,
+        "pm_dec_masyr": -246.409,
+        "pm_dec_error_masyr": 0.027,
+        "radial_velocity_kms": 4.192,
+        "radial_velocity_error_kms": 0.144,
+        "astrometry_ref": "Gaia DR4 1160260989536170880 (all_source_astrometry; corrected by tentative_parallax_bias -0.0559 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate, slightly older and more luminous than the Sun."
+    },
+    "hd-186302": {
+      "id": "hd-186302",
+      "type": "star",
+      "name": "HD 186302",
+      "designations": [
+        "HD 186302",
+        "HIP 97507",
+        "2MASS J19490644-7011167",
+        "TYC 9310-1423-1",
+        "Gaia DR3 6423349579465419392"
+      ],
+      "spectral_type": "G3/5V",
+      "constellation": "Pavo",
+      "distance_pc": 56.806,
+      "distance_note": "56.81 ± 0.02 pc from the parallax 17.6038 ± 0.0069 mas: Gaia DR4 6423349579465419392 (all_source_astrometry; corrected by tentative_parallax_bias -0.0570 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 8.76,
+      "magnitude_v_note": "Johnson V 8.76: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5685,
+      "temperature_note": "5685 K from differential analysis of HARPS spectra against the Sun; age from isochrones",
+      "luminosity_solar": 0.899,
+      "luminosity_note": "0.899 L_sun: Gaia DR4 FLAME luminosity 0.899 L_sun at the GSP-Phot distance of 56.8 pc, scaled to the adopted distance",
+      "radius_solar": 0.977,
+      "radius_note": "Radius 0.977 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "metallicity_dex": -0.014,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.014",
+      "age_gyr": 6.6,
+      "age_note": "6.6 Gyr",
+      "atmosphere_source": {
+        "label": "Casali et al. 2020, A&A 639, A127",
+        "url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...639A.127C"
+      },
+      "astrometry": {
+        "ra_deg": 297.27647839452,
+        "dec_deg": -70.1881455925,
+        "epoch": 2016.0,
+        "parallax_mas": 17.6038,
+        "parallax_error_mas": 0.0069,
+        "pm_ra_cosdec_masyr": -24.004,
+        "pm_ra_error_masyr": 0.011,
+        "pm_dec_masyr": -38.804,
+        "pm_dec_error_masyr": 0.014,
+        "radial_velocity_kms": -1.062,
+        "radial_velocity_error_kms": 0.136,
+        "astrometry_ref": "Gaia DR4 6423349579465419392 (all_source_astrometry; corrected by tentative_parallax_bias -0.0570 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin candidate and the most probable known solar sibling, a star that may have formed in the same cluster as the Sun (Adibekyan et al. 2018, https://arxiv.org/abs/1810.01813)."
+    },
+    "hip-11915": {
+      "id": "hip-11915",
+      "type": "star",
+      "name": "HIP 11915",
+      "designations": [
+        "HD 16008",
+        "HIP 11915",
+        "2MASS J02334900-1936425",
+        "TYC 5862-2032-1",
+        "Gaia DR3 5130377231512290816"
+      ],
+      "spectral_type": "G5V",
+      "constellation": "Cetus",
+      "distance_pc": 53.511,
+      "distance_note": "53.51 ± 0.03 pc from the parallax 18.6879 ± 0.01 mas: Gaia DR4 5130377231512290816 (nss_acceleration_astro; corrected by tentative_parallax_bias -0.0639 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 8.61,
+      "magnitude_v_note": "Johnson V 8.61: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5769,
+      "temperature_note": "5769 ± 4 K from differential analysis of HARPS spectra against the Sun; age and mass from isochrones",
+      "luminosity_solar": 0.875,
+      "luminosity_note": "0.875 L_sun: Gaia DR4 FLAME luminosity 0.875 L_sun at the GSP-Phot distance of 53.5 pc, scaled to the adopted distance",
+      "radius_solar": 0.936,
+      "radius_note": "Radius 0.936 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 0.99,
+      "mass_note": "0.99 M_sun, read from stellar-evolution models",
+      "metallicity_dex": -0.067,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.067 ± 0.004",
+      "age_gyr": 3.6,
+      "age_note": "3.6 Gyr (1σ range 2.9–4.1 Gyr)",
+      "atmosphere_source": {
+        "label": "Spina et al. 2018, MNRAS 474, 2580",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.474.2580S"
+      },
+      "astrometry": {
+        "ra_deg": 38.45531709065,
+        "dec_deg": -19.61164832599,
+        "epoch": 2016.0,
+        "parallax_mas": 18.6879,
+        "parallax_error_mas": 0.01,
+        "pm_ra_cosdec_masyr": 220.72,
+        "pm_ra_error_masyr": 0.02,
+        "pm_dec_masyr": 35.513,
+        "pm_dec_error_masyr": 0.02,
+        "radial_velocity_kms": 14.455,
+        "radial_velocity_error_kms": 0.142,
+        "astrometry_ref": "Gaia DR4 5130377231512290816 (nss_acceleration_astro; corrected by tentative_parallax_bias -0.0639 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Solar twin with a Jupiter-like planet candidate on a 3,800-day orbit (Bedell et al. 2015, https://arxiv.org/abs/1507.03998). Gaia DR4 fits an accelerating motion; its parallax comes from that fit."
+    },
+    "hip-56948": {
+      "id": "hip-56948",
+      "type": "star",
+      "name": "HIP 56948",
+      "designations": [
+        "HD 101364",
+        "HIP 56948",
+        "2MASS J11402848+6900306",
+        "TYC 4392-272-1",
+        "Gaia DR3 1061266013453102080"
+      ],
+      "spectral_type": "G5",
+      "constellation": "Draco",
+      "distance_pc": 59.493,
+      "distance_note": "59.49 ± 0.02 pc from the parallax 16.8088 ± 0.0067 mas: Gaia DR4 1061266013453102080 (all_source_astrometry; corrected by tentative_parallax_bias -0.0553 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 8.67,
+      "magnitude_v_note": "Johnson V 8.67: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5794,
+      "temperature_note": "5794 ± 7 K from differential analysis of Keck HIRES spectra against the Sun; age and mass from isochrones",
+      "luminosity_solar": 1.022,
+      "luminosity_note": "1.022 L_sun: Gaia DR3 FLAME luminosity 1.02 L_sun at the GSP-Phot distance of 59.4 pc, scaled to the adopted distance",
+      "radius_solar": 1.003,
+      "radius_note": "Radius 1.003 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 1.02,
+      "mass_note": "1.02 M_sun, read from stellar-evolution models",
+      "metallicity_dex": 0.02,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] +0.02 ± 0.01",
+      "age_gyr": 3.5,
+      "age_note": "3.5 Gyr",
+      "atmosphere_source": {
+        "label": "Meléndez et al. 2012, A&A 543, A29",
+        "url": "https://arxiv.org/abs/1204.2766"
+      },
+      "astrometry": {
+        "ra_deg": 175.11710812612,
+        "dec_deg": 69.00848842016,
+        "epoch": 2016.0,
+        "parallax_mas": 16.8088,
+        "parallax_error_mas": 0.0067,
+        "pm_ra_cosdec_masyr": -126.943,
+        "pm_ra_error_masyr": 0.013,
+        "pm_dec_masyr": -2.47,
+        "pm_dec_error_masyr": 0.016,
+        "radial_velocity_kms": 5.736,
+        "radial_velocity_error_kms": 0.154,
+        "astrometry_ref": "Gaia DR4 1061266013453102080 (all_source_astrometry; corrected by tentative_parallax_bias -0.0553 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "One of the closest known solar twins: 17 ± 7 K hotter than the Sun, with nearly identical gravity, composition and mass (Meléndez et al. 2012)."
+    },
+    "hip-102152": {
+      "id": "hip-102152",
+      "type": "star",
+      "name": "HIP 102152",
+      "designations": [
+        "HD 197027",
+        "HIP 102152",
+        "2MASS J20415462-2712574",
+        "TYC 6929-846-1",
+        "Gaia DR3 6799090223510802176"
+      ],
+      "spectral_type": "G3V",
+      "constellation": "Capricornus",
+      "distance_pc": 78.203,
+      "distance_note": "78.20 ± 0.06 pc from the parallax 12.7873 ± 0.0091 mas: Gaia DR4 6799090223510802176 (all_source_astrometry; corrected by tentative_parallax_bias -0.0490 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 9.18,
+      "magnitude_v_note": "Johnson V 9.18: Hipparcos Catalogue (ESA 1997), https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E",
+      "temperature_k": 5718,
+      "temperature_note": "5718 ± 4 K from differential analysis of HARPS spectra against the Sun; age and mass from isochrones",
+      "luminosity_solar": 1.152,
+      "luminosity_note": "1.152 L_sun: Gaia DR3 FLAME luminosity 1.15 L_sun at the GSP-Phot distance of 78.0 pc, scaled to the adopted distance",
+      "radius_solar": 1.094,
+      "radius_note": "Radius 1.094 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 0.98,
+      "mass_note": "0.98 M_sun, read from stellar-evolution models",
+      "metallicity_dex": -0.016,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] -0.016 ± 0.003",
+      "age_gyr": 8.6,
+      "age_note": "8.6 Gyr (1σ range 8.2–8.9 Gyr)",
+      "atmosphere_source": {
+        "label": "Spina et al. 2018, MNRAS 474, 2580",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018MNRAS.474.2580S"
+      },
+      "astrometry": {
+        "ra_deg": 310.47851767705,
+        "dec_deg": -27.21601803489,
+        "epoch": 2016.0,
+        "parallax_mas": 12.7873,
+        "parallax_error_mas": 0.0091,
+        "pm_ra_cosdec_masyr": 175.628,
+        "pm_ra_error_masyr": 0.016,
+        "pm_dec_masyr": -15.593,
+        "pm_dec_error_masyr": 0.013,
+        "radial_velocity_kms": -43.574,
+        "radial_velocity_error_kms": 0.169,
+        "astrometry_ref": "Gaia DR4 6799090223510802176 (all_source_astrometry; corrected by tentative_parallax_bias -0.0490 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211"
+      },
+      "note": "Old solar twin, about 8 billion years old: a preview of the Sun's future. Its rotation period of 35.7 ± 1.4 days (Lorenzo-Oliveira et al. 2020, https://arxiv.org/abs/2003.13871) matches the slow spin expected of the Sun at that age."
+    },
+    "kepler-452": {
+      "id": "kepler-452",
+      "type": "star",
+      "name": "Kepler-452",
+      "designations": [
+        "2MASS J19440088+4416392",
+        "KIC 8311864",
+        "Gaia DR3 2079597124345617280"
+      ],
+      "spectral_type": "G2V",
+      "constellation": "Cygnus",
+      "distance_pc": 545.881,
+      "distance_note": "545.88 ± 2.03 pc from the parallax 1.8319 ± 0.0068 mas: Gaia DR4 2079597124345617280 (all_source_astrometry; corrected by tentative_parallax_bias -0.0568 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 13.583,
+      "magnitude_v_note": "Johnson V 13.583 synthesized from the Gaia DR4 XP spectrum (gaiadr4.synthetic_photometry_gspc)",
+      "temperature_k": 5757,
+      "temperature_note": "5757 ± 85 K from spectroscopy of the host star; age and mass from stellar models",
+      "luminosity_solar": 1.205,
+      "luminosity_note": "1.205 L_sun: Gaia DR4 FLAME luminosity 1.21 L_sun at the GSP-Phot distance of 546.6 pc, scaled to the adopted distance",
+      "radius_solar": 1.103,
+      "radius_note": "Radius 1.103 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "mass_solar": 1.037,
+      "mass_note": "1.037 M_sun, read from stellar-evolution models",
+      "metallicity_dex": 0.21,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] +0.21 ± 0.09",
+      "age_gyr": 6.0,
+      "age_note": "6.0 Gyr",
+      "atmosphere_source": {
+        "label": "Jenkins et al. 2015, AJ 150, 56",
+        "url": "https://arxiv.org/abs/1507.06723"
+      },
+      "astrometry": {
+        "ra_deg": 296.00375396399,
+        "dec_deg": 44.27758736854,
+        "epoch": 2016.0,
+        "parallax_mas": 1.8319,
+        "parallax_error_mas": 0.0068,
+        "pm_ra_cosdec_masyr": 9.987,
+        "pm_ra_error_masyr": 0.013,
+        "pm_dec_masyr": 8.943,
+        "pm_dec_error_masyr": 0.014,
+        "radial_velocity_kms": -25.496,
+        "radial_velocity_error_kms": 1.056,
+        "astrometry_ref": "Gaia DR4 2079597124345617280 (all_source_astrometry; corrected by tentative_parallax_bias -0.0568 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Gaia DR4 2079597124345617280"
+      },
+      "note": "Sun-like host of the planet candidate Kepler-452b, an Earth-size world on a 385-day orbit in the habitable zone (Jenkins et al. 2015). Its validation was later questioned (Mullally et al. 2018, https://arxiv.org/abs/1803.11307). Temperature, metallicity, age and mass are those of Jenkins et al. 2015."
+    },
+    "ybp-1194": {
+      "id": "ybp-1194",
+      "type": "star",
+      "name": "YBP 1194",
+      "designations": [
+        "Cl* NGC 2682 YBP 1194",
+        "2MASS J08510080+1148527",
+        "Gaia DR3 604914949295282816"
+      ],
+      "spectral_type": "G5V",
+      "constellation": "Cancer",
+      "distance_pc": 840.336,
+      "distance_note": "840.34 ± 10.59 pc from the parallax 1.19 ± 0.015 mas: Gaia DR4 604914949295282816 (all_source_astrometry; corrected by tentative_parallax_bias -0.0615 mas); position and proper motion Gaia DR3",
+      "magnitude_v": 14.625,
+      "magnitude_v_note": "Johnson V 14.625 synthesized from the Gaia DR4 XP spectrum (gaiadr4.synthetic_photometry_gspc)",
+      "temperature_k": 5780,
+      "temperature_note": "5780 ± 27 K from differential analysis of VLT UVES spectra against the Sun; age from evolutionary tracks",
+      "luminosity_solar": 0.961,
+      "luminosity_note": "0.961 L_sun: Gaia DR4 FLAME luminosity 1 L_sun at the GSP-Phot distance of 857.9 pc, scaled to the adopted distance",
+      "radius_solar": 0.978,
+      "radius_note": "Radius 0.978 R_sun follows from that luminosity and the spectroscopic temperature of",
+      "metallicity_dex": 0.023,
+      "metallicity_kind": "[Fe/H]",
+      "metallicity_note": "[Fe/H] +0.023 ± 0.015",
+      "age_gyr": 4.2,
+      "age_note": "4.2 Gyr",
+      "atmosphere_source": {
+        "label": "Önehag et al. 2011, A&A 528, A85",
+        "url": "https://arxiv.org/abs/1009.4579"
+      },
+      "astrometry": {
+        "ra_deg": 132.75330618262,
+        "dec_deg": 11.81465331108,
+        "epoch": 2016.0,
+        "parallax_mas": 1.19,
+        "parallax_error_mas": 0.015,
+        "pm_ra_cosdec_masyr": -10.813,
+        "pm_ra_error_masyr": 0.024,
+        "pm_dec_masyr": -2.732,
+        "pm_dec_error_masyr": 0.019,
+        "radial_velocity_kms": 34.399,
+        "radial_velocity_error_kms": 0.268,
+        "astrometry_ref": "Gaia DR4 604914949295282816 (all_source_astrometry; corrected by tentative_parallax_bias -0.0615 mas); position and proper motion Gaia DR3",
+        "radial_velocity_ref": "Randich et al. 2022 (Gaia-ESO Survey), https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.121R"
+      },
+      "note": "Solar twin in the open cluster M67 (NGC 2682), whose age and composition are close to the Sun's. Its chemical pattern closely matches the Sun's (Önehag et al. 2011)."
     }
   }
 }

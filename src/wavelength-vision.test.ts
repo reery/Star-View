@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import manifestRaw from './data/overlays/nebulae/manifest.json?raw'
 import payloadRaw from './data/overlays/nebulae/objects.json?raw'
+import radioRaw from './data/wavelength/radio.json?raw'
+import gammaRaw from './data/wavelength/gamma.json?raw'
 import type { Star } from './catalog-model'
 import { parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-overlay-model'
 import { specValues } from './spec-values'
@@ -82,9 +84,14 @@ describe('wavelength bands', () => {
     expect(shownInBand(pulsar({ associations: ['Gamma-ray source: 4FGL J0835.3-4510'] }), 'gamma')).toBe(true)
     expect(shownInBand(pulsar({ associations: ['X-ray source: RX J0007.0+7303'] }), 'x-ray')).toBe(true)
     expect(shownInBand(pulsar({ detection_method: 'Astrometric and spectroscopic binary orbit' }), 'x-ray')).toBe(false)
+    for (const band of ['ultraviolet', 'near-infrared'] as const) expect(shownInBand(radio, band)).toBe(false)
+    expect(shownInBand(radio, 'visible')).toBe(true)
   })
 
   it('gives every supernova remnant a high-energy or radio appearance and keeps visible light unchanged', () => {
+    // Some remnants (including Simeis 147) rely on the measurements loaded when a band opens.
+    registerWavelengthBandData('radio', JSON.parse(radioRaw))
+    registerWavelengthBandData('gamma', JSON.parse(gammaRaw))
     for (const remnant of nebulae.filter((candidate) => candidate.type === 'supernova_remnant')) {
       expect(['gamma', 'x-ray', 'radio'].some((band) => nebulaBandSurfaceBrightness(remnant, band as 'gamma') !== null), remnant.id).toBe(true)
     }

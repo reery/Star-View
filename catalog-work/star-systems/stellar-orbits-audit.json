@@ -33,14 +33,14 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "27436da9b5581e0767d758d1c6e1109476fb5dd32588872abef1d04893945bf9"
+      "sha256": "5f799eb50200ecbc1539176f836ae6e96ada003872fdf67ed7f129318e6a7cb3"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "ae40a226a445046b6c9bfa5a000770a4aca0614958f2ecfe5e9ac886bb07c8e3"
+      "sha256": "7f94eb48b62a06a51ad2b7382b7c640c556546654f9595c5ea83d6a35304d000"
     }
   ],
-  "systemsReviewed": 1667,
+  "systemsReviewed": 1668,
   "systemsWithSolutions": 1027,
   "orbitCount": 1183,
   "reconciled": [
@@ -5274,6 +5274,10 @@
     {
       "systemId": "spectroscopic-cns5-4209",
       "name": "WISE J171104.60+350036.8"
+    },
+    {
+      "systemId": "spectroscopic-v838-monocerotis",
+      "name": "V838 Monocerotis"
     },
     {
       "systemId": "spectroscopic-hip-45336",

@@ -6,6 +6,9 @@ export function significant(value: number, digits = 3): string {
   return value.toLocaleString('en-US', { maximumSignificantDigits: digits })
 }
 
+export const stellarDuration = (gyr: number, digits = 2): [string, string] => gyr >= 1000 ? [significant(gyr / 1000, digits), 'trillion years']
+  : gyr >= 1 ? [significant(gyr, digits), 'billion years'] : [significant(gyr * 1000, digits), 'million years']
+
 /** Fixed decimals, falling back to significant digits so tiny nonzero values never display as 0. */
 export function formatNumber(value: number, maximumFractionDigits = 3): string {
   const rounded = value.toLocaleString('en-US', { maximumFractionDigits })

@@ -26,7 +26,7 @@ export function portraitFromEarth(object: Star): ObjectPortrait | null {
   // The Sun is the map's origin, and from this far Earth's own orbit makes no difference.
   const earth = new Vector3()
   let layers: NebulaLayer[]
-  if (object.nebula) layers = [createNebulaLayer([object], earth, 'real')]
+  if (object.nebula) layers = [createNebulaLayer([object], earth, 'real', 'portrait')]
   else if (object.cluster) {
     layers = [createPuffLayer([puffSource(starClusterGlowPuffs(object.id, object.type as StarClusterObjectType, object.cluster))], 'real', { maxScreenFraction: 0.25 })]
     // Its puffs are stored relative to the center.

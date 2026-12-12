@@ -842,6 +842,15 @@ def nebula_row(entry, masks, points, images):
         shape = {"kind": "points", "semi_axes_pc": cloud["semi_axes_pc"], "position_angle_deg": cloud["position_angle_deg"],
                  "layer_offsets_pc": [], "points": {"radius_pc": cloud["radius_pc"], "values": cloud["values"]}}
         puff_count = len(base64.b64decode(cloud["values"])) // 4 + entry["points"]["body_puffs"]
+    elif "axis_pa_deg" in entry:
+        # Apparent axes of compact showcases, east from equatorial north. The renderer uses Galactic north.
+        from astropy.coordinates import SkyCoord
+        center = SkyCoord(entry["ra_deg"], entry["dec_deg"], unit="deg")
+        pole = SkyCoord(l=0, b=90, unit="deg", frame="galactic").icrs
+        angle = (entry["axis_pa_deg"] - center.position_angle(pole).deg) % 360
+        axes = [semi_axis(distance, arcmin) for arcmin in (entry.get("depth_arcmin", minor), major, minor)]
+        shape = {"kind": entry["shape"], "semi_axes_pc": axes, "position_angle_deg": round(float(angle), 3), "layer_offsets_pc": []}
+        puff_count = entry["puff_count"]
     else:
         # Without a measured orientation, an equal-area circle avoids inventing one.
         radius = semi_axis(distance, math.sqrt(major * minor))

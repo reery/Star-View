@@ -1,4 +1,4 @@
-import { Aperture, Atom, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, createElement, type IconNode } from 'lucide'
+import { Aperture, Atom, ChevronUp, CircleDot, Cloud, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, createElement, type IconNode } from 'lucide'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
 import { formatNumber } from './format'
@@ -55,7 +55,16 @@ const lists = data.lists as TopList[]
 const listIcons: Record<string, IconNode> = {
   largest: Maximize, brightest: StarIcon, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
   'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, 'fastest-stars': Rocket, metallicity: Atom, planets: Orbit, 'fastest-pulsars': Gauge,
+  nebulae: Cloud, 'black-holes': CircleDot,
 }
+// Sidebar groups, like the Glossary's; lists keep this order within a group.
+export const listGroups: readonly (readonly [string, readonly string[]])[] = [
+  ['Stars', ['largest', 'largest-in-sky', 'brightest', 'hottest', 'metallicity', 'supernova']],
+  ['Sun-like stars', ['solar-type', 'solar-analogs', 'solar-twins']],
+  ['Motion', ['encounters', 'proper-motion', 'fastest-stars']],
+  ['Near the Sun', ['nearest-kinds', 'planets']],
+  ['Nebulae & remnants', ['nebulae', 'fastest-pulsars', 'pioneer-plaque', 'black-holes']],
+]
 // Glossary term that explains a list's values, linked below the list after a question.
 const listTerms: Record<string, { question: string; id: string; title: string }> = {
   supernova: { question: 'What do Ia, II-P and IIn mean? See ', id: 'supernova-types', title: 'Supernova types' },
@@ -102,7 +111,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   const scroll = document.getElementById('top-lists-detail')!.querySelector<HTMLElement>('.card-scroll-content')!
   let selected = lists.find((list) => list.id === initialId) ?? lists[0]!
 
-  terms.replaceChildren(...lists.map((list) => {
+  const button = (list: TopList) => {
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'glossary-term'
@@ -114,6 +123,16 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     button.dataset.list = list.id
     button.setAttribute('aria-controls', 'top-lists-detail')
     return button
+  }
+  const groupOf = new Map<string, HTMLDetailsElement>()
+  terms.replaceChildren(...listGroups.map(([title, ids]) => {
+    const details = Object.assign(document.createElement('details'), { className: 'glossary-group' })
+    const summary = Object.assign(document.createElement('summary'), { className: 'glossary-group-heading' })
+    summary.append(title, Object.assign(document.createElement('span'), { className: 'glossary-group-count', textContent: String(ids.length) }),
+      createElement(ChevronUp, { width: 16, height: 16, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
+    details.append(summary, ...ids.map((id) => button(lists.find((list) => list.id === id)!)))
+    for (const id of ids) groupOf.set(id, details)
+    return details
   }))
 
   /** Fills one table; `group` tags rows of a grouped list so a click finds its entry. */
@@ -192,6 +211,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     for (const button of terms.querySelectorAll<HTMLButtonElement>('button')) {
       button.setAttribute('aria-current', String(button.dataset.list === selected.id))
     }
+    groupOf.get(selected.id)!.open = true
     heading.textContent = selected.title
     cols.parentElement!.hidden = !!selected.groups
     groups.hidden = !selected.groups

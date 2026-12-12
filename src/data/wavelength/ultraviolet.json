@@ -1,0 +1,11 @@
+{
+"schemaVersion":1,
+"band":"ultraviolet",
+"retrieved":"2026-11-18",
+"unit":"mag",
+"entry":["value","error","source","identifier","scope"],
+"sources":{"ducati":{"label":"Johnson photometry","reference":"Ducati (2002), VizieR II/237/colors, row 1889","url":"https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=II/237/colors&recno=1889","note":"Combined light of Eta Carinae A+B including light from the Homunculus. Historical magnitudes of a variable system"}},
+"objects":{
+"eta-carinae-a":[6.37,null,"ducati","HD 93308","Johnson U"]
+}
+}

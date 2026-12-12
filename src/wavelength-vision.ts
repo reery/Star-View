@@ -1,7 +1,7 @@
 import { Color } from 'three'
 import { Bone, Eye, Radiation, Rainbow, SatelliteDish, Sun, ThermometerSnowflake, ThermometerSun, type IconNode } from 'lucide'
 import { appearanceKelvin, mapAbsoluteMagnitude } from './astronomy'
-import type { NebulaObjectType, Star } from './catalog-model'
+import { CIRCUMSTELLAR_SHAPES, type NebulaObjectType, type Star } from './catalog-model'
 
 export const WavelengthVisionIcon = Rainbow
 
@@ -43,7 +43,7 @@ export const WAVELENGTH_BANDS = [
   {
     id: 'ultraviolet', label: 'Ultraviolet', range: '10–400 nm', wavelengthsM: [1e-8, 4e-7], icon: Sun, colors: ['#5b6cf8', '#3b9af6'],
     description: 'Light of the hottest stars: young blue O and B stars and white dwarfs outshine everything else, while cool red stars almost vanish. Dust blocks ultraviolet even more strongly than visible light.',
-    infoImages: [{ id: 'sun', name: 'Sun', catalog: 'nearest-100' }],
+    infoImages: [{ id: 'sun', name: 'Sun', catalog: 'nearest-100' }, { id: 'homunculus-nebula', name: 'Homunculus Nebula', catalog: 'nebulae' }],
   },
   {
     id: 'visible', label: 'Visible light', range: '400–700 nm', wavelengthsM: [4e-7, 7e-7], icon: Eye, colors: ['#8f3dff', '#2f6bff', '#22c55e', '#facc15', '#f97316', '#e62e2e'],
@@ -53,6 +53,7 @@ export const WAVELENGTH_BANDS = [
     id: 'near-infrared', label: 'Near infrared', range: '0.7–5 µm', wavelengthsM: [7e-7, 5e-6], icon: ThermometerSun, colors: ['#fde047', '#fbc531'],
     description: 'Dust becomes nearly transparent, so dark clouds fade and the stars behind them appear. Cool red giants, red dwarfs and brown dwarfs stand out, while hot blue stars lose their lead.',
     infoImages: [
+      { id: 'pistol-nebula', name: 'Pistol Nebula', catalog: 'nebulae' },
       { id: 'ic-348', name: 'IC 348', catalog: 'nebulae' },
       { id: 'ngc-2071', name: 'NGC 2071', catalog: 'nebulae' },
       { id: 'wise-0855-0714', name: 'WISE 0855-0714', catalog: 'nearest-100' },
@@ -77,18 +78,32 @@ export const wavelengthBand = (id: WavelengthBandId): WavelengthBand => WAVELENG
 export const isWavelengthBandId = (value: unknown): value is WavelengthBandId => WAVELENGTH_BANDS.some((band) => band.id === value)
 
 /** CSS background of a band's section in the spectrum bar. */
-export const wavelengthBandGradient = ({ colors }: WavelengthBand): string => `linear-gradient(90deg, ${colors.join(', ')})`
+export const wavelengthBandGradient = ({ colors }: { colors: readonly string[] }): string => `linear-gradient(90deg, ${colors.join(', ')})`
 
-/** The band's false color at t, from its short-wavelength end (0) to its long one (1). */
-export function wavelengthBandColor(id: WavelengthBandId, t: number, target = new Color()): Color {
-  const { colors } = wavelengthBand(id)
+/**
+ * Telescope colors spread every band outside visible light across one chromatic ramp, as single-band telescope images
+ * do: Chandra shows hard (shorter) X-rays blue and soft ones red, and JWST maps its shorter filters blue and its
+ * longer ones red. The band's own colors give way on the map; the spectrum bar keeps them to tell the bands apart.
+ */
+export const TELESCOPE_COLORS = ['#5aa8ff', '#c4e4ff', '#fff3d6', '#ffbe5c', '#ff7a3d'] as const
+let telescopeColors = false
+
+export const telescopeColorsEnabled = () => telescopeColors
+
+export function setTelescopeColors(enabled: boolean): void {
+  telescopeColors = enabled
+}
+
+/** The band's false color at t, from its short-wavelength end (0) to its long one (1); telescope colors when they are on, unless told otherwise. */
+export function wavelengthBandColor(id: WavelengthBandId, t: number, target = new Color(), telescope = telescopeColors): Color {
+  const colors = telescope && id !== 'visible' ? TELESCOPE_COLORS : wavelengthBand(id).colors
   const scaled = Math.max(0, Math.min(1, t)) * (colors.length - 1)
   const index = Math.min(colors.length - 2, Math.floor(scaled))
   return target.set(colors[index]!).lerp(new Color(colors[index + 1]!), scaled - index)
 }
 
 // Measured brightness outside visible light (scripts/author-wavelength-photometry.py), one file per band, which
-// `src/wavelength-data.ts` loads the first time its band is shown. Values are K or IRAS magnitudes, X-ray and
+// `src/wavelength-data.ts` loads the first time its band is shown. Values are U, K or IRAS magnitudes, X-ray and
 // gamma-ray energy fluxes (erg cm⁻² s⁻¹) or radio flux densities (mJy), as the file's unit says.
 export type MeasuredEntry = readonly [value: number, error: number | null, source: string, identifier?: string, scope?: string]
 export interface WavelengthBandData {
@@ -198,9 +213,9 @@ const emitsGamma = (star: Star) => star.compact?.associations.some((association)
 const emitsXRays = (star: Star) => !!star.compact && (/X-ray/.test(star.compact.detection_method)
   || star.compact.associations.some((association) => association.startsWith('X-ray source')))
 
-/** Whether a point-like object (a star or compact remnant) gives off light in the band. */
+/** Whether a point-like object (a star or compact remnant) gives off light in the band. Outside visible light, compact remnants show only where their light is measured or catalogued. */
 export function shownInBand(star: Star, band: WavelengthBandId): boolean {
-  if (band === 'visible' || (band === 'ultraviolet' || band === 'near-infrared') && (STELLAR_TYPES.has(star.type) || COMPACT_TYPES.has(star.type))) return true
+  if (band === 'visible' || (band === 'ultraviolet' || band === 'near-infrared') && STELLAR_TYPES.has(star.type)) return true
   if (star.nebula) return nebulaBandSurfaceBrightness(star, band) !== null
   if (star.cluster) return clusterBandWeight(star, band) > 0
   if (measuredInBand(star.id, band)) return true
@@ -237,9 +252,14 @@ export function wavelengthAbsoluteMagnitude(star: Star, band: WavelengthBandId):
   return visual === null ? null : visual + blackbodyColorIndex(kelvin, NUV_WAVELENGTH_UM)
 }
 
+// Bands where a star's light, and so its color within the band, follows its surface temperature. Elsewhere it comes
+// from coronae or is the same Rayleigh–Jeans tail for every star, so telescope colors keep stars at the ramp's middle.
+const TEMPERATURE_SHADED_BANDS = new Set<WavelengthBandId>(['ultraviolet', 'near-infrared'])
+
 /** Shade within the band's colors: hot stars toward the short-wavelength end, cool ones toward the long one. */
 export function wavelengthStarColor(star: Star, band: WavelengthBandId, target = new Color()): Color {
-  const kelvin = STELLAR_TYPES.has(star.type) ? appearanceKelvin(star) : null
+  const shaded = STELLAR_TYPES.has(star.type) && (!telescopeColors || TEMPERATURE_SHADED_BANDS.has(band))
+  const kelvin = shaded ? appearanceKelvin(star) : null
   const t = kelvin === null ? 0.5 : (Math.log10(30_000) - Math.log10(kelvin)) / (Math.log10(30_000) - Math.log10(2_000))
   return wavelengthBandColor(band, t, target)
 }
@@ -266,6 +286,11 @@ const NEBULA_BAND_OFFSETS: Record<NebulaObjectType, Partial<Record<WavelengthBan
 // al. 1977): W49A, small and dense, rivals the Orion Nebula per area in radio waves (Paladini et al. 2003). Cygnus X, dimmed by the Cygnus Rift
 // in visible light, glows brighter than its H-alpha suggests in the far infrared and radio waves.
 const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = {
+  // Display estimates for the infrared dust spiral and obscured ejecta, and hot wind bubbles.
+  'wr-104-pinwheel': { 'near-infrared': 20, 'far-infrared': 21 },
+  'pistol-nebula': { 'near-infrared': 21.5, 'far-infrared': 20.5, radio: 21 },
+  'crescent-nebula': { 'x-ray': 22 },
+  'thors-helmet': { 'x-ray': 23 },
   'cassiopeia-a': { 'x-ray': 21.5 },
   'crab-nebula': { 'x-ray': 20.5, 'near-infrared': 22, 'far-infrared': 23 },
   'vela-supernova-remnant': { 'x-ray': 23.5 },
@@ -301,14 +326,27 @@ function measuredSurfaceBrightness(star: Star, band: WavelengthBandId): number |
   return zeroPoint - 2.5 * Math.log10(measured[0] / areaArcsec2)
 }
 
-/** Display surface brightness (mag/arcsec²) of a nebula in the band; null where it is dark. */
-export function nebulaBandSurfaceBrightness(star: Star, band: WavelengthBandId): number | null {
+const circumstellarShapes = new Set<string>(CIRCUMSTELLAR_SHAPES)
+export const isCircumstellarNebula = (star: Star) => !!star.nebula && circumstellarShapes.has(star.nebula.shape.kind)
+
+function modeledSurfaceBrightness(star: Star, band: WavelengthBandId): number | null {
   const details = star.nebula
   if (!details) return null
   const fixed = measuredSurfaceBrightness(star, band) ?? NEBULA_BANDS[star.id]?.[band]
   if (fixed !== undefined) return fixed
   const offset = NEBULA_BAND_OFFSETS[star.type as NebulaObjectType]?.[band]
   return offset === undefined ? null : details.surface_brightness_mag_arcsec2 + offset
+}
+
+// A faint reference volume keeps these objects available for comparison even in bands with
+// no emission model. Never register the display level as photometry or a source detection.
+export function nebulaReferenceInBand(star: Star, band: WavelengthBandId): boolean {
+  return isCircumstellarNebula(star) && modeledSurfaceBrightness(star, band) === null
+}
+
+/** Display surface brightness (mag/arcsec²) of a nebula in the band; null where it is dark. */
+export function nebulaBandSurfaceBrightness(star: Star, band: WavelengthBandId): number | null {
+  return modeledSurfaceBrightness(star, band) ?? (isCircumstellarNebula(star) ? 24 : null)
 }
 
 /** A nebula's shape in a band where it looks unlike its visible-light model: the kind drawn, its size relative to the catalogued shape, and a remnant card's “Drawn as”. */
@@ -323,6 +361,8 @@ const CRAB_FILLED: RemnantBandShape = { kind: 'ellipsoid', scale: 1, drawnAs: 'S
 const HOT_GAS: RemnantBandShape = { kind: 'ellipsoid', scale: 1, drawnAs: 'Hot-gas glow in false color' }
 const SHOCK_SHELL: RemnantBandShape = { kind: 'shell', scale: 1, drawnAs: 'Shock shell in false color' }
 const NEBULA_BAND_SHAPES: Record<string, Partial<Record<WavelengthBandId, RemnantBandShape>>> = {
+  'crescent-nebula': { 'x-ray': HOT_GAS },
+  'thors-helmet': { 'x-ray': HOT_GAS },
   'crab-nebula': { gamma: CRAB_CORE, 'x-ray': CRAB_CORE, 'far-infrared': { ...CRAB_FILLED, drawnAs: 'Synchrotron nebula and warm dust in false color' }, radio: CRAB_FILLED },
   'vela-supernova-remnant': { 'x-ray': HOT_GAS },
   'monogem-ring': { 'x-ray': HOT_GAS },

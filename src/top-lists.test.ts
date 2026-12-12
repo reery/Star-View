@@ -2,20 +2,25 @@ import { describe, expect, it } from 'vitest'
 import { constellationCharts } from './data/constellations'
 import data from './data/top-lists.json'
 import planets from './data/nearby-planets.json'
+import { listGroups } from './top-lists'
 
 type Entry = { name: string; value?: number; fields?: string[]; distance_pc: number; constellation: string; object: { id: string; planet?: string } | null }
-type Group = { title: string; metric?: string; ascending?: boolean; entries: Entry[] }
-type List = { title: string; metric?: string; ascending?: boolean; columns?: string[]; entries?: Entry[]; groups?: Group[] }
+type Group = { title: string; metric?: string; ascending?: boolean; order?: string; entries: Entry[] }
+type List = { title: string; metric?: string; ascending?: boolean; order?: string; columns?: string[]; entries?: Entry[]; groups?: Group[] }
 const lists = data.lists as List[]
 const sorted = (values: number[], ascending = false) => [...values].sort((a, b) => ascending ? a - b : b - a)
 
 describe('top lists', () => {
+  it('places every list in one sidebar group', () => {
+    expect(listGroups.flatMap(([, ids]) => ids).sort()).toEqual(lists.map((list) => (list as { id?: string }).id).sort())
+  })
+
   it('ranks entries by value with chartable constellations', () => {
     for (const list of lists) {
       for (const entry of list.entries ?? list.groups!.flatMap((group) => group.entries)) expect(constellationCharts.has(entry.constellation), entry.name).toBe(true)
       if (!list.metric) continue
-      const values = list.entries!.map((entry) => entry.value ?? NaN)
-      expect(values, list.title).toEqual(sorted(values, list.ascending))
+      const values = list.entries!.map((entry) => list.order === 'distance' ? entry.distance_pc : entry.value ?? NaN)
+      expect(values, list.title).toEqual(sorted(values, list.order === 'distance' || list.ascending))
     }
   })
 
@@ -30,9 +35,10 @@ describe('top lists', () => {
 
   it('ranks each group by its metric, else by distance, with every entry selectable', () => {
     for (const group of lists.flatMap((list) => list.groups ?? [])) {
-      const values = group.entries.map((entry) => group.metric ? entry.value! : entry.distance_pc)
+      const ranked = group.metric && group.order !== 'distance'
+      const values = group.entries.map((entry) => ranked ? entry.value! : entry.distance_pc)
       expect(group.entries.length, group.title).toBeGreaterThan(0)
-      expect(values, group.title).toEqual(sorted(values, group.metric ? group.ascending : true))
+      expect(values, group.title).toEqual(sorted(values, ranked ? group.ascending : true))
       expect(group.entries.every((entry) => entry.object), group.title).toBe(true)
     }
   })

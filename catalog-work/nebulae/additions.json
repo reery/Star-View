@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-11-18",
-  "policy": "Batches 1-3 of the 2000-ly nebula census. Reflection nebulae, H II regions and planetary nebulae at least 5 arcmin across whose adopted distance minus its error is within 613.2 pc (2000 ly). Distances prefer the SIMBAD-adopted parallax of the illuminating or central star; cluster parallaxes or VLBA parallaxes replace stars whose own parallax is unreliable or embedded. Positions and identifiers come from SIMBAD (CfA mirror, retrieved 2026-11-03). Sizes come from Sharpless (1959) for H II regions, Lynds (1965) for NGC/IC nebulae, twice the van den Bergh (1966) maximum radius otherwise, the SIMBAD-adopted angular diameter or HASH radius for planetary nebulae, and ESO/Uppsala or van den Bergh & Herbst (1975) south of the Lynds limit. Batch 4 adds the supernova remnants within 2000 ly whose distances are established: the Vela Supernova Remnant, the Monogem Ring and Hoinga. Their shells are modeled from published centers, sizes and distances, because the H-alpha map cannot trace them. Batch 5 adds the Crab Nebula beyond the cutoff as a showcase, at the VLBI parallax distance of its pulsar, with its filaments from the published 3D map of Martin, Milisavljevic & Drissen (2021). Batch 6 (2026-11-15) adds the remnants of the supernovae with recorded dates beyond the 2000-ly cutoff, for the light-front topics: RCW 86 (SN 185, probable), RX J1713.7-3946 (SN 393, probable), SN 1006, Pa 30 (SN 1181), Tycho’s and Kepler’s remnants, Cassiopeia A (date from its expansion; no certain sighting) and SN 1987A in the Large Magellanic Cloud. 3C 58 and G11.2-0.3 are left out: 3C 58 is too old for SN 1181, and the SN 386 match of G11.2-0.3 is doubtful. The shells are modeled from published centers, sizes and distances. Batch 7 (2026-11-16) adds Barnard’s Loop (Sh 2-276) at 440 pc, the distance of the Orion molecular clouds (Wilson et al. 2005), chosen over the closer published estimates of about 160–170 pc. Batch 8 (2026-11-17) adds the nine most important far nebulae beyond the cutoff: the Lagoon, Trifid, Eagle, Omega, Rosette, Carina, North America and Pelican, Veil (Cygnus Loop) and Tarantula nebulae, at Gaia or eclipsing-binary distances, kept out of the surface-brightness zero points. The Eagle's sky shape is traced from the ESO wide-field image eso0926a, and its Pillars of Creation are 3D columns measured on Hubble's heic1501a and ordered in depth after McLeod et al. (2015). Batch 9 (2026-11-18) adds seven landmark remnants beyond the cutoff: Simeis 147 and the Jellyfish Nebula (IC 443) at the distances of their runaway companion stars, Puppis A at its revised H I distance, W44, G1.9+0.3 (the youngest known remnant in the Milky Way), the Manatee Nebula (W50) around SS 433, and the pulsar wind nebula 3C 58, added for itself rather than as the remnant of SN 1181. Simeis 147 and the Jellyfish take where their filaments lie from the H-alpha map; the others are modeled from published centers, sizes and distances. All are kept out of the surface-brightness zero points. Batch 10 (2026-11-18) adds seven landmark H II regions and star-forming complexes beyond the cutoff: W49A and W51 at the VLBA parallaxes of their masers, Cygnus X at the common maser distance of its star-forming regions, RCW 49 and the Heart Nebula at the Gaia distances of their clusters Westerlund 2 and IC 1805, the Soul Nebula at the Gaia distance of IC 1848, and Sh 2-106 at the Gaia distance of its young cluster. Cygnus X, RCW 49 and the Heart and Soul take their sky shape from the H-alpha map. Dust hides W49A and W51 in visible light; they are marked obscured, so their faint hand estimates are not replaced by foreground H-alpha. All are kept out of the surface-brightness zero points.",
+  "reviewed": "2026-12-12",
+  "policy": "Batches 1-3 of the 2000-ly nebula census. Reflection nebulae, H II regions and planetary nebulae at least 5 arcmin across whose adopted distance minus its error is within 613.2 pc (2000 ly). Distances prefer the SIMBAD-adopted parallax of the illuminating or central star; cluster parallaxes or VLBA parallaxes replace stars whose own parallax is unreliable or embedded. Positions and identifiers come from SIMBAD (CfA mirror, retrieved 2026-11-03). Sizes come from Sharpless (1959) for H II regions, Lynds (1965) for NGC/IC nebulae, twice the van den Bergh (1966) maximum radius otherwise, the SIMBAD-adopted angular diameter or HASH radius for planetary nebulae, and ESO/Uppsala or van den Bergh & Herbst (1975) south of the Lynds limit. Batch 4 adds the supernova remnants within 2000 ly whose distances are established: the Vela Supernova Remnant, the Monogem Ring and Hoinga. Their shells are modeled from published centers, sizes and distances, because the H-alpha map cannot trace them. Batch 5 adds the Crab Nebula beyond the cutoff as a showcase, at the VLBI parallax distance of its pulsar, with its filaments from the published 3D map of Martin, Milisavljevic & Drissen (2021). Batch 6 (2026-11-15) adds the remnants of the supernovae with recorded dates beyond the 2000-ly cutoff, for the light-front topics: RCW 86 (SN 185, probable), RX J1713.7-3946 (SN 393, probable), SN 1006, Pa 30 (SN 1181), Tycho’s and Kepler’s remnants, Cassiopeia A (date from its expansion; no certain sighting) and SN 1987A in the Large Magellanic Cloud. 3C 58 and G11.2-0.3 are left out: 3C 58 is too old for SN 1181, and the SN 386 match of G11.2-0.3 is doubtful. The shells are modeled from published centers, sizes and distances. Batch 7 (2026-11-16) adds Barnard’s Loop (Sh 2-276) at 440 pc, the distance of the Orion molecular clouds (Wilson et al. 2005), chosen over the closer published estimates of about 160–170 pc. Batch 8 (2026-11-17) adds the nine most important far nebulae beyond the cutoff: the Lagoon, Trifid, Eagle, Omega, Rosette, Carina, North America and Pelican, Veil (Cygnus Loop) and Tarantula nebulae, at Gaia or eclipsing-binary distances, kept out of the surface-brightness zero points. The Eagle's sky shape is traced from the ESO wide-field image eso0926a, and its Pillars of Creation are 3D columns measured on Hubble's heic1501a and ordered in depth after McLeod et al. (2015). Batch 9 (2026-11-18) adds seven landmark remnants beyond the cutoff: Simeis 147 and the Jellyfish Nebula (IC 443) at the distances of their runaway companion stars, Puppis A at its revised H I distance, W44, G1.9+0.3 (the youngest known remnant in the Milky Way), the Manatee Nebula (W50) around SS 433, and the pulsar wind nebula 3C 58, added for itself rather than as the remnant of SN 1181. Simeis 147 and the Jellyfish take where their filaments lie from the H-alpha map; the others are modeled from published centers, sizes and distances. All are kept out of the surface-brightness zero points. Batch 10 (2026-11-18) adds seven landmark H II regions and star-forming complexes beyond the cutoff: W49A and W51 at the VLBA parallaxes of their masers, Cygnus X at the common maser distance of its star-forming regions, RCW 49 and the Heart Nebula at the Gaia distances of their clusters Westerlund 2 and IC 1805, the Soul Nebula at the Gaia distance of IC 1848, and Sh 2-106 at the Gaia distance of its young cluster. Cygnus X, RCW 49 and the Heart and Soul take their sky shape from the H-alpha map. Dust hides W49A and W51 in visible light; they are marked obscured, so their faint hand estimates are not replaced by foreground H-alpha. All are kept out of the surface-brightness zero points. Batch 11 adds compact planetary nebulae, reflection nebulae, light echoes and ionized wind bubbles beyond the census cuts. Positions are from SIMBAD via the CfA mirror (2026-12-12) or the named host. Axes and sky angles are approximate for illustrative models, estimated from the linked images where dimensions are unpublished. The sizes refer to the modeled region. Stellar ejecta are grouped by how they shine. These estimates are excluded from the calibration.",
   "deferred": {
     "ngc-1788": "Lynds (1965) lists 2 x 2 arcmin, below the 5-arcmin census limit.",
     "ngc-246": "3.7 arcmin SIMBAD-adopted diameter, below the 5-arcmin census limit.",
@@ -87,7 +87,7 @@
       "id": "sh-2-1", "name": "Sh 2-1", "type": "hii_region",
       "designations": ["Sh 2-1", "LBN 1093"],
       "ra_deg": 239.7, "dec_deg": -26.116667, "position_source": "SIMBAD LBN 1093 (Sh 2-1)",
-      "distance": {"parallax_mas": 5.57, "error_mas": 0.64, "star": "pi Sco", "reference": "hipparcos"},
+      "distance": {"pc": 137.19, "error_pc": 2.38, "source": "Bias-corrected Gaia DR4 parallax of pi Sco (7.289 ± 0.127 mas; Gaia DR4 6235406071207202688), as adopted for the star; the Hipparcos 2007 value of 5.57 ± 0.64 mas is far less precise"},
       "angular_size_arcmin": [150, 150],
       "illuminating_stars": "Pi Scorpii (B1 V + B2 V)",
       "illuminating_star_links": [{"catalog": "western-constellation-stars", "id": "hip-78265", "name": "Pi Scorpii"}],
@@ -240,10 +240,10 @@
       "distance": {"parallax_mas": 5.0124, "error_mas": 0.0437, "star": "the central star of NGC 7293", "reference": "gaia"},
       "angular_size_arcmin": [13.4, 13.4],
       "illuminating_stars": "Central white dwarf (DAO)",
-      "shape": "shell", "palette": "planetary_shell", "brightness": 0.7,
+      "shape": "ring", "puff_count": 1024, "axis_pa_deg": 0, "depth_arcmin": 7, "palette": "planetary_shell", "brightness": 0.7,
       "notes": "One of the nearest planetary nebulae: gas shed by a dying Sun-like star and lit by its hot white-dwarf core.",
       "source_label": "Stanghellini, Shaw & Villaver (2008); SIMBAD-adopted angular diameter", "source_url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...689..194S",
-      "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; clumping is illustrative."
+      "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a thick ring with illustrative depth and clumping."
     },
     {
       "id": "dumbbell-nebula", "name": "Dumbbell Nebula", "type": "planetary_nebula",
@@ -1424,6 +1424,7 @@
       "distance": {"pc": 2350, "error_pc": 50, "source": "Gaia EDR3 distances of the young clusters of the Carina Nebula complex, 2.35 ± 0.05 kpc; Göppl & Preibisch 2022, A&A 660, A11"},
       "angular_size_arcmin": [210, 210],
       "illuminating_stars": "Eta Carinae and the O stars of Trumpler 14, Trumpler 16 and Collinder 228",
+      "illuminating_star_links": [{"catalog": "notable-distant-stars", "id": "eta-carinae-a", "name": "Eta Carinae"}],
       "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
       "shape": "ellipsoid", "mask": {"box_arcmin": 262, "depth_fraction": 0.5}, "palette": "ionized_gas",
       "notes": "One of the largest nebulae in the sky, four times the size of the Orion Nebula and brighter, in Carina. It holds Eta Carinae, one of the most massive and luminous stars known.",
@@ -1712,6 +1713,609 @@
       "notes": "A bipolar nebula in Cygnus, shaped like a snow angel by the hot gas that a young massive star blows out from its poles, while a dusty disk pinches its waist.",
       "source_label": "Sharpless (1959), Catalogue of H II Regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
       "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere; the two lobes and clumping are not modeled."
+    },
+    {
+      "id": "ring-nebula",
+      "name": "Ring Nebula",
+      "type": "planetary_nebula",
+      "designations": ["M 57", "Messier 57", "NGC 6720"],
+      "ra_deg": 283.39623652463,
+      "dec_deg": 33.029134246539996,
+      "position_source": "SIMBAD NGC 6720 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "parallax_mas": 1.2696,
+        "error_mas": 0.0438,
+        "star": "NGC 6720",
+        "reference": "gaia"
+      },
+      "angular_size_arcmin": [1.4, 0.98],
+      "illuminating_stars": "Central white dwarf",
+      "calibrate": false,
+      "shape": "ring",
+      "axis_pa_deg": 60,
+      "depth_arcmin": 0.866667,
+      "puff_count": 1024,
+      "palette": "planetary_shell",
+      "brightness": 0.88,
+      "notes": "Bright oval rim around a more tenuous central cavity, seen nearly along its axis.",
+      "source_label": "Ring Nebula, optical dimensions after O’Dell et al. (2002)",
+      "source_url": "https://en.wikipedia.org/wiki/Ring_Nebula",
+      "model_note": "Bright oval rim around a more tenuous central cavity, seen nearly along its axis. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "twin-jet-nebula",
+      "name": "Twin Jet Nebula",
+      "type": "planetary_nebula",
+      "designations": ["M 2-9", "Minkowski 2-9", "PN M2-9"],
+      "ra_deg": 256.4081729999999,
+      "dec_deg": -10.142363,
+      "position_source": "SIMBAD PN M 2-9 (ICRS J2000), 2003yCat.2246....0C",
+      "distance": {
+        "pc": 1300,
+        "error_pc": 200,
+        "source": "Expansion of the outer knots, Corradi et al. (2011)",
+        "url": "https://arxiv.org/abs/1102.5634"
+      },
+      "angular_size_arcmin": [0.766667, 0.2],
+      "illuminating_stars": "Central binary",
+      "calibrate": false,
+      "shape": "bipolar",
+      "axis_pa_deg": 0,
+      "puff_count": 768,
+      "palette": "planetary_shell",
+      "brightness": 0.8,
+      "notes": "The two bright inner lobes span about 46″. The distant knots extend beyond this model.",
+      "source_label": "ESA/Hubble, heic1518a",
+      "source_url": "https://esahubble.org/images/heic1518a/",
+      "model_note": "The two bright inner lobes span about 46″. The distant knots extend beyond this model. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "red-rectangle-nebula",
+      "name": "Red Rectangle Nebula",
+      "type": "reflection_nebula",
+      "designations": ["Red Rectangle", "HD 44179", "V777 Monocerotis"],
+      "ra_deg": 94.99257729,
+      "dec_deg": -10.637418352222223,
+      "position_source": "SIMBAD HD 44179 (ICRS J2000), 2007A&A...474..653V",
+      "distance": {
+        "pc": 710,
+        "error_pc": 100,
+        "source": "Binary and dust model of Men’shchikov et al. (2002), A&A 393, 867"
+      },
+      "angular_size_arcmin": [0.4, 0.3],
+      "illuminating_stars": "HD 44179 (binary)",
+      "calibrate": false,
+      "shape": "cones",
+      "axis_pa_deg": 12,
+      "puff_count": 768,
+      "palette": "ionized_gas",
+      "brightness": 0.75,
+      "notes": "Two hollow cones of scattered light with rungs across their walls.",
+      "source_label": "ESA/Hubble, heic0408a",
+      "source_url": "https://esahubble.org/images/heic0408a/",
+      "model_note": "Two hollow cones of scattered light with rungs across their walls. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "cats-eye-nebula",
+      "name": "Cat’s Eye Nebula",
+      "type": "planetary_nebula",
+      "designations": ["NGC 6543", "Caldwell 6", "Cat's Eye Nebula"],
+      "ra_deg": 269.63918316137,
+      "dec_deg": 66.632986315,
+      "position_source": "SIMBAD NGC 6543 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "parallax_mas": 0.7321,
+        "error_mas": 0.0287,
+        "star": "NGC 6543",
+        "reference": "gaia"
+      },
+      "angular_size_arcmin": [0.623, 0.536],
+      "illuminating_stars": "Central star of NGC 6543",
+      "calibrate": false,
+      "shape": "double-shell",
+      "axis_pa_deg": 10,
+      "puff_count": 768,
+      "palette": "planetary_shell",
+      "brightness": 0.89,
+      "notes": "Nested shells represent the bright inner nebula. The much fainter outer halo extends farther.",
+      "source_label": "SIMBAD NGC 6543, optical axes (2006AJ....131.1163S)",
+      "source_url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+6543",
+      "model_note": "Nested shells represent the bright inner nebula. The much fainter outer halo extends farther. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "egg-nebula",
+      "name": "Egg Nebula",
+      "type": "reflection_nebula",
+      "designations": ["CRL 2688", "RAFGL 2688", "V1610 Cygni"],
+      "ra_deg": 315.576125,
+      "dec_deg": 36.69361111111111,
+      "position_source": "SIMBAD V* V1610 Cyg (ICRS J2000), 1998ApJ...492L.163S",
+      "distance": {
+        "pc": 920,
+        "error_pc": null,
+        "source": "About 3,000 light-years, ESA/Hubble potw1217a"
+      },
+      "angular_size_arcmin": [0.5, 0.25],
+      "illuminating_stars": "V1610 Cygni",
+      "calibrate": false,
+      "shape": "cones",
+      "axis_pa_deg": 15,
+      "puff_count": 768,
+      "palette": "neutral_dust",
+      "brightness": 0.74,
+      "notes": "Light escapes through opposite openings in the dust and catches a series of arcs.",
+      "source_label": "Egg Nebula, apparent dimensions",
+      "source_url": "https://en.wikipedia.org/wiki/Egg_Nebula",
+      "model_note": "Light escapes through opposite openings in the dust and catches a series of arcs. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "wr-104-pinwheel",
+      "name": "WR 104 Pinwheel",
+      "type": "reflection_nebula",
+      "designations": ["WR 104 dust spiral", "Pinwheel Nebula", "WR104 pinwheel"],
+      "ra_deg": 270.51718314751105,
+      "dec_deg": -23.62838158545535,
+      "position_source": "WR 104 A, Gaia DR3, https://arxiv.org/abs/2208.00211",
+      "distance": {
+        "pc": 2580,
+        "error_pc": 120,
+        "source": "WR 104 spiral expansion for a wind of 1,220 km/s, Soulain et al. (2018)"
+      },
+      "angular_size_arcmin": [0.011, 0.011],
+      "illuminating_stars": "WR 104 A and WR 104 B",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "wr-104-a",
+          "name": "WR 104 A"
+        },
+        {
+          "catalog": "notable-distant-stars",
+          "id": "wr-104-b",
+          "name": "WR 104 B"
+        }
+      ],
+      "calibrate": false,
+      "shape": "spiral",
+      "axis_pa_deg": 0,
+      "depth_arcmin": 0.002333,
+      "puff_count": 1536,
+      "palette": "warm_star_dust",
+      "brightness": 0.55,
+      "notes": "Five turns at 66 milliarcseconds per turn, as seen in the near infrared. The spiral phase is illustrative.",
+      "source_label": "Soulain et al. (2018), SPHERE infrared spiral",
+      "source_url": "https://arxiv.org/abs/1806.08525",
+      "model_note": "Five turns at 66 milliarcseconds per turn, as seen in the near infrared. The spiral phase is illustrative. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "ant-nebula",
+      "name": "Ant Nebula",
+      "type": "planetary_nebula",
+      "designations": ["Mz 3", "Menzel 3", "PN G331.7-01.0"],
+      "ra_deg": 244.30579807604,
+      "dec_deg": -51.9863088593,
+      "position_source": "SIMBAD PN Mz 3 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "pc": 2450,
+        "error_pc": null,
+        "source": "About 8,000 light-years, ESA/Hubble heic0101a"
+      },
+      "angular_size_arcmin": [0.866667, 0.25],
+      "illuminating_stars": "Central source of Menzel 3",
+      "calibrate": false,
+      "shape": "bipolar",
+      "axis_pa_deg": 8,
+      "puff_count": 768,
+      "palette": "planetary_shell",
+      "brightness": 0.83,
+      "notes": "Rounded inner lobes and a fainter pair of long, narrow columns.",
+      "source_label": "ESA/Hubble, heic0101a",
+      "source_url": "https://esahubble.org/images/heic0101a/",
+      "model_note": "Rounded inner lobes and a fainter pair of long, narrow columns. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "crescent-nebula",
+      "name": "Crescent Nebula",
+      "type": "hii_region",
+      "designations": ["NGC 6888", "Caldwell 27", "Sh 2-105"],
+      "ra_deg": 303.02725786560995,
+      "dec_deg": 38.35494005028,
+      "position_source": "SIMBAD WR 136 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "parallax_mas": 0.5772,
+        "error_mas": 0.016,
+        "star": "WR 136",
+        "reference": "gaia"
+      },
+      "angular_size_arcmin": [18.0, 12.0],
+      "illuminating_stars": "WR 136",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "wr-136",
+          "name": "WR 136"
+        }
+      ],
+      "calibrate": false,
+      "shape": "wind-shell",
+      "axis_pa_deg": 45,
+      "puff_count": 1024,
+      "palette": "shock_filaments",
+      "brightness": 0.69,
+      "notes": "An uneven shell marks where the fast wind from WR 136 catches up with earlier ejecta.",
+      "source_label": "Crescent Nebula, optical extent",
+      "source_url": "https://en.wikipedia.org/wiki/Crescent_Nebula",
+      "model_note": "An uneven shell marks where the fast wind from WR 136 catches up with earlier ejecta. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "ngc-2392",
+      "name": "NGC 2392",
+      "type": "planetary_nebula",
+      "designations": ["Clown Face Nebula", "Eskimo Nebula", "Lion Nebula", "Caldwell 39"],
+      "ra_deg": 112.29486308254002,
+      "dec_deg": 20.91179858002,
+      "position_source": "SIMBAD NGC 2392 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "parallax_mas": 0.5451,
+        "error_mas": 0.0467,
+        "star": "NGC 2392",
+        "reference": "gaia"
+      },
+      "angular_size_arcmin": [0.8, 0.8],
+      "illuminating_stars": "Central star of NGC 2392",
+      "calibrate": false,
+      "shape": "double-shell",
+      "axis_pa_deg": 0,
+      "puff_count": 768,
+      "palette": "planetary_shell",
+      "brightness": 0.86,
+      "notes": "A bright inner shell surrounded by a broad fringe of gas.",
+      "source_label": "ESA/Hubble, heic9910a",
+      "source_url": "https://esahubble.org/images/heic9910a/",
+      "model_note": "A bright inner shell surrounded by a broad fringe of gas. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "butterfly-nebula",
+      "name": "Butterfly Nebula",
+      "type": "planetary_nebula",
+      "designations": ["NGC 6302", "Bug Nebula", "Caldwell 69"],
+      "ra_deg": 258.4354,
+      "dec_deg": -37.1031,
+      "position_source": "SIMBAD NGC 6302 (ICRS J2000), 2005AJ....130..586W",
+      "distance": {
+        "pc": 1040,
+        "error_pc": 160,
+        "source": "Expansion distance, Meaburn et al. (2005), AJ 130, 2303"
+      },
+      "angular_size_arcmin": [3.0, 1.333333],
+      "illuminating_stars": "Central white dwarf",
+      "calibrate": false,
+      "shape": "hourglass",
+      "axis_pa_deg": 105,
+      "puff_count": 1024,
+      "palette": "planetary_shell",
+      "brightness": 0.82,
+      "notes": "Two flaring wings emerge from a narrow, dusty waist. Faint extensions reach beyond the bright wings.",
+      "source_label": "NGC 6302, extent of bipolar outflow",
+      "source_url": "https://en.wikipedia.org/wiki/NGC_6302",
+      "model_note": "Two flaring wings emerge from a narrow, dusty waist. Faint extensions reach beyond the bright wings. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "calabash-nebula",
+      "name": "Calabash Nebula",
+      "type": "reflection_nebula",
+      "designations": ["Rotten Egg Nebula", "OH 231.8+04.2", "OH 231.84 +4.22", "QX Puppis"],
+      "ra_deg": 115.5706125,
+      "dec_deg": -14.713944444444444,
+      "position_source": "SIMBAD V* QX Pup (ICRS J2000), 2012yCat.2311....0C",
+      "distance": {
+        "pc": 1300,
+        "error_pc": null,
+        "source": "Kastner et al. (1998), about 1.3 kpc"
+      },
+      "angular_size_arcmin": [1.0, 0.166667],
+      "illuminating_stars": "QX Puppis (binary)",
+      "calibrate": false,
+      "shape": "bipolar",
+      "axis_pa_deg": 21,
+      "puff_count": 768,
+      "palette": "warm_star_dust",
+      "brightness": 0.71,
+      "notes": "A narrow, asymmetric outflow from a pair of stars including a pulsating giant.",
+      "source_label": "Calabash Nebula, optical extent",
+      "source_url": "https://en.wikipedia.org/wiki/Calabash_Nebula",
+      "model_note": "A narrow, asymmetric outflow from a pair of stars including a pulsating giant. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "southern-crab-nebula",
+      "name": "Southern Crab Nebula",
+      "type": "hii_region",
+      "designations": ["Hen 2-104", "WRAY 16-147", "He 2-104"],
+      "ra_deg": 212.96691848157,
+      "dec_deg": -51.44005197834,
+      "position_source": "SIMBAD Hen 2-104 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "pc": 3300,
+        "error_pc": 900,
+        "source": "Expansion parallax, Santander-García et al. (2008)"
+      },
+      "angular_size_arcmin": [1.066667, 0.7],
+      "illuminating_stars": "A Mira variable and a white dwarf",
+      "calibrate": false,
+      "shape": "nested-hourglass",
+      "axis_pa_deg": 122,
+      "puff_count": 1024,
+      "palette": "ionized_gas",
+      "brightness": 0.76,
+      "notes": "Two nested hourglasses around a symbiotic binary. The model omits the furthest jets.",
+      "source_label": "Santander-García et al. (2008), Hen 2-104",
+      "source_url": "https://arxiv.org/abs/0803.0448",
+      "model_note": "Two nested hourglasses around a symbiotic binary. The model omits the furthest jets. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "homunculus-nebula",
+      "name": "Homunculus Nebula",
+      "type": "reflection_nebula",
+      "designations": ["Eta Carinae Nebula (Homunculus)", "Little Man Nebula"],
+      "ra_deg": 161.26477419999998,
+      "dec_deg": -59.684430899999995,
+      "position_source": "SIMBAD * eta Car (ICRS J2000), 2012yCat.1322....0Z",
+      "distance": {
+        "pc": 2300,
+        "error_pc": 100,
+        "source": "Eta Carinae system, Grant et al. (2021)",
+        "url": "https://arxiv.org/abs/2110.10537"
+      },
+      "angular_size_arcmin": [0.3, 0.133333],
+      "illuminating_stars": "Eta Carinae A and Eta Carinae B",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "eta-carinae-a",
+          "name": "Eta Carinae A"
+        },
+        {
+          "catalog": "notable-distant-stars",
+          "id": "eta-carinae-b",
+          "name": "Eta Carinae B"
+        }
+      ],
+      "calibrate": false,
+      "shape": "belt",
+      "axis_pa_deg": 132,
+      "depth_arcmin": 0.3,
+      "puff_count": 1024,
+      "palette": "warm_star_dust",
+      "brightness": 0.87,
+      "notes": "The southeastern lobe tilts toward us. A ragged skirt extends around the waist.",
+      "source_label": "Homunculus Nebula, lobes and equatorial skirt",
+      "source_url": "https://en.wikipedia.org/wiki/Homunculus_Nebula",
+      "model_note": "The southeastern lobe tilts toward us. A ragged skirt extends around the waist. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "hourglass-nebula",
+      "name": "Engraved Hourglass Nebula",
+      "type": "planetary_nebula",
+      "designations": ["Hourglass Nebula", "MyCn 18", "PN G307.5-04.9"],
+      "ra_deg": 204.89608174103998,
+      "dec_deg": -67.38104180476,
+      "position_source": "SIMBAD PN MyCn 18 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "pc": 2450,
+        "error_pc": null,
+        "source": "About 8,000 light-years, ESA/Hubble opo9607a"
+      },
+      "angular_size_arcmin": [0.3, 0.183333],
+      "illuminating_stars": "Central system of MyCn 18",
+      "calibrate": false,
+      "shape": "hourglass",
+      "axis_pa_deg": 155,
+      "puff_count": 768,
+      "palette": "planetary_shell",
+      "brightness": 0.82,
+      "notes": "Two widening cups of gas meet at a bright, narrow ring.",
+      "source_label": "ESA/Hubble, opo9607a",
+      "source_url": "https://esahubble.org/images/opo9607a/",
+      "model_note": "Two widening cups of gas meet at a bright, narrow ring. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "thors-helmet",
+      "name": "Thor’s Helmet",
+      "type": "hii_region",
+      "designations": ["NGC 2359", "Thor's Helmet Nebula", "Duck Nebula", "WR 7 nebula"],
+      "ra_deg": 109.62137976487001,
+      "dec_deg": -13.21708720348,
+      "position_source": "SIMBAD WR 7 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "parallax_mas": 0.2096,
+        "error_mas": 0.0268,
+        "star": "WR 7",
+        "reference": "gaia"
+      },
+      "angular_size_arcmin": [9.0, 6.0],
+      "illuminating_stars": "WR 7",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "wr-7",
+          "name": "WR 7"
+        }
+      ],
+      "calibrate": false,
+      "shape": "wind-shell",
+      "axis_pa_deg": 90,
+      "puff_count": 768,
+      "palette": "ionized_gas",
+      "brightness": 0.7,
+      "notes": "A wind-blown bubble at the distance of WR 7. The shell represents the bright body of the helmet.",
+      "source_label": "NGC 2359, optical dimensions",
+      "source_url": "https://en.wikipedia.org/wiki/NGC_2359",
+      "model_note": "A wind-blown bubble at the distance of WR 7. The shell represents the bright body of the helmet. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "m1-67",
+      "name": "M1-67",
+      "type": "hii_region",
+      "designations": ["M 1-67", "Merrill’s Star Nebula", "WR 124 nebula"],
+      "ra_deg": 287.87864548657,
+      "dec_deg": 16.860611371739996,
+      "position_source": "SIMBAD WR 124 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "parallax_mas": 0.1568,
+        "error_mas": 0.014,
+        "star": "WR 124",
+        "reference": "gaia"
+      },
+      "angular_size_arcmin": [2.007, 2.007],
+      "illuminating_stars": "WR 124",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "wr-124",
+          "name": "WR 124"
+        }
+      ],
+      "calibrate": false,
+      "shape": "wind-shell",
+      "axis_pa_deg": 0,
+      "puff_count": 768,
+      "palette": "ionized_gas",
+      "brightness": 0.74,
+      "notes": "Knots of stellar ejecta around the runaway Wolf–Rayet star WR 124.",
+      "source_label": "SIMBAD WR 124, Stanghellini et al. (2008) diameter",
+      "source_url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+124",
+      "model_note": "Knots of stellar ejecta around the runaway Wolf–Rayet star WR 124. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "stingray-nebula",
+      "name": "Stingray Nebula",
+      "type": "planetary_nebula",
+      "designations": ["Hen 3-1357", "Hen 1357", "SAO 244567"],
+      "ra_deg": 259.08774625050995,
+      "dec_deg": -59.48982878009,
+      "position_source": "SIMBAD Hen 3-1357 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "pc": 5600,
+        "error_pc": null,
+        "source": "Approximate historical estimate of 18,000 light-years, NASA/ESA Hubble (1998)"
+      },
+      "angular_size_arcmin": [0.026667, 0.021667],
+      "illuminating_stars": "SAO 244567",
+      "calibrate": false,
+      "shape": "ring",
+      "axis_pa_deg": 45,
+      "depth_arcmin": 0.016667,
+      "puff_count": 768,
+      "palette": "planetary_shell",
+      "brightness": 0.81,
+      "notes": "The bright ring before its rapid fading. Its appearance changes on a timescale of decades.",
+      "source_label": "Stingray Nebula, bright inner ring",
+      "source_url": "https://en.wikipedia.org/wiki/Stingray_Nebula",
+      "model_note": "The bright ring before its rapid fading. Its appearance changes on a timescale of decades. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "v838-monocerotis-light-echo",
+      "name": "V838 Monocerotis Light Echo",
+      "type": "reflection_nebula",
+      "designations": ["V838 Mon light echo", "V838 Monocerotis nebula"],
+      "ra_deg": 106.02009228958,
+      "dec_deg": -3.84740247067,
+      "position_source": "SIMBAD V* V838 Mon (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "parallax_mas": 0.163,
+        "error_mas": 0.016,
+        "star": "V* V838 Mon",
+        "reference": "gaia"
+      },
+      "angular_size_arcmin": [2.0, 2.0],
+      "illuminating_stars": "V838 Monocerotis",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "v838-monocerotis",
+          "name": "V838 Monocerotis"
+        }
+      ],
+      "calibrate": false,
+      "shape": "echo",
+      "axis_pa_deg": 0,
+      "depth_arcmin": 2.666667,
+      "puff_count": 1024,
+      "palette": "hot_star_dust",
+      "brightness": 0.68,
+      "notes": "A snapshot of dust illuminated about two years after the 2002 outburst. The apparent expansion traces light moving through the dust.",
+      "source_label": "ESA/Hubble, 8 February 2004",
+      "source_url": "https://esahubble.org/images/heic0405a/",
+      "model_note": "A snapshot of dust illuminated about two years after the 2002 outburst. The apparent expansion traces light moving through the dust. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "sher-25-nebula",
+      "name": "Sher 25 Nebula",
+      "type": "hii_region",
+      "designations": ["Sher 25 ring", "Sher 25 hourglass"],
+      "ra_deg": 168.78185301904,
+      "dec_deg": -61.254892063430006,
+      "position_source": "SIMBAD NGC 3603 25 (ICRS J2000), 2020yCat.1350....0G",
+      "distance": {
+        "pc": 5440,
+        "error_pc": 700,
+        "source": "Spectroscopic distance of Sher 25, Weßmayer et al. (2023)",
+        "url": "https://arxiv.org/abs/2308.06164"
+      },
+      "angular_size_arcmin": [0.566667, 0.23],
+      "illuminating_stars": "Sher 25",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "sher-25",
+          "name": "Sher 25"
+        }
+      ],
+      "calibrate": false,
+      "shape": "belt",
+      "axis_pa_deg": 75,
+      "depth_arcmin": 0.3,
+      "puff_count": 768,
+      "palette": "ionized_gas",
+      "brightness": 0.71,
+      "notes": "An equatorial ring 13.8″ across with filaments reaching to either side. Its major axis lies at 165° east of north.",
+      "source_label": "Brandner et al. (1997), Sher 25 ring and outflow",
+      "source_url": "https://doi.org/10.1086/310460",
+      "model_note": "An equatorial ring 13.8″ across with filaments reaching to either side. Its major axis lies at 165° east of north. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "pistol-nebula",
+      "name": "Pistol Nebula",
+      "type": "hii_region",
+      "designations": ["Pistol Star Nebula"],
+      "ra_deg": 266.5635,
+      "dec_deg": -28.834328,
+      "position_source": "Pistol Star, 2MASS (Cutri et al. 2003), via SIMBAD",
+      "distance": {
+        "pc": 8277,
+        "error_pc": null,
+        "source": "Adopted distance of the Pistol Star and Quintuplet cluster, GRAVITY Collaboration (2022)",
+        "url": "https://arxiv.org/abs/2112.07478"
+      },
+      "angular_size_arcmin": [0.516667, 0.343333],
+      "illuminating_stars": "Pistol Star and hot stars of the Quintuplet cluster",
+      "illuminating_star_links": [
+        {
+          "catalog": "notable-distant-stars",
+          "id": "pistol-star",
+          "name": "Pistol Star"
+        }
+      ],
+      "calibrate": false,
+      "shape": "double-shell",
+      "axis_pa_deg": 135,
+      "puff_count": 768,
+      "palette": "ionized_gas",
+      "brightness": 0.44,
+      "notes": "Two shells surround the Pistol Star. The model rounds their corners and uses the angular sizes implied by the published 8 kpc scale.",
+      "source_label": "Figer et al. (1999), infrared shells",
+      "source_url": "https://arxiv.org/abs/astro-ph/9906479",
+      "model_note": "Two shells surround the Pistol Star. The model rounds their corners and uses the angular sizes implied by the published 8 kpc scale. Depth, texture and brightness are illustrative."
     }
   ]
 }

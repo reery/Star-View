@@ -1,6 +1,6 @@
 import { validDesignations } from './designations.ts'
 import { equatorialToGalacticPc, NEBULA_OBJECT_TYPES, NEBULA_SHAPE_KINDS, type NebulaDetails, type NebulaObjectType, type Star } from './catalog-model.ts'
-import { finitePositive, parseOverlayManifest, strings } from './overlay-model.ts'
+import { finite, finitePositive, parseOverlayManifest, strings } from './overlay-model.ts'
 
 export interface NebulaOverlayManifest {
   schemaVersion: 1
@@ -16,6 +16,7 @@ export interface NebulaOverlayManifest {
 }
 
 const POSITION_TOLERANCE_PC = 0.001
+const HEX_COLOR = /^#[0-9a-f]{6}$/i
 
 export function parseNebulaOverlayManifest(raw: string): NebulaOverlayManifest {
   return parseOverlayManifest(raw, 'nebulae', 'Nebula', NEBULA_OBJECT_TYPES)
@@ -54,16 +55,17 @@ function validPoints(shape: Record<string, unknown>, puffCount: unknown): boolea
 function validDust(shape: Record<string, unknown>): boolean {
   const dust = shape.dust as Record<string, unknown> | undefined
   if (dust === undefined) return true
-  const mask = shape.mask as { size?: unknown } | undefined
-  return !!dust && !!mask && JSON.stringify(dust.size) === JSON.stringify(mask.size) && Number.isInteger(dust.puffs)
-    && (dust.puffs as number) >= 1 && (dust.puffs as number) <= 4096
-    && typeof dust.values === 'string' && base64Bytes(dust.values) === (mask.size as number[])[0]! * (mask.size as number[])[1]!
+  // validMask has checked the mask's size.
+  const [columns, rows] = (shape.mask as { size: [number, number] } | undefined)?.size ?? []
+  const size = dust?.size
+  return !!dust && columns !== undefined && Array.isArray(size) && size.length === 2 && size[0] === columns && size[1] === rows
+    && Number.isInteger(dust.puffs) && (dust.puffs as number) >= 1 && (dust.puffs as number) <= 4096
+    && typeof dust.values === 'string' && base64Bytes(dust.values) === columns * rows!
 }
 
 function validPillars(shape: Record<string, unknown>, puffCount: unknown): boolean {
   const pillars = shape.pillars as Record<string, unknown> | undefined
   if (pillars === undefined) return true
-  const finite = (value: unknown) => typeof value === 'number' && Number.isFinite(value)
   const count = (value: unknown, max: number) => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= max
   const columns = pillars?.columns
   return !!pillars && Array.isArray(pillars.light_pc) && pillars.light_pc.length === 3 && pillars.light_pc.every(finite)
@@ -72,7 +74,7 @@ function validPillars(shape: Record<string, unknown>, puffCount: unknown): boole
       && (column.opacity === undefined || (finite(column.opacity) && column.opacity > 0 && column.opacity <= 1))
       && (column.lit === undefined || typeof column.lit === 'boolean')
       && (column.fade === undefined || typeof column.fade === 'boolean')
-      && (column.tint === undefined || (typeof column.tint === 'string' && /^#[0-9a-f]{6}$/i.test(column.tint)))
+      && (column.tint === undefined || (typeof column.tint === 'string' && HEX_COLOR.test(column.tint)))
       && Array.isArray(column.points) && column.points.length >= 2 && column.points.every((point: unknown) =>
         Array.isArray(point) && point.length === 4 && point.every(finite) && (point[3] as number) > 0))
 }
@@ -100,7 +102,7 @@ function validDetails(value: unknown): value is NebulaDetails {
   const shape = details.shape as Record<string, unknown> | undefined
   const palette = details.palette as Record<string, unknown> | undefined
   const angular = details.angular_size_arcmin
-  const hexes = (colors: unknown) => strings(colors, 2) && colors.every((color) => /^#[0-9a-f]{6}$/i.test(color))
+  const hexes = (colors: unknown) => strings(colors, 2) && colors.every((color) => HEX_COLOR.test(color))
   return strings(details.designations)
     && typeof details.ra_deg === 'number' && details.ra_deg >= 0 && details.ra_deg < 360
     && typeof details.dec_deg === 'number' && Math.abs(details.dec_deg) <= 90
@@ -115,12 +117,12 @@ function validDetails(value: unknown): value is NebulaDetails {
     && Array.isArray(angular) && angular.length === 2 && angular.every(finitePositive)
     && !!shape && NEBULA_SHAPE_KINDS.includes(shape.kind as never)
     && Array.isArray(shape.semi_axes_pc) && shape.semi_axes_pc.length === 3 && shape.semi_axes_pc.every(finitePositive)
-    && typeof shape.position_angle_deg === 'number' && Number.isFinite(shape.position_angle_deg)
-    && Array.isArray(shape.layer_offsets_pc) && shape.layer_offsets_pc.every((offset) => typeof offset === 'number' && Number.isFinite(offset))
+    && finite(shape.position_angle_deg)
+    && Array.isArray(shape.layer_offsets_pc) && shape.layer_offsets_pc.every(finite)
     && (shape.kind !== 'layers' || shape.layer_offsets_pc.length > 0)
     && validMask(shape)
     && !!palette && hexes(palette.real) && hexes(palette.exaggerated)
-    && typeof details.surface_brightness_mag_arcsec2 === 'number' && Number.isFinite(details.surface_brightness_mag_arcsec2)
+    && finite(details.surface_brightness_mag_arcsec2)
     && typeof details.surface_brightness_estimated === 'boolean'
     && Number.isInteger(details.puff_count) && (details.puff_count as number) >= 16 && (details.puff_count as number) <= 8192
     && validPoints(shape, details.puff_count)
@@ -138,11 +140,12 @@ export function parseNebulaOverlayPayload(value: unknown, manifest: NebulaOverla
   if (payload.objects.length !== manifest.objectCount) throw new Error('Nebula count does not match its manifest.')
   const objects = payload.objects as Record<string, unknown>[]
   const ids = new Set<string>()
+  const counts = new Map<unknown, number>()
   for (const object of objects) {
     if (!object || typeof object.id !== 'string' || !object.id || ids.has(object.id)
       || typeof object.name !== 'string' || !object.name || !validDesignations(object.designations)
       || typeof object.type !== 'string' || !NEBULA_OBJECT_TYPES.includes(object.type as never)
-      || !['x_pc', 'y_pc', 'z_pc', 'epoch'].every((field) => typeof object[field] === 'number' && Number.isFinite(object[field]))
+      || !['x_pc', 'y_pc', 'z_pc', 'epoch'].every((field) => finite(object[field]))
       || object.epoch !== manifest.epoch || object.absolute_mag !== null || !validDetails(object.nebula)
       || !validRemnant(object.nebula.remnant, object.type)) {
       throw new Error(`Invalid nebula payload row: ${String(object?.id ?? 'unknown')}`)
@@ -153,8 +156,9 @@ export function parseNebulaOverlayPayload(value: unknown, manifest: NebulaOverla
       throw new Error(`Nebula position does not match its RA/Dec/distance: ${object.id}`)
     }
     ids.add(object.id)
+    counts.set(object.type, (counts.get(object.type) ?? 0) + 1)
   }
-  if (NEBULA_OBJECT_TYPES.some((type) => objects.filter((object) => object.type === type).length !== manifest.counts[type])) {
+  if (NEBULA_OBJECT_TYPES.some((type) => (counts.get(type) ?? 0) !== manifest.counts[type])) {
     throw new Error('Nebula type counts do not match the manifest.')
   }
   return objects as unknown as Star[]

@@ -1,6 +1,20 @@
 {
   "systems": [
     {
+      "id": "1fgl-j1018m5856-system",
+      "name": "1FGL J1018.6-5856",
+      "components": [
+        {
+          "starId": "1fgl-j1018m5856",
+          "label": "A"
+        },
+        {
+          "starId": "1fgl-j1018m5856-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "a0535p26-system",
       "name": "A0535+26",
       "components": [
@@ -52,6 +66,20 @@
         },
         {
           "starId": "cygnus-x-1-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "cygnus-x-3-system",
+      "name": "Cygnus X-3",
+      "components": [
+        {
+          "starId": "cygnus-x-3",
+          "label": "A"
+        },
+        {
+          "starId": "cygnus-x-3-b",
           "label": "B"
         }
       ]
@@ -486,6 +514,20 @@
         },
         {
           "starId": "gs-2000p25-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "ls-5039-system",
+      "name": "LS 5039",
+      "components": [
+        {
+          "starId": "ls-5039",
+          "label": "A"
+        },
+        {
+          "starId": "ls-5039-b",
           "label": "B"
         }
       ]
@@ -1150,6 +1192,20 @@
         },
         {
           "starId": "wr-104-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "eta-carinae-system",
+      "name": "Eta Carinae",
+      "components": [
+        {
+          "starId": "eta-carinae-a",
+          "label": "A"
+        },
+        {
+          "starId": "eta-carinae-b",
           "label": "B"
         }
       ]

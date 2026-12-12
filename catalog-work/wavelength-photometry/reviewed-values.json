@@ -1,0 +1,24 @@
+{
+  "reviewed": "2026-12-12",
+  "policy": "Single published measurements for objects no catalog source covers, each with the scope of what it measures. Variable sources take a quiescent or time-averaged value, never an outburst.",
+  "objects": {
+    "sgr-a-star": {
+      "x-ray": {
+        "value": 1.3e-13,
+        "error": null,
+        "source": "chandra-sgra",
+        "identifier": "CXOGC J174540.0-290027",
+        "scope": "Quiescent 2–10 keV observed flux, without flares",
+        "note": "Baganoff et al. 2003, Section 4: observed 2–10 keV flux about 1.3 (90% range 1.1–1.7) × 10^-13 erg cm^-2 s^-1 within 1.5″; absorption-corrected luminosity 2.4 × 10^33 erg s^-1."
+      },
+      "radio": {
+        "value": 870,
+        "error": null,
+        "source": "vla-sgra",
+        "identifier": "Sgr A*",
+        "scope": "Mean of 12 epochs at 5.4 GHz, 2012–2014",
+        "note": "Bower et al. 2015, Table 7: 5.4 GHz mean 0.870 Jy, standard deviation 0.118 Jy (variability, not measurement error), range 0.647–1.134 Jy, 12 VLA epochs."
+      }
+    }
+  }
+}
