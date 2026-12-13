@@ -1275,6 +1275,26 @@ uncertainty taken from the diameter only.
 - Checksums: `reviewed-physical.json` and `stellar-observations.json` in the shared source manifest. The manifest hash
   was replaced in the nearest-100 and nearest-1000 provenance, and nearest-100 still reproduces. Preservation passes.
 
+## Optical WDS letters and Lambda Mus (2026-12-13)
+
+- **Rule** (`optical_wds_source` in `author-stellar-companions.py`): SIMBAD can keep an MSC letter for an older optical
+  companion of WDS. A SIMBAD `WDS J<wds><label>` star is not MSC's component when its parallax differs from the system's by
+  more than 5σ and 30%, and it lies over 1.5 times MSC's separation plus 2″ from the primary. Its values, identifiers and
+  WDS designation are not adopted; the audit keeps it as `rejectedOpticalSimbadSource`. Three components carried such stars:
+  - Lambda Mus B: HJ 4471B, 33″ away at 1.19 mas, not MSC's 0.155″ M4 dwarf (system 24.0 mas).
+  - Alpha Mus B: DON 541B, 29″ away at 0.36 mas, not MSC's co-moving Gaia star at 13.8″ (10.3 mas).
+  - Theta PsA C: HJ 5296C, a background giant 33″ away at 0.80 mas, not MSC's star at 6.3″ (10.5 mas).
+  Their values are retired, including retained copies. Alpha Mus B and Theta PsA C now take main-sequence estimates from
+  MSC's V. Sualocin's B is unaffected: MSC splits it into Ba and Bb.
+- **Lambda Mus** (`reviewed-companion-literature.json`, `reviewed-constellation-motion.json`,
+  `reviewed-constellation-orbits.json`, `reviewed-msc-labels.json`):
+  - MSC's B is shown as C, the letter of Waisberg, Klein & Katz 2024 (2024RNAAS...8..206W), with their model mass 0.16 M☉.
+  - Aa: temperature 7,908 K from the infrared flux method (1998A&AS..129..505B) replaces the A7V class estimate, radius
+    re-derived. Its Gaia DR3 GSP-Phot [M/H] of −2.23 (RUWE 3.7; DR4 gives +0.74) is retired.
+  - Model masses from Gaia DR4 `nss_masses_supp` (ORBITAL_SB1_M1): Aa 2.20 M☉, Ab 0.344 M☉ (Waisberg et al. 0.43 M☉).
+  - Orbit: the Gaia DR4 astrometric solution (465.8 d, e = 0.26, i = 146.6°) supersedes the Hipparcos 452.5-day orbit,
+    which stays as the retained solution. System RV: Gaia DR4 SB1 systemic 13.88 ± 0.12 km/s instead of the compiled 12.28.
+
 ## WISE 0855-0714 physical review (2026-11-06)
 
 Reviewed values live in `catalog-work/nearest-100/physical-overrides.json`, which

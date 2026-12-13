@@ -19,7 +19,7 @@
     "catalog-work/object-designations/source-manifest.json": "734c6c45c99f04fe692a14a36e1500d92174d2f20523792e7f3d7d51fe701db5",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "src/data/catalogs/naked-eye-stars/provenance.json": "b5934b0e3e07cf3e4bfd409dcdef5584e9fce985a5901f92e50a1756f46b9d23",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "2560a34fc26068f4f58962790b8207d1bf0320367ef332c22f188de11c0ff422",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "d7d5466568aeb44039725d144f5ea3a51d06c395ee1412d6b16f1fd7daecc2dc",
     "src/data/catalogs/nearest-100/provenance.json": "849d19780056a8a05aff767af6255c8f96cddcd5c1d9b9e9157041c61745e80c",
     "src/data/catalogs/nearest-100/stars.csv": "8651290a01c9f9f923109485a5c0425cf70f17e1de9d70e05dbb9853f7c31908",
     "src/data/catalogs/nearest-1000/provenance.json": "902df183b8535d359b5b4fcfa88ff364711f6049054f8a794bd585c0d643edd9",
@@ -27,8 +27,8 @@
     "src/data/catalogs/nearest-5000/provenance.json": "c653b6b589eb1005c35ca429545065cf7f4dedf52177af7910b0ef87631e0a5a",
     "src/data/catalogs/nearest-5000/stars.csv": "67f4cbc197da2296a28df96b25fe7fa4dc94a35ecfee7b6f2b8954a45da68250",
     "src/data/catalogs/notable-distant-stars/stars.csv": "afc2ac0dda878cf9734a19d22ef6a0ee1532ec21e40132da7a476d533538b996",
-    "src/data/catalogs/western-constellation-stars/provenance.json": "d089e4195d9dcdc8b65dd8d94db9b404783b25b3e2d2917eecb4fa9a14fd9c1e",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "a3eac7e0354bd703f2c86d39cc774fce3e1f7856eb65a7ff59f55d2a23d23a75",
+    "src/data/catalogs/western-constellation-stars/provenance.json": "5d374e814539e4269c3b87c71ece343ff1aa995a95fc610ca77979e923d5a933",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "e4e7977dab3e227b5042722157d91761b7cab64d0a640a94f4d7f3b07e29ffa3",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
     "src/data/overlays/compact-remnants/objects.json": "f16d33f21af88cd20a33451a82596cf686dde3f5fd6e49f43f9049e9239f8b68",
@@ -37,7 +37,7 @@
     "src/data/overlays/nebulae/objects.json": "6f61a5852d7e81f213522df0bcb9e6abb7157711956474397ab97da5f6c86770",
     "src/data/overlays/star-clusters/objects.json": "425908467313075c8c86e2fce12724d803fe86fab7d9441e65e8fe1459627a95",
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
-    "src/data/stellar-companions.json": "ba28df6ff8c170222ce1b876f45eb4436d3a545af9057822cbbf08916ebe1ae8"
+    "src/data/stellar-companions.json": "8ee795ea595cdeba2a888ab1e0ae65ade945420ac266c8d936c7802390a79c7f"
   },
   "objects": {
     "10pc-0029": {

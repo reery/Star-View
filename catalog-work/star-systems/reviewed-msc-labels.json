@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-13",
+  "policy": "An MSC component keeps MSC's place in the hierarchy and its record ID, but shows the letter of the publication that names it when WDS already gives MSC's letter to an optical star.",
+  "systems": {
+    "11456-6644": {
+      "B": {
+        "label": "C",
+        "reference": "Waisberg, Klein & Katz 2024; 2024RNAAS...8..206W",
+        "sourceUrl": "https://doi.org/10.3847/2515-5172/ad713a",
+        "section": "Lambda Mus forms the optical pair WDS J11456-6644 AB with HJ 4471B, a background star 32\" away; the M dwarf 153 mas from Aa found with VLT/SPHERE (2018A&A...619A..43A) is C."
+      }
+    }
+  }
+}

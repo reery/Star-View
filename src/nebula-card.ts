@@ -283,7 +283,14 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     event.preventDefault()
     event.stopPropagation()
   }, { signal: events.signal })
-  controls.addEventListener('change', draw)
+  // Trackpads send several wheel and pointer events per frame. Render once per frame.
+  let frame = 0
+  controls.addEventListener('change', () => {
+    frame ||= requestAnimationFrame(() => {
+      frame = 0
+      draw()
+    })
+  })
   const resize = new ResizeObserver(() => {
     const size = Math.min(768, Math.round(canvas.clientWidth * devicePixelRatio))
     if (size && (canvas.width !== size || canvas.height !== size)) {
@@ -319,6 +326,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       controls.zoom0 = 1
       void showObjects(false)
       events.abort()
+      cancelAnimationFrame(frame)
       resize.disconnect()
       controls.dispose()
       clear()

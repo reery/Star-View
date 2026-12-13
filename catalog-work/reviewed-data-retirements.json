@@ -7285,6 +7285,340 @@
       "expectedCurrent": 12.698474,
       "sourceId": "simbad-compiled-v",
       "reason": "LAWD 94: the absolute V came from the compiled SIMBAD V 13.56, which is wrong. The Gaia DR4 synthetic V 14.5239 from the white dwarf's own XP spectrum and the Gaia DR3 G and BP-RP relation (14.5167) agree within 0.05 mag and differ from it by 0.96 mag; the synthetic V replaces it (catalog-work/gaia-dr4/white-dwarf-v.py, 2026-12-13)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "temperature_k",
+      "expectedPrevious": 9688.82,
+      "expectedCurrent": null,
+      "reason": "temperature_k: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "luminosity_solar",
+      "expectedPrevious": 29.487455,
+      "expectedCurrent": null,
+      "reason": "luminosity_solar: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "radius_solar",
+      "expectedPrevious": 1.9289083,
+      "expectedCurrent": null,
+      "reason": "radius_solar: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "metallicity_dex",
+      "expectedPrevious": -1.3366,
+      "expectedCurrent": null,
+      "reason": "metallicity_dex: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "metallicity_kind",
+      "expectedPrevious": "[M/H]",
+      "expectedCurrent": null,
+      "reason": "metallicity_kind: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "mass_solar",
+      "expectedPrevious": 2.242712,
+      "expectedCurrent": null,
+      "reason": "mass_solar: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "age_gyr",
+      "expectedPrevious": 0.26763988,
+      "expectedCurrent": null,
+      "reason": "age_gyr: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-11456-6644-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J11456-6644B",
+        "UCAC2   2560162",
+        "Gaia DR3 5236306140242505728",
+        "CCDM J11456-6644B",
+        "CSI-66  1640 42",
+        "IDS 11409-6610 B",
+        "** HJ 4471B",
+        "UCAC4 117-046506",
+        "Gaia DR2 5236306140242505728"
+      ],
+      "expectedCurrent": [],
+      "reason": "designations: Lambda Mus B is MSC's M4 dwarf 0.155\" from Lambda Mus A, imaged with VLT/SPHERE (2018A&A...619A..43A; called C in 2024RNAAS...8..206W). SIMBAD's WDS J11456-6644B is HJ 4471B (UCAC2 2560162, Gaia DR3 5236306140242505728), a background star 32\" away at parallax 1.19 mas against the system's 24.0 mas (2024RNAAS...8..206W: an optical pair). Its Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-12372-6908-b",
+      "field": "temperature_k",
+      "expectedPrevious": 4116.0,
+      "expectedCurrent": null,
+      "reason": "temperature_k: Alpha Muscae B is MSC's co-moving Gaia DR3 star 13.8\" from A at parallax 9.93 mas. SIMBAD's WDS J12372-6908B is DON 541B (GSC 09228-02412, Gaia DR3 5855593450273192064), 29\" from A at parallax 0.36 mas against the system's 10.3 mas: a background star. Its Gaia DR4 values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-12372-6908-b",
+      "field": "metallicity_dex",
+      "expectedPrevious": -0.07,
+      "expectedCurrent": null,
+      "reason": "metallicity_dex: Alpha Muscae B is MSC's co-moving Gaia DR3 star 13.8\" from A at parallax 9.93 mas. SIMBAD's WDS J12372-6908B is DON 541B (GSC 09228-02412, Gaia DR3 5855593450273192064), 29\" from A at parallax 0.36 mas against the system's 10.3 mas: a background star. Its Gaia DR4 values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-12372-6908-b",
+      "field": "metallicity_kind",
+      "expectedPrevious": "[Fe/H]",
+      "expectedCurrent": null,
+      "reason": "metallicity_kind: Alpha Muscae B is MSC's co-moving Gaia DR3 star 13.8\" from A at parallax 9.93 mas. SIMBAD's WDS J12372-6908B is DON 541B (GSC 09228-02412, Gaia DR3 5855593450273192064), 29\" from A at parallax 0.36 mas against the system's 10.3 mas: a background star. Its Gaia DR4 values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-12372-6908-b",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J12372-6908B",
+        "GSC 09228-02412",
+        "TIC 327150382",
+        "Gaia DR3 5855593450273192064",
+        "CCDM J12372-6908B",
+        "CSI-68  1702 42",
+        "IDS 12312-6835 B",
+        "** DON  541B",
+        "UCAC3 42-123700",
+        "2MASS J12370757-6907454",
+        "DENIS J123707.7-690746",
+        "Gaia DR2 5855593450273192064"
+      ],
+      "expectedCurrent": [],
+      "reason": "designations: Alpha Muscae B is MSC's co-moving Gaia DR3 star 13.8\" from A at parallax 9.93 mas. SIMBAD's WDS J12372-6908B is DON 541B (GSC 09228-02412, Gaia DR3 5855593450273192064), 29\" from A at parallax 0.36 mas against the system's 10.3 mas: a background star. Its Gaia DR4 values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "temperature_k",
+      "expectedPrevious": 5173.4463,
+      "expectedCurrent": null,
+      "reason": "temperature_k: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "luminosity_solar",
+      "expectedPrevious": 81.49674,
+      "expectedCurrent": null,
+      "reason": "luminosity_solar: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "radius_solar",
+      "expectedPrevious": 11.248381,
+      "expectedCurrent": null,
+      "reason": "radius_solar: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "metallicity_dex",
+      "expectedPrevious": -0.0706,
+      "expectedCurrent": null,
+      "reason": "metallicity_dex: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "metallicity_kind",
+      "expectedPrevious": "[M/H]",
+      "expectedCurrent": null,
+      "reason": "metallicity_kind: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "apparent_mag",
+      "expectedPrevious": 11.3,
+      "expectedCurrent": null,
+      "reason": "apparent_mag: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "absolute_mag",
+      "expectedPrevious": 6.412141856,
+      "expectedCurrent": null,
+      "reason": "absolute_mag: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "designations",
+      "expectedPrevious": [
+        "WDS J21477-3054C",
+        "UCAC2  19049090",
+        "TIC 204500571",
+        "WISEA J214743.36-305322.3",
+        "Gaia DR3 6592981614920839936",
+        "CCDM J21477-3054C",
+        "CD-31 18466C",
+        "CSI-31 18466 22",
+        "IDS 21419-3122 C",
+        "** HJ 5296C",
+        "UCAC3 119-525482",
+        "UCAC4 296-235057",
+        "2MASS J21474337-3053221",
+        "WISE J214743.35-305322.1",
+        "Gaia DR2 6592981614920839936"
+      ],
+      "expectedCurrent": [],
+      "reason": "designations: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-12372-6908-b",
+      "field": "catalog_sources.constellation-motion-before-20261019.designations",
+      "expectedPrevious": [
+        "WDS J12372-6908B",
+        "GSC 09228-02412",
+        "TIC 327150382",
+        "Gaia DR3 5855593450273192064",
+        "CCDM J12372-6908B",
+        "CSI-68  1702 42",
+        "IDS 12312-6835 B",
+        "** DON  541B",
+        "UCAC3 42-123700",
+        "2MASS J12370757-6907454",
+        "DENIS J123707.7-690746",
+        "Gaia DR2 5855593450273192064"
+      ],
+      "expectedCurrent": [],
+      "reason": "designations: Alpha Muscae B is MSC's co-moving Gaia DR3 star 13.8\" from A at parallax 9.93 mas. SIMBAD's WDS J12372-6908B is DON 541B (GSC 09228-02412, Gaia DR3 5855593450273192064), 29\" from A at parallax 0.36 mas against the system's 10.3 mas: a background star. Its Gaia DR4 values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "catalog_sources.constellation-motion-before-20261019.temperature_k",
+      "expectedPrevious": 5173.4463,
+      "expectedCurrent": null,
+      "reason": "temperature_k: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "catalog_sources.constellation-motion-before-20261019.luminosity_solar",
+      "expectedPrevious": 81.49674,
+      "expectedCurrent": null,
+      "reason": "luminosity_solar: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "catalog_sources.constellation-motion-before-20261019.radius_solar",
+      "expectedPrevious": 11.248381,
+      "expectedCurrent": null,
+      "reason": "radius_solar: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "catalog_sources.constellation-motion-before-20261019.metallicity_dex",
+      "expectedPrevious": -0.0706,
+      "expectedCurrent": null,
+      "reason": "metallicity_dex: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "catalog_sources.constellation-motion-before-20261019.metallicity_kind",
+      "expectedPrevious": "[M/H]",
+      "expectedCurrent": null,
+      "reason": "metallicity_kind: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "msc-21477-3054-c",
+      "field": "catalog_sources.constellation-motion-before-20261019.designations",
+      "expectedPrevious": [
+        "WDS J21477-3054C",
+        "UCAC2  19049090",
+        "TIC 204500571",
+        "WISEA J214743.36-305322.3",
+        "Gaia DR3 6592981614920839936",
+        "CCDM J21477-3054C",
+        "CD-31 18466C",
+        "CSI-31 18466 22",
+        "IDS 21419-3122 C",
+        "** HJ 5296C",
+        "UCAC3 119-525482",
+        "UCAC4 296-235057",
+        "2MASS J21474337-3053221",
+        "WISE J214743.35-305322.1",
+        "Gaia DR2 6592981614920839936"
+      ],
+      "expectedCurrent": [],
+      "reason": "designations: Theta PsA C is MSC's co-moving Gaia DR3 star 6.3\" from AB at parallax 10.5 mas, V 14.76. SIMBAD's WDS J21477-3054C is HJ 5296C (UCAC2 19049090, Gaia DR3 6592981614920839936), 33\" away at parallax 0.80 mas: a background giant. Its V, Gaia values and identifiers described that star, not this component."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-57363",
+      "field": "metallicity_dex",
+      "expectedPrevious": -2.2295,
+      "expectedCurrent": null,
+      "reason": "metallicity_dex: Lambda Mus Aa: Gaia DR3 GSP-Phot [M/H] of -2.23 for an astrometric binary with RUWE 3.7 (source 5236306071562633344). Gaia DR4 GSP-Phot gives +0.74 for the same star, and no spectrum supports either; a star about 0.7 billion years old cannot be that metal-poor. No replacement is inferred."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "hip-57363",
+      "field": "metallicity_kind",
+      "expectedPrevious": "[M/H]",
+      "expectedCurrent": null,
+      "reason": "metallicity_kind: Lambda Mus Aa: Gaia DR3 GSP-Phot [M/H] of -2.23 for an astrometric binary with RUWE 3.7 (source 5236306071562633344). Gaia DR4 GSP-Phot gives +0.74 for the same star, and no spectrum supports either; a star about 0.7 billion years old cannot be that metal-poor. No replacement is inferred."
+    },
+    {
+      "path": "src/data/catalogs/western-constellation-stars/stars.csv",
+      "id": "hip-57363",
+      "field": "metallicity_dex",
+      "expectedPrevious": "-2.2295",
+      "expectedCurrent": "",
+      "sourceId": "gaia-dr3",
+      "reason": "metallicity_dex: Lambda Mus Aa: Gaia DR3 GSP-Phot [M/H] of -2.23 for an astrometric binary with RUWE 3.7 (source 5236306071562633344). Gaia DR4 GSP-Phot gives +0.74 for the same star, and no spectrum supports either; a star about 0.7 billion years old cannot be that metal-poor. No replacement is inferred."
+    },
+    {
+      "path": "src/data/catalogs/western-constellation-stars/stars.csv",
+      "id": "hip-57363",
+      "field": "metallicity_kind",
+      "expectedPrevious": "[M/H]",
+      "expectedCurrent": "",
+      "reason": "metallicity_kind: Lambda Mus Aa: Gaia DR3 GSP-Phot [M/H] of -2.23 for an astrometric binary with RUWE 3.7 (source 5236306071562633344). Gaia DR4 GSP-Phot gives +0.74 for the same star, and no spectrum supports either; a star about 0.7 billion years old cannot be that metal-poor. No replacement is inferred."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "hip-57363",
+      "field": "metallicity_dex",
+      "expectedPrevious": "-2.2295",
+      "expectedCurrent": "",
+      "sourceId": "gaia-dr3",
+      "reason": "metallicity_dex: Lambda Mus Aa: Gaia DR3 GSP-Phot [M/H] of -2.23 for an astrometric binary with RUWE 3.7 (source 5236306071562633344). Gaia DR4 GSP-Phot gives +0.74 for the same star, and no spectrum supports either; a star about 0.7 billion years old cannot be that metal-poor. No replacement is inferred."
+    },
+    {
+      "path": "src/data/catalogs/naked-eye-stars/stars.csv",
+      "id": "hip-57363",
+      "field": "metallicity_kind",
+      "expectedPrevious": "[M/H]",
+      "expectedCurrent": "",
+      "reason": "metallicity_kind: Lambda Mus Aa: Gaia DR3 GSP-Phot [M/H] of -2.23 for an astrometric binary with RUWE 3.7 (source 5236306071562633344). Gaia DR4 GSP-Phot gives +0.74 for the same star, and no spectrum supports either; a star about 0.7 billion years old cannot be that metal-poor. No replacement is inferred."
     }
   ],
   "recordRetirements": [

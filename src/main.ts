@@ -401,6 +401,8 @@ let spaceshipLabels: SpaceshipLabels = 'selected'
 let spaceshipVisibility = true
 let spaceshipBrightness: SpaceshipBrightness = 'realistic'
 const spaceshipKeys = new Set<SpaceshipKey>()
+/** Shift held: the ship flies at twice its top speed. */
+let spaceshipBoost = false
 /** Touch throttle from -1 (backward) to 1 (forward); it overrides W and S while held. */
 let spaceshipThrottle = 0
 let spaceshipTelemetry: SpaceshipTelemetry | null = null
@@ -1891,7 +1893,7 @@ async function toggleMassCard(): Promise<void> {
   element('mass-close').focus({ preventScroll: true })
 }
 
-let distanceReference: 'origin' | 'sun' = 'origin'
+let distanceReference: 'origin' | 'neighborhood' | 'sun' = 'origin'
 let distanceYears = 0
 // The facts don't change with the timeline, so they render only when their inputs do.
 let distanceFactsKey = ''
@@ -1910,16 +1912,22 @@ function closeDistanceCard(restoreFocus = false): void {
 function renderDistanceCard(star: Star): void {
   if (!distanceCardModule) return
   const { sun, origin, other } = cardReferences()
-  const referenceMode = other || origin.id === 'sun' ? 'sun' : distanceReference
-  const originLabel = `from ${origin.name}`
-  text('distance-reference-origin', originLabel)
-  element('distance-reference-origin').hidden = Boolean(other) || origin.id === 'sun'
-  element('distance-reference-origin').title = originLabel
-  element('distance-reference-origin').setAttribute('aria-label', originLabel)
-  for (const mode of ['origin', 'sun'] as const) {
-    element(`distance-reference-${mode}`).setAttribute('aria-pressed', String(referenceMode === mode))
+  // A neighborhood centered elsewhere than the selection, the Sun or the origin adds its own tab.
+  const center = neighborhoodCenter && ![star.id, sun.id, origin.id].includes(neighborhoodCenter.id) ? neighborhoodCenter : undefined
+  const references = { origin: other || origin.id === sun.id ? undefined : origin, neighborhood: other ? undefined : center, sun }
+  const referenceMode = references[distanceReference] ? distanceReference : references.origin ? 'origin' : 'sun'
+  for (const mode of ['origin', 'neighborhood', 'sun'] as const) {
+    const button = element(`distance-reference-${mode}`)
+    const object = references[mode]
+    button.hidden = !object
+    button.setAttribute('aria-pressed', String(referenceMode === mode))
+    if (!object || mode === 'sun') continue
+    const label = `from ${object.name}`
+    text(button.id, label)
+    button.title = label
+    button.setAttribute('aria-label', label)
   }
-  const reference = referenceMode === 'sun' ? sun : origin
+  const reference = references[referenceMode]!
   distanceCardModule.renderDistanceComparison(element<HTMLCanvasElement>('distance-comparison'), star, reference, starColorMode, distanceUnit, distanceYears, motionFrame, other)
   // Uncertainties and radial velocities arrive with the details.
   const measured = [...new Set([star, other ?? reference])].filter((object) => object.id !== sun.id)
@@ -2501,7 +2509,7 @@ function setDemoShipView(shipView: boolean): void {
 
 function visibilityBaseName(): string {
   if (demoShipView) return 'Demo ship'
-  if (spaceship && spaceshipVisibility) return 'Spaceship'
+  if (spaceship?.piloting && spaceshipVisibility) return 'Spaceship'
   return stars.find((candidate) => candidate.id === observerId)?.name ?? 'Sun'
 }
 
@@ -3363,9 +3371,9 @@ function baseObjectListFilter(selected = selectedId): ObjectListFilter {
     && nakedEyeVisible(star) && (!neighborhood || neighborhood(star, distancePc))
 }
 
-/** The objects the Filter card leaves on the map: the listed ones, less any it hides as too faint. */
+/** The objects the Filter card leaves on the map: the listed ones, less any it hides as too faint unless Paint is active. */
 function baseMapFilter(selected = selectedId): ObjectListFilter {
-  const base = baseObjectListFilter(selected), observer = hideFainterObjects ? starById(observerId) : undefined
+  const base = baseObjectListFilter(selected), observer = hideFainterObjects && !paintSettings.size ? starById(observerId) : undefined
   if (!observer) return base
   // Brightness is seen from the observer, while list distances are from the reference. Compact objects stay, as on the map.
   return (star, distancePc) => base(star, distancePc) && (isCompactObject(star) || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapAbsoluteMagnitude(star), Math.hypot(
@@ -3394,7 +3402,10 @@ function currentNeighborhoodBounds() {
 
 function setNeighborhoodCenter(center: Star | null): void {
   neighborhoodCenter = center
+  // A new center becomes the distance card's default reference.
+  if (center) distanceReference = 'neighborhood'
   applyNeighborhood()
+  refreshDistanceCard()
 }
 
 function viewerNeighborhood(): Parameters<StarViewer['setNeighborhood']>[0] {
@@ -3519,6 +3530,8 @@ function applySpaceship(): void {
   applySpaceshipInput()
   renderSpaceship()
   updateObserverControl()
+  // Visibility is rated from the ship only while piloting.
+  renderSelection()
 }
 
 /** Leaving parks the ship in view; boarding flies the camera back into it. */
@@ -3526,6 +3539,7 @@ function setSpaceshipPiloting(piloting: boolean): void {
   if (!spaceship) return
   spaceship.piloting = piloting
   spaceshipKeys.clear()
+  spaceshipBoost = false
   setSpaceshipThrottle(0)
   applySpaceship()
 }
@@ -3537,7 +3551,7 @@ function applySpaceshipInput(): void {
     forward: piloting ? spaceshipThrottle || held('w') - held('s') : 0,
     strafe: piloting ? held('d') - held('a') : 0,
     yaw: piloting ? held('q') - held('e') : 0,
-    topSpeedPc: spaceshipTopSpeedPc(),
+    topSpeedPc: spaceshipTopSpeedPc() * (spaceshipBoost ? 2 : 1),
   })
   for (const keycap of element('spaceship-keys').querySelectorAll<HTMLElement>('[data-key]')) {
     keycap.classList.toggle('is-pressed', spaceshipKeys.has(keycap.dataset.key as SpaceshipKey))
@@ -3713,14 +3727,58 @@ function releaseConstellationSystems(): boolean {
   return released
 }
 
-function navigateSelectionHistory(direction: 'back' | 'forward'): void {
+/** Steps once, or to the nearest `target` in that direction. */
+function navigateSelectionHistory(direction: 'back' | 'forward', target?: string): void {
   if (starComparison.waiting) {
-    const id = direction === 'back' ? selectionHistory.peekBack(selectedStarAvailable) : selectionHistory.peekForward(selectedStarAvailable)
+    const id = target ?? (direction === 'back' ? selectionHistory.peekBack(selectedStarAvailable) : selectionHistory.peekForward(selectedStarAvailable))
     if (id !== null) selectStar(id)
     return
   }
-  const id = selectionHistory[direction](selectedStarAvailable)
+  const id = selectionHistory[direction](selectedStarAvailable, target)
   if (id !== null) selectStar(id, false)
+}
+
+let selectionMenuDirection: 'back' | 'forward' | null = null
+
+function closeSelectionMenu(): void {
+  selectionMenuDirection = null
+  element('selection-history-menu').hidden = true
+}
+
+/** Lists every object in one direction below the selection buttons, nearest first; false when there is none to list. */
+function openSelectionMenu(direction: 'back' | 'forward'): boolean {
+  const ids = selectionHistory.list(direction, selectedStarAvailable)
+  if (!ids.length) return false
+  const menu = element('selection-history-menu')
+  const title = element('selection-history-menu-title')
+  title.textContent = direction === 'back' ? 'Previous selections' : 'Next selections'
+  menu.replaceChildren(title, ...ids.map((id) => {
+    const star = starById(id)!
+    const item = document.createElement('button')
+    item.type = 'button'
+    item.className = 'scene-context-item selection-history-item'
+    item.setAttribute('role', 'menuitem')
+    item.tabIndex = -1
+    item.dataset.selectionId = id
+    const swatch = document.createElement('span')
+    swatch.className = 'star-swatch'
+    swatch.setAttribute('aria-hidden', 'true')
+    swatch.style.background = starDisplayColor(star, starColorMode).getStyle()
+    item.append(swatch, star.name)
+    return item
+  }))
+  selectionMenuDirection = direction
+  menu.style.left = '0px'
+  menu.style.top = '0px'
+  menu.style.maxHeight = ''
+  menu.hidden = false
+  // Hangs below the Previous selection button, right-aligned with it, where its tooltip appears.
+  const anchor = element('selection-back').getBoundingClientRect()
+  const top = anchor.bottom + 8
+  menu.style.maxHeight = `${window.innerHeight - top - 8}px`
+  menu.style.top = `${top}px`
+  menu.style.left = `${Math.max(8, anchor.right - menu.getBoundingClientRect().width)}px`
+  return true
 }
 
 function setSelectedAsOrigin(): void {
@@ -4936,7 +4994,6 @@ element('spaceship-clear').addEventListener('click', () => {
   spaceshipKeys.clear()
   setSpaceshipThrottle(0)
   applySpaceship()
-  renderSelection()
   setPanelOpen('spaceship', false)
   syncPanelLayout()
   focusToolbarButton('discover-toggle')
@@ -4946,7 +5003,6 @@ for (const [id, fromShip] of [['spaceship-visibility-selected', false], ['spaces
     if (spaceshipVisibility === fromShip) return
     spaceshipVisibility = fromShip
     applySpaceship()
-    renderSelection()
   }, { signal: events.signal })
 }
 for (const [id, brightness] of [['spaceship-brightness-realistic', 'realistic'], ['spaceship-brightness-capped', 'capped']] as const) {
@@ -4994,6 +5050,13 @@ function spaceshipKey(event: KeyboardEvent): SpaceshipKey | undefined {
   return SPACESHIP_KEYS[event.code as keyof typeof SPACESHIP_KEYS]
 }
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Shift') {
+    if (spaceship?.piloting && !spaceshipBoost) {
+      spaceshipBoost = true
+      applySpaceshipInput()
+    }
+    return
+  }
   const key = spaceship?.piloting ? spaceshipKey(event) : undefined
   if (!key) return
   event.preventDefault()
@@ -5002,12 +5065,17 @@ document.addEventListener('keydown', (event) => {
   applySpaceshipInput()
 }, { signal: events.signal })
 document.addEventListener('keyup', (event) => {
+  if (event.key === 'Shift' && spaceshipBoost) {
+    spaceshipBoost = false
+    return applySpaceshipInput()
+  }
   const key = SPACESHIP_KEYS[event.code as keyof typeof SPACESHIP_KEYS]
   if (key && spaceshipKeys.delete(key)) applySpaceshipInput()
 }, { signal: events.signal })
 window.addEventListener('blur', () => {
-  if (!spaceshipKeys.size) return
+  if (!spaceshipKeys.size && !spaceshipBoost) return
   spaceshipKeys.clear()
+  spaceshipBoost = false
   applySpaceshipInput()
 }, { signal: events.signal })
 // The touch throttle works like a held joystick: slide up from the touch point to fly forward, down to fly back.
@@ -5338,7 +5406,24 @@ element('paint-settings').append(...PAINT_SETTINGS.map((paintSetting) => {
     return button
   }))
   channels.append(Object.assign(document.createElement('span'), { textContent: 'Paints' }), channelGroup)
-  body.append(channels, ...('controls' in paintSetting ? paintSetting.controls : []).map(({ name, label: controlLabel, text }) => {
+  body.append(channels)
+  if ('ends' in paintSetting) {
+    const ends = document.createElement('div')
+    ends.className = 'range-heading paint-control'
+    const endGroup = document.createElement('span')
+    endGroup.className = 'unit-options graph-scale'
+    endGroup.setAttribute('role', 'group')
+    endGroup.setAttribute('aria-label', `${label} highlight`)
+    endGroup.append(...paintSetting.ends.map((end, index) => {
+      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: end })
+      button.dataset.paintEnd = index ? 'high' : 'low'
+      button.setAttribute('aria-pressed', String(index === 1))
+      return button
+    }))
+    ends.append(Object.assign(document.createElement('span'), { textContent: 'Highlight' }), endGroup)
+    body.append(ends)
+  }
+  body.append(...('controls' in paintSetting ? paintSetting.controls : []).map(({ name, label: controlLabel, text }) => {
     const control = document.createElement('div')
     control.className = 'range-filter paint-control'
     const input = Object.assign(document.createElement('input'), { id: `paint-${id}-${name}`, type: 'range', min: '0', max: '1', step: '0.01', value: String(DEFAULT_PAINT_CONTROLS[name]) })
@@ -5370,6 +5455,7 @@ function paintSettingParts(setting: HTMLElement) {
     missing: setting.querySelector<HTMLElement>('.paint-missing')!,
     scales: setting.querySelectorAll<HTMLButtonElement>('[data-paint-scale]'),
     channels: setting.querySelectorAll<HTMLButtonElement>('[data-paint-channel]'),
+    ends: setting.querySelectorAll<HTMLButtonElement>('[data-paint-end]'),
   }
 }
 element('paint-settings').addEventListener('click', (event) => resizeCard(element('paint-panel'), () => {
@@ -5382,6 +5468,13 @@ element('paint-settings').addEventListener('click', (event) => resizeCard(elemen
     if (button.dataset.paintScale === 'Linear') linearPaintSettings.add(parts.id)
     else linearPaintSettings.delete(parts.id)
     parts.scales.forEach((scale) => scale.setAttribute('aria-pressed', String(scale === button)))
+    paintVisible()
+    return
+  }
+  if (button instanceof HTMLElement && button.dataset.paintEnd) {
+    paintControls.set(parts.id, { ...paintControls.get(parts.id) ?? DEFAULT_PAINT_CONTROLS, reversed: button.dataset.paintEnd === 'low' })
+    parts.ends.forEach((end) => end.setAttribute('aria-pressed', String(end === button)))
+    showPaintLevel(parts, parts.level.valueAsNumber)
     paintVisible()
     return
   }
@@ -5404,13 +5497,17 @@ element('paint-settings').addEventListener('click', (event) => resizeCard(elemen
     if (expanded) paintVisible()
     return
   }
+  const wasPainting = paintSettings.size > 0
   if (!paintSettings.delete(parts.id)) {
     paintSettings.set(parts.id, parts.level.valueAsNumber)
     claimPaintChannels(parts.id)
   }
   showPaintState()
   setPaintCompact(paintSettings.size > 0)
-  paintVisible()
+  // Painting ignores Hide fainter objects, so starting or stopping it can change the objects on the map.
+  const toggledPainting = wasPainting !== paintSettings.size > 0
+  paintVisible(toggledPainting)
+  if (toggledPainting && hideFainterObjects) graphs?.refresh()
 }), { signal: events.signal })
 element('paint-settings').addEventListener('input', (event) => {
   const input = event.target
@@ -5452,6 +5549,7 @@ function showPaintState(): void {
 }
 /** Paints by the given settings and channels; settings left out are off at their default level. */
 function applyPaint(entries: readonly (readonly [PaintSettingId, number, (readonly PaintChannel[])?])[]): void {
+  const wasPainting = paintSettings.size > 0
   paintSettings.clear()
   linearPaintSettings.clear()
   paintControls.clear()
@@ -5465,6 +5563,7 @@ function applyPaint(entries: readonly (readonly [PaintSettingId, number, (readon
     const parts = paintSettingParts(setting)!
     const level = paintSettings.get(parts.id) ?? parts.initialLevel
     parts.scales.forEach((scale, index) => scale.setAttribute('aria-pressed', String(index === 0)))
+    parts.ends.forEach((end, index) => end.setAttribute('aria-pressed', String(index === 1)))
     parts.level.value = String(level)
     parts.controls.forEach(({ control, input }) => { input.value = String(DEFAULT_PAINT_CONTROLS[control.name]) })
     showPaintLevel(parts, level)
@@ -5472,6 +5571,7 @@ function applyPaint(entries: readonly (readonly [PaintSettingId, number, (readon
   showPaintState()
   setPaintCompact(paintSettings.size > 0)
   paintVisible(true)
+  if (hideFainterObjects && wasPainting !== paintSettings.size > 0) graphs?.refresh()
 }
 /** On mobile, a compact Paint card shows only the painting settings; the heading's button brings the others back. */
 function setPaintCompact(compact: boolean): void {
@@ -6166,6 +6266,7 @@ document.addEventListener('keydown', (event) => {
       return
     }
   }
+  if (!element('selection-history-menu').hidden && (event.key === 'Escape' || event.key === 'Tab')) closeSelectionMenu()
   if (event.key !== 'Escape') return
   // The browser closes an open popover, such as the observer's latitude map; the card beneath it stays.
   if (document.querySelector('.object-column-filter:popover-open')) return
@@ -6266,7 +6367,7 @@ element('constellation-grid').addEventListener('click', () => {
 for (const section of planetSections) {
   element(`planet-${section}-toggle`).addEventListener('click', () => showPlanetSection(section), { signal: events.signal })
 }
-for (const mode of ['origin', 'sun'] as const) {
+for (const mode of ['origin', 'neighborhood', 'sun'] as const) {
   element(`distance-reference-${mode}`).addEventListener('click', () => {
     distanceReference = mode
     refreshDistanceCard()
@@ -6338,8 +6439,33 @@ for (const frame of ['equatorial', 'galactic'] as const) {
     syncGridInputs()
   }, { signal: events.signal })
 }
-element('selection-back').addEventListener('click', () => navigateSelectionHistory('back'), { signal: events.signal })
-element('selection-forward').addEventListener('click', () => navigateSelectionHistory('forward'), { signal: events.signal })
+// On touch, the first press of a selection button lists every object in its direction; a second press steps once.
+let selectionMenuOpening = false
+for (const direction of ['back', 'forward'] as const) {
+  const button = element(`selection-${direction}`)
+  button.addEventListener('pointerdown', (event) => {
+    selectionMenuOpening = event.pointerType === 'touch' && selectionMenuDirection !== direction && openSelectionMenu(direction)
+    if (!selectionMenuOpening) closeSelectionMenu()
+  }, { signal: events.signal })
+  button.addEventListener('click', (event) => {
+    // Keyboard presses have no detail and always step.
+    if (selectionMenuOpening && event.detail > 0) return
+    navigateSelectionHistory(direction)
+  }, { signal: events.signal })
+}
+// Choosing an object retracts Next selection at once.
+element('selection-history-menu').addEventListener('click', (event) => {
+  const id = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-selection-id]')?.dataset.selectionId : undefined
+  const direction = selectionMenuDirection
+  if (!id || !direction) return
+  closeSelectionMenu()
+  element('selection-controls').setAttribute('data-dismissed', '')
+  closeToolbarFlyout()
+  navigateSelectionHistory(direction, id)
+}, { signal: events.signal })
+document.addEventListener('pointerdown', (event) => {
+  if (!(event.target instanceof Element && event.target.closest('#selection-history-menu, #selection-controls'))) closeSelectionMenu()
+}, { capture: true, signal: events.signal })
 element('set-origin').addEventListener('click', setSelectedAsOrigin, { signal: events.signal })
 element('set-sun-origin').addEventListener('click', () => setOrigin('sun'), { signal: events.signal })
 element('go-to-origin').addEventListener('click', () => {

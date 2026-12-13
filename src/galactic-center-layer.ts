@@ -13,6 +13,9 @@ const AU_PER_PC = 206264.806
 const ORBIT_SEGMENTS = 192
 // The orbits appear as the camera closes in on the black hole, and are fully drawn within a fifth of a parsec.
 const ORBIT_FADE_PC = [0.2, 1.5] as const
+// The black hole dims to a faint mark between a hundred parsecs and a few kiloparsecs, as from the Sun.
+const BLACK_HOLE_FADE_PC = [100, 3000] as const
+const DISTANT_BLACK_HOLE_OPACITY = 0.35
 
 export function decimalYear(date: Date): number {
   const year = date.getUTCFullYear()
@@ -287,8 +290,10 @@ export function createGalacticCenterLayer(raDeg: number, decDeg: number): Galact
       if (!blackHole.visible) return
       center.setFromMatrixPosition(group.matrixWorld)
       const distance = Math.max(1e-6, camera.position.distanceTo(center))
-      // Not to scale, like every map symbol: about 90 px across up close, shrinking to a 14 px mark from afar.
-      blackHoleMaterial.uniforms.radiusPx!.value = Math.min(44, Math.max(9, 24 * distance ** -0.22)) * pixelRatio
+      // Not to scale, like every map symbol: about 90 px across up close, shrinking to a 12 px mark from afar.
+      blackHoleMaterial.uniforms.radiusPx!.value = Math.min(44, Math.max(6, 24 * distance ** -0.22)) * pixelRatio
+      blackHoleMaterial.uniforms.opacity!.value = DISTANT_BLACK_HOLE_OPACITY
+        + (1 - DISTANT_BLACK_HOLE_OPACITY) * smooth(distance, BLACK_HOLE_FADE_PC)
       blackHoleMaterial.uniforms.viewport!.value = [width * pixelRatio, height * pixelRatio]
       // The flow is brighter on the side that moves toward the camera: it circles the sky's east–west axis, so that side
       // lies across the line of sight from it, and turns as the camera orbits.

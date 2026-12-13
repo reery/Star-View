@@ -104,4 +104,18 @@ describe('SelectionHistory', () => {
     expect(history.peekBack((id) => id !== 'catalog-only-star')).toBe('sun')
     expect(history.back((id) => id !== 'catalog-only-star')).toBe('sun')
   })
+
+  it('lists each direction nearest first and jumps to a listed object', () => {
+    const history = new SelectionHistory('sirius')
+    for (const id of ['sun', 'sirius', 'proxima', 'vega', 'barnard']) history.record(id)
+    history.back(available)
+    history.back(available)
+
+    expect(history.list('back', available)).toEqual(['sirius', 'sun'])
+    expect(history.list('forward', available)).toEqual(['vega', 'barnard'])
+    expect(history.back(available, 'sun')).toBe('sun')
+    expect(history.list('forward', available)).toEqual(['sirius', 'proxima', 'vega', 'barnard'])
+    expect(history.forward(available, 'vega')).toBe('vega')
+    expect(history.list('back', (id) => id !== 'sirius')).toEqual(['proxima', 'sun'])
+  })
 })

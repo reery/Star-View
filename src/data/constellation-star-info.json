@@ -4749,12 +4749,25 @@
     "msc-11456-6644": {
       "name": "Lambda Muscae",
       "wikipedia": "https://en.wikipedia.org/wiki/Lambda_Muscae",
-      "introduction": "is the tail of the Fly, a white star about 128 light-years away.",
+      "introduction": "is the tail of the Fly in Musca, a white star about 136 light-years away. It has two red-dwarf companions: one so close that only its pull on the primary gives it away, and one found in images.",
       "sections": [
         {
           "id": "1",
-          "title": "Two red-dwarf companions",
-          "text": "Two red dwarfs orbit the A-type primary, at about 1.65 and 6.4 AU."
+          "title": "A companion seen only by its pull",
+          "text": "Lambda Muscae A sways back and forth every 15 months, a wobble measured by both Hipparcos and Gaia. The star pulling it, Ab, is a red dwarf of about 0.4 solar masses, 1.65 AU away, a little farther than Mars is from the Sun. It is so faint that the VLTI interferometer could not see it in 2023.",
+          "source": {
+            "title": "Waisberg, Klein & Katz 2024, Research Notes of the AAS",
+            "url": "https://doi.org/10.3847/2515-5172/ad713a"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A second red dwarf, and an impostor",
+          "text": "A second red dwarf, C, appears in images taken with the VLT’s SPHERE camera and published in 2018, 6.4 AU from the primary. The faint star 32″ away that double-star catalogs list as Lambda Muscae B does not belong to the system: it lies far in the background.",
+          "source": {
+            "title": "Waisberg, Klein & Katz 2024, Research Notes of the AAS",
+            "url": "https://doi.org/10.3847/2515-5172/ad713a"
+          }
         }
       ]
     },

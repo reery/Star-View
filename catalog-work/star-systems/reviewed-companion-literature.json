@@ -35,7 +35,8 @@
     "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
     "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051",
     "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6",
-    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b"
+    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
+    "catalog-work/gaia-dr4/system-orbits-masses-20261210.csv": "00368041100dc5c49329aae72544c724b018d1e17336153aa7b847f2b58e80aa"
   },
   "objects": {
     "cns5-4975": {
@@ -4265,6 +4266,136 @@
       },
       "retainPreviousRecord": true,
       "note": "The luminosity is the Gaia DR4 value of the red supergiant; the hot companion adds a little light. The FLAME mass is not used for a supergiant, and published masses disagree: about 20 solar masses from the spectroscopic orbit, 2.5 from the late 1997 eclipse."
+    },
+    "hip-57363": {
+      "expectedName": "Lambda Mus Aa",
+      "systemId": "msc-11456-6644",
+      "component": "Aa",
+      "fields": {
+        "temperature_k": {
+          "value": 7908,
+          "status": "measured",
+          "quantity": "infrared-flux-method effective temperature",
+          "reference": "Blackwell & Lynas-Gray 1998; 1998A&AS..129..505B",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1998A%26AS..129..505B",
+          "section": "Infrared flux method temperature of HD 102249, as compiled by SIMBAD",
+          "alternativeMeasurements": [
+            {
+              "value": 7943,
+              "method": "SIMBAD compilation, 2003AJ....125.1598L, with log g 3.7"
+            },
+            {
+              "value": 7870,
+              "method": "SIMBAD compilation, 1995A&AS..110..553S"
+            },
+            {
+              "value": 7700,
+              "method": "MIST isochrone fit to the system's photometry (2024RNAAS...8..206W)"
+            }
+          ],
+          "replaces": {
+            "value": 7760.0
+          }
+        },
+        "radius_solar": {
+          "value": 3.749,
+          "status": "derived",
+          "reference": "Gaia DR3 5236306071562633344 and Blackwell & Lynas-Gray 1998",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1998A%26AS..129..505B",
+          "section": "Stefan-Boltzmann radius from the FLAME luminosity 49.51 and 7908 K",
+          "method": "Radius from luminosity and temperature, with a solar temperature of 5772 K",
+          "inputs": {
+            "luminosity_solar": 49.509903,
+            "temperature_k": 7908
+          },
+          "alternativeMeasurements": [
+            {
+              "value": 3.7273,
+              "method": "Gaia DR3 FLAME"
+            }
+          ],
+          "replaces": {
+            "value": 3.892917858
+          }
+        },
+        "mass_solar": {
+          "value": 2.2,
+          "uncertaintyMinus": 0.13,
+          "uncertaintyPlus": 0.14,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "Gaia DR4 5236306071562633344",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+          "section": "nss_masses_supp, ORBITAL_SB1_M1 with IsocLum_A0map: M1 2.204 (2.069-2.340)",
+          "scope": "Read from isochrones at the star's luminosity, not measured. The orbit then gives the mass of the unseen Ab.",
+          "alternativeMeasurements": [
+            {
+              "value": 2.28,
+              "method": "MIST isochrones (2024RNAAS...8..206W)"
+            },
+            {
+              "value": 2.5027,
+              "method": "Gaia DR4 FLAME"
+            }
+          ]
+        }
+      },
+      "withheldFields": {
+        "metallicity_dex": {
+          "expectedPrevious": -2.2295,
+          "reason": "Gaia DR3 GSP-Phot [M/H] of an astrometric binary with RUWE 3.7; Gaia DR4 GSP-Phot gives +0.74 for the same star. Neither describes the star."
+        }
+      },
+      "retainPreviousRecord": true,
+      "note": "Lambda Muscae A is a 7,900 K A star with an unseen 0.34 solar-mass companion, Ab, on a 466-day orbit. The temperature comes from the infrared flux method, which the faint companions barely affect. The masses are model values: the Gaia DR4 orbit gives 2.20 and 0.34 solar masses, Waisberg et al. 2024 2.28 and 0.43."
+    },
+    "msc-11456-6644-ab": {
+      "expectedName": "Lambda Mus Ab",
+      "systemId": "msc-11456-6644",
+      "component": "Ab",
+      "fields": {
+        "mass_solar": {
+          "value": 0.344,
+          "uncertaintyMinus": 0.035,
+          "uncertaintyPlus": 0.039,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "Gaia DR4 5236306071562633344",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+          "section": "nss_masses_supp, ORBITAL_SB1_M1 with IsocLum_A0map: M2 0.344 (0.309-0.383), from the combined astrometric and spectroscopic orbit",
+          "scope": "From the orbit of Aa and an isochrone mass of Aa, assuming Ab adds no light. Ab has not been seen.",
+          "alternativeMeasurements": [
+            {
+              "value": 0.43,
+              "method": "Gaia DR3 astrometric orbit with a MIST mass of 2.28 for Aa (2024RNAAS...8..206W)"
+            }
+          ]
+        }
+      },
+      "note": "Ab is a red dwarf found only through the wobble of Aa: VLTI/GRAVITY did not detect it in 2023, so it contributes under 1 percent of the K-band light."
+    },
+    "msc-11456-6644-b": {
+      "expectedName": "Lambda Mus C",
+      "systemId": "msc-11456-6644",
+      "component": "C",
+      "fields": {
+        "mass_solar": {
+          "value": 0.16,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "Waisberg, Klein & Katz 2024; 2024RNAAS...8..206W",
+          "sourceUrl": "https://doi.org/10.3847/2515-5172/ad713a",
+          "section": "M dwarf companion at a projected 153 mas (6.4 au), found with VLT/SPHERE by Asensio-Torres et al. 2018",
+          "scope": "Estimated from its infrared brightness with evolutionary models at the system's age, not measured.",
+          "alternativeMeasurements": [
+            {
+              "value": 0.134,
+              "method": "About 140 Jupiter masses, Asensio-Torres et al. 2018 (2018A&A...619A..43A), as listed by the Multiple Star Catalog"
+            }
+          ]
+        }
+      },
+      "note": "C is an M4 dwarf imaged 0.15 arcsec from Lambda Muscae A, 8.4 magnitudes fainter in the H band. The star 32 arcsec away that WDS lists as B is a background star."
     }
   },
   "sourceReviews": {

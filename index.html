@@ -736,6 +736,7 @@
                 <h2 id="distance-heading">Distance</h2>
                 <div class="distance-reference-buttons" role="group" aria-label="Distance reference">
                   <button id="distance-reference-origin" class="object-section-button distance-reference-button" type="button" aria-pressed="false" hidden>from Sun</button>
+                  <button id="distance-reference-neighborhood" class="object-section-button distance-reference-button" type="button" aria-pressed="false" hidden>from Sun</button>
                   <button id="distance-reference-sun" class="object-section-button distance-reference-button" type="button" aria-pressed="true">from Sun</button>
                 </div>
                 <button id="distance-lock" class="panel-lock" type="button" aria-label="Keep Distance open" aria-pressed="false"><span id="distance-lock-icon"></span></button>
@@ -1074,7 +1075,7 @@
                     <span id="object-distance-steps" class="sr-only">Distance steps above 100 light-years are 150, 200, 300, 500, 1000, 1500, 2000, 3000, 5000 and 10000 light-years, then Infinite, which shows objects at every distance.</span>
                   </div>
                   <div class="range-filter">
-                    <div class="range-heading"><label for="magnitude-limit"><span class="mass-metric-help">V magnitude limit</span></label><span id="magnitude-limit-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">The faintest brightness in visible light, as seen from the “Visibility from” object. Lower numbers are brighter, and fainter objects are dimmed. Nebulae, molecular clouds and bubbles have no single magnitude, so the limit leaves them alone.</span><output id="magnitude-limit-value" for="magnitude-limit">15</output></div>
+                    <div class="range-heading"><label for="magnitude-limit"><span class="mass-metric-help">V magnitude limit</span></label><span id="magnitude-limit-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">The faintest brightness in visible light, as seen from the “Visibility from” object. Lower numbers are brighter, and fainter objects are dimmed. Nebulae, molecular clouds and bubbles have no single magnitude, so the limit leaves them alone. Paint ignores the limit.</span><output id="magnitude-limit-value" for="magnitude-limit">15</output></div>
                     <input id="magnitude-limit" type="range" min="0" max="30" step="0.5" value="15" aria-describedby="magnitude-limit-guides magnitude-limit-tooltip">
                     <div id="magnitude-limit-markers" class="range-markers magnitude-limit-markers" aria-hidden="true"></div>
                     <span id="magnitude-limit-guides" class="sr-only"></span>
@@ -1083,7 +1084,7 @@
                   <label class="filter-toggle" for="hide-fainter-objects">
                     <span class="mass-metric-help">Hide fainter objects</span>
                     <span class="switch-control"><input id="hide-fainter-objects" type="checkbox" role="switch" aria-describedby="hide-fainter-objects-tooltip"><span class="switch-track" aria-hidden="true"></span></span>
-                  </label><span id="hide-fainter-objects-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Removes objects fainter than the V magnitude limit from the map, instead of dimming them. The Objects list still shows them.</span>
+                  </label><span id="hide-fainter-objects-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Removes objects fainter than the V magnitude limit from the map, instead of dimming them. The Objects list still shows them. Paint ignores this setting.</span>
                 </div>
               </section>
               <section id="objects-panel" class="dock-card catalog" aria-labelledby="catalog-heading" hidden>
@@ -1289,7 +1290,7 @@
                   <h2 id="spaceship-heading">Spaceship</h2>
                   <button id="spaceship-clear" class="panel-lock" type="button" aria-label="Clear spaceship" title="Clear spaceship"><span id="spaceship-clear-icon"></span></button>
                   <button id="spaceship-help" class="panel-lock" type="button" aria-label="Flight controls"><span id="spaceship-help-icon"></span></button>
-                  <div id="spaceship-help-tooltip" class="tooltip mass-metric-tooltip" role="tooltip"><div class="spaceship-help"><div id="spaceship-keys" class="spaceship-keys" aria-hidden="true"><span class="spaceship-key" data-key="q"><kbd>Q</kbd><span id="spaceship-key-q-icon"></span></span><span class="spaceship-key" data-key="w"><kbd>W</kbd><span id="spaceship-key-w-icon"></span></span><span class="spaceship-key" data-key="e"><kbd>E</kbd><span id="spaceship-key-e-icon"></span></span><span class="spaceship-key" data-key="a"><kbd>A</kbd><span id="spaceship-key-a-icon"></span></span><span class="spaceship-key" data-key="s"><kbd>S</kbd><span id="spaceship-key-s-icon"></span></span><span class="spaceship-key" data-key="d"><kbd>D</kbd><span id="spaceship-key-d-icon"></span></span></div><p class="spaceship-help-keys">W and S fly forward and back, A and D slide sideways, Q and E turn.</p><p class="spaceship-help-touch">Hold the throttle pad and slide up to fly forward, down to fly back.</p><p>Drag the view to look around. The navball’s ring points to the selected object.</p></div></div>
+                  <div id="spaceship-help-tooltip" class="tooltip mass-metric-tooltip" role="tooltip"><div class="spaceship-help"><div id="spaceship-keys" class="spaceship-keys" aria-hidden="true"><span class="spaceship-key" data-key="q"><kbd>Q</kbd><span id="spaceship-key-q-icon"></span></span><span class="spaceship-key" data-key="w"><kbd>W</kbd><span id="spaceship-key-w-icon"></span></span><span class="spaceship-key" data-key="e"><kbd>E</kbd><span id="spaceship-key-e-icon"></span></span><span class="spaceship-key" data-key="a"><kbd>A</kbd><span id="spaceship-key-a-icon"></span></span><span class="spaceship-key" data-key="s"><kbd>S</kbd><span id="spaceship-key-s-icon"></span></span><span class="spaceship-key" data-key="d"><kbd>D</kbd><span id="spaceship-key-d-icon"></span></span></div><p class="spaceship-help-keys">W and S fly forward and back, A and D slide sideways, Q and E turn. Hold Shift to fly at twice the top speed.</p><p class="spaceship-help-touch">Hold the throttle pad and slide up to fly forward, down to fly back.</p></div></div>
                   <button id="spaceship-close" class="panel-lock" type="button" aria-label="Close spaceship card"><span id="spaceship-close-icon"></span></button>
                 </div>
                 <div class="spaceship-body">
@@ -1489,6 +1490,9 @@
       <button id="tools-menu-orbit" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-orbit-icon"></span>Binary star orbit</button>
       <button id="tools-menu-telescope" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-telescope-icon"></span>Telescope and eyepiece</button>
       <button id="tools-menu-builder" class="scene-context-item tools-menu-item" type="button" role="menuitem" tabindex="-1"><span id="tools-menu-builder-icon"></span>Star builder</button>
+    </div>
+    <div id="selection-history-menu" class="saved-view-context-menu selection-history-menu" role="menu" aria-labelledby="selection-history-menu-title" data-toolbar-menu hidden>
+      <p id="selection-history-menu-title" class="tools-menu-title"></p>
     </div>
     <div id="scene-context-backdrop" class="saved-view-context-backdrop" aria-hidden="true" hidden></div>
     <div id="scene-context-menu" class="saved-view-context-menu" role="menu" aria-label="Object actions" tabindex="-1" hidden>
