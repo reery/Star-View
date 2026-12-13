@@ -5,7 +5,8 @@
   "inputSha256": {
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
     "catalog-work/star-systems/literature-components/49-lib-20261106-selected.json": "9cc3d5902f04b0f680a35ba717b4605a4ff0cc4433c8b712f4c95122615c5acb",
-    "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c"
+    "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
+    "catalog-work/gaia-dr4/system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062"
   },
   "orbits": [
     {
@@ -234,6 +235,45 @@
         "reference": "Waisberg & Katz 2026, RNAAS 10, 345; doi:10.3847/2515-5172/aec2dd",
         "sourceUrl": "https://iopscience.iop.org/article/10.3847/2515-5172/aec2dd"
       }
+    },
+    {
+      "systemId": "msc-11456-6644",
+      "primary": "Aa",
+      "secondary": "Ab",
+      "primaryIds": [
+        "hip-57363"
+      ],
+      "secondaryIds": [
+        "msc-11456-6644-ab"
+      ],
+      "periodYears": 1.275174106652557,
+      "semiMajorAxisAu": null,
+      "eccentricity": 0.2551188708316488,
+      "inclinationDeg": 146.5865937275631,
+      "nodeDeg": 178.0616551814915,
+      "argumentDeg": 93.48049064342996,
+      "periastronEpoch": null,
+      "epochKind": null,
+      "grade": 9,
+      "catalog": "Gaia DR4 NSS",
+      "reference": "Gaia DR4 nss_multiple_orbits_supp, OrbitalAlternativeJerk, source 5236306071562633344",
+      "sourceUrl": "https://gea.esac.esa.int/archive/",
+      "nodeAmbiguous": true,
+      "argumentComponent": "Aa",
+      "scope": "Astrometric orbit of the light centre of Aa, fitted with an extra acceleration term. It supersedes the Hipparcos orbit (452.5 days), which Gaia's 66 months of data constrain far better. The DR4 single-lined orbit gives 468.1 +/- 4.7 days, e = 0.13 +/- 0.07, and the DR3 astrometric orbit 474.2 days, e = 0.38.",
+      "uncertainties": {
+        "periodDays": 0.7938734,
+        "eccentricity": 0.031955026,
+        "inclinationDeg": 2.4006383,
+        "nodeDeg": 3.7280576,
+        "argumentDeg": 6.6667
+      },
+      "uncertaintyConvention": "1 sigma",
+      "photocenterAxisMas": 5.765151415859929,
+      "velocitySemiAmplitudesKms": [
+        2.864595983697084,
+        null
+      ]
     }
   ]
 }

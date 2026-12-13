@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 from catalog_sources import gaia_dr4
 from catalog_sources.adapters import flame_age_truncated
-from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, reviewed_physical, select_spectroscopy, spectroscopy_index
+from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, retired_gaia_values, reviewed_physical, select_spectroscopy, spectroscopy_index
 from catalog_sources.shared_objects import adopt_shared_objects, reviewed_objects
 from catalog_sources.overlay_companions import expand_overlay
 from catalog_sources.solar import adopt_solar_reference, solar_provenance
@@ -543,6 +543,10 @@ def enrich_physical(row, source, distance):
             del gaia_values[field]
             status = "superseded-by-spectroscopy" if field in superseded else "withheld-gaia-metallicity"
             observations.extend({**observation, "status": status} for observation in gaia_observations if observation["field"] == field)
+    # A reviewed retirement removes a wrong Gaia value (Lambda Mus's GSP-Phot [M/H] of -2.23).
+    for field in [field for field, value in gaia_values.items() if (row["id"], field, float(value)) in retired_gaia_values()]:
+        del gaia_values[field]
+        observations.extend({**observation, "status": "retired-by-review"} for observation in gaia_observations if observation["field"] == field)
     for field, value in gaia_values.items():
         if not row[field]:
             row[field] = value

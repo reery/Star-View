@@ -155,6 +155,8 @@ export type MotionYears = typeof MOTION_YEAR_OPTIONS[number]
 export const SIMULATION_YEAR_LIMIT = 500_000
 /** The faintest a boosted source outside visible light is drawn: a clearly visible star. */
 const BAND_BOOST_MAGNITUDE = 3
+/** The faintest V magnitude limit; painting uses it, so painted objects are never dimmed as fainter than the limit. */
+const MAX_MAGNITUDE_LIMIT = 30
 /** Highlight faint objects rings points fainter than this, about the naked-eye limit, even where the magnitude limit allows more. */
 const FAINT_RING_MAGNITUDE = 7
 /** The faintest a boosted nebula outside visible light is drawn: the exposure of about 22 mag/arcsec², a clearly visible glow. */
@@ -976,6 +978,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const spaceshipDirection = new Vector3()
   const selectedDirection = new Vector3()
   let spaceshipFlying = false
+  /** Whether brightness is rated from the ship: only while piloting, so a parked ship leaves the normal camera's light. */
   let spaceshipVisibility = false
   let spaceshipBrightness: SpaceshipBrightness = 'realistic'
   /** Stars bright enough to adapt the eye while realistic ship brightness is on. */
@@ -1352,8 +1355,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return observerPoint() ?? pickable[visibilityBaseIndex]!.position
   }
 
-  /** Realistic ship brightness also applies to a free point, which views the map like a ship, and to a close camera. */
-  const starGlareActive = () => (observerPoint() !== null || closeGlare > 0) && spaceshipBrightness === 'realistic'
+  /** The ship's brightness choice also applies to a free point, which views the map like a ship; a close camera always glares. */
+  const starGlareActive = () => observerPoint() !== null ? spaceshipBrightness === 'realistic' : closeGlare > 0
 
   function syncStarGlare(): void {
     const glare = !starGlareActive() ? 0 : observerPoint() ? 1 : closeGlare
@@ -1814,7 +1817,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const boosted = wavelengthBoost && wavelengthBand !== 'visible' && bandShown[index] === 1 && Number.isFinite(apparentMagnitudes[index]!)
       const magnitude = boosted ? Math.min(apparentMagnitudes[index]!, BAND_BOOST_MAGNITUDE) : apparentMagnitudes[index]!
       const visibilityTier = sharesBasePlace(index, visibilityBase) ? 'base'
-        : mapVisibilityTier(star, visibilityBase, selectedId, stars[referenceIndex]!.id, magnitude, magnitudeLimit)
+        : mapVisibilityTier(star, visibilityBase, selectedId, stars[referenceIndex]!.id, magnitude, starPaints ? MAX_MAGNITUDE_LIMIT : magnitudeLimit)
       const tier = boosted && visibilityTier === 'background' ? 'eligible' : visibilityTier
       const pinned = originAlwaysVisible && index === referenceIndex
       const visible = pinned || isObjectMapVisible(
@@ -1830,7 +1833,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         && (bandShown[index] === 1 || index === selectedIndex || index === referenceIndex)
       tiers[index] = tier
       // Compact objects have no meaningful visual magnitude, so hiding fainter objects keeps them, as it keeps ringed objects.
-      mapVisible[index] = visible && (pinned || !(hideFainterObjects && tier === 'background' && !isCompactObject(star) && !ringPredicate?.(star))) ? 1 : 0
+      mapVisible[index] = visible && (pinned || !(hideFainterObjects && !starPaints && tier === 'background' && !isCompactObject(star) && !ringPredicate?.(star))) ? 1 : 0
       // Painted magnitudes size every object, independent of distance.
       const paintedMagnitude = paintAt(index)?.magnitude
       // A star is not seen in its own sky, so from afar the visibility base never shines with its absolute magnitude,
@@ -3673,7 +3676,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     },
     setVisibility(observerId, limit, hideFainter) {
       const base = starsById.get(observerId)?.star
-      if (!base || !Number.isFinite(limit) || limit < 0 || limit > 30) return
+      if (!base || !Number.isFinite(limit) || limit < 0 || limit > MAX_MAGNITUDE_LIMIT) return
       if (base === visibilityBaseStar && limit === magnitudeLimit && hideFainter === hideFainterObjects) return
       visibilityBaseStar = base
       visibilityBaseIndex = starsById.get(observerId)!.index
@@ -3728,8 +3731,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         spaceshipLabels = labels
         ordinaryLayoutDirty = true
       }
-      const visibilityChanged = (next !== null && visibilityFromShip) !== (spaceship !== null && spaceshipVisibility)
-      spaceshipVisibility = visibilityFromShip
+      const fromShip = next?.piloting === true && visibilityFromShip
+      const visibilityChanged = fromShip !== (spaceship !== null && spaceshipVisibility)
+      spaceshipVisibility = fromShip
       spaceshipBrightness = brightness
       const previous = spaceship
       const wasCockpit = spaceshipCockpit
@@ -3756,7 +3760,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       updateSpaceshipModel()
       syncStarGlare()
       if (visibilityChanged) {
-        if (next && visibilityFromShip) syncObserverPoint(performance.now())
+        if (fromShip) syncObserverPoint(performance.now())
         updatePresentation()
       }
       container.dataset.spaceship = next ? next.piloting ? 'piloting' : 'parked' : 'off'

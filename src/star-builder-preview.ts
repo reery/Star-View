@@ -1,14 +1,15 @@
 import { temperatureToColor } from './astronomy'
+import { clamp } from './math'
 import { seededRandom } from './nebula-layer'
 
-const SIZE = 512
-const RADIUS = 166
+const SIZE = 660
+const RADIUS = 162
+const HALO_RADIUS = 2.02
 
-/** A reusable light map. Project the texture onto a sphere so the granules get
- * foreshortened towards the limb. The halo and magnetic loops are illustrative. */
-function photosphere(seed: number) {
+/** Cache surface detail and the soft halo together so slider changes only recolor the map. */
+function photosphere(seed: number, rotation: number) {
   const random = seededRandom(seed)
-  const field = Float32Array.from({ length: 256 ** 2 }, () => random() - 0.5)
+  const field = Float32Array.from({ length: 256 ** 2 }, () => random() * 2 - 1)
   function noise(x: number, y: number) {
     const i = Math.floor(x), j = Math.floor(y)
     const a = x - i, b = y - j
@@ -18,26 +19,42 @@ function photosphere(seed: number) {
       + (field[s + p]! * (1 - u) + field[s + q]! * u) * v
   }
 
+  function turbulence(x: number, y: number, octaves: number) {
+    let value = 0, weight = 0.54
+    for (let i = 0; i < octaves; i++) {
+      value += noise(x, y) * weight
+      // Rotate each finer layer to break up the noise grid.
+      const nextX = 1.72 * x + 1.14 * y
+      y = -1.14 * x + 1.72 * y
+      x = nextX
+      weight *= 0.6
+    }
+    return value
+  }
+
   const light = new Uint8ClampedArray(SIZE * SIZE)
   for (let i = 0; i < light.length; i++) {
     const x = (i % SIZE - SIZE / 2 + 0.5) / RADIUS
     const y = (Math.floor(i / SIZE) - SIZE / 2 + 0.5) / RADIUS
     const r = Math.sqrt(x * x + y * y)
+    if (r > HALO_RADIUS) continue
     const grain = random() - 0.5
     if (r <= 1) {
       const depth = Math.sqrt(1 - r * r)
-      const scale = 2 / (1 + depth)
-      const u = x * scale + 0.075 * noise(11 * x, 11 * y)
-      const v = y * scale + 0.075 * noise(11 * y, -11 * x)
-      const patches = noise(u * 5, v * 5) + 0.55 * noise(u * 15, v * 15)
-      const cells = noise(u * 39, v * 39) + 0.65 * noise(u * 85, v * 85)
-      const spots = Math.max(0, -patches - 0.53 + cells * 0.11)
-      light[i] = (0.39 + 0.61 * depth) * (211 + 49 * patches + 64 * cells + 35 * grain - 770 * spots)
+      const scale = 1.42 / (0.42 + depth)
+      const u = x * scale, v = y * scale
+      const patches = turbulence(4 * u, 4 * v, 4)
+      const filaments = turbulence(15 * u, 15 * v, 4)
+      const cells = noise(116 * u + 1.6 * filaments, 116 * v + 2 * patches) * 0.7 + grain * 0.8
+      light[i] = 188 + 57 * depth + 6 * patches + 7 * cells + 10 * filaments
     } else {
       const h = r - 1
-      const angle = Math.atan2(y, x) + h * noise(x * 3, y * 3)
-      const rays = noise(angle * 27, h * 5) + noise(angle * 150, h * 12) * 0.6
-      light[i] = (82 * Math.exp(-h * 39) + 33 * Math.exp(-h * 8)) * (1 + rays + grain * 0.45)
+      const fade = clamp((HALO_RADIUS - r) * 2.5, 0, 1)
+      const angle = Math.atan2(y, x) + rotation + 0.15 * h * noise(4 * x, 4 * y)
+      const rays = turbulence(13 * angle, h * 2, 5)
+      const wisps = noise(150 * angle, h * 3) + 0.43 * noise(320 * angle, h * 7)
+      const glow = 115 * Math.exp(-h * 4.5) + 63 * Math.exp(-h * 24) + 16 * Math.exp(-h * 2)
+      light[i] = glow * fade * (1 + 0.04 * wisps + 0.09 * rays)
     }
   }
 
@@ -54,30 +71,14 @@ function photosphere(seed: number) {
     // Keep the bright granules near white and saturate the cooler, darker limb.
     const [red, green, blue] = [16, 8, 0].map((shift) => ((rgb >> shift) & 255) / 255) as [number, number, number]
     for (let k = 0; k < 256; k++) {
-      const power = 3.6 - k / 82
-      const tone = (channel: number) => Math.min(255, Math.round(1.27 * k * channel ** power))
+      const intensity = k / 255
+      const power = 3.2 - 2.75 * intensity
+      const tone = (channel: number) => Math.round(Math.min(1, intensity * 1.15 * (0.97 * channel + 0.03) ** power) * 255)
       // ImageData holds RGBA bytes, so a little-endian word reads ABGR.
       palette[k] = 0xff000000 | (tone(blue) << 16) | (tone(green) << 8) | tone(red)
     }
     for (let i = 0; i < light.length; i++) packed[i] = palette[light[i]!]!
     ctx.putImageData(pixels, 0, 0)
-    const loop = seededRandom(seed)
-    ctx.save()
-    ctx.translate(SIZE / 2, SIZE / 2)
-    ctx.globalCompositeOperation = 'lighter'
-    ctx.strokeStyle = temperatureToColor(kelvin, 'exaggerated').getStyle()
-    ctx.globalAlpha = 0.1
-    for (let j = 0; j < 12; j++) {
-      ctx.rotate(loop() * 6.28)
-      const width = 4 + loop() * 16, height = width * (0.6 + loop() * 1.8)
-      for (let k = 0; k < 16; k++) {
-        ctx.beginPath()
-        ctx.moveTo(-width * loop(), -RADIUS + 4)
-        ctx.bezierCurveTo(-width, -RADIUS - height * loop(), width, -RADIUS - height, width * loop(), -RADIUS + 4)
-        ctx.stroke()
-      }
-    }
-    ctx.restore()
     return canvas
   }
 }
@@ -89,36 +90,45 @@ export function starPreview(host: HTMLElement) {
   const ctx = canvas.getContext('2d')!
   const { width, height } = canvas
   const middle = height / 2
-  const built = photosphere(42), reference = photosphere(91)
+  const built = photosphere(42, -0.25), reference = photosphere(91, 1.55)
   const sky = Object.assign(document.createElement('canvas'), { width, height })
   const background = sky.getContext('2d')!
   background.fillStyle = '#060910'
   background.fillRect(0, 0, width, height)
-  const random = seededRandom(12)
-  for (let i = 0; i < 420; i++) {
-    background.fillStyle = `rgba(200,218,255,${random() * 0.68})`
+  const random = seededRandom(17)
+  for (let i = 0; i < width * height / 2300; i++) {
+    const x = random() * width, y = random() * height
+    background.fillStyle = `rgba(200,218,255,${0.08 + random() * 0.4})`
     background.beginPath()
-    background.arc(random() * width, random() * height, random() ** 3 * 1.5 + 0.3, 0, 2 * Math.PI)
+    background.arc(x, y, 0.4 + random() ** 4 * 1.25, 0, 2 * Math.PI)
     background.fill()
   }
+  ctx.imageSmoothingQuality = 'high'
+  const fade = ctx.createLinearGradient(0, 0, 0, height)
+  fade.addColorStop(0, '#060910')
+  fade.addColorStop(0.14, '#06091000')
+  fade.addColorStop(0.86, '#06091000')
+  fade.addColorStop(1, '#060910')
 
   type Disk = { radius: number; temperature: number }
   return (star: Disk, other?: Disk) => {
     ctx.drawImage(sky, 0, 0)
-    ctx.globalCompositeOperation = 'lighter'
-    const scale = (other ? 163 : 188) / Math.max(star.radius, other?.radius ?? 0)
+    const scale = (other ? 149 : 159) / Math.max(star.radius, other?.radius ?? 0)
     function disk(body: Disk, x: number, texture: HTMLCanvasElement) {
       const radius = scale * body.radius
       const size = radius * SIZE / RADIUS
-      const bloom = ctx.createRadialGradient(x, middle, radius, x, middle, radius * 2.4)
-      bloom.addColorStop(0, '#' + temperatureToColor(body.temperature, 'exaggerated').getHexString() + '50')
-      bloom.addColorStop(1, 'transparent')
-      ctx.fillStyle = bloom
-      ctx.fillRect(x - radius * 2.4, middle - radius * 2.4, radius * 4.8, radius * 4.8)
+      // Hide background stars behind the disk, keeping them visible through the halo.
+      ctx.beginPath()
+      ctx.arc(x, middle, radius, 0, 2 * Math.PI)
+      ctx.fillStyle = 'black'
+      ctx.fill()
+      ctx.globalCompositeOperation = 'lighter'
       ctx.drawImage(texture, x - size / 2, middle - size / 2, size, size)
+      ctx.globalCompositeOperation = 'source-over'
     }
     disk(star, other ? width / 4 : width / 2, built(star.temperature))
     if (other) disk(other, width * 3 / 4, reference(other.temperature))
-    ctx.globalCompositeOperation = 'source-over'
+    ctx.fillStyle = fade
+    ctx.fillRect(0, 0, width, height)
   }
 }

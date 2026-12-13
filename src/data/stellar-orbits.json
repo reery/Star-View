@@ -17038,28 +17038,43 @@
       "name": "Lambda Mus",
       "orbits": [
         {
-          "periodYears": 1.2388881587953455,
-          "eccentricity": 0.2986,
-          "inclinationDeg": 134.01,
-          "nodeDeg": 29.42,
-          "argumentDeg": 251.46,
-          "periastronEpoch": 48295.2344,
-          "epochKind": "JD \u2212 2400000",
-          "grade": 9.0,
-          "reference": "HIP1997d",
-          "catalog": "ORB6",
-          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
-          "nodeAmbiguous": true,
-          "argumentComponent": "Ab",
+          "systemId": "msc-11456-6644",
+          "primary": "Aa",
+          "secondary": "Ab",
           "primaryIds": [
             "hip-57363"
           ],
           "secondaryIds": [
             "msc-11456-6644-ab"
           ],
-          "primary": "Aa",
-          "secondary": "Ab",
+          "periodYears": 1.275174106652557,
           "semiMajorAxisAu": null,
+          "eccentricity": 0.2551188708316488,
+          "inclinationDeg": 146.5865937275631,
+          "nodeDeg": 178.0616551814915,
+          "argumentDeg": 93.48049064342996,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": 9,
+          "catalog": "Gaia DR4 NSS",
+          "reference": "Gaia DR4 nss_multiple_orbits_supp, OrbitalAlternativeJerk, source 5236306071562633344",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "nodeAmbiguous": true,
+          "argumentComponent": "Aa",
+          "scope": "Astrometric orbit of the light centre of Aa, fitted with an extra acceleration term. It supersedes the Hipparcos orbit (452.5 days), which Gaia's 66 months of data constrain far better. The DR4 single-lined orbit gives 468.1 +/- 4.7 days, e = 0.13 +/- 0.07, and the DR3 astrometric orbit 474.2 days, e = 0.38.",
+          "uncertainties": {
+            "periodDays": 0.7938734,
+            "eccentricity": 0.031955026,
+            "inclinationDeg": 2.4006383,
+            "nodeDeg": 3.7280576,
+            "argumentDeg": 6.6667
+          },
+          "uncertaintyConvention": "1 sigma",
+          "photocenterAxisMas": 5.765151415859929,
+          "velocitySemiAmplitudesKms": [
+            2.864595983697084,
+            null
+          ],
           "axisDerivation": null,
           "id": "msc-11456-6644-0"
         }

@@ -348,18 +348,17 @@ def consistent_spectroscopy(observations, column, spectral_type=None, bounds=Non
 
 
 @cache
-def retired_gaia_ages():
+def retired_gaia_values():
     ledger = json.loads((ROOT / "catalog-work/reviewed-data-retirements.json").read_text())
-    return {(entry["id"], float(entry["expectedPrevious"])) for entry in ledger["retirements"]
-            if entry["field"] == "age_gyr" and entry.get("sourceId") == "gaia-dr3"}
+    return {(entry["id"], entry["field"], float(entry["expectedPrevious"])) for entry in ledger["retirements"]
+            if entry.get("sourceId") == "gaia-dr3"}
 
 
 def catalog_gaia_physical(record, identifier):
-    """Apply exact age retirements before building catalog rows or provenance."""
+    """Apply exact Gaia DR3 retirements (a FLAME age, a GSP-Phot [M/H]) before building catalog rows or provenance."""
     physical = eligible_gaia_physical(record)
-    age = physical.get("age_gyr")
-    if age is not None and (identifier, age.value) in retired_gaia_ages():
-        del physical["age_gyr"]
+    for field in [field for field, observation in physical.items() if (identifier, field, observation.value) in retired_gaia_values()]:
+        del physical[field]
     return physical
 
 

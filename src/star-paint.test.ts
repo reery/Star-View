@@ -123,6 +123,15 @@ describe('star paint', () => {
       expect([poor, rich, { ...sun, metallicity_dex: null, radius_solar: null }].map((star) => fitted.painter(star).color!.getHexString())).toEqual(['333333', 'ffffff', '333333'])
     }
     expect(starPainter(new Map([['metallicity', 0.5]]), [poor, rich])!.legends.get('metallicity')!.bounds).toEqual(['−1.5 dex', '+0.3 dex'])
+    // Reversed, the low end brightens and objects without a value stay darkest, ranked or linear.
+    const reversed = new Map([['metallicity', { ...DEFAULT_PAINT_CONTROLS, reversed: true }]] as const)
+    for (const linear of [new Set<'metallicity'>(), new Set(['metallicity'] as const)]) {
+      const fitted = starPainter(new Map([['metallicity', 0.5]]), [poor, rich], linear, reversed)!
+      const [low, high, missing] = [poor, rich, { ...sun, metallicity_dex: null }].map((star) => fitted.painter(star).color!.r)
+      expect(low).toBeGreaterThan(high!)
+      expect(missing).toBeLessThanOrEqual(high!)
+    }
+    expect(PAINT_SETTINGS.find((setting) => setting.id === 'metallicity')!.gradient(0.5, { ...DEFAULT_PAINT_CONTROLS, reversed: true })).toMatch(/^linear-gradient\(270deg/)
     expect(starPainter(new Map([['radius', 0.5]]), [poor], new Set(['radius']))!.legends.get('radius')!.bounds).toEqual(['0.01 R☉', '1,000 R☉'])
   })
 

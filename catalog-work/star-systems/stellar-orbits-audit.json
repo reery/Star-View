@@ -20,7 +20,7 @@
     },
     {
       "url": "https://arxiv.org/html/2603.17011",
-      "sha256": "fe61386ff5366fcc4299a1e14e8a1e7a05195cfec26703d18cf86f1cd1ef52a4",
+      "sha256": "670b791e651a83052d7aa1f5a44c0ac57092cca3d7169c07fb29fc298bd05654",
       "frozenInput": "catalog-work/star-systems/reviewed-constellation-orbits.json",
       "retrievedOn": "2026-10-19"
     }
@@ -33,11 +33,11 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "ba28df6ff8c170222ce1b876f45eb4436d3a545af9057822cbbf08916ebe1ae8"
+      "sha256": "8ee795ea595cdeba2a888ab1e0ae65ade945420ac266c8d936c7802390a79c7f"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "5cde5995f3ef7286a3fe041c38c8fd4dc875c9d28fb62065245db639adde29fa"
+      "sha256": "48d7888d2263dff0a91c1281bd21488869da116fe41f3b87cc4e0efe5586eb52"
     }
   ],
   "systemsReviewed": 1668,
@@ -2719,6 +2719,35 @@
         ],
         "primary": "A",
         "secondary": "B",
+        "axisDerivation": null
+      }
+    },
+    {
+      "systemId": "msc-11456-6644",
+      "adoptedReference": "Gaia DR4 nss_multiple_orbits_supp, OrbitalAlternativeJerk, source 5236306071562633344",
+      "retainedSolution": {
+        "periodYears": 1.2388881587953455,
+        "eccentricity": 0.2986,
+        "inclinationDeg": 134.01,
+        "nodeDeg": 29.42,
+        "argumentDeg": 251.46,
+        "periastronEpoch": 48295.2344,
+        "epochKind": "JD \u2212 2400000",
+        "grade": 9.0,
+        "reference": "HIP1997d",
+        "catalog": "ORB6",
+        "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
+        "nodeAmbiguous": true,
+        "argumentComponent": "Ab",
+        "primaryIds": [
+          "hip-57363"
+        ],
+        "secondaryIds": [
+          "msc-11456-6644-ab"
+        ],
+        "primary": "Aa",
+        "secondary": "Ab",
+        "semiMajorAxisAu": null,
         "axisDerivation": null
       }
     }

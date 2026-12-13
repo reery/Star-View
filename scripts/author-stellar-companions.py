@@ -133,6 +133,22 @@ def individual_source(source, label):
         and len(re.split(r"\++(?=\s*(?:[OBAFGKMLTY]|D[A-Z]|W[CN]))", source["sp_type"])) == 1
 
 
+def optical_wds_source(source, root, rows, label):
+    """A SIMBAD "WDS J...X" star that cannot be MSC's component X: SIMBAD can keep the letter for an older optical
+    companion (Lambda Mus B is MSC's 0.155" M dwarf, SIMBAD's HJ 4471B a background star 32" away at 1.19 mas).
+    Both its parallax and its distance from the primary must contradict MSC."""
+    parallax, system = number(source["plx_value"]), number(root[3])
+    separations = [number(row[7]) / (1000 if row[8] == "m" else 1) for row in rows if label in row[1:3] and row[8] in ("m", '"') and number(row[7])]
+    if parallax is None or not system or not separations or abs(parallax - system) <= max(5 * (number(source["plx_err"]) or 0), 0.3 * system):
+        return None
+    dec = math.radians(float(root[2]))
+    distance = math.hypot((float(source["ra"]) - float(root[1])) * math.cos(dec), float(source["dec"]) - float(root[2])) * 3600
+    if distance <= 1.5 * max(separations) + 2:
+        return None
+    return {"simbadId": source["main_id"], "parallaxMas": parallax, "systemParallaxMas": system,
+            "distanceArcsec": round(distance, 1), "mscSeparationArcsec": max(separations)}
+
+
 def precise_parallax(astrometry, limit=0.1):
     astrometry = astrometry or {}
     parallax, error = astrometry.get("parallax_mas"), astrometry.get("parallax_error_mas")
@@ -399,6 +415,10 @@ def build():
     reconciliation_path = WORK / "msc-batch-reconciliation.json"
     inputs.append(reconciliation_path)
     reconciliation = read_json(reconciliation_path)["systems"]
+    # The published letter of an MSC component whose MSC letter WDS gives to an optical star (Lambda Mus C, MSC B).
+    labels_path = WORK / "reviewed-msc-labels.json"
+    inputs.append(labels_path)
+    published_labels = {wds: {label: review["label"] for label, review in labels.items()} for wds, labels in read_json(labels_path)["systems"].items()}
     # Reviewed parallaxes of unresolved MSC members: a wide companion's clean Gaia DR3, Hipparcos 2007 or an
     # orbit-aware literature value where MSC's compiled parallax and the row's own (often perturbed) one disagree.
     parallax_path = WORK / "reviewed-msc-parallaxes.json"
@@ -532,12 +552,19 @@ def build():
                                                   if individual_source(row := component_sources.get(key), label)), None)
             fill_only = bool(candidate)
             source = source or candidate
+            optical = source and optical_wds_source(source, records.get("A", next(iter(records.values()))), subsystems[wds], label)
+            if optical:
+                source = None
             unresolved = label != source_label and not exact_rows or existing and COMPOSITE.search(existing["spectral_type"] or "")
-            star = blank_component(identifier, f"{name} {label}", parent) if unresolved or existing is None else copy.deepcopy(existing)
-            star["name"] = f"{name} {label}"
-            star["designations"] = unique([*star["designations"], *(existing["designations"] if existing and label == primary_label else []), f"WDS J{wds}{label}", *(ids if ids else []),
+            shown = published_labels.get(wds, {}).get(label, label)
+            star = blank_component(identifier, f"{name} {shown}", parent) if unresolved or existing is None else copy.deepcopy(existing)
+            star["name"] = f"{name} {shown}"
+            # WDS's own letter then names the optical star, not this component.
+            star["designations"] = unique([*star["designations"], *(existing["designations"] if existing and label == primary_label else []), *([] if optical else [f"WDS J{wds}{label}"]), *(ids if ids else []),
                                            *reconciled.get("designations", {}).get(identifier, [])])
             evidence = {"membership": {"source": "MSC 2026-06-19", "wds": wds, "component": label, "subsystem": ancestry[0] if ancestry else None}, "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred."}
+            if optical:
+                evidence["rejectedOpticalSimbadSource"] = optical
             if unresolved:
                 evidence["withheldIntegratedFields"] = {field: existing[field] for field in (*FIELDS, "absolute_mag") if existing and existing[field] is not None}
                 if existing:
@@ -609,7 +636,7 @@ def build():
                 evidence["reconciledSpectralType"] = carried
             if re.match(r"(?:WD|D[A-Z])[^?]*$", star["spectral_type"] or ""):
                 star["type"] = "white_dwarf"
-            star["notes"] += f" MSC physical hierarchy {wds}, component {label}. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld."
+            star["notes"] += f" MSC physical hierarchy {wds}, component {label}{'' if shown == label else f' (published as {shown})'}. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld."
             # After the spectral type, which a catalog-row temperature may still choose; before any source fills a withheld field.
             if existing and not unresolved:
                 for pair in trees.values():
@@ -654,7 +681,7 @@ def build():
                     star["stellar_observations"] = observation
                 if label == "Aa":
                     evidence["retainedUnresolvedMscPhotometry"] = hierarchy_review["retainedUnresolvedMscPhotometry"]
-            component = {"starId": identifier, "label": label}
+            component = {"starId": identifier, "label": shown}
             if len(ids) > 1 or alternates:
                 component["alternateStarIds"] = [*ids[1:], *alternates]
             system["components"].append(component)

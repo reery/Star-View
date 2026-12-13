@@ -67,7 +67,8 @@ export function initializeToolbarTouch(toolbar: HTMLElement, signal: AbortSignal
   document.addEventListener('pointerdown', (event) => {
     openingTouch = null
     const target = event.target instanceof Element ? event.target : null
-    const group = target?.closest<HTMLElement>('[data-toolbar-flyout]') ?? null
+    // A menu a flyout opens belongs to it, so pressing in the menu keeps the flyout out.
+    const group = target?.closest<HTMLElement>('[data-toolbar-flyout]') ?? (target?.closest('[data-toolbar-menu]') ? openGroup : null)
     if (group !== openGroup) close()
     if (event.pointerType !== 'touch' || !group || !rails.some((rail) => rail.contains(group))) return
     if (group === openGroup) {

@@ -79765,7 +79765,6 @@
         "mass_solar": 2.15,
         "luminosity_solar": 47.69255268470874,
         "radius_solar": 3.3884415613920256,
-        "metallicity_dex": -2.2295,
         "age_gyr": 0.8,
         "absolute_mag": 0.515867
       },
@@ -79778,7 +79777,7 @@
         "sourceStarId": "hip-57363",
         "sourceAbsoluteMagnitude": 0.515867,
         "sourceDistancePc": 42.34739,
-        "sourceNotes": "Western constellation line-figure star (HIP 57363; Stellarium Mus). SIMBAD identity * lam Mus; SIMBAD compiled Johnson V=3.65; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "sourceNotes": "Western constellation line-figure star (HIP 57363; Stellarium Mus). SIMBAD identity * lam Mus; SIMBAD compiled Johnson V=3.65; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "reviewedParallax": {
@@ -79841,18 +79840,211 @@
           "luminosity_solar": 49.509903
         }
       },
+      "reviewedLiterature": {
+        "expectedName": "Lambda Mus Aa",
+        "systemId": "msc-11456-6644",
+        "component": "Aa",
+        "fields": {
+          "temperature_k": {
+            "value": 7908,
+            "status": "measured",
+            "quantity": "infrared-flux-method effective temperature",
+            "reference": "Blackwell & Lynas-Gray 1998; 1998A&AS..129..505B",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1998A%26AS..129..505B",
+            "section": "Infrared flux method temperature of HD 102249, as compiled by SIMBAD",
+            "alternativeMeasurements": [
+              {
+                "value": 7943,
+                "method": "SIMBAD compilation, 2003AJ....125.1598L, with log g 3.7"
+              },
+              {
+                "value": 7870,
+                "method": "SIMBAD compilation, 1995A&AS..110..553S"
+              },
+              {
+                "value": 7700,
+                "method": "MIST isochrone fit to the system's photometry (2024RNAAS...8..206W)"
+              }
+            ],
+            "replaces": {
+              "value": 7760.0
+            }
+          },
+          "radius_solar": {
+            "value": 3.749,
+            "status": "derived",
+            "reference": "Gaia DR3 5236306071562633344 and Blackwell & Lynas-Gray 1998",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1998A%26AS..129..505B",
+            "section": "Stefan-Boltzmann radius from the FLAME luminosity 49.51 and 7908 K",
+            "method": "Radius from luminosity and temperature, with a solar temperature of 5772 K",
+            "inputs": {
+              "luminosity_solar": 49.509903,
+              "temperature_k": 7908
+            },
+            "alternativeMeasurements": [
+              {
+                "value": 3.7273,
+                "method": "Gaia DR3 FLAME"
+              }
+            ],
+            "replaces": {
+              "value": 3.892917858
+            }
+          },
+          "mass_solar": {
+            "value": 2.2,
+            "uncertaintyMinus": 0.13,
+            "uncertaintyPlus": 0.14,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Gaia DR4 5236306071562633344",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+            "section": "nss_masses_supp, ORBITAL_SB1_M1 with IsocLum_A0map: M1 2.204 (2.069-2.340)",
+            "scope": "Read from isochrones at the star's luminosity, not measured. The orbit then gives the mass of the unseen Ab.",
+            "alternativeMeasurements": [
+              {
+                "value": 2.28,
+                "method": "MIST isochrones (2024RNAAS...8..206W)"
+              },
+              {
+                "value": 2.5027,
+                "method": "Gaia DR4 FLAME"
+              }
+            ]
+          }
+        },
+        "withheldFields": {
+          "metallicity_dex": {
+            "expectedPrevious": -2.2295,
+            "reason": "Gaia DR3 GSP-Phot [M/H] of an astrometric binary with RUWE 3.7; Gaia DR4 GSP-Phot gives +0.74 for the same star. Neither describes the star."
+          }
+        },
+        "retainPreviousRecord": true,
+        "note": "Lambda Muscae A is a 7,900 K A star with an unseen 0.34 solar-mass companion, Ab, on a 466-day orbit. The temperature comes from the infrared flux method, which the faint companions barely affect. The masses are model values: the Gaia DR4 orbit gives 2.20 and 0.34 solar masses, Waisberg et al. 2024 2.28 and 0.43.",
+        "adopted": {
+          "temperature_k": {
+            "value": 7908,
+            "status": "measured",
+            "quantity": "infrared-flux-method effective temperature",
+            "reference": "Blackwell & Lynas-Gray 1998; 1998A&AS..129..505B",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1998A%26AS..129..505B",
+            "section": "Infrared flux method temperature of HD 102249, as compiled by SIMBAD",
+            "alternativeMeasurements": [
+              {
+                "value": 7943,
+                "method": "SIMBAD compilation, 2003AJ....125.1598L, with log g 3.7"
+              },
+              {
+                "value": 7870,
+                "method": "SIMBAD compilation, 1995A&AS..110..553S"
+              },
+              {
+                "value": 7700,
+                "method": "MIST isochrone fit to the system's photometry (2024RNAAS...8..206W)"
+              }
+            ],
+            "replaces": {
+              "value": 7760.0
+            }
+          },
+          "radius_solar": {
+            "value": 3.749,
+            "status": "derived",
+            "reference": "Gaia DR3 5236306071562633344 and Blackwell & Lynas-Gray 1998",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1998A%26AS..129..505B",
+            "section": "Stefan-Boltzmann radius from the FLAME luminosity 49.51 and 7908 K",
+            "method": "Radius from luminosity and temperature, with a solar temperature of 5772 K",
+            "inputs": {
+              "luminosity_solar": 49.509903,
+              "temperature_k": 7908
+            },
+            "alternativeMeasurements": [
+              {
+                "value": 3.7273,
+                "method": "Gaia DR3 FLAME"
+              }
+            ],
+            "replaces": {
+              "value": 3.892917858
+            }
+          },
+          "mass_solar": {
+            "value": 2.2,
+            "uncertaintyMinus": 0.13,
+            "uncertaintyPlus": 0.14,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Gaia DR4 5236306071562633344",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+            "section": "nss_masses_supp, ORBITAL_SB1_M1 with IsocLum_A0map: M1 2.204 (2.069-2.340)",
+            "scope": "Read from isochrones at the star's luminosity, not measured. The orbit then gives the mass of the unseen Ab.",
+            "alternativeMeasurements": [
+              {
+                "value": 2.28,
+                "method": "MIST isochrones (2024RNAAS...8..206W)"
+              },
+              {
+                "value": 2.5027,
+                "method": "Gaia DR4 FLAME"
+              }
+            ]
+          }
+        },
+        "retained": {},
+        "replaced": {
+          "temperature_k": {
+            "value": 7760.0,
+            "sourceEvidence": {
+              "field": "temperature_k",
+              "value": 7760,
+              "status": "estimated",
+              "reference": "Pecaut-Mamajek 2022.04.16",
+              "spectralType": "A7V"
+            }
+          },
+          "radius_solar": {
+            "value": 3.892917858,
+            "sourceEvidence": {
+              "field": "radius_solar",
+              "value": 3.892917858,
+              "status": "derived",
+              "reference": "Stefan-Boltzmann scaling",
+              "inputs": {
+                "temperature_k": 7760.0,
+                "luminosity_solar": 49.509903
+              }
+            }
+          }
+        },
+        "withheld": {
+          "metallicity_dex": {
+            "expectedPrevious": -2.2295,
+            "reason": "Gaia DR3 GSP-Phot [M/H] of an astrometric binary with RUWE 3.7; Gaia DR4 GSP-Phot gives +0.74 for the same star. Neither describes the star.",
+            "sourceEvidence": {
+              "source_id": "gaia-dr3",
+              "source_record_id": "5236306071562633344",
+              "field": "metallicity_dex",
+              "value": -2.2295,
+              "uncertainty": 0.05790000000000006,
+              "status": "model-derived",
+              "reference": "Gaia DR3 astrophysical_parameters",
+              "quality_flags": []
+            }
+          }
+        }
+      },
       "constellationSystemMotion": {
         "systemId": "msc-11456-6644",
         "primaryStarId": "hip-57363",
         "radialVelocity": {
-          "valueKms": 12.28,
-          "uncertaintyKms": null,
-          "uncertaintyKind": "unreported",
-          "reference": "SIMBAD TAP snapshot 2026-10-01",
-          "sourceUrl": "https://simbad.cds.unistra.fr/simbad/",
-          "section": "Existing frozen primary/source RV adoption",
-          "status": "compiled-primary-proxy",
-          "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
+          "valueKms": 13.876,
+          "uncertaintyKms": 0.123,
+          "uncertaintyKind": "1-sigma",
+          "reference": "Gaia DR4 5236306071562633344",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "section": "nss_two_body_orbit, SB1, center_of_mass_velocity 13.876 +/- 0.123 km/s (period 468 days)",
+          "status": "published-systemic",
+          "scope": "Systemic velocity of the Aa-Ab orbit. The compiled 12.28 km/s is a Gaia DR3 average of the orbiting Aa. C's motion around Aa-Ab is not modelled."
         },
         "motionInputs": {
           "ra_deg": 176.401749,
@@ -79870,9 +80062,9 @@
           "radial_velocity_ref": null
         },
         "adoptedVectorKms": [
-          -12.113372,
-          -19.809458,
-          0.093364
+          -11.404025,
+          -21.233203,
+          -0.036986
         ],
         "retainedOriginal": {
           "raw_astrometry": {
@@ -79940,18 +80132,63 @@
         "mscParallax": 25.52,
         "mscCode": "DR2"
       },
+      "reviewedLiterature": {
+        "expectedName": "Lambda Mus Ab",
+        "systemId": "msc-11456-6644",
+        "component": "Ab",
+        "fields": {
+          "mass_solar": {
+            "value": 0.344,
+            "uncertaintyMinus": 0.035,
+            "uncertaintyPlus": 0.039,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Gaia DR4 5236306071562633344",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+            "section": "nss_masses_supp, ORBITAL_SB1_M1 with IsocLum_A0map: M2 0.344 (0.309-0.383), from the combined astrometric and spectroscopic orbit",
+            "scope": "From the orbit of Aa and an isochrone mass of Aa, assuming Ab adds no light. Ab has not been seen.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.43,
+                "method": "Gaia DR3 astrometric orbit with a MIST mass of 2.28 for Aa (2024RNAAS...8..206W)"
+              }
+            ]
+          }
+        },
+        "note": "Ab is a red dwarf found only through the wobble of Aa: VLTI/GRAVITY did not detect it in 2023, so it contributes under 1 percent of the K-band light.",
+        "adopted": {
+          "mass_solar": {
+            "value": 0.344,
+            "uncertaintyMinus": 0.035,
+            "uncertaintyPlus": 0.039,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Gaia DR4 5236306071562633344",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+            "section": "nss_masses_supp, ORBITAL_SB1_M1 with IsocLum_A0map: M2 0.344 (0.309-0.383), from the combined astrometric and spectroscopic orbit",
+            "scope": "From the orbit of Aa and an isochrone mass of Aa, assuming Ab adds no light. Ab has not been seen.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.43,
+                "method": "Gaia DR3 astrometric orbit with a MIST mass of 2.28 for Aa (2024RNAAS...8..206W)"
+              }
+            ]
+          }
+        },
+        "retained": {}
+      },
       "constellationSystemMotion": {
         "systemId": "msc-11456-6644",
         "primaryStarId": "hip-57363",
         "radialVelocity": {
-          "valueKms": 12.28,
-          "uncertaintyKms": null,
-          "uncertaintyKind": "unreported",
-          "reference": "SIMBAD TAP snapshot 2026-10-01",
-          "sourceUrl": "https://simbad.cds.unistra.fr/simbad/",
-          "section": "Existing frozen primary/source RV adoption",
-          "status": "compiled-primary-proxy",
-          "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
+          "valueKms": 13.876,
+          "uncertaintyKms": 0.123,
+          "uncertaintyKind": "1-sigma",
+          "reference": "Gaia DR4 5236306071562633344",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "section": "nss_two_body_orbit, SB1, center_of_mass_velocity 13.876 +/- 0.123 km/s (period 468 days)",
+          "status": "published-systemic",
+          "scope": "Systemic velocity of the Aa-Ab orbit. The compiled 12.28 km/s is a Gaia DR3 average of the orbiting Aa. C's motion around Aa-Ab is not modelled."
         },
         "motionInputs": {
           "ra_deg": 176.401749,
@@ -79969,9 +80206,9 @@
           "radial_velocity_ref": null
         },
         "adoptedVectorKms": [
-          -12.113372,
-          -19.809458,
-          0.093364
+          -11.404025,
+          -21.233203,
+          -0.036986
         ],
         "retainedOriginal": {
           "raw_astrometry": {
@@ -80024,6 +80261,13 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
+      "rejectedOpticalSimbadSource": {
+        "simbadId": "UCAC2   2560162",
+        "parallaxMas": 1.1914,
+        "systemParallaxMas": 25.52,
+        "distanceArcsec": 33.2,
+        "mscSeparationArcsec": 0.155
+      },
       "withheldIntegratedFields": {},
       "reviewedParallax": {
         "parallaxMas": 24.008454083550586,
@@ -80032,68 +80276,59 @@
         "mscParallax": 25.52,
         "mscCode": "DR2"
       },
-      "simbad": {
-        "queryId": "WDS J11456-6644B",
-        "mainId": "UCAC2   2560162",
-        "oid": "3269939",
-        "spectralBibcode": ""
-      },
-      "temperature_k": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5236306140242505728",
-        "field": "temperature_k",
-        "value": 9688.82,
-        "uncertainty": 37.891999999999825,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5236306140242505728",
-        "field": "metallicity_dex",
-        "value": -1.3366,
-        "uncertainty": 0.10630000000000006,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "luminosity_solar": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5236306140242505728",
-        "field": "luminosity_solar",
-        "value": 29.487455,
-        "uncertainty": 0.8019630000000006,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": [
-          "00"
-        ]
-      },
-      "radius_solar": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5236306140242505728",
-        "field": "radius_solar",
-        "value": 1.9289083,
-        "uncertainty": 0.046650700000000045,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": [
-          "00"
-        ]
+      "reviewedLiterature": {
+        "expectedName": "Lambda Mus C",
+        "systemId": "msc-11456-6644",
+        "component": "C",
+        "fields": {
+          "mass_solar": {
+            "value": 0.16,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Waisberg, Klein & Katz 2024; 2024RNAAS...8..206W",
+            "sourceUrl": "https://doi.org/10.3847/2515-5172/ad713a",
+            "section": "M dwarf companion at a projected 153 mas (6.4 au), found with VLT/SPHERE by Asensio-Torres et al. 2018",
+            "scope": "Estimated from its infrared brightness with evolutionary models at the system's age, not measured.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.134,
+                "method": "About 140 Jupiter masses, Asensio-Torres et al. 2018 (2018A&A...619A..43A), as listed by the Multiple Star Catalog"
+              }
+            ]
+          }
+        },
+        "note": "C is an M4 dwarf imaged 0.15 arcsec from Lambda Muscae A, 8.4 magnitudes fainter in the H band. The star 32 arcsec away that WDS lists as B is a background star.",
+        "adopted": {
+          "mass_solar": {
+            "value": 0.16,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Waisberg, Klein & Katz 2024; 2024RNAAS...8..206W",
+            "sourceUrl": "https://doi.org/10.3847/2515-5172/ad713a",
+            "section": "M dwarf companion at a projected 153 mas (6.4 au), found with VLT/SPHERE by Asensio-Torres et al. 2018",
+            "scope": "Estimated from its infrared brightness with evolutionary models at the system's age, not measured.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.134,
+                "method": "About 140 Jupiter masses, Asensio-Torres et al. 2018 (2018A&A...619A..43A), as listed by the Multiple Star Catalog"
+              }
+            ]
+          }
+        },
+        "retained": {}
       },
       "constellationSystemMotion": {
         "systemId": "msc-11456-6644",
         "primaryStarId": "hip-57363",
         "radialVelocity": {
-          "valueKms": 12.28,
-          "uncertaintyKms": null,
-          "uncertaintyKind": "unreported",
-          "reference": "SIMBAD TAP snapshot 2026-10-01",
-          "sourceUrl": "https://simbad.cds.unistra.fr/simbad/",
-          "section": "Existing frozen primary/source RV adoption",
-          "status": "compiled-primary-proxy",
-          "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
+          "valueKms": 13.876,
+          "uncertaintyKms": 0.123,
+          "uncertaintyKind": "1-sigma",
+          "reference": "Gaia DR4 5236306071562633344",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "section": "nss_two_body_orbit, SB1, center_of_mass_velocity 13.876 +/- 0.123 km/s (period 468 days)",
+          "status": "published-systemic",
+          "scope": "Systemic velocity of the Aa-Ab orbit. The compiled 12.28 km/s is a Gaia DR3 average of the orbiting Aa. C's motion around Aa-Ab is not modelled."
         },
         "motionInputs": {
           "ra_deg": 176.401749,
@@ -80111,9 +80346,9 @@
           "radial_velocity_ref": null
         },
         "adoptedVectorKms": [
-          -12.113372,
-          -19.809458,
-          0.093364
+          -11.404025,
+          -21.233203,
+          -0.036986
         ],
         "retainedOriginal": {
           "raw_astrometry": {
@@ -87312,17 +87547,18 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
+      "rejectedOpticalSimbadSource": {
+        "simbadId": "GSC 09228-02412",
+        "parallaxMas": 0.3605,
+        "systemParallaxMas": 10.34,
+        "distanceArcsec": 29.0,
+        "mscSeparationArcsec": 13.8
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 13.87,
         "distancePc": 100.70493454,
         "method": "Individual V and adopted component distance; no extinction correction"
-      },
-      "simbad": {
-        "queryId": "WDS J12372-6908B",
-        "mainId": "GSC 09228-02412",
-        "oid": "3300163",
-        "spectralBibcode": ""
       },
       "brightSystemMotion": {
         "review": {
@@ -87414,7 +87650,7 @@
           "vx_kms": null,
           "vy_kms": null,
           "vz_kms": null,
-          "notes": " MSC physical hierarchy 12372-6908, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json."
+          "notes": " MSC physical hierarchy 12372-6908, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json."
         },
         "filledBulkVector": true,
         "vectorScope": "Donor astrometry with shared RV; existing non-null velocity vector retained independently. Native component proper motion need not reproduce the separately adopted bulk vector."
@@ -87478,44 +87714,69 @@
         "expectedName": "Alpha Muscae B",
         "systemId": "msc-12372-6908",
         "component": "B",
-        "gaiaDr3Id": "5855593450273192064",
         "fields": {
           "temperature_k": {
-            "value": 4116.0,
-            "source": "Gaia DR4",
+            "value": 3840.0,
+            "source": "Main-sequence estimate",
+            "modelled": true,
             "status": "model-derived",
-            "reference": "Gaia DR4 5855593450273192064",
-            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
-            "section": "ap_rvs, GSP-Spec, calibrated"
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 8.85"
           },
-          "metallicity_dex": {
-            "value": -0.07,
-            "source": "Gaia DR4",
-            "quantity": "[Fe/H]",
+          "radius_solar": {
+            "value": 0.58,
+            "source": "Main-sequence estimate",
+            "modelled": true,
             "status": "model-derived",
-            "reference": "Gaia DR4 5855593450273192064",
-            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
-            "section": "ap_rvs, GSP-Spec feh_gspspec, first 13 quality flags zero"
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 8.85"
+          },
+          "mass_solar": {
+            "value": 0.57,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 8.85"
           }
         },
-        "note": "Blank fields filled from Gaia DR4 (2026-12-10).",
+        "note": "Blank fields filled from Main-sequence estimate (2026-12-10).",
         "adopted": {
           "temperature_k": {
-            "value": 4116.0,
-            "source": "Gaia DR4",
+            "value": 3840.0,
+            "source": "Main-sequence estimate",
+            "modelled": true,
             "status": "model-derived",
-            "reference": "Gaia DR4 5855593450273192064",
-            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
-            "section": "ap_rvs, GSP-Spec, calibrated"
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 8.85"
           },
-          "metallicity_dex": {
-            "value": -0.07,
-            "source": "Gaia DR4",
-            "quantity": "[Fe/H]",
+          "radius_solar": {
+            "value": 0.58,
+            "source": "Main-sequence estimate",
+            "modelled": true,
             "status": "model-derived",
-            "reference": "Gaia DR4 5855593450273192064",
-            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
-            "section": "ap_rvs, GSP-Spec feh_gspspec, first 13 quality flags zero"
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 8.85"
+          },
+          "mass_solar": {
+            "value": 0.57,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 8.85"
           }
         },
         "retained": {}
@@ -143866,65 +144127,18 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
+      "rejectedOpticalSimbadSource": {
+        "simbadId": "UCAC2  19049090",
+        "parallaxMas": 0.8005,
+        "systemParallaxMas": 10.53,
+        "distanceArcsec": 33.4,
+        "mscSeparationArcsec": 6.274
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 14.76,
         "distancePc": 94.966761633,
         "method": "Individual V and adopted component distance; no extinction correction"
-      },
-      "simbad": {
-        "queryId": "WDS J21477-3054C",
-        "mainId": "UCAC2  19049090",
-        "oid": "1204162",
-        "spectralBibcode": ""
-      },
-      "temperature_k": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6592981614920839936",
-        "field": "temperature_k",
-        "value": 5173.4463,
-        "uncertainty": 17.060999999999694,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6592981614920839936",
-        "field": "metallicity_dex",
-        "value": -0.0706,
-        "uncertainty": 0.015200000000000005,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "luminosity_solar": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6592981614920839936",
-        "field": "luminosity_solar",
-        "value": 81.49674,
-        "uncertainty": 3.303944999999999,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": [
-          "10"
-        ]
-      },
-      "radius_solar": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6592981614920839936",
-        "field": "radius_solar",
-        "value": 11.248381,
-        "uncertainty": 0.32031100000000023,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": [
-          "10"
-        ]
-      },
-      "absolute_mag": {
-        "method": "individual SIMBAD Johnson V and adopted component distance; no extinction correction",
-        "V": 11.3
       },
       "constellationSystemMotion": {
         "systemId": "msc-21477-3054",
@@ -143980,6 +144194,77 @@
           "vz_kms": null
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
+      },
+      "reviewedLiterature": {
+        "expectedName": "Theta PsA C",
+        "systemId": "msc-21477-3054",
+        "component": "C",
+        "fields": {
+          "temperature_k": {
+            "value": 3620.0,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 9.87"
+          },
+          "radius_solar": {
+            "value": 0.48,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 9.87"
+          },
+          "mass_solar": {
+            "value": 0.47,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 9.87"
+          }
+        },
+        "note": "Blank fields filled from Main-sequence estimate (2026-12-10).",
+        "adopted": {
+          "temperature_k": {
+            "value": 3620.0,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 9.87"
+          },
+          "radius_solar": {
+            "value": 0.48,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 9.87"
+          },
+          "mass_solar": {
+            "value": 0.47,
+            "source": "Main-sequence estimate",
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
+            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
+            "section": "Mean dwarf sequence at M_V = 9.87"
+          }
+        },
+        "retained": {}
       }
     },
     "hip-107710": {
@@ -351929,11 +352214,11 @@
     ],
     "available": {
       "spectral_type": 2529,
-      "temperature_k": 2361,
+      "temperature_k": 2360,
       "mass_solar": 950,
-      "luminosity_solar": 1044,
+      "luminosity_solar": 1042,
       "radius_solar": 1342,
-      "metallicity_dex": 914,
+      "metallicity_dex": 910,
       "age_gyr": 124,
       "absolute_mag": 2221
     },
@@ -365053,6 +365338,7 @@
       ],
       "hip-57363": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-11456-6644-ab": [
@@ -365066,7 +365352,11 @@
         "absolute_mag"
       ],
       "msc-11456-6644-b": [
+        "temperature_k",
         "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -365404,7 +365694,7 @@
         "spectral_type",
         "mass_solar",
         "luminosity_solar",
-        "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-61621": [
@@ -370434,6 +370724,8 @@
       "msc-21477-3054-c": [
         "spectral_type",
         "mass_solar",
+        "luminosity_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-107710": [
@@ -380532,13 +380824,13 @@
   },
   "sourcePreservation": {
     "componentRecordsWithSources": 1754,
-    "sourceRecords": 2473,
+    "sourceRecords": 2477,
     "missingIndividualFieldsWithSourceValues": {
-      "temperature_k": 329,
+      "temperature_k": 330,
       "mass_solar": 172,
-      "luminosity_solar": 595,
-      "radius_solar": 594,
-      "metallicity_dex": 387,
+      "luminosity_solar": 596,
+      "radius_solar": 595,
+      "metallicity_dex": 389,
       "age_gyr": 221,
       "absolute_mag": 569,
       "apparent_mag": 569,
@@ -380549,25 +380841,25 @@
     }
   },
   "coverage": {
-    "temperature_k": 2361,
+    "temperature_k": 2360,
     "mass_solar": 950,
-    "luminosity_solar": 1044,
+    "luminosity_solar": 1042,
     "radius_solar": 1342,
-    "metallicity_dex": 914,
+    "metallicity_dex": 910,
     "age_gyr": 124
   },
   "inputSha256": {
     "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-    "src/data/object-designations.json": "5cde5995f3ef7286a3fe041c38c8fd4dc875c9d28fb62065245db639adde29fa",
+    "src/data/object-designations.json": "48d7888d2263dff0a91c1281bd21488869da116fe41f3b87cc4e0efe5586eb52",
     "src/data/object-stats.json": "3ec0a26e9cd39f8f93f13fefd785a9186e53f5697b79b4f45fde8fca653e2aae",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "c93bcc1ca97b9c3f31c0b2f49c4170b0c0342d34f38a3796a717aff0e931dbb5",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "2560a34fc26068f4f58962790b8207d1bf0320367ef332c22f188de11c0ff422",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "d7d5466568aeb44039725d144f5ea3a51d06c395ee1412d6b16f1fd7daecc2dc",
     "src/data/catalogs/nearest-100/stars.csv": "8651290a01c9f9f923109485a5c0425cf70f17e1de9d70e05dbb9853f7c31908",
     "src/data/catalogs/nearest-1000/stars.csv": "49c34d107f35d686f889cac1e33a2167b1b8dbbe8acf95ca2ca51a3dc1e16d63",
     "src/data/catalogs/nearest-5000/stars.csv": "67f4cbc197da2296a28df96b25fe7fa4dc94a35ecfee7b6f2b8954a45da68250",
     "src/data/catalogs/notable-distant-stars/stars.csv": "afc2ac0dda878cf9734a19d22ef6a0ee1532ec21e40132da7a476d533538b996",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "a3eac7e0354bd703f2c86d39cc774fce3e1f7856eb65a7ff59f55d2a23d23a75",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "e4e7977dab3e227b5042722157d91761b7cab64d0a640a94f4d7f3b07e29ffa3",
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
@@ -380587,6 +380879,7 @@
     "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
     "src/data/compact-system-identities.json": "cbd9f88c94665fe33aa4289b8c3236ccb46839fcb7ee5aa6ea143eb5d47afc80",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
+    "catalog-work/star-systems/reviewed-msc-labels.json": "8212e2f3faff4fbcd87809c06a1eab6b82740c5f7e90f4de46cb81c626b70288",
     "catalog-work/star-systems/reviewed-msc-parallaxes.json": "a23585ec873a2ca532d8f2ef0776f5e318c8dcc3478ccd99cb7a55356abfffb9",
     "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "e4b743817fcb1ead4ed720f699267b356e94168b1237ce0d6c7db6a8c282d110",
     "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv": "7e8a6364416f68bdbd897097ffe3de9edf6f243577110795182a18defee92083",
@@ -380616,7 +380909,7 @@
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
     "catalog-work/star-systems/reviewed-component-splits.json": "d44a31bec7893b29cc4f5dc8b3d9c57b6d149488af1e72e7dc046095412ed8e4",
     "catalog-work/star-systems/literature-components/component-splits-20261102-selected.json": "50b5e748148b373860188cce8e3fdcc4b150cf58d404b82d692246baa21b49c8",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "3c66a9e74129a2cb32f0c614e2b5fba8e6291c50db25f3c65580a9eb643c4694",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "6bc4579eb12d1c127b6737e3bbb2dc4e1a0b78e76acf661f7a59e3f8a90f2a67",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",
@@ -380648,6 +380941,7 @@
     "catalog-work/star-systems/literature-components/leepwal-20261201-selected.json": "3c83b41e9ed8d71247548135de52d323dafd59dca1a1823045672240a6f1851c",
     "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051",
     "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6",
+    "catalog-work/gaia-dr4/system-orbits-masses-20261210.csv": "00368041100dc5c49329aae72544c724b018d1e17336153aa7b847f2b58e80aa",
     "catalog-work/star-systems/reviewed-constellation-literature.json": "d93fefcabbb347ba5eafdff2f48c5ca973b53965e8eebcea2125eda59c791848",
     "catalog-work/star-systems/reviewed-constellation-data.json": "3a37cfde2607a0d583eed0ba6c2721b956c49177e94304c40fceac27d6673b63",
     "catalog-work/star-systems/literature-components/constellation-20261019-motion-selected.json": "a1a95aba0ce31aef48807a80a068a31f06b1e46e782557b002d232c83b1d0d2b",
@@ -380683,8 +380977,9 @@
     "catalog-work/famous-cluster-stars/literature/david-2015-table5.json": "5ec5e756cf350042c57fa8d9f36efadaf2b661a830acf7114ae947940ec64948",
     "catalog-work/famous-cluster-stars/literature/reviewed-selected-tables.json": "db4c9ecfc59a78adc4ca0405e4aa4fd613fa5634fe1c1bb0588c493d5adfa929",
     "catalog-work/bright-stars/gap-motion-review.json": "2a5352086374dccb1398c02919fb6c96d3268a30786b44c64d4cc37b6a8c1a96",
-    "catalog-work/star-systems/reviewed-constellation-motion.json": "297b57ddd11a0c0b626158c8f0cb4b76fcf244596906c905465d619b5a7e804a",
+    "catalog-work/star-systems/reviewed-constellation-motion.json": "00f333a4829cba48239112d5ead501e9b915ddae9b6e23f95117ee477beb02ec",
     "catalog-work/star-systems/literature-components/constellation-20261019-intermediate-adoptions.json": "c5adccca31712f1e7fcbf19a3093109bbf814383529eb2f4dccae4b5b871bbbb",
+    "catalog-work/gaia-dr4/system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062",
     "catalog-work/famous-cluster-stars/motion-review.json": "34964f9e053f935226add5d1046a643d88f89c3a464103abdf8da025021584b4",
     "catalog-work/star-systems/izar-review.json": "025ca21ae85254801d9bdf4c61f6039f57053826af98240c2fe26b3b934f4459",
     "catalog-work/star-systems/literature-components/izar-20261020-sources.json": "5d86e1ebe01a430f9b31fc84e085f3914e61bc8b84fbb6f2d1380f51fd1c60f6",
@@ -380694,7 +380989,7 @@
     "catalog-work/shared-enrichment/source-manifest.json": "2bc440eadc49625e49b39da12dbcae4dbc014c05e90ed3c968e299ca5a439cf8",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/star-systems/reviewed-published-masses.json": "ce8599a71e753d2db5ba40158555e6f491443ef5b0c670f5e4fee589085bd50c",
-    "catalog-work/star-systems/reviewed-component-fill.json": "d1c36814605021b3a581520f6d6df389d47d5a16c08dce1096626588f71ae520",
+    "catalog-work/star-systems/reviewed-component-fill.json": "cb69bb8ebd9061f7d016a97b970352d2cb6fa494b4d581418bf68c12cf9db19a",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -380761,6 +381056,6 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "4f8c50014dcebb67a62d61c04bcd056cc70aae9d90e420ab9687f35e4dcf5661"
+    "src/data/stellar-orbits.json": "d804691a6772f937a2700bdb3afb8a0649e5e770cffd05e65dcb5dc7602f8c88"
   }
 }

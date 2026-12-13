@@ -142,6 +142,10 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .tools-menu-title { margin: 0 0 4px; padding: 4px 10px 7px; color: var(--muted); font-size: 12px; font-weight: 600; border-bottom: var(--mass-metric-divider); }
 .tools-menu-item { display: flex; align-items: center; gap: 10px; }
 .tools-menu-item > span { display: grid; color: var(--accent-strong); }
+.selection-history-menu { overflow-y: auto; overscroll-behavior: contain; }
+.selection-history-item { display: flex; align-items: center; gap: 6px; }
+/* Choosing from the selection menu retracts Next selection at once. */
+.selection-controls[data-dismissed] .selection-options { transition: none; }
 .scene-context-distance { margin: 0; padding: 7px 10px; color: var(--muted); }
 .scene-context-item:not([hidden]) ~ .scene-context-distance { margin-top: 4px; border-top: var(--mass-metric-divider); }
 .observer-direction-object { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0; color: var(--ink); background: transparent; border: 0; font: inherit; cursor: pointer; }
@@ -623,8 +627,6 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .selection-controls:not([data-dismissed]):focus-within:has(.icon-button:not(:disabled)) .selection-options,
 .info-controls:not([data-dismissed]):focus-within .info-options,
 .observer-view-controls:not([data-dismissed]):focus-within:has(.observer-view-button:not(:disabled)) .observer-view-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
-/* A first touch names the previous object while revealing Next; the second touch selects it. */
-.selection-controls[data-touch-open] > .icon-button:not(:disabled) .tooltip { display: block; }
 .camera-view-controls :is(#reset-view, #rotation-toggle, #hide-ui) .tooltip, .origin-controls #set-origin .tooltip, .observer-view-controls #observer-view .tooltip, .grid-controls .tooltip, .saved-view-controls .tooltip, .selection-controls .tooltip, .discover-controls .tooltip { top: calc(100% + 8px); right: 0; }
 @media (hover: hover) and (pointer: fine) {
   .discover-controls:not([data-dismissed]):hover .discover-options,
@@ -825,7 +827,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .neighborhood-birth-heading > select { flex: 0 0 auto; width: auto; min-height: 30px; margin: 5px 6px 5px 0; padding: 4px 6px; font-size: 13px; }
 .paint-setting-body { display: grid; gap: 5px; padding: 10px 12px 12px; }
 .paint-setting-body > .paint-control { margin-top: 7px; }
-.paint-legend { display: grid; height: 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--paint-legend); }
+.paint-legend { display: grid; height: 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--paint-legend); background-origin: border-box; }
 .paint-legend input { width: 100%; height: 100%; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
 .paint-legend input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
 .paint-legend input::-moz-range-track { height: 100%; background: transparent; }
@@ -864,7 +866,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .paint-histogram > i { flex: 1 1 0; min-width: 0; border-radius: 2px 2px 0 0; background: var(--stat-bar-fill); }
 /* Labels sit right, top, left and bottom of the wheel, matching their directions. */
 .paint-wheel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; gap: 4px 8px; margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.25; text-align: center; white-space: pre-line; }
-.paint-wheel > i { grid-area: 2 / 2; width: 104px; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; background: var(--paint-legend); }
+.paint-wheel > i { grid-area: 2 / 2; width: 104px; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; background: var(--paint-legend); background-origin: border-box; }
 .paint-wheel > span:nth-of-type(1) { grid-area: 2 / 3; justify-self: start; }
 .paint-wheel > span:nth-of-type(2) { grid-area: 1 / 2; }
 .paint-wheel > span:nth-of-type(3) { grid-area: 2 / 1; justify-self: end; }
@@ -1763,6 +1765,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .distance-reference-buttons { display: flex; flex: 0 1 auto; align-self: stretch; align-items: stretch; gap: 0; min-width: 0; }
 .object-section-button.distance-reference-button { display: block; min-width: 0; min-height: 44px; margin: -1px 0; padding: 0 10px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line); border-top-color: transparent; border-radius: 0; font-size: 13px; font-weight: 400; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 120ms ease, background 120ms ease, border-color 120ms ease; }
 .distance-reference-button:not([hidden]) + .distance-reference-button { border-left: 0; }
+#distance-reference-origin:not([hidden]) ~ #distance-reference-sun { border-left: 0; }
 #distance-reference-sun { flex-shrink: 0; }
 .distance-reference-button[aria-pressed="true"] { color: var(--accent-vibrant); background: var(--surface-vibrant-pressed); }
 .distance-reference-button:focus-visible { outline-color: var(--accent-vibrant); outline-offset: -3px; }
@@ -2175,7 +2178,6 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     transform: none;
     transition: none;
   }
-  .selection-controls[data-touch-open] > .icon-button .tooltip { position: fixed; top: calc(var(--toolbar-options-top, 12px) + 52px); right: calc(12px + var(--safe-right)); }
   .dock-rail .discover-options { top: max(12px, calc(var(--toolbar-options-top, 60px) - 48px)); bottom: auto; }
   .dock-rail .discover-options::after { content: none; }
   .selected-object { top: 12px; left: 12px; width: min(244px, calc(var(--ui-width) - 78px)); }

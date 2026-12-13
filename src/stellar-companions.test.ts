@@ -482,7 +482,8 @@ describe('reviewed naked-eye binaries', () => {
     const plan = JSON.parse(readFileSync(new URL('../catalog-work/star-systems/reviewed-component-fill.json', import.meta.url), 'utf8')) as {
       objects: Record<string, { fields: Record<string, { value: number; source: string }> }> }
     const estimated = Object.entries(plan.objects).filter(([, { fields }]) => fields.mass_solar?.source === 'Main-sequence estimate')
-    expect(estimated).toHaveLength(260)
+    // Alpha Mus B and Theta PsA C (MSC's co-moving stars, not the optical WDS stars SIMBAD names) are estimated from MSC's V.
+    expect(estimated).toHaveLength(262)
     for (const [id, { fields }] of estimated) {
       const { absolute_mag, mass_solar, luminosity_solar, spectral_type, stellar_observations } = star(id)
       expect(absolute_mag).toBeGreaterThanOrEqual(4)

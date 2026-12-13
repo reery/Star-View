@@ -7,7 +7,8 @@
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "catalog-work/bright-stars/gap-motion-review.json": "2a5352086374dccb1398c02919fb6c96d3268a30786b44c64d4cc37b6a8c1a96",
     "catalog-work/star-systems/literature-components/constellation-20261019-intermediate-adoptions.json": "c5adccca31712f1e7fcbf19a3093109bbf814383529eb2f4dccae4b5b871bbbb",
-    "catalog-work/star-systems/literature-components/49-lib-20261106-selected.json": "9cc3d5902f04b0f680a35ba717b4605a4ff0cc4433c8b712f4c95122615c5acb"
+    "catalog-work/star-systems/literature-components/49-lib-20261106-selected.json": "9cc3d5902f04b0f680a35ba717b4605a4ff0cc4433c8b712f4c95122615c5acb",
+    "catalog-work/gaia-dr4/system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062"
   },
   "systems": [
     {
@@ -7574,7 +7575,7 @@
       "expectedComponents": {
         "hip-57363": "Aa",
         "msc-11456-6644-ab": "Ab",
-        "msc-11456-6644-b": "B"
+        "msc-11456-6644-b": "C"
       },
       "expectedInputs": {
         "hip-57363": {
@@ -7655,14 +7656,14 @@
         "radial_velocity_ref": null
       },
       "radialVelocity": {
-        "valueKms": 12.28,
-        "uncertaintyKms": null,
-        "uncertaintyKind": "unreported",
-        "reference": "SIMBAD TAP snapshot 2026-10-01",
-        "sourceUrl": "https://simbad.cds.unistra.fr/simbad/",
-        "section": "Existing frozen primary/source RV adoption",
-        "status": "compiled-primary-proxy",
-        "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
+        "valueKms": 13.876,
+        "uncertaintyKms": 0.123,
+        "uncertaintyKind": "1-sigma",
+        "reference": "Gaia DR4 5236306071562633344",
+        "sourceUrl": "https://gea.esac.esa.int/archive/",
+        "section": "nss_two_body_orbit, SB1, center_of_mass_velocity 13.876 +/- 0.123 km/s (period 468 days)",
+        "status": "published-systemic",
+        "scope": "Systemic velocity of the Aa-Ab orbit. The compiled 12.28 km/s is a Gaia DR3 average of the orbiting Aa. C's motion around Aa-Ab is not modelled."
       },
       "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
     },
@@ -17280,6 +17281,234 @@
           ],
           "subtypes": [],
           "notes": "Detected ORB6 visual pair 15278+2906 JEF   1, component B. Unresolved parent photometry, physical parameters and space motion withheld. Shared parent position/distance is approximate unless individual astrometry is available. ORB6 magnitudes are withheld because their photometric band is not guaranteed to be Johnson V. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: A radius from interferometry; B radius from surface-brightness/color relation, not its noisier direct interferometric diameter. A temperature from flux/diameter; B temperature and luminosity depend on atmospheric/BC models. Masses and age are evolutionary estimates; age assumes coeval formation. Component V is a flux decomposition with an adopted 503-nm contrast. Uses original Hipparcos parallax 28.60 +/- 0.69 mas, not the current catalog distance."
+        }
+      }
+    ],
+    "hip-57363": [
+      {
+        "catalog_id": "system-motion-before-20261213",
+        "scope": "Adopted common system motion before the Gaia DR4 systemic velocity: compiled RV 12.28 km/s of Lambda Mus Aa. Retained values, not the current adoption.",
+        "record": {
+          "temperature_k": 7908,
+          "mass_solar": null,
+          "luminosity_solar": 49.509903,
+          "radius_solar": 3.749,
+          "metallicity_dex": null,
+          "age_gyr": null,
+          "metallicity_kind": null,
+          "absolute_mag": 0.551820983,
+          "apparent_mag": 3.65,
+          "vx_kms": -12.113372,
+          "vy_kms": -19.809458,
+          "vz_kms": 0.093364,
+          "raw_astrometry": {
+            "ra_deg": 176.401749,
+            "dec_deg": -66.728748,
+            "epoch": 2000,
+            "parallax_mas": 24.008454083550586,
+            "parallax_error_mas": 0.06301107257604599,
+            "pm_ra_cosdec_masyr": -95.0,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": 30.6,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 12.28,
+            "radial_velocity_error_kms": null,
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 orbital solution (nss_two_body_orbit) 5236306071562633344, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+            "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy; shared systemic velocity approximation"
+          },
+          "spectral_type": "A7V",
+          "known_planets": null,
+          "x_pc": 18.512349777,
+          "y_pc": -37.156548528,
+          "z_pc": -3.401832135,
+          "epoch": 2000.0,
+          "constellation": "Musca",
+          "id": "hip-57363",
+          "name": "Lambda Mus Aa",
+          "type": "star",
+          "designations": [
+            "HD 102249",
+            "HIP 57363",
+            "2MASS J11453643-6643433",
+            "AKARI-IRC-V1 J1145362-664343",
+            "CCDM J11456-6644A",
+            "CEL 3971",
+            "CPC 21 2462",
+            "CPD-66 1640",
+            "CSI-66 1640 41",
+            "FK5 442",
+            "Gaia DR2 5236306071555481344",
+            "Gaia DR3 5236306071562633344",
+            "GC 16131",
+            "GCRV 7126",
+            "GEN# +1.00102249",
+            "GSC 08985-03045",
+            "HIC 57363",
+            "HR 4520",
+            "IDS 11409-6610 A",
+            "IRAS 11432-6627",
+            "JP11 2090",
+            "lam Mus",
+            "Lambda Muscae",
+            "N30 2739",
+            "PPM 358955",
+            "ROT 1744",
+            "SAO 251575",
+            "SKY# 22233",
+            "TD1 15845",
+            "TIC 296688052",
+            "TYC 8985-3045-1",
+            "UBV 10604",
+            "UBV M 17365",
+            "uvby98 100102249",
+            "WDS J11456-6644A",
+            "WEB 10311",
+            "Lambda Mus",
+            "WDS J11456-6644Aa",
+            "hip-57363",
+            "* lam Mus",
+            "CEL   3971",
+            "CPC 21  2462",
+            "CPD-66  1640",
+            "CSI-66  1640 41",
+            "FK5  442",
+            "GCRV  7126",
+            "HIC  57363",
+            "HR  4520",
+            "JP11  2090",
+            "ROT  1744",
+            "UBV   10604",
+            "UBV M  17365"
+          ],
+          "subtypes": [
+            "Main-sequence"
+          ],
+          "notes": " MSC physical hierarchy 11456-6644, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Withheld individual fields: metallicity_dex. Reviewed individual literature: Lambda Muscae A is a 7,900 K A star with an unseen 0.34 solar-mass companion, Ab, on a 466-day orbit. The temperature comes from the infrared flux method, which the faint companions barely affect. The masses are model values: the Gaia DR4 orbit gives 2.20 and 0.34 solar masses, Waisberg et al. 2024 2.28 and 0.43. Adopted common system motion from Lambda Mus Aa: RV 12.28 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
+          "stellar_observations": {
+            "mass_model": {
+              "value_solar": 2.2,
+              "status": "model-derived",
+              "reference": "Gaia DR4 5236306071562633344",
+              "source_url": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+              "scope": "Read from isochrones at the star's luminosity, not measured. The orbit then gives the mass of the unseen Ab."
+            }
+          }
+        }
+      }
+    ],
+    "msc-11456-6644-ab": [
+      {
+        "catalog_id": "system-motion-before-20261213",
+        "scope": "Adopted common system motion before the Gaia DR4 systemic velocity: compiled RV 12.28 km/s of Lambda Mus Aa. Retained values, not the current adoption.",
+        "record": {
+          "temperature_k": null,
+          "mass_solar": null,
+          "luminosity_solar": null,
+          "radius_solar": null,
+          "metallicity_dex": null,
+          "age_gyr": null,
+          "metallicity_kind": null,
+          "absolute_mag": null,
+          "apparent_mag": null,
+          "vx_kms": -12.113372,
+          "vy_kms": -19.809458,
+          "vz_kms": 0.093364,
+          "raw_astrometry": {
+            "ra_deg": 176.401749,
+            "dec_deg": -66.728748,
+            "epoch": 2000,
+            "parallax_mas": 24.008454083550586,
+            "parallax_error_mas": 0.06301107257604599,
+            "pm_ra_cosdec_masyr": -95.0,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": 30.6,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 12.28,
+            "radial_velocity_error_kms": null,
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 orbital solution (nss_two_body_orbit) 5236306071562633344, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+            "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy; shared systemic velocity approximation"
+          },
+          "spectral_type": null,
+          "known_planets": null,
+          "x_pc": 18.512349777,
+          "y_pc": -37.156548528,
+          "z_pc": -3.401832135,
+          "epoch": 2000.0,
+          "constellation": "Musca",
+          "id": "msc-11456-6644-ab",
+          "name": "Lambda Mus Ab",
+          "type": "star",
+          "designations": [
+            "WDS J11456-6644Ab"
+          ],
+          "subtypes": [],
+          "notes": " MSC physical hierarchy 11456-6644, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: Ab is a red dwarf found only through the wobble of Aa: VLTI/GRAVITY did not detect it in 2023, so it contributes under 1 percent of the K-band light. Adopted common system motion from Lambda Mus Aa: RV 12.28 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
+          "stellar_observations": {
+            "mass_model": {
+              "value_solar": 0.344,
+              "status": "model-derived",
+              "reference": "Gaia DR4 5236306071562633344",
+              "source_url": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/",
+              "scope": "From the orbit of Aa and an isochrone mass of Aa, assuming Ab adds no light. Ab has not been seen."
+            }
+          }
+        }
+      }
+    ],
+    "msc-11456-6644-b": [
+      {
+        "catalog_id": "system-motion-before-20261213",
+        "scope": "Adopted common system motion before the Gaia DR4 systemic velocity: compiled RV 12.28 km/s of Lambda Mus Aa. Retained values, not the current adoption.",
+        "record": {
+          "temperature_k": null,
+          "mass_solar": null,
+          "luminosity_solar": null,
+          "radius_solar": null,
+          "metallicity_dex": null,
+          "age_gyr": null,
+          "metallicity_kind": null,
+          "absolute_mag": null,
+          "apparent_mag": null,
+          "vx_kms": -12.113372,
+          "vy_kms": -19.809458,
+          "vz_kms": 0.093364,
+          "raw_astrometry": {
+            "ra_deg": 176.401749,
+            "dec_deg": -66.728748,
+            "epoch": 2000,
+            "parallax_mas": 24.008454083550586,
+            "parallax_error_mas": 0.06301107257604599,
+            "pm_ra_cosdec_masyr": -95.0,
+            "pm_ra_error_masyr": null,
+            "pm_dec_masyr": 30.6,
+            "pm_dec_error_masyr": null,
+            "radial_velocity_kms": 12.28,
+            "radial_velocity_error_kms": null,
+            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 orbital solution (nss_two_body_orbit) 5236306071562633344, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
+            "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy; shared systemic velocity approximation"
+          },
+          "spectral_type": "M4",
+          "known_planets": null,
+          "x_pc": 18.512349777,
+          "y_pc": -37.156548528,
+          "z_pc": -3.401832135,
+          "epoch": 2000.0,
+          "constellation": "Musca",
+          "id": "msc-11456-6644-b",
+          "name": "Lambda Mus C",
+          "type": "star",
+          "designations": [],
+          "subtypes": [],
+          "notes": " MSC physical hierarchy 11456-6644, component B (published as C). Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: C is an M4 dwarf imaged 0.15 arcsec from Lambda Muscae A, 8.4 magnitudes fainter in the H band. The star 32 arcsec away that WDS lists as B is a background star. Adopted common system motion from Lambda Mus Aa: RV 12.28 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
+          "stellar_observations": {
+            "mass_model": {
+              "value_solar": 0.16,
+              "status": "model-derived",
+              "reference": "Waisberg, Klein & Katz 2024; 2024RNAAS...8..206W",
+              "source_url": "https://doi.org/10.3847/2515-5172/ad713a",
+              "scope": "Estimated from its infrared brightness with evolutionary models at the system's age, not measured."
+            }
+          }
         }
       }
     ]

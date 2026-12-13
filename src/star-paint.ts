@@ -32,11 +32,11 @@ export interface PaintLegend {
   missing: number
 }
 
-/** Values between 0 and 1 of the extra sliders a setting offers below its legend. */
-export type PaintControls = Readonly<Record<'dimness' | 'width', number>>
+/** Values between 0 and 1 of the extra sliders a setting offers below its legend, and whether a reversible setting brightens its low end. */
+export type PaintControls = Readonly<Record<'dimness' | 'width', number> & { reversed?: boolean }>
 
 interface PaintControl {
-  name: keyof PaintControls
+  name: 'dimness' | 'width'
   label: string
   /** Readout of the slider value at the setting's level. */
   text(value: number, level: number): string
@@ -77,6 +77,8 @@ interface PaintSetting {
   controls?: readonly PaintControl[]
   /** Keeps the fixed scale, without a choice between ranking and linear. */
   fixed?: true
+  /** Names of the low and high ends, offered as the end to highlight; the high end unless reversed. */
+  ends?: readonly [string, string]
   /** Fits the scale to the objects the map shows; a linear scale keeps the fixed legend range instead. */
   fit(stars: readonly Star[], linear: boolean, context: PaintContext): PaintScale
 }
@@ -205,12 +207,12 @@ const dimnessControl: PaintControl = {
 /** The sRGB channels of a color. */
 const channels = (color: Color) => { const { r, g, b } = color.getRGB({ r: 0, g: 0, b: 0 }, SRGBColorSpace); return [r, g, b] }
 
-function gradient(level: number): string {
+function gradient(level: number, reversed = false): string {
   const stops = Array.from({ length: 21 }, (_, index) => {
     const value = Math.round(gray(curved(index / 20, level)) * 255)
     return `rgb(${value} ${value} ${value}) ${index * 5}%`
   })
-  return `linear-gradient(90deg, ${stops.join(', ')})`
+  return `linear-gradient(${reversed ? 270 : 90}deg, ${stops.join(', ')})`
 }
 
 export function radialGradient(level: number, { dimness }: PaintControls): string {
@@ -231,7 +233,7 @@ function keyedSetting<const Id extends string>(
 ) {
   const bounds: PaintBounds = [format(range[0]), format(range[1])]
   return {
-    id, label, gradient, legend: { bounds, missing, note },
+    id, label, gradient: (level: number, { reversed }: PaintControls) => gradient(level, reversed), legend: { bounds, missing, note },
     fit(stars: readonly Star[], linear: boolean, context: PaintContext): PaintScale {
       const visible = visibleKeys(stars, value)
       // Ranking spreads even closely spaced values of the visible objects over the whole scale.
@@ -239,13 +241,14 @@ function keyedSetting<const Id extends string>(
       const extent = sorted.length ? [sorted[0]!, sorted.at(-1)!] as const : range
       return {
         bounds: [format(extent[0]), format(extent[1])], histogram: histogram(visible.keys, extent), missing: visible.missing,
-        paint(star, level, { dimness }) {
+        paint(star, level, { dimness, reversed }) {
           if (extended(star)) return {}
           const entry = value(star)
           // Objects outside the fitted set clamp to its ends.
           const progress = linear ? clamp(((entry ?? range[0]) - range[0]) / (range[1] - range[0]), 0, 1)
             : sorted.length < 2 ? Number(entry !== null) : clamp(meanRank(sorted, entry) / (sorted.length - 1), 0, 1)
-          const strength = curved(progress, level)
+          // Reversed, the low end brightens; objects without a key stay darkest.
+          const strength = curved(reversed && entry !== null ? 1 - progress : progress, level)
           return painted(strength, tint?.(star, strength, context), dimness)
         },
       }
@@ -450,24 +453,27 @@ const distanceSetting = {
   },
 } satisfies PaintSetting
 
+/** Lets a setting highlight either end, named low end first. */
+const reversible = <Setting extends PaintSetting>(setting: Setting, ends: readonly [string, string]) => ({ ...setting, ends })
+
 export const PAINT_SETTINGS = [
-  keyedSetting('absolute-magnitude', 'Absolute magnitude', 'an absolute magnitude',
+  reversible(keyedSetting('absolute-magnitude', 'Absolute magnitude', 'an absolute magnitude',
     'Rank spreads the visible objects evenly from faintest to brightest; Linear uses the fixed magnitude scale. Objects without an absolute magnitude are painted darkest.',
     [-ABSOLUTE_MAGNITUDE_FAINT, -ABSOLUTE_MAGNITUDE_BRIGHT], (key) => signed(-key, 2),
-    (star) => star.absolute_mag !== null && Number.isFinite(star.absolute_mag) ? -star.absolute_mag : null),
-  keyedSetting('mass', 'Mass', 'a mass',
+    (star) => star.absolute_mag !== null && Number.isFinite(star.absolute_mag) ? -star.absolute_mag : null), ['Faintest', 'Brightest']),
+  reversible(keyedSetting('mass', 'Mass', 'a mass',
     'Rank spreads the visible objects evenly from lightest to heaviest; Linear uses the fixed logarithmic mass scale. Objects without a mass are painted darkest.',
-    MASS_POWERS, solar('M☉'), (star) => logPositive(knownMass(star))),
-  keyedSetting('bolometric-luminosity', 'Bolometric luminosity', 'a bolometric luminosity',
+    MASS_POWERS, solar('M☉'), (star) => logPositive(knownMass(star))), ['Lightest', 'Heaviest']),
+  reversible(keyedSetting('bolometric-luminosity', 'Bolometric luminosity', 'a bolometric luminosity',
     'Rank spreads the visible objects evenly from faintest to most luminous; Linear uses the fixed logarithmic luminosity scale. Objects without a bolometric luminosity are painted darkest.',
-    LUMINOSITY_POWERS, solar('L☉'), (star) => logPositive(star.luminosity_solar)),
+    LUMINOSITY_POWERS, solar('L☉'), (star) => logPositive(star.luminosity_solar)), ['Faintest', 'Most luminous']),
   distanceSetting,
   radialVelocitySetting,
   motionDirectionSetting,
-  keyedSetting('metallicity', 'Metallicity', 'a metallicity',
+  reversible(keyedSetting('metallicity', 'Metallicity', 'a metallicity',
     'Rank spreads the visible objects evenly from most metal-poor to most metal-rich; Linear uses the fixed [Fe/H] scale. Objects without a metallicity are painted darkest.',
     METALLICITY_RANGE, (key) => `${signed(key, 2)} dex`,
-    (star) => star.metallicity_dex !== null && Number.isFinite(star.metallicity_dex) ? star.metallicity_dex : null),
+    (star) => star.metallicity_dex !== null && Number.isFinite(star.metallicity_dex) ? star.metallicity_dex : null), ['Metal-poor', 'Metal-rich']),
   {
     ...keyedSetting('planet-hosts', 'Planet hosts', 'planet archive coverage',
       'Known planet hosts are brighter and larger, more so with more planets; objects without planets or without archive coverage are painted darkest. Paint metallicity as Color and planet hosts as Size to compare them.',
@@ -475,21 +481,21 @@ export const PAINT_SETTINGS = [
       ({ known_planets: planets }) => planets == null ? null : planets && 1 + Math.log(planets) / Math.log(PLANET_COUNT_SCALE)),
     fixed: true as const,
   },
-  keyedSetting('radius', 'Radius', 'a radius',
+  reversible(keyedSetting('radius', 'Radius', 'a radius',
     'Rank spreads the visible objects evenly from smallest to largest; Linear uses the fixed logarithmic radius scale. Objects without a radius are painted darkest.',
-    RADIUS_POWERS, solar('R☉'), (star) => logPositive(star.radius_solar)),
-  keyedSetting('density', 'Density', 'a mass and radius',
+    RADIUS_POWERS, solar('R☉'), (star) => logPositive(star.radius_solar)), ['Smallest', 'Largest']),
+  reversible(keyedSetting('density', 'Density', 'a mass and radius',
     'Mean density from mass and radius. Rank spreads the visible objects evenly from most tenuous to densest; Linear uses the fixed logarithmic density scale. Objects without a mass or radius are painted darkest.',
     DENSITY_POWERS, (power) => `${Math.abs(power) < 4 ? decimal(power) : scientificPlanetValue(10 ** power, 3)} g/cm³`,
     (star) => {
       const mass = knownMass(star), radius = star.radius_solar
       return mass === null || radius === null ? null : logPositive(SOLAR_DENSITY_G_CM3 * mass / radius ** 3)
-    }),
+    }), ['Most tenuous', 'Densest']),
   temperatureSetting,
-  keyedSetting('data-gaps', 'Data gaps', 'catalog data',
+  reversible(keyedSetting('data-gaps', 'Data gaps', 'catalog data',
     `Objects lacking more of ${KNOWN_PROPERTY_COUNT} catalog properties are brighter: spectral type, temperature, mass, radius, luminosity, metallicity, age, absolute magnitude and radial velocity. Rank spreads the visible objects evenly from best to least known; Linear uses the fixed count.`,
     [0, KNOWN_PROPERTY_COUNT], (key) => `${formatNumber(key, 1)} of ${KNOWN_PROPERTY_COUNT} unknown`,
-    (star) => KNOWN_FIELDS.filter((field) => (field === 'mass_solar' ? knownMass(star) : star[field]) === null).length + Number(radialVelocityKms(star) === null)),
+    (star) => KNOWN_FIELDS.filter((field) => (field === 'mass_solar' ? knownMass(star) : star[field]) === null).length + Number(radialVelocityKms(star) === null)), ['Best known', 'Least known']),
 ] as const
 
 export type PaintSettingId = typeof PAINT_SETTINGS[number]['id']
