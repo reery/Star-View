@@ -7240,6 +7240,51 @@
         "31 Cyg Ab"
       ],
       "reason": "31 Cyg B names a WDS B star of J20136+4644, but this record is the companion of the eclipsing pair inside A (WDS J20136+4644Aa,Ab; SB9 1215), so the reviewed composite label is Ab; the earlier automatic label did not follow WDS."
+    },
+    {
+      "path": "src/data/catalogs/nearest-1000/stars.csv",
+      "id": "cns5-4407",
+      "field": "absolute_mag",
+      "expectedPrevious": "14.867049",
+      "expectedCurrent": "15.634749",
+      "sourceId": "simbad-compiled-v",
+      "reason": "PM J17476-5436: the absolute V came from the compiled SIMBAD V 15.52, which is wrong. The Gaia DR4 synthetic V 16.2877 from the white dwarf's own XP spectrum and the Gaia DR3 G and BP-RP relation (16.3047) agree within 0.05 mag and differ from it by 0.77 mag; the synthetic V replaces it (catalog-work/gaia-dr4/white-dwarf-v.py, 2026-12-13)."
+    },
+    {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-3387",
+      "field": "absolute_mag",
+      "expectedPrevious": "15.412913",
+      "expectedCurrent": "14.877413",
+      "sourceId": "simbad-compiled-v",
+      "reason": "PM 13391-3400: the absolute V came from the compiled SIMBAD V 17.0, which is wrong. The Gaia DR4 synthetic V 16.4645 from the white dwarf's own XP spectrum and the Gaia DR3 G and BP-RP relation (16.4664) agree within 0.05 mag and differ from it by 0.54 mag; the synthetic V replaces it (catalog-work/gaia-dr4/white-dwarf-v.py, 2026-12-13)."
+    },
+    {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-0423",
+      "field": "absolute_mag",
+      "expectedPrevious": "12.593792",
+      "expectedCurrent": "13.148292",
+      "sourceId": "simbad-compiled-v",
+      "reason": "PG 0136+152: the absolute V came from the compiled SIMBAD V 14.37, which is wrong. The Gaia DR4 synthetic V 14.9245 from the white dwarf's own XP spectrum and the Gaia DR3 G and BP-RP relation (14.9012) agree within 0.05 mag and differ from it by 0.55 mag; the synthetic V replaces it (catalog-work/gaia-dr4/white-dwarf-v.py, 2026-12-13)."
+    },
+    {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-5895",
+      "field": "absolute_mag",
+      "expectedPrevious": "11.734574",
+      "expectedCurrent": "12.698474",
+      "sourceId": "simbad-compiled-v",
+      "reason": "LAWD 94: the absolute V came from the compiled SIMBAD V 13.56, which is wrong. The Gaia DR4 synthetic V 14.5239 from the white dwarf's own XP spectrum and the Gaia DR3 G and BP-RP relation (14.5167) agree within 0.05 mag and differ from it by 0.96 mag; the synthetic V replaces it (catalog-work/gaia-dr4/white-dwarf-v.py, 2026-12-13)."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "cns5-5895",
+      "field": "absolute_mag",
+      "expectedPrevious": 11.734574,
+      "expectedCurrent": 12.698474,
+      "sourceId": "simbad-compiled-v",
+      "reason": "LAWD 94: the absolute V came from the compiled SIMBAD V 13.56, which is wrong. The Gaia DR4 synthetic V 14.5239 from the white dwarf's own XP spectrum and the Gaia DR3 G and BP-RP relation (14.5167) agree within 0.05 mag and differ from it by 0.96 mag; the synthetic V replaces it (catalog-work/gaia-dr4/white-dwarf-v.py, 2026-12-13)."
     }
   ],
   "recordRetirements": [

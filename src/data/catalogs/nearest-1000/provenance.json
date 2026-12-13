@@ -10945,7 +10945,7 @@
   ],
   "catalogId": "nearest-1000",
   "coverage": {
-    "absolute_mag": 657,
+    "absolute_mag": 669,
     "age_gyr": 39,
     "constellation": 1036,
     "luminosity_solar": 720,
@@ -37678,7 +37678,7 @@
       },
       "cns5Id": "3356",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -65497,7 +65497,7 @@
       },
       "cns5Id": "2300",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -77409,7 +77409,7 @@
       },
       "cns5Id": "704",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -77752,7 +77752,7 @@
       },
       "cns5Id": "56",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -82404,7 +82404,7 @@
       },
       "cns5Id": "5346",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -101221,7 +101221,7 @@
       },
       "cns5Id": "3412",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -101893,7 +101893,7 @@
       },
       "cns5Id": "4788",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -127812,7 +127812,7 @@
       },
       "cns5Id": "4728",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -129749,7 +129749,7 @@
       },
       "cns5Id": "4055",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -131863,7 +131863,7 @@
       },
       "cns5Id": "4187",
       "fieldStatus": {
-        "absolute_mag": "derived-from-compiled-Johnson-V",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -131985,7 +131985,12 @@
         }
       },
       "simbadId": "WD 1703-267",
-      "sourceType": "WD*"
+      "sourceType": "WD*",
+      "supersededJohnsonV": {
+        "reason": "The Gaia DR4 synthetic V and the Gaia DR3 G and BP-RP relation agree within 0.05 mag and both differ from it by more than 0.15 mag.",
+        "reference": "SIMBAD compiled V (frozen CNS5 TAP snapshot)",
+        "value": 15.35
+      }
     },
     {
       "astrometry": {
@@ -147731,7 +147736,7 @@
       },
       "cns5Id": "4407",
       "fieldStatus": {
-        "absolute_mag": "derived-from-compiled-Johnson-V",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",
@@ -152132,7 +152137,7 @@
       },
       "cns5Id": "4541",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "derived",
         "mass_solar": "model-derived",

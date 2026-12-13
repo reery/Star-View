@@ -426,6 +426,13 @@ def apparent_sizes(objects):
     return [computed(*objects[identifier], round(sizes[identifier], 1)) for identifier in chosen]
 
 
+def luminosities(objects):
+    """Bolometric luminosities, one entry per star system, to three significant digits."""
+    values = {identifier: star["luminosity_solar"] for identifier, (_, star) in objects.items() if star.get("luminosity_solar")}
+    chosen = best([(-value, identifier) for identifier, value in values.items()], identity(objects, systems=True), 20)
+    return [computed(*objects[identifier], float(f"{values[identifier]:.3g}")) for identifier in chosen]
+
+
 def fastest(objects):
     """Heliocentric space velocities, one entry per star system, with their radial and tangential parts."""
     speeds = {}
@@ -683,6 +690,12 @@ def build():
          "method": "Johnson V from Star View’s catalogs. Each star system appears once, with the combined light of its stars, "
                    "or the measured V of the unresolved system where that is brighter. Variable stars show their catalog value.",
          "entries": brightest(objects)},
+        {"id": "most-luminous", "title": "Most luminous stars",
+         "description": "The stars that give off the most light, ranked by luminosity, with each star’s distance and constellation.",
+         "metric": "Luminosity", "unit": "L☉",
+         "method": "Bolometric luminosity from Star View’s catalogs; one entry per star system. A luminosity grows with the square of the "
+                   "distance, so those of distant supergiants can be off by a factor of two.",
+         "entries": luminosities(objects)},
         {"id": "largest-in-sky", "title": "Largest stars in the sky",
          "description": "The stars that look largest from Earth, ranked by angular diameter, with each star’s distance and constellation.",
          "metric": "Angular diameter", "unit": "mas", "digits": 1,

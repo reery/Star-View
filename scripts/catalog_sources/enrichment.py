@@ -112,6 +112,8 @@ G_MINUS_V = (-0.02704, 0.01424, -0.2156, 0.01426)
 G_MINUS_V_COLOURS = (-0.5, 3.0)
 # Unblended BP/RP photometry: |C*| below 0.05 (corrected excess factor, Riello et al. 2021 eq. 6).
 MAX_CORRECTED_EXCESS = 0.05
+# Reviewed Gaia DR4 synthetic V of white dwarfs (catalog-work/gaia-dr4/white-dwarf-v.py).
+WHITE_DWARF_V = ROOT / "catalog-work/gaia-dr4/adopted-white-dwarf-v-20261213.json"
 # Recio-Blanco et al. 2023, Table 3: field-star [M/H] calibration in uncalibrated log g. With all first 13 flags zero,
 # calibrated values lie within 0.08 dex (robust) of spectroscopic [Fe/H] for 4000-7000 K; outside that range they do not.
 GSP_SPEC_MH = (0.274, -0.1373, -0.0050, 0.0048)
@@ -183,6 +185,25 @@ def gaia_visual_magnitude(gaia_id):
     return float(row["phot_g_mean_mag"]) - sum(coefficient * colour ** power for power, coefficient in enumerate(G_MINUS_V)), {
         "method": "Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter)",
         "reference": "2021A&A...649A...3R", "sourceId": gaia_id, "G": float(row["phot_g_mean_mag"]), "BP-RP": colour}
+
+
+@cache
+def white_dwarf_synthetic_v():
+    payload = json.loads(WHITE_DWARF_V.read_text())
+    return {item["dr3SourceId"]: item for item in payload["objects"]}
+
+
+def white_dwarf_visual_magnitude(gaia_id, compiled=None):
+    """Johnson V of a white dwarf from its own Gaia DR4 XP spectrum; the G and BP - RP relation was fitted to ordinary stars.
+
+    It fills a missing compiled V, and replaces only the exact compiled V its review rejected."""
+    item = white_dwarf_synthetic_v().get(gaia_id or "")
+    if not item or item.get("compiledV") != compiled:
+        return None
+    return item["johnsonV"], {
+        "method": f"the Gaia DR4 XP spectrum of source {item['dr4SourceId']} (gaiadr4.synthetic_photometry_gspc, photometric error {item['johnsonVError']} mag)",
+        "reference": "Gaia DR4", "sourceId": item["dr4SourceId"], "error": item["johnsonVError"],
+        **{key: item[key] for key in ("compiledV", "relationV", "compiledVStatus") if key in item}}
 
 
 def gsp_spec_metallicity(gaia_id):

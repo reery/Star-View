@@ -18,7 +18,7 @@ from astropy.time import Time
 from astropy.utils import iers
 
 from catalog_sources.adapters import read_cns5, read_gaia_tap, read_simbad_tap
-from catalog_sources.enrichment import catalog_gaia_physical, enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, gsp_spec_metallicity, manifest_sha256, normalized_id, select_spectroscopy, spectroscopy_index
+from catalog_sources.enrichment import catalog_gaia_physical, enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, gsp_spec_metallicity, white_dwarf_visual_magnitude, manifest_sha256, normalized_id, select_spectroscopy, spectroscopy_index
 from catalog_sources.ultracool_motion import enrich_reviewed_motion
 from catalog_sources.shared_objects import adopt_shared_object
 from catalog_sources.metallicity import metallicity_kind
@@ -300,11 +300,19 @@ def normalize(record, simbad, gaia, supplements, extended=False):
         row.update({key: f"{value:.6f}" for key, value in zip(("vx_kms", "vy_kms", "vz_kms"), velocity, strict=True)})
     v_magnitude = raw.get("V")
     # Without a compiled Johnson V, the exact Gaia DR3 source's own photometry gives V where the transformation is validated.
-    # The relation was fitted to ordinary stars; white-dwarf and substellar spectra are left to measured V.
-    gaia_v = None if v_magnitude or object_type != "star" else gaia_visual_magnitude(record.identity.gaia_dr3_id)
+    # The relation was fitted to ordinary stars; white dwarfs take V synthesized from their own Gaia DR4 spectra, substellar objects none.
+    # A reviewed white dwarf synthetic V also replaces the exact compiled V that both Gaia methods contradict.
+    gaia_v = white_dwarf_visual_magnitude(record.identity.gaia_dr3_id, float(v_magnitude) if v_magnitude else None) if object_type == "white_dwarf" else \
+        None if v_magnitude else gaia_visual_magnitude(record.identity.gaia_dr3_id) if object_type == "star" else None
     if v_magnitude or gaia_v:
-        row["absolute_mag"] = f"{(float(v_magnitude) if v_magnitude else gaia_v[0]) - 5 * math.log10(direction.distance.to_value(units.pc) / 10):.6f}"
-        if gaia_v:
+        row["absolute_mag"] = f"{(gaia_v[0] if gaia_v else float(v_magnitude)) - 5 * math.log10(direction.distance.to_value(units.pc) / 10):.6f}"
+        if gaia_v and "compiledV" in gaia_v[1]:
+            # A retired compiled V is wrong and stays in the retirement ledger only.
+            disagreement = f"the G and BP-RP relation gives {gaia_v[1]['relationV']:.3f}"
+            row["notes"] += (f" Johnson V={gaia_v[0]:.3f} from {gaia_v[1]['method']}; {disagreement}. " +
+                             ("The compiled SIMBAD V is retired as wrong." if gaia_v[1]["compiledVStatus"] == "retired" else
+                              f"It supersedes the compiled SIMBAD V={gaia_v[1]['compiledV']}."))
+        elif gaia_v:
             row["notes"] += f" Johnson V={gaia_v[0]:.3f} from {gaia_v[1]['method']}; no compiled V."
     physical = []
     by_field = {}
@@ -371,6 +379,9 @@ def normalize(record, simbad, gaia, supplements, extended=False):
     }
     if supplement_audit is not None:
         provenance["physicalSupplements"] = supplement_audit
+    if gaia_v and gaia_v[1].get("compiledVStatus") == "superseded":
+        provenance["supersededJohnsonV"] = {"value": gaia_v[1]["compiledV"], "reference": "SIMBAD compiled V (frozen CNS5 TAP snapshot)",
+                                            "reason": "The Gaia DR4 synthetic V and the Gaia DR3 G and BP-RP relation agree within 0.05 mag and both differ from it by more than 0.15 mag."}
     if superseded:
         provenance["supersededGaiaPhysical"] = {"reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld.", "observations": superseded}
     shared_enrichment = enrich_from_frozen(row, simbad.identity.simbad_id, simbad.identity.aliases, extended=extended)

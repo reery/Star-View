@@ -4,7 +4,8 @@
     "20261203": "pilot",
     "20261204": "low-S/N distances",
     "20261205": "nearby systems",
-    "20261210": "orbits of every catalog star with a Gaia DR3 ID"
+    "20261210": "orbits of every catalog star with a Gaia DR3 ID",
+    "20261213": "synthetic V of the catalog white dwarfs"
   },
   "scope": "Frozen Gaia DR4, Gaia DR3 and Hipparcos 2007 rows behind the DR4 baseline, the pilot and the reviewed adoptions. Each query is in the .adql or .txt file beside its rows.",
   "identityPolicy": "Exact Gaia DR3 source_id, then the official gaiadr4.dr3_neighbourhood cross-match: exactly one probable_match that no other DR3 ID in use claims, or the same source_id without DR4 proper motion within 60 mas at J2017.5 and -0.25 <= G(DR4) - G(DR3) <= 0.35. Anything else is held for review. Rows of nearest_stars_dynamics use that table's own dr3_source_id, and nss_resolved_pair rows the two reviewed components. Only the 49 bright_source_astrometry rows, which have no DR3 counterpart, are matched by position (one object within 3 arcsec at J2017.5); see brightSource in baseline-20261203.json. Acrux's two solutions are held.",
@@ -62,7 +63,9 @@
     "system-orbits-masses-20261210.adql": "0fb2fca2472563a8578d2cd2ea8f425db7c05fd35a861d1a3d4bcfd7ee6d3f3d",
     "system-orbits-masses-20261210.csv": "00368041100dc5c49329aae72544c724b018d1e17336153aa7b847f2b58e80aa",
     "system-orbits-rows-20261210.adql": "08e6ca63a9dffbfa61dc994490a99810a89d779ff85401fedb74f73274c09b99",
-    "system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062"
+    "system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062",
+    "white-dwarf-v-20261213.adql": "de4be644e70b1fd1a4e2def840851abcc8cbaf0d85503fa858a07fee3670127b",
+    "white-dwarf-v-20261213.csv": "dc7965881a7c28ccc9e67f5d14ff1ebe1f060e9f359e066f79cf2a79e8aa5646"
   },
   "issueLists": {
     "url": "https://www.cosmos.esa.int/web/gaia/dr4-known-issues",

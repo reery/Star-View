@@ -29110,6 +29110,42 @@
       ]
     },
     {
+      "systemId": "spectroscopic-hip-108317",
+      "name": "VV Cep",
+      "orbits": [
+        {
+          "periodYears": 20.34,
+          "eccentricity": 0.5,
+          "inclinationDeg": 90.65,
+          "nodeDeg": 310.6,
+          "argumentDeg": 122.0,
+          "periastronEpoch": 1951.2,
+          "epochKind": "Besselian year",
+          "grade": 5.0,
+          "reference": "Frd1960",
+          "catalog": "ORB6",
+          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
+          "nodeAmbiguous": false,
+          "argumentComponent": "B",
+          "primaryIds": [
+            "hip-108317"
+          ],
+          "secondaryIds": [
+            "hip-108317-component-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "semiMajorAxisAu": 33.4894847,
+          "axisDerivation": {
+            "angularAxisArcsec": 0.0336,
+            "parallaxMas": 1.0033,
+            "parallaxStarId": "hip-108317"
+          },
+          "id": "spectroscopic-hip-108317-0"
+        }
+      ]
+    },
+    {
       "systemId": "spectroscopic-hip-43392",
       "name": "HD 75759",
       "orbits": [
@@ -29148,42 +29184,6 @@
           "secondary": "B",
           "axisDerivation": null,
           "id": "spectroscopic-hip-43392-0"
-        }
-      ]
-    },
-    {
-      "systemId": "spectroscopic-hip-108317",
-      "name": "VV Cep",
-      "orbits": [
-        {
-          "periodYears": 20.34,
-          "eccentricity": 0.5,
-          "inclinationDeg": 90.65,
-          "nodeDeg": 310.6,
-          "argumentDeg": 122.0,
-          "periastronEpoch": 1951.2,
-          "epochKind": "Besselian year",
-          "grade": 5.0,
-          "reference": "Frd1960",
-          "catalog": "ORB6",
-          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
-          "nodeAmbiguous": false,
-          "argumentComponent": "B",
-          "primaryIds": [
-            "hip-108317"
-          ],
-          "secondaryIds": [
-            "hip-108317-component-b"
-          ],
-          "primary": "A",
-          "secondary": "B",
-          "semiMajorAxisAu": 33.4894847,
-          "axisDerivation": {
-            "angularAxisArcsec": 0.0336,
-            "parallaxMas": 1.0033,
-            "parallaxStarId": "hip-108317"
-          },
-          "id": "spectroscopic-hip-108317-0"
         }
       ]
     },

@@ -703,7 +703,9 @@
             "label": "Madura et al. (2013), Table 1",
             "url": "https://arxiv.org/abs/1310.0487"
           },
-          "note": "Luminous blue variable. Its Great Eruption formed the Homunculus Nebula. Position shared with the unresolved binary. Wind temperatures and assumed masses in the hydrodynamic model are not component measurements."
+          "note": "Luminous blue variable. Its Great Eruption formed the Homunculus Nebula. Position shared with the unresolved binary. Wind temperatures and assumed masses in the hydrodynamic model are not component measurements.",
+          "luminosity_solar": 5000000,
+          "luminosity_note": "5,000,000 L_sun (log L = 6.7), the luminosity of the primary in the CMFGEN model of Hillier et al. 2001, https://ui.adsabs.harvard.edu/abs/2001ApJ...553..837H. It rests on the infrared flux that the dust of the Homunculus Nebula re-emits, at 2.3 kpc, the distance adopted here. That light also contains the companion's, which is not separated"
         },
         {
           "id": "eta-carinae-b",

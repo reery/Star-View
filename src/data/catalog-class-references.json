@@ -24913,32 +24913,44 @@
       "count": 1,
       "metrics": {
         "mass": {
-          "value": 32.7,
+          "value": 25.3,
           "range": [
-            32.7,
-            32.7
+            25.3,
+            25.3
           ],
           "count": 1
         },
         "gravity": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 38.0645,
+          "range": [
+            38.0645,
+            38.0645
+          ],
+          "count": 1
         },
         "escapeKms": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 845.577,
+          "range": [
+            845.577,
+            845.577
+          ],
+          "count": 1
         },
         "density": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 0.0144967,
+          "range": [
+            0.0144967,
+            0.0144967
+          ],
+          "count": 1
         },
         "luminosityPerMass": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 17656.1,
+          "range": [
+            17656.1,
+            17656.1
+          ],
+          "count": 1
         }
       }
     },
@@ -26464,10 +26476,10 @@
       "label": "B-type supergiant",
       "low": 227.544,
       "high": 851138,
-      "count": 9,
-      "median": 13860.5,
-      "p10": 393.569,
-      "p90": 387028
+      "count": 10,
+      "median": 31096.9,
+      "p10": 414.322,
+      "p90": 634114
     },
     {
       "key": "BII",
@@ -26744,10 +26756,10 @@
       "label": "M-type supergiant",
       "low": 15756.5,
       "high": 290000,
-      "count": 12,
-      "median": 75878.2,
-      "p10": 21258.4,
-      "p90": 280059
+      "count": 13,
+      "median": 75857.8,
+      "p10": 21849.1,
+      "p90": 274119
     },
     {
       "key": "MII",
@@ -26793,11 +26805,11 @@
       "key": "OI",
       "label": "O-type supergiant",
       "low": 332814,
-      "high": 332814,
-      "count": 1,
-      "median": 332814,
-      "p10": 332814,
-      "p90": 332814
+      "high": 446700,
+      "count": 2,
+      "median": 389757,
+      "p10": 344203,
+      "p90": 435311
     },
     {
       "key": "OII",

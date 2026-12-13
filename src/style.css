@@ -242,10 +242,13 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .builder-chart svg[role="img"] { display: block; width: 100%; cursor: crosshair; touch-action: none; -webkit-user-select: none; user-select: none; }
 .builder-chart svg[role="img"] > * { pointer-events: none; }
 .builder-chart .constellation-info-link { margin-left: auto; font-size: 12px; }
-.builder-controls { grid-area: controls; }
+.builder-controls { grid-area: controls; container-type: inline-size; }
 .builder-controls .range-heading { flex-wrap: wrap; gap: 0 4px; }
 .builder-controls .range-value { margin-left: auto; }
 .builder-controls .range-value > input { width: 7ch; }
+@container (max-width: 330px) {
+  .builder-metallicity .range-heading > :first-child { flex-basis: 100%; }
+}
 .builder-controls button:disabled { opacity: 0.5; cursor: default; }
 .builder-results { grid-area: results; }
 .builder-results .glossary-widget-readouts { grid-template-columns: 1fr 1fr; }
@@ -2220,6 +2223,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* Top lists reuse the Explore shell; rows share the selected-object hover. */
 .top-lists-card .glossary-body { grid-template-columns: min(148px, 30%) minmax(0, 1fr); }
 .constellations-detail-heading.top-lists-detail-heading { padding-right: 16px; }
+#top-lists-detail > .top-lists-detail-heading { padding-right: 104px; }
+#top-lists-highlight { right: 43px; }
 .top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; }
 .top-list { width: 100%; min-width: 420px; table-layout: fixed; border-collapse: collapse; font-size: 12px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .top-list th { padding: 8px 6px 6px; color: var(--muted); font-weight: 500; text-align: left; border-bottom: 1px solid var(--line); }

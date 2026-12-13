@@ -125,7 +125,12 @@ def standalone_row(source, header):
     import astropy.units as units
     astrometry = source["astrometry"]
     measured = astrometry["parallax_mas"] is not None
-    galactic = SkyCoord(ra=astrometry["ra_deg"] * units.deg, dec=astrometry["dec_deg"] * units.deg, distance=source["distance_pc"] * units.pc, frame="icrs").galactic.cartesian
+    # A measured parallax, proper motion and radial velocity give the full motion at the adopted distance.
+    moving = measured and None not in (astrometry.get("pm_ra_cosdec_masyr"), astrometry.get("pm_dec_masyr"), astrometry.get("radial_velocity_kms"))
+    motion = {"pm_ra_cosdec": astrometry["pm_ra_cosdec_masyr"] * units.mas / units.yr, "pm_dec": astrometry["pm_dec_masyr"] * units.mas / units.yr,
+              "radial_velocity": astrometry["radial_velocity_kms"] * units.km / units.s} if moving else {}
+    galactic = SkyCoord(ra=astrometry["ra_deg"] * units.deg, dec=astrometry["dec_deg"] * units.deg, distance=source["distance_pc"] * units.pc, frame="icrs", **motion).galactic.cartesian
+    velocity = galactic.differentials["s"].d_xyz.to(units.km / units.s).value if moving else None
     atmosphere = source["atmosphere_source"]
     notes = [source["note"], f"Distance {source['distance_note']}.",
              *([f"Effective temperature {source['temperature_k']} K: {source['temperature_note']}, {atmosphere['label']}, {atmosphere['url']}."] if "temperature_note" in source else []),
@@ -141,6 +146,7 @@ def standalone_row(source, header):
         "type": source["type"], "id": source["id"], "name": source["name"], "designations": "|".join(source["designations"]),
         "spectral_type": source["spectral_type"] or "",
         "x_pc": number(round(float(galactic.x.value), 6)), "y_pc": number(round(float(galactic.y.value), 6)), "z_pc": number(round(float(galactic.z.value), 6)),
+        **({f"v{axis}_kms": number(round(float(value), 6)) for axis, value in zip("xyz", velocity)} if moving else {}),
         "temperature_k": number(source.get("temperature_k")), "luminosity_solar": number(source.get("luminosity_solar")),
         "radius_solar": number(source.get("radius_solar")), "mass_solar": number(source.get("mass_solar")), "age_gyr": number(source.get("age_gyr")),
         "metallicity_dex": number(source.get("metallicity_dex")), "metallicity_kind": source.get("metallicity_kind") or "",

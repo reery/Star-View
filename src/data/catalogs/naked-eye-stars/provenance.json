@@ -10,10 +10,10 @@
   "coverage": {
     "constellation": 7743,
     "spectral_type": 7589,
-    "temperature_k": 7316,
+    "temperature_k": 7317,
     "mass_solar": 1739,
-    "luminosity_solar": 6393,
-    "radius_solar": 6396,
+    "luminosity_solar": 6395,
+    "radius_solar": 6398,
     "metallicity_dex": 3952,
     "age_gyr": 762,
     "radial_velocity_kms": 7605,
@@ -456747,7 +456747,7 @@
       "physicalObservations": {},
       "sharedObjectAdoption": {
         "recordId": "* ksi Aqr",
-        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
+        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
         "scope": "Exact named catalog object * ksi Aqr / HIP 106786 / HR 8264 (MSC 21378-0751 A); the spectroscopic companion B is a separate record.",
         "fields": [
           "spectral_type",
@@ -475711,7 +475711,50 @@
         "status": "simbad-compiled",
         "bibcode": "2006AstL...32..759G"
       },
-      "physicalObservations": {},
+      "physicalObservations": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "value": 18700.0,
+          "status": "spectroscopic",
+          "reference": "Rivet et al. 2020; arXiv:1910.08366",
+          "uncertainty": null,
+          "identity": "* P Cyg",
+          "component": "catalogued individual star",
+          "scope": "Exact * P Cyg; individual stellar parameters, never a companion or system total.",
+          "section": "Table IV, CMFGEN reference model Teff",
+          "caveat": null,
+          "quantity": null,
+          "sourceUrl": "https://arxiv.org/abs/1910.08366"
+        },
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "value": 610000.0,
+          "status": "model-dependent",
+          "reference": "Rivet et al. 2020; arXiv:1910.08366",
+          "uncertainty": null,
+          "identity": "* P Cyg",
+          "component": "catalogued individual star",
+          "scope": "Exact * P Cyg; individual stellar parameters, never a companion or system total.",
+          "section": "Table IV, CMFGEN reference model L",
+          "caveat": null,
+          "quantity": null,
+          "sourceUrl": "https://arxiv.org/abs/1910.08366"
+        },
+        "radius_solar": {
+          "field": "radius_solar",
+          "value": 75.0,
+          "status": "model-dependent",
+          "reference": "Rivet et al. 2020; arXiv:1910.08366",
+          "uncertainty": null,
+          "identity": "* P Cyg",
+          "component": "catalogued individual star",
+          "scope": "Exact * P Cyg; individual stellar parameters, never a companion or system total.",
+          "section": "Table IV, CMFGEN reference model R",
+          "caveat": null,
+          "quantity": null,
+          "sourceUrl": "https://arxiv.org/abs/1910.08366"
+        }
+      },
       "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types"
     },
     "hip-3455": {
@@ -486181,19 +486224,38 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "co-moving group distance",
-        "distancePc": 2806.0098249211337,
-        "lowerPc": 2717.494255039741,
-        "upperPc": 2900.4858890093906,
-        "source": "Kasikov et al. 2026",
-        "sourceId": "2026A&A...708A..78K",
-        "note": "Inverse-variance mean of the zero-point-corrected Gaia DR3 parallaxes of 17 co-moving neighbours (0.3564 +/- 0.0116 mas); a yellow super- or hypergiant's own parallax is unreliable"
+        "method": "Gaia DR4 parallax",
+        "distancePc": 2279.5,
+        "lowerPc": 2112.8,
+        "upperPc": 2474.6,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 1998148532777850880",
+        "note": "Gaia DR4 parallax 0.381 +/- 0.035 mas (RUWE 1.09), corrected by its tentative bias of -0.058 mas to 0.439 mas. Earlier Gaia parallaxes disagree: DR2 0.947 mas (1.1 kpc) and EDR3 near 6.7 kpc. Literature distances are 2.5-3.1 kpc, including 2.81 kpc from Cas OB5 membership (Kusuno et al. 2013)"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
       "physicalObservations": {
+        "radius_solar": {
+          "field": "radius_solar",
+          "value": 512.0,
+          "status": "interferometric",
+          "reference": "Anugu et al. 2024; arXiv:2408.02756",
+          "uncertainty": 41,
+          "identity": "* rho Cas",
+          "component": "catalogued individual star",
+          "scope": "Exact * rho Cas; individual stellar parameters, never a companion or system total.",
+          "section": "Table 3 and section III, limb-darkened diameter 2.09 +/- 0.02 mas (K band), scaled to 2280 pc",
+          "caveat": null,
+          "quantity": null,
+          "sourceUrl": "https://arxiv.org/abs/2408.02756",
+          "inputs": {
+            "angular_diameter_mas": 2.09,
+            "angular_diameter_uncertainty_mas": 0.02,
+            "distance_pc": 2279.5
+          }
+        },
         "temperature_k": {
           "field": "temperature_k",
           "value": 6000.0,
@@ -486217,6 +486279,16 @@
           "quantity": "photospheric [Fe/H]",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
+        },
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "value": 306083.2992,
+          "status": "derived",
+          "reference": "Stefan-Boltzmann scaling",
+          "inputs": {
+            "temperature_k": 6000.0,
+            "radius_solar": 512.0
+          }
         }
       },
       "gaiaFlame": "withheld: parallax signal-to-noise below 10"
@@ -496581,7 +496653,7 @@
       "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types",
       "sharedObjectAdoption": {
         "recordId": "* ups01 Pup",
-        "reviewSha256": "b0905b7c1dc598b51dab2ecd3ae4233fa8947236f885aa27d2bd073642fe5eef",
+        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
         "scope": "Exact named catalog object * ups01 Pup / HIP 35363 / HR 2787 (WDS J07183-3644A); Upsilon2 Pup (WDS B) is a separate record.",
         "fields": [
           "spectral_type"
@@ -526854,12 +526926,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 1024.0226,
-        "lowerPc": 913.63995,
-        "upperPc": 1167.1991,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "2216536246703152256"
+        "method": "Gaia DR4 parallax",
+        "distancePc": 854.8,
+        "lowerPc": 830.9,
+        "upperPc": 880.0,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 2216536246703152256",
+        "note": "Gaia DR4 parallax 1.114 +/- 0.034 mas (RUWE 1.08), corrected by its tentative bias of -0.056 mas to 1.170 mas; Gaia DR3 gave 1.003 +/- 0.107 mas (997 pc). The 20-year orbit of this eclipsing binary is longer than the DR4 baseline"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -526892,23 +526965,23 @@
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
-          "value": 57567.57897,
+          "value": 40113.25546,
           "status": "model-derived",
           "reference": "2012MNRAS.427..343M",
           "uncertainty": null,
           "identity": "V* VV Cep",
           "sourceRecordId": "HIP 108317",
           "sourceDistancePc": 751.88,
-          "adoptedDistancePc": 1024.0226000127368
+          "adoptedDistancePc": 854.8000000106558
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 660.0595814,
+          "value": 550.9828887,
           "status": "derived",
           "reference": "Stefan-Boltzmann scaling",
           "inputs": {
             "temperature_k": 3480.0,
-            "luminosity_solar": 57567.57897
+            "luminosity_solar": 40113.25546
           }
         }
       },
