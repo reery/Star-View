@@ -19,7 +19,7 @@ from astropy.utils import iers
 from catalog_sources.adapters import eligible_gaia_physical, read_gaia_tap, read_primary_overrides
 from catalog_sources.metallicity import metallicity_kind
 from catalog_sources.solar import adopt_solar_reference, solar_provenance
-from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256
+from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, manifest_sha256
 from catalog_sources.ultracool_motion import enrich_reviewed_motion
 from catalog_sources.shared_objects import adopt_shared_object
 from catalog_sources.filesystem import atomic_write_text, safe_output_directory, write_managed_files
@@ -416,8 +416,13 @@ def adopt_object(source, frozen, system_counts, supplements, gaia_records, revie
             row.update({key: f"{value:.6f}" for key, value in zip(("vx_kms", "vy_kms", "vz_kms"), velocity, strict=True)})
         temperature, temperature_note = temperature_estimate(source, frozen["temperatureSequenceKelvin"])
         row["temperature_k"] = str(temperature) if temperature is not None else ""
+        # As in nearest-1000, the exact Gaia DR3 source's photometry gives V for a single ordinary star without a compiled V.
+        gaia_v = gaia_visual_magnitude(source["GaiaEDR3"]) if system_counts[source["Sys"]] == 1 and source["Vmag"] is None and row["type"] == "star" else None
         if system_counts[source["Sys"]] > 1:
             photometry_note = "Component-resolved Johnson V not independently established; multi-star system V withheld."
+        elif gaia_v:
+            row["absolute_mag"] = f"{gaia_v[0] - 5 * math.log10(direction.distance.to_value(units.pc) / 10):.6f}"
+            photometry_note = f"Johnson V={gaia_v[0]:.3f} from {gaia_v[1]['method']}; no compiled V."
         elif source["Vmag"] is None:
             photometry_note = "Johnson V unknown in source; no G/IR substitution."
         else:
@@ -438,7 +443,7 @@ def adopt_object(source, frozen, system_counts, supplements, gaia_records, revie
         for key in ("vx_kms", "vy_kms", "vz_kms"):
             fields[key] = field_source("derived" if velocity else "unknown", reference + ":pmRA,pmDE,RV", "Sun-relative Galactic vector; source spectroscopic RV, not an orbit solution." if velocity else "Incomplete/withheld space-motion inputs; placeholders are not exported.")
         fields["temperature_k"] = field_source("estimated" if temperature is not None else "unknown", "pecaut-mamajek:2022.04.16" if temperature is not None else None, temperature_note)
-        fields["absolute_mag"] = field_source("derived" if row["absolute_mag"] else "unknown", reference + ":Vmag", photometry_note)
+        fields["absolute_mag"] = field_source("derived" if row["absolute_mag"] else "unknown", f"{gaia_v[1]['reference']}:Gaia DR3 {gaia_v[1]['sourceId']}" if gaia_v else reference + ":Vmag", photometry_note)
         for key in ("mass_solar", "luminosity_solar"):
             fields[key] = field_source("unknown", None, "No vetted component measurement adopted; mean-sequence values are not substituted.")
     row["constellation"] = constellation(direction)

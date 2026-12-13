@@ -90,6 +90,8 @@ export interface StarViewer {
   setObjectPredicate(predicate: ((star: Star, distancePc: number) => boolean) | null): void
   /** Rings every object the predicate keeps, so faint ones stand out; futuristic names bring their own ring. */
   setObjectHighlight(enabled: boolean): void
+  /** Rings the drawn objects this test keeps, such as a top list's, without hiding the others. */
+  setObjectRings(predicate: ((star: Star) => boolean) | null): void
   /** Rings the drawn brown, red, white, K and G dwarfs too faint to stand out, whatever the predicate; companions except Proxima get no ring. */
   setFaintHighlight(enabled: boolean): void
   /** Keeps the origin on the map, unfiltered and unpainted. */
@@ -903,6 +905,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let visibleKeys = new Set<FilterKey>(FILTER_KEYS)
   let objectPredicate: ((star: Star, distancePc: number) => boolean) | null = null
   let objectHighlight = false
+  let ringPredicate: ((star: Star) => boolean) | null = null
   let faintHighlight = false
   let labelLimit = 20
   // Futuristic names sit diagonally; each anchor's data-leader tells style.css where to draw the line and ring.
@@ -1826,8 +1829,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         // Objects dark in the band leave the map, except the selection and the origin.
         && (bandShown[index] === 1 || index === selectedIndex || index === referenceIndex)
       tiers[index] = tier
-      // Compact objects have no meaningful visual magnitude, so hiding fainter objects keeps them.
-      mapVisible[index] = visible && (pinned || !(hideFainterObjects && tier === 'background' && !isCompactObject(star))) ? 1 : 0
+      // Compact objects have no meaningful visual magnitude, so hiding fainter objects keeps them, as it keeps ringed objects.
+      mapVisible[index] = visible && (pinned || !(hideFainterObjects && tier === 'background' && !isCompactObject(star) && !ringPredicate?.(star))) ? 1 : 0
       // Painted magnitudes size every object, independent of distance.
       const paintedMagnitude = paintAt(index)?.magnitude
       // A star is not seen in its own sky, so from afar the visibility base never shines with its absolute magnitude,
@@ -1858,11 +1861,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       setAttributeValue(haloOpacities, index, background ? 0 : starHaloOpacity(haloMagnitude, index === selectedIndex))
       setAttributeValue(haloDiameters, index, starHaloDiameter(haloMagnitude, diameter))
     })
-    // The selected object and the origin always stay drawn, even inside a collapsed blob or the faded catalog.
+    // The selected object, the origin and ringed objects always stay drawn, even inside a collapsed blob or the faded catalog.
     const faintShown = faintBlobs.map(() => false)
     let faintHiddenCount = 0
-    stars.forEach((_, index) => {
-      const kept = mapVisible[index] === 1 && index !== selectedIndex && index !== referenceIndex
+    stars.forEach((star, index) => {
+      const kept = mapVisible[index] === 1 && index !== selectedIndex && index !== referenceIndex && !ringPredicate?.(star)
       const blob = faintBlobOf[index]!
       const faded = kept && catalogLod === 'gone' && !isGalaxy[index]
       if (kept && blob >= 0 && !faded) faintShown[blob] = true
@@ -1961,10 +1964,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   function updateRingsShown(): void {
-    rings.visible = faintHighlight || (objectHighlight && objectPredicate !== null)
+    rings.visible = faintHighlight || (objectHighlight && objectPredicate !== null) || ringPredicate !== null
   }
 
-  /** Rings the drawn objects the predicate keeps, the faint ones or both, skipping the selection's own ring and every shown futuristic name. */
+  /** Rings the drawn objects the predicate keeps, the faint ones, a top list's or any of these, skipping the selection's own ring and every shown futuristic name. */
   function updateRings(): void {
     const observerIndex = hiddenObserverIndex()
     const predicateRings = objectHighlight && objectPredicate !== null
@@ -1972,6 +1975,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       // The origin stays drawn even where the predicate rejects it.
       const ringed = predicateRings && (index !== referenceIndex || objectPredicate!(stars[index]!, 0))
         || faintHighlight && isFaintPoint[index] === 1 && coreEnabled[index] === 1
+        || ringPredicate !== null && ringPredicate(stars[index]!)
       nextRingEnabled[index] = ringed && componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex && index !== selectedIndex ? 1 : 0
     }
     if (futuristicLabels) {
@@ -3434,6 +3438,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (enabled === objectHighlight) return
       objectHighlight = enabled
       updateRingsShown()
+      requestRender()
+    },
+    setObjectRings(predicate) {
+      if (predicate === ringPredicate) return
+      ringPredicate = predicate
+      updateRingsShown()
+      updatePresentation()
       requestRender()
     },
     setFaintHighlight(enabled) {

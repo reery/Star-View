@@ -267,9 +267,9 @@
         "vy_kms": 36.561898,
         "vz_kms": -23.806971,
         "temperature_k": 36630.0,
-        "mass_solar": null,
-        "luminosity_solar": null,
-        "radius_solar": null,
+        "mass_solar": 25.3,
+        "luminosity_solar": 446700.0,
+        "radius_solar": 13.5,
         "metallicity_dex": 0.492,
         "age_gyr": null,
         "absolute_mag": -5.357168,
@@ -280,7 +280,7 @@
         "constellation": "Puppis",
         "spectral_type": "O4I(n)fp",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 39429; Stellarium Car, Pup). SIMBAD identity * zet Pup; SIMBAD compiled Johnson V=2.25; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex. Reviewed hot-star temperature: 2023ApJS..266...11B, * zet Pup mesFe_h record 2, 36630 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+        "notes": "Western constellation line-figure star (HIP 39429; Stellarium Car, Pup). SIMBAD identity * zet Pup; SIMBAD compiled Johnson V=2.25; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex. Reviewed hot-star temperature: 2023ApJS..266...11B, * zet Pup mesFe_h record 2, 36630 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; Howarth & van Leeuwen (2019, arXiv:1901.08020, section 4.1.3) replace them at the adopted Hipparcos distance of 332 pc: log L = 5.65 +/- 0.06 (446,700 L_sun) and an effective radius of 13.50 +/- 0.52 R_sun.",
         "designations": [
           "HIP 39429"
         ],
@@ -298,12 +298,6 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
-        },
-        "stellar_observations": {
-          "mass_model": {
-            "value_solar": 32.7,
-            "source": "tetzlaff-2011"
-          }
         }
       }
     },
@@ -1146,7 +1140,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "d2f1336994810928246540fd7622a4f3cb29360390e10c1c657e4ae8cf284c78"
+      "sha256": "a3eac7e0354bd703f2c86d39cc774fce3e1f7856eb65a7ff59f55d2a23d23a75"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

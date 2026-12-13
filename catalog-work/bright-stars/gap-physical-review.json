@@ -719,6 +719,78 @@
           }
         }
       }
+    },
+    "* zet Pup": {
+      "label": "Naos",
+      "component": "catalogued individual star",
+      "starViewIds": [
+        "hip-39429"
+      ],
+      "scope": "Exact * zet Pup; individual stellar parameters, never a companion or system total.",
+      "reference": "Howarth & van Leeuwen 2019; arXiv:1901.08020",
+      "url": "https://arxiv.org/abs/1901.08020",
+      "note": "Howarth and van Leeuwen (2019) confirm the Hipparcos distance of 332 +/- 11 pc that the app adopts. Mass, radius and luminosity are lower than usual for an O4 supergiant; the authors suggest a merger product. Evolutionary models give 37-42 solar masses, which the authors do not adopt.",
+      "fields": {
+        "mass_solar": {
+          "value": 25.3,
+          "uncertainty": 5.3,
+          "status": "spectroscopic",
+          "section": "Section 4.1.5, gravity mass with the centrifugal correction (log g_N = 3.58); 22.1 +/- 4.6 M_sun without it",
+          "method": "Spectroscopic surface gravity and the effective radius; not a dynamical mass"
+        }
+      }
+    },
+    "* P Cyg": {
+      "label": "P Cyg",
+      "component": "catalogued individual star",
+      "starViewIds": [
+        "hip-100044"
+      ],
+      "scope": "Exact * P Cyg; individual stellar parameters, never a companion or system total.",
+      "reference": "Rivet et al. 2020; arXiv:1910.08366",
+      "url": "https://arxiv.org/abs/1910.08366",
+      "note": "CMFGEN reference model of Rivet et al. (2020), built on the stellar and wind parameters of Najarro (2001). With its radius fixed at 75 R_sun, the model matches H-alpha intensity interferometry at 1.56 +/- 0.25 kpc; de Almeida et al. (2022, arXiv:2204.00372) find 1.61 +/- 0.18 kpc, close to the Gaia DR3 distance the app adopts. Luminosity and radius therefore hold at the adopted distance. The model's mass of 37 solar masses is an input and is not adopted.",
+      "fields": {
+        "temperature_k": {
+          "value": 18700,
+          "status": "spectroscopic",
+          "section": "Table IV, CMFGEN reference model Teff"
+        },
+        "luminosity_solar": {
+          "value": 610000,
+          "status": "model-dependent",
+          "section": "Table IV, CMFGEN reference model L"
+        },
+        "radius_solar": {
+          "value": 75,
+          "status": "model-dependent",
+          "section": "Table IV, CMFGEN reference model R"
+        }
+      }
+    },
+    "* rho Cas": {
+      "label": "Rho Cas",
+      "component": "catalogued individual star",
+      "starViewIds": [
+        "hip-117863"
+      ],
+      "scope": "Exact * rho Cas; individual stellar parameters, never a companion or system total.",
+      "reference": "Anugu et al. 2024; arXiv:2408.02756",
+      "url": "https://arxiv.org/abs/2408.02756",
+      "note": "Radius from the CHARA limb-darkened diameter at the Gaia DR4 distance of 2280 pc; Anugu et al. give 564-700 R_sun for 2.5-3.1 kpc. The temperature of this pulsating hypergiant varies between about 5000 and 7250 K, so the derived luminosity follows the adopted temperature; van Genderen et al. (2019) give 302,000-530,000 L_sun. The mass of about 40 solar masses (Gorlova et al. 2006) assumes a larger distance and is not adopted.",
+      "fields": {
+        "radius_solar": {
+          "value": 512,
+          "uncertainty": 41,
+          "status": "interferometric",
+          "section": "Table 3 and section III, limb-darkened diameter 2.09 +/- 0.02 mas (K band), scaled to 2280 pc",
+          "inputs": {
+            "angular_diameter_mas": 2.09,
+            "angular_diameter_uncertainty_mas": 0.02,
+            "distance_pc": 2279.5
+          }
+        }
+      }
     }
   }
 }

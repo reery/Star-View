@@ -131,9 +131,10 @@ export function initializeStarBuilder(container: HTMLElement, signal: AbortSigna
   const controls = tile(grid, 'builder-controls')
   const mass = slider(controls, { label: 'Birth mass', term: 'mass', min: MIN_MASS, max: MAX_MASS, value: 1, log: true, unit: 'M☉',
     format: (m) => `${number(m)} solar masses`, signal, onInput: render })
-  const solarRatio = (percent: number) => `${number(percent / (SOLAR_Z * 100))}× solar`
-  const metals = slider(controls, { label: 'Metallicity (Z)', term: 'metallicity', min: 0.01, max: MAX_Z * 100, value: SOLAR_Z * 100, log: true, unit: '%',
-    format: (percent) => `${number(percent)}% by mass, ${solarRatio(Number(percent.toPrecision(3)))}`, signal, onInput: render })
+  const solarRatio = (percent: number) => `${number(Number(percent.toPrecision(3)) / (SOLAR_Z * 100), 4)}× solar`
+  const metals = slider(controls, { label: 'Metallicity by mass', term: 'metallicity', min: 0.01, max: MAX_Z * 100, value: SOLAR_Z * 100, log: true, unit: '%',
+    format: (percent) => `${number(percent)}% by mass, ${solarRatio(percent)}`, signal, onInput: render })
+  metals.row.classList.add('builder-metallicity')
   const solar = document.createElement('output')
   metals.row.querySelector('.range-value')!.append(' · ', solar)
   let percent = metals.value()
@@ -162,7 +163,7 @@ export function initializeStarBuilder(container: HTMLElement, signal: AbortSigna
   results.querySelectorAll('dt').forEach((label, index) => label.replaceChildren(termButton(label.textContent!, terms[index]!)))
   const about = document.createElement('details')
   about.append(Object.assign(document.createElement('summary'), { textContent: 'About the model' }))
-  note(about, 'The model starts when the star settles into steady hydrogen fusion. Z is the share of the star’s mass in elements heavier than helium. Here 1× solar means 2% by mass, the young Sun in the Tout model. The catalog’s [Fe/H] compares iron to hydrogen, so it can give a different ratio.')
+  note(about, 'The model starts when the star settles into steady hydrogen fusion. Metallicity (Z) is the share of its mass in elements heavier than helium. Here 1× solar means 2% by mass, the value Tout and colleagues used for the young Sun. The catalog’s [Fe/H] compares iron to hydrogen, so it can give a different ratio.')
   note(about, 'The disks share a size scale. Their brightness is adjusted so you can see both surfaces. Texture and glow are illustrative. The remnant is a rough guide based on birth mass alone. Composition, mass loss and companions can change the outcome.')
   const sources = note(about, '')
   const link = (textContent: string, href: string) => Object.assign(document.createElement('a'), { textContent, href, target: '_blank', rel: 'noreferrer' })

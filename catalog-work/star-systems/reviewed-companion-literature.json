@@ -4228,6 +4228,43 @@
         }
       },
       "note": "Gaia DR3 values are preferred over the DR4 ones: the DR4 fit needs 0.23 mag of extinction at only 65 pc and a metallicity of +0.41, while the DR3 fit agrees with the measured +0.13 of Omega Lupi A."
+    },
+    "hip-108317": {
+      "expectedName": "VV Cep A",
+      "systemId": "spectroscopic-hip-108317",
+      "component": "A",
+      "fields": {
+        "luminosity_solar": {
+          "value": 49290,
+          "status": "model-derived",
+          "reference": "Gaia DR4 2216536246703152256",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+          "section": "ap_xp, lum_flame 49,359 at 855.4 pc",
+          "method": "Scaled to the adopted distance of 854.8 pc",
+          "scope": "Gaia's luminosity of the red supergiant; the light of the early-B companion in the same spectrum is not separated.",
+          "inputs": {
+            "lum_flame": 49358.543,
+            "source_distance_pc": 855.3886,
+            "distance_pc": 854.8
+          }
+        },
+        "radius_solar": {
+          "value": 568.5,
+          "status": "model-derived",
+          "reference": "Gaia DR4 2216536246703152256",
+          "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+          "section": "ap_xp, radius_flame 568.85 at 855.4 pc",
+          "method": "Scaled to the adopted distance of 854.8 pc",
+          "scope": "Gaia's luminosity of the red supergiant; the light of the early-B companion in the same spectrum is not separated.",
+          "inputs": {
+            "radius_flame": 568.85236,
+            "source_distance_pc": 855.3886,
+            "distance_pc": 854.8
+          }
+        }
+      },
+      "retainPreviousRecord": true,
+      "note": "The luminosity is the Gaia DR4 value of the red supergiant; the hot companion adds a little light. The FLAME mass is not used for a supergiant, and published masses disagree: about 20 solar masses from the spectroscopic orbit, 2.5 from the late 1997 eclipse."
     }
   },
   "sourceReviews": {

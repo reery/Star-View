@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "decidedOn": "2026-12-13",
+  "policy": "Johnson V for catalog white dwarfs: v_jkc_mag of gaiadr4.synthetic_photometry_gspc for the exact DR4 source, where v_jkc_flag marks it reliable. It fills a missing compiled V, and replaces a compiled SIMBAD V more than 0.15 mag away when the Gaia DR3 G and BP-RP relation (Riello et al. 2021) agrees with it within 0.05 mag. A compiled V more than 0.3 mag away is retired as wrong; a closer one is kept as a superseded source value. The error is photometric only.",
+  "reference": {
+    "name": "Gaia DR4 synthetic photometry from XP spectra",
+    "url": "https://arxiv.org/abs/2612.04279"
+  },
+  "objects": [
+    {
+      "dr3SourceId": "1022780838739029120",
+      "dr4SourceId": "1022780838739029120",
+      "starIds": [
+        "cns5-2300"
+      ],
+      "johnsonV": 13.8468,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "1052520154368111872",
+      "dr4SourceId": "1052520154368111872",
+      "starIds": [
+        "cns5-2543"
+      ],
+      "johnsonV": 14.7047,
+      "johnsonVError": 0.0014
+    },
+    {
+      "dr3SourceId": "1058284412796260480",
+      "dr4SourceId": "1058284412796260480",
+      "starIds": [
+        "cns5-2904"
+      ],
+      "johnsonV": 15.2456,
+      "johnsonVError": 0.0019
+    },
+    {
+      "dr3SourceId": "1076941716370493696",
+      "dr4SourceId": "1076941716370493696",
+      "starIds": [
+        "cns5-2600"
+      ],
+      "johnsonV": 16.9009,
+      "johnsonVError": 0.0035
+    },
+    {
+      "dr3SourceId": "1089400763661597440",
+      "dr4SourceId": "1089400763661597440",
+      "starIds": [
+        "cns5-1873"
+      ],
+      "johnsonV": 16.2297,
+      "johnsonVError": 0.0023
+    },
+    {
+      "dr3SourceId": "1251824057289839744",
+      "dr4SourceId": "1251824057289839744",
+      "starIds": [
+        "cns5-3412"
+      ],
+      "johnsonV": 15.6527,
+      "johnsonVError": 0.002
+    },
+    {
+      "dr3SourceId": "126342377182577408",
+      "dr4SourceId": "126342377182577408",
+      "starIds": [
+        "cns5-0669"
+      ],
+      "johnsonV": 16.1431,
+      "johnsonVError": 0.0029
+    },
+    {
+      "dr3SourceId": "1273685372108354176",
+      "dr4SourceId": "1273685372108354176",
+      "starIds": [
+        "cns5-3806"
+      ],
+      "johnsonV": 16.7305,
+      "johnsonVError": 0.0031
+    },
+    {
+      "dr3SourceId": "1331106782752978688",
+      "dr4SourceId": "1331106782752978688",
+      "starIds": [
+        "cns5-4036"
+      ],
+      "johnsonV": 13.8347,
+      "johnsonVError": 0.0015
+    },
+    {
+      "dr3SourceId": "1405343643196929536",
+      "dr4SourceId": "1405343643196929536",
+      "starIds": [
+        "cns5-4069"
+      ],
+      "johnsonV": 14.8434,
+      "johnsonVError": 0.0014
+    },
+    {
+      "dr3SourceId": "1425909733315616000",
+      "dr4SourceId": "1425909733315616000",
+      "starIds": [
+        "cns5-4096"
+      ],
+      "johnsonV": 15.0566,
+      "johnsonVError": 0.0018
+    },
+    {
+      "dr3SourceId": "1431176943768691328",
+      "dr4SourceId": "1431176943768691328",
+      "starIds": [
+        "cns5-4067"
+      ],
+      "johnsonV": 14.9943,
+      "johnsonVError": 0.002
+    },
+    {
+      "dr3SourceId": "1575357587146077056",
+      "dr4SourceId": "1575357587146077056",
+      "starIds": [
+        "cns5-2998"
+      ],
+      "johnsonV": 15.789,
+      "johnsonVError": 0.0021
+    },
+    {
+      "dr3SourceId": "1711005951573009792",
+      "dr4SourceId": "1711005951573009792",
+      "starIds": [
+        "cns5-4412"
+      ],
+      "johnsonV": 14.317,
+      "johnsonVError": 0.0013
+    },
+    {
+      "dr3SourceId": "1726678630833373824",
+      "dr4SourceId": "1726678630833373824",
+      "starIds": [
+        "cns5-3234"
+      ],
+      "johnsonV": 16.0276,
+      "johnsonVError": 0.0021
+    },
+    {
+      "dr3SourceId": "1792830060723673472",
+      "dr4SourceId": "1792830060723673472",
+      "starIds": [
+        "cns5-5346"
+      ],
+      "johnsonV": 13.2475,
+      "johnsonVError": 0.0013
+    },
+    {
+      "dr3SourceId": "1844125748497557632",
+      "dr4SourceId": "1844125748497557632",
+      "starIds": [
+        "cns5-5151"
+      ],
+      "johnsonV": 15.6446,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "1907041590544054656",
+      "dr4SourceId": "1907041590544054656",
+      "starIds": [
+        "cns5-5512"
+      ],
+      "johnsonV": 17.1482,
+      "johnsonVError": 0.0036
+    },
+    {
+      "dr3SourceId": "1921351390779081600",
+      "dr4SourceId": "1921351390779081600",
+      "starIds": [
+        "cns5-5903"
+      ],
+      "johnsonV": 14.9421,
+      "johnsonVError": 0.0013
+    },
+    {
+      "dr3SourceId": "1996725077535283200",
+      "dr4SourceId": "1996725077535283200",
+      "starIds": [
+        "cns5-5704"
+      ],
+      "johnsonV": 15.7923,
+      "johnsonVError": 0.0018
+    },
+    {
+      "dr3SourceId": "2052891361294411520",
+      "dr4SourceId": "2052891361294411520",
+      "starIds": [
+        "cns5-4788"
+      ],
+      "johnsonV": 14.5985,
+      "johnsonVError": 0.0012
+    },
+    {
+      "dr3SourceId": "2118649750133781376",
+      "dr4SourceId": "2118649750133781376",
+      "starIds": [
+        "cns5-4582"
+      ],
+      "johnsonV": 15.1754,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "2150504594853811456",
+      "dr4SourceId": "2150504594853811456",
+      "starIds": [
+        "cns5-4573"
+      ],
+      "johnsonV": 15.5505,
+      "johnsonVError": 0.0021
+    },
+    {
+      "dr3SourceId": "2158285185808357504",
+      "dr4SourceId": "2158285185808357504",
+      "starIds": [
+        "cns5-4541"
+      ],
+      "johnsonV": 15.6732,
+      "johnsonVError": 0.002
+    },
+    {
+      "dr3SourceId": "2188860027203347968",
+      "dr4SourceId": "2188860027203347968",
+      "starIds": [
+        "cns5-5186"
+      ],
+      "johnsonV": 17.4085,
+      "johnsonVError": 0.0051
+    },
+    {
+      "dr3SourceId": "2262849634963004416",
+      "dr4SourceId": "2262849634963004416",
+      "starIds": [
+        "cns5-4728"
+      ],
+      "johnsonV": 13.2788,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "2313836325604479616",
+      "dr4SourceId": "2313836325604479616",
+      "starIds": [
+        "cns5-5895"
+      ],
+      "johnsonV": 14.5239,
+      "johnsonVError": 0.0014,
+      "compiledV": 13.56,
+      "relationV": 14.5167,
+      "compiledVStatus": "retired"
+    },
+    {
+      "dr3SourceId": "2495751967528809216",
+      "dr4SourceId": "2495751967528809216",
+      "starIds": [
+        "cns5-0698"
+      ],
+      "johnsonV": 15.5307,
+      "johnsonVError": 0.0023,
+      "compiledV": 15.38,
+      "relationV": 15.4995,
+      "compiledVStatus": "superseded"
+    },
+    {
+      "dr3SourceId": "2555215995900584448",
+      "dr4SourceId": "2555215995900584448",
+      "starIds": [
+        "cns5-0135"
+      ],
+      "johnsonV": 16.1549,
+      "johnsonVError": 0.0029
+    },
+    {
+      "dr3SourceId": "2589304876450784128",
+      "dr4SourceId": "2589304876450784128",
+      "starIds": [
+        "cns5-0423"
+      ],
+      "johnsonV": 14.9245,
+      "johnsonVError": 0.0019,
+      "compiledV": 14.37,
+      "relationV": 14.9012,
+      "compiledVStatus": "retired"
+    },
+    {
+      "dr3SourceId": "2591754107321120896",
+      "dr4SourceId": "2591754107321120896",
+      "starIds": [
+        "cns5-0358"
+      ],
+      "johnsonV": 13.8481,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "2667464656943675392",
+      "dr4SourceId": "2667464656943675392",
+      "starIds": [
+        "cns5-5347"
+      ],
+      "johnsonV": 14.5715,
+      "johnsonVError": 0.0015
+    },
+    {
+      "dr3SourceId": "3103811515783541504",
+      "dr4SourceId": "3103811515783541504",
+      "starIds": [
+        "cns5-1652"
+      ],
+      "johnsonV": 17.4435,
+      "johnsonVError": 0.0049,
+      "compiledV": 17.27,
+      "relationV": 17.4566,
+      "compiledVStatus": "superseded"
+    },
+    {
+      "dr3SourceId": "3126453655659835136",
+      "dr4SourceId": "3126453655659835136",
+      "starIds": [
+        "cns5-1686"
+      ],
+      "johnsonV": 15.6824,
+      "johnsonVError": 0.0018
+    },
+    {
+      "dr3SourceId": "3242153305741855744",
+      "dr4SourceId": "3242153305741855744",
+      "starIds": [
+        "cns5-1311"
+      ],
+      "johnsonV": 15.8973,
+      "johnsonVError": 0.0028
+    },
+    {
+      "dr3SourceId": "3283853143218651264",
+      "dr4SourceId": "3283853143218651264",
+      "starIds": [
+        "cns5-1101"
+      ],
+      "johnsonV": 17.1452,
+      "johnsonVError": 0.0046
+    },
+    {
+      "dr3SourceId": "3301319572621418368",
+      "dr4SourceId": "3301319572621418368",
+      "starIds": [
+        "cns5-0998"
+      ],
+      "johnsonV": 15.894,
+      "johnsonVError": 0.0024
+    },
+    {
+      "dr3SourceId": "3324181683539044224",
+      "dr4SourceId": "3324181683539044224",
+      "starIds": [
+        "cns5-1570"
+      ],
+      "johnsonV": 16.4136,
+      "johnsonVError": 0.0035
+    },
+    {
+      "dr3SourceId": "332820971434386432",
+      "dr4SourceId": "332820971434386432",
+      "starIds": [
+        "cns5-0577"
+      ],
+      "johnsonV": 14.5709,
+      "johnsonVError": 0.0015
+    },
+    {
+      "dr3SourceId": "3455921181049073280",
+      "dr4SourceId": "3455921181049073280",
+      "starIds": [
+        "cns5-1420"
+      ],
+      "johnsonV": 15.6827,
+      "johnsonVError": 0.0018
+    },
+    {
+      "dr3SourceId": "3713594960831605760",
+      "dr4SourceId": "3713594960831605760",
+      "starIds": [
+        "cns5-3356"
+      ],
+      "johnsonV": 14.645,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "3714914271705535360",
+      "dr4SourceId": "3714914271705535360",
+      "starIds": [
+        "cns5-3382"
+      ],
+      "johnsonV": 16.7343,
+      "johnsonVError": 0.0038
+    },
+    {
+      "dr3SourceId": "3725570772761744384",
+      "dr4SourceId": "3725570772761744384",
+      "starIds": [
+        "cns5-3409"
+      ],
+      "johnsonV": 15.1336,
+      "johnsonVError": 0.0018
+    },
+    {
+      "dr3SourceId": "384636109728592768",
+      "dr4SourceId": "384636109728592768",
+      "starIds": [
+        "cns5-0050"
+      ],
+      "johnsonV": 15.3229,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "395234439752169344",
+      "dr4SourceId": "395234439752169344",
+      "starIds": [
+        "cns5-0056"
+      ],
+      "johnsonV": 14.3636,
+      "johnsonVError": 0.001
+    },
+    {
+      "dr3SourceId": "3978879594463300992",
+      "dr4SourceId": "3978879594463300992",
+      "starIds": [
+        "cns5-2798"
+      ],
+      "johnsonV": 14.2136,
+      "johnsonVError": 0.0014
+    },
+    {
+      "dr3SourceId": "4108828945319007744",
+      "dr4SourceId": "4108828945319007744",
+      "starIds": [
+        "cns5-4187"
+      ],
+      "johnsonV": 15.1503,
+      "johnsonVError": 0.0019,
+      "compiledV": 15.35,
+      "relationV": 15.1282,
+      "compiledVStatus": "superseded"
+    },
+    {
+      "dr3SourceId": "426122397136335872",
+      "dr4SourceId": "426122397136335872",
+      "starIds": [
+        "cns5-0267"
+      ],
+      "johnsonV": 17.1192,
+      "johnsonVError": 0.003
+    },
+    {
+      "dr3SourceId": "4293873732939569920",
+      "dr4SourceId": "4293873732939569920",
+      "starIds": [
+        "cns5-4802"
+      ],
+      "johnsonV": 15.7453,
+      "johnsonVError": 0.0018,
+      "compiledV": 15.47,
+      "relationV": 15.7264,
+      "compiledVStatus": "superseded"
+    },
+    {
+      "dr3SourceId": "4388138816124225792",
+      "dr4SourceId": "4388138816124225792",
+      "starIds": [
+        "cns5-4196"
+      ],
+      "johnsonV": 15.1759,
+      "johnsonVError": 0.0015
+    },
+    {
+      "dr3SourceId": "4440264291578812928",
+      "dr4SourceId": "4440264291578812928",
+      "starIds": [
+        "cns5-4055"
+      ],
+      "johnsonV": 15.0799,
+      "johnsonVError": 0.0012
+    },
+    {
+      "dr3SourceId": "4458207634145130368",
+      "dr4SourceId": "4458207634145130368",
+      "starIds": [
+        "cns5-3972"
+      ],
+      "johnsonV": 15.1097,
+      "johnsonVError": 0.002
+    },
+    {
+      "dr3SourceId": "4484184592790777728",
+      "dr4SourceId": "4484184592790777728",
+      "starIds": [
+        "cns5-4555"
+      ],
+      "johnsonV": 16.56,
+      "johnsonVError": 0.0032
+    },
+    {
+      "dr3SourceId": "44901791432527232",
+      "dr4SourceId": "44901791432527232",
+      "starIds": [
+        "cns5-0946"
+      ],
+      "johnsonV": 15.1852,
+      "johnsonVError": 0.0019
+    },
+    {
+      "dr3SourceId": "4499839473701254400",
+      "dr4SourceId": "4499839473701254400",
+      "starIds": [
+        "cns5-4452"
+      ],
+      "johnsonV": 16.2918,
+      "johnsonVError": 0.0028
+    },
+    {
+      "dr3SourceId": "453562088496088320",
+      "dr4SourceId": "453562088496088320",
+      "starIds": [
+        "cns5-0704"
+      ],
+      "johnsonV": 15.3712,
+      "johnsonVError": 0.0015
+    },
+    {
+      "dr3SourceId": "4565048312887877888",
+      "dr4SourceId": "4565048312887877888",
+      "starIds": [
+        "cns5-4147"
+      ],
+      "johnsonV": 14.1123,
+      "johnsonVError": 0.0012
+    },
+    {
+      "dr3SourceId": "4689789625044431616",
+      "dr4SourceId": "4689789625044431616",
+      "starIds": [
+        "cns5-0064"
+      ],
+      "johnsonV": 15.1727,
+      "johnsonVError": 0.0014
+    },
+    {
+      "dr3SourceId": "470826482637310848",
+      "dr4SourceId": "470826482637310848",
+      "starIds": [
+        "10pc-0129"
+      ],
+      "johnsonV": 12.4367,
+      "johnsonVError": 0.0019
+    },
+    {
+      "dr3SourceId": "4782553840532147840",
+      "dr4SourceId": "4782553840532147840",
+      "starIds": [
+        "cns5-1071"
+      ],
+      "johnsonV": 17.5307,
+      "johnsonVError": 0.0055
+    },
+    {
+      "dr3SourceId": "4934162784467241472",
+      "dr4SourceId": "4934162784467241472",
+      "starIds": [
+        "cns5-0377"
+      ],
+      "johnsonV": 16.3111,
+      "johnsonVError": 0.0027
+    },
+    {
+      "dr3SourceId": "5125186299678747008",
+      "dr4SourceId": "5125186299678747008",
+      "starIds": [
+        "cns5-0654"
+      ],
+      "johnsonV": 15.9571,
+      "johnsonVError": 0.0023
+    },
+    {
+      "dr3SourceId": "5224999346778496128",
+      "dr4SourceId": "5224999346778496128",
+      "starIds": [
+        "cns5-2885"
+      ],
+      "johnsonV": 17.6392,
+      "johnsonVError": 0.0049
+    },
+    {
+      "dr3SourceId": "5280944182024023552",
+      "dr4SourceId": "5280944182024023552",
+      "starIds": [
+        "cns5-1780"
+      ],
+      "johnsonV": 16.2303,
+      "johnsonVError": 0.002
+    },
+    {
+      "dr3SourceId": "5374565879145559424",
+      "dr4SourceId": "5374565879145559424",
+      "starIds": [
+        "cns5-2770"
+      ],
+      "johnsonV": 15.5189,
+      "johnsonVError": 0.0013
+    },
+    {
+      "dr3SourceId": "5410698683096655360",
+      "dr4SourceId": "5410698683096655360",
+      "starIds": [
+        "cns5-2400"
+      ],
+      "johnsonV": 15.7541,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "5427528254746168192",
+      "dr4SourceId": "5427528254746168192",
+      "starIds": [
+        "cns5-2301"
+      ],
+      "johnsonV": 16.7925,
+      "johnsonVError": 0.0037
+    },
+    {
+      "dr3SourceId": "5573532025833121408",
+      "dr4SourceId": "5573532025833121408",
+      "starIds": [
+        "cns5-1574"
+      ],
+      "johnsonV": 16.1951,
+      "johnsonVError": 0.0029
+    },
+    {
+      "dr3SourceId": "5602379190880667904",
+      "dr4SourceId": "5602379190880667904",
+      "starIds": [
+        "cns5-1943"
+      ],
+      "johnsonV": 16.285,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "5605383430285597696",
+      "dr4SourceId": "5605383430285597696",
+      "starIds": [
+        "cns5-1830"
+      ],
+      "johnsonV": 17.6425,
+      "johnsonVError": 0.0045
+    },
+    {
+      "dr3SourceId": "5775307733975564160",
+      "dr4SourceId": "5775307733975564160",
+      "starIds": [
+        "cns5-4156"
+      ],
+      "johnsonV": 17.0145,
+      "johnsonVError": 0.0033
+    },
+    {
+      "dr3SourceId": "5903884280152869632",
+      "dr4SourceId": "5903884280152869632",
+      "starIds": [
+        "cns5-3762"
+      ],
+      "johnsonV": 15.1351,
+      "johnsonVError": 0.0017
+    },
+    {
+      "dr3SourceId": "5920900901901635968",
+      "dr4SourceId": "5920900901901635968",
+      "starIds": [
+        "cns5-4407"
+      ],
+      "johnsonV": 16.2877,
+      "johnsonVError": 0.0025,
+      "compiledV": 15.52,
+      "relationV": 16.3047,
+      "compiledVStatus": "retired"
+    },
+    {
+      "dr3SourceId": "5929529014509678720",
+      "dr4SourceId": "5929529014509678720",
+      "starIds": [
+        "cns5-4113"
+      ],
+      "johnsonV": 14.9951,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "6165095738576250624",
+      "dr4SourceId": "6165095738576250624",
+      "starIds": [
+        "cns5-3387"
+      ],
+      "johnsonV": 16.4645,
+      "johnsonVError": 0.0025,
+      "compiledV": 17.0,
+      "relationV": 16.4664,
+      "compiledVStatus": "retired"
+    },
+    {
+      "dr3SourceId": "63126196662620416",
+      "dr4SourceId": "63126196662620416",
+      "starIds": [
+        "cns5-0939"
+      ],
+      "johnsonV": 15.7161,
+      "johnsonVError": 0.0027
+    },
+    {
+      "dr3SourceId": "6357629089412187648",
+      "dr4SourceId": "6357629089412187648",
+      "starIds": [
+        "cns5-5560"
+      ],
+      "johnsonV": 16.8923,
+      "johnsonVError": 0.0036
+    },
+    {
+      "dr3SourceId": "6357630601240673792",
+      "dr4SourceId": "6357630601240673792",
+      "starIds": [
+        "cns5-5561"
+      ],
+      "johnsonV": 16.5704,
+      "johnsonVError": 0.0025
+    },
+    {
+      "dr3SourceId": "6387649708219253248",
+      "dr4SourceId": "6387649708219253248",
+      "starIds": [
+        "cns5-5708"
+      ],
+      "johnsonV": 13.6245,
+      "johnsonVError": 0.0016
+    },
+    {
+      "dr3SourceId": "6443365570172526848",
+      "dr4SourceId": "6443365570172526848",
+      "starIds": [
+        "cns5-5014"
+      ],
+      "johnsonV": 15.8383,
+      "johnsonVError": 0.002
+    },
+    {
+      "dr3SourceId": "6573778541262656256",
+      "dr4SourceId": "6573778541262656256",
+      "starIds": [
+        "cns5-5498"
+      ],
+      "johnsonV": 15.9341,
+      "johnsonVError": 0.0019,
+      "compiledV": 16.14,
+      "relationV": 15.9102,
+      "compiledVStatus": "superseded"
+    },
+    {
+      "dr3SourceId": "6617996741403360128",
+      "dr4SourceId": "6617996741403360128",
+      "starIds": [
+        "cns5-5416"
+      ],
+      "johnsonV": 16.4726,
+      "johnsonVError": 0.0031,
+      "compiledV": 16.26,
+      "relationV": 16.4595,
+      "compiledVStatus": "superseded"
+    },
+    {
+      "dr3SourceId": "6805792571514600960",
+      "dr4SourceId": "6805792571514600960",
+      "starIds": [
+        "cns5-5157"
+      ],
+      "johnsonV": 16.2975,
+      "johnsonVError": 0.0029
+    },
+    {
+      "dr3SourceId": "710766750855439360",
+      "dr4SourceId": "710766750855439360",
+      "starIds": [
+        "cns5-2100"
+      ],
+      "johnsonV": 15.7293,
+      "johnsonVError": 0.0024
+    },
+    {
+      "dr3SourceId": "712888090655562624",
+      "dr4SourceId": "712888090655562624",
+      "starIds": [
+        "cns5-2223"
+      ],
+      "johnsonV": 15.16,
+      "johnsonVError": 0.0021
+    },
+    {
+      "dr3SourceId": "863131372427958912",
+      "dr4SourceId": "863131372427958912",
+      "starIds": [
+        "cns5-2876"
+      ],
+      "johnsonV": 16.3884,
+      "johnsonVError": 0.0029
+    },
+    {
+      "dr3SourceId": "908962109449446656",
+      "dr4SourceId": "908962109449446656",
+      "starIds": [
+        "cns5-1996"
+      ],
+      "johnsonV": 16.8832,
+      "johnsonVError": 0.0038
+    },
+    {
+      "dr3SourceId": "931573222477949696",
+      "dr4SourceId": "931573222477949696",
+      "starIds": [
+        "cns5-2048"
+      ],
+      "johnsonV": 15.0598,
+      "johnsonVError": 0.0017
+    }
+  ],
+  "without": {
+    "1193520666521113344": "no DR4 synthetic V",
+    "1431783457574556672": "no DR4 synthetic V",
+    "151650935831913216": "no DR4 synthetic V",
+    "1570514066627694336": "no DR4 synthetic V",
+    "1638979384378696704": "no DR4 synthetic V",
+    "1831553382794173824": "no DR4 synthetic V",
+    "1871118140493076224": "no DR4 synthetic V",
+    "1884744525522874880": "no DR4 synthetic V",
+    "2025389380082340992": "no DR4 synthetic V",
+    "2140481412496465152": "no DR4 synthetic V",
+    "2176116580055936512": "no DR4 synthetic V",
+    "2202703050401536000": "no DR4 synthetic V",
+    "2274076297221555968": "no DR4 synthetic V",
+    "2274076301516712704": "no DR4 synthetic V",
+    "2439184705619919488": "no DR4 synthetic V",
+    "2480523216087975040": "no DR4 synthetic V",
+    "2486388560866377856": "no DR4 synthetic V",
+    "2488960249844340352": "no DR4 synthetic V",
+    "2552121179905893888": "no DR4 synthetic V",
+    "2552928187080872832": "no DR4 synthetic V",
+    "2611561706216413696": "no DR4 synthetic V",
+    "2660358032257156736": "no DR4 synthetic V",
+    "2693940725141960192": "no DR4 synthetic V",
+    "2766234439302571904": "no DR4 synthetic V",
+    "2813020961166816512": "no DR4 synthetic V",
+    "2836609093355562496": "no DR4 synthetic V",
+    "2871730307948650368": "no DR4 synthetic V",
+    "2947050466531873024": "no DR4 synthetic V",
+    "3117320802840630400": "no DR4 synthetic V",
+    "3144837112115126400": "no DR4 synthetic V",
+    "3144837318276010624": "no DR4 synthetic V",
+    "3195919254111315712": "no DR4 synthetic V",
+    "3270079526697712768": "no DR4 synthetic V",
+    "3478127467639543296": "no DR4 synthetic V",
+    "351429930856782464": "no DR4 synthetic V",
+    "3553682127126319360": "no DR4 synthetic V",
+    "3554395813252626048": "no DR4 synthetic V",
+    "356922880493142016": "no DR4 synthetic V",
+    "3630035787972473600": "no DR4 synthetic V",
+    "3701290326205270528": "no DR4 synthetic V",
+    "4019458647338779648": "no DR4 synthetic V",
+    "4107012041007171456": "no DR4 synthetic V",
+    "4213409341688406912": "no DR4 synthetic V",
+    "4249667902270614272": "no DR4 synthetic V",
+    "4319908862597055232": "no DR4 synthetic V",
+    "4557629495620225792": "no DR4 synthetic V",
+    "4646535078125821568": "no DR4 synthetic V",
+    "4788741548375134336": "no DR4 synthetic V",
+    "4906743988126708992": "no DR4 synthetic V",
+    "4937000898856154624": "same ID in DR4 but no probable match",
+    "4967649197068254080": "no DR4 synthetic V",
+    "4970215770740383616": "no DR4 synthetic V",
+    "5060587895604134400": "no DR4 synthetic V",
+    "5146358426863612160": "no DR4 synthetic V",
+    "518201792978858880": "no DR4 synthetic V",
+    "5233071514480420864": "no DR4 synthetic V",
+    "5252090488660292480": "no DR4 synthetic V",
+    "526287189172936320": "no DR4 synthetic V",
+    "5302618648583292800": "no DR4 synthetic V",
+    "5334619419176460928": "no DR4 synthetic V",
+    "5516345223493485952": "no DR4 synthetic V",
+    "5548080118369905408": "no DR4 synthetic V",
+    "5764485618978306176": "no DR4 synthetic V",
+    "5772718006135360128": "no DR4 synthetic V",
+    "5921433963191695872": "no DR4 synthetic V",
+    "5961193055261256320": "no DR4 synthetic V",
+    "6018034958869558912": "no DR4 synthetic V",
+    "6018693257096471424": "no DR4 synthetic V",
+    "6127333286605955072": "no DR4 synthetic V",
+    "6348672845649310464": "no DR4 synthetic V",
+    "6424566979354709248": "no DR4 synthetic V",
+    "6558209044297239424": "no DR4 synthetic V",
+    "6583325635088476544": "no DR4 synthetic V",
+    "6592315723192176896": "no DR4 synthetic V",
+    "6681773947733560192": "no DR4 synthetic V",
+    "6749419923164242816": "no DR4 synthetic V",
+    "6842831888437047680": "no DR4 synthetic V",
+    "6857939315643803776": "no DR4 synthetic V",
+    "6862687522250677376": "no DR4 synthetic V",
+    "6913810483611035776": "no DR4 synthetic V",
+    "740483560857296768": "no DR4 synthetic V",
+    "890661253803216896": "no DR4 synthetic V",
+    "923023248261420672": "no DR4 synthetic V",
+    "943770757800160384": "no DR4 synthetic V"
+  }
+}

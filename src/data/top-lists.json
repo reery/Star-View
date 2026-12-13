@@ -614,6 +614,236 @@
    ]
   },
   {
+   "id": "most-luminous",
+   "title": "Most luminous stars",
+   "description": "The stars that give off the most light, ranked by luminosity, with each star’s distance and constellation.",
+   "metric": "Luminosity",
+   "unit": "L☉",
+   "method": "Bolometric luminosity from Star View’s catalogs; one entry per star system. A luminosity grows with the square of the distance, so those of distant supergiants can be off by a factor of two.",
+   "entries": [
+    {
+     "name": "R136a1",
+     "value": 7240000.0,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "r136a1",
+      "designation": null
+     }
+    },
+    {
+     "name": "Eta Carinae A",
+     "value": 5000000.0,
+     "distance_pc": 2300.0,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "eta-carinae-a",
+      "designation": null
+     }
+    },
+    {
+     "name": "Pistol Star",
+     "value": 1710000.0,
+     "distance_pc": 8277.0,
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "pistol-star",
+      "designation": null
+     }
+    },
+    {
+     "name": "Zeta1 Sco",
+     "value": 851000.0,
+     "distance_pc": 1618.0,
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-82671",
+      "designation": "HIP 82671"
+     }
+    },
+    {
+     "name": "P Cyg",
+     "value": 610000.0,
+     "distance_pc": 1551.0,
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-100044",
+      "designation": "HIP 100044"
+     }
+    },
+    {
+     "name": "Naos",
+     "value": 447000.0,
+     "distance_pc": 332.2,
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-39429",
+      "designation": "HIP 39429"
+     }
+    },
+    {
+     "name": "Alnitak Aa",
+     "value": 333000.0,
+     "distance_pc": 387.0,
+     "constellation": "Orion",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-26727",
+      "designation": "HIP 26727"
+     }
+    },
+    {
+     "name": "Stephenson 2-18",
+     "value": 321000.0,
+     "distance_pc": 5800.0,
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "stephenson-2-18",
+      "designation": null
+     }
+    },
+    {
+     "name": "Rho Cas",
+     "value": 306000.0,
+     "distance_pc": 2279.0,
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-117863",
+      "designation": "HIP 117863"
+     }
+    },
+    {
+     "name": "Westerlund 1 W26",
+     "value": 290000.0,
+     "distance_pc": 4230.0,
+     "constellation": "Ara",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "westerlund-1-w26",
+      "designation": null
+     }
+    },
+    {
+     "name": "WOH G64",
+     "value": 286000.0,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "woh-g64",
+      "designation": null
+     }
+    },
+    {
+     "name": "Alnilam",
+     "value": 271000.0,
+     "distance_pc": 384.0,
+     "constellation": "Orion",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-26311",
+      "designation": "HIP 26311"
+     }
+    },
+    {
+     "name": "VY Canis Majoris",
+     "value": 270000.0,
+     "distance_pc": 1170.0,
+     "constellation": "Canis Major",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "vy-canis-majoris",
+      "designation": "HIP 35793"
+     }
+    },
+    {
+     "name": "Regor Ab",
+     "value": 250000.0,
+     "distance_pc": 342.5,
+     "constellation": "Vela",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "msc-08095-4720-ab",
+      "designation": null
+     }
+    },
+    {
+     "name": "Erakis",
+     "value": 227000.0,
+     "distance_pc": 940.0,
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-107259",
+      "designation": "HIP 107259"
+     }
+    },
+    {
+     "name": "x Car",
+     "value": 210000.0,
+     "distance_pc": 2623.0,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-54463",
+      "designation": "HIP 54463"
+     }
+    },
+    {
+     "name": "GCIRS 7",
+     "value": 187000.0,
+     "distance_pc": 8277.0,
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "gcirs-7",
+      "designation": null
+     }
+    },
+    {
+     "name": "Theta1 Orionis Ca",
+     "value": 178000.0,
+     "distance_pc": 393.4,
+     "constellation": "Orion",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "trapezium-theta1-orionis-c",
+      "designation": "HIP 26221"
+     }
+    },
+    {
+     "name": "Mintaka Aa1",
+     "value": 150000.0,
+     "distance_pc": 381.0,
+     "constellation": "Orion",
+     "object": {
+      "catalog": "western-constellation-stars",
+      "id": "hip-25930",
+      "designation": "HIP 25930"
+     }
+    },
+    {
+     "name": "V509 Cas",
+     "value": 149000.0,
+     "distance_pc": 3370.0,
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-113561",
+      "designation": "HIP 113561"
+     }
+    }
+   ]
+  },
+  {
    "id": "largest-in-sky",
    "title": "Largest stars in the sky",
    "description": "The stars that look largest from Earth, ranked by angular diameter, with each star’s distance and constellation.",
@@ -4831,6 +5061,36 @@
    "method": "From the positions and space velocities in Star View’s catalogs; one entry per star system. Positive radial velocities point away from the Sun. Stars without a radial velocity are not included.",
    "entries": [
     {
+     "name": "S5-HVS1",
+     "value": 1770,
+     "distance_pc": 8630.0,
+     "fields": [
+      "1,017",
+      "1,449"
+     ],
+     "constellation": "Grus",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "s5-hvs1",
+      "designation": null
+     }
+    },
+    {
+     "name": "US 708",
+     "value": 946,
+     "distance_pc": 8500.0,
+     "fields": [
+      "917",
+      "231"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "us-708",
+      "designation": null
+     }
+    },
+    {
      "name": "S Car",
      "value": 397,
      "distance_pc": 473.6,
@@ -5098,36 +5358,6 @@
       "catalog": "nearest-5000",
       "id": "cns5-5207",
       "designation": "HIP 104059"
-     }
-    },
-    {
-     "name": "HD 41312",
-     "value": 194,
-     "distance_pc": 128.6,
-     "fields": [
-      "183",
-      "66"
-     ],
-     "constellation": "Lepus",
-     "object": {
-      "catalog": "naked-eye-stars",
-      "id": "hip-28675",
-      "designation": "HIP 28675"
-     }
-    },
-    {
-     "name": "HD 107773",
-     "value": 193,
-     "distance_pc": 50.66,
-     "fields": [
-      "34",
-      "190"
-     ],
-     "constellation": "Musca",
-     "object": {
-      "catalog": "naked-eye-stars",
-      "id": "hip-60417",
-      "designation": "HIP 60417"
      }
     }
    ]

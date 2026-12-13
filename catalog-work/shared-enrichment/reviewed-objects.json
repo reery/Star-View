@@ -7801,10 +7801,10 @@
         "radial_velocity_kms": "-23.9",
         "radial_velocity_error_kms": "",
         "temperature_k": "36630",
-        "luminosity_solar": "",
-        "radius_solar": ""
+        "luminosity_solar": "446700",
+        "radius_solar": "13.5"
       },
-      "notes": "Western constellation line-figure star (HIP 39429; Stellarium Car, Pup). SIMBAD identity * zet Pup; SIMBAD compiled Johnson V=2.25; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex. Reviewed hot-star temperature: 2023ApJS..266...11B, * zet Pup mesFe_h record 2, 36630 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+      "notes": "Western constellation line-figure star (HIP 39429; Stellarium Car, Pup). SIMBAD identity * zet Pup; SIMBAD compiled Johnson V=2.25; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex. Reviewed hot-star temperature: 2023ApJS..266...11B, * zet Pup mesFe_h record 2, 36630 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; Howarth & van Leeuwen (2019, arXiv:1901.08020, section 4.1.3) replace them at the adopted Hipparcos distance of 332 pc: log L = 5.65 +/- 0.06 (446,700 L_sun) and an effective radius of 13.50 +/- 0.52 R_sun.",
       "sourceSelections": {
         "astrometryAndMotion": {
           "source": "western-constellation-stars:hip-39429",
@@ -7837,11 +7837,9 @@
           "source": "catalog-work/shared-enrichment/hot-star-temperature-review.json",
           "recordId": "* zet Pup",
           "fields": [
-            "temperature_k",
-            "luminosity_solar",
-            "radius_solar"
+            "temperature_k"
           ],
-          "decision": "Supersede the unsuitable cool broadband fit with the catalogued spectroscopic consensus; withhold its dependent fields unless separately supported.",
+          "decision": "Supersede the unsuitable cool broadband fit with the catalogued spectroscopic consensus; withhold its dependent fields unless separately supported. Luminosity and radius are separately supported by Howarth & van Leeuwen (2019) at the adopted Hipparcos distance.",
           "adoptedFields": {
             "temperature_k": {
               "value": 36630,
@@ -7863,6 +7861,29 @@
               "value": null,
               "status": "withheld",
               "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
+            }
+          }
+        },
+        "physicalLiteratureReview": {
+          "source": "Howarth & van Leeuwen 2019; arXiv:1901.08020",
+          "fields": [
+            "luminosity_solar",
+            "radius_solar"
+          ],
+          "decision": "Adopt the luminosity and effective radius derived at the Hipparcos distance the catalog uses.",
+          "adoptedFields": {
+            "luminosity_solar": {
+              "value": 446700,
+              "status": "derived",
+              "uncertaintyMinus": 57700,
+              "uncertaintyPlus": 66200,
+              "section": "Section 4.1.3, log(L/L_sun) = 5.65 +/- 0.06"
+            },
+            "radius_solar": {
+              "value": 13.5,
+              "status": "derived",
+              "uncertainty": 0.52,
+              "section": "Section 4.1.3, R_eff = 13.50 +/- 0.52 R_sun"
             }
           }
         }

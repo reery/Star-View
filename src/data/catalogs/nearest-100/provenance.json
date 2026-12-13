@@ -665,7 +665,7 @@
     "radius_solar": 85,
     "metallicity_dex": 66,
     "age_gyr": 17,
-    "absolute_mag": 64,
+    "absolute_mag": 66,
     "fullVelocity": 82,
     "rawAstrometry": 100,
     "radialVelocity": 80,
@@ -27143,11 +27143,11 @@
       },
       "sourceFieldProvenance": {
         "absolute_mag": {
-          "status": "unknown",
+          "status": "derived",
           "sourceRefs": [
-            "10pc:tablea1:Seq=80:Vmag"
+            "2021A&A...649A...3R:Gaia DR3 1637645127018395776"
           ],
-          "detail": "Johnson V unknown in source; no G/IR substitution."
+          "detail": "Johnson V=9.159 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V."
         },
         "mass_solar": {
           "status": "unknown",
@@ -38424,11 +38424,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0001572946; fills a blank field only."
         },
         "absolute_mag": {
-          "status": "unknown",
+          "status": "derived",
           "sourceRefs": [
-            "10pc:tablea1:Seq=121:Vmag"
+            "2021A&A...649A...3R:Gaia DR3 1129149723913123456"
           ],
-          "detail": "Johnson V unknown in source; no G/IR substitution."
+          "detail": "Johnson V=10.833 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V."
         },
         "epoch": {
           "status": "adopted",
@@ -38664,7 +38664,7 @@
           "vx_kms": "68.023296",
           "vy_kms": "-55.044743",
           "vz_kms": "-73.280074",
-          "absolute_mag": ""
+          "absolute_mag": "12.229368"
         }
       }
     },
@@ -41119,11 +41119,11 @@
           "detail": "cifuentes-2020; uncertainty 0.00035087115; fills a blank field only."
         },
         "absolute_mag": {
-          "status": "unknown",
+          "status": "derived",
           "sourceRefs": [
-            "10pc:tablea1:Seq=131:Vmag"
+            "2021A&A...649A...3R:Gaia DR3 939072613334579328"
           ],
-          "detail": "Johnson V unknown in source; no G/IR substitution."
+          "detail": "Johnson V=10.029 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V."
         },
         "epoch": {
           "status": "adopted",
@@ -41359,7 +41359,7 @@
           "vx_kms": "-27.675288",
           "vy_kms": "-3.683099",
           "vz_kms": "-15.077395",
-          "absolute_mag": ""
+          "absolute_mag": "11.293972"
         }
       }
     },

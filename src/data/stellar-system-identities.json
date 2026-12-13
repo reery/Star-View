@@ -19756,20 +19756,6 @@
       ]
     },
     {
-      "id": "spectroscopic-hip-43392",
-      "name": "HD 75759",
-      "components": [
-        {
-          "starId": "hip-43392",
-          "label": "A"
-        },
-        {
-          "starId": "hip-43392-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "spectroscopic-hip-108317",
       "name": "VV Cep",
       "components": [
@@ -19779,6 +19765,20 @@
         },
         {
           "starId": "hip-108317-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "spectroscopic-hip-43392",
+      "name": "HD 75759",
+      "components": [
+        {
+          "starId": "hip-43392",
+          "label": "A"
+        },
+        {
+          "starId": "hip-43392-component-b",
           "label": "B"
         }
       ]

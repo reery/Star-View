@@ -1,4 +1,4 @@
-import { Aperture, Atom, ChevronUp, CircleDot, Cloud, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, createElement, type IconNode } from 'lucide'
+import { Aperture, Atom, ChevronUp, CircleDot, Cloud, Equal, EqualApproximately, Flame, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, Zap, createElement, type IconNode } from 'lucide'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
 import { formatNumber } from './format'
@@ -22,6 +22,8 @@ interface TopList extends TableSpec {
 interface TopListOptions {
   distanceUnit: DistanceUnit
   onSelect(object: TopListObject): void
+  // Hides every object but the shown list's, circles them, or both; null when neither is on.
+  onFilter(filter: { objects: TopListObject[]; hide: boolean; ring: boolean } | null): void
   // Reports the shown list, whose page the URL names.
   onShow(id: string, title: string): void
 }
@@ -53,13 +55,13 @@ function kindMark(kind: string): HTMLElement {
 const lists = data.lists as TopList[]
 // Collapsed sidebar icons; lists added later fall back to the Top lists trophy.
 const listIcons: Record<string, IconNode> = {
-  largest: Maximize, brightest: StarIcon, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
+  largest: Maximize, brightest: StarIcon, 'most-luminous': Zap, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
   'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, 'fastest-stars': Rocket, metallicity: Atom, planets: Orbit, 'fastest-pulsars': Gauge,
   nebulae: Cloud, 'black-holes': CircleDot,
 }
 // Sidebar groups, like the Glossary's; lists keep this order within a group.
 export const listGroups: readonly (readonly [string, readonly string[]])[] = [
-  ['Stars', ['largest', 'largest-in-sky', 'brightest', 'hottest', 'metallicity', 'supernova']],
+  ['Stars', ['largest', 'largest-in-sky', 'brightest', 'most-luminous', 'hottest', 'metallicity', 'supernova']],
   ['Sun-like stars', ['solar-type', 'solar-analogs', 'solar-twins']],
   ['Motion', ['encounters', 'proper-motion', 'fastest-stars']],
   ['Near the Sun', ['nearest-kinds', 'planets']],
@@ -109,7 +111,21 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   const missing = document.getElementById('top-lists-missing')!
   const notes = document.getElementById('top-lists-notes')!
   const scroll = document.getElementById('top-lists-detail')!.querySelector<HTMLElement>('.card-scroll-content')!
+  const filter = document.getElementById('top-lists-filter')!
+  const highlight = document.getElementById('top-lists-highlight')!
   let selected = lists.find((list) => list.id === initialId) ?? lists[0]!
+  // The list the map follows, hiding the other objects, circling its own or both; it follows the shown list.
+  let filtered: TopList | null = null
+  let hide = false, ring = false
+  const setFilter = (nextHide: boolean, nextRing: boolean) => {
+    hide = nextHide
+    ring = nextRing
+    filtered = hide || ring ? selected : null
+    filter.setAttribute('aria-pressed', String(hide))
+    highlight.setAttribute('aria-pressed', String(ring))
+    options().onFilter(filtered && { hide, ring,
+      objects: (filtered.groups?.flatMap((group) => group.entries) ?? filtered.entries!).flatMap((entry) => entry.object ? [entry.object] : []) })
+  }
 
   const button = (list: TopList) => {
     const button = document.createElement('button')
@@ -212,6 +228,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       button.setAttribute('aria-current', String(button.dataset.list === selected.id))
     }
     groupOf.get(selected.id)!.open = true
+    if (filtered && filtered !== selected) setFilter(hide, ring)
     heading.textContent = selected.title
     cols.parentElement!.hidden = !!selected.groups
     groups.hidden = !selected.groups
@@ -259,6 +276,8 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     render()
     scroll.scrollTop = 0
   }, { signal })
+  filter.addEventListener('click', () => setFilter(!hide, ring), { signal })
+  highlight.addEventListener('click', () => setFilter(hide, !ring), { signal })
   scroll.addEventListener('click', (event) => {
     const row = event.target instanceof Element ? event.target.closest<HTMLElement>('tr[data-entry]') : null
     if (!row) return

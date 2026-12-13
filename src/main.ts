@@ -200,6 +200,8 @@ icon('top-lists-icon', Trophy)
 icon('top-lists-minimize-icon', Minus)
 icon('top-lists-width-icon', ChevronsRightLeft)
 icon('top-lists-active-icon', Trophy)
+icon('top-lists-filter-icon', ListFilter)
+icon('top-lists-highlight-icon', CircleDot)
 icon('graphs-icon', ChartColumn)
 icon('spectral-catalog-icon', ChartScatter)
 icon('spectral-kiel-catalog-icon', ChartScatter)
@@ -371,6 +373,11 @@ let pendingTopList: string | undefined
 let pendingConstellation: string | undefined
 let orbitToolSystems: Promise<ReadonlyMap<string, StarSystem>> | undefined
 let graphFilter: ObjectListFilter | null = null
+/** The Top lists filter, limiting the map to one list's objects, and its rings around them; its indicator also restores a minimized card. */
+let topListFilter: ObjectListFilter | null = null
+let topListRings: ((star: Star) => boolean) | null = null
+let topListFilterRequest = 0
+let topListsMinimized = false
 /** The objects the Objects list shows, and while its filter is on, their ids and the map predicate limiting the 3D view to them. */
 let listedObjects: readonly { star: Star }[] = []
 let listedObjectIds: ReadonlySet<string> | null = null
@@ -429,6 +436,8 @@ const starById = (id: string | null | undefined): Star | undefined => id ? starI
 // Chart selections are explicit additions, independent of the overlay switches.
 // Each system stays loaded only while it is selected, compared, anchored or the origin.
 const constellationSelectedSystems = new Map<string, Star[]>()
+// Listed objects the Top lists filter adds from catalogs the map has not loaded, while it is on.
+const topListSystems = new Map<string, Star[]>()
 let constellationSelectionRequest = 0
 let starSystems: ReadonlyMap<string, StarSystem> = new Map()
 let activeCatalogId = ''
@@ -863,7 +872,8 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
     else void loadConstellationsPanel()
   }
   if (name === 'top-lists' && open) {
-    setActiveIndicator('top-lists-active', false)
+    topListsMinimized = false
+    syncTopListsIndicator()
     if (topLists) {
       topLists.open(pendingTopList)
       pendingTopList = undefined
@@ -1136,6 +1146,7 @@ async function loadTopListsPanel(): Promise<void> {
     })
   if (!result || topLists) return
   topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit, onSelect: (object) => { void selectTopListObject(object) },
+    onFilter: (objects) => { void setTopListFilter(objects) },
     onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }), routedExplorePage?.kind === 'lists' ? routedExplorePage.id : undefined)
   topLists.open(pendingTopList)
   pendingTopList = undefined
@@ -1197,9 +1208,61 @@ function loadObjectCatalog(id: string): Promise<Star[]> {
 // Boltzmann constant: 1 keV of thermal energy corresponds to 11.6 million kelvin.
 const KELVIN_PER_KEV = 1.160452e7
 
-async function selectTopListObject(object: import('./top-lists').TopListObject): Promise<void> {
+/** The loaded record of a listed object, also when another catalog holds it under its HIP number. */
+function loadedTopListStar(object: import('./top-lists').TopListObject): Star | undefined {
   const hip = object.designation === null ? null : hipNumber(object.designation)
-  const loaded = starById(object.id) ?? (hip === null ? undefined : stars.find((star) => objectHipNumbers(star).includes(hip)))
+  return starById(object.id) ?? (hip === null ? undefined : stars.find((star) => objectHipNumbers(star).includes(hip)))
+}
+
+/** Limits the map and the Objects list to a top list's objects, circles them or both, adding those the loaded catalogs leave out. */
+async function setTopListFilter(filter: { objects: readonly import('./top-lists').TopListObject[]; hide: boolean; ring: boolean } | null): Promise<void> {
+  const request = ++topListFilterRequest
+  const ids = new Set<string>(), added = new Map<string, Star[]>()
+  const missing = (filter?.objects ?? []).filter((object) => {
+    const loaded = loadedTopListStar(object)
+    if (loaded) ids.add(loaded.id)
+    // An object this filter added earlier stays added.
+    const kept = loaded && topListSystems.get(loaded.id)
+    if (kept) added.set(loaded.id, kept)
+    return !loaded
+  })
+  await Promise.all([...new Set(missing.map((object) => object.catalog))].map(async (catalog) => {
+    const records = new Map((await loadObjectCatalog(catalog).catch(() => [])).map((star) => [star.id, star]))
+    for (const object of missing.filter((candidate) => candidate.catalog === catalog)) {
+      const record = records.get(object.id)
+      if (!record) continue
+      ids.add(record.id)
+      added.set(record.id, completeCompanionRecords([record], records))
+    }
+  }))
+  if (request !== topListFilterRequest) return
+  const reload = added.size !== topListSystems.size || [...added.keys()].some((id) => !topListSystems.has(id))
+  // A selected or otherwise used object outlives its list, released like a chart selection.
+  for (const [id, system] of topListSystems) if (!added.has(id) && systemInUse(system)) constellationSelectedSystems.set(id, system)
+  topListSystems.clear()
+  for (const [id, system] of added) topListSystems.set(id, system)
+  const listed = (star: Star) => ids.has(star.id)
+  topListFilter = filter?.hide ? listed : null
+  topListRings = filter?.ring ? listed : null
+  if (reload) await switchCatalog(activeCatalogId, true)
+  if (request !== topListFilterRequest) return
+  viewer?.setObjectPredicate(mapObjectPredicate())
+  viewer?.setObjectRings(topListRings)
+  syncTopListsIndicator()
+  updateObjectListFilter()
+}
+
+/** One indicator restores a minimized Top lists card and shows that its filter is on. */
+function syncTopListsIndicator(): void {
+  const label = topListFilter ? 'Top list filter active' : topListRings ? 'Top list circles active' : 'Top lists minimized'
+  const indicator = element('top-lists-active')
+  indicator.setAttribute('aria-label', label)
+  indicator.querySelector('.tooltip')!.textContent = label
+  setActiveIndicator('top-lists-active', topListsMinimized || topListFilter !== null || topListRings !== null)
+}
+
+async function selectTopListObject(object: import('./top-lists').TopListObject): Promise<void> {
+  const loaded = loadedTopListStar(object)
   if (loaded) await selectConstellationStar(loaded)
   else {
     const payload = await loadObjectCatalog(object.catalog)
@@ -3320,7 +3383,7 @@ function nakedEyeVisible(star: Star): boolean {
 function mapObjectPredicate(): ObjectListFilter | null {
   // The list already applies the graph and naked-eye filters.
   if (listedObjectsPredicate) return listedObjectsPredicate
-  const graph = graphFilter
+  const graph = narrowingFilter()
   if (!nakedEyeRestoreFilter) return graph
   return (star, distancePc) => nakedEyeVisible(star) && (!graph || graph(star, distancePc))
 }
@@ -3532,10 +3595,16 @@ function renderSpaceshipTelemetry(force = false): void {
   text('spaceship-travelled', formatDistance(telemetry.travelledPc, distanceUnit))
 }
 
-/** The Objects list's filter, or another base filter, narrowed by any Graphs selection. */
+/** The Graphs selection and the Top lists filter, either or both. */
+function narrowingFilter(): ObjectListFilter | null {
+  const graph = graphFilter, list = topListFilter
+  return graph && list ? (star, distancePc) => graph(star, distancePc) && list(star, distancePc) : graph ?? list
+}
+
+/** The Objects list's filter, or another base filter, narrowed by any Graphs selection or top list. */
 function objectListFilter(base = baseObjectListFilter()): ObjectListFilter {
-  const graph = graphFilter
-  return graph ? (star, distancePc) => base(star, distancePc) && graph(star, distancePc) : base
+  const narrow = narrowingFilter()
+  return narrow ? (star, distancePc) => base(star, distancePc) && narrow(star, distancePc) : base
 }
 
 function setGraphFilter(filter: ObjectListFilter | null): void {
@@ -3627,12 +3696,17 @@ async function openRoutedObject(): Promise<void> {
   if (starById(selectedId)) syncObjectRoute()
 }
 
+/** Whether a selection, comparison, anchor or origin uses a star of the system. */
+function systemInUse(system: readonly Star[]): boolean {
+  const used = new Set([selectedId, referenceId, visibilityLockId, observerViewAnchorId, starComparison.other?.id])
+  return system.some((star) => used.has(star.id))
+}
+
 /** Forgets chart-selected systems that no selection, comparison, anchor or origin still uses. */
 function releaseConstellationSystems(): boolean {
-  const used = new Set([selectedId, referenceId, visibilityLockId, observerViewAnchorId, starComparison.other?.id])
   let released = false
   for (const [id, system] of constellationSelectedSystems) {
-    if (system.some((star) => used.has(star.id))) continue
+    if (systemInUse(system)) continue
     constellationSelectedSystems.delete(id)
     released = true
   }
@@ -3772,7 +3846,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     reachLy = selectedCatalog.reduce((farthest, star) => Math.max(farthest, Math.hypot(star.x_pc, star.y_pc, star.z_pc)), 0) * LIGHT_YEARS_PER_PARSEC
     const withConstellationStars = mergedCatalogLayers(id, selectedCatalog, westernConstellationCatalog, nakedEyeCatalog, notableDistantCatalog)
     nextStars = [...withConstellationStars, ...overlays.flat(), ...galaxies]
-    nextStars = mergeCatalogStars(nextStars, [...constellationSelectedSystems.values()].flat())
+    nextStars = mergeCatalogStars(nextStars, [...constellationSelectedSystems.values(), ...topListSystems.values()].flat())
   } catch (error) {
     if (request !== catalogRequest) return
     catalogError(error)
@@ -3860,6 +3934,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setObjectFilter([...visibleKeys])
     created.setObjectPredicate(mapObjectPredicate())
     created.setObjectHighlight(graphHighlightActive())
+    created.setObjectRings(topListRings)
     created.setFaintHighlight(highlightFaintObjects)
     created.setOriginAlwaysVisible(originAlwaysVisible)
     created.setNeighborhood(viewerNeighborhood())
@@ -4818,7 +4893,8 @@ element('top-lists-active').addEventListener('click', () => togglePanel('top-lis
 // Minimizing closes Top lists and leaves its indicator to restore it.
 element('top-lists-minimize').addEventListener('click', () => {
   setPanelOpen('top-lists', false)
-  setActiveIndicator('top-lists-active', true)
+  topListsMinimized = true
+  syncTopListsIndicator()
   syncPanelLayout()
   focusToolbarButton('top-lists-active')
 }, { signal: events.signal })
