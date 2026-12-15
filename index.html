@@ -37,6 +37,7 @@
           <div id="grid-legend" class="scene-legend grid-legend" data-scene-obstacle>
             <span class="grid-symbol" aria-hidden="true"></span><span id="grid-spacing"></span>
           </div>
+          <div id="orientation-globe" class="scene-legend orientation-globe" role="img" aria-label="Orientation globe" data-scene-obstacle hidden></div>
           <dl id="render-stats" class="scene-legend render-stats" aria-label="Render stats" data-scene-obstacle hidden>
             <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-gpu-tooltip">GPU</button><span id="render-stats-gpu-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Milliseconds the GPU takes to draw one frame. Shows n/a where the browser offers no GPU timing for web pages, such as Safari.</span></dt><dd id="render-stats-gpu">–</dd>
             <dt class="mass-metric-copy"><button type="button" class="mass-metric-help" aria-describedby="render-stats-main-thread-tooltip">Main thread</button><span id="render-stats-main-thread-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">Milliseconds the browser’s main thread spends preparing one frame: moving the camera, placing labels and sending draw commands to the GPU. At 60 frames per second, a whole frame has about 16.7 ms.</span></dt><dd id="render-stats-main-thread">–</dd>
@@ -876,8 +877,7 @@
                 <div class="discover-controls" data-toolbar-flyout role="group" aria-label="Explore">
                   <button id="discover-toggle" class="icon-button" type="button" aria-label="Explore" aria-controls="discover-options"><span id="discover-icon"></span><span class="tooltip">Explore</span></button>
                   <div id="discover-options" class="discover-options" data-toolbar-options>
-                    <!-- Disabled until the first insight shows on the map; then remove `disabled` and list Insights in the tutorial's Explore step. -->
-                    <button id="insights-toggle" class="icon-button panel-button" type="button" aria-label="Insights" aria-controls="insights-panel" aria-expanded="false" disabled><span id="insights-icon"></span><span class="tooltip">Insights</span></button>
+                    <button id="insights-toggle" class="icon-button panel-button" type="button" aria-label="Insights" aria-controls="insights-panel" aria-expanded="false"><span id="insights-icon"></span><span class="tooltip">Insights</span></button>
                     <button id="top-lists-toggle" class="icon-button panel-button" type="button" aria-label="Top lists" aria-controls="top-lists-panel" aria-expanded="false"><span id="top-lists-icon"></span><span class="tooltip">Top lists</span></button>
                     <button id="constellations-toggle" class="icon-button panel-button" type="button" aria-label="Constellations" aria-controls="constellations-panel" aria-expanded="false"><span id="constellations-icon"></span><span class="tooltip">Constellations</span></button>
                     <button id="neighborhood-toggle" class="icon-button panel-button" type="button" aria-label="Neighborhood" aria-controls="neighborhood-panel" aria-expanded="false"><span id="neighborhood-icon"></span><span class="tooltip">Neighborhood</span></button>
@@ -906,7 +906,7 @@
                   <button id="paint-active" class="icon-button" type="button" aria-label="Paint active" aria-pressed="true" aria-controls="paint-panel" hidden><span id="paint-active-icon"></span><span class="tooltip">Paint active</span></button>
                   <button id="wavelength-active" class="icon-button" type="button" aria-label="Wavelength vision active" aria-pressed="true" aria-controls="wavelength-panel" hidden><span id="wavelength-active-icon"></span><span class="tooltip">Wavelength vision active</span></button>
                   <button id="top-lists-active" class="icon-button" type="button" aria-label="Top lists minimized" aria-pressed="true" aria-controls="top-lists-panel" hidden><span id="top-lists-active-icon"></span><span class="tooltip">Top lists minimized</span></button>
-                  <button id="insights-active" class="icon-button" type="button" aria-label="Insight active" aria-pressed="true" aria-controls="insights-panel" hidden><span id="insights-active-icon"></span><span class="tooltip">Insight active</span></button>
+                  <button id="insights-active" class="icon-button" type="button" aria-label="Parallax active" aria-pressed="true" aria-controls="insights-panel" hidden><span id="insights-active-icon"></span><span class="tooltip">Parallax active</span></button>
                   <button id="neighborhood-active" class="icon-button" type="button" aria-label="Neighborhood active" aria-pressed="true" aria-controls="neighborhood-panel" hidden><span id="neighborhood-active-icon"></span><span class="tooltip">Neighborhood active</span></button>
                   <button id="spaceship-active" class="icon-button" type="button" aria-label="Spaceship active" aria-pressed="true" aria-controls="spaceship-panel" hidden><span id="spaceship-active-icon"></span><span class="tooltip">Spaceship active</span></button>
                   <button id="observer-active" class="icon-button" type="button" aria-label="Observer view active" aria-pressed="true" aria-controls="observer-panel" hidden><span id="observer-active-icon"></span><span class="tooltip">Observer view active</span></button>
@@ -1240,12 +1240,13 @@
               <section id="insights-panel" class="dock-card" aria-labelledby="insights-heading" data-scene-obstacle hidden>
                 <div class="panel-heading insights-heading">
                   <h2 id="insights-heading">Insights</h2>
-                  <button id="insights-lock" class="panel-lock" type="button" aria-label="Keep Insights open" aria-pressed="false"><span id="insights-lock-icon"></span></button>
+                  <button id="insights-back" class="panel-lock" type="button" aria-label="All insights" title="All insights" hidden><span id="insights-back-icon"></span></button>
                   <button id="insights-close" class="panel-lock" type="button" aria-label="Close insights card"><span id="insights-close-icon"></span></button>
                 </div>
-                <div class="filter-controls card-scroll-content">
+                <div id="insights-menu" class="filter-controls card-scroll-content">
                   <div id="insights-list" class="planet-facts-grid mass-facts" role="group" aria-label="Insights"></div>
                 </div>
+                <div id="insights-parallax" class="filter-controls card-scroll-content parallax-tool" hidden></div>
               </section>
               <section id="neighborhood-panel" class="dock-card" aria-labelledby="neighborhood-heading" data-scene-obstacle hidden>
                 <div class="panel-heading neighborhood-heading">
@@ -1380,6 +1381,7 @@
                       <div class="range-bounds" aria-hidden="true"><span>Off</span><span>6–8</span></div>
                       <span id="visibility-cone-mode-description" class="sr-only">Stops are Off, Now, then two-hour windows from 18 to 20 through 6 to 8.</span>
                     </div>
+                    <div id="orientation-globe-setting" class="segmented-choice"><button id="orientation-globe-label" type="button" class="mass-metric-help">Orientation globe</button><span id="orientation-globe-tooltip" class="tooltip mass-metric-tooltip" role="tooltip">A small globe that turns with the map. The dot shows the direction of the selected object.</span><select id="orientation-globe-select" aria-labelledby="orientation-globe-label"><option value="off" selected>Off</option><option value="galactic">Galactic</option><option value="equatorial">Equatorial</option></select></div>
                     <div class="catalog-toggles" role="group" aria-label="Scene layers">
                       <label class="filter-toggle" for="oort-cloud-visible">
                         <span class="mass-metric-help">Oort cloud</span>

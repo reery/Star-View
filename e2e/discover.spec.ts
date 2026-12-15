@@ -230,3 +230,103 @@ test('Explore recovers from a failed chart and ignores an obsolete chart request
   await expect(page.locator('#constellations-detail')).not.toHaveAttribute('aria-busy')
   await expect(page.locator('#discover-constellation-chart > svg')).toHaveAttribute('aria-label', 'Canis Major')
 })
+
+test.describe('Parallax under the production security policy', () => {
+  test.use({ bypassCSP: false })
+
+  test('a second press on the same spot stops the trip around the Sun @mobile', async ({ page, isMobile }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await openViewer(page)
+    await openDiscoverCard(page, isMobile, 'Insights')
+    await page.getByRole('button', { name: /^Parallax/ }).click()
+    const card = page.locator('#insights-parallax'), orbit = card.getByRole('button', { name: 'Go around the Sun' })
+    await expect(page.locator('.parallax-sky')).toContainText('Jump: 761 mas')
+    await expect(page.locator('#scene-status')).toBeHidden()
+    await orbit.scrollIntoViewIfNeeded()
+    const box = (await orbit.boundingBox())!, x = box.x + box.width * 0.85, y = box.y + box.height / 2
+    await page.mouse.click(x, y)
+    await expect(card.getByRole('button', { name: 'Stop', exact: true })).toBeVisible()
+    await page.mouse.click(x, y, { delay: 90 })
+    await expect(orbit).toBeVisible()
+  })
+
+  test('Parallax moves the real sky, measures a star on it and gives the map back @mobile', async ({ page, isMobile }) => {
+    const errors: string[] = []
+    page.on('console', (message) => { if (message.text().includes('Content Security Policy')) errors.push(message.text()) })
+    await openViewer(page)
+    const scene = page.locator('#scene'), panel = page.locator('#insights-panel'), card = page.locator('#insights-parallax')
+    await openDiscoverCard(page, isMobile, 'Insights')
+    await page.getByRole('button', { name: /^Parallax/ }).click()
+    // The lesson looks out from the Sun, with the star's real jump on the sky.
+    await expect(page.locator('.parallax-sky')).toContainText('Jump: 761 mas')
+    await expect(page.locator('.parallax-sky')).toContainText('The real jump, seen by Gaia')
+    // Touching the map keeps the lesson open.
+    await page.mouse.click(120, isMobile ? 330 : 300)
+    await expect(panel).toBeVisible()
+    await expect(page.locator('#scene-status')).toBeHidden()
+    await expect(scene).toHaveAttribute('data-observer-view', 'true')
+    const x = async () => (await page.locator('.map-anchor.is-selected').boundingBox())!.x
+    await expect(page.locator('.map-anchor.is-selected')).toBeVisible()
+    const start = await x()
+    await card.getByRole('button', { name: 'Half a year later' }).click()
+    await expect.poll(async () => start - await x()).toBeGreaterThan(100)
+
+    // The frame can be moved off whatever it covers.
+    const frame = page.getByRole('button', { name: 'Move the telescope frame' })
+    const before = (await frame.boundingBox())!
+    await frame.focus()
+    for (let press = 0; press < 3; press++) await page.keyboard.press('ArrowUp')
+    await expect.poll(async () => before.y - (await frame.boundingBox())!.y).toBe(48)
+
+    await card.getByRole('button', { name: 'Measure', exact: true }).click()
+    await card.getByRole('button', { name: 'Take two photos, half a year apart' }).click()
+    const first = page.getByRole('slider', { name: 'First measuring line' }), second = page.getByRole('slider', { name: 'Second measuring line' })
+    await expect(first).toBeVisible()
+    // The lines' values are percentages of the star's whole jump, so the two images stand at -50 and 50.
+    for (const [line, key, goal] of [[first, 'ArrowRight', -50], [second, 'ArrowLeft', 50]] as const) {
+      await line.focus()
+      for (let press = 0; press < 150 && Math.abs(Number(await line.getAttribute('aria-valuenow')) - goal) > 0; press++) await page.keyboard.press(key)
+    }
+    await card.getByRole('button', { name: 'Check my answer' }).click()
+    await expect(card).toContainText('You measured the distance to a star')
+    await expect(card).toContainText('The catalog says 8.6 light-years')
+    await expect(card).toContainText(/3,262 ÷ 3[78]\d = 8\.[4-7] light-years/)
+    await card.getByRole('button', { name: 'From outside' }).click()
+    await expect(page.locator('.parallax-sky')).toContainText('Your answer')
+    await expect(scene).toHaveAttribute('data-observer-view', 'false')
+    // The photos can be taken and measured from outside too.
+    await card.getByRole('button', { name: 'Take new photos' }).click()
+    await expect(first).toBeVisible()
+    await expect(page.locator('.parallax-frame')).toBeVisible()
+
+    await card.getByRole('button', { name: 'What is a mas?' }).click()
+    await expect(card).toContainText('1 mas is a person on the Moon')
+    await expect(card).toContainText('the Golden Gate Bridge')
+    await expect(page.locator('.parallax-sky')).toBeHidden()
+    expect(await card.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+    await card.getByRole('button', { name: 'How can anyone measure that?' }).click()
+    await expect(card).toContainText('a coin on the Moon')
+    await expect(card).toContainText('Apart, and both places are clear')
+    for (const [topic, text] of [['Backdrop', 'What you would measure'], ['Other ways', '2.8 million light-years away'], ['What’s next', 'New Horizons']] as const) {
+      await card.getByRole('button', { name: topic }).click()
+      await expect(card).toContainText(text)
+    }
+    // The pages stay in reach however far the card is scrolled.
+    await card.evaluate((element) => { element.scrollTop = element.scrollHeight })
+    await expect(card.getByRole('button', { name: 'Move', exact: true })).toBeInViewport()
+
+    // Closing gives the map back and leaves the insight active; returning to the list ends it.
+    await card.getByRole('button', { name: 'Move', exact: true }).click()
+    await expect(scene).toHaveAttribute('data-observer-view', 'true')
+    await panel.getByRole('button', { name: 'Close insights card' }).click()
+    await expect(scene).toHaveAttribute('data-observer-view', 'false')
+    await page.getByRole('button', { name: 'Parallax active' }).click()
+    await expect(scene).toHaveAttribute('data-observer-view', 'true')
+    await panel.getByRole('button', { name: 'All insights' }).click()
+    await expect(page.locator('#insights-active')).toBeHidden()
+    await expect(page.locator('#scene-status')).toBeHidden()
+    await expect(scene).not.toHaveAttribute('data-observer-view', 'true')
+    await expect(page.locator('#star-name')).toHaveText('Sirius')
+    expect(errors).toEqual([])
+  })
+})

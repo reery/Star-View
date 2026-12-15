@@ -1,0 +1,65 @@
+/* The card only steers the lesson, which is drawn over the map. */
+.parallax-tool { grid-auto-rows: max-content; gap: 12px; font-size: var(--property-text-size); line-height: 1.45; }
+.parallax-tool :is(h3, h4) { margin: 0; color: var(--accent-strong); font-size: var(--property-text-size); font-weight: 600; line-height: 1.3; }
+.parallax-tool > h3 { font-size: 16px; }
+.parallax-box { display: grid; gap: 12px; min-width: 0; }
+.parallax-tool .unit-options { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; }
+.parallax-tool .unit-options > button { min-width: 0; padding: 0 3px; color: var(--ink); background: transparent; font-size: 12px; white-space: nowrap; }
+.parallax-tool .unit-options > button[aria-pressed="true"] { color: var(--accent-strong); background: var(--panel-selected); }
+.parallax-tool .unit-options > button:disabled { opacity: 0.4; }
+/* The pages stay in reach at the top of the scrolling card, on a band that blurs what scrolls beneath. */
+.parallax-tool > .parallax-steps { position: sticky; z-index: 2; top: -12px; margin: -12px -14px 0; padding: 10px 14px; background: #1112158c; -webkit-backdrop-filter: blur(14px) brightness(0.7); backdrop-filter: blur(14px) brightness(0.7); border-bottom: 1px solid var(--line); }
+.parallax-answer > strong { color: var(--accent-strong); font-size: 20px; font-weight: 600; }
+.parallax-tool .parallax-actions > button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; font-size: 13px; }
+/* The button keeps its width when its text changes, so a second press stops what the first one started. */
+.parallax-tool .parallax-actions > .parallax-orbit { min-width: 164px; }
+.parallax-actions > .is-away { visibility: hidden; }
+.parallax-why { margin-top: 4px; }
+.parallax-example { justify-self: start; min-height: 36px; padding: 4px 12px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+.parallax-tool .parallax-facts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.parallax-tool > .parallax-facts { padding-top: 12px; border-top: var(--mass-metric-divider); }
+.parallax-tool .parallax-facts :is(dt, dd) { margin-left: 0; font-size: var(--property-text-size); line-height: 1.4; }
+.parallax-tool .parallax-facts dd { margin-top: 1px; }
+.parallax-pane { overflow: hidden; background: #05080c; border: 1px solid var(--line); border-radius: 8px; }
+.parallax-pane > svg { width: 100%; height: auto; }
+.parallax-pane text { font-size: 14px; }
+.parallax-notes > summary { color: var(--accent-strong); cursor: pointer; }
+.parallax-notes > p { margin-top: 4px; }
+.parallax-topics { display: grid; gap: 12px; }
+/* The section heading of the Info tabs, out to the card's edges. */
+.parallax-topics > .card-subgroup-heading { margin: 4px -14px 0; padding-inline: 14px; }
+.parallax-step { display: grid; gap: 2px; padding-left: 10px; border-left: 2px solid var(--line); }
+.parallax-step.is-reached { border-color: var(--accent); }
+.parallax-try { padding-top: 12px; border-top: var(--mass-metric-divider); }
+.parallax-sources { color: var(--muted); font-size: 13px; }
+.parallax-sources > a { color: var(--accent-strong); }
+/* On a phone the card leaves most of the view to the sky, so its controls come first. */
+@media (max-width: 720px) {
+  .parallax-tool:is([data-page="move"], [data-page="measure"]) > p { order: 1; }
+  .parallax-tool:is([data-page="move"], [data-page="measure"]) > :is(.parallax-facts, .parallax-notes) { order: 2; }
+  .parallax-tool .unit-options > button { font-size: 11px; }
+  /* Two lines are held open where a value can wrap, so the card does not jump under a moving slider. */
+  [data-page="more"] .parallax-answer { min-height: 3.6em; }
+  [data-page="mas"] .parallax-facts dd { min-height: 2.8em; }
+}
+
+/* Over the map: the photos of the sky, the guides, the measuring lines and their names. */
+.parallax-sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* Above the map's canvas, below its names. */
+.parallax-sky > :is(canvas, svg) { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
+.parallax-sky > canvas { mix-blend-mode: lighten; }
+/* In front of the map's names, which come earlier in the page, and behind the cards. */
+.parallax-sky > :is(.parallax-frame, svg.is-front, .parallax-names, .parallax-mover, .parallax-handle) { z-index: 3; }
+.parallax-sky > .parallax-frame { inset: auto; border: 1px solid #79d4ff; border-radius: 8px; mix-blend-mode: normal; }
+.parallax-names { position: absolute; inset: 0; }
+.parallax-names > span { position: absolute; padding: 2px 7px; color: var(--ink); background: #060c14e0; border-radius: 5px; font-size: 13px; line-height: 1.25; white-space: nowrap; translate: -50% -50%; }
+.parallax-names > .is-value { color: var(--accent-strong); font-weight: 600; }
+.parallax-names > .is-left { translate: 0 -50%; }
+.parallax-names > .is-right { translate: -100% -50%; }
+/* An invisible cover over a frame, to drag it by. */
+.parallax-mover { position: absolute; padding: 0; background: none; border: 0; border-radius: 8px; pointer-events: auto; touch-action: none; cursor: move; }
+.parallax-mover.is-round { border-radius: 50%; }
+/* The grip keeps a touch target around its small disc. */
+.parallax-handle { position: absolute; width: 44px; height: 44px; padding: 0; color: #1c1006; font-weight: 700; background: none; border: 0; border-radius: 50%; translate: -50% -50%; pointer-events: auto; touch-action: none; cursor: grab; }
+.parallax-handle::before { content: ''; position: absolute; z-index: -1; inset: 8px; background: var(--accent); border-radius: 50%; }
+.parallax-handle:active { cursor: grabbing; }

@@ -73,6 +73,7 @@ import { formatNumber, measurement, MISSING_VALUE, preciseMeasurement, quantity,
 import { scientificPlanetValue } from './planet-value'
 import { decodeSavedViewLink, encodeSavedViewLink, OBJECT_DISTANCE_STEPS_LY, readSavedViews, SAVED_VIEWS_STORAGE_KEY, type SavedView, type SavedViewSettings } from './saved-views'
 import type { SkyGridMode } from './sky-grid'
+import { createOrientationGlobe } from './orientation-globe'
 import { browserDataSize, deleteBrowserData, exportBrowserData, importBrowserData } from './browser-data'
 import { readSavedFilter, SAVED_FILTER_STORAGE_KEY, type SavedFilter } from './saved-filter'
 import { DEFAULT_WAVELENGTH_BAND, isCircumstellarNebula, nebulaReferenceInBand, remnantBandShape, setTelescopeColors, TELESCOPE_COLORS, telescopeColorsEnabled, WAVELENGTH_BANDS, wavelengthBand, wavelengthBandGradient, WavelengthVisionIcon, type WavelengthBandId } from './wavelength-vision'
@@ -186,6 +187,7 @@ icon('tools-menu-orbit-icon', Orbit)
 icon('tools-menu-telescope-icon', Telescope)
 icon('tools-menu-builder-icon', Sun)
 icon('tools-reset-icon', RotateCcw)
+icon('insights-back-icon', ArrowLeft)
 icon('spaceship-icon', Rocket)
 icon('spaceship-active-icon', Rocket)
 icon('rotation-active-icon', Rotate3d)
@@ -363,6 +365,8 @@ let cameraOrientation: Quaternion | undefined
 let orbitTool: ReturnType<typeof import('./orbit-tool').initializeOrbitTool> | undefined
 let telescopeTool: ReturnType<typeof import('./telescope-tool').initializeTelescopeTool> | undefined
 let starBuilder: ReturnType<typeof import('./star-builder').initializeStarBuilder> | undefined
+let parallaxTool: ReturnType<typeof import('./parallax').initializeParallax> | undefined
+let parallaxShown = false
 let telescopeStars: Promise<readonly Star[]> | undefined
 /** The tool the Tools card shows. */
 let activeTool: 'orbit' | 'telescope' | 'builder' = 'orbit'
@@ -467,6 +471,7 @@ let showNakedEyeStars = false
 let showNotableDistantStars = false
 let gridVisible = true
 let skyGridMode: SkyGridMode = 'off'
+let orientationGlobeMode: SkyGridMode = 'off'
 let originAlwaysVisible = false
 let observerView = false
 let observerViewAnchorId: string | null = null
@@ -580,7 +585,8 @@ const objectOverlays = [
 ]
 /** The landmark catalogs the current filter adds to the selected catalog. */
 const additiveCatalogIds = (selected: string) => [
-  ...(showWesternConstellationStars ? [WESTERN_CONSTELLATION_CATALOG_ID] : []),
+  // The Parallax insight needs a sky of stars at many distances.
+  ...(showWesternConstellationStars || parallaxShown ? [WESTERN_CONSTELLATION_CATALOG_ID] : []),
   ...(showNakedEyeStars ? [NAKED_EYE_CATALOG_ID] : []),
   // Pulsar companions live here, so visible pulsars bring their systems along.
   ...(showNotableDistantStars || compactObjectsVisible(visibleKeys) ? [NOTABLE_DISTANT_CATALOG_ID] : []),
@@ -643,6 +649,8 @@ try {
   if (localStorage.getItem('star-view-grid-visible') === 'false') gridVisible = false
   const storedSkyGridMode = localStorage.getItem('star-view-sky-grid-mode')
   if (storedSkyGridMode === 'equatorial' || storedSkyGridMode === 'galactic') skyGridMode = storedSkyGridMode
+  const storedOrientationGlobeMode = localStorage.getItem('star-view-orientation-globe')
+  if (storedOrientationGlobeMode === 'equatorial' || storedOrientationGlobeMode === 'galactic') orientationGlobeMode = storedOrientationGlobeMode
   originAlwaysVisible = localStorage.getItem('star-view-always-show-origin') === 'true'
   const storedVisibilityConeMode = localStorage.getItem('star-view-visibility-cone-mode')
   if (isVisibilityConeMode(storedVisibilityConeMode)) visibilityConeMode = storedVisibilityConeMode
@@ -670,6 +678,9 @@ element<HTMLSelectElement>('theme-select').value = document.documentElement.data
 element<HTMLSelectElement>('shader-select').value = shader
 element<HTMLInputElement>('color-blind-palette').checked = colorBlindPalette
 element<HTMLInputElement>('render-stats-visible').checked = renderStatsVisible
+element<HTMLSelectElement>('orientation-globe-select').value = orientationGlobeMode
+const orientationGlobe = createOrientationGlobe(element('orientation-globe'))
+orientationGlobe.setMode(orientationGlobeMode)
 element('render-stats').hidden = !renderStatsVisible
 const earthOrbitModeInput = element<HTMLInputElement>('earth-orbit-mode')
 // Overrides any form state the browser restored on reload, so the inputs match the app's settings.
@@ -694,7 +705,7 @@ document.querySelectorAll('.time-markers').forEach((markers) => {
 const selectionHistory = new SelectionHistory(selectedId)
 // The Spaceship card opens in the dock like other cards, but scene clicks leave it open for flying.
 const panelNames = ['views', 'motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'insights', 'neighborhood', 'preferences', 'info', 'tools', 'spaceship', 'rotation', 'observer', 'demo'] as const
-const lockablePanelNames = ['motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'insights', 'neighborhood', 'preferences', 'tools', 'rotation', 'observer', 'demo'] as const
+const lockablePanelNames = ['motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'neighborhood', 'preferences', 'tools', 'rotation', 'observer', 'demo'] as const
 // Explore panels and Demo mode open from a flyout, so focus returns to its toggle.
 // The observer card opens with observer view and has no toggle of its own; closed, its indicator reopens it.
 const panelToggleId = (name: typeof panelNames[number]) => name === 'observer' ? 'observer-active' : name === 'demo' ? 'info-toggle' : name === 'constellations' || name === 'top-lists' || name === 'graphs' || name === 'paint' || name === 'wavelength' || name === 'insights' || name === 'neighborhood' || name === 'motion' || name === 'tools' || name === 'spaceship' ? 'discover-toggle' : `${name}-toggle`
@@ -856,6 +867,11 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
   if (name !== 'observer') element<HTMLButtonElement>(`${name}-toggle`).setAttribute('aria-expanded', String(open))
   element(`${name}-panel`).hidden = !open
   if (name === 'observer') setActiveIndicator('observer-active', observerView && !open)
+  if (name === 'insights' && !element('insights-parallax').hidden) {
+    if (open && observerView) setObserverViewAnchor(null, false)
+    if (open && !parallaxTool) void loadParallax()
+    else syncParallax()
+  }
   if (name === 'preferences' && open) updateBrowserDataSize()
   if (name === 'glossary' && open) {
     if (glossary) glossary.open()
@@ -1298,7 +1314,7 @@ function syncPanelLayout(): void {
 // On phones, the view centers above the locked card instead.
 function syncViewCenterInset(): void {
   const scene = element('scene').getBoundingClientRect()
-  const name = viewCenteringPanels.find((candidate) => lockedPanels.has(candidate) && panelIsOpen(candidate))
+  const name = parallaxOpen() ? 'insights' : viewCenteringPanels.find((candidate) => lockedPanels.has(candidate) && panelIsOpen(candidate))
   if (!wideLayout.matches) {
     viewer?.setViewCenterInset(0, name ? Math.max(0, scene.bottom - element(`${name}-panel`).getBoundingClientRect().top) : 0)
     return
@@ -2348,7 +2364,8 @@ function dismissOpenPanel(): void {
   }
   let changed = false
   for (const name of panelNames) {
-    if (!panelIsOpen(name) || name === 'spaceship') continue
+    // The Parallax lesson happens on the map, so touching the map must not close its card.
+    if (!panelIsOpen(name) || name === 'spaceship' || name === 'insights' && parallaxOpen()) continue
     const lockable = lockablePanelNames.find((candidate) => candidate === name)
     if (lockable && lockedPanels.has(lockable)) continue
     setPanelOpen(name, false)
@@ -2386,6 +2403,7 @@ function sceneStatus(message: string | null, loading = false): void {
   updateSelectionHistoryControls()
   updateReferenceControl()
   updateObserverControl()
+  syncParallax()
 }
 
 function formattedSimulationTime(years: number): { short: string; accessible: string } {
@@ -2853,6 +2871,7 @@ function renderSelection(): void {
   const sun = starById('sun')!
   const reference = starById(referenceId) ?? sun
   const star = stars.find((candidate) => candidate.id === selectedId)
+  if (star) orientationGlobe.setObject(starDisplayColor(star, starColorMode).getStyle(), star.type === 'black_hole')
   const magnitudeCard = element('magnitude-card')
   if (magnitudeCard.dataset.objectId !== (star?.id ?? '')) {
     magnitudeCard.dataset.objectId = star?.id ?? ''
@@ -2873,6 +2892,7 @@ function renderSelection(): void {
   updateReferenceControl()
   updateObserverControl()
   renderNeighborhood()
+  syncParallax()
   if (!star) {
     starComparison.render()
     if (!lockedDetailCards.has('planet')) closePlanetCard()
@@ -3804,6 +3824,10 @@ function toggleObserverView(): void {
 
 function setObserverViewAnchor(anchorId: string | null, animate = true): void {
   if (!viewer || sceneBusy) return
+  if (anchorId !== null && parallaxOpen()) {
+    setPanelOpen('insights', false)
+    syncPanelLayout()
+  }
   if (anchorId !== null) {
     if (!starIndex.has(anchorId)) return
     observerView = viewer.setObserverView(true, anchorId, undefined, animate)
@@ -3952,9 +3976,10 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
         if (distancePc !== null && selectedId !== null) renderSelectedDistance(distancePc)
       },
       onViewerDistance: renderViewerDistance,
-      onCameraTurn(orientation) {
+      onCameraTurn(orientation, selectedOffset) {
         cameraOrientation = orientation
         graphs?.turn(orientation)
+        orientationGlobe.update(orientation, selectedOffset)
       },
       onGridScale: renderGridScale,
       onSpaceship(telemetry) {
@@ -5097,8 +5122,83 @@ spaceshipThrottlePad.addEventListener('lostpointercapture', () => {
   setSpaceshipThrottle(0)
 }, { signal: events.signal })
 touchFirstInput.addEventListener('change', renderSpaceship, { signal: events.signal })
-// An insight shows nothing on the map yet; turning one on only marks it active.
-initializeInsights(element('insights-list'), (active) => setActiveIndicator('insights-active', active !== null), events.signal)
+/** The Parallax insight follows the selection, and shows its lesson on the map while its card is open. */
+function syncParallax(): void {
+  void parallaxTool?.sync(starById(selectedId), parallaxOpen() && !sceneBusy ? viewer : undefined)
+}
+
+function parallaxOpen(): boolean {
+  return panelIsOpen('insights') && !element('insights-parallax').hidden
+}
+
+/** Shows the list of insights, or the one insight it has in its place. The insight stays active until the visitor returns to the list. */
+function showInsight(parallax: boolean): void {
+  // Both look out from an object, so one ends before the other starts.
+  if (parallax && observerView) setObserverViewAnchor(null, false)
+  setActiveIndicator('insights-active', parallax)
+  element('insights-panel').dataset.insight = parallax ? 'parallax' : ''
+  element('insights-heading').textContent = parallax ? 'Parallax' : 'Insights'
+  element('insights-menu').hidden = parallax
+  element('insights-parallax').hidden = element('insights-back').hidden = !parallax
+  if (parallax) element('insights-back').focus({ preventScroll: true })
+  else element('insights-list').querySelector('button')?.focus({ preventScroll: true })
+  if (parallax && !parallaxTool) void loadParallax()
+  else syncParallax()
+  syncPanelLayout()
+  if (parallaxShown === parallax) return
+  parallaxShown = parallax
+  if (showWesternConstellationStars) return
+  const selected = starById(selectedId)
+  // A star picked from the insight's extra stars stays on the map.
+  void switchCatalog(activeCatalogId, true).then(() => { if (selected && !starIndex.has(selected.id)) void selectConstellationStar(selected) })
+}
+
+async function loadParallax(): Promise<void> {
+  const body = element('insights-parallax')
+  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => import('./parallax'), {
+    label: 'Parallax', silent: true, retry: () => { void loadParallax() },
+    isCurrent: () => !events.signal.aborted && panelIsOpen('insights'),
+    focusTarget: element('insights-back'), onChange: syncPanelLayout,
+  }))
+  if (!result || parallaxTool) return
+  parallaxTool = result.value.initializeParallax(body, events.signal, {
+    scene: element('scene'),
+    select(star) {
+      if (typeof star === 'string') selectStar(star, false)
+      else void selectTopListObject({ catalog: star.catalog, id: star.id, designation: null })
+    },
+    take() {
+      stopDemo()
+      setSimulationPlaying(false)
+      if (spaceship?.piloting) setSpaceshipPiloting(false)
+      viewer?.setSpaceship(null, 'all', false, spaceshipBrightness)
+      viewer?.setAutoRotation(0)
+      viewer?.setFollowSelection(false)
+      viewer?.setVisibilityCone(null)
+      viewer?.setSolarSystemSkyVisible(false)
+      viewer?.setEarthOrbitDate(null)
+      viewer?.setOortCloudVisible(false)
+      // Both viewpoints show the sky as bright as it looks from Earth, so their photos match.
+      viewer?.setVisibility('sun', magnitudeLimit, hideFainterObjects)
+      viewer?.setVisibilityLocked(true)
+    },
+    release() {
+      if (spaceship) viewer?.setSpaceship(spaceship, spaceshipLabels, spaceshipVisibility, spaceshipBrightness)
+      applyAutoRotation()
+      viewer?.setFollowSelection(followSelection)
+      viewer?.setVisibilityCone(visibilityConeView())
+      viewer?.setSolarSystemSkyVisible(observerPlanetsVisible)
+      viewer?.setEarthOrbitDate(earthOrbitDateForMode(earthOrbitMode))
+      viewer?.setOortCloudVisible(oortCloudVisible)
+      viewer?.setVisibilityLocked(visibilityLockId !== null)
+      viewer?.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
+    },
+  })
+  syncPanelLayout()
+  syncParallax()
+}
+element('insights-back').addEventListener('click', () => showInsight(false), { signal: events.signal })
+initializeInsights(element('insights-list'), () => showInsight(true), events.signal)
 const birthYears = element<HTMLSelectElement>('neighborhood-birth-year')
 for (let year = new Date().getFullYear(); year >= FIRST_BIRTH_YEAR; year--) birthYears.add(new Option(String(year)))
 element('neighborhood-radius').addEventListener('input', () => {
@@ -5848,6 +5948,11 @@ element('milky-way-visible').addEventListener('change', () => {
   try { localStorage.setItem('star-view-milky-way-visible', String(milkyWayVisible)) } catch {}
   viewer?.setMilkyWayVisible(milkyWayVisible)
   updateObjectListFilter()
+}, { signal: events.signal })
+element('orientation-globe-select').addEventListener('change', () => {
+  orientationGlobeMode = element<HTMLSelectElement>('orientation-globe-select').value as SkyGridMode
+  try { localStorage.setItem('star-view-orientation-globe', orientationGlobeMode) } catch {}
+  orientationGlobe.setMode(orientationGlobeMode)
 }, { signal: events.signal })
 element('oort-cloud-visible').addEventListener('change', () => {
   oortCloudVisible = element<HTMLInputElement>('oort-cloud-visible').checked
