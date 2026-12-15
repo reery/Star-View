@@ -436,7 +436,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .panel-heading.filter-heading { padding-right: 186px; }
 .panel-heading #filter-save { right: 131px; border-radius: 0; }
 .panel-heading #filter-reset { right: 87px; border-radius: 0; }
-.panel-heading:is(.preferences-heading, .insights-heading) { padding-right: 98px; }
+.panel-heading:is(.preferences-heading, .insights-heading:has(> #insights-back:not([hidden]))) { padding-right: 98px; }
 .panel-heading:is(.paint-heading, .wavelength-heading) { padding-right: 186px; }
 /* Only the mobile card shrinks while painting, so only there the button to expand it shows. */
 .panel-heading #paint-expand { display: none; right: 175px; border-radius: 0; }
@@ -454,6 +454,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .top-lists-card .glossary-heading #top-lists-minimize { right: 43px; border-radius: 0; }
 /* Wide enough for the paint setting titles beside their scale buttons, and for an insight's description. */
 #paint-panel, #insights-panel, #wavelength-panel { width: min(400px, calc(var(--ui-width) - var(--dock-gutter))); }
+#insights-panel[data-insight="parallax"] { width: min(380px, calc(var(--ui-width) - var(--dock-gutter))); }
+.panel-heading #insights-back { right: 43px; border-radius: 0; }
 /* The Graphs size toggle switches between the compact card and a wide one at the constellations card's full height. */
 .control-dock { --graphs-width: 630px; }
 .control-dock[data-graphs-compact] { --graphs-width: 440px; }
@@ -461,7 +463,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .panel-heading.glossary-heading { flex: 0 0 45px; gap: 18px; padding-right: 98px; }
 /* These headings are 45px tall, 1px more than the others, so their buttons start at the top edge to share the bottom border. */
 :is(.glossary-heading, .constellations-detail-heading) > .panel-lock { top: 0; }
-.panel-heading:is(.objects-heading, .glossary-heading, .paint-heading, .neighborhood-heading, .demo-heading, .filter-heading, .preferences-heading, .insights-heading, .wavelength-heading, .tools-heading) > .panel-lock[aria-pressed] { right: 43px; border-radius: 0; }
+.panel-heading:is(.objects-heading, .glossary-heading, .paint-heading, .neighborhood-heading, .demo-heading, .filter-heading, .preferences-heading, .wavelength-heading, .tools-heading) > .panel-lock[aria-pressed] { right: 43px; border-radius: 0; }
 .glossary-heading h2 { flex: 0 0 auto; }
 .glossary-search { position: relative; flex: 1; min-width: 0; }
 .glossary-search > span { position: absolute; top: 50%; left: 9px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
@@ -699,6 +701,20 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 /* The tile ignores the pointer like the legend; only its help label takes hover and taps. */
 .render-stats .mass-metric-help { pointer-events: auto; }
 .render-stats .mass-metric-tooltip { width: 220px; max-width: none; }
+/* Sits above the grid legend like the render stats, which move to its right while both show. */
+.orientation-globe { width: 112px; height: 112px; margin: 0 0 26px -8px; }
+.orientation-globe:not([hidden]) ~ .render-stats { margin-left: 116px; }
+.orientation-globe svg { width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.globe-sphere { fill: #00000073; stroke: #b5a28e; stroke-opacity: 0.8; }
+.globe-line { stroke: #b5a28e; stroke-width: 0.8; stroke-opacity: 0.5; }
+.globe-line.is-equator { stroke-width: 1.1; stroke-opacity: 0.95; }
+.globe-line.is-far { stroke-opacity: 0.18; }
+.globe-arrow { stroke: var(--accent); stroke-width: 1.3; stroke-opacity: 0.6; }
+.globe-pole { fill: var(--ink); stroke: #000; stroke-width: 2.5; paint-order: stroke; font-size: 10px; font-weight: 600; text-anchor: middle; }
+.globe-pole.is-far { opacity: 0.6; }
+.globe-dot { fill: currentColor; stroke: #ffffff40; stroke-width: 0.8; }
+.globe-dot.is-far { opacity: 0.6; }
+.globe-dot.is-black-hole { fill: #000; stroke: currentColor; stroke-width: 1.8; }
 .grid-symbol { width: 12px; height: 12px; background: repeating-linear-gradient(0deg, transparent 0 5px, #9c8976 5px 6px), repeating-linear-gradient(90deg, transparent 0 5px, #9c8976 5px 6px); border: 1px solid #9c8976; }
 .visibility-observer { right: calc(74px + var(--safe-right)); max-width: calc(50% - 74px); justify-content: flex-end; text-align: right; line-height: 1.4; }
 .visibility-observer strong { color: var(--ink); font-weight: 500; }
@@ -765,7 +781,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 @media (hover: hover) {
   .browser-data-delete:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 18%, transparent); }
   :is(.browser-data-actions button, .browser-data-transfer > button, .neighborhood-recenter, .spaceship-exit):hover { background: var(--panel-hover); }
-  .mass-facts.planet-facts-grid > .insight-tile:not([aria-pressed="true"]):hover { border-color: color-mix(in srgb, var(--luminosity-real-color) 80%, var(--line)); }
+  .mass-facts.planet-facts-grid > .insight-tile:hover { border-color: color-mix(in srgb, var(--luminosity-real-color) 80%, var(--line)); }
 }
 .preferences-group { display: grid; gap: 12px; }
 .preferences-group > .card-subgroup-heading { margin: 0 -14px; padding-inline: 14px; }
@@ -817,11 +833,9 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .paint-setting-heading > .paint-setting-chevron { flex-shrink: 0; margin: 0 12px 0 8px; cursor: pointer; }
 .paint-setting-heading:has(.paint-setting-expand[aria-expanded="false"]) > .paint-setting-chevron { transform: rotate(180deg); }
 #neighborhood-birth:has([aria-pressed="true"]) { border-color: var(--border-vibrant-pressed); }
-/* An insight tile is a toggle that looks like the tinted tile at the top of the Mass card. */
+/* An insight tile looks like the tinted tile at the top of the Mass card. */
 .insight-tile { color: var(--ink); text-align: left; }
 .insight-tile > .mass-fact-title { font-size: var(--property-text-size); font-weight: 600; }
-.mass-facts.planet-facts-grid > .insight-tile[aria-pressed="true"] { border-color: var(--border-vibrant-pressed); }
-.insight-tile[aria-pressed="true"] > .mass-fact-icon { color: var(--accent-vibrant); }
 .insight-tile:focus-visible { outline-color: var(--accent-vibrant); }
 .neighborhood-birth-heading > label { flex: 1; padding: 0 8px 0 12px; cursor: pointer; }
 .neighborhood-birth-heading > select { flex: 0 0 auto; width: auto; min-height: 30px; margin: 5px 6px 5px 0; padding: 4px 6px; font-size: 13px; }
@@ -1684,10 +1698,6 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 #nebula-objects { right: 87px; }
 #nebula-objects:disabled { color: #888; opacity: 1; }
 #nebula-card .mass-body { padding-top: 0; }
-@media (max-width: 720px) {
-  /* Specs sits directly under the model on narrow screens. */
-  :root[data-theme="glass"] #nebula-card::before { background-color: var(--panel); }
-}
 #nebula-view { display: block; width: 100%; aspect-ratio: 1; touch-action: none; cursor: grab; }
 #nebula-view:active { cursor: grabbing; }
 #nebula-view:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
@@ -2053,10 +2063,10 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .spaceship-throttle { right: calc(66px + var(--safe-right)); bottom: calc(68px + var(--safe-bottom)); }
   .dock-card { max-height: calc(var(--ui-height) - 24px); }
   .dock-card.catalog.is-expanded { max-height: calc(var(--ui-height) - 36px); }
-  /* Locked, Filter, Preferences, Paint, Graphs and the orbit tool leave the upper 60% to the 3D view, which centers above them. */
+  /* Locked, Filter, Preferences, Paint, Graphs and the orbit tool, and always the Parallax lesson, leave the upper 60% to the 3D view, which centers above them. */
   #filter-panel:has(#filter-lock[aria-pressed="true"]), #preferences-panel:has(#preferences-lock[aria-pressed="true"]),
   #paint-panel:has(#paint-lock[aria-pressed="true"]), #graphs-panel:has(#graphs-lock[aria-pressed="true"]),
-  #tools-panel:has(#tools-lock[aria-pressed="true"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
+  #tools-panel:has(#tools-lock[aria-pressed="true"]), #insights-panel[data-insight="parallax"]:has([data-page="move"], [data-page="measure"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
   /* While painting, the Paint card shows only the painting settings, leaving the map in view. */
   #paint-panel.is-compact .paint-setting:not(:has(.paint-setting-toggle[aria-pressed="true"])) { display: none; }
   .panel-heading #paint-expand { display: grid; }
@@ -2085,7 +2095,9 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .glossary-detail .card-subgroup-heading { margin-inline: -16px; padding-inline: 16px; }
   .glossary-figure img { height: 150px; }
   .scene-legend { left: calc(18px + var(--safe-left)); bottom: calc(16px + var(--safe-bottom)); font-size: 10px; }
-  .render-stats { margin-bottom: 24px; }
+  .render-stats, .orientation-globe { margin-bottom: 24px; }
+  /* No room beside the globe, so the stats stack above it. */
+  .orientation-globe:not([hidden]) ~ .render-stats { margin: 0 0 144px; }
   .visibility-observer { right: calc(66px + var(--safe-right)); bottom: calc(16px + var(--safe-bottom)); max-width: 42%; font-size: 10px; }
   .identity .star-name { font-size: 22px; }
   /* Stacked over the object card, so the shadow also rises above the top edge. */

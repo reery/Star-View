@@ -1002,7 +1002,9 @@ function createHalfResolutionComposite(target: WebGLRenderTarget) {
           // Compress highlights independently of opacity. Keep some contrast in
           // the Loop even when many overlapping knots reach full coverage.
           float luma = dot(color, vec3(.2126, .7152, .0722));
-          float arc = smoothstep(0., 0.25 * coverage, 1. - texture2D(lightMap, vUv).a);
+          // Weigh it by its share of all the gas, so it leaves denser nebulae in front of the Loop alone.
+          float loopDepth = -log(max(.0001, texture2D(lightMap, vUv).a));
+          float arc = smoothstep(0., 0.25 * peak, loopDepth);
           color = mix(color, vec3(luma), 0.16 + 0.14 * arc) * (0.90 / (1.0 + 1.05 * coverage));
           color *= 1. - arc * (0.25 + 0.15 * coverage);
           color *= 1. + mix(.44, .12, arc) * smoothstep(1., mix(14., 4., arc), peak);

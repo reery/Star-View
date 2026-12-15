@@ -48,6 +48,21 @@ import {
   type MotionArrowGeometry, type PointerPosition, type ProjectedPickable,
 } from './viewer-primitives'
 
+interface SkyPose {
+  /** Parsecs from the Sun. */
+  offset: Vector3
+  direction: Vector3
+  up: Vector3
+  magnification: number
+}
+
+export interface SkyPhoto {
+  image: HTMLCanvasElement
+  /** Where the view's direction lies in scene pixels, and the pixels per unit at depth one around it. */
+  middle: { x: number; y: number }
+  focal: number
+}
+
 export interface StarViewer {
   getViewState(): ViewerViewState
   select(id: string | null, focus?: boolean): void
@@ -59,6 +74,14 @@ export interface StarViewer {
   /** Tilts the axis that drags turn the sky around, in steps around the view direction; center restores galactic north or the zenith. */
   rollObserverView(direction: 'counterclockwise' | 'center' | 'clockwise'): void
   setObserverZoom(zoom: ObserverZoom | null, animate?: boolean): void
+  /** Turns observer view to a world direction with this direction up, magnified by any factor. */
+  faceObserver(direction: Vector3, up: Vector3, magnification: number): void
+  /** Moves the observer this far from the observed-from object, keeping the direction of view: near stars shift against far ones. */
+  stepObserver(offset: Vector3): void
+  /** Draws over the map on every frame with a function that projects world points to scene pixels, or null behind the camera. */
+  setOverlay(draw: ((project: (point: Vector3) => { x: number; y: number } | null) => void) | null): void
+  /** Photographs the sky from a place beside the Sun, whatever the map shows, without guides and labels. */
+  photograph(pose: SkyPose): Promise<SkyPhoto>
   /** Galactic north up, or standing on Earth at a latitude: up is the zenith, the view faces the celestial equator, and the roll resets. */
   setObserverFrame(frame: ObserverFrame): void
   reset(): void
@@ -195,8 +218,8 @@ interface ViewerOptions {
   onContextMenu?(id: string, x: number, y: number, held: PointerEvent | null): boolean
   onSelectedDistance?(distancePc: number | null): void
   onViewerDistance?(distancePc: number): void
-  /** The camera's orientation on each drawn frame; it changes in place, so keep a copy. */
-  onCameraTurn?(orientation: Quaternion): void
+  /** The camera's orientation and the selected object's offset from the object distances are measured from, on each drawn frame; both change in place, so keep a copy. */
+  onCameraTurn?(orientation: Quaternion, selectedOffset: Vector3 | null): void
   onGridScale?(scale: GridScale): void
   /** Reported on every drawn frame while a ship exists. */
   onSpaceship?(telemetry: SpaceshipTelemetry): void
@@ -899,6 +922,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let lastSelectionDistanceUpdate = -Infinity
   let selectedId: string | null = null
   let selectedIndex = -1
+  const selectedOffset = new Vector3()
   let visibilityBaseStar = sun
   let visibilityBaseIndex = sunIndex
   let visibilityLocked = false
@@ -938,6 +962,12 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const OBSERVER_ZOOMS: Record<ObserverZoom, number> = { telescope: 1.6, observatory: 4 }
   const OBSERVER_ZOOM_DURATION_MS = 360
   let observerZoom: ObserverZoom | null = null
+  /** How far the observer has stepped away from the observed-from object. */
+  const observerStep = new Vector3()
+  const observerPosition = new Vector3()
+  let overlay: Parameters<StarViewer['setOverlay']>[0] = null
+  const overlayPoint = new Vector3()
+  const photographs: { pose: SkyPose; resolve: (photo: SkyPhoto) => void }[] = []
   // Nebulae start at the preferred brightness.
   updateNebulaExposure()
   // The frame's up (galactic north or the zenith), and the observer's up: the axis drags turn the sky around,
@@ -1227,7 +1257,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   function applyObserverDirection(direction: Vector3): void {
     if (observerViewAnchorIndex === null) return
-    const position = pickable[observerViewAnchorIndex]!.position
+    const position = observerPosition.addVectors(pickable[observerViewAnchorIndex]!.position, observerStep)
     controls.target.copy(position)
     camera.position.copy(position).addScaledVector(direction, -OBSERVER_ORBIT_RADIUS_PC)
     camera.lookAt(position)
@@ -1260,7 +1290,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   function syncObserverCamera(): void {
     if (!observerViewEnabled || observerViewAnchorIndex === null) return
-    const position = pickable[observerViewAnchorIndex]!.position
+    const position = observerPosition.addVectors(pickable[observerViewAnchorIndex]!.position, observerStep)
     observerDelta.subVectors(position, controls.target)
     camera.position.add(observerDelta)
     controls.target.copy(position)
@@ -2607,6 +2637,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     } else observerFlight = null
     observerUp.copy(observerFrameUp)
     observerViewEnabled = enabled
+    observerStep.set(0, 0, 0)
     if (!enabled) {
       observerZoom = null
       observerZoomTransition = null
@@ -2717,6 +2748,64 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function updateNebulaExposure(): void {
     nebulaLayer?.setExposureLift((starBrightness === 'high' ? 2 : 0) + (observerZoom ? 1 : 0))
     nebulaLayer?.setMinimumExposure(wavelengthBoost && wavelengthBand !== 'visible' ? BAND_BOOST_NEBULA_EXPOSURE : 0)
+  }
+
+  function photographSky({ offset, direction, up, magnification }: SkyPose): SkyPhoto {
+    const { position, quaternion, zoom, near } = camera, held = { position: position.clone(), quaternion: quaternion.clone(), up: camera.up.clone() }
+    const guidesVisible = mapGuides.visible, gain = starZoomGain.value, viewDistance = starViewDistance.value, fade = starFade.value
+    position.addVectors(pickable[sunIndex]!.position, offset)
+    camera.up.copy(up)
+    camera.lookAt(overlayPoint.addVectors(position, direction))
+    camera.zoom = magnification
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+    updateCameraNearPlane(camera, depthPositions, extendedDepthBounds)
+    mapGuides.visible = false
+    starZoomGain.value = magnification ** 2
+    starViewDistance.value = 0
+    starFade.value = 1
+    milkyWay.setMagnification(magnification)
+    milkyWay.setSunDistance(offset.length())
+    milkyWay.update(camera)
+    drawPasses()
+    const image = copyDrawing(), middle = projectOverlayPoint(direction.clone().multiplyScalar(1e6).add(position))!
+    const focal = camera.projectionMatrix.elements[5]! * renderHeight / 2
+    position.copy(held.position)
+    quaternion.copy(held.quaternion)
+    camera.up.copy(held.up)
+    camera.zoom = zoom
+    camera.near = near
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+    mapGuides.visible = guidesVisible
+    starZoomGain.value = gain
+    starViewDistance.value = viewDistance
+    starFade.value = fade
+    milkyWay.setMagnification(zoom)
+    milkyWay.setSunDistance(position.distanceTo(pickable[sunIndex]!.position))
+    milkyWay.update(camera)
+    return { image, middle, focal }
+  }
+
+  /** Copies the frame just drawn; the buffer lasts only until the browser shows it. */
+  function copyDrawing(): HTMLCanvasElement {
+    const { width, height } = canvas, gl = renderer.getContext()
+    const pixels = new Uint8Array(width * height * 4), image = new ImageData(width, height)
+    renderer.setRenderTarget(null)
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+    // Rows run bottom up. Glowing stars are brighter than their alpha, which a copy of the canvas would clip in Safari.
+    for (let row = 0; row < height; row++) image.data.set(pixels.subarray((height - 1 - row) * width * 4, (height - row) * width * 4), row * width * 4)
+    for (let index = 3; index < image.data.length; index += 4) image.data[index] = 255
+    const photo = Object.assign(document.createElement('canvas'), { width, height })
+    photo.getContext('2d')!.putImageData(image, 0, 0)
+    return photo
+  }
+
+  function projectOverlayPoint(point: Vector3): { x: number; y: number } | null {
+    overlayPoint.copy(point).applyMatrix4(camera.matrixWorldInverse)
+    if (overlayPoint.z >= 0) return null
+    overlayPoint.applyMatrix4(camera.projectionMatrix)
+    return { x: (1 + overlayPoint.x) * renderWidth / 2, y: (1 - overlayPoint.y) * renderHeight / 2 }
   }
 
   function setObserverZoom(zoom: ObserverZoom | null, animate = true): void {
@@ -3221,7 +3310,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         options.onViewerDistance?.(viewerDistance)
         lastViewerDistanceReport = time
       }
-      options.onCameraTurn?.(camera.quaternion)
+      options.onCameraTurn?.(camera.quaternion, selectedIndex < 0 ? null
+        : selectedOffset.subVectors(pickable[selectedIndex]!.position, pickable[distanceReferenceIndex()]!.position))
       syncObserverPoint(time)
       syncCloseLight(time)
     })
@@ -3233,6 +3323,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       reportSpaceship()
     }
     if (starBrightCap.value < 1) updateStarExposure()
+    overlay?.(projectOverlayPoint)
     updateGuideDashScales()
     updateMotionArrows()
     setLabelsMoving(continueRendering || simulationPlaying)
@@ -3254,6 +3345,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     else {
       const offscreenCalls = drawPasses()
       bandCrossfading = bandCrossfade.draw(renderer, time)
+      if (photographs.length && !viewCenterTransition) {
+        for (const { pose, resolve } of photographs.splice(0)) resolve(photographSky(pose))
+        // The photo was drawn into the same buffer, so the map's own frame goes back before the browser shows it.
+        drawPasses()
+      }
       if (nebulaLayer) setData(labelLayer, 'nebulaDrawnPuffCount', String(nebulaLayer.instanceCount()))
       const calls = renderer.info.render.calls - offscreenCalls
       if (calls !== drawCalls) {
@@ -3387,6 +3483,34 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     objectPosition(id) {
       const entry = starsById.get(id)
       return entry ? pickable[entry.index]!.position.clone() : null
+    },
+    faceObserver(direction, up, magnification) {
+      if (!observerViewEnabled) return
+      stopCameraMotion()
+      // A flight in progress ends in this direction instead of on the selected object.
+      if (observerFlight) observerFlight.focus = null
+      observerUp.copy(up)
+      setOrbitUp(observerUp)
+      applyObserverDirection(direction)
+      applyObserverRollFrame()
+      applyObserverZoom(magnification)
+      requestRender()
+    },
+    stepObserver(offset) {
+      if (!observerViewEnabled) return
+      observerStep.copy(offset)
+      syncObserverCamera()
+      requestRender()
+    },
+    setOverlay(draw) {
+      overlay = draw
+      requestRender()
+    },
+    photograph(pose) {
+      return new Promise((resolve) => {
+        photographs.push({ pose, resolve })
+        requestRender()
+      })
     },
     setControlsEnabled(enabled) {
       controls.enabled = enabled
