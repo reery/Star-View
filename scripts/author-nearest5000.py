@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 
 from catalog_sources.adapters import read_cns5, read_gaia_tap, read_simbad_tap
+from catalog_sources.admissions import REVIEW as ADMISSIONS, admitted_candidates
 from catalog_sources.component_enrichment import component_sources, enrich_component
 from catalog_sources.enrichment import enrichment_sources
 from catalog_sources.filesystem import write_managed_files
@@ -39,7 +40,8 @@ COMPANIONS = ROOT / "src/data/stellar-companions.json"
 DESIGNATIONS = ROOT / "src/data/object-designations.json"
 OTHER_CATALOGS = ("western-constellation-stars",)
 DEFAULT_OUTPUT = ROOT / "src/data/catalogs/nearest-5000"
-ADDITIONS = 4000
+# 4000 ranked additions minus the wrong cns5-3820, cns5-4361 and cns5-4456, removed on 2026-12-16 without a refill.
+ADDITIONS = 3997
 # CNS5 gives LP 73-196 B (5044, GJ 12957) its own number as GJp; its flagged
 # primary is the adjacent two-component record LP 73-196 A (5045, GJ 12958).
 SYSTEM_PRIMARY_CORRECTIONS = {"5044": "12958"}
@@ -198,10 +200,12 @@ def build_package():
     supplements = load_supplements(nearest1000.SUPPLEMENTS, CNS5, FROZEN)
     records = [record for record in read_cns5(CNS5) if record.astrometry is not None]
     records.sort(key=lambda record: (-record.astrometry.parallax_mas, record.identity.source_record_id))
+    admitted = [item for item in admitted_candidates(nearest1000.normalize, nearest1000.apply_component_physical) if item["id"] not in base_rows]
+    admitted_cns5 = {item["cns5Id"] for item in admitted}
     candidates, audit, represented, adopted_ids = [], [], {}, set()
     for record in records:
         cns5_id = record.identity.source_record_id
-        if cns5_id in base_cns5 or cns5_id in decided or cns5_id in exclusions:
+        if cns5_id in base_cns5 or cns5_id in decided or cns5_id in exclusions or cns5_id in admitted_cns5:
             continue
         source = simbad.get(cns5_id)
         if source is None:
@@ -250,6 +254,9 @@ def build_package():
     selected, remainder = candidates[:ADDITIONS], candidates[ADDITIONS:]
     if len(selected) != ADDITIONS:
         raise ValueError("The CNS5 source cannot supply the requested additions")
+    cutoff, following = selected[-1], remainder[0]
+    # Reviewed admissions are additive: they follow the ranked rows and displace none.
+    selected += admitted
     systems, definitions, system_audit = system_definitions(selected, base_rows, cns5_systems(), base_cns5)
     share_system_motion(definitions, selected, base_rows)
     rows = [item["row"] for item in selected]
@@ -258,14 +265,13 @@ def build_package():
     if len(set(ids)) != len(ids) or len(set(names)) != len(names):
         duplicates = sorted({name for name in names if names.count(name) > 1})
         raise ValueError(f"Composed identifiers or names are not unique: {duplicates}")
-    cutoff, following = selected[-1], remainder[0]
     object_count = len(base_rows) + len(rows)
     manifest = {
         "schemaVersion": 1,
         "id": "nearest-5000",
         "extends": BASE_ID,
         "label": "Nearest 5000 + companions",
-        "description": f"Nearest-1000 release plus the next {ADDITIONS} individual stellar/substellar objects from corrected CNS5 with exact SIMBAD, Gaia DR3, 2MASS and literature enrichment.",
+        "description": f"Nearest-1000 release plus the next {ADDITIONS} individual stellar/substellar objects from corrected CNS5 and {len(admitted)} reviewed nearby objects that import skipped, with exact SIMBAD, Gaia DR3, 2MASS and literature enrichment.",
         "epoch": 2000,
         "objectCount": object_count,
         "sources": SOURCES + enrichment_sources() + component_sources(),
@@ -278,6 +284,7 @@ def build_package():
         "extends": BASE_ID,
         "baseStarsSha256": sha256(BASE / "stars.csv"),
         "sourceManifestSha256": sha256(FROZEN / "source-manifest.json"),
+        "nearbyAdmissionsSha256": sha256(ADMISSIONS),
         "sources": manifest["sources"],
         "radialVelocityPolicy": base_provenance["radialVelocityPolicy"] | {"systems": "New members of CNS5 multiple systems share one systemic velocity, preferring a curated member, then the primary, then the smallest radial-velocity uncertainty."},
         "coverage": {field: sum(bool(row.get(field)) for row in rows) for field in ("constellation", "spectral_type", "temperature_k", "mass_solar", "luminosity_solar", "radius_solar", "metallicity_dex", "age_gyr", "absolute_mag", "radial_velocity_kms", "vx_kms")},

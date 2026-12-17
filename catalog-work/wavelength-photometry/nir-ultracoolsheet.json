@@ -274,6 +274,44 @@
    "twoMass": "2MASS J04151954-0935066"
   }
  ],
+ "2mass-j05103524-4208146": [
+  {
+   "ks": {
+    "error": 0.0208,
+    "k": 15.8467,
+    "reference": "McMahon et al. (2013), 2013Msngr.154...35M"
+   },
+   "source": "2MASS J05103520-4208140",
+   "twoMass": "2MASS J05103524-4208146"
+  }
+ ],
+ "2mass-j11181292-0856106": [
+  {
+   "ks": {
+    "error": 0.082,
+    "k": 14.18,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.082,
+    "k": 14.164,
+    "reference": "Best et al. (2021), 2021AJ....161...42B"
+   },
+   "source": "2MASS J11181292-0856106",
+   "twoMass": "2MASS J11181292-0856106"
+  }
+ ],
+ "cfbds-j030135-161418": [
+  {
+   "mko": {
+    "error": 0.06,
+    "k": 18.07,
+    "reference": "Albert et al. (2011), 2011AJ....141..203A"
+   },
+   "source": "CFBDS J030135.11-161418.0",
+   "twoMass": "null"
+  }
+ ],
  "cns5-0001": [
   {
    "ks": {
@@ -403,6 +441,17 @@
    "twoMass": "2MASS J00154476+3516026"
   }
  ],
+ "cns5-0091": [
+  {
+   "mko": {
+    "error": 0.043,
+    "k": 16.224,
+    "reference": "Schneider et al. (2023b), 2023AJ....166..103S"
+   },
+   "source": "PSO J004.6359+56.8370",
+   "twoMass": "2MASS J00183207+5650130"
+  }
+ ],
  "cns5-0098": [
   {
    "ks": {
@@ -428,6 +477,22 @@
    },
    "source": "BRI 0021-0214",
    "twoMass": "2MASS J00242463-0158201"
+  }
+ ],
+ "cns5-0121": [
+  {
+   "ks": {
+    "error": 0.03,
+    "k": 8.241,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.03,
+    "k": 8.14,
+    "reference": "Dupuy & Liu (2012), 2012ApJS..201...19D"
+   },
+   "source": "LHS 1070",
+   "twoMass": "2MASS J00244419-2708242"
   }
  ],
  "cns5-0131": [
@@ -487,6 +552,22 @@
    },
    "source": "WISE J003110.04+574936.3",
    "twoMass": "2MASS J00310928+5749364"
+  }
+ ],
+ "cns5-0145": [
+  {
+   "ks": {
+    "error": 0.034,
+    "k": 12.924,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.034,
+    "k": 12.905,
+    "reference": "Best et al. (2021), 2021AJ....161...42B"
+   },
+   "source": "DENIS J0031192-384035",
+   "twoMass": "2MASS J00311925-3840356"
   }
  ],
  "cns5-0148": [
@@ -1514,6 +1595,22 @@
    "twoMass": "2MASS J03283463+1129515"
   }
  ],
+ "cns5-0893": [
+  {
+   "ks": {
+    "error": 0.275,
+    "k": 15.606,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.028,
+    "k": 15.884,
+    "reference": "Schneider et al. (2023b), 2023AJ....166..103S"
+   },
+   "source": "PSO J052.2746+13.3754",
+   "twoMass": "2MASS J03290567+1322317"
+  }
+ ],
  "cns5-0899": [
   {
    "ks": {
@@ -1765,6 +1862,22 @@
    },
    "source": "2MASSI J0408290-145033",
    "twoMass": "2MASS J04082905-1450334"
+  }
+ ],
+ "cns5-1032": [
+  {
+   "ks": {
+    "error": 0.148,
+    "k": 15.74,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.016,
+    "k": 15.882,
+    "reference": "UKIDSS DR11+ Release: http://wsa.roe.ac.uk/dr11plus_release.html"
+   },
+   "source": "PSO J062.3459+11.1794",
+   "twoMass": "2MASS J04092315+1110472"
   }
  ],
  "cns5-1035": [
@@ -2475,6 +2588,17 @@
    "twoMass": "2MASS J05500772+1610556"
   }
  ],
+ "cns5-1477": [
+  {
+   "mko": {
+    "error": 0.069,
+    "k": 16.661,
+    "reference": "Best et al. (2021), 2021AJ....161...42B"
+   },
+   "source": "PSO J089.1751-09.4513",
+   "twoMass": "2MASS J05564215-0927031"
+  }
+ ],
  "cns5-1488": [
   {
    "ks": {
@@ -3017,6 +3141,22 @@
    "twoMass": "2MASS J07075327-4900503"
   }
  ],
+ "cns5-1790": [
+  {
+   "ks": {
+    "error": 0.018,
+    "k": 9.126,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.018,
+    "k": 9.095,
+    "reference": "Dupuy & Liu (2012), 2012ApJS..201...19D"
+   },
+   "source": "LHS 1901",
+   "twoMass": "2MASS J07111138+4329590"
+  }
+ ],
  "cns5-1799": [
   {
    "mko": {
@@ -3215,6 +3355,17 @@
    },
    "source": "2MASSI J0746425+200032",
    "twoMass": "2MASS J07464256+2000321"
+  }
+ ],
+ "cns5-1918": [
+  {
+   "mko": {
+    "error": 0.058,
+    "k": 16.444,
+    "reference": "Best et al. (2021), 2021AJ....161...42B"
+   },
+   "source": "PSO J117.0600-01.6779",
+   "twoMass": "2MASS J07481479-0140345"
   }
  ],
  "cns5-1929": [
@@ -3586,6 +3737,22 @@
    },
    "source": "SDSSp J083008.12+482847.4",
    "twoMass": "2MASS J08300825+4828482"
+  }
+ ],
+ "cns5-2098": [
+  {
+   "ks": {
+    "error": 0.182,
+    "k": 15.351,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.054,
+    "k": 15.475,
+    "reference": "Best et al. (2021), 2021AJ....161...42B"
+   },
+   "source": "PSO J127.5648-11.1861",
+   "twoMass": "2MASS J08301554-1111101"
   }
  ],
  "cns5-2099": [
@@ -4054,6 +4221,17 @@
    "twoMass": "2MASS J09424604+5531025"
   }
  ],
+ "cns5-2427": [
+  {
+   "ks": {
+    "error": 0.01,
+    "k": 15.09,
+    "reference": "McMahon et al. (2013), 2013Msngr.154...35M"
+   },
+   "source": "2MASS J09490860-1545485",
+   "twoMass": "2MASS J09490860-1545485"
+  }
+ ],
  "cns5-2428": [
   {
    "ks": {
@@ -4246,6 +4424,17 @@
    },
    "source": "2MASS J10163470+2751497",
    "twoMass": "2MASS J10163470+2751497"
+  }
+ ],
+ "cns5-2523": [
+  {
+   "ks": {
+    "error": 0.021,
+    "k": 7.689,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "source": "2MASS J10172689-5354265",
+   "twoMass": "2MASS J10172689-5354265"
   }
  ],
  "cns5-2525": [
@@ -5201,6 +5390,22 @@
    "twoMass": "2MASS J12281523-1547342"
   }
  ],
+ "cns5-3084": [
+  {
+   "ks": {
+    "error": 0.195,
+    "k": 15.22,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.017,
+    "k": 15.552,
+    "reference": "Lawrence et al. (2012), 2012yCat.2314....0L"
+   },
+   "source": "2MASS J12314753+0847331",
+   "twoMass": "2MASS J12314753+0847331"
+  }
+ ],
  "cns5-3086": [
   {
    "ks": {
@@ -5210,6 +5415,22 @@
    },
    "source": "DENIS J123217.8-685600",
    "twoMass": "2MASS J12321772-6856005"
+  }
+ ],
+ "cns5-3099": [
+  {
+   "ks": {
+    "error": 0.022,
+    "k": 10.365,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.001,
+    "k": 10.405,
+    "reference": "UKIDSS DR11+ Release: http://wsa.roe.ac.uk/dr11plus_release.html"
+   },
+   "source": "LP 495-189",
+   "twoMass": "2MASS J12351726+1318054"
   }
  ],
  "cns5-3110": [
@@ -5544,6 +5765,22 @@
    "twoMass": "2MASS J13092185-2330350"
   }
  ],
+ "cns5-3258": [
+  {
+   "ks": {
+    "error": 0.018,
+    "k": 8.794,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.018,
+    "k": 8.767,
+    "reference": "Dupuy et al. (2016b), 2016ApJ...827...23D"
+   },
+   "source": "LSPM J1314+1320",
+   "twoMass": "2MASS J13142039+1320011"
+  }
+ ],
  "cns5-3261": [
   {
    "mko": {
@@ -5855,6 +6092,28 @@
    },
    "source": "2MASS J14075361+1241099",
    "twoMass": "2MASS J14075361+1241099"
+  }
+ ],
+ "cns5-3501": [
+  {
+   "ks": {
+    "error": 0.15,
+    "k": 17.37,
+    "reference": "McMahon et al. (2013), 2013Msngr.154...35M"
+   },
+   "source": "CWISE J141127.70-481153.4",
+   "twoMass": "null"
+  }
+ ],
+ "cns5-3503": [
+  {
+   "ks": {
+    "error": 0.02,
+    "k": 8.62,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "source": "WT 460",
+   "twoMass": "2MASS J14115998-4132211"
   }
  ],
  "cns5-3521": [
@@ -6860,6 +7119,17 @@
    "twoMass": "2MASS J16241436+0029158"
   }
  ],
+ "cns5-4018": [
+  {
+   "mko": {
+    "error": 0.015,
+    "k": 15.785,
+    "reference": "UKIDSS DR11+ Release: http://wsa.roe.ac.uk/dr11plus_release.html"
+   },
+   "source": "PSO J246.1033-19.6194",
+   "twoMass": "2MASS J16242470-1937080"
+  }
+ ],
  "cns5-4030": [
   {
    "mko": {
@@ -7381,6 +7651,22 @@
    },
    "source": "2MASS J17343053-1151388",
    "twoMass": "2MASS J17343053-1151388"
+  }
+ ],
+ "cns5-4333": [
+  {
+   "ks": {
+    "error": 0.02,
+    "k": 10.157,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.02,
+    "k": 10.131,
+    "reference": "Dupuy & Liu (2012), 2012ApJS..201...19D"
+   },
+   "source": "LSPM J1735+2634",
+   "twoMass": "2MASS J17351296+2634475"
   }
  ],
  "cns5-4340": [
@@ -8074,6 +8360,17 @@
    "twoMass": "2MASS J19253089+0938235"
   }
  ],
+ "cns5-4825": [
+  {
+   "ks": {
+    "error": 0.04,
+    "k": 16.24,
+    "reference": "McMahon et al. (2013), 2013Msngr.154...35M"
+   },
+   "source": "CWISE J192636.29-342955.7",
+   "twoMass": "null"
+  }
+ ],
  "cns5-4832": [
   {
    "ks": {
@@ -8695,6 +8992,17 @@
    },
    "source": "WISEPC J220922.10-273439.5",
    "twoMass": "2MASS J22092276-2734345"
+  }
+ ],
+ "cns5-5488": [
+  {
+   "ks": {
+    "error": 0.12,
+    "k": 18.09,
+    "reference": "McMahon et al. (2013), 2013Msngr.154...35M"
+   },
+   "source": "WISE J221140.52-475826.5",
+   "twoMass": "null"
   }
  ],
  "cns5-5495": [
@@ -9597,6 +9905,60 @@
    "twoMass": "null"
   }
  ],
+ "msc-05133+3720-ab": [
+  {
+   "ks": {
+    "error": 0.09,
+    "k": 15.37,
+    "reference": "Currie et al. (2020), 2020ApJ...904L..25C"
+   },
+   "source": "HD 33632 Ab",
+   "twoMass": "null"
+  }
+ ],
+ "msc-08246-0345-c": [
+  {
+   "ks": {
+    "error": 0.019,
+    "k": 10.636,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "source": "NLTT 19472",
+   "twoMass": "2MASS J08245245-0341017"
+  }
+ ],
+ "msc-19229-5425-b": [
+  {
+   "ks": {
+    "error": 0.1,
+    "k": 11.6,
+    "reference": "Neuhäuser et al. (2011), 2011MNRAS.416.1430N"
+   },
+   "mko": {
+    "error": 0.1,
+    "k": 11.57,
+    "reference": "Liu Dupuy & Allers (2016), 2016ApJ...833...96L"
+   },
+   "source": "HR 7329B",
+   "twoMass": "null"
+  }
+ ],
+ "msc-23315-0405-d": [
+  {
+   "ks": {
+    "error": 0.132,
+    "k": 12.486,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "mko": {
+    "error": 0.025,
+    "k": 12.755,
+    "reference": "Gauza et al. (2012), 2012MNRAS.427.2457G"
+   },
+   "source": "HD 221356D",
+   "twoMass": "2MASS J23313095-0405234"
+  }
+ ],
  "orb6-00494-2313-a-b-b": [
   {
    "ks": {
@@ -9624,6 +9986,22 @@
    "twoMass": "null"
   }
  ],
+ "pm-j02133p3648c": [
+  {
+   "ks": {
+    "error": 0.115,
+    "k": 14.77,
+    "reference": "Skrutskie et al. (2006), 2006AJ....131.1163S"
+   },
+   "mko": {
+    "error": 0.02,
+    "k": 14.93,
+    "reference": "Deacon et al. (2017a), 2017MNRAS.467.1126D"
+   },
+   "source": "2MASS J02132062+3648506C",
+   "twoMass": "null"
+  }
+ ],
  "proxima-centauri": [
   {
    "ks": {
@@ -9644,6 +10022,17 @@
    },
    "source": "Ross 248",
    "twoMass": "2MASS J23415498+4410407"
+  }
+ ],
+ "scr-j1546-5534": [
+  {
+   "ks": {
+    "error": 0.019,
+    "k": 9.112,
+    "reference": "Cutri et al. (2003), 2003tmc..book.....C"
+   },
+   "source": "SCR J1546-5534",
+   "twoMass": "2MASS J15464185-5534468"
   }
  ],
  "wolf-359": [

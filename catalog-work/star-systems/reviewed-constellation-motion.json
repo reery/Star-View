@@ -194,7 +194,8 @@
       "primaryStarId": "cns5-4929",
       "expectedComponents": {
         "cns5-4929": "A",
-        "cns5-4930": "B"
+        "cns5-4930": "Ba",
+        "cns5-4930-bb": "Bb"
       },
       "expectedInputs": {
         "cns5-4929": {
@@ -218,6 +219,26 @@
           "vz_kms": -9.716191
         },
         "cns5-4930": {
+          "raw_astrometry": {
+            "ra_deg": 298.82854636282065,
+            "dec_deg": 6.408313496636442,
+            "parallax_mas": 73.4384332033279,
+            "parallax_error_mas": 0.024002934,
+            "pm_ra_cosdec_masyr": 22.83940266507224,
+            "pm_ra_error_masyr": 0.020334627479314804,
+            "pm_dec_masyr": -472.37279886825144,
+            "pm_dec_error_masyr": 0.015734346583485603,
+            "radial_velocity_kms": null,
+            "radial_velocity_error_kms": null,
+            "epoch": 2016.0,
+            "astrometry_ref": "2020yCat.1350....0G",
+            "radial_velocity_ref": null
+          },
+          "vx_kms": null,
+          "vy_kms": null,
+          "vz_kms": null
+        },
+        "cns5-4930-bb": {
           "raw_astrometry": {
             "ra_deg": 298.82854636282065,
             "dec_deg": 6.408313496636442,

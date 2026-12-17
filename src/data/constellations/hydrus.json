@@ -70,19 +70,19 @@
       "magnitude_v": 2.86,
       "bayer": "α",
       "object": {
-        "x_pc": 3.817486702,
-        "y_pc": -10.812687268,
-        "z_pc": -15.644529243,
-        "vx_kms": -17.037907,
-        "vy_kms": -25.936379,
-        "vz_kms": -8.573712,
+        "x_pc": 4.332168109,
+        "y_pc": -12.270476001,
+        "z_pc": -17.753756847,
+        "vx_kms": -19.81314,
+        "vy_kms": -28.078866,
+        "vz_kms": -7.770132,
         "temperature_k": 7244.0,
         "mass_solar": null,
-        "luminosity_solar": 20.79859314793047,
+        "luminosity_solar": 26.784867099812743,
         "radius_solar": 3.2359365692962827,
         "metallicity_dex": 0.1084,
         "age_gyr": null,
-        "absolute_mag": 1.401341,
+        "absolute_mag": 1.126702,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-9236",
@@ -90,7 +90,7 @@
         "constellation": "Hydrus",
         "spectral_type": "F0IV",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 9236; Stellarium Hyi). SIMBAD identity * alf Hyi; SIMBAD compiled Johnson V=2.84; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B).",
+        "notes": "Western constellation line-figure star (HIP 9236; Stellarium Hyi). SIMBAD identity * alf Hyi; SIMBAD compiled Johnson V=2.84; Hipparcos 2007 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B).",
         "designations": [
           "HIP 9236"
         ],
@@ -1220,7 +1220,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "e4e7977dab3e227b5042722157d91761b7cab64d0a640a94f4d7f3b07e29ffa3"
+      "sha256": "b01812c8a39733161ff6c2a8b5cfa59d9d04241849edd561e369b99515ca3550"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

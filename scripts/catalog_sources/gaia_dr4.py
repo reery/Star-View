@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ADOPTED = tuple(ROOT / f"catalog-work/gaia-dr4/adopted-parallaxes-{day}.json" for day in ("20261203", "20261204", "20261205", "20261210"))
 ADOPTED_VELOCITIES = ROOT / "catalog-work/gaia-dr4/adopted-radial-velocities-20261205.json"
 PREFIX = "Gaia DR4 "
+# Nearby stars whose shipped parallax DR4 contradicted by more than 10 percent; applied before any distance-dependent value.
+NEARBY_DISTANCES = ROOT / "catalog-work/gaia-dr4/adopted-distances-20261216.json"
 
 
 @cache
@@ -34,6 +36,11 @@ def adopted():
                 raise ValueError(f"Gaia DR4 parallax adopted twice: {identifier}")
             by_star[identifier] = item
     return by_star, {item["dr3SourceId"]: item for item in objects if item["dr3SourceId"]}
+
+
+@cache
+def nearby_distances():
+    return {item["starId"]: item for item in json.loads(NEARBY_DISTANCES.read_text())["objects"]}
 
 
 @cache

@@ -12,7 +12,7 @@ import { clamp } from './math'
 import type { ScenePass } from './scene-shader'
 import { createSceneCrossfade } from './scene-crossfade'
 import { updateCameraNearPlane } from './camera-depth'
-import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GALAXY_LABEL_PRIORITY_PC } from './milky-way-layer'
+import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GALAXY_LABEL_PRIORITY_PC, type MilkyWayStyle } from './milky-way-layer'
 import { createRenderStats, type RenderSetup, type RenderStats } from './render-stats'
 import { createEarthOrbitLayer } from './earth-orbit-layer'
 import { createOortCloudLayer, OORT_CLOUD_RADIUS_PC } from './oort-cloud-layer'
@@ -26,9 +26,12 @@ import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galactic
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
 import { centeredForegroundLabelBounds, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
-import { createNebulaLayer, nebulaMaskHitTest } from './nebula-layer'
+import { ORION_ID } from './orion-nebula'
+import { FLAME_ID, flameCenter } from './flame-nebula'
+import { createNebulaLayer, nebulaBasis, nebulaMaskHitTest } from './nebula-layer'
 import { createMolecularCloudLayer } from './molecular-cloud-layer'
 import { createBubbleLayer } from './bubble-layer'
+import { createLightFrontLayer, type LightFront } from './light-front-layer'
 import { createStarClusterLayer } from './star-cluster-layer'
 import { createGalacticCenterLayer, decimalYear, GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center-layer'
 import { createFaintObjectClouds, faintObjectBlobs, isFaintObject } from './faint-object-cloud'
@@ -125,8 +128,11 @@ export interface StarViewer {
   setMotionArrowsVisible(visible: boolean): void
   setEarthOrbitDate(date: Date | null): void
   setMilkyWayVisible(visible: boolean): void
+  setMilkyWayStyle(style: MilkyWayStyle): void
   setOortCloudVisible(visible: boolean): void
   setVisibilityCone(view: VisibilityConeView | null): void
+  /** Draws a light front and tints the stars by whether it has reached them; null removes both. */
+  setLightFront(front: LightFront | null): void
   /** Shows the other major planets and the Moon where they stand on the Earth orbit's date, while observing from the Sun. */
   setSolarSystemSkyVisible(visible: boolean): void
   setMotionFrame(frame: MotionFrame): void
@@ -233,6 +239,7 @@ interface ViewerOptions {
   wavelengthBoost?: boolean
   earthOrbitDate?: Date | null
   milkyWayVisible?: boolean
+  milkyWayStyle?: MilkyWayStyle
   oortCloudVisible?: boolean
   visibilityCone?: VisibilityConeView | null
 }
@@ -503,11 +510,12 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     programsStale = true
     requestRender()
   }, galaxyIndices.map((index) => stars[index]!))
+  milkyWay.setStyle(options.milkyWayStyle ?? 'detailed')
   scene.add(milkyWay.group)
 
   const starViewDistance = { value: camera.position.distanceTo(controls.target) }
   const { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle: setStarAppearanceStyle, pixelRatio: starPixelRatio, crowdCoverage, zoomGain: starZoomGain, faintLift,
-    brightCap: starBrightCap, exposure: starExposure, maxRadius: starMaxRadius, fade: starFade } = createStarAppearance(starViewDistance, true)
+    brightCap: starBrightCap, exposure: starExposure, maxRadius: starMaxRadius, fade: starFade, lightFront: starLightFront } = createStarAppearance(starViewDistance, true)
   const cappedStarMaxRadius = starMaxRadius.value
   const maxPointSize = (renderer.getContext().getParameter(renderer.getContext().ALIASED_POINT_SIZE_RANGE) as Float32Array)[1]!
   setStarAppearanceStyle(starStyle)
@@ -793,6 +801,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (cone) visibilityCone.setCone(cone, visibilityConeDate)
     visibilityCone.rim.visible = visibilityCone.wall.visible = cone !== null
     setData(container, 'visibilityConeVisible', String(cone !== null))
+  }
+  // Built on first use.
+  let lightFrontLayer: ReturnType<typeof createLightFrontLayer> | undefined
+  let lightFront: LightFront | null = null
+  function placeLightFront(): void {
+    if (!lightFront) return
+    lightFrontLayer!.set(lightFront, pickable[sunIndex]!.position)
+    const { source, radiusPc } = lightFront
+    starLightFront.set(source.x, source.y, source.z, Math.max(1e-9, radiusPc))
   }
   const solarSystemSky = createSolarSystemSkyLayer(container, starMaterial, haloMaterial, () => requestRender())
   let solarSystemSkyEnabled = false
@@ -1650,6 +1667,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     earthOrbitGroup.position.copy(pickable[sunIndex]!.position)
     oortCloud.sprite.position.copy(earthOrbitGroup.position)
     if (neighborhood) neighborhoodSphere.position.copy(pickable[neighborhood.index]!.position)
+    placeLightFront()
     container.dataset.simulationYears = String(simulationYears)
     syncObserverCamera()
     applySelectionFollow()
@@ -2579,9 +2597,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       .expandByPoint(galaxyPoint.copy(position).addScalar(-galaxy.model_radius_pc))
   }
 
-  function placeHomeCamera(distance: number): void {
+  function placeHomeCamera(distance: number, direction = homeDirection): void {
     controls.target.copy(homeSphere.center)
-    camera.position.copy(homeSphere.center).addScaledVector(homeDirection, distance)
+    camera.position.copy(homeSphere.center).addScaledVector(direction, distance)
     camera.lookAt(controls.target)
     controls.update()
     invalidateProjection()
@@ -2595,7 +2613,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     homeBounds.getBoundingSphere(homeSphere)
     const distance = Math.max(HOME_DISTANCE_PC, fitDistance(homeSphere.radius))
     if (stars[index]!.galaxy) extendReach(distance)
-    placeHomeCamera(Math.min(controls.maxDistance, distance))
+    // The Horsehead silhouette and Orion’s open cavity face the Sun.
+    if (stars[index]!.id === FLAME_ID) {
+      const { lineOfSight, major, minor } = nebulaBasis(homeSphere.center, pickable[sunIndex]!.position, 0)
+      homeSphere.center.addScaledVector(major, flameCenter.y).addScaledVector(minor, -flameCenter.z)
+      placeHomeCamera(Math.min(controls.maxDistance, fitDistance(3.6)), lineOfSight.negate())
+    } else if (stars[index]!.id === ORION_ID) {
+      const direction = pickable[sunIndex]!.position.clone().sub(homeSphere.center).normalize()
+      placeHomeCamera(Math.min(controls.maxDistance, fitDistance(2.15)), direction)
+    } else placeHomeCamera(Math.min(controls.maxDistance, distance))
     controls.saveState()
     home = true
   }
@@ -2789,15 +2815,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   /** Copies the frame just drawn; the buffer lasts only until the browser shows it. */
   function copyDrawing(): HTMLCanvasElement {
-    const { width, height } = canvas, gl = renderer.getContext()
-    const pixels = new Uint8Array(width * height * 4), image = new ImageData(width, height)
+    const { width, height } = canvas, gl = renderer.getContext(), stride = width * 4
+    const pixels = new Uint8ClampedArray(stride * height)
     renderer.setRenderTarget(null)
-    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
-    // Rows run bottom up. Glowing stars are brighter than their alpha, which a copy of the canvas would clip in Safari.
-    for (let row = 0; row < height; row++) image.data.set(pixels.subarray((height - 1 - row) * width * 4, (height - row) * width * 4), row * width * 4)
-    for (let index = 3; index < image.data.length; index += 4) image.data[index] = 255
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(pixels.buffer))
+    // Rows run bottom up, so they swap places.
+    for (let top = 0, bottom = stride * (height - 1); top < bottom; top += stride, bottom -= stride) {
+      const row = pixels.slice(top, top + stride)
+      pixels.copyWithin(top, bottom, bottom + stride)
+      pixels.set(row, bottom)
+    }
+    // Glowing stars are brighter than their alpha, which a copy of the canvas would clip in Safari.
+    for (let index = 3; index < pixels.length; index += 4) pixels[index] = 255
     const photo = Object.assign(document.createElement('canvas'), { width, height })
-    photo.getContext('2d')!.putImageData(image, 0, 0)
+    photo.getContext('2d')!.putImageData(new ImageData(pixels, width, height), 0, 0)
     return photo
   }
 
@@ -3117,8 +3148,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     resize()
     requestRender()
   }, { signal: events.signal })
-  /** Draws the frame's passes; returns the draw calls of the offscreen nebula pass. */
+  /** Draws the frame's passes; returns the draw calls of the offscreen galaxy and nebula passes. */
   function drawPasses(): number {
+    milkyWay.renderOffscreen(renderer, camera)
     nebulaLayer?.renderOffscreen(renderer, camera)
     // Transparent stars sample gas depth after the resolved pass (2.4).
     // Opaque cores write their own depth before either nebula pass.
@@ -3635,10 +3667,24 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (galaxyIndices.length > 0) updatePresentation()
       requestRender()
     },
+    setMilkyWayStyle(style) {
+      milkyWay.setStyle(style)
+      requestRender()
+    },
     setOortCloudVisible(visible) {
       if (visible === oortCloudEnabled) return
       oortCloudEnabled = visible
       updateOortCloudVisibility()
+      requestRender()
+    },
+    setLightFront(front) {
+      if (front && !lightFrontLayer) scene.add((lightFrontLayer = createLightFrontLayer(haloTexture)).group)
+      lightFront = front
+      if (front) placeLightFront()
+      else {
+        if (lightFrontLayer) lightFrontLayer.group.visible = false
+        starLightFront.w = 0
+      }
       requestRender()
     },
     setVisibilityCone(view) {
@@ -3966,6 +4012,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       molecularCloudLayer?.dispose()
       scenePass?.dispose()
       bubbleLayer?.dispose()
+      lightFrontLayer?.dispose()
       clusterLayer?.dispose()
       galacticCenter?.dispose()
       faintClouds.dispose()

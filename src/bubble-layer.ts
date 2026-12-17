@@ -21,6 +21,15 @@ const SHELL_THICKNESS = 0.12
 // Squared depth below the limb (in radii) where the line of sight first touches the inner wall; 1 fills the bubble.
 const SHELL_LIMB_DEPTH = 2 * SHELL_THICKNESS - SHELL_THICKNESS ** 2
 const SHELL_GLOW_GAIN = 1.6
+/** GLSL for the light of a thin shell, from how squarely it faces the camera. */
+export const SHELL_GLOW = `
+      // Path through a shell wall at this point of the limb: faint face-on, brightest just inside the outline;
+      // through a filled bubble, brightest at its center. Squaring the outermost part fades it out instead of cutting it off.
+      float shellGlow(float facing, float shellDepth) {
+        float limb = sqrt(shellDepth);
+        float path = (facing - sqrt(max(0.0, facing * facing - shellDepth))) / limb;
+        return path * min(1.0, facing / limb);
+      }`
 
 function smoothGridRadii(radii: Float32Array, indices: ArrayLike<number>): void {
   const neighbors = Array.from({ length: radii.length }, () => new Set<number>())
@@ -289,18 +298,14 @@ export function createBubbleLayer(bubbles: readonly Star[], mode: StarColorMode)
       varying vec3 vViewPosition;
       varying vec3 vWorldPosition;
       varying float vOpacity;
+      ${SHELL_GLOW}
       void main() {
         if (vOpacity < 0.0001) discard;
         float facing = abs(dot(normalize(vViewNormal), normalize(-vViewPosition)));
-        // Path through a shell wall at this point of the limb: faint face-on, brightest just inside the outline;
-        // through a filled bubble, brightest at its center. Squaring the outermost part fades it out instead of cutting it off.
-        float limb = sqrt(shellDepth);
-        float path = (facing - sqrt(max(0.0, facing * facing - shellDepth))) / limb;
-        float glow = path * min(1.0, facing / limb);
         float broadStructure = 0.78 + 0.22 * sin(
           vWorldPosition.x * 0.031 + sin(vWorldPosition.y * 0.023) + vWorldPosition.z * 0.019
         );
-        float alpha = vOpacity * ${SHELL_GLOW_GAIN.toFixed(4)} * glow * broadStructure;
+        float alpha = vOpacity * ${SHELL_GLOW_GAIN.toFixed(4)} * shellGlow(facing, shellDepth) * broadStructure;
         gl_FragColor = vec4(vColor, alpha);
         #include <colorspace_fragment>
       }

@@ -92,6 +92,7 @@ FERMI_SCOPES = {
 SOURCES = {
     'xmm-eta': ('XMM-Newton', 'Hamaguchi et al. 2007, Table 4', 'https://asd.gsfc.nasa.gov/Michael.Corcoran/papers/2007ApJ_663_522.pdf',
                 'January 2003 observed 2–10 keV flux after subtraction of the constant central emission and the Homunculus'),
+    'kirkpatrick-2024': ('20 pc census', 'Kirkpatrick et al. 2024, ApJS 271, 55, Table 4', 'https://doi.org/10.3847/1538-4365/ad24e2', 'MKO K magnitude from UKIDSS or UHS'),
     'chandra-sgra': ('Chandra', 'Baganoff et al. 2003, ApJ 591, 891', 'https://arxiv.org/abs/astro-ph/0102151',
                      'Quiescent 2–10 keV observed flux of Sgr A* within 1.5″, without its flares'),
     'vla-sgra': ('VLA', 'Bower et al. 2015, Table 7', 'https://arxiv.org/abs/1502.06534', 'Mean 5.4 GHz flux density of Sgr A*, 12 epochs from 2012 to 2014'),
@@ -542,6 +543,14 @@ def build() -> tuple[dict[str, dict], dict]:
         for object_id, entry in objects.items():
             if entry[2] == '2mass':
                 objects[object_id] = entry[:3]
+
+    # The map shows one record per star, so a value found under another catalog's ID of the same star also serves the shown one.
+    for system in read_json(ROOT / 'src/data/stellar-companions.json')['systems']:
+        for component in system['components']:
+            for objects in bands.values():
+                alias = next((alias for alias in component.get('alternateStarIds', []) if alias in objects), None)
+                if alias and component['starId'] not in objects:
+                    objects[component['starId']] = objects[alias]
 
     outputs = {}
     for band, objects in bands.items():

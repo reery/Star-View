@@ -217,19 +217,19 @@
       "magnitude_v": 3.96,
       "bayer": null,
       "object": {
-        "x_pc": -14.144155126,
-        "y_pc": 0.048431291,
-        "z_pc": 12.374502688,
-        "vx_kms": -53.907107,
-        "vy_kms": -23.876654,
-        "vz_kms": -12.468445,
+        "x_pc": -12.093806706,
+        "y_pc": 0.041410651,
+        "z_pc": 10.580684548,
+        "vx_kms": -49.616618,
+        "vy_kms": -20.403408,
+        "vz_kms": -7.577976,
         "temperature_k": 6607.0,
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
         "metallicity_dex": 0.25,
         "age_gyr": null,
-        "absolute_mag": 2.589986,
+        "absolute_mag": 2.930056,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-44248",
@@ -237,7 +237,7 @@
         "constellation": "Lynx",
         "spectral_type": "F3V+G5V",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 44248; Stellarium Lyn). SIMBAD identity *  10 UMa; SIMBAD compiled Johnson V=3.96; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k. Shared exact-identity physical supplements (metallicity_dex: 1994AJ....108..271G).",
+        "notes": "Western constellation line-figure star (HIP 44248; Stellarium Lyn). SIMBAD identity *  10 UMa; SIMBAD compiled Johnson V=3.96; Hipparcos 2007 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k. Shared exact-identity physical supplements (metallicity_dex: 1994AJ....108..271G).",
         "designations": [
           "HIP 44248"
         ],
@@ -1357,7 +1357,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "e4e7977dab3e227b5042722157d91761b7cab64d0a640a94f4d7f3b07e29ffa3"
+      "sha256": "b01812c8a39733161ff6c2a8b5cfa59d9d04241849edd561e369b99515ca3550"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

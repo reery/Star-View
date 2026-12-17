@@ -86,7 +86,7 @@ export const TIP_FEATURES: readonly Feature[] = [
   deep('filter', 'western-constellation-stars', '#show-western-constellation-stars'),
   deep('filter', 'naked-eye-stars', '#show-naked-eye-stars'),
   deep('filter', 'notable-distant-stars', '#show-notable-distant-stars'),
-  deep('filter', 'object-categories', '#filter-tiles [data-category], #filter-tiles .filter-tile-all, #milky-way-visible'),
+  deep('filter', 'object-categories', '#filter-tiles [data-category], #filter-tiles [data-enable-category], #milky-way-visible'),
   deep('filter', 'object-types', '#filter-tiles [data-filter-key]'),
   deep('filter', 'distance-limit', '#object-distance-limit'),
   deep('filter', 'magnitude-limit', '#magnitude-limit, #hide-fainter-objects'),

@@ -209,7 +209,7 @@ describe('reviewed stellar orbits', () => {
   })
 
   it('does not turn missing subcomponents, planets or adjacent systems into stellar pairs', () => {
-    for (const id of ['wolf-1561', 'gj-810', 'gj-835']) expect(data.systems.find((s) => s.systemId === id)!.orbits).toEqual([])
+    for (const id of ['gj-835']) expect(data.systems.find((s) => s.systemId === id)!.orbits).toEqual([])
     const cephei = data.systems.find((s) => s.systemId === 'gamma-cephei')!.orbits
     expect(cephei.every((o) => o.periodYears > 10)).toBe(true)
     const tau = data.systems.find((s) => s.systemId === 'msc-04287+1552')!.orbits

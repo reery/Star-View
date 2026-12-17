@@ -185,6 +185,38 @@ test('explores modeled extent in 3D without changing the map wavelength', { tag:
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('keeps the last Flame composite frame after rotation stops', { tag: '@mobile' }, async ({ page }) => {
+  await openViewer(page)
+  await enableNebulae(page)
+  await selectObject(page, 'Flame Nebula and IC 434', { showSpecs: true })
+  await page.locator('#nebula-toggle').click()
+  const view = page.locator('#nebula-view')
+  await expect(page.locator('#nebula-spectrum')).toHaveAttribute('data-composite', '')
+  // Observe the actual draws so even a same-size resample after release is caught.
+  const widths = await view.evaluate(async (canvas: HTMLCanvasElement) => {
+    const gl = canvas.getContext('webgl2')!
+    const clear = gl.clear
+    const frames: number[] = []
+    gl.clear = (mask) => {
+      frames.push(canvas.width)
+      clear.call(gl, mask)
+    }
+    const width = canvas.width
+    try {
+      canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }))
+      await new Promise(requestAnimationFrame)
+      await new Promise((resolve) => setTimeout(resolve, 350))
+      return { frames, width }
+    } finally {
+      gl.clear = clear
+    }
+  })
+  expect(widths.frames).toEqual([widths.width])
+  await expect(page.locator('#nebula-spectrum')).toHaveAttribute('data-composite', '')
+  await page.locator('#nebula-card').getByRole('button', { name: 'Visible light' }).click()
+  await expect(view).toHaveJSProperty('width', Math.min(768, await view.evaluate((el) => Math.round(el.clientWidth * devicePixelRatio))))
+})
+
 test('draws all nebulae with a separate detail pass only in Exaggerated mode and sleeps when idle', { tag: '@mobile' }, async ({ page, isMobile }, testInfo) => {
   await openViewer(page)
   await hideMilkyWay(page)

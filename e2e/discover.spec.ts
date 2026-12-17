@@ -248,6 +248,11 @@ test.describe('Parallax under the production security policy', () => {
     await expect(card.getByRole('button', { name: 'Stop', exact: true })).toBeVisible()
     await page.mouse.click(x, y, { delay: 90 })
     await expect(orbit).toBeVisible()
+    // So does a press on the sky.
+    await page.mouse.click(x, y)
+    await expect(card.getByRole('button', { name: 'Stop', exact: true })).toBeVisible()
+    await page.mouse.click(120, isMobile ? 330 : 300)
+    await expect(orbit).toBeVisible()
   })
 
   test('Parallax moves the real sky, measures a star on it and gives the map back @mobile', async ({ page, isMobile }) => {
@@ -267,6 +272,8 @@ test.describe('Parallax under the production security policy', () => {
     await expect(scene).toHaveAttribute('data-observer-view', 'true')
     const x = async () => (await page.locator('.map-anchor.is-selected').boundingBox())!.x
     await expect(page.locator('.map-anchor.is-selected')).toBeVisible()
+    // With reduced motion there is no trip to play.
+    await expect(card.getByRole('button', { name: 'Go around the Sun' })).toBeHidden()
     const start = await x()
     await card.getByRole('button', { name: 'Half a year later' }).click()
     await expect.poll(async () => start - await x()).toBeGreaterThan(100)

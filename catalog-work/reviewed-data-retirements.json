@@ -7619,6 +7619,40 @@
       "expectedPrevious": "[M/H]",
       "expectedCurrent": "",
       "reason": "metallicity_kind: Lambda Mus Aa: Gaia DR3 GSP-Phot [M/H] of -2.23 for an astrometric binary with RUWE 3.7 (source 5236306071562633344). Gaia DR4 GSP-Phot gives +0.74 for the same star, and no spectrum supports either; a star about 0.7 billion years old cannot be that metal-poor. No replacement is inferred."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "cns5-5000",
+      "field": "mass_solar",
+      "expectedPrevious": 0.416,
+      "expectedCurrent": null,
+      "reason": "LP 574-21 is a double-lined pair (Shkolnik et al. 2010; Gaia DR3 orbit of 1.1 days). The mass came from the absolute Ks magnitude of both stars together, so it is too high for either star."
+    },
+    {
+      "path": "src/data/stellar-companions.json",
+      "id": "orb6-08589+0829-a-b-b",
+      "field": "subtypes",
+      "expectedPrevious": [
+        "Spectroscopic binary"
+      ],
+      "expectedCurrent": [],
+      "reason": "The spectroscopic binary in G 41-14 is the inner pair Aa/Ab (Delfosse et al. 1999), which now has its own records. B is the visual companion."
+    },
+    {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-1562",
+      "field": "absolute_mag",
+      "expectedPrevious": "5.006875",
+      "expectedCurrent": "",
+      "reason": "Computed from SIMBAD's compiled V of 6.75, which does not describe HD 254229: Gaia measures G = 9.00 with BP-RP = 1.31."
+    },
+    {
+      "path": "src/data/overlays/galaxies/objects.json",
+      "id": "messier-110",
+      "field": "galaxy.spheroid.position_angle_deg",
+      "expectedPrevious": 28.0,
+      "expectedCurrent": 170.0,
+      "reason": "Not a sky position angle: Choi et al. (2002), the source behind McConnachie (2012), measure 28 degrees from the direction to M31. North through east it is 170 degrees (de Vaucouleurs et al. 1991, RC3); SIMBAD gives 165 degrees."
     }
   ],
   "recordRetirements": [
@@ -7705,6 +7739,30 @@
       "id": "gaia-6065011902400559872-b",
       "reviewPath": "catalog-work/star-systems/reviewed-companion-withdrawals.json",
       "reason": "HD 119727 B is not a confirmed star: Gaia DR4 has no reliable orbit, and the DR3 orbit fitted poorly (goodness of fit 30-48), like all eight DR3 double-lined orbits that SB9 contradicts. The full former record is kept in the review."
+    },
+    {
+      "path": "src/data/catalogs/nearest-1000/stars.csv",
+      "id": "cns5-4613",
+      "reviewPath": "catalog-work/nearest-1000/reviewed-membership-exclusions.json",
+      "reason": "Not a nearby star: its Gaia DR3 parallax is spurious or belongs to a background object. The full former row and provenance are retained in the exact-identity review."
+    },
+    {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-3820",
+      "reviewPath": "catalog-work/nearest-1000/reviewed-membership-exclusions.json",
+      "reason": "Not a nearby star: its Gaia DR3 parallax is spurious or belongs to a background object. The full former row and provenance are retained in the exact-identity review."
+    },
+    {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-4361",
+      "reviewPath": "catalog-work/nearest-1000/reviewed-membership-exclusions.json",
+      "reason": "Not a nearby star: its Gaia DR3 parallax is spurious or belongs to a background object. The full former row and provenance are retained in the exact-identity review."
+    },
+    {
+      "path": "src/data/catalogs/nearest-5000/stars.csv",
+      "id": "cns5-4456",
+      "reviewPath": "catalog-work/nearest-1000/reviewed-membership-exclusions.json",
+      "reason": "Not a nearby star: its Gaia DR3 parallax is spurious or belongs to a background object. The full former row and provenance are retained in the exact-identity review."
     }
   ]
 }

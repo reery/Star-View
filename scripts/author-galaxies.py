@@ -238,7 +238,9 @@ DWARFS = [
     {'id': 'messier-110', 'lvdb': 'ngc_0205', 'name': 'Messier 110', 'wikipedia': 'Messier_110',
      'designations': ['M110', 'NGC 205', 'UGC 426', 'PGC 2429'], 'constellation': 'Andromeda',
      'notes': 'A dwarf elliptical satellite of the Andromeda Galaxy and the last entry of the Messier catalog.',
-     'morphology': 'dE5 pec', 'classification': 'Dwarf elliptical galaxy', 'size_arcmin': [21.9, 11.0], 'mass': False},
+     'morphology': 'dE5 pec', 'classification': 'Dwarf elliptical galaxy', 'size_arcmin': [21.9, 11.0], 'mass': False,
+     # The database's 28° comes from Choi et al. (2002), who measure it from the direction to M31, not from north.
+     'position_angle': (170.0, source('McConnachie (2012); position angle from de Vaucouleurs et al. (1991), RC3', 'https://doi.org/10.1088/0004-6256/144/1/4'))},
     {'id': 'ngc-185', 'lvdb': 'ngc_0185', 'name': 'NGC 185', 'wikipedia': 'NGC_185',
      'designations': ['Caldwell 18', 'UGC 396', 'PGC 2329'], 'constellation': 'Cassiopeia',
      'notes': 'A dwarf elliptical satellite of the Andromeda Galaxy with young star clusters and an active nucleus.',
@@ -253,6 +255,7 @@ DWARFS = [
 def dwarf(spec: dict, row: dict) -> dict:
     """A dwarf galaxy from its curated fields and Local Volume Database row."""
     value = lambda key: float(row[key])
+    position_angle, structure_source = spec.get('position_angle') or (value('position_angle') % 180, REFERENCES[row['ref_structure']])
     error = lambda key: (value(f'{key}_em') + value(f'{key}_ep')) / 2
     modulus = value('distance_modulus')
     distance = 10 ** (modulus / 5 + 1)
@@ -282,11 +285,11 @@ def dwarf(spec: dict, row: dict) -> dict:
         'palette': DWARF_PALETTE,
         'spheroid': {
             'half_light_radius_pc': round(half_light, 1), 'ellipticity': value('ellipticity'),
-            'position_angle_deg': value('position_angle') % 180, 'surface_brightness_v': value('surface_brightness_rhalf'),
-            'source': REFERENCES[row['ref_structure']],
+            'position_angle_deg': position_angle, 'surface_brightness_v': value('surface_brightness_rhalf'),
+            'source': structure_source,
         },
         'model_note': f'A smooth spheroid of old stars, {round(half_light):,} pc in half-light radius along its long axis at position angle '
-                      f'{value("position_angle") % 180:g}°, with a {1 - value("ellipticity"):.2f} axis ratio.',
+                      f'{position_angle:g}°, with a {1 - value("ellipticity"):.2f} axis ratio.',
     }
     if spec['mass']:
         log_mass = value('mass_dynamical_wolf')

@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { ARMS, armRadius, galactocentricToWorld, generateGalaxyPuffs, generateLocalGalaxyPuffs, tiltedDisk } from './galaxy-layer'
+import { createGalaxyLayer, createLocalGalaxyLayers, generateLocalGalaxyPuffs, skyFrame, tiltedDisk } from './galaxy-layer'
+import { createGalaxyDisk } from './galaxy-disk'
+import { createMilkyWay, milkyWayAppearance } from './milky-way'
+import { ARMS, armRadius, galactocentricToWorld } from './milky-way-arms'
+import { generateGalaxyPuffs } from './milky-way-basic'
+import { TARANTULA } from './large-magellanic-cloud'
+import nebulae from './data/overlays/nebulae/objects.json'
 import { distanceFade } from './milky-way-layer'
 import { parseGalaxyOverlayManifest, parseGalaxyOverlayPayload } from './galaxy-overlay-model'
 import { isObjectMapVisible, maxOrbitDistancePc } from './viewer-primitives'
 import { galacticToWorld, LIGHT_YEARS_PER_PARSEC } from './astronomy'
 import { ICRS_TO_GALACTIC_ROWS } from './catalog-model'
-import { Vector3 } from 'three'
+import { Matrix4, PerspectiveCamera, Vector3, type BufferGeometry, type Points, type Mesh, type Scene, type Texture, type ShaderMaterial, type Vector2, type WebGLRenderer } from 'three'
+import { GALAXY_BANDS, WAVELENGTH_BANDS, type WavelengthBandId } from './wavelength-vision'
 import manifestRaw from './data/overlays/galaxies/manifest.json?raw'
 import payloadRaw from './data/overlays/galaxies/objects.json?raw'
 
@@ -32,7 +39,7 @@ describe('Galaxy model', () => {
     expect(armRadius(arm('Norma'), -289)).toBeCloseTo(armRadius(arm('Outer'), 71), 1)
   })
 
-  it('generates the same finite puffs every time, within the Galactic disk', () => {
+  it('generates the same finite Basic puffs every time, within the Galactic disk', () => {
     const first = generateGalaxyPuffs()
     const second = generateGalaxyPuffs()
     expect(second.emission.centers).toEqual(first.emission.centers)
@@ -64,6 +71,131 @@ describe('Local Group galaxies', () => {
   const manifest = parseGalaxyOverlayManifest(manifestRaw)
   const galaxies = parseGalaxyOverlayPayload(JSON.parse(payloadRaw), manifest)
   const galaxy = (id: string) => galaxies.find((candidate) => candidate.id === id)!
+
+  it('rebuilds the same lights within the Milky Way disk', () => {
+    const home = galaxy('milky-way')
+    const first = createGalaxyLayer('real', [home], createMilkyWay('real', [home]))
+    const second = createGalaxyLayer('exaggerated', [home], createMilkyWay('exaggerated', [home]))
+    try {
+      const a = (first.group.children[1] as Points).geometry
+      const b = (second.group.children[1] as Points).geometry
+      for (const key of ['position', 'light']) {
+        const data = a.getAttribute(key).array
+        const other = b.getAttribute(key).array
+        expect(data.length).toBe(other.length)
+        expect(data.every((value, i) => value === other[i])).toBe(true)
+      }
+      const positions = a.getAttribute('position')
+      const properties = a.getAttribute('light')
+      let maxRadius = 0, maxHeight = 0, minSize = Infinity
+      for (let i = 0; i < positions.count; i++) {
+        maxRadius = Math.max(maxRadius, Math.hypot(positions.getX(i), positions.getY(i)))
+        maxHeight = Math.max(maxHeight, Math.abs(positions.getZ(i)))
+        minSize = Math.min(minSize, properties.getX(i))
+      }
+      expect(maxRadius).toBeLessThan(20_000)
+      expect(maxHeight).toBeLessThan(3000)
+      expect(minSize).toBeGreaterThan(0)
+    } finally {
+      first.dispose()
+      second.dispose()
+    }
+  })
+
+  it('keeps the Milky Way aligned to the Sun, nucleus and H II regions across orbits and bands', () => {
+    const home = galaxy('milky-way')
+    const layer = createGalaxyLayer('real', [home], createMilkyWay('real', [home]))
+    try {
+      expect(layer.group.children).toHaveLength(2)
+      // The marched disk draws ahead of the frame; the group holds its composite.
+      const glow = layer.group.children[0] as Mesh<BufferGeometry, ShaderMaterial>
+      let drawn: Scene | undefined, draws = 0, painted = 0
+      const info = { render: { frame: 0 } }
+      const renderer = {
+        info, getRenderTarget: () => null, setRenderTarget() {}, getClearColor() {}, getClearAlpha: () => 0, setClearColor() {},
+        getDrawingBufferSize: (size: Vector2) => size.set(1080, 720),
+        render(scene: Scene) { info.render.frame++; if ((scene as Partial<Scene>).isScene) { drawn = scene; draws++ } else painted++ },
+      } as unknown as WebGLRenderer
+      const still = new PerspectiveCamera()
+      layer.renderOffscreen(renderer, still)
+      const mesh = drawn!.children[0] as Mesh<BufferGeometry, ShaderMaterial>
+      mesh.updateMatrixWorld()
+      // A resting view reuses its last drawing until the galaxy changes.
+      layer.renderOffscreen(renderer, still)
+      expect(draws).toBe(1)
+      layer.setBand('radio')
+      layer.renderOffscreen(renderer, still)
+      expect(draws).toBe(2)
+      still.position.x = 1
+      still.updateMatrixWorld()
+      layer.renderOffscreen(renderer, still)
+      expect(draws).toBe(3)
+      // The clouds are painted once, and again only after a lost context.
+      expect(painted).toBe(1)
+      layer.invalidate()
+      layer.renderOffscreen(renderer, still)
+      expect(painted).toBe(2)
+      const { uniforms } = mesh.material
+      const nucleus = (uniforms.nucleus!.value as Vector3).clone().multiplyScalar(1000)
+      expect(mesh.localToWorld(nucleus).distanceTo(galacticToWorld(home))).toBeLessThan(.001)
+      expect(mesh.localToWorld(new Vector3(8150, 0, 5.5)).length()).toBeLessThan(.001)
+      const clouds = layer.group.children[1] as Points<BufferGeometry, ShaderMaterial>
+      const positions = clouds.geometry.getAttribute('position')
+      const properties = clouds.geometry.getAttribute('light')
+      expect(positions.array).toBeInstanceOf(Int16Array)
+      const camera = new PerspectiveCamera(35, 1.5, 1, 6e6)
+      layer.setViewportHeight(720)
+      layer.setOpacity(0, .2)
+      expect(glow.visible || clouds.visible).toBe(false)
+      layer.setOpacity(.5, 1)
+      for (const [i, { id }] of WAVELENGTH_BANDS.entries()) {
+        camera.position.setFromSphericalCoords(7000, 1.4 + i * .05, i)
+        camera.lookAt(0, 0, 0)
+        camera.updateMatrixWorld()
+        layer.update(camera)
+        layer.setBand(id)
+        expect(glow.visible && clouds.visible).toBe(true)
+        expect(clouds.geometry.getAttribute('position')).toBe(positions)
+        expect(clouds.geometry.getAttribute('light')).toBe(properties)
+        expect(uniforms.absorption!.value).toBe(GALAXY_BANDS[id].dust)
+        expect(clouds.material.uniforms.extinction!.value).toBe(GALAXY_BANDS[id].dust)
+        expect(glow.material.uniforms.opacity!.value).toBe(.5)
+        expect(clouds.material.uniforms.opacity!.value).toBe(.5)
+      }
+      const point = new Vector3()
+      for (const id of ['w49a', 'w51', 'cygnus-x', 'carina-nebula', 'rcw-49', 'lagoon-nebula', 'eagle-nebula', 'rosette-nebula', 'heart-nebula', 'soul-nebula']) {
+        const site = nebulae.objects.find((object) => object.id === id)!
+        const at = clouds.worldToLocal(galacticToWorld(site))
+        let nearest = Infinity
+        for (let i = 0; i < positions.count; i++) {
+          if (properties.getZ(i) === 2) nearest = Math.min(nearest, point.fromBufferAttribute(positions, i).distanceTo(at))
+        }
+        expect(nearest, id).toBeLessThan(1.6)
+      }
+      expect(clouds.geometry.drawRange.count).toBeGreaterThanOrEqual(positions.count)
+      camera.position.set(1e6, 0, 0)
+      camera.updateMatrixWorld()
+      layer.update(camera)
+      expect(clouds.geometry.drawRange.count).toBe(0)
+    } finally {
+      layer.dispose()
+    }
+  })
+
+  it('shares disk noise across galaxies and releases it after the last viewer', () => {
+    const home = createGalaxyDisk([new Vector3(1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, 0, 1)], new Matrix4(), 'real', milkyWayAppearance(new Vector3()))
+    const neighbors = createLocalGalaxyLayers(galaxy('andromeda-galaxy'), 'real')
+    const disk = home.mesh as Mesh<BufferGeometry, ShaderMaterial>
+    const other = neighbors[1]!.mesh as Mesh<BufferGeometry, ShaderMaterial>
+    const volume = disk.material.uniforms.volumeMap!.value as Texture
+    let freed = 0
+    volume.addEventListener('dispose', () => freed++)
+    expect(other.material.uniforms.volumeMap!.value).toBe(volume)
+    home.dispose()
+    expect(freed).toBe(0)
+    neighbors.forEach((neighbor) => neighbor.dispose())
+    expect(freed).toBe(1)
+  })
 
   it('places each galaxy at its reviewed center and distance', () => {
     expect(galaxies.map(({ id }) => id)).toEqual(['milky-way', 'large-magellanic-cloud', 'small-magellanic-cloud', 'andromeda-galaxy', 'triangulum-galaxy',
@@ -99,25 +231,93 @@ describe('Local Group galaxies', () => {
     for (const id of galaxies.slice(1).map((galaxy) => galaxy.id)) {
       const target = galaxy(id) as Parameters<typeof generateLocalGalaxyPuffs>[0]
       const coarse = generateLocalGalaxyPuffs(target, 'emission', 64)
-      const fine = generateLocalGalaxyPuffs(target, 'emission', 256)
+      const fine = generateLocalGalaxyPuffs(target, 'emission')
       expect(fine.centers.subarray(0, 64 * 3), id).toEqual(coarse.centers)
       expect(fine.shapes.every(Number.isFinite), id).toBe(true)
-      // Puffs stay within a few model radii of the center.
-      const radius = galaxy(id).galaxy!.model_radius_pc
+      // The culling sphere includes the corners of the rendered quads.
+      let reach = 0
       for (let index = 0; index < fine.count; index++) {
-        expect(Math.hypot(...fine.centers.subarray(index * 3, index * 3 + 3)), id).toBeLessThan(3 * radius)
+        const offset = Math.hypot(...fine.centers.subarray(index * 3, index * 3 + 3))
+        reach = Math.max(reach, offset + Math.SQRT2 * fine.shapes[index * 4]!)
+      }
+      const layers = createLocalGalaxyLayers(galaxy(id), 'real')
+      try {
+        expect(layers[0]!.mesh.frustumCulled, id).toBe(true)
+        expect(layers[0]!.mesh.geometry.boundingSphere!.radius, id).toBeGreaterThanOrEqual(reach)
+      } finally {
+        layers.forEach((layer) => layer.dispose())
       }
     }
   })
 
-  it('draws each dwarf as its published half-light ellipse, without dust', () => {
-    const fornax = galaxy('fornax-dwarf-galaxy') as Parameters<typeof generateLocalGalaxyPuffs>[0]
-    const { half_light_radius_pc: scale, ellipticity, position_angle_deg: angle } = fornax.galaxy.spheroid!
-    expect(generateLocalGalaxyPuffs(fornax, 'dust').count).toBe(0)
-    const puffs = generateLocalGalaxyPuffs(fornax, 'emission')
+  it.each(['andromeda-galaxy', 'large-magellanic-cloud', 'small-magellanic-cloud', 'triangulum-galaxy'])('keeps star-forming regions fixed across bands and separates them from the old field in %s', (id) => {
+    const target = galaxy(id) as Parameters<typeof generateLocalGalaxyPuffs>[0]
+    const optical = generateLocalGalaxyPuffs(target, 'emission', 512)
+    const uv = generateLocalGalaxyPuffs(target, 'emission', 512, 'ultraviolet')
+    const ir = generateLocalGalaxyPuffs(target, 'emission', 512, 'far-infrared')
+    expect(uv.centers).toEqual(optical.centers)
+    expect(ir.centers).toEqual(optical.centers)
+    let field = 0
+    for (let i = 1; i < optical.shapes.length; i += 4) {
+      if (ir.shapes[i] === 0) {
+        field++
+        expect(uv.shapes[i]!).toBeLessThan(optical.shapes[i]!)
+      } else {
+        expect(uv.shapes[i]!).toBeGreaterThan(optical.shapes[i]!)
+      }
+    }
+    expect(field).toBeGreaterThan(0)
+    expect(field).toBeLessThan(optical.count)
+  })
+
+  it.each([
+    { id: 'andromeda-galaxy', nodes: 38, inclination: 77 },
+    { id: 'large-magellanic-cloud', nodes: 122.5, inclination: 34.7 },
+    { id: 'triangulum-galaxy', nodes: 22, inclination: 54 },
+    // Modeled in the sky frame: no tilted plane.
+    { id: 'small-magellanic-cloud', nodes: 90, inclination: 0 },
+  ])('keeps the $id disk aligned with its knots and visible without them in gamma rays', ({ id, nodes, inclination }) => {
+    const target = galaxy(id)
+    const layers = createLocalGalaxyLayers(target, 'real')
+    try {
+      expect(layers).toHaveLength(2)
+      const knots = layers[0]!, disk = layers[1]!
+      expect(disk.mesh.position).toEqual(knots.mesh.position)
+      const [east, north, away] = skyFrame(target.galaxy!)
+      const major = new Vector3(1, 0, 0).applyQuaternion(disk.mesh.quaternion)
+      const far = new Vector3(0, 1, 0).applyQuaternion(disk.mesh.quaternion)
+      expect(Math.atan2(major.dot(east), major.dot(north)) * 180 / Math.PI).toBeCloseTo(nodes)
+      expect(Math.asin(far.dot(away)) * 180 / Math.PI).toBeCloseTo(inclination)
+      for (const layer of layers) {
+        layer.setVisible([true])
+        layer.setBand('gamma')
+      }
+      expect(knots.mesh.visible).toBe(false)
+      expect(disk.mesh.visible).toBe(true)
+      knots.setBand('visible')
+      expect(knots.mesh.visible).toBe(true)
+    } finally {
+      layers.forEach((layer) => layer.dispose())
+    }
+  })
+
+  it('centers the 30 Doradus complex on the selectable Tarantula Nebula in three dimensions', () => {
+    const cloud = galaxy('large-magellanic-cloud')
+    const nebula = nebulae.objects.find(({ id }) => id === 'tarantula-nebula')!
+    const offset = galacticToWorld(nebula).sub(galacticToWorld(cloud))
+    const [east, north, away] = skyFrame(cloud.galaxy!)
+    const modeled = east.multiplyScalar(TARANTULA[0]).addScaledVector(north, TARANTULA[1]).addScaledVector(away, TARANTULA[2])
+    expect(modeled.distanceTo(offset)).toBeLessThan(1)
+  })
+
+  it('draws a dwarf’s stars in its published half-light ellipse', () => {
+    const sculptor = galaxy('sculptor-dwarf-galaxy') as Parameters<typeof generateLocalGalaxyPuffs>[0]
+    const { half_light_radius_pc: scale, ellipticity, position_angle_deg: angle } = sculptor.galaxy.spheroid!
+    expect(generateLocalGalaxyPuffs(sculptor, 'dust').count).toBe(0)
+    const puffs = generateLocalGalaxyPuffs(sculptor, 'emission')
     // Undo the sky frame: world offsets back to east and north, then onto the long and short axes.
-    const alpha = fornax.galaxy.ra_deg * Math.PI / 180
-    const delta = fornax.galaxy.dec_deg * Math.PI / 180
+    const alpha = sculptor.galaxy.ra_deg * Math.PI / 180
+    const delta = sculptor.galaxy.dec_deg * Math.PI / 180
     const toWorld = (equatorial: number[]) => {
       const [x, y, z] = [0, 1, 2].map((row) => [0, 1, 2].reduce((sum, column) => sum + ICRS_TO_GALACTIC_ROWS[row]![column]! * equatorial[column]!, 0))
       return galacticToWorld({ x_pc: x!, y_pc: y!, z_pc: z! })
@@ -135,6 +335,30 @@ describe('Local Group galaxies', () => {
     // A Plummer profile cut at three scale radii has a median offset along one axis of 0.49 scale radii.
     expect(median(along) / scale).toBeCloseTo(0.49, 1)
     expect(median(across) / median(along)).toBeCloseTo(1 - ellipticity, 1)
+  })
+
+  it('lights each dwarf only where telescopes have seen it', () => {
+    const shown = (id: string, band: WavelengthBandId) => {
+      const [stars, glow] = createLocalGalaxyLayers(galaxy(id), 'real')
+      try {
+        stars!.setVisible([true])
+        stars!.setBand(band)
+        // Every dwarf of a kind shares one program, so thirteen galaxies compile two.
+        const { fragmentShader, uniforms } = (glow!.mesh as Mesh<BufferGeometry, ShaderMaterial>).material
+        return { stars: stars!.mesh.visible, fragmentShader, uniforms }
+      } finally {
+        stars!.dispose()
+        glow!.dispose()
+      }
+    }
+    const dwarfs = galaxies.filter(({ galaxy: details }) => details!.spheroid).map(({ id }) => id)
+    expect(dwarfs).toHaveLength(13)
+    expect(new Set(dwarfs.map((id) => shown(id, 'visible').fragmentShader)).size).toBe(2)
+    for (const band of ['ultraviolet', 'visible', 'near-infrared'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(true)
+    for (const band of ['far-infrared', 'radio', 'x-ray', 'gamma'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(false)
+    // Only Messier 110 and NGC 185 hold dust and gas, and only Sagittarius shines in gamma rays.
+    expect(dwarfs.filter((id) => 'cloudPlace' in shown(id, 'visible').uniforms)).toEqual(['messier-110', 'ngc-185'])
+    expect(dwarfs.filter((id) => (shown(id, 'gamma').uniforms.diffuse!.value as Vector3).y > 0)).toEqual(['sagittarius-dwarf-galaxy'])
   })
 
   it('shows galaxies with the Galaxies filter at any distance limit', () => {

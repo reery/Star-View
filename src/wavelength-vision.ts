@@ -288,6 +288,9 @@ const NEBULA_BAND_OFFSETS: Record<NebulaObjectType, Partial<Record<WavelengthBan
 const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = {
   // Display estimates for the infrared dust spiral and obscured ejecta, and hot wind bubbles.
   'wr-104-pinwheel': { 'near-infrared': 20, 'far-infrared': 21 },
+  // Faint X-ray reflection (Chandra, Corcoran et al. 2004) and compact
+  // free–free emission (Duncan & White 2003). Display estimates only.
+  'homunculus-nebula': { 'x-ray': 24, radio: 22 },
   'pistol-nebula': { 'near-infrared': 21.5, 'far-infrared': 20.5, radio: 21 },
   'crescent-nebula': { 'x-ray': 22 },
   'thors-helmet': { 'x-ray': 23 },

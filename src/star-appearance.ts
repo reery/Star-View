@@ -1,4 +1,4 @@
-import { AdditiveBlending, CanvasTexture, CustomBlending, LessDepth, NoBlending, OneFactor, OneMinusSrcAlphaFactor, PointsMaterial, ShaderChunk, SRGBColorSpace, type Texture } from 'three'
+import { AdditiveBlending, CanvasTexture, CustomBlending, Color, LessDepth, NoBlending, OneFactor, OneMinusSrcAlphaFactor, PointsMaterial, ShaderChunk, SRGBColorSpace, Vector4, type Texture } from 'three'
 import {
   STAR_CORE_FULL_STRENGTH_DISTANCE_PC, STAR_CORE_MIN_DIAMETER_PX, STAR_CORE_MIN_VIEW_SCALE,
   STAR_CORE_VIEW_DISTANCE_FALLOFF_POWER,
@@ -81,11 +81,16 @@ export function haloGlowCanvas(): HTMLCanvasElement {
 const glsl = (value: number) => Number.isInteger(value) ? `${value}.0` : String(value)
 // The sprite textures are white, so only their alpha is sampled: Safari's color-managed upload
 // garbles the color of nearly transparent texels into colored speckles.
-const alphaOnlyMap = ShaderChunk.map_particle_fragment.replace('diffuseColor *= texture2D( map, uv );', 'diffuseColor.a *= texture2D( map, uv ).a;')
+export const alphaOnlyMap = ShaderChunk.map_particle_fragment.replace('diffuseColor *= texture2D( map, uv );', 'diffuseColor.a *= texture2D( map, uv ).a;')
 // Realistic stars replace the whole color with their PSF, so only illustrative cores sample the dot texture.
 const illustrativeOnlyMap = alphaOnlyMap.replace('diffuseColor.a *=', 'if (vPsfRadius <= 0.0) diffuseColor.a *=')
 // The wing's falloff, with the default power taken without pow.
 const wingFalloff = PSF.wingPower === 1.5 ? 'inversesqrt(wingBase) / wingBase' : `pow(wingBase, -${glsl(PSF.wingPower)})`
+
+// While a light front is shown, stars it has reached turn orange and the others blue; w is its radius, 0 without one.
+const LIGHT_REACHED = new Color('#ff9a3c'), LIGHT_WAITING = new Color('#5f8fe0')
+const lightFrontTint = `if (lightFront.w > 0.0) vColor.rgb = mix(vColor.rgb, distance(position, lightFront.xyz) <= lightFront.w
+        ? vec3(${LIGHT_REACHED.toArray().join(', ')}) : vec3(${LIGHT_WAITING.toArray().join(', ')}), 0.85);`
 
 // Shared by the map and distance card: identical textures, colors and shaders.
 export function createStarAppearance(starViewDistance: { value: number }, selectionEnabled = false) {
@@ -105,6 +110,8 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     // Far beyond the Galaxy every star but the selected one shrinks and dims away into the Galaxy model.
     starFade: { value: 1 },
   }
+  // A new Vector4 has w = 1, which would show a front.
+  const lightFront = { value: new Vector4(0, 0, 0, 0) }
   // Magnitude already includes the source's distance. Only zooming out of the
   // map adds display restraint; point depth must not attenuate the light again.
   const textureCanvas = document.createElement('canvas')
@@ -127,9 +134,9 @@ export function createStarAppearance(starViewDistance: { value: number }, select
   })
   starMaterial.onBeforeCompile = (shader) => {
     shader.uniforms.starViewDistance = starViewDistance
-    Object.assign(shader.uniforms, realism)
+    Object.assign(shader.uniforms, realism, { lightFront })
     const psfVaryings = 'uniform float starRealism;\nuniform float starCrowdCoverage;\nuniform float starPixelRatio;\nuniform float starZoomGain;\nuniform float starFaintLift;\nuniform float starBrightCap;\nuniform float starExposure;\nuniform float starMaxRadius;\nuniform float starFade;\nvarying float vPsfPeak;\nvarying float vPsfSpike;\nvarying float vPsfRadius;\nvarying float vGlareClipped;'
-    shader.vertexShader = `${selectionAttribute}\n${ratedDistanceAttribute}\n${psfVaryings}\nuniform float starViewDistance;\nattribute float starFlux;\nattribute float coreDiameter;\nattribute float coreEmphasis;\nattribute float coreWhiteStrength;\nattribute float coreShape;\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.vertexShader}`
+    shader.vertexShader = `${selectionAttribute}\n${ratedDistanceAttribute}\n${psfVaryings}\nuniform float starViewDistance;\nuniform vec4 lightFront;\nattribute float starFlux;\nattribute float coreDiameter;\nattribute float coreEmphasis;\nattribute float coreWhiteStrength;\nattribute float coreShape;\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.vertexShader}`
       .replaceAll('gl_PointSize = size;', `float coreOverviewRatio = pow(min(1.0, ${glsl(STAR_CORE_FULL_STRENGTH_DISTANCE_PC)} / max(starViewDistance, ${glsl(STAR_CORE_FULL_STRENGTH_DISTANCE_PC)})), ${glsl(STAR_CORE_VIEW_DISTANCE_FALLOFF_POWER)});
       float coreViewScale = max(${glsl(STAR_CORE_MIN_VIEW_SCALE)}, sqrt(coreOverviewRatio));
       float displayDiameter = max(max(coreDiameter * coreViewScale, 10.0 * ${selection}), coreShape > 0.5 ? ${glsl(STAR_REMNANT_MIN_DIAMETER_PX)} : 0.0);
@@ -139,7 +146,9 @@ export function createStarAppearance(starViewDistance: { value: number }, select
       if (fract(float(gl_VertexID) * 0.618034) >= lodFade) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       vCoreDiameter = displayDiameter;
       vCoreEmphasis = coreEmphasis;
-      vCoreWhiteStrength = coreWhiteStrength;
+      // Planets have no place of their own on the map.
+      if (coreShape > -0.5) { ${lightFrontTint} }
+      vCoreWhiteStrength = coreWhiteStrength * (lightFront.w > 0.0 ? 0.3 : 1.0);
       vCoreShape = coreShape;
       vPsfRadius = 0.0;
       if (starRealism > 0.5 && coreShape < 0.5) {
@@ -177,7 +186,7 @@ export function createStarAppearance(starViewDistance: { value: number }, select
         vPsfRadius = clamp(reach, 1.5, starMaxRadius);
         gl_PointSize = 2.0 * starPixelRatio * vPsfRadius;
       }`)
-    shader.fragmentShader = `${psfVaryings}\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.fragmentShader}`.replace('#include <map_particle_fragment>', illustrativeOnlyMap).replaceAll(
+    shader.fragmentShader = `${psfVaryings}\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.fragmentShader}`.replaceAll('#include <map_particle_fragment>', illustrativeOnlyMap).replaceAll(
       '#include <color_fragment>',
       `#include <color_fragment>
       if (vPsfRadius > 0.0) {
@@ -228,7 +237,7 @@ export function createStarAppearance(starViewDistance: { value: number }, select
       Object.assign(shader.uniforms, { gasMap, gasEnabled })
       shader.fragmentShader = `uniform sampler2D gasMap;
         uniform bool gasEnabled;
-        ${shader.fragmentShader}`.replace('#include <premultiplied_alpha_fragment>', `
+        ${shader.fragmentShader}`.replaceAll('#include <premultiplied_alpha_fragment>', `
           #include <premultiplied_alpha_fragment>
           if (gasEnabled) {
             ivec2 size = textureSize(gasMap, 0);
@@ -276,14 +285,16 @@ export function createStarAppearance(starViewDistance: { value: number }, select
   haloMaterial.onBeforeCompile = (shader) => {
     shader.uniforms.starViewDistance = starViewDistance
     shader.uniforms.starFade = realism.starFade
-    shader.vertexShader = `${selectionAttribute}\nuniform float starViewDistance;\nuniform float starFade;\nattribute float haloDiameter;\nattribute float haloOpacity;\nvarying float vHaloOpacity;\n${shader.vertexShader}`
+    shader.uniforms.lightFront = lightFront
+    shader.vertexShader = `${selectionAttribute}\nuniform float starViewDistance;\nuniform float starFade;\nuniform vec4 lightFront;\nattribute float haloDiameter;\nattribute float haloOpacity;\nvarying float vHaloOpacity;\n${shader.vertexShader}`
       .replaceAll('gl_PointSize = size;', `float overviewRatio = min(1.0, ${glsl(STAR_HALO_FULL_STRENGTH_DISTANCE_PC)} / max(starViewDistance, ${glsl(STAR_HALO_FULL_STRENGTH_DISTANCE_PC)}));
       float haloViewScale = max(${glsl(STAR_HALO_MIN_VIEW_SCALE)}, sqrt(sqrt(overviewRatio)));
       float haloViewOpacityScale = max(${glsl(STAR_HALO_MIN_OPACITY_SCALE)}, sqrt(overviewRatio));
       gl_PointSize = size * max(haloDiameter * haloViewScale, 68.0 * ${selection});
-      vHaloOpacity = max(haloOpacity * haloViewOpacityScale * starFade, 0.75 * ${selection});`)
+      vHaloOpacity = max(haloOpacity * haloViewOpacityScale * starFade, 0.75 * ${selection});
+      ${lightFrontTint}`)
     shader.fragmentShader = `varying float vHaloOpacity;\n${shader.fragmentShader}`
-      .replace('#include <map_particle_fragment>', `${alphaOnlyMap}\ndiffuseColor.a *= vHaloOpacity;`)
+      .replaceAll('#include <map_particle_fragment>', `${alphaOnlyMap}\ndiffuseColor.a *= vHaloOpacity;`)
   }
   // Realistic stars composite their premultiplied light over what is behind them; their large,
   // mostly dark sprites must neither hide fainter stars through depth nor be cut by the alpha test.
@@ -300,5 +311,5 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     gasMap.value = texture
     gasEnabled.value = !!texture
   }
-  return { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle, pixelRatio: realism.starPixelRatio, crowdCoverage: realism.starCrowdCoverage, zoomGain: realism.starZoomGain, faintLift: realism.starFaintLift, brightCap: realism.starBrightCap, exposure: realism.starExposure, maxRadius: realism.starMaxRadius, fade: realism.starFade }
+  return { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle, pixelRatio: realism.starPixelRatio, crowdCoverage: realism.starCrowdCoverage, zoomGain: realism.starZoomGain, faintLift: realism.starFaintLift, brightCap: realism.starBrightCap, exposure: realism.starExposure, maxRadius: realism.starMaxRadius, fade: realism.starFade, lightFront: lightFront.value }
 }

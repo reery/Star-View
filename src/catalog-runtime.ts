@@ -4,6 +4,7 @@ import { validDesignations } from './designations'
 import { mergeCatalogStarLayers } from './catalog-merge'
 import { starComponentIdentity } from './star-systems'
 import { validObjectStats } from './object-stats'
+import { fetchData } from './json-data'
 
 export { catalogSelection } from './catalog-selection'
 
@@ -62,7 +63,7 @@ export function memoizedPayloadLoader<T>(
   label: string,
   loadUrl: () => Promise<string>,
   parse: (value: unknown) => T | Promise<T>,
-  fetcher: typeof fetch = fetch,
+  fetcher: (url: string) => Promise<Response> = fetchData,
 ): () => Promise<T> {
   let cached: Promise<T> | undefined
   return () => cached ??= (async () => {
@@ -78,7 +79,7 @@ export function memoizedPayloadLoader<T>(
 export function catalogLoader(
   manifest: CatalogManifest,
   url: string | (() => Promise<string>),
-  fetcher: typeof fetch = fetch,
+  fetcher: (url: string) => Promise<Response> = fetchData,
   loadBase?: () => Promise<Star[]>,
 ): () => Promise<Star[]> {
   const loadUrl = typeof url === 'string' ? () => Promise.resolve(url) : url

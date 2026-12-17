@@ -2,6 +2,7 @@ import { Vector3, type OrthographicCamera } from 'three'
 import { galacticToWorld, starDisplayColor } from './astronomy'
 import { equatorialToGalacticPc, type Star } from './catalog-model'
 import { overlaps, type LabelRect } from './label-layout'
+import { FLAME_ID, flamePosition } from './flame-nebula'
 import { nebulaBasis } from './nebula-layer'
 import { svgNode } from './spectral-chart'
 import { isCircumstellarNebula } from './wavelength-vision'
@@ -101,7 +102,11 @@ export function nebulaObjects(star: Star, active: Star[], load: (catalog: string
     // The card's axes are depth, Galactic north and negative east. The gas
     // already has its position angle applied, so don't rotate the stars again.
     const { lineOfSight, major, minor } = nebulaBasis(center, new Vector3(), 0)
-    const objects: Landmark[] = []
+    const objects: Landmark[] = star.id === FLAME_ID ? [
+      { name: 'Horsehead (B33)', position: flamePosition(0, 0, -0.2) },
+      { name: 'Flame (NGC 2024)', position: flamePosition(-4.14, -0.68, 0) },
+      { name: 'IC 434', position: flamePosition(1, 0.3, 0.4) },
+    ] : []
     function add(record: Star, linked: boolean, name = record.name) {
       const delta = galacticToWorld(record).sub(center)
       const position = new Vector3(delta.dot(lineOfSight), delta.dot(major), -delta.dot(minor))

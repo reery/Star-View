@@ -8,8 +8,8 @@
     "gcvs": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B/gcvs/gcvs_cat&-out=GCVS,VarType&-out.max=unlimited"
   },
   "sourceChecksumsSha256": {
-    "simbad.csv": "48f74f724f4a07e8c48c9f00de48acb2d2d8d6bc781618f5b9eb11c360d56473",
-    "simbad.adql": "f706054feeca009a40a405c79871a08c68f27798f35a3e8df8b42937ff4dc9eb",
+    "simbad.csv": "878d2b8cdcc029f010d9d65d309adce5a70027a55003746234deca2d9d1fc923",
+    "simbad.adql": "01b1901dd5e006aec2019ba318b611efaaf1d8404dba4b1fa7c1e3a48df179d9",
     "types.csv": "78f2745a265e2ec34115ef02072a13ad3b007d8028beeff3b64eef54042372bc",
     "types.adql": "70661c7e93361cd294a039794f4739d98c8d172aa97668bab0a38833a5685ead",
     "planet-hosts.csv": "4e0b982a1c38b8bfae606608ed6c003c1ed3872b5a460f215d4f6965bbe21323",
@@ -150,7 +150,6 @@
     "GJ 3138",
     "GJ 3470",
     "GJ 3473",
-    "GJ 900 A",
     "GJ 9689",
     "GJ 9827",
     "GPX-1",
@@ -750,7 +749,6 @@
     "HD 97037",
     "HD 97048",
     "HD 98219",
-    "HD 98649",
     "HD 98736",
     "HD 99109",
     "HD 99706",
@@ -2724,7 +2722,6 @@
     "Kepler-449",
     "Kepler-45",
     "Kepler-450",
-    "Kepler-452",
     "Kepler-453",
     "Kepler-454",
     "Kepler-46",
@@ -3355,7 +3352,6 @@
     "MXB 1658-298",
     "NGC 2682 Sand 1429",
     "NGC 2682 Sand 978",
-    "NGC 2682 YBP 1194",
     "NGC 2682 YBP 1514",
     "NGC 2682 YBP 401",
     "NGTS-1",
@@ -5849,6 +5845,52 @@
       ],
       "planetHosts": []
     },
+    "1fgl-j1018m5856": {
+      "subtypes": [
+        "High-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": "1FGL J1018.6-5856",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "1fgl-j1018m5856-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "1rxs-j060334-8p165128": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "1RXS J060334.8+165128",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "1rxs-j161700-0-313639": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "1RXS J161700.0-313639",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "1wga-j1713": {
       "subtypes": [],
       "known_planets": null,
@@ -5865,6 +5907,35 @@
       "sourceTypes": [
         "*",
         "**"
+      ],
+      "planetHosts": []
+    },
+    "2mass-j05103524-4208146": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "2MASS J05103524-4208146",
+      "sourceTypes": [
+        "*",
+        "BD*",
+        "MIR",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "2mass-j11181292-0856106": {
+      "subtypes": [
+        "L-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "2MASS J11181292-0856106",
+      "sourceTypes": [
+        "*",
+        "BD*",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -6226,6 +6297,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ant-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "arches-cluster": {
       "subtypes": [],
       "known_planets": null,
@@ -6424,11 +6502,47 @@
         "Barnard's star"
       ]
     },
+    "bd-17-588bc": {
+      "subtypes": [
+        "Eruptive variable",
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "NAME BD-17 588BC",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "beehive-cluster": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": "NGC  2632",
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "bps-cs-22879-0089": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BPS CS 22879-0089",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "bright-achernar": {
@@ -7227,6 +7341,13 @@
       "gcvs": "alf Vir: ELL+BCEP",
       "planetHosts": []
     },
+    "butterfly-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "cahlon-cloud-0": {
       "subtypes": [],
       "known_planets": null,
@@ -7682,6 +7803,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "calabash-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "california-nebula": {
       "subtypes": [],
       "known_planets": null,
@@ -7719,6 +7847,41 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "cats-eye-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "cd-34-8281": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-34  8281",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cd-41-5778bc": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "NAME CD-41 5778BC",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "ced-184": {
@@ -7761,6 +7924,18 @@
       "simbadId": null,
       "sourceTypes": [],
       "gcvs": "V0822 Cen: XND+ELL",
+      "planetHosts": []
+    },
+    "cfbds-j030135-161418": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CFBDS J030135-161418",
+      "sourceTypes": [
+        "BD*",
+        "MIR"
+      ],
       "planetHosts": []
     },
     "chi-draconis-b": {
@@ -8124,6 +8299,21 @@
       "gcvs": "V0439 And: BY",
       "planetHosts": []
     },
+    "cns5-0027": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J00066-0705",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-0030": {
       "subtypes": [],
       "known_planets": 0,
@@ -8232,6 +8422,24 @@
       ],
       "planetHosts": []
     },
+    "cns5-0040": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 131-26",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-0041": {
       "subtypes": [
         "Low-mass star"
@@ -8303,6 +8511,24 @@
         "IR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0047": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  988-129",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -8555,6 +8781,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-0069": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 158-50",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-0070": {
       "subtypes": [
         "Variable star"
@@ -8627,6 +8868,21 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0075": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BPS CS 31060-0015",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -8782,6 +9038,19 @@
         "*",
         "NIR",
         "UV"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0091": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "PSO J004.6359+56.8370",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "Opt"
       ],
       "planetHosts": []
     },
@@ -9119,6 +9388,44 @@
       ],
       "planetHosts": []
     },
+    "cns5-0121": {
+      "subtypes": [
+        "Eruptive variable"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  881-64",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Rad",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0122": {
+      "subtypes": [
+        "Eruptive variable",
+        "Rotating variable"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 267-100",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-0123": {
       "subtypes": [
         "Emission-line star",
@@ -9357,6 +9664,22 @@
         "MIR",
         "NIR",
         "Opt"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0145": {
+      "subtypes": [
+        "L-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "SIPS J0031-3840",
+      "sourceTypes": [
+        "*",
+        "BD*",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -10323,6 +10646,23 @@
       ],
       "planetHosts": []
     },
+    "cns5-0228": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 132-25",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "Opt",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-0229": {
       "subtypes": [
         "Main-sequence"
@@ -11035,6 +11375,21 @@
         "HIP 4845"
       ]
     },
+    "cns5-0286": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD   6101",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-0287": {
       "subtypes": [
         "Emission-line star"
@@ -11285,6 +11640,20 @@
       "planetHosts": [
         "G 268-110"
       ]
+    },
+    "cns5-0305": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISE J010528.09-783420.4",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "NIR"
+      ],
+      "planetHosts": []
     },
     "cns5-0306": {
       "subtypes": [
@@ -11584,6 +11953,25 @@
         "*",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0326": {
+      "subtypes": [
+        "Variable star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-68    47",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "V*"
       ],
       "planetHosts": []
     },
@@ -12279,6 +12667,22 @@
       ],
       "planetHosts": []
     },
+    "cns5-0382": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "RX J0128.6-1457",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-0383": {
       "subtypes": [
         "RS CVn variable",
@@ -12443,6 +12847,30 @@
         "NIR",
         "PM*"
       ],
+      "planetHosts": []
+    },
+    "cns5-0396": {
+      "subtypes": [
+        "Eclipsing binary",
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD   9770",
+      "sourceTypes": [
+        "*",
+        "**",
+        "EB*",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "UV",
+        "V*",
+        "X"
+      ],
+      "gcvs": "BB Scl: E",
       "planetHosts": []
     },
     "cns5-0397": {
@@ -13160,6 +13588,23 @@
       ],
       "planetHosts": []
     },
+    "cns5-0457": {
+      "subtypes": [
+        "Eruptive variable"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  294-92",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-0458": {
       "subtypes": [
         "BY Draconis variable",
@@ -13563,6 +14008,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-0488": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "L   88-43",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-0489": {
       "subtypes": [
         "Main-sequence"
@@ -13825,6 +14283,24 @@
         "MIR",
         "NIR",
         "Opt",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0515": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 245-40",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
         "PM*",
         "X"
       ],
@@ -14457,6 +14933,23 @@
       "planetHosts": [
         "BD-210397"
       ]
+    },
+    "cns5-0564": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J02133+3648",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "Opt",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
     },
     "cns5-0565": {
       "subtypes": [
@@ -15224,6 +15717,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-0620": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  770-20",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-0621": {
       "subtypes": [
         "Eruptive variable",
@@ -15356,6 +15862,21 @@
       "sourceTypes": [
         "*",
         "BD*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0632": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD  15468",
+      "sourceTypes": [
+        "*",
+        "**",
         "MIR",
         "NIR",
         "PM*"
@@ -15782,6 +16303,23 @@
         "NIR",
         "PM*",
         "V*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0667": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-58   538",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "NIR",
+        "UV",
+        "X"
       ],
       "planetHosts": []
     },
@@ -17210,6 +17748,22 @@
       ],
       "planetHosts": []
     },
+    "cns5-0788": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "MCC 99",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-0789": {
       "subtypes": [],
       "known_planets": 0,
@@ -17650,6 +18204,22 @@
       ],
       "planetHosts": []
     },
+    "cns5-0826": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  78-28",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-0827": {
       "subtypes": [],
       "known_planets": 0,
@@ -17953,6 +18523,20 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0850": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISE J032109.83+693203.8",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "NIR"
       ],
       "planetHosts": []
     },
@@ -18529,6 +19113,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-0893": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "2MASS J03290567+1322317",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "NIR",
+        "Opt"
+      ],
+      "planetHosts": []
+    },
     "cns5-0894": {
       "subtypes": [
         "Variable star"
@@ -18616,6 +19215,21 @@
         "MIR",
         "NIR",
         "Opt"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0901": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 221-12",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -19624,6 +20238,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-0984": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "UGPS J035532.00+474358.8",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-0985": {
       "subtypes": [],
       "known_planets": 0,
@@ -19631,6 +20258,21 @@
       "sourceTypes": [
         "*",
         "**",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-0986": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD  24409",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
         "NIR",
         "PM*"
       ],
@@ -20173,6 +20815,23 @@
       "gcvs": "V0582 Per: RS:",
       "planetHosts": []
     },
+    "cns5-1028": {
+      "subtypes": [
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 281621",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*"
+      ],
+      "planetHosts": []
+    },
     "cns5-1029": {
       "subtypes": [],
       "known_planets": 0,
@@ -20210,6 +20869,21 @@
       "planetHosts": [
         "GJ 163"
       ]
+    },
+    "cns5-1032": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "2MASS J04092315+1110472",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "NIR",
+        "Opt"
+      ],
+      "planetHosts": []
     },
     "cns5-1033": {
       "subtypes": [
@@ -20273,6 +20947,17 @@
       "subtypes": [],
       "known_planets": 0,
       "simbadId": "LP  714-37 A",
+      "sourceTypes": [
+        "*",
+        "**",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1038": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "NAME LP 714-37 BC",
       "sourceTypes": [
         "*",
         "**",
@@ -20945,8 +21630,7 @@
     },
     "cns5-1097": {
       "subtypes": [
-        "Eruptive variable",
-        "Chemically peculiar"
+        "Eruptive variable"
       ],
       "known_planets": 0,
       "simbadId": "SIPS J0425-6355",
@@ -23168,6 +23852,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-1267": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISEU J050305.68-564834.0",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-1268": {
       "subtypes": [
         "Spectroscopic binary",
@@ -23502,6 +24199,56 @@
         "*",
         "PM*",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1291": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "* m Tau",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1292": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Wolf  230",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1293": {
+      "subtypes": [
+        "Variable star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  737-9",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "V*"
       ],
       "planetHosts": []
     },
@@ -24144,6 +24891,22 @@
         "LM*",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1343": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD  35112",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -24812,6 +25575,20 @@
         "**",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1395": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISE J053644.83-305539.5",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "NIR"
       ],
       "planetHosts": []
     },
@@ -25535,6 +26312,21 @@
         "BD-06 1339"
       ]
     },
+    "cns5-1453": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LSPM J0553+2507",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-1454": {
       "subtypes": [
         "Spectroscopic binary",
@@ -25773,6 +26565,20 @@
         "NIR",
         "PM*",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1477": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "PSO J089.1751-09.4513",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "Opt"
       ],
       "planetHosts": []
     },
@@ -26356,6 +27162,27 @@
       ],
       "planetHosts": []
     },
+    "cns5-1524": {
+      "subtypes": [
+        "Eruptive variable",
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-35  2722",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "UV",
+        "V*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-1525": {
       "subtypes": [],
       "known_planets": 0,
@@ -26442,6 +27269,21 @@
         "NIR",
         "PM*",
         "Ro*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1533": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BD+10  1032",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -26578,6 +27420,19 @@
         "X"
       ],
       "gcvs": "V0352 CMa: BY",
+      "planetHosts": []
+    },
+    "cns5-1545": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "HD  43162B",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "X"
+      ],
       "planetHosts": []
     },
     "cns5-1546": {
@@ -27548,6 +28403,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-1628": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J063428.10+504925.9",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-1629": {
       "subtypes": [
         "Main-sequence"
@@ -27587,6 +28455,21 @@
         "*",
         "**",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1633": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "1RXS J063531.2-040314",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -27778,6 +28661,21 @@
         "IR",
         "MIR",
         "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1649": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 103-49",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -28067,6 +28965,23 @@
       ],
       "planetHosts": []
     },
+    "cns5-1672": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 251-16",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-1673": {
       "subtypes": [],
       "known_planets": 0,
@@ -28076,6 +28991,19 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1674": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J064503.71+524054.4",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
       ],
       "planetHosts": []
     },
@@ -28341,6 +29269,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-1701": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "CD-26  3506",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-1702": {
       "subtypes": [],
       "known_planets": 0,
@@ -28432,6 +29373,22 @@
         "PM*",
         "Rad",
         "SB*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1711": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 250-29",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
       ],
       "planetHosts": []
     },
@@ -28977,6 +29934,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-1758": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 193-27",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-1760": {
       "subtypes": [
         "Main-sequence"
@@ -29153,6 +30125,18 @@
         "HIP 34222"
       ]
     },
+    "cns5-1774": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "L  671-20",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-1775": {
       "subtypes": [],
       "known_planets": 0,
@@ -29263,6 +30247,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-1783": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "APMPM J0710-5704",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-1784": {
       "subtypes": [
         "Spectroscopic binary",
@@ -29340,6 +30339,21 @@
         "*",
         "Er*",
         "LM?",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1790": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  206-11",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
         "NIR",
         "PM*"
       ],
@@ -29597,6 +30611,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-1810": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "HD  57095",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-1811": {
       "subtypes": [
         "Emission-line star"
@@ -29609,6 +30638,24 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1812": {
+      "subtypes": [
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross  987",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "UV"
       ],
       "planetHosts": []
     },
@@ -29722,6 +30769,19 @@
         "*",
         "Em*",
         "LM?",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1829": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LSPM J0722+7305",
+      "sourceTypes": [
+        "*",
+        "**",
         "MIR",
         "NIR",
         "PM*"
@@ -30320,6 +31380,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-1882": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J07349+1445",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "cns5-1883": {
       "subtypes": [],
       "known_planets": 0,
@@ -30386,6 +31461,25 @@
       "simbadId": "L  240-16",
       "sourceTypes": [
         "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1888": {
+      "subtypes": [
+        "Eruptive variable",
+        "Low-mass star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  89-32",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "LM*",
         "MIR",
         "NIR",
         "PM*"
@@ -30770,6 +31864,19 @@
         "NIR",
         "PM*",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1918": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "PSO J117.0600-01.6779",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "Opt"
       ],
       "planetHosts": []
     },
@@ -31179,6 +32286,22 @@
       "sourceTypes": [
         "*",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-1949": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD  64468",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "SB*"
       ],
       "planetHosts": []
     },
@@ -31822,6 +32945,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-1999": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J080622.22-082046.4",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-2000": {
       "subtypes": [
         "Low-mass star candidate"
@@ -32213,6 +33349,21 @@
         "*",
         "BD*",
         "MIR"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2030": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD  68017",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -32828,6 +33979,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-2086": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  387-102",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2087": {
       "subtypes": [],
       "known_planets": 0,
@@ -32868,6 +34034,20 @@
         "NIR",
         "PM*",
         "Ro*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2090": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "MCC 253",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -32928,6 +34108,21 @@
       "sourceTypes": [
         "*",
         "BD*",
+        "NIR",
+        "Opt"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2098": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "2MASS J08301554-1111101",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
         "NIR",
         "Opt"
       ],
@@ -33354,6 +34549,20 @@
       ],
       "planetHosts": []
     },
+    "cns5-2127": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BD+67   552",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2128": {
       "subtypes": [
         "T-type"
@@ -33418,6 +34627,19 @@
       "sourceTypes": [
         "*",
         "Em*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2134": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "UPM J0838-2843",
+      "sourceTypes": [
+        "*",
+        "**",
         "MIR",
         "NIR",
         "PM*"
@@ -33744,6 +34966,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-2161": {
+      "subtypes": [
+        "Main-sequence candidate"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-44  4756",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2162": {
       "subtypes": [
         "Rotating variable"
@@ -33937,6 +35174,25 @@
         "*",
         "**",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2180": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD  75767",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -34246,6 +35502,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-2206": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BD+12  1944",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2207": {
       "subtypes": [
         "T-type"
@@ -34486,6 +35757,23 @@
       ],
       "planetHosts": []
     },
+    "cns5-2227": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 194-47",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "Opt",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-2228": {
       "subtypes": [
         "L-type"
@@ -34615,6 +35903,22 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2238": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross  625",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
       ],
       "planetHosts": []
     },
@@ -34985,6 +36289,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-2275": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "BD+33  1814",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2276": {
       "subtypes": [
         "Eruptive variable",
@@ -35268,6 +36585,22 @@
         "*",
         "**",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2299": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 161-7",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -35943,6 +37276,25 @@
       ],
       "planetHosts": []
     },
+    "cns5-2357": {
+      "subtypes": [
+        "Variable star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross  440",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "V*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-2358": {
       "subtypes": [
         "Emission-line star",
@@ -36389,6 +37741,25 @@
         "*",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2390": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-40  5404",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "V*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -36855,6 +38226,20 @@
         "NIR",
         "PM*",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2427": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "2MASS J09490860-1545485",
+      "sourceTypes": [
+        "*",
+        "BD*",
+        "MIR",
+        "NIR"
       ],
       "planetHosts": []
     },
@@ -37816,6 +39201,25 @@
       ],
       "planetHosts": []
     },
+    "cns5-2505": {
+      "subtypes": [
+        "Variable star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "MCC 568",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "Opt",
+        "PM*",
+        "UV",
+        "V*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2506": {
       "subtypes": [
         "Emission-line star",
@@ -38092,6 +39496,23 @@
         "NIR",
         "PM*",
         "UV"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2523": {
+      "subtypes": [
+        "Variable star"
+      ],
+      "known_planets": 0,
+      "simbadId": "TWA 22",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "V*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -39228,6 +40649,25 @@
       ],
       "planetHosts": []
     },
+    "cns5-2611": {
+      "subtypes": [
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  465-84",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "V*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-2612": {
       "subtypes": [],
       "known_planets": 0,
@@ -39380,6 +40820,21 @@
         "*",
         "BD*",
         "MIR"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2626": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "WT 1827",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -39561,6 +41016,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-2641": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "HD  93380B",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2642": {
       "subtypes": [
         "Main-sequence"
@@ -39659,6 +41127,21 @@
         "*",
         "MIR",
         "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2654": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 119-36",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -39832,6 +41315,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-2667": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 163-21",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-2668": {
       "subtypes": [],
       "known_planets": 0,
@@ -39956,6 +41454,19 @@
       "simbadId": "BD+70   639",
       "sourceTypes": [
         "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2679": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "UCAC4 173-060507",
+      "sourceTypes": [
+        "*",
+        "**",
         "MIR",
         "NIR",
         "PM*"
@@ -41870,6 +43381,24 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-2825": {
+      "subtypes": [
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "*  88 Leo",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "UV"
       ],
       "planetHosts": []
     },
@@ -43967,6 +45496,18 @@
       ],
       "planetHosts": []
     },
+    "cns5-3006": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "RX J1214.1-2345B",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-3007": {
       "subtypes": [
         "Rotating variable",
@@ -44693,6 +46234,26 @@
       ],
       "planetHosts": []
     },
+    "cns5-3066": {
+      "subtypes": [
+        "Eruptive variable",
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Wolf  414",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "V*"
+      ],
+      "planetHosts": []
+    },
     "cns5-3067": {
       "subtypes": [
         "Eruptive variable",
@@ -44794,6 +46355,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-3076": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "SCR J1230-3411",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-3079": {
       "subtypes": [],
       "known_planets": 0,
@@ -44846,6 +46420,19 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3084": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "ULAS J123146.99+084725.8",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "NIR"
       ],
       "planetHosts": []
     },
@@ -44965,6 +46552,37 @@
         "PM*",
         "Ro*",
         "UV"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3099": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  495-189",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3100": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 109524",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*"
       ],
       "planetHosts": []
     },
@@ -45191,6 +46809,25 @@
         "GJ 480"
       ]
     },
+    "cns5-3121": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 123-49",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-3122": {
       "subtypes": [
         "L-type"
@@ -45368,6 +47005,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-3134": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J124138.41-820051.9",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-3135": {
       "subtypes": [
         "Variable star",
@@ -45506,6 +47156,23 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3144": {
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 110833",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -46198,6 +47865,23 @@
         "BD*",
         "MIR",
         "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3200": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 112758",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*"
       ],
       "planetHosts": []
     },
@@ -46913,6 +48597,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-3258": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  497-33",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-3260": {
       "subtypes": [],
       "known_planets": 0,
@@ -47184,6 +48883,23 @@
         "Opt",
         "PM*",
         "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3280": {
+      "subtypes": [
+        "Variable star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 115953",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "NIR",
+        "V*",
         "X"
       ],
       "planetHosts": []
@@ -47829,6 +49545,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-3333": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  323-169",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-3334": {
       "subtypes": [
         "Eruptive variable",
@@ -48087,6 +49818,18 @@
       ],
       "planetHosts": []
     },
+    "cns5-3354": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "2MASS J13355969+4021459",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "NIR",
+        "Opt"
+      ],
+      "planetHosts": []
+    },
     "cns5-3355": {
       "subtypes": [
         "Rotating variable"
@@ -48277,6 +50020,22 @@
       ],
       "planetHosts": []
     },
+    "cns5-3371": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BD+46  1889",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "cns5-3372": {
       "subtypes": [],
       "known_planets": 0,
@@ -48435,6 +50194,24 @@
         "PM*",
         "WD*",
         "WD?"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3388": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  798-25",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -49049,6 +50826,21 @@
         "UV",
         "WD*",
         "WD?"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3438": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BD+13  2721",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -49822,6 +51614,20 @@
       ],
       "planetHosts": []
     },
+    "cns5-3501": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J141127.88-481151.5",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-3502": {
       "subtypes": [
         "Main-sequence"
@@ -49835,6 +51641,19 @@
         "NIR",
         "PM*",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3503": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "WT 460",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -52092,6 +53911,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-3676": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "G 224-31",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-3677": {
       "subtypes": [],
       "known_planets": 0,
@@ -53057,12 +54889,47 @@
       ],
       "planetHosts": []
     },
+    "cns5-3757": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 179-20",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-3758": {
       "subtypes": [],
       "known_planets": 0,
       "simbadId": "UCAC4 255-076386",
       "sourceTypes": [
         "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3759": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 135204",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
         "MIR",
         "NIR",
         "PM*"
@@ -53270,6 +55137,21 @@
         "*",
         "BD*",
         "MIR"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3778": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 152-8",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -53809,6 +55691,22 @@
       ],
       "planetHosts": []
     },
+    "cns5-3816": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "RX J1529.0+4646",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-3817": {
       "subtypes": [
         "Main-sequence"
@@ -53853,13 +55751,20 @@
       ],
       "planetHosts": []
     },
-    "cns5-3820": {
-      "subtypes": [],
+    "cns5-3821": {
+      "subtypes": [
+        "Rotating variable",
+        "Main-sequence"
+      ],
       "known_planets": 0,
-      "simbadId": "Gaia DR3 6013647666939138688",
+      "simbadId": "G 179-33",
       "sourceTypes": [
         "*",
-        "WD?"
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*"
       ],
       "planetHosts": []
     },
@@ -53986,6 +55891,19 @@
         "NIR",
         "PM*",
         "Ro*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3832": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J153347.47+175307.9",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
       ],
       "planetHosts": []
     },
@@ -54271,6 +56189,19 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3855": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J153859.39+482659.1",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "NIR"
       ],
       "planetHosts": []
     },
@@ -54745,6 +56676,22 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-3896": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 179-57",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
       ],
       "planetHosts": []
     },
@@ -56339,6 +58286,21 @@
       "gcvs": "V2578 Oph: BY",
       "planetHosts": []
     },
+    "cns5-4018": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "2MASS J16242470-1937080",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR",
+        "NIR",
+        "Opt"
+      ],
+      "planetHosts": []
+    },
     "cns5-4019": {
       "subtypes": [
         "Main-sequence"
@@ -56593,6 +58555,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-4042": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 153-57",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-4044": {
       "subtypes": [
         "T-type"
@@ -56677,6 +58654,24 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4050": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Variable star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 148704",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "SB*",
+        "V*"
       ],
       "planetHosts": []
     },
@@ -57193,6 +59188,19 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4089": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J163932.74+184049.0",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
       ],
       "planetHosts": []
     },
@@ -59262,6 +61270,23 @@
       ],
       "planetHosts": []
     },
+    "cns5-4249": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  447-38",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-4250": {
       "subtypes": [],
       "known_planets": 0,
@@ -60246,6 +62271,24 @@
       ],
       "planetHosts": []
     },
+    "cns5-4333": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  388-55",
+      "sourceTypes": [
+        "*",
+        "**",
+        "BD*",
+        "LM*",
+        "MIR",
+        "NIR",
+        "Opt",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-4335": {
       "subtypes": [
         "Main-sequence"
@@ -60533,16 +62576,6 @@
       ],
       "planetHosts": []
     },
-    "cns5-4361": {
-      "subtypes": [],
-      "known_planets": 0,
-      "simbadId": "Gaia DR3 4118195139455558016",
-      "sourceTypes": [
-        "*",
-        "PM*"
-      ],
-      "planetHosts": []
-    },
     "cns5-4362": {
       "subtypes": [],
       "known_planets": 0,
@@ -60767,6 +62800,23 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4379": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 140-9",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
       ],
       "planetHosts": []
     },
@@ -61301,6 +63351,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-4425": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J175328.50-590447.5",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-4427": {
       "subtypes": [
         "L-type"
@@ -61672,16 +63735,6 @@
         "*",
         "MIR",
         "NIR",
-        "PM*"
-      ],
-      "planetHosts": []
-    },
-    "cns5-4456": {
-      "subtypes": [],
-      "known_planets": 0,
-      "simbadId": "Gaia DR3 4062783361232757632",
-      "sourceTypes": [
-        "*",
         "PM*"
       ],
       "planetHosts": []
@@ -62679,6 +64732,19 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4530": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J181849.69-470146.4",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
       ],
       "planetHosts": []
     },
@@ -63702,12 +65768,17 @@
       ],
       "planetHosts": []
     },
-    "cns5-4613": {
+    "cns5-4611": {
       "subtypes": [],
       "known_planets": 0,
-      "simbadId": "Gaia DR3 4479498508613790464",
+      "simbadId": "G 155-29",
       "sourceTypes": [
-        "*"
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
       ],
       "planetHosts": []
     },
@@ -64235,6 +66306,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-4660": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  923-15",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-4661": {
       "subtypes": [
         "Low-mass star candidate"
@@ -64327,6 +66413,21 @@
         "NIR",
         "PM*",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4668": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "SCR J1848-6855",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -65067,6 +67168,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-4727": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J190005.75-310811.2",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-4728": {
       "subtypes": [
         "Variable star"
@@ -65373,6 +67487,21 @@
         "TOI-1450 A"
       ]
     },
+    "cns5-4752": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 207-16",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-4753": {
       "subtypes": [
         "Rotating variable",
@@ -65500,6 +67629,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-4762": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 178445",
+      "sourceTypes": [
+        "*",
+        "NIR",
+        "PM*",
+        "SB*"
+      ],
+      "planetHosts": []
+    },
     "cns5-4763": {
       "subtypes": [
         "BY Draconis variable"
@@ -65517,6 +67661,20 @@
         "X"
       ],
       "gcvs": "MV Dra: BY",
+      "planetHosts": []
+    },
+    "cns5-4764": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Wolf 1062",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "cns5-4765": {
@@ -65598,6 +67756,20 @@
       ],
       "planetHosts": []
     },
+    "cns5-4771": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  491-42",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-4772": {
       "subtypes": [
         "Eruptive variable",
@@ -65668,6 +67840,21 @@
       "sourceTypes": [
         "*",
         "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4778": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 179930",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
         "NIR",
         "PM*"
       ],
@@ -66266,6 +68453,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-4825": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J192636.25-342954.6",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-4826": {
       "subtypes": [
         "Eruptive variable",
@@ -66393,6 +68593,19 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4837": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J193054.64-205949.1",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
       ],
       "planetHosts": []
     },
@@ -66752,6 +68965,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-4864": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISENF J193656.08+040801.2",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-4865": {
       "subtypes": [],
       "known_planets": 0,
@@ -66886,6 +69112,20 @@
       "sourceTypes": [
         "*",
         "**",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4877": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "*  16 Cyg A",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
         "PM*"
       ],
       "planetHosts": []
@@ -67052,6 +69292,19 @@
         "*",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-4893": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  869-26",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -68595,6 +70848,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-5012": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J201146.45-481259.7",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-5013": {
       "subtypes": [
         "T-type"
@@ -68853,6 +71119,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-5032": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J201748.72-342102.5",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-5033": {
       "subtypes": [
         "T-type"
@@ -68945,6 +71224,20 @@
       "sourceTypes": [
         "*",
         "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5040": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-52  9466",
+      "sourceTypes": [
+        "*",
+        "**",
         "NIR",
         "PM*"
       ],
@@ -69255,6 +71548,20 @@
       "gcvs": "HU Del: UV",
       "planetHosts": []
     },
+    "cns5-5065": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J20300+0023",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-5067": {
       "subtypes": [
         "Main-sequence"
@@ -69299,6 +71606,21 @@
         "UV",
         "WD*",
         "WD?"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5070": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross  188",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
       ],
       "planetHosts": []
     },
@@ -69896,6 +72218,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-5120": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 352860",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-5121": {
       "subtypes": [
         "Main-sequence"
@@ -70296,6 +72633,22 @@
       ],
       "planetHosts": []
     },
+    "cns5-5155": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 262-29",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "cns5-5157": {
       "subtypes": [],
       "known_planets": 0,
@@ -70582,6 +72935,28 @@
       ],
       "planetHosts": []
     },
+    "cns5-5179": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Flare star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross  193",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "V*",
+        "X"
+      ],
+      "gcvs": "FR Aqr: UV",
+      "planetHosts": []
+    },
     "cns5-5180": {
       "subtypes": [
         "Rotating variable"
@@ -70775,6 +73150,23 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5193": {
+      "subtypes": [
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 187-13",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*"
       ],
       "planetHosts": []
     },
@@ -71501,6 +73893,20 @@
       ],
       "planetHosts": []
     },
+    "cns5-5257": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  117-123",
+      "sourceTypes": [
+        "*",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "cns5-5258": {
       "subtypes": [
         "Main-sequence"
@@ -71978,6 +74384,27 @@
       ],
       "planetHosts": []
     },
+    "cns5-5302": {
+      "subtypes": [
+        "Rotating variable",
+        "BY Draconis variable candidate",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Wolf  922",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "V*",
+        "X"
+      ],
+      "gcvs": "BB Cap: BY:",
+      "planetHosts": []
+    },
     "cns5-5303": {
       "subtypes": [
         "Main-sequence"
@@ -72390,6 +74817,22 @@
       ],
       "planetHosts": []
     },
+    "cns5-5338": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 188-14",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "cns5-5339": {
       "subtypes": [
         "Main-sequence"
@@ -72685,6 +75128,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-5363": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "HD 206804",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-5364": {
       "subtypes": [
         "T-type"
@@ -72903,6 +75361,28 @@
         "PM*",
         "Ro*"
       ],
+      "planetHosts": []
+    },
+    "cns5-5380": {
+      "subtypes": [
+        "Rotating variable",
+        "Flare star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "CD-72  1700",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "UV",
+        "V*",
+        "X"
+      ],
+      "gcvs": "AY Ind: UV",
       "planetHosts": []
     },
     "cns5-5381": {
@@ -73629,6 +76109,22 @@
       "gcvs": "V0374 Peg: UV",
       "planetHosts": []
     },
+    "cns5-5441": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross  265",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "cns5-5442": {
       "subtypes": [],
       "known_planets": 0,
@@ -73711,6 +76207,22 @@
         "NIR",
         "PM*",
         "UV"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5450": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J22035+0340",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
       ],
       "planetHosts": []
     },
@@ -74108,6 +76620,19 @@
         "NIR",
         "PM*",
         "UV"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5488": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J221140.52-475826.5",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
       ],
       "planetHosts": []
     },
@@ -74853,6 +77378,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-5541": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "HD 212168B",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-5543": {
       "subtypes": [
         "Eruptive variable",
@@ -75377,6 +77915,25 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5585": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  119-21",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
       ],
       "planetHosts": []
     },
@@ -76533,6 +79090,19 @@
       ],
       "planetHosts": []
     },
+    "cns5-5681": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J230228.68-713441.6",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-5682": {
       "subtypes": [
         "Rotating variable",
@@ -77674,6 +80244,21 @@
       ],
       "planetHosts": []
     },
+    "cns5-5775": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J23261+1700",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "cns5-5776": {
       "subtypes": [
         "Variable star",
@@ -77796,6 +80381,25 @@
       "gcvs": "ZZ Psc: ZZA",
       "planetHosts": []
     },
+    "cns5-5787": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 190-27",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "cns5-5788": {
       "subtypes": [
         "Eruptive variable",
@@ -77909,6 +80513,20 @@
       "sourceTypes": [
         "*",
         "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5796": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  462-52",
+      "sourceTypes": [
+        "*",
+        "**",
         "NIR",
         "PM*"
       ],
@@ -78092,6 +80710,24 @@
         "UV"
       ],
       "planetHosts": []
+    },
+    "cns5-5809": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 1,
+      "simbadId": "BD+00  5017",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": [
+        "GJ 900 A"
+      ]
     },
     "cns5-5810": {
       "subtypes": [],
@@ -79286,6 +81922,26 @@
       ],
       "planetHosts": []
     },
+    "cns5-5915": {
+      "subtypes": [
+        "Eruptive variable",
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  704-15",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
     "cns5-5916": {
       "subtypes": [
         "Main-sequence"
@@ -79328,6 +81984,25 @@
         "NIR",
         "PM*",
         "SB*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5921": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Variable star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "BD+45  4378",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "V*"
       ],
       "planetHosts": []
     },
@@ -79400,6 +82075,30 @@
       ],
       "planetHosts": []
     },
+    "cns5-5927": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "L  433-153",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cns5-5928": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "HD 224660A",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
     "cns5-5929": {
       "subtypes": [
         "Main-sequence"
@@ -79440,6 +82139,109 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "crescent-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "cwise-j105512-11p544328-3": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "CWISE J105512.11+544328.3",
+      "sourceTypes": [
+        "BD*",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
+    "cwise-j144606-58-231719-0": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISE J144606.58-231719.0",
+      "sourceTypes": [
+        "BD?",
+        "MIR",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cwise-j181125-34p665806-4": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISE J181125.34+665806.4",
+      "sourceTypes": [
+        "BD?",
+        "LM*",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
+    "cwisep-j093852-89p063440-6": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J093852.89+063440.6",
+      "sourceTypes": [
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cwisep-j094005-50p523359-2": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J094005.50+523359.2",
+      "sourceTypes": [
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cwisep-j104756-81p545741-6": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J104756.81+545741.6",
+      "sourceTypes": [
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cwisep-j223022-60p254907-5": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J223022.60+254907.5",
+      "sourceTypes": [
+        "BD?",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "cwisep-j225628-97p400227-3": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "CWISEP J225628.97+400227.3",
+      "sourceTypes": [
+        "BD?",
+        "NIR"
+      ],
       "planetHosts": []
     },
     "cxou-j061705": {
@@ -79507,6 +82309,26 @@
       "gcvs": "V1357 Cyg: ELL+XF",
       "planetHosts": []
     },
+    "cygnus-x-3": {
+      "subtypes": [
+        "High-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": "V* V1521 Cyg",
+      "sourceTypes": [],
+      "gcvs": "V1521 Cyg: X",
+      "planetHosts": []
+    },
+    "cygnus-x-3-b": {
+      "subtypes": [
+        "Wolf–Rayet"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V1521 Cyg: X",
+      "planetHosts": []
+    },
     "d-cen-a": {
       "subtypes": [],
       "known_planets": 0,
@@ -79525,6 +82347,29 @@
         "*",
         "**"
       ],
+      "planetHosts": []
+    },
+    "dg-cvn": {
+      "subtypes": [
+        "Flare star",
+        "BY Draconis variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "V* DG CVn",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "NIR",
+        "Opt",
+        "PM*",
+        "Rad",
+        "UV",
+        "V*",
+        "X"
+      ],
+      "gcvs": "DG CVn: UV+BY",
       "planetHosts": []
     },
     "draco-dwarf-galaxy": {
@@ -79905,6 +82750,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "egg-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "epsilon-eridani": {
       "subtypes": [
         "BY Draconis variable",
@@ -79928,6 +82780,20 @@
       "planetHosts": [
         "eps Eri"
       ]
+    },
+    "eta-carinae-a": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "eta-carinae-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
     },
     "eta-ori-a": {
       "subtypes": [
@@ -81044,6 +83910,439 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "g-100-50": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 100-50",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-107-70": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "G 107-70",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "WD*"
+      ],
+      "planetHosts": []
+    },
+    "g-125-35": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 125-35",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-13-33": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  13-33",
+      "sourceTypes": [
+        "*",
+        "**",
+        "LM*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-134-1": {
+      "subtypes": [
+        "Spectroscopic binary",
+        "Variable star",
+        "Eclipsing binary candidate",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 134-1",
+      "sourceTypes": [
+        "*",
+        "**",
+        "EB?",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "V*"
+      ],
+      "gcvs": "V0374 And: E:",
+      "planetHosts": []
+    },
+    "g-139-12": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 139-12",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-139-3": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 139-3",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
+    "g-144-50": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 144-50",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-146-35": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 146-35",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-153-36": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "G 153-36",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-165-61": {
+      "subtypes": [
+        "Eruptive variable",
+        "Low-mass star",
+        "Spectroscopic binary"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 165-61",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "LM*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "SB*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-167-54": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 167-54",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-172-1": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 172-1",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-172-13": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 172-13",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-188-19": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "G 188-19",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-19-15": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  19-15",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-195-55": {
+      "subtypes": [
+        "Low-mass star",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 195-55",
+      "sourceTypes": [
+        "*",
+        "**",
+        "LM*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-209-36": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 209-36",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-224-57": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 224-57",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-248-32": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 248-32",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-253-21": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 253-21",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-273-130": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G 273-130",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-28-46": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  28-46",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "g-34-23": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  34-23",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "Opt",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-56-11": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  56-11",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "g-62-28": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  62-28",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "UV"
+      ],
+      "planetHosts": []
+    },
+    "g-96-45": {
+      "subtypes": [
+        "Eruptive variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "G  96-45",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "g1-9p0-3": {
       "subtypes": [],
       "known_planets": null,
@@ -81947,6 +85246,15 @@
       ],
       "planetHosts": []
     },
+    "hd-117939": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": "HD 117939",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "hd-118623a": {
       "subtypes": [
         "Giant"
@@ -82113,6 +85421,15 @@
       ],
       "planetHosts": []
     },
+    "hd-129357": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": "HD 129357",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "hd-129926a": {
       "subtypes": [
         "Main-sequence"
@@ -82137,6 +85454,13 @@
       ],
       "planetHosts": []
     },
+    "hd-133600": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "HD 133600",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "hd-137919a": {
       "subtypes": [],
       "known_planets": 0,
@@ -82147,6 +85471,13 @@
         "MIR",
         "NIR"
       ],
+      "planetHosts": []
+    },
+    "hd-138573": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "HD 138573",
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hd-139891": {
@@ -82234,6 +85565,15 @@
         "*",
         "**"
       ],
+      "planetHosts": []
+    },
+    "hd-143436": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": "HD 143436",
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hd-144069": {
@@ -82359,6 +85699,15 @@
         "*",
         "**"
       ],
+      "planetHosts": []
+    },
+    "hd-150248": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": "HD 150248",
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hd-15089a": {
@@ -82741,6 +86090,15 @@
       "gcvs": "R Cyg: M",
       "planetHosts": []
     },
+    "hd-186302": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": "HD 186302",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "hd-186957a": {
       "subtypes": [],
       "known_planets": 0,
@@ -82846,6 +86204,13 @@
         "*",
         "**"
       ],
+      "planetHosts": []
+    },
+    "hd-195034": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "HD 195034",
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hd-195325a": {
@@ -84371,6 +87736,17 @@
         "**"
       ],
       "planetHosts": []
+    },
+    "hd-98649": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 1,
+      "simbadId": "HD  98649",
+      "sourceTypes": [],
+      "planetHosts": [
+        "HD 98649"
+      ]
     },
     "hd-98718a": {
       "subtypes": [],
@@ -87073,6 +90449,15 @@
         "UV",
         "X"
       ],
+      "planetHosts": []
+    },
+    "hip-102152": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": "HD 197027",
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hip-102155": {
@@ -104974,6 +108359,15 @@
         "UV",
         "blu"
       ],
+      "planetHosts": []
+    },
+    "hip-11915": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": "HD  16008",
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hip-11918": {
@@ -162393,6 +165787,13 @@
       ],
       "planetHosts": []
     },
+    "hip-56948": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "HD 101364",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "hip-56961": {
       "subtypes": [],
       "known_planets": 0,
@@ -211853,6 +215254,20 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "homunculus-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "hourglass-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "hr-1704": {
       "subtypes": [
         "Giant"
@@ -212302,6 +215717,20 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "iras-21500p5903": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "IRAS 21500+5903",
+      "sourceTypes": [
+        "*",
+        "**",
+        "IR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "iris-nebula": {
       "subtypes": [
         "Variable star"
@@ -212353,11 +215782,76 @@
       ],
       "planetHosts": []
     },
+    "kepler-452": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 1,
+      "simbadId": "Kepler-452",
+      "sourceTypes": [],
+      "planetHosts": [
+        "Kepler-452"
+      ]
+    },
     "keplers-supernova-remnant": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "l-159-126": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "L  159-126",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "l-18-22": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L   18-22",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "l-225-57": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "L  225-57",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "l-358-24": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "L  358-24",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "lacaille-9352": {
@@ -215608,6 +219102,187 @@
       ],
       "planetHosts": []
     },
+    "lp-119-15": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  119-15",
+      "sourceTypes": [
+        "*",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-162-47": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  162-47",
+      "sourceTypes": [
+        "*",
+        "**",
+        "LM*",
+        "MIR",
+        "NIR",
+        "Opt",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-197-48": {
+      "subtypes": [
+        "Eruptive variable"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  197-48",
+      "sourceTypes": [
+        "*",
+        "**",
+        "Er*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-259-45": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  259-45",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-359-186": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  359-186",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-728-23": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  728-23",
+      "sourceTypes": [
+        "*",
+        "LM*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-728-70": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  728-70",
+      "sourceTypes": [
+        "*",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-796-1": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  796-1",
+      "sourceTypes": [
+        "*",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "lp-846-7": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  846-7",
+      "sourceTypes": [
+        "*",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-848-50": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LP  848-50",
+      "sourceTypes": [
+        "*",
+        "IR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-864-14": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  864-14",
+      "sourceTypes": [
+        "*",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "lp-993-116": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "LP  993-116",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "ls-5039": {
+      "subtypes": [
+        "High-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": "V* V479 Sct",
+      "sourceTypes": [],
+      "gcvs": "V0479 Sct: XJ:",
+      "planetHosts": []
+    },
+    "ls-5039-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V0479 Sct: XJ:",
+      "planetHosts": []
+    },
     "ls-i-61-303": {
       "subtypes": [
         "High-mass X-ray binary"
@@ -215636,6 +219311,34 @@
       "simbadId": null,
       "sourceTypes": [],
       "gcvs": "V0615 Cas: X",
+      "planetHosts": []
+    },
+    "lspm-j0754p0832": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LSPM J0754+0832",
+      "sourceTypes": [
+        "*",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "lsr-j1809-0219": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "LSR J1809-0219",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "luhman-16-a": {
@@ -215700,6 +219403,13 @@
         "V*"
       ],
       "gcvs": "UV Cet: UV",
+      "planetHosts": []
+    },
+    "m1-67": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "maxi-j1820p070": {
@@ -215929,6 +219639,13 @@
       ],
       "planetHosts": []
     },
+    "ngc-2392": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ngc-3532": {
       "subtypes": [],
       "known_planets": null,
@@ -216085,6 +219802,13 @@
       ],
       "planetHosts": []
     },
+    "pistol-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "pistol-star": {
       "subtypes": [],
       "known_planets": null,
@@ -216105,6 +219829,85 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "pm-j01344p6426-e": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "pm-j02133p3648c": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J02133+3648C",
+      "sourceTypes": [
+        "BD*",
+        "IR",
+        "Opt",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "pm-j07119p7721": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J07119+7721",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "pm-j08449-0637": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J08449-0637",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "Opt",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "pm-j10068-1246": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J10068-1246",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "pm-j14171p0851": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "PM J14171+0851",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "proxima-centauri": {
@@ -220629,6 +224432,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "red-rectangle-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "rigel-ba": {
       "subtypes": [
         "Main-sequence"
@@ -220649,6 +224459,13 @@
       "subtypes": [
         "Main-sequence"
       ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "ring-nebula": {
+      "subtypes": [],
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
@@ -220706,6 +224523,22 @@
       "gcvs": "V1216 Sgr: UV",
       "planetHosts": []
     },
+    "ross-19b": {
+      "subtypes": [
+        "Low-mass star",
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross   19B",
+      "sourceTypes": [
+        "*",
+        "BD?",
+        "LM*",
+        "MIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
     "ross-248": {
       "subtypes": [
         "BY Draconis variable",
@@ -220726,6 +224559,23 @@
         "X"
       ],
       "gcvs": "HH And: BY",
+      "planetHosts": []
+    },
+    "ross-28": {
+      "subtypes": [
+        "Rotating variable",
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "Ross   28",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "Ro*"
+      ],
       "planetHosts": []
     },
     "ross-458-b": {
@@ -220764,6 +224614,38 @@
       ],
       "planetHosts": []
     },
+    "rx-j0630-9-0011": {
+      "subtypes": [
+        "Variable star"
+      ],
+      "known_planets": 0,
+      "simbadId": "RX J0630.9-0011",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*",
+        "V*",
+        "X"
+      ],
+      "planetHosts": []
+    },
+    "rx-j0828-6p6602": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "RX J0828.6+6602",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
+      "planetHosts": []
+    },
     "rx-j1605": {
       "subtypes": [],
       "known_planets": 0,
@@ -220782,6 +224664,22 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "rx-j2155-3p5938": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 0,
+      "simbadId": "RX J2155.3+5938",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*",
+        "X"
+      ],
       "planetHosts": []
     },
     "s2": {
@@ -220866,6 +224764,19 @@
       "simbadId": null,
       "sourceTypes": [],
       "gcvs": "V0818 Sco: XI",
+      "planetHosts": []
+    },
+    "scr-j1546-5534": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "SCR J1546-5534",
+      "sourceTypes": [
+        "*",
+        "**",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "sculptor-dwarf-galaxy": {
@@ -221026,6 +224937,22 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "sher-25": {
+      "subtypes": [
+        "Supergiant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "sher-25-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "sigma-cas-a": {
       "subtypes": [],
       "known_planets": 0,
@@ -221041,6 +224968,19 @@
       "known_planets": null,
       "simbadId": "LBN 180.05-01.66",
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "sips-j1452-3458": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "SIPS J1452-3458",
+      "sourceTypes": [
+        "*",
+        "IR",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "sirius-a": {
@@ -221105,6 +225045,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "southern-crab-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ss-433": {
       "subtypes": [
         "High-mass X-ray binary"
@@ -221137,6 +225084,13 @@
       "subtypes": [],
       "known_planets": null,
       "simbadId": "Cl* Stephenson    2    DFK       1",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "stingray-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
       "sourceTypes": [],
       "planetHosts": []
     },
@@ -221182,6 +225136,13 @@
       "subtypes": [],
       "known_planets": null,
       "simbadId": "Cl Terzan    5",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "thors-helmet": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
       "sourceTypes": [],
       "planetHosts": []
     },
@@ -221319,11 +225280,90 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "twin-jet-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "tyc-6514-1745-1": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "TYC 6514-1745-1",
+      "sourceTypes": [
+        "*",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
     "tychos-supernova-remnant": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "ucac4-193-121637": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "UCAC4 193-121637",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "upm-j0151p4652": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "UPM J0151+4652",
+      "sourceTypes": [
+        "*",
+        "LM*",
+        "MIR",
+        "NIR",
+        "Opt"
+      ],
+      "planetHosts": []
+    },
+    "upm-j0402-0242a": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "UPM J0402-0242A",
+      "sourceTypes": [
+        "*",
+        "**",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "upm-j1951-3100": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "UPM J1951-3100",
+      "sourceTypes": [
+        "*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "upm-j2014p3943": {
+      "subtypes": [],
+      "known_planets": 0,
+      "simbadId": "UPM J2014+3943",
+      "sourceTypes": [
+        "*",
+        "NIR",
+        "PM*"
+      ],
       "planetHosts": []
     },
     "upsilon-gru-a": {
@@ -221392,6 +225432,23 @@
       "planetHosts": []
     },
     "v404-cygni-c": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "v838-monocerotis": {
+      "subtypes": [
+        "Nova"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V0838 Mon: NC",
+      "planetHosts": []
+    },
+    "v838-monocerotis-light-echo": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -221680,6 +225737,17 @@
       "gcvs": "GP Vel: E+ACYG+XP",
       "planetHosts": []
     },
+    "vvv-j165507-19-421755-5": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "VVV J165507.19-421755.5",
+      "sourceTypes": [
+        "BD*"
+      ],
+      "planetHosts": []
+    },
     "vy-canis-majoris": {
       "subtypes": [
         "Semiregular variable"
@@ -221767,6 +225835,109 @@
       ],
       "planetHosts": []
     },
+    "wise-j023842-60-133208-2": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J023842.60-133208.2",
+      "sourceTypes": [
+        "BD?",
+        "MIR",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "wise-j040235-40-265144-5": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J040235.40-265144.5",
+      "sourceTypes": [
+        "BD?",
+        "MIR",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "wise-j083011-97p283716-6": {
+      "subtypes": [
+        "Y-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J083011.97+283716.6",
+      "sourceTypes": [
+        "BD?",
+        "MIR",
+        "NIR"
+      ],
+      "planetHosts": []
+    },
+    "wise-j181006-21-101000-3": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J181006.21-101000.3",
+      "sourceTypes": [
+        "BD*",
+        "LM*",
+        "MIR",
+        "NIR",
+        "PM*"
+      ],
+      "planetHosts": []
+    },
+    "wise-j184803-54-143232-3": {
+      "subtypes": [
+        "Low-mass star"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J184803.54-143232.3",
+      "sourceTypes": [
+        "BD?",
+        "LM*",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
+    "wise-j201833-63-141720-7": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J201833.63-141720.7",
+      "sourceTypes": [
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
+    "wise-j211456-82-180519-3": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISE J211456.82-180519.3",
+      "sourceTypes": [
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
+    "wisea-j153429-75-104303-3": {
+      "subtypes": [
+        "T-type"
+      ],
+      "known_planets": 0,
+      "simbadId": "WISEA J153429.75-104303.3",
+      "sourceTypes": [
+        "BD?",
+        "MIR"
+      ],
+      "planetHosts": []
+    },
     "witch-head-nebula": {
       "subtypes": [],
       "known_planets": null,
@@ -221828,6 +225999,31 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "wr-104-pinwheel": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "wr-124": {
+      "subtypes": [
+        "Wolf–Rayet"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "wr-136": {
+      "subtypes": [
+        "Wolf–Rayet"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "wr-140-a": {
       "subtypes": [
         "Wolf–Rayet"
@@ -221840,6 +226036,15 @@
     },
     "wr-140-b": {
       "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "wr-7": {
+      "subtypes": [
+        "Wolf–Rayet"
+      ],
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
@@ -221928,6 +226133,17 @@
       "sourceTypes": [],
       "gcvs": "KV UMa: XND",
       "planetHosts": []
+    },
+    "ybp-1194": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 1,
+      "simbadId": "Cl* NGC 2682    YBP    1194",
+      "sourceTypes": [],
+      "planetHosts": [
+        "NGC 2682 YBP 1194"
+      ]
     },
     "zeta-herculis-b": {
       "subtypes": [],

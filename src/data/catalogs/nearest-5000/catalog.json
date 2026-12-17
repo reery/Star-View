@@ -1,11 +1,11 @@
 {
-  "cutoffPolicy": "Extends nearest-1000 unchanged and stores only additional rows. Applies its exclusions (SIMBAD ** aggregates, BD? candidates, reviewed membership exclusions) and ranks the remaining corrected CNS5 objects by nominal J2000 distance then stable ID. Objects curated by another catalog keep that record and ID. Rank 4000 is LP 772-31 at 24.159723369060 pc; next is RX J1943.4-3722 at 24.159923572877 pc.",
-  "description": "Nearest-1000 release plus the next 4000 individual stellar/substellar objects from corrected CNS5 with exact SIMBAD, Gaia DR3, 2MASS and literature enrichment.",
+  "cutoffPolicy": "Extends nearest-1000 unchanged and stores only additional rows. Applies its exclusions (SIMBAD ** aggregates, BD? candidates, reviewed membership exclusions) and ranks the remaining corrected CNS5 objects by nominal J2000 distance then stable ID. Objects curated by another catalog keep that record and ID. Rank 3997 is LP 772-31 at 24.159723369060 pc; next is RX J1943.4-3722 at 24.159923572877 pc.",
+  "description": "Nearest-1000 release plus the next 3997 individual stellar/substellar objects from corrected CNS5 and 197 reviewed nearby objects that import skipped, with exact SIMBAD, Gaia DR3, 2MASS and literature enrichment.",
   "epoch": 2000,
   "extends": "nearest-1000",
   "id": "nearest-5000",
   "label": "Nearest 5000 + companions",
-  "objectCount": 5037,
+  "objectCount": 5291,
   "schemaVersion": 1,
   "snapshot": "J2000.0; CNS5 corrected 2023-12-13; SIMBAD, Gaia DR3, 2MASS and VizieR TAP frozen 2026-10-25; source-defined snapshot, not a completeness claim.",
   "sources": [

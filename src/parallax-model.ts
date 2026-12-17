@@ -5,6 +5,7 @@ import { STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
 export const jumpOf = (lightYears: number) => 2000 * LIGHT_YEARS_PER_PARSEC / lightYears
 /** The same formula backwards: the distance that makes a star jump this far. */
 export const distanceOf = jumpOf
+export const MAS_IN_RADIANS = Math.PI / (180 * 3_600_000)
 
 export interface ParallaxStar {
   id: string
@@ -21,14 +22,10 @@ export interface ParallaxStar {
   pulsar?: boolean
 }
 
-/** From an easy jump to one too small to measure by hand. The values repeat the catalogs’ so the tool need not load them; a test compares both. */
-export const PARALLAX_STARS: readonly (ParallaxStar & { catalog: string })[] = [
-  { catalog: 'nearest-100', id: 'sirius-a', name: 'Sirius', parallaxMas: 380.6693, errorMas: 0.0284, ra: 101.287, dec: -16.716, color: '#cfe2ff', radiusSolar: 1.7144, magnitude: -1.47 },
-  { catalog: 'nearest-100', id: 'proxima-centauri', name: 'Proxima Centauri', parallaxMas: 768.0851, errorMas: 0.0102, ra: 217.392, dec: -62.676, color: '#ffb08a', radiusSolar: 0.1504, magnitude: 11.1 },
-  { catalog: 'nearest-1000', id: 'cns5-4607', name: 'Vega', parallaxMas: 130.23, errorMas: 0.36, ra: 279.235, dec: 38.784, color: '#dfe9ff', radiusSolar: 2.7095, magnitude: 0.03 },
-  { catalog: 'western-constellation-stars', id: 'hip-21421', name: 'Aldebaran', parallaxMas: 48.94, errorMas: 0.77, ra: 68.98, dec: 16.509, color: '#ffc58f', radiusSolar: 44.2, magnitude: 0.86 },
-  { catalog: 'western-constellation-stars', id: 'hip-27989', name: 'Betelgeuse', parallaxMas: 6.55, errorMas: 0.83, ra: 88.793, dec: 7.407, color: '#ffb27d', radiusSolar: 674.7501, magnitude: 0.42 },
-]
+/** Where the lesson begins when nothing is selected. */
+export const SIRIUS = { catalog: 'nearest-100', id: 'sirius-a' } as const
+/** The star New Horizons photographed. The values repeat the catalog’s so the tool need not load it; a test compares both. */
+export const PROXIMA = { name: 'Proxima Centauri', parallaxMas: 768.0851, color: '#ffb08a' } as const
 
 /** The selected object as the tool measures it, or why it cannot. Its details must be loaded. */
 export function parallaxSubject(star: Star): ParallaxStar | string {
@@ -41,7 +38,7 @@ export function parallaxSubject(star: Star): ParallaxStar | string {
   const raw = star.raw_astrometry, position = raw ?? star.sky_position
   const parallaxMas = 1000 / parsecs
   return {
-    id: star.id, name: star.name, parallaxMas,
+    id: star.id, name: star.name === 'Sirius A' ? 'Sirius' : star.name, parallaxMas,
     // A distance adopted from another method has its own error, which this one does not describe.
     errorMas: raw?.parallax_error_mas && Math.abs(raw.parallax_mas / parallaxMas - 1) < 0.02 ? raw.parallax_error_mas : null,
     ra: position?.ra_deg ?? 0, dec: position?.dec_deg ?? 0, color: starDisplayColor(star).getStyle(),
@@ -84,10 +81,10 @@ export function telescopeError(star: ParallaxStar, telescope: TelescopeId): numb
 export const isGiantProblem = (star: ParallaxStar) => wander(star) > 0
 
 /** How far away a 1 euro coin (23.25 mm) looks as wide as this angle. */
-export const coinDistanceKm = (mas: number) => 0.02325 / (mas * Math.PI / (180 * 3_600_000)) / 1000
+export const coinDistanceKm = (mas: number) => 0.02325 / (mas * MAS_IN_RADIANS) / 1000
 
 /** How long something on the Moon is that looks this wide from Earth. One milliarcsecond is 1.86 m, the height of a person. */
-export const metersOnMoon = (mas: number) => 384_400_000 * mas * Math.PI / (180 * 3_600_000)
+export const metersOnMoon = (mas: number) => 384_400_000 * mas * MAS_IN_RADIANS
 
 /** Familiar things by length in meters, to picture a jump as if it lay on the Moon. */
 export const LANDMARKS = [
@@ -109,9 +106,8 @@ export function photoMonths({ ra, dec }: Pick<ParallaxStar, 'ra' | 'dec'>): [str
 /** The distance you would work out when the backdrop jumps as well and hides part of the star’s jump. */
 export const distanceAgainst = (starLy: number, backdropLy: number) => distanceOf(jumpOf(starLy) - jumpOf(backdropLy))
 
-/** Betelgeuse’s jump, and how finely a star must be placed to measure it well. */
-export const FAR_JUMP = 2 * PARALLAX_STARS[4]!.parallaxMas
-export const PLACING_GOAL = FAR_JUMP / 10
+/** Betelgeuse’s jump, twice its catalog parallax. */
+export const FAR_JUMP = 2 * 6.55
 
 export interface Observation {
   space: boolean

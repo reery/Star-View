@@ -88,8 +88,9 @@ export function supplementObjectIdentities(
   return stars.map((star) => {
     const identity = Object.hasOwn(identities, star.id) ? identities[star.id] : undefined
     // Component completion may refine an older system label (A -> Aa, AB -> A).
-    // Only an exact reviewed source label authorizes a display-name replacement.
-    const name = options.preserveAuthoredNames && identity?.sourceName !== star.name ? star.name : identity?.name ?? star.name
+    // A named complex may likewise supersede the generic label of its segmented cloud.
+    const preserve = options.preserveAuthoredNames || star.type === 'molecular_cloud'
+    const name = preserve && identity?.sourceName !== star.name ? star.name : identity?.name ?? star.name
     return {
       ...star,
       name,

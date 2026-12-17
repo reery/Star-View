@@ -29,20 +29,20 @@
   "identityInputs": [
     {
       "frozenInput": "src/data/star-systems.json",
-      "sha256": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf"
+      "sha256": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4"
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "8ee795ea595cdeba2a888ab1e0ae65ade945420ac266c8d936c7802390a79c7f"
+      "sha256": "9517d9d2521cf88455c726744566ab37fc624202b84fe7001d017b9853e30391"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "48d7888d2263dff0a91c1281bd21488869da116fe41f3b87cc4e0efe5586eb52"
+      "sha256": "88a8c790d399be4080efa229be03bcc3db17f2e4e3f458e24da2cdc0ab8348bc"
     }
   ],
-  "systemsReviewed": 1668,
-  "systemsWithSolutions": 1027,
-  "orbitCount": 1183,
+  "systemsReviewed": 1929,
+  "systemsWithSolutions": 1102,
+  "orbitCount": 1264,
   "reconciled": [
     {
       "systemId": "msc-00084+2905",
@@ -850,6 +850,11 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "orb6-02133+3649-a-b",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "msc-02157+2503",
       "pair": "Ba,Bb",
       "reason": "Unresolved or overlapping component scope",
@@ -859,6 +864,12 @@
       "systemId": "msc-02225-2349",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "cns5-gj-100",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Msn2023"
     },
     {
       "systemId": "msc-02424+2001",
@@ -903,6 +914,12 @@
       "systemId": "msc-03368+0035",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "cns5-gj-3257",
+      "pair": "A,D",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2019e"
     },
     {
       "systemId": "spectroscopic-hip-19009",
@@ -973,18 +990,6 @@
       "reference": "USN2021c"
     },
     {
-      "systemId": "orb6-06003-3102-a-c",
-      "pair": "A,B",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2014a"
-    },
-    {
-      "systemId": "orb6-06003-3102-a-c",
-      "pair": "C,E",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2020k"
-    },
-    {
       "systemId": "msc-06035+1941",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
@@ -1045,6 +1050,11 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "orb6-07307+4813-ba-bb",
+      "pair": "A",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "msc-07346+3153",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
@@ -1095,6 +1105,11 @@
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Tok2021c"
+    },
+    {
+      "systemId": "orb6-08589+0829-a-b",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "msc-09077+1040",
@@ -1187,10 +1202,20 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
+      "systemId": "nearby-cns5-3076",
+      "pair": "0-3411",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "msc-12351+1823",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "CIA2022e"
+    },
+    {
+      "systemId": "nearby-cns5-3144",
+      "pair": "6",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "msc-12490+6607",
@@ -1201,6 +1226,12 @@
       "systemId": "msc-13117-2633",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "orb6-13198+4747-a-b",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2019e"
     },
     {
       "systemId": "msc-13229-7209",
@@ -1230,6 +1261,11 @@
     {
       "systemId": "msc-15014+6012",
       "pair": "3",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
+      "systemId": "nearby-44-boo",
+      "pair": "",
       "reason": "Ambiguous ORB6 pair label"
     },
     {
@@ -1301,12 +1337,6 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "gj-666",
-      "pair": "Ba,Bb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2025a"
-    },
-    {
       "systemId": "msc-17220-2500",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
@@ -1372,15 +1402,15 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "cns5-gj-719",
-      "pair": "",
-      "reason": "Ambiguous ORB6 pair label"
-    },
-    {
       "systemId": "msc-18339+5221",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Mut2010e"
+    },
+    {
+      "systemId": "gj-1230",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "sb9-1072",
@@ -1427,12 +1457,6 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "msc-19074+3230",
-      "pair": "Ca,Cb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "MnA2019"
-    },
-    {
       "systemId": "msc-19155-2515",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
@@ -1453,12 +1477,6 @@
       "systemId": "msc-19411+1349",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
-    },
-    {
-      "systemId": "cns5-gj-765.1",
-      "pair": "A,B",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Mrc1999"
     },
     {
       "systemId": "msc-19420+4015",
@@ -1519,16 +1537,20 @@
       "reference": "Cvn2011"
     },
     {
+      "systemId": "orb6-20433+5521-a-b",
+      "pair": "",
+      "reason": "Ambiguous ORB6 pair label"
+    },
+    {
       "systemId": "spectroscopic-hip-102431",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "CIA2010"
     },
     {
-      "systemId": "gj-810",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "TSN2022a"
+      "systemId": "nearby-bps-cs-22879-0089",
+      "pair": "9-4012",
+      "reason": "Ambiguous ORB6 pair label"
     },
     {
       "systemId": "msc-20583+4428",
@@ -1596,12 +1618,6 @@
       "reference": "Izm2019"
     },
     {
-      "systemId": "wolf-1561",
-      "pair": "Ba,Bb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2022g"
-    },
-    {
       "systemId": "cns5-gj-13234",
       "pair": "Ba,Bb",
       "reason": "Unresolved or overlapping component scope",
@@ -1612,6 +1628,12 @@
       "pair": "C,E",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Izm2019"
+    },
+    {
+      "systemId": "nearby-cns5-5552",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "Tok2021c"
     },
     {
       "systemId": "msc-22292+5825",
@@ -2088,12 +2110,6 @@
       "reason": "MSC does not identify both components"
     },
     {
-      "systemId": "gj-507",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "1997A&AS..121...71T"
-    },
-    {
       "systemId": "msc-13226-6059",
       "pair": "Ca,Cb",
       "reason": "Unresolved or overlapping component scope",
@@ -2217,12 +2233,6 @@
       "reference": "NSS AORB"
     },
     {
-      "systemId": "gj-666",
-      "pair": "Ba,Bb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "2025AJ....169..124T Gr.3"
-    },
-    {
       "systemId": "msc-17390+1320",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
@@ -2287,12 +2297,6 @@
       "pair": "Aa1,Aa2",
       "reason": "Unresolved or overlapping component scope",
       "reference": "2022AJ....164..184G ???"
-    },
-    {
-      "systemId": "cns5-gj-765.1",
-      "pair": "A,B",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "VB6_Mrc1999 STFA_46AB Gr.4"
     },
     {
       "systemId": "cns5-gj-770",
@@ -2766,6 +2770,15 @@
     },
     {
       "catalog": "ORB6",
+      "wdsId": "16564+6502",
+      "designation": "STF2118AB",
+      "systemIds": [
+        "nearby-cns5-4139",
+        "orb6-16564+6502-a-b"
+      ]
+    },
+    {
+      "catalog": "ORB6",
       "wdsId": "19464+3344",
       "designation": "WNO  56AF",
       "systemIds": [
@@ -2985,12 +2998,8 @@
       "name": "GJ 867"
     },
     {
-      "systemId": "gj-810",
-      "name": "GJ 810"
-    },
-    {
-      "systemId": "gj-507",
-      "name": "GJ 507"
+      "systemId": "gj-1230",
+      "name": "GJ 1230"
     },
     {
       "systemId": "gj-1001",
@@ -3013,10 +3022,6 @@
       "name": "SCR J1845-6357"
     },
     {
-      "systemId": "wolf-1561",
-      "name": "Wolf 1561"
-    },
-    {
       "systemId": "l-43-72",
       "name": "L 43-72"
     },
@@ -3035,6 +3040,10 @@
     {
       "systemId": "cns5-gj-40",
       "name": "HD 4967"
+    },
+    {
+      "systemId": "cns5-gj-100",
+      "name": "HD 15468"
     },
     {
       "systemId": "cns5-gj-113",
@@ -3213,6 +3222,10 @@
       "name": "HD 144579"
     },
     {
+      "systemId": "cns5-gj-629",
+      "name": "HD 148704"
+    },
+    {
       "systemId": "cns5-gj-646",
       "name": "HD 153026"
     },
@@ -3231,10 +3244,6 @@
     {
       "systemId": "cns5-gj-718",
       "name": "HD 171314"
-    },
-    {
-      "systemId": "cns5-gj-719",
-      "name": "BY Dra"
     },
     {
       "systemId": "cns5-gj-720",
@@ -3267,6 +3276,10 @@
     {
       "systemId": "cns5-gj-78.1",
       "name": "Mothallah"
+    },
+    {
+      "systemId": "cns5-gj-812",
+      "name": "Ross 193"
     },
     {
       "systemId": "cns5-gj-828",
@@ -3445,6 +3458,10 @@
       "name": "23 H. Cam"
     },
     {
+      "systemId": "cns5-gj-292.1",
+      "name": "HD 64468"
+    },
+    {
       "systemId": "cns5-gj-293.1",
       "name": "HD 65277"
     },
@@ -3525,6 +3542,10 @@
       "name": "StKM 1-430"
     },
     {
+      "systemId": "cns5-gj-3257",
+      "name": "HD 24409"
+    },
+    {
       "systemId": "cns5-gj-3263",
       "name": "LP 833-42"
     },
@@ -3585,6 +3606,10 @@
       "name": "L 97-3"
     },
     {
+      "systemId": "cns5-gj-3527",
+      "name": "Ross 625"
+    },
+    {
       "systemId": "cns5-gj-3530",
       "name": "G 114-33"
     },
@@ -3611,6 +3636,10 @@
     {
       "systemId": "cns5-gj-3604",
       "name": "G 118-61"
+    },
+    {
+      "systemId": "cns5-gj-3620",
+      "name": "HD 93380"
     },
     {
       "systemId": "cns5-gj-3657",
@@ -3741,8 +3770,16 @@
       "name": "G 29-19"
     },
     {
+      "systemId": "cns5-gj-4337",
+      "name": "G 190-28"
+    },
+    {
       "systemId": "cns5-gj-4368",
       "name": "G 29-73"
+    },
+    {
+      "systemId": "cns5-gj-4379",
+      "name": "LP 704-14"
     },
     {
       "systemId": "cns5-gj-455.1",
@@ -3803,10 +3840,6 @@
     {
       "systemId": "cns5-gj-762.2",
       "name": "HD 184385"
-    },
-    {
-      "systemId": "cns5-gj-765.1",
-      "name": "16 Cyg "
     },
     {
       "systemId": "cns5-gj-768.1",
@@ -3961,6 +3994,10 @@
       "name": "LP 889-37"
     },
     {
+      "systemId": "cns5-gj-10572",
+      "name": "LP 714-37"
+    },
+    {
       "systemId": "cns5-gj-10584",
       "name": "HD 26923"
     },
@@ -4077,6 +4114,10 @@
       "name": "SIPS J0835-6926"
     },
     {
+      "systemId": "cns5-gj-11280",
+      "name": "HD 75767"
+    },
+    {
       "systemId": "cns5-gj-11355",
       "name": "G 115-68"
     },
@@ -4167,6 +4208,10 @@
     {
       "systemId": "cns5-gj-11920",
       "name": "G 14-47"
+    },
+    {
+      "systemId": "cns5-gj-11956",
+      "name": "HAT 188-01579"
     },
     {
       "systemId": "cns5-gj-11957",
@@ -5305,6 +5350,10 @@
       "name": "WISE J171104.60+350036.8"
     },
     {
+      "systemId": "spectroscopic-cns5-3099",
+      "name": "LP 495-189"
+    },
+    {
       "systemId": "spectroscopic-v838-monocerotis",
       "name": "V838 Monocerotis"
     },
@@ -5341,12 +5390,720 @@
       "name": "5 Lac"
     },
     {
+      "systemId": "orb6-02133+3649-a-b",
+      "name": "PM J02133+3648"
+    },
+    {
+      "systemId": "orb6-08589+0829-a-b",
+      "name": "G 41-14"
+    },
+    {
+      "systemId": "orb6-16564+6502-a-b",
+      "name": "20 Dra"
+    },
+    {
+      "systemId": "orb6-20433+5521-a-b",
+      "name": "Wolf 1084"
+    },
+    {
       "systemId": "gaia-5310329351859038336",
       "name": "HD 81157"
     },
     {
       "systemId": "gaia-5192580796186293504",
       "name": "Mu Cha"
+    },
+    {
+      "systemId": "nearby-ross-19",
+      "name": "Ross 19"
+    },
+    {
+      "systemId": "nearby-cd-26-2990",
+      "name": "CD-26 2990"
+    },
+    {
+      "systemId": "nearby-rx-j1214-1-2345",
+      "name": "RX J1214.1-2345"
+    },
+    {
+      "systemId": "nearby-44-boo",
+      "name": "i Boo"
+    },
+    {
+      "systemId": "nearby-gj-4077",
+      "name": "GJ 4077"
+    },
+    {
+      "systemId": "nearby-iras-21500p5903",
+      "name": "IRAS 21500+5903"
+    },
+    {
+      "systemId": "nearby-gj-1161",
+      "name": "GJ 1161"
+    },
+    {
+      "systemId": "nearby-cd-41-5778",
+      "name": "CD-41 5778"
+    },
+    {
+      "systemId": "nearby-gj-3178",
+      "name": "GJ 3178"
+    },
+    {
+      "systemId": "nearby-pm-j01344p6426",
+      "name": "PM J01344+6426"
+    },
+    {
+      "systemId": "nearby-upm-j0402-0242",
+      "name": "UPM J0402-0242"
+    },
+    {
+      "systemId": "nearby-gj-4176",
+      "name": "GJ 4176"
+    },
+    {
+      "systemId": "nearby-1rxs-j161700-0-313639",
+      "name": "1RXS J161700.0-313639"
+    },
+    {
+      "systemId": "nearby-bps-cs-22879-0089",
+      "name": "BPS CS 22879-0089"
+    },
+    {
+      "systemId": "nearby-cns5-0047",
+      "name": "LP 988-129"
+    },
+    {
+      "systemId": "nearby-cns5-0250",
+      "name": "FT Psc"
+    },
+    {
+      "systemId": "nearby-cns5-0369",
+      "name": "G 70-55"
+    },
+    {
+      "systemId": "nearby-cns5-0379",
+      "name": "Wolf 66"
+    },
+    {
+      "systemId": "nearby-cns5-0382",
+      "name": "RX J0128.6-1457"
+    },
+    {
+      "systemId": "nearby-cns5-0414",
+      "name": "LAWD 10"
+    },
+    {
+      "systemId": "nearby-cns5-0457",
+      "name": "L 294-92"
+    },
+    {
+      "systemId": "nearby-cns5-0488",
+      "name": "L 88-43"
+    },
+    {
+      "systemId": "nearby-cns5-0515",
+      "name": "G 245-40"
+    },
+    {
+      "systemId": "nearby-cns5-0517",
+      "name": "PM J02024+1034"
+    },
+    {
+      "systemId": "nearby-cns5-0528",
+      "name": "DENIS J020529.0-115925"
+    },
+    {
+      "systemId": "nearby-cns5-0617",
+      "name": "WISE J022623.98-021142.8"
+    },
+    {
+      "systemId": "nearby-cns5-0620",
+      "name": "LP 770-20"
+    },
+    {
+      "systemId": "nearby-cns5-0697",
+      "name": "HD 17230"
+    },
+    {
+      "systemId": "nearby-cns5-0826",
+      "name": "G 78-28"
+    },
+    {
+      "systemId": "nearby-cns5-0975",
+      "name": "2MASSI J0354200-143738"
+    },
+    {
+      "systemId": "nearby-cns5-1028",
+      "name": "HD 281621"
+    },
+    {
+      "systemId": "nearby-cns5-1140",
+      "name": "LP 775-31"
+    },
+    {
+      "systemId": "nearby-cns5-1203",
+      "name": "RX J0448.7+1003"
+    },
+    {
+      "systemId": "nearby-cns5-1216",
+      "name": "LP 716-10"
+    },
+    {
+      "systemId": "nearby-cns5-1376",
+      "name": "Ross 42"
+    },
+    {
+      "systemId": "nearby-cns5-1408",
+      "name": "G 100-28"
+    },
+    {
+      "systemId": "nearby-cns5-1453",
+      "name": "LSPM J0553+2507"
+    },
+    {
+      "systemId": "nearby-cns5-1551",
+      "name": "WISE J061407.49+391235.9"
+    },
+    {
+      "systemId": "nearby-cns5-1635",
+      "name": "CD-39 2700"
+    },
+    {
+      "systemId": "nearby-cns5-1752",
+      "name": "SCR J0702-6102"
+    },
+    {
+      "systemId": "nearby-cns5-1774",
+      "name": "L 671-20"
+    },
+    {
+      "systemId": "nearby-cns5-1783",
+      "name": "APMPM J0710-5704"
+    },
+    {
+      "systemId": "nearby-cns5-1812",
+      "name": "Ross 987"
+    },
+    {
+      "systemId": "nearby-cns5-1846",
+      "name": "L 744-10"
+    },
+    {
+      "systemId": "nearby-cns5-1882",
+      "name": "PM J07349+1445"
+    },
+    {
+      "systemId": "nearby-cns5-2133",
+      "name": "SCR J0838-5855"
+    },
+    {
+      "systemId": "nearby-cns5-2134",
+      "name": "UPM J0838-2843"
+    },
+    {
+      "systemId": "nearby-cns5-2196",
+      "name": "LP 844-28"
+    },
+    {
+      "systemId": "nearby-cns5-2203",
+      "name": "G 41-8"
+    },
+    {
+      "systemId": "nearby-cns5-2227",
+      "name": "G 194-47"
+    },
+    {
+      "systemId": "nearby-cns5-2366",
+      "name": "Theta UMa"
+    },
+    {
+      "systemId": "nearby-cns5-2439",
+      "name": "BD-02 3000"
+    },
+    {
+      "systemId": "nearby-cns5-2466",
+      "name": "G 43-23"
+    },
+    {
+      "systemId": "nearby-cns5-2654",
+      "name": "G 119-36"
+    },
+    {
+      "systemId": "nearby-cns5-2679",
+      "name": "UCAC4 173-060507"
+    },
+    {
+      "systemId": "nearby-cns5-2910",
+      "name": "StM 162"
+    },
+    {
+      "systemId": "nearby-cns5-2950",
+      "name": "G 121-45"
+    },
+    {
+      "systemId": "nearby-cns5-2994",
+      "name": "SCR J1210-2213"
+    },
+    {
+      "systemId": "nearby-cns5-3076",
+      "name": "SCR J1230-3411"
+    },
+    {
+      "systemId": "nearby-cns5-3144",
+      "name": "HD 110833"
+    },
+    {
+      "systemId": "nearby-cns5-3252",
+      "name": "ER 2"
+    },
+    {
+      "systemId": "nearby-cns5-3264",
+      "name": "2MASS J13153094-2649513"
+    },
+    {
+      "systemId": "nearby-cns5-3420",
+      "name": "Wolf 1495"
+    },
+    {
+      "systemId": "nearby-cns5-3480",
+      "name": "L 106-15"
+    },
+    {
+      "systemId": "nearby-cns5-3503",
+      "name": "WT 460"
+    },
+    {
+      "systemId": "nearby-cns5-3757",
+      "name": "G 179-20"
+    },
+    {
+      "systemId": "nearby-cns5-3821",
+      "name": "G 179-33"
+    },
+    {
+      "systemId": "nearby-cns5-3824",
+      "name": "L 108-87"
+    },
+    {
+      "systemId": "nearby-cns5-3896",
+      "name": "G 179-57"
+    },
+    {
+      "systemId": "nearby-cns5-4026",
+      "name": "LP 805-10"
+    },
+    {
+      "systemId": "nearby-cns5-4186",
+      "name": "2MASS J17054834-0516462"
+    },
+    {
+      "systemId": "nearby-cns5-4192",
+      "name": "BUG 5"
+    },
+    {
+      "systemId": "nearby-cns5-4198",
+      "name": "G 203-47"
+    },
+    {
+      "systemId": "nearby-cns5-4402",
+      "name": "Wolf 1473"
+    },
+    {
+      "systemId": "nearby-cns5-4464",
+      "name": "G 154-43"
+    },
+    {
+      "systemId": "nearby-cns5-4516",
+      "name": "G 154-52"
+    },
+    {
+      "systemId": "nearby-cns5-4660",
+      "name": "LP 923-15"
+    },
+    {
+      "systemId": "nearby-cns5-4704",
+      "name": "MCC 188"
+    },
+    {
+      "systemId": "nearby-cns5-4821",
+      "name": "LSPM J1925+0938"
+    },
+    {
+      "systemId": "nearby-cns5-4831",
+      "name": "LP 925-8"
+    },
+    {
+      "systemId": "nearby-cns5-5065",
+      "name": "PM J20300+0023"
+    },
+    {
+      "systemId": "nearby-cns5-5070",
+      "name": "Ross 188"
+    },
+    {
+      "systemId": "nearby-cns5-5237",
+      "name": "L 47-48"
+    },
+    {
+      "systemId": "nearby-cns5-5285",
+      "name": "2MASS J21265916+7617440"
+    },
+    {
+      "systemId": "nearby-cns5-5466",
+      "name": "WT 870"
+    },
+    {
+      "systemId": "nearby-cns5-5511",
+      "name": "LP 984-1"
+    },
+    {
+      "systemId": "nearby-cns5-5514",
+      "name": "HD 211415"
+    },
+    {
+      "systemId": "nearby-cns5-5559",
+      "name": "LEHPM 4771"
+    },
+    {
+      "systemId": "nearby-cns5-5734",
+      "name": "G 190-17"
+    },
+    {
+      "systemId": "nearby-cns5-5906",
+      "name": "BD-06 6318"
+    },
+    {
+      "systemId": "nearby-dg-cvn",
+      "name": "DG CVn"
+    },
+    {
+      "systemId": "nearby-g-100-50",
+      "name": "G 100-50"
+    },
+    {
+      "systemId": "nearby-g-125-35",
+      "name": "G 125-35"
+    },
+    {
+      "systemId": "nearby-g-139-3",
+      "name": "G 139-3"
+    },
+    {
+      "systemId": "nearby-g-165-61",
+      "name": "G 165-61"
+    },
+    {
+      "systemId": "nearby-g-172-1",
+      "name": "G 172-1"
+    },
+    {
+      "systemId": "nearby-g-195-55",
+      "name": "G 195-55"
+    },
+    {
+      "systemId": "nearby-g-224-57",
+      "name": "G 224-57"
+    },
+    {
+      "systemId": "nearby-g-248-32",
+      "name": "G 248-32"
+    },
+    {
+      "systemId": "nearby-g-34-23",
+      "name": "G 34-23"
+    },
+    {
+      "systemId": "nearby-g-56-11",
+      "name": "G 56-11"
+    },
+    {
+      "systemId": "nearby-g-62-28",
+      "name": "G 62-28"
+    },
+    {
+      "systemId": "nearby-hip-9007",
+      "name": "Chi Eri"
+    },
+    {
+      "systemId": "nearby-l-159-126",
+      "name": "L 159-126"
+    },
+    {
+      "systemId": "nearby-l-18-22",
+      "name": "L 18-22"
+    },
+    {
+      "systemId": "nearby-l-225-57",
+      "name": "L 225-57"
+    },
+    {
+      "systemId": "nearby-lp-728-70",
+      "name": "LP 728-70"
+    },
+    {
+      "systemId": "nearby-lp-796-1",
+      "name": "LP 796-1"
+    },
+    {
+      "systemId": "nearby-lp-846-7",
+      "name": "LP 846-7"
+    },
+    {
+      "systemId": "nearby-lp-864-14",
+      "name": "LP 864-14"
+    },
+    {
+      "systemId": "nearby-rx-j0630-9-0011",
+      "name": "RX J0630.9-0011"
+    },
+    {
+      "systemId": "nearby-rx-j0828-6p6602",
+      "name": "RX J0828.6+6602"
+    },
+    {
+      "systemId": "nearby-ucac4-193-121637",
+      "name": "UCAC4 193-121637"
+    },
+    {
+      "systemId": "nearby-upm-j1951-3100",
+      "name": "UPM J1951-3100"
+    },
+    {
+      "systemId": "nearby-1rxs-j060334-8p165128",
+      "name": "1RXS J060334.8+165128"
+    },
+    {
+      "systemId": "nearby-cns5-0027",
+      "name": "PM J00066-0705"
+    },
+    {
+      "systemId": "nearby-cns5-0122",
+      "name": "G 267-100"
+    },
+    {
+      "systemId": "nearby-cns5-0901",
+      "name": "G 221-12"
+    },
+    {
+      "systemId": "nearby-cns5-1672",
+      "name": "G 251-16"
+    },
+    {
+      "systemId": "nearby-cns5-2275",
+      "name": "BD+33 1814"
+    },
+    {
+      "systemId": "nearby-cns5-2667",
+      "name": "G 163-21"
+    },
+    {
+      "systemId": "nearby-cns5-3388",
+      "name": "LP 798-25"
+    },
+    {
+      "systemId": "nearby-cns5-3676",
+      "name": "G 224-31"
+    },
+    {
+      "systemId": "nearby-cns5-4249",
+      "name": "LP 447-38"
+    },
+    {
+      "systemId": "nearby-cns5-4771",
+      "name": "L 491-42"
+    },
+    {
+      "systemId": "nearby-cns5-5155",
+      "name": "G 262-29"
+    },
+    {
+      "systemId": "nearby-cns5-5450",
+      "name": "PM J22035+0340"
+    },
+    {
+      "systemId": "nearby-g-144-50",
+      "name": "G 144-50"
+    },
+    {
+      "systemId": "nearby-g-146-35",
+      "name": "G 146-35"
+    },
+    {
+      "systemId": "nearby-g-153-36",
+      "name": "G 153-36"
+    },
+    {
+      "systemId": "nearby-g-167-54",
+      "name": "G 167-54"
+    },
+    {
+      "systemId": "nearby-g-172-13",
+      "name": "G 172-13"
+    },
+    {
+      "systemId": "nearby-g-188-19",
+      "name": "G 188-19"
+    },
+    {
+      "systemId": "nearby-g-209-36",
+      "name": "G 209-36"
+    },
+    {
+      "systemId": "nearby-g-253-21",
+      "name": "G 253-21"
+    },
+    {
+      "systemId": "nearby-g-28-46",
+      "name": "G 28-46"
+    },
+    {
+      "systemId": "nearby-lspm-j0754p0832",
+      "name": "LSPM J0754+0832"
+    },
+    {
+      "systemId": "nearby-pm-j08449-0637",
+      "name": "PM J08449-0637"
+    },
+    {
+      "systemId": "nearby-rx-j2155-3p5938",
+      "name": "RX J2155.3+5938"
+    },
+    {
+      "systemId": "nearby-sips-j1452-3458",
+      "name": "SIPS J1452-3458"
+    },
+    {
+      "systemId": "nearby-upm-j0151p4652",
+      "name": "UPM J0151+4652"
+    },
+    {
+      "systemId": "nearby-cns5-0228",
+      "name": "G 132-25"
+    },
+    {
+      "systemId": "nearby-cns5-1649",
+      "name": "G 103-49"
+    },
+    {
+      "systemId": "nearby-cns5-1829",
+      "name": "LSPM J0722+7305"
+    },
+    {
+      "systemId": "nearby-cns5-3200",
+      "name": "HD 112758"
+    },
+    {
+      "systemId": "nearby-cns5-3333",
+      "name": "LP 323-169"
+    },
+    {
+      "systemId": "nearby-cns5-3816",
+      "name": "RX J1529.0+4646"
+    },
+    {
+      "systemId": "nearby-lp-359-186",
+      "name": "LP 359-186"
+    },
+    {
+      "systemId": "nearby-cns5-1428",
+      "name": "LP 837-19"
+    },
+    {
+      "systemId": "nearby-cns5-1589",
+      "name": "G 106-45"
+    },
+    {
+      "systemId": "nearby-cns5-1987",
+      "name": "2MASS J08025781-8330076"
+    },
+    {
+      "systemId": "nearby-cns5-2130",
+      "name": "SCR J0837-2819"
+    },
+    {
+      "systemId": "nearby-cns5-2191",
+      "name": "PM J08545-0551"
+    },
+    {
+      "systemId": "nearby-pm-j10068-1246",
+      "name": "PM J10068-1246"
+    },
+    {
+      "systemId": "nearby-cns5-3095",
+      "name": "L 327-121"
+    },
+    {
+      "systemId": "nearby-cns5-3131",
+      "name": "SIPS J1241-3843"
+    },
+    {
+      "systemId": "nearby-cns5-3267",
+      "name": "LP 737-14"
+    },
+    {
+      "systemId": "nearby-cns5-3685",
+      "name": "LP 801-25"
+    },
+    {
+      "systemId": "nearby-cns5-3878",
+      "name": "L 408-123"
+    },
+    {
+      "systemId": "nearby-cns5-4226",
+      "name": "V2367 Oph"
+    },
+    {
+      "systemId": "nearby-cns5-5418",
+      "name": "LP 983-34"
+    },
+    {
+      "systemId": "nearby-cns5-5764",
+      "name": "G 273-33"
+    },
+    {
+      "systemId": "nearby-cns5-5770",
+      "name": "L 120-120"
+    },
+    {
+      "systemId": "nearby-cns5-0058",
+      "name": "G 241-76"
+    },
+    {
+      "systemId": "nearby-cns5-4392",
+      "name": "BD+46 2361"
+    },
+    {
+      "systemId": "nearby-cns5-4468",
+      "name": "BD+35 3145"
+    },
+    {
+      "systemId": "nearby-cns5-3312",
+      "name": "L 546-85"
+    },
+    {
+      "systemId": "nearby-cns5-5552",
+      "name": "LP 876-25"
+    },
+    {
+      "systemId": "nearby-cns5-3180",
+      "name": "G 14-8"
+    },
+    {
+      "systemId": "nearby-cns5-3718",
+      "name": "LP 22-174"
+    },
+    {
+      "systemId": "nearby-cns5-4836",
+      "name": "LSPM J1929+6835"
+    },
+    {
+      "systemId": "nearby-cns5-1586",
+      "name": "LP 160-22"
+    },
+    {
+      "systemId": "nearby-cns5-5113",
+      "name": "LP 575-35"
     }
   ]
 }

@@ -107,7 +107,13 @@ const ZUCKER_2021_URL = 'https://doi.org/10.3847/1538-4357/ac1f96'
 const ZUCKER_2020_URL = 'https://doi.org/10.1051/0004-6361/201936145'
 const LEIKE_URL = 'https://doi.org/10.1051/0004-6361/202038169'
 const ADDITIONS = join(root, 'catalog-work/molecular-clouds/additions.json')
+const CO_MAP = 'Planck revised CO (1–0)'
 const CATALOGS = {
+  lupus: { label: 'Lupus cloud group', url: DOI_URL },
+  musca: { label: 'Musca filament', url: 'https://academic.oup.com/mnras/article/514/3/3593/6605604' },
+  eos: { label: 'Burkhart et al. (2025)', url: 'https://doi.org/10.1038/s41550-025-02541-7' },
+  l483: { label: 'SIMBAD LDN 483', url: 'https://simbad.cds.unistra.fr/simbad/sim-id?Ident=LDN+483' },
+  [CO_MAP]: { label: CO_MAP, url: 'https://lambda.gsfc.nasa.gov/product/planck/curr/planck_revisited_co_map_get.html' },
   'Lynds (1962)': { label: 'Lynds (1962)', url: 'https://doi.org/10.1086/190072' },
   'Feitzinger & Stuewe (1984)': { label: 'Feitzinger & Stüwe (1984)', url: 'https://ui.adsabs.harvard.edu/abs/1984A%26AS...58..365F' },
   'Barnard (1927)': { label: 'Barnard (1927)', url: 'https://ui.adsabs.harvard.edu/abs/1927cpsm.book.....B' },
@@ -155,6 +161,35 @@ function geometry(seed, voxels, mean, peak, densityScale = 1) {
 function additionalObjects(cahlon) {
   const additions = JSON.parse(readFileSync(ADDITIONS, 'utf8'))
   const nebulae = additions.darkNebulae
+  // One connected dust feature, with three independently selectable CO outlines.
+  const parent = cahlon.find((row) => row.id === 'cahlon-cloud-20')
+  const survey = JSON.parse(readFileSync(join(root, 'catalog-work/molecular-clouds/chamaeleon.json'), 'utf8'))
+  if (checksum(JSON.stringify(parent.molecular_cloud.sample_points_pc)) !== survey.sample_sha256) throw new Error('Recompute Chamaeleon survey weights')
+  parent.designations = [parent.name, 'Chamaeleon Cloud', 'Musca–Chamaeleon Complex']
+  parent.constellation = 'Chamaeleon'
+  parent.molecular_cloud.survey_weights = survey.weights
+  parent.molecular_cloud.model_note += ' Includes Musca. Relative contrasts follow SFD98 reddening, IRIS 100 μm and revised Planck CO (1–0) along each sample direction.'
+  // Galli et al., Table 3 (stellar groups). For starless Cha III use Voirin et al.,
+  // Table 7 and conclusions, statistical interval. Systematic error is −11/+12 pc.
+  const distances = [[189.4, 188.7, 190.2], [197.5, 196.6, 198.5], [193, 186, 201]]
+  const regions = survey.outlines.map((outline, i) => {
+    const numeral = ['I', 'II', 'III'][i]
+    const [distance_pc, low, high] = distances[i]
+    return {
+      ...outline, key: 'chamaeleon-' + numeral.toLowerCase(), catalog: CO_MAP,
+      designations: ['Chamaeleon ' + numeral, 'Cha ' + numeral], constellation: 'Chamaeleon',
+      parent_cloud: parent.id, opacity_class: null, distance_pc, distance_range_pc: [low, high],
+      distance_method: i === 2 ? 'voirin2018' : 'galli2021',
+    }
+  })
+  regions.push({
+    key: 'musca-cloud', catalog: 'musca', designations: ['Musca Cloud', 'Dark Doodad Nebula', 'Dark Doodad'],
+    constellation: 'Musca', parent_cloud: parent.id, opacity_class: null, l: 300.85, b: -9.2,
+    angular_diameter_arcmin: 210, distance_pc: 172, distance_range_pc: [171, 173], distance_method: 'musca',
+    position: 'Field enclosing the main ridge in the Planck CO map, including the ends of the filament',
+  })
+  parent.molecular_cloud.regions = regions.map((row) => row.key)
+  nebulae.push(...regions)
   const hosted = new Map()
   for (const nebula of nebulae) {
     if (!nebula.parent_cloud) continue
@@ -233,6 +268,29 @@ function additionalObjects(cahlon) {
     else if (complex) object.name = members.get(complex) === 1 && !PARTS_OF_LARGER.has(complex) ? `${complex} Molecular Cloud` : `${complex} - Cloud ${label}`
     else if (!object.name) object.name = `Molecular Cloud ${label}`
   }
+  const nearby = JSON.parse(readFileSync(join(root, 'catalog-work/molecular-clouds/nearby.json'), 'utf8'))
+  for (const [id, sample] of Object.entries(nearby.lupus)) {
+    const cloud = all.find((row) => row.id === id).molecular_cloud
+    if (checksum(JSON.stringify(cloud.sample_points_pc)) !== sample.sample_sha256) throw new Error('Recompute Lupus survey weights')
+    cloud.survey_weights = sample.weights
+    cloud.model_note += ' Relative contrasts follow SFD98, IRIS 100 μm and Planck CO along each sightline.'
+  }
+  nebulae.push({
+    key: 'lupus-complex', catalog: 'lupus', designations: ['Lupus Complex', 'Lupus Molecular Cloud Complex'],
+    constellation: 'Lupus', parent_cloud: 'cahlon-cloud-33', members: Object.keys(nearby.lupus), opacity_class: null,
+    l: 340, b: 10, angular_diameter_arcmin: 2040, distance_pc: 161, distance_range_pc: [156, 197],
+    distance_method: 'lupus', position: 'Model field enclosing the five Lupus cloud centers',
+  }, {
+    key: 'eos-cloud', catalog: 'eos', designations: ['Eos Cloud', 'Eos molecular cloud'], constellation: 'Serpens',
+    parent_cloud: null, opacity_class: null, l: 35, b: 50, angular_diameter_arcmin: 1200, distance_pc: 112,
+    distance_range_pc: [94, 130], distance_method: 'eos', position: 'Approximate search center and extent from Saxena et al. (2025)',
+  }, {
+    key: 'ldn-483', catalog: 'l483', designations: ['Lynds 483', 'LDN 483', 'L483'], constellation: 'Serpens',
+    parent_cloud: null, opacity_class: null, l: 24.8922, b: 5.3641, angular_diameter_arcmin: 10.2,
+    distance_pc: 241, distance_range_pc: [216, 254], distance_method: 'l483', position: 'SIMBAD optical major axis, 10.2 by 6 arcminutes at PA 90°',
+  })
+  // After the naming pass, so the region notes use the parent's displayed name.
+  parent.name = 'Chamaeleon Complex'
   const names = new Map(all.map((object) => [object.id, object.name]))
   const darkNebulae = nebulae.map((nebula, index) => {
     const catalog = CATALOGS[nebula.catalog]
@@ -247,11 +305,19 @@ function additionalObjects(cahlon) {
     const name = nebula.designations.find((designation) => designation.startsWith('Barnard ')) ?? nebula.designations[0]
     // A short citation for the card; the notes say how the distance was measured.
     const [distanceLabel, distanceUrl, distanceMethod] = {
+      musca: ['Zucker et al. (2021)', ZUCKER_2021_URL, 'Midpoint of the 171–173 pc dust ridge.'],
+      lupus: ['Cahlon et al. (2024)', DOI_URL, 'Distance of Cloud 33, with the range of the five modeled cloud centers.'],
+      eos: [catalog.label, catalog.url, 'Midpoint of the reported 94–130 pc interval.'],
+      l483: ['Rector et al. (2026)', 'https://doi.org/10.3847/1538-3881/ae76cb', 'Dust distance of 241 (+13, −25) pc.'],
+      galli2021: ['Galli et al. (2021)', 'https://doi.org/10.1051/0004-6361/202039395', 'Distance of the associated stellar population from Gaia DR2, Table 3.'],
+      voirin2018: ['Voirin et al. (2018)', 'https://doi.org/10.1051/0004-6361/201731153', 'Reddening distance, Table 7, with an additional systematic uncertainty of −11/+12 pc.'],
       edenhofer2024: ['Edenhofer et al. (2024)', EDENHOFER_URL, 'Distance of the dust layer along the nebula in the Edenhofer et al. (2024) 3D dust map.'],
       leike2020: ['Leike et al. (2020)', LEIKE_URL, `Distance of the ${names.get(nebula.parent_cloud)} voxels along the nebula in the Leike et al. (2020) 3D dust map.`],
       zucker2020: ['Zucker et al. (2020)', ZUCKER_2020_URL, `Distance measured by Zucker et al. (2020) along their ${nebula.zucker_cloud?.replaceAll('_', ' ')} sightline at l = ${nebula.zucker_sightline?.[0]}°, b = ${nebula.zucker_sightline?.[1]}°.`],
     }[nebula.distance_method]
+    const projection = nearby.projected[nebula.key]
     const own = nebula.parent_cloud === null
+    const seed = 1000 + index
     const densityScale = own ? Math.min(1, nebula.mean_density_cm3 / 25) : 1
     return {
       type: 'dark_nebula',
@@ -264,7 +330,8 @@ function additionalObjects(cahlon) {
       vx_kms: null, vy_kms: null, vz_kms: null,
       temperature_k: null, mass_solar: null, luminosity_solar: null, radius_solar: null, metallicity_dex: null, age_gyr: null, absolute_mag: null,
       epoch: 2000,
-      notes: `Dark nebula ${nebula.designations.join(', ')}${nebula.opacity_class ? `, opacity class ${nebula.opacity_class} of 6` : ''}. ${own
+      notes: projection ? `${distanceMethod} SFD98 reddening, IRIS 100 μm and Planck CO projected onto a layer of illustrative depth.`
+        : nebula.members ? distanceMethod : `Dark nebula ${nebula.designations.join(', ')}${nebula.opacity_class ? `, opacity class ${nebula.opacity_class} of 6` : ''}. ${own
         ? 'No drawn cloud holds it; it is drawn with the Edenhofer et al. (2024) voxels inside its outline and dust layer, above half the layer\'s peak density.'
         : `Drawn with the dust of the ${names.get(nebula.parent_cloud)}.`} ${distanceMethod}`,
       raw_astrometry: null,
@@ -279,8 +346,16 @@ function additionalObjects(cahlon) {
         distance_source: distanceLabel,
         distance_url: distanceUrl,
         parent_cloud_id: nebula.parent_cloud,
-        geometry: own ? geometry(1000 + index, nebula.voxels_pc, nebula.mean_density_cm3, nebula.peak_density_cm3, densityScale) : null,
-        position_source: `${catalog.label} catalog position`,
+        ...(nebula.members ? { members: nebula.members } : {}),
+        geometry: projection ? {
+          ...(projection.near_ir ? { near_ir: projection.near_ir } : {}),
+          catalog_id: seed, palette: PALETTES[seed % PALETTES.length], opacity: 0.08,
+          source_voxel_count: projection.points.length / 3, sample_points_pc: projection.points,
+          bounds_pc: sampled(seed, projection.points).bounds_pc, survey_weights: projection.weights, radius_pc: projection.radius_pc,
+        } : own ? geometry(seed, nebula.voxels_pc, nebula.mean_density_cm3, nebula.peak_density_cm3, densityScale) : null,
+        position_source: nebula.position ?? (nebula.catalog === CO_MAP
+          ? 'Area centroid and equal-area diameter above 5 K km/s in the revised Planck CO (1–0) map, within the modeled region'
+          : `${catalog.label} catalog position`),
         source_label: catalog.label,
         source_url: catalog.url,
       },
@@ -373,7 +448,7 @@ function build(metadataBuffer, positionsBuffer) {
     schemaVersion: 1,
     id: 'molecular-clouds',
     label: 'Molecular clouds and dark nebulae',
-    description: `${counts.molecular_cloud} molecular clouds in true 3D: the 65 features Cahlon et al. (2024) segmented from the Leike et al. (2020) dust map, plus the smaller clouds within 1000 ly that their 500-solar-mass floor leaves out, from the Edenhofer et al. (2024) map. ${counts.dark_nebula} catalogued dark nebulae within 1000 ly, placed by 3D dust maps and measured cloud distances, anchored to the clouds whose dust makes them.`,
+    description: `${counts.molecular_cloud} molecular clouds in true 3D: the 65 features Cahlon et al. (2024) segmented from the Leike et al. (2020) dust map, plus the smaller clouds within 1000 ly that their 500-solar-mass floor leaves out, from the Edenhofer et al. (2024) map. ${counts.dark_nebula} catalogued dark nebulae within 1000 ly, placed by 3D dust maps and measured cloud distances, with projected survey structure where the 3D maps lack detail.`,
     epoch: 2000,
     objectCount: objects.length,
     counts,
@@ -388,9 +463,13 @@ function build(metadataBuffer, positionsBuffer) {
       { name: 'Zucker et al. (2020); distances to molecular clouds in the Star Formation Handbook', url: ZUCKER_2020_URL },
       { name: 'Lynds (1962); Catalogue of Dark Nebulae (VizieR VII/7A)', url: CATALOGS['Lynds (1962)'].url },
       { name: 'Feitzinger & Stüwe (1984); dark nebulae and globules for l = 240–360° (VizieR VII/68)', url: CATALOGS['Feitzinger & Stuewe (1984)'].url },
+      { name: 'Eos molecular cloud, Burkhart et al. (2025)', url: CATALOGS.eos.url },
+      { name: 'Lynds 483 outflow axis, FAUST XXIII (2025)', url: 'https://www.aanda.org/articles/aa/pdf/2025/03/aa53386-24.pdf' },
+      { name: 'Chamaeleon regions and relative emission, revised Planck CO (1–0) via CDS HiPS and NASA LAMBDA', url: CATALOGS[CO_MAP].url },
+      { name: 'Chamaeleon reddening and 100 μm contrasts, SFD98 and IRIS via IRAP/CADE', url: 'https://cade.irap.omp.eu/' },
       { name: 'Barnard (1927); catalogue of 349 dark objects (VizieR VII/220A)', url: CATALOGS['Barnard (1927)'].url },
     ],
-    cutoffPolicy: 'All 65 filtered 3D cloud features in Cahlon et al. (2024) are retained; their centers span 116-440 pc (about 378-1435 ly), and the underlying Leike et al. map is effectively limited to about 400 pc. Within 1000 ly (306.6 pc) the census adds every connected Edenhofer et al. (2024) structure above Cahlon\'s n_H = 25 cm^-3 boundary with at least Cahlon\'s 150 one-parsec voxels, without Cahlon\'s 500-solar-mass floor, unless a Cahlon cloud already holds it: voxels within 6 pc of a Cahlon cloud, and structures covering the same sky at a similar distance, are that cloud displaced between the two maps. Corona Australis comes from the Leike et al. cutout of Zucker et al. (2021), because Edenhofer places most of its dust about 70 pc behind the Gaia distance of its young stars. Dark nebulae are those of Lynds (1962), Feitzinger & Stüwe (1984) and Barnard (1927) whose dust lies within 1000 ly: the nearest dust layer, in the Edenhofer map, where the nebula holds more dust than a ring around it, with at least half the column of the strongest such layer and an A_V above about 0.14 mag; a small nebula unresolved inside a larger cloud is placed by a single dominant dust layer at |b| >= 3 deg. A Zucker et al. (2020) distance measured inside a nebula replaces the map distance when it agrees within 25%; nebulae whose measured distance contradicts the map are left out. Each nebula is drawn with the cloud whose voxels fill it at its distance, or with its own map voxels where no cloud does.',
+    cutoffPolicy: 'All 65 filtered 3D cloud features in Cahlon et al. (2024) are retained; their centers span 116-440 pc (about 378-1435 ly), and the underlying Leike et al. map is effectively limited to about 400 pc. Within 1000 ly (306.6 pc) the census adds every connected Edenhofer et al. (2024) structure above Cahlon\'s n_H = 25 cm^-3 boundary with at least Cahlon\'s 150 one-parsec voxels, without Cahlon\'s 500-solar-mass floor, unless a Cahlon cloud already holds it: voxels within 6 pc of a Cahlon cloud, and structures covering the same sky at a similar distance, are that cloud displaced between the two maps. Corona Australis comes from the Leike et al. cutout of Zucker et al. (2021), because Edenhofer places most of its dust about 70 pc behind the Gaia distance of its young stars. The three Chamaeleon regions use equal-area CO outlines and independent distances within the wider Musca and Chamaeleon feature. Other dark nebulae are those of Lynds (1962), Feitzinger & Stüwe (1984) and Barnard (1927) whose dust lies within 1000 ly: the nearest dust layer, in the Edenhofer map, where the nebula holds more dust than a ring around it, with at least half the column of the strongest such layer and an A_V above about 0.14 mag; a small nebula unresolved inside a larger cloud is placed by a single dominant dust layer at |b| >= 3 deg. A Zucker et al. (2020) distance measured inside a nebula replaces the map distance when it agrees within 25%; nebulae whose measured distance contradicts the map are left out. Each nebula is drawn with the cloud whose voxels fill it at its distance, or with its own map voxels where no cloud does.',
     snapshot: 'Cahlon et al. (2024) Harvard Dataverse tables, reviewed and transformed 2026-10-04. Edenhofer et al. (2024) mean map v1.0, Zucker et al. (2021) Corona Australis cutout and the dark-nebula catalogues measured 2026-11-16 (catalog-work/molecular-clouds/additions.json).',
   }
   return {

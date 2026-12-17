@@ -4,10 +4,10 @@
   "label": "Nebulae",
   "description": "A separately loaded overlay of the catalogued nebulae and supernova remnants within about 2000 ly, plus compact nebulae, stellar outflows, light echoes and the remnants of the supernovae with recorded dates, rendered as approximate 3D volumes. Large H II regions take their sky shape from an all-sky H-alpha map; supernova remnants are modeled shells, except the Crab Nebula, whose filaments come from a measured 3D map.",
   "epoch": 2000,
-  "objectCount": 145,
+  "objectCount": 146,
   "counts": {
     "reflection_nebula": 65,
-    "hii_region": 36,
+    "hii_region": 37,
     "planetary_nebula": 24,
     "supernova_remnant": 20
   },
@@ -179,6 +179,14 @@
     {
       "name": "Panagia (2005); geometric distance to SN 1987A",
       "url": "https://arxiv.org/abs/astro-ph/0309416"
+    },
+    {
+      "name": "Gould & Uza (1997); depth of SN 1987A behind the disk of the Large Magellanic Cloud from light echoes",
+      "url": "https://arxiv.org/abs/astro-ph/9705051"
+    },
+    {
+      "name": "van der Marel (2004); position of the Tarantula Nebula relative to the disk of the Large Magellanic Cloud",
+      "url": "https://arxiv.org/abs/astro-ph/0404192"
     },
     {
       "name": "Wilson et al. (2005); CO survey of Orion and Monoceros, distance of the Orion clouds adopted for Barnard’s Loop",

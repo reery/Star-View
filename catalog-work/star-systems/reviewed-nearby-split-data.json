@@ -1,0 +1,4851 @@
+{
+ "schemaVersion": 1,
+ "reviewedOn": "2026-12-16",
+ "policy": "Component values for the nearby-companion splits. Measured component masses cite the original paper; masses and temperatures estimated by the census from brightness or spectral type ship as modelled values only.",
+ "inputSha256": {
+  "catalog-work/nearby-admissions/census-components.csv": "a83f437148487b1605a7cf07e93bac0818053f14110df89bdb9ebc4de22f9f8c"
+ },
+ "objects": {
+  "1rxs-j161700-0-313639": {
+   "expectedName": "1RXS J161700.0-313639 A",
+   "systemId": "nearby-1rxs-j161700-0-313639",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "1rxs-j161700-0-313639-b": {
+   "expectedName": "1RXS J161700.0-313639 B",
+   "systemId": "nearby-1rxs-j161700-0-313639",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "bd-17-588bc": {
+   "expectedName": "LTT 1445 B",
+   "systemId": "nearby-ltt-1445",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.215,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "bd-17-588bc-c": {
+   "expectedName": "LTT 1445 C",
+   "systemId": "nearby-ltt-1445",
+   "component": "C",
+   "fields": {
+    "mass_solar": {
+     "value": 0.161,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "bps-cs-22879-0089": {
+   "expectedName": "BPS CS 22879-0089 A",
+   "systemId": "nearby-bps-cs-22879-0089",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "bps-cs-22879-0089-b": {
+   "expectedName": "BPS CS 22879-0089 B",
+   "systemId": "nearby-bps-cs-22879-0089",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0047": {
+   "expectedName": "LP 988-129 A",
+   "systemId": "nearby-cns5-0047",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0047-b": {
+   "expectedName": "LP 988-129 B",
+   "systemId": "nearby-cns5-0047",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0156": {
+   "expectedName": "GR* 50 A",
+   "systemId": "orb6-00329-0434-a-c",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0156-b": {
+   "expectedName": "GR* 50 B",
+   "systemId": "orb6-00329-0434-a-c",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.12,
+     "uncertainty": 0.012,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0250": {
+   "expectedName": "FT Psc A",
+   "systemId": "nearby-cns5-0250",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0250-b": {
+   "expectedName": "FT Psc B",
+   "systemId": "nearby-cns5-0250",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0332": {
+   "expectedName": "G 70-43 Aa",
+   "systemId": "cns5-gj-3077",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0332-ab": {
+   "expectedName": "G 70-43 Ab",
+   "systemId": "cns5-gj-3077",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0369": {
+   "expectedName": "G 70-55 A",
+   "systemId": "nearby-cns5-0369",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0369-b": {
+   "expectedName": "G 70-55 B",
+   "systemId": "nearby-cns5-0369",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0379": {
+   "expectedName": "Wolf 66 A",
+   "systemId": "nearby-cns5-0379",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0379-b": {
+   "expectedName": "Wolf 66 B",
+   "systemId": "nearby-cns5-0379",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0382-b": {
+   "expectedName": "RX J0128.6-1457 B",
+   "systemId": "nearby-cns5-0382",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0457": {
+   "expectedName": "L 294-92 A",
+   "systemId": "nearby-cns5-0457",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0457-b": {
+   "expectedName": "L 294-92 B",
+   "systemId": "nearby-cns5-0457",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0488-b": {
+   "expectedName": "L 88-43 B",
+   "systemId": "nearby-cns5-0488",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0515": {
+   "expectedName": "G 245-40 A",
+   "systemId": "nearby-cns5-0515",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0515-b": {
+   "expectedName": "G 245-40 B",
+   "systemId": "nearby-cns5-0515",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0517": {
+   "expectedName": "PM J02024+1034 A",
+   "systemId": "nearby-cns5-0517",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0517-b": {
+   "expectedName": "PM J02024+1034 B",
+   "systemId": "nearby-cns5-0517",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.193,
+     "uncertainty": 0.11,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0528-b": {
+   "expectedName": "DENIS J020529.0-115925 B",
+   "systemId": "nearby-cns5-0528",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "L8:",
+     "status": "estimated",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "temperature_k": {
+     "value": 1335,
+     "uncertainty": 134,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0617-b": {
+   "expectedName": "WISE J022623.98-021142.8 B",
+   "systemId": "nearby-cns5-0617",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "T9.5:",
+     "status": "estimated",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "temperature_k": {
+     "value": 511,
+     "uncertainty": 79,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0620-b": {
+   "expectedName": "LP 770-20 B",
+   "systemId": "nearby-cns5-0620",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0632": {
+   "expectedName": "HD 15468 A",
+   "systemId": "cns5-gj-100",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.69,
+     "uncertainty": 0.09,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0632-b": {
+   "expectedName": "HD 15468 B",
+   "systemId": "cns5-gj-100",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.423,
+     "uncertainty": 0.042,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0684": {
+   "expectedName": "HD 16909 A",
+   "systemId": "nearby-cns5-0684",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.701,
+     "uncertainty": 0.07,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0684-b": {
+   "expectedName": "HD 16909 B",
+   "systemId": "nearby-cns5-0684",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.523,
+     "uncertainty": 0.052,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0697-c": {
+   "expectedName": "HD 17230 C",
+   "systemId": "nearby-cns5-0697",
+   "component": "C",
+   "fields": {
+    "mass_solar": {
+     "value": 0.096,
+     "uncertainty": 0.022,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0779": {
+   "expectedName": "CD-28 1030 Aa",
+   "systemId": "cns5-gj-1054",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.59,
+     "uncertainty": 0.059,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0779-ab": {
+   "expectedName": "CD-28 1030 Ab",
+   "systemId": "cns5-gj-1054",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.59,
+     "uncertainty": 0.059,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0826": {
+   "expectedName": "G 78-28 A",
+   "systemId": "nearby-cns5-0826",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.37,
+     "uncertainty": 0.034,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0826-b": {
+   "expectedName": "G 78-28 B",
+   "systemId": "nearby-cns5-0826",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.195,
+     "uncertainty": 0.021,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0975": {
+   "expectedName": "2MASSI J0354200-143738 A",
+   "systemId": "nearby-cns5-0975",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-0975-b": {
+   "expectedName": "2MASSI J0354200-143738 B",
+   "systemId": "nearby-cns5-0975",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.096,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1028-b": {
+   "expectedName": "HD 281621 B",
+   "systemId": "nearby-cns5-1028",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1140": {
+   "expectedName": "LP 775-31 Aa",
+   "systemId": "nearby-cns5-1140",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.098,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1140-b": {
+   "expectedName": "LP 775-31 B",
+   "systemId": "nearby-cns5-1140",
+   "component": "B",
+   "fields": {
+    "temperature_k": {
+     "value": 1600,
+     "uncertainty": 81,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1140-ab": {
+   "expectedName": "LP 775-31 Ab",
+   "systemId": "nearby-cns5-1140",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.098,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1197": {
+   "expectedName": "CD-28 1745 Ba",
+   "systemId": "cns5-gj-10675",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1197-bb": {
+   "expectedName": "CD-28 1745 Bb",
+   "systemId": "cns5-gj-10675",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1203": {
+   "expectedName": "RX J0448.7+1003 A",
+   "systemId": "nearby-cns5-1203",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1203-b": {
+   "expectedName": "RX J0448.7+1003 B",
+   "systemId": "nearby-cns5-1203",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1216": {
+   "expectedName": "LP 716-10 A",
+   "systemId": "nearby-cns5-1216",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1216-b": {
+   "expectedName": "LP 716-10 B",
+   "systemId": "nearby-cns5-1216",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.087,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1376": {
+   "expectedName": "Ross 42 A",
+   "systemId": "nearby-cns5-1376",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1376-b": {
+   "expectedName": "Ross 42 B",
+   "systemId": "nearby-cns5-1376",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1408": {
+   "expectedName": "G 100-28 A",
+   "systemId": "nearby-cns5-1408",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1408-b": {
+   "expectedName": "G 100-28 B",
+   "systemId": "nearby-cns5-1408",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1453-b": {
+   "expectedName": "LSPM J0553+2507 B",
+   "systemId": "nearby-cns5-1453",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1494": {
+   "expectedName": "HD 40887C C",
+   "systemId": "orb6-06003-3102-a-c",
+   "component": "C",
+   "fields": {
+    "mass_solar": {
+     "value": 0.69,
+     "uncertainty": 0.069,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1494-e": {
+   "expectedName": "HD 40887C E",
+   "systemId": "orb6-06003-3102-a-c",
+   "component": "E",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1545": {
+   "expectedName": "HD 43162 Ba",
+   "systemId": "cns5-gj-3389",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1545-bb": {
+   "expectedName": "HD 43162 Bb",
+   "systemId": "cns5-gj-3389",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1551-b": {
+   "expectedName": "WISE J061407.49+391235.9 B",
+   "systemId": "nearby-cns5-1551",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "T8:",
+     "status": "estimated",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "temperature_k": {
+     "value": 686,
+     "uncertainty": 79,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1565": {
+   "expectedName": "HD 43587 Ba",
+   "systemId": "cns5-gj-231.1",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.25,
+     "uncertainty": 0.06,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1565-bb": {
+   "expectedName": "HD 43587 Bb",
+   "systemId": "cns5-gj-231.1",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.12,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1566": {
+   "expectedName": "HD 43587 Aa",
+   "systemId": "cns5-gj-231.1",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 1.01,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1566-ab": {
+   "expectedName": "HD 43587 Ab",
+   "systemId": "cns5-gj-231.1",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.342,
+     "uncertainty": 0.003,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1600": {
+   "expectedName": "HD 45088 Aa",
+   "systemId": "cns5-gj-233",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.71,
+     "uncertainty": 0.071,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1600-ab": {
+   "expectedName": "HD 45088 Ab",
+   "systemId": "cns5-gj-233",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.676,
+     "uncertainty": 0.068,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1635-b": {
+   "expectedName": "CD-39 2700 B",
+   "systemId": "nearby-cns5-1635",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1752": {
+   "expectedName": "SCR J0702-6102 A",
+   "systemId": "nearby-cns5-1752",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1752-b": {
+   "expectedName": "SCR J0702-6102 B",
+   "systemId": "nearby-cns5-1752",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1756-cb": {
+   "expectedName": "HD 53705 Cb",
+   "systemId": "cns5-gj-264.1",
+   "component": "Cb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1774-b": {
+   "expectedName": "L 671-20 B",
+   "systemId": "nearby-cns5-1774",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1783": {
+   "expectedName": "APMPM J0710-5704 A",
+   "systemId": "nearby-cns5-1783",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1783-b": {
+   "expectedName": "APMPM J0710-5704 B",
+   "systemId": "nearby-cns5-1783",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1805": {
+   "expectedName": "BD+27 1348 A",
+   "systemId": "nearby-cns5-1805",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.435,
+     "uncertainty": 0.044,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1805-b": {
+   "expectedName": "BD+27 1348 B",
+   "systemId": "nearby-cns5-1805",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.292,
+     "uncertainty": 0.092,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1812": {
+   "expectedName": "Ross 987 A",
+   "systemId": "nearby-cns5-1812",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.523,
+     "uncertainty": 0.052,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1812-b": {
+   "expectedName": "Ross 987 B",
+   "systemId": "nearby-cns5-1812",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1846": {
+   "expectedName": "L 744-10 A",
+   "systemId": "nearby-cns5-1846",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1846-b": {
+   "expectedName": "L 744-10 B",
+   "systemId": "nearby-cns5-1846",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1882": {
+   "expectedName": "PM J07349+1445 A",
+   "systemId": "nearby-cns5-1882",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1882-b": {
+   "expectedName": "PM J07349+1445 B",
+   "systemId": "nearby-cns5-1882",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1886": {
+   "expectedName": "HD 61606 Ca",
+   "systemId": "cns5-gj-282",
+   "component": "Ca",
+   "fields": {
+    "mass_solar": {
+     "value": 0.539,
+     "uncertainty": 0.008,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1886-cb": {
+   "expectedName": "HD 61606 Cb",
+   "systemId": "cns5-gj-282",
+   "component": "Cb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.185,
+     "uncertainty": 0.001,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1913": {
+   "expectedName": "171 Pup Aa",
+   "systemId": "cns5-gj-288",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.99,
+     "uncertainty": 0.11,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1913-ab": {
+   "expectedName": "171 Pup Ab",
+   "systemId": "cns5-gj-288",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.641,
+     "uncertainty": 0.064,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2011": {
+   "expectedName": "BD+21 1764 Ba",
+   "systemId": "cns5-gj-3481",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2011-bb": {
+   "expectedName": "BD+21 1764 Bb",
+   "systemId": "cns5-gj-3481",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2074": {
+   "expectedName": "GJ 11217 Aa",
+   "systemId": "gj-11217",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2074-ab": {
+   "expectedName": "GJ 11217 Ab",
+   "systemId": "gj-11217",
+   "component": "Ab",
+   "fields": {
+    "temperature_k": {
+     "value": 2091,
+     "uncertainty": 88,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2133": {
+   "expectedName": "SCR J0838-5855 A",
+   "systemId": "nearby-cns5-2133",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2133-b": {
+   "expectedName": "SCR J0838-5855 B",
+   "systemId": "nearby-cns5-2133",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.091,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2134": {
+   "expectedName": "UPM J0838-2843 A",
+   "systemId": "nearby-cns5-2134",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2134-b": {
+   "expectedName": "UPM J0838-2843 B",
+   "systemId": "nearby-cns5-2134",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2196": {
+   "expectedName": "LP 844-28 A",
+   "systemId": "nearby-cns5-2196",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2196-b": {
+   "expectedName": "LP 844-28 B",
+   "systemId": "nearby-cns5-2196",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2203": {
+   "expectedName": "G 41-8 A",
+   "systemId": "nearby-cns5-2203",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2203-b": {
+   "expectedName": "G 41-8 B",
+   "systemId": "nearby-cns5-2203",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2217": {
+   "expectedName": "G 41-14 Aa",
+   "systemId": "orb6-08589+0829-a-b",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2217-ab": {
+   "expectedName": "G 41-14 Ab",
+   "systemId": "orb6-08589+0829-a-b",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.164,
+     "uncertainty": 0.016,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2227": {
+   "expectedName": "G 194-47 A",
+   "systemId": "nearby-cns5-2227",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2227-b": {
+   "expectedName": "G 194-47 B",
+   "systemId": "nearby-cns5-2227",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2366-b": {
+   "expectedName": "Theta UMa B",
+   "systemId": "nearby-cns5-2366",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2379": {
+   "expectedName": "RX J0936.9-2610 Aa",
+   "systemId": "cns5-gj-11386",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2379-ab": {
+   "expectedName": "RX J0936.9-2610 Ab",
+   "systemId": "cns5-gj-11386",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2439": {
+   "expectedName": "BD-02 3000 A",
+   "systemId": "nearby-cns5-2439",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.457,
+     "uncertainty": 0.046,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2439-b": {
+   "expectedName": "BD-02 3000 B",
+   "systemId": "nearby-cns5-2439",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.347,
+     "uncertainty": 0.035,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2466": {
+   "expectedName": "G 43-23 A",
+   "systemId": "nearby-cns5-2466",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.223,
+     "uncertainty": 0.007,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2466-b": {
+   "expectedName": "G 43-23 B",
+   "systemId": "nearby-cns5-2466",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "T8.5:",
+     "status": "estimated",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "temperature_k": {
+     "value": 624,
+     "uncertainty": 79,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2654": {
+   "expectedName": "G 119-36 A",
+   "systemId": "nearby-cns5-2654",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2654-b": {
+   "expectedName": "G 119-36 B",
+   "systemId": "nearby-cns5-2654",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.083,
+     "uncertainty": 0.008,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2679": {
+   "expectedName": "UCAC4 173-060507 A",
+   "systemId": "nearby-cns5-2679",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2679-b": {
+   "expectedName": "UCAC4 173-060507 B",
+   "systemId": "nearby-cns5-2679",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2910": {
+   "expectedName": "StM 162 A",
+   "systemId": "nearby-cns5-2910",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.278,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2910-b": {
+   "expectedName": "StM 162 B",
+   "systemId": "nearby-cns5-2910",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.241,
+     "uncertainty": 0.013,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2950": {
+   "expectedName": "G 121-45 A",
+   "systemId": "nearby-cns5-2950",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.423,
+     "uncertainty": 0.042,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2950-b": {
+   "expectedName": "G 121-45 B",
+   "systemId": "nearby-cns5-2950",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.423,
+     "uncertainty": 0.042,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2971": {
+   "expectedName": "RX J1206.9+7007 Aa",
+   "systemId": "cns5-gj-11734",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2971-ab": {
+   "expectedName": "RX J1206.9+7007 Ab",
+   "systemId": "cns5-gj-11734",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2994": {
+   "expectedName": "SCR J1210-2213 A",
+   "systemId": "nearby-cns5-2994",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.291,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-2994-b": {
+   "expectedName": "SCR J1210-2213 B",
+   "systemId": "nearby-cns5-2994",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.267,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3076": {
+   "expectedName": "SCR J1230-3411 A",
+   "systemId": "nearby-cns5-3076",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3076-b": {
+   "expectedName": "SCR J1230-3411 B",
+   "systemId": "nearby-cns5-3076",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3144": {
+   "expectedName": "HD 110833 A",
+   "systemId": "nearby-cns5-3144",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.71,
+     "uncertainty": 0.071,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3144-b": {
+   "expectedName": "HD 110833 B",
+   "systemId": "nearby-cns5-3144",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3252": {
+   "expectedName": "ER 2 A",
+   "systemId": "nearby-cns5-3252",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3252-b": {
+   "expectedName": "ER 2 B",
+   "systemId": "nearby-cns5-3252",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.098,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3264-b": {
+   "expectedName": "2MASS J13153094-2649513 B",
+   "systemId": "nearby-cns5-3264",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "T7",
+     "status": "published",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "temperature_k": {
+     "value": 819,
+     "uncertainty": 79,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3277": {
+   "expectedName": "GJ 507 Aa",
+   "systemId": "gj-507",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.523,
+     "uncertainty": 0.052,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3277-ab": {
+   "expectedName": "GJ 507 Ab",
+   "systemId": "gj-507",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.424,
+     "uncertainty": 0.042,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3420": {
+   "expectedName": "Wolf 1495 A",
+   "systemId": "nearby-cns5-3420",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.423,
+     "uncertainty": 0.042,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3420-b": {
+   "expectedName": "Wolf 1495 B",
+   "systemId": "nearby-cns5-3420",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.457,
+     "uncertainty": 0.046,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3480-b": {
+   "expectedName": "L 106-15 B",
+   "systemId": "nearby-cns5-3480",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3503-b": {
+   "expectedName": "WT 460 B",
+   "systemId": "nearby-cns5-3503",
+   "component": "B",
+   "fields": {
+    "temperature_k": {
+     "value": 2096,
+     "uncertainty": 134,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3679": {
+   "expectedName": "DE Boo A",
+   "systemId": "nearby-cns5-3679",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.84,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3679-b": {
+   "expectedName": "DE Boo B",
+   "systemId": "nearby-cns5-3679",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.46,
+     "uncertainty": 0.008,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3757": {
+   "expectedName": "G 179-20 A",
+   "systemId": "nearby-cns5-3757",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3757-b": {
+   "expectedName": "G 179-20 B",
+   "systemId": "nearby-cns5-3757",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3821": {
+   "expectedName": "G 179-33 A",
+   "systemId": "nearby-cns5-3821",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3821-b": {
+   "expectedName": "G 179-33 B",
+   "systemId": "nearby-cns5-3821",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3824": {
+   "expectedName": "L 108-87 A",
+   "systemId": "nearby-cns5-3824",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3824-b": {
+   "expectedName": "L 108-87 B",
+   "systemId": "nearby-cns5-3824",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3896": {
+   "expectedName": "G 179-57 A",
+   "systemId": "nearby-cns5-3896",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-3896-b": {
+   "expectedName": "G 179-57 B",
+   "systemId": "nearby-cns5-3896",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4026": {
+   "expectedName": "LP 805-10 A",
+   "systemId": "nearby-cns5-4026",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.166,
+     "uncertainty": 0.015,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4026-b": {
+   "expectedName": "LP 805-10 B",
+   "systemId": "nearby-cns5-4026",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.165,
+     "uncertainty": 0.015,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4066": {
+   "expectedName": "CM Dra Aa",
+   "systemId": "cns5-gj-630.1",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.231,
+     "uncertainty": 0.001,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4066-ab": {
+   "expectedName": "CM Dra Ab",
+   "systemId": "cns5-gj-630.1",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.214,
+     "uncertainty": 0.001,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4139": {
+   "expectedName": "h Dra A",
+   "systemId": "nearby-cns5-4139",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 1.11,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4139-b": {
+   "expectedName": "h Dra B",
+   "systemId": "nearby-cns5-4139",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.384,
+     "uncertainty": 0.003,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4186-b": {
+   "expectedName": "2MASS J17054834-0516462 B",
+   "systemId": "nearby-cns5-4186",
+   "component": "B",
+   "fields": {
+    "temperature_k": {
+     "value": 1838,
+     "uncertainty": 134,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4192": {
+   "expectedName": "BUG 5 A",
+   "systemId": "nearby-cns5-4192",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.083,
+     "uncertainty": 0.008,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4192-b": {
+   "expectedName": "BUG 5 B",
+   "systemId": "nearby-cns5-4192",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "L3",
+     "status": "published",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "temperature_k": {
+     "value": 1671,
+     "uncertainty": 88,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4198": {
+   "expectedName": "G 203-47 A",
+   "systemId": "nearby-cns5-4198",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4254": {
+   "expectedName": "41 Ara Ba",
+   "systemId": "gj-666",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.641,
+     "uncertainty": 0.064,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4254-bb": {
+   "expectedName": "41 Ara Bb",
+   "systemId": "gj-666",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.457,
+     "uncertainty": 0.046,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4363": {
+   "expectedName": "HD 160346 A",
+   "systemId": "nearby-cns5-4363",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.75,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4363-b": {
+   "expectedName": "HD 160346 B",
+   "systemId": "nearby-cns5-4363",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.103,
+     "uncertainty": 0.001,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4402": {
+   "expectedName": "Wolf 1473 A",
+   "systemId": "nearby-cns5-4402",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4402-b": {
+   "expectedName": "Wolf 1473 B",
+   "systemId": "nearby-cns5-4402",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.186,
+     "uncertainty": 0.019,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4464": {
+   "expectedName": "G 154-43 A",
+   "systemId": "nearby-cns5-4464",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.15,
+     "uncertainty": 0.015,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4464-b": {
+   "expectedName": "G 154-43 B",
+   "systemId": "nearby-cns5-4464",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.12,
+     "uncertainty": 0.012,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4516-b": {
+   "expectedName": "G 154-52 B",
+   "systemId": "nearby-cns5-4516",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4590": {
+   "expectedName": "BY Dra Aa",
+   "systemId": "cns5-gj-719",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.792,
+     "uncertainty": 0.026,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4590-ab": {
+   "expectedName": "BY Dra Ab",
+   "systemId": "cns5-gj-719",
+   "component": "Ab",
+   "fields": {
+    "spectral_type": {
+     "value": "K7.5Ve",
+     "status": "published",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "mass_solar": {
+     "value": 0.697,
+     "uncertainty": 0.023,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4625": {
+   "expectedName": "GJ 1230 A",
+   "systemId": "gj-1230",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4625-c": {
+   "expectedName": "GJ 1230 C",
+   "systemId": "gj-1230",
+   "component": "C",
+   "fields": {
+    "mass_solar": {
+     "value": 0.163,
+     "uncertainty": 0.016,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4660": {
+   "expectedName": "LP 923-15 A",
+   "systemId": "nearby-cns5-4660",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4660-b": {
+   "expectedName": "LP 923-15 B",
+   "systemId": "nearby-cns5-4660",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4704": {
+   "expectedName": "MCC 188 A",
+   "systemId": "nearby-cns5-4704",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4704-b": {
+   "expectedName": "MCC 188 B",
+   "systemId": "nearby-cns5-4704",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.367,
+     "uncertainty": 0.037,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4821": {
+   "expectedName": "LSPM J1925+0938 A",
+   "systemId": "nearby-cns5-4821",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.091,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4821-b": {
+   "expectedName": "LSPM J1925+0938 B",
+   "systemId": "nearby-cns5-4821",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.087,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4831": {
+   "expectedName": "LP 925-8 A",
+   "systemId": "nearby-cns5-4831",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4831-b": {
+   "expectedName": "LP 925-8 B",
+   "systemId": "nearby-cns5-4831",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.087,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4923": {
+   "expectedName": "HD 188088 Aa",
+   "systemId": "cns5-gj-770",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.85,
+     "uncertainty": 0.085,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4923-ab": {
+   "expectedName": "HD 188088 Ab",
+   "systemId": "cns5-gj-770",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.83,
+     "uncertainty": 0.083,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4930": {
+   "expectedName": "Alshain Ba",
+   "systemId": "gj-771",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-4930-bb": {
+   "expectedName": "Alshain Bb",
+   "systemId": "gj-771",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5000": {
+   "expectedName": "LP 574-21 Aa",
+   "systemId": "cns5-gj-12930",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5000-ab": {
+   "expectedName": "LP 574-21 Ab",
+   "systemId": "cns5-gj-12930",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5065": {
+   "expectedName": "PM J20300+0023 A",
+   "systemId": "nearby-cns5-5065",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5065-b": {
+   "expectedName": "PM J20300+0023 B",
+   "systemId": "nearby-cns5-5065",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5070": {
+   "expectedName": "Ross 188 A",
+   "systemId": "nearby-cns5-5070",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5070-b": {
+   "expectedName": "Ross 188 B",
+   "systemId": "nearby-cns5-5070",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5173": {
+   "expectedName": "GJ 810 Aa",
+   "systemId": "gj-810",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.25,
+     "uncertainty": 0.025,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5173-ab": {
+   "expectedName": "GJ 810 Ab",
+   "systemId": "gj-810",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5187": {
+   "expectedName": "BD+40 883A Aa",
+   "systemId": "orb6-21000+4004-a-b",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.457,
+     "uncertainty": 0.046,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5187-ab": {
+   "expectedName": "BD+40 883A Ab",
+   "systemId": "orb6-21000+4004-a-b",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5237": {
+   "expectedName": "L 47-48 A",
+   "systemId": "nearby-cns5-5237",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5237-b": {
+   "expectedName": "L 47-48 B",
+   "systemId": "nearby-cns5-5237",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5285-b": {
+   "expectedName": "2MASS J21265916+7617440 B",
+   "systemId": "nearby-cns5-5285",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "T3.5:",
+     "status": "estimated",
+     "reference": "2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4 and its notes"
+    },
+    "temperature_k": {
+     "value": 1190,
+     "uncertainty": 79,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, effective temperature",
+     "scope": "Estimated from the absolute magnitude or spectral type."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5427": {
+   "expectedName": "CD-51 13128 Aa",
+   "systemId": "cns5-gj-841",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5427-ab": {
+   "expectedName": "CD-51 13128 Ab",
+   "systemId": "cns5-gj-841",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5466": {
+   "expectedName": "WT 870 A",
+   "systemId": "nearby-cns5-5466",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5466-b": {
+   "expectedName": "WT 870 B",
+   "systemId": "nearby-cns5-5466",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5509": {
+   "expectedName": "Wolf 1561 Ba",
+   "systemId": "wolf-1561",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5509-bb": {
+   "expectedName": "Wolf 1561 Bb",
+   "systemId": "wolf-1561",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.087,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5511": {
+   "expectedName": "LP 984-1 A",
+   "systemId": "nearby-cns5-5511",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5511-b": {
+   "expectedName": "LP 984-1 B",
+   "systemId": "nearby-cns5-5511",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5514-b": {
+   "expectedName": "HD 211415 B",
+   "systemId": "nearby-cns5-5514",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.539,
+     "uncertainty": 0.095,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5559": {
+   "expectedName": "LEHPM 4771 A",
+   "systemId": "nearby-cns5-5559",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5559-b": {
+   "expectedName": "LEHPM 4771 B",
+   "systemId": "nearby-cns5-5559",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5734": {
+   "expectedName": "G 190-17 A",
+   "systemId": "nearby-cns5-5734",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5734-b": {
+   "expectedName": "G 190-17 B",
+   "systemId": "nearby-cns5-5734",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5787": {
+   "expectedName": "G 190-28 Ba",
+   "systemId": "cns5-gj-4337",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5787-bb": {
+   "expectedName": "G 190-28 Bb",
+   "systemId": "cns5-gj-4337",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5906": {
+   "expectedName": "BD-06 6318 A",
+   "systemId": "nearby-cns5-5906",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.423,
+     "uncertainty": 0.042,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5906-b": {
+   "expectedName": "BD-06 6318 B",
+   "systemId": "nearby-cns5-5906",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5915": {
+   "expectedName": "LP 704-14 Ba1",
+   "systemId": "cns5-gj-4379",
+   "component": "Ba1",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5915-bb": {
+   "expectedName": "LP 704-14 Bb",
+   "systemId": "cns5-gj-4379",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5915-ba2": {
+   "expectedName": "LP 704-14 Ba2",
+   "systemId": "cns5-gj-4379",
+   "component": "Ba2",
+   "fields": {
+    "mass_solar": {
+     "value": 0.39,
+     "uncertainty": 0.039,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "dg-cvn": {
+   "expectedName": "DG CVn A",
+   "systemId": "nearby-dg-cvn",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "dg-cvn-b": {
+   "expectedName": "DG CVn B",
+   "systemId": "nearby-dg-cvn",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-100-50": {
+   "expectedName": "G 100-50 A",
+   "systemId": "nearby-g-100-50",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-100-50-b": {
+   "expectedName": "G 100-50 B",
+   "systemId": "nearby-g-100-50",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.094,
+     "uncertainty": 0.009,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-125-35": {
+   "expectedName": "G 125-35 A",
+   "systemId": "nearby-g-125-35",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.423,
+     "uncertainty": 0.042,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-125-35-b": {
+   "expectedName": "G 125-35 B",
+   "systemId": "nearby-g-125-35",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-139-3": {
+   "expectedName": "G 139-3 A",
+   "systemId": "nearby-g-139-3",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-139-3-b": {
+   "expectedName": "G 139-3 B",
+   "systemId": "nearby-g-139-3",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-165-61": {
+   "expectedName": "G 165-61 A",
+   "systemId": "nearby-g-165-61",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-165-61-b": {
+   "expectedName": "G 165-61 B",
+   "systemId": "nearby-g-165-61",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-172-1": {
+   "expectedName": "G 172-1 A",
+   "systemId": "nearby-g-172-1",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.185,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-172-1-b": {
+   "expectedName": "G 172-1 B",
+   "systemId": "nearby-g-172-1",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.145,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-195-55": {
+   "expectedName": "G 195-55 A",
+   "systemId": "nearby-g-195-55",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-195-55-b": {
+   "expectedName": "G 195-55 B",
+   "systemId": "nearby-g-195-55",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-224-57": {
+   "expectedName": "G 224-57 A",
+   "systemId": "nearby-g-224-57",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-224-57-b": {
+   "expectedName": "G 224-57 B",
+   "systemId": "nearby-g-224-57",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-248-32": {
+   "expectedName": "G 248-32 A",
+   "systemId": "nearby-g-248-32",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-248-32-b": {
+   "expectedName": "G 248-32 B",
+   "systemId": "nearby-g-248-32",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.11,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-34-23": {
+   "expectedName": "G 34-23 A",
+   "systemId": "nearby-g-34-23",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-34-23-b": {
+   "expectedName": "G 34-23 B",
+   "systemId": "nearby-g-34-23",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-56-11": {
+   "expectedName": "G 56-11 A",
+   "systemId": "nearby-g-56-11",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-56-11-b": {
+   "expectedName": "G 56-11 B",
+   "systemId": "nearby-g-56-11",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.17,
+     "uncertainty": 0.017,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-62-28": {
+   "expectedName": "G 62-28 A",
+   "systemId": "nearby-g-62-28",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "g-62-28-b": {
+   "expectedName": "G 62-28 B",
+   "systemId": "nearby-g-62-28",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "hip-73695b": {
+   "expectedName": "i Boo Ba",
+   "systemId": "nearby-44-boo",
+   "component": "Ba",
+   "fields": {
+    "mass_solar": {
+     "value": 0.86,
+     "uncertainty": 0.086,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "hip-73695b-bb": {
+   "expectedName": "i Boo Bb",
+   "systemId": "nearby-44-boo",
+   "component": "Bb",
+   "fields": {
+    "mass_solar": {
+     "value": 0.693,
+     "uncertainty": 0.069,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "hip-9007": {
+   "expectedName": "Chi Eri A",
+   "systemId": "nearby-hip-9007",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 1.58,
+     "uncertainty": 0.158,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "l-159-126": {
+   "expectedName": "L 159-126 A",
+   "systemId": "nearby-l-159-126",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "l-159-126-b": {
+   "expectedName": "L 159-126 B",
+   "systemId": "nearby-l-159-126",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "l-18-22": {
+   "expectedName": "L 18-22 A",
+   "systemId": "nearby-l-18-22",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "l-18-22-b": {
+   "expectedName": "L 18-22 B",
+   "systemId": "nearby-l-18-22",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "l-225-57": {
+   "expectedName": "L 225-57 A",
+   "systemId": "nearby-l-225-57",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "l-225-57-b": {
+   "expectedName": "L 225-57 B",
+   "systemId": "nearby-l-225-57",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-728-70": {
+   "expectedName": "LP 728-70 A",
+   "systemId": "nearby-lp-728-70",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-728-70-b": {
+   "expectedName": "LP 728-70 B",
+   "systemId": "nearby-lp-728-70",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-796-1": {
+   "expectedName": "LP 796-1 A",
+   "systemId": "nearby-lp-796-1",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-796-1-b": {
+   "expectedName": "LP 796-1 B",
+   "systemId": "nearby-lp-796-1",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-846-7": {
+   "expectedName": "LP 846-7 A",
+   "systemId": "nearby-lp-846-7",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-846-7-b": {
+   "expectedName": "LP 846-7 B",
+   "systemId": "nearby-lp-846-7",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-864-14": {
+   "expectedName": "LP 864-14 A",
+   "systemId": "nearby-lp-864-14",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.295,
+     "uncertainty": 0.03,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "lp-864-14-b": {
+   "expectedName": "LP 864-14 B",
+   "systemId": "nearby-lp-864-14",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "orb6-06003-3102-a-c-a": {
+   "expectedName": "HD 40887C A",
+   "systemId": "orb6-06003-3102-a-c",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.65,
+     "uncertainty": 0.065,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "orb6-06003-3102-a-c-a-b": {
+   "expectedName": "HD 40887C B",
+   "systemId": "orb6-06003-3102-a-c",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.52,
+     "uncertainty": 0.052,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "orb6-20433+5521-a-b-a": {
+   "expectedName": "Wolf 1084 Aa",
+   "systemId": "orb6-20433+5521-a-b",
+   "component": "Aa",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "orb6-20433+5521-a-b-a-ab": {
+   "expectedName": "Wolf 1084 Ab",
+   "systemId": "orb6-20433+5521-a-b",
+   "component": "Ab",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "rx-j0630-9-0011": {
+   "expectedName": "RX J0630.9-0011 A",
+   "systemId": "nearby-rx-j0630-9-0011",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.106,
+     "uncertainty": 0.011,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "rx-j0630-9-0011-b": {
+   "expectedName": "RX J0630.9-0011 B",
+   "systemId": "nearby-rx-j0630-9-0011",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "rx-j0828-6p6602": {
+   "expectedName": "RX J0828.6+6602 A",
+   "systemId": "nearby-rx-j0828-6p6602",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "rx-j0828-6p6602-b": {
+   "expectedName": "RX J0828.6+6602 B",
+   "systemId": "nearby-rx-j0828-6p6602",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.14,
+     "uncertainty": 0.014,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "ucac4-193-121637": {
+   "expectedName": "UCAC4 193-121637 A",
+   "systemId": "nearby-ucac4-193-121637",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "ucac4-193-121637-b": {
+   "expectedName": "UCAC4 193-121637 B",
+   "systemId": "nearby-ucac4-193-121637",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.098,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "upm-j1951-3100": {
+   "expectedName": "UPM J1951-3100 A",
+   "systemId": "nearby-upm-j1951-3100",
+   "component": "A",
+   "fields": {
+    "mass_solar": {
+     "value": 0.2,
+     "uncertainty": 0.02,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "upm-j1951-3100-b": {
+   "expectedName": "UPM J1951-3100 B",
+   "systemId": "nearby-upm-j1951-3100",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.102,
+     "uncertainty": 0.01,
+     "status": "model-derived",
+     "modelled": true,
+     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
+     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
+     "section": "Table 4, adopted mass of the component",
+     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-1524-b": {
+   "expectedName": "CD-35 2722 B",
+   "systemId": "nearby-cns5-1524",
+   "component": "B",
+   "fields": {
+    "spectral_type": {
+     "value": "L3",
+     "status": "published",
+     "reference": "Gaia DR4",
+     "sourceUrl": "https://gea.esac.esa.int/archive/",
+     "section": "Component spectral type"
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  },
+  "cns5-5113-b": {
+   "expectedName": "LP 575-35 B",
+   "systemId": "nearby-cns5-5113",
+   "component": "B",
+   "fields": {
+    "mass_solar": {
+     "value": 0.029783,
+     "uncertaintyMinus": 0.004773,
+     "uncertaintyPlus": 0.0084,
+     "status": "dynamical",
+     "reference": "Takarada et al. 2026, AJ accepted; arXiv:2612.19800",
+     "sourceUrl": "https://arxiv.org/abs/2612.19800",
+     "section": "Table 4 and section IV.2",
+     "scope": "Joint fit of Subaru/IRD radial velocities and the Gaia DR3 acceleration: 31.2 -5.0 +8.8 Jupiter masses, period 11.06 years, semi-major axis 2.87 au. Not directly imaged."
+    }
+   },
+   "note": "Component values of the nearby-companion review."
+  }
+ }
+}

@@ -34,10 +34,16 @@ function validGeometry(value: unknown): value is DustGeometry {
   const palette = details.palette as Record<string, unknown> | undefined
   const points = details.sample_points_pc
   return Number.isInteger(details.catalog_id) && (details.catalog_id as number) >= 0
-    && ['mean_density_cm3', 'peak_density_cm3'].every((key) => finitePositive(details[key]))
-    && (details.peak_density_cm3 as number) >= (details.mean_density_cm3 as number)
+    && (details.radius_pc === undefined
+      ? finitePositive(details.mean_density_cm3) && finitePositive(details.peak_density_cm3)
+        && (details.peak_density_cm3 as number) >= (details.mean_density_cm3 as number)
+      : finitePositive(details.radius_pc) && typeof details.survey_weights === 'string')
     && Number.isInteger(details.source_voxel_count) && (details.source_voxel_count as number) > 0
     && Array.isArray(points) && points.length >= 3 && points.length % 3 === 0 && points.every(finite)
+    && (details.survey_weights === undefined || (typeof details.survey_weights === 'string'
+      && /^[a-f0-9]+$/.test(details.survey_weights) && details.survey_weights.length === points.length))
+    && (details.near_ir === undefined || (typeof details.near_ir === 'string'
+      && /^[a-f0-9]+$/.test(details.near_ir) && details.near_ir.length * 3 === points.length))
     && (details.source_voxel_count as number) >= points.length / 3
     && !!bounds && pair(bounds.x) && pair(bounds.y) && pair(bounds.z)
     && !!palette && validPalette(palette.real) && validPalette(palette.exaggerated)
@@ -52,6 +58,8 @@ function validDetails(value: unknown): value is MolecularCloudDetails {
   const association = details.association as Record<string, unknown> | undefined
   return (details.complex_name === null || text(details.complex_name))
     && (association === undefined || (!!association && text(association.name) && text(association.source)))
+    && details.radius_pc === undefined
+    && (details.regions === undefined || (Array.isArray(details.regions) && details.regions.every(text)))
     && finitePositive(details.distance_pc)
     && finite(details.galactic_longitude_deg) && (details.galactic_longitude_deg as number) >= 0 && (details.galactic_longitude_deg as number) < 360
     && finite(details.galactic_latitude_deg) && Math.abs(details.galactic_latitude_deg as number) <= 90
@@ -70,7 +78,8 @@ function validDarkNebula(value: unknown): value is DarkNebulaDetails {
     && finitePositive(details.angular_diameter_arcmin)
     && (details.opacity_class === null || (Number.isInteger(details.opacity_class) && (details.opacity_class as number) >= 1 && (details.opacity_class as number) <= 6))
     && finitePositive(details.distance_pc) && pair(range) && range[0] <= (details.distance_pc as number) && (details.distance_pc as number) <= range[1]
-    && (details.parent_cloud_id === null) === (details.geometry !== null)
+    && (details.parent_cloud_id === null ? details.geometry !== null
+      : details.geometry === null || !!(details.geometry as DustGeometry)?.radius_pc)
     && (details.parent_cloud_id === null || text(details.parent_cloud_id))
     && (details.geometry === null || validGeometry(details.geometry))
     && ['distance_source', 'position_source', 'source_label', 'source_url', 'distance_url'].every((field) => text(details[field]))
@@ -150,6 +159,16 @@ export function parseMolecularCloudOverlayPayload(value: unknown, manifest: Mole
     ids.add(object.id)
   }
   for (const object of objects) {
+    for (const id of (object.molecular_cloud as MolecularCloudDetails | undefined)?.regions ?? []) {
+      if (!objects.some((row) => row.id === id && (row.dark_nebula as DarkNebulaDetails | undefined)?.parent_cloud_id === object.id)) {
+        throw new Error(`Invalid molecular-cloud region: ${id}`)
+      }
+    }
+    const members = (object.dark_nebula as DarkNebulaDetails | undefined)?.members
+    if (members && (!Array.isArray(members) || !members.length || members.some((id) =>
+      !objects.some((row) => row.id === id && (row.molecular_cloud as MolecularCloudDetails | undefined)?.survey_weights)))) {
+      throw new Error('Invalid cloud members')
+    }
     const parent = (object.dark_nebula as DarkNebulaDetails | undefined)?.parent_cloud_id
     if (parent && !objects.some((candidate) => candidate.id === parent && candidate.type === 'molecular_cloud')) {
       throw new Error(`Dark nebula is anchored to a missing cloud: ${String(object.id)}`)

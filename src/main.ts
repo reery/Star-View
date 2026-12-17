@@ -2,13 +2,14 @@ import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, Pin, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, Pin, Radio, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
 import { FIRST_BIRTH_YEAR, NEIGHBORHOOD_RADIUS_LY, NeighborhoodIcon, neighborhoodBounds } from './neighborhood'
 import { initializeInsights, InsightsIcon } from './insights'
 import { BUBBLE_OBJECT_TYPES, clusterHasCatalogMembers, COMPACT_OBJECT_TYPES, describeObject, isBubbleObject, isCompactObject, isGalaxyObject, isMolecularCloudObject, isNebulaObject, isStarClusterObject, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES, type GalaxyDetails, type Star, type StarClusterDetails } from './catalog-model'
+import { cloudExtent, type CloudExtent } from './cloud-extent'
 import { catalogSelection, mergeCatalogStars } from './catalog-runtime'
 import { catalogMeasurement, catalogSourceFor, withoutRepeatedSentences } from './catalog-source'
 import { completeLoadedCompanions as completeCatalogCompanions } from './constellation-companions'
@@ -24,6 +25,7 @@ import { isVisibilityConeMode, LATITUDE_STORAGE_KEY, latitudeLabel, observerLati
 import type { RenderSetup, RenderStats } from './render-stats'
 import { LABEL_STYLES, MOTION_YEAR_OPTIONS, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
+import type { MilkyWayStyle } from './milky-way-layer'
 import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, motionTravelDistancePc } from './viewer-primitives'
 import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
@@ -186,6 +188,9 @@ icon('tools-icon', PencilRuler)
 icon('tools-menu-orbit-icon', Orbit)
 icon('tools-menu-telescope-icon', Telescope)
 icon('tools-menu-builder-icon', Sun)
+icon('tools-menu-light-icon', Radio)
+icon('light-active-icon', Radio)
+icon('tools-minimize-icon', Minus)
 icon('tools-reset-icon', RotateCcw)
 icon('insights-back-icon', ArrowLeft)
 icon('spaceship-icon', Rocket)
@@ -369,7 +374,13 @@ let parallaxTool: ReturnType<typeof import('./parallax').initializeParallax> | u
 let parallaxShown = false
 let telescopeStars: Promise<readonly Star[]> | undefined
 /** The tool the Tools card shows. */
-let activeTool: 'orbit' | 'telescope' | 'builder' = 'orbit'
+let lightFronts: import('./light-fronts').LightFrontTool | undefined
+/** Light fronts set the stars' year while their card is open. */
+let lightMovesStars = false
+/** Minimized, the card is closed but its front stays on the map. */
+let lightMinimized = false
+let lightPlaying = false
+let activeTool: 'orbit' | 'telescope' | 'builder' | 'light' = 'orbit'
 let pendingOrbitPair: BinaryPair | undefined
 // A glossary link opens Graphs or Top lists at this graph or list once the card has loaded.
 let pendingGraphSection: string | undefined
@@ -568,6 +579,7 @@ let starStyle: StarStyle = 'realistic'
 let starBrightness: StarBrightness = 'high'
 let faintStars: FaintStars = 'lifted'
 let highlightFaintObjects = false
+let milkyWayStyle: MilkyWayStyle = 'detailed'
 let shader: Shader = 'none'
 let labelStyle: LabelStyle = 'basic'
 let colorBlindPalette = false
@@ -635,6 +647,7 @@ try {
   if (localStorage.getItem('star-view-star-brightness') === 'normal') starBrightness = 'normal'
   if (localStorage.getItem('star-view-faint-stars') === 'natural') faintStars = 'natural'
   highlightFaintObjects = localStorage.getItem('star-view-highlight-faint-objects') === 'true'
+  if (localStorage.getItem('star-view-milky-way-style') === 'basic') milkyWayStyle = 'basic'
   const storedShader = localStorage.getItem('star-view-shader')
   if (SHADERS.includes(storedShader as Shader)) shader = storedShader as Shader
   const storedLabelStyle = localStorage.getItem('star-view-label-style')
@@ -671,6 +684,7 @@ element<HTMLInputElement>(`star-style-${starStyle}`).checked = true
 element<HTMLInputElement>(`star-brightness-${starBrightness}`).checked = true
 element<HTMLInputElement>(`faint-stars-${faintStars}`).checked = true
 element<HTMLInputElement>('highlight-faint-objects').checked = highlightFaintObjects
+element<HTMLInputElement>(`milky-way-style-${milkyWayStyle}`).checked = true
 element<HTMLInputElement>(`label-style-${labelStyle}`).checked = true
 syncFaintStarsAvailability()
 // bootstrap.ts has already applied the saved theme.
@@ -909,14 +923,17 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
     else setNeighborhoodCenter(defaultNeighborhoodCenter())
   }
   if (name === 'tools' && open) {
+    setLightMinimized(false)
     if (activeTool === 'telescope') openTelescope()
     else if (activeTool === 'builder') void openStarBuilder()
+    else if (activeTool === 'light') void openLightFronts()
     else if (!orbitTool) void loadOrbitTool()
     else {
       orbitTool.open(pendingOrbitPair)
       pendingOrbitPair = undefined
     }
   }
+  if (name === 'tools' && !open) syncLightFronts()
   if (name === 'spaceship') {
     // Opening turns the camera into a ship; an existing one keeps its place.
     if (open && !spaceship) launchSpaceship()
@@ -933,14 +950,81 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
 /** Shows one tool in the Tools card, which all of them share. */
 function showTool(tool: typeof activeTool): void {
   activeTool = tool
-  const titles = { orbit: 'Binary star orbit', telescope: 'Telescope and eyepiece', builder: 'Star builder' }
-  const resets = { orbit: 'Reset the orbit', telescope: 'Reset the telescope', builder: 'Reset the star' }
+  const titles = { orbit: 'Binary star orbit', telescope: 'Telescope and eyepiece', builder: 'Star builder', light: 'Light fronts' }
+  const resets = { orbit: 'Reset the orbit', telescope: 'Reset the telescope', builder: 'Reset the star', light: 'Reset the light front' }
   element('tools-panel').dataset.tool = tool
   element('tools-heading').textContent = titles[tool]
   element('tools-reset').setAttribute('aria-label', resets[tool])
   element('tools-body').hidden = tool !== 'orbit'
   element('tools-telescope-body').hidden = tool !== 'telescope'
   element('tools-builder-body').hidden = tool !== 'builder'
+  element('tools-light-body').hidden = tool !== 'light'
+  // Light fronts stay open over the map anyway, so they offer to minimize the card instead of locking it.
+  element('tools-lock').hidden = tool === 'light'
+  element('tools-minimize').hidden = tool !== 'light'
+  if (tool !== 'light') setLightMinimized(false)
+  syncLightFronts()
+}
+
+function lightFrontsOpen(): boolean {
+  return panelIsOpen('tools') && activeTool === 'light'
+}
+
+function setLightMinimized(minimized: boolean): void {
+  lightMinimized = minimized
+  setActiveIndicator('light-active', minimized)
+}
+
+/** Light fronts follow the selection, and show on the map while their card is open or minimized. */
+function syncLightFronts(): void {
+  lightFronts?.sync((lightFrontsOpen() || lightMinimized) && !sceneBusy ? viewer : undefined, starById(selectedId))
+}
+
+/** The front stays in place while the Sun and the stars move through the Galaxy. */
+function applyMotionFrame(): void {
+  viewer?.setMotionFrame(lightMovesStars ? 'galactic' : motionFrame)
+}
+
+function moveStarsWithLight(years: number | null, playing: boolean): void {
+  if (years === null && !lightMovesStars) return
+  lightMovesStars = years !== null
+  applyMotionFrame()
+  const paused = lightPlaying && !playing
+  lightPlaying = playing
+  if (simulationYears !== (years ?? 0)) {
+    setSimulationPlaying(false)
+    setSimulationYears(years ?? 0)
+  } else if (paused && neighborhoodCenter) applyNeighborhood()
+  viewer?.setSimulationPlaying(simulationPlaying || playing)
+}
+
+async function openLightFronts(): Promise<void> {
+  // The front sets the stars' year, or passes them where they are today.
+  if (!lightMovesStars) {
+    setSimulationPlaying(false)
+    if (simulationYears !== 0) setSimulationYears(0)
+  }
+  if (lightFronts) return syncLightFronts()
+  const body = element('tools-light-body')
+  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => Promise.all([import('./light-fronts'), loadNebulae()]), {
+    label: 'Light fronts', silent: true, retry: () => { void openLightFronts() },
+    isCurrent: () => !events.signal.aborted && (lightFrontsOpen() || lightMinimized),
+    focusTarget: element('tools-close'), onChange: syncPanelLayout,
+  }))
+  if (!result || lightFronts) return
+  const [module, remnants] = result.value
+  lightFronts = module.initializeLightFronts(body, events.signal, {
+    remnants, stars: () => stars, unit: () => distanceUnit, moveStars: moveStarsWithLight,
+    // Stars come from the map; only a remnant may need loading.
+    select: ({ id }) => { void selectTopListObject({ catalog: nebulaOverlayManifest.id, id, designation: null }) },
+    takeCamera() {
+      stopDemo()
+      if (observerView) setObserverViewAnchor(null, false)
+      if (spaceship?.piloting) setSpaceshipPiloting(false)
+    },
+  })
+  syncPanelLayout()
+  syncLightFronts()
 }
 
 async function openStarBuilder(): Promise<void> {
@@ -1314,7 +1398,7 @@ function syncPanelLayout(): void {
 // On phones, the view centers above the locked card instead.
 function syncViewCenterInset(): void {
   const scene = element('scene').getBoundingClientRect()
-  const name = parallaxOpen() ? 'insights' : viewCenteringPanels.find((candidate) => lockedPanels.has(candidate) && panelIsOpen(candidate))
+  const name = parallaxOpen() ? 'insights' : lightFrontsOpen() ? 'tools' : viewCenteringPanels.find((candidate) => lockedPanels.has(candidate) && panelIsOpen(candidate))
   if (!wideLayout.matches) {
     viewer?.setViewCenterInset(0, name ? Math.max(0, scene.bottom - element(`${name}-panel`).getBoundingClientRect().top) : 0)
     return
@@ -1331,6 +1415,8 @@ function closeOtherDetailCards(keep: DetailCardName): void {
 }
 
 let nebulaCard: ReturnType<typeof import('./nebula-card').createNebulaCard> | undefined
+// The selection panel's cloud model, reused when the card opens.
+let selectedCloudModel: { star: Star; model: CloudExtent | undefined } | undefined
 
 function closeNebulaCard(restoreFocus = false): void {
   const card = element('nebula-card')
@@ -1345,7 +1431,7 @@ function closeNebulaCard(restoreFocus = false): void {
 async function toggleNebulaCard(): Promise<void> {
   const card = element('nebula-card')
   if (!card.hidden) return closeNebulaCard(true)
-  if (!starById(selectedId)?.nebula) return
+  if (element('nebula-row').hidden) return
   closeOtherDetailCards('nebula')
   card.hidden = false
   element('nebula-toggle').setAttribute('aria-expanded', 'true')
@@ -1353,9 +1439,10 @@ async function toggleNebulaCard(): Promise<void> {
   const result = await loadCardFeature('nebula', 'nebula model',
     () => Promise.all([import('./nebula-card'), loadWavelengthBandData('radio'), loadWavelengthBandData('gamma')]))
   const star = starById(selectedId)
-  if (!result || card.hidden || !star?.nebula || nebulaCard) return
+  if (!result || card.hidden || !star || nebulaCard) return
   nebulaCard = result.value[0].createNebulaCard(card, () => stars, loadObjectCatalog)
-  nebulaCard.show(star, distanceUnit)
+  nebulaCard.setPowerSaving(powerSavingMode)
+  nebulaCard.show(star, distanceUnit, selectedCloudModel?.star === star ? selectedCloudModel.model : cloudExtent(star, starById))
   card.querySelector('.card-scroll-content')!.scrollTop = 0
   element('nebula-close').focus({ preventScroll: true })
 }
@@ -2307,7 +2394,7 @@ function syncSelectedObjectLayout(): void {
   selectedCard.style.maxHeight = `${Math.max(68, availableHeight)}px`
 }
 
-function setActiveIndicator(id: 'graph-filter-active' | 'objects-filter-active' | 'paint-active' | 'wavelength-active' | 'top-lists-active' | 'motion-active' | 'insights-active' | 'neighborhood-active' | 'spaceship-active' | 'rotation-active' | 'observer-active' | 'demo-active', active: boolean): void {
+function setActiveIndicator(id: 'graph-filter-active' | 'objects-filter-active' | 'paint-active' | 'wavelength-active' | 'top-lists-active' | 'motion-active' | 'insights-active' | 'light-active' | 'neighborhood-active' | 'spaceship-active' | 'rotation-active' | 'observer-active' | 'demo-active', active: boolean): void {
   if (active) noteTipFeature(id)
   const indicator = element(id)
   if (indicator.hidden !== active) return
@@ -2364,8 +2451,8 @@ function dismissOpenPanel(): void {
   }
   let changed = false
   for (const name of panelNames) {
-    // The Parallax lesson happens on the map, so touching the map must not close its card.
-    if (!panelIsOpen(name) || name === 'spaceship' || name === 'insights' && parallaxOpen()) continue
+    // The Parallax lesson and Light fronts happen on the map, so touching the map must not close their cards.
+    if (!panelIsOpen(name) || name === 'spaceship' || name === 'insights' && parallaxOpen() || name === 'tools' && lightFrontsOpen()) continue
     const lockable = lockablePanelNames.find((candidate) => candidate === name)
     if (lockable && lockedPanels.has(lockable)) continue
     setPanelOpen(name, false)
@@ -2404,6 +2491,7 @@ function sceneStatus(message: string | null, loading = false): void {
   updateReferenceControl()
   updateObserverControl()
   syncParallax()
+  syncLightFronts()
 }
 
 function formattedSimulationTime(years: number): { short: string; accessible: string } {
@@ -2582,7 +2670,7 @@ function setSimulationYears(years: number): void {
   simulationYears = Math.abs(clamped) < 1e-9 ? 0 : clamped
   renderSimulationTime()
   viewer?.setSimulationYears(simulationYears)
-  if (neighborhoodCenter && !simulationPlaying) applyNeighborhood()
+  if (neighborhoodCenter && !simulationPlaying && !lightPlaying) applyNeighborhood()
 }
 
 function playbackFrame(time: number): void {
@@ -2893,6 +2981,7 @@ function renderSelection(): void {
   updateObserverControl()
   renderNeighborhood()
   syncParallax()
+  syncLightFronts()
   if (!star) {
     starComparison.render()
     if (!lockedDetailCards.has('planet')) closePlanetCard()
@@ -3105,14 +3194,26 @@ function renderSelection(): void {
     source.textContent = compact.source_label
     source.href = compact.source_url
   }
-  if (nebula) {
-    const [depth, major, minor] = nebula.shape.semi_axes_pc
-    const offsets = nebula.shape.layer_offsets_pc
+  const cloudModel = molecularCloudObject ? cloudExtent(star, starById) : undefined
+  selectedCloudModel = { star, model: cloudModel }
+  element('nebula-row').hidden = !nebula && !cloudModel
+  if (nebula || cloudModel) {
+    const [depth, major, minor] = nebula?.shape.semi_axes_pc ?? [0, 0, 0]
+    const offsets = nebula?.shape.layer_offsets_pc ?? []
     const deepPc = 2 * depth + (offsets.length ? Math.max(...offsets) - Math.min(...offsets) : 0)
     const extent = (pc: number) => {
       const value = pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)
       return value.toLocaleString('en-US', value < 0.1 ? { maximumSignificantDigits: 2 } : { maximumFractionDigits: 1 })
     }
+    const dimensions = (cloudModel?.dimensions ?? [2 * major, 2 * minor, deepPc]).map(extent)
+    text('nebula-extent', `${dimensions.join(' × ')} ${distanceUnit}`)
+    element('nebula-toggle').setAttribute('aria-label', `Explore the 3D model of ${star.name}`)
+    for (const [index, axis] of ['major', 'minor', 'depth'].entries()) text(`nebula-${axis}`, `${dimensions[index]} ${distanceUnit}`)
+    element('nebula-major').previousElementSibling!.textContent = cloudModel ? 'Width' : 'Major axis'
+    element('nebula-minor').previousElementSibling!.textContent = cloudModel ? 'Height' : 'Minor axis'
+    nebulaCard?.show(star, distanceUnit, cloudModel)
+  } else closeNebulaCard()
+  if (nebula) {
     const arcsec = Math.max(...nebula.angular_size_arcmin) < 1
     text('nebula-angular-size', nebula.angular_size_arcmin.map((size) => arcsec ? `${Number((60 * size).toFixed(2))}″` : `${Number(size.toFixed(3))}′`).join(' × '))
     if (isCircumstellarNebula(star)) {
@@ -3120,11 +3221,6 @@ function renderSelection(): void {
         ? 'Reference shape only. No emission data for this band.'
         : remnantBandShape(star.id, wavelengthBandId)?.drawnAs ?? nebula.model_note)
     }
-    const dimensions = [2 * major, 2 * minor, deepPc].map(extent)
-    text('nebula-extent', `${dimensions.join(' × ')} ${distanceUnit}`)
-    element('nebula-toggle').setAttribute('aria-label', `Explore the 3D model of ${star.name}`)
-    for (const [index, axis] of ['major', 'minor', 'depth'].entries()) text(`nebula-${axis}`, `${dimensions[index]} ${distanceUnit}`)
-    nebulaCard?.show(star, distanceUnit)
     // Named stars a catalog holds link to them; the rest of the text stays plain.
     const illumination: (string | Node)[] = []
     let rest = nebula.illuminating_stars
@@ -3139,7 +3235,7 @@ function renderSelection(): void {
     const source = element<HTMLAnchorElement>('nebula-source')
     source.textContent = nebula.source_label
     source.href = nebula.source_url
-  } else closeNebulaCard()
+  }
   const remnant = nebula?.remnant
   if (remnant) {
     const [youngest, oldest] = remnant.age_yr.map((years) => years.toLocaleString('en-US'))
@@ -3166,6 +3262,15 @@ function renderSelection(): void {
     text('remnant-drawn-as', remnantBandShape(star.id, wavelengthBandId)?.drawnAs
       ?? (wavelengthBandId === DEFAULT_WAVELENGTH_BAND ? remnant.drawn_as : 'Shape of the visible-light model in false color'))
   }
+  const regions = molecularCloud?.regions ?? darkNebula?.members
+  element('cloud-regions-row').hidden = !regions
+  if (regions) {
+    element('cloud-regions-row').querySelector('dt')!.textContent = darkNebula ? 'Member clouds' : 'Dark clouds'
+    element('cloud-regions').replaceChildren(...regions.flatMap((id, i) => {
+      const button = catalogStarButton({ id, catalog: molecularCloudOverlayManifest.id, name: starById(id)!.name })
+      return i ? [', ', button] : [button]
+    }))
+  }
   if (molecularCloud) {
     const conversion = distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
     const format = (value: number, maximumFractionDigits = 1) => (value * conversion).toLocaleString('en-US', { maximumFractionDigits })
@@ -3180,13 +3285,20 @@ function renderSelection(): void {
     source.textContent = molecularCloud.source_label
     source.href = molecularCloud.source_url
   }
+  const projectedDust = !!darkNebula?.geometry?.radius_pc
+  element('dark-nebula-model-row').hidden = !projectedDust
+  element('dark-nebula-distance-row').hidden = !projectedDust && !darkNebula?.members
   if (darkNebula) {
     const parent = starById(darkNebula.parent_cloud_id)
+    element('dark-nebula-host-row').hidden = !!darkNebula.members || (projectedDust && !parent)
+    const range = darkNebula.distance_range_pc.map((pc) => Math.round(pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)))
+    text('dark-nebula-distance-range', `${range.join('–')} ${distanceUnit}`)
     element('dark-nebula-cloud').hidden = !parent
     element('dark-nebula-own-dust').hidden = !!parent
     text('dark-nebula-cloud', parent?.name ?? '')
     element('dark-nebula-cloud').setAttribute('aria-label', parent ? `Select ${parent.name}` : '')
-    text('dark-nebula-angular-size', `${darkNebula.angular_diameter_arcmin.toLocaleString('en-US')}′`)
+    const arcmin = darkNebula.angular_diameter_arcmin
+    text('dark-nebula-angular-size', arcmin >= 120 ? `${(arcmin / 60).toLocaleString('en-US')}°` : `${arcmin.toLocaleString('en-US')}′`)
     text('dark-nebula-opacity', darkNebula.opacity_class === null ? '' : `${darkNebula.opacity_class} of 6`)
     for (const [id, label, url] of [['dark-nebula-distance-source', darkNebula.distance_source, darkNebula.distance_url], ['dark-nebula-source', darkNebula.source_label, darkNebula.source_url]] as const) {
       const link = element<HTMLAnchorElement>(id)
@@ -3959,7 +4071,6 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
   referenceId = starIndex.has(referenceId) ? referenceId : 'sun'
   text('catalog-epoch', `J${definition.manifest.epoch.toFixed(1)}`)
   renderCatalogRange(id)
-  element('catalog-range').title = `${definition.manifest.description} ${definition.manifest.snapshot}`
   element<HTMLInputElement>('object-search').value = ''
   objectList.setStars(stars, distanceUnit, selectedId, referenceId, objectListFilter())
   graphs?.refresh()
@@ -3996,6 +4107,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
       wavelengthBoost,
       earthOrbitDate: earthOrbitDateForMode(earthOrbitMode),
       milkyWayVisible,
+      milkyWayStyle,
       oortCloudVisible,
       visibilityCone: visibilityConeView(),
     })
@@ -4024,7 +4136,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setLabelLimit(labelLimit)
     created.setLabelStyle(labelStyle)
     created.setMotionArrowsVisible(motionArrowsVisible)
-    created.setMotionFrame(motionFrame)
+    applyMotionFrame()
     created.setMotionYears(motionYears)
     created.setFollowSelection(followSelection)
     created.setSimulationYears(simulationYears)
@@ -4103,7 +4215,7 @@ for (const category of FILTER_CATEGORIES) {
   tooltip.textContent = category.description
   input.setAttribute('aria-describedby', available ? tooltip.id : `${input.id}-hint ${tooltip.id}`)
   const all = document.createElement('button')
-  Object.assign(all, { type: 'button', className: 'panel-lock filter-tile-all', title: `Show all ${category.label.toLowerCase()}` })
+  Object.assign(all, { type: 'button', className: 'panel-lock quiet-button', title: `Show all ${category.label.toLowerCase()}` })
   all.setAttribute('aria-label', all.title)
   all.dataset.enableCategory = category.id
   all.append(createElement(ListChecks, { width: 18, height: 18, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
@@ -4177,7 +4289,7 @@ function renderObjectFilter(): void {
     const keys = new Set(category.subtypes.map((subtype) => subtype.key).filter((key) => availableKeys.has(key)))
     const shown = new Set([...keys].filter((key) => filterSubtypes.has(key)))
     const catalogsShown = category.id !== 'compact_objects' || (showWesternConstellationStars && showNakedEyeStars && showNotableDistantStars)
-    tile.querySelector<HTMLButtonElement>('.filter-tile-all')!.disabled = toggle.disabled || (toggle.checked && shown.size === keys.size && catalogsShown)
+    tile.querySelector<HTMLButtonElement>('[data-enable-category]')!.disabled = toggle.disabled || (toggle.checked && shown.size === keys.size && catalogsShown)
     const count = tile.querySelector('.filter-tile-count')
     if (count) count.textContent = filterSummary(shown, keys)
   }
@@ -4983,6 +5095,13 @@ element('top-lists-minimize').addEventListener('click', () => {
 }, { signal: events.signal })
 element('motion-active').addEventListener('click', () => togglePanel('motion'), { signal: events.signal })
 element('insights-active').addEventListener('click', () => togglePanel('insights'), { signal: events.signal })
+element('light-active').addEventListener('click', () => togglePanel('tools'), { signal: events.signal })
+element('tools-minimize').addEventListener('click', () => {
+  setLightMinimized(true)
+  setPanelOpen('tools', false)
+  syncPanelLayout()
+  focusToolbarButton('light-active')
+}, { signal: events.signal })
 element('neighborhood-active').addEventListener('click', () => togglePanel('neighborhood'), { signal: events.signal })
 element('spaceship-active').addEventListener('click', () => togglePanel('spaceship'), { signal: events.signal })
 element('rotation-active').addEventListener('click', () => togglePanel('rotation'), { signal: events.signal })
@@ -5742,7 +5861,7 @@ function setPaintZoomShrink(enabled: boolean): void {
   viewer?.setStarPaintZoomShrink(enabled)
 }
 element('paint-keep-size').addEventListener('click', () => setPaintZoomShrink(!paintZoomShrink), { signal: events.signal })
-element('tools-reset').addEventListener('click', () => ({ orbit: orbitTool, telescope: telescopeTool, builder: starBuilder })[activeTool]?.reset(), { signal: events.signal })
+element('tools-reset').addEventListener('click', () => ({ orbit: orbitTool, telescope: telescopeTool, builder: starBuilder, light: lightFronts })[activeTool]?.reset(), { signal: events.signal })
 element('paint-reset').addEventListener('click', () => resizeCard(element('paint-panel'), () => applyPaint([])), { signal: events.signal })
 element('paint-expand').addEventListener('click', () => resizeCard(element('paint-panel'), () => setPaintCompact(!element('paint-panel').classList.contains('is-compact'))), { signal: events.signal })
 element('filter-save').addEventListener('click', saveCurrentFilter, { signal: events.signal })
@@ -5807,6 +5926,11 @@ element('highlight-faint-objects').addEventListener('change', () => {
   highlightFaintObjects = element<HTMLInputElement>('highlight-faint-objects').checked
   try { localStorage.setItem('star-view-highlight-faint-objects', String(highlightFaintObjects)) } catch {}
   viewer?.setFaintHighlight(highlightFaintObjects)
+}, { signal: events.signal })
+element('milky-way-style').addEventListener('change', () => {
+  milkyWayStyle = element<HTMLInputElement>('milky-way-style-basic').checked ? 'basic' : 'detailed'
+  try { localStorage.setItem('star-view-milky-way-style', milkyWayStyle) } catch {}
+  viewer?.setMilkyWayStyle(milkyWayStyle)
 }, { signal: events.signal })
 element('theme').addEventListener('change', () => {
   const theme = element<HTMLSelectElement>('theme-select').value
@@ -5874,6 +5998,7 @@ element('power-saving-mode').addEventListener('change', () => {
   // The Glass theme blurs the toolbar as a whole instead of each button while power saving.
   document.documentElement.toggleAttribute('data-power-saving', powerSavingMode)
   viewer?.setPowerSavingMode(powerSavingMode)
+  nebulaCard?.setPowerSaving(powerSavingMode)
 }, { signal: events.signal })
 const frameTime = (ms: number | null) => ms === null ? '–' : `${ms.toFixed(ms < 10 ? 2 : 1)} ms`
 function showRenderStats(stats: RenderStats & RenderSetup): void {
@@ -5967,7 +6092,7 @@ element('motion-years').addEventListener('change', () => {
 }, { signal: events.signal })
 element('motion-frame').addEventListener('change', () => {
   motionFrame = element<HTMLInputElement>('motion-frame-solar').checked ? 'solar' : 'galactic'
-  viewer?.setMotionFrame(motionFrame)
+  applyMotionFrame()
   refreshDistanceCard()
   if (neighborhoodCenter) applyNeighborhood()
 }, { signal: events.signal })
@@ -6081,6 +6206,13 @@ element('tools-menu-builder').addEventListener('click', () => {
   showTool('builder')
   if (!panelIsOpen('tools')) return togglePanel('tools')
   void openStarBuilder()
+  syncPanelLayout()
+}, { signal: events.signal })
+element('tools-menu-light').addEventListener('click', () => {
+  closeToolsMenu()
+  showTool('light')
+  if (!panelIsOpen('tools')) return togglePanel('tools')
+  void openLightFronts()
   syncPanelLayout()
 }, { signal: events.signal })
 // A press outside the Tools menu only closes it and does nothing more, as the other context menus' backdrops do.

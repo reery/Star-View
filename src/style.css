@@ -81,7 +81,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 /* Controls to look for stand out in the signature orange, astronomy terms in the reference blue. */
 .tip-feature { color: var(--accent-vibrant); font-weight: 600; }
 .tip-term { color: var(--stat-bar-reference); font-weight: 600; }
-.tip-tile > .panel-lock, .info-card > .panel-lock { position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; }
+.tip-tile > .panel-lock, .info-card > .panel-lock { position: absolute; top: 4px; right: 4px; }
 .tip-tile > .browser-data-actions { grid-column: 1 / -1; margin: 0; }
 .tip-tile > .browser-data-actions button { color: var(--accent); }
 #tips-off { margin-right: auto; }
@@ -221,18 +221,24 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .orbit-tool .planet-facts-grid > .orbit-tool-summary { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 .orbit-tool-system { display: grid; flex: 1 1 180px; align-content: start; gap: 8px; }
 .orbit-tool-summary > .glossary-widget-readouts { flex: 1.6 1 240px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; }
-.orbit-tool-summary > dl :is(dt, dd) { margin-left: 0; }
+.orbit-tool dl :is(dt, dd) { margin-left: 0; }
 .orbit-tool-tile-heading { display: flex; align-items: center; gap: 8px; min-height: 32px; }
 .orbit-tool-tile-heading > .luminosity-factor-icon { flex: none; height: auto; }
 .orbit-tool-tile-heading > .luminosity-factor-title { color: var(--ink); font-size: var(--property-text-size); }
-.orbit-tool-tile-heading > .orbit-tool-set-by { width: 32px; height: 32px; flex-basis: 32px; margin: -2px -4px -2px auto; }
 .orbit-tool-timeline { display: flex; align-items: center; gap: 8px; }
 .orbit-tool-timeline > .range-filter { flex: 1; min-width: 0; }
 .orbit-tool-timeline .range-heading { flex-wrap: wrap; gap: 0 12px; }
-@media (max-width: 600px) { .orbit-tool-timeline > .panel-lock { width: 36px; flex-basis: 36px; } }
+/* The buttons of a tool's tile share its corner. */
+.orbit-tool-tile-heading > :is(.light-front-buttons, .orbit-tool-set-by) { margin: -6px -8px -6px auto; }
+.light-front-buttons { display: flex; gap: 2px; }
+.light-fronts .top-list-select { text-decoration: underline; text-underline-offset: 3px; }
+/* WebKit does not bring back a removed underline when the button is enabled again, so it only turns transparent. */
+.light-fronts .top-list-select:disabled { text-decoration-color: transparent; }
 /* Playback speed: the usual color at normal, the reference blue when slow, red when fast. */
 .orbit-tool .panel-lock.orbit-tool-speed[data-speed="slow"] { color: var(--stat-bar-reference); }
 .orbit-tool .panel-lock.orbit-tool-speed[data-speed="fast"] { color: var(--danger); }
+/* Light fronts: narrow, to leave the map in view. */
+#tools-panel[data-tool="light"] { width: min(380px, calc(var(--ui-width) - var(--dock-gutter))); }
 /* Star builder */
 #tools-panel[data-tool="builder"] { width: min(840px, calc(var(--ui-width) - var(--dock-gutter))); }
 .star-builder .planet-facts-grid.orbit-tool-tiles { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "scene chart" "controls results"; }
@@ -256,7 +262,6 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .builder-controls button:disabled { opacity: 0.5; cursor: default; }
 .builder-results { grid-area: results; }
 .builder-results .glossary-widget-readouts { grid-template-columns: 1fr 1fr; }
-.builder-results .glossary-widget-readouts :is(dt, dd) { margin-left: 0; }
 .builder-results .glossary-widget-readouts dd { color: var(--muted); }
 .builder-results .glossary-widget-readouts dt { color: var(--ink); }
 .builder-results dt button { font-size: inherit; }
@@ -391,7 +396,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .spaceship-throttle-knob { width: 30px; height: 30px; border: 1px solid #ffffff38; border-radius: 50%; background: #ffffff14; translate: 0 calc(var(--throttle, 0) * -60px); }
 .spaceship-throttle:active .spaceship-throttle-knob { border-color: var(--border-active); background: color-mix(in srgb, var(--accent) 30%, transparent); }
 @media (hover: hover) {
-  .spaceship-reset:hover { color: var(--accent-strong); background: var(--panel-hover); }
+  .spaceship-reset:hover { color: var(--ink); background: var(--panel-hover); }
 }
 /* Without room beside an open card, the centered tile moves to the left. */
 @media (min-width: 721px) and (max-width: 1020px) {
@@ -433,6 +438,12 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .panel-heading .panel-lock { position: absolute; z-index: 1; top: -1px; right: -1px; height: 45px; border-color: transparent transparent var(--line) var(--line); border-radius: 0 var(--card-radius) 0 0; background: var(--surface-raised); }
 .panel-lock[aria-pressed="true"] { color: var(--accent-vibrant); background: var(--surface-vibrant-pressed); border-color: var(--border-vibrant-pressed); }
 .panel-lock:focus-visible, .save-view-button:focus-visible { outline-color: var(--accent-vibrant); }
+/* Icon buttons inside a tile or card body: a muted icon that highlights on hover like a list row. */
+.quiet-button { width: 36px; height: 36px; flex-basis: 36px; }
+.quiet-button:not([aria-pressed="true"]) { color: var(--muted); }
+@media (hover: hover) {
+  .quiet-button:not([aria-pressed="true"]):hover:not(:disabled) { color: var(--ink); background: var(--panel-hover); }
+}
 .panel-heading.filter-heading { padding-right: 186px; }
 .panel-heading #filter-save { right: 131px; border-radius: 0; }
 .panel-heading #filter-reset { right: 87px; border-radius: 0; }
@@ -455,7 +466,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 /* Wide enough for the paint setting titles beside their scale buttons, and for an insight's description. */
 #paint-panel, #insights-panel, #wavelength-panel { width: min(400px, calc(var(--ui-width) - var(--dock-gutter))); }
 #insights-panel[data-insight="parallax"] { width: min(380px, calc(var(--ui-width) - var(--dock-gutter))); }
-.panel-heading #insights-back { right: 43px; border-radius: 0; }
+.panel-heading :is(#insights-back, #tools-minimize) { right: 43px; border-radius: 0; }
 /* The Graphs size toggle switches between the compact card and a wide one at the constellations card's full height. */
 .control-dock { --graphs-width: 630px; }
 .control-dock[data-graphs-compact] { --graphs-width: 440px; }
@@ -903,7 +914,6 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .filter-tile.planet-atmosphere { margin: 0; overflow: hidden; }
 .filter-tile-heading { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px 0 12px; background: var(--surface-raised); }
 .filter-tile-heading > .filter-toggle { flex: 1; min-width: 0; font-weight: 600; }
-.filter-tile-heading > .filter-tile-all { width: 32px; height: 32px; flex-basis: 32px; }
 .filter-tile-heading:has(+ .filter-tile-body) { border-bottom: 1px solid var(--line); }
 .filter-tile-body, .filter-tile-catalogs { display: grid; gap: 10px; }
 .filter-tile-body { padding: 10px 12px 8px; transition: opacity 120ms ease; }
@@ -1013,11 +1023,6 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* Info opens over other dock cards beside the rail, without resizing the dock under it. */
 .dock-card.info-card { position: absolute; right: 54px; bottom: 0; z-index: 1; width: min(320px, calc(var(--ui-width) - var(--dock-gutter))); }
 .info-card > .info-brand { padding-right: 44px; }
-/* The close buttons of Info and tips are quiet: a muted icon that highlights on hover like a list row. */
-:is(#info-close, #tip-close) { color: var(--muted); }
-@media (hover: hover) and (pointer: fine) {
-  :is(#info-close, #tip-close):hover { color: var(--ink); background: var(--panel-hover); }
-}
 .tip-tile { color: var(--ink); border: 1px solid var(--line); border-radius: var(--card-radius); box-shadow: 0 2px 6px #00000059, 0 18px 48px #000000a6, inset 0 1px #ffffff0a; }
 .welcome-body { align-self: center; line-height: 1.45; }
 .welcome-motto { margin-bottom: 8px; }
@@ -1137,7 +1142,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* A label's explanation reads at tooltip width, not squeezed to the label's own width. */
 .properties dt > .mass-metric-tooltip { max-width: min(220px, calc(var(--ui-width) - 64px)); }
 /* Long remnant descriptions wrap beside their label instead of squeezing it. */
-.properties > :is(.remnant-property, .galaxy-property, .cluster-property) { grid-template-columns: auto minmax(0, 1fr); }
+.properties > :is(.remnant-property, .galaxy-property, .cluster-property, .dark-nebula-property, #cloud-regions-row) { grid-template-columns: auto minmax(0, 1fr); }
 .properties dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
 .properties .unresolved-measurement, .mass-fact .unresolved-measurement, .magnitude-body .unresolved-measurement, .range-value.unresolved-measurement, .selected-object .missing-value { color: var(--muted); }
 .properties > :is(.object-type-row, .metallicity-row, .radius-row, .spectral-row, .temperature-row, .distance-row, .mass-row, .luminosity-row, .magnitude-row, .constellation-row, #known-planets-row, #rotation-row, :has(> dd > .object-type-toggle)) { position: relative; isolation: isolate; }
@@ -2063,10 +2068,10 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .spaceship-throttle { right: calc(66px + var(--safe-right)); bottom: calc(68px + var(--safe-bottom)); }
   .dock-card { max-height: calc(var(--ui-height) - 24px); }
   .dock-card.catalog.is-expanded { max-height: calc(var(--ui-height) - 36px); }
-  /* Locked, Filter, Preferences, Paint, Graphs and the orbit tool, and always the Parallax lesson, leave the upper 60% to the 3D view, which centers above them. */
+  /* Locked, Filter, Preferences, Paint, Graphs and the orbit tool, and always the Parallax lesson and Light fronts, leave the upper 60% to the 3D view, which centers above them. */
   #filter-panel:has(#filter-lock[aria-pressed="true"]), #preferences-panel:has(#preferences-lock[aria-pressed="true"]),
   #paint-panel:has(#paint-lock[aria-pressed="true"]), #graphs-panel:has(#graphs-lock[aria-pressed="true"]),
-  #tools-panel:has(#tools-lock[aria-pressed="true"]), #insights-panel[data-insight="parallax"]:has([data-page="move"], [data-page="measure"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
+  #tools-panel:is(:has(#tools-lock[aria-pressed="true"]), [data-tool="light"]), #insights-panel[data-insight="parallax"]:has([data-page="move"], [data-page="measure"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
   /* While painting, the Paint card shows only the painting settings, leaving the map in view. */
   #paint-panel.is-compact .paint-setting:not(:has(.paint-setting-toggle[aria-pressed="true"])) { display: none; }
   .panel-heading #paint-expand { display: grid; }
@@ -2335,9 +2340,8 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 .graph-bins, .graph-reset { display: flex; flex-shrink: 0; align-items: center; gap: 4px; }
 /* The slider keeps a usable width; the title gives way first. */
 .graph-bins > input { width: max(80px, 25cqi); min-width: max(80px, 25cqi); height: 20px; margin: 0; cursor: pointer; }
-:is(.graph-bins, .graph-reset) > .panel-lock { width: 24px; height: 24px; flex-basis: 24px; color: var(--muted); }
+:is(.graph-bins, .graph-reset) > .panel-lock { width: 24px; height: 24px; flex-basis: 24px; }
 :is(.graph-bins, .graph-reset) > .panel-lock:disabled { pointer-events: none; }
-.graph-reset > .panel-lock[aria-pressed="true"] { color: var(--accent-vibrant); }
 /* Narrow sections move a scale switch and the slider to their own line below the title, where the slider widens; a slider alone stays beside the title until the section gets very narrow. */
 @container (max-width: 399px) {
   .graph-section > summary:has(.graph-scale) { flex-wrap: wrap; row-gap: 0; }

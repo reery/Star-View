@@ -132,7 +132,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   }, 'orbit')
   const time = slider(timeline, { label: 'Time since closest approach', term: 'periastron', min: 0, max: 1, value: 0,
     format: (value) => `${formatElapsed(value * period, period)} of ${formatDuration(period)}`, signal, onInput: (value) => { phase = value; renderPositions() } })
-  const speedButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock orbit-tool-speed' })
+  const speedButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button orbit-tool-speed' })
   timeline.append(speedButton)
   speedButton.addEventListener('click', () => setSpeed((speed + 1) % SPEEDS.length), { signal })
 
@@ -140,7 +140,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   const starsGroup = tile(groups, 'orbit-tool-group')
   tileHeading(starsGroup, Sparkles, Object.assign(document.createElement('h3'), { textContent: 'Stars' }))
   const orbitGroup = tile(groups, 'orbit-tool-group')
-  const setByButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock orbit-tool-set-by' })
+  const setByButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button orbit-tool-set-by' })
   tileHeading(orbitGroup, Orbit, Object.assign(document.createElement('h3'), { textContent: 'Orbit' })).append(setByButton)
   setByButton.addEventListener('click', () => setSetBy(setBy === 'axis' ? 'period' : 'axis'), { signal })
   const massSliders = members.map((member, index) => slider(starsGroup, {

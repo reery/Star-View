@@ -160,9 +160,9 @@
     ],
     "inputSha256": {
       "catalog-work/star-systems/overlay-companions.json": "0155d05f01e61ef80496c0d515b35946c8e6dcdd06342bb7fa8eda653e39485b",
-      "src/data/star-systems.json": "ccb8b300d861fec42a9b95bfeafa8e30f3b4c53298c8c03e3f1743bf4c28fddf",
-      "src/data/catalogs/nearest-1000/stars.csv": "49c34d107f35d686f889cac1e33a2167b1b8dbbe8acf95ca2ca51a3dc1e16d63",
-      "src/data/catalogs/nearest-1000/provenance.json": "902df183b8535d359b5b4fcfa88ff364711f6049054f8a794bd585c0d643edd9",
+      "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
+      "src/data/catalogs/nearest-1000/stars.csv": "ca15e0df732bd61a3a5cb7fd70af347eed4dfd6ad90352988938e866b7ef4423",
+      "src/data/catalogs/nearest-1000/provenance.json": "f3ce4f2496474f39a4fb92ce452721e5480ed8f6341ba977f50b802031bb562a",
       "catalog-work/star-systems/overlay-individual-components.json": "b4fbcf92e682c639a11c5e488a378d43a0b43aaa10e0e8b16b2db70dc9a10741",
       "catalog-work/star-systems/msc-20260619-rigel.json": "0bc6740e8537705363c915a78b203822b46a9a31330f325f6b4a783091e40e97",
       "catalog-work/star-systems/msc-20260619.Readme": "d0906632b078a3b97b4e7247ad76830e2cc13bae6300ae145d69ce30a8e859b8"
@@ -6288,11 +6288,13 @@
       "simbadId": "* alf Hyi",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "inverse SIMBAD compiled parallax",
-        "distancePc": 19.396873611911232,
-        "parallaxSignalToNoise": 62.09165361917378,
-        "source": "SIMBAD TAP snapshot 2026-10-01",
-        "sourceId": "* alf Hyi"
+        "method": "Hipparcos 2007 parallax",
+        "distancePc": 22.012,
+        "lowerPc": 21.801,
+        "upperPc": 22.227,
+        "source": "van Leeuwen 2007",
+        "sourceId": "2007A&A...474..653V",
+        "note": "Hipparcos 45.43 +/- 0.44 mas; Gaia DR4 45.10 +/- 0.84 mas (RUWE 6.7) agrees. The Gaia DR2 value in SIMBAD, 51.55 +/- 0.83 mas, is unreliable for a star this bright"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -6339,7 +6341,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 20.79859314793047,
+          "value": 26.784867099812743,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -32010,12 +32012,13 @@
       "simbadId": "*  10 UMa",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 18.793291,
-        "lowerPc": 18.498402,
-        "upperPc": 19.068287,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "816649002967779584"
+        "method": "Hipparcos 2007 parallax",
+        "distancePc": 16.069,
+        "lowerPc": 15.896,
+        "upperPc": 16.247,
+        "source": "van Leeuwen 2007",
+        "sourceId": "2007A&A...474..653V",
+        "note": "Hipparcos 62.23 +/- 0.68 mas. This is a close binary with a 21.8-year orbit, which Gaia does not model: DR2 71.19, DR3 53.36 (RUWE 8) and DR4 64.51 mas (RUWE 19, flagged as unreliable) disagree"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -71802,11 +71805,13 @@
       "simbadId": "* nu. Oct",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "inverse SIMBAD compiled parallax",
-        "distancePc": 19.410992833461446,
-        "parallaxSignalToNoise": 78.95356321839081,
-        "source": "SIMBAD TAP snapshot 2026-10-01",
-        "sourceId": "* nu. Oct"
+        "method": "Gaia DR4 parallax",
+        "distancePc": 22.173,
+        "lowerPc": 21.664,
+        "upperPc": 22.707,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 6356375508718385024",
+        "note": "Gaia DR4 45.10 +/- 1.06 mas, bias-corrected; Hipparcos 2007 47.17 +/- 1.93 mas agrees. The star is a close binary, so the DR4 fit is perturbed (RUWE 14). The Gaia DR2 value in SIMBAD, 51.52 +/- 0.65 mas, is unreliable for a star this bright"
       },
       "radialVelocity": {
         "status": "simbad-compiled",

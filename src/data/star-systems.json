@@ -2713,6 +2713,26 @@
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
     },
     {
+      "id": "cns5-gj-100",
+      "name": "HD 15468",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 100",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-0632",
+          "label": "AB",
+          "cns5Id": "632"
+        },
+        {
+          "starId": "cns5-0628",
+          "label": "C",
+          "cns5Id": "628"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
       "id": "cns5-gj-113",
       "name": "HD 17382",
       "sourceRef": "cns5-2023",
@@ -4098,6 +4118,26 @@
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
     },
     {
+      "id": "cns5-gj-629",
+      "name": "HD 148704",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 629",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-4050",
+          "label": "A",
+          "cns5Id": "4050"
+        },
+        {
+          "starId": "cns5-4051",
+          "label": "B",
+          "cns5Id": "4051"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
       "id": "cns5-gj-646",
       "name": "HD 153026",
       "sourceRef": "cns5-2023",
@@ -4433,6 +4473,26 @@
           "starId": "cns5-0485",
           "label": "B",
           "cns5Id": "485"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
+      "id": "cns5-gj-812",
+      "name": "Ross 193",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 812",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-5179",
+          "label": "A",
+          "cns5Id": "5179"
+        },
+        {
+          "starId": "cns5-5178",
+          "label": "B",
+          "cns5Id": "5178"
         }
       ],
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
@@ -5613,6 +5673,26 @@
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
     },
     {
+      "id": "cns5-gj-292.1",
+      "name": "HD 64468",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 292.1",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-1949",
+          "label": "A",
+          "cns5Id": "1949"
+        },
+        {
+          "starId": "cns5-1948",
+          "label": "B",
+          "cns5Id": "1948"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
       "id": "cns5-gj-293.1",
       "name": "HD 65277",
       "sourceRef": "cns5-2023",
@@ -6033,6 +6113,26 @@
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
     },
     {
+      "id": "cns5-gj-3257",
+      "name": "HD 24409",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 3257",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-0986",
+          "label": "A",
+          "cns5Id": "986"
+        },
+        {
+          "starId": "cns5-0985",
+          "label": "B",
+          "cns5Id": "985"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
       "id": "cns5-gj-3263",
       "name": "LP 833-42",
       "sourceRef": "cns5-2023",
@@ -6250,6 +6350,11 @@
           "cns5Id": "1544"
         },
         {
+          "starId": "cns5-1545",
+          "label": "B",
+          "cns5Id": "1545"
+        },
+        {
           "starId": "cns5-1546",
           "label": "C",
           "cns5Id": "1546"
@@ -6353,6 +6458,26 @@
           "starId": "cns5-2006",
           "label": "B",
           "cns5Id": "2006"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
+      "id": "cns5-gj-3527",
+      "name": "Ross 625",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 3527",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-2238",
+          "label": "A",
+          "cns5Id": "2238"
+        },
+        {
+          "starId": "cns5-2239",
+          "label": "B",
+          "cns5Id": "2239"
         }
       ],
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
@@ -6493,6 +6618,26 @@
           "starId": "cns5-2565",
           "label": "B",
           "cns5Id": "2565"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
+      "id": "cns5-gj-3620",
+      "name": "HD 93380",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 3620",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-2642",
+          "label": "A",
+          "cns5Id": "2642"
+        },
+        {
+          "starId": "cns5-2641",
+          "label": "B",
+          "cns5Id": "2641"
         }
       ],
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
@@ -7178,6 +7323,26 @@
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
     },
     {
+      "id": "cns5-gj-4337",
+      "name": "G 190-28",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 4337",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-5788",
+          "label": "A",
+          "cns5Id": "5788"
+        },
+        {
+          "starId": "cns5-5787",
+          "label": "B",
+          "cns5Id": "5787"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
       "id": "cns5-gj-4368",
       "name": "G 29-73",
       "sourceRef": "cns5-2023",
@@ -7193,6 +7358,26 @@
           "starId": "cns5-5879",
           "label": "B",
           "cns5Id": "5879"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
+      "id": "cns5-gj-4379",
+      "name": "LP 704-14",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 4379",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-5914",
+          "label": "A",
+          "cns5Id": "5914"
+        },
+        {
+          "starId": "cns5-5915",
+          "label": "B",
+          "cns5Id": "5915"
         }
       ],
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
@@ -7574,6 +7759,11 @@
       "sourceSystemId": "GJ 765.1",
       "authoredBy": "nearest-5000",
       "components": [
+        {
+          "starId": "cns5-4877",
+          "label": "A",
+          "cns5Id": "4877"
+        },
         {
           "starId": "cns5-4878",
           "label": "B",
@@ -8498,6 +8688,26 @@
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
     },
     {
+      "id": "cns5-gj-10572",
+      "name": "LP 714-37",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 10572",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-1037",
+          "label": "A",
+          "cns5Id": "1037"
+        },
+        {
+          "starId": "cns5-1038",
+          "label": "B",
+          "cns5Id": "1038"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
       "id": "cns5-gj-10584",
       "name": "HD 26923",
       "sourceRef": "cns5-2023",
@@ -9078,6 +9288,26 @@
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
     },
     {
+      "id": "cns5-gj-11280",
+      "name": "HD 75767",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 11280",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-2180",
+          "label": "A",
+          "cns5Id": "2180"
+        },
+        {
+          "starId": "cns5-2179",
+          "label": "B",
+          "cns5Id": "2179"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
       "id": "cns5-gj-11355",
       "name": "G 115-68",
       "sourceRef": "cns5-2023",
@@ -9553,6 +9783,26 @@
           "starId": "cns5-3283",
           "label": "B",
           "cns5Id": "3283"
+        }
+      ],
+      "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
+    },
+    {
+      "id": "cns5-gj-11956",
+      "name": "HAT 188-01579",
+      "sourceRef": "cns5-2023",
+      "sourceSystemId": "GJ 11956",
+      "authoredBy": "nearest-5000",
+      "components": [
+        {
+          "starId": "cns5-3355",
+          "label": "A",
+          "cns5Id": "3355"
+        },
+        {
+          "starId": "cns5-3354",
+          "label": "B",
+          "cns5Id": "3354"
         }
       ],
       "note": "Components associated by the corrected CNS5 system number. New members share one systemic space velocity; individual orbital motion is not modelled."
@@ -10893,6 +11143,11 @@
           "starId": "cns5-5540",
           "label": "A",
           "cns5Id": "5540"
+        },
+        {
+          "starId": "cns5-5541",
+          "label": "B",
+          "cns5Id": "5541"
         },
         {
           "starId": "cns5-5547",

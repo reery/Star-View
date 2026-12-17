@@ -86,6 +86,9 @@ function imprint(env: Record<string, string>): Plugin {
   }
 }
 
+// A first visit's default catalog and the always-loaded galaxies.
+const STARTUP_DATA = ['src/data/generated/catalogs/nearest-neighbors.json', 'src/data/generated/overlays/galaxies.json']
+
 // bootstrap.ts imports main.ts dynamically for load recovery, so Vite only requests
 // the app's chunks after the entry runs. Preload them from the document instead.
 function preloadMainChunks(): Plugin {
@@ -111,11 +114,16 @@ function preloadMainChunks(): Plugin {
           output.imports.forEach(visit)
         }
         visit(main.fileName)
-        return [...files].map((fileName) => ({
-          tag: 'link',
-          attrs: { rel: 'modulepreload', crossorigin: true, href: `${base}${fileName}` },
-          injectTo: 'head' as const,
-        }))
+        // bootstrap.ts starts these downloads early (fetchEarly) instead of waiting for main.ts to run.
+        const data = Object.values(bundle).filter((output) => output.type === 'asset' && output.originalFileNames.some((name) => STARTUP_DATA.includes(name)))
+        return [
+          ...[...files].map((fileName) => ({
+            tag: 'link',
+            attrs: { rel: 'modulepreload', crossorigin: true, href: `${base}${fileName}` },
+            injectTo: 'head' as const,
+          })),
+          { tag: 'meta', attrs: { name: 'startup-data', content: data.map(({ fileName }) => `${base}${fileName}`).join(' ') }, injectTo: 'head' as const },
+        ]
       },
     },
   }

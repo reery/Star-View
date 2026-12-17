@@ -5,7 +5,7 @@ import { build } from 'vite'
 import { PNG } from 'pngjs'
 import { parseStarCatalog, type Star } from '../src/catalog'
 import { generateMolecularCloudPuffs } from '../src/molecular-cloud-layer'
-import type { StarColorMode } from '../src/astronomy'
+import { galacticToWorld, type StarColorMode } from '../src/astronomy'
 import type { CloudRenderOptions, ViewerRenderOptions } from './fixtures/molecular-cloud-rendering'
 
 const cloud = JSON.parse(readFileSync(new URL('../src/data/overlays/molecular-clouds/objects.json', import.meta.url), 'utf8')).objects
@@ -373,6 +373,35 @@ test('matches Earth-chart brightness for Heka A and the Orion belt from the Sun 
   }
 })
 
+test('lets Barnard’s Loop show through the transparent outskirts of Orion', async ({ page }, testInfo) => {
+  const orion = nebulae.find((star) => star.id === 'orion-nebula')!
+  const loop = nebulae.find((star) => star.id === 'barnards-loop')!
+  // Hold the camera fixed when Orion is absent by targeting a faint point at its center.
+  const target = { ...sun, id: 'target', type: 'star' as const, absolute_mag: 40,
+    x_pc: orion.x_pc, y_pc: orion.y_pc, z_pc: orion.z_pc }
+  const render = async (stars: Star[], name: string) => {
+    await page.evaluate((input) =>
+      (window as unknown as { renderViewer(options: ViewerRenderOptions): Promise<unknown> }).renderViewer(input),
+    { stars: [sun, target, ...stars], targetId: target.id, cameraOffsetPc: [-14.7, -9.3, -3.45],
+      mode: 'exaggerated', observerView: false, showClouds: false } satisfies ViewerRenderOptions)
+    return PNG.sync.read(await page.locator('div canvas').screenshot({
+      scale: 'css', style: '.projected-labels, .projected-axes { visibility: hidden !important; }',
+      path: testInfo.outputPath(name + '.png'),
+    })).data
+  }
+  const background = await render([loop], 'loop')
+  const foreground = await render([orion], 'orion')
+  const both = await render([loop, orion], 'overlap')
+  // Dust can darken the Loop. A transparent gas sample must never brighten it.
+  let excess = 0
+  for (let i = 0; i < both.length; i += 4) {
+    if (foreground[i]! + foreground[i + 1]! + foreground[i + 2]! <= 1) {
+      excess = Math.max(excess, both[i]! - background[i]!)
+    }
+  }
+  expect(excess).toBeLessThanOrEqual(3)
+})
+
 test('keeps foreground stars visible through the projected Orion core', { tag: '@mobile' }, async ({ page }, testInfo) => {
   const orion = nebulae.find((star) => star.id === 'orion-nebula')!
   // Look across the bowl. Move the same star to either side without changing its sky position.
@@ -402,6 +431,59 @@ test('keeps foreground stars visible through the projected Orion core', { tag: '
   expect(gas).toBeGreaterThan(3000)
   expect(await render(-6)).toBeGreaterThan(gas * 1.5)
   expect(await render(6)).toBeLessThan(gas * 1.2)
+})
+
+test('keeps the Flame’s dust behind foreground Orion emission', { tag: '@mobile' }, async ({ page }, testInfo) => {
+  const orion = nebulae.find((star) => star.id === 'orion-nebula')!
+  const flame = nebulae.find((star) => star.id === 'sh-2-277')!
+  const offset = galacticToWorld(orion).sub(galacticToWorld(flame)).setLength(14)
+  const render = async (stars: Star[], name: string) => {
+    await page.evaluate((input) =>
+      (window as unknown as { renderViewer(options: ViewerRenderOptions): Promise<unknown> }).renderViewer(input),
+    { stars, targetId: orion.id, cameraOffsetPc: offset.toArray(),
+      mode: 'exaggerated', observerView: false, showClouds: false } satisfies ViewerRenderOptions)
+    return PNG.sync.read(await page.locator('div canvas').screenshot({
+      scale: 'css', style: '.projected-labels, .projected-axes { visibility: hidden !important; }',
+      path: testInfo.outputPath(name + '.png'),
+    })).data
+  }
+  const foreground = await render([sun, orion], 'orion')
+  const both = await render([sun, orion, flame], 'orion-in-front-of-flame')
+  // Background emission can add red light, but its dust must not subtract Orion’s.
+  let loss = 0
+  let gain = 0
+  for (let i = 0; i < both.length; i += 4) {
+    loss = Math.max(loss, foreground[i]! - both[i]!)
+    gain = Math.max(gain, both[i]! - foreground[i]!)
+  }
+  expect(gain).toBeGreaterThan(10)
+  expect(loss).toBeLessThanOrEqual(3)
+})
+
+test('keeps NGC 2023 blue in front of the Flame dust and emission', async ({ page }) => {
+  const reflection = nebulae.find((star) => star.id === 'ngc-2023')!
+  const flame = nebulae.find((star) => star.id === 'sh-2-277')!
+  // Look straight through the reflection at the bright Flame core.
+  const offset = galacticToWorld(reflection).sub(galacticToWorld(flame)).setLength(8)
+  const blueExcess = async (stars: Star[]) => {
+    await page.evaluate((input) =>
+      (window as unknown as { renderViewer(options: ViewerRenderOptions): Promise<unknown> }).renderViewer(input),
+    { stars, targetId: reflection.id, cameraOffsetPc: offset.toArray(),
+      mode: 'exaggerated', observerView: false, showClouds: false } satisfies ViewerRenderOptions)
+    const image = PNG.sync.read(await page.locator('div canvas').screenshot({ scale: 'css' }))
+    const { width, height, data } = image
+    let excess = 0
+    for (let y = -15; y <= 15; y++) {
+      for (let x = -15; x <= 15; x++) {
+        const i = 4 * ((Math.floor(height / 2) + y) * width + Math.floor(width / 2) + x)
+        excess += data[i + 2]! - data[i]!
+      }
+    }
+    return excess
+  }
+  const isolated = await blueExcess([sun, reflection])
+  expect(isolated).toBeGreaterThan(0)
+  expect(await blueExcess([sun, flame, reflection])).toBeGreaterThan(0.25 * isolated)
 })
 
 test('renders a continuous long-exposure nebula with a bright core and faint wings', { tag: '@mobile' }, async ({ page }, testInfo) => {

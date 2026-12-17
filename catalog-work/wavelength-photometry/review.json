@@ -221,6 +221,15 @@
    ]
   }
  ],
+ "Implausible V − K": [
+  {
+   "id": "msc-05133+3720-ab",
+   "name": "HD 33632 Ab",
+   "v": 11,
+   "k": 15.37,
+   "source": "ultracoolsheet-ks"
+  }
+ ],
  "IRAS 100 µm detection without 60 µm (possible cirrus)": [
   {
    "id": "10pc-0112",
@@ -665,6 +674,12 @@
    "name": "HD 190603",
    "source": "IRAS 20026+3204",
    "f100": 68.1
+  },
+  {
+   "id": "stephenson-2-18",
+   "name": "Stephenson 2-18",
+   "source": "IRAS 18363-0607",
+   "f100": 1740.0
   }
  ],
  "Radio detections from outbursts or flares": [
@@ -815,7 +830,7 @@
   },
   {
    "id": "cns5-2366",
-   "name": "Theta UMa",
+   "name": "Theta UMa A",
    "source": "2MASS J09325151+5140384",
    "shared": [
     "cns5-2366",
@@ -824,7 +839,7 @@
   },
   {
    "id": "hip-46853",
-   "name": "Theta UMa",
+   "name": "Theta UMa A",
    "source": "2MASS J09325151+5140384",
    "shared": [
     "cns5-2366",

@@ -72,6 +72,10 @@ void main() {
   vec3 color = vec3(textureLod(source, vUv + fringe, 0.0).r, textureLod(source, vUv, 0.0).g, textureLod(source, vUv - fringe, 0.0).b);
   float l = luma(color);
   vec3 halation = spill(color, 2.5, 0.015) * vec3(1.0, 0.42, 0.24);
+  // Bright extended emission can fill an entire dust lane with its own blur.
+  // Leave faint halos alone and roll stronger spill off toward 7% of white.
+  float peak = max(halation.r, max(halation.g, halation.b));
+  halation /= 1.0 + 14.0 * max(peak - 0.04, 0.0);
   vec3 graded = clamp(mix(vec3(l), color, 1.25), 0.0, 1.0);
   // Cool, slightly lifted shadows like a stretched photograph.
   graded = mix(graded + vec3(0.004, 0.008, 0.018), graded, smoothstep(0.0, 0.25, l));

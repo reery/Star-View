@@ -10,7 +10,8 @@ FIELDS = ("temperature_k", "mass_solar", "luminosity_solar", "radius_solar",
 
 
 def apply_hierarchy_splits(root, systems, pool, audit,
-                           plan_path="catalog-work/star-systems/reviewed-constellation-hierarchies.json"):
+                           plan_path="catalog-work/star-systems/reviewed-constellation-hierarchies.json", stars=None):
+    """A plan's `links` first join catalog rows (`stars`) to a new or existing system, so that single rows can be split too."""
     path = root / plan_path
     plan = json.loads(path.read_text())
     inputs = [path]
@@ -20,6 +21,26 @@ def apply_hierarchy_splits(root, systems, pool, audit,
             raise ValueError(f"Hierarchy source drifted: {relative}")
         inputs.append(source)
     definitions = {system["id"]: system for system in systems}
+    joined = {member["starId"] for system in systems for member in system["components"]}
+    for link in plan.get("links", []):
+        if new := link.get("newSystem"):
+            if link["systemId"] in definitions:
+                raise ValueError(f"Reviewed new system already exists: {link['systemId']}")
+            definitions[link["systemId"]] = {"id": link["systemId"], **new, "components": []}
+            systems.append(definitions[link["systemId"]])
+        components = definitions[link["systemId"]]["components"]
+        if not link.get("newSystem") and {member["starId"]: member["label"] for member in components} != link["expectedComponents"]:
+            raise ValueError(f"Reviewed link target drifted: {link['systemId']}")
+        for member in link["components"]:
+            if member["starId"] in joined:
+                raise ValueError(f"Reviewed link member already belongs to a system: {member['starId']}")
+            joined.add(member["starId"])
+            pool[member["starId"]] = copy.deepcopy(stars[member["starId"]])
+            audit["componentRecords"][member["starId"]] = {"membership": {"reviewedLink": link, "component": member["label"]}}
+            components.append({key: member[key] for key in ("starId", "label", "alternateStarIds") if key in member})
+        if not link.get("newSystem"):
+            components.sort(key=lambda member: member["label"])
+            definitions[link["systemId"]]["name"] = link.get("name", definitions[link["systemId"]]["name"])
     for review in plan["systems"]:
         system = definitions[review["systemId"]]
         expected = {member["starId"]: member["label"] for member in system["components"]}
@@ -42,13 +63,15 @@ def apply_hierarchy_splits(root, systems, pool, audit,
         for member in members:
             star = copy.deepcopy(parent)
             star.update(dict.fromkeys(FIELDS))
-            star.update(id=member["starId"], name=member["name"], type=member.get("type", "star"), subtypes=[],
+            # A wide or much fainter companion leaves these measurements describing the first member.
+            star.update({field: parent[field] for field in member.get("retainedFields", ())})
+            star.update(id=member["starId"], name=member["name"], type=member.get("type", "star"), subtypes=list(member.get("subtypes", [])),
                         designations=list(dict.fromkeys([*(inherited if member["starId"] == identifier else []),
                                                         *member["designations"]])))
-            for key in ("resolved_photometry", "radial_velocity_observation", "stellar_observations", "unresolved_photometry"):
+            for key in ("resolved_photometry", "radial_velocity_observation", "stellar_observations"):
                 star.pop(key, None)
             star["catalog_sources"] = copy.deepcopy([*previous_sources, retained])
-            if parent.get("apparent_mag") is not None:
+            if parent.get("apparent_mag") is not None and star["apparent_mag"] is None:
                 star["unresolved_photometry"] = {
                     "magnitude_v": parent["apparent_mag"], "error_mag": None,
                     "scope": review["sourceScope"], "source": "Retained unresolved parent catalog source",

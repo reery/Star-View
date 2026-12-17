@@ -96,6 +96,8 @@ export function infoLinker(objects: readonly LinkableObject[], constellations: r
       text = unlinked(text, (part) => part.replace(mention, (name, offset: number) => linkMention(name, part.slice(0, offset), part.slice(offset + name.length))))
       return unlinked(text, (part) => linkGlossaryTerms(part, seenTerms).map((piece, index, pieces) => {
         if (typeof piece === 'string') return piece
+        // “Event Horizon” may itself already be a glossary match in the preceding pieces.
+        if (piece.text === 'Telescope' && /\p{Lu}\p{Ll}+ Telescope\b/u.test(part)) return piece.text
         const after = pieces[index + 1]
         return properName(piece.text, typeof after === 'string' ? after : '') ? piece.text : infoLink(piece.text, `term:${piece.id}`)
       }).join(''))

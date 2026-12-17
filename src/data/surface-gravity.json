@@ -3,15 +3,15 @@
   "policy": "Values come from the frozen SIMBAD mesFe_h snapshots through exact SIMBAD identities in object-designations.json; no positional matching. A SIMBAD record shared by objects listed together in one catalog, such as unresolved components, cannot be assigned to one of them and is withheld. Each value is one paper's measurement, selected as the newest within 0.3 dex of a strict-majority median, never an average. SIMBAD's log_g column also holds grid points, mis-ingested quantities such as negative values for nearby dwarfs, and constants that abundance analyses assumed. Measurements outside the range plausible for the object's type and luminosity class, and papers that report one value for nearly every star, are therefore not candidates.",
   "sourceChecksumsSha256": {
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "d7d5466568aeb44039725d144f5ea3a51d06c395ee1412d6b16f1fd7daecc2dc",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "a34e57286d76b667074d6717814154b3946accf00f9d151737ccddc2f24bc052",
     "src/data/catalogs/nearest-100/stars.csv": "8651290a01c9f9f923109485a5c0425cf70f17e1de9d70e05dbb9853f7c31908",
-    "src/data/catalogs/nearest-1000/stars.csv": "49c34d107f35d686f889cac1e33a2167b1b8dbbe8acf95ca2ca51a3dc1e16d63",
-    "src/data/catalogs/nearest-5000/stars.csv": "67f4cbc197da2296a28df96b25fe7fa4dc94a35ecfee7b6f2b8954a45da68250",
+    "src/data/catalogs/nearest-1000/stars.csv": "ca15e0df732bd61a3a5cb7fd70af347eed4dfd6ad90352988938e866b7ef4423",
+    "src/data/catalogs/nearest-5000/stars.csv": "ce4b617cfa95539bf722b79be82c998dec6153e3655d1de4630071507ea59ab4",
     "src/data/catalogs/notable-distant-stars/stars.csv": "afc2ac0dda878cf9734a19d22ef6a0ee1532ec21e40132da7a476d533538b996",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "e4e7977dab3e227b5042722157d91761b7cab64d0a640a94f4d7f3b07e29ffa3",
-    "src/data/stellar-companions.json": "8ee795ea595cdeba2a888ab1e0ae65ade945420ac266c8d936c7802390a79c7f",
-    "src/data/object-designations.json": "48d7888d2263dff0a91c1281bd21488869da116fe41f3b87cc4e0efe5586eb52",
-    "catalog-work/reviewed-data-retirements.json": "aa9fd8c35e85025c0a42f70b42db118408361c9135aba0953d27fe53328c5ded",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "b01812c8a39733161ff6c2a8b5cfa59d9d04241849edd561e369b99515ca3550",
+    "src/data/stellar-companions.json": "9517d9d2521cf88455c726744566ab37fc624202b84fe7001d017b9853e30391",
+    "src/data/object-designations.json": "88a8c790d399be4080efa229be03bcc3db17f2e4e3f458e24da2cdc0ab8348bc",
+    "catalog-work/reviewed-data-retirements.json": "726479487a222b66b08c6d9965d3b6d8a58567666594999952e52d2f71a0b0c9",
     "catalog-work/nearest-1000/simbad.csv": "0d1ab9881afdfbbac62ea7d05d31cb0d8ca4c4235a4b14eb3d0e5b789a932dbd",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
@@ -733,6 +733,14 @@
       "source_record_id": "MCC 351:mesFe_h:2",
       "measurements": 1
     },
+    "cns5-0040": {
+      "log_g": 4.87,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 131-26:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.127,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-0041": {
       "log_g": 4.74,
       "reference": "2022A&A...660A..38W",
@@ -837,6 +845,13 @@
       "measurements": 4,
       "scatter_dex": 0.024
     },
+    "cns5-0069": {
+      "log_g": 4.681,
+      "reference": "2019A&A...629A..80H",
+      "source_record_id": "G 158-50:mesFe_h:2",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-0073": {
       "log_g": 4.96,
       "reference": "2024MNRAS.531.1276D",
@@ -849,6 +864,13 @@
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 86-66:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-0075": {
+      "log_g": 4.81,
+      "reference": "2013AJ....146..134K",
+      "source_record_id": "BPS CS 31060-0015:mesFe_h:3",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-0078": {
       "log_g": 4.48,
@@ -1261,6 +1283,13 @@
       "scatter_dex": 0.128,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
+    "cns5-0228": {
+      "log_g": 5.0,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 132-25:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-0229": {
       "log_g": 4.79,
       "reference": "2022ApJ...927..122H",
@@ -1477,6 +1506,14 @@
       "reference": "2024A&A...683A.125P",
       "source_record_id": "BD-11 192:mesFe_h:2",
       "measurements": 2
+    },
+    "cns5-0286": {
+      "log_g": 4.261,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "HD 6101:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.146,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-0288": {
       "log_g": 4.71,
@@ -1789,6 +1826,13 @@
       "source_record_id": "EGGR 307:mesFe_h:2",
       "measurements": 2
     },
+    "cns5-0382": {
+      "log_g": 4.95,
+      "reference": "2020AJ....160...83S",
+      "source_record_id": "RX J0128.6-1457:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-0383": {
       "log_g": 4.31,
       "reference": "2022A&A...663A...4S",
@@ -1834,6 +1878,13 @@
       "source_record_id": "HD 9407:mesFe_h:2",
       "measurements": 15,
       "scatter_dex": 0.031
+    },
+    "cns5-0396": {
+      "log_g": 4.52,
+      "reference": "2014MNRAS.442..220F",
+      "source_record_id": "HD 9770:mesFe_h:3",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-0402": {
       "log_g": 4.18,
@@ -2307,6 +2358,13 @@
       "measurements": 3,
       "scatter_dex": 0.077
     },
+    "cns5-0564": {
+      "log_g": 5.017,
+      "reference": "2023ApJS..264...17Z",
+      "source_record_id": "PM J02133+3648:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-0566": {
       "log_g": 8.015,
       "reference": "2024A&A...682A...5V",
@@ -2482,6 +2540,13 @@
       "reference": "2019ApJ...878..134K",
       "source_record_id": "L 657-32:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-0632": {
+      "log_g": 4.46,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 15468:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-0637": {
       "log_g": 5.08,
@@ -2911,6 +2976,13 @@
       "source_record_id": "WISE J030919.67-501614.3:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-0788": {
+      "log_g": 4.57,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "MCC 99:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-0791": {
       "log_g": 5.2,
       "reference": "2022ApJ...927..122H",
@@ -3018,6 +3090,13 @@
       "source_record_id": "Ross 370A:mesFe_h:2",
       "measurements": 3,
       "scatter_dex": 0.135
+    },
+    "cns5-0826": {
+      "log_g": 4.8,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 78-28:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-0828": {
       "log_g": 4.78,
@@ -3229,6 +3308,14 @@
       "source_record_id": "* kap Ret:mesFe_h:1",
       "measurements": 4,
       "scatter_dex": 0.166
+    },
+    "cns5-0901": {
+      "log_g": 5.2,
+      "reference": "2020AJ....159...30H",
+      "source_record_id": "G 221-12:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.205,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-0903": {
       "log_g": 4.8362,
@@ -3447,6 +3534,14 @@
       "measurements": 13,
       "scatter_dex": 0.112
     },
+    "cns5-0986": {
+      "log_g": 4.37,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 24409:mesFe_h:2",
+      "measurements": 6,
+      "scatter_dex": 0.085,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-0987": {
       "log_g": 4.66,
       "reference": "2022A&A...663A...4S",
@@ -3566,6 +3661,14 @@
       "source_record_id": "* 50 Per:mesFe_h:1",
       "measurements": 5,
       "scatter_dex": 0.153
+    },
+    "cns5-1028": {
+      "log_g": 4.7,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "HD 281621:mesFe_h:2",
+      "measurements": 4,
+      "scatter_dex": 0.115,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1031": {
       "log_g": 4.8177,
@@ -4251,6 +4354,29 @@
       "source_record_id": "BD-21 1074A:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-1291": {
+      "log_g": 4.113,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "* m Tau:mesFe_h:1",
+      "measurements": 19,
+      "scatter_dex": 0.098,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-1292": {
+      "log_g": 4.89,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "Wolf 230:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.057,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-1293": {
+      "log_g": 4.71,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "L 737-9:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-1296": {
       "log_g": 4.852,
       "reference": "2020AJ....160...83S",
@@ -4367,6 +4493,14 @@
       "reference": "2003AJ....125.1598L",
       "source_record_id": "HD 34865:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-1343": {
+      "log_g": 4.46,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 35112:mesFe_h:1",
+      "measurements": 4,
+      "scatter_dex": 0.057,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1345": {
       "log_g": 4.4,
@@ -4716,6 +4850,13 @@
       "source_record_id": "BD-06 1339:mesFe_h:1",
       "measurements": 5,
       "scatter_dex": 0.125
+    },
+    "cns5-1453": {
+      "log_g": 4.84,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "LSPM J0553+2507:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1454": {
       "log_g": 4.71,
@@ -5178,6 +5319,13 @@
       "measurements": 3,
       "scatter_dex": 0.038
     },
+    "cns5-1649": {
+      "log_g": 4.73,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 103-49:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-1652": {
       "log_g": 7.765,
       "reference": "2024A&A...682A...5V",
@@ -5222,6 +5370,14 @@
       "reference": "2021MNRAS.506..150B",
       "source_record_id": "L 597-18:mesFe_h:1",
       "measurements": 2
+    },
+    "cns5-1672": {
+      "log_g": 4.68,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 251-16:mesFe_h:2",
+      "measurements": 3,
+      "scatter_dex": 0.123,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1678": {
       "log_g": 4.441,
@@ -5276,6 +5432,13 @@
       "source_record_id": "HD 48948:mesFe_h:1",
       "measurements": 2
     },
+    "cns5-1701": {
+      "log_g": 4.747,
+      "reference": "2020AJ....160...83S",
+      "source_record_id": "CD-26 3506:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-1702": {
       "log_g": 4.825,
       "reference": "2021ApJS..255....8R",
@@ -5308,6 +5471,14 @@
       "reference": "2015ApJS..219...33G",
       "source_record_id": "2MASS J06523073+4710348:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-1711": {
+      "log_g": 4.8,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 250-29:mesFe_h:2",
+      "measurements": 3,
+      "scatter_dex": 0.082,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1714": {
       "log_g": 4.498,
@@ -5428,6 +5599,13 @@
       "source_record_id": "UCAC4 841-008563:mesFe_h:1",
       "measurements": 2
     },
+    "cns5-1758": {
+      "log_g": 5.03,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 193-27:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-1760": {
       "log_g": 4.29,
       "reference": "2024A&A...690A.107S",
@@ -5480,6 +5658,13 @@
       "reference": "2013AJ....145..102L",
       "source_record_id": "BD+27 1311:mesFe_h:2",
       "measurements": 1
+    },
+    "cns5-1774": {
+      "log_g": 4.72,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "L 671-20:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1775": {
       "log_g": 5.06,
@@ -5589,6 +5774,20 @@
       "reference": "2020AJ....160..120J",
       "source_record_id": "SCR J0717-0501:mesFe_h:2",
       "measurements": 2
+    },
+    "cns5-1810": {
+      "log_g": 4.45,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 57095:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-1812": {
+      "log_g": 4.5,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "Ross 987:mesFe_h:2",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1816": {
       "log_g": 4.65,
@@ -5773,6 +5972,14 @@
       "source_record_id": "WISE J073444.02-715744.0:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-1882": {
+      "log_g": 5.0,
+      "reference": "2023MNRAS.524.6085K",
+      "source_record_id": "PM J07349+1445:mesFe_h:2",
+      "measurements": 3,
+      "scatter_dex": 0.0,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-1884": {
       "log_g": 4.79,
       "reference": "2024A&A...687A.205M",
@@ -5793,6 +6000,13 @@
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 240-16:mesFe_h:1",
       "measurements": 2
+    },
+    "cns5-1888": {
+      "log_g": 4.72,
+      "reference": "2019ApJ...878..134K",
+      "source_record_id": "G 89-32:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1892": {
       "log_g": 4.87,
@@ -5997,6 +6211,14 @@
       "source_record_id": "HD 64606:mesFe_h:2",
       "measurements": 28,
       "scatter_dex": 0.154,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-1949": {
+      "log_g": 4.38,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 64468:mesFe_h:1",
+      "measurements": 9,
+      "scatter_dex": 0.127,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1953": {
@@ -6233,6 +6455,14 @@
       "source_record_id": "G 50-21:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-2030": {
+      "log_g": 4.45,
+      "reference": "2023RAA....23b5008T",
+      "source_record_id": "HD 68017:mesFe_h:5",
+      "measurements": 26,
+      "scatter_dex": 0.136,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2031": {
       "log_g": 4.87,
       "reference": "2022ApJ...927..122H",
@@ -6382,6 +6612,13 @@
       "source_record_id": "G 9-7:mesFe_h:1",
       "measurements": 2
     },
+    "cns5-2090": {
+      "log_g": 4.5,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "MCC 253:mesFe_h:2",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2092": {
       "log_g": 4.71,
       "reference": "2024A&A...687A.205M",
@@ -6480,6 +6717,13 @@
       "measurements": 9,
       "scatter_dex": 0.088
     },
+    "cns5-2127": {
+      "log_g": 4.657,
+      "reference": "2021ApJS..255....8R",
+      "source_record_id": "BD+67 552:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2129": {
       "log_g": 4.7955,
       "reference": "2024A&A...683A.125P",
@@ -6492,6 +6736,13 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LSPM J0837+0333:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-2134": {
+      "log_g": 4.36,
+      "reference": "2020AJ....160...83S",
+      "source_record_id": "UPM J0838-2843:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2136": {
       "log_g": 4.53,
@@ -6598,6 +6849,14 @@
       "source_record_id": "BD+66 582:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-2180": {
+      "log_g": 4.42,
+      "reference": "2023RAA....23b5008T",
+      "source_record_id": "HD 75767:mesFe_h:3",
+      "measurements": 12,
+      "scatter_dex": 0.107,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2181": {
       "log_g": 5.5,
       "reference": "2015ApJS..219...33G",
@@ -6656,6 +6915,14 @@
       "source_record_id": "LP 209-68:mesFe_h:2",
       "measurements": 2
     },
+    "cns5-2206": {
+      "log_g": 4.68,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "BD+12 1944:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.147,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2208": {
       "log_g": 4.5,
       "reference": "2015ApJS..219...33G",
@@ -6708,6 +6975,13 @@
       "source_record_id": "2MASSI J0859254-194926:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-2227": {
+      "log_g": 4.97,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 194-47:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2230": {
       "log_g": 5.06,
       "reference": "2022ApJ...927..122H",
@@ -6745,6 +7019,13 @@
       "source_record_id": "Ross 687:mesFe_h:1",
       "measurements": 6,
       "scatter_dex": 0.168
+    },
+    "cns5-2238": {
+      "log_g": 4.66,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "Ross 625:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2247": {
       "log_g": 4.7542,
@@ -6815,6 +7096,13 @@
       "reference": "2022ApJS..259...35A",
       "source_record_id": "G 115-57:mesFe_h:1",
       "measurements": 2
+    },
+    "cns5-2275": {
+      "log_g": 4.57,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "BD+33 1814:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2276": {
       "log_g": 4.867,
@@ -7053,6 +7341,13 @@
       "measurements": 3,
       "scatter_dex": 0.103
     },
+    "cns5-2357": {
+      "log_g": 4.8,
+      "reference": "2020AJ....159...30H",
+      "source_record_id": "Ross 440:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2361": {
       "log_g": 4.5,
       "reference": "2013AJ....145..102L",
@@ -7142,6 +7437,13 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 428-20:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-2390": {
+      "log_g": 4.8059,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "CD-40 5404:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2392": {
       "log_g": 5.09,
@@ -7513,6 +7815,13 @@
       "measurements": 4,
       "scatter_dex": 0.106
     },
+    "cns5-2505": {
+      "log_g": 4.87,
+      "reference": "2019ApJ...878..134K",
+      "source_record_id": "MCC 568:mesFe_h:8",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2507": {
       "log_g": 4.8,
       "reference": "2020AJ....159...30H",
@@ -7584,6 +7893,13 @@
       "source_record_id": "* 39 Leo:mesFe_h:1",
       "measurements": 15,
       "scatter_dex": 0.143
+    },
+    "cns5-2523": {
+      "log_g": 4.5,
+      "reference": "2024A&A...691A.304Y",
+      "source_record_id": "TWA 22:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2526": {
       "log_g": 4.9,
@@ -7856,6 +8172,13 @@
       "measurements": 23,
       "scatter_dex": 0.029
     },
+    "cns5-2626": {
+      "log_g": 5.08,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "WT 1827:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-2627": {
       "log_g": 4.5,
       "reference": "2015ApJS..219...33G",
@@ -7919,6 +8242,14 @@
       "reference": "2020AJ....159...30H",
       "source_record_id": "G 58-22:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-2654": {
+      "log_g": 5.01,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 119-36:mesFe_h:2",
+      "measurements": 3,
+      "scatter_dex": 0.092,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2655": {
       "log_g": 4.79,
@@ -8486,6 +8817,14 @@
       "source_record_id": "BD+23 2359:mesFe_h:2",
       "measurements": 3,
       "scatter_dex": 0.123
+    },
+    "cns5-2825": {
+      "log_g": 4.361,
+      "reference": "2021ApJS..255....8R",
+      "source_record_id": "* 88 Leo:mesFe_h:1",
+      "measurements": 10,
+      "scatter_dex": 0.095,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2826": {
       "log_g": 4.8332,
@@ -9057,6 +9396,13 @@
       "source_record_id": "Ross 948A:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-3066": {
+      "log_g": 4.5,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "Wolf 414:mesFe_h:3",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-3067": {
       "log_g": 4.79,
       "reference": "2022ApJ...927..122H",
@@ -9149,6 +9495,14 @@
       "measurements": 12,
       "scatter_dex": 0.089
     },
+    "cns5-3121": {
+      "log_g": 4.696,
+      "reference": "2022ApJS..259...35A",
+      "source_record_id": "G 123-49:mesFe_h:2",
+      "measurements": 3,
+      "scatter_dex": 0.126,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-3122": {
       "log_g": 4.5,
       "reference": "2015ApJS..219...33G",
@@ -9230,6 +9584,14 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 735-29:mesFe_h:2",
       "measurements": 2
+    },
+    "cns5-3144": {
+      "log_g": 4.49,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 110833:mesFe_h:1",
+      "measurements": 16,
+      "scatter_dex": 0.131,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3145": {
       "log_g": 5.08,
@@ -9376,6 +9738,14 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 267-403:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-3200": {
+      "log_g": 4.548,
+      "reference": "2023A&A...680A..16U",
+      "source_record_id": "HD 112758:mesFe_h:2",
+      "measurements": 17,
+      "scatter_dex": 0.15,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3202": {
       "log_g": 5.12,
@@ -9536,6 +9906,13 @@
       "source_record_id": "HD 114837:mesFe_h:2",
       "measurements": 11,
       "scatter_dex": 0.071
+    },
+    "cns5-3258": {
+      "log_g": 5.5,
+      "reference": "2018AJ....155...38G",
+      "source_record_id": "LP 497-33:mesFe_h:2",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3265": {
       "log_g": 8.329,
@@ -9772,6 +10149,13 @@
       "measurements": 4,
       "scatter_dex": 0.124
     },
+    "cns5-3333": {
+      "log_g": 4.91,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "LP 323-169:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-3334": {
       "log_g": 5.0,
       "reference": "2013AJ....145..102L",
@@ -9879,6 +10263,14 @@
       "reference": "2020AJ....160...83S",
       "source_record_id": "Ross 488:mesFe_h:3",
       "measurements": 2
+    },
+    "cns5-3371": {
+      "log_g": 4.73,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "BD+46 1889:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.116,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3373": {
       "log_g": 4.737,
@@ -10142,6 +10534,13 @@
       "source_record_id": "PG 1350-090:mesFe_h:3",
       "measurements": 4,
       "scatter_dex": 0.055
+    },
+    "cns5-3438": {
+      "log_g": 4.5,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "BD+13 2721:mesFe_h:2",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3439": {
       "log_g": 4.94,
@@ -11095,6 +11494,22 @@
       "source_record_id": "L 41-77:mesFe_h:1",
       "measurements": 2
     },
+    "cns5-3757": {
+      "log_g": 5.0,
+      "reference": "2023MNRAS.524.6085K",
+      "source_record_id": "G 179-20:mesFe_h:3",
+      "measurements": 5,
+      "scatter_dex": 0.154,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-3759": {
+      "log_g": 4.4,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 135204:mesFe_h:1",
+      "measurements": 13,
+      "scatter_dex": 0.122,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-3760": {
       "log_g": 4.91,
       "reference": "2022ApJ...927..122H",
@@ -11125,6 +11540,13 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "G 201-45:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-3778": {
+      "log_g": 4.49,
+      "reference": "2019ApJ...878..134K",
+      "source_record_id": "G 152-8:mesFe_h:4",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3780": {
       "log_g": 4.83,
@@ -11252,6 +11674,13 @@
       "measurements": 8,
       "scatter_dex": 0.047
     },
+    "cns5-3816": {
+      "log_g": 4.96,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "RX J1529.0+4646:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-3818": {
       "log_g": 4.44,
       "reference": "2022A&A...663A...4S",
@@ -11265,6 +11694,13 @@
       "source_record_id": "* pi.01 UMi B:mesFe_h:1",
       "measurements": 12,
       "scatter_dex": 0.095
+    },
+    "cns5-3821": {
+      "log_g": 4.737,
+      "reference": "2022ApJS..259...35A",
+      "source_record_id": "G 179-33:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3823": {
       "log_g": 5.16,
@@ -11485,6 +11921,13 @@
       "source_record_id": "G 202-16:mesFe_h:3",
       "measurements": 4,
       "scatter_dex": 0.12
+    },
+    "cns5-3896": {
+      "log_g": 4.88,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 179-57:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-3897": {
       "log_g": 4.89,
@@ -11924,6 +12367,13 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LSPM J1631+4710:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-4050": {
+      "log_g": 4.27,
+      "reference": "2003AJ....125.1598L",
+      "source_record_id": "HD 148704:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-4052": {
       "log_g": 5.0,
@@ -12853,6 +13303,13 @@
       "source_record_id": "G 259-17:mesFe_h:1",
       "measurements": 1
     },
+    "cns5-4379": {
+      "log_g": 4.5,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "G 140-9:mesFe_h:3",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-4382": {
       "log_g": 4.79,
       "reference": "2022ApJ...927..122H",
@@ -13508,6 +13965,13 @@
       "measurements": 22,
       "scatter_dex": 0.085
     },
+    "cns5-4611": {
+      "log_g": 4.81,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 155-29:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-4614": {
       "log_g": 5.0,
       "reference": "2015ApJS..219...33G",
@@ -13873,6 +14337,13 @@
       "measurements": 3,
       "scatter_dex": 0.116
     },
+    "cns5-4752": {
+      "log_g": 5.1,
+      "reference": "2020AJ....159...30H",
+      "source_record_id": "G 207-16:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-4753": {
       "log_g": 4.18,
       "reference": "2022AJ....164...61M",
@@ -13908,12 +14379,27 @@
       "measurements": 7,
       "scatter_dex": 0.095
     },
+    "cns5-4762": {
+      "log_g": 4.4604,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "HD 178445:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-4763": {
       "log_g": 4.3,
       "reference": "2022ApJS..259...45T",
       "source_record_id": "HD 180161:mesFe_h:3",
       "measurements": 16,
       "scatter_dex": 0.074
+    },
+    "cns5-4764": {
+      "log_g": 4.83,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "Wolf 1062:mesFe_h:2",
+      "measurements": 3,
+      "scatter_dex": 0.088,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-4765": {
       "log_g": 4.7198,
@@ -14223,6 +14709,14 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "1RXS J194051.7+783143:mesFe_h:1",
       "measurements": 1
+    },
+    "cns5-4877": {
+      "log_g": 4.28,
+      "reference": "2025A&A...698A..93J",
+      "source_record_id": "* 16 Cyg A:mesFe_h:1",
+      "measurements": 49,
+      "scatter_dex": 0.053,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-4878": {
       "log_g": 4.35,
@@ -14752,6 +15246,13 @@
       "measurements": 3,
       "scatter_dex": 0.205
     },
+    "cns5-5065": {
+      "log_g": 5.0,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "PM J20300+0023:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5067": {
       "log_g": 4.85,
       "reference": "2024A&A...687A.205M",
@@ -14918,6 +15419,13 @@
       "measurements": 4,
       "scatter_dex": 0.106
     },
+    "cns5-5120": {
+      "log_g": 4.5,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "HD 352860:mesFe_h:2",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5121": {
       "log_g": 5.0,
       "reference": "2020AJ....159...30H",
@@ -15016,6 +15524,13 @@
       "source_record_id": "L 46-163:mesFe_h:3",
       "measurements": 2
     },
+    "cns5-5155": {
+      "log_g": 4.77,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 262-29:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5157": {
       "log_g": 7.868,
       "reference": "2024A&A...682A...5V",
@@ -15090,6 +15605,13 @@
       "measurements": 3,
       "scatter_dex": 0.097
     },
+    "cns5-5179": {
+      "log_g": 4.7914,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "Ross 193:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5181": {
       "log_g": 5.0,
       "reference": "2013AJ....145..102L",
@@ -15128,6 +15650,13 @@
       "reference": "2024A&A...682A...5V",
       "source_record_id": "WT 765:mesFe_h:2",
       "measurements": 2
+    },
+    "cns5-5193": {
+      "log_g": 4.77,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "G 187-13:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-5194": {
       "log_g": 4.84,
@@ -15298,6 +15827,13 @@
       "scatter_dex": 0.072,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
+    "cns5-5257": {
+      "log_g": 4.6779,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "L 117-123:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5258": {
       "log_g": 4.5379,
       "reference": "2024A&A...683A.125P",
@@ -15398,6 +15934,13 @@
       "measurements": 9,
       "scatter_dex": 0.107
     },
+    "cns5-5302": {
+      "log_g": 4.677,
+      "reference": "2022ApJS..259...35A",
+      "source_record_id": "Wolf 922:mesFe_h:3",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5308": {
       "log_g": 4.58,
       "reference": "2022A&A...663A...4S",
@@ -15437,6 +15980,13 @@
       "reference": "2017AJ....153...21L",
       "source_record_id": "BD+27 4120:mesFe_h:1",
       "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-5338": {
+      "log_g": 5.0,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "G 188-14:mesFe_h:5",
+      "measurements": 1,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-5339": {
@@ -15716,6 +16266,13 @@
       "source_record_id": "V* V374 Peg:mesFe_h:1",
       "measurements": 6,
       "scatter_dex": 0.066
+    },
+    "cns5-5441": {
+      "log_g": 4.9,
+      "reference": "2020AJ....159...30H",
+      "source_record_id": "Ross 265:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-5442": {
       "log_g": 4.81,
@@ -16749,6 +17306,13 @@
       "source_record_id": "G 273-59:mesFe_h:2",
       "measurements": 1
     },
+    "cns5-5796": {
+      "log_g": 4.5,
+      "reference": "2013AJ....145..102L",
+      "source_record_id": "LP 462-52:mesFe_h:2",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5799": {
       "log_g": 4.36,
       "reference": "2022A&A...663A...4S",
@@ -16794,6 +17358,14 @@
       "source_record_id": "Wolf 1039:mesFe_h:2",
       "measurements": 8,
       "scatter_dex": 0.094
+    },
+    "cns5-5809": {
+      "log_g": 4.8,
+      "reference": "2016ApJ...822...97H",
+      "source_record_id": "BD+00 5017:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.125,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-5810": {
       "log_g": 4.94,
@@ -17053,6 +17625,13 @@
       "source_record_id": "LP 704-14:mesFe_h:2",
       "measurements": 1
     },
+    "cns5-5915": {
+      "log_g": 4.5,
+      "reference": "2020AJ....160...83S",
+      "source_record_id": "LP 704-15:mesFe_h:1",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "cns5-5916": {
       "log_g": 4.83,
       "reference": "2022ApJ...927..122H",
@@ -17066,6 +17645,14 @@
       "source_record_id": "Wolf 1051:mesFe_h:2",
       "measurements": 8,
       "scatter_dex": 0.095,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-5921": {
+      "log_g": 4.58,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "BD+45 4378:mesFe_h:2",
+      "measurements": 3,
+      "scatter_dex": 0.127,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "epsilon-eridani": {

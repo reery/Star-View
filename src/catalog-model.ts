@@ -106,8 +106,12 @@ export interface RemnantDetails {
 export interface DustGeometry {
   // Seeds the display texture of the samples.
   catalog_id: number
-  mean_density_cm3: number
-  peak_density_cm3: number
+  mean_density_cm3?: number
+  peak_density_cm3?: number
+  radius_pc?: number
+  // One hex digit per tracer (reddening, 100 μm, CO) for each display sample.
+  survey_weights?: string
+  near_ir?: string
   source_voxel_count: number
   // Flattened Galactic Cartesian display samples: x, y, z, x, y, z, ...
   sample_points_pc: number[]
@@ -120,6 +124,9 @@ export interface DustGeometry {
 }
 
 export interface MolecularCloudDetails extends DustGeometry {
+  mean_density_cm3: number
+  peak_density_cm3: number
+  regions?: string[]
   // The published complex of the source catalog; null when it names none.
   complex_name: string | null
   // A complex this catalog associates the cloud with, from its dark nebulae or measured sightlines.
@@ -149,7 +156,8 @@ export interface DarkNebulaDetails {
   distance_range_pc: [number, number]
   distance_source: string
   distance_url: string
-  // The drawn cloud whose dust makes the nebula; null when the nebula carries its own dust.
+  // Host envelope. A resolved ridge can also have its own finer geometry.
+  members?: string[]
   parent_cloud_id: string | null
   geometry: DustGeometry | null
   position_source: string
@@ -266,7 +274,7 @@ export interface GalaxyDetails {
   /** Model radius: the drawn disk and the sky area that selects the galaxy. */
   model_radius_pc: number
   palette: { real: string; exaggerated: string }
-  /** Published structure of a dwarf galaxy drawn as a smooth spheroid; absent for the galaxies with their own models. */
+  /** Published structure of a dwarf galaxy, which shapes its model; absent for the galaxies with their own models. */
   spheroid?: {
     /** Along the long axis. */
     half_light_radius_pc: number
