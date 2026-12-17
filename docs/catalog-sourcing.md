@@ -1295,6 +1295,59 @@ uncertainty taken from the diameter only.
   - Orbit: the Gaia DR4 astrometric solution (465.8 d, e = 0.26, i = 146.6°) supersedes the Hipparcos 452.5-day orbit,
     which stays as the retained solution. System RV: Gaia DR4 SB1 systemic 13.88 ± 0.12 km/s instead of the compiled 12.28.
 
+## Nearby admissions and missing companions (2026-12-16)
+
+The nearest catalogs dropped every CNS5 record SIMBAD files as a multiple star (`**`) or brown dwarf candidate (`BD?`). A comparison with the
+Kirkpatrick et al. (2024) 20 pc census, Gaia DR4, SIMBAD, UltracoolSheet and the NASA Exoplanet Archive found what was missing to 24.16 pc.
+
+- **Admitted: 258 rows** (`catalog-work/nearby-admissions/admissions.json`, applied by `catalog_sources/admissions.py`). They are additive: 61 go to
+  nearest-1000 (inside its edge), 197 to nearest-5000, and no ranked row is displaced.
+  - Within 20 pc an object must be in the census with a measured parallax or have a reliable DR4 solution. Beyond it, CNS5, DR4 or a published
+    parallax suffices. The parallax error is at most 25%; 20 objects, mostly Y and late T dwarfs, have 10–25%.
+  - Parallax choice: clean DR4, clean DR3, orbital and literature values, then perturbed Gaia fits with their error multiplied by RUWE. A DR4
+    `gaia_source_environment` value counts only when an independent value agrees within 5%. Two disagreeing stars of a pair are averaged. A clean wide
+    companion's parallax outranks a perturbed one. Every considered value is kept under `parallaxAlternatives`.
+  - Not admitted although listed elsewhere: WISEA J2005+1911, PM J21137+3634, LP 566-4, UPM J1051-5052 and HD 217486 (DR4 or brightness places them
+    beyond the limit), and LP 546-37 and CWISE J2057-1704 (parallax errors above 25%). About 700 DR4 rows with large parallaxes carry
+    `unreliable_astrometry` or have no plausible brightness and motion; they are not stars nearby.
+- **Companions: 280 records.** 62 systems follow from the existing MSC, ORB6, SB9 and composite rules once the primary exists. The rest are in
+  `star-systems/reviewed-nearby-splits.json`, with values in `reviewed-nearby-split-data.json`.
+  - Confirmed means resolved by imaging, double-lined, eclipsing, a measured mass, or two co-moving DR4 sources. 107 companions known only from a
+    wobble without data of their own, or disputed, are listed there under `notAdded`.
+  - The first member keeps its own measurements when the companion is at least 1.5″ away, a brown dwarf beside a star, or much fainter (then
+    without luminosity and radius). Other combined-light values are withheld and stay in the retained source.
+  - Census masses and temperatures estimated from brightness or type ship as modelled values only.
+  - LP 575-35 B: 31.2 −5.0 +8.8 Jupiter masses, dynamical (Takarada et al. 2026, arXiv:2612.19800, Table 4). Not imaged.
+- **Removed as wrong: 4 rows.** `cns5-4613` and `cns5-3820` are background objects, `cns5-4361` and `cns5-4456` have spurious DR3 parallaxes
+  (census Table 3). DR4 gives 1.06, 0.40 and 0.17 mas for the first three and no longer lists the fourth. The former rows are kept in
+  `nearest-1000/reviewed-membership-exclusions.json`. They are not refilled, so the ranked sizes are 999 and 3,997.
+- **Also corrected:** LP 574-21's mass came from the light of both stars and is retired. HD 212168 B's SIMBAD type G0-V is its primary's and is withheld.
+  L 433-153 is M4 (Gaidos et al. 2014), not M7.
+- **Distances of stars already listed:** see the next section.
+
+## Nearby distances against Gaia DR4 (2026-12-16)
+
+61 stars within 25 pc shipped a parallax more than 10% from their Gaia DR4 value. The decisions are in `gaia-dr4/adopted-distances-20261216.json`
+(29 changed, 26 kept with their reason) and, for three bright stars, in `landmark-stars/distance-overrides.csv`.
+
+- **DR4 adopted (22 stars).** Its fit is clean, an orbit solution, or confirmed by the pair's second star, another release or the star's brightness and
+  colour. Examples in mas: LP 22-174 58.2 → 32.95, HD 254229 44.8 → 31.47, SIPS J2330-0347 42 → 29.87, GJ 886 61.9 → 54.46, HD 122742 66.2 → 59.42.
+  CD-36 1252, LEHPM 2-1265 and SCR J0837-2819 have perturbed fits, so their error is half the spread between releases. Nu Oct is the 22nd (override).
+- **Another source beats DR4 (10 stars).** A bound companion's clean parallax: Kappa Tuc A, HD 224953 A, HD 99279 A, BD+27 4120 B, GJ 644 A. An orbit:
+  LP 788-1 (DR3). Hipparcos 2007: HD 10307 (78.50; DR4 85.6 with RUWE 13), Kappa For, Alpha Hyi and 10 UMa.
+- **Kept.** DR4 flags its own value as unreliable for most. HD 189340 stays at 45.0, because DR4's 67.2 makes an F9V star too faint. G 152-50, MCC 124,
+  G 110-14, LP 12-382 and Aljanah have no trustworthy better value.
+- **How it is applied.** `normalize` in `author-nearest1000.py` replaces the parallax before anything that depends on distance. Gaia DR3 luminosity and
+  radius are rescaled, FLAME mass and age are not used, and the Mann relations take the new absolute magnitude. The ranking keeps the old distance,
+  so no star leaves the catalog: nine now lie beyond 79 light-years, up to 109.
+- **Wrong magnitude:** SIMBAD's V = 6.75 for HD 254229 is retired. Gaia measures G = 9.00.
+- **New pairs:** DR4 resolves G 14-8, LP 22-174, LSPM J1929+6835 and LP 160-22 into two stars each.
+
+**Wavelength photometry** was refreshed for the new objects (2MASS and SIMBAD K queried only for them, through the Gaia archive and the IDIA SIMBAD mirror; the
+other tables are unchanged). 218 gained a near-infrared value and 84 an X-ray flux. Most of the coldest brown dwarfs have only upper limits in K, which are not
+used. Values stored under a second catalog ID of a star now also serve the ID the map shows: 50 near-infrared, 36 X-ray, 24 far-infrared and 9 radio values,
+including Fomalhaut, Rigel, Polaris and Procyon, were never drawn before.
+
 ## WISE 0855-0714 physical review (2026-11-06)
 
 Reviewed values live in `catalog-work/nearest-100/physical-overrides.json`, which

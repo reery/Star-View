@@ -536,6 +536,64 @@
         },
         "withheldIntegratedFields": {}
       }
+    },
+    {
+      "retiredId": "orb6-11317+1422-a-b-a",
+      "survivorId": "cns5-2825",
+      "systemId": "orb6-11317+1422-a-b",
+      "reason": "88 Leo A had no catalog row of its own on 2026-12-15, so its system carried a placeholder; the nearby admissions of 2026-12-16 added the measured record cns5-2825.",
+      "scope": "Superseded placeholder of 88 Leo A; position shared from its companion, not a measurement of this star.",
+      "retainedPreviousEffective": {
+        "temperature_k": null,
+        "mass_solar": null,
+        "luminosity_solar": null,
+        "radius_solar": null,
+        "metallicity_dex": null,
+        "age_gyr": null,
+        "metallicity_kind": null,
+        "absolute_mag": null,
+        "apparent_mag": null,
+        "vx_kms": null,
+        "vy_kms": null,
+        "vz_kms": null,
+        "raw_astrometry": null,
+        "spectral_type": null,
+        "known_planets": null,
+        "x_pc": -4.044354838,
+        "y_pc": -8.086360692,
+        "z_pc": 21.798531994,
+        "epoch": 2000.0,
+        "constellation": "Leo",
+        "id": "orb6-11317+1422-a-b-a",
+        "name": "88 Leo A",
+        "type": "star",
+        "designations": [
+          "WDS J11317+1422A"
+        ],
+        "subtypes": [],
+        "notes": "Detected ORB6 visual pair 11317+1422 STF1547AB, component A. Unresolved parent photometry, physical parameters and space motion withheld. Shared parent position/distance is approximate unless individual astrometry is available. ORB6 magnitudes are withheld because their photometric band is not guaranteed to be Johnson V. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json."
+      },
+      "retainedEvidence": {
+        "membership": {
+          "wds": "11317+1422",
+          "designation": "STF1547AB",
+          "grade": "5",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "implicitPair": false,
+          "catalogIds": [
+            "cns5-2824"
+          ],
+          "reference": "Hrt2013b",
+          "decision": "detected-visual-pair",
+          "relevantCatalogIds": [
+            "cns5-2824"
+          ]
+        },
+        "withheldIntegratedFields": {}
+      }
     }
   ]
 }

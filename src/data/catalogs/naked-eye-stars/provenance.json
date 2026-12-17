@@ -533287,10 +533287,17 @@
       "sharedFrom": "nearest-5000",
       "simbadIds": [
         "*  16 Cyg A",
+        "*  16 Cyg B"
+      ],
+      "matchedBy": "exact identifier"
+    },
+    "cns5-4877": {
+      "sharedFrom": "nearest-5000",
+      "simbadIds": [
         "*  16 Cyg A",
         "*  16 Cyg B"
       ],
-      "matchedBy": "position within 20 arcsec at a consistent distance"
+      "matchedBy": "exact identifier"
     },
     "cns5-4878": {
       "sharedFrom": "nearest-5000",
@@ -533298,7 +533305,7 @@
         "*  16 Cyg A",
         "*  16 Cyg B"
       ],
-      "matchedBy": "position within 20 arcsec at a consistent distance"
+      "matchedBy": "exact identifier"
     },
     "hip-17489": {
       "sharedFrom": "western-constellation-stars",
@@ -537690,6 +537697,13 @@
       ],
       "matchedBy": "exact identifier"
     },
+    "cns5-5541": {
+      "sharedFrom": "nearest-5000",
+      "simbadIds": [
+        "HD 212168"
+      ],
+      "matchedBy": "exact identifier"
+    },
     "cns5-5547": {
       "sharedFrom": "nearest-5000",
       "simbadIds": [
@@ -537819,6 +537833,13 @@
       "matchedBy": "exact identifier"
     },
     "cns5-1544": {
+      "sharedFrom": "nearest-5000",
+      "simbadIds": [
+        "HD  43162"
+      ],
+      "matchedBy": "exact identifier"
+    },
+    "cns5-1545": {
       "sharedFrom": "nearest-5000",
       "simbadIds": [
         "HD  43162"

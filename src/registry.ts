@@ -1,5 +1,6 @@
 import { DEFAULT_CATALOG_MANIFEST, parseCatalogManifest } from './catalog-manifest'
 import { catalogLoader, type CatalogDefinition } from './catalog-runtime'
+import { fetchData } from './json-data'
 
 const manifests = import.meta.glob<string>('./data/catalogs/*/catalog.json', { query: '?raw', import: 'default', eager: true })
 const payloads = import.meta.glob<string>([
@@ -14,7 +15,7 @@ function definition(manifest: typeof DEFAULT_CATALOG_MANIFEST): CatalogDefinitio
     const definition = catalogs.find((catalog) => catalog.manifest.id === manifest.extends)
     return definition ? definition.load() : Promise.reject(new Error(`Missing extended catalog: ${manifest.extends}`))
   } : undefined
-  return { manifest, load: catalogLoader(manifest, loadUrl, fetch, base) }
+  return { manifest, load: catalogLoader(manifest, loadUrl, fetchData, base) }
 }
 
 export const catalogs: CatalogDefinition[] = [definition(DEFAULT_CATALOG_MANIFEST)]

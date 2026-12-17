@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-17",
   "articles": {
     "pleiades-nebula": {
       "name": "Pleiades Nebula",
@@ -3182,7 +3182,7 @@
     "sn-1987a": {
       "name": "SN 1987A",
       "wikipedia": "https://en.wikipedia.org/wiki/SN_1987A",
-      "introduction": "is the remnant of the closest supernova observed since 1604, about 168,000 light-years away in the Large Magellanic Cloud, a dwarf galaxy orbiting the Milky Way. Its light reached Earth on 23 February 1987, and in May it peaked at magnitude 3, easy to see with the naked eye.",
+      "introduction": "is the remnant of the closest supernova observed since 1604, about 162,000 light-years away in the Large Magellanic Cloud, a dwarf galaxy orbiting the Milky Way. Its light reached Earth on 23 February 1987, and in May it peaked at magnitude 3, easy to see with the naked eye.",
       "image": {
         "file": "sn-1987a.avif",
         "width": 600,
@@ -4942,6 +4942,46 @@
           "source": {
             "title": "Figer et al. (1999) · Infrared observations of the Pistol Nebula",
             "url": "https://arxiv.org/abs/astro-ph/9906479"
+          }
+        }
+      ]
+    },
+    "spica-nebula": {
+      "name": "Spica Nebula",
+      "source": {
+        "title": "Park et al. (2010) · The structure of the Spica H II region",
+        "url": "https://doi.org/10.1088/0004-637X/719/2/1964"
+      },
+      "introduction": "is a glow of hydrogen around Spica, about 250 light-years away in Virgo. The star is easy to see with the naked eye. Its faint halo stretches across a patch of sky about 32 full Moons wide.",
+      "image": {
+        "file": "spica-nebula.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A broad red glow brightens into an uneven arc along its lower edge.",
+        "caption": "Hydrogen around Spica · H-alpha · false colour",
+        "credit": "D. Finkbeiner (2003), via NASA LAMBDA. False-colour projection of a 17.5-degree field, Galactic north up.",
+        "source": {
+          "title": "NASA LAMBDA · Finkbeiner H-alpha map",
+          "url": "https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_get.html"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A red fingerprint",
+          "text": "Ultraviolet light from Spica strips electrons from hydrogen atoms many light-years away. As electrons rejoin the atoms, some give off a particular shade of red light called H-alpha. A filter that lets just this narrow range of colours through helps pick out the glow against the sky.",
+          "source": {
+            "title": "Park et al. (2010) · The structure of the Spica H II region",
+            "url": "https://doi.org/10.1088/0004-637X/719/2/1964"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A brighter southern edge",
+          "text": "Spica lights up more gas on one side than on the other. To the south, the glow gathers into a bright arc where the gas is denser. Astronomers have suggested that the star is lighting up part of a wall where two vast cavities in the gas meet, the Local Bubble around the Sun and its neighbour Loop I.",
+          "source": {
+            "title": "Park et al. (2010) · The structure of the Spica H II region",
+            "url": "https://doi.org/10.1088/0004-637X/719/2/1964"
           }
         }
       ]

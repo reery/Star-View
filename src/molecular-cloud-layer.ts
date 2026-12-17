@@ -1,8 +1,9 @@
 import {
-  AdditiveBlending, Camera, CanvasTexture, Color, CustomBlending, DepthTexture, Float32BufferAttribute, Group, HalfFloatType,
-  InstancedBufferAttribute, InstancedBufferGeometry, LinearFilter, MaxEquation, Mesh, NormalBlending, OrthographicCamera,
-  Material, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, RedFormat, Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget,
+  AdditiveBlending, Camera, Color, CustomBlending, DataTexture, DepthTexture, Float32BufferAttribute, Group, HalfFloatType,
+  InstancedBufferAttribute, InstancedBufferGeometry, LinearFilter, LinearMipmapLinearFilter, MaxEquation, Mesh, NormalBlending, OrthographicCamera,
+  Material, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, RedFormat, RepeatWrapping, Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
+import { cloudContrast, EOS_ID, reflectionWeight } from './cloud-extent'
 import { dustGeometry, type Star } from './catalog-model'
 import type { StarColorMode } from './astronomy'
 import { MOLECULAR_CLOUD_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
@@ -63,7 +64,8 @@ export function generateMolecularCloudPuffs(star: Star, cloudIndex: number): Mol
     vividBody: new Color(cloud.palette.exaggerated.body),
     vividRim: new Color(cloud.palette.exaggerated.rim),
   }
-  const densityContrast = Math.min(1, Math.log10(cloud.peak_density_cm3 / cloud.mean_density_cm3 + 1) / 1.5)
+  const densityContrast = cloud.peak_density_cm3 && cloud.mean_density_cm3
+    ? Math.min(1, Math.log10(cloud.peak_density_cm3 / cloud.mean_density_cm3 + 1) / 1.5) : 0
   for (let index = 0; index < count; index++) {
     const pointOffset = index * 3
     // Galactic (x, y, z) maps to Three.js world (x, z, -y).
@@ -83,7 +85,35 @@ export function generateMolecularCloudPuffs(star: Star, cloudIndex: number): Mol
     colorVariation(palettes.vividRim.clone(), variation).toArray(vividRimColors, pointOffset)
     cloudIndices[index] = cloudIndex
   }
+  const weights = cloud.survey_weights
+  if (weights) {
+    const p = new Vector3()
+    const blue = new Color(0x91bde8)
+    const tint = new Color()
+    for (let i = 0; i < count; i++) {
+      const amount = reflectionWeight(p.fromArray(centers, i * 3))
+      for (const colors of [realRimColors, vividRimColors]) {
+        tint.fromArray(colors, i * 3).lerp(blue, amount).multiplyScalar(1 - cloudContrast(weights, i, 0) + amount).toArray(colors, i * 3)
+      }
+      shapes[i * 4] = cloud.radius_pc ?? 1.65
+      // Negative rotation tags survey samples without another instance attribute.
+      shapes[i * 4 + 2] = -shapes[i * 4 + 2]! - 0.001
+      shapes[i * 4 + 1] = surveyOpacity(star.id, weights, i, 0)
+    }
+  }
   return { count, centers, shapes, realBodyColors, realRimColors, vividBodyColors, vividRimColors, cloudIndices }
+}
+
+/** Fraction of a survey cloud's samples to draw when each covers this many pixels. */
+function surveyDetail(pixels: number) {
+  return pixels < 0.45 ? 0.125 : pixels < 1.2 ? 0.5 : 1
+}
+
+function surveyOpacity(id: string, weights: string, index: number, tracer: number) {
+  const contrast = cloudContrast(weights, index, tracer)
+  // Eos is diffuse even where it stands out in the infrared.
+  if (id === EOS_ID && tracer === 0) return 0.008 + 0.055 * contrast ** 2
+  return tracer === 0 ? 0.03 + 0.45 * contrast ** 2 : 0.85 * contrast ** 2
 }
 
 interface CloudBuffers {
@@ -101,12 +131,14 @@ export function packMolecularCloudInstances(
   visible: readonly boolean[],
   fraction: number,
   target: CloudBuffers,
+  detail?: readonly number[],
 ): number {
   let targetIndex = 0
   for (let sourceIndex = 0; sourceIndex < sources.length; sourceIndex++) {
     if (!visible[sourceIndex]) continue
     const source = sources[sourceIndex]!
-    const count = Math.max(1, Math.ceil(source.count * fraction))
+    const scale = detail?.[sourceIndex] ?? 1
+    const count = Math.max(1, Math.ceil(source.count * fraction * scale))
     for (const [sourceValues, targetValues, itemSize] of [
       [source.centers, target.centers, 3],
       [source.shapes, target.shapes, 4],
@@ -115,32 +147,48 @@ export function packMolecularCloudInstances(
       [source.vividBodyColors, target.vividBodyColors, 3],
       [source.vividRimColors, target.vividRimColors, 3],
     ] as const) targetValues.set(sourceValues.subarray(0, count * itemSize), targetIndex * itemSize)
+    // Widen a thinned sample to preserve the covered area. The shader
+    // separately compensates for the global power-saving fraction.
+    if (scale < 1) {
+      const spread = Math.sqrt(source.count * fraction / count)
+      for (let i = targetIndex; i < targetIndex + count; i++) target.shapes[i * 4] = target.shapes[i * 4]! * spread
+    }
     target.cloudIndices.set(source.cloudIndices.subarray(0, count), targetIndex)
     targetIndex += count
   }
   return targetIndex
 }
 
-function noiseTexture(): CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 96
-  const context = canvas.getContext('2d')!
-  const image = context.createImageData(canvas.width, canvas.height)
-  for (let y = 0; y < canvas.height; y++) {
-    for (let x = 0; x < canvas.width; x++) {
-      const first = hashUnit(0x6d2b79f5 + y, x)
-      const second = hashUnit(0x1b873593 + Math.floor(y / 3), Math.floor(x / 3))
-      const value = Math.round(255 * (0.58 * first + 0.42 * second))
-      const offset = (y * canvas.width + x) * 4
-      image.data[offset] = image.data[offset + 1] = image.data[offset + 2] = value
-      image.data[offset + 3] = 255
-    }
+// Bake the folds once. Wrapping the lattice at each scale keeps wisps continuous
+// across tile boundaries, and mipmaps average them back into haze at a distance.
+function noiseTexture(): DataTexture {
+  const size = 160
+  const data = new Uint8Array(size * size)
+  function noise(x: number, y: number, cells: number) {
+    const ix = Math.floor(x * cells), iy = Math.floor(y * cells)
+    const fx = x * cells - ix, fy = y * cells - iy
+    const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy)
+    const x0 = (ix + cells) % cells, x1 = (x0 + 1) % cells
+    const top = 0x6d2b79f5 + (iy + cells) % cells, bottom = 0x6d2b79f5 + (iy + 1 + cells) % cells
+    const a = hashUnit(top, x0) * (1 - u) + hashUnit(top, x1) * u
+    const b = hashUnit(bottom, x0) * (1 - u) + hashUnit(bottom, x1) * u
+    return a * (1 - v) + b * v
   }
-  context.putImageData(image, 0, 0)
-  const texture = new CanvasTexture(canvas)
-  texture.generateMipmaps = false
-  texture.minFilter = LinearFilter
+  for (let i = 0; i < data.length; i++) {
+    const x = (i % size) / size, y = Math.floor(i / size) / size
+    // Bend broad patches at successively finer scales, then pick out narrow density ridges.
+    const bend = 0.22 * noise(x, y, 4) + 0.058 * noise(y, x, 12) + 0.021 * noise(x, y, 36)
+    const u = x + bend, v = y - bend
+    const field = 0.52 * noise(u, v, 6) + 0.28 * noise(u, v, 13) + 0.14 * noise(u, v, 29) + 0.06 * noise(x, y, 73)
+    const ridge = Math.max(0, 1 - 5 * Math.abs(field - 0.55))
+    data[i] = Math.round(255 * (0.49 * field ** 2 + 0.51 * ridge ** 2))
+  }
+  const texture = new DataTexture(data, size, size, RedFormat)
+  texture.wrapS = texture.wrapT = RepeatWrapping
+  texture.generateMipmaps = true
+  texture.minFilter = LinearMipmapLinearFilter
   texture.magFilter = LinearFilter
+  texture.needsUpdate = true
   return texture
 }
 
@@ -192,6 +240,9 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
   geometry.instanceCount = 0
   const noise = noiseTexture()
   const uniforms = {
+    visibleLight: { value: true },
+    illuminatedCloud: { value: -1 },
+    illumination: { value: new Color() },
     noiseMap: { value: noise },
     colorMix: { value: mode === 'exaggerated' ? 1 : 0 },
     rimGain: { value: mode === 'exaggerated' ? 0.18 : 0.1 },
@@ -213,17 +264,21 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
     attribute vec3 puffVividRim;
     attribute float puffCloudIndex;
     uniform float colorMix;
+    uniform float rimGain;
     uniform float alphaScale;
     uniform float viewportHeight;
     uniform float maxScreenFraction;
     uniform float minPixels;
     uniform float selectedCloudIndex;
+    uniform bool visibleLight;
+    uniform float illuminatedCloud;
+    uniform vec3 illumination;
+    varying vec3 scattered;
     uniform vec4 selectedCone;
     uniform vec2 selectedDepth;
     varying vec2 vUv;
     varying vec2 vNoiseUv;
-    varying vec3 vBodyColor;
-    varying vec3 vRimColor;
+    varying vec3 vDustLight;
     varying float vAlpha;
     varying float vSelected;
     varying float vFade;
@@ -253,46 +308,59 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
         return;
       }
       #endif
-      vBodyColor = mix(puffRealBody, puffVividBody, colorMix);
-      vRimColor = mix(puffRealRim, puffVividRim, colorMix);
-      vUv = position.xy;
+      vec3 bodyColor = mix(puffRealBody, puffVividBody, colorMix);
+      vec3 rimColor = mix(puffRealRim, puffVividRim, colorMix);
+      // Fade the edge light before individual strands become too small to resolve.
+      vDustLight = mix(bodyColor, rimColor, 0.6) * rimGain * mix(1.0, 2.0, vSelected)
+        * smoothstep(5.0, 36.0, pixelRadius);
+      scattered = visibleLight && puffShape.z < 0. ? rimColor * mix(.05, .18, colorMix) : vec3(0.);
+      if (abs(puffCloudIndex - illuminatedCloud) < .25) scattered = illumination;
+      // Stretch and rotate the strands independently for each sample.
       float c = cos(puffShape.z);
       float s = sin(puffShape.z);
-      vNoiseUv = mat2(c, s, -s, c) * position.xy * 0.38 + 0.5 + puffShape.w;
+      vUv = mat2(c, s, -s, c) * position.xy;
+      vNoiseUv = vUv * vec2(0.25, 0.46) + vec2(puffShape.w, puffShape.w * 7.0);
       gl_Position = projectionMatrix * (viewCenter + vec4(position.xy * radius * screenScale * grow, 0.0, 0.0));
     }
   `
-  function absorptionMaterial(gain: number): ShaderMaterial {
-    return new ShaderMaterial({
-      uniforms: { ...uniforms, absorptionGain: { value: gain } },
-      transparent: true,
-      blending: NormalBlending,
-      depthTest: true,
-      depthWrite: false,
-      toneMapped: false,
-      vertexShader,
-      fragmentShader: `
-        uniform sampler2D noiseMap;
-        uniform float absorptionGain;
-        varying vec2 vUv;
-        varying vec2 vNoiseUv;
-        varying float vAlpha;
-        void main() {
-          float r2 = dot(vUv, vUv);
-          if (r2 >= 1.0) discard;
-          float falloff = pow(1.0 - r2, 1.65);
-          float noise = texture2D(noiseMap, vNoiseUv).r;
-          float filaments = smoothstep(0.18, 0.92, noise + 0.16 * sin((vUv.x - vUv.y) * 8.0));
-          // Treat the sample weight as optical depth. Overlapping puffs multiply
-          // transmission, so a denser column absorbs more light without emitting.
-          float opticalDepth = vAlpha * falloff * (0.4 + 1.4 * filaments) * absorptionGain;
-          float alpha = 1.0 - exp(-opticalDepth);
-          gl_FragColor = vec4(0.0, 0.0, 0.0, alpha);
-        }
-      `,
-    })
-  }
-  const bodyMaterial = absorptionMaterial(2.4)
+  // Use one column profile for sky absorption, catalog source dimming and emission.
+  // Leave the sampled cores intact and let the dust break up toward the outskirts.
+  const dustProfile = `
+    uniform sampler2D noiseMap;
+    varying vec2 vUv;
+    varying vec2 vNoiseUv;
+    varying float vAlpha;
+    float dustColumn(float r2, out float filaments) {
+      filaments = texture2D(noiseMap, vNoiseUv).r;
+      float structure = mix(1.0, 0.04 + 3.5 * filaments, smoothstep(0.0, 0.11, r2));
+      return vAlpha * pow(1.0 - r2, 1.65) * structure;
+    }
+  `
+  const bodyMaterial = new ShaderMaterial({
+    uniforms,
+    transparent: true,
+    blending: NormalBlending,
+    depthTest: true,
+    depthWrite: false,
+    toneMapped: false,
+    vertexShader,
+    fragmentShader: `
+      ${dustProfile}
+      varying vec3 scattered;
+      varying vec3 vDustLight;
+      void main() {
+        float r2 = dot(vUv, vUv);
+        if (r2 >= 1.0) discard;
+        float filaments;
+        float column = dustColumn(r2, filaments);
+        // Faint scattered light in the diffuse folds, in the same pass as absorption.
+        float edge = smoothstep(0.01, 0.16, r2) * (1.0 - filaments) * (1.0 - filaments) * 0.62;
+        vec3 light = scattered * (1.28 - filaments) + vDustLight * edge;
+        gl_FragColor = vec4(light, 1.0 - exp(-2.4 * column));
+        #include <colorspace_fragment>
+      }
+    `,
+  })
   // Accumulate optical depth in floating point, rather than blending tiny
   // changes into an 8-bit framebuffer where faint stellar light rounds away.
   const sourceAbsorptionMaterial = new ShaderMaterial({
@@ -304,52 +372,17 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
     toneMapped: false,
     vertexShader,
     fragmentShader: `
-      uniform sampler2D noiseMap;
+      ${dustProfile}
       uniform sampler2D sceneDepth;
       uniform vec2 viewportSize;
-      varying vec2 vUv;
-      varying vec2 vNoiseUv;
-      varying float vAlpha;
       void main() {
         float r2 = dot(vUv, vUv);
         if (r2 >= 1.0) discard;
         // Include transparent source surfaces as well as opaque stellar cores.
         if (gl_FragCoord.z > texture2D(sceneDepth, gl_FragCoord.xy / viewportSize).r) discard;
-        float falloff = pow(1.0 - r2, 1.65);
-        float noise = texture2D(noiseMap, vNoiseUv).r;
-        float filaments = smoothstep(0.18, 0.92, noise + 0.16 * sin((vUv.x - vUv.y) * 8.0));
-        float opticalDepth = vAlpha * falloff * (0.4 + 1.4 * filaments);
+        float filaments;
+        float opticalDepth = dustColumn(r2, filaments);
         gl_FragColor = vec4(opticalDepth, 0.0, 0.0, 1.0);
-      }
-    `,
-  })
-  const rimMaterial = new ShaderMaterial({
-    uniforms,
-    transparent: true,
-    blending: NormalBlending,
-    depthTest: true,
-    depthWrite: false,
-    toneMapped: false,
-    vertexShader,
-    fragmentShader: `
-      uniform sampler2D noiseMap;
-      uniform float rimGain;
-      varying vec2 vUv;
-      varying vec2 vNoiseUv;
-      varying vec3 vBodyColor;
-      varying vec3 vRimColor;
-      varying float vAlpha;
-      varying float vSelected;
-      void main() {
-        float r2 = dot(vUv, vUv);
-        if (r2 >= 1.0) discard;
-        float noise = texture2D(noiseMap, vNoiseUv * 1.7 + 0.13).r;
-        // A faint illustrative reflection at diffuse edges keeps the geometry
-        // legible over black sky. The absorption pass also attenuates this tint.
-        float edge = smoothstep(0.32, 0.68, r2) * (1.0 - smoothstep(0.68, 1.0, r2));
-        float alpha = vAlpha * 0.24 * edge * (0.4 + 0.6 * noise) * mix(1.0, 3.0, vSelected);
-        gl_FragColor = vec4(mix(vBodyColor, vRimColor, 0.6) * rimGain, alpha);
-        #include <colorspace_fragment>
       }
     `,
   })
@@ -370,20 +403,15 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
     toneMapped: false,
     vertexShader,
     fragmentShader: `
-      uniform sampler2D noiseMap;
+      ${dustProfile}
       uniform vec3 bandShort;
       uniform vec3 bandLong;
-      varying vec2 vUv;
-      varying vec2 vNoiseUv;
-      varying float vAlpha;
       varying float vSelected;
       void main() {
         float r2 = dot(vUv, vUv);
         if (r2 >= 1.0) discard;
-        float falloff = pow(1.0 - r2, 1.65);
-        float noise = texture2D(noiseMap, vNoiseUv).r;
-        float filaments = smoothstep(0.18, 0.92, noise + 0.16 * sin((vUv.x - vUv.y) * 8.0));
-        float column = vAlpha * falloff * (0.4 + 1.4 * filaments) * mix(1.0, 1.6, vSelected);
+        float filaments;
+        float column = dustColumn(r2, filaments) * mix(1.0, 1.6, vSelected);
         float alpha = 1.0 - exp(-column * 0.6);
         gl_FragColor = vec4(mix(bandLong, bandShort, filaments), 1.0);
         #include <colorspace_fragment>
@@ -510,16 +538,12 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
   glow.visible = false
   const body = new Mesh(geometry, bodyMaterial)
   body.frustumCulled = false
-  // Draw every faint rim before darkening the sky. The source attenuation is
-  // composited separately and capped so dense clouds cannot erase objects.
+  // Source attenuation is composited separately and capped so dense clouds cannot erase objects.
   body.renderOrder = 1.8
-  const rim = new Mesh(geometry, rimMaterial)
-  rim.frustumCulled = false
-  rim.renderOrder = 1.7
   const sourceAbsorption = new Mesh(geometry, sourceAbsorptionMaterial)
   sourceAbsorption.frustumCulled = false
   const root = new Group()
-  root.add(body, rim, glow)
+  root.add(body, glow)
   root.visible = false
   const absorptionScene = new Scene()
   absorptionScene.add(sourceAbsorption)
@@ -625,17 +649,27 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
   const darkNebulaById = new Map([...anchoredNebulae, ...clouds.filter((cloud) => cloud.dark_nebula)].map((nebula) => [nebula.id, nebula]))
   const coneDirection = new Vector3()
   let visibility: boolean[] = clouds.map(() => false)
+  const detail = sources.map(() => 1)
+  const surveyed = clouds.flatMap((star, index) => {
+    const cloud = dustGeometry(star)
+    return cloud?.survey_weights ? [{ index, id: star.id, cloud, weights: cloud.survey_weights,
+      center: new Vector3(star.x_pc, star.z_pc, -star.y_pc), radius: sources[index]!.shapes[0]! }] : []
+  })
+  // The cloud with measured cavity walls glows along them in the near infrared.
+  const cavityCloud = surveyed.find(({ cloud }) => cloud.near_ir)?.index ?? -1
+  const eye = new Vector3()
   let fraction = 1
   let sourceDepthCapture = true
   let samples = 2
   let bandWeights = MOLECULAR_CLOUD_BANDS.visible
   let packedKey = ''
+  let tracer = 0
 
   function repack(): void {
     const key = `${fraction}:${visibility.map(Number).join('')}`
     if (key === packedKey) return
     packedKey = key
-    const count = packMolecularCloudInstances(sources, visibility, fraction, buffers)
+    const count = packMolecularCloudInstances(sources, visibility, fraction, buffers, detail)
     geometry.instanceCount = count
     root.visible = count > 0
     uniforms.alphaScale.value = bandWeights.absorption / fraction
@@ -749,7 +783,28 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
     },
     setBand(band) {
       bandWeights = MOLECULAR_CLOUD_BANDS[band]
-      body.visible = rim.visible = bandWeights.absorption > 0
+      uniforms.visibleLight.value = band === 'visible'
+      const infrared = band === 'near-infrared'
+      uniforms.illuminatedCloud.value = infrared ? cavityCloud : band === 'ultraviolet' ? cloudIndexById.get(EOS_ID) ?? -1 : -1
+      if (infrared) uniforms.illumination.value.setRGB(1, .42, .13)
+      else uniforms.illumination.value.setRGB(.14, .28, .84)
+      // Survey channel: 0 dust, 1 far infrared, 2 CO; 3 is cavity light where
+      // measured and the visible dust elsewhere.
+      const next = band === 'radio' ? 2 : band === 'far-infrared' ? 1 : infrared ? 3 : 0
+      if (next !== tracer) {
+        tracer = next
+        for (const { index, id, cloud, weights } of surveyed) {
+          const { shapes, count } = sources[index]!
+          for (let i = 0; i < count; i++) {
+            shapes[4 * i + 1] = infrared && cloud.near_ir
+              ? parseInt(cloud.near_ir[i]!, 16) / 15
+              : surveyOpacity(id, weights, i, infrared ? 0 : tracer)
+          }
+        }
+        packedKey = ''
+        repack()
+      }
+      body.visible = bandWeights.absorption > 0
       glow.visible = bandWeights.glow > 0
       wavelengthBandColor(band, 0, glowMaterial.uniforms.bandShort!.value)
       wavelengthBandColor(band, 1, glowMaterial.uniforms.bandLong!.value)
@@ -760,6 +815,24 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
     },
     instanceCount: () => geometry.instanceCount,
     render(renderer, scene, camera) {
+      if (root.visible) {
+        eye.setFromMatrixPosition(camera.matrixWorld)
+        const focalLength = 0.5 * camera.projectionMatrix.elements[5]! * uniforms.viewportHeight.value
+        let changed = false
+        for (const { index, center, radius } of surveyed) {
+          if (!visibility[index]) continue
+          // Switch only 15% past a boundary, so a camera resting near one doesn't repack every frame.
+          const pixels = radius * focalLength / eye.distanceTo(center)
+          const next = Math.min(Math.max(detail[index]!, surveyDetail(pixels / 1.15)), surveyDetail(pixels * 1.15))
+          if (detail[index] === next) continue
+          detail[index] = next
+          changed = true
+        }
+        if (changed) {
+          packedKey = ''
+          repack()
+        }
+      }
       if (!root.visible || bandWeights.absorption === 0) {
         renderer.render(scene, camera)
         drawOutline(renderer, camera)
@@ -819,7 +892,6 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
       releaseTargets()
       compositeGeometry.dispose()
       compositeMaterial.dispose()
-      rimMaterial.dispose()
       glowMaterial.dispose()
       coverageMaterial.dispose()
       coverageMesh.geometry.dispose()

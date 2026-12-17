@@ -277,9 +277,9 @@
    "note": "Blank fields filled from SB9 velocities with an inclination (2026-12-10)."
   },
   "cns5-0332": {
-   "expectedName": "G 70-43",
+   "expectedName": "G 70-43 Aa",
    "systemId": "cns5-gj-3077",
-   "component": "A",
+   "component": "Aa",
    "gaiaDr3Id": "2564020472698316416",
    "fields": {
     "apparent_mag": {
@@ -1978,9 +1978,9 @@
    "note": "Blank fields filled from Gaia DR4 (2026-12-10)."
   },
   "cns5-2379": {
-   "expectedName": "RX J0936.9-2610A",
+   "expectedName": "RX J0936.9-2610 Aa",
    "systemId": "cns5-gj-11386",
-   "component": "A",
+   "component": "Aa",
    "gaiaDr3Id": "5661194090755452416",
    "fields": {
     "temperature_k": {
@@ -4047,9 +4047,9 @@
    "note": "Blank fields filled from Gaia DR4 model mass (2026-12-10)."
   },
   "cns5-4254": {
-   "expectedName": "41 Ara B",
+   "expectedName": "41 Ara Ba",
    "systemId": "gj-666",
-   "component": "B",
+   "component": "Ba",
    "gaiaDr3Id": "5951165616635298816",
    "fields": {
     "temperature_k": {
@@ -4787,24 +4787,6 @@
     }
    },
    "note": "Blank fields filled from Gaia DR4, Gaia DR4 V (2026-12-10)."
-  },
-  "cns5-5000": {
-   "expectedName": "LP 574-21",
-   "systemId": "cns5-gj-12930",
-   "component": "A",
-   "gaiaDr3Id": "4250327300012527872",
-   "fields": {
-    "mass_solar": {
-     "value": 0.416,
-     "source": "Mann relation",
-     "uncertainty": 0.0093,
-     "status": "empirical-relation",
-     "reference": "2019ApJ...871...63M",
-     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 20103444+0632140, Ks = 7.182, M_Ks = 6.15 at the adopted distance"
-    }
-   },
-   "note": "Blank fields filled from Mann relation (2026-12-10)."
   },
   "cns5-5007": {
    "expectedName": "HD 191785",

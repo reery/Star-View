@@ -1,7 +1,11 @@
 {
-  "reviewed": "2026-12-12",
+  "reviewed": "2026-12-17",
   "policy": "Wikipedia articles for objects that exact SIMBAD identities cannot reach. Each entry was checked on Wikipedia and states why the automatic Wikidata match misses it. Automatic links always win. Articles are in English unless a language is specified.",
   "objects": {
+    "cahlon-cloud-20": {
+      "article": "Chamaeleon complex",
+      "reason": "The segmented Musca and Chamaeleon feature includes all three Chamaeleon clouds. The shared Info article links to this overview."
+    },
     "gaia-bh21": {
       "article": "Gaia BH21",
       "reason": "The article was created after Gaia DR4 on 2 December 2026 and has no Wikidata item yet, so SIMBAD’s GALEX J020835.5-372232 cannot reach it."

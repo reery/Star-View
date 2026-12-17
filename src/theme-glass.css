@@ -96,8 +96,8 @@
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle):hover:not(:disabled)::after { opacity: 0.5; }
 }
-/* The close buttons of Info and tips highlight like a list row instead of glowing. */
-:root[data-theme="glass"] :is(#info-close, #tip-close)::after { display: none; }
+/* Quiet buttons highlight like a list row instead of glowing. */
+:root[data-theme="glass"] .quiet-button::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
   :root[data-theme="glass"] :is(.object-card-footer > .object-section-button, .planet-heading .planet-section-button, .panel-heading .distance-reference-button), :root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle)::after { transition: none; }
 }

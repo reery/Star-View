@@ -64,19 +64,19 @@
       "magnitude_v": 3.73,
       "bayer": "ν",
       "object": {
-        "x_pc": 11.077271856,
-        "y_pc": -11.355761667,
-        "z_pc": -11.186034505,
-        "vx_kms": 7.192775,
-        "vy_kms": -39.219928,
-        "vz_kms": -12.756056,
+        "x_pc": 12.653466568,
+        "y_pc": -12.971582938,
+        "z_pc": -12.777705149,
+        "vx_kms": 5.422922,
+        "vy_kms": -41.93702,
+        "vz_kms": -11.750381,
         "temperature_k": 4786.0,
         "mass_solar": null,
         "luminosity_solar": 13.19988052,
         "radius_solar": 5.04,
         "metallicity_dex": 0.124,
         "age_gyr": 2.7,
-        "absolute_mag": 2.287761,
+        "absolute_mag": 1.998878,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-107089",
@@ -84,7 +84,7 @@
         "constellation": "Octans",
         "spectral_type": "K1III",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 107089; Stellarium Oct). SIMBAD identity * nu. Oct; SIMBAD compiled Johnson V=3.728; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k. Reviewed physical values describe Nu Oct. Exact * nu. Oct / HD 205478, HIP 107089. Source values describe this primary/individual; no companion, subsystem sum, or system-metallicity inference. Reviewed 151-target enrichment (2026-10-21). Cheng et al. 2025; 2025Natur.641..853C. Existing non-null values retain their independent sources. Shared exact-identity physical supplements (mass_solar: Cheng et al. 2025; 2025Natur.641..853C; radius_solar: Cheng et al. 2025; 2025Natur.641..853C; age_gyr: Cheng et al. 2025; 2025Natur.641..853C; luminosity_solar: Cheng et al. 2025; 2025Natur.641..853C; metallicity_dex: 2024A&A...691A..53S).",
+        "notes": "Western constellation line-figure star (HIP 107089; Stellarium Oct). SIMBAD identity * nu. Oct; SIMBAD compiled Johnson V=3.728; Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k. Reviewed physical values describe Nu Oct. Exact * nu. Oct / HD 205478, HIP 107089. Source values describe this primary/individual; no companion, subsystem sum, or system-metallicity inference. Reviewed 151-target enrichment (2026-10-21). Cheng et al. 2025; 2025Natur.641..853C. Existing non-null values retain their independent sources. Shared exact-identity physical supplements (mass_solar: Cheng et al. 2025; 2025Natur.641..853C; radius_solar: Cheng et al. 2025; 2025Natur.641..853C; age_gyr: Cheng et al. 2025; 2025Natur.641..853C; luminosity_solar: Cheng et al. 2025; 2025Natur.641..853C; metallicity_dex: 2024A&A...691A..53S).",
         "designations": [
           "HIP 107089"
         ],
@@ -1808,7 +1808,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "e4e7977dab3e227b5042722157d91761b7cab64d0a640a94f4d7f3b07e29ffa3"
+      "sha256": "b01812c8a39733161ff6c2a8b5cfa59d9d04241849edd561e369b99515ca3550"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

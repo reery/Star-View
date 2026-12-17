@@ -1,5 +1,6 @@
 import { formatDistance, galacticToWorld, galacticVelocityToWorld, sunRelativeMetrics, type DistanceUnit } from './astronomy'
 import { describeObject, type Star } from './catalog-model'
+import { objectSkyPosition } from './constellations'
 import { catalogMeasurement, catalogSourceFor } from './catalog-source'
 import { formatNumber, measurement, MISSING_VALUE, quantity } from './format'
 import { superscript } from './planet-value'
@@ -158,7 +159,7 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
     : rvReview?.reason ?? motion.title
   set('motion-data', motion.label ?? MISSING_VALUE, motionTitle)
 
-  const sky = raw ?? compact ?? star.nebula ?? null
+  const sky = raw ?? compact ?? star.nebula ?? (star.molecular_cloud || star.dark_nebula ? objectSkyPosition(star) : null)
   set('right-ascension', sky ? degrees(sky.ra_deg) : MISSING_VALUE)
   set('declination', sky ? degrees(sky.dec_deg) : MISSING_VALUE)
   set('astrometry-epoch', raw ? `J${raw.epoch.toFixed(1)}` : MISSING_VALUE)

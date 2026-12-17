@@ -123,7 +123,7 @@ def build():
     # Collapse repeated exact SIMBAD records, keeping the published aliases.
     records = {}
     for path in [ROOT / f"catalog-work/{catalog}/simbad.csv" for catalog in
-                 ("nearest-1000", "nearest-5000", "western-constellation-stars", "famous-cluster-stars", "bright-stars")] + [naked_eye_source, WORK / "simbad.csv", WORK / "components.csv", WORK / "extended.csv"]:
+                 ("nearest-1000", "nearest-5000", "western-constellation-stars", "famous-cluster-stars", "bright-stars", "nearby-admissions")] + [naked_eye_source, WORK / "simbad.csv", WORK / "components.csv", WORK / "extended.csv"]:
         for row in read_csv(path):
             if path == naked_eye_source and row["main_id"] not in naked_eye.values():
                 continue
@@ -180,6 +180,7 @@ def build():
     # Only new nearest-5000 records: shared rows keep their curated identities.
     extended = read_json(ROOT / "src/data/catalogs/nearest-5000/provenance.json")
     cns5.update({row["id"]: row["cns5Id"] for row in extended["objects"] if row["id"].startswith("cns5-") and row["id"] not in cns5})
+    admitted = {row["id"]: row["simbadId"] for row in [*distant["objects"], *extended["objects"]] if "nearbyAdmission" in row and "cns5Id" not in row and row["simbadId"]}
     # A surviving record keeps its own SIMBAD identity; retired query IDs apply only to unchanged IDs.
     bright = {identifier: row for identifier, row in read_json(BRIGHT_ARCHIVE / "provenance.json")["objects"].items() if identifier not in legacy_ids}
     landmarks = read_json(ROOT / "src/data/catalogs/western-constellation-stars/provenance.json")["objects"]
@@ -228,6 +229,8 @@ def build():
             aliases.append(source.get("sourceObjectName"))
         if identifier in cns5:
             identifiers.append("CNS5 " + cns5[identifier])
+        if identifier in admitted:
+            identifiers.append(admitted[identifier])
         if identifier in bright and bright[identifier].get("queryId"):
             identifiers.append(bright[identifier]["queryId"])
         if identifier in landmarks:

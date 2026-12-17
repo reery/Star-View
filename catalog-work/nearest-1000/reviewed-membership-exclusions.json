@@ -218,6 +218,463 @@
           "Com": "Listed in CNS5 2022arXiv221101449G"
         }
       }
+    },
+    {
+      "id": "cns5-4613",
+      "cns5Id": "4613",
+      "gaiaDr3Id": "4479498508613790464",
+      "simbadId": "Gaia DR3 4479498508613790464",
+      "status": "excluded-background-object",
+      "reason": "Kirkpatrick et al. (2024, Table 3) reject it as a background object after spectroscopy; Table A2 records the observation. Gaia DR4 measures 1.06 +/- 0.20 mas for the same source (Gaia DR4 4479498508613790464), far beyond 25 pc. The Gaia DR3/CNS5 parallax is wrong and is not adopted; no physical property is inferred from it.",
+      "references": [
+        {
+          "bibcode": "2024ApJS..271...55K",
+          "url": "https://doi.org/10.3847/1538-4365/ad24e2",
+          "scope": "Table 3: CNS5 objects not included in the 20 pc census."
+        },
+        {
+          "url": "https://gea.esac.esa.int/archive/",
+          "scope": "gaiadr4.gaia_source and gaiadr4.dr3_neighbourhood, queried 2026-12-16."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "previousCatalogRecords": [
+        {
+          "path": "src/data/catalogs/nearest-1000/stars.csv",
+          "record": {
+            "type": "star",
+            "id": "cns5-4613",
+            "name": "Gaia DR3 4479498508613790464",
+            "designations": "",
+            "spectral_type": "M2.5",
+            "x_pc": "6.268204565",
+            "y_pc": "5.195744239",
+            "z_pc": "0.960955319",
+            "vx_kms": "",
+            "vy_kms": "",
+            "vz_kms": "",
+            "temperature_k": "",
+            "mass_solar": "",
+            "luminosity_solar": "",
+            "radius_solar": "",
+            "metallicity_dex": "",
+            "metallicity_kind": "",
+            "age_gyr": "",
+            "absolute_mag": "",
+            "epoch": "2000.0",
+            "notes": "Corrected CNS5 4613; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld.",
+            "constellation": "Ophiuchus",
+            "ra_deg": "279.8817390588379",
+            "dec_deg": "9.02862549790261",
+            "astrometry_epoch": "2016.0",
+            "parallax_mas": "121.97881318336569",
+            "parallax_error_mas": "0.9311894",
+            "pm_ra_cosdec_masyr": "-19.85990199550522",
+            "pm_ra_error_masyr": "0.7096372246742249",
+            "pm_dec_masyr": "-21.528176088493577",
+            "pm_dec_error_masyr": "0.8680430054664612",
+            "radial_velocity_kms": "",
+            "radial_velocity_error_kms": "",
+            "astrometry_ref": "2020yCat.1350....0G",
+            "radial_velocity_ref": ""
+          }
+        }
+      ],
+      "previousProvenance": {
+        "astrometry": {
+          "astrometry_ref": "2020yCat.1350....0G",
+          "dec_deg": 9.02862549790261,
+          "epoch": 2016.0,
+          "parallax_error_mas": 0.9311894,
+          "parallax_mas": 121.97881318336569,
+          "pm_dec_error_masyr": 0.8680430054664612,
+          "pm_dec_masyr": -21.528176088493577,
+          "pm_ra_cosdec_masyr": -19.85990199550522,
+          "pm_ra_error_masyr": 0.7096372246742249,
+          "quality_flags": [],
+          "ra_deg": 279.8817390588379,
+          "radial_velocity_error_kms": null,
+          "radial_velocity_kms": null,
+          "radial_velocity_ref": null,
+          "source_id": "cns5",
+          "source_record_id": "4613"
+        },
+        "cns5Id": "4613",
+        "fieldStatus": {
+          "absolute_mag": "unknown",
+          "age_gyr": "unknown",
+          "luminosity_solar": "unknown",
+          "mass_solar": "unknown",
+          "metallicity_dex": "unknown",
+          "radial_velocity_kms": "unknown",
+          "radius_solar": "unknown",
+          "temperature_k": "unknown"
+        },
+        "gaiaDr3Id": "4479498508613790464",
+        "id": "cns5-4613",
+        "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
+        "physicalObservations": [],
+        "physicalSupplements": {
+          "adopted": {},
+          "cifuentes2020": {
+            "status": "no exact identifier match"
+          },
+          "identity": {
+            "cns5_id": "4613",
+            "identity_method": "exact SIMBAD CNS5 identity",
+            "simbad_id": "Gaia DR3 4479498508613790464"
+          },
+          "mann": {
+            "reasons": [
+              "No unique 2MASS identifier"
+            ],
+            "status": "withheld",
+            "twomass": null
+          }
+        },
+        "radialVelocity": {
+          "status": "unknown"
+        },
+        "simbadId": "Gaia DR3 4479498508613790464",
+        "sourceType": "*"
+      },
+      "previousEffectiveComponents": []
+    },
+    {
+      "id": "cns5-3820",
+      "cns5Id": "3820",
+      "gaiaDr3Id": "6013647666939138688",
+      "simbadId": "Gaia DR3 6013647666939138688",
+      "status": "excluded-background-object",
+      "reason": "Kirkpatrick et al. (2024, Table 3) reject it as a background object after spectroscopy; Table A2 records the observation. Gaia DR4 measures 0.40 +/- 0.08 mas for the same source (Gaia DR4 6013647666939138688), far beyond 25 pc. The Gaia DR3/CNS5 parallax is wrong and is not adopted; no physical property is inferred from it.",
+      "references": [
+        {
+          "bibcode": "2024ApJS..271...55K",
+          "url": "https://doi.org/10.3847/1538-4365/ad24e2",
+          "scope": "Table 3: CNS5 objects not included in the 20 pc census."
+        },
+        {
+          "url": "https://gea.esac.esa.int/archive/",
+          "scope": "gaiadr4.gaia_source and gaiadr4.dr3_neighbourhood, queried 2026-12-16."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "previousCatalogRecords": [
+        {
+          "path": "src/data/catalogs/nearest-5000/stars.csv",
+          "record": {
+            "type": "star",
+            "id": "cns5-3820",
+            "name": "Gaia DR3 6013647666939138688",
+            "designations": "",
+            "spectral_type": "",
+            "x_pc": "15.345494824",
+            "y_pc": "-6.993244693",
+            "z_pc": "5.098568864",
+            "vx_kms": "",
+            "vy_kms": "",
+            "vz_kms": "",
+            "temperature_k": "",
+            "mass_solar": "",
+            "luminosity_solar": "",
+            "radius_solar": "",
+            "metallicity_dex": "",
+            "metallicity_kind": "",
+            "age_gyr": "",
+            "absolute_mag": "",
+            "epoch": "2000.0",
+            "notes": "Corrected CNS5 3820; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld.",
+            "constellation": "Lupus",
+            "ra_deg": "232.34488451536893",
+            "dec_deg": "-35.872260853397606",
+            "astrometry_epoch": "2016.0",
+            "parallax_mas": "56.7609396714696",
+            "parallax_error_mas": "0.9686377",
+            "pm_ra_cosdec_masyr": "2.6574792379892505",
+            "pm_ra_error_masyr": "0.3684973120689392",
+            "pm_dec_masyr": "2.014071924923619",
+            "pm_dec_error_masyr": "0.4371579587459564",
+            "radial_velocity_kms": "",
+            "radial_velocity_error_kms": "",
+            "astrometry_ref": "2020yCat.1350....0G",
+            "radial_velocity_ref": ""
+          }
+        }
+      ],
+      "previousProvenance": {
+        "astrometry": {
+          "astrometry_ref": "2020yCat.1350....0G",
+          "dec_deg": -35.872260853397606,
+          "epoch": 2016.0,
+          "parallax_error_mas": 0.9686377,
+          "parallax_mas": 56.7609396714696,
+          "pm_dec_error_masyr": 0.4371579587459564,
+          "pm_dec_masyr": 2.014071924923619,
+          "pm_ra_cosdec_masyr": 2.6574792379892505,
+          "pm_ra_error_masyr": 0.3684973120689392,
+          "quality_flags": [],
+          "ra_deg": 232.34488451536893,
+          "radial_velocity_error_kms": null,
+          "radial_velocity_kms": null,
+          "radial_velocity_ref": null,
+          "source_id": "cns5",
+          "source_record_id": "3820"
+        },
+        "cns5Id": "3820",
+        "fieldStatus": {
+          "absolute_mag": "unknown",
+          "age_gyr": "unknown",
+          "luminosity_solar": "unknown",
+          "mass_solar": "unknown",
+          "metallicity_dex": "unknown",
+          "radial_velocity_kms": "unknown",
+          "radius_solar": "unknown",
+          "temperature_k": "unknown"
+        },
+        "gaiaDr3Id": "6013647666939138688",
+        "id": "cns5-3820",
+        "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
+        "physicalObservations": [],
+        "physicalSupplements": {
+          "adopted": {},
+          "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+          "identity": {
+            "cns5_id": "3820",
+            "identity_method": "exact SIMBAD CNS5 identity",
+            "simbad_id": "Gaia DR3 6013647666939138688"
+          }
+        },
+        "radialVelocity": {
+          "status": "unknown"
+        },
+        "simbadId": "Gaia DR3 6013647666939138688",
+        "sourceType": "WD?"
+      },
+      "previousEffectiveComponents": []
+    },
+    {
+      "id": "cns5-4361",
+      "cns5Id": "4361",
+      "gaiaDr3Id": "4118195139455558016",
+      "simbadId": "Gaia DR3 4118195139455558016",
+      "status": "excluded-spurious-parallax",
+      "reason": "Kirkpatrick et al. (2024, Table 3) flag the Gaia DR3 parallax as probably spurious. Gaia DR4 measures 0.17 +/- 0.94 mas for the same source (Gaia DR4 4118195139455558016), far beyond 25 pc. The Gaia DR3/CNS5 parallax is wrong and is not adopted; no physical property is inferred from it.",
+      "references": [
+        {
+          "bibcode": "2024ApJS..271...55K",
+          "url": "https://doi.org/10.3847/1538-4365/ad24e2",
+          "scope": "Table 3: CNS5 objects not included in the 20 pc census."
+        },
+        {
+          "url": "https://gea.esac.esa.int/archive/",
+          "scope": "gaiadr4.gaia_source and gaiadr4.dr3_neighbourhood, queried 2026-12-16."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "previousCatalogRecords": [
+        {
+          "path": "src/data/catalogs/nearest-5000/stars.csv",
+          "record": {
+            "type": "star",
+            "id": "cns5-4361",
+            "name": "Gaia DR3 4118195139455558016",
+            "designations": "",
+            "spectral_type": "",
+            "x_pc": "18.621109992",
+            "y_pc": "1.972934276",
+            "z_pc": "1.809334865",
+            "vx_kms": "",
+            "vy_kms": "",
+            "vz_kms": "",
+            "temperature_k": "",
+            "mass_solar": "",
+            "luminosity_solar": "",
+            "radius_solar": "",
+            "metallicity_dex": "",
+            "metallicity_kind": "",
+            "age_gyr": "",
+            "absolute_mag": "",
+            "epoch": "2000.0",
+            "notes": "Corrected CNS5 4361; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld.",
+            "constellation": "Ophiuchus",
+            "ra_deg": "264.7214656615234",
+            "dec_deg": "-20.898946236105807",
+            "astrometry_epoch": "2016.0",
+            "parallax_mas": "53.156015255287016",
+            "parallax_error_mas": "2.329256",
+            "pm_ra_cosdec_masyr": "34.715568743857666",
+            "pm_ra_error_masyr": "2.1026291847229004",
+            "pm_dec_masyr": "-40.31009105595661",
+            "pm_dec_error_masyr": "1.4012411832809448",
+            "radial_velocity_kms": "",
+            "radial_velocity_error_kms": "",
+            "astrometry_ref": "2020yCat.1350....0G",
+            "radial_velocity_ref": ""
+          }
+        }
+      ],
+      "previousProvenance": {
+        "astrometry": {
+          "astrometry_ref": "2020yCat.1350....0G",
+          "dec_deg": -20.898946236105807,
+          "epoch": 2016.0,
+          "parallax_error_mas": 2.329256,
+          "parallax_mas": 53.156015255287016,
+          "pm_dec_error_masyr": 1.4012411832809448,
+          "pm_dec_masyr": -40.31009105595661,
+          "pm_ra_cosdec_masyr": 34.715568743857666,
+          "pm_ra_error_masyr": 2.1026291847229004,
+          "quality_flags": [],
+          "ra_deg": 264.7214656615234,
+          "radial_velocity_error_kms": null,
+          "radial_velocity_kms": null,
+          "radial_velocity_ref": null,
+          "source_id": "cns5",
+          "source_record_id": "4361"
+        },
+        "cns5Id": "4361",
+        "fieldStatus": {
+          "absolute_mag": "unknown",
+          "age_gyr": "unknown",
+          "luminosity_solar": "unknown",
+          "mass_solar": "unknown",
+          "metallicity_dex": "unknown",
+          "radial_velocity_kms": "unknown",
+          "radius_solar": "unknown",
+          "temperature_k": "unknown"
+        },
+        "gaiaDr3Id": "4118195139455558016",
+        "id": "cns5-4361",
+        "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
+        "physicalObservations": [],
+        "physicalSupplements": {
+          "adopted": {},
+          "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+          "identity": {
+            "cns5_id": "4361",
+            "identity_method": "exact SIMBAD CNS5 identity",
+            "simbad_id": "Gaia DR3 4118195139455558016"
+          }
+        },
+        "radialVelocity": {
+          "status": "unknown"
+        },
+        "simbadId": "Gaia DR3 4118195139455558016",
+        "sourceType": "PM*"
+      },
+      "previousEffectiveComponents": []
+    },
+    {
+      "id": "cns5-4456",
+      "cns5Id": "4456",
+      "gaiaDr3Id": "4062783361232757632",
+      "simbadId": "Gaia DR3 4062783361232757632",
+      "status": "excluded-spurious-parallax",
+      "reason": "Kirkpatrick et al. (2024, Table 3) flag the Gaia DR3 parallax as probably spurious. Gaia DR4 no longer lists this source: the only DR4 counterparts within 2 arcsec have parallaxes below 1 mas. The Gaia DR3/CNS5 parallax is wrong and is not adopted; no physical property is inferred from it.",
+      "references": [
+        {
+          "bibcode": "2024ApJS..271...55K",
+          "url": "https://doi.org/10.3847/1538-4365/ad24e2",
+          "scope": "Table 3: CNS5 objects not included in the 20 pc census."
+        },
+        {
+          "url": "https://gea.esac.esa.int/archive/",
+          "scope": "gaiadr4.gaia_source and gaiadr4.dr3_neighbourhood, queried 2026-12-16."
+        }
+      ],
+      "reviewedOn": "2026-12-16",
+      "previousCatalogRecords": [
+        {
+          "path": "src/data/catalogs/nearest-5000/stars.csv",
+          "record": {
+            "type": "star",
+            "id": "cns5-4456",
+            "name": "Gaia DR3 4062783361232757632",
+            "designations": "",
+            "spectral_type": "",
+            "x_pc": "16.789732726",
+            "y_pc": "0.797477269",
+            "z_pc": "-0.602280486",
+            "vx_kms": "",
+            "vy_kms": "",
+            "vz_kms": "",
+            "temperature_k": "",
+            "mass_solar": "",
+            "luminosity_solar": "",
+            "radius_solar": "",
+            "metallicity_dex": "",
+            "metallicity_kind": "",
+            "age_gyr": "",
+            "absolute_mag": "",
+            "epoch": "2000.0",
+            "notes": "Corrected CNS5 4456; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld.",
+            "constellation": "Sagittarius",
+            "ra_deg": "269.9823374640198",
+            "dec_deg": "-27.638076060197914",
+            "astrometry_epoch": "2016.0",
+            "parallax_mas": "59.4549827130922",
+            "parallax_error_mas": "1.1769192",
+            "pm_ra_cosdec_masyr": "103.40904680687512",
+            "pm_ra_error_masyr": "1.1868342161178589",
+            "pm_dec_masyr": "89.13397357686014",
+            "pm_dec_error_masyr": "0.8627580404281616",
+            "radial_velocity_kms": "",
+            "radial_velocity_error_kms": "",
+            "astrometry_ref": "2020yCat.1350....0G",
+            "radial_velocity_ref": ""
+          }
+        }
+      ],
+      "previousProvenance": {
+        "astrometry": {
+          "astrometry_ref": "2020yCat.1350....0G",
+          "dec_deg": -27.638076060197914,
+          "epoch": 2016.0,
+          "parallax_error_mas": 1.1769192,
+          "parallax_mas": 59.4549827130922,
+          "pm_dec_error_masyr": 0.8627580404281616,
+          "pm_dec_masyr": 89.13397357686014,
+          "pm_ra_cosdec_masyr": 103.40904680687512,
+          "pm_ra_error_masyr": 1.1868342161178589,
+          "quality_flags": [],
+          "ra_deg": 269.9823374640198,
+          "radial_velocity_error_kms": null,
+          "radial_velocity_kms": null,
+          "radial_velocity_ref": null,
+          "source_id": "cns5",
+          "source_record_id": "4456"
+        },
+        "cns5Id": "4456",
+        "fieldStatus": {
+          "absolute_mag": "unknown",
+          "age_gyr": "unknown",
+          "luminosity_solar": "unknown",
+          "mass_solar": "unknown",
+          "metallicity_dex": "unknown",
+          "radial_velocity_kms": "unknown",
+          "radius_solar": "unknown",
+          "temperature_k": "unknown"
+        },
+        "gaiaDr3Id": "4062783361232757632",
+        "id": "cns5-4456",
+        "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
+        "physicalObservations": [],
+        "physicalSupplements": {
+          "adopted": {},
+          "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+          "identity": {
+            "cns5_id": "4456",
+            "identity_method": "exact SIMBAD CNS5 identity",
+            "simbad_id": "Gaia DR3 4062783361232757632"
+          }
+        },
+        "radialVelocity": {
+          "status": "unknown"
+        },
+        "simbadId": "Gaia DR3 4062783361232757632",
+        "sourceType": "PM*"
+      },
+      "previousEffectiveComponents": []
     }
   ]
 }

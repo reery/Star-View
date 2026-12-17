@@ -289,26 +289,30 @@ test('closing System during its first load leaves the closed section unrendered'
   await expect(page.locator('#object-system .stellar-orbit-diagram')).toBeVisible()
 })
 
-test('Milky Way keeps its full-resolution background and reuses it after catalog changes', async ({ page }, testInfo) => {
+test('Milky Way shows its photograph at the Sun without the 3D model and reuses it after catalog changes', async ({ page }, testInfo) => {
   const requests = trackRequests(page)
-  const backgroundResponse = page.waitForResponse(/\/milky-way-[^/]+\.(avif|jpg)$/)
+  const model = /\/galaxy-layer-[^/]+\.js$/
+  const panorama = /\/milky-way-[^/]+\.(avif|jpg)$/
+  const surveys = /\/(radio|x-ray|far-infrared|gamma)-[^/]+\.avif$/
+  const panoramaResponse = page.waitForResponse(panorama)
   await page.goto('/')
-  expect((await backgroundResponse).headers()['cache-control']).toBe('public, max-age=31536000, immutable')
+  expect((await panoramaResponse).headers()['cache-control']).toBe('public, max-age=31536000, immutable')
   await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
   await expect(page.locator('#scene')).toHaveAttribute('data-milky-way-ready', 'true')
   await page.waitForLoadState('networkidle')
   const resources = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.toJSON()))
   writeFileSync(testInfo.outputPath('startup-resources.json'), JSON.stringify(resources, null, 2))
-  await page.locator('#scene canvas').screenshot({ path: testInfo.outputPath('full-background.png') })
-  expect(requests.filter((url) => /milky-way.*\.(avif|jpg)$/.test(url))).toHaveLength(1)
-  expect(requests.some((url) => url.includes('milky-way-preview'))).toBe(false)
+  await page.locator('#scene canvas').screenshot({ path: testInfo.outputPath('milky-way-photograph.png') })
+  expect(requests.filter((url) => panorama.test(url))).toHaveLength(1)
+  expect(requests.some((url) => model.test(url) || surveys.test(url))).toBe(false)
   await page.locator('#filter-toggle').click()
   const catalogLoaded = page.waitForResponse(/nearest-100-.*\.json$/)
   await page.locator('#catalog-range').fill('1')
   await catalogLoaded
   await expect(page.locator('#scene-status')).toBeHidden()
   await expect(page.locator('#scene')).toHaveAttribute('data-milky-way-ready', 'true')
-  expect(requests.filter((url) => /milky-way.*\.(avif|jpg)$/.test(url))).toHaveLength(1)
+  expect(requests.filter((url) => panorama.test(url))).toHaveLength(1)
+  expect(requests.some((url) => model.test(url) || surveys.test(url))).toBe(false)
 })
 
 test('closed diagram and magnitude cards ignore their delayed first module load', async ({ page }) => {

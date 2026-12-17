@@ -300,6 +300,10 @@ def build_masks(fits_path):
         if "mask" not in entry:
             continue
         size, samples, radius, background = halpha_field(rayleigh, entry)
+        if entry["mask"].get("remove_point_sources"):
+            # Isolated stellar residuals dominate the diffuse Spica field.
+            windows = np.lib.stride_tricks.sliding_window_view(np.pad(samples, 1, mode="edge"), (3, 3))
+            samples = np.median(windows, axis=(-2, -1))
         excess = np.clip(samples - background, 0, None)
         # Separately catalogued nebulae inside the box keep their own records.
         half = math.tan(math.radians(entry["mask"]["box_arcmin"] / 120))

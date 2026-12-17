@@ -1,6 +1,9 @@
 import './style.css'
 import './theme-glass.css'
+import { fetchEarly } from './json-data'
 import { createLoadError } from './load-recovery'
+
+fetchEarly(document.querySelector<HTMLMetaElement>('meta[name="startup-data"]')?.content.split(' ') ?? [])
 
 // The page starts in the Glass theme; a saved Classic choice applies before the app loads, so the look never flips.
 try { if (localStorage.getItem('star-view-theme') === 'classic') delete document.documentElement.dataset.theme } catch {}

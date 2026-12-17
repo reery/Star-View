@@ -8,6 +8,7 @@ import csv from './data/stars.csv?raw'
 import largeCsv from './data/catalogs/nearest-100/stars.csv?raw'
 import manifest from './data/catalogs/nearest-100/catalog.json?raw'
 import nearest1000Csv from './data/catalogs/nearest-1000/stars.csv?raw'
+import nearest5000Csv from './data/catalogs/nearest-5000/stars.csv?raw'
 import nearest1000Manifest from './data/catalogs/nearest-1000/catalog.json?raw'
 import nearest1000Provenance from './data/catalogs/nearest-1000/provenance.json?raw'
 import brightCsv from '../catalog-work/bright-stars/retired-catalog/stars.csv?raw'
@@ -65,7 +66,7 @@ describe('catalog packages and display settings', () => {
     for (const stars of [small, large, nearest1000, bright, western]) {
       expect(completeCatalogCompanions(stars).some((star) => star.id === 'cns5-3707')).toBe(false)
     }
-    expect(nearest1000).toHaveLength(1037)
+    expect(nearest1000).toHaveLength(1097)
     expect(nearest1000.find((star) => star.id === 'cns5-2673')?.name).toBe('WISE J105553.59-165216.3')
     const exclusion = provenance.audit.find((entry: { id?: string }) => entry.id === 'cns5-3707')
     expect(exclusion).toMatchObject({ status: 'excluded', membershipReview: {
@@ -80,20 +81,27 @@ describe('catalog packages and display settings', () => {
       expect.objectContaining({ bibcode: '2024ApJS..271...55K' }),
     ]))
     expect(provenance.objects.some((entry: { id: string }) => entry.id === 'cns5-3707')).toBe(false)
-    expect(provenance.cutoff).toMatchObject({ baselineRank: 1000, id: 'cns5-2673', nextId: 'cns5-0851' })
+    expect(provenance.cutoff).toMatchObject({ baselineRank: 999, id: 'cns5-2673', nextId: 'cns5-0851' })
+  })
+
+  it('removes background stars with false parallaxes and lists the nearby systems the CNS5 import skipped', () => {
+    const listed = (id: string) => `${nearest1000Csv}\n${nearest5000Csv}`.includes(`,${id},`)
+    for (const id of ['cns5-4613', 'cns5-3820', 'cns5-4361', 'cns5-4456']) expect(listed(id), id).toBe(false)
+    // GJ 1005, GJ 831, GJ 358 and 16 Cyg A: SIMBAD marks all four as multiple stars.
+    for (const id of ['cns5-0069', 'cns5-5302', 'cns5-2390', 'cns5-4877']) expect(listed(id), id).toBe(true)
   })
 
   it('validates the nearest-1000 release and preserves every curated shared row', () => {
-    expect(nearest1000).toHaveLength(1037)
+    expect(nearest1000).toHaveLength(1097)
     expect(catalogCoverage(nearest1000)).toMatchObject({
-      objects: 1036,
-      constellations: 1036,
-      rawAstrometry: 1036,
+      objects: 1096,
+      constellations: 1096,
+      rawAstrometry: 1096,
     })
     for (const star of large) expect(nearest1000.find((candidate) => candidate.id === star.id)).toEqual(star)
     const provenance = JSON.parse(nearest1000Provenance)
-    expect(provenance.cutoff).toMatchObject({ baselineRank: 1000, id: 'cns5-2673', nextId: 'cns5-0851', oneSigmaIntervalsOverlap: true })
-    expect(provenance.reviewedAdditionIds).toHaveLength(36)
+    expect(provenance.cutoff).toMatchObject({ baselineRank: 999, id: 'cns5-2673', nextId: 'cns5-0851', oneSigmaIntervalsOverlap: true })
+    expect(provenance.reviewedAdditionIds).toHaveLength(97)
     expect(nearest1000.find((star) => star.id === 'cns5-3517')?.name).toBe('Arcturus')
     expect(nearest1000.find((star) => star.id === 'cns5-1415')).toMatchObject({
       raw_astrometry: { radial_velocity_kms: 106.061874, radial_velocity_error_kms: 0.1704749, radial_velocity_ref: 'Gaia DR3' },
@@ -198,7 +206,7 @@ describe('catalog packages and display settings', () => {
     expect(mergeCatalogStars([sirius], [{ ...sirius, id: 'duplicate-sirius' }])).toHaveLength(1)
     expect(mergeCatalogStars([sirius], [small.find((star) => star.id === 'sirius-b')!])).toHaveLength(2)
     const largestMerged = mergeCatalogStars(nearest1000, bright)
-    expect(largestMerged).toHaveLength(1142)
+    expect(largestMerged).toHaveLength(1202)
     expect(largestMerged.filter((star) => star.name === 'Denebola')).toHaveLength(1)
     expect(new Set(largestMerged.map((star) => star.id)).size).toBe(largestMerged.length)
   })

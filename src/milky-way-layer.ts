@@ -1,4 +1,4 @@
-import { BackSide, BoxGeometry, Color, Group, LinearFilter, Mesh, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Texture, Vector2, type Camera } from 'three'
+import { BackSide, BoxGeometry, Color, Group, LinearFilter, Mesh, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Texture, Vector2, type Camera, type WebGLRenderer } from 'three'
 import { LIGHT_YEARS_PER_PARSEC, type StarColorMode } from './astronomy'
 import type { GalaxyLayer } from './galaxy-layer'
 import type { Star } from './catalog-model'
@@ -11,23 +11,29 @@ import farInfraredPanoramaUrl from './assets/wavelength/far-infrared.avif'
 import radioPanoramaUrl from './assets/wavelength/radio.avif'
 import { wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
+/** Basic draws the Galaxy as soft puffs of light and dust; Detailed marches its glow, clouds and lights. */
+export type MilkyWayStyle = 'basic' | 'detailed'
+
 export interface MilkyWayLayer {
-  /** The panorama and, once loaded, the Galaxy and its neighbors seen from outside. */
+  /** The sky panorama near the Sun and, beyond, the model of the Galaxy and its neighbors. */
   group: Group
   setVisible(visible: boolean): void
   setColorMode(mode: StarColorMode): void
-  /** Shows the sky and the galaxy models in a wavelength band; bands without a survey panorama show none. */
+  /** Shows the models in the selected wavelength band. */
   setBand(band: WavelengthBandId): void
   /** Realistic stars remove the panorama's own star peaks, which blur into blobs when magnified. */
   setStarStyle(style: StarStyle): void
+  setStyle(style: MilkyWayStyle): void
   /** Crossfades from the Sun's sky panorama to the galaxy models as the camera leaves the Sun. */
   setSunDistance(distancePc: number): void
   /** Sorts the galaxy models and picks their detail for the coming frame. */
   update(camera: Camera): void
+  /** Draws the Milky Way's glow ahead of the frame. */
+  renderOffscreen(renderer: WebGLRenderer, camera: Camera): void
   setViewportHeight(pixels: number): void
-  /** Fades the panorama under telescope magnification: to 63% at 1.6× and 25% at 4×, so its own stars do not swell into blobs. */
+  /** Fades the sky under telescope magnification, to 63% at 1.6× and 25% at 4×, so its own stars do not swell into blobs. */
   setMagnification(zoom: number): void
-  /** Dims the panorama like the stars while the eye adapts to a bright star. */
+  /** Dims the sky like the stars while the eye adapts to a bright star. */
   setExposure(exposure: number): void
   /** Reload after a restored WebGL context: the decoded panorama is not retained after upload. */
   reload(): void
@@ -38,10 +44,15 @@ export interface MilkyWayLayer {
 
 const FADE_MS = 800
 const PANORAMA_INTENSITY = 0.12
-// The panorama is the Sun's sky: it fades out between 2,000 and 15,000 ly from the Sun,
-// while the Galaxy builds up from 3,000 ly to full strength at 40,000 ly. The other galaxies take over
-// exactly as the panorama, which already shows them, fades, so none is ever drawn twice.
-const PANORAMA_FADE_PC = [2_000, 15_000].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
+// The panorama is the real sky, but only as seen from the Sun. Between these distances it gives way to the model
+// of the Galaxy and to the other galaxies, which it already shows, so none is ever drawn twice.
+const PANORAMA_FADE_PC = [300, 2_500].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
+// The Basic model is coarser: the photograph stays longer, and the model builds up farther out.
+const BASIC_PANORAMA_FADE_PC = [2_000, 15_000].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
+// Each version of the Milky Way is its own chunk, fetched only when chosen.
+const MILKY_WAY_VERSIONS = { basic: () => import('./milky-way-basic'), detailed: () => import('./milky-way') }
+/** The Galaxy model takes a moment to build. Start before it is needed. */
+const GALAXY_LOAD_PC = PANORAMA_FADE_PC[0] / 2
 export const GALAXY_FADE_PC = [3_000, 40_000].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
 /** From the Sun, the catalog's stars and nebulae dissolve into the Galaxy model between 200,000 and 500,000 ly. */
 export const CATALOG_FADE_PC = [200_000, 500_000].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
@@ -170,8 +181,7 @@ export function createMilkyWayLayer(
     bandShort: { value: new Color() },
     bandLong: { value: new Color() },
   }
-  const geometry = new BoxGeometry(1, 1, 1)
-  const material = new ShaderMaterial({
+  const mesh = new Mesh(new BoxGeometry(1, 1, 1), new ShaderMaterial({
     uniforms,
     side: BackSide,
     depthTest: false,
@@ -230,15 +240,14 @@ export function createMilkyWayLayer(
         gl_FragColor *= opacity * distanceOpacity;
       }
     `,
-  })
-  const mesh = new Mesh(geometry, material)
+  }))
+  const group = new Group()
   mesh.frustumCulled = false
   mesh.renderOrder = -1
   mesh.visible = false
   mesh.onBeforeRender = (_renderer, _scene, activeCamera) => {
     mesh.matrixWorld.copyPosition(activeCamera.matrixWorld)
   }
-  const group = new Group()
   group.add(mesh)
   let visible = false
   let magnification = 1
@@ -249,8 +258,10 @@ export function createMilkyWayLayer(
   let fading = false
   let colorMode = mode
   let viewportHeight = 1
-  let galaxyOpacity = 0
-  let neighborOpacity = 0
+  let sunDistance = 0
+  let gain = 1
+  let panoramaFailed = false
+  let style: MilkyWayStyle = 'detailed'
   let galaxy: GalaxyLayer | null = null
   let galaxyRequested = false
   let band: WavelengthBandId = 'visible'
@@ -277,21 +288,41 @@ export function createMilkyWayLayer(
 
   // Generated on first need from a small separate module; never fetched while galaxies are hidden.
   function updateGalaxy(): void {
-    if (galaxy) galaxy.setOpacity(visible ? galaxyOpacity : 0, visible ? neighborOpacity : 0)
-    else if (visible && (galaxyOpacity > 0 || neighborOpacity > 0) && !galaxyRequested) {
+    // Some bands have no survey of the sky. The model stands in for those, and for a photograph that failed to load.
+    const hasPanorama = band === 'visible' ? !panoramaFailed : band in BAND_PANORAMAS
+    const share = hasPanorama ? distanceFade(sunDistance, style === 'basic' ? BASIC_PANORAMA_FADE_PC : PANORAMA_FADE_PC) : 1
+    uniforms.distanceOpacity.value = 1 - share
+    uniforms.intensity.value = PANORAMA_INTENSITY * gain
+    updateMeshVisibility()
+    const opacity = visible ? share * gain : 0
+    const home = style === 'basic' && visible ? distanceFade(sunDistance, GALAXY_FADE_PC) * gain : opacity
+    if (galaxy) galaxy.setOpacity(home, opacity)
+    else if (visible && (share > 0 || sunDistance > GALAXY_LOAD_PC) && !galaxyRequested) {
       galaxyRequested = true
-      import('./galaxy-layer').then(({ createGalaxyLayer }) => {
+      const requested = style
+      Promise.all([import('./galaxy-layer'), MILKY_WAY_VERSIONS[requested]()]).then(([{ createGalaxyLayer }, { createMilkyWay }]) => {
         if (disposed) return
-        galaxy = createGalaxyLayer(colorMode, galaxies)
+        if (requested !== style) {
+          galaxyRequested = false
+          updateGalaxy()
+          return
+        }
+        galaxy = createGalaxyLayer(colorMode, galaxies, createMilkyWay(colorMode, galaxies))
         galaxy.setViewportHeight(viewportHeight)
         galaxy.setBand(band)
         group.add(galaxy.group)
         updateGalaxy()
         onGalaxyLoad()
-      }, () => {
-        galaxyRequested = false
-      })
+      }, () => { galaxyRequested = false })
     }
+  }
+
+  function updateBrightness(): void {
+    // The wide glow outlasts the faint stars: it stays visible some 20 ly from a supergiant, and only a sun close by hides it.
+    const next = exposure ** 0.25 / magnification
+    if (next === gain) return
+    gain = next
+    updateGalaxy()
   }
 
   function load(): void {
@@ -308,6 +339,7 @@ export function createMilkyWayLayer(
       uniforms.opacity.value = fading ? 0 : 1
       panorama.shown = true
       uniforms.map.value = texture
+      panoramaFailed = false
       const textureWidth = Math.min(width, maxTextureSize)
       const textureHeight = height * textureWidth / width
       uniforms.texelSize.value.set(1 / textureWidth, 1 / textureHeight)
@@ -316,6 +348,8 @@ export function createMilkyWayLayer(
     }, () => {
       if (disposed || pending !== requested) return
       requested = undefined
+      panoramaFailed = true
+      updateGalaxy()
       onLoad(false)
     })
   }
@@ -342,7 +376,6 @@ export function createMilkyWayLayer(
         load()
         loadBand()
       } else release()
-      updateMeshVisibility()
       updateGalaxy()
     },
     setColorMode(next) {
@@ -354,24 +387,37 @@ export function createMilkyWayLayer(
       // The same band again only recolors; reloading would blank the panorama until its texture is back.
       const reload = next !== band || !uniforms.bandMap.value
       band = next
+      galaxy?.setBand(next)
       uniforms.bandMix.value = next === 'visible' ? 0 : 1
       wavelengthBandColor(next, 0, uniforms.bandShort.value)
       wavelengthBandColor(next, 1, uniforms.bandLong.value)
-      galaxy?.setBand(next)
       if (visible && reload) loadBand()
+      updateGalaxy()
     },
     setStarStyle(next) {
       uniforms.peakSuppression.value = next === 'exaggerated' ? 0.25 : 1
     },
+    setStyle(next) {
+      if (next === style) return
+      style = next
+      // Built again on next need, like the first time. A version still loading is set aside for the new one.
+      if (galaxy) {
+        group.remove(galaxy.group)
+        galaxy.dispose()
+        galaxy = null
+        galaxyRequested = false
+      }
+      updateGalaxy()
+    },
     setSunDistance(distance) {
-      neighborOpacity = distanceFade(distance, PANORAMA_FADE_PC)
-      uniforms.distanceOpacity.value = 1 - neighborOpacity
-      updateMeshVisibility()
-      galaxyOpacity = distanceFade(distance, GALAXY_FADE_PC)
+      sunDistance = distance
       updateGalaxy()
     },
     update(camera) {
       galaxy?.update(camera)
+    },
+    renderOffscreen(renderer, camera) {
+      galaxy?.renderOffscreen(renderer, camera)
     },
     setViewportHeight(pixels) {
       viewportHeight = pixels
@@ -379,13 +425,14 @@ export function createMilkyWayLayer(
     },
     setMagnification(zoom) {
       magnification = zoom
-      uniforms.intensity.value = PANORAMA_INTENSITY * exposure / magnification
+      updateBrightness()
     },
     setExposure(next) {
       exposure = next
-      uniforms.intensity.value = PANORAMA_INTENSITY * exposure / magnification
+      updateBrightness()
     },
     reload() {
+      galaxy?.invalidate()
       release(true)
       if (visible) {
         load()
@@ -402,8 +449,8 @@ export function createMilkyWayLayer(
     },
     dispose() {
       disposed = true
-      geometry.dispose()
-      material.dispose()
+      mesh.geometry.dispose()
+      mesh.material.dispose()
       galaxy?.dispose()
     },
   }

@@ -36,6 +36,8 @@ describe('infoLinker', () => {
   it('leaves longer names, myths and classes alone', () => {
     const texts = ['Pavo, the Peacock, chases Orion.', 'Orion OB1 lies in the Perseus arm.', 'The Event Horizon Telescope saw it.']
     expect(link(texts, other)).toEqual(texts)
+    const webb = ['The James Webb Space Telescope saw it.']
+    expect(link(webb, other)).toEqual(webb)
     expect(link(['It lies in Orion, near the Orion Nebula.'], other)).toEqual(['It lies in [Orion](constellation:Orion), near the [Orion Nebula](object:nebulae/orion-nebula).'])
   })
 

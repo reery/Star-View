@@ -1,8 +1,8 @@
 import { PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
 import { galacticToWorld } from './astronomy'
 import type { Star, StarClusterObjectType } from './catalog-model'
-import { createLocalGalaxyLayers, skyFrame } from './galaxy-layer'
-import { createNebulaLayer, createPuffLayer, puffSource, seededRandom, type NebulaLayer } from './nebula-layer'
+import { createLocalGalaxyLayers, skyFrame, type GalaxyComponent } from './galaxy-layer'
+import { createNebulaLayer, createPuffLayer, puffSource, seededRandom } from './nebula-layer'
 import { clusterStarPuffs, starClusterGlowPuffs } from './star-cluster-layer'
 import { GIANT_TIP, asGlow, horizontalBranch, type FieldStar } from './telescope-targets'
 
@@ -25,7 +25,7 @@ export function portraitFromEarth(object: Star): ObjectPortrait | null {
   const distance = center.length()
   // The Sun is the map's origin, and from this far Earth's own orbit makes no difference.
   const earth = new Vector3()
-  let layers: NebulaLayer[]
+  let layers: GalaxyComponent[]
   if (object.nebula) layers = [createNebulaLayer([object], earth, 'real', 'portrait')]
   else if (object.cluster) {
     layers = [createPuffLayer([puffSource(starClusterGlowPuffs(object.id, object.type as StarClusterObjectType, object.cluster))], 'real', { maxScreenFraction: 0.25 })]
@@ -48,13 +48,13 @@ export function portraitFromEarth(object: Star): ObjectPortrait | null {
     renderer.setSize(SIZE, SIZE, false)
     layers.forEach((layer, index) => {
       // Full strength: how bright the object looks under a given sky is the caller's part.
-      layer.setMinimumExposure(1)
-      layer.setViewportHeight(SIZE)
+      layer.setMinimumExposure?.(1)
+      layer.setViewportHeight?.(SIZE)
       layer.setVisible([true])
       layer.mesh.renderOrder = index
       scene.add(layer.mesh)
-      layer.renderOffscreen(renderer, camera)
-      layer.updateDetail(camera)
+      layer.renderOffscreen?.(renderer, camera)
+      layer.updateDetail?.(camera)
     })
     renderer.render(scene, camera)
     return { href: develop(renderer.domElement), width: 2 * half * 180 * 60 / Math.PI }

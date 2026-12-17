@@ -3986,6 +3986,16 @@
        }
       },
       {
+       "name": "WR 136",
+       "distance_pc": 1732.0,
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "notable-distant-stars",
+        "id": "wr-136",
+        "designation": null
+       }
+      },
+      {
        "name": "HD 152408",
        "distance_pc": 1812.0,
        "constellation": "Scorpius",
@@ -4003,16 +4013,6 @@
         "catalog": "naked-eye-stars",
         "id": "hip-64094",
         "designation": "HIP 64094"
-       }
-      },
-      {
-       "name": "HD 92740 A",
-       "distance_pc": 2456.0,
-       "constellation": "Carina",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-52308",
-        "designation": "HIP 52308"
        }
       }
      ]
@@ -4732,6 +4732,20 @@
      }
     },
     {
+     "name": "RX J0128.6-1457 A",
+     "value": 1.42,
+     "distance_pc": 13.06,
+     "fields": [
+      "790,000 years ago"
+     ],
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "nearest-1000",
+      "id": "cns5-0382",
+      "designation": null
+     }
+    },
+    {
      "name": "Lalande 21185",
      "value": 1.44,
      "distance_pc": 2.546,
@@ -4798,20 +4812,6 @@
      "object": {
       "catalog": "nearest-5000",
       "id": "cns5-1340",
-      "designation": null
-     }
-    },
-    {
-     "name": "Ross 567",
-     "value": 1.6,
-     "distance_pc": 12.31,
-     "fields": [
-      "in 98,000 years"
-     ],
-     "constellation": "Camelopardalis",
-     "object": {
-      "catalog": "nearest-1000",
-      "id": "cns5-0971",
       "designation": null
      }
     }
@@ -5211,6 +5211,21 @@
      }
     },
     {
+     "name": "WISEA J153429.75-104303.3",
+     "value": 238,
+     "distance_pc": 16.29,
+     "fields": [
+      "−116",
+      "207"
+     ],
+     "constellation": "Libra",
+     "object": {
+      "catalog": "nearest-5000",
+      "id": "wisea-j153429-75-104303-3",
+      "designation": null
+     }
+    },
+    {
      "name": "HD 206642",
      "value": 234,
      "distance_pc": 264.8,
@@ -5343,21 +5358,6 @@
       "catalog": "nearest-5000",
       "id": "cns5-1005",
       "designation": "HIP 18915"
-     }
-    },
-    {
-     "name": "Ross 769",
-     "value": 194,
-     "distance_pc": 18.29,
-     "fields": [
-      "−11",
-      "194"
-     ],
-     "constellation": "Capricornus",
-     "object": {
-      "catalog": "nearest-5000",
-      "id": "cns5-5207",
-      "designation": "HIP 104059"
      }
     }
    ]
@@ -5833,6 +5833,17 @@
      "unit": "distance",
      "order": "distance",
      "entries": [
+      {
+       "name": "Spica Nebula",
+       "value": 21.52,
+       "distance_pc": 76.57,
+       "constellation": "Virgo",
+       "object": {
+        "catalog": "nebulae",
+        "id": "spica-nebula",
+        "designation": null
+       }
+      },
       {
        "name": "Sh 2-27",
        "value": 18.88,
@@ -7443,8 +7454,8 @@
       },
       {
        "name": "SN 1987A",
-       "value": 0.4037,
-       "distance_pc": 51400.0,
+       "value": 0.3895,
+       "distance_pc": 49590.0,
        "constellation": "Dorado",
        "object": {
         "catalog": "nebulae",

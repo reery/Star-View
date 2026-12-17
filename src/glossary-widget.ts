@@ -119,11 +119,13 @@ export function choices<T extends string>(host: HTMLElement, label: string, opti
 
 /**
  * A play button that advances until paused; nothing runs until it is pressed, and it stops when the widget or card goes away.
- * With a label, it shows the Stellar motion card's play and pause icons instead of words. Returns a function that pauses it.
+ * With a label, it shows the Stellar motion card's play and pause icons instead of words. onToggle hears when it starts and stops.
+ * active replaces the rule that it stops once its button is out of sight.
+ * Returns a function that pauses it.
  */
-export function player(host: HTMLElement, signal: AbortSignal, advance: (elapsedMs: number) => void, label?: string): () => void {
+export function player(host: HTMLElement, signal: AbortSignal, advance: (elapsedMs: number) => void, label?: string, onToggle?: (playing: boolean) => void, active?: () => boolean): () => void {
   if (reducedMotion()) return () => {}
-  const button = Object.assign(document.createElement('button'), { type: 'button', className: label ? 'panel-lock' : 'glossary-widget-play' })
+  const button = Object.assign(document.createElement('button'), { type: 'button', className: label ? 'panel-lock quiet-button' : 'glossary-widget-play' })
   let frame = 0
   let last = 0
   const show = (playing: boolean) => {
@@ -136,19 +138,22 @@ export function player(host: HTMLElement, signal: AbortSignal, advance: (elapsed
     button.setAttribute('aria-pressed', String(playing))
   }
   const stop = () => {
+    if (frame) onToggle?.(false)
     cancelAnimationFrame(frame)
     frame = 0
     show(false)
   }
   const tick = (now: number) => {
-    if (signal.aborted || !button.checkVisibility()) return stop()
+    if (signal.aborted || !(active ? active() : button.checkVisibility())) return stop()
+    // Requested first, so that advance can still stop it.
+    frame = requestAnimationFrame(tick)
     advance(Math.min(100, now - last))
     last = now
-    frame = requestAnimationFrame(tick)
   }
   button.addEventListener('click', () => {
     if (frame) return stop()
     show(true)
+    onToggle?.(true)
     last = performance.now()
     frame = requestAnimationFrame(tick)
   }, { signal })

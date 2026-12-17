@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "retrieved": "2026-12-16",
+  "sources": {
+    "census": "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/ApJS/271/55",
+    "gaiaDr4": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "simbad": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+    "winters2019": "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/AJ/157/216",
+    "ultracoolSheet": "https://doi.org/10.5281/zenodo.4169084"
+  },
+  "checksumsSha256": {
+    "admissions.json": "44e5350d0d3fc59306a4e414ac042155779c916fb16a9ba9d4d008c10e7ba963",
+    "gaia-dr4.csv": "be821e1cc6c161d0cd44ab16ad079bd7a1299730439708647698dfbbaa8f1b99",
+    "gaia.adql": "7ad1d79f74589b1fcda6a6f593f0680fb5ba3af923ada3e7280340f7ddeea907",
+    "gaia.csv": "9389e79c73e5b1760388d98fa954cdd026adb0874fb65c8316d4d63156133207",
+    "simbad.adql": "d35ea66597fe53c54287f6ac193258024072810fd399764fb0ec298c71d1ffbb",
+    "simbad.csv": "b87376b33b46a7bb454647f46cefaa815fa93c690e390b92f36ad6371f2ceb54"
+  }
+}

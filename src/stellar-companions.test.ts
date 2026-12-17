@@ -321,12 +321,14 @@ describe('component coverage shared by every catalog', () => {
     const pool = JSON.parse(readFileSync(new URL('./data/stellar-companions.json', import.meta.url), 'utf8')) as { stars: typeof bright }
     for (const pair of detected) {
       const system = reviewedStarSystems.find((system) => system.id === pair.systemId)!
-      expect(system.components.map((component) => component.label)).toEqual(pair.labels)
+      // The nearby-companion review can split a member further or add a wide one.
+      const labels = system.components.map((component) => component.label)
+      for (const label of pair.labels) expect(labels.some((member) => member.startsWith(label)), `${system.id} ${label}`).toBe(true)
       for (const component of system.components) {
         const star = pool.stars.find((star) => star.id === component.starId)!
         const expanded = completeCatalogCompanions([star])
         expect(expanded[0]!.id).toBe(star.id)
-        expect(indexStarSystems(expanded).get(star.id)?.components.map((member) => member.label)).toEqual(pair.labels)
+        expect(indexStarSystems(expanded).get(star.id)?.components.map((member) => member.label)).toEqual(labels)
       }
     }
   })

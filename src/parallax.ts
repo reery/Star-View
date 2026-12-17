@@ -1,9 +1,10 @@
 import { Camera, Check, Play, Square, createElement, type IconNode } from 'lucide'
 import type { Star } from './catalog-model'
-import { clamp, svgNode } from './glossary-widget'
+import { significant } from './format'
+import { clamp, reducedMotion, svgNode } from './glossary-widget'
 import { seededRandom } from './nebula-layer'
-import { cepheidDistance, cepheidPower, coinDistanceKm, distanceAgainst, distanceOf, FAR_JUMP, isGiantProblem, jumpOf, landmarkFor, metersOnMoon, PARALLAX_STARS, parallaxSubject, photoMonths, placingSteps, TELESCOPES, telescopeError, widthInOrbits, type Landmark, type ParallaxStar, type TelescopeId } from './parallax-model'
-import { createParallaxSky, masText } from './parallax-sky'
+import { cepheidDistance, cepheidPower, coinDistanceKm, distanceAgainst, distanceOf, FAR_JUMP, isGiantProblem, jumpOf, landmarkFor, metersOnMoon, parallaxSubject, photoMonths, placingSteps, PROXIMA, SIRIUS, TELESCOPES, telescopeError, widthInOrbits, type Landmark, type ParallaxStar, type TelescopeId } from './parallax-model'
+import { createParallaxSky, masText, ruler } from './parallax-sky'
 import { loadStarDetails } from './selected-star-details'
 import type { StarViewer } from './viewer'
 import './parallax.css'
@@ -12,7 +13,7 @@ type Page = 'move' | 'measure' | 'mas' | 'more'
 type Topic = 'backdrop' | 'precision' | 'uncertainty' | 'methods' | 'next'
 
 const WIDTH = 360, HEIGHT = 290, MIDDLE = 180
-const PHOTO_SCALE = 0.156, LENS_SCALE = 7, EXAMPLE_LY = 500, LIGHT_YEARS_PER_PARSEC = 3.26156
+const PHOTO_SCALE = 0.156, LENS_SCALE = 7, EXAMPLE_LY = 500
 const BLUE = '#79d4ff', WARM = '#ffe7c4', VIOLET = '#d7a6ff', MUTED = 'var(--muted)', INK = 'var(--ink)', ACCENT = 'var(--accent)'
 
 const random = seededRandom(0x9a7a11)
@@ -39,14 +40,13 @@ const glow = (x: number, y: number, color: string, size = 5, opacity = 1) => {
 const lightYears = (ly: number) => ly < 100 ? ly.toFixed(1).replace('.0', '') : ly < 1e4 ? (Math.round(ly / 10) * 10).toLocaleString('en-US')
   : ly < 1e6 ? (Math.round(ly / 1e3) * 1e3).toLocaleString('en-US') : ly < 1e9 ? `${Math.round(ly / 1e6)} million` : `${(ly / 1e9).toFixed(1)} billion`
 const percent = (value: number) => value < 1 ? value.toPrecision(1) : value < 10 ? value.toFixed(1).replace('.0', '') : String(Math.round(value))
-const times = (value: number) => Number(value.toPrecision(2)).toLocaleString('en-US')
 const kilometers = (km: number) => km < 10 ? km.toFixed(1) : Number(km.toPrecision(km < 1000 ? 3 : 2)).toLocaleString('en-US', { maximumFractionDigits: 0 })
-const tooDim = (value: number) => value < 1e6 ? Number(value.toPrecision(2)).toLocaleString('en-US') : `${Number((value / 1e6).toPrecision(2))} million`
+const tooDim = (value: number) => value < 1e6 ? significant(value, 2) : `${significant(value / 1e6, 2)} million`
 const length = (meters: number) => meters < 1 ? `${Number((meters * 100).toPrecision(2))} cm` : meters < 1000 ? `${Number(meters.toPrecision(2))} m` : `${Number((meters / 1000).toPrecision(2))} km`
 /** Compares a length on the Moon with the thing closest to it. */
 function comparison(meters: number): string {
   const [, size, name] = landmarkFor(meters), ratio = meters / size
-  return ratio > 0.8 && ratio < 1.25 ? `about as long as ${name}` : ratio >= 1.25 ? `${times(ratio)} times as long as ${name}` : `${Math.round(ratio * 100)}% as long as ${name}`
+  return ratio > 0.8 && ratio < 1.25 ? `about as long as ${name}` : ratio >= 1.25 ? `${significant(ratio, 2)} times as long as ${name}` : `${Math.round(ratio * 100)}% as long as ${name}`
 }
 
 function add<K extends keyof HTMLElementTagNameMap>(host: HTMLElement, tag: K, className = '', content = ''): HTMLElementTagNameMap[K] {
@@ -144,8 +144,8 @@ const TOPICS: Record<Topic, { name: string; title: string; body: string; sources
 interface ParallaxHost {
   /** The map, over which the sky lesson draws. */
   scene: HTMLElement
-  /** Selects an example star on the map, loading it if needed, or returns to a star that is on the map. */
-  select(star: typeof PARALLAX_STARS[number] | string): void
+  /** Selects Sirius on the map, loading it if needed, or returns to a star that is on the map. */
+  select(star: typeof SIRIUS | string): void
   /** Called before the lesson takes the view, and after it has given it back. */
   take(): void
   release(): void
@@ -154,7 +154,7 @@ interface ParallaxHost {
 /** Builds the Parallax insight: a small card beside the map, which shows the lesson itself. */
 export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: ParallaxHost) {
   let page: Page = 'move', topic: Topic = 'backdrop', from: 'earth' | 'outside' = 'earth'
-  let star: ParallaxStar | null = null, reason = '', objectId: string | null | undefined, loading = 0
+  let star: ParallaxStar | null = null, months: [string, string] = ['', ''], reason = '', objectId: string | null | undefined, loading = 0
   let viewer: StarViewer | undefined, live = false
   let telescope: TelescopeId = 'gaia', checked = false
   let masLy = 8.6, limitLy = 500, backdropLog = 3, rhythm = 31, faintness = 19.4
@@ -164,7 +164,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
   const sky = createParallaxSky(app.scene, signal, () => {
     const box = host.closest('.dock-card')?.getBoundingClientRect()
     return box?.width ? box : null
-  }, () => { if (live) render() })
+  }, () => { if (live) renderTurn() }, () => { if (live) render() })
 
   const toTop = () => { host.scrollTop = 0 }
   const choice = <T extends string>(controls: HTMLElement, name: string, options: readonly (readonly [T, string])[], set: (value: T) => void, className = 'unit-options') => {
@@ -223,11 +223,11 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
   const answer = add(skyBox, 'p', 'parallax-answer')
   const skyAction = actions(skyBox)
   const orbit = skyAction(() => sky.toggleOrbit(), '', 'parallax-orbit'), half = skyAction(() => sky.halfYear(), 'Half a year later')
-  const photo = skyAction(() => { checked = false; render(); sky.takePhotos() })
+  const photo = skyAction(() => { checked = false; sky.takePhotos() })
   const check = skyAction(() => { checked = true; render() })
   withIcon(check, Check, 'Check my answer')
   const useSirius = add(host, 'button', 'parallax-example', 'Use Sirius instead')
-  useSirius.addEventListener('click', () => app.select(PARALLAX_STARS[0]!), { signal })
+  useSirius.addEventListener('click', () => app.select(SIRIUS), { signal })
   const facts = add(host, 'dl', 'glossary-widget-readouts parallax-facts')
   const fact = (name: string) => {
     const row = add(facts, 'div')
@@ -260,7 +260,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
   const precision = add(moreBox, 'div', 'parallax-box')
   const syncSpace = choice<'ground' | 'space'>(precision, 'Where the telescope is', [['ground', 'On the ground'], ['space', 'In space']], (place) => { observation.space = place === 'space'; render() })
   const syncKind = choice<'steady' | 'betelgeuse'>(precision, 'Star to place', [['steady', 'Steady star'], ['betelgeuse', 'Betelgeuse']], (kind) => { observation.betelgeuse = kind === 'betelgeuse'; render() })
-  const syncLight = range(precision, 'Light', [1, 6, 0.05], () => `${Number(observation.light.toPrecision(1)).toLocaleString('en-US')} bits`, (value) => { observation.light = 10 ** value })
+  const syncLight = range(precision, 'Light', [1, 6, 0.05], () => `${significant(observation.light, 1)} bits`, (value) => { observation.light = 10 ** value })
   const syncVisits = range(precision, 'Visits', [1, 70, 1], () => String(observation.visits), (value) => { observation.visits = value })
   const moreFacts = add(moreBox, 'dl', 'glossary-widget-readouts parallax-facts')
   const topicNotes = add(moreBox, 'div', 'parallax-topics')
@@ -321,10 +321,9 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
 
   function drawBackdropView(): Node[] {
     const jump = jumpOf(EXAMPLE_LY) * 6.5, shared = jumpOf(10 ** backdropLog) * 6.5, ly = 10 ** backdropLog
-    const ruler = (half: number, y: number) => [line(MIDDLE - half, y, MIDDLE + half, y, WARM), ...[-half, half].map((x) => line(MIDDLE + x, y - 5, MIDDLE + x, y + 5, WARM))]
     const name = ly < 1e5 ? 'A star in our galaxy' : ly < 2e6 ? 'The edge of our galaxy' : ly < 5e8 ? 'Another galaxy' : 'A quasar'
-    return [points(photoStars, 1.6), label(`Jump of a star at ${EXAMPLE_LY} light-years`, MIDDLE, 34), glow(MIDDLE - jump, 60, WARM, 5, 0.6), glow(MIDDLE + jump, 60, WARM), ...ruler(jump, 80),
-      label(`Jump of the backdrop: ${name.toLowerCase()}`, MIDDLE, 122), ...shared > 3 ? [drawBackdrop(MIDDLE - shared, 148, 0.6), drawBackdrop(MIDDLE + shared, 148), ...ruler(shared, 168)]
+    return [points(photoStars, 1.6), label(`Jump of a star at ${EXAMPLE_LY} light-years`, MIDDLE, 34), glow(MIDDLE - jump, 60, WARM, 5, 0.6), glow(MIDDLE + jump, 60, WARM), ruler(MIDDLE, 80, jump, WARM),
+      label(`Jump of the backdrop: ${name.toLowerCase()}`, MIDDLE, 122), ...shared > 3 ? [drawBackdrop(MIDDLE - shared, 148, 0.6), drawBackdrop(MIDDLE + shared, 148), ruler(MIDDLE, 168, shared, WARM)]
         : [drawBackdrop(MIDDLE, 148), label('Stands still', MIDDLE, 176, 'middle', MUTED)],
       label('What you can see is the difference:', MIDDLE, 212), line(MIDDLE - jump + shared, 230, MIDDLE + jump - shared, 230, BLUE, '', 4)]
   }
@@ -349,7 +348,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
       points(scatter.slice(0, Math.round(light)).map(([dx, dy]) => [x + dx * wide, y + dy * wide] as const), 2.2, '#ffe0c4', 0.8),
       svgNode('circle', { cx: x, cy: y, r: 8, fill: 'none', stroke: BLUE, 'stroke-width': 1.5 }), line(x + 7, y - 4, lens.x - lens.r * 0.9, lens.y - lens.r * 0.44, `${BLUE}88`), line(x + 7, y + 4, lens.x - lens.r * 0.9, lens.y + lens.r * 0.44, `${BLUE}88`),
       clip, circle(lens.x, lens.y, lens.r, '#0b1119'), inside, svgNode('circle', { cx: lens.x, cy: lens.y, r: lens.r, fill: 'none', stroke: BLUE, 'stroke-width': 2 }),
-      line(lens.x - half, arrow, lens.x + half, arrow, WARM), ...[-half, half].map((dx) => line(lens.x + dx, arrow - 5, lens.x + dx, arrow + 5, WARM)), label('Jump 13.1 mas', lens.x, arrow - 10),
+      ruler(lens.x, arrow, half, WARM), label('Jump 13.1 mas', lens.x, arrow - 10),
       label(`Each ±${masText(total)}`, lens.x, lens.y + Math.min(80, Math.max(30, size + 20))),
       label(space ? 'One photo, from space' : 'One photo, through air', 8, 22, 'start', MUTED), label(state, MIDDLE, 264), label(share > 100 ? 'No useful distance' : `Distance known to ±${percent(share)}%`, MIDDLE, 282, 'middle', ACCENT)]
   }
@@ -365,11 +364,11 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
 
   /** The two pictures of a star from viewpoints far apart, as wide as on a photo of the sky. */
   function drawBaseline(): Node[] {
-    const own = star ?? PARALLAX_STARS[1]!, step = BASELINES.find(([id]) => id === baseline)![2], jump = own.parallaxMas * step
+    const own = star ?? PROXIMA, step = BASELINES.find(([id]) => id === baseline)![2], jump = own.parallaxMas * step
     // A frame of fixed width shows how much a wider step helps.
-    const half = jump / (own.parallaxMas * 47.1) * 130
+    const half = step / BASELINES[2][2] * 130
     return [points(photoStars.filter(([, y]) => y < 150), 1.8), glow(MIDDLE - half, 74, own.color, 5, 0.75), glow(MIDDLE + half, 74, own.color),
-      line(MIDDLE - half, 100, MIDDLE + half, 100, WARM), ...[-half, half].map((dx) => line(MIDDLE + dx, 95, MIDDLE + dx, 105, WARM)), label(`${own.name} from both ends`, MIDDLE, 26), label(`Jump ${masText(jump)}`, MIDDLE, 126)]
+      ruler(MIDDLE, 100, half, WARM), label(`${own.name} from both ends`, MIDDLE, 26), label(`Jump ${masText(jump)}`, MIDDLE, 126)]
   }
 
   /** The jump laid out on the Moon, beside the thing closest to it in length. */
@@ -380,7 +379,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
     const half = meters * scale / 2, person = 1.86 * scale
     const nodes: Node[] = [points(photoStars.filter(([, y]) => y < 150), 1.4), circle(312, 34, 15, '#2f8fd6'), path('M303 28q8-9 15-3t-5 8-10-5M305 42q8-4 12 2l-6 4z', '#8fd28a'), label('Earth', 312, 64, 'middle', MUTED),
       path(`M0 ${ground - 3}Q90 ${ground - 9} 180 ${ground - 1}T360 ${ground - 4}V220H0Z`, '#8d8b86'), ...[[40, 190, 15], [128, 204, 10], [250, 194, 20], [335, 206, 9]].map(([x, y, r]) => svgNode('ellipse', { cx: x!, cy: y!, rx: r!, ry: r! * 0.28, fill: '#75736f' })),
-      shape, line(MIDDLE - half, 78, MIDDLE + half, 78, BLUE, '', 2), ...[-half, half].map((x) => line(MIDDLE + x, 71, MIDDLE + x, 85, BLUE, '', 2)), label(`${masText(jumpOf(masLy))} = ${length(meters)}`, MIDDLE, 64, 'middle', INK), label(name.replace(/^./, (first) => first.toUpperCase()), MIDDLE, 187, 'middle', '#1c1d1f')]
+      shape, ruler(MIDDLE, 78, half, BLUE, 7, 2), label(`${masText(jumpOf(masLy))} = ${length(meters)}`, MIDDLE, 64, 'middle', INK), label(name.replace(/^./, (first) => first.toUpperCase()), MIDDLE, 187, 'middle', '#1c1d1f')]
     // Someone standing beside it, wherever a person is large enough to see.
     if (id !== 'person' && person > 5 && person < 70) {
       const astronaut = svgNode('g', { transform: `translate(${Math.max(14, MIDDLE - size * scale / 2 - person * 0.5)} ${ground}) scale(${person})` })
@@ -394,8 +393,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
   function measured() {
     if (!star || sky.photos < 2) return null
     const jump = 2 * star.parallaxMas * sky.gap, spread = 2 * telescopeError(star, telescope)!
-    const pc = (mas: number) => distanceOf(mas) / LIGHT_YEARS_PER_PARSEC
-    return { jump, gap: masText(jump), ly: distanceOf(jump), nearestLy: distanceOf(jump + spread), farthestLy: jump > spread ? distanceOf(jump - spread) : Infinity, pc: pc(jump), nearest: pc(jump + spread), farthest: jump > spread ? pc(jump - spread) : Infinity, checked }
+    return { jump, gap: masText(jump), ly: distanceOf(jump), nearestLy: distanceOf(jump + spread), farthestLy: jump > spread ? distanceOf(jump - spread) : Infinity, checked }
   }
 
   function verdict(ly: number): readonly [string, string] {
@@ -407,7 +405,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
     return ['You measured the distance to a star', `${catalog}You were ${missed ? `${missed}% off` : 'spot on'}, with two photos and Earth’s orbit. Look from outside: your lines of sight cross at the star.`]
   }
 
-  const widthNote = (width: number) => width >= 1 ? `${times(width)} times as wide, so its disc is wider than its jump, from any distance` : `${percent(100 * width)}% as wide, so its disc is ${percent(100 * width)}% as wide as its jump, from any distance`
+  const widthNote = (width: number) => width >= 1 ? `${significant(width, 2)} times as wide, so its disc is wider than its jump, from any distance` : `${percent(100 * width)}% as wide, so its disc is ${percent(100 * width)}% as wide as its jump, from any distance`
 
   /** Starts, updates or ends the lesson on the map, then redraws the card. */
   function refresh(): void {
@@ -424,18 +422,28 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
     render()
   }
 
+  /** What changes while Earth moves; everything else on the card stays. */
+  function renderTurn(): void {
+    syncMonth(sky.month)
+    withIcon(orbit, sky.moving ? Square : Play, sky.moving ? 'Stop' : 'Go around the Sun')
+    photo.disabled = sky.moving || sky.photos === 1
+  }
+
   function render(): void {
     const onSky = page === 'move' || page === 'measure', result = page === 'measure' ? measured() : null
     if (live && viewer && star) {
       const error = telescopeError(star, telescope)
-      sky.show(viewer, star.id, { from, measuring: page === 'measure', name: star.name, parallaxMas: star.parallaxMas, color: star.color, months: photoMonths(star), disc: widthInOrbits(star), fuzz: Math.SQRT2 * (error ?? 0) / star.parallaxMas, measured: result })
+      sky.show(viewer, star.id, { from, measuring: page === 'measure', name: star.name, parallaxMas: star.parallaxMas, color: star.color, months, disc: widthInOrbits(star), fuzz: Math.SQRT2 * (error ?? 0) / star.parallaxMas, measured: result })
     }
     host.dataset.page = page
     syncPage(page)
     useSirius.hidden = !onSky || !!star || !reason
-    const show = (nodes: Record<string, boolean>, elements: Record<string, HTMLElement>) => { for (const [key, value] of Object.entries(nodes)) elements[key]!.hidden = !value }
-    const moving = sky.moving, photos = sky.photos
-    show({ skyBox: onSky && !!star, facts: onSky && !!star, thumb: page === 'move', drawing: !onSky, masBox: page === 'mas', moreBox: page === 'more', topics: page === 'more' }, { skyBox, facts, thumb, drawing, masBox, moreBox, topics: syncTopic.group })
+    const photos = sky.photos
+    skyBox.hidden = facts.hidden = !onSky || !star
+    thumb.hidden = page !== 'move'
+    drawing.hidden = onSky
+    masBox.hidden = page !== 'mas'
+    moreBox.hidden = syncTopic.group.hidden = page !== 'more'
 
     let heading: string, content: string
     if (page === 'more') ({ title: heading, body: content } = TOPICS[topic])
@@ -452,12 +460,14 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
 
     if (onSky && star) {
       syncFrom(from)
-      syncMonth(sky.month)
-      show({ month: page === 'move', telescope: page === 'measure', orbit: page === 'move', half: page === 'move', photo: page === 'measure', check: page === 'measure' && !!result && !result.checked, answer: !!result },
-        { month: syncMonth.row, telescope: syncTelescope.group, orbit, half, photo, check, answer })
-      withIcon(orbit, moving ? Square : Play, moving ? 'Stop' : 'Go around the Sun')
+      renderTurn()
+      syncMonth.row.hidden = half.hidden = page !== 'move'
+      // With reduced motion the trip would end where it began at once; the slider and half a year remain.
+      orbit.hidden = page !== 'move' || reducedMotion()
+      syncTelescope.group.hidden = photo.hidden = page !== 'measure'
+      check.hidden = !result || result.checked
+      answer.hidden = !result
       withIcon(photo, Camera, photos ? 'Take new photos' : 'Take two photos, half a year apart')
-      photo.disabled = moving || photos === 1
       if (page === 'measure') syncTelescope(telescope, (id) => telescopeError(star!, id) !== null)
       if (result) {
         answer.replaceChildren()
@@ -525,12 +535,12 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
       rows(moreFacts, [['Real distance of the star', `${EXAMPLE_LY} light-years`], ['What you would measure', off ? `${lightYears(seen)} light-years, ${off}% too far` : `${EXAMPLE_LY} light-years, just right`]])
     } else if (topic === 'precision') {
       const { blur, photo, averaged, total } = placingSteps(observation), { light, visits, betelgeuse } = observation
-      rows(moreFacts, [['1. The star’s image is a blur', `${blur.toLocaleString('en-US')} mas wide`], ['2. Its middle, from one photo', `±${masText(photo)}, from ${Number(light.toPrecision(1)).toLocaleString('en-US')} bits of light`],
+      rows(moreFacts, [['1. The star’s image is a blur', `${blur.toLocaleString('en-US')} mas wide`], ['2. Its middle, from one photo', `±${masText(photo)}, from ${significant(light, 1)} bits of light`],
         ['3. Averaged over all visits', `±${masText(averaged)}, after ${visits} ${visits === 1 ? 'visit' : 'visits'}`], ...betelgeuse ? [['4. Betelgeuse’s middle wanders', `±${masText(total)} at best`] as const] : [],
         ['So its distance is known to', `${100 * total / FAR_JUMP > 100 ? 'nothing: the error exceeds the jump' : `±${percent(100 * total / FAR_JUMP)}% (${masText(total)} out of 13.1 mas)`}`]])
     } else if (topic === 'next') {
-      const own = star ?? PARALLAX_STARS[1]!, [, name, step] = BASELINES.find(([id]) => id === baseline)!, jump = own.parallaxMas * step
-      rows(moreFacts, [['Step aside', baseline === 'horizons' ? '47 Earth–Sun distances, from Earth to the spacecraft in 2020' : `${step} Earth–Sun distances, across ${name}`], [`Jump of ${own.name}`, baseline === 'earth' ? masText(jump) : `${baseline === 'horizons' ? 'up to ' : ''}${masText(jump)}, ${times(step / 2)} times as much as across Earth’s orbit`], ['As big as, on the Moon', length(metersOnMoon(jump))]])
+      const own = star ?? PROXIMA, [, name, step] = BASELINES.find(([id]) => id === baseline)!, jump = own.parallaxMas * step
+      rows(moreFacts, [['Step aside', baseline === 'horizons' ? '47 Earth–Sun distances, from Earth to the spacecraft in 2020' : `${step} Earth–Sun distances, across ${name}`], [`Jump of ${own.name}`, baseline === 'earth' ? masText(jump) : `${baseline === 'horizons' ? 'up to ' : ''}${masText(jump)}, ${significant(step / 2, 2)} times as much as across Earth’s orbit`], ['As big as, on the Moon', length(metersOnMoon(jump))]])
     } else rows(moreFacts, [])
     if (topic === 'methods') {
       syncStar(Math.abs(rhythm - 5.4) < 0.01 && faintness === 4 ? 'delta' : Math.abs(rhythm - 31) < 0.01 && faintness === 19.4 ? 'andromeda' : null)
@@ -538,7 +548,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
       syncRhythm(rhythm)
       syncFaintness(faintness)
       curveSvg.replaceChildren(...drawCurve())
-      rows(cepheidFacts, [['Its rhythm says how powerful it really is', `${Number(cepheidPower(rhythm).toPrecision(2)).toLocaleString('en-US')} times the Sun`], ['So to look this dim, it must be', `${cepheidDistance(rhythm, faintness) < 1e6 ? lightYears(cepheidDistance(rhythm, faintness)) : `${(cepheidDistance(rhythm, faintness) / 1e6).toFixed(1)} million`} light-years away`]])
+      rows(cepheidFacts, [['Its rhythm says how powerful it really is', `${significant(cepheidPower(rhythm), 2)} times the Sun`], ['So to look this dim, it must be', `${cepheidDistance(rhythm, faintness) < 1e6 ? lightYears(cepheidDistance(rhythm, faintness)) : `${(cepheidDistance(rhythm, faintness) / 1e6).toFixed(1)} million`} light-years away`]])
     }
     if (topic === 'uncertainty') {
       add(moreAnswer, 'strong', '', best > 100 ? 'Too far for one star’s jump' : `±${percent(best)}%`)
@@ -590,19 +600,22 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
         // The map is still clearing its selection; a new one made now would be cleared as well.
         const request = ++loading
         await Promise.resolve()
-        if (request === loading && !signal.aborted) app.select(star ? star.id : PARALLAX_STARS[0]!)
+        if (request === loading && !signal.aborted) app.select(star ? star.id : SIRIUS)
         return
       }
-      if (!map || objectId === (next?.id ?? null)) return refresh()
+      // A closed card is redrawn when it opens.
+      if (!map) return
+      if (objectId === (next?.id ?? null)) return refresh()
       const request = ++loading
       if (next) await loadStarDetails(next).catch(() => undefined)
       if (request !== loading || signal.aborted) return
       objectId = next?.id ?? null
       const subject = next ? parallaxSubject(next) : ''
-      star = typeof subject === 'string' ? null : { ...subject, name: PARALLAX_STARS.find(({ parallaxMas, radiusSolar }) => Math.abs(parallaxMas / subject.parallaxMas - 1) < 1e-3 && Math.abs((radiusSolar ?? 0) / (subject.radiusSolar ?? 1) - 1) < 0.01)?.name ?? subject.name }
+      star = typeof subject === 'string' ? null : subject
       reason = typeof subject === 'string' ? subject : ''
       checked = false
       if (star) {
+        months = photoMonths(star)
         masLy = clamp(distanceOf(2 * star.parallaxMas), 4, 1e5)
         limitLy = Math.max(10, distanceOf(2 * star.parallaxMas))
         if (telescopeError(star, telescope) === null) telescope = (['gaia', 'hipparcos', 'ground', 'radio'] as const).find((id) => telescopeError(star!, id) !== null)!

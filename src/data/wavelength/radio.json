@@ -1,7 +1,7 @@
 {
 "schemaVersion":1,
 "band":"radio",
-"retrieved":"2026-11-18",
+"retrieved":"2026-12-16",
 "unit":"mJy",
 "entry":["value","error","source","identifier","scope"],
 "sources":{"atca-eta":{"label":"ATCA","reference":"Duncan & White 2003","url":"https://academic.oup.com/mnras/article/338/2/425/967944","note":"Total 3 cm flux density at the December 1995 maximum, including surrounding ionized gas"},"green":{"label":"A Catalogue of Galactic Supernova Remnants","reference":"Green 2025","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=VII/297","note":"1 GHz flux density in mJy"},"vla-sgra":{"label":"VLA","reference":"Bower et al. 2015, Table 7","url":"https://arxiv.org/abs/1502.06534","note":"Mean 5.4 GHz flux density of Sgr A*, 12 epochs from 2012 to 2014"},"wendker":{"label":"Radio continuum emission from stars","reference":"Wendker 1995, A&AS 109, 177","url":"https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=II/199A","note":"Median of the detections at 4–6 GHz in mJy; observations from the 1960s to 1994"}},
@@ -130,6 +130,15 @@
 "w44":[240000.0,null,"green","G034.7-00.4"],
 "w50":[85000.0,null,"green","G039.7-02.0"],
 "eta-carinae-a":[2900.0,null,"atca-eta","ATCA, December 1995","Unresolved Eta Carinae system"],
-"sgr-a-star":[870,null,"vla-sgra","Sgr A*","Mean of 12 epochs at 5.4 GHz, 2012–2014"]
+"sgr-a-star":[870,null,"vla-sgra","Sgr A*","Mean of 12 epochs at 5.4 GHz, 2012–2014"],
+"cns5-1464":[1.0,null,"wendker"],
+"bright-rigel":[0.27,null,"wendker"],
+"bright-gamma-cassiopeiae":[0.25,null,"wendker"],
+"bright-algol":[25.0,null,"wendker"],
+"bright-mintaka":[0.9,null,"wendker"],
+"bright-alnitak":[0.7,null,"wendker"],
+"bright-regor":[32.0,null,"wendker"],
+"bright-antares":[2.4,null,"wendker"],
+"bright-mahasim":[0.31,null,"wendker"]
 }
 }

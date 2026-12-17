@@ -1511,6 +1511,15 @@
       "basis": {
         "retired_brightness": 0.44
       }
+    },
+    "spica-nebula": {
+      "mag_arcsec2": 27.76,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 4.8 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 4.76
+      }
     }
   }
 }

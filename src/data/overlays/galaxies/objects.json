@@ -1282,15 +1282,15 @@
         "spheroid": {
           "half_light_radius_pc": 597.9,
           "ellipticity": 0.43,
-          "position_angle_deg": 28.0,
+          "position_angle_deg": 170.0,
           "surface_brightness_v": 20.33,
           "source": {
-            "label": "McConnachie (2012)",
+            "label": "McConnachie (2012); position angle from de Vaucouleurs et al. (1991), RC3",
             "url": "https://doi.org/10.1088/0004-6256/144/1/4"
           }
         },
         "position_source": "Local Volume Database J2000 center (l = 120.72°, b = -21.14°) at the Savino et al. (2022) distance",
-        "model_note": "A smooth spheroid of old stars, 598 pc in half-light radius along its long axis at position angle 28°, with a 0.57 axis ratio."
+        "model_note": "A smooth spheroid of old stars, 598 pc in half-light radius along its long axis at position angle 170°, with a 0.57 axis ratio."
       }
     },
     {

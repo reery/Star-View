@@ -309,7 +309,7 @@ export function runTutorial(host: TutorialHost, signal: AbortSignal, tip?: Step,
       title: 'Preferences',
       body: 'Make the map your own. These settings are worth knowing first. That’s the tour. When you finish, your map goes back to how you left it. Clear skies!',
       items: [
-        [Sparkles, 'Star appearance', 'Draw stars realistically or with large glows, set their brightness, lift faint stars or put a ring around them.'],
+        [Sparkles, 'Visual appearance', 'Draw stars realistically or with large glows, set their brightness, lift faint stars or put a ring around them, and choose how detailed the Milky Way is.'],
         [Palette, 'Shader', 'Restyle the map as concept art, a long exposure or a star atlas.'],
         [Tag, 'Labels', 'Choose how many names show, up to 140, and how they look.'],
         [MoveUpRight, 'Motion arrows', 'See which way objects move, and how far they travel in 1,000 years or more.'],

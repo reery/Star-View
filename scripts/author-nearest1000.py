@@ -8,6 +8,7 @@ import json
 import math
 import re
 import shutil
+from dataclasses import replace
 from functools import cache
 from pathlib import Path
 
@@ -18,7 +19,9 @@ from astropy.time import Time
 from astropy.utils import iers
 
 from catalog_sources.adapters import read_cns5, read_gaia_tap, read_simbad_tap
+from catalog_sources.admissions import REVIEW as ADMISSIONS, admitted_candidates
 from catalog_sources.enrichment import catalog_gaia_physical, enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, gsp_spec_metallicity, white_dwarf_visual_magnitude, manifest_sha256, normalized_id, select_spectroscopy, spectroscopy_index
+from catalog_sources.gaia_dr4 import nearby_distances
 from catalog_sources.ultracool_motion import enrich_reviewed_motion
 from catalog_sources.shared_objects import adopt_shared_object
 from catalog_sources.metallicity import metallicity_kind
@@ -32,6 +35,8 @@ from catalog_sources.snapshots import canonical_json, sha256, verify_sha256
 iers.conf.auto_download = False
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "catalog-work/nearest-1000"
+# The wrong cns5-4613 was removed on 2026-12-16 without pulling the next object in from the nearest-5000 extension.
+BASELINE_SIZE = 999
 INDIVIDUAL_OVERRIDES = FROZEN / "individual-object-overrides.json"
 REVIEWED_COMPANIONS = FROZEN / "reviewed-companions.json"
 MEMBERSHIP_EXCLUSIONS = FROZEN / "reviewed-membership-exclusions.json"
@@ -240,6 +245,24 @@ def radial_velocity_provenance(observation, status):
 
 
 def normalize(record, simbad, gaia, supplements, extended=False):
+    """The catalog row, its provenance and the distance that ranks it. A reviewed distance changes the row, not the ranking."""
+    reviewed = nearby_distances().get(f"cns5-{int(record.identity.source_record_id):04d}") if record.identity.star_view_id is None else None
+    if reviewed is None:
+        return normalized_row(record, simbad, gaia, supplements, extended)
+    previous = record.astrometry
+    if not math.isclose(previous.parallax_mas, reviewed["replaces"]["parallaxMas"], rel_tol=1e-9):
+        raise ValueError(f"Reviewed distance replaces a parallax that drifted: {reviewed['starId']}")
+    record = replace(record, astrometry=replace(previous, parallax_mas=reviewed["parallaxMas"], parallax_error_mas=reviewed["parallaxErrorMas"],
+                                                astrometry_ref=f"{previous.astrometry_ref}; parallax {reviewed['reference']}"))
+    if "retiredCompiledV" in reviewed:
+        simbad = replace(simbad, raw={**simbad.raw, "V": ""})
+    row, provenance, _ = normalized_row(record, simbad, gaia, supplements, extended)
+    row["notes"] += f" Parallax reviewed on 2026-12-16, replacing {previous.parallax_mas:.4f} mas. {reviewed['basis']}"
+    provenance["reviewedDistance"] = reviewed
+    return row, provenance, 1000 / previous.parallax_mas
+
+
+def normalized_row(record, simbad, gaia, supplements, extended):
     astrometry = record.astrometry
     raw = simbad.raw or {}
     object_type = source_type(raw.get("otype"))
@@ -267,7 +290,7 @@ def normalize(record, simbad, gaia, supplements, extended=False):
     direction = SkyCoord(ra=shifted.ra, dec=shifted.dec, distance=shifted.distance, frame="icrs")
     position = direction.galactic.cartesian.xyz.to_value(units.pc)
     velocity = original.galactic.velocity.d_xyz.to_value(units.km / units.s) if use_rv else None
-    identifier = f"cns5-{int(record.identity.source_record_id):04d}"
+    identifier = record.identity.star_view_id or f"cns5-{int(record.identity.source_record_id):04d}"
     name = display_name(simbad)
     constellation = get_constellation(direction, short_name=False, constellation_list="iau").strip()
     row = {header: "" for header in HEADERS}
@@ -485,6 +508,10 @@ def build_package():
     shared_by_id = {row["id"]: row for row in shared}
     cns5 = [record for record in read_cns5(FROZEN / "cns5.dat") if record.astrometry is not None]
     cns5.sort(key=lambda record: (-record.astrometry.parallax_mas, record.identity.source_record_id))
+    gaia_by_cns5 = {record.identity.source_record_id: record.identity.gaia_dr3_id for record in cns5}
+    for cns5_id, exclusion in exclusions.items():
+        if gaia_by_cns5.get(cns5_id) != exclusion["gaiaDr3Id"] or exclusion["id"] != f"cns5-{cns5_id}":
+            raise ValueError(f"Reviewed membership exclusion identity drifted for CNS5 {cns5_id}")
     cns5 = cns5[:manifest_input["bufferSize"]]
     simbad = simbad_by_cns5()
     gaia = {record.identity.gaia_dr3_id: record for record in read_gaia_tap(FROZEN / "gaia.csv")}
@@ -564,7 +591,8 @@ def build_package():
                 if withheld:
                     row["notes"] += " Withheld individual fields: " + ", ".join(withheld) + "."
         candidates.append((distance, row["id"], row, provenance))
-    if excluded_ids != set(exclusions):
+    # Exclusions beyond this buffer apply to the nearest-5000 extension.
+    if excluded_ids != set(exclusions) & {record.identity.source_record_id for record in cns5}:
         raise ValueError("Reviewed membership exclusions were not all applied")
     extra_candidates = additional_component_candidates(companion_review, candidates)
     candidates.extend(extra_candidates)
@@ -577,11 +605,17 @@ def build_package():
     extra_ids = {item[1] for item in extra_candidates}
     additive_cns5_ids = {cid for cid, review in individual_overrides.items() if review.get("additive", True)}
     baseline_candidates = [item for item in ranked if item[3].get("cns5Id") not in additive_cns5_ids and item[1] not in extra_ids]
-    baseline = baseline_candidates[:1000]
+    baseline = baseline_candidates[:BASELINE_SIZE]
     reviewed_ids = {item[1] for item in ranked if item[3].get("cns5Id") in additive_cns5_ids} | extra_ids
+    cutoff = baseline[-1]
+    admitted = [(item["distance"], item["id"], item["row"], item["provenance"]) for item in admitted_candidates(normalize, apply_component_physical) if item["distance"] <= cutoff[0]]
+    admitted_cns5 = {item[3].get("cns5Id") for item in admitted}
+    audit = [item for item in audit if item.get("cns5Id") not in admitted_cns5]
+    reviewed_ids |= {item[1] for item in admitted}
+    ranked = sorted([*ranked, *admitted], key=lambda item: (item[0], item[1]))
     selected_ids = {item[1] for item in baseline} | reviewed_ids
     selected = [item for item in ranked if item[1] in selected_ids]
-    if len(baseline) != 1000 or not replaced_ids.issubset(selected_ids):
+    if len(baseline) != BASELINE_SIZE or not replaced_ids.issubset(selected_ids):
         raise ValueError("Nearest-1000 candidate buffer or curated override coverage is insufficient")
     sun = shared_by_id["sun"]
     adopt_solar_reference(sun)
@@ -590,8 +624,7 @@ def build_package():
     if len(set(row["id"] for row in rows)) != len(rows) or len(set(names)) != len(rows):
         duplicates = sorted(name for name in set(names) if names.count(name) > 1)
         raise ValueError(f"Generated identifiers or names are not unique: {duplicates}")
-    cutoff = baseline[-1]
-    next_candidate = baseline_candidates[1000]
+    next_candidate = baseline_candidates[BASELINE_SIZE]
     def distance_sigma(candidate):
         astrometry = candidate[3].get("astrometry")
         if not astrometry or astrometry["parallax_error_mas"] is None:
@@ -617,7 +650,7 @@ def build_package():
         "epoch": 2000,
         "objectCount": len(rows),
         "sources": SOURCES + enrichment_sources() + component_sources(),
-        "cutoffPolicy": f"Exclude SIMBAD multiple-star records (**) unless explicitly reviewed as individual components, tentative brown-dwarf candidates (BD?), and exact-identity reviewed background objects with unreliable nearby parallaxes; replace mapped CNS5 records with curated nearest-100 components; rank nominal adopted J2000 distance then stable ID. Keep the nearest-1000 eligible baseline plus {len(reviewed_ids)} reviewed individual companion additions; refill reviewed membership exclusions from the ranked eligible buffer. Baseline rank 1000 is {cutoff[2]['name']} ({cutoff[1]}) at {cutoff[0]:.12f} pc; next baseline candidate is {next_candidate[2]['name']} at {next_candidate[0]:.12f} pc. Linearized parallax intervals {'overlap' if uncertainty_overlap else 'do not overlap'}; nominal baseline ranking is retained.",
+        "cutoffPolicy": f"Exclude SIMBAD multiple-star records (**) unless explicitly reviewed as individual components, tentative brown-dwarf candidates (BD?), and exact-identity reviewed background objects with unreliable nearby parallaxes; replace mapped CNS5 records with curated nearest-100 components; rank nominal adopted J2000 distance then stable ID. Keep the nearest-1000 eligible baseline plus {len(reviewed_ids)} reviewed individual additions (companions and the nearby admissions the CNS5 import skipped). Baseline rank {BASELINE_SIZE} is {cutoff[2]['name']} ({cutoff[1]}) at {cutoff[0]:.12f} pc; next baseline candidate is {next_candidate[2]['name']} at {next_candidate[0]:.12f} pc. Linearized parallax intervals {'overlap' if uncertainty_overlap else 'do not overlap'}; nominal baseline ranking is retained.",
         "snapshot": f"J2000.0; CNS5 corrected 2023-12-13; SIMBAD and Gaia DR3 TAP frozen {manifest_input['retrieved']}; source-defined snapshot, not a 2026 completeness claim.",
     }
     provenance = {
@@ -627,6 +660,7 @@ def build_package():
         "sourceManifestSha256": sha256(FROZEN / "source-manifest.json"),
         "individualComponentReviewSha256": sha256(INDIVIDUAL_OVERRIDES),
         "reviewedCompanionsSha256": sha256(REVIEWED_COMPANIONS),
+        "nearbyAdmissionsSha256": sha256(ADMISSIONS),
         "reviewedMembershipExclusionsSha256": sha256(MEMBERSHIP_EXCLUSIONS),
         "reviewedComponentPropertiesSha256": component_plan_sha256(),
         "reviewedCompanionVicinityPc": companion_review["maximumDistancePc"],
@@ -642,7 +676,7 @@ def build_package():
             "resolvedComponents": "After aggregate splitting, reviewed systemic RVs can fill withheld motion as an explicitly documented bulk-motion approximation; no individual orbital velocities are supplied.",
         },
         "coverage": {field: sum(bool(row.get(field)) for row in rows if row["id"] != "sun") for field in ("constellation", "spectral_type", "temperature_k", "mass_solar", "luminosity_solar", "radius_solar", "metallicity_dex", "age_gyr", "absolute_mag", "radial_velocity_kms")},
-        "cutoff": {"rank": ranked.index(cutoff) + 1, "baselineRank": 1000, "id": cutoff[1], "name": cutoff[2]["name"], "distancePc": cutoff[0], "distanceSigmaPcLinearized": cutoff_sigma, "nextId": next_candidate[1], "nextDistancePc": next_candidate[0], "nextDistanceSigmaPcLinearized": next_sigma, "oneSigmaIntervalsOverlap": uncertainty_overlap},
+        "cutoff": {"rank": ranked.index(cutoff) + 1, "baselineRank": BASELINE_SIZE, "id": cutoff[1], "name": cutoff[2]["name"], "distancePc": cutoff[0], "distanceSigmaPcLinearized": cutoff_sigma, "nextId": next_candidate[1], "nextDistancePc": next_candidate[0], "nextDistanceSigmaPcLinearized": next_sigma, "oneSigmaIntervalsOverlap": uncertainty_overlap},
         "audit": candidate_audit,
         "objects": [{**solar_provenance(), "status": "shared override"}] + [item[3] for item in selected],
     }

@@ -107,7 +107,7 @@ export class ObjectList {
   }
 
   setQuery(query: string): void {
-    this.query = normalizeObjectSearch(query)
+    this.query = normalizeObjectSearch(query).replace(/\bchameleon\b/g, 'chamaeleon')
     this.compactQuery = this.query.replace(/ /g, '')
     this.refresh()
   }

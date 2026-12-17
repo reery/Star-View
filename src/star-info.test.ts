@@ -122,7 +122,7 @@ describe('nebula articles', () => {
 
   it('resolve every local image with its dimensions and credit', () => {
     const illustrated = Object.keys(nebulaDefinitions.articles).filter((id) => 'image' in nebulaDefinitions.articles[id as keyof typeof nebulaDefinitions.articles])
-    expect(illustrated).toHaveLength(135)
+    expect(illustrated).toHaveLength(136)
     for (const id of illustrated) {
       const image = starInfoForId(id)?.image
       expect(image?.src, id).toContain(`${id}`)
@@ -271,7 +271,7 @@ describe('single-star catalog aliases', () => {
       'hip-16537': 'Epsilon Eridani', 'hip-8102': 'Tau Ceti', 'hip-97649': 'Altair',
       'hip-91262': 'Vega', 'hip-37826': 'Pollux', 'hip-69673': 'Arcturus', 'hip-67927': 'Muphrid',
       'cns5-2899': 'Denebola', 'cns5-0125': 'Beta Hydri', 'cns5-3915': 'Beta Trianguli Australis',
-      'cns5-2366': 'Theta Ursae Majoris', 'cns5-1208': 'Tabit', 'cns5-0938': 'Rana', 'cns5-4994': 'Delta Pavonis',
+      'cns5-1208': 'Tabit', 'cns5-0938': 'Rana', 'cns5-4994': 'Delta Pavonis',
       'cns5-3922': 'Gamma Serpentis', 'cns5-5836': 'Iota Piscium', 'cns5-5277': 'Gamma Pavonis', 'cns5-0102': 'Zeta Tucanae',
       'cns5-3247': 'Beta Comae Berenices', 'cns5-0843': 'e Eridani',
     })

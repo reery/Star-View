@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-17",
+  "reviewedAt": "2026-12-17",
   "articles": {
     "ldn-57": {
       "name": "Barnard 68",
@@ -245,15 +245,15 @@
       ]
     },
     "cahlon-cloud-20": {
-      "name": "Musca and Chamaeleon Molecular Cloud",
+      "name": "Chamaeleon Complex",
       "wikipedia": "https://en.wikipedia.org/wiki/Chamaeleon_complex",
-      "introduction": "is a group of dark clouds about 600 light-years away in the far southern constellations Chamaeleon and Musca, at the surface of the Local Bubble. Its Chamaeleon I cloud is one of the nearest active stellar nurseries, with 200–300 young stars.",
+      "introduction": "is a group of dark clouds about 600 light-years away in the southern constellation Chamaeleon, on the rim of the Local Bubble. One of them, Chamaeleon I, hides a nursery of 200–300 stars, one of the closest to Earth.",
       "image": {
         "file": "cahlon-cloud-20.avif",
         "width": 600,
         "height": 540,
         "alt": "Blue haze and tangled dark and brown dust around young stars in the Chamaeleon I cloud.",
-        "caption": "CTIO/NOIRLab/DOE/NSF/AURA · Dark Energy Camera, visible light · released 2025",
+        "caption": "Chamaeleon I in visible light · Dark Energy Camera · CTIO/NOIRLab/DOE/NSF/AURA · 2025",
         "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab). Dark Energy Camera, visible light, released June 2025. Resized to 600 × 540 and converted to AVIF; colors unchanged.",
         "source": {
           "title": "NOIRLab: The Ominous Chamaeleon I Dark Cloud",
@@ -266,28 +266,42 @@
       },
       "sections": [
         {
-          "id": "1",
-          "title": "A filament that is really a sheet",
-          "text": "The long, thin Musca cloud was long taken for a filament. In 2018, astronomers used the faint striations around it to measure how the cloud vibrates, and found the characteristic patterns of a sheet seen edge-on instead.",
+          "id": "ice",
+          "title": "A star shines through the ice",
+          "text": "What freezes onto a grain of dust before a star is born? Astronomers used a star called NIR38 behind Chamaeleon I as a lamp. As its light passed through the cloud, different ices absorbed different wavelengths. The James Webb Space Telescope picked out the fingerprints of frozen water, methane, ammonia and even methanol, a type of alcohol.",
           "source": {
-            "title": "Tritsis & Tassis (2018), Science 360, 635",
-            "url": "https://arxiv.org/abs/1805.03664"
+            "title": "NASA · Webb unveils dark side of pre-stellar ice chemistry",
+            "url": "https://science.nasa.gov/universe/nebulae/webb-unveils-dark-side-of-pre-stellar-ice-chemistry/"
           }
         },
         {
-          "id": "2",
-          "title": "The Dark Doodad",
-          "text": "Astrophotographers know the Musca cloud as the Dark Doodad, a name Dennis di Cicco gave it in 1986 after imaging it from Alice Springs. Aage Sandqvist had catalogued it in 1977, and the dark streak stretches nearly three degrees across the sky.",
+          "id": "distance",
+          "title": "Two nurseries, 75 light-years apart",
+          "text": "Chamaeleon I and Chamaeleon II look like neighbors in the sky. By measuring the tiny shifts in the positions of their stars as Earth orbits the Sun, Gaia helped astronomers put the two groups about 75 light-years apart in space. Even within Chamaeleon I, the northern group lies about 15 light-years farther away than the southern one.",
           "source": {
-            "title": "Wikipedia: Dark Doodad Nebula",
-            "url": "https://en.wikipedia.org/wiki/Dark_Doodad_Nebula"
+            "title": "Galli et al. (2021) · Chamaeleon DANCe",
+            "url": "https://doi.org/10.1051/0004-6361/202039395"
+          }
+        },
+        {
+          "id": "cores",
+          "title": "Twenty-nine knots without stars",
+          "text": "In Chamaeleon III, astronomers used a telescope in the Chilean Andes to look for the faint glow of cold dust. They found 29 dense knots, each without a star inside. By one estimate, only two had enough mass for gravity to overcome the outward push of the gas.",
+          "source": {
+            "title": "A&A 575, A27 (2015) · Dense cores in Chamaeleon I and III",
+            "url": "https://www.aanda.org/articles/aa/pdf/2015/03/aa22955-13.pdf"
           }
         },
         {
           "id": "3",
-          "title": "Firsts in Chamaeleon I",
+          "title": "A brown dwarf in X-rays",
           "text": "In 1998, Cha Hα 1 in Chamaeleon I became the first brown dwarf seen in X-rays. The cloud also holds OTS 44, an object with only the mass of a planet that is surrounded by a disk of its own."
         }
+      ],
+      "aliases": [
+        "chamaeleon-i",
+        "chamaeleon-ii",
+        "chamaeleon-iii"
       ]
     },
     "cahlon-cloud-0": {
@@ -314,6 +328,174 @@
           "id": "1",
           "title": "Nurseries in the dark",
           "text": "Several star-forming regions lie inside the cloud. The largest is the cluster within the Flame Nebula, part of Orion’s youngest group of stars, less than 2 million years old. Jets from newborn stars light up Herbig–Haro objects such as HH 24–26 and HH 111, and McNeil’s Nebula, a variable nebula near Messier 78, was discovered in 2004."
+        }
+      ]
+    },
+    "lupus-complex": {
+      "name": "Lupus Complex",
+      "source": {
+        "title": "Comerón · The Lupus clouds",
+        "url": "https://www.eso.org/public/archives/releases/sciencepapers/eso1303/eso1303a.pdf"
+      },
+      "introduction": "is a chain of dark clouds some 520 light-years away in Lupus and Scorpius. In one of them, a pair of young stars lights up the very dust that hides their neighbours.",
+      "image": {
+        "file": "lupus-complex.avif",
+        "width": 600,
+        "height": 379,
+        "alt": "Two bright stars light a blue patch at the end of a winding dark lane.",
+        "caption": "Lupus III in visible light · ESO/R. Colombari · 2018",
+        "credit": "ESO/R. Colombari. VLT Survey Telescope and MPG/ESO 2.2-metre telescope. Resized and converted to AVIF.",
+        "source": {
+          "title": "ESO · Star formation region Lupus 3",
+          "url": "https://www.eso.org/public/images/eso1804a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two lamps in the dust",
+          "text": "Follow the dark lane in the photograph to the blue glow. The stars there are HR 5999 and HR 6000. Both are still young enough to be surrounded by material from their birthplace. Tiny grains scatter their blue light towards us, making the edge of the cloud visible.",
+          "source": {
+            "title": "Comerón · The Lupus clouds",
+            "url": "https://www.eso.org/public/archives/releases/sciencepapers/eso1303/eso1303a.pdf"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Where did the stars go?",
+          "text": "A dark lane can look like a gap in the Milky Way. Yet the stars behind Lupus III are still there. Dust grains absorb and scatter the light on its way to Earth. Infrared light passes through more easily, giving astronomers a way to count young stars still buried in the cloud.",
+          "source": {
+            "title": "ESO · A dark cloud of cosmic dust",
+            "url": "https://www.eso.org/public/news/eso1804/"
+          }
+        }
+      ]
+    },
+    "musca-cloud": {
+      "name": "Musca Cloud",
+      "source": {
+        "title": "Zucker et al. (2021) · The three-dimensional structure of local molecular clouds",
+        "url": "https://doi.org/10.3847/1538-4357/ac1f96"
+      },
+      "introduction": "is a dark streak about 560 light-years away in Musca. It looks like a thread stretched across six full Moons, yet it may be a broad sheet seen edge-on.",
+      "image": {
+        "file": "musca-cloud.avif",
+        "width": 600,
+        "height": 423,
+        "alt": "A bright narrow ridge crosses blue dust, with fine lines tracing the magnetic field.",
+        "caption": "Cold dust and the magnetic field · Herschel and Planck · 2020",
+        "credit": "ESA/Herschel/Planck, J. D. Soler, MPIA. Resized and converted to AVIF.",
+        "source": {
+          "title": "ESA · Musca viewed by Herschel and Planck",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2020/06/The_Musca_molecular_clouds_viewed_by_Herschel_and_Planck"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The Dark Doodad",
+          "text": "Astrophotographers know the Musca cloud as the Dark Doodad, a name Dennis di Cicco gave it in 1986 after imaging it from Alice Springs. Aage Sandqvist had catalogued it in 1977, and the dark streak stretches nearly three degrees across the sky.",
+          "source": {
+            "title": "Wikipedia: Dark Doodad Nebula",
+            "url": "https://en.wikipedia.org/wiki/Dark_Doodad_Nebula"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Turn the cloud sideways",
+          "text": "How far does the narrow ridge extend away from us? One team used the distances of stars dimmed by the dust and found a thin filament. Another team studied ripples in the gas surrounding the ridge. The spacing of the ripples fits a sheet several light-years deep. The two methods still give different pictures of Musca.",
+          "source": {
+            "title": "Tritsis et al. (2022) · The Musca molecular cloud",
+            "url": "https://academic.oup.com/mnras/article/514/3/3593/6605604"
+          }
+        }
+      ]
+    },
+    "eos-cloud": {
+      "name": "Eos Cloud",
+      "source": {
+        "title": "Burkhart et al. (2025) · A nearby dark molecular cloud",
+        "url": "https://doi.org/10.1038/s41550-025-02541-7"
+      },
+      "introduction": "is a cloud of molecular hydrogen whose nearest edge lies about 310 light-years away, in the direction of Serpens. It spans roughly 40 full Moons, yet it escaped notice until astronomers spotted its ultraviolet glow in 2025.",
+      "image": {
+        "file": "eos-cloud.avif",
+        "width": 600,
+        "height": 598,
+        "alt": "A curved band of gold dust crosses a field of faint purple wisps.",
+        "caption": "Dust towards Eos at 100 μm · IRIS · false colour",
+        "credit": "IRIS, Miville-Deschênes and Lagache (2005), via CDS HiPS. False-colour infrared map of the field including unrelated dust.",
+        "source": {
+          "title": "NASA/IPAC · Improved Reprocessing of the IRAS Survey",
+          "url": "https://irsa.ipac.caltech.edu/data/IRIS/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A missing clue",
+          "text": "Cold hydrogen molecules give off very little light. Astronomers usually find them by looking for radio waves from carbon monoxide mixed in with the hydrogen. Most of Eos gives only a weak signal in that search. Ultraviolet light from nearby stars makes the hydrogen molecules themselves glow, revealing the outline of the cloud.",
+          "source": {
+            "title": "Burkhart et al. (2025) · A nearby dark molecular cloud",
+            "url": "https://doi.org/10.1038/s41550-025-02541-7"
+          }
+        },
+        {
+          "id": "2",
+          "title": "An empty nursery?",
+          "text": "If Eos had recently made stars, some would still be close together and moving in much the same direction. Astronomers searched measurements from the Gaia spacecraft for such a group. They even looked well beyond the cloud’s edges in case the stars had drifted away. They found no convincing sign of a young family.",
+          "source": {
+            "title": "Saxena et al. (2025) · Searching for star formation towards Eos",
+            "url": "https://academic.oup.com/mnrasl/article/540/1/L109/8124389"
+          }
+        }
+      ]
+    },
+    "ldn-483": {
+      "name": "Lynds 483",
+      "source": {
+        "title": "Rector et al. (2026) · Mapping active star formation in Serpens and the Aquila Rift",
+        "url": "https://doi.org/10.3847/1538-3881/ae76cb"
+      },
+      "introduction": "is a dark cloud about 790 light-years away in the tail of Serpens. Two stars growing inside it have carved an hourglass in the surrounding gas and dust.",
+      "image": {
+        "file": "ldn-483.avif",
+        "width": 600,
+        "height": 580,
+        "alt": "A dark patch obscures the middle of a crowded field of stars.",
+        "caption": "Lynds 483 in visible light · ESO · 2015",
+        "credit": "ESO. Wide Field Imager on the MPG/ESO 2.2-metre telescope. Resized and converted to AVIF.",
+        "source": {
+          "title": "ESO · The dark cloud LDN 483",
+          "url": "https://www.eso.org/public/images/eso1501a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The waist of the hourglass",
+          "text": "In visible light the centre of the photograph looks nearly empty. In the infrared, the James Webb Space Telescope saw two broad fans of light meeting at a narrow waist. The two young stars lie hidden there. Jets from the stars have cleared paths through the dust, letting starlight escape in opposite directions.",
+          "source": {
+            "title": "NASA · Lynds 483 through Webb’s near-infrared camera",
+            "url": "https://science.nasa.gov/asset/webb/actively-forming-star-system-lynds-483-nircam-image/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "How far away is the dust?",
+          "text": "Light from a star behind the cloud reaches us redder than it would in clear space. A star in front escapes that effect. By looking for the distance where the reddening rises, astronomers placed the dust around the young stars at 241 parsecs, or about 790 light-years.",
+          "source": {
+            "title": "Rector et al. (2026) · Mapping active star formation in Serpens and the Aquila Rift",
+            "url": "https://doi.org/10.3847/1538-3881/ae76cb"
+          }
         }
       ]
     }

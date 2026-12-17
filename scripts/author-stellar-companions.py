@@ -1018,6 +1018,8 @@ def build():
 
     inputs += apply_hierarchy_splits(ROOT, definitions, pool, audit)
     inputs += apply_hierarchy_splits(ROOT, definitions, pool, audit, "catalog-work/star-systems/reviewed-component-splits.json")
+    # Companions confirmed by the 20 pc census or by imaging surveys of nearby M dwarfs (catalog-work/nearby-admissions).
+    inputs += apply_hierarchy_splits(ROOT, definitions, pool, audit, "catalog-work/star-systems/reviewed-nearby-splits.json", stars)
 
     overrides = read_json(files[5])["objects"]
     if overrides.keys() & hierarchy_review["physicalOverrides"].keys():
@@ -1034,6 +1036,7 @@ def build():
     inputs += apply_literature(ROOT, WORK / "reviewed-constellation-literature.json", definitions, pool, audit)
     inputs += apply_literature(ROOT, WORK / "reviewed-constellation-data.json", definitions, pool, audit)
     inputs += apply_literature(ROOT, WORK / "reviewed-component-split-data.json", definitions, pool, audit)
+    inputs += apply_literature(ROOT, WORK / "reviewed-nearby-split-data.json", definitions, pool, audit)
     inputs += apply_literature(ROOT, WORK / "reviewed-white-dwarf-components.json", definitions, pool, audit)
     # Detached eclipsing binaries from DEBCat, mapped by exact identity and orbital period; earlier reviews keep precedence.
     inputs += apply_literature(ROOT, WORK / "reviewed-debcat-components.json", definitions, pool, audit)

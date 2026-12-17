@@ -52,10 +52,10 @@
       "angular_size_arcmin": [120, 120],
       "illuminating_stars": "The embedded young star NGC 2024 IRS 2b and Sigma Orionis",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-26549", "name": "Sigma Orionis"}],
-      "shape": "ellipsoid", "mask": {"box_arcmin": 150, "depth_fraction": 0.5}, "palette": "ionized_gas",
+      "shape": "ellipsoid", "mask": {"box_arcmin": 150, "depth_fraction": 0.5}, "puff_count": 8192, "palette": "ionized_gas",
       "notes": "H II region on the western edge of the Orion B cloud. The Flame Nebula (NGC 2024) is lit by a young cluster hidden behind dust, while Sigma Orionis ionizes the IC 434 front against which the dark Horsehead Nebula stands out.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 150-arcmin field; the listed extent is the Sharpless (1959) diameter. The sheet thickness is illustrative."
+      "model_note": "The Finkbeiner (2003) H-alpha map sets the diffuse glow and peak exposure. The Flame’s dust lanes, the IC 434 front and the Horsehead are modeled from their sky outlines. Depth and relative emission in other bands are illustrative."
     },
     {
       "id": "california-nebula", "name": "California Nebula", "type": "hii_region",
@@ -1296,9 +1296,9 @@
       "dec_deg": -69.269754,
       "position_source": "SIMBAD (2025A&A...704A.272T)",
       "distance": {
-        "pc": 51400,
-        "error_pc": 1200,
-        "source": "Light-travel geometry of its inner ring, 51.4 ± 1.2 kpc; Panagia 2005, IAU Colloquium 192 (arXiv:astro-ph/0309416)"
+        "pc": 49590,
+        "error_pc": 540,
+        "source": "Distance of the Large Magellanic Cloud, 49.59 ± 0.54 kpc; light echoes place SN 1987A level with its center (Gould & Uza 1997)"
       },
       "angular_size_arcmin": [
         0.027,
@@ -1309,9 +1309,9 @@
       "palette": "ionized_gas",
       "brightness": 0.6,
       "notes": "The nearest supernova seen since 1604, in the Large Magellanic Cloud. Its neutrinos were detected hours before its light, and its blast is now lighting up a ring of gas the star shed thousands of years before it exploded.",
-      "source_label": "Panagia (2005)",
-      "source_url": "https://arxiv.org/abs/astro-ph/0309416",
-      "model_note": "A shell the size of the inner ring, 1.6 arcseconds across (radius about 0.2 pc, or 0.66 light-years, at 51.4 kpc). The ring and the debris inside it are not drawn separately.",
+      "source_label": "Gould & Uza (1997)",
+      "source_url": "https://arxiv.org/abs/astro-ph/9705051",
+      "model_note": "A shell the size of the inner ring, 1.6 arcseconds across (radius about 0.2 pc, or 0.64 light-years, at 49.59 kpc). The ring and the debris inside it are not drawn separately. Distance: light echoes put the disk of the Large Magellanic Cloud about 500 pc in front of SN 1987A (Xu et al. 1995), which places it level with the galaxy’s center (Gould & Uza 1997, arXiv:astro-ph/9705051), at 49.59 ± 0.54 kpc (Pietrzyński et al. 2019, Nature 567, 200). The light-travel geometry of the inner ring alone gives 51.4 ± 1.2 kpc (Panagia 2005, IAU Colloquium 192, arXiv:astro-ph/0309416).",
       "remnant": {
         "age_yr": [
           39,
@@ -1474,9 +1474,9 @@
       "illuminating_stars": "R136, the cluster that holds the most massive stars known, such as R136a1",
       "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
       "shape": "ellipsoid", "mask": {"box_arcmin": 50, "depth_fraction": 0.6}, "palette": "ionized_gas",
-      "notes": "The most active star-forming region in the Local Group of galaxies, in the Large Magellanic Cloud. If it were as close as the Orion Nebula, it would cast shadows on Earth.",
+      "notes": "The most active star-forming region in the Local Group of galaxies, in the Large Magellanic Cloud. If it were as close as the Orion Nebula, it would cast shadows on Earth. It probably lies behind the galaxy’s disk, but how far is uncertain.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 50-arcmin field, against the diffuse glow of the Large Magellanic Cloud; the listed extent is the SIMBAD size. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 50-arcmin field, against the diffuse glow of the Large Magellanic Cloud; the listed extent is the SIMBAD size. Depth is illustrative. The distance is that of the whole galaxy; the nebula’s own depth is not measured. It probably lies behind the disk, at least 250–400 pc from its plane (Luks & Rohlfs 1992, reviewed by van der Marel 2004, arXiv:astro-ph/0404192)."
     },
     {
       "id": "simeis-147", "name": "Simeis 147", "type": "supernova_remnant",
@@ -2316,6 +2316,46 @@
       "source_label": "Figer et al. (1999), infrared shells",
       "source_url": "https://arxiv.org/abs/astro-ph/9906479",
       "model_note": "Two shells surround the Pistol Star. The model rounds their corners and uses the angular sizes implied by the published 8 kpc scale. Depth, texture and brightness are illustrative."
+    },
+    {
+      "id": "spica-nebula",
+      "name": "Spica Nebula",
+      "type": "hii_region",
+      "designations": [
+        "Alpha Virginis Nebula"
+      ],
+      "ra_deg": 201.29825,
+      "dec_deg": -11.16132,
+      "position_source": "SIMBAD α Vir, center of the conventional eight-degree radius field",
+      "distance": {
+        "parallax_mas": 13.06,
+        "error_mas": 0.7,
+        "star": "Spica",
+        "reference": "hipparcos"
+      },
+      "angular_size_arcmin": [
+        960,
+        960
+      ],
+      "illuminating_stars": "Spica (Alpha Virginis)",
+      "illuminating_star_links": [
+        {
+          "catalog": "western-constellation-stars",
+          "id": "hip-65474",
+          "name": "Spica"
+        }
+      ],
+      "shape": "ellipsoid",
+      "mask": {
+        "box_arcmin": 1050,
+        "remove_point_sources": true
+      },
+      "calibrate": false,
+      "palette": "ionized_gas",
+      "notes": "Diffuse H II region around the binary Spica. The southern part is brighter in H-alpha. The adopted boundary follows Park et al. (2010).",
+      "source_label": "Park et al. (2010)",
+      "source_url": "https://doi.org/10.1088/0004-637X/719/2/1964",
+      "model_note": "Finkbeiner (2003) H-alpha excess across 17.5 degrees with a tapered edge and a three-cell median filter to suppress stellar residuals. Depth is illustrative. Foreground and background hydrogen can contribute to the map."
     }
   ]
 }

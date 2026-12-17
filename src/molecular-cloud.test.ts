@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import manifestRaw from './data/overlays/molecular-clouds/manifest.json?raw'
 import payloadRaw from './data/overlays/molecular-clouds/objects.json?raw'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor } from './astronomy'
+import { cloudExtent } from './cloud-extent'
 import { generateMolecularCloudPuffs, packMolecularCloudInstances } from './molecular-cloud-layer'
 import { parseMolecularCloudOverlayManifest, parseMolecularCloudOverlayPayload } from './molecular-cloud-overlay-model'
 
@@ -70,6 +71,51 @@ describe('molecular-cloud overlay data', () => {
     expect(byId('cahlon-cloud-7').molecular_cloud!.sample_points_pc).toHaveLength(1934 * 3)
   })
 
+  it('models Chamaeleon I–III with the same dust as the whole complex', () => {
+    const parent = byId('cahlon-cloud-20')
+    const whole = cloudExtent(parent, byId)!
+    expect(parent.name).toBe('Chamaeleon Complex')
+    expect(parent.designations).toContain('Musca and Chamaeleon Molecular Cloud')
+    expect(whole.labels.map(({ name }) => name)).toEqual(['Chamaeleon I', 'Chamaeleon II', 'Chamaeleon III', 'Musca Cloud'])
+    expect(whole.positions).toHaveLength(934)
+    expect(whole.weights).toHaveLength(3 * whole.positions.length)
+    const puffs = generateMolecularCloudPuffs(parent, 0)
+    expect(puffs.count).toBe(whole.positions.length)
+    const indices = new Set<number>()
+    const ridge = cloudExtent(byId('musca-cloud'), byId)!
+    expect(ridge.radius).toBeLessThan(0.5)
+    expect(ridge.positions.length).toBeGreaterThan(200)
+    for (const [i, id] of parent.molecular_cloud!.regions!.slice(0, 3).entries()) {
+      const child = byId(id)
+      expect(child.dark_nebula).toMatchObject({ parent_cloud_id: parent.id, geometry: null, distance_pc: [189.4, 197.5, 193][i] })
+      const part = cloudExtent(child, byId)!
+      expect(part.positions.length).toBeGreaterThan(10)
+      expect(part.dimensions.every((length, j) => length > 1 && length < whole.dimensions[j]!)).toBe(true)
+      for (const index of part.indices) {
+        expect(indices.has(index)).toBe(false)
+        indices.add(index)
+      }
+    }
+    expect(cloudExtent(byId('ldn-57'), byId)).toBeUndefined()
+  })
+
+  it('shares all five Lupus volumes and keeps projected clouds on their own physical scales', () => {
+    const group = byId('lupus-complex')
+    const members = group.dark_nebula!.members!
+    expect(members).toHaveLength(5)
+    const extent = cloudExtent(group, byId)!
+    expect(extent.positions.length).toBe(members.reduce((n, id) => n + byId(id).molecular_cloud!.sample_points_pc.length / 3, 0))
+    for (const id of ['ldn-483', 'musca-cloud', 'eos-cloud']) {
+      const model = cloudExtent(byId(id), byId)!
+      const puffs = generateMolecularCloudPuffs(byId(id), 0)
+      expect(puffs.shapes[0]).toBeCloseTo(model.radius)
+      expect(puffs.count * 3).toBe(model.weights.length)
+    }
+    const globule = cloudExtent(byId('ldn-483'), byId)!
+    expect(Math.max(...globule.dimensions)).toBeLessThan(1)
+    expect(Math.max(...globule.reflection)).toBeGreaterThan(0.7)
+  })
+
   it('rejects dark nebulae off their position or anchored to a missing cloud', () => {
     const nebula = (change: (object: Record<string, any>) => void) => {
       const payload = JSON.parse(payloadRaw)
@@ -116,7 +162,11 @@ describe('molecular-cloud fog volumes', () => {
       vividRimColors: new Float32Array(capacity * 3),
       cloudIndices: new Float32Array(capacity),
     }
+    const first = sources[0]!
+    expect(packMolecularCloudInstances(sources, [true, false], 1, target, [0.125])).toBe(Math.ceil(first.count / 8))
+    expect(target.shapes[0]! ** 2 * Math.ceil(first.count / 8)).toBeCloseTo(first.shapes[0]! ** 2 * first.count, 2)
     expect(packMolecularCloudInstances(sources, [true, true], 1, target)).toBe(capacity)
+    expect(target.shapes[0]).toBe(first.shapes[0])
     expect(packMolecularCloudInstances(sources, [false, true], 1, target)).toBe(sources[1]!.count)
     expect(packMolecularCloudInstances(sources, [true, true], 0.4, target)).toBe(sources.reduce((sum, source) => sum + Math.ceil(source.count * 0.4), 0))
   })

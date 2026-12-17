@@ -1,0 +1,520 @@
+{
+ "schemaVersion": 1,
+ "decidedOn": "2026-12-16",
+ "policy": "Nearby stars whose shipped parallax differed from Gaia DR4 by more than 10 percent (user decision, 2026-12-16: DR4 is preferred). DR4 is adopted when its fit is clean, an orbit solution, or confirmed by the pair's second star, another release or the star's brightness and colour. A bound companion's clean parallax, an orbit solution or Hipparcos replaces it where DR4's own fit is perturbed and contradicted. The distance enters before the physical values: Gaia DR3 luminosity and radius are rescaled, FLAME mass and age are withheld, and the Mann relations use the new absolute magnitude. Catalog membership keeps the original ranking.",
+ "objects": [
+  {
+   "starId": "cns5-0004",
+   "name": "HD 224953A",
+   "parallaxMas": 58.99483998383708,
+   "parallaxErrorMas": 0.019434383,
+   "reference": "2020yCat.1350....0G; clean parallax of the bound companion HD 224953B (cns5-0005)",
+   "kind": "bound-companion",
+   "basis": "DR4 gives 56.77 +/- 0.51 for A itself (RUWE 42).",
+   "replaces": {
+    "parallaxMas": 65.23999786376953,
+    "parallaxErrorMas": 1.76
+   }
+  },
+  {
+   "starId": "cns5-0348",
+   "name": "Kappa Tuc",
+   "parallaxMas": 47.657709054950274,
+   "parallaxErrorMas": 0.023123639,
+   "reference": "2020yCat.1350....0G; clean parallax of the bound companion Kappa Tuc B (cns5-0347)",
+   "kind": "bound-companion",
+   "basis": "DR4 gives 47.90 +/- 0.27 for A itself, Hipparcos 2007 47.72 +/- 0.41.",
+   "replaces": {
+    "parallaxMas": 42.99118967176437,
+    "parallaxErrorMas": 1.2124472
+   }
+  },
+  {
+   "starId": "cns5-0435",
+   "name": "HD 10307",
+   "parallaxMas": 78.5,
+   "parallaxErrorMas": 0.54,
+   "reference": "2007A&A...474..653V",
+   "kind": "hipparcos",
+   "basis": "Hipparcos. Gaia is unreliable for this bright binary with a 20-year orbit: DR2 76.52, DR3 68.02, DR4 85.63 +/- 1.05 (RUWE 13).",
+   "replaces": {
+    "parallaxMas": 68.02437179464543,
+    "parallaxErrorMas": 0.42604318
+   }
+  },
+  {
+   "starId": "cns5-0609",
+   "name": "Kappa For",
+   "parallaxMas": 45.53,
+   "parallaxErrorMas": 0.82,
+   "reference": "2007A&A...474..653V",
+   "kind": "hipparcos",
+   "basis": "Hipparcos. Gaia is unreliable for this bright triple: DR2 44.09, DR3 42.91 (RUWE 4.4), DR4 48.87, which it flags as unreliable.",
+   "replaces": {
+    "parallaxMas": 42.911749593606245,
+    "parallaxErrorMas": 0.47719595
+   }
+  },
+  {
+   "starId": "cns5-0736",
+   "name": "UPM J0255+5707",
+   "parallaxMas": 39.8963,
+   "parallaxErrorMas": 0.0595,
+   "reference": "Gaia DR4 460661738157203712 (gaia_source_environment)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 measures two sources, 39.90 and 40.82; the DR3 fit it replaces has RUWE 20.",
+   "replaces": {
+    "parallaxMas": 44.746839510382095,
+    "parallaxErrorMas": 0.80379164
+   }
+  },
+  {
+   "starId": "cns5-0838",
+   "name": "CD-36 1252",
+   "parallaxMas": 43.9097,
+   "parallaxErrorMas": 0.98,
+   "reference": "Gaia DR4 5046897017332803584 (all_source_astrometry; corrected by tentative_parallax_bias -0.0639 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Gaia DR2 gives 45.87 +/- 0.17. Perturbed fit (RUWE 29), so the error is half the difference of the two releases.",
+   "replaces": {
+    "parallaxMas": 49.59000015258789,
+    "parallaxErrorMas": 3.15
+   }
+  },
+  {
+   "starId": "cns5-0975",
+   "name": "2MASSI J0354200-143738",
+   "parallaxMas": 50.1597,
+   "parallaxErrorMas": 0.0586,
+   "reference": "Gaia DR4 5110641302736199424 (gaia_source_environment)",
+   "kind": "gaia-dr4",
+   "basis": "Within 5 percent of Gaia DR2 (52.46 +/- 0.65); the DR3 fit it replaces has RUWE 11.",
+   "replaces": {
+    "parallaxMas": 56.27963689867395,
+    "parallaxErrorMas": 0.6964572
+   }
+  },
+  {
+   "starId": "cns5-1454",
+   "name": "Ross 59",
+   "parallaxMas": 52.7425,
+   "parallaxErrorMas": 0.1021,
+   "reference": "Gaia DR4 3427930123268526720 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0645 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. The Gaia DR3 orbit solution gives 52.89.",
+   "replaces": {
+    "parallaxMas": 47.772892029331494,
+    "parallaxErrorMas": 0.5726228
+   }
+  },
+  {
+   "starId": "cns5-1562",
+   "name": "HD 254229",
+   "parallaxMas": 31.4669,
+   "parallaxErrorMas": 0.1195,
+   "reference": "Gaia DR4 3426007073132962944 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0631 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. Gaia DR2 gives 32.60 +/- 1.20; the replaced Hipparcos solution is a poor fit.",
+   "replaces": {
+    "parallaxMas": 44.810001373291016,
+    "parallaxErrorMas": 3.31
+   },
+   "retiredCompiledV": {
+    "value": 6.75,
+    "reason": "SIMBAD's compiled V = 6.75 does not describe this star: Gaia measures G = 9.00 with BP-RP = 1.31, which means V near 9.4."
+   }
+  },
+  {
+   "starId": "cns5-1586",
+   "name": "LP 160-22",
+   "parallaxMas": 42.7481,
+   "parallaxErrorMas": 0.2658,
+   "reference": "Gaia DR4 968319107238655232 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0625 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. The second star, 0.8 arcsec away, gives 42.78.",
+   "replaces": {
+    "parallaxMas": 48.94863383479167,
+    "parallaxErrorMas": 0.38735804
+   }
+  },
+  {
+   "starId": "cns5-2130",
+   "name": "SCR J0837-2819",
+   "parallaxMas": 37.5914,
+   "parallaxErrorMas": 3.0,
+   "reference": "Gaia DR4 5645692939619585664 (all_source_astrometry; corrected by tentative_parallax_bias -0.0668 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Brightness and colour of the resolved pair fit 35 mas, not the replaced DR3 value of 43.66. Perturbed fit (RUWE 27), so the error is half the difference of the two releases.",
+   "replaces": {
+    "parallaxMas": 43.66261840862225,
+    "parallaxErrorMas": 0.8651219
+   }
+  },
+  {
+   "starId": "cns5-2358",
+   "name": "LP 788-1",
+   "parallaxMas": 70.6866,
+   "parallaxErrorMas": 0.0638,
+   "reference": "Gaia DR3 nss_two_body_orbit (2024ApJS..271...55K)",
+   "kind": "orbit",
+   "basis": "Orbit solution; the DR4 single-star fit gives 71.32 with RUWE 4.",
+   "replaces": {
+    "parallaxMas": 63.82999182586644,
+    "parallaxErrorMas": 0.7347053
+   }
+  },
+  {
+   "starId": "cns5-2633",
+   "name": "LP 168-21",
+   "parallaxMas": 43.5715,
+   "parallaxErrorMas": 0.0898,
+   "reference": "Gaia DR4 835748825612078848 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0676 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. Brightness and colour fit 40 mas.",
+   "replaces": {
+    "parallaxMas": 53.12821717262297,
+    "parallaxErrorMas": 0.42119125
+   }
+  },
+  {
+   "starId": "cns5-2803",
+   "name": "HD 99279 A",
+   "parallaxMas": 85.62592968125264,
+   "parallaxErrorMas": 0.024225993,
+   "reference": "2020yCat.1350....0G; clean parallax of the bound companion HD 99279B (cns5-2800)",
+   "kind": "bound-companion",
+   "basis": "DR4 gives 86.29 for A itself with a fit it flags as unreliable.",
+   "replaces": {
+    "parallaxMas": 72.91999816894531,
+    "parallaxErrorMas": 2.49
+   }
+  },
+  {
+   "starId": "cns5-3166",
+   "name": "HD 111312",
+   "parallaxMas": 37.539,
+   "parallaxErrorMas": 0.1682,
+   "reference": "Gaia DR4 3523699441470095104 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0572 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. Gaia DR2 gives 39.21 +/- 0.62; the replaced Hipparcos solution is a poor fit.",
+   "replaces": {
+    "parallaxMas": 41.959999084472656,
+    "parallaxErrorMas": 3.0
+   }
+  },
+  {
+   "starId": "cns5-3180",
+   "name": "G 14-8",
+   "parallaxMas": 32.423,
+   "parallaxErrorMas": 0.1,
+   "reference": "Gaia DR4 3678456111101341056 (all_source_astrometry; corrected by tentative_parallax_bias -0.0610 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 measures both stars, 32.42 and 32.84; it replaces a ground-based value with an 18 percent error.",
+   "replaces": {
+    "parallaxMas": 49.5,
+    "parallaxErrorMas": 8.9
+   }
+  },
+  {
+   "starId": "cns5-3195",
+   "name": "BD+36 2322",
+   "parallaxMas": 49.4483,
+   "parallaxErrorMas": 0.1478,
+   "reference": "Gaia DR4 1515952176488267008 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0614 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. The wide pair B gives 49.55.",
+   "replaces": {
+    "parallaxMas": 56.14757338744534,
+    "parallaxErrorMas": 0.3187604
+   }
+  },
+  {
+   "starId": "cns5-3478",
+   "name": "HD 122742",
+   "parallaxMas": 59.4156,
+   "parallaxErrorMas": 0.0166,
+   "reference": "Gaia DR4 3724242219117947904 (gaia_source_environment)",
+   "kind": "gaia-dr4",
+   "basis": "Hipparcos 2007 gives 58.88 +/- 0.62; the DR3 fit it replaces has RUWE 10.",
+   "replaces": {
+    "parallaxMas": 66.18412132042654,
+    "parallaxErrorMas": 0.30932617
+   }
+  },
+  {
+   "starId": "cns5-3492",
+   "name": "2MASS J14075361+1241099",
+   "parallaxMas": 36.0408,
+   "parallaxErrorMas": 0.8137,
+   "reference": "Gaia DR4 1226624350292337792 (all_source_astrometry; corrected by tentative_parallax_bias -0.0517 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Clean DR4 fit (RUWE 1.05); Gaia DR3 gives 35.2 +/- 1.6.",
+   "replaces": {
+    "parallaxMas": 48.7,
+    "parallaxErrorMas": 6.4
+   }
+  },
+  {
+   "starId": "cns5-3718",
+   "name": "LP 22-174",
+   "parallaxMas": 32.9462,
+   "parallaxErrorMas": 0.0215,
+   "reference": "Gaia DR4 1701049564545336192 (gaia_source_environment)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 measures both stars, 32.95 and 33.11; it replaces a ground-based value.",
+   "replaces": {
+    "parallaxMas": 58.2,
+    "parallaxErrorMas": 2.5
+   }
+  },
+  {
+   "starId": "cns5-4136",
+   "name": "GJ 644 A",
+   "parallaxMas": 153.87539543012036,
+   "parallaxErrorMas": 0.052902292,
+   "reference": "2020yCat.1350....0G; clean parallax of the bound companion HD 152751C (cns5-4135)",
+   "kind": "bound-companion",
+   "basis": "The DR4 fit of A (27 mas) is unusable; Hipparcos 2007 gives 161.41 +/- 5.64.",
+   "replaces": {
+    "parallaxMas": 161.41000366210938,
+    "parallaxErrorMas": 5.64
+   }
+  },
+  {
+   "starId": "cns5-4366",
+   "name": "2MASS J17395323+5532417",
+   "parallaxMas": 45.5609,
+   "parallaxErrorMas": 0.0454,
+   "reference": "Gaia DR4 1421042126620559104 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0563 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. Brightness and colour fit 45 mas.",
+   "replaces": {
+    "parallaxMas": 51.49780215612805,
+    "parallaxErrorMas": 0.17032282
+   }
+  },
+  {
+   "starId": "cns5-4836",
+   "name": "LSPM J1929+6835",
+   "parallaxMas": 33.2353,
+   "parallaxErrorMas": 0.0156,
+   "reference": "Gaia DR4 2261448410473727616 (gaia_source_environment)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 measures both stars, 33.24 and 33.04; it replaces a ground-based value.",
+   "replaces": {
+    "parallaxMas": 41.9,
+    "parallaxErrorMas": 2.2
+   }
+  },
+  {
+   "starId": "cns5-5073",
+   "name": "LEHPM 2-1265",
+   "parallaxMas": 66.4751,
+   "parallaxErrorMas": 5.5,
+   "reference": "Gaia DR4 6476114936322488960 (all_source_astrometry; corrected by tentative_parallax_bias -0.0537 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Brightness and colour fit 68 mas, not the replaced DR2 value of 55.51. Perturbed fit (RUWE 25), so the error is half the difference of the two releases.",
+   "replaces": {
+    "parallaxMas": 55.5097,
+    "parallaxErrorMas": 0.536
+   }
+  },
+  {
+   "starId": "cns5-5331",
+   "name": "BD+27 4120B",
+   "parallaxMas": 76.29649397671483,
+   "parallaxErrorMas": 0.019810764,
+   "reference": "2020yCat.1350....0G; clean parallax of the bound companion GJ 835 A (cns5-5330)",
+   "kind": "bound-companion",
+   "basis": "DR4 gives 76.38 for A; B's own fits are perturbed (DR4 RUWE 102).",
+   "replaces": {
+    "parallaxMas": 79.22500812457939,
+    "parallaxErrorMas": 0.7826935
+   }
+  },
+  {
+   "starId": "cns5-5626",
+   "name": "LP 932-81",
+   "parallaxMas": 58.4418,
+   "parallaxErrorMas": 0.0209,
+   "reference": "Gaia DR4 6604348434848487808 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0539 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. Gaia DR2 gives 56.95 +/- 0.62.",
+   "replaces": {
+    "parallaxMas": 49.68691425121799,
+    "parallaxErrorMas": 0.82690936
+   }
+  },
+  {
+   "starId": "cns5-5630",
+   "name": "2MASSI J2249091+320549",
+   "parallaxMas": 45.3499,
+   "parallaxErrorMas": 1.1833,
+   "reference": "Gaia DR4 1890433639202023808 (all_source_astrometry; corrected by tentative_parallax_bias -0.0383 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Clean DR4 fit (RUWE 0.95); Gaia DR3 gives 43.1 +/- 1.8.",
+   "replaces": {
+    "parallaxMas": 50.0,
+    "parallaxErrorMas": 3.0
+   }
+  },
+  {
+   "starId": "cns5-5679",
+   "name": "HD 217580",
+   "parallaxMas": 54.4626,
+   "parallaxErrorMas": 0.02,
+   "reference": "Gaia DR4 2636589099125426816 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0571 mas)",
+   "kind": "gaia-dr4",
+   "basis": "DR4 orbit solution. The DR3 fit it replaces has RUWE 18; Hipparcos 2007 gives 58.70 +/- 0.92.",
+   "replaces": {
+    "parallaxMas": 61.87023750390593,
+    "parallaxErrorMas": 0.5532063
+   }
+  },
+  {
+   "starId": "cns5-5793",
+   "name": "SIPS J2330-0347",
+   "parallaxMas": 29.8677,
+   "parallaxErrorMas": 0.231,
+   "reference": "Gaia DR4 2634220682359928704 (all_source_astrometry; corrected by tentative_parallax_bias -0.0351 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Clean DR4 fit (RUWE 1.00); Gaia DR3 gives 29.4 +/- 0.3.",
+   "replaces": {
+    "parallaxMas": 42.0,
+    "parallaxErrorMas": 10.0
+   }
+  }
+ ],
+ "kept": [
+  {
+   "starId": "cns5-4947",
+   "name": "HD 189340 A",
+   "reason": "45.04 (Hipparcos) kept: DR4's 67.2 would make an F9V star too faint; Gaia DR2 gives 46.9 and the companion 42.3."
+  },
+  {
+   "starId": "cns5-3884",
+   "name": "G 152-50 A",
+   "reason": "66.21 +/- 3.18 (Hipparcos) kept: the two DR4 stars of the pair give 40.8 and 75.8; Gaia DR2 gives 62.5."
+  },
+  {
+   "starId": "cns5-2515",
+   "name": "MCC 124",
+   "reason": "43.32 (Hipparcos) kept: Gaia DR2 gives 42.74; the DR4 fit has RUWE 45."
+  },
+  {
+   "starId": "cns5-1665",
+   "name": "G 110-14",
+   "reason": "42.02 (DR3) kept: all releases have perturbed fits between 42 and 47 mas."
+  },
+  {
+   "starId": "cns5-0142",
+   "name": "LP 12-382",
+   "reason": "76.4 +/- 4.0 (ground-based) kept: the DR4 fit has RUWE 41."
+  },
+  {
+   "starId": "cns5-2507",
+   "name": "BD-17 3088",
+   "reason": "55.52 kept: the companion WT 1759 gives 55.33."
+  },
+  {
+   "starId": "hip-95501",
+   "name": "Delta Aql",
+   "reason": "64.41 (Hipparcos) kept: DR4 flags its fit as unreliable."
+  },
+  {
+   "starId": "bright-aljanah",
+   "name": "Aljanah",
+   "reason": "43.18 kept: DR4's 37.1 (RUWE 3.3) contradicts Hipparcos, 44.86 +/- 0.12."
+  },
+  {
+   "starId": "cns5-4803",
+   "name": "HD 181321 A",
+   "reason": "53.1 mas kept: DR4 flags its own value (47.24) as unreliable."
+  },
+  {
+   "starId": "hip-40167b",
+   "name": "Tegmine B",
+   "reason": "40.96 mas kept: DR4 flags its own value (45.63) as unreliable."
+  },
+  {
+   "starId": "cns5-1690",
+   "name": "2MASS J06475076-1546179",
+   "reason": "62.7 mas kept: DR4 flags its own value (41.01) as unreliable."
+  },
+  {
+   "starId": "cns5-2498",
+   "name": "2MASSI J1010148-040649",
+   "reason": "57.7 mas kept: DR4 flags its own value (52.31) as unreliable."
+  },
+  {
+   "starId": "cns5-0783",
+   "name": "LEHPM 3115",
+   "reason": "57.5 mas kept: DR4 flags its own value (27.45) as unreliable."
+  },
+  {
+   "starId": "cns5-0634",
+   "name": "2MASS J02295743-3606404",
+   "reason": "50.73 mas kept: DR4 flags its own value (36.89) as unreliable."
+  },
+  {
+   "starId": "cns5-0726",
+   "name": "LP 411-18",
+   "reason": "50.52 mas kept: DR4 flags its own value (61.29) as unreliable."
+  },
+  {
+   "starId": "cns5-1079",
+   "name": "2MASSI J0421072-630602",
+   "reason": "50.0 mas kept: DR4 flags its own value (41.19) as unreliable."
+  },
+  {
+   "starId": "cns5-3095",
+   "name": "L 327-121 A",
+   "reason": "48.09 mas kept: DR4 flags its own value (40.11) as unreliable."
+  },
+  {
+   "starId": "cns5-1050",
+   "name": "GJ 1069",
+   "reason": "48.09 mas kept: DR4 flags its own value (37.68) as unreliable."
+  },
+  {
+   "starId": "cns5-1065",
+   "name": "LP 714-58 B",
+   "reason": "45.63 mas kept: DR4 flags its own value (41.13) as unreliable."
+  },
+  {
+   "starId": "cns5-5459",
+   "name": "GJ 4254",
+   "reason": "45.0 mas kept: DR4 flags its own value (55.04) as unreliable."
+  },
+  {
+   "starId": "cns5-5770",
+   "name": "L 120-120 A",
+   "reason": "44.2 mas kept: DR4 flags its own value (32.92) as unreliable."
+  },
+  {
+   "starId": "cns5-5454",
+   "name": "LSPM J2204+1505",
+   "reason": "43.34 mas kept: DR4 flags its own value (52.68) as unreliable."
+  },
+  {
+   "starId": "cns5-1632",
+   "name": "PM J06353-5737B",
+   "reason": "42.96 mas kept: DR4 flags its own value (51.25) as unreliable."
+  },
+  {
+   "starId": "cns5-2016",
+   "name": "FP Cnc Aa",
+   "reason": "41.77 mas kept: DR4 flags its own value (31.98) as unreliable."
+  },
+  {
+   "starId": "cns5-2239",
+   "name": "Ross 625B",
+   "reason": "41.75 mas kept: DR4 flags its own value (47.53) as unreliable."
+  },
+  {
+   "starId": "cns5-3808",
+   "name": "G 201-49",
+   "reason": "41.6 mas kept: DR4 flags its own value (36.18) as unreliable."
+  }
+ ]
+}
