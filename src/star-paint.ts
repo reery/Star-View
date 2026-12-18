@@ -1,11 +1,14 @@
-import { Color, SRGBColorSpace } from 'three'
-import { LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
+import { Color, SRGBColorSpace, Vector3 } from 'three'
+import { galacticToWorld, galacticVelocityToWorld, KMS_PER_AU_PER_YEAR, LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
+import dwarfSequence from './data/stellar-class-references.json'
 import { formatNumber } from './format'
+import { AU_METERS, SOLAR_RADIUS_METERS } from './luminosity-properties'
 import { clamp } from './math'
 import { scientificPlanetValue } from './planet-value'
 import { radialVelocityKms } from './spec-values'
 import { knownMass } from './stellar-mass'
+import { SOLAR_TEMPERATURE_K } from './temperature-properties'
 
 /** Overrides for one object's 3D-view appearance; magnitude drives core size and halo like an apparent magnitude. */
 export interface StarPaint {
@@ -54,9 +57,10 @@ interface PaintWheel {
   labels: readonly [string, string, string, string]
 }
 
-/** The origin distances are measured from, the unit they are shown in and the palette for color vision deficiencies. */
+/** The origin distances are measured from, the selected object motions are compared with, the unit distances are shown in and the palette for color vision deficiencies. */
 export interface PaintContext {
   origin: Pick<Star, 'x_pc' | 'y_pc' | 'z_pc'>
+  selected?: Pick<Star, 'id' | 'vx_kms' | 'vy_kms' | 'vz_kms'>
   unit: DistanceUnit
   colorBlindPalette?: boolean
 }
@@ -111,6 +115,20 @@ const DENSITY_POWERS = [-8, 7] as const
 const SOLAR_DENSITY_G_CM3 = 1.408
 /** Fixed linear scale of speed in the Galactic plane in km/s. */
 const PLANAR_SPEED_RANGE = [0, 100] as const
+/** Fixed logarithmic scale of total speed: 1–1,000 km/s, from co-moving neighbors to halo stars and pulsars. */
+const SPACE_SPEED_POWERS = [0, 3] as const
+/** Fixed logarithmic scale: 0.1–10,000 mas/yr, beyond Barnard's Star. */
+const PROPER_MOTION_POWERS = [-1, 4] as const
+/** Fixed logarithmic scale of velocity difference, from 100 km/s apart to co-moving within 1 km/s. */
+const CO_MOVING_POWERS = [-2, 0] as const
+/** Differences below this count as equal, so the selection, its system and its group share the top. */
+const CO_MOVING_FLOOR_KMS = 0.1
+/** Fixed logarithmic scale: 0.001–100 mas, past the largest stellar discs on the sky. */
+const ANGULAR_DIAMETER_POWERS = [-3, 2] as const
+/** One solar diameter seen from 1 pc, in mas: 1 AU there spans 1 arcsec. */
+const SOLAR_DIAMETER_MAS_AT_PC = 2000 * SOLAR_RADIUS_METERS / AU_METERS
+/** Fixed logarithmic scale of luminosity relative to the main sequence: 10⁻⁵ to 10⁶ times, 12.5 magnitudes below to 15 above. */
+const MAIN_SEQUENCE_POWERS = [-5, 6] as const
 /** Planet counts span the bright half of the fixed scale logarithmically, up to TRAPPIST-1's seven. */
 const PLANET_COUNT_SCALE = 7
 /** Catalog properties an object may lack; radial velocity is read separately. */
@@ -228,14 +246,14 @@ export function radialGradient(level: number, { dimness }: PaintControls): strin
 /** Paints from darkest to brightest by a key that grows toward the bright end, in white unless tinted; objects without a key are painted darkest.
  * The linear scale spans the fixed key range, given from the dark end. */
 function keyedSetting<const Id extends string>(
-  id: Id, label: string, missing: string, note: string, range: readonly [number, number], format: (key: number) => string, value: (star: Star) => number | null,
+  id: Id, label: string, missing: string, note: string, range: readonly [number, number], format: (key: number) => string, value: (star: Star, context: PaintContext) => number | null,
   tint?: (star: Star, strength: number, context: PaintContext) => readonly number[],
 ) {
   const bounds: PaintBounds = [format(range[0]), format(range[1])]
   return {
     id, label, gradient: (level: number, { reversed }: PaintControls) => gradient(level, reversed), legend: { bounds, missing, note },
     fit(stars: readonly Star[], linear: boolean, context: PaintContext): PaintScale {
-      const visible = visibleKeys(stars, value)
+      const visible = visibleKeys(stars, (star) => value(star, context))
       // Ranking spreads even closely spaced values of the visible objects over the whole scale.
       const sorted = linear ? [] : visible.keys.sort((first, second) => first - second)
       const extent = sorted.length ? [sorted[0]!, sorted.at(-1)!] as const : range
@@ -243,7 +261,7 @@ function keyedSetting<const Id extends string>(
         bounds: [format(extent[0]), format(extent[1])], histogram: histogram(visible.keys, extent), missing: visible.missing,
         paint(star, level, { dimness, reversed }) {
           if (extended(star)) return {}
-          const entry = value(star)
+          const entry = value(star, context)
           // Objects outside the fitted set clamp to its ends.
           const progress = linear ? clamp(((entry ?? range[0]) - range[0]) / (range[1] - range[0]), 0, 1)
             : sorted.length < 2 ? Number(entry !== null) : clamp(meanRank(sorted, entry) / (sorted.length - 1), 0, 1)
@@ -295,6 +313,50 @@ function planarVelocity({ id, vx_kms, vy_kms }: Star): readonly [number, number]
   const { vx_kms: solarX, vy_kms: solarY } = SOLAR_PECULIAR_VELOCITY_KMS
   if (id === 'sun') return [solarX, solarY]
   return vx_kms !== null && vy_kms !== null && Number.isFinite(vx_kms) && Number.isFinite(vy_kms) ? [vx_kms + solarX, vy_kms + solarY] : null
+}
+
+/** Speed relative to the Local Standard of Rest, like the motion direction, including motion out of the Galactic plane. */
+function spaceSpeed(star: Star): number | null {
+  const planar = planarVelocity(star), vertical = star.id === 'sun' ? 0 : star.vz_kms
+  return planar && vertical !== null && Number.isFinite(vertical) ? Math.hypot(...planar, vertical + SOLAR_PECULIAR_VELOCITY_KMS.vz_kms) : null
+}
+
+/** Drift across the sky seen from the Sun in mas/yr: the part of the stored velocity across the line of sight, which the map moves the object by,
+ * or the catalog proper motion when the map has no velocity. */
+function properMotion(star: Star): number | null {
+  const velocity = galacticVelocityToWorld(star), position = galacticToWorld(star), distance = position.length()
+  if (velocity && distance > 0) return 1000 * velocity.cross(position).length() / (KMS_PER_AU_PER_YEAR * distance ** 2)
+  const raw = star.raw_astrometry
+  return raw ? Math.hypot(raw.pm_ra_cosdec_masyr, raw.pm_dec_masyr) : null
+}
+
+/** The stored velocity relative to the Sun, which the Sun itself stores as zero. */
+const sunRelativeVelocity = (star: Pick<Star, 'id' | 'vx_kms' | 'vy_kms' | 'vz_kms'>) => star.id === 'sun' ? new Vector3() : galacticVelocityToWorld(star)
+
+/** How fast an object moves relative to the selected object, in km/s. */
+function velocityDifference(star: Star, { selected }: PaintContext): number | null {
+  const own = sunRelativeVelocity(star), reference = selected && sunRelativeVelocity(selected)
+  return own && reference ? Math.max(CO_MOVING_FLOOR_KMS, own.distanceTo(reference)) : null
+}
+
+/** The disc's angular diameter seen from the origin, in mas. */
+function angularDiameter(star: Star, { origin }: PaintContext): number | null {
+  const distance = Math.hypot(star.x_pc - origin.x_pc, star.y_pc - origin.y_pc, star.z_pc - origin.z_pc)
+  return star.radius_solar !== null && star.radius_solar > 0 && distance > 0 ? SOLAR_DIAMETER_MAS_AT_PC * star.radius_solar / distance : null
+}
+
+/** Mamajek's dwarf sequence as log temperature and log luminosity, coolest first; temperatures follow from luminosity and radius, as on the HR diagram. */
+const MAIN_SEQUENCE = dwarfSequence.rows.map(([, , radius, logLuminosity]) =>
+  [Math.log10(SOLAR_TEMPERATURE_K * (10 ** Number(logLuminosity) / Number(radius) ** 2) ** 0.25), Number(logLuminosity)] as const)
+  .sort(([first], [second]) => first - second)
+
+/** Log luminosity above a main-sequence star of the same temperature, or below it when negative; none outside the sequence's temperatures. */
+function mainSequenceHeight({ temperature_k, luminosity_solar }: Star): number | null {
+  const power = logPositive(temperature_k), luminosity = logPositive(luminosity_solar)
+  if (power === null || luminosity === null || power < MAIN_SEQUENCE[0]![0] || power > MAIN_SEQUENCE.at(-1)![0]) return null
+  const index = Math.max(1, MAIN_SEQUENCE.findIndex(([entry]) => entry >= power))
+  const [cool, coolLuminosity] = MAIN_SEQUENCE[index - 1]!, [hot, hotLuminosity] = MAIN_SEQUENCE[index]!
+  return luminosity - (coolLuminosity + (hotLuminosity - coolLuminosity) * (power - cool) / (hot - cool))
 }
 
 /** A closed loop through lightness and blue–yellow, the color differences that survive color vision deficiencies, from toward the Galactic center in the sense of Galactic longitude.
@@ -468,8 +530,19 @@ export const PAINT_SETTINGS = [
     'Rank spreads the visible objects evenly from faintest to most luminous; Linear uses the fixed logarithmic luminosity scale. Objects without a bolometric luminosity are painted darkest.',
     LUMINOSITY_POWERS, solar('L☉'), (star) => logPositive(star.luminosity_solar)), ['Faintest', 'Most luminous']),
   distanceSetting,
+  reversible(keyedSetting('proper-motion', 'Proper motion', 'a proper motion',
+    'Drift across the sky seen from the Sun, from the motion the map gives each object. Rank spreads the visible objects evenly from slowest to fastest; Linear uses the fixed logarithmic scale. Objects without a proper motion are painted darkest.',
+    PROPER_MOTION_POWERS, solar('mas/yr'), (star) => logPositive(properMotion(star))), ['Slowest', 'Fastest']),
   radialVelocitySetting,
+  reversible(keyedSetting('space-speed', 'Total speed', 'a full space velocity',
+    'Speed through space relative to the Local Standard of Rest, the average motion of stars near the Sun. Rank spreads the visible objects evenly from slowest to fastest; Linear uses the fixed logarithmic speed scale. Objects without a full space velocity are painted darkest.',
+    SPACE_SPEED_POWERS, solar('km/s'), (star) => logPositive(spaceSpeed(star))), ['Slowest', 'Fastest']),
   motionDirectionSetting,
+  // Most visible objects move unlike the selection, so the slider starts sharp enough that only the closest matches stay bright.
+  { level: { initial: 0.85, label: 'Moving with selected contrast' }, ...reversible(keyedSetting('co-moving', 'Moving with selected', 'a full space velocity',
+    'Difference from the selected object\'s velocity; members of its system or moving group share its motion. Rank spreads the visible objects evenly from most different to most alike; Linear uses the fixed logarithmic scale. Objects without a full space velocity, or all objects when the selection lacks one, are painted darkest.',
+    CO_MOVING_POWERS, (key) => `${decimal(-key)} km/s`, (star, context) => { const difference = velocityDifference(star, context); return difference && -Math.log10(difference) }),
+  ['Different', 'Co-moving']) },
   reversible(keyedSetting('metallicity', 'Metallicity', 'a metallicity',
     'Rank spreads the visible objects evenly from most metal-poor to most metal-rich; Linear uses the fixed [Fe/H] scale. Objects without a metallicity are painted darkest.',
     METALLICITY_RANGE, (key) => `${signed(key, 2)} dex`,
@@ -491,7 +564,13 @@ export const PAINT_SETTINGS = [
       const mass = knownMass(star), radius = star.radius_solar
       return mass === null || radius === null ? null : logPositive(SOLAR_DENSITY_G_CM3 * mass / radius ** 3)
     }), ['Most tenuous', 'Densest']),
+  reversible(keyedSetting('angular-diameter', 'Angular diameter', 'a radius',
+    'How wide each disc looks from the origin, from its radius and distance. Rank spreads the visible objects evenly from smallest to largest; Linear uses the fixed logarithmic scale. Objects without a radius are painted darkest.',
+    ANGULAR_DIAMETER_POWERS, solar('mas'), (star, context) => logPositive(angularDiameter(star, context))), ['Smallest', 'Largest']),
   temperatureSetting,
+  reversible(keyedSetting('main-sequence-height', 'Main-sequence height', 'a luminosity and a temperature on the sequence',
+    'Bolometric magnitudes above or below a main-sequence star of the same temperature, from Mamajek\'s dwarf sequence of 2,320–44,900 K. Giants and unresolved pairs sit above it, subdwarfs and white dwarfs below. Rank spreads the visible objects evenly from lowest to highest; Linear uses the fixed magnitude scale. Objects without a luminosity, or with a temperature outside the sequence, are painted darkest.',
+    MAIN_SEQUENCE_POWERS, (power) => `${formatNumber(Math.abs(2.5 * power), 1)} mag ${power < 0 ? 'below' : 'above'}`, mainSequenceHeight), ['Below', 'Above']),
   reversible(keyedSetting('data-gaps', 'Data gaps', 'catalog data',
     `Objects lacking more of ${KNOWN_PROPERTY_COUNT} catalog properties are brighter: spectral type, temperature, mass, radius, luminosity, metallicity, age, absolute magnitude and radial velocity. Rank spreads the visible objects evenly from best to least known; Linear uses the fixed count.`,
     [0, KNOWN_PROPERTY_COUNT], (key) => `${formatNumber(key, 1)} of ${KNOWN_PROPERTY_COUNT} unknown`,

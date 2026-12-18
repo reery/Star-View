@@ -173,11 +173,14 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
   const neighbors = (magnified ? [] : [...neighborEdges]).map(([name, edge]) => ({ name, point: screen(edge.projected[Math.floor(edge.projected.length / 2)]!) }))
     .sort((a, b) => a.point.x - b.point.x)
   const split = Math.ceil(neighbors.length / 2)
+  // The small card's magnifier sits in the top-right corner, so the right column starts below it.
+  const rightTop = root.querySelector('.constellation-chart-button') ? 56 : 18
   for (const [side, group] of [neighbors.slice(0, split), neighbors.slice(split)].entries()) {
     group.sort((a, b) => a.point.y - b.point.y)
+    const top = side === 0 ? 18 : rightTop
     for (const [index, neighbor] of group.entries()) {
       diagram.append(svg('text', { x: side === 0 ? 12 : width - 12,
-        y: group.length === 1 ? height / 2 : 18 + index * (height - 32) / (group.length - 1),
+        y: group.length === 1 ? height / 2 : top + index * (height - 14 - top) / (group.length - 1),
         'text-anchor': side === 0 ? 'start' : 'end', class: 'constellation-neighbor' }, neighbor.name))
     }
   }

@@ -21,7 +21,7 @@ from statistics import median
 import numpy as np
 
 from catalog_sources.classification import spectral_labels
-from catalog_sources.enrichment import G_MINUS_V, GAIA_REPUBLICATIONS, contradicts_class
+from catalog_sources.enrichment import G_MINUS_V, GAIA_REPUBLICATIONS, contradicts_class, stellar_visual_magnitude
 from catalog_sources.mdwarf import DWARF_SEQUENCE, MAX_RUWE, SEQUENCE_OFFSET_RANGE, dwarf_subclass, mann2015_radius, mann2019_mass
 from catalog_sources.snapshots import sha256, verify_sha256
 from catalog_sources.spectroscopic_binaries import best_orbit, rows as sb9_rows, sb9_systems
@@ -533,6 +533,18 @@ class Fill:
                     self.fill(identifier, field, "Mann relation", significant(value), reason, uncertainty=significant(uncertainty, 2), status="empirical-relation",
                               reference=bibcode, sourceUrl=f"https://ui.adsabs.harvard.edu/abs/{bibcode}/abstract", section=detail)
 
+    def reviewed_gaia_v(self):
+        """Johnson V of a component with no other brightness from its own Gaia DR4 source (catalog-work/gaia-dr4/stellar-v.py),
+        under the light rules of the DR4 V below."""
+        for identifier, name in self.data.gaia.items():
+            if not (adopted := stellar_visual_magnitude(name)):
+                continue
+            light = self.light(identifier)
+            near = any(separation < WINDOW_ARCSEC and fainter < NEIGHBOUR_DELTA_G for separation, fainter, _ in self.neighbours[name])
+            reason = "light shared with a companion" if light != "own" else "bright neighbour in the spectrum window" if near else None
+            self.fill(identifier, "apparent_mag", "Gaia DR4 V", round(adopted[0], 3), reason, uncertainty=adopted[1]["error"], status="derived",
+                      reference=adopted[1]["reference"], sourceUrl=adopted[1]["reference"], section=f"Johnson V from {adopted[1]['method']}")
+
     def gaia_parameters(self):
         colours = sorted({row[5]: row[2] for row in self.sequence if row[5] is not None and row[1][0] in "AFGKM"}.items())
         methods = read_json(ROOT / "catalog-work/stellar-masses/mass-methods.json")["modelSources"]
@@ -647,7 +659,7 @@ class Fill:
     def run(self):
         self.unresolved = {row["dr3"] for row in table("gaia-dr4-nss-masses")}
         # Most accurate source first; every later one fills only what is still blank.
-        for step in (self.simbad, self.dynamical_masses, self.red_dwarfs, self.gaia_parameters, self.sequence_estimates):
+        for step in (self.simbad, self.dynamical_masses, self.red_dwarfs, self.reviewed_gaia_v, self.gaia_parameters, self.sequence_estimates):
             step()
         objects = {}
         for identifier, fields in sorted(self.adopted.items()):

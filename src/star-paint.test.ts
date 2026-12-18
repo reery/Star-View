@@ -180,6 +180,54 @@ describe('star paint', () => {
     expect(linear.painter(moving(50, 0)).magnitude).toBeCloseTo(4)
   })
 
+  it('paints total speed relative to the Local Standard of Rest and the drift across the sky seen from the Sun', () => {
+    const { vx_kms: solarX, vy_kms: solarY, vz_kms: solarZ } = SOLAR_PECULIAR_VELOCITY_KMS
+    // 30 km/s relative to the Local Standard of Rest, at 10 pc along +X; only the Sun-relative Y and Z parts cross the line of sight.
+    const star: Star = { ...sun, id: 'mover', x_pc: 10, vx_kms: 18 - solarX, vy_kms: 24 - solarY, vz_kms: -solarZ }
+    const speed = starPainter(new Map([['space-speed', 0.5]]), [sun, star, { ...star, id: 'unknown', vz_kms: null }])!
+    expect(speed.legends.get('space-speed')).toMatchObject({ bounds: ['18 km/s', '30 km/s'], missing: 1 })
+    expect(speed.painter(star).color!.getHexString()).toBe('ffffff')
+    const across = Math.hypot(24 - solarY, -solarZ) * 1000 / (4.74047 * 10)
+    const drift = starPainter(new Map([['proper-motion', 0.5]]), [sun, star], new Set(['proper-motion']))!
+    expect(drift.legends.get('proper-motion')).toMatchObject({ bounds: ['0.1 mas/yr', '10,000 mas/yr'], missing: 1 })
+    expect(paintLegend('proper-motion', [star], false).bounds[0]).toBe(`${across.toLocaleString('en-US', { maximumSignificantDigits: 3 })} mas/yr`)
+    // Without a stored velocity, the catalog proper motion stands in.
+    const catalogOnly = { ...star, vx_kms: null, raw_astrometry: { pm_ra_cosdec_masyr: 300, pm_dec_masyr: 400 } } as Star
+    expect(paintLegend('proper-motion', [catalogOnly], false).bounds[0]).toBe('500 mas/yr')
+  })
+
+  it('paints objects by how closely they move with the selected object', () => {
+    const moving = (id: string, vx_kms: number | null): Star => ({ ...sun, id, vx_kms, vy_kms: 0, vz_kms: 0 })
+    const selected = moving('selected', 10), twin = moving('twin', 10.02), apart = moving('apart', 110)
+    const context = { origin: sun, unit: 'ly' as const, selected }
+    const fitted = starPainter(new Map([['co-moving', 0.5]]), [selected, twin, apart, moving('unknown', null)], new Set(), new Map(), new Map(), context)!
+    expect(fitted.legends.get('co-moving')).toMatchObject({ bounds: ['100 km/s', '0.1 km/s'], missing: 1 })
+    // Within the floor, the twin ties with the selection itself.
+    expect(fitted.painter(twin)).toEqual(fitted.painter(selected))
+    expect(fitted.painter(apart).color!.getHexString()).toBe('333333')
+    // The Sun compares by its zero stored velocity; without a selection nothing is compared.
+    expect(paintLegend('co-moving', [selected], false, { ...context, selected: sun }).bounds[0]).toBe('10 km/s')
+    expect(paintLegend('co-moving', [selected, twin], false, { origin: sun, unit: 'ly' }).missing).toBe(2)
+  })
+
+  it('paints the angular diameter of discs seen from the origin', () => {
+    const near = { ...sun, id: 'near', x_pc: 1 }
+    const context = { origin: sun, unit: 'ly' as const }
+    expect(paintLegend('angular-diameter', [near, sun], false, context)).toMatchObject({ bounds: ['9.3 mas', '9.3 mas'], missing: 1 })
+    expect(paintLegend('angular-diameter', [near], false, { ...context, origin: { x_pc: 2, y_pc: 0, z_pc: 0 } }).bounds[0]).toBe('9.3 mas')
+  })
+
+  it('paints the height above the main sequence at the same temperature', () => {
+    const giant = { ...sun, id: 'giant', temperature_k: 4300, luminosity_solar: 100 }
+    const whiteDwarf = { ...sun, id: 'white-dwarf', type: 'white_dwarf' as const, temperature_k: 10000, luminosity_solar: 0.001 }
+    const fitted = starPainter(new Map([['main-sequence-height', 0.5]]), [giant, sun, whiteDwarf, { ...sun, id: 'cold', temperature_k: 1000 }])!
+    expect(fitted.legends.get('main-sequence-height')!.missing).toBe(1)
+    expect([giant, whiteDwarf].map((star) => fitted.painter(star).color!.getHexString())).toEqual(['ffffff', '333333'])
+    // The Sun lies on the sequence.
+    expect(parseFloat(paintLegend('main-sequence-height', [sun], false).bounds[0]!)).toBeLessThan(0.1)
+    expect(starPainter(new Map([['main-sequence-height', 0.5]]), [], new Set(['main-sequence-height']))!.legends.get('main-sequence-height')!.bounds).toEqual(['12.5 mag below', '15 mag above'])
+  })
+
   it('paints density from mass and radius on a logarithmic scale', () => {
     const giant = { ...sun, id: 'giant', mass_solar: 1, radius_solar: 100 }
     const whiteDwarf = { ...sun, id: 'white-dwarf', mass_solar: 1, radius_solar: 0.01 }

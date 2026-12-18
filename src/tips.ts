@@ -75,9 +75,9 @@ export const TIP_FEATURES: readonly Feature[] = [
   open('selection-history', '#selection-back, #selection-forward'),
   open('set-origin', '#set-origin, #set-sun-origin, #go-to-origin, #scene-context-origin'),
   open('observer', '#observer-view, #observer-view-origin, #observer-active'),
-  deep('observer', 'observer-telescope', '#observer-telescope'),
+  deep('observer', 'observer-telescope', '#observer-zoom'),
   deep('observer', 'observer-roll', '#observer-roll-counterclockwise, #observer-roll-reset, #observer-roll-clockwise'),
-  deep('observer', 'observer-latitude', '#observer-latitude, #observer-axial-tilt'),
+  deep('observer', 'observer-latitude', '#observer-latitude'),
   deep('observer', 'observer-planets', '#observer-planets'),
   deep('observer', 'observer-cone', '#observer-cone, #observer-cone-time'),
   deep('observer', 'observer-naked-eye', '#observer-naked-eye'),
@@ -226,7 +226,7 @@ const PAST_USE: Readonly<Record<string, string>> = {
   'top-lists-sidebar-collapsed': 'top-lists', 'top-lists-narrow': 'top-lists', 'magnitude-city': 'value-card:magnitude-toggle',
   'distance-unit': 'distance-units', 'color-mode': 'star-colors', 'color-blind-palette': 'star-colors',
   'star-style': 'star-style', 'star-brightness': 'star-style', 'faint-stars': 'star-style', 'highlight-faint-objects': 'star-style', 'label-limit': 'label-limit', 'label-style': 'label-style', 'render-stats': 'preferences', 'theme': 'theme', 'shader': 'shader',
-  'observer-latitude': 'observer-latitude', 'observer-axial-tilt': 'observer-latitude', 'observer-cone': 'observer-cone', 'observer-cone-mode': 'observer-cone', 'observer-planets': 'observer-planets',
+  'observer-latitude': 'observer-latitude', 'observer-cone': 'observer-cone', 'observer-cone-mode': 'observer-cone', 'observer-planets': 'observer-planets',
 }
 
 /** Records the visitor's own use of a feature; the tour's and Show me's own clicks do not count. */

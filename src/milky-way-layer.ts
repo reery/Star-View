@@ -31,7 +31,7 @@ export interface MilkyWayLayer {
   /** Draws the Milky Way's glow ahead of the frame. */
   renderOffscreen(renderer: WebGLRenderer, camera: Camera): void
   setViewportHeight(pixels: number): void
-  /** Fades the sky under telescope magnification, to 63% at 1.6× and 25% at 4×, so its own stars do not swell into blobs. */
+  /** Fades the sky under telescope magnification, to 63% at 1.6×, 25% at 4× and 4% at 10×, so its own stars do not swell into blobs. */
   setMagnification(zoom: number): void
   /** Dims the sky like the stars while the eye adapts to a bright star. */
   setExposure(exposure: number): void
@@ -319,7 +319,8 @@ export function createMilkyWayLayer(
 
   function updateBrightness(): void {
     // The wide glow outlasts the faint stars: it stays visible some 20 ly from a supergiant, and only a sun close by hides it.
-    const next = exposure ** 0.25 / magnification
+    // Past the telescope's 4× the photo's stars swell faster than 1/zoom dims them, so it fades with the zoom's square.
+    const next = exposure ** 0.25 / (magnification <= 4 ? magnification : magnification ** 2 / 4)
     if (next === gain) return
     gain = next
     updateGalaxy()

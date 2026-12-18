@@ -29,6 +29,8 @@ Two frozen snapshots extend the shared enrichment for every stellar catalog. Bot
 - **Metallicity**: Gaia DR3 GSP-Spec [M/H] with the Recio-Blanco et al. (2023) field-star log g calibration, and only when all first 13 flags are zero and the GSP-Spec temperature is 4,000-7,000 K. Against SIMBAD spectroscopic [Fe/H], these values scatter by 0.08 dex (robust), with a -0.07 dex median offset expected for [M/H] against [Fe/H]. Medium-quality flags miss by more than 0.3 dex for half of the stars, so they are not used. GSP-Spec ranks after the spectroscopic [Fe/H] consensus and before GSP-Phot.
 - **Age**: Casagrande et al. (2011) BaSTI ages (not for blended multi-component photometry) and David & Hillenbrand (2015) ages with a complete 68 percent interval, when the interval's half-width is within 30 percent of the median. The tightest qualifying age wins and ranks ahead of Gaia FLAME. Hunt & Reffert (2023) cluster ages were evaluated and left out, because only 21 of 189 qualifying members had ages within 0.2 dex.
 - **Johnson V** (nearest-1000 and nearest-5000 stars without a compiled V): the exact Gaia DR3 source's G and BP-RP, using the Riello et al. (2021) Table C.2 cubic (constant term first). It is used only for BP-RP between -0.5 and 3.0, a corrected flux excess |C*| below 0.05 and non-duplicated sources. Against 3,458 SIMBAD V values the robust scatter is 0.028 mag. Redder M dwarfs come out 0.07-0.27 mag too bright, and white dwarfs and substellar objects are outside the fitted sample, so all of these stay blank.
+- **Johnson V from Gaia DR4** (2026-12-18; stars with no V, system light or map estimate, which the DR3 relation leaves blank): `catalog-work/gaia-dr4/stellar-v.py` freezes the exact DR4 source of each one and of 2,364 control stars with a compiled SIMBAD V. It adopts the synthetic V of the source's XP spectrum (reliable `v_jkc_flag`), else G minus the Pecaut & Mamajek mean dwarf G-V at its BP-RP, only in 0.5 mag BP-RP bins where at least 20 control stars give a median offset within 0.05 mag and a robust scatter within 0.1 mag. The colour method passes up to BP-RP 3.5; redder bins scatter by 0.09-0.17 mag and stay blank. Blended or multi-peaked sources (blended > 0 or `ipd_frac_multi_peak` above 2 percent) and sources of several catalog stars are not used. Components take it through `author-component-fill.py` under its light rules; notable distant stars only in the detached Gaia black hole and neutron star systems, where the dark object adds no light. X-ray binary donors keep a blank V, as an accretion disc may add light.
+- **System light** (`author-stellar-companions.py`, `apply_system_light`): an inner pair whose MSC magnitude was withheld as blended keeps it as the pair's light on its primary, and a member at the very position of the one member that carries its system's light shows that light through `map_star_id`, so the map draws it once. A reviewed nearest-1000 primary whose blended V was withheld keeps its frozen SIMBAD V the same way.
 
 In the naked-eye catalog, McDonald et al. (2012) fits are no longer used for O and B stars. Of 130 such fits beyond 20 percent of their spectral class, 129 were too cool, and half of the others with spectra missed them by more than 20 percent.
 
@@ -1347,6 +1349,27 @@ Kirkpatrick et al. (2024) 20 pc census, Gaia DR4, SIMBAD, UltracoolSheet and the
 other tables are unchanged). 218 gained a near-infrared value and 84 an X-ray flux. Most of the coldest brown dwarfs have only upper limits in K, which are not
 used. Values stored under a second catalog ID of a star now also serve the ID the map shows: 50 near-infrared, 36 X-ray, 24 far-infrared and 9 radio values,
 including Fomalhaut, Rigel, Polaris and Procyon, were never drawn before.
+
+## System distances (2026-12-18)
+
+Each member of a system was placed at its own parallax, so ordinary parallax errors scattered bound stars along the line of sight: 128 Car C sat
+341,000 AU behind A although they are 19" apart. `apply_system_distances` in `author-stellar-companions.py` now shows the members of every system
+at one distance. Its policy and every move are in `star-systems/catalog-companions-audit.json` (`systemDistances`).
+
+- **Order.** Own astrometry before shared approximations; then a reviewed distance, a clean Gaia DR3 parallax (RUWE ≤ 1.4, from
+  `star-systems/system-distance-gaia-dr3-20261218.csv`), another measured one, a perturbed Gaia DR3 one; the most precise first.
+- **Placement.** Each member is compared with the placed member nearest to it on the sky. It keeps its own distance when the line-of-sight offset is
+  at most three times their projected separation (Proxima Cen), otherwise it moves to that member's distance along its own direction (AT Mic C joins
+  AT Mic B, not AU Mic). Its own parallax stays in `raw_astrometry`; a moved catalog row keeps its own-parallax record as a retained source.
+- **Limit.** Moves above 5% mean the parallaxes disagree. Those systems were matched to Gaia DR4 (`gaia-dr4/system-distances.py`, pilot rules):
+  88 of 125 take their best clean DR4 parallax (`gaia-dr4/adopted-system-distances-20261218.json`), for example Regor at 340 pc and Albireo at 123 pc.
+  37 stay held: 31 without a clean DR4 match (Eta Ori, Almach, Porrima) and 6 whose members contradict each other (14 Ari, Delta Ser, HD 142165).
+- **Physical values** of a star moved by more than 5% follow the 2026-12-16 review: luminosity scales with the distance squared and radius with the
+  distance; masses and ages that rest on its own distance are withheld, except masses from velocity amplitudes and an inclination. Main-sequence and
+  Mann estimates follow the new absolute magnitude, because `regenerate-companions.py` now reruns `author-component-fill.py` until both settle.
+- **Fill values no longer adopted** keep their previous records in `star-systems/retained-component-fill-adoptions.json`: three Gaia DR4 values of
+  sources that also hold an unresolved companion's light (the fill file was stale before this change), and HD 173087 Ca, which at 377 pc is brighter
+  than the main-sequence relation allows.
 
 ## WISE 0855-0714 physical review (2026-11-06)
 

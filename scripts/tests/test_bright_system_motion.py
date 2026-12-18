@@ -63,6 +63,9 @@ class BrightSystemMotionTests(unittest.TestCase):
         b = self.pool['b']
         self.assertEqual(b['raw_astrometry']['radial_velocity_kms'],2.057)
         self.assertEqual(b['raw_astrometry']['radial_velocity_error_kms'],.084)
+        # The transverse velocity uses the donor's mapped distance, not the basis parallax.
+        self.assertEqual([b[f] for f in ('vx_kms','vy_kms','vz_kms')],
+                         bulk_vector({**self.raw,'parallax_mas':1000/50**.5},2.057))
         for field,value in self.raw.items():
             if field not in {'radial_velocity_kms','radial_velocity_error_kms'}:
                 self.assertEqual(b['raw_astrometry'][field],value)

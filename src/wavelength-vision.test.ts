@@ -52,6 +52,22 @@ describe('wavelength bands', () => {
     expect(wavelengthAbsoluteMagnitude(red, 'visible')).toBe(12)
   })
 
+  it('estimates a missing V from luminosity, radius or the dwarf sequence', () => {
+    // Chi1 Orionis A: blended V withheld; 1.14 L☉ at 5920 K gives about its measured M_V 4.71.
+    expect(wavelengthAbsoluteMagnitude(star({ temperature_k: 5920, luminosity_solar: 1.14 }), 'visible')).toBeCloseTo(4.7, 1)
+    // Without a luminosity: from radius and temperature, else on the mean dwarf sequence (M3.5V: M_Ks 7.36, V − Ks 5.25).
+    expect(wavelengthAbsoluteMagnitude(star({ temperature_k: 5772, radius_solar: 1 }), 'visible')).toBeCloseTo(4.83, 2)
+    expect(wavelengthAbsoluteMagnitude(star({ temperature_k: 3210 }), 'visible')).toBeCloseTo(12.61, 2)
+    expect(wavelengthAbsoluteMagnitude(star({ temperature_k: 3210 }), 'near-infrared')).toBeCloseTo(7.36, 2)
+    // Known only by mass: 1.00 M☉ sits at the 5770 K row; below the sequence's lightest dwarf, nothing is estimated.
+    expect(wavelengthAbsoluteMagnitude(star({ mass_solar: 1 }), 'visible')).toBeCloseTo(3.24 + 1.56, 2)
+    expect(wavelengthAbsoluteMagnitude(star({ mass_solar: 0.05 }), 'visible')).toBeNull()
+    // Giants and white dwarfs are off the dwarf sequence; a star whose light another shows stays dark.
+    expect(wavelengthAbsoluteMagnitude(star({ spectral_type: 'K0III' }), 'visible')).toBeNull()
+    expect(wavelengthAbsoluteMagnitude(star({ type: 'white_dwarf', temperature_k: 8000 }), 'visible')).toBeNull()
+    expect(wavelengthAbsoluteMagnitude(star({ temperature_k: 3210, unresolved_photometry: { magnitude_v: 9, map_star_id: 'other' } as Star['unresolved_photometry'] }), 'visible')).toBeNull()
+  })
+
   it('estimates the near infrared from dwarf-sequence colors, and keeps V without a temperature', () => {
     // Pecaut & Mamajek G2V: V − Ks 1.56; Mbol − M_Ks 1.48 with the solar Mbol of 4.74.
     expect(wavelengthAbsoluteMagnitude(star({ temperature_k: 5770, absolute_mag: 4.83 }), 'near-infrared')).toBeCloseTo(4.83 - 1.56, 2)
@@ -64,7 +80,7 @@ describe('wavelength bands', () => {
     const tDwarf = star({ type: 'brown_dwarf', temperature_k: 600, absolute_mag: 19 })
     expect(wavelengthAbsoluteMagnitude(tDwarf, 'near-infrared')).toBeCloseTo(18.3, 6)
     expect(wavelengthAbsoluteMagnitude(star({ type: 'brown_dwarf', temperature_k: 600, luminosity_solar: 10 ** -5.6 }), 'near-infrared')).toBeCloseTo(4.74 + 14 - 1.27, 6)
-    // An ordinary star without V or luminosity stays unknown.
+    // An ordinary star without V or luminosity, outside the dwarf sequence's colors, stays unknown.
     expect(wavelengthAbsoluteMagnitude(star({ temperature_k: 600 }), 'near-infrared')).toBeNull()
   })
 

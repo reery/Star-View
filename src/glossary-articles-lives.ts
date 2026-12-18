@@ -91,6 +91,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     sections: [
       { title: 'A question of mass', text: 'Heavy stars sit at the upper left, hot and brilliant; light ones sit at the lower right, cool and dim. Stars here are often called dwarfs, even the huge blue ones, which is one of astronomy’s confusing habits.' },
     ],
+    tools: ['paint:main-sequence-height'],
     related: ['hr-diagram', 'luminosity-class', 'nuclear-fusion', 'stellar-evolution'],
   },
   [subtypeId('Subgiant')]: {

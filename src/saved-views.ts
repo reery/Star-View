@@ -1,7 +1,7 @@
 import { isEarthOrbitMode, type EarthOrbitMode } from './earth-orbit'
 import { isVisibilityConeMode, type VisibilityConeMode } from './constellation-visibility'
 import { isFilterCategoryId, isFilterKey, type FilterCategoryId, type FilterKey } from './object-filter'
-import { MOTION_YEAR_OPTIONS, SIMULATION_YEAR_LIMIT, type MotionYears, type ViewerViewState } from './viewer'
+import { MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, observerZoomOf, SIMULATION_YEAR_LIMIT, type MotionYears, type ViewerViewState } from './viewer'
 import type { MotionFrame } from './astronomy'
 import type { SkyGridMode } from './sky-grid'
 import { isPaintSettingId, PAINT_CHANNELS, PAINT_LEVEL_RANGE, type PaintChannel, type PaintSettingId } from './star-paint'
@@ -146,6 +146,7 @@ function isSavedView(value: unknown): value is SavedView {
     && typeof viewState.home === 'boolean' && typeof viewState.observerRollRadians === 'number' && Number.isFinite(viewState.observerRollRadians)
     && (viewState.observerTelescope === undefined || typeof viewState.observerTelescope === 'boolean')
     && (viewState.observerObservatory === undefined || typeof viewState.observerObservatory === 'boolean')
+    && (viewState.observerZoom == null || (typeof viewState.observerZoom === 'string' && Object.hasOwn(OBSERVER_ZOOMS, viewState.observerZoom)))
     && (settings.graphFilter === undefined || (Array.isArray(settings.graphFilter) && settings.graphFilter.every(isGraphSelection)))
     && (settings.paint === undefined || (Array.isArray(settings.paint) && settings.paint.every(isPaintEntry)))
     && (settings.neighborhood === undefined || (isRecord(settings.neighborhood) && typeof settings.neighborhood.centerId === 'string'
@@ -174,9 +175,12 @@ const LINK_VALUES = {
   t: ['simulationYears', 0], s: ['selectedId', 'sirius-a'], o: ['referenceId', 'sun'], x: ['wavelengthBand', 'visible'],
 } as const satisfies Record<string, readonly [keyof SavedViewSettings, string | number]>
 const LINK_FILTERS = new Set<string>(['compact_objects', 'sun', 'star', 'brown_dwarf', 'white_dwarf', 'molecular_cloud', 'reflection_nebula', 'hii_region', 'planetary_nebula', 'supernova_remnant', 'bubble'])
-/** Bit order of the `b` flags; append only. Each bit marks a flag that differs from its link default. */
+/**
+ * Bit order of the `b` flags; append only. Each bit marks a flag that differs from its link default.
+ * The two older zoom bits keep their 1.6× and 4×, which became binoculars and telescope.
+ */
 const LINK_FLAGS = ['showWesternConstellationStars', 'showNakedEyeStars', 'showNotableDistantStars', 'hideFainterObjects', 'milkyWayVisible', 'oortCloudVisible',
-  'motionArrowsVisible', 'gridVisible', 'observerView', 'home', 'observerTelescope', 'observerObservatory'] as const
+  'motionArrowsVisible', 'gridVisible', 'observerView', 'home', 'binocularsZoom', 'telescopeZoom', 'observatoryZoom'] as const
 const LINK_FLAGS_ON: readonly string[] = ['milkyWayVisible', 'oortCloudVisible', 'gridVisible']
 /** Camera offsets keep five significant digits of the viewing distance. */
 const LINK_CAMERA_DIGITS = 5
@@ -196,8 +200,10 @@ export function encodeSavedViewLink({ name, settings }: Pick<SavedView, 'name' |
     if (value !== fallback) params.push([key, encodeLinkText(String(value))])
   }
   // Views saved before the Oort cloud option existed show it; the retired catalog flags map to the constellation catalog, as on load.
+  const zoom = observerZoomOf(settings.viewState)
   const flags: Partial<Record<typeof LINK_FLAGS[number], unknown>> = {
     ...settings, ...settings.viewState, oortCloudVisible: settings.oortCloudVisible ?? true,
+    binocularsZoom: zoom === 'binoculars', telescopeZoom: zoom === 'telescope', observatoryZoom: zoom === 'observatory',
     showWesternConstellationStars: settings.showWesternConstellationStars || settings.showFamousClusterStars || settings.showAlwaysBright,
   }
   const bits = LINK_FLAGS.reduce((sum, flag, bit) => sum | Number(Boolean(flags[flag]) !== LINK_FLAGS_ON.includes(flag)) << bit, 0)
@@ -280,8 +286,8 @@ export function decodeSavedViewLink(fragment: string): SavedView | null {
         observerViewAnchorId,
         viewState: {
           position: offset.map((value, index) => value + target[index]!), target, home: flag('home'),
-          observerRollRadians: Number(one('w') ?? 0) / 1000, observerTelescope: flag('observerTelescope'),
-          observerObservatory: flag('observerObservatory'),
+          observerRollRadians: Number(one('w') ?? 0) / 1000,
+          observerZoom: flag('observatoryZoom') ? 'observatory' : flag('telescopeZoom') ? 'telescope' : flag('binocularsZoom') ? 'binoculars' : null,
         },
         paint: (params.get('p') ?? []).map((entry) => {
           const [id, level, ...channels] = entry.split('~')

@@ -15,6 +15,8 @@ export const COMPARISON_DETAIL_TOGGLES: Readonly<Record<string, string>> = {
   'distance-toggle': 'distance-toggle', 'object-type': 'object-type-toggle', constellation: 'constellation-toggle',
   'spectral-type': 'spectral-toggle', temperature: 'temperature-toggle', luminosity: 'luminosity-toggle',
   mass: 'mass-toggle', radius: 'radius-toggle', metallicity: 'metallicity-toggle', 'absolute-mag': 'magnitude-toggle',
+  'band-value': 'band-value-toggle', 'infrared-magnitude': 'infrared-magnitude-toggle', 'system-mag-UB': 'system-mag-UB-toggle',
+  'system-mag-RI': 'system-mag-RI-toggle', 'system-mag-JHK': 'system-mag-JHK-toggle', 'system-mag-LM': 'system-mag-LM-toggle',
 }
 
 const eligible = (star: Star | undefined) => star !== undefined && STELLAR_OBJECT_TYPES.some((type) => type === star.type)

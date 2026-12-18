@@ -50,7 +50,9 @@ class ConstellationMotionTests(unittest.TestCase):
         self.apply()
         for id in ['a','b']:
             star=self.pool[id]
-            self.assertEqual([star[k] for k in ['vx_kms','vy_kms','vz_kms']],bulk_vector(self.raw,2.057))
+            # The transverse velocity uses the mapped distance, not the basis parallax.
+            self.assertEqual([star[k] for k in ['vx_kms','vy_kms','vz_kms']],
+                             bulk_vector({**self.raw,'parallax_mas':1000/50**.5},2.057))
             for field in ['x_pc','y_pc','z_pc']:
                 self.assertEqual(star[field],before[id][field])
             for key,value in before[id]['raw_astrometry'].items():

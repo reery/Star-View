@@ -11378,7 +11378,7 @@
   ],
   "catalogId": "nearest-1000",
   "coverage": {
-    "absolute_mag": 703,
+    "absolute_mag": 718,
     "age_gyr": 39,
     "constellation": 1096,
     "luminosity_solar": 724,
@@ -101653,7 +101653,7 @@
       },
       "cns5Id": "4503",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
@@ -121961,7 +121961,7 @@
       },
       "cns5Id": "1951",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
@@ -123796,7 +123796,7 @@
       },
       "cns5Id": "1952",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
@@ -143754,7 +143754,7 @@
       },
       "cns5Id": "3043",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
@@ -143944,7 +143944,7 @@
         "source_record_id": "ross-28"
       },
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
@@ -162717,7 +162717,7 @@
       },
       "cns5Id": "2636",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
@@ -166277,7 +166277,7 @@
   "reviewedComponentPropertiesSha256": "31eecf2eca90f0d17c11254a4e37fb3d70e5a1e2a57ec5db12731e069d48a261",
   "reviewedMembershipExclusionsSha256": "bf4583b1c92b22aa3086824ab69ffb6a7d75b86d72b65d45c648c18cffe3336f",
   "schemaVersion": 1,
-  "sharedEnrichmentManifestSha256": "2bc440eadc49625e49b39da12dbcae4dbc014c05e90ed3c968e299ca5a439cf8",
+  "sharedEnrichmentManifestSha256": "9fdc17c3dea63d4951a9e9654ba476ad39cc0977e0fbd8561976e81d983f80fb",
   "sourceManifestSha256": "61fbe62f6f4254e5e0b4a1ce1d57036874c47a0b6c8d8adb9b266a535423483d",
   "sources": [
     {

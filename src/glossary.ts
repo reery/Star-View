@@ -1,4 +1,5 @@
 import { ChevronUp, createElement } from 'lucide'
+import { initializeSideSwipe } from './card-swipe'
 import { GLOSSARY_GROUPS, GLOSSARY_TERMS, linkGlossaryTerms, loadGlossaryArticles, searchGlossary, type GlossaryArticle, type GlossaryFigure, type GlossaryTerm, type GlossaryWidget, wiki } from './glossary-index'
 import type { WidgetMount } from './glossary-widget'
 import { clearLoadRecovery, loadWithRecovery } from './load-recovery'
@@ -57,7 +58,12 @@ export const GLOSSARY_TOOLS = {
   'graph:metallicity': graph('Metallicity'),
   'graph:apparent-magnitude': graph('Apparent magnitude'),
   'graph:absolute-magnitude': graph('Absolute magnitude'),
+  'paint:proper-motion': paint('proper motion'),
   'paint:radial-velocity': paint('radial velocity'),
+  'paint:space-speed': paint('total speed'),
+  'paint:co-moving': paint('how they move with the selected object'),
+  'paint:angular-diameter': paint('angular diameter'),
+  'paint:main-sequence-height': paint('height above the main sequence'),
   'paint:motion-direction': paint('motion direction'),
   'paint:mass': paint('mass'),
   'paint:radius': paint('radius'),
@@ -314,6 +320,11 @@ export function initializeGlossary(signal: AbortSignal, openTool: (tool: Glossar
     if (phone.matches) back.focus({ preventScroll: true })
   }
 
+  function returnToArticle(): void {
+    setReading(true)
+    back.focus({ preventScroll: true })
+  }
+
   function chooseFromList(term: GlossaryTerm): void {
     trail.length = 0
     openTerm(term)
@@ -372,10 +383,20 @@ export function initializeGlossary(signal: AbortSignal, openTool: (tool: Glossar
   }, { signal })
   // An inert article passes its taps to the body: tapping the part that peeks past the list returns to it.
   body.addEventListener('click', (event) => {
-    if (event.target !== body || !phone.matches || body.hasAttribute('data-reading')) return
-    setReading(true)
-    back.focus({ preventScroll: true })
+    if (event.target === body && phone.matches && !body.hasAttribute('data-reading')) returnToArticle()
   }, { signal })
+  // Right goes back where the back button shows, and otherwise pulls out the sidebar; left puts it away, or on phones returns to the article.
+  initializeSideSwipe(body, (direction) => {
+    const reading = body.hasAttribute('data-reading')
+    const expanded = sidebar.getAttribute('aria-expanded') === 'true'
+    if (phone.matches) {
+      if (direction > 0 && reading) back.click()
+      else if (direction < 0 && !reading) returnToArticle()
+    } else if (direction > 0) {
+      if (trail.length) back.click()
+      else if (!expanded) sidebar.click()
+    } else if (expanded) sidebar.click()
+  }, signal)
   phone.addEventListener('change', syncInert, { signal })
 
   renderOverview()

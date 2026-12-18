@@ -1,0 +1,2 @@
+-- Gaia DR4 rows of 128 Car A, Ca and Cb (WDS J09173-6841). Retrieved 2026-12-18 from https://gea.esac.esa.int/tap-server/tap/sync, CSV.
+SELECT source_id, ref_epoch, ra, dec, parallax, parallax_error, pmra, pmdec, ruwe, astrometry_origin, unreliable_astrometry, tentative_parallax_bias, phot_g_mean_mag, winning_source_id_astro FROM gaiadr4.gaia_source WHERE source_id IN (5222956488533801728,5222956484236828800,5222956488533800576)

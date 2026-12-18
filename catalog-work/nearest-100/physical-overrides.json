@@ -1399,7 +1399,14 @@
             "tabulated in Silverstein et al. 2025 arXiv preprint"
           ]
         }
-      ]
+      ],
+      "photometry": {
+        "johnson_v": 14.06,
+        "uncertainty": null,
+        "reference": "1997yCat.2168....0M:G 9-38 component 1",
+        "source_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/II/168",
+        "scope": "Resolved photoelectric Johnson V of EI Cnc A. Mermilliod (1997) homogeneous photoelectric UBV means, G 9-38 (LID +980009038): component 1 V 14.06, component 2 V 14.92, combined 13.72. Component 1 is A, the brighter Gaia source (G 11.98 against 12.49). The compiled LSPM V values (13.93 and 13.75) are photographic estimates and are not used."
+      }
     },
     {
       "starViewId": "10pc-0114",
@@ -1433,7 +1440,98 @@
             "tabulated in Silverstein et al. 2025 arXiv preprint"
           ]
         }
-      ]
+      ],
+      "photometry": {
+        "johnson_v": 14.92,
+        "uncertainty": null,
+        "reference": "1997yCat.2168....0M:G 9-38 component 2",
+        "source_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/II/168",
+        "scope": "Resolved photoelectric Johnson V of EI Cnc B. Mermilliod (1997) homogeneous photoelectric UBV means, G 9-38 (LID +980009038): component 1 V 14.06, component 2 V 14.92, combined 13.72. Component 1 is A, the brighter Gaia source (G 11.98 against 12.49). The compiled LSPM V values (13.93 and 13.75) are photographic estimates and are not used."
+      }
+    },
+    {
+      "starViewId": "10pc-0056",
+      "expectedName": "Teegarden's Star",
+      "gaiaDr3Id": null,
+      "photometry": {
+        "johnson_v": 15.14,
+        "uncertainty": null,
+        "reference": "2024AJ....167..196K: V in SIMBAD, retrieved 2026-12-18",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/2024AJ....167..196K/abstract",
+        "scope": "Johnson V of the single star Teegarden's Star. Checked against the Gaia DR3 G and BP-RP through the mean dwarf G-V (catalog-work/gaia-dr4/stellar-v.py calibration): 15.02, within that red bin's 0.17 mag scatter."
+      }
+    },
+    {
+      "starViewId": "10pc-0033",
+      "expectedName": "HD 173739",
+      "gaiaDr3Id": null,
+      "photometry": {
+        "johnson_v": 8.93,
+        "uncertainty": 0.02,
+        "reference": "2002A&A...384..180F: V in SIMBAD, retrieved 2026-12-18",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/2002A%26A...384..180F/abstract",
+        "scope": "Resolved Tycho double-star Johnson V of GJ 725 A, 13 arcsec from B. Checked against the Gaia DR3 G and BP-RP through the mean dwarf G-V (catalog-work/gaia-dr4/stellar-v.py calibration): 8.93."
+      }
+    },
+    {
+      "starViewId": "10pc-0034",
+      "expectedName": "HD 173740",
+      "gaiaDr3Id": null,
+      "photometry": {
+        "johnson_v": 9.78,
+        "uncertainty": 0.03,
+        "reference": "2002A&A...384..180F: V in SIMBAD, retrieved 2026-12-18",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/2002A%26A...384..180F/abstract",
+        "scope": "Resolved Tycho double-star Johnson V of GJ 725 B, 13 arcsec from A. Checked against the Gaia DR3 G and BP-RP through the mean dwarf G-V (catalog-work/gaia-dr4/stellar-v.py calibration): 9.71."
+      }
+    },
+    {
+      "starViewId": "10pc-0035",
+      "expectedName": "GX And",
+      "gaiaDr3Id": null,
+      "photometry": {
+        "johnson_v": 8.14,
+        "uncertainty": 0.01,
+        "reference": "2002A&A...384..180F: V in SIMBAD, retrieved 2026-12-18",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/2002A%26A...384..180F/abstract",
+        "scope": "Resolved Tycho double-star Johnson V of GX And (GJ 15 A), 35 arcsec from GQ And. Checked against the Gaia DR3 G and BP-RP through the mean dwarf G-V (catalog-work/gaia-dr4/stellar-v.py calibration): 8.11."
+      }
+    },
+    {
+      "starViewId": "10pc-0038",
+      "expectedName": "GQ And",
+      "gaiaDr3Id": null,
+      "photometry": {
+        "johnson_v": 11.04,
+        "uncertainty": null,
+        "reference": "2009ApJ...704..975J: V in SIMBAD, retrieved 2026-12-18",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/2009ApJ...704..975J/abstract",
+        "scope": "Johnson V of GQ And (GJ 15 B), 35 arcsec from GX And. Checked against the Gaia DR3 G and BP-RP through the mean dwarf G-V (catalog-work/gaia-dr4/stellar-v.py calibration): 11.01."
+      }
+    },
+    {
+      "starViewId": "10pc-0063",
+      "expectedName": "SCR J1845-6357 A",
+      "gaiaDr3Id": null,
+      "photometry": {
+        "johnson_v": 17.4,
+        "uncertainty": null,
+        "reference": "2011AJ....141...21W: V in SIMBAD, retrieved 2026-12-18",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/2011AJ....141...21W/abstract",
+        "scope": "RECONS CCD Johnson V of SCR J1845-6357; the T6 companion 1.1 arcsec away adds no measurable V light. Too red for the Gaia colour check."
+      }
+    },
+    {
+      "starViewId": "10pc-0128",
+      "expectedName": "Stein 2051 A",
+      "gaiaDr3Id": null,
+      "photometry": {
+        "johnson_v": 11.11,
+        "uncertainty": 0.04,
+        "reference": "Gaia DR4 470826482637310080 G and BP-RP; Pecaut & Mamajek mean dwarf G-V, version 2022.04.16",
+        "source_url": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+        "scope": "Johnson V of Stein 2051 A from its own unblended Gaia DR4 source: G = 9.735 minus the mean dwarf G-V at BP-RP = 2.905. The colour method matches 637 compiled V values in this colour range (median offset -0.004 mag, robust scatter 0.041 mag). Replaces no shipped value: the compiled SIMBAD V of 10.98 (APASS) is 0.13 mag brighter, as the white dwarf Stein 2051 B, 10 arcsec away, can fall in its aperture."
+      }
     }
   ]
 }
