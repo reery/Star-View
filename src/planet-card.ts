@@ -7,7 +7,7 @@ import { smallBodyMedia } from './small-body-media'
 import { magnitudeNumber, NAKED_EYE_MAGNITUDE } from './magnitude-card'
 import { extrasolarOrbitalSpecs } from './exoplanet-properties'
 import index from './data/generated/startup-index.json'
-import { disposePlanetGlobe, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe } from './planet-globe'
+import { disposePlanetGlobe, planetGlobeCreditLine, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe } from './planet-globe'
 import { ArrowDownToLine, ArrowUpRight, Atom, Box, Diameter, Earth, Eye, Orbit, Radius, ScanLine, Sun, Thermometer, Weight, createElement, type IconNode } from 'lucide'
 
 const primarySpecIds = ['mean-diameter', 'mean-radius', 'mass', 'volume', 'mean-density', 'surface-gravity',
@@ -281,6 +281,7 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
     photograph.decoding = 'async'
     globe.after(photograph)
   }
+  const mediaCredit = card.querySelector<HTMLElement>('#planet-media-credit')!
   const photo = planetHasGlobe(planet.id) ? undefined : smallBodyMedia[planet.id]
   photograph.hidden = !photo
   globe.hidden = Boolean(photo)
@@ -292,6 +293,7 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
   const addEarth = card.querySelector<HTMLButtonElement>('#planet-add-earth')!
   const globeAvailable = !photo && renderPlanetGlobe(globe, planet.id)
   if (photo) resetPlanetGlobe(globe)
+  mediaCredit.textContent = photo ? photo.caption.split(' · ')[0]! : planetGlobeCreditLine(planet.id)
   globe.parentElement!.hidden = !photo && !globeAvailable
   globe.parentElement!.dataset.mediaType = photo ? 'photograph' : 'globe'
   addEarth.hidden = extrasolar || !globeAvailable
@@ -302,6 +304,7 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
   addEarth.onclick = () => {
     const comparing = addEarth.getAttribute('aria-pressed') !== 'true'
     renderPlanetGlobe(globe, planet.id, comparing)
+    mediaCredit.textContent = `${planetGlobeCreditLine(planet.id)}${comparing ? ` · Earth: ${planetGlobeCreditLine('earth')}` : ''}`
     addEarth.setAttribute('aria-label', comparing ? 'Remove Earth' : 'Add Earth')
     addEarth.title = comparing ? 'Remove Earth from size comparison' : 'Add Earth for size comparison'
     addEarth.setAttribute('aria-pressed', String(comparing))

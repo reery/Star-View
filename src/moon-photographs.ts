@@ -63,7 +63,7 @@ export const moonPhotographs: Readonly<Record<string, MoonPhotograph>> = {
   hyperion: {
     image: hyperionPhoto,
     description: 'Cassini natural-color mosaic of Hyperion’s irregular outline and sponge-like, deeply cratered surface.',
-    credit: 'NASA / JPL / Space Science Institute · Cassini, 2005; six-image composition by Gordan Ugarkovic, featured by NASA APOD May 14, 2018 as “Saturn’s Hyperion in Natural Color”. CC BY-NC-SA 2.0 (https://creativecommons.org/licenses/by-nc-sa/2.0/). Complete published composition retained at card resolution; approximate natural color, with only the photographed terrain shown.',
+    credit: 'NASA / JPL / Space Science Institute / Gordan Ugarkovic · Cassini, 2005; six-image composition by Gordan Ugarkovic, featured by NASA APOD May 14, 2018 as “Saturn’s Hyperion in Natural Color”. CC BY-NC-SA 2.0 (https://creativecommons.org/licenses/by-nc-sa/2.0/). Complete published composition retained at card resolution; approximate natural color, with only the photographed terrain shown.',
   },
   metis: {
     image: metisPhoto,

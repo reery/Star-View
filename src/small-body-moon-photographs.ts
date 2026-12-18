@@ -19,7 +19,7 @@ const newHorizonsCredit = 'NASA / JHUAPL / SwRI · New Horizons, July 2015. Indi
 const systems: Readonly<Record<string, string>> = { eris, haumea, makemake, gonggong, quaoar, orcus, salacia, chiminigagua, achlys }
 export const smallBodyMoonPhotographs: Readonly<Record<string, Photograph>> = {
   charon: { image: charon, description: 'Charon in approximate natural color, showing its dark reddish north polar region and pale fractured surface.',
-    credit: 'NASA / JHUAPL / SwRI / Alex Parker. New Horizons MVIC, July 14, 2015; refined natural-color calibration released in 2018. https://science.nasa.gov/resource/true-colors-of-charon/ . Public domain; reduced to 344 px.' },
+    credit: 'NASA / JHUAPL / SwRI / Alex Parker · New Horizons MVIC, July 14, 2015; refined natural-color calibration released in 2018. https://science.nasa.gov/resource/true-colors-of-charon/ . Public domain; reduced to 344 px.' },
   ...Object.fromEntries(Object.entries({ styx, nix, kerberos, hydra }).map(([id, image]) => [id, {
     image, description: `New Horizons monochrome observation of ${id[0]!.toUpperCase()}${id.slice(1)}; its irregular outline is shown at the spacecraft’s available resolution.`, credit: newHorizonsCredit,
   }])),

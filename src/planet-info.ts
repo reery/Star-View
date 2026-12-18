@@ -22,7 +22,7 @@ const mercuryInfo: PlanetInfo = {
     width: 1040,
     height: 1040,
     alt: 'The entire disk of Mercury against black space, with a subtly grey-brown cratered surface and bright impact rays.',
-    caption: 'NASA / MESSENGER · natural-color composite',
+    caption: 'NASA / Johns Hopkins University Applied Physics Laboratory / Arizona State University / Carnegie Institution of Washington · MESSENGER · natural-color composite',
     credit: 'NASA / Johns Hopkins University Applied Physics Laboratory / Arizona State University / Carnegie Institution of Washington. October 6, 2008. Visible-light filters approximate natural color.',
     source: {
       title: 'NASA: Mercury’s “True” Color is in the Eye of the Beholder (PIA11364)',
@@ -57,7 +57,7 @@ const mercuryInfo: PlanetInfo = {
         width: 1080,
         height: 596,
         alt: 'A MESSENGER monochrome close-up of a 90 km crater, with bright hollows across its floor and central peaks.',
-        caption: 'Bright hollows · 90 km crater · NASA / MESSENGER',
+        caption: 'NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington · MESSENGER · bright hollows · 90 km crater',
         credit: 'NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington. January 26, 2012. Monochrome Narrow Angle Camera image.',
         source: {
           title: 'NASA: Hollows, Hollows, Hollows (PIA15372)',
@@ -143,7 +143,7 @@ const venusInfo: PlanetInfo = {
     width: 1000,
     height: 1024,
     alt: 'A nearly featureless, ivory-white Venus wrapped in opaque clouds, with a shaded left limb, against black space. The original camera frame clips part of the left edge.',
-    caption: 'NASA / MESSENGER / G. Ugarkovic · natural color',
+    caption: 'NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington; color composite by Gordan Ugarkovic · MESSENGER · natural color',
     credit: 'NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington; color composite by Gordan Ugarkovic. June 5, 2007. Red, green and blue visible-light filters approximate natural color. Original frame, unmodified. CC BY-NC-ND 3.0.',
     source: {
       title: 'The Planetary Society: Venus in natural color from MESSENGER; image by Gordan Ugarkovic, CC BY-NC-ND 3.0',
@@ -285,7 +285,7 @@ const earthInfo: PlanetInfo = {
     width: 1041,
     height: 1041,
     alt: 'The fully illuminated Earth against black space, showing Africa, Arabia, Madagascar and Antarctica amid blue oceans and white clouds.',
-    caption: 'NASA / Apollo 17 · Blue Marble · 1972',
+    caption: 'NASA / Johnson Space Center / Apollo 17 crew · Blue Marble · 1972',
     credit: 'NASA / Johnson Space Center / Apollo 17 crew. December 7, 1972. Hasselblad color photograph AS17-148-22727, taken during the journey to the Moon. NASA’s published scan, unmodified; not the later satellite-derived Blue Marble composite.',
     source: {
       title: 'NASA: Apollo 17 Blue Marble photograph (AS17-148-22727)',
@@ -531,7 +531,7 @@ const jupiterInfo: PlanetInfo = {
     width: 1080,
     height: 1350,
     alt: 'A partly illuminated Jupiter against black space, with cream and reddish-brown cloud bands, white storm ovals and the Great Red Spot; the right limb fades into shadow.',
-    caption: 'NASA / JPL / SSI · Cassini true-color mosaic',
+    caption: 'NASA / JPL / Space Science Institute · Cassini true-color mosaic',
     credit: 'NASA / JPL / Space Science Institute. Cassini narrow-angle camera, December 29, 2000 (PIA04866). A mosaic of 27 red-, green- and blue-filter images approximating the human-eye view; not a single exposure.',
     source: {
       title: 'NASA / JPL: Cassini Jupiter Portrait (PIA04866)',
@@ -645,7 +645,7 @@ const saturnInfo: PlanetInfo = {
   image: {
     src: saturnNaturalColor, width: 1080, height: 559,
     alt: 'Saturn against black space, with soft gold cloud bands, its north pole facing the viewer and broad pale rings crossed by the planet’s shadow.',
-    caption: 'NASA / JPL / SSI · Cassini natural-color view',
+    caption: 'NASA / JPL-Caltech / Space Science Institute · Cassini natural-color view',
     credit: 'NASA / JPL-Caltech / Space Science Institute. Cassini wide-angle camera, October 28, 2016 (PIA21345). Red-, green- and blue-filter images combined into a natural-color view, looking about 25° above the ring plane. Full published frame, unmodified.',
     source: { title: 'NASA: So Far from Home (PIA21345)', url: 'https://science.nasa.gov/photojournal/so-far-from-home/' },
   },
