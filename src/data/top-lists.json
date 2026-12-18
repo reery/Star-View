@@ -8232,6 +8232,516 @@
      ]
     }
    ]
+  },
+  {
+   "id": "galaxies",
+   "title": "Galaxies",
+   "description": "Every galaxy in Star View, from the Milky Way and its satellites to the spirals and starbursts beyond the Local Group, nearest first.",
+   "metric": "Diameter",
+   "unit": "distance",
+   "order": "distance",
+   "columns": [
+    "Classification",
+    "Absolute magnitude (V)"
+   ],
+   "method": "From Star View’s galaxy overlay, nearest first; the Milky Way’s distance is that of its center. Diameter is the optical extent, or the half-light diameter for faint dwarf galaxies without a clear edge. Absolute magnitudes are integrated V magnitudes from the Local Volume Database, the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
+   "entries": [
+    {
+     "name": "Milky Way",
+     "value": 26800,
+     "distance_pc": 8277.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−21.51"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "galaxies",
+      "id": "milky-way",
+      "designation": null
+     }
+    },
+    {
+     "name": "Segue 1",
+     "value": 50,
+     "distance_pc": 22910.0,
+     "fields": [
+      "Ultra-faint dwarf galaxy",
+      "−1.30"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "segue-1",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sagittarius Dwarf Galaxy",
+     "value": 5250,
+     "distance_pc": 26300.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−13.50"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sagittarius-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Reticulum II",
+     "value": 120,
+     "distance_pc": 31620.0,
+     "fields": [
+      "Ultra-faint dwarf galaxy",
+      "−3.10"
+     ],
+     "constellation": "Reticulum",
+     "object": {
+      "catalog": "galaxies",
+      "id": "reticulum-ii",
+      "designation": null
+     }
+    },
+    {
+     "name": "Large Magellanic Cloud",
+     "value": 9330,
+     "distance_pc": 49590.0,
+     "fields": [
+      "Barred Magellanic spiral galaxy",
+      "−18.08"
+     ],
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "galaxies",
+      "id": "large-magellanic-cloud",
+      "designation": null
+     }
+    },
+    {
+     "name": "Small Magellanic Cloud",
+     "value": 5820,
+     "distance_pc": 62440.0,
+     "fields": [
+      "Barred dwarf irregular galaxy",
+      "−16.79"
+     ],
+     "constellation": "Tucana",
+     "object": {
+      "catalog": "galaxies",
+      "id": "small-magellanic-cloud",
+      "designation": null
+     }
+    },
+    {
+     "name": "Ursa Minor Dwarf Galaxy",
+     "value": 750,
+     "distance_pc": 70150.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−8.86"
+     ],
+     "constellation": "Ursa Minor",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ursa-minor-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Draco Dwarf Galaxy",
+     "value": 510,
+     "distance_pc": 81550.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−8.87"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "galaxies",
+      "id": "draco-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sculptor Dwarf Galaxy",
+     "value": 550,
+     "distance_pc": 83950.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−10.77"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sculptor-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sextans Dwarf Galaxy",
+     "value": 1140,
+     "distance_pc": 85900.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−8.72"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sextans-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Carina Dwarf Galaxy",
+     "value": 620,
+     "distance_pc": 105600.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−9.43"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "galaxies",
+      "id": "carina-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Fornax Dwarf Galaxy",
+     "value": 1650,
+     "distance_pc": 142600.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−13.39"
+     ],
+     "constellation": "Fornax",
+     "object": {
+      "catalog": "galaxies",
+      "id": "fornax-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Leo II Dwarf Galaxy",
+     "value": 310,
+     "distance_pc": 208900.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−9.48"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "leo-ii-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Leo I Dwarf Galaxy",
+     "value": 550,
+     "distance_pc": 258200.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−11.82"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "leo-i-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Leo T",
+     "value": 330,
+     "distance_pc": 413000.0,
+     "fields": [
+      "Transition dwarf galaxy",
+      "−7.98"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "leo-t",
+      "designation": null
+     }
+    },
+    {
+     "name": "Barnard’s Galaxy",
+     "value": 2880,
+     "distance_pc": 570200.0,
+     "fields": [
+      "Barred dwarf irregular galaxy",
+      "−15.68"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "galaxies",
+      "id": "barnards-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 185",
+     "value": 2210,
+     "distance_pc": 648600.0,
+     "fields": [
+      "Dwarf elliptical galaxy",
+      "−15.60"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-185",
+      "designation": null
+     }
+    },
+    {
+     "name": "IC 1613",
+     "value": 3900,
+     "distance_pc": 731100.0,
+     "fields": [
+      "Dwarf irregular galaxy",
+      "−15.12"
+     ],
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ic-1613",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 147",
+     "value": 2820,
+     "distance_pc": 734500.0,
+     "fields": [
+      "Dwarf elliptical galaxy",
+      "−16.57"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-147",
+      "designation": null
+     }
+    },
+    {
+     "name": "Andromeda Galaxy",
+     "value": 42070,
+     "distance_pc": 761000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−21.20"
+     ],
+     "constellation": "Andromeda",
+     "object": {
+      "catalog": "galaxies",
+      "id": "andromeda-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "IC 10",
+     "value": 1510,
+     "distance_pc": 769100.0,
+     "fields": [
+      "Dwarf starburst galaxy",
+      "−14.93"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ic-10",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 32",
+     "value": 1960,
+     "distance_pc": 772700.0,
+     "fields": [
+      "Compact elliptical galaxy",
+      "−16.34"
+     ],
+     "constellation": "Andromeda",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-32",
+      "designation": null
+     }
+    },
+    {
+     "name": "Leo A",
+     "value": 1070,
+     "distance_pc": 798000.0,
+     "fields": [
+      "Dwarf irregular galaxy",
+      "−12.11"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "leo-a",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 110",
+     "value": 5320,
+     "distance_pc": 835600.0,
+     "fields": [
+      "Dwarf elliptical galaxy",
+      "−16.51"
+     ],
+     "constellation": "Andromeda",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-110",
+      "designation": null
+     }
+    },
+    {
+     "name": "Triangulum Galaxy",
+     "value": 17300,
+     "distance_pc": 840000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−18.97"
+     ],
+     "constellation": "Triangulum",
+     "object": {
+      "catalog": "galaxies",
+      "id": "triangulum-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Wolf–Lundmark–Melotte",
+     "value": 2360,
+     "distance_pc": 989500.0,
+     "fields": [
+      "Dwarf irregular galaxy",
+      "−14.38"
+     ],
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "wlm",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 55",
+     "value": 16780,
+     "distance_pc": 1932000.0,
+     "fields": [
+      "Magellanic barred galaxy",
+      "−18.53"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-55",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 300",
+     "value": 11800,
+     "distance_pc": 2089000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−18.50"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-300",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1569",
+     "value": 3630,
+     "distance_pc": 3192000.0,
+     "fields": [
+      "Dwarf starburst galaxy",
+      "−18.50"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1569",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sculptor Galaxy",
+     "value": 27020,
+     "distance_pc": 3467000.0,
+     "fields": [
+      "Barred starburst spiral galaxy",
+      "−20.59"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sculptor-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 82",
+     "value": 11560,
+     "distance_pc": 3614000.0,
+     "fields": [
+      "Starburst galaxy",
+      "−19.99"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-82",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 81",
+     "value": 22740,
+     "distance_pc": 3614000.0,
+     "fields": [
+      "Grand-design spiral galaxy",
+      "−20.85"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-81",
+      "designation": null
+     }
+    },
+    {
+     "name": "Centaurus A",
+     "value": 27710,
+     "distance_pc": 3681000.0,
+     "fields": [
+      "Active peculiar elliptical galaxy",
+      "−21.05"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "centaurus-a",
+      "designation": null
+     }
+    }
+   ]
   }
  ]
 }

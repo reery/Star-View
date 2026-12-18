@@ -343,7 +343,8 @@ def build():
 
     # Keep Specs in step with reviewed Info articles. Exact matches and explicit reviews take precedence.
     reviewed = json.loads((WORK / "reviewed-wikipedia.json").read_text())["objects"]
-    articles = json.loads((ROOT / "src/data/nebula-info.json").read_text())["articles"]
+    articles = {**json.loads((ROOT / "src/data/nebula-info.json").read_text())["articles"],
+                **json.loads((ROOT / "src/data/galaxy-info.json").read_text())["articles"]}
     for identifier, article in articles.items():
         url = article.get("wikipedia") or article.get("source", {}).get("url", "")
         match = re.fullmatch(r"https://(en|it|de)\.wikipedia\.org/wiki/([^?]+)", url)

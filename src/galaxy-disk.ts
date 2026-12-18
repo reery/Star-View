@@ -1,4 +1,4 @@
-import { BackSide, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderTarget, type Camera, type WebGLRenderer } from 'three'
+import { BackSide, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type Camera, type Object3D, type WebGLRenderer } from 'three'
 import type { StarColorMode } from './astronomy'
 import { nebulaVolumeNoise, nebulaVolumeTextures, noiseTexture } from './nebula-layer'
 import type { GalaxyComponent } from './galaxy-layer'
@@ -10,8 +10,10 @@ export type DiskProfiles = Record<WavelengthBandId, {
 
 export interface DiskAppearance {
   sizePc: [number, number, number]
+  /** Parsecs per shader unit. Defaults to a kiloparsec. */
+  unitPc?: number
   profiles: DiskProfiles
-  /** GLSL in disk coordinates (kpc), supplying light and transmission. */
+  /** GLSL in disk coordinates, supplying light and transmission. */
   shader: string
   /** GLSL functions the shader calls. */
   functions?: string
@@ -29,7 +31,7 @@ export interface DiskAppearance {
   tone?: string
   /** Supplies the shader with the nebulae's three-dimensional noise. */
   volume?: boolean
-  /** A disk's extent in kpc. Its functions supply gasAt and starsAt, whose sums along the ray the shader receives. */
+  /** A disk’s extent in shader units. Its functions supply gasAt and starsAt, whose sums along the ray the shader receives. */
   layers?: { radius: number; gas: number; stars: number; step: number }
 }
 
@@ -52,7 +54,7 @@ export const diskRay = (radius: number) => `
 // moves past, over and through them. Grazing rays take longer steps; patterns
 // narrower than a step blend into their average instead of breaking up.
 const layerFunctions = ({ radius, gas, stars, step }: NonNullable<DiskAppearance['layers']>) => `
-      const int GAS_STEPS = 12;
+      const int GAS_STEPS = 20;
       const int STAR_STEPS = 6;
       float footprint = 0., stretch = 0.;
       float noiseAt(vec2 p, float frequency) {
@@ -178,11 +180,12 @@ export function acquireGalaxyNoise() {
 // starlight and emits in FIR.
 export function createGalaxyDisk(
   sky: [Vector3, Vector3, Vector3], diskToSky: Matrix4, mode: StarColorMode,
-  { sizePc, profiles, shader, functions = '', uniforms: extra, volume = false, contents, linear = false, tone = '', layers }: DiskAppearance,
+  { sizePc, unitPc = 1000, profiles, shader, functions = '', uniforms: extra, volume = false, contents, linear = false, tone = '', layers }: DiskAppearance,
 ): GalaxyComponent & { uniforms: Record<string, { value: unknown }>; tone: string; prepare?: ReturnType<NonNullable<DiskAppearance['contents']>>['prepare'] } {
   const volumes = volume ? acquireGalaxyNoise() : undefined
   const uniforms = {
     ...extra,
+    unitsPerPc: { value: 1 / unitPc },
     volumeMap: { value: volumes?.volumeMap },
     packedMap: { value: volumes?.packedMap },
     diskToSky: { value: new Matrix3().setFromMatrix4(diskToSky) },
@@ -202,11 +205,12 @@ export function createGalaxyDisk(
   const material = new ShaderMaterial({
     uniforms, side: BackSide, transparent: true, ...(linear && { blending: NoBlending }), premultipliedAlpha: true, depthWrite: false, toneMapped: false,
     vertexShader: `
+      uniform float unitsPerPc;
       varying vec3 eye;
       varying vec3 ray;
       void main() {
-        eye = -modelViewMatrix[3].xyz * mat3(modelViewMatrix) * .001;
-        ray = position * .001 - eye;
+        eye = -modelViewMatrix[3].xyz * mat3(modelViewMatrix) * unitsPerPc;
+        ray = position * unitsPerPc - eye;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
       }
     `,
@@ -286,16 +290,57 @@ export interface OffscreenGalaxy extends GalaxyComponent {
 // a quarter of them, and none at all while the camera rests.
 // Larger displays magnify the glow a little more instead of taking longer.
 const MOST_PIXELS = 1.2e6
+
+/** A half-resolution target redrawn only when the view, its size or what it holds changed since the last frame. */
+function halfResolutionTarget(clearAlpha: number) {
+  const target = new WebGLRenderTarget(1, 1, { type: clearAlpha ? HalfFloatType : UnsignedByteType, depthBuffer: false })
+  const size = new Vector2(), clearColor = new Color()
+  const drawnWorld = new Matrix4(), drawnProjection = new Matrix4()
+  let current = false
+  return {
+    texture: target.texture,
+    invalidate() { current = false },
+    /** Draws the scene unless the last drawing still holds; `before` runs only when it draws. */
+    draw(renderer: WebGLRenderer, camera: Camera, scene: Scene, before?: () => void): void {
+      renderer.getDrawingBufferSize(size)
+      size.multiplyScalar(Math.min(0.5, Math.sqrt(MOST_PIXELS / (size.x * size.y)))).ceil()
+      if (current && target.width === size.x && target.height === size.y
+        && drawnWorld.equals(camera.matrixWorld) && drawnProjection.equals(camera.projectionMatrix)) return
+      target.setSize(size.x, size.y)
+      const previousTarget = renderer.getRenderTarget()
+      renderer.getClearColor(clearColor)
+      const previousAlpha = renderer.getClearAlpha()
+      before?.()
+      const { frame } = renderer.info.render
+      try {
+        renderer.setRenderTarget(target)
+        renderer.setClearColor(0x000000, clearAlpha)
+        renderer.render(scene, camera)
+      } finally {
+        renderer.setClearColor(clearColor, previousAlpha)
+        renderer.setRenderTarget(previousTarget)
+      }
+      // The viewer's compile pass goes through here without drawing.
+      current = renderer.info.render.frame !== frame
+      drawnWorld.copy(camera.matrixWorld)
+      drawnProjection.copy(camera.projectionMatrix)
+    },
+    dispose() { target.dispose() },
+  }
+}
+
+const fullScreen = `
+      varying vec2 at;
+      void main() { at = uv; gl_Position = vec4(position.xy, 0., 1.); }
+    `
+
 export function atHalfResolution(disk: ReturnType<typeof createGalaxyDisk>): OffscreenGalaxy {
-  const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false })
+  const target = halfResolutionTarget(1)
   const scene = new Scene().add(disk.mesh)
   const uniforms = { ...disk.uniforms, glow: { value: target.texture }, opacity: { value: 1 } }
   const mesh = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
     uniforms, transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false, toneMapped: false,
-    vertexShader: `
-      varying vec2 at;
-      void main() { at = uv; gl_Position = vec4(position.xy, 0., 1.); }
-    `,
+    vertexShader: fullScreen,
     fragmentShader: `
       uniform sampler2D glow;
       uniform float opacity, immersed, within, lift;
@@ -317,44 +362,76 @@ export function atHalfResolution(disk: ReturnType<typeof createGalaxyDisk>): Off
     `,
   }))
   mesh.frustumCulled = false
-  const size = new Vector2(), clearColor = new Color()
-  const drawnWorld = new Matrix4(), drawnProjection = new Matrix4()
-  let current = false, lost = false
+  let lost = false
   return {
     mesh,
     setVisible(shown) { mesh.visible = !!shown[0] },
-    setColorMode(mode) { disk.setColorMode(mode); current = false },
-    setBand(band, absorption) { disk.setBand(band, absorption); current = false },
+    setColorMode(mode) { disk.setColorMode(mode); target.invalidate() },
+    setBand(band, absorption) { disk.setBand(band, absorption); target.invalidate() },
     setOpacity(value) { uniforms.opacity.value = value },
-    invalidate() { current = false; lost = true },
+    invalidate() { target.invalidate(); lost = true },
     renderOffscreen(renderer, camera) {
       if (!mesh.visible) return
-      const previousTarget = renderer.getRenderTarget()
-      renderer.getDrawingBufferSize(size)
-      size.multiplyScalar(Math.min(0.5, Math.sqrt(MOST_PIXELS / (size.x * size.y)))).ceil()
-      if (current && target.width === size.x && target.height === size.y
-        && drawnWorld.equals(camera.matrixWorld) && drawnProjection.equals(camera.projectionMatrix)) return
-      target.setSize(size.x, size.y)
-      renderer.getClearColor(clearColor)
-      const clearAlpha = renderer.getClearAlpha()
-      disk.prepare?.(renderer, lost, camera)
-      lost = false
-      const { frame } = renderer.info.render
-      try {
-        renderer.setRenderTarget(target)
-        renderer.setClearColor(0x000000, 1)
-        renderer.render(scene, camera)
-      } finally {
-        renderer.setClearColor(clearColor, clearAlpha)
-        renderer.setRenderTarget(previousTarget)
-      }
-      // The viewer's compile pass goes through here without drawing.
-      current = renderer.info.render.frame !== frame
-      drawnWorld.copy(camera.matrixWorld)
-      drawnProjection.copy(camera.projectionMatrix)
+      target.draw(renderer, camera, scene, () => {
+        disk.prepare?.(renderer, lost, camera)
+        lost = false
+      })
     },
     dispose() {
       disk.dispose()
+      target.dispose()
+      mesh.geometry.dispose()
+      mesh.material.dispose()
+    },
+  }
+}
+
+/**
+ * Draws the one ordinary disk that fills the most of the view at half resolution and lays it over the frame
+ * in that disk's place. Its light is soft, so a quarter of the pixels look the same and cost a quarter as much.
+ */
+export function createCloseDiskPass() {
+  const target = halfResolutionTarget(0)
+  const scene = new Scene()
+  // The disk drew premultiplied light over transparent black, so laying it over the frame gives what drawing it there would.
+  const mesh = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
+    uniforms: { image: { value: target.texture } },
+    transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false, toneMapped: false,
+    vertexShader: fullScreen,
+    fragmentShader: `
+      uniform sampler2D image;
+      varying vec2 at;
+      void main() {
+        vec4 drawn = texture2D(image, at);
+        if (drawn.a <= 0.) discard;
+        gl_FragColor = drawn;
+      }
+    `,
+  }))
+  mesh.frustumCulled = false
+  mesh.visible = false
+  let disk: Object3D | null = null
+  let home: Object3D | null = null
+  /** Moves the disk into the pass, and the one it held back to its own group. */
+  function hold(next: Object3D | null): void {
+    if (next === disk) return
+    if (disk) home?.add(disk)
+    home = next?.parent ?? null
+    disk = next
+    if (next) scene.add(next)
+    target.invalidate()
+  }
+  return {
+    mesh,
+    get disk() { return disk },
+    hold,
+    invalidate: target.invalidate,
+    render(renderer: WebGLRenderer, camera: Camera): void {
+      mesh.visible = !!disk?.visible
+      if (mesh.visible) target.draw(renderer, camera, scene)
+    },
+    dispose(): void {
+      hold(null)
       target.dispose()
       mesh.geometry.dispose()
       mesh.material.dispose()

@@ -29,8 +29,10 @@ function validDetails(value: unknown): value is GalaxyDetails {
   const palette = details.palette as Record<string, unknown> | undefined
   const size = details.angular_size_deg
   const stars = details.star_count
-  const mass = details.total_mass as Record<string, unknown> | undefined
+  const masses = [details.total_mass, details.black_hole_mass] as (Record<string, unknown> | undefined)[]
   const spheroid = details.spheroid as Record<string, unknown> | undefined
+  const population = details.population as Record<string, unknown> | undefined
+  const disk = details.disk as Record<string, unknown> | undefined
   const velocity = details.radial_velocity_kms
   return ['morphology', 'classification', 'distance_method', 'position_source', 'model_note'].every((key) => text(details[key]))
     && finite(details.ra_deg) && (details.ra_deg as number) >= 0 && (details.ra_deg as number) < 360
@@ -41,15 +43,24 @@ function validDetails(value: unknown): value is GalaxyDetails {
     && (stars === null
       ? details.star_count_source === null
       : Array.isArray(stars) && stars.length === 2 && stars.every(positive) && stars[0]! <= stars[1]! && validSource(details.star_count_source))
-    && (mass === undefined || (['value_solar', 'lower_error_solar', 'upper_error_solar'].every((key) => positive(mass[key]))
+    && (details.half_light_diameter === undefined || details.half_light_diameter === true)
+    && masses.every((mass) => mass === undefined || (['value_solar', 'lower_error_solar', 'upper_error_solar'].every((key) => positive(mass[key]))
       && text(mass.scope) && validSource(mass.source)))
+    && (population === undefined || (finite(population.absolute_v) && validSource(population.source)
+      && (population.error_v === null || positive(population.error_v))
+      && (population.half_light_radius_pc === undefined ? population.surface_brightness_v === undefined
+        : positive(population.half_light_radius_pc) && finite(population.surface_brightness_v))
+      && (population.hi_mass_solar === undefined || positive(population.hi_mass_solar))
+      && (population.feh === undefined ? population.feh_error === undefined : finite(population.feh) && positive(population.feh_error))))
+    && (disk === undefined || (spheroid === undefined && finite(disk.position_angle_deg) && disk.position_angle_deg >= 0
+      && disk.position_angle_deg < 180 && finite(disk.inclination_deg) && disk.inclination_deg >= 0 && disk.inclination_deg <= 90))
     && (spheroid === undefined || (positive(spheroid.half_light_radius_pc) && finite(spheroid.surface_brightness_v)
       && finite(spheroid.ellipticity) && (spheroid.ellipticity as number) >= 0 && (spheroid.ellipticity as number) < 1
       && finite(spheroid.position_angle_deg) && (spheroid.position_angle_deg as number) >= 0 && (spheroid.position_angle_deg as number) < 180
       && validSource(spheroid.source)))
     && (velocity === null
       ? details.radial_velocity_error_kms === null && details.radial_velocity_source === null
-      : finite(velocity) && positive(details.radial_velocity_error_kms) && validSource(details.radial_velocity_source))
+      : finite(velocity) && (details.radial_velocity_error_kms === null || positive(details.radial_velocity_error_kms)) && validSource(details.radial_velocity_source))
     && !!palette && color(palette.real) && color(palette.exaggerated)
 }
 

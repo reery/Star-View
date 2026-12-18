@@ -1,15 +1,18 @@
-import { Color, Group, Matrix4, Sphere, Vector3, type Camera, type ColorRepresentation, type Mesh, type Points } from 'three'
+import { Color, Group, Matrix4, PerspectiveCamera, Sphere, Vector3, type Camera, type ColorRepresentation, type Mesh, type Points } from 'three'
 import { galacticToWorld, type StarColorMode } from './astronomy'
 import { ICRS_TO_GALACTIC_ROWS, type GalaxyDetails, type Star } from './catalog-model'
 import { createPuffLayer, gaussian, seededRandom, type NebulaLayer, type PuffInstances, type PuffSource } from './nebula-layer'
 import { andromedaAppearance, M31_ARM, M31_OUTER, M31_PITCH, M31_RING } from './andromeda'
+import { nearbyAppearance, nearbyStructures } from './nearby-galaxies'
 import { dwarfAppearance, dwarfStars } from './dwarf-galaxies'
-import { createGalaxyDisk, type DiskAppearance, type OffscreenGalaxy } from './galaxy-disk'
+import { createCloseDiskPass, createGalaxyDisk, type DiskAppearance, type OffscreenGalaxy } from './galaxy-disk'
 import { lmcAppearance, LMC4, N11, N44, N159, TARANTULA } from './large-magellanic-cloud'
 import { GALACTIC_CENTER } from './milky-way-arms'
+import { distanceFade, resolvedShare } from './milky-way-layer'
 import { NGC346, SMC_REGIONS, smcAppearance, smcDepth } from './small-magellanic-cloud'
 import { M33_ARM, M33_NAMED, M33_PITCH, M33_REGIONS, NGC604, triangulumAppearance } from './triangulum'
 import { GALAXY_BANDS, type WavelengthBandId } from './wavelength-vision'
+import { GALAXY_RING_PX } from './viewer-primitives'
 
 const DEG = Math.PI / 180
 
@@ -36,7 +39,7 @@ export function puffBuffer(count: number, noiseScale: number) {
   }
 }
 
-// The Local Group galaxies near the Milky Way, each generated from its published geometry: the disk's tilt
+// Nearby galaxies, generated in their individual sky frames: the disk's tilt
 // and orientation on the sky, scale lengths, and its best-known features at their measured sky offsets.
 // Puffs are produced in a sky frame centered on the galaxy, in pc: east, north and depth away from the Sun.
 
@@ -343,7 +346,7 @@ const LOCAL_GROUP_MODELS: Record<string, () => GalaxyModel> = {
 // Dwarf spheroidal and dwarf elliptical galaxies: smooth light in the published shape, and the stars telescopes resolve
 // in it. Red giants follow the light; horizontal-branch stars, hot and blue, reach slightly farther out.
 const DWARF_STARS = 5000
-type GalaxyModelSource = Pick<Star, 'id'> & { galaxy: Pick<GalaxyDetails, 'ra_deg' | 'dec_deg' | 'model_radius_pc' | 'palette' | 'spheroid'> }
+type GalaxyModelSource = Pick<Star, 'id'> & { galaxy: Pick<GalaxyDetails, 'ra_deg' | 'dec_deg' | 'model_radius_pc' | 'distance_pc' | 'palette' | 'spheroid' | 'disk'> }
 
 function dwarfModel(galaxy: GalaxyModelSource): GalaxyModel {
   const { half_light_radius_pc: halfLight } = galaxy.galaxy.spheroid!
@@ -387,7 +390,110 @@ function dwarfModel(galaxy: GalaxyModelSource): GalaxyModel {
   }
 }
 
+function nearbyModel(id: string, radius: number, distance: number, disk: NonNullable<GalaxyDetails['disk']>): GalaxyModel {
+  const windRed = color('#e8502e')
+  const shape = nearbyStructures[id]!
+  const { pitch, scatter = .2, bar, regions, burst = 0, wind = 0, shells = 0, ionized = 1, jet } = shape
+  const frame = tiltedDisk(disk.inclination_deg, disk.position_angle_deg, disk.position_angle_deg + 90)
+  const appearance = nearbyAppearance(id, radius, shape)
+  const blue = color('#cee2ff'), vividBlue = color('#8fbaff')
+  const red = color('#ff8c9c'), vividRed = color('#ff2f49'), warm = color('#fff0d9')
+  // Telescopes resolve the brightest stars of the nearest galaxies into a fine grain;
+  // farther out the same stars merge into the smooth light.
+  const grain = Math.min(1, Math.max(.2, 9e5 / distance))
+  // Each streamline keeps its own bend and reach along its full length.
+  const streams = fixedPlaces(0x505 + radius, wind ? 120 : 0, (random) => ({
+    angle: 2 * Math.PI * random(), flare: .3 + .4 * random(),
+    bend: .18 * gaussian(random), reach: .12 + .5 * random(),
+  }))
+  // Arcs of shells blown by the starburst: a center, radius, axis and the part of the circle that shows.
+  const loops = fixedPlaces(0x5e1 + radius, shells ? 46 : 0, (random) => {
+    const tilt = Math.acos(2 * random() - 1), turn = 2 * Math.PI * random()
+    return {
+      center: [.15 * gaussian(random), .1 * gaussian(random), .1 * gaussian(random)] as Vec3, size: .12 + .3 * random() ** 1.5,
+      axis: [Math.sin(tilt) * Math.cos(turn), Math.sin(tilt) * Math.sin(turn), Math.cos(tilt)] as Vec3,
+      start: 2 * Math.PI * random(), arc: 1 + 2.6 * random(),
+    }
+  })
+  // Young complexes: in spirals along the arms, loosening outward; in irregulars scattered
+  // through the body. H II regions gather in the named complexes, as in the photographs.
+  const associations = fixedPlaces(0x711 + radius, pitch ? 240 : 96, (random) => {
+    if (regions.length && random() < (pitch ? .045 : .38)) return { at: pickOne(random, regions), named: true }
+    // Starburst spirals form stars from the nucleus out; irregular starbursts are concentrated toward the center.
+    const r = pitch ? .14 + .8 * random() ** (burst ? 1 : .5) : (.11 + .82 * random()) / (1 + burst)
+    const theta = pitch ? -Math.log(r / .6) / pitch + (random() < .5 ? 0 : Math.PI) + scatter * (.4 + r) * gaussian(random) : 2 * Math.PI * random()
+    return { at: [r * Math.cos(theta), bar * r * Math.sin(theta)] as [number, number], named: false }
+  })
+  return {
+    emission: wind ? 18_000 : pitch || jet ? 12_000 : 7600, dust: 0, featurePc: radius * .026,
+    disk: { frame, appearance },
+    lit: (band) => band !== 'gamma' || !!jet,
+    sampleEmission(random, band) {
+      const { field, knots } = appearance.profiles[band]
+      const at = (u: number, v: number, w: number) => frame.toSky(radius * u, radius * v, radius * w)
+      const pick = random()
+      // Frayed conical walls with narrow strands rising out of the central starburst, or the
+      // loops of its shells. Centaurus A instead has a collimated jet and two broad inner radio lobes.
+      const outflow = jet ? .24 : .48 * wind
+      if ((jet || wind) && pick < outflow) {
+        const height = random()
+        const side = random() < .5 ? -1 : 1
+        if (jet) {
+          const lobe = height > .4 && random() < .72
+          const width = lobe ? .085 * Math.sin((height - .4) * 5) : .004 + .014 * height
+          const bend = lobe ? side * .14 * Math.sin(5 * height) : .009 * Math.sin(13 * height)
+          const gas = at(bend + width * gaussian(random), width * gaussian(random), height * side)
+          const bright = band === 'radio' || band === 'x-ray' || band === 'gamma'
+          const intensity = lobe ? (band === 'radio' ? .023 : 0) : bright ? .13 : 0
+          return sample(gas, radius * (lobe ? .075 : .014), intensity * (side > 0 ? .54 : 1), blue, vividBlue)
+        }
+        const alpha = band === 'visible' ? .032 : band === 'x-ray' ? .16 : band === 'radio' ? .06 : 0
+        if (random() < shells) {
+          const { center, size, axis, start, arc } = pickOne(random, loops)
+          // Two directions across the axis span the loop's plane.
+          const across = Math.abs(axis[2]) < .9 ? [axis[1], -axis[0], 0] : [0, axis[2], -axis[1]]
+          const scale = Math.hypot(...across)
+          const first = across.map((value) => value / scale) as Vec3
+          const second: Vec3 = [axis[1] * first[2] - axis[2] * first[1], axis[2] * first[0] - axis[0] * first[2], axis[0] * first[1] - axis[1] * first[0]]
+          const angle = start + arc * random()
+          const ring = size * (1 + .05 * gaussian(random))
+          const point = [0, 1, 2].map((k) => center[k]! + ring * (Math.cos(angle) * first[k]! + Math.sin(angle) * second[k]!)) as Vec3
+          return sample(at(...point), radius * (.006 + .01 * random()), alpha * 3 * (1 - .6 * height), windRed, vividRed)
+        }
+        const stream = pickOne(random, streams)
+        const z = .025 + height * stream.reach
+        const theta = stream.angle + side * (.4 * z + .25 * Math.sin(z * 9 + stream.angle))
+        const width = .16 + z * stream.flare + .006 * gaussian(random)
+        const gas = at((width * Math.cos(theta) + stream.bend * z * z) * wind, width * Math.sin(theta) * wind, z * side * wind)
+        const haze = random() < .55
+        return sample(gas, radius * (haze ? .06 : .008 + .016 * z), alpha * wind * wind * (haze ? .16 : .6) * (1 - height), windRed, vividRed)
+      }
+      // Starbursts put more of their light in young complexes.
+      if (pick < (jet ? .95 : outflow + (1 - outflow) * (burst ? .35 : .49))) {
+        const r = exponentialRadius(random, .23, 1)
+        const angle = random() * Math.PI * 2
+        const pos = at(r * Math.cos(angle), r * Math.sin(angle) * bar, gaussian(random) * (jet ? .22 : .043))
+        return sample(pos, radius * (.001 + .0015 * random()), field * grain * (.1 + .9 * random() ** 4), warm, warm)
+      }
+      const { at: [x, y], named } = pickOne(random, associations)
+      const core = random() < .4 * burst
+      const hydrogen = random() < (core || named ? .3 : pitch ? .2 + .3 * burst : .06)
+      // Complexes and their H II regions have about the same size in pc in every galaxy, smaller only in the smallest dwarfs.
+      const pc = Math.min(1, radius / 2000)
+      const spread = core ? .064 * radius : (hydrogen ? 45 : 140) * pc
+      const u = (core ? 0 : x * radius) + spread * gaussian(random)
+      const v = (core ? 0 : y * radius) + spread * gaussian(random)
+      const pos = frame.toSky(u, v, gaussian(random) * .012 * radius)
+      if (hydrogen) return sample(pos, (12 + 50 * random()) * (1 + .8 * burst) * pc, knots * ionized * (.06 + .3 * random() ** 3), red, vividRed)
+      if (random() < .7) return sample(pos, 4 + 10 * random(), knots * (.18 + .8 * random() ** 4), blue, vividBlue)
+      return sample(pos, (50 + 120 * random()) * pc, knots * .015, blue, vividBlue)
+    },
+    sampleDust: () => { throw new Error('Dust is drawn with the disk.') },
+  }
+}
+
 function galaxyModel(galaxy: GalaxyModelSource): GalaxyModel | undefined {
+  if (galaxy.galaxy.disk) return nearbyModel(galaxy.id, galaxy.galaxy.model_radius_pc, galaxy.galaxy.distance_pc, galaxy.galaxy.disk)
   return galaxy.galaxy.spheroid ? dwarfModel(galaxy) : LOCAL_GROUP_MODELS[galaxy.id]?.()
 }
 
@@ -455,8 +561,12 @@ export function createLocalGalaxyLayers(galaxy: Star, mode: StarColorMode): Gala
   const source = galaxy as Star & { galaxy: GalaxyDetails }
   const model = galaxyModel(source)
   if (!model) return []
-  const center = galacticToWorld(galaxy)
-  const layers: GalaxyComponent[] = (['emission', 'dust'] as const).filter((kind) => model[kind] > 0).map((kind) => {
+  return localGalaxyParts(source, model, mode).layers
+}
+
+function localGalaxyParts(source: Star & { galaxy: GalaxyDetails }, model: GalaxyModel, mode: StarColorMode) {
+  const center = galacticToWorld(source)
+  const puffs: GalaxyComponent[] = (['emission', 'dust'] as const).filter((kind) => model[kind] > 0).map((kind) => {
     const layer = createPuffLayer([localGalaxySource(source, kind, model)], mode, { absorb: kind === 'dust', maxScreenFraction: 0.25 })
     // Puffs are stored relative to the center, which keeps them precise millions of light-years out.
     layer.mesh.position.copy(center)
@@ -466,22 +576,31 @@ export function createLocalGalaxyLayers(galaxy: Star, mode: StarColorMode): Gala
     layer.mesh.frustumCulled = true
     return layer
   })
+  let disk: ReturnType<typeof createGalaxyDisk> | undefined
   if (model.disk) {
     const { frame, appearance } = model.disk
     const basis = new Matrix4().makeBasis(
       new Vector3(...frame.toSky(1, 0, 0)), new Vector3(...frame.toSky(0, 1, 0)), new Vector3(...frame.toSky(0, 0, 1)),
     )
-    const disk = createGalaxyDisk(skyFrame(galaxy.galaxy), basis, mode, appearance)
+    disk = createGalaxyDisk(skyFrame(source.galaxy), basis, mode, appearance)
     disk.mesh.position.copy(center)
-    layers.push(disk)
   }
-  return layers
+  return { puffs, disk, layers: disk ? [...puffs, disk] : puffs }
 }
+
+// Level of detail by width on screen, in device pixels. A galaxy narrower than a few pixels shows only its
+// disk's light, since its knots and stars are finer than a pixel; one narrower than about a pixel is not drawn,
+// so hundreds of distant galaxies cost nothing.
+const SHOWN_PX: [number, number] = [1.5, 3]
+const KNOTS_PX: [number, number] = [GALAXY_RING_PX / 2, GALAXY_RING_PX]
+// The widest disk on screen is drawn at half resolution from this width, and back at full resolution below the lower one.
+const CLOSE_PX = [240, 320] as const
 
 export interface GalaxyLayer extends Pick<OffscreenGalaxy, 'renderOffscreen' | 'invalidate'> {
   group: Group
-  /** The Milky Way model and the other galaxies fade on their own schedules. */
-  setOpacity(milkyWay: number, others: number): void
+  /** The Milky Way model and the other galaxies fade on their own schedules. Near the Sun, galaxies the panorama
+   * cannot resolve add their resolved share of the last opacity as they grow on screen. */
+  setOpacity(milkyWay: number, others: number, resolved: number): void
   setColorMode(mode: StarColorMode): void
   /** Weighs each galaxy's starlight and dust for the band. */
   setBand(band: WavelengthBandId): void
@@ -497,9 +616,14 @@ export interface MilkyWayModel { glow?: OffscreenGalaxy; layers: GalaxyComponent
 export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[], { glow, layers: homeLayers }: MilkyWayModel): GalaxyLayer {
   const milkyWay = { center: GALACTIC_CENTER, layers: homeLayers }
   const others = galaxies.flatMap((galaxy) => {
-    const layers = createLocalGalaxyLayers(galaxy, mode)
-    return layers.length > 0 ? [{ center: galacticToWorld(galaxy), layers }] : []
+    const source = galaxy as Star & { galaxy: GalaxyDetails }
+    const model = galaxy.galaxy && galaxyModel(source)
+    if (!model) return []
+    const { puffs, disk, layers } = localGalaxyParts(source, model, mode)
+    // Opacities last applied to the disk and the puffs; every layer starts shown.
+    return [{ center: galacticToWorld(galaxy), radius: galaxy.galaxy!.model_radius_pc, layers, puffs, disk, share: 0, width: Infinity, light: 1, knots: 1 }]
   })
+  const close = createCloseDiskPass()
   const all = [milkyWay, ...others]
   const renderOrderStep = 0.8 / all.length
   const group = new Group()
@@ -509,42 +633,91 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
       group.add(layer.mesh)
     }
   }
+  if (others.length > 0) group.add(close.mesh)
   const eachLayer = (action: (layer: GalaxyComponent) => void) => all.forEach(({ layers }) => layers.forEach(action))
   const cameraPosition = new Vector3()
+  let othersOpacity = 0, resolvedOpacity = 0, viewportHeight = 1
+  // Layers with nothing to show are not drawn at all.
+  function fade(layers: readonly GalaxyComponent[], opacity: number, previous: number): void {
+    for (const layer of layers) {
+      if (opacity > 0 !== previous > 0) layer.setVisible([opacity > 0])
+      layer.setOpacity(opacity)
+    }
+  }
+  function showOthers(): void {
+    for (const other of others) {
+      const light = (othersOpacity + resolvedOpacity * other.share) * distanceFade(other.width, SHOWN_PX)
+      const knots = light * distanceFade(other.width, KNOTS_PX)
+      if (other.disk && light !== other.light) {
+        fade([other.disk], light, other.light)
+        if (close.disk === other.disk.mesh) close.invalidate()
+      }
+      if (knots !== other.knots) fade(other.puffs, knots, other.knots)
+      other.light = light
+      other.knots = knots
+    }
+  }
   return {
     group,
-    renderOffscreen: (renderer, camera) => glow?.renderOffscreen(renderer, camera),
-    invalidate: () => glow?.invalidate(),
-    setOpacity(milkyWayOpacity, otherOpacity) {
-      group.visible = milkyWayOpacity > 0 || (others.length > 0 && otherOpacity > 0)
+    renderOffscreen(renderer, camera) {
+      glow?.renderOffscreen(renderer, camera)
+      close.render(renderer, camera)
+    },
+    invalidate() {
+      glow?.invalidate()
+      close.invalidate()
+    },
+    setOpacity(milkyWayOpacity, otherOpacity, resolved) {
+      othersOpacity = otherOpacity
+      resolvedOpacity = resolved
+      group.visible = milkyWayOpacity > 0 || (others.length > 0 && (otherOpacity > 0 || resolved > 0))
       for (const layer of milkyWay.layers) {
         // Puff layers show and hide themselves by what they have to draw.
         if (glow) layer.mesh.visible = milkyWayOpacity > 0
         layer.setOpacity(milkyWayOpacity)
       }
-      for (const { layers } of others) for (const layer of layers) layer.setOpacity(otherOpacity)
+      showOthers()
     },
     setColorMode(next) {
       eachLayer((layer) => layer.setColorMode(next))
+      close.invalidate()
     },
     setBand(band) {
       if (glow) for (const layer of milkyWay.layers) layer.setBand(band)
       // Each puff galaxy's layers are its starlight, then its dust.
       const { emission, dust } = GALAXY_BANDS[band]
       for (const { layers } of glow ? others : all) layers.forEach((layer, index) => layer.setBand(band, index === 0 ? emission : dust))
+      close.invalidate()
     },
     setViewportHeight(pixels) {
+      viewportHeight = pixels
       eachLayer((layer) => layer.setViewportHeight?.(pixels))
     },
     update(camera) {
       if (!group.visible) return
       cameraPosition.setFromMatrixPosition(camera.matrixWorld)
+      const pixelsPerRadian = camera.projectionMatrix.elements[5]! * viewportHeight / 2
+      let widest: (typeof others)[number] | undefined
+      for (const other of others) {
+        const distance = other.center.distanceTo(cameraPosition)
+        if (resolvedOpacity > 0) other.share = resolvedShare(other.radius, distance, pixelsPerRadian, camera instanceof PerspectiveCamera ? camera.zoom : 1)
+        other.width = distance > other.radius ? 2 * other.radius / distance * pixelsPerRadian : Infinity
+        if (other.disk && (!widest || other.width > widest.width)) widest = other
+      }
+      showOthers()
+      // The pass keeps its disk until it narrows past the lower width or another grows past it.
+      const held = others.find((other) => other.disk && other.disk.mesh === close.disk)
+      const keep = held && held.light > 0 && held.width >= CLOSE_PX[0] && held.width >= widest!.width
+      close.hold(keep ? held.disk!.mesh : widest && widest.light > 0 && widest.width >= CLOSE_PX[1] ? widest.disk!.mesh : null)
       // Above the panorama (-1) and below the sky grid, star marks and labels (1 and up); each galaxy's dust right after its light.
       ;[...all].sort((first, second) => second.center.distanceToSquared(cameraPosition) - first.center.distanceToSquared(cameraPosition))
         .forEach(({ layers }, rank) => layers.forEach((layer, index) => { layer.mesh.renderOrder = -0.9 + renderOrderStep * (rank + 0.5 * index) }))
+      close.mesh.renderOrder = close.disk?.renderOrder ?? 0
       for (const { layers } of all) for (const layer of layers) layer.updateDetail?.(camera)
     },
     dispose() {
+      close.dispose()
+      group.remove(close.mesh)
       eachLayer((layer) => layer.dispose())
     },
   }

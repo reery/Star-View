@@ -51,6 +51,7 @@ export const GLOSSARY_TOOLS = {
   'graph:hr-diagram': ['Plot the stars on the map in the ', 'HR diagram', ' graph.'],
   'graph:motion-direction': ['See where the stars on the map are heading in the ', 'Direction of motion', ' graph.'],
   'graph:radial-velocity': graph('Radial velocity'),
+  'graph:space-speed': graph('Speed through space'),
   'graph:mass': graph('Mass'),
   'graph:radius': graph('Radius'),
   'graph:luminosity': graph('Luminosity'),

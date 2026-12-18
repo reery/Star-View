@@ -26,7 +26,7 @@
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000,
-      "notes": "The home galaxy of the Sun. Its map position is the Galactic Center, marked by the black hole Sagittarius A*; the drawn model is the Reid et al. (2019) spiral-arm fit centered 8.15 kpc away. The center distance follows the GRAVITY Collaboration (2022) four-star orbit fit, 8277 ± 9 (stat) ± 30 (sys) pc; it supersedes their S2-only 2019 value of 8178 ± 13 (stat) ± 22 (sys) pc, which predates the 2021 correction of the instrument's optical aberrations (https://doi.org/10.1051/0004-6361/201935656).",
+      "notes": "The home galaxy of the Sun. Its map position is the Galactic Center, marked by the black hole Sagittarius A*; the drawn model is the Reid et al. (2019) spiral-arm fit centered 8.15 kpc away. The center distance follows the GRAVITY Collaboration (2022) four-star orbit fit, 8277 ± 9 (stat) ± 30 (sys) pc; it supersedes their S2-only 2019 value of 8178 ± 13 (stat) ± 22 (sys) pc, which predates the 2021 correction of the instrument's optical aberrations (https://doi.org/10.1051/0004-6361/201935656). Its integrated absolute magnitude, M_V = −21.51 (−0.39, +0.37), is the Licquia, Newman & Brinchmann (2015) estimate from SDSS galaxies that match its stellar mass and star formation rate, for h = 0.7; van den Bergh (2003) lists M_V = −20.9 without an uncertainty (https://arxiv.org/abs/astro-ph/0305042).",
       "raw_astrometry": null,
       "galaxy": {
         "morphology": "SB(rs)bc",
@@ -71,6 +71,14 @@
         "palette": {
           "real": "#ffe2b8",
           "exaggerated": "#ffcd85"
+        },
+        "population": {
+          "absolute_v": -21.51,
+          "error_v": 0.38,
+          "source": {
+            "label": "Licquia, Newman & Brinchmann (2015), from Milky Way analog galaxies",
+            "url": "https://doi.org/10.1088/0004-637X/809/1/96"
+          }
         },
         "position_source": "Sagittarius A* (l = 359.944°, b = -0.046°) at the GRAVITY Collaboration (2022) distance",
         "model_note": "Generated from published spiral-arm fits (Reid et al. 2019) with a bar, bulge and dust lanes; the Sun sits on the inner edge of the Local Arm."
@@ -154,6 +162,14 @@
           "real": "#dfe5ff",
           "exaggerated": "#a9c0ff"
         },
+        "population": {
+          "absolute_v": -18.08,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "position_source": "NED J2000 center (l = 280.47°, b = -32.89°) at the Pietrzyński et al. (2019) distance",
         "model_note": "An inclined disk with the off-center bar, one dominant spiral arm and the Tarantula Nebula; the northeast side is nearer."
       }
@@ -225,6 +241,14 @@
         "palette": {
           "real": "#e2e7ff",
           "exaggerated": "#b4c8ff"
+        },
+        "population": {
+          "absolute_v": -16.79,
+          "error_v": 0.2,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "position_source": "NED J2000 center (l = 302.80°, b = -44.30°) at the Graczyk et al. (2020) distance",
         "model_note": "An elongated body stretched along the line of sight, nearer in the northeast, with a bar of young stars and the Wing toward the Large Magellanic Cloud."
@@ -299,6 +323,14 @@
           "real": "#fff0dc",
           "exaggerated": "#ffd59a"
         },
+        "population": {
+          "absolute_v": -21.2,
+          "error_v": null,
+          "source": {
+            "label": "van den Bergh (2003), History of the Local Group",
+            "url": "https://arxiv.org/abs/astro-ph/0305042"
+          }
+        },
         "position_source": "NED J2000 center (l = 121.17°, b = -21.57°) at the Li et al. (2021) distance",
         "model_note": "A disk tilted 77° to face-on, with its long axis at position angle 38°, a large bulge, the star-forming ring and dust lanes on the nearer northwest side."
       }
@@ -372,6 +404,14 @@
           "real": "#e6ebff",
           "exaggerated": "#b8caff"
         },
+        "population": {
+          "absolute_v": -18.97,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "position_source": "NED J2000 center (l = 133.61°, b = -31.33°) at the Breuval et al. (2023) distance",
         "model_note": "A loosely wound, patchy spiral tilted 54° to face-on, with its long axis at position angle 22°, a small nucleus and NGC 604."
       }
@@ -402,7 +442,7 @@
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000,
-      "notes": "The nearest known satellite galaxy, beyond the Galactic Center and being torn apart by the Milky Way.",
+      "notes": "The nearest satellite galaxy known at its discovery in 1994, beyond the Galactic Center and being torn apart by the Milky Way.",
       "raw_astrometry": null,
       "galaxy": {
         "morphology": "dSph",
@@ -437,6 +477,15 @@
         "palette": {
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -13.5,
+          "error_v": 0.3,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "spheroid": {
           "half_light_radius_pc": 2625.4,
@@ -523,6 +572,15 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -13.39,
+          "error_v": 0.2,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 825.2,
           "ellipticity": 0.29,
@@ -607,6 +665,15 @@
         "palette": {
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -10.77,
+          "error_v": 0.14,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "spheroid": {
           "half_light_radius_pc": 272.8,
@@ -695,6 +762,15 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -8.87,
+          "error_v": 0.05,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 257.1,
           "ellipticity": 0.266,
@@ -782,6 +858,15 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -8.86,
+          "error_v": 0.05,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 373.4,
           "ellipticity": 0.55,
@@ -867,6 +952,15 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -9.43,
+          "error_v": 0.05,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 310.2,
           "ellipticity": 0.36,
@@ -951,6 +1045,15 @@
         "palette": {
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -8.72,
+          "error_v": 0.06,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "spheroid": {
           "half_light_radius_pc": 569.7,
@@ -1039,6 +1142,15 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -11.82,
+          "error_v": 0.28,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 274.2,
           "ellipticity": 0.3,
@@ -1126,6 +1238,15 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -9.48,
+          "error_v": 0.04,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 153.2,
           "ellipticity": 0.07,
@@ -1203,6 +1324,14 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "population": {
+          "absolute_v": -16.34,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 105.6,
           "ellipticity": 0.25,
@@ -1279,6 +1408,14 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "population": {
+          "absolute_v": -16.51,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 597.9,
           "ellipticity": 0.43,
@@ -1353,6 +1490,14 @@
         "palette": {
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
+        },
+        "population": {
+          "absolute_v": -15.6,
+          "error_v": 0.04,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "spheroid": {
           "half_light_radius_pc": 554.7,
@@ -1430,6 +1575,14 @@
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
         },
+        "population": {
+          "absolute_v": -16.57,
+          "error_v": 0.04,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 1431.5,
           "ellipticity": 0.46,
@@ -1442,6 +1595,1267 @@
         },
         "position_source": "Local Volume Database J2000 center (l = 119.82°, b = -14.25°) at the Savino et al. (2022) distance",
         "model_note": "A smooth spheroid of old stars, 1,432 pc in half-light radius along its long axis at position angle 34.2°, with a 0.54 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "barnards-galaxy",
+      "name": "Barnard’s Galaxy",
+      "designations": [
+        "NGC 6822",
+        "IC 4895",
+        "Caldwell 57"
+      ],
+      "spectral_type": null,
+      "constellation": "Sagittarius",
+      "x_pc": 488945.8,
+      "y_pc": 231658.9,
+      "z_pc": -179869.8,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A short bar of blue stars with bright hydrogen bubbles across its northern end.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IB",
+        "classification": "Barred dwarf irregular galaxy",
+        "ra_deg": 296.2358333,
+        "dec_deg": -14.78916667,
+        "distance_pc": 570164,
+        "distance_error_pc": 13129,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Higgs et al. (2021)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.503..176H/abstract"
+        },
+        "diameter_pc": 2880.0,
+        "angular_size_deg": [
+          0.2897,
+          0.2792
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -54.5,
+        "radial_velocity_error_kms": 1.7,
+        "radial_velocity_source": {
+          "label": "Kirby et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014MNRAS.439.1015K/abstract"
+        },
+        "model_radius_pc": 1440.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 10,
+          "inclination_deg": 35
+        },
+        "population": {
+          "absolute_v": -15.68,
+          "error_v": 0.2,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "half_light_radius_pc": 1982.0,
+          "surface_brightness_v": 24.01,
+          "hi_mass_solar": 200000000.0,
+          "feh": -1.05,
+          "feh_error": 0.01
+        },
+        "position_source": "Local Volume Database J2000 center (l = 25.35°, b = -18.39°) at the Higgs et al. (2021) distance",
+        "model_note": "A short bar of blue stars with bright hydrogen bubbles across its northern end. Illustrative disk at position angle 10°, inclined 35°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ic-10",
+      "name": "IC 10",
+      "designations": [
+        "UGC 192",
+        "PGC 1305"
+      ],
+      "spectral_type": null,
+      "constellation": "Cassiopeia",
+      "x_pc": -371927.5,
+      "y_pc": 671730.1,
+      "z_pc": -44828.2,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Compact knots of hot stars behind patchy dust in the nearest known starburst.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IB",
+        "classification": "Dwarf starburst galaxy",
+        "ra_deg": 5.102083333,
+        "dec_deg": 59.29166667,
+        "distance_pc": 769130,
+        "distance_error_pc": 10626,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "McQuinn et al. (2017)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2017ApJ...834...78M/abstract"
+        },
+        "diameter_pc": 1510.0,
+        "angular_size_deg": [
+          0.1127,
+          0.1005
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -348.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "McConnachie (2012)",
+          "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+        },
+        "model_radius_pc": 760.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 129,
+          "inclination_deg": 35
+        },
+        "population": {
+          "absolute_v": -14.93,
+          "error_v": 0.2,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "half_light_radius_pc": 592.9,
+          "surface_brightness_v": 22.28,
+          "hi_mass_solar": 46800000.0
+        },
+        "position_source": "Local Volume Database J2000 center (l = 118.97°, b = -3.34°) at the McQuinn et al. (2017) distance",
+        "model_note": "Compact knots of hot stars behind patchy dust in the nearest known starburst. Illustrative disk at position angle 129°, inclined 35°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ic-1613",
+      "name": "IC 1613",
+      "designations": [
+        "Caldwell 51",
+        "UGC 668"
+      ],
+      "spectral_type": null,
+      "constellation": "Cetus",
+      "x_pc": -229609.1,
+      "y_pc": 276194.6,
+      "z_pc": -636836.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An unusually clear view of young stars and gas shells in a dust-poor dwarf.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "Im",
+        "classification": "Dwarf irregular galaxy",
+        "ra_deg": 16.1991667,
+        "dec_deg": 2.117777778,
+        "distance_pc": 731139,
+        "distance_error_pc": 16835,
+        "distance_method": "RR Lyrae stars (HST)",
+        "distance_source": {
+          "label": "Savino et al. (2022)",
+          "url": "https://doi.org/10.3847/1538-4357/ac91cb"
+        },
+        "diameter_pc": 3900.0,
+        "angular_size_deg": [
+          0.3053,
+          0.2857
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -231.6,
+        "radial_velocity_error_kms": 1.2,
+        "radial_velocity_source": {
+          "label": "Kirby et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014MNRAS.439.1015K/abstract"
+        },
+        "model_radius_pc": 1950.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 50,
+          "inclination_deg": 30
+        },
+        "population": {
+          "absolute_v": -15.12,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "half_light_radius_pc": 1610.0,
+          "surface_brightness_v": 24.24,
+          "hi_mass_solar": 61700000.0,
+          "feh": -1.19,
+          "feh_error": 0.01
+        },
+        "position_source": "Local Volume Database J2000 center (l = 129.74°, b = -60.58°) at the Savino et al. (2022) distance",
+        "model_note": "An unusually clear view of young stars and gas shells in a dust-poor dwarf. Illustrative disk at position angle 50°, inclined 30°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "wlm",
+      "name": "Wolf–Lundmark–Melotte",
+      "designations": [
+        "WLM",
+        "DDO 221",
+        "UGCA 444"
+      ],
+      "spectral_type": null,
+      "constellation": "Cetus",
+      "x_pc": 68131.2,
+      "y_pc": 270515.5,
+      "z_pc": -949325.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A long, isolated dwarf with young stars concentrated on one side.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IBm",
+        "classification": "Dwarf irregular galaxy",
+        "ra_deg": 0.4925,
+        "dec_deg": -15.46083333,
+        "distance_pc": 989464,
+        "distance_error_pc": 26884,
+        "distance_method": "RR Lyrae stars (HST and JWST)",
+        "distance_source": {
+          "label": "Yan et al. (2025)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...986...54Y/abstract"
+        },
+        "diameter_pc": 2360.0,
+        "angular_size_deg": [
+          0.1367,
+          0.0629
+        ],
+        "size_source": {
+          "label": "Higgs et al. (2021), twice the half-light radius",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.503..176H/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -130.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Leaman et al. (2012)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2012ApJ...750...33L/abstract"
+        },
+        "model_radius_pc": 3540.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "half_light_diameter": true,
+        "disk": {
+          "position_angle_deg": 177,
+          "inclination_deg": 65
+        },
+        "population": {
+          "absolute_v": -14.38,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "half_light_radius_pc": 1180.1,
+          "surface_brightness_v": 23.71,
+          "hi_mass_solar": 69200000.0,
+          "feh": -1.28,
+          "feh_error": 0.02
+        },
+        "position_source": "Local Volume Database J2000 center (l = 75.86°, b = -73.62°) at the Yan et al. (2025) distance",
+        "model_note": "A long, isolated dwarf with young stars concentrated on one side. Illustrative disk at position angle 177°, inclined 65°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "leo-a",
+      "name": "Leo A",
+      "designations": [
+        "Leo III",
+        "DDO 69",
+        "UGC 5364"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -465617.8,
+      "y_pc": -141497.8,
+      "z_pc": 632435.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An isolated dwarf that formed most of its stars late.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dIrr",
+        "classification": "Dwarf irregular galaxy",
+        "ra_deg": 149.8604167,
+        "dec_deg": 30.74638889,
+        "distance_pc": 797995,
+        "distance_error_pc": 44099,
+        "distance_method": "RR Lyrae stars",
+        "distance_source": {
+          "label": "Dolphin et al. (2002)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2002AJ....123.3154D/abstract"
+        },
+        "diameter_pc": 1070.0,
+        "angular_size_deg": [
+          0.0767,
+          0.0445
+        ],
+        "size_source": {
+          "label": "Higgs et al. (2021), twice the half-light radius",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.503..176H/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 26.2,
+        "radial_velocity_error_kms": 0.95,
+        "radial_velocity_source": {
+          "label": "Kirby et al. (2017)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2017ApJ...834....9K/abstract"
+        },
+        "model_radius_pc": 1600.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "half_light_diameter": true,
+        "disk": {
+          "position_angle_deg": 116,
+          "inclination_deg": 52
+        },
+        "population": {
+          "absolute_v": -12.11,
+          "error_v": 0.2,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "half_light_radius_pc": 533.9,
+          "surface_brightness_v": 24.5,
+          "hi_mass_solar": 11000000.0,
+          "feh": -1.6,
+          "feh_error": 0.03
+        },
+        "position_source": "Local Volume Database J2000 center (l = 196.90°, b = 52.42°) at the Dolphin et al. (2002) distance",
+        "model_note": "An isolated dwarf that formed most of its stars late. Illustrative disk at position angle 116°, inclined 52°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "leo-t",
+      "name": "Leo T",
+      "designations": [
+        "Leo Transition Galaxy"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -245215.3,
+      "y_pc": -170761.9,
+      "z_pc": 285163.9,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A faint galaxy that kept a reservoir of neutral hydrogen.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dIrr/dSph",
+        "classification": "Transition dwarf galaxy",
+        "ra_deg": 143.7225,
+        "dec_deg": 17.05138889,
+        "distance_pc": 413048,
+        "distance_error_pc": 15217,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Higgs et al. (2021)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.503..176H/abstract"
+        },
+        "diameter_pc": 330.0,
+        "angular_size_deg": [
+          0.0463,
+          0.0408
+        ],
+        "size_source": {
+          "label": "Higgs et al. (2021), twice the half-light radius",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.503..176H/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "total_mass": {
+          "value_solar": 5130000.0,
+          "lower_error_solar": 1600000.0,
+          "upper_error_solar": 2100000.0,
+          "scope": "Mass within the half-light radius, dark matter included, from the stars’ velocity spread measured by Geha et al. (2026)",
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "radial_velocity_kms": 37.1,
+        "radial_velocity_error_kms": 1.1,
+        "radial_velocity_source": {
+          "label": "Geha et al. (2026)",
+          "url": "https://doi.org/10.3847/1538-4357/ae290d"
+        },
+        "model_radius_pc": 500.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -7.98,
+          "error_v": 0.5,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "hi_mass_solar": 398000.0,
+          "feh": -1.74,
+          "feh_error": 0.04
+        },
+        "spheroid": {
+          "half_light_radius_pc": 167.0,
+          "ellipticity": 0.12,
+          "position_angle_deg": 121.13,
+          "surface_brightness_v": 26.54,
+          "source": {
+            "label": "Higgs et al. (2021)",
+            "url": "https://ui.adsabs.harvard.edu/abs/2021MNRAS.503..176H/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 214.85°, b = 43.66°) at the Higgs et al. (2021) distance",
+        "model_note": "A smooth spheroid of old stars, 167 pc in half-light radius along its long axis at position angle 121.13°, with a 0.88 axis ratio. A younger population lies inside the old stars, with neutral hydrogen visible in radio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "segue-1",
+      "name": "Segue 1",
+      "designations": [
+        "Segue I"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -11105.6,
+      "y_pc": -9477.6,
+      "z_pc": 17654.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Its stars move too fast for their gravity alone to hold the galaxy together.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dSph",
+        "classification": "Ultra-faint dwarf galaxy",
+        "ra_deg": 151.7504,
+        "dec_deg": 16.0756,
+        "distance_pc": 22909,
+        "distance_error_pc": 2110,
+        "distance_method": "Color–magnitude diagram fit",
+        "distance_source": {
+          "label": "Belokurov et al. (2007)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2007ApJ...654..897B/abstract"
+        },
+        "diameter_pc": 50.0,
+        "angular_size_deg": [
+          0.1207,
+          0.0808
+        ],
+        "size_source": {
+          "label": "Muñoz et al. (2018), twice the half-light radius",
+          "url": "https://doi.org/10.3847/1538-4357/aac16b"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "total_mass": {
+          "value_solar": 282000.0,
+          "lower_error_solar": 120000.0,
+          "upper_error_solar": 160000.0,
+          "scope": "Mass within the half-light radius, dark matter included, from the stars’ velocity spread measured by Geha et al. (2026)",
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "radial_velocity_kms": 203.1,
+        "radial_velocity_error_kms": 0.9,
+        "radial_velocity_source": {
+          "label": "Geha et al. (2026)",
+          "url": "https://doi.org/10.3847/1538-4357/ae290d"
+        },
+        "model_radius_pc": 70.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -1.3,
+          "error_v": 0.73,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "feh": -2.52,
+          "feh_error": 0.1
+        },
+        "spheroid": {
+          "half_light_radius_pc": 24.1,
+          "ellipticity": 0.33,
+          "position_angle_deg": 77.0,
+          "surface_brightness_v": 28.72,
+          "source": {
+            "label": "Muñoz et al. (2018)",
+            "url": "https://doi.org/10.3847/1538-4357/aac16b"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 220.48°, b = 50.41°) at the Belokurov et al. (2007) distance",
+        "model_note": "A smooth spheroid of old stars, 24 pc in half-light radius along its long axis at position angle 77°, with a 0.67 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "reticulum-ii",
+      "name": "Reticulum II",
+      "designations": [
+        "Reticulum 2",
+        "Ret II"
+      ],
+      "spectral_type": null,
+      "constellation": "Reticulum",
+      "x_pc": -1325.4,
+      "y_pc": -20400.2,
+      "z_pc": -24126.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An elongated dwarf with a remarkable abundance of heavy elements in its stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dSph",
+        "classification": "Ultra-faint dwarf galaxy",
+        "ra_deg": 53.9493,
+        "dec_deg": -54.0466,
+        "distance_pc": 31623,
+        "distance_error_pc": 1456,
+        "distance_method": "Color–magnitude diagram fit",
+        "distance_source": {
+          "label": "Mutlu-Pakdil et al. (2018)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2018ApJ...863...25M/abstract"
+        },
+        "diameter_pc": 120.0,
+        "angular_size_deg": [
+          0.21,
+          0.084
+        ],
+        "size_source": {
+          "label": "Mutlu-Pakdil et al. (2018), twice the half-light radius",
+          "url": "https://ui.adsabs.harvard.edu/abs/2018ApJ...863...25M/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "total_mass": {
+          "value_solar": 427000.0,
+          "lower_error_solar": 190000.0,
+          "upper_error_solar": 250000.0,
+          "scope": "Mass within the half-light radius, dark matter included, from the stars’ velocity spread measured by Walker et al. (2015)",
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "radial_velocity_kms": 64.3,
+        "radial_velocity_error_kms": 1.2,
+        "radial_velocity_source": {
+          "label": "Walker et al. (2015)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2015ApJ...808..108W/abstract"
+        },
+        "model_radius_pc": 170.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -3.1,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "feh": -2.65,
+          "feh_error": 0.07
+        },
+        "spheroid": {
+          "half_light_radius_pc": 58.0,
+          "ellipticity": 0.6,
+          "position_angle_deg": 68.0,
+          "surface_brightness_v": 28.28,
+          "source": {
+            "label": "Mutlu-Pakdil et al. (2018)",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018ApJ...863...25M/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 266.28°, b = -49.72°) at the Mutlu-Pakdil et al. (2018) distance",
+        "model_note": "A smooth spheroid of old stars, 58 pc in half-light radius along its long axis at position angle 68°, with a 0.40 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-300",
+      "name": "NGC 300",
+      "designations": [
+        "Caldwell 70",
+        "PGC 3238"
+      ],
+      "spectral_type": null,
+      "constellation": "Sculptor",
+      "x_pc": 187217.6,
+      "y_pc": -334873.2,
+      "z_pc": -2053769.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A small nucleus surrounded by loose, patchy arms traced by glowing gas.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "Scd",
+        "classification": "Spiral galaxy",
+        "ra_deg": 13.7229167,
+        "dec_deg": -37.68444444,
+        "distance_pc": 2089296,
+        "distance_error_pc": 57729,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 11800.0,
+        "angular_size_deg": [
+          0.3235,
+          0.2177
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 146.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "McConnachie (2012)",
+          "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+        },
+        "model_radius_pc": 5900.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 111,
+          "inclination_deg": 43
+        },
+        "population": {
+          "absolute_v": -18.5,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "half_light_radius_pc": 3038.8,
+          "surface_brightness_v": 22.11,
+          "hi_mass_solar": 1780000000.0
+        },
+        "position_source": "Local Volume Database J2000 center (l = 299.21°, b = -79.42°) at the Tully et al. (2009) distance",
+        "model_note": "A small nucleus surrounded by loose, patchy arms traced by glowing gas. Illustrative disk at position angle 111°, inclined 43°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-55",
+      "name": "NGC 55",
+      "designations": [
+        "Caldwell 72",
+        "PGC 1014"
+      ],
+      "spectral_type": null,
+      "constellation": "Sculptor",
+      "x_pc": 423838.0,
+      "y_pc": -217057.2,
+      "z_pc": -1872364.2,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A nearly edge-on relative in shape to the Large Magellanic Cloud.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SBm",
+        "classification": "Magellanic barred galaxy",
+        "ra_deg": 3.7233333,
+        "dec_deg": -39.19666667,
+        "distance_pc": 1931968,
+        "distance_error_pc": 106765,
+        "distance_method": "Cepheid variables",
+        "distance_source": {
+          "label": "McConnachie (2012)",
+          "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+        },
+        "diameter_pc": 16780.0,
+        "angular_size_deg": [
+          0.4975,
+          0.0508
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 129.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "McConnachie (2012)",
+          "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+        },
+        "model_radius_pc": 8390.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 101,
+          "inclination_deg": 82
+        },
+        "population": {
+          "absolute_v": -18.53,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "half_light_radius_pc": 2899.9,
+          "surface_brightness_v": 20.43,
+          "hi_mass_solar": 1350000000.0
+        },
+        "position_source": "Local Volume Database J2000 center (l = 332.88°, b = -75.73°) at the McConnachie (2012) distance",
+        "model_note": "A nearly edge-on relative in shape to the Large Magellanic Cloud. Illustrative disk at position angle 101°, inclined 82°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1569",
+      "name": "NGC 1569",
+      "designations": [
+        "UGC 3056",
+        "Arp 210"
+      ],
+      "spectral_type": null,
+      "constellation": "Camelopardalis",
+      "x_pc": -2522219.8,
+      "y_pc": 1853969.6,
+      "z_pc": 622188.9,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Massive young star clusters drive gas out of this dwarf.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IB",
+        "classification": "Dwarf starburst galaxy",
+        "ra_deg": 67.70458333333333,
+        "dec_deg": 64.84805555555555,
+        "distance_pc": 3191538,
+        "distance_error_pc": 88185,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 3630.0,
+        "angular_size_deg": [
+          0.0652,
+          0.036
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -85.6,
+        "radial_velocity_error_kms": 2.6,
+        "radial_velocity_source": {
+          "label": "Walter et al. (2008)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2008AJ....136.2563W/abstract"
+        },
+        "model_radius_pc": 1810.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 119,
+          "inclination_deg": 58
+        },
+        "population": {
+          "absolute_v": -18.5,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "hi_mass_solar": 200000000.0
+        },
+        "position_source": "Local Volume Database J2000 center (l = 143.68°, b = 11.24°) at the Tully et al. (2009) distance",
+        "model_note": "Massive young star clusters drive gas out of this dwarf. Illustrative disk at position angle 119°, inclined 58°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-81",
+      "name": "Messier 81",
+      "designations": [
+        "M81",
+        "Bode’s Galaxy",
+        "NGC 3031",
+        "UGC 5318",
+        "PGC 28630"
+      ],
+      "spectral_type": null,
+      "constellation": "Ursa Major",
+      "x_pc": -2155321.5,
+      "y_pc": 1678366.6,
+      "z_pc": 2366302.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Two long spiral arms curl around a bright central bulge near Messier 82.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "Sab",
+        "classification": "Grand-design spiral galaxy",
+        "ra_deg": 148.8883,
+        "dec_deg": 69.065278,
+        "distance_pc": 3614099,
+        "distance_error_pc": 49931,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Newman et al. (2024)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...966..175N/abstract"
+        },
+        "diameter_pc": 22740.0,
+        "angular_size_deg": [
+          0.3605,
+          0.1875
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -34.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Pace (2025), Local Volume Database v1.1.2",
+          "url": "https://doi.org/10.33232/001c.144859"
+        },
+        "model_radius_pc": 11370.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "black_hole_mass": {
+          "value_solar": 47800000.0,
+          "lower_error_solar": 1000000.0,
+          "upper_error_solar": 700000.0,
+          "scope": "Central black hole from stellar motions measured with JWST",
+          "source": {
+            "label": "Nguyen et al. (2026)",
+            "url": "https://arxiv.org/abs/2601.17439"
+          }
+        },
+        "disk": {
+          "position_angle_deg": 157,
+          "inclination_deg": 59
+        },
+        "population": {
+          "absolute_v": -20.85,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 142.09°, b = 40.90°) at the Newman et al. (2024) distance",
+        "model_note": "Two long spiral arms curl around a bright central bulge near Messier 82. Illustrative disk at position angle 157°, inclined 59°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-82",
+      "name": "Messier 82",
+      "designations": [
+        "M82",
+        "Cigar Galaxy",
+        "NGC 3034",
+        "Arp 337"
+      ],
+      "spectral_type": null,
+      "constellation": "Ursa Major",
+      "x_pc": -2145757.2,
+      "y_pc": 1712638.8,
+      "z_pc": 2350384.2,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A wind of glowing gas escapes above and below the dusty disk.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "I0",
+        "classification": "Starburst galaxy",
+        "ra_deg": 148.97458,
+        "dec_deg": 69.6825,
+        "distance_pc": 3614099,
+        "distance_error_pc": 33287,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 11560.0,
+        "angular_size_deg": [
+          0.1832,
+          0.0852
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 231.0,
+        "radial_velocity_error_kms": 6.0,
+        "radial_velocity_source": {
+          "label": "Makarov et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...570A..13M/abstract"
+        },
+        "model_radius_pc": 5780.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 66,
+          "inclination_deg": 80
+        },
+        "population": {
+          "absolute_v": -19.99,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "hi_mass_solar": 933000000.0
+        },
+        "position_source": "Local Volume Database J2000 center (l = 141.40°, b = 40.57°) at the Tully et al. (2009) distance",
+        "model_note": "A wind of glowing gas escapes above and below the dusty disk. Illustrative disk at position angle 66°, inclined 80°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "centaurus-a",
+      "name": "Centaurus A",
+      "designations": [
+        "NGC 5128",
+        "Caldwell 77",
+        "Cen A"
+      ],
+      "spectral_type": null,
+      "constellation": "Centaurus",
+      "x_pc": 2209331.6,
+      "y_pc": -2678193.7,
+      "z_pc": 1223939.9,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A warped band of dust crosses a bright spheroid with jets from its active nucleus.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E pec",
+        "classification": "Active peculiar elliptical galaxy",
+        "ra_deg": 201.3704167,
+        "dec_deg": -43.0167,
+        "distance_pc": 3681290,
+        "distance_error_pc": 50859,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 27710.0,
+        "angular_size_deg": [
+          0.4313,
+          0.3295
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 556.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "model_radius_pc": 13860.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "black_hole_mass": {
+          "value_solar": 55000000.0,
+          "lower_error_solar": 30000000.0,
+          "upper_error_solar": 30000000.0,
+          "scope": "Central black hole from stellar motions, 3σ uncertainties",
+          "source": {
+            "label": "Cappellari et al. (2009)",
+            "url": "https://arxiv.org/abs/0812.1000"
+          }
+        },
+        "disk": {
+          "position_angle_deg": 125,
+          "inclination_deg": 75
+        },
+        "population": {
+          "absolute_v": -21.05,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 309.52°, b = 19.42°) at the Tully et al. (2009) distance",
+        "model_note": "A warped band of dust crosses a bright spheroid with jets from its active nucleus. Illustrative disk at position angle 125°, inclined 75°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "sculptor-galaxy",
+      "name": "Sculptor Galaxy",
+      "designations": [
+        "NGC 253",
+        "Silver Coin Galaxy",
+        "Silver Dollar Galaxy",
+        "Caldwell 65"
+      ],
+      "spectral_type": null,
+      "constellation": "Sculptor",
+      "x_pc": -15800.6,
+      "y_pc": 122169.1,
+      "z_pc": -3465180.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A steeply tilted spiral with a dusty central starburst and a galactic wind.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SABc",
+        "classification": "Barred starburst spiral galaxy",
+        "ra_deg": 11.888,
+        "dec_deg": -25.28822,
+        "distance_pc": 3467369,
+        "distance_error_pc": 111775,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Radburn-Smith et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011ApJS..195...18R/abstract"
+        },
+        "diameter_pc": 27020.0,
+        "angular_size_deg": [
+          0.4465,
+          0.0763
+        ],
+        "size_source": {
+          "label": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+          "url": "https://github.com/mattiaverga/OpenNGC"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 260.6,
+        "radial_velocity_error_kms": 5.5,
+        "radial_velocity_source": {
+          "label": "Westmeier et al. (2017)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2017MNRAS.472.4832W/abstract"
+        },
+        "model_radius_pc": 13510.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 53,
+          "inclination_deg": 78
+        },
+        "population": {
+          "absolute_v": -20.59,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "hi_mass_solar": 1910000000.0
+        },
+        "position_source": "Local Volume Database J2000 center (l = 97.37°, b = -87.96°) at the Radburn-Smith et al. (2011) distance",
+        "model_note": "A steeply tilted spiral with a dusty central starburst and a galactic wind. Illustrative disk at position angle 53°, inclined 78°."
       }
     }
   ]

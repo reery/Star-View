@@ -97,6 +97,19 @@ function infoFigure(image: InfoImage, hero = false): HTMLElement {
   return figure
 }
 
+/** Closing "See also" section of an Info article. */
+export function infoSeeAlso(id: string, ...links: HTMLElement[]): HTMLElement {
+  const section = document.createElement('section')
+  section.className = 'info-see-also'
+  const heading = document.createElement('h3')
+  heading.id = `${id}-see-also-heading`
+  heading.className = 'card-subgroup-heading'
+  heading.textContent = 'See also'
+  section.setAttribute('aria-labelledby', heading.id)
+  section.append(heading, ...links)
+  return section
+}
+
 /** Shared sourced article layout for the selected-object, planet and constellation cards. */
 export function renderObjectInfoContent(container: HTMLElement, info: ObjectInfo | undefined, inline?: InfoInline): boolean {
   container.replaceChildren()

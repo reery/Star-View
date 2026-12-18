@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Author the galaxy overlay: the Milky Way, the four major Local Group galaxies near it, Andromeda's
-four bright satellites and the nine classical dwarf spheroidal satellites of the Milky Way.
+"""Author the galaxy overlay: the Local Group and selected nearby galaxies.
 
-Every value below is a reviewed published measurement. Positions are derived from the J2000
+Model tilts and substructure are illustrative. Positions are derived from the J2000
 center and the adopted distance with the same IAU rotation the app uses, so the map, the cards
-and the drawn models agree. Diameters other than the Milky Way's are the isophotal apparent
-size at the adopted distance. The dwarf galaxies take their centers, distances, structure,
+and the drawn models agree. Apparent sizes trace the optical extent or the half-light ellipse. Nearby galaxies take their centers, distances, structure,
 velocities and masses from frozen Local Volume Database rows, each with its cited paper.
 
 Usage: author-galaxies.py --write | --check
@@ -36,13 +34,21 @@ def source(label: str, url: str) -> dict:
     return {'label': label, 'url': url}
 
 
+LVDB_SOURCE = source('Pace (2025), Local Volume Database v1.1.2', 'https://doi.org/10.33232/001c.144859')
+
+
+def lvdb_magnitude(absolute_v: float, error_v: float) -> dict:
+    """Integrated absolute V magnitude from the galaxy's Local Volume Database v1.1.2 row (`M_V`, `M_V_em`, `M_V_ep`)."""
+    return {'absolute_v': absolute_v, 'error_v': error_v, 'source': LVDB_SOURCE}
+
+
 GALAXIES = [
     {
         'id': 'milky-way',
         'name': 'Milky Way',
         'designations': ['The Galaxy', 'Galactic Center'],
         'constellation': 'Sagittarius',
-        'notes': 'The home galaxy of the Sun. Its map position is the Galactic Center, marked by the black hole Sagittarius A*; the drawn model is the Reid et al. (2019) spiral-arm fit centered 8.15 kpc away. The center distance follows the GRAVITY Collaboration (2022) four-star orbit fit, 8277 ± 9 (stat) ± 30 (sys) pc; it supersedes their S2-only 2019 value of 8178 ± 13 (stat) ± 22 (sys) pc, which predates the 2021 correction of the instrument\'s optical aberrations (https://doi.org/10.1051/0004-6361/201935656).',
+        'notes': 'The home galaxy of the Sun. Its map position is the Galactic Center, marked by the black hole Sagittarius A*; the drawn model is the Reid et al. (2019) spiral-arm fit centered 8.15 kpc away. The center distance follows the GRAVITY Collaboration (2022) four-star orbit fit, 8277 ± 9 (stat) ± 30 (sys) pc; it supersedes their S2-only 2019 value of 8178 ± 13 (stat) ± 22 (sys) pc, which predates the 2021 correction of the instrument\'s optical aberrations (https://doi.org/10.1051/0004-6361/201935656). Its integrated absolute magnitude, M_V = −21.51 (−0.39, +0.37), is the Licquia, Newman & Brinchmann (2015) estimate from SDSS galaxies that match its stellar mass and star formation rate, for h = 0.7; van den Bergh (2003) lists M_V = −20.9 without an uncertainty (https://arxiv.org/abs/astro-ph/0305042).',
         'morphology': 'SB(rs)bc',
         'classification': 'Barred spiral galaxy',
         # Sagittarius A*, SIMBAD ICRS position (Petrov et al. 2011 VLBA), shared with its compact-remnant record.
@@ -59,6 +65,9 @@ GALAXIES = [
             'scope': 'Virial mass, including dark matter, implied by Gaia DR2 motions of 34 halo globular clusters',
             'source': source('Watkins et al. (2019)', 'https://doi.org/10.3847/1538-4357/ab089f'),
         },
+        # Section 6.2 at h = 0.7; Table 3 lists M_V − 5 log h = −20.74 (−0.39, +0.37). The error is the mean of the two bars.
+        'population': {'absolute_v': -21.51, 'error_v': 0.38,
+                       'source': source('Licquia, Newman & Brinchmann (2015), from Milky Way analog galaxies', 'https://doi.org/10.1088/0004-637X/809/1/96')},
         'radial_velocity_kms': None, 'radial_velocity_error_kms': None, 'radial_velocity_source': None,
         'model_radius_pc': 15000,
         'palette': {'real': '#ffe2b8', 'exaggerated': '#ffcd85'},
@@ -84,6 +93,8 @@ GALAXIES = [
             'scope': 'Total mass, including dark matter, needed to bend the Orphan stream',
             'source': source('Erkal et al. (2019)', 'https://doi.org/10.1093/mnras/stz1371'),
         },
+        # LVDB adopts de Vaucouleurs et al. (1991), RC3.
+        'population': lvdb_magnitude(-18.08, 0.1),
         'radial_velocity_kms': 278.0, 'radial_velocity_error_kms': 2.0, 'radial_velocity_source': source(NED, 'https://ned.ipac.caltech.edu/byname?objname=LMC'),
         'model_radius_pc': 4700,
         'palette': {'real': '#dfe5ff', 'exaggerated': '#a9c0ff'},
@@ -104,6 +115,8 @@ GALAXIES = [
         'angular_size_deg': [5.333, 3.083],
         'size_source': source('Wikipedia: Small Magellanic Cloud (RC3 isophotal size)', WIKIPEDIA + 'Small_Magellanic_Cloud'),
         'star_count': [3e9, 3e9], 'star_count_source': source('Wikipedia: Small Magellanic Cloud', WIKIPEDIA + 'Small_Magellanic_Cloud'),
+        # LVDB adopts de Vaucouleurs et al. (1991), RC3.
+        'population': lvdb_magnitude(-16.79, 0.2),
         'radial_velocity_kms': 145.6, 'radial_velocity_error_kms': 0.6, 'radial_velocity_source': source(NED, 'https://ned.ipac.caltech.edu/byname?objname=SMC'),
         'model_radius_pc': 2900,
         'palette': {'real': '#e2e7ff', 'exaggerated': '#b4c8ff'},
@@ -124,6 +137,9 @@ GALAXIES = [
         'angular_size_deg': [3.167, 1.0],
         'size_source': source('Wikipedia: Andromeda Galaxy (isophotal size)', WIKIPEDIA + 'Andromeda_Galaxy'),
         'star_count': [1e12, 1e12], 'star_count_source': source('Wikipedia: Andromeda Galaxy', WIKIPEDIA + 'Andromeda_Galaxy'),
+        # Table 1, at 760 kpc, as adopted here; published without an uncertainty. The Local Volume Database has no M_V for M31.
+        'population': {'absolute_v': -21.2, 'error_v': None,
+                       'source': source('van den Bergh (2003), History of the Local Group', 'https://arxiv.org/abs/astro-ph/0305042')},
         'radial_velocity_kms': -297.1, 'radial_velocity_error_kms': 0.9, 'radial_velocity_source': source(NED, 'https://ned.ipac.caltech.edu/byname?objname=M31'),
         'model_radius_pc': 21000,
         'palette': {'real': '#fff0dc', 'exaggerated': '#ffd59a'},
@@ -144,6 +160,8 @@ GALAXIES = [
         'angular_size_deg': [1.18, 0.695],
         'size_source': source('Wikipedia: Triangulum Galaxy (SIMBAD isophotal size)', WIKIPEDIA + 'Triangulum_Galaxy'),
         'star_count': [3e10, 4e10], 'star_count_source': source('Wikipedia: Triangulum Galaxy', WIKIPEDIA + 'Triangulum_Galaxy'),
+        # LVDB adopts McConnachie (2012).
+        'population': lvdb_magnitude(-18.97, 0.1),
         'radial_velocity_kms': -179.2, 'radial_velocity_error_kms': 0.8, 'radial_velocity_source': source(NED, 'https://ned.ipac.caltech.edu/byname?objname=M33'),
         'model_radius_pc': 8700,
         'palette': {'real': '#e6ebff', 'exaggerated': '#b8caff'},
@@ -151,9 +169,25 @@ GALAXIES = [
     },
 ]
 
-LVDB_SOURCE = source('Pace (2025), Local Volume Database v1.1.2', 'https://doi.org/10.33232/001c.144859')
 # Papers behind the adopted Local Volume Database values, by ADS bibcode.
 REFERENCES = {
+    'Higgs2021MNRAS.503..176H': source('Higgs et al. (2021)', 'https://ui.adsabs.harvard.edu/abs/2021MNRAS.503..176H/abstract'),
+    'Kirby2014MNRAS.439.1015K': source('Kirby et al. (2014)', 'https://ui.adsabs.harvard.edu/abs/2014MNRAS.439.1015K/abstract'),
+    'McQuinn2017ApJ...834...78M': source('McQuinn et al. (2017)', 'https://ui.adsabs.harvard.edu/abs/2017ApJ...834...78M/abstract'),
+    'Yan2025ApJ...986...54Y': source('Yan et al. (2025)', 'https://ui.adsabs.harvard.edu/abs/2025ApJ...986...54Y/abstract'),
+    'Leaman2012ApJ...750...33L': source('Leaman et al. (2012)', 'https://ui.adsabs.harvard.edu/abs/2012ApJ...750...33L/abstract'),
+    'Dolphin2002AJ....123.3154D': source('Dolphin et al. (2002)', 'https://ui.adsabs.harvard.edu/abs/2002AJ....123.3154D/abstract'),
+    'Kirby2017ApJ...834....9K': source('Kirby et al. (2017)', 'https://ui.adsabs.harvard.edu/abs/2017ApJ...834....9K/abstract'),
+    'Belokurov2007ApJ...654..897B': source('Belokurov et al. (2007)', 'https://ui.adsabs.harvard.edu/abs/2007ApJ...654..897B/abstract'),
+    'MutluPakdil2018ApJ...863...25M': source('Mutlu-Pakdil et al. (2018)', 'https://ui.adsabs.harvard.edu/abs/2018ApJ...863...25M/abstract'),
+    'Walker2015ApJ...808..108W': source('Walker et al. (2015)', 'https://ui.adsabs.harvard.edu/abs/2015ApJ...808..108W/abstract'),
+    'Tully2009AJ....138..323T': source('Tully et al. (2009)', 'https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract'),
+    'Walter2008AJ....136.2563W': source('Walter et al. (2008)', 'https://ui.adsabs.harvard.edu/abs/2008AJ....136.2563W/abstract'),
+    'Newman2024ApJ...966..175N': source('Newman et al. (2024)', 'https://ui.adsabs.harvard.edu/abs/2024ApJ...966..175N/abstract'),
+    'Makarov2014A&A...570A..13M': source('Makarov et al. (2014)', 'https://ui.adsabs.harvard.edu/abs/2014A&A...570A..13M/abstract'),
+    'Karachentsev2013AJ....145..101K': source('Karachentsev et al. (2013)', 'https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract'),
+    'RadburnSmith2011ApJS..195...18R': source('Radburn-Smith et al. (2011)', 'https://ui.adsabs.harvard.edu/abs/2011ApJS..195...18R/abstract'),
+    'Westmeier2017MNRAS.472.4832W': source('Westmeier et al. (2017)', 'https://ui.adsabs.harvard.edu/abs/2017MNRAS.472.4832W/abstract'),
     'McConnachie2012AJ....144....4M': source('McConnachie (2012)', 'https://doi.org/10.1088/0004-6256/144/1/4'),
     'Oakes2022ApJ...929..116O': source('Oakes et al. (2022)', 'https://doi.org/10.3847/1538-4357/ac5b07'),
     'MartinezVazquez2015MNRAS.454.1509M': source('Martínez-Vázquez et al. (2015)', 'https://doi.org/10.1093/mnras/stv2014'),
@@ -173,6 +207,16 @@ REFERENCES = {
     'Geha2026ApJ...999..140G': source('Geha et al. (2026)', 'https://doi.org/10.3847/1538-4357/ae290d'),
 }
 DISTANCE_METHODS = {
+    'Higgs2021MNRAS.503..176H': 'Tip of the red giant branch',
+    'McQuinn2017ApJ...834...78M': 'Tip of the red giant branch',
+    'Yan2025ApJ...986...54Y': 'RR Lyrae stars (HST and JWST)',
+    'Dolphin2002AJ....123.3154D': 'RR Lyrae stars',
+    'Belokurov2007ApJ...654..897B': 'Color–magnitude diagram fit',
+    'MutluPakdil2018ApJ...863...25M': 'Color–magnitude diagram fit',
+    'Tully2009AJ....138..323T': 'Tip of the red giant branch',
+    'McConnachie2012AJ....144....4M': 'Cepheid variables',
+    'Newman2024ApJ...966..175N': 'Tip of the red giant branch',
+    'RadburnSmith2011ApJS..195...18R': 'Tip of the red giant branch',
     'Oakes2022ApJ...929..116O': 'Average of the red giant branch tip, RR Lyrae stars and the horizontal branch',
     'MartinezVazquez2015MNRAS.454.1509M': 'RR Lyrae period–Wesenheit relations',
     'Bhardwaj2024AJ....167..247B': 'Near-infrared RR Lyrae period–luminosity relations',
@@ -196,7 +240,7 @@ DWARF_PALETTE = {'real': '#fff0e0', 'exaggerated': '#ffd49e'}
 DWARFS = [
     {'id': 'sagittarius-dwarf-galaxy', 'lvdb': 'sagittarius_1', 'name': 'Sagittarius Dwarf Galaxy',
      'designations': ['Sagittarius Dwarf Spheroidal Galaxy', 'Sgr dSph', 'Sag DEG', 'PGC 4689212'], 'constellation': 'Sagittarius',
-     'notes': 'The nearest known satellite galaxy, beyond the Galactic Center and being torn apart by the Milky Way.',
+     'notes': 'The nearest satellite galaxy known at its discovery in 1994, beyond the Galactic Center and being torn apart by the Milky Way.',
      'morphology': 'dSph', 'classification': 'Dwarf spheroidal galaxy', 'mass': False,
      'distance_method': 'Tip of the red giant branch', 'distance_source': MONACO_2004},
     {'id': 'fornax-dwarf-galaxy', 'lvdb': 'fornax_1', 'name': 'Fornax Dwarf Galaxy',
@@ -252,18 +296,80 @@ DWARFS = [
 ]
 
 
-def dwarf(spec: dict, row: dict) -> dict:
-    """A dwarf galaxy from its curated fields and Local Volume Database row."""
+OPEN_NGC = source('OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes', 'https://github.com/mattiaverga/OpenNGC')
+NEARBY = [
+    {'id': 'barnards-galaxy', 'lvdb': 'ngc_6822', 'name': 'Barnard’s Galaxy',
+     'designations': ['NGC 6822', 'IC 4895', 'Caldwell 57'], 'constellation': 'Sagittarius', 'morphology': 'IB', 'classification': 'Barred dwarf irregular galaxy',
+     'notes': 'A short bar of blue stars with bright hydrogen bubbles across its northern end.',
+     'size_arcmin': [17.38, 16.75], 'angle': 10, 'inclination': 35},
+    {'id': 'ic-10', 'lvdb': 'ic_0010', 'name': 'IC 10',
+     'designations': ['UGC 192', 'PGC 1305'], 'constellation': 'Cassiopeia', 'morphology': 'IB', 'classification': 'Dwarf starburst galaxy',
+     'notes': 'Compact knots of hot stars behind patchy dust in the nearest known starburst.',
+     'size_arcmin': [6.76, 6.03], 'angle': 129, 'inclination': 35},
+    {'id': 'ic-1613', 'lvdb': 'ic_1613', 'name': 'IC 1613',
+     'designations': ['Caldwell 51', 'UGC 668'], 'constellation': 'Cetus', 'morphology': 'Im', 'classification': 'Dwarf irregular galaxy',
+     'notes': 'An unusually clear view of young stars and gas shells in a dust-poor dwarf.',
+     'size_arcmin': [18.32, 17.14], 'angle': 50, 'inclination': 30},
+    {'id': 'wlm', 'lvdb': 'wlm', 'name': 'Wolf–Lundmark–Melotte',
+     'designations': ['WLM', 'DDO 221', 'UGCA 444'], 'constellation': 'Cetus', 'morphology': 'IBm', 'classification': 'Dwarf irregular galaxy',
+     'notes': 'A long, isolated dwarf with young stars concentrated on one side.',
+     'size_arcmin': None, 'angle': 177, 'inclination': 65},
+    {'id': 'leo-a', 'lvdb': 'leo_a', 'name': 'Leo A',
+     'designations': ['Leo III', 'DDO 69', 'UGC 5364'], 'constellation': 'Leo', 'morphology': 'dIrr', 'classification': 'Dwarf irregular galaxy',
+     'notes': 'An isolated dwarf that formed most of its stars late.',
+     'size_arcmin': None, 'angle': 116, 'inclination': 52},
+    {'id': 'leo-t', 'lvdb': 'leo_t', 'name': 'Leo T',
+     'designations': ['Leo Transition Galaxy'], 'constellation': 'Leo', 'morphology': 'dIrr/dSph', 'classification': 'Transition dwarf galaxy',
+     'notes': 'A faint galaxy that kept a reservoir of neutral hydrogen.', 'mass': True},
+    {'id': 'segue-1', 'lvdb': 'segue_1', 'name': 'Segue 1',
+     'designations': ['Segue I'], 'constellation': 'Leo', 'morphology': 'dSph', 'classification': 'Ultra-faint dwarf galaxy',
+     'notes': 'Its stars move too fast for their gravity alone to hold the galaxy together.', 'mass': True},
+    {'id': 'reticulum-ii', 'lvdb': 'reticulum_2', 'name': 'Reticulum II',
+     'designations': ['Reticulum 2', 'Ret II'], 'constellation': 'Reticulum', 'morphology': 'dSph', 'classification': 'Ultra-faint dwarf galaxy',
+     'notes': 'An elongated dwarf with a remarkable abundance of heavy elements in its stars.', 'mass': True},
+    {'id': 'ngc-300', 'lvdb': 'ngc_0300', 'name': 'NGC 300',
+     'designations': ['Caldwell 70', 'PGC 3238'], 'constellation': 'Sculptor', 'morphology': 'Scd', 'classification': 'Spiral galaxy',
+     'notes': 'A small nucleus surrounded by loose, patchy arms traced by glowing gas.',
+     'size_arcmin': [19.41, 13.06], 'angle': 111, 'inclination': 43},
+    {'id': 'ngc-55', 'lvdb': 'ngc_0055', 'name': 'NGC 55',
+     'designations': ['Caldwell 72', 'PGC 1014'], 'constellation': 'Sculptor', 'morphology': 'SBm', 'classification': 'Magellanic barred galaxy',
+     'notes': 'A nearly edge-on relative in shape to the Large Magellanic Cloud.',
+     'size_arcmin': [29.85, 3.05], 'angle': 101, 'inclination': 82},
+    {'id': 'ngc-1569', 'lvdb': 'ngc_1569', 'name': 'NGC 1569',
+     'designations': ['UGC 3056', 'Arp 210'], 'constellation': 'Camelopardalis', 'morphology': 'IB', 'classification': 'Dwarf starburst galaxy',
+     'notes': 'Massive young star clusters drive gas out of this dwarf.',
+     'size_arcmin': [3.91, 2.16], 'angle': 119, 'inclination': 58},
+    {'id': 'messier-81', 'lvdb': 'm_081', 'name': 'Messier 81',
+     'designations': ['M81', 'Bode’s Galaxy', 'NGC 3031', 'UGC 5318', 'PGC 28630'], 'constellation': 'Ursa Major', 'morphology': 'Sab', 'classification': 'Grand-design spiral galaxy',
+     'notes': 'Two long spiral arms curl around a bright central bulge near Messier 82.',
+     'size_arcmin': [21.63, 11.25], 'angle': 157, 'inclination': 59},
+    {'id': 'messier-82', 'lvdb': 'm_082', 'name': 'Messier 82',
+     'designations': ['M82', 'Cigar Galaxy', 'NGC 3034', 'Arp 337'], 'constellation': 'Ursa Major', 'morphology': 'I0', 'classification': 'Starburst galaxy',
+     'notes': 'A wind of glowing gas escapes above and below the dusty disk.',
+     'size_arcmin': [10.99, 5.11], 'angle': 66, 'inclination': 80},
+    {'id': 'centaurus-a', 'lvdb': 'ngc_5128', 'name': 'Centaurus A',
+     'designations': ['NGC 5128', 'Caldwell 77', 'Cen A'], 'constellation': 'Centaurus', 'morphology': 'E pec', 'classification': 'Active peculiar elliptical galaxy',
+     'notes': 'A warped band of dust crosses a bright spheroid with jets from its active nucleus.',
+     'size_arcmin': [25.88, 19.77], 'angle': 125, 'inclination': 75},
+    {'id': 'sculptor-galaxy', 'lvdb': 'ngc_0253', 'name': 'Sculptor Galaxy',
+     'designations': ['NGC 253', 'Silver Coin Galaxy', 'Silver Dollar Galaxy', 'Caldwell 65'], 'constellation': 'Sculptor', 'morphology': 'SABc', 'classification': 'Barred starburst spiral galaxy',
+     'notes': 'A steeply tilted spiral with a dusty central starburst and a galactic wind.',
+     'size_arcmin': [26.79, 4.58], 'angle': 53, 'inclination': 78},
+]
+
+
+def nearby_galaxy(spec: dict, row: dict) -> dict:
+    """A galaxy from its curated fields and Local Volume Database row."""
     value = lambda key: float(row[key])
-    position_angle, structure_source = spec.get('position_angle') or (value('position_angle') % 180, REFERENCES[row['ref_structure']])
+    disk = 'inclination' in spec
     error = lambda key: (value(f'{key}_em') + value(f'{key}_ep')) / 2
     modulus = value('distance_modulus')
     distance = 10 ** (modulus / 5 + 1)
     # Half-light radius along the long axis at the adopted distance.
-    half_light = distance * math.tan(math.radians(value('rhalf') / 60))
-    if 'size_arcmin' in spec:
+    half_light = distance * math.tan(math.radians(value('rhalf') / 60)) if row['rhalf'] else 0
+    if spec.get('size_arcmin'):
         major, minor = spec['size_arcmin']
-        size_source = source(f'Wikipedia: {spec["name"]} (apparent size in visible light)', WIKIPEDIA + spec['wikipedia'])
+        size_source = OPEN_NGC if disk else source(f'Wikipedia: {spec["name"]} (apparent size in visible light)', WIKIPEDIA + spec['wikipedia'])
     else:
         major, minor = 2 * value('rhalf'), 2 * value('rhalf') * (1 - value('ellipticity'))
         size_source = source(f'{REFERENCES[row["ref_structure"]]["label"]}, twice the half-light radius', REFERENCES[row['ref_structure']]['url'])
@@ -278,8 +384,44 @@ def dwarf(spec: dict, row: dict) -> dict:
         'angular_size_deg': [round(major / 60, 4), round(minor / 60, 4)],
         'size_source': size_source,
         'star_count': None, 'star_count_source': None,
-        'radial_velocity_kms': value('vlos_systemic'), 'radial_velocity_error_kms': error('vlos_systemic'),
-        'radial_velocity_source': REFERENCES[row['ref_vlos']],
+        'radial_velocity_kms': value('vlos_systemic'), 'radial_velocity_error_kms': error('vlos_systemic') if row['vlos_systemic_em'] else None,
+        'radial_velocity_source': REFERENCES.get(row['ref_vlos'], LVDB_SOURCE),
+    }
+    if not spec.get('size_arcmin'):
+        galaxy['half_light_diameter'] = True
+    if row['M_V']:
+        # Galaxy-integrated photometry belongs to the galaxy, outside the stellar magnitude filter.
+        galaxy['population'] = {
+            'absolute_v': value('M_V'), 'error_v': error('M_V') if row['M_V_em'] else None,
+            'source': LVDB_SOURCE,
+        }
+        if disk and half_light:
+            galaxy['population'].update(half_light_radius_pc=round(half_light, 1),
+                                        surface_brightness_v=value('surface_brightness_rhalf'))
+        if row.get('mass_HI'):
+            galaxy['population']['hi_mass_solar'] = float(f'{10 ** value("mass_HI"):.3g}')
+        if row.get('metallicity_spectroscopic'):
+            galaxy['population'].update(feh=value('metallicity_spectroscopic'), feh_error=error('metallicity_spectroscopic'))
+    if disk:
+        if spec['id'] == 'messier-81':
+            galaxy['black_hole_mass'] = {
+                'value_solar': 4.78e7, 'lower_error_solar': 1e6, 'upper_error_solar': 7e5,
+                'scope': 'Central black hole from stellar motions measured with JWST',
+                'source': source('Nguyen et al. (2026)', 'https://arxiv.org/abs/2601.17439'),
+            }
+        if spec['id'] == 'centaurus-a':
+            galaxy['black_hole_mass'] = {
+                'value_solar': 5.5e7, 'lower_error_solar': 3e7, 'upper_error_solar': 3e7,
+                'scope': 'Central black hole from stellar motions, 3σ uncertainties',
+                'source': source('Cappellari et al. (2009)', 'https://arxiv.org/abs/0812.1000'),
+            }
+        radius = diameter / 2 if spec['size_arcmin'] else 3 * half_light
+        galaxy.update(model_radius_pc=round(radius, -1), palette={'real': '#e5eaff', 'exaggerated': '#a5beff'},
+                      disk={'position_angle_deg': spec['angle'], 'inclination_deg': spec['inclination']},
+                      model_note=f'{spec["notes"]} Illustrative disk at position angle {spec["angle"]}°, inclined {spec["inclination"]}°.')
+        return galaxy
+    position_angle, structure_source = spec.get('position_angle') or (value('position_angle') % 180, REFERENCES[row['ref_structure']])
+    galaxy.update({
         # The drawn spheroid reaches three half-light radii, or the isophotal size where that is larger.
         'model_radius_pc': round(max(3 * half_light, diameter / 2), -1),
         'palette': DWARF_PALETTE,
@@ -290,7 +432,9 @@ def dwarf(spec: dict, row: dict) -> dict:
         },
         'model_note': f'A smooth spheroid of old stars, {round(half_light):,} pc in half-light radius along its long axis at position angle '
                       f'{position_angle:g}°, with a {1 - value("ellipticity"):.2f} axis ratio.',
-    }
+    })
+    if spec['id'] == 'leo-t':
+        galaxy['model_note'] += ' A younger population lies inside the old stars, with neutral hydrogen visible in radio.'
     if spec['mass']:
         log_mass = value('mass_dynamical_wolf')
         galaxy['total_mass'] = {
@@ -303,13 +447,16 @@ def dwarf(spec: dict, row: dict) -> dict:
     return galaxy
 
 
-def dwarfs() -> list[dict]:
+def nearby_galaxies() -> list[dict]:
     with LVDB.open(newline='') as file:
         rows = {row['key']: row for row in csv.DictReader(file)}
-    return [dwarf(spec, rows[spec['lvdb']]) for spec in DWARFS]
+    with LVDB.with_name('lvdb-v1.1.2-nearby.csv').open(newline='') as file:
+        rows.update({row['key']: row for row in csv.DictReader(file)})
+    return [nearby_galaxy(spec, rows[spec['lvdb']]) for spec in DWARFS + NEARBY]
 
 
 SOURCES = [
+    {'name': OPEN_NGC['label'], 'url': OPEN_NGC['url']},
     {'name': 'GRAVITY Collaboration (2022); geometric distance to Sagittarius A*', 'url': 'https://doi.org/10.1051/0004-6361/202142465'},
     {'name': 'Pietrzyński et al. (2019); eclipsing-binary distance to the Large Magellanic Cloud', 'url': 'https://doi.org/10.1038/s41586-019-0999-4'},
     {'name': 'Graczyk et al. (2020); eclipsing-binary distance to the Small Magellanic Cloud', 'url': 'https://doi.org/10.3847/1538-4357/abbb2b'},
@@ -345,7 +492,7 @@ def record(galaxy: dict) -> dict:
         'morphology', 'classification', 'ra_deg', 'dec_deg', 'distance_pc', 'distance_error_pc', 'distance_method',
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source', 'total_mass',
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
-        'spheroid', 'model_note') if key in galaxy}
+        'half_light_diameter', 'black_hole_mass', 'disk', 'population', 'spheroid', 'model_note') if key in galaxy}
     if galaxy['angular_size_deg'] is not None:
         # Isophotal major axis at the adopted distance.
         details['diameter_pc'] = round(2 * galaxy['distance_pc'] * math.tan(math.radians(galaxy['angular_size_deg'][0]) / 2), -1)
@@ -354,7 +501,7 @@ def record(galaxy: dict) -> dict:
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source',
         *(['total_mass'] if 'total_mass' in galaxy else []),
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
-        *(['spheroid'] if 'spheroid' in galaxy else [])]}
+        *(key for key in ('half_light_diameter', 'black_hole_mass', 'disk', 'population', 'spheroid') if key in galaxy)]}
     x, y, z = sagittarius_a_star_pc() if galaxy['id'] == 'milky-way' else galactic_pc(galaxy['ra_deg'], galaxy['dec_deg'], galaxy['distance_pc'])
     longitude, latitude = galactic_lb([x, y, z])
     details['position_source'] = f'{galaxy.get("center_label", "NED J2000 center")} (l = {longitude:.2f}°, b = {latitude:.2f}°) at the {details["distance_source"]["label"]} distance' \
@@ -373,18 +520,18 @@ def record(galaxy: dict) -> dict:
 
 
 def files() -> dict[str, str]:
-    objects = [record(galaxy) for galaxy in [*GALAXIES, *dwarfs()]]
+    objects = [record(galaxy) for galaxy in [*GALAXIES, *nearby_galaxies()]]
     manifest = {
         'schemaVersion': 1,
         'id': 'galaxies',
         'label': 'Galaxies',
-        'description': 'The Milky Way, the four major Local Group galaxies near it and thirteen of their dwarf satellites, shown while Galaxies is on in Preferences. Their visuals are drawn from published structure, generated on first need.',
+        'description': 'The Milky Way, Local Group satellites and field galaxies, and nearby spirals, starbursts and an active galaxy.',
         'epoch': 2000,
         'objectCount': len(objects),
         'counts': {'galaxy': len(objects)},
         'sources': SOURCES,
-        'cutoffPolicy': 'The Local Group galaxies visible to the naked eye (the Milky Way, both Magellanic Clouds, the Andromeda Galaxy and the Triangulum Galaxy), the four bright satellites of the Andromeda Galaxy and the nine classical dwarf spheroidal satellites of the Milky Way.',
-        'snapshot': 'J2000 Galactic frame; values reviewed 2026-11-16.',
+        'cutoffPolicy': 'Selected galaxies within 13 million light-years, including the Local Group and neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus.',
+        'snapshot': 'J2000 Galactic frame; values reviewed 2026-12-18.',
     }
     dump = lambda value: json.dumps(value, indent=2, ensure_ascii=False) + '\n'
     return {
@@ -402,7 +549,7 @@ def main() -> int:
         DIRECTORY.mkdir(parents=True, exist_ok=True)
         for name, content in expected.items():
             (DIRECTORY / name).write_text(content)
-        print(f'Wrote {len(GALAXIES) + len(DWARFS)} galaxies to {DIRECTORY.relative_to(ROOT)}.')
+        print(f'Wrote {len(GALAXIES) + len(DWARFS) + len(NEARBY)} galaxies to {DIRECTORY.relative_to(ROOT)}.')
         return 0
     stale = [name for name, content in expected.items() if not (DIRECTORY / name).exists() or (DIRECTORY / name).read_text() != content]
     if stale:

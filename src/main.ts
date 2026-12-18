@@ -52,7 +52,7 @@ import { loadStellarOrbits, type BinaryPair } from './stellar-orbits'
 import { loadPlanetarySystem, planetCountForStar, planetarySystemForStar, planetHostId } from './planetary-systems'
 import { loadStarDetails, starDetailsLoaded } from './selected-star-details'
 import { knownMass, massModel } from './stellar-mass'
-import { renderObjectLinks } from './object-links'
+import { objectLinksSeeAlso, renderObjectLinks } from './object-links'
 import {
   availableFilterKeys, categoryAvailable, DEFAULT_FILTER_CATEGORIES, DEFAULT_FILTER_SUBTYPES, effectiveFilterKeys, FILTER_CATEGORIES, FILTER_KEYS,
   filterSummary, isFilterCategoryId, isFilterKey, restoredFilterCategories, restoredFilterSubtypes, type FilterCategoryId, type FilterKey,
@@ -2839,6 +2839,7 @@ async function renderActiveObjectSection(): Promise<void> {
   const star = stars.find((candidate) => candidate.id === selectedId)
   if (!star || !element<HTMLDetailsElement>('object-card-details').open) return
   const container = element(`object-${section}`)
+  let seeAlso: HTMLElement | undefined
   try {
     if (section === 'specs') {
       if (starDetailsLoaded(star)) {
@@ -2859,7 +2860,7 @@ async function renderActiveObjectSection(): Promise<void> {
       infoContentStarId = null
       await streamWhenLoaded(container, (async () => {
         starInfoModule ??= await import('./star-info')
-        await starInfoModule.loadStarInfo(star.id)
+        ;[, seeAlso] = await Promise.all([starInfoModule.loadStarInfo(star.id), objectLinksSeeAlso(container.id, star)])
         // The hero image streams in with the article instead of appearing afterwards.
         const image = starInfoModule.starInfoForId(star.id)?.image
         if (image) await Object.assign(new Image(), { src: image.src }).decode().catch(() => undefined)
@@ -2877,7 +2878,7 @@ async function renderActiveObjectSection(): Promise<void> {
     if (section === 'specs') {
       renderSelection()
     } else if (section === 'info') {
-      starInfoModule!.renderStarInfo(container, star.id, infoLinks(star.id))
+      if (starInfoModule!.renderStarInfo(container, star.id, infoLinks(star.id)) && seeAlso?.querySelector('a')) container.append(seeAlso)
       infoContentStarId = star.id
     } else {
       systemCardModule!.renderSystemCard(container, planetarySystemForStar(star.id), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool)
@@ -3477,21 +3478,37 @@ function renderGalaxyProperties(galaxy: GalaxyDetails): void {
   text('galaxy-angular-size', size ? `${angle(size[0])} × ${angle(size[1])}` : '')
   text('galaxy-diameter', `${significant(galaxy.diameter_pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1))} ${distanceUnit}`)
   element('galaxy-diameter').title = galaxy.size_source.label
+  text('galaxy-diameter-label', galaxy.half_light_diameter ? 'Half-light diameter' : 'Diameter')
+  const population = galaxy.population
+  const shape = galaxy.spheroid
+  const property = (id: string, value: string | undefined, source?: string) => {
+    element(`galaxy-${id}-row`).hidden = value === undefined
+    text(`galaxy-${id}`, value ?? '')
+    element(`galaxy-${id}`).title = source ?? ''
+  }
+  property('absolute', population && measurement(population.absolute_v, population.error_v, 'mag', 2), population?.source.label)
+  property('hi', population?.hi_mass_solar ? `${scientificPlanetValue(population.hi_mass_solar, 3)} M☉` : undefined, population?.source.label)
+  property('iron', population?.feh !== undefined ? measurement(population.feh, population.feh_error ?? null, 'dex', 2) : undefined, population?.source.label)
+  const half = shape?.half_light_radius_pc ?? population?.half_light_radius_pc
+  const surface = shape?.surface_brightness_v ?? population?.surface_brightness_v
+  property('half', half && !galaxy.half_light_diameter ? formatDistance(half, distanceUnit) : undefined, population?.source.label ?? shape?.source.label)
+  property('surface', surface !== undefined ? `${surface} mag/arcsec²` : undefined, population?.source.label ?? shape?.source.label)
+  property('angle', shape && `${shape.position_angle_deg}°`, shape?.source.label)
   const count = (value: number) => value >= 1e12 ? `${Number((value / 1e12).toPrecision(2))} trillion` : `${Number((value / 1e9).toPrecision(3))} billion`
   element('galaxy-stars-row').hidden = !galaxy.star_count
   const [fewest, most] = galaxy.star_count ?? [0, 0]
   text('galaxy-stars', fewest === most ? `about ${count(fewest)}` : `${count(fewest).replace(/ \w+$/, '')}–${count(most)}`)
   element('galaxy-stars').title = galaxy.star_count_source?.label ?? ''
-  const mass = galaxy.total_mass
-  element('galaxy-mass-row').hidden = !mass
-  if (mass) {
+  for (const [id, mass] of [['galaxy-mass', galaxy.total_mass], ['galaxy-nucleus', galaxy.black_hole_mass]] as const) {
+    element(`${id}-row`).hidden = !mass
+    if (!mass) continue
     // One shared power of ten: 1.38 (+0.27, −0.24) × 10¹¹ M☉.
     const power = 10 ** Math.floor(Math.log10(mass.value_solar))
     const scaled = (value: number) => Number((value / power).toFixed(2)).toLocaleString('en-US')
     const exponent = scientificPlanetValue(power, 1).replace(/^1 × /, '')
-    text('galaxy-mass', `${scaled(mass.value_solar)} (+${scaled(mass.upper_error_solar)}, −${scaled(mass.lower_error_solar)}) × ${exponent} M☉`)
+    text(id, `${scaled(mass.value_solar)} (+${scaled(mass.upper_error_solar)}, −${scaled(mass.lower_error_solar)}) × ${exponent} M☉`)
+    text(`${id}-term`, `${mass.scope}. ${mass.source.label}.`)
   }
-  text('galaxy-mass-term', mass ? `${mass.scope}. ${mass.source.label}.` : '')
   const velocity = galaxy.radial_velocity_kms
   element('galaxy-velocity-row').hidden = velocity === null
   text('galaxy-velocity', measurement(velocity, galaxy.radial_velocity_error_kms, 'km/s', 1))

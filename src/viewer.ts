@@ -45,7 +45,7 @@ import { shownInBand, wavelengthAbsoluteMagnitude, wavelengthStarColor, type Wav
 import {
   GUIDE_DASH_PX, GUIDE_GAP_PX,
   MOTION_ARROW_TAIL_OFFSET_PX,
-  CONTEXT_MENU_HOLD_MS, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
+  CONTEXT_MENU_HOLD_MS, GALAXY_RING_PX, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
   focusProgress, mapLabelRankComparator,
   guideDashScale, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
   projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto,
@@ -500,6 +500,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const isGalaxy = Uint8Array.from(stars, (star) => star.galaxy ? 1 : 0)
   const galaxyIndices = stars.flatMap((star, index) => star.galaxy ? [index] : [])
   const galaxyPickRadii = galaxyIndices.map((index) => stars[index]!.galaxy!.model_radius_pc)
+  const milkyWayIndex = stars.findIndex((star) => star.id === 'milky-way')
+  const galaxyRadius = (index: number) => stars[index]!.galaxy!.model_radius_pc
   const starBounds = new Box3().setFromPoints(pickable.filter((_, index) => !isGalaxy[index]).map((star) => star.position))
   stars.forEach((star) => expandBoxByExtent(starBounds, star))
   const catalogSphere = starBounds.getBoundingSphere(new Sphere())
@@ -683,7 +685,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }))
   rings.frustumCulled = false
   rings.renderOrder = 4
-  rings.visible = false
+  rings.visible = galaxyIndices.length > 0
   scene.add(rings)
 
   const nebulaIndices = stars.flatMap((star, index) => star.nebula ? [index] : [])
@@ -2043,18 +2045,24 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   function updateRingsShown(): void {
-    rings.visible = faintHighlight || (objectHighlight && objectPredicate !== null) || ringPredicate !== null
+    // Galaxies too narrow to see are ringed from outside the Milky Way.
+    rings.visible = galaxyIndices.length > 0 || faintHighlight || (objectHighlight && objectPredicate !== null) || ringPredicate !== null
   }
 
-  /** Rings the drawn objects the predicate keeps, the faint ones, a top list's or any of these, skipping the selection's own ring and every shown futuristic name. */
+  /** Rings the drawn objects the predicate keeps, the faint ones, a top list's, galaxies narrower than their full model or any of these, skipping the selection's own ring and every shown futuristic name. */
   function updateRings(): void {
     const observerIndex = hiddenObserverIndex()
     const predicateRings = objectHighlight && objectPredicate !== null
+    const devicePixelsPerRadian = pixelsPerUnitAtUnitDepth(renderHeight) * renderer.getPixelRatio()
+    // Galaxies are ringed only from outside the Milky Way; within it they would crowd the night sky.
+    const ringGalaxies = milkyWayIndex < 0 || camera.position.distanceTo(pickable[milkyWayIndex]!.position) > galaxyRadius(milkyWayIndex)
     for (let index = 0; index < stars.length; index++) {
       // The origin stays drawn even where the predicate rejects it.
       const ringed = predicateRings && (index !== referenceIndex || objectPredicate!(stars[index]!, 0))
         || faintHighlight && isFaintPoint[index] === 1 && coreEnabled[index] === 1
         || ringPredicate !== null && ringPredicate(stars[index]!)
+        || ringGalaxies && isGalaxy[index] === 1 && 2 * galaxyRadius(index) * devicePixelsPerRadian
+          < GALAXY_RING_PX * camera.position.distanceTo(pickable[index]!.position)
       nextRingEnabled[index] = ringed && componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex && index !== selectedIndex ? 1 : 0
     }
     if (futuristicLabels) {

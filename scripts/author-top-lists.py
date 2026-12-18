@@ -30,6 +30,7 @@ CATALOG_ORDER = ["western-constellation-stars", "nearest-1000", "nearest-5000", 
                  "nearest-neighbors", "notable-distant-stars"]
 COMPACT_REMNANTS = ROOT / "src/data/generated/overlays/compact-remnants.json"
 NEBULAE = ROOT / "src/data/generated/overlays/nebulae.json"
+GALAXIES = ROOT / "src/data/generated/overlays/galaxies.json"
 COMPANIONS = ROOT / "src/data/stellar-companions.json"
 PLANETS = ROOT / "src/data/nearby-planets.json"
 DESIGNATIONS = ROOT / "src/data/object-designations.json"
@@ -505,6 +506,16 @@ def nebula_groups():
         for nebula in sorted((nebula for nebula in nebulae if nebula["type"] == kind), key=distance)]} for kind, title in NEBULA_KINDS]
 
 
+def galaxies():
+    """Every galaxy, nearest first, with its diameter, classification and integrated absolute V magnitude where measured."""
+    def entry(galaxy):
+        details, population = galaxy["galaxy"], galaxy["galaxy"].get("population")
+        magnitude = f"{population['absolute_v']:.2f}".replace("-", "−") if population else ""
+        return computed({"catalog": "galaxies", "id": galaxy["id"], "designation": None}, galaxy, details["diameter_pc"],
+                        [details["classification"], magnitude])
+    return [entry(galaxy) for galaxy in sorted(json.loads(GALAXIES.read_text())["objects"], key=distance)]
+
+
 def spectral_class(star):
     match = re.search(r"([OBAFGKM])\d", star.get("spectral_type") or "")
     return match and match[1]
@@ -784,6 +795,13 @@ def build():
          "metric": "Mass", "unit": "M☉", "digits": 1, "order": "distance", "columns": ["Detection"],
          "method": "From Star View’s compact-object overlay, nearest first. Candidates are not included.",
          "entries": black_holes(overlay)},
+        {"id": "galaxies", "title": "Galaxies",
+         "description": "Every galaxy in Star View, from the Milky Way and its satellites to the spirals and starbursts beyond the Local Group, nearest first.",
+         "metric": "Diameter", "unit": "distance", "order": "distance", "columns": ["Classification", "Absolute magnitude (V)"],
+         "method": "From Star View’s galaxy overlay, nearest first; the Milky Way’s distance is that of its center. Diameter is the optical extent, "
+                   "or the half-light diameter for faint dwarf galaxies without a clear edge. Absolute magnitudes are integrated V magnitudes "
+                   "from the Local Volume Database, the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
+         "entries": galaxies()},
     ]}
 
 

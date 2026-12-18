@@ -2,13 +2,17 @@
   "schemaVersion": 1,
   "id": "galaxies",
   "label": "Galaxies",
-  "description": "The Milky Way, the four major Local Group galaxies near it and thirteen of their dwarf satellites, shown while Galaxies is on in Preferences. Their visuals are drawn from published structure, generated on first need.",
+  "description": "The Milky Way, Local Group satellites and field galaxies, and nearby spirals, starbursts and an active galaxy.",
   "epoch": 2000,
-  "objectCount": 18,
+  "objectCount": 33,
   "counts": {
-    "galaxy": 18
+    "galaxy": 33
   },
   "sources": [
+    {
+      "name": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
+      "url": "https://github.com/mattiaverga/OpenNGC"
+    },
     {
       "name": "GRAVITY Collaboration (2022); geometric distance to Sagittarius A*",
       "url": "https://doi.org/10.1051/0004-6361/202142465"
@@ -46,6 +50,6 @@
       "url": "https://arxiv.org/abs/astro-ph/0406350"
     }
   ],
-  "cutoffPolicy": "The Local Group galaxies visible to the naked eye (the Milky Way, both Magellanic Clouds, the Andromeda Galaxy and the Triangulum Galaxy), the four bright satellites of the Andromeda Galaxy and the nine classical dwarf spheroidal satellites of the Milky Way.",
-  "snapshot": "J2000 Galactic frame; values reviewed 2026-11-16."
+  "cutoffPolicy": "Selected galaxies within 13 million light-years, including the Local Group and neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus.",
+  "snapshot": "J2000 Galactic frame; values reviewed 2026-12-18."
 }

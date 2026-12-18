@@ -3,6 +3,7 @@ import { clusterExtentPc, type Star } from './catalog-model'
 import { objectSkyPosition } from './constellations'
 import { loadJsonData } from './json-data'
 import { attachPopoverTooltip } from './popover-tooltips'
+import { infoSeeAlso } from './object-info-content'
 import objectLinksUrl from './data/object-links.json?url&no-inline'
 
 interface ObjectLinkData {
@@ -66,6 +67,13 @@ export function objectLinks(star: Star, data: ObjectLinkData | undefined): Objec
   }
   if (data?.esaHubble) links.push({ title: `ESA/Hubble: ${data.esaHubble.title}`, url: `https://esahubble.org/images/${data.esaHubble.image}/`, icon: Satellite })
   return links
+}
+
+/** Info "See also": the spec sheet's links as text, named by their icon tooltips. */
+export async function objectLinksSeeAlso(id: string, star: Star): Promise<HTMLElement> {
+  const data = await loadObjectLinks().then((objects) => objects[star.id], () => undefined)
+  return infoSeeAlso(id, ...objectLinks(star, data).map((link) =>
+    Object.assign(document.createElement('a'), { className: 'info-see-also-text', href: link.url, target: '_blank', rel: 'noreferrer', textContent: link.title })))
 }
 
 /** Specs link icons, most important on the right; the row hides by CSS when no cell has any. */

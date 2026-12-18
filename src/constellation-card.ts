@@ -7,7 +7,8 @@ import { constellationGrid } from './constellation-grid'
 import { constellationInfoAvailable, loadConstellationInfo } from './constellation-info'
 import { createLoadError } from './load-recovery'
 import { streamWhenLoaded } from './content-stream'
-import { renderObjectInfoContent, type InfoInline } from './object-info-content'
+import { infoSeeAlso, renderObjectInfoContent, type InfoInline, type ObjectInfo } from './object-info-content'
+import { attachPopoverTooltip } from './popover-tooltips'
 import { MISSING_VALUE, quantity } from './format'
 import { starComponentIdentity } from './star-systems'
 import { svgNode as svg } from './spectral-chart'
@@ -372,6 +373,7 @@ async function renderInfo(root: HTMLElement, state: CardState): Promise<void> {
       const info = await loadConstellationInfo(chart.name)
       if (!current()) return
       renderObjectInfoContent(container, info, options.infoLinks)
+      container.append(seeAlso(container.id, info))
       // The hero image streams in with the article instead of appearing afterwards.
       await container.querySelector('img')?.decode().catch(() => undefined)
     })())
@@ -382,6 +384,20 @@ async function renderInfo(root: HTMLElement, state: CardState): Promise<void> {
     console.error('Could not load constellation Info.', error)
   }
   container.removeAttribute('aria-busy')
+}
+
+/** The article's Wikipedia page, styled like the magnitude card's visibility buttons. */
+function seeAlso(id: string, info: ObjectInfo): HTMLElement {
+  const title = `Wikipedia: ${info.introduction.label}`
+  const link = Object.assign(document.createElement('a'), { className: 'icon-button magnitude-visibility-button info-see-also-link', href: info.introduction.source!.url, target: '_blank', rel: 'noreferrer' })
+  link.setAttribute('aria-label', title)
+  const mark = Object.assign(document.createElement('span'), { className: 'wikipedia-mark', textContent: 'W' })
+  mark.setAttribute('aria-hidden', 'true')
+  const tooltip = Object.assign(document.createElement('span'), { id: `${id}-wikipedia-tooltip`, className: 'tooltip mass-metric-tooltip', textContent: title })
+  tooltip.setAttribute('role', 'tooltip')
+  attachPopoverTooltip(link, tooltip, 'below')
+  link.append(mark, tooltip)
+  return infoSeeAlso(id, link)
 }
 
 /** Closing a card forgets Info, so it reopens on the chart. */

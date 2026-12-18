@@ -316,7 +316,7 @@ function planarVelocity({ id, vx_kms, vy_kms }: Star): readonly [number, number]
 }
 
 /** Speed relative to the Local Standard of Rest, like the motion direction, including motion out of the Galactic plane. */
-function spaceSpeed(star: Star): number | null {
+export function spaceSpeed(star: Star): number | null {
   const planar = planarVelocity(star), vertical = star.id === 'sun' ? 0 : star.vz_kms
   return planar && vertical !== null && Number.isFinite(vertical) ? Math.hypot(...planar, vertical + SOLAR_PECULIAR_VELOCITY_KMS.vz_kms) : null
 }

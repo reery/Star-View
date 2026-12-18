@@ -67,7 +67,7 @@ describe('Milky Way distance fade', () => {
   })
 })
 
-describe('Local Group galaxies', () => {
+describe('Nearby galaxies', () => {
   const manifest = parseGalaxyOverlayManifest(manifestRaw)
   const galaxies = parseGalaxyOverlayPayload(JSON.parse(payloadRaw), manifest)
   const galaxy = (id: string) => galaxies.find((candidate) => candidate.id === id)!
@@ -145,9 +145,9 @@ describe('Local Group galaxies', () => {
       expect(positions.array).toBeInstanceOf(Int16Array)
       const camera = new PerspectiveCamera(35, 1.5, 1, 6e6)
       layer.setViewportHeight(720)
-      layer.setOpacity(0, .2)
+      layer.setOpacity(0, .2, 0)
       expect(glow.visible || clouds.visible).toBe(false)
-      layer.setOpacity(.5, 1)
+      layer.setOpacity(.5, 1, 0)
       for (const [i, { id }] of WAVELENGTH_BANDS.entries()) {
         camera.position.setFromSphericalCoords(7000, 1.4 + i * .05, i)
         camera.lookAt(0, 0, 0)
@@ -200,13 +200,43 @@ describe('Local Group galaxies', () => {
   it('places each galaxy at its reviewed center and distance', () => {
     expect(galaxies.map(({ id }) => id)).toEqual(['milky-way', 'large-magellanic-cloud', 'small-magellanic-cloud', 'andromeda-galaxy', 'triangulum-galaxy',
       'sagittarius-dwarf-galaxy', 'fornax-dwarf-galaxy', 'sculptor-dwarf-galaxy', 'draco-dwarf-galaxy', 'ursa-minor-dwarf-galaxy', 'carina-dwarf-galaxy',
-      'sextans-dwarf-galaxy', 'leo-i-dwarf-galaxy', 'leo-ii-dwarf-galaxy', 'messier-32', 'messier-110', 'ngc-185', 'ngc-147'])
+      'sextans-dwarf-galaxy', 'leo-i-dwarf-galaxy', 'leo-ii-dwarf-galaxy', 'messier-32', 'messier-110', 'ngc-185', 'ngc-147',
+      'barnards-galaxy', 'ic-10', 'ic-1613', 'wlm', 'leo-a', 'leo-t', 'segue-1', 'reticulum-ii',
+      'ngc-300', 'ngc-55', 'ngc-1569', 'messier-81', 'messier-82', 'centaurus-a', 'sculptor-galaxy'])
     // Sagittarius A* lies just below the plane toward l = 0°; Andromeda at l = 121.2°, b = −21.6°.
     const center = galaxy('milky-way')
     expect(Math.hypot(center.x_pc, center.y_pc, center.z_pc)).toBeCloseTo(8277, 0)
     const andromeda = galaxy('andromeda-galaxy')
     expect((Math.atan2(andromeda.y_pc, andromeda.x_pc) * 180 / Math.PI + 360) % 360).toBeCloseTo(121.17, 1)
     expect(Math.asin(andromeda.z_pc / andromeda.galaxy!.distance_pc) * 180 / Math.PI).toBeCloseTo(-21.57, 1)
+  })
+
+  it('distinguishes integrated light, enclosed mass and central black holes', () => {
+    const nearby = galaxies.slice(18)
+    expect(nearby.every((star) => star.absolute_mag === null && Number.isFinite(star.galaxy!.population?.absolute_v))).toBe(true)
+    expect(nearby.filter((star) => star.galaxy!.half_light_diameter).map((star) => star.id))
+      .toEqual(['wlm', 'leo-a', 'leo-t', 'segue-1', 'reticulum-ii'])
+    expect(galaxy('leo-t').galaxy!.total_mass?.scope).toContain('half-light')
+    expect(galaxy('messier-81').galaxy!.black_hole_mass?.value_solar).toBe(47_800_000)
+    expect(galaxy('messier-81').galaxy!.total_mass).toBeUndefined()
+    expect(galaxy('centaurus-a').galaxy!.radial_velocity_error_kms).toBeNull()
+  })
+
+  it('keeps the Centaurus A jets in the same place in radio and X-rays and out of visible light', () => {
+    const target = galaxy('centaurus-a') as Parameters<typeof generateLocalGalaxyPuffs>[0]
+    const [optical, radio, xray] = (['visible', 'radio', 'x-ray'] as const)
+      .map((band) => generateLocalGalaxyPuffs(target, 'emission', 512, band))
+    expect(radio!.centers).toEqual(xray!.centers)
+    expect(radio!.centers).toEqual(optical!.centers)
+    let jet = 0, lobes = 0
+    for (let i = 1; i < radio!.shapes.length; i += 4) {
+      if (optical!.shapes[i] === 0 && radio!.shapes[i]! > 0) {
+        if (xray!.shapes[i]! > 0) jet++
+        else lobes++
+      }
+    }
+    expect(jet).toBeGreaterThan(0)
+    expect(lobes).toBeGreaterThan(0)
   })
 
   it('rejects a position that disagrees with the center and distance', () => {
@@ -250,7 +280,8 @@ describe('Local Group galaxies', () => {
     }
   })
 
-  it.each(['andromeda-galaxy', 'large-magellanic-cloud', 'small-magellanic-cloud', 'triangulum-galaxy'])('keeps star-forming regions fixed across bands and separates them from the old field in %s', (id) => {
+  it.each(['andromeda-galaxy', 'large-magellanic-cloud', 'small-magellanic-cloud', 'triangulum-galaxy',
+    ...galaxies.filter((star) => star.galaxy?.disk).map((star) => star.id)])('keeps star-forming regions fixed across bands and separates them from the old field in %s', (id) => {
     const target = galaxy(id) as Parameters<typeof generateLocalGalaxyPuffs>[0]
     const optical = generateLocalGalaxyPuffs(target, 'emission', 512)
     const uv = generateLocalGalaxyPuffs(target, 'emission', 512, 'ultraviolet')
@@ -259,6 +290,12 @@ describe('Local Group galaxies', () => {
     expect(ir.centers).toEqual(optical.centers)
     let field = 0
     for (let i = 1; i < optical.shapes.length; i += 4) {
+      // The wind is visible in hydrogen, the jet in radio and X-rays.
+      if (id === 'centaurus-a' && optical.shapes[i] === 0) {
+        expect(uv.shapes[i]).toBe(0)
+        expect(ir.shapes[i]).toBe(0)
+        continue
+      }
       if (ir.shapes[i] === 0) {
         field++
         expect(uv.shapes[i]!).toBeLessThan(optical.shapes[i]!)
@@ -343,7 +380,7 @@ describe('Local Group galaxies', () => {
       try {
         stars!.setVisible([true])
         stars!.setBand(band)
-        // Every dwarf of a kind shares one program, so thirteen galaxies compile two.
+        // Every dwarf of a kind shares one program, so sixteen galaxies compile two.
         const { fragmentShader, uniforms } = (glow!.mesh as Mesh<BufferGeometry, ShaderMaterial>).material
         return { stars: stars!.mesh.visible, fragmentShader, uniforms }
       } finally {
@@ -352,7 +389,7 @@ describe('Local Group galaxies', () => {
       }
     }
     const dwarfs = galaxies.filter(({ galaxy: details }) => details!.spheroid).map(({ id }) => id)
-    expect(dwarfs).toHaveLength(13)
+    expect(dwarfs).toHaveLength(16)
     expect(new Set(dwarfs.map((id) => shown(id, 'visible').fragmentShader)).size).toBe(2)
     for (const band of ['ultraviolet', 'visible', 'near-infrared'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(true)
     for (const band of ['far-infrared', 'radio', 'x-ray', 'gamma'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(false)
@@ -368,8 +405,38 @@ describe('Local Group galaxies', () => {
     expect(isObjectMapVisible(andromeda, new Set(['star']), andromeda.id, 'sun', 2.5e6, 100, false)).toBe(true)
   })
 
-  it('reaches across the Local Group only with galaxies shown and no distance limit', () => {
-    expect(maxOrbitDistancePc(Infinity, true) * LIGHT_YEARS_PER_PARSEC).toBeCloseTo(4_000_000)
+  it('draws a galaxy in the detail its width on screen needs, and the widest disk at half resolution', () => {
+    const home = galaxy('milky-way'), target = galaxy('messier-81')
+    const layer = createGalaxyLayer('real', [home, target], createMilkyWay('real', [home]))
+    try {
+      layer.setViewportHeight(900)
+      layer.setOpacity(1, 1, 0)
+      const center = galacticToWorld(target)
+      const radius = target.galaxy!.model_radius_pc
+      const camera = new PerspectiveCamera(44, 1.6, 1, 1e9)
+      // Radii away, the disk is 2 × 1114 / distance pixels wide.
+      const view = (distance: number) => {
+        camera.position.copy(center).add(new Vector3(0, 0, distance * radius))
+        camera.lookAt(center)
+        camera.updateMatrixWorld()
+        layer.update(camera)
+        const parts = layer.group.children.filter((child) => child.position.equals(center)) as Mesh[]
+        const shown = (disk: boolean) => parts.some((part) => part.visible && (part.geometry.type === 'BoxGeometry') === disk)
+        return { disk: shown(true), knots: shown(false), parts: parts.length }
+      }
+      expect(view(2000)).toEqual({ disk: false, knots: false, parts: 2 })
+      expect(view(500)).toEqual({ disk: true, knots: false, parts: 2 })
+      expect(view(50)).toEqual({ disk: true, knots: true, parts: 2 })
+      // Up close the pass holds the disk, and returns it when the galaxy narrows again.
+      expect(view(3)).toEqual({ disk: false, knots: true, parts: 1 })
+      expect(view(50).parts).toBe(2)
+    } finally {
+      layer.dispose()
+    }
+  })
+
+  it('reaches beyond the furthest galaxy only with galaxies shown and no distance limit', () => {
+    expect(maxOrbitDistancePc(Infinity, true) * LIGHT_YEARS_PER_PARSEC).toBeCloseTo(18_000_000)
     expect(maxOrbitDistancePc(1000, true)).toBe(maxOrbitDistancePc(1000))
     expect(maxOrbitDistancePc(Infinity)).toBe(maxOrbitDistancePc(1000))
   })
