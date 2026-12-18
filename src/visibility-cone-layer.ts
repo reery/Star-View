@@ -16,7 +16,7 @@ export interface VisibilityConeLayer {
   rim: LineLoop
   /** A short cone from the Earth marker, to be added to the Earth orbit group so it hides and moves with it. */
   wall: Mesh
-  setCone(cone: SkyCone, date: Date): void
+  setCone(cone: Omit<SkyCone, 'pole'>, date: Date): void
   dispose(): void
 }
 

@@ -8,6 +8,8 @@ import math
 import re
 from functools import cache
 from pathlib import Path
+from astropy import units
+from astropy.coordinates import SkyCoord
 from catalog_sources import gaia_dr4
 from catalog_sources.adapters import flame_age_truncated
 from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, retired_gaia_values, reviewed_physical, select_spectroscopy, spectroscopy_index
@@ -692,7 +694,8 @@ def csv_text(rows):
 
 def western_catalog():
     index = json.loads((WESTERN_SOURCE / "stellarium-western-index.json").read_text())
-    constellations = {entry["iau"]: entry["common_name"]["native"] for entry in index["constellations"]}
+    # Stellarium writes Triangulum Australe as "Tra", IAU and Astropy as "TrA".
+    constellations = {entry["iau"].upper(): entry["common_name"]["native"] for entry in index["constellations"]}
     hips = {}
     for entry in index["constellations"]:
         for line in entry.get("lines", []):
@@ -710,8 +713,8 @@ def western_catalog():
     for hip in sorted(hips):
         source = simbad[hip]
         memberships = sorted(hips[hip])
-        designation = re.search(r"\b(?:alf|bet|gam|del|eps|zet|eta|tet|iot|kap|lam|mu\.|nu\.|ksi|omi|pi\.|rho|sig|tau|ups|phi|chi|psi|ome)\d{0,2}\s+([A-Z][A-Za-z]{2})\b", source["main_id"])
-        constellation_code = designation.group(1) if designation and designation.group(1) in memberships else memberships[0]
+        # A figure can borrow a neighbour's star (Monoceros' spur to HD 42111 in Orion); the IAU region decides.
+        constellation_code = SkyCoord(float(source["ra"]) * units.deg, float(source["dec"]) * units.deg).get_constellation(short_name=True).upper()
         simbad_v = (source.get("v") or source.get("V") or "").strip()
         fallback = hipparcos_v[hip]["johnson_v"].strip()
         if not simbad_v and not fallback:

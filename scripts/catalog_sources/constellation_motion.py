@@ -8,7 +8,7 @@ import hashlib
 import json
 import math
 
-from .bright_system_motion import bulk_vector
+from .bright_system_motion import placed_vector
 from .preservation import retain_frozen_source
 
 PLAN = "catalog-work/star-systems/reviewed-constellation-motion.json"
@@ -57,7 +57,7 @@ def apply_constellation_motion(root, systems, pool, audit, plan_path=PLAN, audit
             raise ValueError(f"Missing constellation RV provenance: {review['systemId']}")
         # Always calculate the adopted vector from one common astrometric basis.
         # Component-specific proper motions cannot pull members apart over time.
-        vector = bulk_vector(review["motionInputs"], rv["valueKms"])
+        vector = placed_vector(review["motionInputs"], pool[donor], rv["valueKms"])
         reference = f"{rv['reference']}; {rv['status']}; shared systemic velocity approximation"
         for identifier, expected in review["expectedInputs"].items():
             if identifier in seen or motion_input(pool[identifier]) != expected:

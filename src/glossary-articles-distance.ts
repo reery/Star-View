@@ -63,6 +63,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Big but invisible', text: 'Some nebulae look larger than the full Moon but are far too faint to see with the naked eye, because their light is spread so thin. Nearly all stars, by contrast, look like points even in big telescopes. Betelgeuse is among the largest in the sky, and it spans only about 0.05 arcseconds.' },
     ],
     deeper: 'For small angles, θ ≈ D/d, in radians, with true size D and distance d. A handy rule: an object of 1 au seen from 1 parsec spans 1 arcsecond. Star View quotes nebula sizes from each catalog’s own measurement.',
+    tools: ['paint:angular-diameter'],
     related: ['arcsecond', 'radius', 'parsec'],
   },
   'distance-ladder': {

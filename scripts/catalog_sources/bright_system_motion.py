@@ -29,6 +29,11 @@ def bulk_vector(raw, radial_velocity):
     return [round(sum(a * b for a, b in zip(axis, velocity)), 6) for axis in ROTATION]
 
 
+def placed_vector(raw, star, radial_velocity):
+    """The transverse velocity uses the distance the star's position uses, not the raw parallax."""
+    return bulk_vector({**raw, "parallax_mas": 1000 / math.hypot(star["x_pc"], star["y_pc"], star["z_pc"])}, radial_velocity)
+
+
 def apply_bright_system_motion(root, systems, pool, audit, hierarchy_reviews=()):
     path = root / PLAN
     manifest = json.loads((root / "catalog-work/shared-enrichment/source-manifest.json").read_text())
@@ -54,7 +59,7 @@ def apply_bright_system_motion(root, systems, pool, audit, hierarchy_reviews=())
             raise ValueError(f"Bright-system membership drifted: {system['id']}")
         if not set(review["targetIds"]).issubset(members) or review["donorStarId"] not in members:
             raise ValueError(f"Unreviewed bright-system RV target: {system['id']}")
-        vector = bulk_vector(review["motionInputs"], review["valueKms"])
+        vector = placed_vector(review["motionInputs"], pool[review["donorStarId"]], review["valueKms"])
         for identifier in review["targetIds"]:
             star = pool[identifier]
             raw = star.get("raw_astrometry")

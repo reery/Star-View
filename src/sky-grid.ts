@@ -1,7 +1,9 @@
 import { BufferGeometry, Color, Float32BufferAttribute, LineSegments, ShaderMaterial, Vector3, Vector4, type PerspectiveCamera } from 'three'
 import { equatorialToGalacticPc } from './catalog-model'
 import { galacticToWorld } from './astronomy'
-import { sunEquatorialPosition, type SkyHours } from './constellation-visibility'
+import type { SkyHours } from './constellation-visibility'
+import { earthEclipticLongitude } from './earth-orbit'
+import { julianEpoch, precessionAxes } from './precession'
 import { overlaps, type LabelRect, type LayoutViewport } from './label-layout'
 
 export type SkyGridMode = 'off' | 'equatorial' | 'galactic'
@@ -18,19 +20,35 @@ export function skyGridDirection(frame: SkyGridFrame, longitudeDeg: number, lati
   return new Vector3(Math.cos(latitude) * Math.cos(longitude), Math.sin(latitude), -Math.cos(latitude) * Math.sin(longitude))
 }
 
-export interface SkyCone { axis: Vector3; halfAngleDeg: number }
+export interface SkyCone { axis: Vector3; halfAngleDeg: number; pole: Vector3 }
+
+/** A J2000 mean equatorial unit vector on the world axes. */
+function equatorialToWorld(vector: Vector3): Vector3 {
+  return skyGridDirection('equatorial', Math.atan2(vector.y, vector.x) * 180 / Math.PI, Math.asin(Math.max(-1, Math.min(1, vector.z))) * 180 / Math.PI)
+}
 
 /**
  * The round cone of sky that stays above a level horizon through a window of
  * local solar hours. The zenith traces the latitude's declination as Earth turns,
  * so this is the widest cone within 90° of the zenith at both ends of the window.
  * Declination carries Earth's axial tilt, and the Sun's position carries the date.
+ * Years move Earth's axis by precession; the date keeps its season, so the Sun
+ * keeps its longitude from the moving equinox. Valid within PRECESSION_YEAR_LIMIT.
  */
-export function skyWindowCone(latitude: number, date: Date, hours: SkyHours): SkyCone {
-  const sunRa = sunEquatorialPosition(date).ra
-  const first = skyGridDirection('equatorial', sunRa + (hours.start - 12) * 15, latitude)
-  const last = skyGridDirection('equatorial', sunRa + (hours.end - 12) * 15, latitude)
-  return { axis: first.clone().add(last).normalize(), halfAngleDeg: 90 - first.angleTo(last) * 90 / Math.PI }
+export function skyWindowCone(latitude: number, date: Date, hours: SkyHours, years = 0): SkyCone {
+  const { pole, equinox, ecliptic } = precessionAxes(julianEpoch(date) + years)
+  const equinoxQuarter = pole.clone().cross(equinox)
+  const sunLongitude = earthEclipticLongitude(date) - Math.PI
+  const sun = equinox.clone().multiplyScalar(Math.cos(sunLongitude)).addScaledVector(ecliptic.clone().cross(equinox), Math.sin(sunLongitude))
+  const sunRa = Math.atan2(sun.dot(equinoxQuarter), sun.dot(equinox))
+  const declination = latitude * Math.PI / 180
+  const zenith = (hour: number) => {
+    const ra = sunRa + (hour - 12) * Math.PI / 12
+    return equatorialToWorld(equinox.clone().multiplyScalar(Math.cos(declination) * Math.cos(ra))
+      .addScaledVector(equinoxQuarter, Math.cos(declination) * Math.sin(ra)).addScaledVector(pole, Math.sin(declination)))
+  }
+  const first = zenith(hours.start), last = zenith(hours.end)
+  return { axis: first.clone().add(last).normalize(), halfAngleDeg: 90 - first.angleTo(last) * 90 / Math.PI, pole: equatorialToWorld(pole) }
 }
 
 // Compass letters sit just outside the rim, clear of its inner band.
@@ -39,7 +57,7 @@ const CARDINAL_OFFSET_DEG = 1
 /** N, E, S and W horizon directions around a sky cone's rim. */
 export function skyConeCardinals(cone: SkyCone): Vector3[] {
   // East is square to the zenith and the celestial pole; at a pole any horizon direction serves.
-  const east = skyGridDirection('equatorial', 0, 90).cross(cone.axis)
+  const east = cone.pole.clone().cross(cone.axis)
   if (east.lengthSq() < 1e-12) east.copy(skyGridDirection('equatorial', 90, 0))
   east.normalize()
   const north = cone.axis.clone().cross(east)
@@ -92,7 +110,21 @@ export interface SkyGridLabelSlot {
   width: number
   height: number
   placed: boolean
+  /** Centered on its anchor, like `.constellation-sky-label`, rather than beside it. */
+  centered?: boolean
+  /** How far down, in pixels, a centered label moved to clear what covers its anchor. */
+  shift?: number
 }
+
+/** A label's screen box, offset from its anchor like `.sky-grid-label`, or centered on it. */
+export function skyLabelBounds(label: SkyGridLabelSlot, viewport: LayoutViewport): LabelRect {
+  const left = viewport.left + label.x + (label.centered ? -label.width / 2 : 7)
+  const top = viewport.top + label.y + (label.centered ? (label.shift ?? 0) - label.height / 2 : 5)
+  return { left, top, right: left + label.width, bottom: top + label.height }
+}
+
+// A centered label tries its anchor first, then a line below, above, and two lines either way.
+const CENTERED_LABEL_STEPS = [0, 1, -1, 2, -2]
 
 /**
  * Collision checks run only on `relayout` passes, which follow the throttled
@@ -100,6 +132,7 @@ export interface SkyGridLabelSlot {
  * obstacles, so re-checking would toggle grid labels on every other frame.
  * Placed labels instead keep tracking their anchors until the next pass.
  */
+
 export function placeSkyGridLabels(
   labels: SkyGridLabelSlot[],
   viewport: LayoutViewport,
@@ -112,13 +145,62 @@ export function placeSkyGridLabels(
       label.placed = false
       continue
     }
-    const left = viewport.left + label.x + 7
-    const top = viewport.top + label.y + 5
-    const bounds = { left, top, right: left + label.width, bottom: top + label.height }
-    const insideMargins = left >= viewport.left + 12 && bounds.right <= viewport.left + viewport.width - 12 &&
-      top >= viewport.top + 12 && bounds.bottom <= viewport.top + viewport.height - 12
-    label.placed = insideMargins && (!relayout || (!isBlocked(bounds) && !placed.some((other) => overlaps(bounds, other))))
-    if (label.placed && relayout) placed.push(bounds)
+    label.placed = false
+    for (const step of relayout && label.centered ? CENTERED_LABEL_STEPS : [null]) {
+      if (step !== null) label.shift = step * label.height
+      const bounds = skyLabelBounds(label, viewport)
+      const insideMargins = bounds.left >= viewport.left + 12 && bounds.right <= viewport.left + viewport.width - 12 &&
+        bounds.top >= viewport.top + 12 && bounds.bottom <= viewport.top + viewport.height - 12
+      if (!insideMargins || (relayout && (isBlocked(bounds) || placed.some((other) => overlaps(bounds, other))))) continue
+      label.placed = true
+      if (relayout) placed.push(bounds)
+      break
+    }
+  }
+}
+
+export type SkyLabel = SkyGridLabelSlot & { direction: Vector3; anchor: HTMLDivElement; text: HTMLDivElement }
+
+/** A hidden name at a direction on the sky sphere, for `layoutSkyLabels`. */
+export function createSkyLabel(layer: HTMLElement, direction: Vector3, content: string, className: string): SkyLabel {
+  const anchor = document.createElement('div')
+  anchor.className = 'map-anchor'
+  anchor.hidden = true
+  const text = document.createElement('div')
+  text.className = `map-label ${className}`
+  text.textContent = content
+  anchor.append(text)
+  layer.append(anchor)
+  return { direction, anchor, text, visible: false, x: 0, y: 0, width: 0, height: 0, placed: false }
+}
+
+const labelClip = new Vector4()
+
+/** Projects sky labels and places them clear of `isBlocked` and each other on `relayout` passes. */
+export function layoutSkyLabels(labels: SkyLabel[], camera: PerspectiveCamera, viewport: LayoutViewport, isBlocked: (bounds: LabelRect) => boolean, relayout: boolean): void {
+  // Project directions with w=0, matching the translation-free shader.
+  for (const label of labels) {
+    if (!relayout && !label.placed) continue
+    labelClip.set(label.direction.x, label.direction.y, label.direction.z, 0)
+      .applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix)
+    label.visible = labelClip.w > 0 && Math.abs(labelClip.x) < labelClip.w && Math.abs(labelClip.y) < labelClip.w
+    if (!label.visible) continue
+    label.x = (labelClip.x / labelClip.w + 1) * viewport.width / 2
+    label.y = (1 - labelClip.y / labelClip.w) * viewport.height / 2
+  }
+  // Label text is fixed, so sizes are read once in a single layout pass until fonts change.
+  if (relayout) {
+    for (const label of labels) if (label.visible && label.width === 0) label.anchor.hidden = false
+    for (const label of labels) {
+      if (!label.visible || label.width > 0) continue
+      label.width = label.text.offsetWidth
+      label.height = label.text.offsetHeight
+    }
+  }
+  placeSkyGridLabels(labels, viewport, isBlocked, relayout)
+  for (const label of labels) {
+    if (label.anchor.hidden !== !label.placed) label.anchor.hidden = !label.placed
+    if (label.placed) label.anchor.style.transform = `translate(${label.x}px, ${label.y + (label.shift ?? 0)}px)`
   }
 }
 
@@ -185,7 +267,7 @@ export function createSkyGridLayer(container: HTMLElement, opacity: { value: num
   // After the dust cloud bodies (1.8), which darken everything drawn before them.
   lines.renderOrder = 1.81
   let mode: SkyGridMode = 'off'
-  let labels: Array<SkyGridLabelSlot & { direction: Vector3; anchor: HTMLDivElement; text: HTMLDivElement }> = []
+  let labels: SkyLabel[] = []
   let layoutDirty = true
   const clip = new Vector4()
   container.dataset.skyGrid = mode
@@ -215,17 +297,7 @@ export function createSkyGridLayer(container: HTMLElement, opacity: { value: num
       lines.geometry = next === 'off' ? new BufferGeometry() : makeSkyGridGeometry(next)
       if (next === 'off') return
       material.uniforms.color!.value.set(next === 'equatorial' ? 0x9daeb8 : 0xb5a28e)
-      labels = skyGridMarkers(next).map(({ direction, text: content }) => {
-        const anchor = document.createElement('div')
-        anchor.className = 'map-anchor'
-        anchor.hidden = true
-        const text = document.createElement('div')
-        text.className = 'map-label sky-grid-label'
-        text.textContent = content
-        anchor.append(text)
-        layer.append(anchor)
-        return { direction, anchor, text, visible: false, x: 0, y: 0, width: 0, height: 0, placed: false }
-      })
+      labels = skyGridMarkers(next).map(({ direction, text }) => createSkyLabel(layer, direction, text, 'sky-grid-label'))
       layoutDirty = true
     },
     /** `relayout` should be true on frames where ordinary star names were laid out. */
@@ -240,32 +312,8 @@ export function createSkyGridLayer(container: HTMLElement, opacity: { value: num
         }
       }
       if (mode === 'off') return
-      relayout ||= layoutDirty
+      layoutSkyLabels(labels, camera, viewport, isBlocked, relayout || layoutDirty)
       layoutDirty = false
-      // Project directions with w=0, matching the translation-free shader.
-      for (const label of labels) {
-        if (!relayout && !label.placed) continue
-        clip.set(label.direction.x, label.direction.y, label.direction.z, 0)
-          .applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix)
-        label.visible = clip.w > 0 && Math.abs(clip.x) < clip.w && Math.abs(clip.y) < clip.w
-        if (!label.visible) continue
-        label.x = (clip.x / clip.w + 1) * viewport.width / 2
-        label.y = (1 - clip.y / clip.w) * viewport.height / 2
-      }
-      // Label text is fixed, so sizes are read once in a single layout pass until fonts change.
-      if (relayout) {
-        for (const label of labels) if (label.visible && label.width === 0) label.anchor.hidden = false
-        for (const label of labels) {
-          if (!label.visible || label.width > 0) continue
-          label.width = label.text.offsetWidth
-          label.height = label.text.offsetHeight
-        }
-      }
-      placeSkyGridLabels(labels, viewport, isBlocked, relayout)
-      for (const label of labels) {
-        if (label.anchor.hidden !== !label.placed) label.anchor.hidden = !label.placed
-        if (label.placed) label.anchor.style.transform = `translate(${label.x}px, ${label.y}px)`
-      }
     },
     invalidateLabelSizes() {
       for (const label of labels) {

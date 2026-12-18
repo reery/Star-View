@@ -1,0 +1,2 @@
+-- Gaia DR4 photometry of Stein 2051 A (DR4 source 470826482637310080, the DR3 ID's own source in system-orbits-identity-20261210). Retrieved 2026-12-18 from https://gea.esac.esa.int/tap-server/tap/sync, CSV.
+SELECT g.source_id, g.phot_g_mean_mag, g.bp_rp, g.ipd_frac_multi_peak, g.blended, g.unreliable_g_photometry, s.v_jkc_mag, s.v_jkc_flux_over_error, s.v_jkc_flag FROM gaiadr4.gaia_source AS g LEFT OUTER JOIN gaiadr4.synthetic_photometry_gspc AS s ON s.source_id = g.source_id WHERE g.source_id IN (470826482637310080)

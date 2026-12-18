@@ -37,6 +37,7 @@ import darkCloudInfo from '../src/data/dark-cloud-info.json' with { type: 'json'
 import legacyStarIds from '../src/data/legacy-star-ids.json' with { type: 'json' }
 import { indexStarSystems, starComponentIdentity } from '../src/star-systems.ts'
 import type { ConstellationChart } from '../src/constellations.ts'
+import type { ConstellationFigures } from '../src/constellation-figures-layer.ts'
 import { describeObject, objectTypeLabel, type Star } from '../src/catalog-model.ts'
 import { objectPath, type ObjectPage, type ObjectPageAlias } from '../src/object-page.ts'
 import { constellationPageTitle, constellationSlug, explorePath, type ExplorePage, type ExplorePages, type ExploreTable } from '../src/explore-page.ts'
@@ -448,8 +449,23 @@ function generate(): void {
   console.log(`Generated ${Object.keys(files).length} browser catalog payloads.`)
   const charts: Record<string, string> = {}
   const chartCompanions: Record<string, string> = {}
+  // The observer sky's overlay: each figure's line stars with their motion, and every shared IAU border once.
+  const figures: ConstellationFigures = { constellations: [], boundaries: [] }
+  const borderKey = (abbreviation: string) => abbreviation.toUpperCase().replace(/^SER\d$/, 'SER')
   for (const file of readdirSync(join(root, 'src/data/constellations')).filter((file) => file.endsWith('.json'))) {
     const chart = JSON.parse(readFileSync(join(root, 'src/data/constellations', file), 'utf8')) as ConstellationChart
+    const figureIndex = new Map(chart.stars.map((figure, index) => [figure.hip, index]))
+    figures.constellations.push({
+      name: chart.name, center: [chart.center.ra_deg, chart.center.dec_deg],
+      stars: chart.stars.map(({ object: { x_pc, y_pc, z_pc, vx_kms, vy_kms, vz_kms, raw_astrometry: raw } }) => vx_kms === null || vy_kms === null || vz_kms === null
+        // Without a stored velocity the map moves the star by its proper motion alone.
+        ? { x_pc, y_pc, z_pc, vx_kms: null, vy_kms: null, vz_kms: null, raw_astrometry: raw && { ra_deg: raw.ra_deg, dec_deg: raw.dec_deg, parallax_mas: raw.parallax_mas, pm_ra_cosdec_masyr: raw.pm_ra_cosdec_masyr, pm_dec_masyr: raw.pm_dec_masyr, radial_velocity_kms: raw.radial_velocity_kms } }
+        : { x_pc, y_pc, z_pc, vx_kms, vy_kms, vz_kms }),
+      lines: chart.lines.flat().map((hip) => figureIndex.get(hip)!),
+    })
+    for (const { neighbor_abbreviation, points } of chart.boundaries) {
+      if (borderKey(chart.abbreviation) < borderKey(neighbor_abbreviation)) figures.boundaries.push(points.flatMap(({ ra_deg, dec_deg }) => [ra_deg, dec_deg]))
+    }
     // Chart records are compared with component records, so both need the same source texts.
     charts[file] = JSON.stringify({ ...chart, stars: chart.stars.map((figure) => ({ ...figure, object: withReadableSources(figure.object) })),
       sources: chart.sources.map(({ label, url }) => ({ label, url })) }) + '\n'
@@ -460,6 +476,9 @@ function generate(): void {
   requirePublicText({ ...charts, ...chartCompanions })
   writeGeneratedData('constellation-charts', charts)
   writeGeneratedData('constellation-companions', chartCompanions)
+  // Six significant digits keep positions within arcseconds.
+  writeGeneratedData('constellation-figures', { 'figures.json': JSON.stringify(figures, (_key, value: unknown) =>
+    typeof value === 'number' && !Number.isInteger(value) ? Number(value.toPrecision(6)) : value) + '\n' })
   // Retired IDs serve their article from the surviving record; component IDs already resolve by identity.
   const legacyIds: Record<string, string> = legacyStarIds.ids
   const articleId = (id: string) => starComponentIdentity(id) ? id : legacyIds[id] ?? id

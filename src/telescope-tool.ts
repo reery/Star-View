@@ -1,4 +1,4 @@
-import { Aperture, CloudMoon, Eye, Focus, MoonStar, Sun, Telescope, ZoomIn, createElement, type IconNode } from 'lucide'
+import { Aperture, CloudMoon, Focus, MoonStar, Sun, Telescope, ZoomIn, type IconNode } from 'lucide'
 import { starDisplayColor, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
 import { objectSkyPosition } from './constellations'
@@ -161,20 +161,10 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   const patch = svgNode('circle', { class: 'telescope-patch' })
   nakedEye.content.append(patch)
   const guides = [svgNode('line', { class: 'gw-guide' }), svgNode('line', { class: 'gw-guide' })]
-  /** An icon in the empty corner beside a circle, on its left or right, so it takes no room of its own. */
-  const viewIcon = (icon: IconNode, name: string) => {
-    const group = svgNode('g', { class: 'telescope-view-icon' })
-    group.append(svgNode('title', {}, name), svgNode('rect', { width: 22, height: 22, fill: 'transparent' }), createElement(icon, { width: 22, height: 22, 'stroke-width': 1.7 }))
-    return { group, place: (center: number, radius: number, side: -1 | 1) => {
-      const corner = radius * Math.SQRT1_2 + 1
-      group.setAttribute('transform', `translate(${(center + side * corner - (side < 0 ? 22 : 0)).toFixed(2)} ${(-corner - 22).toFixed(2)})`)
-    } }
-  }
-  const viewTitle = viewIcon(Telescope, 'Through the telescope')
-  const nakedTitle = viewIcon(Eye, 'Without a telescope')
-  nakedTitle.place(NAKED_EYE.x, NAKED_EYE.radius, -1)
+  const nakedTitle = text('Unaided eye', NAKED_EYE.x, 0, 'middle', 'planet-diagram-label gw-strong')
+  const viewTitle = text('', VIEW.x, 0, 'middle', 'planet-diagram-label gw-strong')
   const fieldLabel = text('', VIEW.x, 0, 'middle', 'planet-diagram-label')
-  view.append(...guides, viewTitle.group, nakedTitle.group, fieldLabel,
+  view.append(...guides, viewTitle, nakedTitle, fieldLabel,
     text(`${2 * NAKED_EYE.radius / NAKED_EYE.scale}° of sky`, NAKED_EYE.x, NAKED_EYE.y + NAKED_EYE.radius + 15, 'middle', 'planet-diagram-label'))
 
   // How the light gets from the star to the eye.
@@ -422,10 +412,11 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
     blur.setAttribute('stdDeviation', (blurUnits / 2.355).toFixed(2))
     closeUp.target.setAttribute('visibility', pixelated ? 'hidden' : 'visible')
     for (const line of closeUpNote) line.setAttribute('visibility', pixelated ? 'visible' : 'hidden')
-    viewTitle.place(VIEW.x, radius, 1)
+    viewTitle.textContent = `Eyepiece · ${number(magnification)}×`
     // Only as high as the larger circle and its label.
     const reach = Math.max(radius, NAKED_EYE.radius) + 3
-    view.setAttribute('viewBox', `0 ${(-reach).toFixed(1)} 440 ${(2 * reach + 17).toFixed(1)}`)
+    for (const label of [nakedTitle, viewTitle]) label.setAttribute('y', String(-reach - 4))
+    view.setAttribute('viewBox', `0 ${(-reach - 18).toFixed(1)} 440 ${(2 * reach + 35).toFixed(1)}`)
     fieldLabel.setAttribute('y', (VIEW.y + radius + 15).toFixed(2))
     fieldLabel.textContent = `${angle(trueField)} of sky, ${angle(setup.apparentField)} wide to your eye`
 

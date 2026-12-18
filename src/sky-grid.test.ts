@@ -3,6 +3,7 @@ import { Vector3 } from 'three'
 import { makeSkyGridGeometry, placeSkyGridLabels, skyConeCardinals, skyGridDirection, skyGridMarkers, skyWindowCone, type SkyGridLabelSlot } from './sky-grid'
 import { skyAltitude, sunEquatorialPosition, visibilityConeHours } from './constellation-visibility'
 import { earthOrbitMarker } from './earth-orbit'
+import { julianEpoch } from './precession'
 
 describe('sky window cone', () => {
   const angleDeg = (a: Vector3, b: Vector3) => a.angleTo(b) * 180 / Math.PI
@@ -13,6 +14,8 @@ describe('sky window cone', () => {
   const november = new Date(Date.UTC(2026, 10, 4, 12))
   const december = new Date(Date.UTC(2026, 11, 15, 12))
   const inside = (cone: ReturnType<typeof skyWindowCone>, direction: Vector3) => angleDeg(cone.axis, direction) <= cone.halfAngleDeg
+  // Back to Earth's J2000 axis, which the catalog's equatorial coordinates use.
+  const toJ2000 = 2000 - julianEpoch(december)
 
   it('holds Sirius and Orion from 50° N before dawn in November, but not in the early evening', () => {
     const dawn = skyWindowCone(50, november, visibilityConeHours('4-6')!)
@@ -50,7 +53,7 @@ describe('sky window cone', () => {
   })
 
   it.each([-60, -20, 0, 40, 80])('keeps everything inside above the horizon through the window at %d°', (latitude) => {
-    const cone = skyWindowCone(latitude, december, { start: 22, end: 24 })
+    const cone = skyWindowCone(latitude, december, { start: 22, end: 24 }, toJ2000)
     const sunRa = sunEquatorialPosition(december).ra
     for (let ra = 0; ra < 360; ra += 10) {
       for (let dec = -85; dec <= 85; dec += 5) {
@@ -64,7 +67,7 @@ describe('sky window cone', () => {
 
   it.each([-60, -20, 0, 40])('puts the compass letters on the matching horizon sides at %d°', (latitude) => {
     const localSiderealDeg = sunEquatorialPosition(december).ra + (22 - 12) * 15
-    const cone = skyWindowCone(latitude, december, { start: 22, end: 22 })
+    const cone = skyWindowCone(latitude, december, { start: 22, end: 22 }, toJ2000)
     const [north, east, south, west] = skyConeCardinals(cone)
     const pole = skyGridDirection('equatorial', 0, 90)
     // The pole stands at the latitude's altitude over the north point, and the letters sit 1° below the horizon.
@@ -73,6 +76,17 @@ describe('sky window cone', () => {
     expect(angleDeg(east!, skyGridDirection('equatorial', localSiderealDeg + 90, 0))).toBeCloseTo(1, 3)
     expect(angleDeg(west!, skyGridDirection('equatorial', localSiderealDeg - 90, 0))).toBeCloseTo(1, 3)
     for (const direction of [north, east, south, west]) expect(angleDeg(cone.axis, direction!)).toBeCloseTo(cone.halfAngleDeg + 1, 3)
+  })
+
+  it('moves the pole and the compass north with precession while the date keeps its season', () => {
+    const vega = skyGridDirection('equatorial', 279.2347, 38.7837)
+    const hours = { start: 22, end: 22 }
+    const later = skyWindowCone(50, december, hours, 11_700)
+    expect(angleDeg(later.pole, vega)).toBeLessThan(7)
+    expect(angleDeg(skyWindowCone(50, december, hours).pole, polaris)).toBeLessThan(1)
+    expect(angleDeg(skyConeCardinals(later)[0]!, later.pole)).toBeCloseTo(51, 3)
+    // The Sun stays near the December solstice point of each epoch, so a midnight zenith keeps far from it.
+    for (const years of [-150_000, 11_700, 150_000]) expect(skyWindowCone(0, december, { start: 0, end: 0 }, years).halfAngleDeg).toBeCloseTo(90, 6)
   })
 })
 

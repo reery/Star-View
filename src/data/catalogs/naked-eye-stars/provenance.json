@@ -7736,12 +7736,13 @@
         "bibcode": "2002A&A...384..180F"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 33.92017,
-        "lowerPc": 33.291386,
-        "upperPc": 34.652134,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5222956488533801728"
+        "method": "bound-companion parallax (128 Car Ca)",
+        "distancePc": 35.005,
+        "lowerPc": 34.968,
+        "upperPc": 35.043,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 5222956484236828800",
+        "note": "Companion Ca (19 arcsec, M0) shares A's proper motion; its Gaia DR4 parallax 28.504 +/- 0.030 mas (RUWE 2.84) is corrected by its tentative bias of -0.063 mas. Cb gives 28.785 +/- 0.045 mas and A's own Gaia DR4 orbital solution for the 3.4-year AB orbit 28.71 +/- 0.60 mas. A's single-star fits are perturbed by B: Gaia DR3 29.46 +/- 0.53 mas (RUWE 11.1), Gaia DR4 30.22 +/- 0.41 mas (RUWE 15.6), Hipparcos 2007 30.64 +/- 0.70 mas"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -7762,23 +7763,23 @@
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
-          "value": 6.199085589,
+          "value": 6.601942785,
           "status": "model-derived",
           "reference": "2012MNRAS.427..343M",
           "uncertainty": null,
           "identity": "* 128 Car",
           "sourceRecordId": "HIP 45571",
           "sourceDistancePc": 32.64,
-          "adoptedDistancePc": 33.92017000011003
+          "adoptedDistancePc": 35.00500000089838
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 1.860045773,
+          "value": 1.91953349,
           "status": "derived",
           "reference": "Stefan-Boltzmann scaling",
           "inputs": {
             "temperature_k": 6678.0,
-            "luminosity_solar": 6.199085589
+            "luminosity_solar": 6.601942785
           }
         }
       }

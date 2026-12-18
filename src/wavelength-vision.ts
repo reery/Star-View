@@ -165,6 +165,20 @@ const DWARF_K_SEQUENCE = [
   [560, null, 1.52, 18.6], [450, null, 0.04, 21.0], [360, null, null, 22.2],
 ] as const
 
+// Mass in M☉ of the same sequence's rows from 33,300 K to 2,060 K, for a dwarf known only by its mass.
+const DWARF_MASSES = [20.2, 11.8, 7.3, 4.7, 3.38, 2.18, 1.88, 1.61, 1.33, 1.0, 0.88, 0.7, 0.57, 0.44, 0.23, 0.102, 0.085, 0.079, 0.077, 0.075] as const
+
+/** A dwarf's sequence temperature from its mass, interpolated in log mass and held at the hottest row; null below its lightest row. */
+function dwarfKelvinFromMass(mass: number): number | null {
+  const index = DWARF_MASSES.findIndex((value) => value <= mass)
+  if (index <= 0) return index < 0 ? null : DWARF_K_SEQUENCE[0][0]
+  const share = Math.log(mass / DWARF_MASSES[index]!) / Math.log(DWARF_MASSES[index - 1]! / DWARF_MASSES[index]!)
+  return DWARF_K_SEQUENCE[index]![0] + share * (DWARF_K_SEQUENCE[index - 1]![0] - DWARF_K_SEQUENCE[index]![0])
+}
+
+/** The temperature a brightness estimate uses: the shade's, else an ordinary star's on the dwarf sequence from its mass. Never shown. */
+const estimateKelvin = (star: Star) => appearanceKelvin(star) ?? (star.type === 'star' && star.mass_solar ? dwarfKelvinFromMass(star.mass_solar) : null)
+
 /** A column of the dwarf K sequence interpolated linearly in Teff, held at the hottest row; null below its coolest row. */
 function dwarfK(kelvin: number, column: 1 | 2 | 3): number | null {
   const rows = DWARF_K_SEQUENCE.filter((row) => row[column] !== null)
@@ -181,8 +195,12 @@ function absoluteK(star: Star, kelvin: number): number | null {
   if (visual !== null && color !== null) return visual - color
   const correction = dwarfK(kelvin, 2)
   if (star.luminosity_solar && star.luminosity_solar > 0 && correction !== null) return SUN_BOLOMETRIC - 2.5 * Math.log10(star.luminosity_solar) - correction
-  return star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf' ? dwarfK(kelvin, 3) : null
+  // Brown dwarfs always; other dwarfs where the sequence has the V − Ks that the visible estimate uses too.
+  return star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf' || onDwarfSequence(star) && dwarfK(kelvin, 1) !== null ? dwarfK(kelvin, 3) : null
 }
+
+/** Whether the mean dwarf sequence may stand in for a star's missing light: no white dwarf, giant, subgiant or star whose light another shows. */
+const onDwarfSequence = (star: Star) => !star.unresolved_photometry && star.type !== 'white_dwarf' && !/I/.test(star.spectral_type ?? '')
 
 /** Blackbody spectral radiance at a wavelength, up to a constant factor. */
 const planck = (um: number, kelvin: number) => um ** -5 / Math.expm1(SECOND_RADIATION_CONSTANT_UM_K / (um * kelvin))
@@ -193,12 +211,19 @@ export function blackbodyColorIndex(kelvin: number, um: number): number {
   return -2.5 * Math.log10(ratio(kelvin) / ratio(VEGA_KELVIN))
 }
 
-/** The map's absolute V, or one from luminosity and temperature with a blackbody correction when V is missing. */
+/** The map's absolute V; when V is missing, one from the luminosity (or radius) and temperature with a blackbody correction,
+ * else from the mean dwarf sequence's M_Ks and V − Ks at the temperature. */
 function absoluteVisual(star: Star, kelvin: number | null): number | null {
   const visual = mapAbsoluteMagnitude(star)
-  if (visual !== null || kelvin === null || !star.luminosity_solar || star.luminosity_solar <= 0) return visual
+  if (visual !== null || kelvin === null || star.unresolved_photometry) return visual
+  const { luminosity_solar: luminosity, radius_solar: radius } = star
+  const solarLuminosity = luminosity && luminosity > 0 ? luminosity : radius && radius > 0 ? radius ** 2 * (kelvin / SUN_KELVIN) ** 4 : null
+  if (solarLuminosity === null) {
+    const color = onDwarfSequence(star) ? dwarfK(kelvin, 1) : null
+    return color === null ? null : dwarfK(kelvin, 3)! + color
+  }
   const shareOfV = (temperature: number) => planck(V_WAVELENGTH_UM, temperature) / temperature ** 4
-  return SUN_ABSOLUTE_V - 2.5 * Math.log10(star.luminosity_solar * shareOfV(kelvin) / shareOfV(SUN_KELVIN))
+  return SUN_ABSOLUTE_V - 2.5 * Math.log10(solarLuminosity * shareOfV(kelvin) / shareOfV(SUN_KELVIN))
 }
 
 // Radio: 1 Jy at 1.4 GHz shows like magnitude 0, so Vela (about 1 Jy) is among the brightest dots.
@@ -232,9 +257,14 @@ export function shownInBand(star: Star, band: WavelengthBandId): boolean {
   return false
 }
 
+/** The map's absolute V; a star without V or system light shines with an estimate from its other values. Map display only, never shown as a value. */
+export function mapVisualMagnitude(star: Star): number | null {
+  return STELLAR_TYPES.has(star.type) ? absoluteVisual(star, estimateKelvin(star)) : mapAbsoluteMagnitude(star)
+}
+
 /** Absolute magnitude a point-like object shows with in the band; null when unknown, like a missing V. */
 export function wavelengthAbsoluteMagnitude(star: Star, band: WavelengthBandId): number | null {
-  if (band === 'visible') return mapAbsoluteMagnitude(star)
+  if (band === 'visible') return mapVisualMagnitude(star)
   if (!shownInBand(star, band) || !(STELLAR_TYPES.has(star.type) || COMPACT_TYPES.has(star.type))) return null
   const measured = measuredInBand(star.id, band)
   if (measured) {
@@ -244,7 +274,7 @@ export function wavelengthAbsoluteMagnitude(star: Star, band: WavelengthBandId):
   if (band === 'radio') return -2.5 * Math.log10(star.compact!.radio_luminosity_1400_mjy_kpc2!) + RADIO_MAGNITUDE_OFFSET
   if (band === 'gamma') return GAMMA_PULSAR_ABSOLUTE
   if (band === 'x-ray') return X_RAY_REMNANT_ABSOLUTE
-  const kelvin = STELLAR_TYPES.has(star.type) ? appearanceKelvin(star) : null
+  const kelvin = STELLAR_TYPES.has(star.type) ? estimateKelvin(star) : null
   // Without a temperature the band color is unknown, so the object keeps its visible brightness.
   if (kelvin === null) return mapAbsoluteMagnitude(star)
   if (band === 'near-infrared') return absoluteK(star, kelvin) ?? mapAbsoluteMagnitude(star)

@@ -1,0 +1,1959 @@
+{
+  "schemaVersion": 1,
+  "decidedOn": "2026-12-18",
+  "policy": "Johnson V for catalog stars with no brightness at all, from their own unblended Gaia DR4 source: the synthetic V of its XP spectrum where v_jkc_flag marks it reliable, else G minus the mean dwarf G-V at its BP-RP. Each method is adopted only in BP-RP bins of 0.5 mag where at least 20 control stars with a compiled SIMBAD V give a median offset within 0.05 mag and a robust scatter within 0.1 mag. No extinction correction.",
+  "references": {
+    "synthetic": {
+      "name": "Gaia DR4 synthetic photometry from XP spectra",
+      "url": "https://arxiv.org/abs/2612.04279"
+    },
+    "colour": {
+      "name": "Pecaut & Mamajek mean dwarf sequence, G-V by BP-RP, version 2022.04.16",
+      "url": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt"
+    }
+  },
+  "calibration": {
+    "colour +0.0": {
+      "method": "colour",
+      "bpRpFrom": 0.0,
+      "bpRpTo": 0.5,
+      "controlStars": 20,
+      "medianOffset": -0.005,
+      "robustScatter": 0.022,
+      "adopted": true
+    },
+    "colour +0.5": {
+      "method": "colour",
+      "bpRpFrom": 0.5,
+      "bpRpTo": 1.0,
+      "controlStars": 210,
+      "medianOffset": -0.021,
+      "robustScatter": 0.02,
+      "adopted": true
+    },
+    "colour +1.0": {
+      "method": "colour",
+      "bpRpFrom": 1.0,
+      "bpRpTo": 1.5,
+      "controlStars": 224,
+      "medianOffset": -0.04,
+      "robustScatter": 0.026,
+      "adopted": true
+    },
+    "colour +1.5": {
+      "method": "colour",
+      "bpRpFrom": 1.5,
+      "bpRpTo": 2.0,
+      "controlStars": 209,
+      "medianOffset": -0.04,
+      "robustScatter": 0.027,
+      "adopted": true
+    },
+    "colour +2.0": {
+      "method": "colour",
+      "bpRpFrom": 2.0,
+      "bpRpTo": 2.5,
+      "controlStars": 471,
+      "medianOffset": -0.03,
+      "robustScatter": 0.029,
+      "adopted": true
+    },
+    "colour +2.5": {
+      "method": "colour",
+      "bpRpFrom": 2.5,
+      "bpRpTo": 3.0,
+      "controlStars": 637,
+      "medianOffset": -0.004,
+      "robustScatter": 0.041,
+      "adopted": true
+    },
+    "colour +3.0": {
+      "method": "colour",
+      "bpRpFrom": 3.0,
+      "bpRpTo": 3.5,
+      "controlStars": 238,
+      "medianOffset": 0.034,
+      "robustScatter": 0.074,
+      "adopted": true
+    },
+    "colour +3.5": {
+      "method": "colour",
+      "bpRpFrom": 3.5,
+      "bpRpTo": 4.0,
+      "controlStars": 55,
+      "medianOffset": 0.073,
+      "robustScatter": 0.137,
+      "adopted": false
+    },
+    "colour +4.0": {
+      "method": "colour",
+      "bpRpFrom": 4.0,
+      "bpRpTo": 4.5,
+      "controlStars": 22,
+      "medianOffset": 0.088,
+      "robustScatter": 0.086,
+      "adopted": false
+    },
+    "colour +4.5": {
+      "method": "colour",
+      "bpRpFrom": 4.5,
+      "bpRpTo": 5.0,
+      "controlStars": 33,
+      "medianOffset": 0.039,
+      "robustScatter": 0.166,
+      "adopted": false
+    },
+    "colour +5.0": {
+      "method": "colour",
+      "bpRpFrom": 5.0,
+      "bpRpTo": 5.5,
+      "controlStars": 4,
+      "medianOffset": 0.019,
+      "robustScatter": 0.252,
+      "adopted": false
+    },
+    "synthetic +1.5": {
+      "method": "synthetic",
+      "bpRpFrom": 1.5,
+      "bpRpTo": 2.0,
+      "controlStars": 15,
+      "medianOffset": -0.014,
+      "robustScatter": 0.015,
+      "adopted": false
+    },
+    "synthetic +2.0": {
+      "method": "synthetic",
+      "bpRpFrom": 2.0,
+      "bpRpTo": 2.5,
+      "controlStars": 102,
+      "medianOffset": -0.01,
+      "robustScatter": 0.027,
+      "adopted": true
+    },
+    "synthetic +2.5": {
+      "method": "synthetic",
+      "bpRpFrom": 2.5,
+      "bpRpTo": 3.0,
+      "controlStars": 138,
+      "medianOffset": -0.003,
+      "robustScatter": 0.038,
+      "adopted": true
+    }
+  },
+  "objects": [
+    {
+      "dr3SourceId": "1107730481491145216",
+      "dr4SourceId": "1107730481491145216",
+      "starIds": [
+        "gaia-bh7-b"
+      ],
+      "method": "colour",
+      "johnsonV": 15.5362,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 15.362672,
+      "BP-RP": 0.84177494
+    },
+    {
+      "dr3SourceId": "1117564303034031744",
+      "dr4SourceId": "1117564303034031744",
+      "starIds": [
+        "cns5-2289"
+      ],
+      "method": "colour",
+      "johnsonV": 12.0155,
+      "photometricError": null,
+      "calibrationScatter": 0.029,
+      "G": 10.956496,
+      "BP-RP": 2.4436188
+    },
+    {
+      "dr3SourceId": "1193520666521113344",
+      "dr4SourceId": "1193520666521113344",
+      "starIds": [
+        "cns5-3842"
+      ],
+      "method": "colour",
+      "johnsonV": 15.7634,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 15.606704,
+      "BP-RP": 0.7946701
+    },
+    {
+      "dr3SourceId": "1277731574898670976",
+      "dr4SourceId": "1277731574898670976",
+      "starIds": [
+        "cns5-3807"
+      ],
+      "method": "colour",
+      "johnsonV": 16.5235,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.7615795,
+      "BP-RP": 3.43921
+    },
+    {
+      "dr3SourceId": "1369305397250137728",
+      "dr4SourceId": "1369305397250137728",
+      "starIds": [
+        "cns5-3880"
+      ],
+      "method": "colour",
+      "johnsonV": 16.3019,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.513209,
+      "BP-RP": 3.4776993
+    },
+    {
+      "dr3SourceId": "1467644789524975232",
+      "dr4SourceId": "1467644789524975232",
+      "starIds": [
+        "cns5-3230"
+      ],
+      "method": "colour",
+      "johnsonV": 16.5535,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.776473,
+      "BP-RP": 3.460909
+    },
+    {
+      "dr3SourceId": "151650935831913216",
+      "dr4SourceId": "151650935831913216",
+      "starIds": [
+        "cns5-1148"
+      ],
+      "method": "colour",
+      "johnsonV": 15.8279,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 15.628622,
+      "BP-RP": 0.89307594
+    },
+    {
+      "dr3SourceId": "1570514066627694336",
+      "dr4SourceId": "1570514066627694336",
+      "starIds": [
+        "cns5-3173"
+      ],
+      "method": "colour",
+      "johnsonV": 17.8885,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 17.352396,
+      "BP-RP": 1.5933094
+    },
+    {
+      "dr3SourceId": "1680921595450031232",
+      "dr4SourceId": "1680921595450031232",
+      "starIds": [
+        "cns5-3043"
+      ],
+      "method": "colour",
+      "johnsonV": 12.0342,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 10.865874,
+      "BP-RP": 2.6063576
+    },
+    {
+      "dr3SourceId": "168450545792009600",
+      "dr4SourceId": "168450545792009600",
+      "starIds": [
+        "x-persei-b"
+      ],
+      "method": "colour",
+      "johnsonV": 6.4337,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 6.360319,
+      "BP-RP": 0.45302057
+    },
+    {
+      "dr3SourceId": "1825387390297688832",
+      "dr4SourceId": "1825387390297688832",
+      "starIds": [
+        "cns5-4843"
+      ],
+      "method": "colour",
+      "johnsonV": 15.3359,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.579975,
+      "BP-RP": 3.4304771
+    },
+    {
+      "dr3SourceId": "1857856724589659776",
+      "dr4SourceId": "1857856724589659776",
+      "starIds": [
+        "gaia-bh8-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.4039,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 14.254832,
+      "BP-RP": 0.69885063
+    },
+    {
+      "dr3SourceId": "1928108370769224704",
+      "dr4SourceId": "1928108370770729856",
+      "starIds": [
+        "cns5-5666"
+      ],
+      "method": "colour",
+      "johnsonV": 15.2487,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.795556,
+      "BP-RP": 3.023512
+    },
+    {
+      "dr3SourceId": "1967933059893033472",
+      "dr4SourceId": "1967933059893033472",
+      "starIds": [
+        "gaia-bh9-b"
+      ],
+      "method": "colour",
+      "johnsonV": 17.1628,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.764965,
+      "BP-RP": 1.3112202
+    },
+    {
+      "dr3SourceId": "2045232781772137984",
+      "dr4SourceId": "2045232781772137984",
+      "starIds": [
+        "cns5-4865"
+      ],
+      "method": "colour",
+      "johnsonV": 11.8247,
+      "photometricError": null,
+      "calibrationScatter": 0.029,
+      "G": 10.7427225,
+      "BP-RP": 2.4751844
+    },
+    {
+      "dr3SourceId": "2047645660063606144",
+      "dr4SourceId": "2047645660063606144",
+      "starIds": [
+        "gaia-bh10-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.4498,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 16.439266,
+      "BP-RP": 0.16893768
+    },
+    {
+      "dr3SourceId": "2056188624872569088",
+      "dr4SourceId": "2056188624872569088",
+      "starIds": [
+        "v404-cygni-b"
+      ],
+      "method": "colour",
+      "johnsonV": 18.5946,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 17.325981,
+      "BP-RP": 2.7622757
+    },
+    {
+      "dr3SourceId": "2059383668236814720",
+      "dr4SourceId": "2059383668236814720",
+      "starIds": [
+        "cygnus-x-1-b"
+      ],
+      "method": "colour",
+      "johnsonV": 8.9055,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 8.549929,
+      "BP-RP": 1.2562037
+    },
+    {
+      "dr3SourceId": "2078568806098099840",
+      "dr4SourceId": "2078568806098099840",
+      "starIds": [
+        "gaia-bh11-b"
+      ],
+      "method": "colour",
+      "johnsonV": 15.9701,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 15.709118,
+      "BP-RP": 1.0594025
+    },
+    {
+      "dr3SourceId": "2183807118443409536",
+      "dr4SourceId": "2183807118443409536",
+      "starIds": [
+        "cns5-5112"
+      ],
+      "method": "colour",
+      "johnsonV": 14.6851,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 12.928848,
+      "BP-RP": 3.4310207
+    },
+    {
+      "dr3SourceId": "2191408351562751872",
+      "dr4SourceId": "2191408351564471296",
+      "starIds": [
+        "cns5-5233"
+      ],
+      "method": "synthetic",
+      "johnsonV": 15.094,
+      "photometricError": 0.0021,
+      "calibrationScatter": 0.038,
+      "G": 13.803262,
+      "BP-RP": 2.7755594
+    },
+    {
+      "dr3SourceId": "2213911506281422208",
+      "dr4SourceId": "2213911506281422208",
+      "starIds": [
+        "orb6-23186+6807-a-b-b"
+      ],
+      "method": "colour",
+      "johnsonV": 7.2473,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 7.139219,
+      "BP-RP": 0.5792918
+    },
+    {
+      "dr3SourceId": "2261448410473727616",
+      "dr4SourceId": "2261448410473727616",
+      "starIds": [
+        "cns5-4836"
+      ],
+      "method": "colour",
+      "johnsonV": 16.0802,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.494545,
+      "BP-RP": 3.2142048
+    },
+    {
+      "dr3SourceId": "2274076301516712704",
+      "dr4SourceId": "2274076301516712704",
+      "starIds": [
+        "cns5-5282"
+      ],
+      "method": "colour",
+      "johnsonV": 16.6934,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 16.544905,
+      "BP-RP": 0.73576736
+    },
+    {
+      "dr3SourceId": "2420649585275393920",
+      "dr4SourceId": "2420649585275393920",
+      "starIds": [
+        "cns5-5866"
+      ],
+      "method": "colour",
+      "johnsonV": 15.757,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.024393,
+      "BP-RP": 3.3969078
+    },
+    {
+      "dr3SourceId": "2459254503678694144",
+      "dr4SourceId": "2459254503678694144",
+      "starIds": [
+        "cns5-0469"
+      ],
+      "method": "colour",
+      "johnsonV": 15.8421,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.216619,
+      "BP-RP": 3.261508
+    },
+    {
+      "dr3SourceId": "2571309955621962240",
+      "dr4SourceId": "2571309955621962240",
+      "starIds": [
+        "cns5-0517"
+      ],
+      "method": "colour",
+      "johnsonV": 13.2633,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 11.896321,
+      "BP-RP": 2.8959284
+    },
+    {
+      "dr3SourceId": "2579116591253816832",
+      "dr4SourceId": "2579116591253816832",
+      "starIds": [
+        "cns5-0379"
+      ],
+      "method": "colour",
+      "johnsonV": 13.6882,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 12.399612,
+      "BP-RP": 2.7913923
+    },
+    {
+      "dr3SourceId": "2660358032257156736",
+      "dr4SourceId": "2660358032257156736",
+      "starIds": [
+        "cns5-5786"
+      ],
+      "method": "colour",
+      "johnsonV": 13.0705,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 13.076632,
+      "BP-RP": 0.02943325
+    },
+    {
+      "dr3SourceId": "269409795101728128",
+      "dr4SourceId": "269409795101728128",
+      "starIds": [
+        "gaia-bh5-b"
+      ],
+      "method": "colour",
+      "johnsonV": 17.6369,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 17.075375,
+      "BP-RP": 1.6551857
+    },
+    {
+      "dr3SourceId": "274936731203012736",
+      "dr4SourceId": "274936731203012736",
+      "starIds": [
+        "ross-28"
+      ],
+      "method": "colour",
+      "johnsonV": 13.4527,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 11.963112,
+      "BP-RP": 3.0808163
+    },
+    {
+      "dr3SourceId": "2766234439302571904",
+      "dr4SourceId": "2766234439302571904",
+      "starIds": [
+        "cns5-0030"
+      ],
+      "method": "colour",
+      "johnsonV": 16.5285,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.27443,
+      "BP-RP": 1.0284872
+    },
+    {
+      "dr3SourceId": "2825274743381064320",
+      "dr4SourceId": "2825274743381734912",
+      "starIds": [
+        "cns5-5737"
+      ],
+      "method": "colour",
+      "johnsonV": 12.1461,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 10.943969,
+      "BP-RP": 2.6589155
+    },
+    {
+      "dr3SourceId": "2836609093355562496",
+      "dr4SourceId": "2836609093355562496",
+      "starIds": [
+        "cns5-5629"
+      ],
+      "method": "colour",
+      "johnsonV": 14.3963,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 14.389853,
+      "BP-RP": 0.12581825
+    },
+    {
+      "dr3SourceId": "2886405528302243584",
+      "dr4SourceId": "2886405528302243584",
+      "starIds": [
+        "cns5-1549"
+      ],
+      "method": "colour",
+      "johnsonV": 16.1651,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.448393,
+      "BP-RP": 3.3740025
+    },
+    {
+      "dr3SourceId": "2898663433685425024",
+      "dr4SourceId": "2898663433685425024",
+      "starIds": [
+        "gaia-bh12-b"
+      ],
+      "method": "colour",
+      "johnsonV": 12.2598,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 12.119417,
+      "BP-RP": 0.67096424
+    },
+    {
+      "dr3SourceId": "2930012262549006336",
+      "dr4SourceId": "2930012262549006336",
+      "starIds": [
+        "cns5-1803"
+      ],
+      "method": "colour",
+      "johnsonV": 16.2343,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.580623,
+      "BP-RP": 3.2949457
+    },
+    {
+      "dr3SourceId": "2962658549474035712",
+      "dr4SourceId": "2962658549474035712",
+      "starIds": [
+        "cns5-1286"
+      ],
+      "method": "colour",
+      "johnsonV": 11.5992,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 10.35392,
+      "BP-RP": 2.7259836
+    },
+    {
+      "dr3SourceId": "2983256662868370048",
+      "dr4SourceId": "2983256662868370048",
+      "starIds": [
+        "cns5-1335"
+      ],
+      "method": "colour",
+      "johnsonV": 14.4895,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 14.342033,
+      "BP-RP": 0.73067284
+    },
+    {
+      "dr3SourceId": "3144837112115126400",
+      "dr4SourceId": "3144837112117580800",
+      "starIds": [
+        "cns5-1928"
+      ],
+      "method": "colour",
+      "johnsonV": 16.7123,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.36478,
+      "BP-RP": 1.2457561
+    },
+    {
+      "dr3SourceId": "3144837318276010624",
+      "dr4SourceId": "3144837318276010624",
+      "starIds": [
+        "cns5-1927"
+      ],
+      "method": "colour",
+      "johnsonV": 17.0513,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.615234,
+      "BP-RP": 1.4120827
+    },
+    {
+      "dr3SourceId": "3225643760694676480",
+      "dr4SourceId": "3225643760694676480",
+      "starIds": [
+        "cns5-1236"
+      ],
+      "method": "colour",
+      "johnsonV": 15.2429,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.791873,
+      "BP-RP": 3.020236
+    },
+    {
+      "dr3SourceId": "3289877848463999104",
+      "dr4SourceId": "3289877848463999104",
+      "starIds": [
+        "cns5-1220"
+      ],
+      "method": "colour",
+      "johnsonV": 16.013,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.466242,
+      "BP-RP": 3.1679688
+    },
+    {
+      "dr3SourceId": "3291643148740384128",
+      "dr4SourceId": "3291643148740384128",
+      "starIds": [
+        "cns5-1258"
+      ],
+      "method": "colour",
+      "johnsonV": 11.94,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 10.611974,
+      "BP-RP": 2.8439703
+    },
+    {
+      "dr3SourceId": "3441207615229815040",
+      "dr4SourceId": "3441207615229815040",
+      "starIds": [
+        "a0535p26-b"
+      ],
+      "method": "colour",
+      "johnsonV": 8.8557,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 8.630903,
+      "BP-RP": 0.9786625
+    },
+    {
+      "dr3SourceId": "3454703849879783936",
+      "dr4SourceId": "3454703849879783936",
+      "starIds": [
+        "gaia-bh13-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.7394,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.315306,
+      "BP-RP": 1.3585472
+    },
+    {
+      "dr3SourceId": "3459586677937737088",
+      "dr4SourceId": "3459586677937737088",
+      "starIds": [
+        "cns5-2982"
+      ],
+      "method": "colour",
+      "johnsonV": 15.0106,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.481254,
+      "BP-RP": 3.1432981
+    },
+    {
+      "dr3SourceId": "3472374376124622336",
+      "dr4SourceId": "3472374376124622336",
+      "starIds": [
+        "cns5-2992"
+      ],
+      "method": "colour",
+      "johnsonV": 16.296,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.508825,
+      "BP-RP": 3.4755058
+    },
+    {
+      "dr3SourceId": "3472485972258777088",
+      "dr4SourceId": "3472485972258777088",
+      "starIds": [
+        "cns5-3014"
+      ],
+      "method": "colour",
+      "johnsonV": 10.1814,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 9.523988,
+      "BP-RP": 1.7855129
+    },
+    {
+      "dr3SourceId": "3561220000891316736",
+      "dr4SourceId": "3561220000891316736",
+      "starIds": [
+        "cns5-2827"
+      ],
+      "method": "colour",
+      "johnsonV": 15.8178,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.177978,
+      "BP-RP": 3.278534
+    },
+    {
+      "dr3SourceId": "3701290326205270528",
+      "dr4SourceId": "3701290326205270528",
+      "starIds": [
+        "cns5-3018"
+      ],
+      "method": "colour",
+      "johnsonV": 15.4898,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 15.333606,
+      "BP-RP": 0.7913389
+    },
+    {
+      "dr3SourceId": "3803094829375222144",
+      "dr4SourceId": "3803094829375222144",
+      "starIds": [
+        "cns5-2652"
+      ],
+      "method": "colour",
+      "johnsonV": 16.1636,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.464204,
+      "BP-RP": 3.349329
+    },
+    {
+      "dr3SourceId": "3895876671408042496",
+      "dr4SourceId": "3895876671408042496",
+      "starIds": [
+        "cns5-2910"
+      ],
+      "method": "colour",
+      "johnsonV": 13.1306,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 11.849536,
+      "BP-RP": 2.7814064
+    },
+    {
+      "dr3SourceId": "4046709875578636672",
+      "dr4SourceId": "4046709875578636672",
+      "starIds": [
+        "cns5-4598"
+      ],
+      "method": "colour",
+      "johnsonV": 14.0006,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 12.530981,
+      "BP-RP": 3.049408
+    },
+    {
+      "dr3SourceId": "4088457984145905280",
+      "dr4SourceId": "4088457984145905280",
+      "starIds": [
+        "cns5-4724"
+      ],
+      "method": "colour",
+      "johnsonV": 15.88,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.231491,
+      "BP-RP": 3.288887
+    },
+    {
+      "dr3SourceId": "4103755493819511168",
+      "dr4SourceId": "4103755493819511168",
+      "starIds": [
+        "gaia-bh14-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.4924,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 14.286859,
+      "BP-RP": 0.9220867
+    },
+    {
+      "dr3SourceId": "4168368844280868992",
+      "dr4SourceId": "4168368844280868992",
+      "starIds": [
+        "cns5-4325"
+      ],
+      "method": "colour",
+      "johnsonV": 15.8283,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.137984,
+      "BP-RP": 3.3385038
+    },
+    {
+      "dr3SourceId": "4213409341688406912",
+      "dr4SourceId": "4213409341688406912",
+      "starIds": [
+        "cns5-4830"
+      ],
+      "method": "colour",
+      "johnsonV": 15.6134,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 15.519659,
+      "BP-RP": 0.528368
+    },
+    {
+      "dr3SourceId": "4235627310590648832",
+      "dr4SourceId": "4235627310590648832",
+      "starIds": [
+        "gaia-bh16-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.6162,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 14.336265,
+      "BP-RP": 1.1218452
+    },
+    {
+      "dr3SourceId": "4293406612283985024",
+      "dr4SourceId": "4293406612283985024",
+      "starIds": [
+        "ss-433-b"
+      ],
+      "method": "colour",
+      "johnsonV": 13.9435,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 12.649635,
+      "BP-RP": 2.7985353
+    },
+    {
+      "dr3SourceId": "4306674419080509312",
+      "dr4SourceId": "4306674419080509312",
+      "starIds": [
+        "gaia-bh17-b"
+      ],
+      "method": "colour",
+      "johnsonV": 12.7741,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 12.565542,
+      "BP-RP": 0.94087315
+    },
+    {
+      "dr3SourceId": "4324728640519965824",
+      "dr4SourceId": "4324728640519965824",
+      "starIds": [
+        "cns5-4026"
+      ],
+      "method": "colour",
+      "johnsonV": 15.0478,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.482178,
+      "BP-RP": 3.1904783
+    },
+    {
+      "dr3SourceId": "4328198145165324800",
+      "dr4SourceId": "4328198145165324800",
+      "starIds": [
+        "scorpius-x-1-b"
+      ],
+      "method": "colour",
+      "johnsonV": 12.5998,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 12.537464,
+      "BP-RP": 0.39037132
+    },
+    {
+      "dr3SourceId": "4367026096925086464",
+      "dr4SourceId": "4367026096925086464",
+      "starIds": [
+        "cns5-4272"
+      ],
+      "method": "colour",
+      "johnsonV": 12.9543,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 11.791598,
+      "BP-RP": 2.5975227
+    },
+    {
+      "dr3SourceId": "4631221011454900864",
+      "dr4SourceId": "4631221011454900864",
+      "starIds": [
+        "gaia-bh18-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.7403,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 14.54845,
+      "BP-RP": 0.877017
+    },
+    {
+      "dr3SourceId": "4649839827835173120",
+      "dr4SourceId": "4649839827835173120",
+      "starIds": [
+        "gaia-bh19-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.4922,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.193254,
+      "BP-RP": 1.1636457
+    },
+    {
+      "dr3SourceId": "475852728242957312",
+      "dr4SourceId": "475852728242957312",
+      "starIds": [
+        "cns5-1123"
+      ],
+      "method": "colour",
+      "johnsonV": 15.1785,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.6832695,
+      "BP-RP": 3.0896482
+    },
+    {
+      "dr3SourceId": "4794771545020267136",
+      "dr4SourceId": "4794771545020267136",
+      "starIds": [
+        "gaia-bh20-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.5902,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 16.374437,
+      "BP-RP": 0.9611769
+    },
+    {
+      "dr3SourceId": "4805600119646735616",
+      "dr4SourceId": "4805600119646735616",
+      "starIds": [
+        "cns5-1381"
+      ],
+      "method": "colour",
+      "johnsonV": 12.5376,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 11.094276,
+      "BP-RP": 3.0081291
+    },
+    {
+      "dr3SourceId": "4852870701504645504",
+      "dr4SourceId": "4852870701504645504",
+      "starIds": [
+        "cns5-0863"
+      ],
+      "method": "colour",
+      "johnsonV": 11.0572,
+      "photometricError": null,
+      "calibrationScatter": 0.029,
+      "G": 10.233613,
+      "BP-RP": 2.0928888
+    },
+    {
+      "dr3SourceId": "4873878176823736192",
+      "dr4SourceId": "4873878176823736192",
+      "starIds": [
+        "cns5-1230"
+      ],
+      "method": "colour",
+      "johnsonV": 15.792,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.070092,
+      "BP-RP": 3.3815975
+    },
+    {
+      "dr3SourceId": "493650660396520064",
+      "dr4SourceId": "493650660396520064",
+      "starIds": [
+        "cns5-0962"
+      ],
+      "method": "colour",
+      "johnsonV": 11.4435,
+      "photometricError": null,
+      "calibrationScatter": 0.029,
+      "G": 10.544434,
+      "BP-RP": 2.1829128
+    },
+    {
+      "dr3SourceId": "4967649197068254080",
+      "dr4SourceId": "4967649197068254080",
+      "starIds": [
+        "gaia-bh21-b"
+      ],
+      "method": "colour",
+      "johnsonV": 18.3418,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 18.299358,
+      "BP-RP": 0.32169342
+    },
+    {
+      "dr3SourceId": "4970123274326574080",
+      "dr4SourceId": "4970123274326574080",
+      "starIds": [
+        "cns5-0558"
+      ],
+      "method": "colour",
+      "johnsonV": 15.7826,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.267622,
+      "BP-RP": 3.1207008
+    },
+    {
+      "dr3SourceId": "4975284381907834752",
+      "dr4SourceId": "4975284381907834752",
+      "starIds": [
+        "cns5-0222"
+      ],
+      "method": "colour",
+      "johnsonV": 13.5786,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 12.251371,
+      "BP-RP": 2.843009
+    },
+    {
+      "dr3SourceId": "5044297634405581696",
+      "dr4SourceId": "5044297634405581696",
+      "starIds": [
+        "cns5-0758"
+      ],
+      "method": "colour",
+      "johnsonV": 15.8036,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.016818,
+      "BP-RP": 3.474989
+    },
+    {
+      "dr3SourceId": "5107009925066813568",
+      "dr4SourceId": "5107009925066813568",
+      "starIds": [
+        "cns5-0865"
+      ],
+      "method": "colour",
+      "johnsonV": 13.9158,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 12.698208,
+      "BP-RP": 2.6829205
+    },
+    {
+      "dr3SourceId": "5136466567424464896",
+      "dr4SourceId": "5136466567424464896",
+      "starIds": [
+        "cns5-0520"
+      ],
+      "method": "colour",
+      "johnsonV": 19.8555,
+      "photometricError": null,
+      "calibrationScatter": 0.029,
+      "G": 18.755554,
+      "BP-RP": 2.4998608
+    },
+    {
+      "dr3SourceId": "5154606550778882944",
+      "dr4SourceId": "5154606550778882944",
+      "starIds": [
+        "cns5-0802"
+      ],
+      "method": "colour",
+      "johnsonV": 16.5044,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.761803,
+      "BP-RP": 3.4113894
+    },
+    {
+      "dr3SourceId": "518201792978858880",
+      "dr4SourceId": "518201792978858880",
+      "starIds": [
+        "cns5-0479"
+      ],
+      "method": "colour",
+      "johnsonV": 13.9984,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 13.965981,
+      "BP-RP": 0.27664948
+    },
+    {
+      "dr3SourceId": "5291028284200511872",
+      "dr4SourceId": "5291028284200511872",
+      "starIds": [
+        "cns5-1963"
+      ],
+      "method": "colour",
+      "johnsonV": 12.7763,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 11.666114,
+      "BP-RP": 2.5158024
+    },
+    {
+      "dr3SourceId": "5300714225747721344",
+      "dr4SourceId": "5300714225747721344",
+      "starIds": [
+        "cns5-2313"
+      ],
+      "method": "colour",
+      "johnsonV": 13.6134,
+      "photometricError": null,
+      "calibrationScatter": 0.029,
+      "G": 12.817709,
+      "BP-RP": 2.041419
+    },
+    {
+      "dr3SourceId": "5318768172295153664",
+      "dr4SourceId": "5318768172295153664",
+      "starIds": [
+        "gaia-bh22-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.9215,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 14.671166,
+      "BP-RP": 1.0117025
+    },
+    {
+      "dr3SourceId": "5334619419176460928",
+      "dr4SourceId": "5334619419176460928",
+      "starIds": [
+        "cns5-2921"
+      ],
+      "method": "colour",
+      "johnsonV": 16.7565,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.480993,
+      "BP-RP": 1.112176
+    },
+    {
+      "dr3SourceId": "5363990535794423680",
+      "dr4SourceId": "5363990535794423680",
+      "starIds": [
+        "cns5-2603"
+      ],
+      "method": "colour",
+      "johnsonV": 15.1595,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.524734,
+      "BP-RP": 3.2725334
+    },
+    {
+      "dr3SourceId": "5370984769776187008",
+      "dr4SourceId": "5370984769776187008",
+      "starIds": [
+        "gaia-bh23-b"
+      ],
+      "method": "colour",
+      "johnsonV": 17.0284,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.739193,
+      "BP-RP": 1.1421642
+    },
+    {
+      "dr3SourceId": "5418335478542731136",
+      "dr4SourceId": "5418335478542731136",
+      "starIds": [
+        "cns5-2449"
+      ],
+      "method": "colour",
+      "johnsonV": 15.9386,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.224164,
+      "BP-RP": 3.3708296
+    },
+    {
+      "dr3SourceId": "5431884378073753984",
+      "dr4SourceId": "5431884378073753984",
+      "starIds": [
+        "cns5-2416"
+      ],
+      "method": "colour",
+      "johnsonV": 12.6597,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 11.540846,
+      "BP-RP": 2.5293207
+    },
+    {
+      "dr3SourceId": "5516345223493485952",
+      "dr4SourceId": "5516345223493485952",
+      "starIds": [
+        "cns5-2054"
+      ],
+      "method": "colour",
+      "johnsonV": 17.5987,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 17.160742,
+      "BP-RP": 1.4207382
+    },
+    {
+      "dr3SourceId": "5548080118369905408",
+      "dr4SourceId": "5548080118369905408",
+      "starIds": [
+        "cns5-2061"
+      ],
+      "method": "colour",
+      "johnsonV": 15.4987,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 15.401917,
+      "BP-RP": 0.53701496
+    },
+    {
+      "dr3SourceId": "5599968713481553664",
+      "dr4SourceId": "5599968713481553664",
+      "starIds": [
+        "gaia-bh24-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.2119,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 16.009138,
+      "BP-RP": 0.90495396
+    },
+    {
+      "dr3SourceId": "5600272625752039296",
+      "dr4SourceId": "5600272625752039296",
+      "starIds": [
+        "cns5-1951"
+      ],
+      "method": "colour",
+      "johnsonV": 13.4726,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 12.037915,
+      "BP-RP": 2.9945402
+    },
+    {
+      "dr3SourceId": "5600272629670698880",
+      "dr4SourceId": "5600272629670698880",
+      "starIds": [
+        "cns5-1952"
+      ],
+      "method": "colour",
+      "johnsonV": 13.7359,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 12.286399,
+      "BP-RP": 3.0177202
+    },
+    {
+      "dr3SourceId": "5620657678322625920",
+      "dr4SourceId": "5620657678322625920",
+      "starIds": [
+        "vela-x-1-b"
+      ],
+      "method": "colour",
+      "johnsonV": 6.8985,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 6.7530107,
+      "BP-RP": 0.71673346
+    },
+    {
+      "dr3SourceId": "5808063765921988864",
+      "dr4SourceId": "5808063765921988864",
+      "starIds": [
+        "cns5-4165"
+      ],
+      "method": "colour",
+      "johnsonV": 15.3269,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.715518,
+      "BP-RP": 3.24475
+    },
+    {
+      "dr3SourceId": "5842914917272391424",
+      "dr4SourceId": "5842914917272391424",
+      "starIds": [
+        "gaia-bh25-b"
+      ],
+      "method": "colour",
+      "johnsonV": 15.8807,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 15.574909,
+      "BP-RP": 1.178649
+    },
+    {
+      "dr3SourceId": "5931193640795532288",
+      "dr4SourceId": "5931193640795532288",
+      "starIds": [
+        "cns5-4072"
+      ],
+      "method": "colour",
+      "johnsonV": 15.4939,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.744094,
+      "BP-RP": 3.4216604
+    },
+    {
+      "dr3SourceId": "5958896763903980544",
+      "dr4SourceId": "5958896763903980544",
+      "starIds": [
+        "cns5-4321"
+      ],
+      "method": "colour",
+      "johnsonV": 14.6682,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 13.293079,
+      "BP-RP": 2.9068213
+    },
+    {
+      "dr3SourceId": "5958896763938010624",
+      "dr4SourceId": "5958896763951030400",
+      "starIds": [
+        "cns5-4320"
+      ],
+      "method": "colour",
+      "johnsonV": 14.6678,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 13.272317,
+      "BP-RP": 2.9340267
+    },
+    {
+      "dr3SourceId": "5991166914825299712",
+      "dr4SourceId": "5991166914825299712",
+      "starIds": [
+        "cns5-3965"
+      ],
+      "method": "colour",
+      "johnsonV": 15.4117,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.963809,
+      "BP-RP": 3.0153131
+    },
+    {
+      "dr3SourceId": "6017724140666000896",
+      "dr4SourceId": "6017724140666000896",
+      "starIds": [
+        "cns5-4051"
+      ],
+      "method": "colour",
+      "johnsonV": 17.0048,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.722427,
+      "BP-RP": 1.1271544
+    },
+    {
+      "dr3SourceId": "6069407131407996544",
+      "dr4SourceId": "6069407131407996544",
+      "starIds": [
+        "cns5-3402"
+      ],
+      "method": "colour",
+      "johnsonV": 15.4626,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.979614,
+      "BP-RP": 3.0703783
+    },
+    {
+      "dr3SourceId": "6081751760764752640",
+      "dr4SourceId": "6081751760764752640",
+      "starIds": [
+        "gaia-bh4-b"
+      ],
+      "method": "colour",
+      "johnsonV": 13.5806,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 13.425504,
+      "BP-RP": 0.78440666
+    },
+    {
+      "dr3SourceId": "6130529910504105600",
+      "dr4SourceId": "6130529910504105600",
+      "starIds": [
+        "cns5-2941"
+      ],
+      "method": "colour",
+      "johnsonV": 14.3822,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 12.891996,
+      "BP-RP": 3.0818214
+    },
+    {
+      "dr3SourceId": "6160315989731008768",
+      "dr4SourceId": "6160315989731008768",
+      "starIds": [
+        "cns5-3108"
+      ],
+      "method": "colour",
+      "johnsonV": 14.9126,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.383787,
+      "BP-RP": 3.1423721
+    },
+    {
+      "dr3SourceId": "6364795328246346112",
+      "dr4SourceId": "6364795328246346112",
+      "starIds": [
+        "cns5-4503"
+      ],
+      "method": "colour",
+      "johnsonV": 12.8071,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 11.271453,
+      "BP-RP": 3.1532307
+    },
+    {
+      "dr3SourceId": "6383963114451742464",
+      "dr4SourceId": "6383963114451742464",
+      "starIds": [
+        "cns5-5645"
+      ],
+      "method": "colour",
+      "johnsonV": 16.1549,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.369284,
+      "BP-RP": 3.4732885
+    },
+    {
+      "dr3SourceId": "6403170379999185408",
+      "dr4SourceId": "6403170379999185408",
+      "starIds": [
+        "cns5-5328"
+      ],
+      "method": "colour",
+      "johnsonV": 13.8466,
+      "photometricError": null,
+      "calibrationScatter": 0.041,
+      "G": 12.656476,
+      "BP-RP": 2.640195
+    },
+    {
+      "dr3SourceId": "6411063808333667328",
+      "dr4SourceId": "6411063808333667328",
+      "starIds": [
+        "cns5-5502"
+      ],
+      "method": "colour",
+      "johnsonV": 14.6855,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.227365,
+      "BP-RP": 3.0314312
+    },
+    {
+      "dr3SourceId": "6449957142381556480",
+      "dr4SourceId": "6449957142381556480",
+      "starIds": [
+        "cns5-5232"
+      ],
+      "method": "colour",
+      "johnsonV": 16.0268,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.291338,
+      "BP-RP": 3.40102
+    },
+    {
+      "dr3SourceId": "6470039653542791552",
+      "dr4SourceId": "6470039653542791552",
+      "starIds": [
+        "cns5-5168"
+      ],
+      "method": "colour",
+      "johnsonV": 15.0811,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.623083,
+      "BP-RP": 3.0312357
+    },
+    {
+      "dr3SourceId": "6472836050915560448",
+      "dr4SourceId": "6472836050915560448",
+      "starIds": [
+        "cns5-4993"
+      ],
+      "method": "colour",
+      "johnsonV": 14.8398,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.3510895,
+      "BP-RP": 3.0794086
+    },
+    {
+      "dr3SourceId": "6576809826101726208",
+      "dr4SourceId": "6576809826101726208",
+      "starIds": [
+        "cns5-5249"
+      ],
+      "method": "colour",
+      "johnsonV": 14.6988,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.219435,
+      "BP-RP": 3.0646572
+    },
+    {
+      "dr3SourceId": "6583325635088476544",
+      "dr4SourceId": "6583325635088476544",
+      "starIds": [
+        "cns5-5262"
+      ],
+      "method": "colour",
+      "johnsonV": 16.6202,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.358122,
+      "BP-RP": 1.0644264
+    },
+    {
+      "dr3SourceId": "6658123517042686464",
+      "dr4SourceId": "6658123517042686464",
+      "starIds": [
+        "cns5-4767"
+      ],
+      "method": "colour",
+      "johnsonV": 15.0353,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.41795,
+      "BP-RP": 3.2518625
+    },
+    {
+      "dr3SourceId": "6716791228414302080",
+      "dr4SourceId": "6716791228414302080",
+      "starIds": [
+        "cns5-4711"
+      ],
+      "method": "colour",
+      "johnsonV": 15.594,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.910254,
+      "BP-RP": 3.3306456
+    },
+    {
+      "dr3SourceId": "6736067076010808704",
+      "dr4SourceId": "6736067076010808704",
+      "starIds": [
+        "cns5-4657"
+      ],
+      "method": "colour",
+      "johnsonV": 18.6931,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 17.200819,
+      "BP-RP": 3.0850544
+    },
+    {
+      "dr3SourceId": "6764810715133775744",
+      "dr4SourceId": "6764810715133775744",
+      "starIds": [
+        "cns5-4831"
+      ],
+      "method": "colour",
+      "johnsonV": 15.2782,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.512773,
+      "BP-RP": 3.4442186
+    },
+    {
+      "dr3SourceId": "6839883788525745536",
+      "dr4SourceId": "6839883788525745536",
+      "starIds": [
+        "cns5-5399"
+      ],
+      "method": "colour",
+      "johnsonV": 15.7243,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 14.234388,
+      "BP-RP": 3.0812511
+    },
+    {
+      "dr3SourceId": "6864448905520369280",
+      "dr4SourceId": "6864448905520369280",
+      "starIds": [
+        "cns5-4934"
+      ],
+      "method": "colour",
+      "johnsonV": 15.4182,
+      "photometricError": null,
+      "calibrationScatter": 0.074,
+      "G": 13.619899,
+      "BP-RP": 3.4915447
+    },
+    {
+      "dr3SourceId": "6905816175086865792",
+      "dr4SourceId": "6905816175086865792",
+      "starIds": [
+        "gaia-bh26-b"
+      ],
+      "method": "colour",
+      "johnsonV": 13.6557,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 13.358222,
+      "BP-RP": 1.1603718
+    },
+    {
+      "dr3SourceId": "740483560857296768",
+      "dr4SourceId": "740483560857296768",
+      "starIds": [
+        "cns5-2502"
+      ],
+      "method": "colour",
+      "johnsonV": 17.1568,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 16.562775,
+      "BP-RP": 1.709383
+    },
+    {
+      "dr3SourceId": "776067089642433664",
+      "dr4SourceId": "776067089642433664",
+      "starIds": [
+        "cns5-2636"
+      ],
+      "method": "colour",
+      "johnsonV": 9.3953,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 8.727412,
+      "BP-RP": 1.7998514
+    },
+    {
+      "dr3SourceId": "890661253803216896",
+      "dr4SourceId": "890661253803216896",
+      "starIds": [
+        "cns5-1742"
+      ],
+      "method": "colour",
+      "johnsonV": 16.6471,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.351551,
+      "BP-RP": 1.1561241
+    },
+    {
+      "dr3SourceId": "923023248261420672",
+      "dr4SourceId": "923023248261420672",
+      "starIds": [
+        "cns5-1977"
+      ],
+      "method": "colour",
+      "johnsonV": 16.2355,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 16.15738,
+      "BP-RP": 0.4796219
+    }
+  ],
+  "without": {
+    "1003752587430126464": "blended or multi-peaked DR4 source",
+    "1104317391237838464": "blended or multi-peaked DR4 source",
+    "1255034459444168704": "no DR4 V within a validated colour range (BP-RP 4.78)",
+    "129200553364168064": "blended or multi-peaked DR4 source",
+    "1329426832064755200": "no DR4 V within a validated colour range (BP-RP 3.75)",
+    "141963104519359872": "no DR4 V within a validated colour range (BP-RP 3.50)",
+    "1494578701236917888": "no DR4 V within a validated colour range (BP-RP 3.76)",
+    "1552064914348839936": "no DR4 V within a validated colour range (BP-RP 3.58)",
+    "160948234357949952": "no DR4 V within a validated colour range (BP-RP 3.82)",
+    "1635371027736142208": "blended or multi-peaked DR4 source",
+    "1658968054798747008": "blended or multi-peaked DR4 source",
+    "1701049564545336192": "no DR4 V within a validated colour range (BP-RP 3.71)",
+    "1736707482548494464": "no DR4 V within a validated colour range (BP-RP 3.61)",
+    "1768825106253209984": "blended or multi-peaked DR4 source",
+    "1807953087254264064": "blended or multi-peaked DR4 source",
+    "1825387390333255808": "blended or multi-peaked DR4 source",
+    "1857525389328342784": "no DR4 V within a validated colour range (BP-RP 5.06)",
+    "186593587162662528": "blended or multi-peaked DR4 source",
+    "1871118140493076224": "no DR4 V within a validated colour range (BP-RP -0.12)",
+    "1892539307048909184": "blended or multi-peaked DR4 source",
+    "1953952387283004544": "blended or multi-peaked DR4 source",
+    "198464052134353536": "no DR4 V within a validated colour range (BP-RP 3.64)",
+    "2025389380082340992": "no DR4 V within a validated colour range (BP-RP -0.01)",
+    "2060325262521404160": "blended or multi-peaked DR4 source",
+    "2062199070834230016": "blended or multi-peaked DR4 source",
+    "2094376587844253824": "no DR4 V within a validated colour range (BP-RP 3.83)",
+    "2135550755684554112": "no probable DR4 match",
+    "2140481412496465152": "blended or multi-peaked DR4 source",
+    "2155540255030594688": "blended or multi-peaked DR4 source",
+    "2163558855915069824": "blended or multi-peaked DR4 source",
+    "2176116580055936512": "blended or multi-peaked DR4 source",
+    "2246676707976104960": "blended or multi-peaked DR4 source",
+    "2246676712272713088": "blended or multi-peaked DR4 source",
+    "2266317803873109504": "no DR4 V within a validated colour range (BP-RP 4.35)",
+    "2407573643242037888": "no DR4 V within a validated colour range (BP-RP 3.73)",
+    "244849046098305920": "blended or multi-peaked DR4 source",
+    "2486388560866377856": "no probable DR4 match",
+    "2509463083685544320": "no DR4 V within a validated colour range (BP-RP 4.07)",
+    "256020908870126208": "blended or multi-peaked DR4 source",
+    "2617043665033973376": "no probable DR4 match",
+    "2617720998555821312": "blended or multi-peaked DR4 source",
+    "271438845026834944": "blended or multi-peaked DR4 source",
+    "271438845031711104": "blended or multi-peaked DR4 source",
+    "2759428634126128384": "blended or multi-peaked DR4 source",
+    "2788907296779605376": "no DR4 V within a validated colour range (BP-RP 3.83)",
+    "2799992744809482112": "no DR4 V within a validated colour range (BP-RP 4.90)",
+    "2847644410525542016": "blended or multi-peaked DR4 source",
+    "2926101127885235712": "no DR4 V within a validated colour range (BP-RP 3.75)",
+    "2928420272788743424": "blended or multi-peaked DR4 source",
+    "2932111573841023360": "blended or multi-peaked DR4 source",
+    "3002163349423052544": "blended or multi-peaked DR4 source",
+    "3003146828214395904": "blended or multi-peaked DR4 source",
+    "3106548406384807680": "blended or multi-peaked DR4 source",
+    "3116021729853781376": "no DR4 V within a validated colour range (BP-RP 4.62)",
+    "3136033356873855488": "no DR4 V within a validated colour range (BP-RP 4.87)",
+    "3219457457305021568": "blended or multi-peaked DR4 source",
+    "3235885299189354496": "no DR4 V within a validated colour range (BP-RP 3.76)",
+    "328181406025950848": "blended or multi-peaked DR4 source",
+    "3291643148741783296": "blended or multi-peaked DR4 source",
+    "3327170877694724096": "blended or multi-peaked DR4 source",
+    "3372159045217009920": "blended or multi-peaked DR4 source",
+    "3384836208125382400": "no DR4 V within a validated colour range (BP-RP 3.58)",
+    "3456842228196516480": "no probable DR4 match",
+    "3470386321662727040": "no DR4 V within a validated colour range (BP-RP 3.83)",
+    "3489338019474046720": "blended or multi-peaked DR4 source",
+    "3526665614604204160": "no DR4 V within a validated colour range (BP-RP 3.60)",
+    "3538007420641336448": "blended or multi-peaked DR4 source",
+    "3565623270081275264": "no DR4 V within a validated colour range (BP-RP 3.67)",
+    "3612604950963820160": "no DR4 V within a validated colour range (BP-RP 3.72)",
+    "3649057407852320640": "no DR4 V within a validated colour range (BP-RP 4.69)",
+    "3699797155055781760": "blended or multi-peaked DR4 source",
+    "3766401961693098624": "no DR4 V within a validated colour range (BP-RP 3.53)",
+    "3825820772648802688": "blended or multi-peaked DR4 source",
+    "3836586468952863488": "blended or multi-peaked DR4 source",
+    "3934198156329808896": "blended or multi-peaked DR4 source",
+    "3999645142864600320": "no DR4 V within a validated colour range (BP-RP 3.67)",
+    "4025472705360139904": "no DR4 V within a validated colour range (BP-RP 3.91)",
+    "4043852481204049536": "blended or multi-peaked DR4 source",
+    "4107012041007171456": "blended or multi-peaked DR4 source",
+    "4114726279009806976": "no DR4 V within a validated colour range (BP-RP 3.57)",
+    "4136502179820402304": "no DR4 V within a validated colour range (BP-RP 3.65)",
+    "4155202364362108544": "no probable DR4 match",
+    "4169232338868860160": "no DR4 V within a validated colour range (BP-RP 4.94)",
+    "4258755778197107200": "no DR4 V within a validated colour range (BP-RP 4.14)",
+    "429297859741477888": "blended or multi-peaked DR4 source",
+    "429297924157113856": "blended or multi-peaked DR4 source",
+    "4314878631298620160": "no DR4 V within a validated colour range (BP-RP 4.57)",
+    "434690036555954304": "blended or multi-peaked DR4 source",
+    "43499295630701824": "blended or multi-peaked DR4 source",
+    "4373221192113292928": "blended or multi-peaked DR4 source",
+    "4394736637893755008": "no probable DR4 match",
+    "4412417304175836544": "no DR4 V within a validated colour range (BP-RP 3.75)",
+    "4579668141049191040": "no DR4 V within a validated colour range (BP-RP 3.74)",
+    "4586421272742268544": "blended or multi-peaked DR4 source",
+    "460661738155654400": "no DR4 V within a validated colour range (BP-RP 3.95)",
+    "4634695605636055552": "blended or multi-peaked DR4 source",
+    "4634695708716644864": "no DR4 V within a validated colour range (BP-RP 4.07)",
+    "4651329704762754944": "blended or multi-peaked DR4 source",
+    "4711216151731910656": "blended or multi-peaked DR4 source",
+    "4782807621559619584": "no DR4 V within a validated colour range (BP-RP 3.68)",
+    "482419939396318208": "no DR4 V within a validated colour range (BP-RP -0.08)",
+    "4859110361272954752": "no DR4 V within a validated colour range (BP-RP 3.75)",
+    "4872659466967320576": "no DR4 V within a validated colour range (BP-RP 4.17)",
+    "4883809068923718272": "blended or multi-peaked DR4 source",
+    "4910314961376339584": "no DR4 V within a validated colour range (BP-RP 3.74)",
+    "495091536024630656": "blended or multi-peaked DR4 source",
+    "495091536028866560": "no DR4 V within a validated colour range (BP-RP 3.60)",
+    "4966072879648455296": "blended or multi-peaked DR4 source",
+    "497443219601002496": "no DR4 V within a validated colour range (BP-RP 3.56)",
+    "5022972468944971648": "blended or multi-peaked DR4 source",
+    "5044165727370002304": "no DR4 V within a validated colour range (BP-RP 4.23)",
+    "5044165796088003584": "no probable DR4 match",
+    "5076670520902556544": "no DR4 V within a validated colour range (BP-RP 4.30)",
+    "5089072531027887232": "blended or multi-peaked DR4 source",
+    "5160373450610868864": "blended or multi-peaked DR4 source",
+    "5193725009832516608": "no DR4 V within a validated colour range (BP-RP 3.56)",
+    "5223423952768191744": "no DR4 V within a validated colour range (BP-RP 3.80)",
+    "5223423952772029440": "blended or multi-peaked DR4 source",
+    "5252090488660292480": "no DR4 V within a validated colour range (BP-RP 5.04)",
+    "5260451999698559872": "blended or multi-peaked DR4 source",
+    "5260451999700465536": "no DR4 V within a validated colour range (BP-RP 3.87)",
+    "5302618648583292800": "blended or multi-peaked DR4 source",
+    "5315595737654226560": "no DR4 V within a validated colour range (BP-RP 3.76)",
+    "5353126879893514368": "no DR4 V within a validated colour range (BP-RP 3.52)",
+    "5357078043648622976": "blended or multi-peaked DR4 source",
+    "5362775747245144192": "no DR4 V within a validated colour range (BP-RP 3.73)",
+    "5383082833650178816": "no DR4 V within a validated colour range (BP-RP 4.16)",
+    "5439247193268841344": "no DR4 V within a validated colour range (BP-RP 3.58)",
+    "5443030200460964480": "no probable DR4 match",
+    "5484571124146626432": "blended or multi-peaked DR4 source",
+    "5528315778376852224": "blended or multi-peaked DR4 source",
+    "5534742080239454976": "blended or multi-peaked DR4 source",
+    "5547451060267538304": "no DR4 V within a validated colour range (BP-RP 4.23)",
+    "5559134436466111360": "no DR4 V within a validated colour range (BP-RP 4.01)",
+    "5565156633450986752": "no DR4 V within a validated colour range (BP-RP 3.79)",
+    "5590736084278574464": "no DR4 V within a validated colour range (BP-RP 4.10)",
+    "5597587141239788672": "blended or multi-peaked DR4 source",
+    "564184743637112832": "blended or multi-peaked DR4 source",
+    "5661194090755452416": "blended or multi-peaked DR4 source",
+    "5725122965265271680": "blended or multi-peaked DR4 source",
+    "5744451451968477952": "no DR4 V within a validated colour range (BP-RP 4.01)",
+    "576949798755602688": "blended or multi-peaked DR4 source",
+    "577478109796779648": "blended or multi-peaked DR4 source",
+    "5776716483248901760": "no DR4 V within a validated colour range (BP-RP 3.81)",
+    "579379032258351488": "blended or multi-peaked DR4 source",
+    "5888509602928271488": "no DR4 V within a validated colour range (BP-RP 4.64)",
+    "5918136424731578240": "no DR4 V within a validated colour range (BP-RP 4.08)",
+    "5930568568425533440": "blended or multi-peaked DR4 source",
+    "5935904773205046912": "blended or multi-peaked DR4 source",
+    "5963919642242901760": "blended or multi-peaked DR4 source",
+    "5981695893418544128": "blended or multi-peaked DR4 source",
+    "598180818531355776": "no probable DR4 match",
+    "5983356259047553792": "no probable DR4 match",
+    "5985229174021530624": "blended or multi-peaked DR4 source",
+    "6002992162332713856": "no DR4 V within a validated colour range (BP-RP 4.73)",
+    "6018950542798498304": "blended or multi-peaked DR4 source",
+    "6018950572865687808": "blended or multi-peaked DR4 source",
+    "6037396465276491776": "blended or multi-peaked DR4 source",
+    "6060965630906108672": "no DR4 V within a validated colour range (BP-RP 4.04)",
+    "6157380018807576192": "no DR4 V within a validated colour range (BP-RP 3.52)",
+    "6176833918555679488": "blended or multi-peaked DR4 source",
+    "6199925071490964992": "no DR4 V within a validated colour range (BP-RP 3.73)",
+    "6202520846641941632": "no probable DR4 match",
+    "6219675839377104128": "no DR4 V within a validated colour range (BP-RP 4.69)",
+    "6317869099684480768": "no DR4 V within a validated colour range (BP-RP 3.71)",
+    "6350952476849650432": "blended or multi-peaked DR4 source",
+    "6364795328244240256": "blended or multi-peaked DR4 source",
+    "6370787700976287744": "no DR4 V within a validated colour range (BP-RP 3.76)",
+    "6450595924275742848": "blended or multi-peaked DR4 source",
+    "6468714845110882048": "no DR4 V within a validated colour range (BP-RP 4.58)",
+    "6476864837613433472": "blended or multi-peaked DR4 source",
+    "6506200976072829184": "no DR4 V within a validated colour range (BP-RP 4.75)",
+    "6599565765426015232": "no DR4 V within a validated colour range (BP-RP 3.51)",
+    "662732115405773824": "blended or multi-peaked DR4 source",
+    "662732115407952768": "blended or multi-peaked DR4 source",
+    "6644840974200903808": "blended or multi-peaked DR4 source",
+    "6644846849713646208": "blended or multi-peaked DR4 source",
+    "6664246083120889344": "no DR4 V within a validated colour range (BP-RP 3.61)",
+    "6690155009477092224": "no DR4 V within a validated colour range (BP-RP 3.54)",
+    "6692782017633230848": "no probable DR4 match",
+    "670216834655935872": "blended or multi-peaked DR4 source",
+    "6736068072442493312": "no DR4 V within a validated colour range (BP-RP 3.73)",
+    "6739809744858934400": "blended or multi-peaked DR4 source",
+    "6781117812599082752": "blended or multi-peaked DR4 source",
+    "6836547453635933056": "no DR4 V within a validated colour range (BP-RP 3.90)",
+    "693496171578419200": "blended or multi-peaked DR4 source",
+    "793785826900630016": "blended or multi-peaked DR4 source"
+  }
+}

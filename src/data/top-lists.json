@@ -339,7 +339,7 @@
     {
      "name": "Capella",
      "value": 0.07,
-     "distance_pc": 13.12,
+     "distance_pc": 13.33,
      "constellation": "Auriga",
      "object": {
       "catalog": "western-constellation-stars",
@@ -504,7 +504,7 @@
     {
      "name": "Regulus",
      "value": 1.4,
-     "distance_pc": 24.31,
+     "distance_pc": 24.23,
      "constellation": "Leo",
      "object": {
       "catalog": "western-constellation-stars",
@@ -515,7 +515,7 @@
     {
      "name": "Adhara",
      "value": 1.5,
-     "distance_pc": 124.2,
+     "distance_pc": 131.6,
      "constellation": "Canis Major",
      "object": {
       "catalog": "western-constellation-stars",
@@ -767,7 +767,7 @@
     {
      "name": "Regor Ab",
      "value": 250000.0,
-     "distance_pc": 342.5,
+     "distance_pc": 339.8,
      "constellation": "Vela",
      "object": {
       "catalog": "western-constellation-stars",
@@ -1020,7 +1020,7 @@
     {
      "name": "L02 Pup A",
      "value": 17.9,
-     "distance_pc": 57.51,
+     "distance_pc": 60.78,
      "constellation": "Puppis",
      "object": {
       "catalog": "naked-eye-stars",
@@ -3519,7 +3519,7 @@
      "entries": [
       {
        "name": "Achird",
-       "distance_pc": 5.923,
+       "distance_pc": 5.926,
        "constellation": "Cassiopeia",
        "object": {
         "catalog": "nearest-1000",
@@ -3549,7 +3549,7 @@
       },
       {
        "name": "Gamma Lep",
-       "distance_pc": 8.905,
+       "distance_pc": 8.892,
        "constellation": "Lepus",
        "object": {
         "catalog": "nearest-1000",
@@ -3717,7 +3717,7 @@
       },
       {
        "name": "Regor Ab",
-       "distance_pc": 342.5,
+       "distance_pc": 339.8,
        "constellation": "Vela",
        "object": {
         "catalog": "western-constellation-stars",
@@ -3819,7 +3819,7 @@
       },
       {
        "name": "Capella Ab",
-       "distance_pc": 13.12,
+       "distance_pc": 13.33,
        "constellation": "Auriga",
        "object": {
         "catalog": "western-constellation-stars",
@@ -3829,7 +3829,7 @@
       },
       {
        "name": "Capella Aa",
-       "distance_pc": 13.12,
+       "distance_pc": 13.33,
        "constellation": "Auriga",
        "object": {
         "catalog": "nearest-1000",
@@ -3874,16 +3874,6 @@
        }
       },
       {
-       "name": "Mu Aqr Aa",
-       "distance_pc": 44.23,
-       "constellation": "Aquarius",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-103045",
-        "designation": "HIP 103045"
-       }
-      },
-      {
        "name": "Kraz",
        "distance_pc": 45.38,
        "constellation": "Corvus",
@@ -3891,6 +3881,16 @@
         "catalog": "western-constellation-stars",
         "id": "hip-61359",
         "designation": "HIP 61359"
+       }
+      },
+      {
+       "name": "Mu Aqr Aa",
+       "distance_pc": 47.74,
+       "constellation": "Aquarius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-103045",
+        "designation": "HIP 103045"
        }
       },
       {
@@ -3967,7 +3967,7 @@
      "entries": [
       {
        "name": "Regor Aa",
-       "distance_pc": 342.5,
+       "distance_pc": 339.8,
        "constellation": "Vela",
        "object": {
         "catalog": "western-constellation-stars",
@@ -4119,7 +4119,7 @@
       },
       {
        "name": "Delta Cep Aa",
-       "distance_pc": 289.5,
+       "distance_pc": 287.8,
        "constellation": "Cepheus",
        "object": {
         "catalog": "naked-eye-stars",
@@ -4775,8 +4775,8 @@
     },
     {
      "name": "VV Lyn B",
-     "value": 1.523,
-     "distance_pc": 11.97,
+     "value": 1.527,
+     "distance_pc": 11.99,
      "fields": [
       "75,000 years ago"
      ],

@@ -20,7 +20,9 @@ import { createVisibilityConeLayer } from './visibility-cone-layer'
 import { createSolarSystemSkyLayer } from './solar-system-sky-layer'
 import { createMotionArrowMesh } from './motion-arrow-layer'
 import { createMapGrid, gridOpacityForDisplay, makeGridGeometry, skyGridOpacityForDisplay } from './map-grid'
-import { createSkyGridLayer, makeSkyGridGeometry, skyGridDirection, skyWindowCone, type SkyGridMode } from './sky-grid'
+import { createConstellationFiguresLayer, type ConstellationFigures } from './constellation-figures-layer'
+import { createSkyGridLayer, makeSkyGridGeometry, skyGridDirection, skyWindowCone, type SkyCone, type SkyGridMode } from './sky-grid'
+import { PRECESSION_YEAR_LIMIT } from './precession'
 import type { SkyHours } from './constellation-visibility'
 import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, isDimStar, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode, type VisibilityTier } from './astronomy'
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
@@ -78,7 +80,8 @@ export interface StarViewer {
   rollObserverView(direction: 'counterclockwise' | 'center' | 'clockwise'): void
   setObserverZoom(zoom: ObserverZoom | null, animate?: boolean): void
   /** Turns observer view to a world direction with this direction up, magnified by any factor. */
-  faceObserver(direction: Vector3, up: Vector3, magnification: number): void
+  /** Turns the observer view to a direction; a null `up` keeps the current one, such as Earth's level horizon. */
+  faceObserver(direction: Vector3, up: Vector3 | null, magnification: number): void
   /** Moves the observer this far from the observed-from object, keeping the direction of view: near stars shift against far ones. */
   stepObserver(offset: Vector3): void
   /** Draws over the map on every frame with a function that projects world points to scene pixels, or null behind the camera. */
@@ -135,6 +138,8 @@ export interface StarViewer {
   setLightFront(front: LightFront | null): void
   /** Shows the other major planets and the Moon where they stand on the Earth orbit's date, while observing from the Sun. */
   setSolarSystemSkyVisible(visible: boolean): void
+  /** Draws these figures, names and borders while observing from the Sun; null removes them. */
+  setConstellations(figures: ConstellationFigures | null): void
   setMotionFrame(frame: MotionFrame): void
   setMotionYears(years: MotionYears): void
   setFollowSelection(enabled: boolean): void
@@ -204,11 +209,21 @@ export interface ViewerViewState {
   target: readonly [number, number, number]
   home: boolean
   observerRollRadians: number
+  /** Observer view magnification; null or absent is the eye's own. */
+  observerZoom?: ObserverZoom | null
+  /** Views saved before the binoculars step mark its 1.6× and the telescope's 4× with these. */
   observerTelescope?: boolean
   observerObservatory?: boolean
 }
 
-export type ObserverZoom = 'telescope' | 'observatory'
+/** The camera's vertical field of view at 1×. */
+export const CAMERA_FOV_DEG = 44
+/** Observer view magnifications beyond the eye's 1×. */
+export const OBSERVER_ZOOMS = { binoculars: 1.6, telescope: 4, observatory: 10 } as const
+export type ObserverZoom = keyof typeof OBSERVER_ZOOMS
+/** A view's zoom, including the flags of views saved before the binoculars step. */
+export const observerZoomOf = (state?: ViewerViewState | null): ObserverZoom | null =>
+  state?.observerZoom ?? (state?.observerObservatory ? 'telescope' : state?.observerTelescope ? 'binoculars' : null)
 export const LABEL_STYLES = ['basic', 'futuristic'] as const
 export type LabelStyle = typeof LABEL_STYLES[number]
 /** Galactic north up (null), or the zenith of a latitude across its local solar hours. */
@@ -219,6 +234,8 @@ interface ViewerOptions {
   onSelect(id: string | null): void
   /** A click on a planet, by its ID in the Solar System card, or on the Moon (moon) in the Sun's sky. */
   onSolarSystemBody?(id: string): void
+  /** A constellation's name was clicked in the sky. */
+  onConstellation?(name: string): void
   onHover?(id: string | null): void
   /** A right-click or touch hold on an object; held is the pointer still pressed, which stops orbiting the view when this returns true. */
   onContextMenu?(id: string, x: number, y: number, held: PointerEvent | null): boolean
@@ -403,7 +420,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   // Grids, Earth's orbit, measurement guides and their distance label, which a demo without UI hides together.
   const mapGuides = new Group()
   scene.add(mapGuides)
-  const camera = new PerspectiveCamera(44, 1, 0.01, 1000)
+  const camera = new PerspectiveCamera(CAMERA_FOV_DEG, 1, 0.01, 1000)
   const controls = new OrbitControls(camera, canvas)
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   controls.enableDamping = !reducedMotion.matches
@@ -788,15 +805,22 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const skyGridOpacity = { value: skyGridOpacityForDisplay(window.devicePixelRatio) }
   const skyGrid = createSkyGridLayer(container, skyGridOpacity)
   mapGuides.add(skyGrid.lines)
+  const constellationFigures = createConstellationFiguresLayer(container, skyGridOpacity)
+  let constellationsEnabled = false
+  mapGuides.add(constellationFigures.lines)
   const visibilityCone = createVisibilityConeLayer(skyGridOpacity)
   let visibilityConeView: VisibilityConeView | null = null
   // With the orbit switched off, the cone falls back to today.
   let visibilityConeDate = initialEarthOrbitDate ?? new Date()
   scene.add(visibilityCone.rim)
   earthOrbit.scaled.add(visibilityCone.wall)
+  /** Earth's sky at the simulated time; null beyond the years its axis is modeled for. */
+  function earthSkyCone(latitude: number, hours: SkyHours): SkyCone | null {
+    return Math.abs(simulationYears) <= PRECESSION_YEAR_LIMIT ? skyWindowCone(latitude, visibilityConeDate, hours, simulationYears) : null
+  }
   function setVisibilityCone(view: VisibilityConeView | null): void {
     visibilityConeView = view
-    const cone = view && skyWindowCone(view.latitude, visibilityConeDate, view.hours)
+    const cone = view && earthSkyCone(view.latitude, view.hours)
     skyGrid.setVisibleCone(cone)
     if (cone) visibilityCone.setCone(cone, visibilityConeDate)
     visibilityCone.rim.visible = visibilityCone.wall.visible = cone !== null
@@ -976,7 +1000,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const OBSERVER_ORBIT_RADIUS_PC = 1e-6
   const OBSERVER_ROLL_STEP = Math.PI / 12
   const OBSERVER_POLE_MARGIN = 0.05
-  const OBSERVER_ZOOMS: Record<ObserverZoom, number> = { telescope: 1.6, observatory: 4 }
   const OBSERVER_ZOOM_DURATION_MS = 360
   let observerZoom: ObserverZoom | null = null
   /** How far the observer has stepped away from the observed-from object. */
@@ -992,6 +1015,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const observerFrameUp = new Vector3(0, 1, 0)
   const observerUp = new Vector3(0, 1, 0)
   let observerFrame: ObserverFrame = null
+  // The frame's sky on Earth, or null for galactic north.
+  let observerCone: SkyCone | null = null
+  const observerTurn = new Quaternion()
   let observerFacingPending = false
   let observerZoomTransition: { from: number; to: number; started: number } | null = null
   /**
@@ -1662,6 +1688,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
     }
     starPositionAttribute.needsUpdate = true
+    constellationFigures.setYears(simulationYears)
     baseDistancesFor = null
     if (neighborhood && updateNeighborhoodMembership()) updatePresentation()
     earthOrbitGroup.position.copy(pickable[sunIndex]!.position)
@@ -1686,7 +1713,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function setLabelsMoving(moving: boolean): void {
     if (moving === labelsMoving) return
     labelsMoving = moving
-    for (const layer of [labelLayer, axisLayer, skyGrid.layer, skyGrid.cardinalLayer]) layer.classList.toggle('is-moving', moving)
+    for (const layer of [labelLayer, axisLayer, skyGrid.layer, skyGrid.cardinalLayer, constellationFigures.layer]) layer.classList.toggle('is-moving', moving)
   }
 
   function invalidateViewport(): void {
@@ -1758,6 +1785,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     labelSizesDirty = true
     ordinaryLayoutDirty = true
     skyGrid.invalidateLabelSizes()
+    constellationFigures.invalidateLabelSizes()
     requestRender()
   }
 
@@ -2326,6 +2354,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       solarSystemSky.group.position.copy(pickable[sunIndex]!.position)
       for (const bounds of solarSystemSky.updateView(camera, viewProjection, viewport, renderHeight, renderer.getPixelRatio())) blocked.insert(bounds, bounds)
     }
+    // Constellation names follow them, and star names keep clear of these too.
+    for (const bounds of constellationFigures.updateLabels(camera, viewport, (bounds) => blocked.queryAny(bounds, (other) => overlaps(bounds, other)), layoutOrdinaryLabels)) blocked.insert(bounds, bounds)
     const measurementStart = projections[referenceIndex]!
     const measurementEnd = selectedIndex >= 0 ? projections[selectedIndex]! : undefined
     const measurementVisible = measurementStart.visible && measurementEnd?.visible === true
@@ -2709,11 +2739,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return observerViewEnabled
   }
 
-  /** From the Sun, the sky shows the planets and the Moon as seen from Earth. */
+  /**
+   * From the Sun, the sky shows the constellations at any time, and the planets and
+   * the Moon as seen from Earth on the timeline's present only.
+   */
   function updateSolarSystemSky(): void {
-    const visible = solarSystemSkyEnabled && hiddenObserverIndex() === sunIndex
+    constellationFigures.setVisible(constellationsEnabled && hiddenObserverIndex() === sunIndex)
+    const visible = solarSystemSkyEnabled && hiddenObserverIndex() === sunIndex && simulationYears === 0
     solarSystemSky.setVisible(visible)
-    if (visible) solarSystemSky.setSky(visibilityConeDate, observerFrame ? observerFrameUp : null, starBrightness, starStyle)
+    if (visible) solarSystemSky.setSky(visibilityConeDate, observerCone ? observerFrameUp : null, starBrightness, starStyle)
   }
 
   function rollObserverView(direction: 'counterclockwise' | 'center' | 'clockwise'): void {
@@ -2745,7 +2779,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   /** Faces the celestial equator, south of a northern latitude, with the horizon a quarter up the view. */
   function faceObserverEquator(latitude: number): void {
     observerFacingPending = false
-    const pole = skyGridDirection('equatorial', 0, 90)
+    const pole = observerCone?.pole.clone() ?? skyGridDirection('equatorial', 0, 90)
     const north = pole.addScaledVector(observerUp, -pole.dot(observerUp)).normalize()
     const altitude = Math.atan(Math.tan(camera.fov * Math.PI / 360) / camera.zoom / 2)
     observerDirection.copy(north).multiplyScalar((latitude < 0 ? 1 : -1) * Math.cos(altitude)).addScaledVector(observerUp, Math.sin(altitude))
@@ -2755,7 +2789,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function setObserverFrame(frame: ObserverFrame): void {
     observerFrame = frame
     // The visibility cone's axis is the zenith across its hours, so its rim stays level as the view turns.
-    observerFrameUp.copy(frame ? skyWindowCone(frame.latitude, visibilityConeDate, frame.hours).axis : worldUp)
+    // Beyond the years Earth's axis is modeled for, the frame falls back to galactic north.
+    observerCone = frame && earthSkyCone(frame.latitude, frame.hours)
+    observerFrameUp.copy(observerCone?.axis ?? worldUp)
+    setData(container, 'observerEarthFrame', String(observerCone !== null))
     observerUp.copy(observerFrameUp)
     // Standing on Earth moves the Moon by its parallax.
     updateSolarSystemSky()
@@ -2769,6 +2806,30 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     ordinaryLayoutDirty = true
     requestRender()
   }
+  /**
+   * Precession turns Earth's sky with the simulated years. The observer's up turns with the zenith, keeping
+   * the roll and any camera motion; crossing the modeled years switches the frame through setObserverFrame.
+   */
+  function followEarthAxis(): void {
+    if (visibilityConeView) setVisibilityCone(visibilityConeView)
+    if (!observerFrame) return
+    const cone = earthSkyCone(observerFrame.latitude, observerFrame.hours)
+    if (!cone || !observerCone) {
+      if (cone !== observerCone) setObserverFrame(observerFrame)
+      return
+    }
+    observerUp.applyQuaternion(observerTurn.setFromUnitVectors(observerFrameUp, cone.axis))
+    observerCone = cone
+    observerFrameUp.copy(cone.axis)
+    updateSolarSystemSky()
+    if (!observerViewEnabled || observerViewAnchorIndex === null) return
+    setOrbitUp(observerUp)
+    applyObserverRollFrame()
+    invalidateProjection()
+    obstacleBoundsDirty = true
+    ordinaryLayoutDirty = true
+  }
+
 
   /** High brightness lifts nebulae two exposure steps, a telescope or observatory one more; the band boost sets a minimum. */
   function updateNebulaExposure(): void {
@@ -3079,7 +3140,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     hoverFrame = requestAnimationFrame(() => {
       hoverFrame = null
       if (hoverEvent) {
-        const body = solarSystemSky.pick(hoverEvent.clientX, hoverEvent.clientY, pointerPickRadius())
+        const body = solarSystemSky.pick(hoverEvent.clientX, hoverEvent.clientY, pointerPickRadius()) ?? constellationFigures.pick(hoverEvent.clientX, hoverEvent.clientY)
         const id = body ? null : pick(hoverEvent, false)
         canvas.style.cursor = body || id ? 'pointer' : 'grab'
         options.onHover?.(id)
@@ -3097,7 +3158,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) return
     // The planets and the Moon come before the stars they pass.
     const body = solarSystemSky.pick(event.clientX, event.clientY, pointerPickRadius(event.pointerType))
+    // Constellation names sit before the star names, so they are picked before the stars.
+    const constellation = body ? null : constellationFigures.pick(event.clientX, event.clientY)
     if (body) options.onSolarSystemBody?.(body)
+    else if (constellation) options.onConstellation?.(constellation)
     else options.onSelect(pick(event, true))
   }, { signal: events.signal })
   canvas.addEventListener('pointercancel', (event) => gesture.cancel(event.pointerId), { signal: events.signal })
@@ -3501,8 +3565,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         target: controls.target.toArray() as [number, number, number],
         home,
         observerRollRadians: observerViewEnabled && observerViewAnchorIndex !== null ? observerRoll() : 0,
-        observerTelescope: observerZoom === 'telescope',
-        observerObservatory: observerZoom === 'observatory',
+        observerZoom,
       }
     },
     select,
@@ -3521,8 +3584,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       stopCameraMotion()
       // A flight in progress ends in this direction instead of on the selected object.
       if (observerFlight) observerFlight.focus = null
-      observerUp.copy(up)
-      setOrbitUp(observerUp)
+      observerFacingPending = false
+      if (up) {
+        observerUp.copy(up)
+        setOrbitUp(observerUp)
+      }
       applyObserverDirection(direction)
       applyObserverRollFrame()
       applyObserverZoom(magnification)
@@ -3697,6 +3763,12 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       updateSolarSystemSky()
       requestRender()
     },
+    setConstellations(figures) {
+      constellationsEnabled = figures !== null
+      constellationFigures.setFigures(figures)
+      updateSolarSystemSky()
+      requestRender()
+    },
     setMotionFrame(frame) {
       if ((frame !== 'galactic' && frame !== 'solar') || frame === motionFrame) return
       motionFrame = frame
@@ -3731,8 +3803,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     },
     setSimulationYears(years) {
       if (!Number.isFinite(years) || Math.abs(years) > SIMULATION_YEAR_LIMIT || years === simulationYears) return
+      const leftNow = (simulationYears === 0) !== (years === 0)
       simulationYears = years
       simulationPending = true
+      followEarthAxis()
+      if (leftNow) updateSolarSystemSky()
       requestRender()
     },
     setRenderStatsListener(listener) {
@@ -4003,6 +4078,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       controls.dispose()
       mapGuides.remove(skyGrid.lines)
       skyGrid.dispose()
+      mapGuides.remove(constellationFigures.lines)
+      constellationFigures.dispose()
       distanceLabel.dispose()
       disposeGeometry(scene)
       arrowGeometry.dispose()

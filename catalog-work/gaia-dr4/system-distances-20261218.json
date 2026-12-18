@@ -1,0 +1,6952 @@
+{
+ "schemaVersion": 1,
+ "recordedOn": "2026-12-18",
+ "systems": [
+  {
+   "systemId": "adhara",
+   "name": "Adhara",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "bright-adhara"
+     ],
+     "names": [
+      "Adhara A"
+     ],
+     "currentDistancePc": 124.22360248768884,
+     "match": null
+    },
+    {
+     "starIds": [
+      "adhara-b"
+     ],
+     "names": [
+      "Adhara B"
+     ],
+     "currentDistancePc": 131.30424506983277,
+     "match": {
+      "dr4SourceId": "5608832155887268480",
+      "separationArcsec": 0.0,
+      "G": 8.39449,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.600691714839874,
+      "parallaxErrorMas": 0.013138051,
+      "publishedParallaxMas": 7.542398740968733,
+      "tentativeParallaxBiasMas": -0.058292973871140526,
+      "ruwe": 1.062038,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "cns5-gj-10559",
+   "name": "CPD-64 303",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-1015"
+     ],
+     "names": [
+      "CPD-64 303"
+     ],
+     "currentDistancePc": 19.725664082131935,
+     "match": {
+      "dr4SourceId": "4676145235500131456",
+      "separationArcsec": 0.0,
+      "G": 9.67611,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 50.71541841575605,
+      "parallaxErrorMas": 0.0056702835,
+      "publishedParallaxMas": 50.65471053584924,
+      "tentativeParallaxBiasMas": -0.060707879906810244,
+      "ruwe": 0.9922668,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "cns5-1016"
+     ],
+     "names": [
+      "CPD-64 303B"
+     ],
+     "currentDistancePc": 19.725664082515962,
+     "match": {
+      "dr4SourceId": "4676145235499604096",
+      "separationArcsec": 0.0,
+      "G": 13.627237,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 50.703548761996885,
+      "parallaxErrorMas": 0.008279507,
+      "publishedParallaxMas": 50.64068356629287,
+      "tentativeParallaxBiasMas": -0.06286519570401357,
+      "ruwe": 1.0366913,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "cns5-1008"
+     ],
+     "names": [
+      "WISE J040443.48-642029.9"
+     ],
+     "currentDistancePc": 22.3214285714051,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "cns5-gj-11664",
+   "name": "PM J11422-0121",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-2866"
+     ],
+     "names": [
+      "PM J11422-0121"
+     ],
+     "currentDistancePc": 19.885641590502185,
+     "match": {
+      "dr4SourceId": "3793898479761174656",
+      "separationArcsec": 0.0,
+      "G": 11.526458,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 50.18985230189513,
+      "parallaxErrorMas": 0.010012028,
+      "publishedParallaxMas": 50.1272497676106,
+      "tentativeParallaxBiasMas": -0.06260253428452624,
+      "ruwe": 1.0194048,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "cns5-2867"
+     ],
+     "names": [
+      "PM J11422-0122"
+     ],
+     "currentDistancePc": 18.47973180595022,
+     "match": {
+      "dr4SourceId": "3793898411042666240",
+      "separationArcsec": 0.02,
+      "G": 13.126064,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 51.8029445831803,
+      "parallaxErrorMas": 0.3556621,
+      "publishedParallaxMas": 51.738770696218396,
+      "tentativeParallaxBiasMas": -0.06417388696190265,
+      "ruwe": 20.956524,
+      "problems": [
+       "RUWE 20.96",
+       "unreliable_astrometry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "cns5-gj-12684",
+   "name": "HD 170573",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-4586"
+     ],
+     "names": [
+      "HD 170573"
+     ],
+     "currentDistancePc": 19.114190296792753,
+     "match": {
+      "dr4SourceId": "6651058467639413248",
+      "separationArcsec": 0.0,
+      "G": 8.112412,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 52.31392709493919,
+      "parallaxErrorMas": 0.011425527,
+      "publishedParallaxMas": 52.25888128024228,
+      "tentativeParallaxBiasMas": -0.055045814696910125,
+      "ruwe": 1.01676,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "cns5-4584"
+     ],
+     "names": [
+      "WISE J183207.99-540942.0"
+     ],
+     "currentDistancePc": 17.543859661553764,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "cns5-gj-3657",
+   "name": "LP 374-39",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-2789"
+     ],
+     "names": [
+      "LP 374-39"
+     ],
+     "currentDistancePc": 16.2203548768343,
+     "match": {
+      "dr4SourceId": "3994492865736279552",
+      "separationArcsec": 0.0,
+      "G": 13.553072,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 61.77512610879504,
+      "parallaxErrorMas": 0.011855229,
+      "publishedParallaxMas": 61.70427742236474,
+      "tentativeParallaxBiasMas": -0.0708486864303056,
+      "ruwe": 1.0673283,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "cns5-2788"
+     ],
+     "names": [
+      "2MASS J11225550+2550250"
+     ],
+     "currentDistancePc": 15.08295556504916,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "cns5-gj-4242",
+   "name": "LP 930-70",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-5434"
+     ],
+     "names": [
+      "LP 930-70"
+     ],
+     "currentDistancePc": 19.383943512261716,
+     "match": {
+      "dr4SourceId": "6612817217002464128",
+      "separationArcsec": 0.0,
+      "G": 13.344765,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 51.587383589524876,
+      "parallaxErrorMas": 0.011229014,
+      "publishedParallaxMas": 51.53312762669488,
+      "tentativeParallaxBiasMas": -0.05425596282999988,
+      "ruwe": 1.0692385,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "cns5-5433"
+     ],
+     "names": [
+      "LP 930-69"
+     ],
+     "currentDistancePc": 17.93735519406254,
+     "match": {
+      "dr4SourceId": "6612817835477756160",
+      "separationArcsec": 0.02,
+      "G": 14.018526,
+      "astrometryOrigin": "nss_multiple_orbits",
+      "parallaxMas": 51.50693071326874,
+      "parallaxErrorMas": 0.2318918,
+      "publishedParallaxMas": 51.454256934027576,
+      "tentativeParallaxBiasMas": -0.05267377924116214,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "cns5-gj-818.1",
+   "name": "HD 200525",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-5225",
+      "cns5-gj-818.1-b"
+     ],
+     "names": [
+      "HD 200525A",
+      "HD 200525B"
+     ],
+     "currentDistancePc": 21.279892551301135,
+     "match": {
+      "dr4SourceId": "6371557530916646400",
+      "separationArcsec": 0.04,
+      "G": 5.5664496,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 48.49074779672016,
+      "parallaxErrorMas": 1.987343,
+      "publishedParallaxMas": 48.433695958931516,
+      "tentativeParallaxBiasMas": -0.0570518377886401,
+      "ruwe": 124.19282,
+      "problems": [
+       "RUWE 124.19",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "cns5-5226"
+     ],
+     "names": [
+      "HD 200525C"
+     ],
+     "currentDistancePc": 19.763479673835725,
+     "match": {
+      "dr4SourceId": "6371557530914670848",
+      "separationArcsec": 0.0,
+      "G": 11.314867,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 50.70944330729322,
+      "parallaxErrorMas": 0.013148213,
+      "publishedParallaxMas": 50.651666725712246,
+      "tentativeParallaxBiasMas": -0.05777658158097308,
+      "ruwe": 1.1526047,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "gj-667",
+   "name": "GJ 667",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-4252",
+      "gj-667-b"
+     ],
+     "names": [
+      "GJ 667 A",
+      "GJ 667 B"
+     ],
+     "currentDistancePc": 6.835737535892732,
+     "match": null
+    },
+    {
+     "starIds": [
+      "cns5-4253"
+     ],
+     "names": [
+      "HD 156384C"
+     ],
+     "currentDistancePc": 7.240604179252994,
+     "match": {
+      "dr4SourceId": "5975663354131618304",
+      "separationArcsec": 1.73,
+      "G": 9.416101,
+      "astrometryOrigin": "nss_acceleration_astro",
+      "parallaxMas": 138.10013490043414,
+      "parallaxErrorMas": 0.013367641,
+      "publishedParallaxMas": 138.04581839109693,
+      "tentativeParallaxBiasMas": -0.05431650933721692,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "gj-810",
+   "name": "GJ 810",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-5173",
+      "cns5-5173-ab"
+     ],
+     "names": [
+      "GJ 810 Aa",
+      "GJ 810 Ab"
+     ],
+     "currentDistancePc": 11.781585131272875,
+     "match": {
+      "dr4SourceId": "6887029163498137856",
+      "separationArcsec": 0.0,
+      "G": 11.091009,
+      "astrometryOrigin": "nss_multiple_orbits",
+      "parallaxMas": 80.39911563183003,
+      "parallaxErrorMas": 0.27681327,
+      "publishedParallaxMas": 80.35424086966312,
+      "tentativeParallaxBiasMas": -0.044874762166906314,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "cns5-5172"
+     ],
+     "names": [
+      "LP 756-18"
+     ],
+     "currentDistancePc": 12.466261754085219,
+     "match": {
+      "dr4SourceId": "6887025727524300416",
+      "separationArcsec": 0.0,
+      "G": 12.923828,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 80.23612001248435,
+      "parallaxErrorMas": 0.011882088,
+      "publishedParallaxMas": 80.18587703008855,
+      "tentativeParallaxBiasMas": -0.05024298239580136,
+      "ruwe": 1.0952221,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-00090-5400",
+   "name": "HD 469",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-730",
+      "msc-00090-5400-b"
+     ],
+     "names": [
+      "HD 469 A",
+      "HD 469 B"
+     ],
+     "currentDistancePc": 206.87836999851274,
+     "match": {
+      "dr4SourceId": "4923991064960576896",
+      "separationArcsec": 0.05,
+      "G": 6.3581567,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.478679093702937,
+      "parallaxErrorMas": 0.01509986,
+      "publishedParallaxMas": 7.421167210200638,
+      "tentativeParallaxBiasMas": -0.05751188350229859,
+      "ruwe": 1.5815885,
+      "problems": [
+       "RUWE 1.58"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-00090-5400-c"
+     ],
+     "names": [
+      "HD 469 C"
+     ],
+     "currentDistancePc": 133.5113484638999,
+     "match": {
+      "dr4SourceId": "4923990961880589824",
+      "separationArcsec": 0.0,
+      "G": 17.30176,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.410920993079536,
+      "parallaxErrorMas": 0.047502324,
+      "publishedParallaxMas": 7.358018365617251,
+      "tentativeParallaxBiasMas": -0.052902627462284926,
+      "ruwe": 0.97065496,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-00134+2659",
+   "name": "HD 895",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-1076",
+      "msc-00134+2659-b"
+     ],
+     "names": [
+      "HD 895 A",
+      "HD 895 B"
+     ],
+     "currentDistancePc": 131.40604467644664,
+     "match": {
+      "dr4SourceId": "2856713938347804544",
+      "separationArcsec": 0.01,
+      "G": 6.3946986,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 6.25202994583516,
+      "parallaxErrorMas": 0.0123959975,
+      "publishedParallaxMas": 6.25202994583516,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 2856713938347804545)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-00134+2659-ca",
+      "msc-00134+2659-cb"
+     ],
+     "names": [
+      "HD 895 Ca",
+      "HD 895 Cb"
+     ],
+     "currentDistancePc": 152.90519877501725,
+     "match": {
+      "dr4SourceId": "2856713934052217600",
+      "separationArcsec": 0.04,
+      "G": 10.196138,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 6.579340496172542,
+      "parallaxErrorMas": 0.008571906,
+      "publishedParallaxMas": 6.517348697269992,
+      "tentativeParallaxBiasMas": -0.06199179890255063,
+      "ruwe": 1.0013523,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-00284-2020",
+   "name": "HD 2475",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-2237",
+      "msc-00284-2020-b"
+     ],
+     "names": [
+      "HD 2475 A",
+      "HD 2475 B"
+     ],
+     "currentDistancePc": 32.19575016103447,
+     "match": {
+      "dr4SourceId": "2363291052953120640",
+      "separationArcsec": 0.04,
+      "G": 6.3091893,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 30.79313819880679,
+      "parallaxErrorMas": 0.46025115,
+      "publishedParallaxMas": 30.732170978173244,
+      "tentativeParallaxBiasMas": -0.06096722063354617,
+      "ruwe": 24.321098,
+      "problems": [
+       "RUWE 24.32",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-00284-2020-c"
+     ],
+     "names": [
+      "HD 2475 C"
+     ],
+     "currentDistancePc": 34.965034964820134,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-00304-4813",
+   "name": "HD 2726",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-2383"
+     ],
+     "names": [
+      "HD 2726 A"
+     ],
+     "currentDistancePc": 52.407819999945424,
+     "match": {
+      "dr4SourceId": "4975675979846583296",
+      "separationArcsec": 0.41,
+      "G": 5.613574,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 23.118982920086395,
+      "parallaxErrorMas": 0.3127199,
+      "publishedParallaxMas": 23.06066034758188,
+      "tentativeParallaxBiasMas": -0.0583225725045143,
+      "ruwe": 13.07143,
+      "problems": [
+       "RUWE 13.07"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-00304-4813-b"
+     ],
+     "names": [
+      "HD 2726 B"
+     ],
+     "currentDistancePc": 45.35147392299607,
+     "match": {
+      "dr4SourceId": "4975675979846660608",
+      "separationArcsec": 0.16,
+      "G": 15.452106,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 22.082527871497042,
+      "parallaxErrorMas": 0.020502977,
+      "publishedParallaxMas": 22.01549260355526,
+      "tentativeParallaxBiasMas": -0.06703526794178284,
+      "ruwe": 1.0387098,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-00315-6257",
+   "name": "Beta1 Tuc",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-2484",
+      "msc-00315-6257-b",
+      "msc-00315-6257-d"
+     ],
+     "names": [
+      "Beta1 Tuc A",
+      "Beta1 Tuc B",
+      "Beta1 Tuc D"
+     ],
+     "currentDistancePc": 43.73269699925784,
+     "match": {
+      "dr4SourceId": "4900927434176620160",
+      "separationArcsec": 0.0,
+      "G": 4.3540792,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 22.70044473277402,
+      "parallaxErrorMas": 0.03354185,
+      "publishedParallaxMas": 22.64208150599004,
+      "tentativeParallaxBiasMas": -0.058363226783981995,
+      "ruwe": 0.92161727,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-00315-6257-c"
+     ],
+     "names": [
+      "Beta1 Tuc C"
+     ],
+     "currentDistancePc": 51.04645227128377,
+     "match": {
+      "dr4SourceId": "4900926678263174400",
+      "separationArcsec": 0.23,
+      "G": 4.772998,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 21.86001553228847,
+      "parallaxErrorMas": 0.17679736,
+      "publishedParallaxMas": 21.80205556138665,
+      "tentativeParallaxBiasMas": -0.05795997090182281,
+      "ruwe": 4.359147,
+      "problems": [
+       "RUWE 4.36"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-00315-6257-p"
+     ],
+     "names": [
+      "Beta1 Tuc P"
+     ],
+     "currentDistancePc": 46.1254612543859,
+     "match": {
+      "dr4SourceId": "4900916679578514048",
+      "separationArcsec": 0.0,
+      "G": 5.076327,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 21.718297768342353,
+      "parallaxErrorMas": 0.026112063,
+      "publishedParallaxMas": 21.659966328645496,
+      "tentativeParallaxBiasMas": -0.05833143969685679,
+      "ruwe": 0.9851244,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-00324+0657",
+   "name": "51 Psc",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-2548",
+      "msc-00324+0657-ab"
+     ],
+     "names": [
+      "51 Psc Aa",
+      "51 Psc Ab"
+     ],
+     "currentDistancePc": 98.49219499838242,
+     "match": {
+      "dr4SourceId": "2747935542158907648",
+      "separationArcsec": 0.28,
+      "G": 5.7033443,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.639181182058886,
+      "parallaxErrorMas": 0.3461527,
+      "publishedParallaxMas": 11.574619776274229,
+      "tentativeParallaxBiasMas": -0.06456140578465668,
+      "ruwe": 12.781549,
+      "problems": [
+       "RUWE 12.78"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-00324+0657-b"
+     ],
+     "names": [
+      "51 Psc B"
+     ],
+     "currentDistancePc": 87.33624453995351,
+     "match": {
+      "dr4SourceId": "2747935576519624320",
+      "separationArcsec": 0.01,
+      "G": 9.336477,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.384256304655144,
+      "parallaxErrorMas": 0.031979434,
+      "publishedParallaxMas": 11.320972820525295,
+      "tentativeParallaxBiasMas": -0.06328348412984916,
+      "ruwe": 2.3540065,
+      "problems": [
+       "RUWE 2.35"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-01057+2128",
+   "name": "74 Psc",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-5131",
+      "msc-01057+2128-ab"
+     ],
+     "names": [
+      "74 Psc Aa",
+      "74 Psc Ab"
+     ],
+     "currentDistancePc": 93.9904299966857,
+     "match": {
+      "dr4SourceId": "2790497534191890176",
+      "separationArcsec": 0.22,
+      "G": 5.3791013,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.418007148526817,
+      "parallaxErrorMas": 0.90444225,
+      "publishedParallaxMas": 11.354408659513856,
+      "tentativeParallaxBiasMas": -0.06359848901296124,
+      "ruwe": 34.83893,
+      "problems": [
+       "RUWE 34.84",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "hip-5132"
+     ],
+     "names": [
+      "74 Psc B"
+     ],
+     "currentDistancePc": 87.53630999709078,
+     "match": {
+      "dr4SourceId": "2790497465471261568",
+      "separationArcsec": 0.0,
+      "G": 5.5724297,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.62296636118885,
+      "parallaxErrorMas": 0.027032806,
+      "publishedParallaxMas": 11.559525747189369,
+      "tentativeParallaxBiasMas": -0.06344061399948116,
+      "ruwe": 1.1862953,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-01084-5515",
+   "name": "Wurren",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-5348",
+      "msc-01084-5515-ab",
+      "msc-01084-5515-b"
+     ],
+     "names": [
+      "Wurren Aa",
+      "Wurren Ab",
+      "Wurren B"
+     ],
+     "currentDistancePc": 89.20606601224698,
+     "match": {
+      "dr4SourceId": "4913847589157730816",
+      "separationArcsec": 0.02,
+      "G": 4.0921926,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.584495770681317,
+      "parallaxErrorMas": 0.11453156,
+      "publishedParallaxMas": 11.52561275852247,
+      "tentativeParallaxBiasMas": -0.058883012158846046,
+      "ruwe": 3.10846,
+      "problems": [
+       "RUWE 3.11"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-01084-5515-c"
+     ],
+     "names": [
+      "Wurren C"
+     ],
+     "currentDistancePc": 82.03445447058566,
+     "match": {
+      "dr4SourceId": "4913847589156809088",
+      "separationArcsec": 0.52,
+      "G": 8.032806,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 11.567865869068406,
+      "parallaxErrorMas": 0.042647608,
+      "publishedParallaxMas": 11.508820548196422,
+      "tentativeParallaxBiasMas": -0.05904532087198476,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-01084-5515-d"
+     ],
+     "names": [
+      "Wurren D"
+     ],
+     "currentDistancePc": 89.20606601196768,
+     "match": {
+      "dr4SourceId": "4913847073760793088",
+      "separationArcsec": 0.0,
+      "G": 15.800684,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.573924673867278,
+      "parallaxErrorMas": 0.020030174,
+      "publishedParallaxMas": 11.514192223637613,
+      "tentativeParallaxBiasMas": -0.059732450229665016,
+      "ruwe": 0.9939982,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-02020+0246",
+   "name": "Alrescha",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-9487"
+     ],
+     "names": [
+      "Alrescha A"
+     ],
+     "currentDistancePc": 46.16805170606954,
+     "match": null
+    },
+    {
+     "starIds": [
+      "msc-02020+0246-ba",
+      "msc-02020+0246-bb"
+     ],
+     "names": [
+      "Alrescha Ba",
+      "Alrescha Bb"
+     ],
+     "currentDistancePc": 50.505050502643066,
+     "match": {
+      "dr4SourceId": "2517584007849252608",
+      "separationArcsec": 0.7,
+      "G": 5.144612,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": null,
+      "parallaxErrorMas": null,
+      "publishedParallaxMas": null,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "no parallax"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-02038-0020",
+   "name": "61 Cet",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-9631",
+      "msc-02038-0020-ab"
+     ],
+     "names": [
+      "61 Cet Aa",
+      "61 Cet Ab"
+     ],
+     "currentDistancePc": 103.7091399953431,
+     "match": {
+      "dr4SourceId": "2506789415004253568",
+      "separationArcsec": 0.14,
+      "G": 5.7415547,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.528566664295937,
+      "parallaxErrorMas": 0.3878675,
+      "publishedParallaxMas": 8.463612435196122,
+      "tentativeParallaxBiasMas": -0.06495422909981494,
+      "ruwe": 18.25855,
+      "problems": [
+       "RUWE 18.26"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "hip-9631-component-b"
+     ],
+     "names": [
+      "61 Cet B"
+     ],
+     "currentDistancePc": 124.37810944709743,
+     "match": {
+      "dr4SourceId": "2506789243205562112",
+      "separationArcsec": 0.04,
+      "G": 10.60952,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.073703548436413,
+      "parallaxErrorMas": 0.008339471,
+      "publishedParallaxMas": 8.008847533887828,
+      "tentativeParallaxBiasMas": -0.06485601454858438,
+      "ruwe": 1.0266346,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-02039+4220",
+   "name": "Almach",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "bright-almach",
+      "msc-02039+4220-c"
+     ],
+     "names": [
+      "Almach A",
+      "Almach C"
+     ],
+     "currentDistancePc": 120.48192770493247,
+     "match": null
+    },
+    {
+     "starIds": [
+      "msc-02039+4220-ba",
+      "msc-02039+4220-bb"
+     ],
+     "names": [
+      "Almach Ba",
+      "Almach Bb"
+     ],
+     "currentDistancePc": 82.85004142071486,
+     "match": {
+      "dr4SourceId": "346231302443457792",
+      "separationArcsec": 0.22,
+      "G": 5.054347,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.096047047224614,
+      "parallaxErrorMas": 0.5268614,
+      "publishedParallaxMas": 10.035430075672139,
+      "tentativeParallaxBiasMas": -0.060616971552475835,
+      "ruwe": 12.060722,
+      "problems": [
+       "RUWE 12.06",
+       "unreliable_astrometry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-02094+2556",
+   "name": "14 Ari",
+   "outcome": "held",
+   "reason": "contradicted by 14 Ari A (13.83 +/- 0.38 mas, RUWE 7.17; current 53 pc)",
+   "members": [
+    {
+     "starIds": [
+      "hip-10053"
+     ],
+     "names": [
+      "14 Ari A"
+     ],
+     "currentDistancePc": 52.704810891778,
+     "match": {
+      "dr4SourceId": "106209872601324672",
+      "separationArcsec": 0.24,
+      "G": 4.903285,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 13.825527059617336,
+      "parallaxErrorMas": 0.37603512,
+      "publishedParallaxMas": 13.763568273314831,
+      "tentativeParallaxBiasMas": -0.061958786302505,
+      "ruwe": 7.1686864,
+      "problems": [
+       "RUWE 7.17"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-02094+2556-c"
+     ],
+     "names": [
+      "14 Ari C"
+     ],
+     "currentDistancePc": 81.69934640098,
+     "match": {
+      "dr4SourceId": "105459279821019136",
+      "separationArcsec": 0.0,
+      "G": 7.9221716,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 12.258437980086754,
+      "parallaxErrorMas": 0.012748271,
+      "publishedParallaxMas": 12.196398675088407,
+      "tentativeParallaxBiasMas": -0.06203930499834656,
+      "ruwe": 1.0000315,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-02398-4254",
+   "name": "s Eri",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-12413"
+     ],
+     "names": [
+      "s Eri A"
+     ],
+     "currentDistancePc": 44.22793199938719,
+     "match": {
+      "dr4SourceId": "4946915263923114368",
+      "separationArcsec": 0.38,
+      "G": 4.7064743,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 28.191011862975007,
+      "parallaxErrorMas": 1.199594,
+      "publishedParallaxMas": 28.13032084954294,
+      "tentativeParallaxBiasMas": -0.06069101343206727,
+      "ruwe": 28.8931,
+      "problems": [
+       "RUWE 28.89"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-02398-4254-ba",
+      "msc-02398-4254-bb"
+     ],
+     "names": [
+      "s Eri Ba",
+      "s Eri Bb"
+     ],
+     "currentDistancePc": 39.510075068871735,
+     "match": {
+      "dr4SourceId": "4946915641880235904",
+      "separationArcsec": 0.09,
+      "G": 12.398725,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 23.601507395190527,
+      "parallaxErrorMas": 0.21887642,
+      "publishedParallaxMas": 23.532175957604412,
+      "tentativeParallaxBiasMas": -0.06933143758611515,
+      "ruwe": 26.68633,
+      "problems": [
+       "RUWE 26.69"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-02398-4254-d"
+     ],
+     "names": [
+      "s Eri D"
+     ],
+     "currentDistancePc": 39.51007506896953,
+     "match": {
+      "dr4SourceId": "4946903890849721856",
+      "separationArcsec": 0.01,
+      "G": 15.9843855,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 24.770027790685575,
+      "parallaxErrorMas": 0.025824063,
+      "publishedParallaxMas": 24.707900245610528,
+      "tentativeParallaxBiasMas": -0.06212754507504654,
+      "ruwe": 1.0324029,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-02537+3820",
+   "name": "20 Per",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-13490",
+      "msc-02537+3820-b"
+     ],
+     "names": [
+      "20 Per A",
+      "20 Per B"
+     ],
+     "currentDistancePc": 60.609799996327546,
+     "match": {
+      "dr4SourceId": "143119137918571136",
+      "separationArcsec": 0.14,
+      "G": 5.5985756,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 17.786299041352056,
+      "parallaxErrorMas": 0.8067765,
+      "publishedParallaxMas": 17.72556458127101,
+      "tentativeParallaxBiasMas": -0.06073446008104736,
+      "ruwe": 21.157984,
+      "problems": [
+       "RUWE 21.16",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-02537+3820-c"
+     ],
+     "names": [
+      "20 Per C"
+     ],
+     "currentDistancePc": 66.62225182833784,
+     "match": {
+      "dr4SourceId": "143119137917418752",
+      "separationArcsec": 0.0,
+      "G": 9.587064,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 15.043575849538744,
+      "parallaxErrorMas": 0.009597347,
+      "publishedParallaxMas": 14.98389165118949,
+      "tentativeParallaxBiasMas": -0.059684198349254446,
+      "ruwe": 1.0531787,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-03054+2515",
+   "name": "52 Ari",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-14376",
+      "msc-03054+2515-b"
+     ],
+     "names": [
+      "52 Ari A",
+      "52 Ari B"
+     ],
+     "currentDistancePc": 165.2892561871255,
+     "match": {
+      "dr4SourceId": "111968221155897088",
+      "separationArcsec": 0.16,
+      "G": 6.226781,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.366259187395302,
+      "parallaxErrorMas": 0.051775068,
+      "publishedParallaxMas": 5.3037314262829955,
+      "tentativeParallaxBiasMas": -0.06252776111230687,
+      "ruwe": 3.485651,
+      "problems": [
+       "RUWE 3.49"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-03054+2515-c"
+     ],
+     "names": [
+      "52 Ari C"
+     ],
+     "currentDistancePc": 187.96992479984854,
+     "match": {
+      "dr4SourceId": "111968221155410048",
+      "separationArcsec": 0.21,
+      "G": 9.903476,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.351765010909953,
+      "parallaxErrorMas": 0.011024894,
+      "publishedParallaxMas": 5.290831011217463,
+      "tentativeParallaxBiasMas": -0.060933999692489686,
+      "ruwe": 1.0767789,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-03093+2046",
+   "name": "HD 19549",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-14649"
+     ],
+     "names": [
+      "HD 19549 A"
+     ],
+     "currentDistancePc": 160.50844998928366,
+     "match": {
+      "dr4SourceId": "60573646058347392",
+      "separationArcsec": 0.0,
+      "G": 6.0713077,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 6.277757502777451,
+      "parallaxErrorMas": 0.010398706,
+      "publishedParallaxMas": 6.214800393511162,
+      "tentativeParallaxBiasMas": -0.062957109266289,
+      "ruwe": 1.0344266,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-03093+2046-ba",
+      "msc-03093+2046-bb"
+     ],
+     "names": [
+      "HD 19549 Ba",
+      "HD 19549 Bb"
+     ],
+     "currentDistancePc": 151.97568388029606,
+     "match": {
+      "dr4SourceId": "60573542979524992",
+      "separationArcsec": 0.0,
+      "G": 8.650948,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 6.138068615255176,
+      "parallaxErrorMas": 0.015333075,
+      "publishedParallaxMas": 6.138068615255176,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 60573542979524993)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-03284+6015",
+   "name": "HD 21203",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-16177"
+     ],
+     "names": [
+      "HD 21203 A"
+     ],
+     "currentDistancePc": 178.89087655620685,
+     "match": null
+    },
+    {
+     "starIds": [
+      "msc-03284+6015-b"
+     ],
+     "names": [
+      "HD 21203 B"
+     ],
+     "currentDistancePc": 178.89087655688402,
+     "match": {
+      "dr4SourceId": "462398760370573568",
+      "separationArcsec": 0.07,
+      "G": 6.701548,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.759470495449566,
+      "parallaxErrorMas": 0.021984804,
+      "publishedParallaxMas": 4.701816290464261,
+      "tentativeParallaxBiasMas": -0.0576542049853054,
+      "ruwe": 1.7850153,
+      "problems": [
+       "RUWE 1.79"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-03284+6015-c"
+     ],
+     "names": [
+      "HD 21203 C"
+     ],
+     "currentDistancePc": 205.3388090246652,
+     "match": {
+      "dr4SourceId": "462398760370579328",
+      "separationArcsec": 0.03,
+      "G": 13.242419,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.903951786658622,
+      "parallaxErrorMas": 0.0083295265,
+      "publishedParallaxMas": 4.8429951991877225,
+      "tentativeParallaxBiasMas": -0.06095658747089934,
+      "ruwe": 1.0269319,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04149+4825",
+   "name": "Mu Per",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-19812",
+      "msc-04149+4825-ab"
+     ],
+     "names": [
+      "Mu Per Aa",
+      "Mu Per Ab"
+     ],
+     "currentDistancePc": 257.15799998376946,
+     "match": {
+      "dr4SourceId": "246265388874592768",
+      "separationArcsec": 0.0,
+      "G": 3.863763,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.309373409562855,
+      "parallaxErrorMas": 0.14356446,
+      "publishedParallaxMas": 4.2516672334540635,
+      "tentativeParallaxBiasMas": -0.05770617610879111,
+      "ruwe": 2.0477517,
+      "problems": [
+       "RUWE 2.05"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-04149+4825-b"
+     ],
+     "names": [
+      "Mu Per B"
+     ],
+     "currentDistancePc": 211.8644067662714,
+     "match": {
+      "dr4SourceId": "246265595032050048",
+      "separationArcsec": 0.01,
+      "G": 11.84237,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.774533624894588,
+      "parallaxErrorMas": 0.0076685394,
+      "publishedParallaxMas": 4.717027780097293,
+      "tentativeParallaxBiasMas": -0.057505844797294925,
+      "ruwe": 1.0033798,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04226+2538",
+   "name": "Chi Tau",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-20430"
+     ],
+     "names": [
+      "Chi Tau A"
+     ],
+     "currentDistancePc": 89.04584499405907,
+     "match": {
+      "dr4SourceId": "150461092453366528",
+      "separationArcsec": 0.0,
+      "G": 5.3961244,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.361964720184211,
+      "parallaxErrorMas": 0.026854312,
+      "publishedParallaxMas": 11.306111834290476,
+      "tentativeParallaxBiasMas": -0.05585288589373471,
+      "ruwe": 0.9660707,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-04226+2538-ba1",
+      "msc-04226+2538-ba2",
+      "msc-04226+2538-bb"
+     ],
+     "names": [
+      "Chi Tau Ba1",
+      "Chi Tau Ba2",
+      "Chi Tau Bb"
+     ],
+     "currentDistancePc": 78.7401574745235,
+     "match": {
+      "dr4SourceId": "150461092453290240",
+      "separationArcsec": 0.21,
+      "G": 8.271417,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.956437004223863,
+      "parallaxErrorMas": 0.31533763,
+      "publishedParallaxMas": 11.897186773362291,
+      "tentativeParallaxBiasMas": -0.059250230861571246,
+      "ruwe": 14.076737,
+      "problems": [
+       "RUWE 14.08"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04230+5937",
+   "name": "HD 27402",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-20456"
+     ],
+     "names": [
+      "HD 27402 A"
+     ],
+     "currentDistancePc": 136.88285999322116,
+     "match": {
+      "dr4SourceId": "471047793709782144",
+      "separationArcsec": 0.0,
+      "G": 6.1938834,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.297806265181449,
+      "parallaxErrorMas": 0.010489511,
+      "publishedParallaxMas": 7.245122417336533,
+      "tentativeParallaxBiasMas": -0.05268384784491604,
+      "ruwe": 1.024603,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-04230+5937-b"
+     ],
+     "names": [
+      "HD 27402 B"
+     ],
+     "currentDistancePc": 159.23566878168225,
+     "match": {
+      "dr4SourceId": "471047793712901632",
+      "separationArcsec": 0.0,
+      "G": 10.553681,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.285194075400561,
+      "parallaxErrorMas": 0.19004224,
+      "publishedParallaxMas": 7.229555275911864,
+      "tentativeParallaxBiasMas": -0.0556387994886964,
+      "ruwe": 8.183226,
+      "problems": [
+       "RUWE 8.18"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04289+3022",
+   "name": "HD 28271",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-20904",
+      "msc-04289+3022-ab"
+     ],
+     "names": [
+      "HD 28271 Aa",
+      "HD 28271 Ab"
+     ],
+     "currentDistancePc": 70.4180720897592,
+     "match": {
+      "dr4SourceId": "171160120399846400",
+      "separationArcsec": 0.2,
+      "G": 6.2864914,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.383227881878108,
+      "parallaxErrorMas": 0.42512774,
+      "publishedParallaxMas": 10.325129873865642,
+      "tentativeParallaxBiasMas": -0.058098008012466874,
+      "ruwe": 21.824476,
+      "problems": [
+       "RUWE 21.82"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-04289+3022-b"
+     ],
+     "names": [
+      "HD 28271 B"
+     ],
+     "currentDistancePc": 101.41987828859645,
+     "match": {
+      "dr4SourceId": "171160494059654912",
+      "separationArcsec": 0.0,
+      "G": 8.1947565,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.863657059679653,
+      "parallaxErrorMas": 0.015371333,
+      "publishedParallaxMas": 9.806023910276313,
+      "tentativeParallaxBiasMas": -0.057633149403339606,
+      "ruwe": 1.0550079,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04352-0944",
+   "name": "HD 29173",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-21377"
+     ],
+     "names": [
+      "HD 29173 A"
+     ],
+     "currentDistancePc": 117.10390999691909,
+     "match": {
+      "dr4SourceId": "3185308829465058048",
+      "separationArcsec": 0.0,
+      "G": 6.7329373,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.575298741093082,
+      "parallaxErrorMas": 0.011783664,
+      "publishedParallaxMas": 8.515360407062143,
+      "tentativeParallaxBiasMas": -0.059938334030938095,
+      "ruwe": 1.0356729,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-04352-0944-b"
+     ],
+     "names": [
+      "HD 29173 B"
+     ],
+     "currentDistancePc": 123.30456226504626,
+     "match": {
+      "dr4SourceId": "3185308520227413120",
+      "separationArcsec": 0.06,
+      "G": 7.669281,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 8.5968461845845,
+      "parallaxErrorMas": 0.016596192,
+      "publishedParallaxMas": 8.536025778103763,
+      "tentativeParallaxBiasMas": -0.06082040648073729,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04376-0228",
+   "name": "51 Eri",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-21547"
+     ],
+     "names": [
+      "51 Eri A"
+     ],
+     "currentDistancePc": 29.875459998784418,
+     "match": {
+      "dr4SourceId": "3205095125321700480",
+      "separationArcsec": 0.0,
+      "G": 5.161364,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 33.3662934540756,
+      "parallaxErrorMas": 0.034490455,
+      "publishedParallaxMas": 33.30562240592807,
+      "tentativeParallaxBiasMas": -0.060671048147536134,
+      "ruwe": 1.0586745,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-04376-0228-ca",
+      "msc-04376-0228-cb"
+     ],
+     "names": [
+      "51 Eri Ca",
+      "51 Eri Cb"
+     ],
+     "currentDistancePc": 27.77006387058343,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04382-1418",
+   "name": "Sceptrum",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-21594",
+      "msc-04382-1418-b"
+     ],
+     "names": [
+      "Sceptrum A",
+      "Sceptrum B"
+     ],
+     "currentDistancePc": 34.609725998734895,
+     "match": {
+      "dr4SourceId": "3174163561130003840",
+      "separationArcsec": 0.01,
+      "G": 3.6242166,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 28.37533647805971,
+      "parallaxErrorMas": 0.064089924,
+      "publishedParallaxMas": 28.31111839175169,
+      "tentativeParallaxBiasMas": -0.06421808630802049,
+      "ruwe": 1.2727653,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-04382-1418-c"
+     ],
+     "names": [
+      "Sceptrum C"
+     ],
+     "currentDistancePc": 32.840722495207785,
+     "match": {
+      "dr4SourceId": "3174163458049501056",
+      "separationArcsec": 0.01,
+      "G": 15.17243,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 30.77187394388482,
+      "parallaxErrorMas": 0.04604285,
+      "publishedParallaxMas": 30.77187394388482,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 3174163458049501057)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-04551+5516",
+   "name": "5 Cam",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-22854",
+      "msc-04551+5516-ab"
+     ],
+     "names": [
+      "5 Cam Aa",
+      "5 Cam Ab"
+     ],
+     "currentDistancePc": 233.68401998739841,
+     "match": {
+      "dr4SourceId": "273563135854318336",
+      "separationArcsec": 0.05,
+      "G": 5.5189276,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.754822714590199,
+      "parallaxErrorMas": 0.12897344,
+      "publishedParallaxMas": 4.702641573851824,
+      "tentativeParallaxBiasMas": -0.05218114073837605,
+      "ruwe": 4.5008144,
+      "problems": [
+       "RUWE 4.50"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-04551+5516-b"
+     ],
+     "names": [
+      "5 Cam B"
+     ],
+     "currentDistancePc": 212.7659574352181,
+     "match": {
+      "dr4SourceId": "273563135854320128",
+      "separationArcsec": 0.0,
+      "G": 11.79801,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.746646372677303,
+      "parallaxErrorMas": 0.0061832108,
+      "publishedParallaxMas": 4.690472588061961,
+      "tentativeParallaxBiasMas": -0.05617378461534259,
+      "ruwe": 0.9849367,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05098+2802",
+   "name": "HD 33204",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-24019",
+      "msc-05098+2802-c"
+     ],
+     "names": [
+      "HD 33204 A",
+      "HD 33204 C"
+     ],
+     "currentDistancePc": 64.93701999573447,
+     "match": {
+      "dr4SourceId": "3422091372924795776",
+      "separationArcsec": 0.0,
+      "G": 5.9890404,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 15.298383129366895,
+      "parallaxErrorMas": 0.010617782,
+      "publishedParallaxMas": 15.24213506794445,
+      "tentativeParallaxBiasMas": -0.05624806142244634,
+      "ruwe": 1.0367882,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-05098+2802-b"
+     ],
+     "names": [
+      "HD 33204 B"
+     ],
+     "currentDistancePc": 58.823529407549735,
+     "match": {
+      "dr4SourceId": "3422092850394788736",
+      "separationArcsec": 1.27,
+      "G": 8.88584,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 15.14337858955811,
+      "parallaxErrorMas": 0.057126816,
+      "publishedParallaxMas": 15.082174306156466,
+      "tentativeParallaxBiasMas": -0.061204283401642835,
+      "ruwe": 2.350301,
+      "problems": [
+       "RUWE 2.35"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05133+0252",
+   "name": "Rho Ori",
+   "outcome": "held",
+   "reason": "contradicted by Rho Ori Aa/Rho Ori Ab (7.07 +/- 0.27 mas, RUWE 5.02; current 75 pc)",
+   "members": [
+    {
+     "starIds": [
+      "hip-24331",
+      "msc-05133+0252-ab"
+     ],
+     "names": [
+      "Rho Ori Aa",
+      "Rho Ori Ab"
+     ],
+     "currentDistancePc": 75.46446999759169,
+     "match": {
+      "dr4SourceId": "3235349837027965952",
+      "separationArcsec": 0.04,
+      "G": 4.185363,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.072468560848033,
+      "parallaxErrorMas": 0.26945192,
+      "publishedParallaxMas": 7.008234337666414,
+      "tentativeParallaxBiasMas": -0.06423422318161895,
+      "ruwe": 5.022007,
+      "problems": [
+       "RUWE 5.02"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-05133+0252-b"
+     ],
+     "names": [
+      "Rho Ori B"
+     ],
+     "currentDistancePc": 120.48192770613782,
+     "match": {
+      "dr4SourceId": "3235349940106498176",
+      "separationArcsec": 0.0,
+      "G": 8.387174,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.37283122804743,
+      "parallaxErrorMas": 0.011933682,
+      "publishedParallaxMas": 8.31229502107692,
+      "tentativeParallaxBiasMas": -0.06053620697050988,
+      "ruwe": 1.009734,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05135+0158",
+   "name": "BD+01 938",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-24349"
+     ],
+     "names": [
+      "BD+01 938 A"
+     ],
+     "currentDistancePc": 212.31422504563287,
+     "match": {
+      "dr4SourceId": "3234110378183421568",
+      "separationArcsec": 0.05,
+      "G": 6.627855,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.599900477471127,
+      "parallaxErrorMas": 0.06015542,
+      "publishedParallaxMas": 4.539969196398787,
+      "tentativeParallaxBiasMas": -0.05993128107234002,
+      "ruwe": 3.79626,
+      "problems": [
+       "RUWE 3.80"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-05135+0158-b"
+     ],
+     "names": [
+      "BD+01 938 B"
+     ],
+     "currentDistancePc": 212.31422504525176,
+     "match": {
+      "dr4SourceId": "3234110378185664128",
+      "separationArcsec": 0.54,
+      "G": 6.845639,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.23595632332069,
+      "parallaxErrorMas": 0.04546321,
+      "publishedParallaxMas": 4.176025024124194,
+      "tentativeParallaxBiasMas": -0.0599312991964955,
+      "ruwe": 2.6641848,
+      "problems": [
+       "RUWE 2.66"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-05135+0158-c"
+     ],
+     "names": [
+      "BD+01 938 C"
+     ],
+     "currentDistancePc": 224.71910111581062,
+     "match": {
+      "dr4SourceId": "3234110378185664256",
+      "separationArcsec": 0.02,
+      "G": 11.418329,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.555577429033648,
+      "parallaxErrorMas": 0.020543087,
+      "publishedParallaxMas": 4.494164507735639,
+      "tentativeParallaxBiasMas": -0.06141292129800892,
+      "ruwe": 1.2376437,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05192-0304",
+   "name": "HD 34673",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "cns5-1333"
+     ],
+     "names": [
+      "HD 34673 A"
+     ],
+     "currentDistancePc": 15.704362181959958,
+     "match": {
+      "dr4SourceId": "3213958769587525888",
+      "separationArcsec": 1.07,
+      "G": 7.514726,
+      "astrometryOrigin": "nss_acceleration_astro",
+      "parallaxMas": 63.63153170802226,
+      "parallaxErrorMas": 0.012139694,
+      "publishedParallaxMas": 63.567632664153436,
+      "tentativeParallaxBiasMas": -0.06389904386882575,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-05192-0304-ba",
+      "msc-05192-0304-bb"
+     ],
+     "names": [
+      "HD 34673 Ba",
+      "HD 34673 Bb"
+     ],
+     "currentDistancePc": 17.24732666363155,
+     "match": {
+      "dr4SourceId": "3213958769590874240",
+      "separationArcsec": 0.23,
+      "G": 10.1263895,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 64.28250264752116,
+      "parallaxErrorMas": 0.023880519,
+      "publishedParallaxMas": 64.28250264752116,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 3213958769590874241)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05245-0224",
+   "name": "Eta Ori",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "eta-ori-a",
+      "msc-05245-0224-ab",
+      "msc-05245-0224-ac"
+     ],
+     "names": [
+      "Eta Ori Aa",
+      "Eta Ori Ab",
+      "Eta Ori Ac"
+     ],
+     "currentDistancePc": 277.77777777061976,
+     "match": {
+      "dr4SourceId": "3214077516844988800",
+      "separationArcsec": 0.05,
+      "G": 3.6233985,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 1.5550090647117858,
+      "parallaxErrorMas": 0.26634333,
+      "publishedParallaxMas": 1.4985657488257447,
+      "tentativeParallaxBiasMas": -0.056443315886041165,
+      "ruwe": 2.0806632,
+      "problems": [
+       "RUWE 2.08"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "eta-ori-b"
+     ],
+     "names": [
+      "Eta Ori B"
+     ],
+     "currentDistancePc": 448.1290611571883,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05297-0048",
+   "name": "HD 36150",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-25732"
+     ],
+     "names": [
+      "HD 36150 A"
+     ],
+     "currentDistancePc": 106.27789999723763,
+     "match": {
+      "dr4SourceId": "3220337139620598784",
+      "separationArcsec": 0.21,
+      "G": 6.4720063,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.458878464297726,
+      "parallaxErrorMas": 0.67020905,
+      "publishedParallaxMas": 9.399482298603441,
+      "tentativeParallaxBiasMas": -0.05939616569428472,
+      "ruwe": 46.324318,
+      "problems": [
+       "RUWE 46.32",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-05297-0048-b"
+     ],
+     "names": [
+      "HD 36150 B"
+     ],
+     "currentDistancePc": 90.74410163124743,
+     "match": {
+      "dr4SourceId": "3220337139620609152",
+      "separationArcsec": 0.03,
+      "G": 10.798783,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.99430078175504,
+      "parallaxErrorMas": 0.092177674,
+      "publishedParallaxMas": 10.93320457265896,
+      "tentativeParallaxBiasMas": -0.061096209096079726,
+      "ruwe": 4.2317195,
+      "problems": [
+       "RUWE 4.23"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-05297-0048-c"
+     ],
+     "names": [
+      "HD 36150 C"
+     ],
+     "currentDistancePc": 90.7441016314218,
+     "match": {
+      "dr4SourceId": "3220336692943690368",
+      "separationArcsec": 0.01,
+      "G": 13.80798,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 11.044092176899621,
+      "parallaxErrorMas": 0.49932078,
+      "publishedParallaxMas": 10.97526118210096,
+      "tentativeParallaxBiasMas": -0.06883099479866212,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05322+1703",
+   "name": "HD 36408A",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-25950",
+      "msc-05322+1703-ab"
+     ],
+     "names": [
+      "HD 36408A Aa",
+      "HD 36408A Ab"
+     ],
+     "currentDistancePc": 345.03449998320116,
+     "match": {
+      "dr4SourceId": "3397264537809127936",
+      "separationArcsec": 0.01,
+      "G": 6.0808873,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 2.973171024861487,
+      "parallaxErrorMas": 0.02395736,
+      "publishedParallaxMas": 2.917586184395332,
+      "tentativeParallaxBiasMas": -0.05558484046615476,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "hd-36408b"
+     ],
+     "names": [
+      "HD 36408A B"
+     ],
+     "currentDistancePc": 325.13164998431296,
+     "match": {
+      "dr4SourceId": "3397264469089651456",
+      "separationArcsec": 0.0,
+      "G": 6.480721,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 2.9756014064203695,
+      "parallaxErrorMas": 0.018294064,
+      "publishedParallaxMas": 2.919743424576875,
+      "tentativeParallaxBiasMas": -0.0558579818434945,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05350-0600",
+   "name": "HD 36960",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-26199"
+     ],
+     "names": [
+      "HD 36960 A"
+     ],
+     "currentDistancePc": 381.7279699929234,
+     "match": {
+      "dr4SourceId": "3017187866581304832",
+      "separationArcsec": 0.0,
+      "G": 4.7555614,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.5612177357337065,
+      "parallaxErrorMas": 0.044509992,
+      "publishedParallaxMas": 2.5055988364291886,
+      "tentativeParallaxBiasMas": -0.05561889930451781,
+      "ruwe": 0.9748248,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-05350-0600-c"
+     ],
+     "names": [
+      "HD 36960 C"
+     ],
+     "currentDistancePc": 343.64261167720184,
+     "match": {
+      "dr4SourceId": "3017187866581432320",
+      "separationArcsec": 0.02,
+      "G": 18.383308,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.12068004337785,
+      "parallaxErrorMas": 0.27430856,
+      "publishedParallaxMas": 3.063494127773682,
+      "tentativeParallaxBiasMas": -0.05718591560416787,
+      "ruwe": 1.3656541,
+      "problems": [
+       "unreliable_astrometry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-05484+2052",
+   "name": "HD 38670",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-27421",
+      "msc-05484+2052-b"
+     ],
+     "names": [
+      "HD 38670 A",
+      "HD 38670 B"
+     ],
+     "currentDistancePc": 134.61499999331548,
+     "match": {
+      "dr4SourceId": "3400081795838800896",
+      "separationArcsec": 0.05,
+      "G": 6.042501,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.743539474769518,
+      "parallaxErrorMas": 0.3015518,
+      "publishedParallaxMas": 4.689363638081225,
+      "tentativeParallaxBiasMas": -0.05417583668829284,
+      "ruwe": 12.15269,
+      "problems": [
+       "RUWE 12.15"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-05484+2052-c"
+     ],
+     "names": [
+      "HD 38670 C"
+     ],
+     "currentDistancePc": 197.62845848845484,
+     "match": {
+      "dr4SourceId": "3400081482302785536",
+      "separationArcsec": 0.0,
+      "G": 8.3140955,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.04722443067568,
+      "parallaxErrorMas": 0.012861297,
+      "publishedParallaxMas": 4.9919399196603385,
+      "tentativeParallaxBiasMas": -0.055284511015341806,
+      "ruwe": 1.0009582,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-06290+2013",
+   "name": "Nu Gem",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-30883",
+      "msc-06290+2013-aa2",
+      "msc-06290+2013-ab"
+     ],
+     "names": [
+      "Nu Gem Aa1",
+      "Nu Gem Aa2",
+      "Nu Gem Ab"
+     ],
+     "currentDistancePc": 166.66666666063406,
+     "match": {
+      "dr4SourceId": "3372552842178783616",
+      "separationArcsec": 0.03,
+      "G": 4.0652285,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.535358545471464,
+      "parallaxErrorMas": 0.34862614,
+      "publishedParallaxMas": 5.482021611061713,
+      "tentativeParallaxBiasMas": -0.053336934409751215,
+      "ruwe": 3.6832654,
+      "problems": [
+       "RUWE 3.68"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-06290+2013-ba",
+      "msc-06290+2013-bb"
+     ],
+     "names": [
+      "Nu Gem Ba",
+      "Nu Gem Bb"
+     ],
+     "currentDistancePc": 221.72949001492793,
+     "match": {
+      "dr4SourceId": "3372553701172235776",
+      "separationArcsec": 0.55,
+      "G": 7.9898505,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 4.427768467037651,
+      "parallaxErrorMas": 0.018110966,
+      "publishedParallaxMas": 4.427768467037651,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 3372553701172235777)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-06410+0954",
+   "name": "15 Mon",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-31978",
+      "msc-06410+0954-ab"
+     ],
+     "names": [
+      "15 Mon Aa",
+      "15 Mon Ab"
+     ],
+     "currentDistancePc": 833.333333317914,
+     "match": {
+      "dr4SourceId": "3326740865570982400",
+      "separationArcsec": 0.06,
+      "G": 4.5869594,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": -1.5755591932953883,
+      "parallaxErrorMas": 0.40730283,
+      "publishedParallaxMas": -1.6282153517918723,
+      "tentativeParallaxBiasMas": -0.05265615849648395,
+      "ruwe": 4.4113655,
+      "problems": [
+       "RUWE 4.41",
+       "S/N -3.9"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "hip-31978-component-b"
+     ],
+     "names": [
+      "15 Mon B"
+     ],
+     "currentDistancePc": 714.285714271962,
+     "match": {
+      "dr4SourceId": "3326740865571935232",
+      "separationArcsec": 0.0,
+      "G": 8.000761,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 1.6173359082206107,
+      "parallaxErrorMas": 0.08740659,
+      "publishedParallaxMas": 1.553150570726067,
+      "tentativeParallaxBiasMas": -0.06418533749454351,
+      "ruwe": 3.1854904,
+      "problems": [
+       "RUWE 3.19"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-06573+5825",
+   "name": "15 Lyn",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-33449"
+     ],
+     "names": [
+      "15 Lyn A"
+     ],
+     "currentDistancePc": 54.67468561862754,
+     "match": null
+    },
+    {
+     "starIds": [
+      "msc-06573+5825-b"
+     ],
+     "names": [
+      "15 Lyn B"
+     ],
+     "currentDistancePc": 45.26935264636858,
+     "match": {
+      "dr4SourceId": "1002340161664794240",
+      "separationArcsec": 0.45,
+      "G": 5.644088,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 18.48257569522828,
+      "parallaxErrorMas": 0.18150792,
+      "publishedParallaxMas": 18.426905958731243,
+      "tentativeParallaxBiasMas": -0.055669736497035896,
+      "ruwe": 1.6840932,
+      "problems": [
+       "RUWE 1.68"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-07087-7030",
+   "name": "Gamma2 Vol",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-34481"
+     ],
+     "names": [
+      "Gamma2 Vol A"
+     ],
+     "currentDistancePc": 40.878292000400776,
+     "match": {
+      "dr4SourceId": "5267405895350690304",
+      "separationArcsec": 0.0,
+      "G": 3.5142393,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 24.416608531399564,
+      "parallaxErrorMas": 0.03809118,
+      "publishedParallaxMas": 24.35728711015551,
+      "tentativeParallaxBiasMas": -0.05932142124405525,
+      "ruwe": 0.82272035,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-07087-7030-b"
+     ],
+     "names": [
+      "Gamma2 Vol B"
+     ],
+     "currentDistancePc": 43.95604395684369,
+     "match": {
+      "dr4SourceId": "5267405964069463680",
+      "separationArcsec": 0.11,
+      "G": 5.6156344,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 24.926734151380366,
+      "parallaxErrorMas": 0.30368304,
+      "publishedParallaxMas": 24.868927035950268,
+      "tentativeParallaxBiasMas": -0.05780711543009881,
+      "ruwe": 18.002132,
+      "problems": [
+       "RUWE 18.00"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-07135-4438",
+   "name": "L02 Pup",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-34922"
+     ],
+     "names": [
+      "L02 Pup A"
+     ],
+     "currentDistancePc": 57.50569000242842,
+     "match": {
+      "dr4SourceId": "5559704601966334848",
+      "separationArcsec": 0.08,
+      "G": 5.6717806,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 16.125367729712032,
+      "parallaxErrorMas": 0.42462015,
+      "publishedParallaxMas": 16.059367865414103,
+      "tentativeParallaxBiasMas": -0.06599986429792774,
+      "ruwe": 23.89319,
+      "problems": [
+       "RUWE 23.89"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-07135-4438-c"
+     ],
+     "names": [
+      "L02 Pup C"
+     ],
+     "currentDistancePc": 60.901339831325735,
+     "match": {
+      "dr4SourceId": "5559704601965623680",
+      "separationArcsec": 0.0,
+      "G": 15.711304,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 16.45237876324623,
+      "parallaxErrorMas": 0.01862631,
+      "publishedParallaxMas": 16.38545507778756,
+      "tentativeParallaxBiasMas": -0.06692368545866914,
+      "ruwe": 0.9988054,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-07354-7417",
+   "name": "CD-73 375",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-36914"
+     ],
+     "names": [
+      "CD-73 375 A"
+     ],
+     "currentDistancePc": 358.4229390721587,
+     "match": {
+      "dr4SourceId": "5214590201472569728",
+      "separationArcsec": 0.01,
+      "G": 7.0743356,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.00087935246232,
+      "parallaxErrorMas": 0.009829881,
+      "publishedParallaxMas": 3.944666239049943,
+      "tentativeParallaxBiasMas": -0.056213113412377,
+      "ruwe": 1.1861459,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-07354-7417-b"
+     ],
+     "names": [
+      "CD-73 375 B"
+     ],
+     "currentDistancePc": 250.6265664191175,
+     "match": {
+      "dr4SourceId": "5214590201474858624",
+      "separationArcsec": 0.02,
+      "G": 7.086244,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.9866037558115757,
+      "parallaxErrorMas": 0.010500543,
+      "publishedParallaxMas": 3.9303331238916845,
+      "tentativeParallaxBiasMas": -0.05627063191989096,
+      "ruwe": 1.2261021,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-07431+0011",
+   "name": "HD 62264",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-37614"
+     ],
+     "names": [
+      "HD 62264 A"
+     ],
+     "currentDistancePc": 172.11703958914657,
+     "match": null
+    },
+    {
+     "starIds": [
+      "msc-07431+0011-c"
+     ],
+     "names": [
+      "HD 62264 C"
+     ],
+     "currentDistancePc": 195.312500002835,
+     "match": {
+      "dr4SourceId": "3085911019810487296",
+      "separationArcsec": 0.0,
+      "G": 6.03753,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.321265327542031,
+      "parallaxErrorMas": 0.017617844,
+      "publishedParallaxMas": 5.257461749964623,
+      "tentativeParallaxBiasMas": -0.0638035775774081,
+      "ruwe": 1.387464,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-07486+2308",
+   "name": "82 Gem",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-38106",
+      "hip-38106-component-b"
+     ],
+     "names": [
+      "82 Gem A",
+      "82 Gem B"
+     ],
+     "currentDistancePc": 303.03030302605805,
+     "match": {
+      "dr4SourceId": "675332278144925312",
+      "separationArcsec": 0.05,
+      "G": 6.3818398,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 2.8173357556391245,
+      "parallaxErrorMas": 0.019438274,
+      "publishedParallaxMas": 2.8173357556391245,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 675332278144925313)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-07486+2308-c"
+     ],
+     "names": [
+      "82 Gem C"
+     ],
+     "currentDistancePc": 319.4888178865619,
+     "match": {
+      "dr4SourceId": "675332278142384512",
+      "separationArcsec": 0.0,
+      "G": 12.147393,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.10177228071971,
+      "parallaxErrorMas": 0.021778658,
+      "publishedParallaxMas": 3.044858723133942,
+      "tentativeParallaxBiasMas": -0.056913557585768104,
+      "ruwe": 2.2828443,
+      "problems": [
+       "RUWE 2.28"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-08065-0915",
+   "name": "HD 67159",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-39675"
+     ],
+     "names": [
+      "HD 67159 A"
+     ],
+     "currentDistancePc": 276.5041200079502,
+     "match": {
+      "dr4SourceId": "3038654697244543232",
+      "separationArcsec": 0.0,
+      "G": 6.2369795,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.6302711115566653,
+      "parallaxErrorMas": 0.010237841,
+      "publishedParallaxMas": 3.5758583240433577,
+      "tentativeParallaxBiasMas": -0.054412787513307734,
+      "ruwe": 0.9440295,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-08065-0915-b"
+     ],
+     "names": [
+      "HD 67159 B"
+     ],
+     "currentDistancePc": 276.504120008067,
+     "match": {
+      "dr4SourceId": "3038655453153547264",
+      "separationArcsec": 0.0,
+      "G": 7.978596,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.7236026910418643,
+      "parallaxErrorMas": 0.014920241,
+      "publishedParallaxMas": 3.669182015378216,
+      "tentativeParallaxBiasMas": -0.05442067566364801,
+      "ruwe": 1.0565714,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-08065-0915-c"
+     ],
+     "names": [
+      "HD 67159 C"
+     ],
+     "currentDistancePc": 291.5451895130845,
+     "match": {
+      "dr4SourceId": "3038655453153548416",
+      "separationArcsec": 0.02,
+      "G": 11.326325,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.5357885326043146,
+      "parallaxErrorMas": 0.06223252,
+      "publishedParallaxMas": 3.4713884898637906,
+      "tentativeParallaxBiasMas": -0.06440004274052412,
+      "ruwe": 1.8445098,
+      "problems": [
+       "RUWE 1.84"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-08095-4720",
+   "name": "Regor",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "bright-regor",
+      "msc-08095-4720-ab"
+     ],
+     "names": [
+      "Regor Aa",
+      "Regor Ab"
+     ],
+     "currentDistancePc": 342.46575343678677,
+     "match": null
+    },
+    {
+     "starIds": [
+      "msc-08095-4720-ba",
+      "msc-08095-4720-bb"
+     ],
+     "names": [
+      "Regor Ba",
+      "Regor Bb"
+     ],
+     "currentDistancePc": 280.89887641437457,
+     "match": {
+      "dr4SourceId": "5519266900766220800",
+      "separationArcsec": 0.09,
+      "G": 4.2280054,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.919993111557178,
+      "parallaxErrorMas": 0.045883738,
+      "publishedParallaxMas": 2.8674625504293685,
+      "tentativeParallaxBiasMas": -0.05253056112780935,
+      "ruwe": 1.0562127,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-08095-4720-c"
+     ],
+     "names": [
+      "Regor C"
+     ],
+     "currentDistancePc": 342.4657534369937,
+     "match": {
+      "dr4SourceId": "5519219999721187968",
+      "separationArcsec": 0.02,
+      "G": 7.6672688,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.942858236312266,
+      "parallaxErrorMas": 0.008836196,
+      "publishedParallaxMas": 2.8895073514909604,
+      "tentativeParallaxBiasMas": -0.0533508848213054,
+      "ruwe": 0.9130938,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-08255-5144",
+   "name": "HD 71510",
+   "outcome": "held",
+   "reason": "contradicted by HD 71510 C (5.52 +/- 0.01 mas, NSS significance 3.1; current 185 pc)",
+   "members": [
+    {
+     "starIds": [
+      "hip-41296",
+      "msc-08255-5144-ab"
+     ],
+     "names": [
+      "HD 71510 Aa",
+      "HD 71510 Ab"
+     ],
+     "currentDistancePc": 231.98303000778026,
+     "match": {
+      "dr4SourceId": "5322244690627583104",
+      "separationArcsec": 0.0,
+      "G": 5.172336,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.3917718950938776,
+      "parallaxErrorMas": 0.022879332,
+      "publishedParallaxMas": 4.33879230353147,
+      "tentativeParallaxBiasMas": -0.05297959156240755,
+      "ruwe": 0.92694926,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-08255-5144-c"
+     ],
+     "names": [
+      "HD 71510 C"
+     ],
+     "currentDistancePc": 184.84288355560466,
+     "match": {
+      "dr4SourceId": "5322244690627578752",
+      "separationArcsec": 0.53,
+      "G": 10.597336,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 5.518556613368944,
+      "parallaxErrorMas": 0.006293351,
+      "publishedParallaxMas": 5.460653354722683,
+      "tentativeParallaxBiasMas": -0.05790325864626105,
+      "ruwe": null,
+      "problems": [
+       "NSS significance 3.1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-08265-0359",
+   "name": "2 Hya",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-41375",
+      "msc-08265-0359-ab"
+     ],
+     "names": [
+      "2 Hya Aa",
+      "2 Hya Ab"
+     ],
+     "currentDistancePc": 47.205944001259375,
+     "match": {
+      "dr4SourceId": "3066501100524306176",
+      "separationArcsec": 0.14,
+      "G": 5.657725,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 18.418209868756787,
+      "parallaxErrorMas": 0.018960984,
+      "publishedParallaxMas": 18.418209868756787,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 3066501100524306177)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-08265-0359-b"
+     ],
+     "names": [
+      "2 Hya B"
+     ],
+     "currentDistancePc": 49.850448655004186,
+     "match": {
+      "dr4SourceId": "3066498145585607424",
+      "separationArcsec": 0.09,
+      "G": 15.343768,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 19.91947525115256,
+      "parallaxErrorMas": 0.032326084,
+      "publishedParallaxMas": 19.85050947390234,
+      "tentativeParallaxBiasMas": -0.06896577725021903,
+      "ruwe": 1.3621389,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-08280-3507",
+   "name": "XY Pyx",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-41515",
+      "msc-08280-3507-aa2",
+      "msc-08280-3507-ab"
+     ],
+     "names": [
+      "XY Pyx Aa1",
+      "XY Pyx Aa2",
+      "XY Pyx Ab"
+     ],
+     "currentDistancePc": 284.90028491184836,
+     "match": {
+      "dr4SourceId": "5543407297031681792",
+      "separationArcsec": 0.1,
+      "G": 5.7652144,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 1.2938533779909023,
+      "parallaxErrorMas": 0.3251129,
+      "publishedParallaxMas": 1.241808846736216,
+      "tentativeParallaxBiasMas": -0.05204453125468621,
+      "ruwe": 17.228836,
+      "problems": [
+       "RUWE 17.23",
+       "S/N 4.0"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-08280-3507-b"
+     ],
+     "names": [
+      "XY Pyx B"
+     ],
+     "currentDistancePc": 352.1126760714304,
+     "match": {
+      "dr4SourceId": "5543407228312206848",
+      "separationArcsec": 0.0,
+      "G": 9.966814,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.8418958373531567,
+      "parallaxErrorMas": 0.0071362597,
+      "publishedParallaxMas": 2.7869125012572806,
+      "tentativeParallaxBiasMas": -0.05498333609587618,
+      "ruwe": 1.0120736,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-09174-7454",
+   "name": "HD 80951AB",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-45581",
+      "msc-09174-7454-b"
+     ],
+     "names": [
+      "HD 80951AB A",
+      "HD 80951AB B"
+     ],
+     "currentDistancePc": 149.83951000089982,
+     "match": {
+      "dr4SourceId": "5216180438889312768",
+      "separationArcsec": 0.12,
+      "G": 5.721662,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 5.727339350305698,
+      "parallaxErrorMas": 0.009750275,
+      "publishedParallaxMas": 5.727339350305698,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 5216180438889312769)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-09174-7454-c"
+     ],
+     "names": [
+      "HD 80951AB C"
+     ],
+     "currentDistancePc": 167.78523490017932,
+     "match": {
+      "dr4SourceId": "5216180438887798016",
+      "separationArcsec": 0.04,
+      "G": 9.516274,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.973024767383015,
+      "parallaxErrorMas": 0.006766371,
+      "publishedParallaxMas": 5.915532888291232,
+      "tentativeParallaxBiasMas": -0.05749187909178226,
+      "ruwe": 0.9632501,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-09435-5114",
+   "name": "HD 84400",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-47694",
+      "msc-09435-5114-ab"
+     ],
+     "names": [
+      "HD 84400 Aa",
+      "HD 84400 Ab"
+     ],
+     "currentDistancePc": 403.41052001042,
+     "match": {
+      "dr4SourceId": "5405812109839832832",
+      "separationArcsec": 0.0,
+      "G": 6.1618967,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 2.5115530388562384,
+      "parallaxErrorMas": 0.0133863,
+      "publishedParallaxMas": 2.4591006019102872,
+      "tentativeParallaxBiasMas": -0.052452436945951204,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-09435-5114-b"
+     ],
+     "names": [
+      "HD 84400 B"
+     ],
+     "currentDistancePc": 383.1417624618624,
+     "match": {
+      "dr4SourceId": "5405812109842951680",
+      "separationArcsec": 0.0,
+      "G": 11.05177,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.483809005869159,
+      "parallaxErrorMas": 0.0546207,
+      "publishedParallaxMas": 2.4332985507148854,
+      "tentativeParallaxBiasMas": -0.05051045515427342,
+      "ruwe": 0.97491485,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-10534-0215",
+   "name": "HD 94363",
+   "outcome": "held",
+   "reason": "contradicted by HD 94363 Aa/HD 94363 Ab (14.71 +/- 0.37 mas, RUWE 22.97; current 68 pc)",
+   "members": [
+    {
+     "starIds": [
+      "hip-53240",
+      "msc-10534-0215-ab"
+     ],
+     "names": [
+      "HD 94363 Aa",
+      "HD 94363 Ab"
+     ],
+     "currentDistancePc": 68.1528532199941,
+     "match": {
+      "dr4SourceId": "3801984803667517568",
+      "separationArcsec": 0.15,
+      "G": 5.904181,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 14.711182403758103,
+      "parallaxErrorMas": 0.3740737,
+      "publishedParallaxMas": 14.653794490722541,
+      "tentativeParallaxBiasMas": -0.057387913035562406,
+      "ruwe": 22.973398,
+      "problems": [
+       "RUWE 22.97"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-10534-0215-b"
+     ],
+     "names": [
+      "HD 94363 B"
+     ],
+     "currentDistancePc": 77.279752705861,
+     "match": {
+      "dr4SourceId": "3801984769307779712",
+      "separationArcsec": 0.0,
+      "G": 8.599523,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 12.931319092758097,
+      "parallaxErrorMas": 0.010475247,
+      "publishedParallaxMas": 12.875999009136642,
+      "tentativeParallaxBiasMas": -0.0553200836214551,
+      "ruwe": 1.0236819,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-11182+3132",
+   "name": "Alula Australis",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "msc-11182+3132-aa",
+      "msc-11182+3132-ab"
+     ],
+     "names": [
+      "Alula Australis Aa",
+      "Alula Australis Ab"
+     ],
+     "currentDistancePc": 8.291873963195462,
+     "match": {
+      "dr4SourceId": "756853643638639104",
+      "separationArcsec": 1.15,
+      "G": 4.1304054,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 104.37394836280436,
+      "parallaxErrorMas": 2.315577,
+      "publishedParallaxMas": 104.31740442662591,
+      "tentativeParallaxBiasMas": -0.05654393617843917,
+      "ruwe": 23.04271,
+      "problems": [
+       "RUWE 23.04",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "cns5-2767",
+      "msc-11182+3132-bb"
+     ],
+     "names": [
+      "Alula Australis Ba",
+      "Alula Australis Bb"
+     ],
+     "currentDistancePc": 8.291873963682526,
+     "match": {
+      "dr4SourceId": "756853643637996160",
+      "separationArcsec": 1.41,
+      "G": 4.6384115,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 115.99731474770067,
+      "parallaxErrorMas": 0.33767012,
+      "publishedParallaxMas": 115.94001191123728,
+      "tentativeParallaxBiasMas": -0.05730283646339059,
+      "ruwe": 5.528035,
+      "problems": [
+       "RUWE 5.53"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "cns5-2771"
+     ],
+     "names": [
+      "Alula Australis D"
+     ],
+     "currentDistancePc": 8.733624454305245,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-11191+3811",
+   "name": "55 UMa",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-55266",
+      "msc-11191+3811-ab",
+      "msc-11191+3811-b",
+      "msc-11191+3811-d"
+     ],
+     "names": [
+      "55 UMa Aa",
+      "55 UMa Ab",
+      "55 UMa B",
+      "55 UMa D"
+     ],
+     "currentDistancePc": 62.198134999690524,
+     "match": {
+      "dr4SourceId": "764027677836546560",
+      "separationArcsec": 0.22,
+      "G": 4.720826,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 15.593519502484478,
+      "parallaxErrorMas": 0.39915323,
+      "publishedParallaxMas": 15.540849851320074,
+      "tentativeParallaxBiasMas": -0.052669651164403565,
+      "ruwe": 9.46507,
+      "problems": [
+       "RUWE 9.47"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-11191+3811-c"
+     ],
+     "names": [
+      "55 UMa C"
+     ],
+     "currentDistancePc": 58.20721769485854,
+     "match": {
+      "dr4SourceId": "764022867472942976",
+      "separationArcsec": 0.0,
+      "G": 7.1312714,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 17.17494083598684,
+      "parallaxErrorMas": 0.0104295295,
+      "publishedParallaxMas": 17.119776151507768,
+      "tentativeParallaxBiasMas": -0.05516468447907029,
+      "ruwe": 0.9846344,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-12064-6543",
+   "name": "HD 105151",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-59050",
+      "hip-59050-component-b",
+      "msc-12064-6543-ab2"
+     ],
+     "names": [
+      "HD 105151 Aa",
+      "HD 105151 Ab1",
+      "HD 105151 Ab2"
+     ],
+     "currentDistancePc": 119.38970999839026,
+     "match": {
+      "dr4SourceId": "6052895730991600256",
+      "separationArcsec": 0.06,
+      "G": 5.9264383,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 6.5010759425427285,
+      "parallaxErrorMas": 0.009272466,
+      "publishedParallaxMas": 6.5010759425427285,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 6052895730991600257)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-12064-6543-b"
+     ],
+     "names": [
+      "HD 105151 B"
+     ],
+     "currentDistancePc": 151.51515151311256,
+     "match": {
+      "dr4SourceId": "6052895730979346816",
+      "separationArcsec": 0.88,
+      "G": 7.970544,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 6.576747513173351,
+      "parallaxErrorMas": 0.012083669,
+      "publishedParallaxMas": 6.519722719591383,
+      "tentativeParallaxBiasMas": -0.057024793581968394,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-12084-5043",
+   "name": "Delta Centauri",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "bright-delta-centauri",
+      "msc-12084-5043-ab"
+     ],
+     "names": [
+      "Delta Centauri Aa",
+      "Delta Centauri Ab"
+     ],
+     "currentDistancePc": 127.22646310253133,
+     "match": {
+      "dr4SourceId": "6126469654585981952",
+      "separationArcsec": 0.3,
+      "G": 2.5247817,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.2067746522261675,
+      "parallaxErrorMas": 0.7246946,
+      "publishedParallaxMas": 7.153034364094972,
+      "tentativeParallaxBiasMas": -0.05374028813119588,
+      "ruwe": 2.047847,
+      "problems": [
+       "RUWE 2.05"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-12084-5043-b"
+     ],
+     "names": [
+      "Delta Centauri B"
+     ],
+     "currentDistancePc": 108.81392818187945,
+     "match": {
+      "dr4SourceId": "6126517517699891712",
+      "separationArcsec": 0.04,
+      "G": 4.4394736,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.001436281086347,
+      "parallaxErrorMas": 0.1342454,
+      "publishedParallaxMas": 8.948547568925898,
+      "tentativeParallaxBiasMas": -0.05288871216044966,
+      "ruwe": 2.3901732,
+      "problems": [
+       "RUWE 2.39"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-12165+3304",
+   "name": "HD 106760",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-59856",
+      "msc-12165+3304-b"
+     ],
+     "names": [
+      "HD 106760 A",
+      "HD 106760 B"
+     ],
+     "currentDistancePc": 107.308069999044,
+     "match": {
+      "dr4SourceId": "4016525498208900096",
+      "separationArcsec": 0.1,
+      "G": 4.680447,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.683376759144984,
+      "parallaxErrorMas": 0.33861914,
+      "publishedParallaxMas": 11.62409910550769,
+      "tentativeParallaxBiasMas": -0.05927765363729358,
+      "ruwe": 7.438095,
+      "problems": [
+       "RUWE 7.44"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-12165+3304-c"
+     ],
+     "names": [
+      "HD 106760 C"
+     ],
+     "currentDistancePc": 95.87727708517826,
+     "match": {
+      "dr4SourceId": "4016513747177956992",
+      "separationArcsec": 0.0,
+      "G": 13.73066,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.726794921985105,
+      "parallaxErrorMas": 0.027720531,
+      "publishedParallaxMas": 10.660081061136143,
+      "tentativeParallaxBiasMas": -0.06671386084896162,
+      "ruwe": 2.6008158,
+      "problems": [
+       "RUWE 2.60"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-12289+2555",
+   "name": "** STFA 21",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-60904"
+     ],
+     "names": [
+      "** STFA 21 A"
+     ],
+     "currentDistancePc": 77.43137999899017,
+     "match": {
+      "dr4SourceId": "3960724252307532672",
+      "separationArcsec": 0.0,
+      "G": 5.243544,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 13.681420882088586,
+      "parallaxErrorMas": 0.03268413,
+      "publishedParallaxMas": 13.629870800276967,
+      "tentativeParallaxBiasMas": -0.05155008181161879,
+      "ruwe": 1.0302981,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-12289+2555-ba",
+      "msc-12289+2555-bb"
+     ],
+     "names": [
+      "** STFA 21 Ba",
+      "** STFA 21 Bb"
+     ],
+     "currentDistancePc": 71.53075822553977,
+     "match": {
+      "dr4SourceId": "3960724286666918016",
+      "separationArcsec": 0.01,
+      "G": 6.611689,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 13.809032910632077,
+      "parallaxErrorMas": 0.04372483,
+      "publishedParallaxMas": 13.75568981239765,
+      "tentativeParallaxBiasMas": -0.053343098234427094,
+      "ruwe": 3.418599,
+      "problems": [
+       "RUWE 3.42"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-12289+2555-c"
+     ],
+     "names": [
+      "** STFA 21 C"
+     ],
+     "currentDistancePc": 71.53075822506965,
+     "match": {
+      "dr4SourceId": "3960724286666184576",
+      "separationArcsec": 0.02,
+      "G": 12.065619,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 13.658240707997484,
+      "parallaxErrorMas": 0.13191518,
+      "publishedParallaxMas": 13.596782274422301,
+      "tentativeParallaxBiasMas": -0.06145843357518365,
+      "ruwe": 6.4696097,
+      "problems": [
+       "RUWE 6.47",
+       "unreliable_astrometry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-13099-0532",
+   "name": "Theta Vir",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-64238",
+      "msc-13099-0532-ab"
+     ],
+     "names": [
+      "Theta Vir Aa",
+      "Theta Vir Ab"
+     ],
+     "currentDistancePc": 89.99914599652728,
+     "match": {
+      "dr4SourceId": "3629615946330038400",
+      "separationArcsec": 0.03,
+      "G": 4.520474,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.807382851525992,
+      "parallaxErrorMas": 0.13264467,
+      "publishedParallaxMas": 8.748769925923302,
+      "tentativeParallaxBiasMas": -0.05861292560268911,
+      "ruwe": 2.3323174,
+      "problems": [
+       "RUWE 2.33"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-13099-0532-b"
+     ],
+     "names": [
+      "Theta Vir B"
+     ],
+     "currentDistancePc": 115.34025374459077,
+     "match": {
+      "dr4SourceId": "3629615942034681088",
+      "separationArcsec": 0.0,
+      "G": 8.586963,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.675562938664116,
+      "parallaxErrorMas": 0.013262302,
+      "publishedParallaxMas": 8.621011997633273,
+      "tentativeParallaxBiasMas": -0.05455094103084274,
+      "ruwe": 0.99217945,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-13117-2633",
+   "name": "HD 114576",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-64375",
+      "msc-13117-2633-b"
+     ],
+     "names": [
+      "HD 114576 A",
+      "HD 114576 B"
+     ],
+     "currentDistancePc": 110.6194690226159,
+     "match": {
+      "dr4SourceId": "6186776492967556480",
+      "separationArcsec": 0.59,
+      "G": 6.4929404,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.336723617969152,
+      "parallaxErrorMas": 0.87338734,
+      "publishedParallaxMas": 4.282558366268468,
+      "tentativeParallaxBiasMas": -0.05416525170068456,
+      "ruwe": 40.848698,
+      "problems": [
+       "RUWE 40.85",
+       "unreliable_astrometry",
+       "S/N 5.0"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-13117-2633-c"
+     ],
+     "names": [
+      "HD 114576 C"
+     ],
+     "currentDistancePc": 98.52216748420777,
+     "match": {
+      "dr4SourceId": "6186776149370169216",
+      "separationArcsec": 0.0,
+      "G": 16.402645,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.114184472028143,
+      "parallaxErrorMas": 0.03860297,
+      "publishedParallaxMas": 10.054465382007066,
+      "tentativeParallaxBiasMas": -0.05971909002107686,
+      "ruwe": 0.983035,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-13123-5955",
+   "name": "HD 114529",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-64425",
+      "msc-13123-5955-ab",
+      "msc-13123-5955-b"
+     ],
+     "names": [
+      "HD 114529 Aa",
+      "HD 114529 Ab",
+      "HD 114529 B"
+     ],
+     "currentDistancePc": 116.14401857988143,
+     "match": {
+      "dr4SourceId": "6061917808015305472",
+      "separationArcsec": 0.14,
+      "G": 4.609651,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.273880591104307,
+      "parallaxErrorMas": 0.35750905,
+      "publishedParallaxMas": 8.214321366061798,
+      "tentativeParallaxBiasMas": -0.05955922504250995,
+      "ruwe": 9.507807,
+      "problems": [
+       "RUWE 9.51"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-13123-5955-c"
+     ],
+     "names": [
+      "HD 114529 C"
+     ],
+     "currentDistancePc": 109.89010988741249,
+     "match": {
+      "dr4SourceId": "6061917808001384064",
+      "separationArcsec": 0.52,
+      "G": 8.141456,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.973033500912306,
+      "parallaxErrorMas": 0.03269725,
+      "publishedParallaxMas": 8.916250784059764,
+      "tentativeParallaxBiasMas": -0.056782716852542395,
+      "ruwe": 1.3274896,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-13396+1045",
+   "name": "HD 118889",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-66640",
+      "msc-13396+1045-b"
+     ],
+     "names": [
+      "HD 118889 A",
+      "HD 118889 B"
+     ],
+     "currentDistancePc": 59.98800239782599,
+     "match": {
+      "dr4SourceId": "3726490479878642688",
+      "separationArcsec": 0.02,
+      "G": 5.5254574,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 17.760262552513357,
+      "parallaxErrorMas": 0.26545432,
+      "publishedParallaxMas": 17.705640520215006,
+      "tentativeParallaxBiasMas": -0.054622032298350186,
+      "ruwe": 7.9419384,
+      "problems": [
+       "RUWE 7.94"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-13396+1045-d"
+     ],
+     "names": [
+      "HD 118889 D"
+     ],
+     "currentDistancePc": 56.05381165803049,
+     "match": {
+      "dr4SourceId": "3726490479878234112",
+      "separationArcsec": 0.01,
+      "G": 12.888005,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 17.654281994146725,
+      "parallaxErrorMas": 0.117784746,
+      "publishedParallaxMas": 17.590767802593042,
+      "tentativeParallaxBiasMas": -0.0635141915536841,
+      "ruwe": 8.964583,
+      "problems": [
+       "RUWE 8.96",
+       "unreliable_astrometry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-13532-3156",
+   "name": "h Cen",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-67786",
+      "msc-13532-3156-ab"
+     ],
+     "names": [
+      "h Cen Aa",
+      "h Cen Ab"
+     ],
+     "currentDistancePc": 206.31847998899198,
+     "match": {
+      "dr4SourceId": "6171681877649374080",
+      "separationArcsec": 0.02,
+      "G": 4.730728,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.345814371546547,
+      "parallaxErrorMas": 0.078132346,
+      "publishedParallaxMas": 4.291615295334847,
+      "tentativeParallaxBiasMas": -0.05419907621170004,
+      "ruwe": 1.4124532,
+      "problems": [
+       "RUWE 1.41"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-13532-3156-ba",
+      "msc-13532-3156-bb"
+     ],
+     "names": [
+      "h Cen Ba",
+      "h Cen Bb"
+     ],
+     "currentDistancePc": 242.13075059258168,
+     "match": {
+      "dr4SourceId": "6171681881946274304",
+      "separationArcsec": 0.04,
+      "G": 8.442563,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 4.278422987727779,
+      "parallaxErrorMas": 0.0279634,
+      "publishedParallaxMas": 4.222307182441404,
+      "tentativeParallaxBiasMas": -0.05611580528637498,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-14135+5147",
+   "name": "Kappa2 Boo",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-69483"
+     ],
+     "names": [
+      "Kappa2 Boo A"
+     ],
+     "currentDistancePc": 49.58711999982909,
+     "match": {
+      "dr4SourceId": "1511793067598402944",
+      "separationArcsec": 0.01,
+      "G": 4.4812274,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 20.187408290861296,
+      "parallaxErrorMas": 0.031058684,
+      "publishedParallaxMas": 20.1338331391613,
+      "tentativeParallaxBiasMas": -0.05357515169999578,
+      "ruwe": 0.95746857,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-14135+5147-ba",
+      "msc-14135+5147-bb"
+     ],
+     "names": [
+      "Kappa2 Boo Ba",
+      "Kappa2 Boo Bb"
+     ],
+     "currentDistancePc": 47.169811320357525,
+     "match": {
+      "dr4SourceId": "1511793067598402688",
+      "separationArcsec": 0.04,
+      "G": 6.609271,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 18.182735692332766,
+      "parallaxErrorMas": 0.52232444,
+      "publishedParallaxMas": 18.128210204959586,
+      "tentativeParallaxBiasMas": -0.05452548737318056,
+      "ruwe": 40.292114,
+      "problems": [
+       "RUWE 40.29"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-14135+5147-ca",
+      "msc-14135+5147-cb"
+     ],
+     "names": [
+      "Kappa2 Boo Ca",
+      "Kappa2 Boo Cb"
+     ],
+     "currentDistancePc": 49.587119999744594,
+     "match": {
+      "dr4SourceId": "1511792930162073984",
+      "separationArcsec": 1.33,
+      "G": 15.328108,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.519317647789272,
+      "parallaxErrorMas": 4.3518553,
+      "publishedParallaxMas": 4.455606671472173,
+      "tentativeParallaxBiasMas": -0.06371097631709824,
+      "ruwe": 154.42815,
+      "problems": [
+       "RUWE 154.43",
+       "unreliable_astrometry",
+       "S/N 1.0"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-14180+3531",
+   "name": "A Boo",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-69879",
+      "msc-14180+3531-aa2",
+      "msc-14180+3531-ab"
+     ],
+     "names": [
+      "A Boo Aa1",
+      "A Boo Aa2",
+      "A Boo Ab"
+     ],
+     "currentDistancePc": 74.32339499963244,
+     "match": {
+      "dr4SourceId": "1480869955902288512",
+      "separationArcsec": 0.04,
+      "G": 4.5326567,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 13.876757712279181,
+      "parallaxErrorMas": 0.11271417,
+      "publishedParallaxMas": 13.819323700337463,
+      "tentativeParallaxBiasMas": -0.05743401194171787,
+      "ruwe": 3.58953,
+      "problems": [
+       "RUWE 3.59"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-14180+3531-b"
+     ],
+     "names": [
+      "A Boo B"
+     ],
+     "currentDistancePc": 70.77140835008719,
+     "match": {
+      "dr4SourceId": "1480869951608349312",
+      "separationArcsec": 0.0,
+      "G": 12.567325,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 14.235262183421533,
+      "parallaxErrorMas": 0.02881579,
+      "publishedParallaxMas": 14.172002776605558,
+      "tentativeParallaxBiasMas": -0.06325940681597551,
+      "ruwe": 4.126376,
+      "problems": [
+       "RUWE 4.13"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-14180+3531-c"
+     ],
+     "names": [
+      "A Boo C"
+     ],
+     "currentDistancePc": 70.72135784954158,
+     "match": {
+      "dr4SourceId": "1480869612304903552",
+      "separationArcsec": 0.0,
+      "G": 16.486784,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 14.262467694784469,
+      "parallaxErrorMas": 0.031207804,
+      "publishedParallaxMas": 14.200980821757026,
+      "tentativeParallaxBiasMas": -0.061486873027442185,
+      "ruwe": 1.0288769,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-14323+2641",
+   "name": "HD 127726",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-71094",
+      "msc-14323+2641-b"
+     ],
+     "names": [
+      "HD 127726 A",
+      "HD 127726 B"
+     ],
+     "currentDistancePc": 73.63770250207526,
+     "match": {
+      "dr4SourceId": "1280208740235335552",
+      "separationArcsec": 0.11,
+      "G": 6.2618685,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 14.234156663412874,
+      "parallaxErrorMas": 0.18503006,
+      "publishedParallaxMas": 14.176187540313663,
+      "tentativeParallaxBiasMas": -0.05796912309921124,
+      "ruwe": 10.715689,
+      "problems": [
+       "RUWE 10.72"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-14323+2641-c"
+     ],
+     "names": [
+      "HD 127726 C"
+     ],
+     "currentDistancePc": 69.8324022335914,
+     "match": {
+      "dr4SourceId": "1280208740235335296",
+      "separationArcsec": 0.0,
+      "G": 13.273662,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 14.17204733442294,
+      "parallaxErrorMas": 0.03268857,
+      "publishedParallaxMas": 14.108004457828006,
+      "tentativeParallaxBiasMas": -0.0640428765949339,
+      "ruwe": 2.708314,
+      "problems": [
+       "RUWE 2.71"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-14373-4608",
+   "name": "a Lup",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-71500",
+      "msc-14373-4608-ab"
+     ],
+     "names": [
+      "a Lup Aa",
+      "a Lup Ab"
+     ],
+     "currentDistancePc": 263.15789472164636,
+     "match": {
+      "dr4SourceId": "6098143932953296128",
+      "separationArcsec": 0.32,
+      "G": 5.6946073,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": -8.790166122649248,
+      "parallaxErrorMas": 1.8474158,
+      "publishedParallaxMas": -8.849769184856532,
+      "tentativeParallaxBiasMas": -0.05960306220728309,
+      "ruwe": 78.97349,
+      "problems": [
+       "RUWE 78.97",
+       "unreliable_astrometry",
+       "S/N -4.8"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-14373-4608-b"
+     ],
+     "names": [
+      "a Lup B"
+     ],
+     "currentDistancePc": 318.47133756180926,
+     "match": {
+      "dr4SourceId": "6098144036020873088",
+      "separationArcsec": 0.02,
+      "G": 8.503381,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 3.203188491036066,
+      "parallaxErrorMas": 0.016588762,
+      "publishedParallaxMas": 3.1464243034884514,
+      "tentativeParallaxBiasMas": -0.056764187547614545,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-15014+6012",
+   "name": "HD 133388",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-73507",
+      "msc-15014+6012-b"
+     ],
+     "names": [
+      "HD 133388 A",
+      "HD 133388 B"
+     ],
+     "currentDistancePc": 90.68317400064355,
+     "match": {
+      "dr4SourceId": "1616022955980056704",
+      "separationArcsec": 0.05,
+      "G": 5.922269,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.679111893640844,
+      "parallaxErrorMas": 0.2065806,
+      "publishedParallaxMas": 9.626480259649895,
+      "tentativeParallaxBiasMas": -0.052631633990948015,
+      "ruwe": 16.297043,
+      "problems": [
+       "RUWE 16.30"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-15014+6012-c"
+     ],
+     "names": [
+      "HD 133388 C"
+     ],
+     "currentDistancePc": 102.24948875283887,
+     "match": {
+      "dr4SourceId": "1616022955980068224",
+      "separationArcsec": 0.0,
+      "G": 16.390705,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.724048181713387,
+      "parallaxErrorMas": 0.02750266,
+      "publishedParallaxMas": 9.664483241993663,
+      "tentativeParallaxBiasMas": -0.05956493971972379,
+      "ruwe": 0.9667433,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-15088-4517",
+   "name": "Lambda Lup",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-74117"
+     ],
+     "names": [
+      "Lambda Lup A"
+     ],
+     "currentDistancePc": 282.4380048405579,
+     "match": {
+      "dr4SourceId": "5907202503156812032",
+      "separationArcsec": 0.05,
+      "G": 3.9353662,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.08130475480082,
+      "parallaxErrorMas": 0.9922028,
+      "publishedParallaxMas": 8.024609293392626,
+      "tentativeParallaxBiasMas": -0.056695461408195175,
+      "ruwe": 6.081678,
+      "problems": [
+       "RUWE 6.08",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-15088-4517-b"
+     ],
+     "names": [
+      "Lambda Lup B"
+     ],
+     "currentDistancePc": 133.33333332560056,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-15131-3605",
+   "name": "HD 134837",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-74479"
+     ],
+     "names": [
+      "HD 134837 A"
+     ],
+     "currentDistancePc": 134.74059999096886,
+     "match": {
+      "dr4SourceId": "6200071478337843456",
+      "separationArcsec": 0.58,
+      "G": 6.1007557,
+      "astrometryOrigin": "nss_acceleration_astro",
+      "parallaxMas": 7.289308772312598,
+      "parallaxErrorMas": 0.012114412,
+      "publishedParallaxMas": 7.232784263329264,
+      "tentativeParallaxBiasMas": -0.05652450898333407,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-15131-3605-b"
+     ],
+     "names": [
+      "HD 134837 B"
+     ],
+     "currentDistancePc": 147.05882351952965,
+     "match": {
+      "dr4SourceId": "6200071478337152000",
+      "separationArcsec": 0.01,
+      "G": 14.64756,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.413310073095613,
+      "parallaxErrorMas": 0.16507709,
+      "publishedParallaxMas": 7.35600413754296,
+      "tentativeParallaxBiasMas": -0.05730593555265347,
+      "ruwe": 5.8564343,
+      "problems": [
+       "RUWE 5.86"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-15131-3605-c"
+     ],
+     "names": [
+      "HD 134837 C"
+     ],
+     "currentDistancePc": 134.740599990487,
+     "match": {
+      "dr4SourceId": "6200071856294966016",
+      "separationArcsec": 0.03,
+      "G": 14.521433,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.170909660487608,
+      "parallaxErrorMas": 0.057310496,
+      "publishedParallaxMas": 7.109659712834184,
+      "tentativeParallaxBiasMas": -0.06124994765342336,
+      "ruwe": 3.03271,
+      "problems": [
+       "RUWE 3.03"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-15348+1032",
+   "name": "Delta Ser",
+   "outcome": "held",
+   "reason": "contradicted by Delta Ser A (16.38 +/- 0.33 mas, RUWE 3.37; current 70 pc)",
+   "members": [
+    {
+     "starIds": [
+      "hip-76276"
+     ],
+     "names": [
+      "Delta Ser A"
+     ],
+     "currentDistancePc": 69.93006992702867,
+     "match": {
+      "dr4SourceId": "1165987658411302272",
+      "separationArcsec": 0.02,
+      "G": 4.086016,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 16.381445157183002,
+      "parallaxErrorMas": 0.33096993,
+      "publishedParallaxMas": 16.32732987491181,
+      "tentativeParallaxBiasMas": -0.054115282271191306,
+      "ruwe": 3.3727944,
+      "problems": [
+       "RUWE 3.37"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-15348+1032-b"
+     ],
+     "names": [
+      "Delta Ser B"
+     ],
+     "currentDistancePc": 52.7148128605478,
+     "match": {
+      "dr4SourceId": "1165987658411091200",
+      "separationArcsec": 0.07,
+      "G": 5.146113,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 18.799143272885093,
+      "parallaxErrorMas": 0.043899447,
+      "publishedParallaxMas": 18.745067949902012,
+      "tentativeParallaxBiasMas": -0.05407532298307995,
+      "ruwe": 1.0691575,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-15387-0847",
+   "name": "HD 139461",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-76603",
+      "msc-15387-0847-ab"
+     ],
+     "names": [
+      "HD 139461 Aa",
+      "HD 139461 Ab"
+     ],
+     "currentDistancePc": 35.33918550031982,
+     "match": {
+      "dr4SourceId": "6317407201723597440",
+      "separationArcsec": 0.39,
+      "G": 6.3883853,
+      "astrometryOrigin": "nss_multiple_orbits",
+      "parallaxMas": 32.464391385779706,
+      "parallaxErrorMas": 0.05465922,
+      "publishedParallaxMas": 32.40861931971703,
+      "tentativeParallaxBiasMas": -0.05577206606267232,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "hip-76602"
+     ],
+     "names": [
+      "HD 139461 B"
+     ],
+     "currentDistancePc": 30.619669998393928,
+     "match": {
+      "dr4SourceId": "6317407201723597952",
+      "separationArcsec": 0.0,
+      "G": 6.478914,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 32.577486038259096,
+      "parallaxErrorMas": 0.010625685,
+      "publishedParallaxMas": 32.521730533673235,
+      "tentativeParallaxBiasMas": -0.05575550458586194,
+      "ruwe": 0.99267054,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-15432+1340",
+   "name": "HD 140438",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-76985"
+     ],
+     "names": [
+      "HD 140438 A"
+     ],
+     "currentDistancePc": 173.3102252977443,
+     "match": {
+      "dr4SourceId": "1191136444277688576",
+      "separationArcsec": 0.69,
+      "G": 7.907169,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 6.27772467896758,
+      "parallaxErrorMas": 0.1128538,
+      "publishedParallaxMas": 6.221988965788648,
+      "tentativeParallaxBiasMas": -0.05573571317893218,
+      "ruwe": 4.658092,
+      "problems": [
+       "RUWE 4.66"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-15432+1340-ba",
+      "msc-15432+1340-bb"
+     ],
+     "names": [
+      "HD 140438 Ba",
+      "HD 140438 Bb"
+     ],
+     "currentDistancePc": 159.74440894097984,
+     "match": {
+      "dr4SourceId": "1191136444277057792",
+      "separationArcsec": 0.02,
+      "G": 6.631013,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 6.473235461189937,
+      "parallaxErrorMas": 0.016992206,
+      "publishedParallaxMas": 6.473235461189937,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 1191136444277057793)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-15539-2432",
+   "name": "HD 142165",
+   "outcome": "held",
+   "reason": "contradicted by HD 142165 Aa/HD 142165 Ab (7.40 +/- 0.06 mas, RUWE 1.83; current 137 pc)",
+   "members": [
+    {
+     "starIds": [
+      "hip-77858",
+      "msc-15539-2432-ab"
+     ],
+     "names": [
+      "HD 142165 Aa",
+      "HD 142165 Ab"
+     ],
+     "currentDistancePc": 136.548319990813,
+     "match": {
+      "dr4SourceId": "6236561176888587392",
+      "separationArcsec": 0.01,
+      "G": 5.3591332,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.3968661143377075,
+      "parallaxErrorMas": 0.05557626,
+      "publishedParallaxMas": 7.340962451096532,
+      "tentativeParallaxBiasMas": -0.05590366324117565,
+      "ruwe": 1.8285758,
+      "problems": [
+       "RUWE 1.83"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-15539-2432-c"
+     ],
+     "names": [
+      "HD 142165 C"
+     ],
+     "currentDistancePc": 166.66666665480767,
+     "match": {
+      "dr4SourceId": "6236561176885125248",
+      "separationArcsec": 0.01,
+      "G": 17.04028,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.829490951252848,
+      "parallaxErrorMas": 0.07708546,
+      "publishedParallaxMas": 5.782156569590049,
+      "tentativeParallaxBiasMas": -0.04733438166279831,
+      "ruwe": 1.0829376,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-16001-3824",
+   "name": "Eta Lup",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-78384"
+     ],
+     "names": [
+      "Eta Lup A"
+     ],
+     "currentDistancePc": 131.6499299912157,
+     "match": {
+      "dr4SourceId": "5998019895874780928",
+      "separationArcsec": 0.0,
+      "G": 3.402211,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.080492320088808,
+      "parallaxErrorMas": 0.08432632,
+      "publishedParallaxMas": 7.0238243159345926,
+      "tentativeParallaxBiasMas": -0.05666800415421553,
+      "ruwe": 0.65272635,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-16001-3824-b"
+     ],
+     "names": [
+      "Eta Lup B"
+     ],
+     "currentDistancePc": 141.04372354460867,
+     "match": {
+      "dr4SourceId": "5998066831276471424",
+      "separationArcsec": 0.0,
+      "G": 7.8728685,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.123274961062517,
+      "parallaxErrorMas": 0.014141843,
+      "publishedParallaxMas": 7.066136671720145,
+      "tentativeParallaxBiasMas": -0.05713828934237197,
+      "ruwe": 0.9437246,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-16035-5747",
+   "name": "Iota1 Nor",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-78662"
+     ],
+     "names": [
+      "Iota1 Nor A"
+     ],
+     "currentDistancePc": 39.38558487432828,
+     "match": {
+      "dr4SourceId": "5835692225476506368",
+      "separationArcsec": 0.1,
+      "G": 5.365523,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 22.869517801068806,
+      "parallaxErrorMas": 1.291028,
+      "publishedParallaxMas": 22.811584043734864,
+      "tentativeParallaxBiasMas": -0.05793375733394105,
+      "ruwe": 17.223349,
+      "problems": [
+       "RUWE 17.22",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-16035-5747-b"
+     ],
+     "names": [
+      "Iota1 Nor B"
+     ],
+     "currentDistancePc": 41.49377593145698,
+     "match": null
+    },
+    {
+     "starIds": [
+      "msc-16035-5747-ca",
+      "msc-16035-5747-cb"
+     ],
+     "names": [
+      "Iota1 Nor Ca",
+      "Iota1 Nor Cb"
+     ],
+     "currentDistancePc": 39.38558487425849,
+     "match": {
+      "dr4SourceId": "5835692225477389568",
+      "separationArcsec": 0.14,
+      "G": 7.9549646,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 24.290075077094063,
+      "parallaxErrorMas": 0.011983554,
+      "publishedParallaxMas": 24.2315867683647,
+      "tentativeParallaxBiasMas": -0.05848830872936235,
+      "ruwe": 1.0069245,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-16073-3645",
+   "name": "HD 144415",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-78970"
+     ],
+     "names": [
+      "HD 144415 A"
+     ],
+     "currentDistancePc": 66.08618999502059,
+     "match": {
+      "dr4SourceId": "5998675582756950272",
+      "separationArcsec": 0.08,
+      "G": 5.656116,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 19.957811023984384,
+      "parallaxErrorMas": 0.55596095,
+      "publishedParallaxMas": 19.900687776006812,
+      "tentativeParallaxBiasMas": -0.057123247977569944,
+      "ruwe": 24.030453,
+      "problems": [
+       "RUWE 24.03"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-16073-3645-b"
+     ],
+     "names": [
+      "HD 144415 B"
+     ],
+     "currentDistancePc": 48.473097427160326,
+     "match": {
+      "dr4SourceId": "5998675578451726208",
+      "separationArcsec": 0.07,
+      "G": 11.30112,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 20.6178357306597,
+      "parallaxErrorMas": 0.01026372,
+      "publishedParallaxMas": 20.56028880351881,
+      "tentativeParallaxBiasMas": -0.057546927140889666,
+      "ruwe": 1.052641,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-16138-2425",
+   "name": "HD 145792",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-79530"
+     ],
+     "names": [
+      "HD 145792 A"
+     ],
+     "currentDistancePc": 159.8795199885267,
+     "match": {
+      "dr4SourceId": "6049891517263095168",
+      "separationArcsec": 0.0,
+      "G": 6.417986,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 6.410634134272807,
+      "parallaxErrorMas": 0.01160753,
+      "publishedParallaxMas": 6.3549963816558765,
+      "tentativeParallaxBiasMas": -0.05563775261693028,
+      "ruwe": 0.98485947,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-16138-2425-b"
+     ],
+     "names": [
+      "HD 145792 B"
+     ],
+     "currentDistancePc": 101.31712258645445,
+     "match": {
+      "dr4SourceId": "6049891521556879616",
+      "separationArcsec": 0.13,
+      "G": 9.960623,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.328148940864305,
+      "parallaxErrorMas": 0.402345,
+      "publishedParallaxMas": 7.2722830818461865,
+      "tentativeParallaxBiasMas": -0.05586585901811898,
+      "ruwe": 15.743881,
+      "problems": [
+       "RUWE 15.74",
+       "unreliable_astrometry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-16195-3054",
+   "name": "HD 146836",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-79980"
+     ],
+     "names": [
+      "HD 146836 A"
+     ],
+     "currentDistancePc": 43.96280699693404,
+     "match": {
+      "dr4SourceId": "6037514800199297152",
+      "separationArcsec": 0.0,
+      "G": 5.4180193,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 22.71952741052223,
+      "parallaxErrorMas": 0.024791386,
+      "publishedParallaxMas": 22.663036383042087,
+      "tentativeParallaxBiasMas": -0.05649102748014073,
+      "ruwe": 0.9756781,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-16195-3054-ba",
+      "msc-16195-3054-bb"
+     ],
+     "names": [
+      "HD 146836 Ba",
+      "HD 146836 Bb"
+     ],
+     "currentDistancePc": 39.16960438455447,
+     "match": {
+      "dr4SourceId": "6037514800213601024",
+      "separationArcsec": 0.08,
+      "G": 6.9976993,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 22.844321426177228,
+      "parallaxErrorMas": 0.394475,
+      "publishedParallaxMas": 22.78776881342577,
+      "tentativeParallaxBiasMas": -0.05655261275145572,
+      "ruwe": 18.02538,
+      "problems": [
+       "RUWE 18.03"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-16413-4846",
+   "name": "HD 150136",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-81702",
+      "hip-81702-component-b",
+      "msc-16413-4846-ab"
+     ],
+     "names": [
+      "HD 150136 Aa1",
+      "HD 150136 Aa2",
+      "HD 150136 Ab"
+     ],
+     "currentDistancePc": 1190.4761904013985,
+     "match": {
+      "dr4SourceId": "5940954177259978880",
+      "separationArcsec": 0.08,
+      "G": 5.63337,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 0.9126002224035825,
+      "parallaxErrorMas": 0.03700433,
+      "publishedParallaxMas": 0.8553076971023058,
+      "tentativeParallaxBiasMas": -0.05729252530127666,
+      "ruwe": 1.762259,
+      "problems": [
+       "RUWE 1.76"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-16413-4846-b"
+     ],
+     "names": [
+      "HD 150136 B"
+     ],
+     "currentDistancePc": 1282.0512819714452,
+     "match": {
+      "dr4SourceId": "5940954177266933248",
+      "separationArcsec": 0.0,
+      "G": 8.653766,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 0.8205730910806516,
+      "parallaxErrorMas": 0.03459754,
+      "publishedParallaxMas": 0.7633030970170397,
+      "tentativeParallaxBiasMas": -0.05726999406361188,
+      "ruwe": 1.2195511,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-16419-1955",
+   "name": "HD 150453",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-81754"
+     ],
+     "names": [
+      "HD 150453 A"
+     ],
+     "currentDistancePc": 30.838237998403326,
+     "match": {
+      "dr4SourceId": "4130337492996407808",
+      "separationArcsec": 0.14,
+      "G": 5.4528766,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 24.74834532767879,
+      "parallaxErrorMas": 0.43598688,
+      "publishedParallaxMas": 24.693796718841856,
+      "tentativeParallaxBiasMas": -0.05454860883693453,
+      "ruwe": 15.791698,
+      "problems": [
+       "RUWE 15.79"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-16419-1955-c"
+     ],
+     "names": [
+      "HD 150453 C"
+     ],
+     "currentDistancePc": 42.643923238498324,
+     "match": {
+      "dr4SourceId": "4130330621048780672",
+      "separationArcsec": 0.0,
+      "G": 13.179537,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 23.522303868377783,
+      "parallaxErrorMas": 0.00946375,
+      "publishedParallaxMas": 23.465116191487198,
+      "tentativeParallaxBiasMas": -0.05718767689058511,
+      "ruwe": 1.0437288,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-17217+3958",
+   "name": "V819 Her",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-84949"
+     ],
+     "names": [
+      "V819 Her A"
+     ],
+     "currentDistancePc": 72.9971000009525,
+     "match": {
+      "dr4SourceId": "1346932740806216960",
+      "separationArcsec": 0.12,
+      "G": 5.371076,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 15.53461148205556,
+      "parallaxErrorMas": 0.316747,
+      "publishedParallaxMas": 15.482799349477261,
+      "tentativeParallaxBiasMas": -0.05181213257829923,
+      "ruwe": 14.674303,
+      "problems": [
+       "RUWE 14.67"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-17217+3958-ba",
+      "msc-17217+3958-bb"
+     ],
+     "names": [
+      "V819 Her Ba",
+      "V819 Her Bb"
+     ],
+     "currentDistancePc": 68.02721088516704,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-17226-3555",
+   "name": "HD 157060",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-85019",
+      "msc-17226-3555-ab"
+     ],
+     "names": [
+      "HD 157060 Aa",
+      "HD 157060 Ab"
+     ],
+     "currentDistancePc": 39.53189999767771,
+     "match": {
+      "dr4SourceId": "5975317763881135872",
+      "separationArcsec": 0.1,
+      "G": 6.3132834,
+      "astrometryOrigin": "nss_multiple_orbits",
+      "parallaxMas": 27.234585773315295,
+      "parallaxErrorMas": 0.018196879,
+      "publishedParallaxMas": 27.179723208232943,
+      "tentativeParallaxBiasMas": -0.0548625650823526,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-17226-3555-c"
+     ],
+     "names": [
+      "HD 157060 C"
+     ],
+     "currentDistancePc": 36.79175864360867,
+     "match": {
+      "dr4SourceId": "5975317695158795776",
+      "separationArcsec": 0.0,
+      "G": 16.771765,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 27.23839505435949,
+      "parallaxErrorMas": 0.05265897,
+      "publishedParallaxMas": 27.188765916484005,
+      "tentativeParallaxBiasMas": -0.04962913787548524,
+      "ruwe": 1.043447,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-17390+1320",
+   "name": "HD 160365",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-86373"
+     ],
+     "names": [
+      "HD 160365 A"
+     ],
+     "currentDistancePc": 96.41218599942162,
+     "match": {
+      "dr4SourceId": "4494267870326116864",
+      "separationArcsec": 0.04,
+      "G": 5.996647,
+      "astrometryOrigin": "nss_multiple_orbits",
+      "parallaxMas": 9.713086014604176,
+      "parallaxErrorMas": 0.018289603,
+      "publishedParallaxMas": 9.663846310554042,
+      "tentativeParallaxBiasMas": -0.049239704050133844,
+      "ruwe": null,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-17390+1320-b"
+     ],
+     "names": [
+      "HD 160365 B"
+     ],
+     "currentDistancePc": 103.19917440568952,
+     "match": {
+      "dr4SourceId": "4494267870326114688",
+      "separationArcsec": 0.0,
+      "G": 15.858847,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.741968628968852,
+      "parallaxErrorMas": 0.027595533,
+      "publishedParallaxMas": 9.688398510137443,
+      "tentativeParallaxBiasMas": -0.05357011883140952,
+      "ruwe": 1.0618048,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-18070+3034",
+   "name": "b Her",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "cns5-4482"
+     ],
+     "names": [
+      "b Her A"
+     ],
+     "currentDistancePc": 15.774300753262951,
+     "match": {
+      "dr4SourceId": "4590758227641991424",
+      "separationArcsec": 0.0,
+      "G": 4.953999,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 63.52229577000305,
+      "parallaxErrorMas": 0.08004889,
+      "publishedParallaxMas": 63.47282055800857,
+      "tentativeParallaxBiasMas": -0.049475211994478734,
+      "ruwe": 2.1437166,
+      "problems": [
+       "RUWE 2.14"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "orb6-18070+3034-a-b-b"
+     ],
+     "names": [
+      "b Her B"
+     ],
+     "currentDistancePc": 18.52537977058,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-18112-1951",
+   "name": "HD 166393",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-89114"
+     ],
+     "names": [
+      "HD 166393 A"
+     ],
+     "currentDistancePc": 101.52284263539622,
+     "match": {
+      "dr4SourceId": "4094308180585050496",
+      "separationArcsec": 0.01,
+      "G": 7.053835,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.994975845184754,
+      "parallaxErrorMas": 0.01122752,
+      "publishedParallaxMas": 8.944253764221893,
+      "tentativeParallaxBiasMas": -0.05072208096286228,
+      "ruwe": 0.9905258,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-18112-1951-b"
+     ],
+     "names": [
+      "HD 166393 B"
+     ],
+     "currentDistancePc": 112.48593925334012,
+     "match": {
+      "dr4SourceId": "4094308180587387904",
+      "separationArcsec": 0.0,
+      "G": 7.0999827,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.994388692952361,
+      "parallaxErrorMas": 0.0130589865,
+      "publishedParallaxMas": 8.943675667403104,
+      "tentativeParallaxBiasMas": -0.05071302554925637,
+      "ruwe": 1.0353653,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-18210+2852",
+   "name": "t Her",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-89935"
+     ],
+     "names": [
+      "t Her A"
+     ],
+     "currentDistancePc": 83.94517000196932,
+     "match": {
+      "dr4SourceId": "4586704156472497920",
+      "separationArcsec": 0.0,
+      "G": 5.081339,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.941397787889763,
+      "parallaxErrorMas": 0.027511895,
+      "publishedParallaxMas": 11.892318688955456,
+      "tentativeParallaxBiasMas": -0.049079098934306786,
+      "ruwe": 0.9737178,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-18210+2852-c"
+     ],
+     "names": [
+      "t Her C"
+     ],
+     "currentDistancePc": 78.55459544568379,
+     "match": {
+      "dr4SourceId": "4586704156474733568",
+      "separationArcsec": 0.19,
+      "G": 14.756189,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.7054047939333374,
+      "parallaxErrorMas": 1.7891823,
+      "publishedParallaxMas": 3.6524463527774507,
+      "tentativeParallaxBiasMas": -0.05295844115588679,
+      "ruwe": 82.62865,
+      "problems": [
+       "RUWE 82.63",
+       "unreliable_astrometry",
+       "S/N 2.1"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-18210+2852-b"
+     ],
+     "names": [
+      "t Her B"
+     ],
+     "currentDistancePc": 83.94517000151644,
+     "match": {
+      "dr4SourceId": "4586704152174196992",
+      "separationArcsec": 0.03,
+      "G": 14.955523,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 11.900623567963558,
+      "parallaxErrorMas": 0.043653462,
+      "publishedParallaxMas": 11.849399841105976,
+      "tentativeParallaxBiasMas": -0.0512237268575829,
+      "ruwe": 2.9094408,
+      "problems": [
+       "RUWE 2.91"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-18421+3445",
+   "name": "HD 173087",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-91707",
+      "msc-18421+3445-ab"
+     ],
+     "names": [
+      "HD 173087 Aa",
+      "HD 173087 Ab"
+     ],
+     "currentDistancePc": 340.13605443210577,
+     "match": {
+      "dr4SourceId": "2091774627937648256",
+      "separationArcsec": 0.01,
+      "G": 6.5014396,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.060163732642813,
+      "parallaxErrorMas": 0.24007724,
+      "publishedParallaxMas": 3.0103930832958534,
+      "tentativeParallaxBiasMas": -0.04977064934695921,
+      "ruwe": 17.868578,
+      "problems": [
+       "RUWE 17.87"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-18421+3445-b"
+     ],
+     "names": [
+      "HD 173087 B"
+     ],
+     "currentDistancePc": 377.35849057755905,
+     "match": {
+      "dr4SourceId": "2091774627937650688",
+      "separationArcsec": 0.17,
+      "G": 8.099315,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.652214775810451,
+      "parallaxErrorMas": 0.010428267,
+      "publishedParallaxMas": 2.6024977807203165,
+      "tentativeParallaxBiasMas": -0.04971699509013457,
+      "ruwe": 1.0038897,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-18421+3445-ca",
+      "msc-18421+3445-cb"
+     ],
+     "names": [
+      "HD 173087 Ca",
+      "HD 173087 Cb"
+     ],
+     "currentDistancePc": 340.13605443197264,
+     "match": {
+      "dr4SourceId": "2091776071047639552",
+      "separationArcsec": 0.06,
+      "G": 11.766763,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.7695008190965145,
+      "parallaxErrorMas": 0.06993039,
+      "publishedParallaxMas": 2.719353198905865,
+      "tentativeParallaxBiasMas": -0.05014762019064954,
+      "ruwe": 6.403303,
+      "problems": [
+       "RUWE 6.40"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-18455+0530",
+   "name": "HD 173495",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-92027",
+      "msc-18455+0530-ab"
+     ],
+     "names": [
+      "HD 173495 Aa",
+      "HD 173495 Ab"
+     ],
+     "currentDistancePc": 164.2036124795945,
+     "match": {
+      "dr4SourceId": "4285283042439215488",
+      "separationArcsec": 0.03,
+      "G": 6.455826,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 6.446250162810133,
+      "parallaxErrorMas": 0.078148104,
+      "publishedParallaxMas": 6.400840281197907,
+      "tentativeParallaxBiasMas": -0.04540988161222616,
+      "ruwe": 5.700355,
+      "problems": [
+       "RUWE 5.70"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "hip-92027-component-b",
+      "msc-18455+0530-bb"
+     ],
+     "names": [
+      "HD 173495 Ba",
+      "HD 173495 Bb"
+     ],
+     "currentDistancePc": 182.8153564906176,
+     "match": {
+      "dr4SourceId": "4285283042432285696",
+      "separationArcsec": 0.01,
+      "G": 6.7497487,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.054202545398509,
+      "parallaxErrorMas": 0.422306,
+      "publishedParallaxMas": 8.006700586172347,
+      "tentativeParallaxBiasMas": -0.04750195922616126,
+      "ruwe": 21.396217,
+      "problems": [
+       "RUWE 21.40"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-18501+3322",
+   "name": "Sheliak",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-92420",
+      "msc-18501+3322-aa2",
+      "msc-18501+3322-ab"
+     ],
+     "names": [
+      "Sheliak Aa1",
+      "Sheliak Aa2",
+      "Sheliak Ab"
+     ],
+     "currentDistancePc": 294.985250746633,
+     "match": {
+      "dr4SourceId": "2090687795056051328",
+      "separationArcsec": 0.0,
+      "G": 3.687368,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 3.425241546398464,
+      "parallaxErrorMas": 0.04814528,
+      "publishedParallaxMas": 3.3757678065300922,
+      "tentativeParallaxBiasMas": -0.04947373986837166,
+      "ruwe": 0.8436429,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-18501+3322-b"
+     ],
+     "names": [
+      "Sheliak B"
+     ],
+     "currentDistancePc": 332.2259136318878,
+     "match": {
+      "dr4SourceId": "2090687726329643392",
+      "separationArcsec": 0.05,
+      "G": 7.2282505,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 3.500293890005977,
+      "parallaxErrorMas": 0.012755082,
+      "publishedParallaxMas": 3.4506927087633854,
+      "tentativeParallaxBiasMas": -0.04960118124259182,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-18549+3358",
+   "name": "HD 175635",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-92833",
+      "hip-92833-component-b",
+      "msc-18549+3358-b"
+     ],
+     "names": [
+      "HD 175635 Aa",
+      "HD 175635 Ab",
+      "HD 175635 B"
+     ],
+     "currentDistancePc": 452.5611000146686,
+     "match": {
+      "dr4SourceId": "2092240339825283328",
+      "separationArcsec": 1.84,
+      "G": 9.327511,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.657167354091943,
+      "parallaxErrorMas": 0.061902087,
+      "publishedParallaxMas": 2.6082617541189506,
+      "tentativeParallaxBiasMas": -0.048905599972992556,
+      "ruwe": 4.0440016,
+      "problems": [
+       "RUWE 4.04"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-18549+3358-c"
+     ],
+     "names": [
+      "HD 175635 C"
+     ],
+     "currentDistancePc": 371.74721190847026,
+     "match": {
+      "dr4SourceId": "2092240374191428224",
+      "separationArcsec": 0.09,
+      "G": 7.6906796,
+      "astrometryOrigin": "nss_acceleration_astro",
+      "parallaxMas": 2.8242827119990803,
+      "parallaxErrorMas": 0.0106604155,
+      "publishedParallaxMas": 2.774629186891226,
+      "tentativeParallaxBiasMas": -0.04965352510785444,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19021+5216",
+   "name": "HD 177483",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-93466",
+      "msc-19021+5216-c"
+     ],
+     "names": [
+      "HD 177483 A",
+      "HD 177483 C"
+     ],
+     "currentDistancePc": 211.95659000709503,
+     "match": {
+      "dr4SourceId": "2134442516679430528",
+      "separationArcsec": 0.0,
+      "G": 6.1575737,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.71665345755657,
+      "parallaxErrorMas": 0.006175395,
+      "publishedParallaxMas": 4.664295074796284,
+      "tentativeParallaxBiasMas": -0.05235838276028678,
+      "ruwe": 0.95636237,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-19021+5216-b"
+     ],
+     "names": [
+      "HD 177483 B"
+     ],
+     "currentDistancePc": 307.69230770249226,
+     "match": {
+      "dr4SourceId": "2134442516679430275",
+      "separationArcsec": 0.38,
+      "G": 10.56,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 4.261853662753623,
+      "parallaxErrorMas": 0.013271221,
+      "publishedParallaxMas": 4.261853662753623,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "unreliable_astrometry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19090+0604",
+   "name": "19 Aql",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-94068",
+      "msc-19090+0604-b"
+     ],
+     "names": [
+      "19 Aql A",
+      "19 Aql B"
+     ],
+     "currentDistancePc": 47.57103000058054,
+     "match": {
+      "dr4SourceId": "4305679773377634944",
+      "separationArcsec": 0.04,
+      "G": 5.1419497,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 21.243068133668984,
+      "parallaxErrorMas": 0.20787507,
+      "publishedParallaxMas": 21.196674952200308,
+      "tentativeParallaxBiasMas": -0.04639318146867699,
+      "ruwe": 5.658324,
+      "problems": [
+       "RUWE 5.66"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-19090+0604-c"
+     ],
+     "names": [
+      "19 Aql C"
+     ],
+     "currentDistancePc": 42.73504273576906,
+     "match": {
+      "dr4SourceId": "4305679773380726144",
+      "separationArcsec": 0.02,
+      "G": 12.956025,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 22.433146425892662,
+      "parallaxErrorMas": 0.19509827,
+      "publishedParallaxMas": 22.381731144991697,
+      "tentativeParallaxBiasMas": -0.05141528090096685,
+      "ruwe": 18.279701,
+      "problems": [
+       "RUWE 18.28"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19164+1433",
+   "name": "HD 180555",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-94720",
+      "msc-19164+1433-ab"
+     ],
+     "names": [
+      "HD 180555 Aa",
+      "HD 180555 Ab"
+     ],
+     "currentDistancePc": 121.45438000292083,
+     "match": {
+      "dr4SourceId": "4320279260621065472",
+      "separationArcsec": 0.08,
+      "G": 5.6891036,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.157614385824449,
+      "parallaxErrorMas": 0.24109717,
+      "publishedParallaxMas": 8.109909942530846,
+      "tentativeParallaxBiasMas": -0.04770444329360146,
+      "ruwe": 11.3726635,
+      "problems": [
+       "RUWE 11.37"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-19164+1433-b"
+     ],
+     "names": [
+      "HD 180555 B"
+     ],
+     "currentDistancePc": 160.25641026070466,
+     "match": {
+      "dr4SourceId": "4320279260628316672",
+      "separationArcsec": 0.01,
+      "G": 9.420369,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 6.180755812112921,
+      "parallaxErrorMas": 0.027227927,
+      "publishedParallaxMas": 6.134328034514137,
+      "tentativeParallaxBiasMas": -0.04642777759878428,
+      "ruwe": 2.4312696,
+      "problems": [
+       "RUWE 2.43"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19307+2758",
+   "name": "Albereo",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-95947",
+      "msc-19307+2758-ab"
+     ],
+     "names": [
+      "Albereo Aa",
+      "Albereo Ab"
+     ],
+     "currentDistancePc": 133.15579228175065,
+     "match": {
+      "dr4SourceId": "2026116260340139520",
+      "separationArcsec": 0.21,
+      "G": 2.7182534,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 7.410338267976214,
+      "parallaxErrorMas": 0.18673852,
+      "publishedParallaxMas": 7.362779711839175,
+      "tentativeParallaxBiasMas": -0.04755855613703902,
+      "ruwe": 1.7416464,
+      "problems": [
+       "RUWE 1.74"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-19307+2758-b"
+     ],
+     "names": [
+      "Albereo B"
+     ],
+     "currentDistancePc": 119.33174224790346,
+     "match": {
+      "dr4SourceId": "2026113339752723456",
+      "separationArcsec": 0.01,
+      "G": 5.1237726,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.117048357265826,
+      "parallaxErrorMas": 0.027002763,
+      "publishedParallaxMas": 8.067698400366387,
+      "tentativeParallaxBiasMas": -0.0493499568994394,
+      "ruwe": 0.9575435,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19420+4015",
+   "name": "HD 186307",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-96907",
+      "msc-19420+4015-b"
+     ],
+     "names": [
+      "HD 186307 A",
+      "HD 186307 B"
+     ],
+     "currentDistancePc": 75.56829000229011,
+     "match": {
+      "dr4SourceId": "2076394762376371200",
+      "separationArcsec": 0.02,
+      "G": 6.4273114,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 12.492630319960595,
+      "parallaxErrorMas": 0.009208559,
+      "publishedParallaxMas": 12.492630319960595,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 2076394762376371201)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-19420+4015-c"
+     ],
+     "names": [
+      "HD 186307 C"
+     ],
+     "currentDistancePc": 79.68127490388518,
+     "match": {
+      "dr4SourceId": "2076394758073531136",
+      "separationArcsec": 0.0,
+      "G": 15.388362,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 12.584805099667424,
+      "parallaxErrorMas": 0.016035138,
+      "publishedParallaxMas": 12.53303153183893,
+      "tentativeParallaxBiasMas": -0.051773567828493544,
+      "ruwe": 1.0439484,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19490+1909",
+   "name": "Zeta Sge",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-97496",
+      "msc-19490+1909-b"
+     ],
+     "names": [
+      "Zeta Sge A",
+      "Zeta Sge B"
+     ],
+     "currentDistancePc": 78.18608288012298,
+     "match": {
+      "dr4SourceId": "1824681297718628480",
+      "separationArcsec": 0.17,
+      "G": 5.5967836,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.147747677018886,
+      "parallaxErrorMas": 0.11483711,
+      "publishedParallaxMas": 10.099401531245446,
+      "tentativeParallaxBiasMas": -0.048346145773439535,
+      "ruwe": 4.3243694,
+      "problems": [
+       "RUWE 4.32"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-19490+1909-c"
+     ],
+     "names": [
+      "Zeta Sge C"
+     ],
+     "currentDistancePc": 100.30090271181778,
+     "match": {
+      "dr4SourceId": "1824681293384501632",
+      "separationArcsec": 0.48,
+      "G": 8.849123,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.968414061559303,
+      "parallaxErrorMas": 0.009588672,
+      "publishedParallaxMas": 9.920998508873833,
+      "tentativeParallaxBiasMas": -0.047415552685470014,
+      "ruwe": 1.0124046,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19562+1125",
+   "name": "Phi Aql",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-98103",
+      "msc-19562+1125-ab"
+     ],
+     "names": [
+      "Phi Aql Aa",
+      "Phi Aql Ab"
+     ],
+     "currentDistancePc": 67.66931000195436,
+     "match": {
+      "dr4SourceId": "4303843863840722944",
+      "separationArcsec": 0.0,
+      "G": 5.288169,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 14.97339606959305,
+      "parallaxErrorMas": 0.02853714,
+      "publishedParallaxMas": 14.92531962450247,
+      "tentativeParallaxBiasMas": -0.04807644509058065,
+      "ruwe": 0.9764489,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-19562+1125-b"
+     ],
+     "names": [
+      "Phi Aql B"
+     ],
+     "currentDistancePc": 63.77551020591406,
+     "match": {
+      "dr4SourceId": "4303843863844063360",
+      "separationArcsec": 0.05,
+      "G": 12.929583,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 16.481221872708375,
+      "parallaxErrorMas": 0.6906506,
+      "publishedParallaxMas": 16.429209020329605,
+      "tentativeParallaxBiasMas": -0.05201285237876914,
+      "ruwe": 51.873188,
+      "problems": [
+       "RUWE 51.87",
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-19562+1125-c"
+     ],
+     "names": [
+      "Phi Aql C"
+     ],
+     "currentDistancePc": 63.77551020553692,
+     "match": {
+      "dr4SourceId": "4303845478748198656",
+      "separationArcsec": 0.0,
+      "G": 15.757895,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 14.963510805824187,
+      "parallaxErrorMas": 0.026337437,
+      "publishedParallaxMas": 14.917899439751697,
+      "tentativeParallaxBiasMas": -0.0456113660724899,
+      "ruwe": 1.0134182,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19579+4216",
+   "name": "HD 189377",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-98253",
+      "msc-19579+4216-b"
+     ],
+     "names": [
+      "HD 189377 A",
+      "HD 189377 B"
+     ],
+     "currentDistancePc": 325.7328990355717,
+     "match": {
+      "dr4SourceId": "2075470794651771776",
+      "separationArcsec": 0.03,
+      "G": 6.5649314,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 3.0070716534232265,
+      "parallaxErrorMas": 0.009419737,
+      "publishedParallaxMas": 3.0070716534232265,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 2075470794651771777)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-19579+4216-c"
+     ],
+     "names": [
+      "HD 189377 C"
+     ],
+     "currentDistancePc": 325.73289903612897,
+     "match": {
+      "dr4SourceId": "2075470996507918336",
+      "separationArcsec": 0.2,
+      "G": 9.034678,
+      "astrometryOrigin": "nss_acceleration_astro",
+      "parallaxMas": 3.1374397395650444,
+      "parallaxErrorMas": 0.010171773,
+      "publishedParallaxMas": 3.0860453647923007,
+      "tentativeParallaxBiasMas": -0.05139437477274375,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-19598-0957",
+   "name": "HD 189340",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "cns5-4947"
+     ],
+     "names": [
+      "HD 189340 A"
+     ],
+     "currentDistancePc": 22.20248619469141,
+     "match": {
+      "dr4SourceId": "4191794317470513664",
+      "separationArcsec": 0.54,
+      "G": 6.0026445,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 67.17354575838664,
+      "parallaxErrorMas": 0.029219467,
+      "publishedParallaxMas": 67.17354575838664,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 4191794317470513665)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "orb6-19598-0957-a-b-b"
+     ],
+     "names": [
+      "HD 189340 B"
+     ],
+     "currentDistancePc": 23.640661938650524,
+     "match": {
+      "dr4SourceId": "4191794317470513667",
+      "separationArcsec": 0.67,
+      "G": 7.5,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": -0.17986742831585417,
+      "parallaxErrorMas": 0.02984777,
+      "publishedParallaxMas": -0.17986742831585417,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "unreliable_astrometry",
+       "S/N -6.0"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-20210-1447",
+   "name": "Dabih",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-100345",
+      "msc-20210-1447-ab"
+     ],
+     "names": [
+      "Dabih Aa",
+      "Dabih Ab"
+     ],
+     "currentDistancePc": 119.04761904803232,
+     "match": {
+      "dr4SourceId": "6875990375999580544",
+      "separationArcsec": 0.05,
+      "G": 2.845693,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.177974048044163,
+      "parallaxErrorMas": 0.624041,
+      "publishedParallaxMas": 8.131504887810655,
+      "tentativeParallaxBiasMas": -0.046469160233507945,
+      "ruwe": 4.582894,
+      "problems": [
+       "RUWE 4.58"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-20210-1447-ba",
+      "msc-20210-1447-bb"
+     ],
+     "names": [
+      "Dabih Ba",
+      "Dabih Bb"
+     ],
+     "currentDistancePc": 101.01010101064551,
+     "match": {
+      "dr4SourceId": "6875990891389558400",
+      "separationArcsec": 0.01,
+      "G": 6.112617,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 9.056545753610342,
+      "parallaxErrorMas": 0.079020105,
+      "publishedParallaxMas": 9.007354907473127,
+      "tentativeParallaxBiasMas": -0.04919084613721554,
+      "ruwe": 4.9508038,
+      "problems": [
+       "RUWE 4.95"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-20396+1555",
+   "name": "Sualocin",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-101958"
+     ],
+     "names": [
+      "Sualocin A"
+     ],
+     "currentDistancePc": 73.06093600272641,
+     "match": {
+      "dr4SourceId": "1810711143451975296",
+      "separationArcsec": 0.26,
+      "G": 3.7191522,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 12.741853680421839,
+      "parallaxErrorMas": 0.66532457,
+      "publishedParallaxMas": 12.69143913478902,
+      "tentativeParallaxBiasMas": -0.05041454563281848,
+      "ruwe": 7.189195,
+      "problems": [
+       "RUWE 7.19"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-20396+1555-ba",
+      "msc-20396+1555-bb"
+     ],
+     "names": [
+      "Sualocin Ba",
+      "Sualocin Bb"
+     ],
+     "currentDistancePc": 78.49293563844738,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "msc-20462+3358",
+   "name": "Aljanah",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "bright-aljanah",
+      "msc-20462+3358-ab"
+     ],
+     "names": [
+      "Aljanah Aa",
+      "Aljanah Ab"
+     ],
+     "currentDistancePc": 23.158869848073316,
+     "match": {
+      "dr4SourceId": "1869302503206674304",
+      "separationArcsec": 0.38,
+      "G": 2.2198186,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 37.04926987740613,
+      "parallaxErrorMas": 1.0044566,
+      "publishedParallaxMas": 36.998295329405074,
+      "tentativeParallaxBiasMas": -0.050974548001057295,
+      "ruwe": 3.3107123,
+      "problems": [
+       "RUWE 3.31"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-20462+3358-d"
+     ],
+     "names": [
+      "Aljanah D"
+     ],
+     "currentDistancePc": 21.973192706246895,
+     "match": {
+      "dr4SourceId": "1869302674999983104",
+      "separationArcsec": 0.04,
+      "G": 12.230089,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 45.57693359013334,
+      "parallaxErrorMas": 0.0063348557,
+      "publishedParallaxMas": 45.523031584467475,
+      "tentativeParallaxBiasMas": -0.05390200566587035,
+      "ruwe": 1.1381177,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-20527-0859",
+   "name": "Mu Aqr",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-103045",
+      "msc-20527-0859-ab"
+     ],
+     "names": [
+      "Mu Aqr Aa",
+      "Mu Aqr Ab"
+     ],
+     "currentDistancePc": 44.231937000850486,
+     "match": {
+      "dr4SourceId": "6902842648968719104",
+      "separationArcsec": 0.04,
+      "G": 4.6478004,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 21.518720221626488,
+      "parallaxErrorMas": 0.20270063,
+      "publishedParallaxMas": 21.469904036858736,
+      "tentativeParallaxBiasMas": -0.04881618476775255,
+      "ruwe": 4.114751,
+      "problems": [
+       "RUWE 4.11"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-20527-0859-c"
+     ],
+     "names": [
+      "Mu Aqr C"
+     ],
+     "currentDistancePc": 49.950049950816705,
+     "match": {
+      "dr4SourceId": "6902842648965553280",
+      "separationArcsec": 0.02,
+      "G": 17.159351,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 20.198514502184466,
+      "parallaxErrorMas": 0.19211747,
+      "publishedParallaxMas": 20.153065145617813,
+      "tentativeParallaxBiasMas": -0.04544935656665174,
+      "ruwe": 1.28511,
+      "problems": [
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-20527-0859-b"
+     ],
+     "names": [
+      "Mu Aqr B"
+     ],
+     "currentDistancePc": 49.95004995128817,
+     "match": {
+      "dr4SourceId": "6902829553611002624",
+      "separationArcsec": 0.0,
+      "G": 9.463505,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 20.948277699155508,
+      "parallaxErrorMas": 0.008900124,
+      "publishedParallaxMas": 20.901354665904023,
+      "tentativeParallaxBiasMas": -0.04692303325148353,
+      "ruwe": 1.0274506,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-21173+5837",
+   "name": "HD 203025",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-105091",
+      "msc-21173+5837-aa2",
+      "msc-21173+5837-ab"
+     ],
+     "names": [
+      "HD 203025 Aa1",
+      "HD 203025 Aa2",
+      "HD 203025 Ab"
+     ],
+     "currentDistancePc": 806.4516129208986,
+     "match": {
+      "dr4SourceId": "2191133748536265216",
+      "separationArcsec": 0.0,
+      "G": 6.376345,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 1.3597925918615563,
+      "parallaxErrorMas": 0.06660742,
+      "publishedParallaxMas": 1.3055857498671863,
+      "tentativeParallaxBiasMas": -0.054206841994370085,
+      "ruwe": 6.954484,
+      "problems": [
+       "RUWE 6.95"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-21173+5837-b"
+     ],
+     "names": [
+      "HD 203025 B"
+     ],
+     "currentDistancePc": 943.3962264358199,
+     "match": {
+      "dr4SourceId": "2191133748536265088",
+      "separationArcsec": 0.0,
+      "G": 12.337123,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 1.0638456722072245,
+      "parallaxErrorMas": 0.01133104,
+      "publishedParallaxMas": 1.0113222870153757,
+      "tentativeParallaxBiasMas": -0.05252338519184863,
+      "ruwe": 2.051155,
+      "problems": [
+       "RUWE 2.05"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-21179+3454",
+   "name": "Upsilon Cyg",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-105138"
+     ],
+     "names": [
+      "Upsilon Cyg A"
+     ],
+     "currentDistancePc": 198.55880000794855,
+     "match": {
+      "dr4SourceId": "1867360078466623872",
+      "separationArcsec": 0.06,
+      "G": 4.1274123,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.138127061534061,
+      "parallaxErrorMas": 0.15959351,
+      "publishedParallaxMas": 4.084058954376409,
+      "tentativeParallaxBiasMas": -0.054068107157652714,
+      "ruwe": 2.892738,
+      "problems": [
+       "RUWE 2.89"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-21179+3454-b"
+     ],
+     "names": [
+      "Upsilon Cyg B"
+     ],
+     "currentDistancePc": 215.9827213909705,
+     "match": {
+      "dr4SourceId": "1867360074164216192",
+      "separationArcsec": 0.02,
+      "G": 10.677535,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 4.725542911311907,
+      "parallaxErrorMas": 0.0103613,
+      "publishedParallaxMas": 4.672473025656016,
+      "tentativeParallaxBiasMas": -0.053069885655891075,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-21287+7034",
+   "name": "Alfirk",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-106032",
+      "msc-21287+7034-aa2",
+      "msc-21287+7034-ab"
+     ],
+     "names": [
+      "Alfirk Aa1",
+      "Alfirk Aa2",
+      "Alfirk Ab"
+     ],
+     "currentDistancePc": 210.08403361571206,
+     "match": {
+      "dr4SourceId": "2272185759996420992",
+      "separationArcsec": 0.03,
+      "G": 3.2638474,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.155950303136244,
+      "parallaxErrorMas": 0.283527,
+      "publishedParallaxMas": 4.103183062640494,
+      "tentativeParallaxBiasMas": -0.05276724049574944,
+      "ruwe": 1.6259149,
+      "problems": [
+       "RUWE 1.63"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-21287+7034-b"
+     ],
+     "names": [
+      "Alfirk B"
+     ],
+     "currentDistancePc": 237.5296912131876,
+     "match": {
+      "dr4SourceId": "2272185755698491264",
+      "separationArcsec": 0.02,
+      "G": 7.862225,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.145776916227699,
+      "parallaxErrorMas": 0.028116945,
+      "publishedParallaxMas": 4.092165015042186,
+      "tentativeParallaxBiasMas": -0.053611901185512956,
+      "ruwe": 2.1076477,
+      "problems": [
+       "RUWE 2.11"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-21491+6648",
+   "name": "HD 207826",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hip-107710",
+      "msc-21491+6648-ab"
+     ],
+     "names": [
+      "HD 207826 Aa",
+      "HD 207826 Ab"
+     ],
+     "currentDistancePc": 91.97641000049676,
+     "match": {
+      "dr4SourceId": "2219558220051132672",
+      "separationArcsec": 0.03,
+      "G": 9.84978,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.895830290492167,
+      "parallaxErrorMas": 0.053870272,
+      "publishedParallaxMas": 10.840124857571805,
+      "tentativeParallaxBiasMas": -0.05570543292036291,
+      "ruwe": 4.326123,
+      "problems": [
+       "RUWE 4.33"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-21491+6648-b"
+     ],
+     "names": [
+      "HD 207826 B"
+     ],
+     "currentDistancePc": 79.80845969797895,
+     "match": {
+      "dr4SourceId": "2219558220051132544",
+      "separationArcsec": 0.08,
+      "G": 10.274814,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.373148899517611,
+      "parallaxErrorMas": 0.2937833,
+      "publishedParallaxMas": 10.317443390755304,
+      "tentativeParallaxBiasMas": -0.055705508762306795,
+      "ruwe": 21.94327,
+      "problems": [
+       "RUWE 21.94"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-22273-6458",
+   "name": "Delta Tuc",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-110838",
+      "msc-22273-6458-ab"
+     ],
+     "names": [
+      "Delta Tuc Aa",
+      "Delta Tuc Ab"
+     ],
+     "currentDistancePc": 85.87326999853484,
+     "match": {
+      "dr4SourceId": "6404338508024243200",
+      "separationArcsec": 0.03,
+      "G": 4.4621105,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 12.102483060203014,
+      "parallaxErrorMas": 0.15518142,
+      "publishedParallaxMas": 12.045099622918617,
+      "tentativeParallaxBiasMas": -0.05738343728439773,
+      "ruwe": 3.3075454,
+      "problems": [
+       "RUWE 3.31"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-22273-6458-b"
+     ],
+     "names": [
+      "Delta Tuc B"
+     ],
+     "currentDistancePc": 80.32128513934745,
+     "match": {
+      "dr4SourceId": "6404338508023618304",
+      "separationArcsec": 0.0,
+      "G": 8.645125,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 12.439472741553647,
+      "parallaxErrorMas": 0.008823727,
+      "publishedParallaxMas": 12.38266539408997,
+      "tentativeParallaxBiasMas": -0.05680734746367616,
+      "ruwe": 0.9753708,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-22359+3938",
+   "name": "8 Lac",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-111546",
+      "msc-22359+3938-ab"
+     ],
+     "names": [
+      "8 Lac Aa",
+      "8 Lac Ab"
+     ],
+     "currentDistancePc": 519.0777000098766,
+     "match": {
+      "dr4SourceId": "1908368597999299840",
+      "separationArcsec": 0.0,
+      "G": 5.7232404,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 2.1313429634556127,
+      "parallaxErrorMas": 0.032063406,
+      "publishedParallaxMas": 2.0735163757467054,
+      "tentativeParallaxBiasMas": -0.057826587708907196,
+      "ruwe": 1.6851151,
+      "problems": [
+       "RUWE 1.69"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "hip-111544"
+     ],
+     "names": [
+      "8 Lac B"
+     ],
+     "currentDistancePc": 454.961980008663,
+     "match": {
+      "dr4SourceId": "1908368598003446272",
+      "separationArcsec": 0.01,
+      "G": 6.470152,
+      "astrometryOrigin": "nss_two_body_orbit",
+      "parallaxMas": 2.0449276406711956,
+      "parallaxErrorMas": 0.016670011,
+      "publishedParallaxMas": 1.9870944264629296,
+      "tentativeParallaxBiasMas": -0.05783321420826597,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-22407-2703",
+   "name": "Epsilon PsA",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-111954"
+     ],
+     "names": [
+      "Epsilon PsA A"
+     ],
+     "currentDistancePc": 169.05278000051675,
+     "match": {
+      "dr4SourceId": "6622561673163882752",
+      "separationArcsec": 0.07,
+      "G": 4.162418,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 5.056450843045678,
+      "parallaxErrorMas": 0.2554185,
+      "publishedParallaxMas": 4.999134074919169,
+      "tentativeParallaxBiasMas": -0.05731676812650829,
+      "ruwe": 3.394658,
+      "problems": [
+       "RUWE 3.39"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-22407-2703-b"
+     ],
+     "names": [
+      "Epsilon PsA B"
+     ],
+     "currentDistancePc": 156.49452269238142,
+     "match": {
+      "dr4SourceId": "6622561776242848512",
+      "separationArcsec": 0.43,
+      "G": 16.01341,
+      "astrometryOrigin": "nss_acceleration_astro",
+      "parallaxMas": 6.468967687268535,
+      "parallaxErrorMas": 0.038183246,
+      "publishedParallaxMas": 6.415785035480181,
+      "tentativeParallaxBiasMas": -0.05318265178835397,
+      "ruwe": null,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-23087+0208",
+   "name": "5 Psc",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-114273"
+     ],
+     "names": [
+      "5 Psc A"
+     ],
+     "currentDistancePc": 73.05455714417923,
+     "match": {
+      "dr4SourceId": "2658379632881716480",
+      "separationArcsec": 0.25,
+      "G": 5.1941924,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.63797545786084,
+      "parallaxErrorMas": 0.4268519,
+      "publishedParallaxMas": 10.579823066935603,
+      "tentativeParallaxBiasMas": -0.058152390925237364,
+      "ruwe": 10.3150015,
+      "problems": [
+       "RUWE 10.32"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-23087+0208-b"
+     ],
+     "names": [
+      "5 Psc B"
+     ],
+     "currentDistancePc": 95.96928982833758,
+     "match": {
+      "dr4SourceId": "2658379632881011200",
+      "separationArcsec": 0.01,
+      "G": 11.295517,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.229682367863463,
+      "parallaxErrorMas": 0.08764205,
+      "publishedParallaxMas": 10.170832404829074,
+      "tentativeParallaxBiasMas": -0.05884996303438837,
+      "ruwe": 4.638523,
+      "problems": [
+       "RUWE 4.64"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-23087+0208-c"
+     ],
+     "names": [
+      "5 Psc C"
+     ],
+     "currentDistancePc": 93.0232558144657,
+     "match": {
+      "dr4SourceId": "2658379632881281024",
+      "separationArcsec": 0.0,
+      "G": 16.007862,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.743848633778727,
+      "parallaxErrorMas": 0.040055007,
+      "publishedParallaxMas": 10.687089039334111,
+      "tentativeParallaxBiasMas": -0.05675959444461501,
+      "ruwe": 1.394069,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "msc-23300+5833",
+   "name": "AR Cas",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hip-115990",
+      "msc-23300+5833-ab",
+      "msc-23300+5833-b"
+     ],
+     "names": [
+      "AR Cas Aa",
+      "AR Cas Ab",
+      "AR Cas B"
+     ],
+     "currentDistancePc": 203.13573999929167,
+     "match": {
+      "dr4SourceId": "2011150635730350976",
+      "separationArcsec": 0.01,
+      "G": 4.911987,
+      "astrometryOrigin": "gaia_source_environment",
+      "parallaxMas": 3.2298956899434192,
+      "parallaxErrorMas": 0.014632098,
+      "publishedParallaxMas": 3.2298956899434192,
+      "tentativeParallaxBiasMas": null,
+      "ruwe": null,
+      "problems": [
+       "astrometry from gaia_source_environment (winning_source_id_astro 2011150635730350977)"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "msc-23300+5833-c"
+     ],
+     "names": [
+      "AR Cas C"
+     ],
+     "currentDistancePc": 203.1357399994562,
+     "match": {
+      "dr4SourceId": "2011151357277942400",
+      "separationArcsec": 0.0,
+      "G": 7.257955,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.7850389141857494,
+      "parallaxErrorMas": 0.009399939,
+      "publishedParallaxMas": 4.7291226530716965,
+      "tentativeParallaxBiasMas": -0.05591626111405283,
+      "ruwe": 1.0878745,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "msc-23300+5833-d"
+     ],
+     "names": [
+      "AR Cas D"
+     ],
+     "currentDistancePc": 215.05376343988598,
+     "match": {
+      "dr4SourceId": "2011151357284012416",
+      "separationArcsec": 0.0,
+      "G": 9.1579075,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 4.727598786432817,
+      "parallaxErrorMas": 0.018456055,
+      "publishedParallaxMas": 4.671340846787489,
+      "tentativeParallaxBiasMas": -0.05625793964532813,
+      "ruwe": 1.4045681,
+      "problems": [
+       "RUWE 1.40"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "systemId": "orb6-02037+2556-a-b",
+   "name": "10 Ari",
+   "outcome": "adopted",
+   "reason": null,
+   "members": [
+    {
+     "starIds": [
+      "hd-12558a"
+     ],
+     "names": [
+      "10 Ari A"
+     ],
+     "currentDistancePc": 51.388781826019404,
+     "match": {
+      "dr4SourceId": "105599987245304192",
+      "separationArcsec": 0.0,
+      "G": 5.696035,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 19.503936819499263,
+      "parallaxErrorMas": 0.014276866,
+      "publishedParallaxMas": 19.441602302151058,
+      "tentativeParallaxBiasMas": -0.06233451734820403,
+      "ruwe": 1.0713445,
+      "problems": []
+     }
+    },
+    {
+     "starIds": [
+      "orb6-02037+2556-a-b-b"
+     ],
+     "names": [
+      "10 Ari B"
+     ],
+     "currentDistancePc": 43.84215071782325,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "orb6-05308+0557-a-b",
+   "name": "32 Ori",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "32-ori-a"
+     ],
+     "names": [
+      "32 Ori A"
+     ],
+     "currentDistancePc": 98.59210474089552,
+     "match": {
+      "dr4SourceId": "3237714611660197632",
+      "separationArcsec": 0.03,
+      "G": 4.4672594,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 10.495032357813923,
+      "parallaxErrorMas": 0.13877714,
+      "publishedParallaxMas": 10.439713260468219,
+      "tentativeParallaxBiasMas": -0.055319097345703144,
+      "ruwe": 1.4497615,
+      "problems": [
+       "RUWE 1.45"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "32-ori-b"
+     ],
+     "names": [
+      "32 Ori B"
+     ],
+     "currentDistancePc": 110.031579059212,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "orb6-05597+3713-a-b",
+   "name": "Mahasim",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "bright-mahasim"
+     ],
+     "names": [
+      "Mahasim A"
+     ],
+     "currentDistancePc": 50.761421317279115,
+     "match": {
+      "dr4SourceId": "3456842228197438080",
+      "separationArcsec": 0.07,
+      "G": 2.6361265,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 20.891906022025843,
+      "parallaxErrorMas": 0.5130396,
+      "publishedParallaxMas": 20.838453985618546,
+      "tentativeParallaxBiasMas": -0.053452036407297954,
+      "ruwe": 0.9428624,
+      "problems": [
+       "unreliable_astrometry"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "orb6-05597+3713-a-b-b"
+     ],
+     "names": [
+      "Mahasim B"
+     ],
+     "currentDistancePc": 58.196716537616574,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "orb6-12417-0127-a-b",
+   "name": "Porrima",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "cns5-3135"
+     ],
+     "names": [
+      "Porrima A"
+     ],
+     "currentDistancePc": 12.020173137371867,
+     "match": {
+      "dr4SourceId": "3683687763520080384",
+      "separationArcsec": 0.07,
+      "G": 3.4311767,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 83.6494323653668,
+      "parallaxErrorMas": 0.30156618,
+      "publishedParallaxMas": 83.5955010605075,
+      "tentativeParallaxBiasMas": -0.05393130485930291,
+      "ruwe": 2.2632868,
+      "problems": [
+       "RUWE 2.26"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "orb6-12417-0127-a-b-b"
+     ],
+     "names": [
+      "Porrima B"
+     ],
+     "currentDistancePc": 12.735073538094651,
+     "match": null
+    }
+   ]
+  },
+  {
+   "systemId": "orb6-16568-2309-a-b",
+   "name": "24 Oph",
+   "outcome": "held",
+   "reason": "no clean Gaia DR4 parallax",
+   "members": [
+    {
+     "starIds": [
+      "hd-152849a"
+     ],
+     "names": [
+      "24 Oph A"
+     ],
+     "currentDistancePc": 107.29843987439307,
+     "match": {
+      "dr4SourceId": "4125503249622127872",
+      "separationArcsec": 0.02,
+      "G": 6.1860757,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.932720477810017,
+      "parallaxErrorMas": 0.023931554,
+      "publishedParallaxMas": 8.878359314134844,
+      "tentativeParallaxBiasMas": -0.05436116367517245,
+      "ruwe": 1.7508353,
+      "problems": [
+       "RUWE 1.75"
+      ]
+     }
+    },
+    {
+     "starIds": [
+      "hd-152849b"
+     ],
+     "names": [
+      "24 Oph B"
+     ],
+     "currentDistancePc": 124.38429771870493,
+     "match": {
+      "dr4SourceId": "4125503245316463872",
+      "separationArcsec": 0.03,
+      "G": 6.5380936,
+      "astrometryOrigin": "all_source_astrometry",
+      "parallaxMas": 8.836003357843992,
+      "parallaxErrorMas": 0.023749204,
+      "publishedParallaxMas": 8.781642180223537,
+      "tentativeParallaxBiasMas": -0.05436117762045485,
+      "ruwe": 1.5973531,
+      "problems": [
+       "RUWE 1.60"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

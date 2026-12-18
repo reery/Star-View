@@ -451,6 +451,21 @@
         "reviewedOn": "2026-12-12",
         "evidence": "42 Orionis (c Ori), the B1 V star that lights the Running Man Nebula (NGC 1977); the cluster's proplyds point toward it (Kim et al. 2016, 2016ApJ...826L..15K). Its own parallaxes are unusable: Gaia DR3 6.52 +/- 1.52 mas (RUWE 5.95), Gaia DR4 4.75 +/- 0.71 mas bias-corrected (RUWE 7.47). MSC's 3.69 is Hipparcos 2007 (+/- 1.20 mas) and placed the star 125 pc in front of its nebula. The naked-eye row adopts the same distance (landmark-stars/distance-overrides.csv)."
       }
+    },
+    "09173-6841": {
+      "C": {
+        "mscParallax": 28.11,
+        "source": {
+          "literature": {
+            "parallaxMas": 28.567078,
+            "errorMas": 0.03,
+            "reference": "Gaia DR4 5222956484236828800 (128 Car Ca, resolved; corrected by its tentative bias of -0.063 mas)"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-18",
+        "evidence": "128 Car. MSC's 28.11 is Gaia DR3's blend of the 0.56\" Ca-Cb pair (RUWE 9.7), which put C 1.66 pc behind A. Gaia DR4 resolves the pair: Ca 28.504 +/- 0.030 mas (RUWE 2.84), Cb 28.720 +/- 0.045 mas (RUWE 6.6), 28.567 and 28.785 bias-corrected. A's own Gaia DR4 orbital solution for the 3.4-year AB orbit gives 28.71 +/- 0.60 mas. Ca's value is the system distance: A and B take it too (catalog-work/landmark-stars/distance-overrides.csv), so the system stays together. Frozen DR4 rows: catalog-work/star-systems/128-car-gaia-dr4-20261218.csv."
+      }
     }
   }
 }

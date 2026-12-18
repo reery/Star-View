@@ -5,6 +5,7 @@ import { catalogMeasurement, catalogSourceFor } from './catalog-source'
 import { formatNumber, measurement, MISSING_VALUE, quantity } from './format'
 import { superscript } from './planet-value'
 import { planetCountForStar } from './planetary-systems'
+import { solarBandMagnitude, WAVELENGTH_MAGNITUDE_BANDS } from './magnitude-properties'
 import { massModel } from './stellar-mass'
 import { spaceMotionForStar } from './space-motion'
 import { wavelengthBandData, type MeasuredEntry, type WavelengthBandId } from './wavelength-vision'
@@ -46,6 +47,21 @@ function bandValueText([value, error]: MeasuredEntry, unit: string): string {
   const mantissa = (scaled: number) => formatNumber(scaled / 10 ** exponent, 2)
   const power = `× 10${superscript(exponent)} erg/cm²/s`
   return error === null ? `${mantissa(value)} ${power}` : `(${mantissa(value)} ± ${mantissa(error)}) ${power}`
+}
+
+/** A star's measured value in a map band, from its own entry or its unresolved system's, with the source as a tooltip. */
+export function measuredBandValue(star: Star, band: WavelengthBandId) {
+  const data = wavelengthBandData(band)
+  const mapStarId = star.unresolved_photometry?.map_star_id
+  const entry = data?.objects[mapStarId ?? star.id]
+  if (!entry) return undefined
+  // A source key can name the cited paper after a colon, as in simbad:<bibcode>.
+  const [sourceKey, citation] = entry[2].split(':')
+  const source = data!.sources[sourceKey!]
+  return {
+    entry, unit: data!.unit, system: Boolean(mapStarId),
+    title: source ? [entry[3], `${source.label}, ${source.reference}`, source.note, citation, entry[4]].filter(Boolean).join('. ') + '.' : undefined,
+  }
 }
 
 /**
@@ -133,15 +149,11 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
     infrared ? `${infrared.instrument} ${infrared.band}, ${infrared.wavelength_microns} μm, ${infrared.system} system; ${infrared.observed_on.join(', ')}. ${infrared.reference}. ${infrared.scope}` : undefined,
     infrared ? `Apparent mag. (${infrared.band})` : '')
   // The measured value in the band the map shows, while one other than visible light is chosen.
-  const bandData = wavelengthBandData(band)
-  const mapStarId = unresolved?.map_star_id
-  const bandEntry = bandData?.objects[mapStarId ?? star.id]
-  // A source key can name the cited paper after a colon, as in simbad:<bibcode>.
-  const [sourceKey, citation] = bandEntry?.[2].split(':') ?? []
-  const bandSource = sourceKey && bandData!.sources[sourceKey]
-  set('band-value', bandEntry ? bandValueText(bandEntry, bandData!.unit) : MISSING_VALUE,
-    bandEntry && bandSource ? [bandEntry[3], `${bandSource.label}, ${bandSource.reference}`, bandSource.note, citation, bandEntry[4]].filter(Boolean).join('. ') + '.' : undefined,
-    (mapStarId && bandEntry ? 'A+B · ' : '') + (BAND_VALUE_LABELS[band] ?? ''))
+  const measured = measuredBandValue(star, band)
+  const magnitudeBandId = WAVELENGTH_MAGNITUDE_BANDS[band]
+  const solar = star.id === 'sun' && magnitudeBandId && magnitudeBandId !== 'V' ? solarBandMagnitude(magnitudeBandId) : null
+  set('band-value', measured ? bandValueText(measured.entry, measured.unit) : solar ? quantity(solar.value, '', 2) : MISSING_VALUE,
+    measured?.title ?? solar?.title, (measured?.system ? 'A+B · ' : '') + (BAND_VALUE_LABELS[band] ?? ''))
 
   for (const axis of ['x', 'y', 'z'] as const) {
     set(`coordinate-${axis}`, formatDistance(star[`${axis}_pc`], unit, 3))

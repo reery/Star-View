@@ -116,6 +116,8 @@ G_MINUS_V_COLOURS = (-0.5, 3.0)
 MAX_CORRECTED_EXCESS = 0.05
 # Reviewed Gaia DR4 synthetic V of white dwarfs (catalog-work/gaia-dr4/white-dwarf-v.py).
 WHITE_DWARF_V = ROOT / "catalog-work/gaia-dr4/adopted-white-dwarf-v-20261213.json"
+# Reviewed Gaia DR4 V of catalog stars without any other brightness (catalog-work/gaia-dr4/stellar-v.py).
+STELLAR_V = ROOT / "catalog-work/gaia-dr4/adopted-stellar-v-20261218.json"
 # Recio-Blanco et al. 2023, Table 3: field-star [M/H] calibration in uncalibrated log g. With all first 13 flags zero,
 # calibrated values lie within 0.08 dex (robust) of spectroscopic [Fe/H] for 4000-7000 K; outside that range they do not.
 GSP_SPEC_MH = (0.274, -0.1373, -0.0050, 0.0048)
@@ -206,6 +208,24 @@ def white_dwarf_visual_magnitude(gaia_id, compiled=None):
         "method": f"the Gaia DR4 XP spectrum of source {item['dr4SourceId']} (gaiadr4.synthetic_photometry_gspc, photometric error {item['johnsonVError']} mag)",
         "reference": "Gaia DR4", "sourceId": item["dr4SourceId"], "error": item["johnsonVError"],
         **{key: item[key] for key in ("compiledV", "relationV", "compiledVStatus") if key in item}}
+
+
+@cache
+def stellar_v():
+    payload = json.loads(STELLAR_V.read_text())
+    return payload["references"], {item["dr3SourceId"]: item for item in payload["objects"]}
+
+
+def stellar_visual_magnitude(gaia_id):
+    """Johnson V of a star with no other brightness, from its own unblended Gaia DR4 source in a colour range checked against compiled V."""
+    references, objects = stellar_v()
+    item = objects.get(gaia_id or "")
+    if not item:
+        return None
+    method = (f"the Gaia DR4 XP spectrum of source {item['dr4SourceId']} (gaiadr4.synthetic_photometry_gspc)" if item["method"] == "synthetic" else
+              f"Gaia DR4 source {item['dr4SourceId']}: G = {item['G']:.3f} minus the mean dwarf G-V at BP-RP = {item['BP-RP']:.3f} (Pecaut & Mamajek)")
+    return item["johnsonV"], {"method": f"{method}; {item['calibrationScatter']} mag scatter against compiled V in its colour range",
+                              "reference": references[item["method"]]["url"], "sourceId": item["dr4SourceId"], "error": item["calibrationScatter"]}
 
 
 def gsp_spec_metallicity(gaia_id):

@@ -161,8 +161,8 @@
     "inputSha256": {
       "catalog-work/star-systems/overlay-companions.json": "0155d05f01e61ef80496c0d515b35946c8e6dcdd06342bb7fa8eda653e39485b",
       "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-      "src/data/catalogs/nearest-1000/stars.csv": "ca15e0df732bd61a3a5cb7fd70af347eed4dfd6ad90352988938e866b7ef4423",
-      "src/data/catalogs/nearest-1000/provenance.json": "f3ce4f2496474f39a4fb92ce452721e5480ed8f6341ba977f50b802031bb562a",
+      "src/data/catalogs/nearest-1000/stars.csv": "de7097005c8fb303680ba253c65941a63b496445429d56778361d3cea2e88d5a",
+      "src/data/catalogs/nearest-1000/provenance.json": "6dd4b63c5f558f614a4867803ad5a41b0c33402342b9cab992f3479d3211f5ab",
       "catalog-work/star-systems/overlay-individual-components.json": "b4fbcf92e682c639a11c5e488a378d43a0b43aaa10e0e8b16b2db70dc9a10741",
       "catalog-work/star-systems/msc-20260619-rigel.json": "0bc6740e8537705363c915a78b203822b46a9a31330f325f6b4a783091e40e97",
       "catalog-work/star-systems/msc-20260619.Readme": "d0906632b078a3b97b4e7247ad76830e2cc13bae6300ae145d69ce30a8e859b8"
@@ -671,7 +671,7 @@
     "metallicity_dex": 556,
     "age_gyr": 132
   },
-  "sharedEnrichmentManifestSha256": "2bc440eadc49625e49b39da12dbcae4dbc014c05e90ed3c968e299ca5a439cf8",
+  "sharedEnrichmentManifestSha256": "9fdc17c3dea63d4951a9e9654ba476ad39cc0977e0fbd8561976e81d983f80fb",
   "objects": {
     "sun": {
       "id": "sun",
@@ -22955,7 +22955,7 @@
       "figureConstellations": [
         "Mon"
       ],
-      "displayConstellation": "Monoceros",
+      "displayConstellation": "Orion",
       "simbadId": "HD  42111",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {

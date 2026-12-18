@@ -34,7 +34,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'A chart of time', text: 'A star moves around the chart as it ages. The Sun will leave the main sequence, climb up to the right as a red giant, then cross to the lower left as a white dwarf. Clusters show this especially well, since all their stars have the same age.' },
     ],
     deeper: 'Observers often plot color index against absolute magnitude instead, which is called a color–magnitude diagram. The Graphs panel and each star’s spectral card in Star View show real catalog stars in this form. A Kiel diagram replaces luminosity with surface gravity, which comes directly from a star’s spectrum.',
-    tools: ['graph:hr-diagram'],
+    tools: ['graph:hr-diagram', 'paint:main-sequence-height'],
     related: ['subtype-main-sequence', 'stellar-evolution', 'luminosity-class', 'star-cluster', 'absolute-magnitude'],
   },
   spectrum: {

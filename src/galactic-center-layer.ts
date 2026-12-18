@@ -126,8 +126,10 @@ const orbitFragment = /* glsl */ `
 uniform float opacity;
 varying float vSelected;
 void main() {
-  vec3 color = mix(vec3(0.55, 0.66, 0.9), vec3(1.0, 0.86, 0.62), vSelected);
-  gl_FragColor = vec4(color * opacity * mix(0.32, 0.85, vSelected), 0.0);
+  // Dark, and covering rather than adding: the orbits crowd together near the black hole and must not sum to white there.
+  vec3 color = mix(vec3(0.3, 0.38, 0.55), vec3(0.75, 0.42, 0.12), vSelected);
+  float alpha = opacity * mix(0.55, 0.9, vSelected);
+  gl_FragColor = vec4(color * alpha, alpha);
 }`
 
 const starVertex = /* glsl */ `

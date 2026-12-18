@@ -2,7 +2,7 @@ import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, Pin, Radio, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -19,11 +19,12 @@ import { completeCompanionRecords } from './companion-records'
 import { bubbleOverlayManifest, compactOverlayManifest, galaxyOverlayManifest, loadBubbles, loadCompactRemnants, loadGalaxies, loadMolecularClouds, loadNebulae, loadStarClusters, molecularCloudOverlayManifest, nebulaOverlayManifest, starClusterOverlayManifest } from './overlays'
 import { catalogs, catalogErrors } from './registry'
 import legacyStarIds from './data/legacy-star-ids.json'
-import { apparentVisualMagnitude, mapAbsoluteMagnitude, displayMotionForStar, formatDistance, galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor, sunRelativeMetrics, type DistanceUnit, type GridScale, type MotionFrame, type StarColorMode } from './astronomy'
+import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor, sunRelativeMetrics, type DistanceUnit, type GridScale, type MotionFrame, type StarColorMode } from './astronomy'
 import { EARTH_ORBIT_MODES, earthOrbitDateForMode, earthOrbitModeLabel, isEarthOrbitMode, type EarthOrbitMode } from './earth-orbit'
 import { isVisibilityConeMode, LATITUDE_STORAGE_KEY, latitudeLabel, observerLatitude, VISIBILITY_CONE_MODES, visibilityConeHours, visibilityConeModeLabel, type VisibilityConeMode } from './constellation-visibility'
 import type { RenderSetup, RenderStats } from './render-stats'
-import { LABEL_STYLES, MOTION_YEAR_OPTIONS, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
+import { CAMERA_FOV_DEG, LABEL_STYLES, MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, observerZoomOf, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type ObserverZoom, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
+import { PRECESSION_YEAR_LIMIT } from './precession'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
 import type { MilkyWayStyle } from './milky-way-layer'
 import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, motionTravelDistancePc } from './viewer-primitives'
@@ -41,9 +42,10 @@ import { hrCardAvailable, spectralReference } from './spectral-properties'
 import { positionCardHeaderTooltips } from './card-header-tooltips'
 import { EARTH_MASS_SOLAR, JUPITER_MASS_SOLAR, massCardAvailable } from './mass-properties'
 import { luminosityCardAvailable } from './luminosity-properties'
-import { MAGNITUDE_VISIBILITY_GUIDES, magnitudeCardAvailable } from './magnitude-properties'
+import { MAGNITUDE_VISIBILITY_GUIDES, magnitudeBand, magnitudeCardAvailable, WAVELENGTH_MAGNITUDE_BANDS } from './magnitude-properties'
 import { temperatureCardAvailable } from './temperature-properties'
-import { constellationCardAvailable, loadConstellationChart, type ConstellationChart } from './constellations'
+import { constellationCardAvailable, loadConstellationByName, loadConstellationChart, type ConstellationChart } from './constellations'
+import type { ConstellationFigures } from './constellation-figures-layer'
 import type { RadiusReference } from './radius-comparison'
 import { indexStarSystems, reviewedCompactSystems, type StarSystem } from './star-systems'
 import { loadStellarOrbits, type BinaryPair } from './stellar-orbits'
@@ -74,11 +76,11 @@ import { objectSubtypeDescription } from './object-subtype-info'
 import { formatNumber, measurement, MISSING_VALUE, preciseMeasurement, quantity, scientificQuantity } from './format'
 import { scientificPlanetValue } from './planet-value'
 import { decodeSavedViewLink, encodeSavedViewLink, OBJECT_DISTANCE_STEPS_LY, readSavedViews, SAVED_VIEWS_STORAGE_KEY, type SavedView, type SavedViewSettings } from './saved-views'
-import type { SkyGridMode } from './sky-grid'
+import { skyGridDirection, type SkyGridMode } from './sky-grid'
 import { createOrientationGlobe } from './orientation-globe'
 import { browserDataSize, deleteBrowserData, exportBrowserData, importBrowserData } from './browser-data'
 import { readSavedFilter, SAVED_FILTER_STORAGE_KEY, type SavedFilter } from './saved-filter'
-import { DEFAULT_WAVELENGTH_BAND, isCircumstellarNebula, nebulaReferenceInBand, remnantBandShape, setTelescopeColors, TELESCOPE_COLORS, telescopeColorsEnabled, WAVELENGTH_BANDS, wavelengthBand, wavelengthBandGradient, WavelengthVisionIcon, type WavelengthBandId } from './wavelength-vision'
+import { DEFAULT_WAVELENGTH_BAND, isCircumstellarNebula, mapVisualMagnitude, nebulaReferenceInBand, remnantBandShape, setTelescopeColors, TELESCOPE_COLORS, telescopeColorsEnabled, WAVELENGTH_BANDS, wavelengthBand, wavelengthBandGradient, WavelengthVisionIcon, type WavelengthBandId } from './wavelength-vision'
 import { loadWavelengthBandData } from './wavelength-data'
 import { DEFAULT_PAINT_CONTROLS, DEFAULT_PAINT_LEVEL, isPaintSettingId, PAINT_CHANNELS, PAINT_HISTOGRAM_BINS, PAINT_LEVEL_RANGE, PAINT_SETTINGS, paintLegend, starPainter, type PaintChannel, type PaintContext, type PaintControls, type PaintSettingId } from './star-paint'
 
@@ -173,6 +175,8 @@ function icon(id: string, shape: IconNode): void {
 }
 
 appendConstellationContent(element('constellation-card'))
+// The small card's header is full, so its magnifier sits in the chart's top-right corner, like a tool tile's buttons.
+element('constellation-card').querySelector('[data-constellation-part="constellation-sky"]')!.prepend(element('constellation-magnify'))
 
 for (const { id } of document.querySelectorAll('[id$="-lock-icon"]')) icon(id, Lock)
 for (const { id } of document.querySelectorAll('[id$="-close-icon"]')) icon(id, X)
@@ -237,6 +241,7 @@ icon('constellations-search-icon', Search)
 icon('constellations-maximize-icon', ChevronsUpDown)
 icon('discover-constellation-magnify-icon', Search)
 icon('discover-constellation-grid-icon', Globe)
+icon('discover-constellation-sky-icon', Earth)
 icon('discover-constellation-info-icon', BookOpen)
 icon('reset-icon', Focus)
 icon('rotation-icon', Rotate3d)
@@ -260,12 +265,11 @@ icon('go-to-origin-icon', Crosshair)
 icon('always-show-origin-icon', Pin)
 icon('observer-view-icon', Eye)
 icon('observer-view-origin-icon', ObserverOriginIcon)
-icon('observer-axial-tilt-icon', Earth)
 icon('observer-planets-icon', Orbit)
+icon('observer-constellations-icon', ConstellationIcon)
 icon('observer-cone-icon', Cone)
 icon('observer-naked-eye-icon', Eye)
-icon('observer-telescope-icon', Telescope)
-icon('observer-observatory-icon', Dome)
+icon('observer-zoom-icon', Telescope)
 icon('observer-exit-icon', LogOut)
 icon('observer-active-icon', Eye)
 icon('observer-roll-counterclockwise-icon', RotateCcw)
@@ -314,6 +318,7 @@ icon('magnitude-absolute-icon', Sun)
 icon('magnitude-apparent-icon', Eye)
 icon('constellation-magnify-icon', Search)
 icon('constellation-grid-icon', Globe)
+icon('constellation-sky-icon', Earth)
 icon('constellation-info-icon', BookOpen)
 icon('planet-specs-icon', List)
 icon('planet-info-icon', BookOpen)
@@ -386,6 +391,8 @@ let pendingOrbitPair: BinaryPair | undefined
 let pendingGraphSection: string | undefined
 let pendingTopList: string | undefined
 let pendingConstellation: string | undefined
+// The constellation the Constellations card shows.
+let shownConstellation: string | undefined
 let orbitToolSystems: Promise<ReadonlyMap<string, StarSystem>> | undefined
 let graphFilter: ObjectListFilter | null = null
 /** The Top lists filter, limiting the map to one list's objects, and its rings around them; its indicator also restores a minimized card. */
@@ -498,15 +505,17 @@ let milkyWayVisible = true
 let oortCloudVisible = true
 let visibilityConeMode: VisibilityConeMode = 'off'
 let visibilityLatitude = observerLatitude(null)
-// The observer card keeps its own choices: Earth's tilt, latitude, cone and cone time persist apart from the
-// constellation card and the preferences.
-let observerAxialTilt = false
+// The observer card keeps its own choices: latitude, cone and cone time persist apart from the constellation card
+// and the preferences.
 let observerCardLatitude: number | null = null
 // The cone's two hours center on a chosen full hour, or on the clock while null.
 let observerConeHour: number | null = null
 let observerConeVisible = false
 // From the Sun, the planets and the Moon show unless switched off.
 let observerPlanetsVisible = true
+// From the Sun, constellation figures, names and borders show when switched on; their data loads on first use.
+let observerConstellationsVisible = false
+let constellationFigures: Promise<ConstellationFigures | null> | undefined
 // The observer view that the card was last opened for, so it opens once per entry.
 let observerCardShown = false
 const observerLatitudeDegrees = () => observerCardLatitude ?? visibilityLatitude
@@ -516,9 +525,10 @@ function visibilityConeView() {
   const hours = observerView ? observerConeVisible ? observerConeHours() : null : visibilityConeHours(visibilityConeMode)
   return hours && { latitude: observerView ? observerLatitudeDegrees() : visibilityLatitude, hours }
 }
-// Earth's tilt stands on the card's latitude at its cone hours, the same sky the observer cone shows.
-function observerFrame(): ObserverFrame {
-  return observerAxialTilt ? { latitude: observerLatitudeDegrees(), hours: observerConeHours() } : null
+// From the Sun, the observer stands on Earth at the card's latitude and cone hours, the same sky the observer cone
+// shows. Other objects' orientations are unknown, so their skies keep galactic north up.
+function observerFrame(anchorId = observerViewAnchorId): ObserverFrame {
+  return anchorId === 'sun' ? { latitude: observerLatitudeDegrees(), hours: observerConeHours() } : null
 }
 function syncVisibilityConeControl(): void {
   const input = element<HTMLInputElement>('visibility-cone-mode')
@@ -668,13 +678,13 @@ try {
   const storedVisibilityConeMode = localStorage.getItem('star-view-visibility-cone-mode')
   if (isVisibilityConeMode(storedVisibilityConeMode)) visibilityConeMode = storedVisibilityConeMode
   visibilityLatitude = observerLatitude(localStorage.getItem(LATITUDE_STORAGE_KEY))
-  observerAxialTilt = localStorage.getItem('star-view-observer-axial-tilt') === 'true'
   const storedObserverLatitude = localStorage.getItem('star-view-observer-latitude')
   if (storedObserverLatitude !== null) observerCardLatitude = observerLatitude(storedObserverLatitude)
   const storedObserverConeHour = Number(localStorage.getItem('star-view-observer-cone-hour') ?? NaN)
   if (Number.isInteger(storedObserverConeHour) && storedObserverConeHour >= 0 && storedObserverConeHour < 24) observerConeHour = storedObserverConeHour
   observerConeVisible = localStorage.getItem('star-view-observer-cone') === 'true'
   observerPlanetsVisible = localStorage.getItem('star-view-observer-planets') !== 'false'
+  observerConstellationsVisible = localStorage.getItem('star-view-observer-constellations') === 'true'
   const storedLabelLimit = localStorage.getItem('star-view-label-limit')
   const parsedLabelLimit = Number(storedLabelLimit)
   if (storedLabelLimit !== null && parsedLabelLimit >= 0 && parsedLabelLimit <= 140 && parsedLabelLimit % 20 === 0) labelLimit = parsedLabelLimit
@@ -733,7 +743,7 @@ try {
 } catch {}
 // While locked, these cards move the 3D view center so the scene stays visible: left of them on desktop,
 // above them on phones, where they shrink to the lower part of the screen.
-const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter', 'tools']
+const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter', 'tools', 'constellations']
 
 function selectedStarAvailable(id: string): boolean {
   return starIndex.has(id)
@@ -806,11 +816,10 @@ function updateObserverControl(): void {
   element('observer-view-controls').tabIndex = button.disabled && !originButton.disabled ? 0 : -1
   if (observerCardShown !== observerView) {
     observerCardShown = observerView
-    // Leaving observer view returns the cone time to now, and Earth's frame with it, so the next entry starts there.
+    // Leaving observer view returns the cone time to now, so the next entry starts there.
     if (!observerView && observerConeHour !== null) {
       observerConeHour = null
       try { localStorage.removeItem('star-view-observer-cone-hour') } catch {}
-      if (observerAxialTilt) viewer?.setObserverFrame(observerFrame())
     }
     viewer?.setVisibilityCone(visibilityConeView())
     if (observerView !== panelIsOpen('observer')) togglePanel('observer')
@@ -828,11 +837,13 @@ function updateObserverControl(): void {
   }
   const viewState = viewer?.getViewState()
   element('observer-naked-eye').setAttribute('aria-pressed', String(nakedEyeRestoreFilter !== null))
-  element('observer-telescope').setAttribute('aria-pressed', String(observerView && Boolean(viewState?.observerTelescope)))
-  element('observer-observatory').setAttribute('aria-pressed', String(observerView && Boolean(viewState?.observerObservatory)))
-  element('observer-axial-tilt').setAttribute('aria-pressed', String(observerAxialTilt))
+  const zoomButton = element<HTMLButtonElement>('observer-zoom')
+  const zoom = observerView ? observerZoomOf(viewState) : null
+  zoomButton.setAttribute('aria-pressed', String(zoom !== null))
+  zoomButton.setAttribute('aria-label', `Zoom: ${observerZoomLabel(zoom)}`)
   element('observer-cone').setAttribute('aria-pressed', String(observerConeVisible))
   element('observer-planets').setAttribute('aria-pressed', String(observerPlanetsVisible))
+  element('observer-constellations').setAttribute('aria-pressed', String(observerConstellationsVisible))
   const latitudeButton = element<HTMLButtonElement>('observer-latitude')
   latitudeButton.textContent = latitudeLabel(observerLatitudeDegrees())
   latitudeButton.setAttribute('aria-label', `Latitude on Earth: ${latitudeButton.textContent}`)
@@ -840,18 +851,18 @@ function updateObserverControl(): void {
   coneTime.textContent = observerConeHourLabel(observerConeHour)
   coneTime.setAttribute('aria-label', `Visibility cone time: ${coneTime.textContent}`)
   const observerControlsDisabled = sceneBusy || !observerView
-  for (const id of ['observer-axial-tilt', 'observer-cone', 'observer-telescope', 'observer-observatory', 'observer-roll-counterclockwise', 'observer-roll-reset', 'observer-roll-clockwise']) {
+  for (const id of ['observer-latitude', 'observer-cone', 'observer-zoom', 'observer-roll-counterclockwise', 'observer-roll-reset', 'observer-roll-clockwise']) {
     element<HTMLButtonElement>(id).disabled = observerControlsDisabled
   }
   // An active naked-eye view stays switchable, so its filter can always be restored.
   element<HTMLButtonElement>('observer-naked-eye').disabled = observerControlsDisabled && (sceneBusy || nakedEyeRestoreFilter === null)
-  latitudeButton.disabled = observerControlsDisabled || !observerAxialTilt
   coneTime.disabled = observerControlsDisabled || !observerConeVisible
-  for (const [button, popup] of [[latitudeButton, 'observer-latitude-popup'], [coneTime, 'observer-cone-time-popup']] as const) {
+  for (const [button, popup] of [[latitudeButton, 'observer-latitude-popup'], [coneTime, 'observer-cone-time-popup'], [zoomButton, 'observer-zoom-popup']] as const) {
     if (button.disabled && element(popup).matches(':popover-open')) element(popup).hidePopover()
   }
   // The planets and the Moon are placed as seen from Earth, so only the Sun's sky shows them.
   element<HTMLButtonElement>('observer-planets').disabled = observerControlsDisabled || observerViewAnchorId !== 'sun'
+  element<HTMLButtonElement>('observer-constellations').disabled = observerControlsDisabled || observerViewAnchorId !== 'sun'
   for (const id of cameraViewButtonIds) {
     element<HTMLButtonElement>(id).disabled = sceneBusy || observerView || piloting
   }
@@ -1210,6 +1221,50 @@ function openGlossaryTerm(id: string): void {
   else pendingGlossaryTerm = id
 }
 
+/** Opens a constellation beside the observer card, kept open with the view centered left of it. */
+function showConstellationBesideObserver(name: string): void {
+  if (!lockedPanels.has('constellations')) togglePanelLock('constellations')
+  openConstellation(name)
+  // Touching the sky may have closed an unlocked observer card.
+  if (observerView && !panelIsOpen('observer')) {
+    setPanelOpen('observer', true)
+    syncPanelLayout()
+  }
+}
+
+/**
+ * Observes from the Sun with the constellations drawn, facing this one at the deepest zoom that shows all of it.
+ * From Explore, the Constellations card stays open beside the observer card.
+ */
+async function showConstellationFromEarth(name: string, beside: boolean): Promise<void> {
+  const chart = await loadConstellationByName(name)
+  if (!chart || !viewer || sceneBusy || spaceship?.piloting) return
+  if (beside) showConstellationBesideObserver(name)
+  if (!observerConstellationsVisible) {
+    observerConstellationsVisible = true
+    try { localStorage.setItem('star-view-observer-constellations', 'true') } catch {}
+    applyObserverConstellations()
+  }
+  if (!observerView || observerViewAnchorId !== 'sun') setObserverViewAnchor('sun')
+  if (!observerView) return
+  const center = skyGridDirection('equatorial', chart.center.ra_deg, chart.center.dec_deg)
+  const radius = Math.max(...chart.boundaries.flatMap(({ points }) => points.map(({ ra_deg, dec_deg }) => center.angleTo(skyGridDirection('equatorial', ra_deg, dec_deg)))))
+  const fits = (zoom: ObserverZoom | null) => 2.3 * radius <= 2 * Math.atan(Math.tan(CAMERA_FOV_DEG * Math.PI / 360) / (zoom ? OBSERVER_ZOOMS[zoom] : 1))
+  // Standing on Earth keeps the level horizon.
+  viewer.faceObserver(center, null, 1)
+  setObserverZoom(OBSERVER_ZOOM_STEPS.findLast(fits) ?? null)
+}
+element('discover-constellation-sky').addEventListener('click', () => { if (shownConstellation) void showConstellationFromEarth(shownConstellation, true) }, { signal: events.signal })
+// The small card stays open beside the sky it shows.
+element('constellation-sky').addEventListener('click', () => {
+  const name = sideDetailStar(constellationStarId)?.constellation
+  if (!name) return
+  lockedDetailCards.add('constellation')
+  element('constellation-lock').setAttribute('aria-pressed', 'true')
+  syncViewCenterInset()
+  void showConstellationFromEarth(name, false)
+}, { signal: events.signal })
+
 function openConstellation(name: string): void {
   // Opening the card, or its module still loading, takes the constellation from here.
   pendingConstellation = name
@@ -1233,7 +1288,10 @@ async function loadConstellationsPanel(): Promise<void> {
   const routedName = routedExplorePage?.kind === 'constellations' ? [...constellationCharts.keys()].find((name) => constellationSlug(name) === routedExplorePage.id) : undefined
   constellationBrowser = result.value.initializeConstellationBrowser(events.signal,
     () => ({ objects: stars, colorMode: starColorMode, starLook: { style: starStyle, brightness: starBrightness }, distanceUnit, onSelect: (object) => { void selectConstellationStar(object) },
-      infoLinks: infoLinks(null), onShow: (name) => showExplorePage('constellations', explorePath('constellations', constellationSlug(name)), constellationPageTitle(name)) }),
+      infoLinks: infoLinks(null), onShow: (name) => {
+        shownConstellation = name
+        showExplorePage('constellations', explorePath('constellations', constellationSlug(name)), constellationPageTitle(name))
+      } }),
     routedName ?? starById(selectedId)?.constellation ?? undefined)
   constellationBrowser.open(pendingConstellation)
   pendingConstellation = undefined
@@ -1387,6 +1445,11 @@ function syncPanelLayout(): void {
   else delete dock.dataset.open
   if (motionOpen) dock.dataset.motionOpen = ''
   else delete dock.dataset.motionOpen
+  // The observer card stays at the bottom; a card open beside it ends above it.
+  const observerPanel = element('observer-panel')
+  const observerBeside = !observerPanel.hidden && dockPanel !== undefined && dockPanel !== 'observer'
+  dock.toggleAttribute('data-observer-open', observerBeside)
+  if (observerBeside) dock.style.setProperty('--observer-panel-clearance', `${observerPanel.offsetHeight + 10}px`)
   syncSelectedObjectLayout()
   syncObjectTypeLayout()
   syncVisibilityObserverLayout()
@@ -1395,10 +1458,16 @@ function syncPanelLayout(): void {
 
 // The view centers between the locked card and the selected object card, counting half of the latter:
 // it covers only the top of the view, so a full share pushes the center visibly right.
+// A locked small constellation card on the left moves the center right of it instead.
 // On phones, the view centers above the locked card instead.
 function syncViewCenterInset(): void {
   const scene = element('scene').getBoundingClientRect()
   const name = parallaxOpen() ? 'insights' : lightFrontsOpen() ? 'tools' : viewCenteringPanels.find((candidate) => lockedPanels.has(candidate) && panelIsOpen(candidate))
+  const constellationCard = element('constellation-card')
+  if (!name && wideLayout.matches && !touchFirstInput.matches && lockedDetailCards.has('constellation') && !constellationCard.hidden) {
+    viewer?.setViewCenterInset(-Math.max(0, constellationCard.getBoundingClientRect().right - scene.left))
+    return
+  }
   if (!wideLayout.matches) {
     viewer?.setViewCenterInset(0, name ? Math.max(0, scene.bottom - element(`${name}-panel`).getBoundingClientRect().top) : 0)
     return
@@ -1532,6 +1601,7 @@ function closeConstellationCard(restoreFocus = false): void {
   const card = element('constellation-card')
   if (card.hidden) return
   card.hidden = true
+  syncViewCenterInset()
   constellationCardModule?.resetConstellationInfo(card)
   element('constellation-toggle').setAttribute('aria-expanded', 'false')
   if (restoreFocus) element('constellation-toggle').focus()
@@ -1906,15 +1976,17 @@ let magnitudeCardModule: typeof import('./magnitude-card') | undefined
 async function renderMagnitudeCard(star: Star): Promise<void> {
   const request = ++magnitudeRenderRequest
   if (!magnitudeCardModule) {
-    const result = await loadCardFeature('magnitude', 'magnitude comparison', () => import('./magnitude-card'),
+    // The infrared bands' measured magnitudes come with the card.
+    const result = await loadCardFeature('magnitude', 'magnitude comparison',
+      () => Promise.all([import('./magnitude-card'), loadWavelengthBandData('near-infrared'), loadWavelengthBandData('far-infrared')]),
       () => request === magnitudeRenderRequest && selectedId === star.id)
     if (!result) return
-    magnitudeCardModule = result.value
+    magnitudeCardModule = result.value[0]
   }
-  const { initializeMagnitudeVisibility, renderMagnitudeCard: renderMagnitudeComparison } = magnitudeCardModule
+  const { initializeMagnitudeControls, renderMagnitudeCard: renderMagnitudeComparison } = magnitudeCardModule
   if (request !== magnitudeRenderRequest || element('magnitude-card').hidden || selectedId !== star.id) return
   if (!magnitudeVisibilityInitialized) {
-    initializeMagnitudeVisibility(element('magnitude-card'), () => {
+    initializeMagnitudeControls(element('magnitude-card'), () => {
       const current = stars.find((candidate) => candidate.id === selectedId)
       if (current && !element('magnitude-card').hidden) void renderMagnitudeCard(current)
     }, events.signal)
@@ -1925,14 +1997,23 @@ async function renderMagnitudeCard(star: Star): Promise<void> {
   syncObjectTypeLayout()
 }
 
-function toggleMagnitudeCard(): void {
-  if (element<HTMLButtonElement>('magnitude-toggle').disabled) return
-  if (!element('magnitude-card').hidden) {
-    closeMagnitudeCard(true)
+/** Opens the card on the toggle's band; a band row switches an open card to its band, and closes it when already shown. */
+function toggleMagnitudeCard(toggle = element<HTMLButtonElement>('magnitude-toggle')): void {
+  if (toggle.disabled) return
+  const card = element('magnitude-card')
+  const band = toggle.dataset.magnitudeBand ?? 'V'
+  if (!card.hidden && card.dataset.magnitudeBand === band) {
+    closeMagnitudeCard()
+    toggle.focus()
     return
   }
   const star = stars.find((candidate) => candidate.id === selectedId)
   if (!star) return
+  card.dataset.magnitudeBand = band
+  if (!card.hidden) {
+    renderMagnitudeCard(star)
+    return
+  }
   closeOtherDetailCards('magnitude')
   element('magnitude-card').hidden = false
   element('magnitude-toggle').setAttribute('aria-expanded', 'true')
@@ -2430,6 +2511,8 @@ function togglePanel(name: typeof panelNames[number]): void {
     // Info lays itself over the open cards instead of closing them.
     if (candidate === name || name === 'info') continue
     if (candidate === 'motion' && name !== 'motion' && lockedPanels.has('motion')) continue
+    // A constellation and the sky it is seen in stay side by side.
+    if (candidate === 'observer' && name === 'constellations' || candidate === 'constellations' && name === 'observer') continue
     setPanelOpen(candidate, false)
   }
   setPanelOpen(name, true)
@@ -2521,9 +2604,16 @@ function setDistanceYears(years: number): void {
   refreshDistanceCard()
 }
 
+// Beyond the years Earth's axis is modeled for, the Sun's sky falls back to galactic north and the cone hides.
+// The planets and the Moon show only at now.
+const earthAxisButtons = ['observer-latitude', 'observer-cone'].map((id) => ({ button: element(id), title: element(id).title }))
+const observerPlanetsButton = element('observer-planets'), observerPlanetsTitle = observerPlanetsButton.title
 function renderSimulationTime(): void {
   text('time-value', renderTimeSlider(timeSlider, simulationYears))
   setActiveIndicator('motion-active', simulationYears !== 0 || simulationPlaying)
+  const note = Math.abs(simulationYears) <= PRECESSION_YEAR_LIMIT ? '' : '. Earth’s axis is modeled only within 200,000 years of now'
+  for (const { button, title } of earthAxisButtons) button.title = title + note
+  observerPlanetsButton.title = simulationYears === 0 ? observerPlanetsTitle : `${observerPlanetsTitle}. Hidden while the timeline is away from now`
 }
 
 function renderPlaybackState(): void {
@@ -3333,12 +3423,22 @@ function renderSelection(): void {
   element('infrared-magnitude-row').hidden = !infrared || stellarPropertiesHidden
   // Leave the hidden row empty, so a comparison column can mark the missing value explicitly.
   if (!infrared) text('infrared-magnitude', '')
+  const infraredToggle = element<HTMLButtonElement>('infrared-magnitude-toggle')
+  infraredToggle.dataset.magnitudeBand = infrared?.band ?? ''
+  infraredToggle.disabled = !magnitudeBand(infrared?.band)
+  infraredToggle.setAttribute('aria-label', `Explore ${infrared?.band ?? ''} magnitude of ${star.name}`)
   const bandValueMissing = specs['band-value']!.text === MISSING_VALUE
   element('band-value-row').hidden = bandValueMissing
   if (bandValueMissing) text('band-value', '')
+  // Measured magnitudes in the map's band open the magnitude card; fluxes in other bands do not.
+  const mapMagnitudeBand = WAVELENGTH_MAGNITUDE_BANDS[wavelengthBandId]
+  const bandValueToggle = element<HTMLButtonElement>('band-value-toggle')
+  bandValueToggle.dataset.magnitudeBand = mapMagnitudeBand ?? ''
+  bandValueToggle.disabled = !mapMagnitudeBand || bandValueMissing || stellarPropertiesHidden
+  bandValueToggle.setAttribute('aria-label', mapMagnitudeBand ? `Explore ${mapMagnitudeBand} magnitude of ${star.name}` : '')
   element<HTMLButtonElement>('magnitude-toggle').disabled = !magnitudeCardAvailable(star) || stellarPropertiesHidden
   element('magnitude-toggle').setAttribute('aria-label', `Explore absolute and apparent magnitude of ${star.name}`)
-  if (element<HTMLButtonElement>('magnitude-toggle').disabled) closeMagnitudeCard()
+  if (element<HTMLButtonElement>('magnitude-toggle').disabled && bandValueToggle.disabled) closeMagnitudeCard()
   else if (!element('magnitude-card').hidden) renderMagnitudeCard(star)
   const designations = objectDesignations(star).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
   element('designations-row').hidden = designations.length === 0
@@ -3508,7 +3608,7 @@ function baseMapFilter(selected = selectedId): ObjectListFilter {
   const base = baseObjectListFilter(selected), observer = hideFainterObjects && !paintSettings.size ? starById(observerId) : undefined
   if (!observer) return base
   // Brightness is seen from the observer, while list distances are from the reference. Compact objects stay, as on the map.
-  return (star, distancePc) => base(star, distancePc) && (isCompactObject(star) || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapAbsoluteMagnitude(star), Math.hypot(
+  return (star, distancePc) => base(star, distancePc) && (isCompactObject(star) || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapVisualMagnitude(star), Math.hypot(
     star.x_pc - observer.x_pc,
     star.y_pc - observer.y_pc,
     star.z_pc - observer.z_pc,
@@ -3793,6 +3893,8 @@ function selectStar(id: string | null, recordHistory = true): void {
   const selectedStar = id === null ? undefined : starById(id)
   if (id !== null && !observerView && visibilityLockId === null && !(selectedStar?.cluster && clusterHasCatalogMembers(selectedStar, stars))) observerId = id
   updateObjectListFilter()
+  // Moving with selected compares with the selection, so it repaints while it paints or shows its legend.
+  if (paintStars && (paintSettings.has('co-moving') || !element('paint-co-moving-body').hidden)) paintVisible()
   renderSelection()
   viewer?.select(id)
   renderFollowState()
@@ -3942,6 +4044,7 @@ function setObserverViewAnchor(anchorId: string | null, animate = true): void {
   }
   if (anchorId !== null) {
     if (!starIndex.has(anchorId)) return
+    viewer.setObserverFrame(observerFrame(anchorId))
     observerView = viewer.setObserverView(true, anchorId, undefined, animate)
     observerViewAnchorId = observerView ? anchorId : null
     if (observerView) observerId = anchorId
@@ -3950,6 +4053,7 @@ function setObserverViewAnchor(anchorId: string | null, animate = true): void {
     if (selectedId === null && observerViewAnchorId !== null) selectStar(observerViewAnchorId)
     observerView = viewer.setObserverView(false, undefined, undefined, animate)
     observerViewAnchorId = null
+    viewer.setObserverFrame(null)
     const restoredId = visibilityLockId ?? selectedId
     if (restoredId !== null) observerId = restoredId
     viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
@@ -3973,7 +4077,6 @@ function toggleVisibilityLock(): void {
   renderSelection()
 }
 
-const observerZoomOf = (state?: ViewerViewState | null) => state?.observerObservatory ? 'observatory' as const : state?.observerTelescope ? 'telescope' as const : null
 
 
 function renderDistances(): void {
@@ -4080,6 +4183,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
       onInteraction: onSceneInteraction,
       onSelect: selectStar,
       onSolarSystemBody: (id) => void openSkyBody(id),
+      onConstellation: showConstellationBesideObserver,
       onHover: (id) => starComparison.hover(id),
       onContextMenu: openSceneContextMenu,
       onSelectedDistance(distancePc) {
@@ -4144,6 +4248,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setPowerSavingMode(powerSavingMode)
     created.setRenderStatsListener(renderStatsVisible ? showRenderStats : null)
     created.setSolarSystemSkyVisible(observerPlanetsVisible)
+    applyObserverConstellations()
     applyAutoRotation()
     created.setGridVisible(gridVisible)
     created.setSkyGrid(skyGridMode)
@@ -4801,6 +4906,7 @@ async function loadSavedView(savedView: SavedView, linked = false): Promise<void
     observerViewAnchorId = savedObserverAnchorId
     observerId = savedObserverAnchorId
     viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
+    viewer.setObserverFrame(observerFrame())
     observerView = viewer.setObserverView(true, savedObserverAnchorId, settings.viewState.observerRollRadians)
     viewer.setObserverZoom(observerZoomOf(settings.viewState), false)
     if (!observerView) observerViewAnchorId = null
@@ -5295,6 +5401,7 @@ async function loadParallax(): Promise<void> {
       viewer?.setFollowSelection(false)
       viewer?.setVisibilityCone(null)
       viewer?.setSolarSystemSkyVisible(false)
+      viewer?.setConstellations(null)
       viewer?.setEarthOrbitDate(null)
       viewer?.setOortCloudVisible(false)
       // Both viewpoints show the sky as bright as it looks from Earth, so their photos match.
@@ -5307,6 +5414,7 @@ async function loadParallax(): Promise<void> {
       viewer?.setFollowSelection(followSelection)
       viewer?.setVisibilityCone(visibilityConeView())
       viewer?.setSolarSystemSkyVisible(observerPlanetsVisible)
+      applyObserverConstellations()
       viewer?.setEarthOrbitDate(earthOrbitDateForMode(earthOrbitMode))
       viewer?.setOortCloudVisible(oortCloudVisible)
       viewer?.setVisibilityLocked(visibilityLockId !== null)
@@ -5437,6 +5545,9 @@ function setWavelengthBand(id: WavelengthBandId): void {
   void loadWavelengthBandData(id).catch(() => undefined).then(() => {
     if (wavelengthBandId !== id) return
     viewer?.setWavelengthBand(id)
+    // An open magnitude card follows the map to its band's magnitudes.
+    const magnitudeBandId = WAVELENGTH_MAGNITUDE_BANDS[id]
+    if (magnitudeBandId) element('magnitude-card').dataset.magnitudeBand = magnitudeBandId
     // The Specs show the measured value in the band.
     if (selectedId !== null) renderSelection()
   })
@@ -5538,8 +5649,27 @@ element('wavelength-band-descriptions').append(...WAVELENGTH_BANDS.map((band) =>
 }))
 renderWavelengthBand()
 const paintSettingIcons: Record<PaintSettingId, IconNode> = {
-  'absolute-magnitude': Sun, mass: Weight, 'bolometric-luminosity': Sparkle, distance: Ruler, 'radial-velocity': ArrowLeftRight, 'motion-direction': Compass, metallicity: Atom,
-  'planet-hosts': Orbit, radius: Radius, density: Box, temperature: Thermometer, 'data-gaps': CircleDashed,
+  'absolute-magnitude': Sun, mass: Weight, 'bolometric-luminosity': Sparkle, distance: Ruler, 'proper-motion': MoveUpRight, 'radial-velocity': ArrowLeftRight, 'space-speed': Gauge, 'motion-direction': Compass, 'co-moving': ChevronsRight, metallicity: Atom,
+  'planet-hosts': Orbit, radius: Radius, density: Box, 'angular-diameter': Diameter, temperature: Thermometer, 'main-sequence-height': ChartScatter, 'data-gaps': CircleDashed,
+}
+const paintSettingTooltips: Record<PaintSettingId, string> = {
+  'absolute-magnitude': 'How bright each star truly is, as if all stood at the same distance. Spot luminous stars among faint neighbors.',
+  mass: 'Heaviest stars brightest. Highlight the lightest to find red and brown dwarfs.',
+  'bolometric-luminosity': 'Total power output at all wavelengths, not just visible light. Find the most powerful stars.',
+  distance: 'Colors stars from near to far. Shorten the reach to tell nearby stars apart.',
+  'proper-motion': 'How fast stars drift across our sky. Fast movers are usually close neighbors.',
+  'radial-velocity': 'Blue stars approach the Sun, red ones recede. Find the stars heading our way.',
+  'space-speed': 'How fast stars move through the Galaxy. The fastest are often old halo stars passing through.',
+  'motion-direction': 'Colors stars by where they head in the Galaxy. Stars of one color travel together.',
+  'co-moving': 'Brightens objects moving like the selected one. Select a star to find its companions and moving group.',
+  metallicity: 'Metal-rich stars brightest. Highlight the metal-poor to find some of the oldest stars.',
+  'planet-hosts': 'Brightens stars with known planets, more so with more planets.',
+  radius: 'Largest stars brightest. Highlight the smallest to find white dwarfs.',
+  density: 'Mean density from mass and radius. Separates puffed-up giants from compact white dwarfs.',
+  'angular-diameter': 'How wide each star\'s disc looks from the origin. The largest are the easiest for telescopes to resolve.',
+  temperature: 'Stars in their own colors, brightest within a temperature band. Slide the band to pick out cool or hot stars.',
+  'main-sequence-height': 'Brightness compared with a normal star of the same temperature. Giants rise above, white dwarfs sit below.',
+  'data-gaps': 'Brightens stars missing the most catalog data, showing where measurements are lacking.',
 }
 element('paint-settings').append(...PAINT_SETTINGS.map((paintSetting) => {
   const { id, label, legend, gradient } = paintSetting
@@ -5560,7 +5690,12 @@ element('paint-settings').append(...PAINT_SETTINGS.map((paintSetting) => {
   Object.assign(expand, { type: 'button', className: 'paint-setting-expand' })
   expand.setAttribute('aria-expanded', 'false')
   expand.setAttribute('aria-controls', body.id)
-  expand.append(Object.assign(document.createElement('span'), { textContent: label }))
+  const settingName = Object.assign(document.createElement('span'), { className: 'mass-metric-help', textContent: label })
+  expand.append(settingName)
+  const tooltip = Object.assign(document.createElement('span'), { id: `paint-${id}-tooltip`, className: 'tooltip mass-metric-tooltip', textContent: paintSettingTooltips[id] })
+  tooltip.setAttribute('role', 'tooltip')
+  expand.setAttribute('aria-describedby', tooltip.id)
+  attachPopoverTooltip(settingName, tooltip, undefined, expand)
   const chevron = paintIcon(ChevronUp)
   chevron.classList.add('paint-setting-chevron')
   // Holds the name and scale buttons, so the buttons can wrap below the name beside the toggle and chevron.
@@ -5581,7 +5716,7 @@ element('paint-settings').append(...PAINT_SETTINGS.map((paintSetting) => {
     }))
     title.append(scale)
   }
-  heading.append(toggle, title, chevron)
+  heading.append(toggle, title, tooltip, chevron)
   const bar = document.createElement('div')
   bar.className = 'paint-legend'
   const level = document.createElement('input')
@@ -5831,7 +5966,9 @@ function paintVisible(refit = false): void {
   const shown = settings.filter((parts) => paintSettings.has(parts.id) || !parts.body.hidden)
   if (!shown.length) paintStars = null
   else if (refit || !paintStars) paintStars = paintableStars()
-  const context: PaintContext = { origin: starById(referenceId) ?? { x_pc: 0, y_pc: 0, z_pc: 0 }, unit: distanceUnit, colorBlindPalette }
+  const context: PaintContext = {
+    origin: starById(referenceId) ?? { x_pc: 0, y_pc: 0, z_pc: 0 }, selected: selectedId === null ? undefined : starById(selectedId), unit: distanceUnit, colorBlindPalette,
+  }
   const fitted = paintStars && starPainter(paintSettings, paintStars, linearPaintSettings, paintControls, paintChannels, context)
   settings.forEach((parts) => {
     const legend = fitted?.legends.get(parts.id) ?? (paintStars && shown.includes(parts) ? paintLegend(parts.id, paintStars, linearPaintSettings.has(parts.id), context) : undefined)
@@ -6065,7 +6202,7 @@ document.addEventListener('change', (event) => {
   viewer?.setVisibilityCone(visibilityConeView())
   if (!observerView) return
   // Until the card has a latitude of its own, it follows the constellation card's.
-  if (observerAxialTilt && observerCardLatitude === null) viewer?.setObserverFrame(observerFrame())
+  if (observerViewAnchorId === 'sun' && observerCardLatitude === null) viewer?.setObserverFrame(observerFrame())
   updateObserverControl()
 }, { signal: events.signal })
 element('milky-way-visible').addEventListener('change', () => {
@@ -6580,6 +6717,7 @@ for (const name of detailCardNames) {
     if (lockedDetailCards.has(name)) lockedDetailCards.delete(name)
     else lockedDetailCards.add(name)
     element(`${name}-lock`).setAttribute('aria-pressed', String(lockedDetailCards.has(name)))
+    if (name === 'constellation') syncViewCenterInset()
   }, { signal: events.signal })
 }
 initializeCardSwipes(element('inspector'), element<HTMLDetailsElement>('object-card-details'), touchFirstInput, () => viewer?.refreshObstacles(), events.signal)
@@ -6614,7 +6752,10 @@ element('mass-row').addEventListener('click', toggleMassCard, { signal: events.s
 element('temperature-row').addEventListener('click', toggleTemperatureCard, { signal: events.signal })
 element('nebula-row').addEventListener('click', toggleNebulaCard, { signal: events.signal })
 element('luminosity-row').addEventListener('click', toggleLuminosityCard, { signal: events.signal })
-element('magnitude-row').addEventListener('click', toggleMagnitudeCard, { signal: events.signal })
+element('magnitude-row').addEventListener('click', () => toggleMagnitudeCard(), { signal: events.signal })
+for (const toggle of document.querySelectorAll<HTMLButtonElement>('.magnitude-band-toggle')) {
+  toggle.closest('.properties > div')!.addEventListener('click', () => toggleMagnitudeCard(toggle), { signal: events.signal })
+}
 document.querySelector('.radius-row')!.addEventListener('click', toggleRadiusCard, { signal: events.signal })
 document.querySelector('.spectral-row')!.addEventListener('click', toggleSpectralCard, { signal: events.signal })
 element('rotation-row').addEventListener('click', togglePulsarCard, { signal: events.signal })
@@ -6723,27 +6864,7 @@ element('observer-object').addEventListener('click', () => {
   if (observerViewAnchorId !== null) selectStar(observerViewAnchorId)
 }, { signal: events.signal })
 element('observer-roll-counterclockwise').addEventListener('click', () => viewer?.rollObserverView('counterclockwise'), { signal: events.signal })
-for (const zoom of ['telescope', 'observatory'] as const) {
-  element(`observer-${zoom}`).addEventListener('click', () => {
-    if (!viewer || sceneBusy || !observerView) return
-    viewer.setObserverZoom(observerZoomOf(viewer.getViewState()) === zoom ? null : zoom)
-    if (nakedEyeRestoreFilter) {
-      magnitudeLimit = nakedEyeMagnitudeLimit()
-      syncFilterInputs()
-      viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
-      refreshMapObjects()
-    }
-    updateObserverControl()
-  }, { signal: events.signal })
-}
 element('observer-naked-eye').addEventListener('click', () => setNakedEyeView(nakedEyeRestoreFilter === null), { signal: events.signal })
-element('observer-axial-tilt').addEventListener('click', () => {
-  if (!viewer || sceneBusy || !observerView) return
-  observerAxialTilt = !observerAxialTilt
-  try { localStorage.setItem('star-view-observer-axial-tilt', String(observerAxialTilt)) } catch {}
-  viewer.setObserverFrame(observerFrame())
-  updateObserverControl()
-}, { signal: events.signal })
 element('observer-planets').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerPlanetsVisible = !observerPlanetsVisible
@@ -6751,6 +6872,23 @@ element('observer-planets').addEventListener('click', () => {
   viewer?.setSolarSystemSkyVisible(observerPlanetsVisible)
   updateObserverControl()
 }, { signal: events.signal })
+element('observer-constellations').addEventListener('click', () => {
+  if (sceneBusy || !observerView) return
+  observerConstellationsVisible = !observerConstellationsVisible
+  try { localStorage.setItem('star-view-observer-constellations', String(observerConstellationsVisible)) } catch {}
+  applyObserverConstellations()
+  updateObserverControl()
+}, { signal: events.signal })
+/** The viewer draws the figures only while observing from the Sun; a failed load retries on the next switch. */
+function applyObserverConstellations(): void {
+  if (!observerConstellationsVisible) {
+    viewer?.setConstellations(null)
+    return
+  }
+  constellationFigures ??= import('./data/generated/constellation-figures/figures.json')
+    .then((module) => module.default as unknown as ConstellationFigures, () => (constellationFigures = undefined, null))
+  void constellationFigures.then((figures) => { if (figures && observerConstellationsVisible) viewer?.setConstellations(figures) })
+}
 element('observer-cone').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerConeVisible = !observerConeVisible
@@ -6782,7 +6920,7 @@ const observerLatitudeMap = element('observer-latitude-map')
 let observerLatitudeSlider: ReturnType<typeof import('./constellation-visibility-card').drawLatitudeMap> | undefined
 function showObserverLatitude(latitude: number): void {
   observerCardLatitude = Math.max(-80, Math.min(80, latitude))
-  viewer?.setObserverFrame(observerFrame())
+  if (observerViewAnchorId === 'sun') viewer?.setObserverFrame(observerFrame())
   viewer?.setVisibilityCone(visibilityConeView())
   observerLatitudeSlider?.move(observerCardLatitude)
   const snapped = Math.round(observerCardLatitude / 10) * 10
@@ -6829,6 +6967,61 @@ observerLatitudeMap.addEventListener('keydown', (event) => {
   event.preventDefault()
   setObserverLatitude(next)
 }, { signal: events.signal })
+// The zoom bar rises from the eye's own view through binoculars and a telescope to an observatory, each step
+// applied at once. Releasing it closes the popover, as does Reset; keys step and keep it open.
+const OBSERVER_ZOOM_STEPS: readonly (ObserverZoom | null)[] = [null, ...Object.keys(OBSERVER_ZOOMS) as ObserverZoom[]]
+const observerZoomPopup = element('observer-zoom-popup')
+const observerZoomSlider = element<HTMLInputElement>('observer-zoom-slider')
+function observerZoomGuide(zoom: ObserverZoom | null) {
+  return MAGNITUDE_VISIBILITY_GUIDES.find(({ id }) => id === (zoom ?? 'eye'))!
+}
+function observerZoomLabel(zoom: ObserverZoom | null): string {
+  return `${observerZoomGuide(zoom).name} ${zoom ? OBSERVER_ZOOMS[zoom] : 1}×`
+}
+// Top to bottom, beside the bar's stops; each also picks its step.
+element('observer-zoom-levels').append(...OBSERVER_ZOOM_STEPS.toReversed().map((zoom) => {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.tabIndex = -1
+  button.dataset.zoom = zoom ?? ''
+  button.title = observerZoomLabel(zoom)
+  button.setAttribute('aria-label', button.title)
+  // The observatory keeps the dome it had as its own button.
+  button.append(createElement(zoom === 'observatory' ? Dome : observerZoomGuide(zoom).icon, { width: 18, height: 18, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
+  button.addEventListener('click', () => {
+    setObserverZoom(zoom)
+    observerZoomPopup.hidePopover()
+  }, { signal: events.signal })
+  return button
+}))
+function renderObserverZoom(): void {
+  const zoom = observerZoomOf(viewer?.getViewState())
+  const label = observerZoomLabel(zoom)
+  observerZoomSlider.value = String(OBSERVER_ZOOM_STEPS.indexOf(zoom))
+  observerZoomSlider.setAttribute('aria-valuetext', label)
+  text('observer-zoom-value', label)
+  element<HTMLButtonElement>('observer-zoom-reset').disabled = zoom === null
+  for (const button of element('observer-zoom-levels').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.zoom === (zoom ?? '')))
+}
+function setObserverZoom(zoom: ObserverZoom | null): void {
+  if (!viewer || sceneBusy || !observerView) return
+  viewer.setObserverZoom(zoom)
+  if (nakedEyeRestoreFilter) {
+    magnitudeLimit = nakedEyeMagnitudeLimit()
+    syncFilterInputs()
+    viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
+    refreshMapObjects()
+  }
+  renderObserverZoom()
+  updateObserverControl()
+}
+attachObserverPopover('observer-zoom', observerZoomPopup, renderObserverZoom)
+observerZoomSlider.addEventListener('input', () => setObserverZoom(OBSERVER_ZOOM_STEPS[Number(observerZoomSlider.value)]!), { signal: events.signal })
+observerZoomSlider.addEventListener('pointerup', () => observerZoomPopup.hidePopover(), { signal: events.signal })
+element('observer-zoom-reset').addEventListener('click', () => {
+  setObserverZoom(null)
+  observerZoomPopup.hidePopover()
+}, { signal: events.signal })
 // The cone time bar runs through the next 23 full hours beside a Now button. Dragging moves the cone and camera
 // through every minute; releasing snaps to the nearest hour, saves it and closes the popover.
 const observerConeTimePopup = element('observer-cone-time-popup')
@@ -6839,7 +7032,7 @@ const observerConeTimeStopHour = (stop: number) => (observerConeTimeBase + stop)
 function showObserverConeHour(hour: number | null): void {
   observerConeHour = hour
   // The zenith moves with the hour, so the horizon turns with it.
-  if (observerAxialTilt) viewer?.setObserverFrame(observerFrame())
+  if (observerViewAnchorId === 'sun') viewer?.setObserverFrame(observerFrame())
   viewer?.setVisibilityCone(visibilityConeView())
 }
 function renderObserverConeTimeSlider(): void {

@@ -17,11 +17,14 @@ import json
 import math
 from pathlib import Path
 
+from catalog_sources.enrichment import stellar_visual_magnitude
+
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "catalog-work/notable-distant-stars"
 GALACTIC_CENTER = WORK / "galactic-center-stars.json"
-COMPANION_FILES = [WORK / "pulsar-companions.json", WORK / "gaia-companions.json", WORK / "binary-companions.json", GALACTIC_CENTER]
+GAIA_COMPANIONS = WORK / "gaia-companions.json"
+COMPANION_FILES = [WORK / "pulsar-companions.json", GAIA_COMPANIONS, WORK / "binary-companions.json", GALACTIC_CENTER]
 STANDALONE = WORK / "standalone-stars.json"
 MASSIVE = WORK / "massive-stars.json"
 HYPERVELOCITY = WORK / "hypervelocity-stars.json"
@@ -48,7 +51,8 @@ def companion_id(source):
     return source.get("id", f"{source['host']}-{source.get('component', 'B').lower()}")
 
 
-def companion_row(source, host, header):
+def companion_row(source, host, header, visual=None):
+    """visual: the companion's own reviewed Gaia DR4 V and its method, where the dark compact object adds no light."""
     # Catalog astrometry needs a parallax; a host without one, such as Sagittarius A*, lends only its position.
     astrometry = host["raw_astrometry"] if (host["raw_astrometry"] or {}).get("parallax_mas") is not None else {}
     mass = source.get("mass_source")
@@ -77,6 +81,8 @@ def companion_row(source, host, header):
     for field in ("metallicity", "age"):
         if source.get(f"{field}_note"):
             notes.append(f"{field.capitalize()} {source[f'{field}_note']}: {atmosphere['label']}, {atmosphere['url']}.")
+    if visual:
+        notes.append(f"Johnson V={visual[0]:.3f} from {visual[1]['method']}; absolute V uses no extinction correction.")
     if host["type"] != "pulsar" and astrometry.get("radial_velocity_kms") is None:
         notes.append(f"Position{' and motion are' if astrometry else ' is'} the unresolved system's: {astrometry.get('astrometry_ref') or host['compact']['position_source']}. No radial velocity is adopted.")
     elif astrometry.get("radial_velocity_kms") is None:
@@ -99,6 +105,7 @@ def companion_row(source, host, header):
         "mass_solar": number(source.get("mass_solar")),
         "luminosity_solar": number(luminosity),
         "radius_solar": number(source.get("radius_solar")),
+        "absolute_mag": number(round(visual[0] - 5 * math.log10(math.hypot(host["x_pc"], host["y_pc"], host["z_pc"]) / 10), 3)) if visual else "",
         "epoch": "2000.0",
         "notes": " ".join(notes),
         "constellation": host["constellation"],
@@ -305,7 +312,13 @@ def build():
     shared = ("constellation", "distance_pc", "distance_note", "astrometry")
     binaries = [{**{key: system[key] for key in shared}, **component} for system in massive["systems"] for component in system["components"]]
     single_stars = [*standalone["stars"], *json.loads(GALACTIC_CENTER.read_text())["stars"], *massive["stars"], *binaries, *hypervelocity["stars"], *solar_twins["stars"]]
-    rows = [sun, *(companion_row(source, compact[source["host"]], header) for source in companions),
+    # Only the detached Gaia systems' dark black holes and neutron stars leave the Gaia light to the star alone.
+    own_light = {source["host"] for source in json.loads(GAIA_COMPANIONS.read_text())["companions"]}
+
+    def visual(source):
+        ids = [name.removeprefix("Gaia DR3 ") for name in source.get("designations", []) if name.startswith("Gaia DR3 ")]
+        return stellar_visual_magnitude(ids[0]) if source["host"] in own_light and len(ids) == 1 else None
+    rows = [sun, *(companion_row(source, compact[source["host"]], header, visual(source)) for source in companions),
             *(standalone_row(source, header) for source in single_stars)]
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\n")

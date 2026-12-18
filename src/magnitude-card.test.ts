@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Star } from './catalog-model'
-import { magnitudeAxis, magnitudeBrightnessRatio, magnitudeCardAvailable, magnitudeNumber, magnitudePoints, NAKED_EYE_MAGNITUDE } from './magnitude-card'
+import { bandAbsoluteMagnitude, bandMagnitude, magnitudeAxis, magnitudeBrightnessRatio, magnitudeCardAvailable, magnitudeNumber, magnitudePoints, NAKED_EYE_MAGNITUDE } from './magnitude-card'
 
 const sun: Star = {
   id: 'sun', name: 'Sun', type: 'star', spectral_type: 'G2V', mass_solar: 1, radius_solar: 1, luminosity_solar: 1, temperature_k: 5772,
@@ -79,5 +79,43 @@ describe('individual visual magnitude comparisons', () => {
     expect(magnitudePoints('apparent', component, sun, sun).find(({ id }) => id === component.id)).toMatchObject({ value: 2, scope: 'Combined A+B' })
     expect(magnitudePoints('absolute', sirius, component, sun).find(({ id }) => id === component.id)).toMatchObject({ value: sun.absolute_mag, scope: 'Catalog A+B' })
     expect(magnitudeCardAvailable({ ...component, unresolved_photometry: undefined, catalog_sources: undefined })).toBe(false)
+  })
+
+  it('reads other bands from the Sun\'s reference values, infrared snapshots and system Johnson colors', () => {
+    expect(bandMagnitude(sun, 'K')?.value).toBe(-28.3)
+    expect(bandMagnitude(sun, 'R')).toBeNull()
+    expect(bandMagnitude(sun, 'V')?.value).toBe(-26.74)
+    const system: Star = { ...sirius, id: 'system-a', apparent_mag: null,
+      unresolved_photometry: { magnitude_v: 6.2, error_mag: null, scope: 'Combined A+B', source: 'Johnson photometry', source_url: null, johnson_magnitudes: { L: -1.7 } },
+    }
+    expect(bandMagnitude(system, 'L')).toMatchObject({ value: -1.7, scope: 'Combined A+B' })
+    const coldDwarf: Star = { ...sun, id: 'cold-dwarf', name: 'Cold dwarf', absolute_mag: null, apparent_mag: null, stellar_observations: {
+      infrared_photometry: { band: 'W2', instrument: 'WISE', wavelength_microns: 4.6, system: 'Vega', magnitude: 13.89, error_mag: 0.05,
+        observed_on: ['2010-05-04'], reference: 'Reference', source_url: '', scope: 'Scope' } } }
+    expect(magnitudeCardAvailable(coldDwarf)).toBe(true)
+    expect(bandMagnitude(coldDwarf, 'W2')?.value).toBe(13.89)
+  })
+
+  it('keeps the selected star\'s V on another band\'s scale and drops the V-only benchmarks', () => {
+    const red: Star = { ...sun, id: 'red', name: 'Red', apparent_mag: 11, unresolved_photometry: {
+      magnitude_v: 11, error_mag: null, scope: 'Combined', source: 'Johnson photometry', source_url: null, johnson_magnitudes: { L: 4 } } }
+    const points = magnitudePoints('apparent', red, sun, sun, undefined, undefined, 'L')
+    expect(points.find(({ selected }) => selected)?.value).toBe(4)
+    expect(points.find(({ reference }) => reference)).toMatchObject({ value: 11, name: 'V' })
+    expect(points.some(({ id }) => id === 'venus')).toBe(false)
+    expect(magnitudePoints('apparent', red, sun, sun).some(({ reference }) => reference)).toBe(false)
+  })
+
+  it('derives absolute magnitudes outside V from the apparent value and distance, with the Sun\'s published values', () => {
+    expect(bandAbsoluteMagnitude(sun, 'K')?.value).toBe(3.27)
+    expect(bandAbsoluteMagnitude(sun, 'V')?.value).toBe(4.83)
+    const system: Star = { ...sirius, id: 'system-a', x_pc: 100, y_pc: 0, z_pc: 0,
+      unresolved_photometry: { magnitude_v: 6.2, error_mag: null, scope: 'Combined A+B', source: 'Johnson photometry', source_url: null, johnson_magnitudes: { L: 4 } },
+    }
+    expect(bandAbsoluteMagnitude(system, 'L')).toMatchObject({ value: -1, scope: 'Combined A+B' })
+    expect(bandAbsoluteMagnitude({ ...system, x_pc: 0 }, 'L')).toBeNull()
+    const points = magnitudePoints('absolute', system, sun, sun, undefined, undefined, 'L')
+    expect(points.find(({ id }) => id === 'sun')?.value).toBe(3.26)
+    expect(points.some(({ reference }) => reference)).toBe(false)
   })
 })

@@ -75,6 +75,56 @@ function anyUpTo(card: HTMLElement, from: Element, matches: (element: Element) =
 }
 
 const scrollable = (overflow: string) => overflow === 'auto' || overflow === 'scroll'
+/** Fields and anything that handles the touch itself keep it. */
+const keepsTouch = (area: HTMLElement, target: Element) => Boolean(target.closest('input, select, textarea'))
+  || anyUpTo(area, target, (element) => getComputedStyle(element).touchAction === 'none')
+const scrollsSideways = (area: HTMLElement, target: Element) => anyUpTo(area, target, (element) =>
+  element.scrollWidth - element.clientWidth > 1 && scrollable(getComputedStyle(element).overflowX))
+
+/**
+ * Calls `onSwipe` with 1 for a swipe to the right across `area` and -1 for one to the left, once the finger
+ * lifts far or fast enough. Vertical scrolling, fields and sideways scrollers keep their own touches.
+ */
+export function initializeSideSwipe(area: HTMLElement, onSwipe: (direction: 1 | -1) => void, signal: AbortSignal): void {
+  let swipe: { x: number; y: number; target: Element; claimed: boolean; lastX: number; lastTime: number; speed: number } | undefined
+  area.addEventListener('touchstart', (event) => {
+    const touch = event.touches[0]!
+    swipe = event.touches.length === 1 && event.target instanceof Element
+      ? { x: touch.clientX, y: touch.clientY, target: event.target, claimed: false, lastX: touch.clientX, lastTime: event.timeStamp, speed: 0 }
+      : undefined
+  }, { passive: true, signal })
+  area.addEventListener('touchmove', (event) => {
+    if (!swipe) return
+    const touch = event.touches[0]!
+    const dx = touch.clientX - swipe.x
+    const dy = touch.clientY - swipe.y
+    if (!swipe.claimed) {
+      if (Math.hypot(dx, dy) < 4) return
+      if (!event.cancelable || Math.abs(dx) <= Math.abs(dy) * AXIS_BIAS || keepsTouch(area, swipe.target) || scrollsSideways(area, swipe.target)) {
+        swipe = undefined
+        return
+      }
+      swipe.claimed = true
+    }
+    event.preventDefault()
+    if (event.timeStamp > swipe.lastTime) {
+      swipe.speed = (touch.clientX - swipe.lastX) / (event.timeStamp - swipe.lastTime)
+      swipe.lastX = touch.clientX
+      swipe.lastTime = event.timeStamp
+    }
+  }, { passive: false, signal })
+  area.addEventListener('touchend', (event) => {
+    const active = swipe
+    swipe = undefined
+    if (!active?.claimed || event.touches.length) return
+    const dx = event.changedTouches[0]!.clientX - active.x
+    const direction = dx < 0 ? -1 : 1
+    const speed = event.timeStamp - active.lastTime > IDLE_MS ? 0 : active.speed * direction
+    if (speed <= RETURN_SPEED) return
+    if (Math.abs(dx) >= COMMIT_DISTANCE_PX || (speed >= FLICK_SPEED && Math.abs(dx) >= FLICK_DISTANCE_PX)) onSwipe(direction)
+  }, { passive: true, signal })
+  area.addEventListener('touchcancel', () => { swipe = undefined }, { passive: true, signal })
+}
 
 const headingParts = (card: HTMLElement) => [...card.querySelector(':scope > .panel-heading')!.children] as HTMLElement[]
 const bodyParts = (card: HTMLElement) => ([...card.children] as HTMLElement[]).filter((child) => !child.matches('.panel-heading'))
@@ -246,9 +296,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     }
     if (sideways) {
       if (card === selectedCard && !objectDetails.open) return undefined
-      const scrollsSideways = anyUpTo(card, target, (element) =>
-        element.scrollWidth - element.clientWidth > 1 && scrollable(getComputedStyle(element).overflowX))
-      return scrollsSideways ? undefined : 'step'
+      return scrollsSideways(card, target) ? undefined : 'step'
     }
     return dy > 0 && !anyUpTo(card, target, (element) => element.scrollTop > 0) ? 'close' : undefined
   }

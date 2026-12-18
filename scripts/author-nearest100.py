@@ -288,7 +288,8 @@ def apply_reviewed_and_gaia_physical(row, reviewed, gaia, fields=None):
         if photometry:
             distance = math.sqrt(sum(float(row[key]) ** 2 for key in ("x_pc", "y_pc", "z_pc")))
             row["absolute_mag"] = f"{photometry['johnson_v'] - 5 * math.log10(distance / 10):.6f}"
-            row["notes"] = row["notes"].replace("Component-resolved Johnson V not independently established; multi-star system V withheld.", "")
+            for missing in ("Component-resolved Johnson V not independently established; multi-star system V withheld.", "Johnson V unknown in source; no G/IR substitution."):
+                row["notes"] = row["notes"].replace(missing, "")
             row["notes"] += f" Component-resolved Johnson V={photometry['johnson_v']} from {photometry['reference']}; absolute V uses the adopted distance."
             if fields is not None:
                 fields["absolute_mag"] = field_source("derived", photometry["reference"], json.dumps(photometry, sort_keys=True))

@@ -1,0 +1,2 @@
+-- https://simbad.idia.ac.za/simbad/sim-tap/sync, 2026-12-18
+SELECT i.id AS query_id, b.main_id, f.flux, f.flux_err, f.bibcode, f.qual FROM ident AS i JOIN basic AS b ON b.oid=i.oidref LEFT JOIN flux AS f ON f.oidref=b.oid AND f.filter='V' WHERE i.id IN ('NAME Teegarden''s Star','HD 173739','HD 173740','HD   1326','HD   1326B','SCR J1845-6357','G   9-38A','G   9-38B','G 175-34')

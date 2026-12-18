@@ -12,7 +12,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'A clue to nearby stars', text: 'In 1718, Edmond Halley noticed that Sirius and Arcturus had moved from their positions in ancient records. A large proper motion usually means a star is close to us, which is how astronomers have found many nearby stars.' },
     ],
     deeper: 'Catalogs give two parts: μα* along RA and μδ along Dec, in milliarcseconds per year (mas/yr). The RA part usually already includes the cos δ factor. Combine this with distance for the speed across the sky: v = 4.74 μ d, with μ in arcseconds per year, d in parsecs, and v in km/s.',
-    tools: ['motion', 'list:proper-motion'],
+    tools: ['motion', 'list:proper-motion', 'paint:proper-motion'],
     related: ['transverse-velocity', 'radial-velocity', 'space-velocity', 'epoch', 'gaia'],
   },
   'radial-velocity': {
@@ -43,7 +43,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Families on the move', text: 'Stars born together keep moving in similar directions for a long time. That allows astronomers to trace “moving groups” back to their birthplaces, long after the group has spread out. Stars moving unusually fast often come from the older halo of the galaxy, or were flung out of a binary.' },
     ],
     deeper: 'It is usually given as U, V and W, or as X, Y and Z, in km/s, relative to the Sun. U points toward the galactic center, V along the Sun’s orbit, and W toward the galactic north pole. Motion relative to the Sun’s neighbors is called peculiar velocity. The Sun’s own is about 13–20 km/s.',
-    tools: ['graph:motion-direction', 'paint:motion-direction', 'list:encounters', 'motion'],
+    tools: ['graph:motion-direction', 'paint:motion-direction', 'paint:space-speed', 'paint:co-moving', 'list:encounters', 'motion'],
     related: ['proper-motion', 'radial-velocity', 'galactic-coordinates', 'milky-way'],
   },
   'orbital-period': {

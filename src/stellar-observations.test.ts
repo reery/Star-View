@@ -97,7 +97,8 @@ describe('scoped WISE 0855-0714 observations', () => {
       vx_kms: null, vy_kms: null, vz_kms: null })
     expect(wise.raw_astrometry).toEqual(before.raw_astrometry)
     expect(wise.radial_velocity_observation).toBeUndefined()
-    expect(magnitudeCardAvailable(wise)).toBe(false)
+    // The card opens on the W2 snapshot; V stays unavailable.
+    expect(magnitudeCardAvailable(wise)).toBe(true)
     expect(massProperties(wise)).toMatchObject({ mass: null, gravity: null, kilograms: null })
     for (const frame of ['solar', 'galactic'] as const) expect(displayMotionForStar(wise, frame)?.mode).toBe('transverse')
     expect(missingCatalogMeasurements(before, wise)).toEqual([])
