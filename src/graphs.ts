@@ -9,6 +9,7 @@ import { luminosityRows, mkPoint, whiteDwarfClassification, whiteDwarfFamilies }
 import { FILTER_CATEGORIES, filterKeyForObject, type FilterKey } from './object-filter'
 import { superscript } from './planet-value'
 import { svgNode } from './spectral-chart'
+import { spaceSpeed } from './star-paint'
 import type { StarSystem } from './star-systems'
 import { knownMass } from './stellar-mass'
 
@@ -470,6 +471,16 @@ function radialVelocityHistogram(context: GraphContext): Node[] {
   if (!(chart instanceof Element && chart.classList.contains('graph-histogram'))) return [chart!, ...missing]
   // The sign convention leads the line with the missing count.
   return [chart, hint([`Negative: moving toward ${referenceName}, positive: moving away`, ...missing.map(({ textContent }) => textContent)].join(' · '))]
+}
+
+// Measured from the local standard of rest, so a star keeps its speed as it passes the Sun; the frame leads the line with the missing count.
+function spaceSpeedHistogram(context: GraphContext): Node[] {
+  // A log axis, as in the paint, keeps the few runaway pulsars from flattening the disk stars into one bar.
+  const [chart, ...missing] = propertyHistogram(context, (star) => logValue(spaceSpeed(star)), 'a full space motion', {
+    label: logRange('km/s'), ticks: logTicks, tickLabels: logTickLabels, markers: sunMarker(logValue(context.sun && spaceSpeed(context.sun))),
+  })
+  if (!(chart instanceof Element && chart.classList.contains('graph-histogram'))) return [chart!, ...missing]
+  return [chart, hint(['Relative to the local standard of rest, the average motion of the stars around the Sun', ...missing.map(({ textContent }) => textContent)].join(' · '))]
 }
 
 const RADIANS = Math.PI / 180
@@ -951,6 +962,7 @@ export const topics: GraphTopic[] = [
     { id: 'distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Distance', icon: ChartColumn, scalable: true, binned: true, render: distanceHistogram },
     { id: 'motion', title: ({ referenceName }) => `Motion relative to ${referenceName}`, short: 'Motion', icon: ChartBar, render: motionBars },
     { id: 'radial-velocity', glossaryTerm: 'radial-velocity', title: 'Radial velocity (km/s)', icon: ChartColumn, binned: true, render: radialVelocityHistogram },
+    { id: 'space-speed', glossaryTerm: 'space-velocity', title: 'Speed through space (km/s)', icon: ChartColumn, binned: true, render: spaceSpeedHistogram },
     { id: 'motion-direction', glossaryTerm: 'space-velocity', title: 'Direction of motion', icon: Globe, globe: true, render: directionGlobe },
     { id: 'multiplicity', glossaryTerm: 'binary', title: 'Multiplicity', icon: ChartBar, render: multiplicityBars },
     { id: 'planet-hosts', title: 'Known planet hosts', icon: ChartBar, render: planetHostBars },

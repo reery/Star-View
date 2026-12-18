@@ -1,6 +1,6 @@
 # Galaxy Info images
 
-Retrieved and reviewed on 2026-11-15; the thirteen dwarf galaxy images were added on 2026-11-16. Eighteen images for the articles in `src/data/galaxy-info.json`, 626 KB in total. They load only when a visitor opens that galaxy’s Info, so they add nothing to startup.
+Retrieved and reviewed on 2026-11-15; the thirteen dwarf galaxy images were added on 2026-11-16. The first eighteen images total 626 KB. Fifteen more were added on 2026-12-18 (405,370 bytes). They load only when a visitor opens that galaxy’s Info, so they add nothing to startup.
 
 ## Delivery
 
@@ -28,3 +28,9 @@ The dwarf galaxy images were resized and encoded with macOS `sips`, quality step
 | `messier-110.avif` | ESA/Hubble & NASA, L. Ferrarese et al. | 1280 × 960 → 600 × 450 | 41,459 | [ESA/Hubble: potw1937a](https://esahubble.org/images/potw1937a/) | CC BY 4.0 |
 | `ngc-185.avif` | NASA, ESA, A. Ferguson (University of Edinburgh); processing G. Kober (NASA/CUA) | 1280 × 1283 Commons rendition → 480 × 481 | 43,294 | [Wikimedia Commons: Caldwell 18](https://commons.wikimedia.org/wiki/File:Caldwell_18_(50289818793).jpg) | CC BY 2.0 |
 | `ngc-147.avif` | NASA, ESA, A. Ferguson (University of Edinburgh); processing G. Kober (NASA/CUA) | 1280 × 1183 Commons rendition → 480 × 443 | 44,591 | [Wikimedia Commons: Caldwell 17](https://commons.wikimedia.org/wiki/File:Caldwell_17_(50290241446).jpg) | CC BY 2.0 |
+
+## Nearby galaxies added on 2026-12-18
+
+The image entries in `src/data/galaxy-info.json` carry the full credits, source URLs and dimensions. Eleven ESO and ESA/Hubble screen renditions (CC BY 4.0) and three 800 px DESI Legacy Imaging Surveys DR10 fields were resized to 600 px wide with sips, encoded as AVIF at or below 45 KB each. NGC 1569 is a 720 × 600 crop around the galaxy from a 1500 × 1342 [Wikimedia Commons image](https://commons.wikimedia.org/wiki/File:Starburst_(Dwarf)_Galaxy_NGC_1569.jpg) by Ngc1535 (CC BY-SA 4.0), resized to 600 × 500 (19,576 bytes). The survey fields show the sky around the galaxies, including foreground and background objects.
+
+The fields for Leo T, Segue 1 and Reticulum II use the [Legacy Surveys viewer](https://www.legacysurvey.org/viewer/) by Dustin Lang. See the [Legacy Surveys acknowledgments](https://www.legacysurvey.org/acknowledgment/). The image source URLs include the center, scale and data release.

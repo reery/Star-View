@@ -257,9 +257,9 @@ export interface GalaxyDetails {
   distance_error_pc: number
   distance_method: string
   distance_source: GalaxySource
-  /** Isophotal diameter; for the Milky Way a published value, otherwise the apparent size at the adopted distance. */
+  /** Optical or half-light diameter; for the Milky Way a published value, otherwise the apparent size at the adopted distance. */
   diameter_pc: number
-  /** Major and minor isophotal axes on the sky; null for the Milky Way, which surrounds us. */
+  /** Major and minor apparent axes on the sky; null for the Milky Way, which surrounds us. */
   angular_size_deg: [number, number] | null
   size_source: GalaxySource
   /** Rough published star count range; null where none is published. */
@@ -271,6 +271,21 @@ export interface GalaxyDetails {
   radial_velocity_kms: number | null
   radial_velocity_error_kms: number | null
   radial_velocity_source: GalaxySource | null
+  half_light_diameter?: true
+  black_hole_mass?: GalaxyDetails['total_mass']
+  /** Integrated and stellar-population measurements, from the Local Volume Database unless the source says otherwise. */
+  population?: {
+    absolute_v: number
+    error_v: number | null
+    half_light_radius_pc?: number
+    surface_brightness_v?: number
+    hi_mass_solar?: number
+    feh?: number
+    feh_error?: number
+    source: GalaxySource
+  }
+  /** Approximate orientation of the modelled disk, including the dust disk of Centaurus A. */
+  disk?: { position_angle_deg: number; inclination_deg: number }
   /** Model radius: the drawn disk and the sky area that selects the galaxy. */
   model_radius_pc: number
   palette: { real: string; exaggerated: string }

@@ -1194,27 +1194,46 @@ function createHalfResolutionComposite(target: WebGLRenderTarget) {
 }
 
 /** Instanced quads with per-puff attributes; `update` uploads the first `count` puffs packed into `buffers`. */
-export function puffInstances(capacity: number | PuffInstances) {
+// Growable instances start this small: a distant source draws only its coarsest puffs.
+const FIRST_PUFFS = 256
+
+/** Instanced puffs. With `grow`, room for them is made by `reserve` as the view needs it, up to the capacity. */
+export function puffInstances(capacity: number | PuffInstances, grow = false) {
   const geometry = new InstancedBufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3))
   geometry.setIndex([0, 1, 2, 0, 2, 3])
-  const buffers = typeof capacity === 'number' ? {
-    centers: new Float32Array(capacity * 3),
-    shapes: new Float32Array(capacity * 4),
-    realColors: new Float32Array(capacity * 3),
-    vividColors: new Float32Array(capacity * 3),
-  } : capacity
-  const attributes = [
-    ['puffCenter', new InstancedBufferAttribute(buffers.centers, 3)],
-    ['puffShape', new InstancedBufferAttribute(buffers.shapes, 4)],
-    ['puffRealColor', new InstancedBufferAttribute(buffers.realColors, 3)],
-    ['puffVividColor', new InstancedBufferAttribute(buffers.vividColors, 3)],
-  ] as const
-  for (const [name, attribute] of attributes) geometry.setAttribute(name, attribute)
+  const allocate = (size: number) => ({
+    centers: new Float32Array(size * 3),
+    shapes: new Float32Array(size * 4),
+    realColors: new Float32Array(size * 3),
+    vividColors: new Float32Array(size * 3),
+  })
+  const most = typeof capacity === 'number' ? capacity : capacity.count
+  const buffers = typeof capacity === 'number' ? allocate(grow ? Math.min(capacity, FIRST_PUFFS) : capacity) : capacity
+  const attach = () => {
+    const attributes = [
+      ['puffCenter', new InstancedBufferAttribute(buffers.centers, 3)],
+      ['puffShape', new InstancedBufferAttribute(buffers.shapes, 4)],
+      ['puffRealColor', new InstancedBufferAttribute(buffers.realColors, 3)],
+      ['puffVividColor', new InstancedBufferAttribute(buffers.vividColors, 3)],
+    ] as const
+    for (const [name, attribute] of attributes) geometry.setAttribute(name, attribute)
+    return attributes
+  }
+  let attributes = attach()
   geometry.instanceCount = 0
   return {
     geometry,
     buffers,
+    /** Makes room for `count` puffs, growing fourfold at a time. */
+    reserve(count: number): void {
+      const held = buffers.centers.length / 3
+      if (count <= held) return
+      Object.assign(buffers, allocate(Math.min(most, Math.max(count, 4 * held))))
+      // Frees the smaller GPU buffers; the larger ones upload with the next drawing.
+      geometry.dispose()
+      attributes = attach()
+    },
     update(count: number): number {
       geometry.instanceCount = count
       if (count === 0) return count
@@ -1235,7 +1254,7 @@ export function createPuffLayer(
 ): NebulaLayer {
   // Only nebulae with absorbing dust and their reflections need independent draw order.
   const sortable = (source: PuffSource) => halfResolution && (!!source.dust || source.screenIndex !== undefined)
-  const gas = puffInstances(sources.reduce((sum, source) => sum + (sortable(source) ? 0 : source.count), 0))
+  const gas = puffInstances(sources.reduce((sum, source) => sum + (sortable(source) ? 0 : source.count), 0), true)
   const volumes = frames && nebulaVolumeTextures()
   const uniforms = {
     volumeMap: { value: volumes?.volumeMap },
@@ -1587,6 +1606,7 @@ export function createPuffLayer(
       orderedCount += separate.instances.update(packNebulaInstances(batch, separate.instances.buffers))
       return []
     })
+    gas.reserve(drawn.reduce((sum, { count }) => sum + count, 0))
     const count = gas.update(packNebulaInstances(drawn, gas.buffers))
     if (offscreen) puffs.visible = count > 0
     mesh.visible = count + orderedCount > 0 && bandWeight > 0

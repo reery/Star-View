@@ -43,7 +43,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Families on the move', text: 'Stars born together keep moving in similar directions for a long time. That allows astronomers to trace “moving groups” back to their birthplaces, long after the group has spread out. Stars moving unusually fast often come from the older halo of the galaxy, or were flung out of a binary.' },
     ],
     deeper: 'It is usually given as U, V and W, or as X, Y and Z, in km/s, relative to the Sun. U points toward the galactic center, V along the Sun’s orbit, and W toward the galactic north pole. Motion relative to the Sun’s neighbors is called peculiar velocity. The Sun’s own is about 13–20 km/s.',
-    tools: ['graph:motion-direction', 'paint:motion-direction', 'paint:space-speed', 'paint:co-moving', 'list:encounters', 'motion'],
+    tools: ['graph:space-speed', 'graph:motion-direction', 'paint:motion-direction', 'paint:space-speed', 'paint:co-moving', 'list:encounters', 'motion'],
     related: ['proper-motion', 'radial-velocity', 'galactic-coordinates', 'milky-way'],
   },
   'orbital-period': {

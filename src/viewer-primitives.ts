@@ -94,15 +94,18 @@ export function starCoreWhiteStrength(star: Pick<Star, 'type' | 'temperature_k' 
   return 0.4 + 0.6 * (temperature - 4000) / 1000
 }
 
-/** Far enough to see the Milky Way, the Andromeda Galaxy and the Triangulum Galaxy together. */
-const LOCAL_GROUP_REACH_PC = 4_000_000 / LIGHT_YEARS_PER_PARSEC
+/** Width in device pixels from which a galaxy's model is drawn in full; a narrower galaxy is ringed so it can be found. */
+export const GALAXY_RING_PX = 12
+
+/** Enough room for the M81 group and Centaurus A beyond the Local Group. */
+const GALAXY_REACH_PC = 18_000_000 / LIGHT_YEARS_PER_PARSEC
 
 /**
  * The farthest orbit distance. Zoom-out reach follows the object visibility distance, reaching its full 181,000 ly at
- * 1,000 ly; with galaxies shown and no distance limit, it reaches across the Local Group.
+ * 1,000 ly; with galaxies shown and no distance limit, it reaches past the neighbouring galaxy groups.
  */
 export function maxOrbitDistancePc(objectDistanceLimitLy: number, galaxies = false): number {
-  if (galaxies && objectDistanceLimitLy === Infinity) return LOCAL_GROUP_REACH_PC
+  if (galaxies && objectDistanceLimitLy === Infinity) return GALAXY_REACH_PC
   return Math.min(objectDistanceLimitLy, 1000) * 181 / LIGHT_YEARS_PER_PARSEC
 }
 

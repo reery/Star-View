@@ -48,6 +48,10 @@ const SERSIC_1_8 = [[0.12, 3.682], [0.487, 2.694], [1.491, 0.602]] as const // N
 const DE_VAUCOULEURS = [[0.048, 25.485], [0.161, 8.652], [0.48, 2.325], [1.364, 0.387], [3.861, 0.03]] as const // M32 (Gil de Paz et al. 2005)
 
 const DWARFS: Record<string, DwarfDetails> = {
+  'segue-1': { blue: .16 },
+  'reticulum-ii': { blue: .32 },
+  // A younger, colder population inside the diffuse old body (MUSE-Faint).
+  'leo-t': { blue: .25, bodies: [{ kind: 'young', at: [0, 0], size: 78, ellipticity: .12, angle: 121, light: .68 }] },
   // A prolate body whose eastern end is the far one, inclined 43° (del Pino et al. 2021). The cluster M54 sits in
   // its core. Its millisecond pulsars explain part of the Fermi bubbles' cocoon (Crocker et al. 2022).
   'sagittarius-dwarf-galaxy': {
@@ -210,7 +214,7 @@ export function dwarfAppearance(source: DwarfSource): DiskAppearance {
       oldVivid: { value: rgb(palette.exaggerated) },
       pointPlace: { value: pad(points.map(({ at, radius }) => new Vector4(at[0] / 1000, at[1] / 1000, at[2] / 1000, radius / 1000)), MAX_POINTS, new Vector4(0, 0, 0, 1)) },
       pointLight: { value: pad(points.map(({ visible = 0, radio = 0, xray: hot = 0 }) => new Vector3(visible, radio, hot)), MAX_POINTS, new Vector3()) },
-      diffuse: { value: new Vector3(xray, gamma, 0) },
+      diffuse: { value: new Vector3(xray, gamma, source.id === 'leo-t' ? .26 : 0) },
       ...(dusty && {
         cloudPlace: { value: pad(clouds.map(([east, north, radius, amount]) => new Vector4(east / 1000, north / 1000, radius / 1000, amount)), MAX_CLOUDS, new Vector4(0, 0, 1, 0)) },
         cloudReach: { value: new Vector4(middle[0] / 1000, middle[1] / 1000, 0, reach / 1000) },
@@ -318,7 +322,7 @@ export function dwarfAppearance(source: DwarfSource): DiskAppearance {
       } else {
         float glow = stars.x + stars.y;
         if (farIR) glow = .55 * dust + .25 * gas;
-        if (radio) glow = .5 * gas + .12 * dust;
+        if (radio) glow = .5 * gas + .12 * dust + diffuse.z * edge * all.y;
         if (xray) glow = diffuse.x * edge * (all.x + all.y);
         if (gamma) glow = diffuse.y * edge * (all.x + all.y);
         light = glow * longColor + (stars.z + spot) * shortColor;

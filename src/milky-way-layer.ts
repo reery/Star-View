@@ -1,5 +1,5 @@
-import { BackSide, BoxGeometry, Color, Group, LinearFilter, Mesh, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Texture, Vector2, type Camera, type WebGLRenderer } from 'three'
-import { LIGHT_YEARS_PER_PARSEC, type StarColorMode } from './astronomy'
+import { BackSide, BoxGeometry, Color, Group, LinearFilter, Mesh, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Texture, Vector2, Vector3, type Camera, type WebGLRenderer } from 'three'
+import { galacticToWorld, LIGHT_YEARS_PER_PARSEC, type StarColorMode } from './astronomy'
 import type { GalaxyLayer } from './galaxy-layer'
 import type { Star } from './catalog-model'
 import type { StarStyle } from './star-appearance'
@@ -63,6 +63,24 @@ export const GALAXY_LABEL_PRIORITY_PC = Math.sqrt(GALAXY_FADE_PC[0] * GALAXY_FAD
 export function distanceFade(distancePc: number, [start, end]: readonly [number, number]): number {
   const t = Math.min(1, Math.max(0, Math.log(distancePc / start) / Math.log(end / start)))
   return t * t * (3 - 2 * t)
+}
+
+/** The panorama's brightness under magnification: past the telescope's 4× its stars swell faster than 1/zoom dims them. */
+const zoomFade = (zoom: number) => zoom <= 4 ? 1 / zoom : 4 / zoom ** 2
+
+// Near the Sun the panorama stands in for the other galaxies. It shows those wider than about 2.5°,
+// the Magellanic Clouds and Andromeda. Their models make up only the light magnification takes from it.
+const PHOTOGRAPHED_RAD = 2.5 * Math.PI / 180
+// The Sagittarius dwarf, some 30° across behind the bulge, keeps no model there: its stars would swell into blobs.
+const SURROUNDING_RAD = 20 * Math.PI / 180
+// Its 4′ pixels blur the smaller ones to faint smudges. Their models fade in from a few pixels on screen.
+const RESOLVED_PX: [number, number] = [3, 9]
+
+/** How much of a galaxy's model shows near the Sun, where the panorama cannot resolve it or magnification dims it. */
+export function resolvedShare(radiusPc: number, distancePc: number, pixelsPerRadian: number, zoom: number): number {
+  const width = 2 * radiusPc / distancePc
+  if (width > SURROUNDING_RAD) return 0
+  return width < PHOTOGRAPHED_RAD ? distanceFade(width * pixelsPerRadian, RESOLVED_PX) : 1 - zoomFade(zoom)
 }
 
 const saturationForMode = (mode: StarColorMode) => mode === 'exaggerated' ? 1.3 : 1
@@ -211,8 +229,16 @@ export function createMilkyWayLayer(
       uniform vec3 bandLong;
       varying vec3 worldDirection;
       #include <common>
+      // The photograph is turned 3.8° against the catalog sky and sits 4′ north of it.
+      // Fitted to 1,500 naked-eye stars, to within one of its 4′ pixels.
+      const mat3 photoAlignment = mat3(
+        0.9979764, 0.0305487, 0.0557671,
+        -0.0295325, 0.9993840, -0.0189570,
+        -0.0563119, 0.0172717, 0.9982638
+      );
       void main() {
-        vec2 uv = equirectUv(normalize(worldDirection));
+        vec3 direction = normalize(worldDirection);
+        vec2 uv = equirectUv(direction);
         if (bandMix > 0.5) {
           vec2 surveys = texture2D(bandMap, uv).rg;
           vec3 bandColor = (surveys.r * bandLong + surveys.g * bandShort) * intensity * ${BAND_PANORAMA_GAIN.toFixed(1)};
@@ -221,6 +247,7 @@ export function createMilkyWayLayer(
           gl_FragColor *= distanceOpacity;
           return;
         }
+        uv = equirectUv(photoAlignment * direction) + vec2(0.0, 0.000443);
         vec3 panorama = texture2D(map, uv).rgb;
         // Reduce tiny star peaks without blurring the broad dust lanes.
         vec3 nearby = 0.25 * (
@@ -264,6 +291,10 @@ export function createMilkyWayLayer(
   let style: MilkyWayStyle = 'detailed'
   let galaxy: GalaxyLayer | null = null
   let galaxyRequested = false
+  // Whether a galaxy in view needs its model near the Sun, checked until the models are built.
+  let resolvable = false
+  const galaxyCenters = galaxies.flatMap((star) => star.galaxy ? [{ center: galacticToWorld(star), radius: star.galaxy.model_radius_pc }] : [])
+  const cameraPosition = new Vector3(), point = new Vector3()
   let band: WavelengthBandId = 'visible'
   let bandRequested: Promise<Texture> | undefined
 
@@ -296,8 +327,9 @@ export function createMilkyWayLayer(
     updateMeshVisibility()
     const opacity = visible ? share * gain : 0
     const home = style === 'basic' && visible ? distanceFade(sunDistance, GALAXY_FADE_PC) * gain : opacity
-    if (galaxy) galaxy.setOpacity(home, opacity)
-    else if (visible && (share > 0 || sunDistance > GALAXY_LOAD_PC) && !galaxyRequested) {
+    // Models the panorama cannot resolve keep their brightness under magnification: they have no stars to swell.
+    if (galaxy) galaxy.setOpacity(home, opacity, visible ? (1 - share) * exposure ** 0.25 : 0)
+    else if (visible && (share > 0 || sunDistance > GALAXY_LOAD_PC || resolvable) && !galaxyRequested) {
       galaxyRequested = true
       const requested = style
       Promise.all([import('./galaxy-layer'), MILKY_WAY_VERSIONS[requested]()]).then(([{ createGalaxyLayer }, { createMilkyWay }]) => {
@@ -319,8 +351,7 @@ export function createMilkyWayLayer(
 
   function updateBrightness(): void {
     // The wide glow outlasts the faint stars: it stays visible some 20 ly from a supergiant, and only a sun close by hides it.
-    // Past the telescope's 4× the photo's stars swell faster than 1/zoom dims them, so it fades with the zoom's square.
-    const next = exposure ** 0.25 / (magnification <= 4 ? magnification : magnification ** 2 / 4)
+    const next = exposure ** 0.25 * zoomFade(magnification)
     if (next === gain) return
     gain = next
     updateGalaxy()
@@ -415,6 +446,19 @@ export function createMilkyWayLayer(
       updateGalaxy()
     },
     update(camera) {
+      if (!galaxy && visible) {
+        const pixelsPerRadian = camera.projectionMatrix.elements[5]! * viewportHeight / 2
+        cameraPosition.setFromMatrixPosition(camera.matrixWorld)
+        const next = galaxyCenters.some(({ center, radius }) => {
+          point.copy(center).project(camera)
+          return Math.abs(point.x) < 1 && Math.abs(point.y) < 1 && point.z < 1
+            && resolvedShare(radius, center.distanceTo(cameraPosition), pixelsPerRadian, magnification) > 0
+        })
+        if (next !== resolvable) {
+          resolvable = next
+          updateGalaxy()
+        }
+      }
       galaxy?.update(camera)
     },
     renderOffscreen(renderer, camera) {

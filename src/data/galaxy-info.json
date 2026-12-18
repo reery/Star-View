@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-18",
+  "reviewedAt": "2026-12-18",
   "articles": {
     "milky-way": {
       "name": "Milky Way",
@@ -731,6 +731,636 @@
           "id": "2",
           "title": "Where did the gas go?",
           "text": "Its last significant burst of star formation took place around 3 billion years ago. Its stars differ in metallicity, so earlier generations enriched its gas, yet no neutral hydrogen has been found, and the limit on its gas is far below what its aging stars should have returned."
+        }
+      ]
+    },
+    "barnards-galaxy": {
+      "name": "Barnard’s Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6822",
+      "introduction": "is a dwarf irregular galaxy in Sagittarius where hot stars have blown a giant bubble in the gas around them. Also called NGC 6822, it lies roughly 1.9 million light-years away by one estimate from its red giant stars.",
+      "image": {
+        "width": 600,
+        "height": 543,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Barnard's Galaxy | ESO",
+          "url": "https://www.eso.org/public/images/eso0938a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "barnards-galaxy.avif",
+        "alt": "A pale bar of stars with a string of red nebulae and a hollow pink ring above it.",
+        "caption": "ESO · Barnard’s Galaxy in visible light and hydrogen emission"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A ring seen through a bubble",
+          "text": "A group of massive stars sits inside the ring. As the stars shed material, it ploughs into the gas around them, sweeping it into a glowing shell. Our line of sight crosses more of the shell at the edge than in the middle, so the rim stands out.",
+          "source": {
+            "title": "Barnard's Galaxy | ESO",
+            "url": "https://www.eso.org/public/images/eso0938a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "From Barnard to Hubble",
+          "text": "Edward Emerson Barnard spotted the galaxy in 1884. Four decades later, Edwin Hubble turned the 100-inch telescope on Mount Wilson toward the same patch of sky. His 1925 investigation was the first detailed photographic study of the galaxy that now bears Barnard’s name.",
+          "source": {
+            "title": "NASA Science",
+            "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-57/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Two ways to measure a neighbour",
+          "text": "Higgs and colleagues looked for the point where the brightest red giants abruptly run out. That boundary in the stars’ brightnesses put Barnard’s Galaxy about 570,000 parsecs away. That puts the galaxy well beyond the Milky Way’s bright disk, even though we see it in the same direction as a dense field of our own stars.",
+          "source": {
+            "title": "Two ways to measure a neighbour · arXiv 2101.03189",
+            "url": "https://arxiv.org/abs/2101.03189"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A shorter route by the stars",
+          "text": "Cepheid variables give a shorter distance, about 1.5 million light-years. Their rhythm reveals how much light they put out. Astronomers measured the stars in several colours to work out how much dust dims each one before comparing its true brightness with the light that reaches us.",
+          "source": {
+            "title": "A shorter route by the stars · arXiv 1409.6830",
+            "url": "https://arxiv.org/abs/1409.6830"
+          }
+        }
+      ]
+    },
+    "ic-10": {
+      "name": "IC 10",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_10",
+      "introduction": "is the nearest known starburst galaxy, a dwarf making stars at a furious pace. It lies about 2.5 million light-years away in Cassiopeia, behind a crowded stretch of the Milky Way.",
+      "image": {
+        "width": 600,
+        "height": 337,
+        "credit": "NASA, ESA and F. Bauer. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Spiral, elliptical, irregular | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1924a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ic-10.avif",
+        "alt": "Blue groups of stars shine through streaks of dark dust across a mottled brown field.",
+        "caption": "NASA, ESA and F. Bauer · Hubble view of IC 10"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hidden in a busy sky",
+          "text": "Lewis Swift discovered IC 10 in 1887. Even though it is one of our neighbours, the galaxy is easy to miss. Stars in the Milky Way crowd the foreground, and dust between them absorbs some of the light on its way here.",
+          "source": {
+            "title": "Spiral, elliptical, irregular | ESA/Hubble",
+            "url": "https://esahubble.org/images/potw1924a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A burst without spiral arms",
+          "text": "In a spiral galaxy, the arms give the eye a path to follow from one group of young stars to the next. IC 10 has no such orderly pattern. Its scattered patches of intense star formation give this irregular galaxy a second description, a starburst.",
+          "source": {
+            "title": "NASA Science",
+            "url": "https://science.nasa.gov/missions/hubble/hubble-captures-elusive-irregular-galaxy/"
+          }
+        }
+      ]
+    },
+    "ic-1613": {
+      "name": "IC 1613",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_1613",
+      "introduction": "is a dwarf irregular galaxy in Cetus with so little dust that astronomers can use its stars to measure cosmic distances with unusual clarity. It lies about 2.4 million light-years away.",
+      "image": {
+        "width": 600,
+        "height": 408,
+        "credit": "ESO Acknowledgement: VST/Omegacam Local Group Survey. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The dwarf galaxy IC 1613 | ESO",
+          "url": "https://www.eso.org/public/images/eso1603a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ic-1613.avif",
+        "alt": "A loose scattering of blue stars with red wisps of gas toward one side.",
+        "caption": "ESO · IC 1613 through the VLT Survey Telescope"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two kinds of clock",
+          "text": "Both Cepheid variables and RR Lyrae stars swell and shrink in IC 1613. The length of each cycle helps astronomers work out how bright the star really is. Comparing that with its brightness from Earth gives a distance. Dust can make a star look farther away, but here very little gets in the way.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso1603/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "When a glow became stars",
+          "text": "Max Wolf found a faint patch of light in 1906. In 1928 Walter Baade used the 2.5-metre telescope on Mount Wilson to pick out individual stars in it. That was a crucial step toward recognising a separate galaxy beyond the Milky Way.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso1603/"
+          }
+        }
+      ]
+    },
+    "wlm": {
+      "name": "Wolf–Lundmark–Melotte",
+      "wikipedia": "https://en.wikipedia.org/wiki/Wolf–Lundmark–Melotte",
+      "introduction": "is a dwarf irregular galaxy in Cetus, about 3.2 million light-years away. Known as WLM, it is so isolated that it may have spent its entire life without a close encounter with another galaxy.",
+      "image": {
+        "width": 600,
+        "height": 445,
+        "credit": "ESO Acknowledgement: VST/Omegacam Local Group Survey. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The WLM galaxy on the edge of the Local Group | ESO",
+          "url": "https://www.eso.org/public/images/eso1610a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "wlm.avif",
+        "alt": "An elongated haze of blue and white stars with pink knots along one side.",
+        "caption": "ESO · WLM at the edge of the Local Group"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three names for one faint glow",
+          "text": "Max Wolf discovered the object in 1909. About fifteen years later, Knut Lundmark and Philibert Jacques Melotte identified it as a galaxy. Their three surnames, in that order, give WLM one of the more unusual names in the Local Group.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso1610/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "An old halo around a young heart",
+          "text": "In 1996 astronomers found a halo of very old stars around WLM. Closer to the middle, young stars shine blue and hot. The two populations let astronomers follow several generations of stars in a place where a passing galaxy is unlikely to have rearranged them.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso1610/"
+          }
+        }
+      ]
+    },
+    "leo-a": {
+      "name": "Leo A",
+      "wikipedia": "https://en.wikipedia.org/wiki/Leo_A",
+      "introduction": "is a dwarf irregular galaxy in Leo that waited billions of years to form most of its stars. Also called Leo III, it lies about 2.6 million light-years away.",
+      "image": {
+        "width": 600,
+        "height": 363,
+        "credit": "ESA/Hubble & NASA Acknowledgement: Judy Schmidt (Geckzilla). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "A case of suspended animation? | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1615a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "leo-a.avif",
+        "alt": "Scattered blue and amber stars in Leo A with more distant galaxies behind them.",
+        "caption": "ESA/Hubble & NASA · Stars in Leo A"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A late start",
+          "text": "Around nine out of ten stars in Leo A are younger than eight billion years. A close encounter can stir up gas and set off a rush of star formation, but Leo A is isolated. Astronomers see no obvious signs of a recent encounter that might explain its unusual timing.",
+          "source": {
+            "title": "A case of suspended animation? | ESA/Hubble",
+            "url": "https://esahubble.org/images/potw1615a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The stars that gave away its age",
+          "text": "A search for stars that change brightness turned up RR Lyrae variables in Leo A. These stars take billions of years to reach that stage of life. Even a few of them settle a question that the bright young stars leave open. Leo A was already forming stars in the distant past.",
+          "source": {
+            "title": "Dolphin et al. (2002) · Variable stars in Leo A",
+            "url": "https://doi.org/10.1086/340356"
+          }
+        }
+      ]
+    },
+    "leo-t": {
+      "name": "Leo T",
+      "wikipedia": "https://en.wikipedia.org/wiki/Leo_T",
+      "introduction": "is a faint dwarf galaxy in Leo that held on to enough cold gas to make a new generation of stars. It lies about 1.35 million light-years away, well beyond the bright Magellanic Clouds.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "DESI Legacy Imaging Surveys DR10",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=143.7225&dec=17.051389&layer=ls-dr10&pixscale=1.1&size=800"
+        },
+        "file": "leo-t.avif",
+        "alt": "A sparse concentration of faint stars near the centre of a field dotted with distant galaxies.",
+        "caption": "DESI Legacy Imaging Surveys · Field centred on Leo T"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A faint patch with a radio signal",
+          "text": "In 2007 astronomers reported a small gathering of faint stars in the Sloan Digital Sky Survey. A second survey had picked up a cloud of neutral hydrogen in the same direction. Gas like this is rare in such a faint galaxy, and it gave Leo T a supply of material for new stars.",
+          "source": {
+            "title": "A faint patch with a radio signal · arXiv 0701154",
+            "url": "https://arxiv.org/abs/astro-ph/0701154"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Two generations on the move",
+          "text": "Some stars in Leo T are less than 500 million years old. Their speeds are more alike than those of the older stars. The same split appears in the hydrogen gas, where the colder gas moves in a tighter group. The young stars appear to have kept the motion of the gas that made them.",
+          "source": {
+            "title": "Two generations on the move · arXiv 2308.16263",
+            "url": "https://arxiv.org/abs/2308.16263"
+          }
+        }
+      ]
+    },
+    "segue-1": {
+      "name": "Segue 1",
+      "wikipedia": "https://en.wikipedia.org/wiki/Segue_1",
+      "introduction": "is an ultra-faint dwarf galaxy in Leo, about 75,000 light-years away. A single bright red giant can outshine the whole galaxy, yet its stars move as though a great deal of unseen matter holds them together.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "DESI Legacy Imaging Surveys DR10",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=151.7504&dec=16.0756&layer=ls-dr10&pixscale=2.8&size=800"
+        },
+        "file": "segue-1.avif",
+        "alt": "A field of faint points around Segue 1 with a few bright foreground stars.",
+        "caption": "DESI Legacy Imaging Surveys · Field centred on Segue 1"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Weighing a galaxy with 71 stars",
+          "text": "Astronomers identified 71 likely members of Segue 1. To weigh the galaxy, they needed to know how fast those stars move inside it. A star circling an unseen companion could fool them, so they measured speeds more than once. Even after accounting for pairs, they found strong evidence for dark matter.",
+          "source": {
+            "title": "Weighing a galaxy with 71 stars · arXiv 1007.4198",
+            "url": "https://arxiv.org/abs/1007.4198"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A hundredfold difference",
+          "text": "In a study of seven red giants, the ratio of iron to hydrogen varied by more than a factor of a hundred. Even the most iron-rich of the seven was poor in iron by the Sun’s standards. Their chemistry preserves a record of how little earlier generations of stars had changed the gas.",
+          "source": {
+            "title": "A hundredfold difference · arXiv 1403.6116",
+            "url": "https://arxiv.org/abs/1403.6116"
+          }
+        }
+      ]
+    },
+    "reticulum-ii": {
+      "name": "Reticulum II",
+      "wikipedia": "https://en.wikipedia.org/wiki/Reticulum_II",
+      "introduction": "is an ultra-faint dwarf galaxy about 103,000 light-years away in Reticulum. Many of its stars carry the chemical signature of a single extraordinary event that forged heavy elements.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "DESI Legacy Imaging Surveys DR10",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=53.9493&dec=-54.0466&layer=ls-dr10&pixscale=4.3&size=800"
+        },
+        "file": "reticulum-ii.avif",
+        "alt": "A crowded star field in the direction of the very faint, elongated galaxy Reticulum II.",
+        "caption": "DESI Legacy Imaging Surveys · Field centred on Reticulum II"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Seven stars out of nine",
+          "text": "In 2016 astronomers reported a surprise in the light of nine stars. Seven contained unusually large amounts of heavy elements. The pattern matched a process in which atomic nuclei capture neutrons in rapid succession. One rare event appears to have scattered the products through the gas that formed those stars.",
+          "source": {
+            "title": "Seven stars out of nine · arXiv 1512.01558",
+            "url": "https://arxiv.org/abs/1512.01558"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Time to stir the gas",
+          "text": "A larger survey identified 32 stars that clearly belong to Reticulum II. Among the enriched stars, the amount of barium relative to hydrogen was remarkably uniform. Simulations suggest that the gas needed at least 100 million years to mix that thoroughly before the next burst of star formation.",
+          "source": {
+            "title": "Time to stir the gas · arXiv 2207.03499",
+            "url": "https://arxiv.org/abs/2207.03499"
+          }
+        }
+      ]
+    },
+    "ngc-300": {
+      "name": "NGC 300",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_300",
+      "introduction": "is a spiral galaxy in Sculptor, about 6.8 million light-years away. Its winding arms are close enough for astronomers to take a census of individual stars across the galaxy.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Wide Field Imager view of the southern spiral NGC 300 | ESO",
+          "url": "https://www.eso.org/public/images/eso1037a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-300.avif",
+        "alt": "A small bright core surrounded by open blue spiral arms dotted with pink clouds.",
+        "caption": "ESO · NGC 300 through the Wide Field Imager"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Fifty hours under the sky",
+          "text": "Astronomers spent about 50 hours collecting light from NGC 300 for a survey of its stars. Alongside red, green and blue filters, they used filters that singled out light from hydrogen and oxygen. This made the glowing clouds along the arms stand out from the surrounding starlight.",
+          "source": {
+            "title": "Wide Field Imager view of the southern spiral NGC 300 | ESO",
+            "url": "https://www.eso.org/public/images/eso1037a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "An unlikely pair",
+          "text": "One of the most intense sources of X-rays in NGC 300 pairs a hot, luminous Wolf–Rayet star with a candidate black hole. The star loses gas in a powerful wind. Some of that gas falls toward its companion and heats up enough to shine in X-rays.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso1004/"
+          }
+        }
+      ]
+    },
+    "ngc-55": {
+      "name": "NGC 55",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_55",
+      "introduction": "is a galaxy in Sculptor that resembles the Large Magellanic Cloud turned nearly edge-on. About 6.3 million light-years away, NGC 55 shows us a long, narrow strip of stars and glowing gas.",
+      "image": {
+        "width": 600,
+        "height": 547,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Irregular galaxy NGC 55 | ESO",
+          "url": "https://www.eso.org/public/images/eso0914a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-55.avif",
+        "alt": "A thin, slanting band of stars with a bright patch off centre and red knots along its length.",
+        "caption": "ESO · NGC 55 seen nearly edge-on"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A familiar cloud from the side",
+          "text": "The Large Magellanic Cloud presents much of its face to us. In NGC 55 we look along the disk, so patches of young stars overlap. Hot, massive stars light up clouds of gas along the strip. Some of the larger clouds resemble the Tarantula Nebula in our own neighbour.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso0914/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The last light of old stars",
+          "text": "When stars like the Sun near the ends of their lives, they shed glowing shells of gas called planetary nebulae. Astronomers studied about twenty of these shells in NGC 55 to estimate its distance. They also found evidence that gravity may bind it to the nearby spiral NGC 300.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso0914/"
+          }
+        }
+      ]
+    },
+    "ngc-1569": {
+      "name": "NGC 1569",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1569",
+      "introduction": "is a dwarf starburst galaxy in Camelopardalis with three enormous star clusters in a cavity blown clear of gas. It lies about 10.4 million light-years away, farther than astronomers first thought.",
+      "image": {
+        "width": 600,
+        "height": 500,
+        "credit": "Ngc1535, own work with a 32-inch f/7 and a 24-inch f/6.5 reflector. Cropped to 720 × 600 around the galaxy, resized to 600 × 500 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: Starburst (Dwarf) Galaxy NGC 1569",
+          "url": "https://commons.wikimedia.org/wiki/File:Starburst_(Dwarf)_Galaxy_NGC_1569.jpg"
+        },
+        "license": {
+          "title": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        "file": "ngc-1569.avif",
+        "alt": "A blue-white core of young stars inside a tangled web of red hydrogen filaments, surrounded by a faint glow of older stars.",
+        "caption": "Ngc1535 · NGC 1569 through a 32-inch telescope"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three cities of stars",
+          "text": "Each of the three clusters at the heart of NGC 1569 contains more than a million stars. Two lie so close together that they can look like one. Massive young stars have swept gas out of the middle, leaving the clusters inside a hollow in the surrounding clouds.",
+          "source": {
+            "title": "Starburst galaxy NGC 1569 | ESA/Hubble",
+            "url": "https://esahubble.org/images/opo0838a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A change of neighbourhood",
+          "text": "A new distance measured with Hubble put NGC 1569 about half as far again as astronomers had thought. That moved it into a group of roughly ten galaxies around the spiral IC 342. A gravitational tug from a neighbour may have squeezed the gas and helped start the burst of star formation.",
+          "source": {
+            "title": "Starburst galaxy NGC 1569 | ESA/Hubble",
+            "url": "https://esahubble.org/images/opo0838a/"
+          }
+        }
+      ]
+    },
+    "messier-81": {
+      "name": "Messier 81",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_81",
+      "introduction": "is a grand-design spiral galaxy in Ursa Major, about 11.8 million light-years away. Also known as M81 or Bode’s Galaxy, it has two sweeping arms that wind all the way into its bright centre.",
+      "image": {
+        "width": 600,
+        "height": 403,
+        "credit": "NASA , ESA and the Hubble Heritage Team ( STScI / AURA ). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Hubble photographs grand design spiral galaxy M81 | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic0710a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-81.avif",
+        "alt": "Two blue spiral arms wrap around a large golden bulge crossed by dark curved lanes.",
+        "caption": "NASA, ESA and the Hubble Heritage Team · Messier 81"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A survivor in the glare",
+          "text": "In 1993 a star exploded in Messier 81. Astronomers suspected that a companion had stolen much of its hydrogen before the explosion. It took more than two decades to pick out the surviving star’s ultraviolet light from the fading glow of the supernova, known as SN 1993J.",
+          "source": {
+            "title": "NASA Science",
+            "url": "https://science.nasa.gov/missions/hubble/hubble-finds-supernova-companion-star-after-two-decades-of-searching/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Weighing a hidden giant",
+          "text": "Near the heart of Messier 81, the stars move at a much wider range of speeds. In 2026 astronomers used the James Webb Space Telescope to follow their motions through the dust in infrared light. The best fit to those motions puts the mass of the central black hole at about 48 million Suns.",
+          "source": {
+            "title": "Nguyen et al. (2026) · The supermassive black hole in M81",
+            "url": "https://arxiv.org/abs/2601.17439"
+          }
+        },
+        {
+          "id": "3",
+          "title": "What Hubble could pick out",
+          "text": "Even at this distance, Hubble can separate individual stars in Messier 81. Observations from 2004 to 2006 also revealed loose open clusters, tightly packed globular clusters and regions where gas glows under the light of nearby stars.",
+          "source": {
+            "title": "Hubble photographs grand design spiral galaxy M81 | ESA/Hubble",
+            "url": "https://esahubble.org/images/heic0710a/"
+          }
+        }
+      ]
+    },
+    "messier-82": {
+      "name": "Messier 82",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_82",
+      "introduction": "is a starburst galaxy in Ursa Major, about 11.8 million light-years away. Also called M82 or the Cigar Galaxy, it sends plumes of glowing hydrogen far above and below its narrow band of stars.",
+      "image": {
+        "width": 600,
+        "height": 467,
+        "credit": "NASA , ESA and the Hubble Heritage Team ( STScI / AURA ). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain ( STScI ) and P. Puxley (NSF). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The magnificent starburst galaxy Messier 82 | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic0604a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-82.avif",
+        "alt": "A blue-white band split by dark dust with red filaments streaming out from the middle.",
+        "caption": "NASA, ESA and the Hubble Heritage Team · Hydrogen outflow in Messier 82"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A wind you can see",
+          "text": "The centre of Messier 82 is making stars at a rate about ten times that of the entire Milky Way. Glowing hydrogen pours out of the crowded region in two great plumes. The gas breaks into fine threads and ragged sheets as it streams away from the galaxy.",
+          "source": {
+            "title": "The magnificent starburst galaxy Messier 82 | ESA/Hubble",
+            "url": "https://esahubble.org/images/heic0604a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Two discoveries in one field",
+          "text": "Johann Elert Bode found Messier 82 in 1774 along with its spiral neighbour Messier 81. The two galaxies are close enough for gravity to disturb their gas. An encounter with the larger spiral helped set off the rush of star formation inside the Cigar Galaxy.",
+          "source": {
+            "title": "NASA Science",
+            "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-82/"
+          }
+        }
+      ]
+    },
+    "centaurus-a": {
+      "name": "Centaurus A",
+      "wikipedia": "https://en.wikipedia.org/wiki/Centaurus_A",
+      "introduction": "is an active galaxy in Centaurus, about 12 million light-years away. Also called NGC 5128, it hides a black hole behind a dark band of dust and launches jets in opposite directions from its centre.",
+      "image": {
+        "width": 600,
+        "height": 632,
+        "credit": "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillimetre); NASA/CXC/CfA/R.Kraft et al. (X-ray). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Centaurus A | ESO",
+          "url": "https://www.eso.org/public/images/eso0903a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "centaurus-a.avif",
+        "alt": "A golden oval split by a dusty lane, with blue jets and orange lobes extending to either side.",
+        "caption": "ESO, MPIfR and NASA · Visible light, submillimetre emission in orange and X-rays in blue"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The scar of a collision",
+          "text": "A broad lane of dark material cuts across a smooth mass of older stars. The gas and dust form a warped disk. Its twisted shape is evidence that Centaurus A once collided and merged with another galaxy, leaving two very different structures in the same place.",
+          "source": {
+            "title": "NASA Science",
+            "url": "https://science.nasa.gov/missions/hubble/active-galaxy-centaurus-a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Beyond visible light",
+          "text": "Visible light shows the stars and the dust that blocks them. At a wavelength of 870 micrometres, the APEX telescope picked up two great lobes on either side of the galaxy. The Chandra X-ray Observatory traced the jets that lead away from the central black hole.",
+          "source": {
+            "title": "Centaurus A | ESO",
+            "url": "https://www.eso.org/public/images/eso0903a/"
+          }
+        }
+      ]
+    },
+    "sculptor-galaxy": {
+      "name": "Sculptor Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sculptor_Galaxy",
+      "introduction": "is a spiral galaxy in Sculptor where a burst of star formation is driving away the fuel for future stars. Also called NGC 253 or the Silver Coin Galaxy, it lies about 11.3 million light-years away.",
+      "image": {
+        "width": 600,
+        "height": 314,
+        "credit": "ESO/IDA/Danish 1.5 m/ R. Gendler, U. G. Jørgensen, J. Skottfelt, K. Harpsøe. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Starbursting sculptor galaxy | ESO",
+          "url": "https://www.eso.org/public/images/potw1017a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "sculptor-galaxy.avif",
+        "alt": "A tilted spiral with a golden centre, tangled dark dust lanes and blue patches around the rim.",
+        "caption": "ESO · The Sculptor Galaxy in visible light"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Blowing away the next generation",
+          "text": "The ALMA telescopes in Chile caught cold molecular gas streaming out of the centre of the Sculptor Galaxy. The team estimated that the outflow carried away roughly ten Suns’ worth of gas each year, possibly more. That is material the galaxy could otherwise use to make stars.",
+          "source": {
+            "title": "European Southern Observatory",
+            "url": "https://www.eso.org/public/news/eso1334/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A wind with a head start",
+          "text": "The rush of star formation began about 30 million years ago. Young, massive stars light up the dust around them. Together they also power a much larger structure, a wind that carries material from the busy centre out into the space around the galaxy.",
+          "source": {
+            "title": "Starbursting sculptor galaxy | ESO",
+            "url": "https://www.eso.org/public/images/potw1017a/"
+          }
         }
       ]
     }
