@@ -51,7 +51,7 @@
         "width": 600,
         "height": 449,
         "alt": "A dark, starless lane across a dense Milky Way star field beside the bright star Acrux.",
-        "caption": "ESO/Digitized Sky Survey 2 · visible-light survey composite · released 2015",
+        "caption": "ESO/Digitized Sky Survey 2. Acknowledgment: Davide De Martin · visible-light survey composite · released 2015",
         "credit": "ESO/Digitized Sky Survey 2. Acknowledgment: Davide De Martin. Visible-light survey composite, released October 2015. Resized to 600 × 449 and converted to AVIF; colors unchanged.",
         "source": {
           "title": "ESO: Wide-field view of part of the Coalsack Nebula",
@@ -216,7 +216,7 @@
         "width": 600,
         "height": 581,
         "alt": "Young stars glowing in blue haze, with orange gas around one of them and a bright jet at lower right.",
-        "caption": "ESA/Hubble and NASA, Judy Schmidt · visible light · released 2014",
+        "caption": "ESA/Hubble and NASA. Acknowledgement: Judy Schmidt · visible light · released 2014",
         "credit": "ESA/Hubble and NASA. Acknowledgement: Judy Schmidt. Hubble ACS, visible light, released November 2014. Resized to 600 × 581 and converted to AVIF; colors unchanged.",
         "source": {
           "title": "ESA/Hubble: Jets, bubbles and bursts of light in Taurus",
@@ -253,7 +253,7 @@
         "width": 600,
         "height": 540,
         "alt": "Blue haze and tangled dark and brown dust around young stars in the Chamaeleon I cloud.",
-        "caption": "Chamaeleon I in visible light · Dark Energy Camera · CTIO/NOIRLab/DOE/NSF/AURA · 2025",
+        "caption": "CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab) · Chamaeleon I in visible light · Dark Energy Camera · 2025",
         "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab). Dark Energy Camera, visible light, released June 2025. Resized to 600 × 540 and converted to AVIF; colors unchanged.",
         "source": {
           "title": "NOIRLab: The Ominous Chamaeleon I Dark Cloud",
@@ -387,11 +387,15 @@
         "width": 600,
         "height": 423,
         "alt": "A bright narrow ridge crosses blue dust, with fine lines tracing the magnetic field.",
-        "caption": "Cold dust and the magnetic field · Herschel and Planck · 2020",
+        "caption": "ESA/Herschel/Planck; J. D. Soler, MPIA · Cold dust and the magnetic field · Herschel and Planck · 2020",
         "credit": "ESA/Herschel/Planck, J. D. Soler, MPIA. Resized and converted to AVIF.",
         "source": {
           "title": "ESA · Musca viewed by Herschel and Planck",
           "url": "https://www.esa.int/ESA_Multimedia/Images/2020/06/The_Musca_molecular_clouds_viewed_by_Herschel_and_Planck"
+        },
+        "license": {
+          "title": "ESA Standard Licence",
+          "url": "https://www.esa.int/ESA_Multimedia/Terms_and_Conditions"
         }
       },
       "sections": [
@@ -427,7 +431,7 @@
         "width": 600,
         "height": 598,
         "alt": "A curved band of gold dust crosses a field of faint purple wisps.",
-        "caption": "Dust towards Eos at 100 μm · IRIS · false colour",
+        "caption": "IRIS, Miville-Deschênes and Lagache (2005) · Dust towards Eos at 100 μm · IRIS · false colour",
         "credit": "IRIS, Miville-Deschênes and Lagache (2005), via CDS HiPS. False-colour infrared map of the field including unrelated dust.",
         "source": {
           "title": "NASA/IPAC · Improved Reprocessing of the IRAS Survey",

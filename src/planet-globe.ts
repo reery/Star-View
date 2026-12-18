@@ -725,6 +725,11 @@ export function planetHasGlobe(planetId: string): boolean {
   return Boolean(appearances[planetId])
 }
 
+/** Creator part of a globe's credit, shown visibly below the globe; the full credit stays in the tooltip. */
+export function planetGlobeCreditLine(planetId: string): string {
+  return appearances[planetId]?.credit.split(' · ')[0] ?? ''
+}
+
 export function renderPlanetGlobe(canvas: HTMLCanvasElement, planetId: string, compareEarth = false, moonAppearance?: GlobeAppearance): boolean {
   if (moonAppearance) {
     appearances[planetId] = moonAppearance

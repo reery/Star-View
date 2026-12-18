@@ -1,6 +1,6 @@
 import type { PlanetMoon, PlanetSpec } from './planet-properties'
 import { planetMoonSpecs, planetMoonsForId } from './moon-properties'
-import { disposePlanetGlobe, renderPlanetGlobe, resetPlanetGlobe } from './planet-globe'
+import { disposePlanetGlobe, planetGlobeCreditLine, renderPlanetGlobe, resetPlanetGlobe } from './planet-globe'
 import { moonGlobeAppearances } from './moon-globe-appearances'
 import { moonPhotographs } from './moon-photographs'
 import { svgNode } from './spectral-chart'
@@ -105,7 +105,9 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
   photograph.id = 'planet-moon-image'
   photograph.hidden = true
   photograph.decoding = 'async'
-  frame.append(globe, photograph)
+  const mediaCredit = document.createElement('p')
+  mediaCredit.className = 'media-credit'
+  frame.append(globe, photograph, mediaCredit)
   const unavailable = document.createElement('p')
   unavailable.className = 'system-empty moon-globe-unavailable'
   unavailable.textContent = '3D view unavailable'
@@ -144,6 +146,7 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
     frame.hidden = !available
     unavailable.hidden = available
     if (!available) disposePlanetGlobe(globe)
+    mediaCredit.textContent = photo ? photo.credit.split(' · ')[0]! : planetGlobeCreditLine(moon.id)
   }
   for (const moon of moons) {
     const row = document.createElement('div')

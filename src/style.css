@@ -1760,8 +1760,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 #planet-globe:focus-visible, #planet-moon-globe:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 #planet-moons { margin-top: 0; }
 .moon-system-figure { margin-bottom: 0; border-bottom: 1px solid var(--line); }
-.moon-browser { --moon-media-height: 172px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: var(--moon-media-height) auto; margin: 0 -16px -12px; }
-.moon-list { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 10px 12px 12px; }
+.moon-browser { --moon-media-height: 172px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; margin: 0 -16px -12px; }
+.moon-list { contain: size; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 10px 12px 12px; }
 .moon-list .moon-row { display: flex; flex-wrap: wrap; gap: 3px 8px; padding: 7px 0; }
 .moon-row dt { flex: 0 0 auto; min-width: 0; white-space: nowrap; }
 .moon-row .star-swatch { flex-shrink: 0; }
@@ -1794,7 +1794,9 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .planet-info-figure { margin: 10px 0 0; }
 .planet-info-figure > a { display: block; background: #000; }
 .planet-info-figure img { display: block; width: 100%; height: auto; object-fit: contain; }
-.planet-info-figure figcaption { padding: 5px 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.planet-info-figure figcaption, .media-credit { padding: 5px 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.media-credit { margin: 0; padding-inline: 16px; }
+.moon-globe-frame .media-credit { padding-inline: 8px; }
 .planet-info-hero { margin: 0 -16px 10px; }
 .planet-info-hero figcaption { padding-right: 16px; padding-left: 16px; }
 :is(#planet-info, #object-info, .constellation-info) .card-subgroup-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
