@@ -1052,17 +1052,16 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .star-swatch[data-remnant="black_hole"]::after { content: ''; position: absolute; inset: 1.5px; border-radius: 50%; background: #000; }
 .catalog-name { font-size: 12px; font-weight: 500; min-width: 0; }
 .catalog-distance { color: var(--muted); font-size: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-/* The header sits outside the body's <details>, whose summary stays hidden: a summary may not contain buttons. The name is the toggle, and its hit area spans the identity row under the component buttons. */
+/* The toggle spans the identity row beneath the selectable name and component buttons. */
 .selection-summary { flex-shrink: 0; position: relative; z-index: 3; background: var(--card-header-gradient); }
 .identity { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%; min-height: 68px; padding: 8px 12px; }
 #selected-swatch { display: block; width: 56px; height: 56px; flex: 0 0 56px; pointer-events: none; }
 .identity-heading { display: block; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.identity-title { display: flex; align-items: baseline; gap: 6px; max-width: 100%; padding: 0; color: inherit; background: none; border: 0; text-align: start; }
-.identity-title::before { content: ''; position: absolute; inset: 0; }
-.identity-title:focus-visible { outline: none; }
-.identity-title:focus-visible::before { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--card-radius) var(--card-radius) 0 0; }
+#object-card-toggle { position: absolute; inset: 0; padding: 0; background: none; border: 0; border-radius: var(--card-radius) var(--card-radius) 0 0; }
+#object-card-toggle:focus-visible { outline-offset: -3px; }
+.identity-title { display: flex; align-items: baseline; gap: 6px; }
 .identity .star-components { position: relative; z-index: 1; }
-.identity-heading .star-name { display: block; min-width: 0; }
+.identity-heading .star-name { position: relative; min-width: 0; cursor: text; -webkit-user-select: text; user-select: text; }
 .identity .star-name { font-size: 24px; font-weight: 500; line-height: 1.15; }
 .star-distance { display: block; flex-shrink: 0; font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* With the UI hidden, the closed card shows only the object's icon, name and distance. */
@@ -1134,6 +1133,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .planet-habitable-zone path { fill: #8cbd9b; fill-opacity: 0.14; stroke: #8cbd9b; stroke-opacity: 0.4; stroke-width: 0.6; }
 .stellar-orbit-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .stellar-orbit-heading h3 { margin: 0; font: inherit; flex-shrink: 0; }
+.planet-host-heading h3 { flex-shrink: 1; }
 .stellar-orbit-controls { display: flex; flex-wrap: wrap; align-self: stretch; margin: -9px -16px -9px 0; justify-content: flex-end; }
 .stellar-orbit-pair { flex: 0 0 auto; width: auto; min-width: 40px; min-height: 38px; padding: 0 8px; font-size: 12px; font-weight: 600; }
 .stellar-orbit { stroke-opacity: 0.6; stroke-width: 0.9; }

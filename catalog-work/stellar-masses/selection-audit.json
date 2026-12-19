@@ -3,18 +3,18 @@
     "casagrande-2011": 129,
     "david-2015": 89,
     "gaia-dr4-photometric": 496,
-    "gaia-dr4-spectroscopic": 989,
+    "gaia-dr4-spectroscopic": 990,
     "hohle-2010": 67,
     "hon-2021": 663,
-    "tetzlaff-2011": 505,
+    "tetzlaff-2011": 506,
     "zorec-2012": 112
   },
   "replacedModelMasses": 196,
   "withheld": {
-    "no source passes its quality limits": 624,
-    "no validated source for this spectral class": 909,
-    "not in any source": 1193,
-    "sources disagree by over 35 percent": 23,
+    "no source passes its quality limits": 620,
+    "no validated source for this spectral class": 931,
+    "not in any source": 1196,
+    "sources disagree by over 35 percent": 24,
     "unresolved binary": 465
   },
   "disagreements": [
@@ -39,6 +39,7 @@
     "hip-84401",
     "hip-85839",
     "hip-88290",
+    "hip-92041",
     "hip-95477",
     "hip-99738"
   ]

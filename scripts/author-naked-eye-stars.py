@@ -22,6 +22,7 @@ from statistics import median
 from astropy.coordinates import SkyCoord, get_constellation
 import astropy.units as units
 
+from catalog_sources.classification import contradicted_dwarf_class
 from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, normalized_id, number
 from catalog_sources.shared_objects import adopt_shared_object
 from catalog_sources.snapshots import sha256, verify_sha256
@@ -254,6 +255,10 @@ def new_row(source, identifier, gaia, distance, distance_provenance, retrieved, 
         "astrometry_ref": f"SIMBAD TAP snapshot {retrieved}; parallax {source['plx_bibcode']}; proper motion {source['pm_bibcode']}",
         "radial_velocity_ref": source["rvz_bibcode"] if source["rvz_radvel"] else "",
     })
+    if corrected := contradicted_dwarf_class(row["spectral_type"], float(row["absolute_mag"])):
+        row["notes"] += (f" SIMBAD's spectral type {row['spectral_type']} is shown without its dwarf class V: absolute V {float(row['absolute_mag']):.2f} lies "
+                         f"{corrected[1] - float(row['absolute_mag']):.1f} mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred.")
+        row["spectral_type"] = corrected[0]
     # SIMBAD gives an error ellipse; exact Gaia DR3 errors apply where SIMBAD adopts that proper motion.
     if gaia and source["pm_bibcode"] == GAIA_DR3_BIBCODE:
         row.update({"pm_ra_error_masyr": gaia["pmra_error"], "pm_dec_error_masyr": gaia["pmdec_error"]})

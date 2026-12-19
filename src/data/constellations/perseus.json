@@ -229,7 +229,7 @@
         "vx_kms": -3.54642,
         "vy_kms": 1.611651,
         "vz_kms": -1.01256,
-        "temperature_k": 9120.0,
+        "temperature_k": 12445.0,
         "mass_solar": null,
         "luminosity_solar": 94.15,
         "radius_solar": 3.8866,
@@ -441,7 +441,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.0358,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -4.260473,
         "epoch": 2000.0,
@@ -450,7 +450,7 @@
         "name": "Zeta Per",
         "constellation": "Perseus",
         "spectral_type": "B1Ib",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 18246; Stellarium Per). SIMBAD identity * zet Per; SIMBAD compiled Johnson V=2.85; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2024A&A...687A.228D, HD 24398, J/A+A/687/A228/tabled1, 23500 K. Formal asymmetric temperature uncertainties from the published fit. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 18246"
@@ -496,7 +496,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": -0.503,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -3.488239,
         "epoch": 2000.0,
@@ -505,7 +505,7 @@
         "name": "Epsilon Per",
         "constellation": "Perseus",
         "spectral_type": "B0.5III",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 18532; Stellarium Per). SIMBAD identity * eps Per; SIMBAD compiled Johnson V=2.89; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Reviewed hot-star temperature: 2009A&A...501..297Z, * eps Per mesFe_h record 1, 27160 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 18532"
@@ -545,7 +545,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.0039,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -4.044286,
         "epoch": 2000.0,
@@ -554,7 +554,7 @@
         "name": "Menkib",
         "constellation": "Perseus",
         "spectral_type": "O7.5III(n)((f))",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 18614; Stellarium Per). SIMBAD identity * ksi Per; SIMBAD compiled Johnson V=4.06; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2022A&A...665A.150H, HD 24912, J/A+A/665/A150/tablef1, 35900 K. Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 18614"
@@ -1606,7 +1606,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

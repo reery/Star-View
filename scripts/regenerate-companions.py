@@ -9,9 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # The component fill reads the pool's shown distances (main-sequence and Mann estimates), so it settles with it.
-STEPS = (["author-stellar-companions.py", "--write"], ["author-component-fill.py"], ["author-object-designations.py"], ["author-stellar-orbits.py"],
+# Object stats read the designations and feed the pool's subtypes.
+STEPS = (["author-stellar-companions.py", "--write"], ["author-component-fill.py"], ["author-object-designations.py"], ["author-object-stats.py"], ["author-stellar-orbits.py"],
          ["author-surface-gravity.py"], ["author-stellar-masses.py"], ["author-top-lists.py"], ["author-constellations.py", "--write"])
-OUTPUTS = ("src/data/stellar-companions.json", "src/data/stellar-system-identities.json", "src/data/object-designations.json", "src/data/stellar-orbits.json",
+OUTPUTS = ("src/data/stellar-companions.json", "src/data/stellar-system-identities.json", "src/data/object-designations.json", "src/data/object-stats.json", "src/data/stellar-orbits.json",
            "src/data/surface-gravity.json", "src/data/mass-models.json", "src/data/top-lists.json", "catalog-work/star-systems/catalog-companions-audit.json",
            "catalog-work/star-systems/stellar-orbits-audit.json", "catalog-work/star-systems/reviewed-component-fill.json")
 MAX_PASSES = 6

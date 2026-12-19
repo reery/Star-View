@@ -178,7 +178,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.7895,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.077526,
         "epoch": 2000.0,
@@ -187,7 +187,7 @@
         "name": "a Car",
         "constellation": "Carina",
         "spectral_type": "B2IV-V",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 45080; Stellarium Car). SIMBAD identity * a Car; SIMBAD compiled Johnson V=3.4; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Reviewed hot-star temperature: 1995A&AS..110..553S, * a Car mesFe_h record 1, 20880 K. Unresolved named multiple: this is the apparent, primary-dominated temperature of the catalogued light, not a resolved measurement of every member. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 45080"
@@ -1814,7 +1814,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

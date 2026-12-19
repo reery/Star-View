@@ -36,12 +36,12 @@ WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
 KALER = "http://stars.astro.illinois.edu/sow/"
 ESA_HUBBLE = "https://esahubble.org/images/"
 ESA_CATEGORIES = ["stars", "nebulae"]
-# Reviewed Kaler leads that misspell the designation, list several stars or open with
-# another parenthesis; each names the exact catalog designation the page is about.
+# Reviewed Kaler leads that misspell the designation, list several stars, open with
+# another parenthesis or, for the Sun, name none; each names the exact catalog designation the page is about.
 KALER_DESIGNATIONS = {
     "alnasl": "Gamma2 Sagittarii", "alya": "Theta1 Serpentis", "epseri": "Epsilon Eridani",
     "fomalhaut": "Alpha Piscis Austrini", "nunki": "Sigma Sagittarii", "omegaeri": "Omega Eridani",
-    "sadalbari": "Mu Pegasi", "suhail": "Lambda Velorum",
+    "sadalbari": "Mu Pegasi", "suhail": "Lambda Velorum", "sun": "Sun",
 }
 DESIGNATIONS = runpy.run_path(str(ROOT / "scripts/author-object-designations.py"))
 CONSTELLATIONS = {name.casefold(): abbreviation for abbreviation, genitive in DESIGNATIONS["GENITIVES"].items() for name in [genitive, abbreviation]}
@@ -269,7 +269,8 @@ def unique(values):
 def build():
     manifest, sources = checked_sources()
     objects = identities()
-    systems = json.loads((ROOT / "src/data/star-systems.json").read_text())["systems"]
+    # Every bound system with reviewed components; a superset of star-systems.json.
+    systems = json.loads((ROOT / "src/data/stellar-companions.json").read_text())["systems"]
     pages = sources["wikipedia-pages.json"]
     review = {"ambiguous": [], "rejected": [], "kalerUnmatched": []}
 
@@ -331,15 +332,6 @@ def build():
 
     for identifier, title in system_articles.items():
         links[identifier].setdefault("wikipedia", title)
-    # Reviewed systems share system-level links with components that have none of their own.
-    for system in systems:
-        members = [component["starId"] for component in system["components"]]
-        for field, shared in [("wikipedia", {system_articles[member] for member in members if member in system_articles}),
-                              ("kaler", {json.dumps(links[member]["kaler"]) for member in members if "kaler" in links[member]})]:
-            if len(shared) == 1:
-                value = unique(shared) if field == "wikipedia" else json.loads(unique(shared))
-                for member in members:
-                    links[member].setdefault(field, value)
 
     # Keep Specs in step with reviewed Info articles. Exact matches and explicit reviews take precedence.
     reviewed = json.loads((WORK / "reviewed-wikipedia.json").read_text())["objects"]
@@ -356,6 +348,25 @@ def build():
             links[identifier]["wikipedia"] = entry["article"]
             if entry.get("language", "en") != "en":
                 links[identifier]["wikipediaLanguage"] = entry["language"]
+
+    # Wikipedia and Kaler pages cover the whole system: components without a link of their own share
+    # the system's article, else the primary's, else the one every linked member has. Section anchors
+    # name a single component, so a shared article opens at its top.
+    for system in systems:
+        members = [component["starId"] for component in sorted(system["components"], key=lambda component: component["label"])]
+        for field, value in [("wikipedia", lambda member: links[member].get("wikipedia", "").split("#")[0] or None),
+                             ("kaler", lambda member: json.dumps(links[member]["kaler"]) if "kaler" in links[member] else None)]:
+            found = [value(member) for member in members]
+            systemwide = {system_articles[member].split("#")[0] for member in members if member in system_articles} if field == "wikipedia" else set()
+            shared = unique(systemwide) or found[0] or unique({entry for entry in found if entry})
+            if not shared:
+                continue
+            for member in members:
+                if field not in links[member]:
+                    links[member][field] = shared if field == "wikipedia" else json.loads(shared)
+                    language = links[members[found.index(shared)]].get("wikipediaLanguage") if field == "wikipedia" and shared in found else None
+                    if language:
+                        links[member]["wikipediaLanguage"] = language
 
     atnf = re.findall(r"^PSRJ\s+(\S+)", "".join((ROOT / f"catalog-work/compact-remnants/{name}").read_text() for name in ("atnf-subset.db", "atnf-landmarks.db")), re.M)
     pulsars = {row["id"] for row in json.loads((ROOT / "src/data/overlays/compact-remnants/objects.json").read_text())["objects"] if row["type"] == "pulsar"}

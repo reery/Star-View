@@ -319,6 +319,29 @@ def contradicts_spectral_type(observation, spectral_type):
     return expected is not None and abs(teff - expected) > .2 * expected
 
 
+RAVE = {"2013AJ....146..134K", "2020AJ....160...83S"}  # DR4 (Kordopatis et al. 2013), DR6 (Steinmetz et al. 2020)
+
+
+def rave_failed(observation, spectral_type=None):
+    """A RAVE solution outside the FGK stars its pipeline fits, or one that stopped on a model-grid node.
+
+    A fitted Teff, always an integer there, lands on a 50 K node 2% of the time, but 307 of the 1068 frozen DR6
+    and 198 of the 352 DR4 solutions do, mostly with log g on a 0.5 dex node too: 3200 K and log g 1.0 or 4500 K
+    for M dwarfs, 8000 K for B stars. DR4 and DR6 often repeat one failed fit, a false two-paper consensus.
+    The grid ends near 8000 K: 25 of 34 B-star solutions sit on a node and the other nine run a median 39 percent
+    cooler than other papers. For M dwarfs 355 of 678 do, and the rest run hot (15 percent of them by over
+    10 percent), giving luminosities up to nine times what their absolute magnitude allows. Stars without a
+    spectral type here are mostly faint M dwarfs: half of their solutions sit on a node.
+    The whole solution is withheld for O, B and M dwarf stars and stars without a spectral type.
+    """
+    if observation.get("bibcode") not in RAVE:
+        return False
+    teff = number(observation.get("teff"))
+    spectrum = re.sub(r"\s+", "", spectral_type or "")
+    return (teff is not None and teff % 50 == 0 or not spectrum or bool(re.match(r"[OB]\d", spectrum))
+            or bool(re.match(r"(?:esd|usd|sd|d)?M", spectrum)) and "I" not in spectrum)
+
+
 def select_spectroscopy(observations, column, spectral_type=None):
     """Use a recent, consensus-compatible measurement; withhold conflicts.
 
@@ -341,6 +364,7 @@ def consistent_spectroscopy(observations, column, spectral_type=None, bounds=Non
     unusable. Three agreeing papers instead indicate a wrong spectral type.
     `bounds` limits log g to the range plausible for the object's class.
     """
+    observations = [item for item in observations if not rave_failed(item, spectral_type)]
     conflicting = [item for item in observations if contradicts_spectral_type(item, spectral_type)]
     if conflicting:
         center = median(float(item["teff"]) for item in conflicting)
@@ -370,10 +394,15 @@ def consistent_spectroscopy(observations, column, spectral_type=None, bounds=Non
 
 
 @cache
-def retired_gaia_values():
+def retired_source_values(source_id):
+    """(id, field, value) of exact source values a reviewed retirement rejects before catalog rows are built."""
     ledger = json.loads((ROOT / "catalog-work/reviewed-data-retirements.json").read_text())
     return {(entry["id"], entry["field"], float(entry["expectedPrevious"])) for entry in ledger["retirements"]
-            if entry.get("sourceId") == "gaia-dr3"}
+            if entry.get("sourceId") == source_id}
+
+
+def retired_gaia_values():
+    return retired_source_values("gaia-dr3")
 
 
 def catalog_gaia_physical(record, identifier):
@@ -474,8 +503,10 @@ def contradicts_class(teff, spectral_type, tolerance):
     return expected is not None and abs(teff - expected) > tolerance * expected
 
 
-def enrich_from_frozen(row, main_id=None, aliases=(), derive=True, reviewed_only=False, extended=False, gaia_fields=FIELDS, class_tolerance=None, withheld=None):
-    """`withheld`, when given, collects the Gaia FLAME values that the adopted values invalidate."""
+def enrich_from_frozen(row, main_id=None, aliases=(), derive=True, reviewed_only=False, extended=False, gaia_fields=FIELDS, class_tolerance=None, withheld=None,
+                       rejected_models=()):
+    """`withheld`, when given, collects the Gaia FLAME values that the adopted values invalidate.
+    `rejected_models` names Hipparcos-model solutions (by bibcode) the caller has already rejected."""
     sources, identities, fundamental, sed, measured, diameters, gaia, bright_hips = source_index(extended)
     key = normalized_id(main_id or identities.get(row["id"]))
     source = sources.get(key, {})
@@ -583,25 +614,34 @@ def enrich_from_frozen(row, main_id=None, aliases=(), derive=True, reviewed_only
         # FLAME values follow from the GSP-Phot temperature, so a contradicted temperature withholds them all.
         if class_tolerance and "temperature_k" in physical and contradicts_class(physical["temperature_k"].value, row.get("spectral_type"), class_tolerance):
             physical = {}
-        if class_tolerance:
-            # Zero-reddening McDonald fits run systematically cool for O and B stars: in the naked-eye snapshot 129 of
-            # 130 fits beyond 20 percent of their class were too cool, and half of the rest that have spectra miss them
-            # by over 20 percent. Their temperature and luminosity are not used for these classes.
-            if re.match(r"[OB]\d", row.get("spectral_type") or ""):
-                sed_model = {}
-            # A model temperature that contradicts the spectral class, or lies over 20 percent from the adopted
-            # measurement (the hot-star review criterion), marks a failed solution; its mass, radius and luminosity go with it.
-            measured_temperature = number(row.get("temperature_k"))
+        # Zero-reddening McDonald fits run systematically cool for O and B stars: in the naked-eye snapshot 129 of
+        # 130 fits beyond 20 percent of their class were too cool, and half of the rest that have spectra miss them
+        # by over 20 percent. Their temperature and luminosity are not used for these classes. A-type supergiants
+        # fare alike: against the frozen spectroscopy their fits run a median 26 percent cool, 18 of 33 by over
+        # 20 percent (Omicron2 Cen, A2Ia: 5800 K). Their fits are used only beside a measured temperature they match.
+        measured_temperature = number(row.get("temperature_k"))
+        spectrum = re.sub(r"\s+", "", row.get("spectral_type") or "")
+        if class_tolerance and (re.match(r"[OB]\d", spectrum) or measured_temperature is None and re.match(r"A\d(?:\.\d+)?(?:0|Ia|Iab|Ib|I)(?![IV])", spectrum)):
+            sed_model = {}
+        # A reviewed retirement rejects one fit (HD 155603, a K0Ia-0 hypergiant fitted at 3457 K).
+        if (row["id"], "temperature_k", number(sed_model.get("Teff"))) in retired_source_values("mcdonald-2012"):
+            sed_model = {}
+        if "2012MNRAS.427..343M" in rejected_models:
+            sed_model = {}
+        if "1999A&A...352..555A" in rejected_models:
+            model = {}
+        # A model temperature over 20 percent from the adopted measurement (the hot-star review criterion), or where
+        # a class tolerance is given one that contradicts the spectral class, marks a failed solution; its mass,
+        # radius and luminosity go with it. GJ 3072 (M0V, 3915 K measured) has a 2422 K McDonald fit at 27 times its luminosity.
+        def failed(teff):
+            return teff is not None and (class_tolerance and contradicts_class(teff, row.get("spectral_type"), class_tolerance)
+                                         or measured_temperature is not None and abs(teff - measured_temperature) > .2 * measured_temperature)
 
-            def failed(teff):
-                return teff is not None and (contradicts_class(teff, row.get("spectral_type"), class_tolerance)
-                                             or measured_temperature is not None and abs(teff - measured_temperature) > .2 * measured_temperature)
-
-            log_temperature = number(model.get("logTeff"))
-            if log_temperature is not None and failed(10 ** log_temperature):
-                model = {}
-            if failed(number(sed_model.get("Teff"))):
-                sed_model = {}
+        log_temperature = number(model.get("logTeff"))
+        if log_temperature is not None and failed(10 ** log_temperature):
+            model = {}
+        if failed(number(sed_model.get("Teff"))):
+            sed_model = {}
         if model:
             log_temperature = number(model.get("logTeff"))
             if log_temperature is not None:

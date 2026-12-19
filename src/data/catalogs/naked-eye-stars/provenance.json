@@ -10,10 +10,10 @@
   "coverage": {
     "constellation": 7743,
     "spectral_type": 7589,
-    "temperature_k": 7317,
+    "temperature_k": 7305,
     "mass_solar": 1739,
-    "luminosity_solar": 6395,
-    "radius_solar": 6398,
+    "luminosity_solar": 6386,
+    "radius_solar": 6389,
     "metallicity_dex": 3952,
     "age_gyr": 762,
     "radial_velocity_kms": 7605,
@@ -63505,10 +63505,15 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 10400,
-          "status": "estimated",
-          "reference": "Pecaut-Mamajek 2022.04.16",
-          "spectralType": "B9.5V"
+          "value": 10328.0,
+          "status": "measured",
+          "reference": "2012A&A...537A.120Z",
+          "uncertainty": null,
+          "identity": "* 51 Aqr",
+          "sourceRecordId": "* 51 Aqr:mesFe_h:2",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
         }
       }
     },
@@ -119852,17 +119857,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 5679.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 100198",
-          "sourceRecordId": "HIP 56201"
-        }
-      },
+      "physicalObservations": {},
       "gaiaFlame": "withheld: parallax signal-to-noise below 10"
     },
     "hip-1144": {
@@ -125704,38 +125699,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 6600.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 103516",
-          "sourceRecordId": "HIP 58103"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 11510.97622,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 103516",
-          "sourceRecordId": "HIP 58103",
-          "sourceDistancePc": 1724.14,
-          "adoptedDistancePc": 1888.089699981485
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 82.05798572,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 6600.0,
-            "luminosity_solar": 11510.97622
-          }
-        }
-      }
+      "physicalObservations": {}
     },
     "hip-8020": {
       "simbadId": "HD  10362",
@@ -126229,38 +126193,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 6854.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 104035",
-          "sourceRecordId": "HIP 58427"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 8112.998936,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 104035",
-          "sourceRecordId": "HIP 58427",
-          "sourceDistancePc": 5000.0,
-          "adoptedDistancePc": 1390.930699985213
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 63.87856541,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 6854.0,
-            "luminosity_solar": 8112.998936
-          }
-        }
-      }
+      "physicalObservations": {}
     },
     "hip-58436": {
       "simbadId": "HD 104039",
@@ -191187,12 +191120,12 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 8997.0,
+          "value": 10044.0,
           "status": "measured",
-          "reference": "2020AJ....160...83S",
+          "reference": "2019A&A...627A.138A",
           "uncertainty": null,
           "identity": "HD 147550",
-          "sourceRecordId": "HD 147550:mesFe_h:2",
+          "sourceRecordId": "HD 147550:mesFe_h:3",
           "quantity": "spectroscopic effective temperature",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
@@ -203402,12 +203335,14 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 3457.0,
+          "value": 4573.0,
           "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "uncertainty": 2.6439999999993233,
           "identity": "HD 155603",
-          "sourceRecordId": "HIP 84332"
+          "sourceRecordId": "5972220130436909568",
+          "qualityFlags": [],
+          "quantity": null
         }
       }
     },
@@ -225388,14 +225323,15 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 12719.0,
-          "status": "model-derived",
-          "reference": "Gaia DR3 astrophysical_parameters",
-          "uncertainty": 16.20299999999952,
+          "value": 12134.0,
+          "status": "measured",
+          "reference": "2012A&A...537A.120Z",
+          "uncertainty": null,
           "identity": "HD 169904",
-          "sourceRecordId": "6359606595435265792",
-          "qualityFlags": [],
-          "quantity": null
+          "sourceRecordId": "HD 169904:mesFe_h:3",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
@@ -225412,16 +225348,13 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 2.277922,
-          "status": "model-derived",
-          "reference": "Gaia DR3 astrophysical_parameters",
-          "uncertainty": 0.04747640000000031,
-          "identity": "HD 169904",
-          "sourceRecordId": "6359606595435265792",
-          "qualityFlags": [
-            "00"
-          ],
-          "quantity": null
+          "value": 2.501860314,
+          "status": "derived",
+          "reference": "Stefan-Boltzmann scaling",
+          "inputs": {
+            "temperature_k": 12134.0,
+            "luminosity_solar": 122.2466
+          }
         }
       },
       "withheldSourceValues": {
@@ -225430,7 +225363,15 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "6359606595435265792",
           "gspPhotTemperatureK": 12718.766,
-          "adoptedTemperatureK": 12719.0,
+          "adoptedTemperatureK": 12134.0,
+          "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
+        },
+        "radius_solar": {
+          "value": 2.277922,
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "sourceRecordId": "6359606595435265792",
+          "gspPhotTemperatureK": 12718.766,
+          "adoptedTemperatureK": 12134.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         }
       }
@@ -228760,20 +228701,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 8000.0,
-          "status": "measured",
-          "reference": "2020AJ....160...83S",
-          "uncertainty": null,
-          "identity": "HD 171957",
-          "sourceRecordId": "HD 171957:mesFe_h:1",
-          "quantity": "spectroscopic effective temperature",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "scope": "catalogued stellar object"
-        }
-      }
+      "physicalObservations": {}
     },
     "hip-91405": {
       "simbadId": "HD 171961",
@@ -228799,15 +228727,14 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 8000.0,
-          "status": "measured",
-          "reference": "2020AJ....160...83S",
-          "uncertainty": null,
+          "value": 12257.0,
+          "status": "model-derived",
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "uncertainty": 60.11499999999978,
           "identity": "HD 171961",
-          "sourceRecordId": "HD 171961:mesFe_h:1",
-          "quantity": "spectroscopic effective temperature",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "scope": "catalogued stellar object"
+          "sourceRecordId": "4077625187657388800",
+          "qualityFlags": [],
+          "quantity": null
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
@@ -228824,13 +228751,16 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 11.57031219,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 8000.0,
-            "luminosity_solar": 494.02032
-          }
+          "value": 4.930304,
+          "status": "model-derived",
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "uncertainty": 0.12649700000000053,
+          "identity": "HD 171961",
+          "sourceRecordId": "4077625187657388800",
+          "qualityFlags": [
+            "00"
+          ],
+          "quantity": null
         }
       },
       "withheldSourceValues": {
@@ -228839,15 +228769,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "4077625187657388800",
           "gspPhotTemperatureK": 12257.147,
-          "adoptedTemperatureK": 8000.0,
-          "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
-        },
-        "radius_solar": {
-          "value": 4.930304,
-          "reference": "Gaia DR3 astrophysical_parameters",
-          "sourceRecordId": "4077625187657388800",
-          "gspPhotTemperatureK": 12257.147,
-          "adoptedTemperatureK": 8000.0,
+          "adoptedTemperatureK": 12257.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         }
       }
@@ -273237,14 +273159,15 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 11014.0,
-          "status": "model-derived",
-          "reference": "Gaia DR3 astrophysical_parameters",
-          "uncertainty": 35.365999999999985,
+          "value": 10765.0,
+          "status": "measured",
+          "reference": "2012A&A...537A.120Z",
+          "uncertainty": null,
           "identity": "HD 20144",
-          "sourceRecordId": "5047200379463533184",
-          "qualityFlags": [],
-          "quantity": null
+          "sourceRecordId": "HD 20144:mesFe_h:4",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
@@ -273261,16 +273184,13 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 2.973065,
-          "status": "model-derived",
-          "reference": "Gaia DR3 astrophysical_parameters",
-          "uncertainty": 0.06295219999999979,
-          "identity": "HD 20144",
-          "sourceRecordId": "5047200379463533184",
-          "qualityFlags": [
-            "00"
-          ],
-          "quantity": null
+          "value": 3.112713189,
+          "status": "derived",
+          "reference": "Stefan-Boltzmann scaling",
+          "inputs": {
+            "temperature_k": 10765.0,
+            "luminosity_solar": 117.22738
+          }
         }
       },
       "withheldSourceValues": {
@@ -273279,7 +273199,15 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "5047200379463533184",
           "gspPhotTemperatureK": 11013.684,
-          "adoptedTemperatureK": 11014.0,
+          "adoptedTemperatureK": 10765.0,
+          "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
+        },
+        "radius_solar": {
+          "value": 2.973065,
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "sourceRecordId": "5047200379463533184",
+          "gspPhotTemperatureK": 11013.684,
+          "adoptedTemperatureK": 10765.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         },
         "age_gyr": {
@@ -273287,7 +273215,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "5047200379463533184",
           "gspPhotTemperatureK": 11013.684,
-          "adoptedTemperatureK": 11014.0,
+          "adoptedTemperatureK": 10765.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         }
       }
@@ -287707,12 +287635,12 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 8000.0,
+          "value": 9727.0,
           "status": "measured",
-          "reference": "2020AJ....160...83S",
+          "reference": "2012A&A...537A.120Z",
           "uncertainty": null,
           "identity": "HD 210419",
-          "sourceRecordId": "HD 210419:mesFe_h:1",
+          "sourceRecordId": "HD 210419:mesFe_h:2",
           "quantity": "spectroscopic effective temperature",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
@@ -287730,11 +287658,11 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 3.452567077,
+          "value": 2.335416085,
           "status": "derived",
           "reference": "Stefan-Boltzmann scaling",
           "inputs": {
-            "temperature_k": 8000.0,
+            "temperature_k": 9727.0,
             "luminosity_solar": 43.98847519
           }
         }
@@ -381442,38 +381370,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 6446.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 58439",
-          "sourceRecordId": "HIP 35975"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 22929.09728,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 58439",
-          "sourceRecordId": "HIP 35975",
-          "sourceDistancePc": 714.29,
-          "adoptedDistancePc": 3040.287600090754
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 121.4130924,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 6446.0,
-            "luminosity_solar": 22929.09728
-          }
-        }
-      }
+      "physicalObservations": {}
     },
     "hip-35998": {
       "simbadId": "HD  58461",
@@ -384338,12 +384235,12 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 4000.0,
+          "value": 3999.0,
           "status": "measured",
-          "reference": "2020AJ....160...83S",
+          "reference": "2013AJ....146..134K",
           "uncertainty": null,
           "identity": "HD 60228",
-          "sourceRecordId": "HD 60228:mesFe_h:2",
+          "sourceRecordId": "HD 60228:mesFe_h:3",
           "quantity": "spectroscopic effective temperature",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
@@ -384373,11 +384270,11 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 34.53622349,
+          "value": 34.55349808,
           "status": "derived",
           "reference": "Stefan-Boltzmann scaling",
           "inputs": {
-            "temperature_k": 4000.0,
+            "temperature_k": 3999.0,
             "luminosity_solar": 275.0960583
           }
         }
@@ -417187,38 +417084,7 @@
         "status": "simbad-compiled",
         "bibcode": "1979IAUS...30...57E"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 5745.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 81471",
-          "sourceRecordId": "HIP 46093"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 32769.1141,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 81471",
-          "sourceRecordId": "HIP 46093",
-          "sourceDistancePc": 20000.0,
-          "adoptedDistancePc": 3060.351000084515
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 182.7279277,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 5745.0,
-            "luminosity_solar": 32769.1141
-          }
-        }
-      }
+      "physicalObservations": {}
     },
     "hip-46049": {
       "simbadId": "HD  81502",
@@ -428200,6 +428066,18 @@
         "bibcode": "2022yCat.1355....0G"
       },
       "physicalObservations": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "value": 9931.0,
+          "status": "measured",
+          "reference": "2012A&A...537A.120Z",
+          "uncertainty": null,
+          "identity": "HD 88025",
+          "sourceRecordId": "HD 88025:mesFe_h:3",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
+        },
         "metallicity_dex": {
           "field": "metallicity_dex",
           "value": 0.06,
@@ -428211,15 +428089,6 @@
           "quantity": "photospheric [Fe/H]",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
-        },
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 9279.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 88025",
-          "sourceRecordId": "HIP 49689"
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
@@ -428234,13 +428103,16 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 3.464778788,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 9279.0,
-            "luminosity_solar": 80.17711648
-          }
+          "value": 3.3333077,
+          "status": "model-derived",
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "uncertainty": 0.0403604999999998,
+          "identity": "HD 88025",
+          "sourceRecordId": "5674214511747100288",
+          "qualityFlags": [
+            "00"
+          ],
+          "quantity": null
         }
       },
       "withheldSourceValues": {
@@ -428249,15 +428121,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "5674214511747100288",
           "gspPhotTemperatureK": 10079.422,
-          "adoptedTemperatureK": 9279.0,
-          "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
-        },
-        "radius_solar": {
-          "value": 3.3333077,
-          "reference": "Gaia DR3 astrophysical_parameters",
-          "sourceRecordId": "5674214511747100288",
-          "gspPhotTemperatureK": 10079.422,
-          "adoptedTemperatureK": 9279.0,
+          "adoptedTemperatureK": 9931.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         },
         "age_gyr": {
@@ -428265,7 +428129,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "5674214511747100288",
           "gspPhotTemperatureK": 10079.422,
-          "adoptedTemperatureK": 9279.0,
+          "adoptedTemperatureK": 9931.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         }
       }
@@ -434298,15 +434162,12 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 4500.0,
-          "status": "measured",
-          "reference": "2020AJ....160...83S",
+          "value": 4027.0,
+          "status": "model-derived",
+          "reference": "2012MNRAS.427..343M",
           "uncertainty": null,
           "identity": "HD 91496",
-          "sourceRecordId": "HD 91496:mesFe_h:1",
-          "quantity": "spectroscopic effective temperature",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "scope": "catalogued stellar object"
+          "sourceRecordId": "HIP 51495"
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
@@ -434321,11 +434182,11 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 101.5851123,
+          "value": 126.8503977,
           "status": "derived",
           "reference": "Stefan-Boltzmann scaling",
           "inputs": {
-            "temperature_k": 4500.0,
+            "temperature_k": 4027.0,
             "luminosity_solar": 3812.456483
           }
         }
@@ -437326,38 +437187,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 6653.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 93737",
-          "sourceRecordId": "HIP 52827"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 21956.44617,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 93737",
-          "sourceRecordId": "HIP 52827",
-          "sourceDistancePc": 1851.85,
-          "adoptedDistancePc": 2652.196300015124
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 111.531777,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 6653.0,
-            "luminosity_solar": 21956.44617
-          }
-        }
-      }
+      "physicalObservations": {}
     },
     "hip-52815": {
       "simbadId": "HD  93738",
@@ -438368,38 +438198,7 @@
         "status": "simbad-compiled",
         "bibcode": "1979IAUS...30...57E"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 7266.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 94367",
-          "sourceRecordId": "HIP 53154"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 30712.73341,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "HD 94367",
-          "sourceRecordId": "HIP 53154",
-          "sourceDistancePc": 1886.79,
-          "adoptedDistancePc": 2339.471000014618
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 110.591333,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 7266.0,
-            "luminosity_solar": 30712.73341
-          }
-        }
-      },
+      "physicalObservations": {},
       "gaiaFlame": "withheld: parallax signal-to-noise below 10"
     },
     "hip-53259": {
@@ -439608,15 +439407,12 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 3200.0,
-          "status": "measured",
-          "reference": "2020AJ....160...83S",
+          "value": 3771.0,
+          "status": "model-derived",
+          "reference": "2012MNRAS.427..343M",
           "uncertainty": null,
           "identity": "HD 95234",
-          "sourceRecordId": "HD 95234:mesFe_h:1",
-          "quantity": "spectroscopic effective temperature",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "scope": "catalogued stellar object"
+          "sourceRecordId": "HIP 53723"
         },
         "luminosity_solar": {
           "field": "luminosity_solar",
@@ -439631,11 +439427,11 @@
         },
         "radius_solar": {
           "field": "radius_solar",
-          "value": 100.104773,
+          "value": 72.08446458,
           "status": "derived",
           "reference": "Stefan-Boltzmann scaling",
           "inputs": {
-            "temperature_k": 3200.0,
+            "temperature_k": 3771.0,
             "luminosity_solar": 946.6821621
           }
         }
@@ -448410,38 +448206,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 6372.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "* iot02 Sco",
-          "sourceRecordId": "HIP 87294"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 15181.67216,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "* iot02 Sco",
-          "sourceRecordId": "HIP 87294",
-          "sourceDistancePc": 781.25,
-          "adoptedDistancePc": 1264.2277999279083
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 101.1022719,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 6372.0,
-            "luminosity_solar": 15181.67216
-          }
-        }
-      },
+      "physicalObservations": {},
       "gaiaFlame": "withheld: parallax signal-to-noise below 10"
     },
     "hip-116631": {
@@ -456748,7 +456513,7 @@
       "physicalObservations": {},
       "sharedObjectAdoption": {
         "recordId": "* ksi Aqr",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * ksi Aqr / HIP 106786 / HR 8264 (MSC 21378-0751 A); the spectroscopic companion B is a separate record.",
         "fields": [
           "spectral_type",
@@ -458939,12 +458704,12 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 6100.0,
+          "value": 6452.0,
           "status": "measured",
           "reference": "2020AJ....160...83S",
           "uncertainty": null,
           "identity": "* lam01 Tuc",
-          "sourceRecordId": "* lam01 Tuc:mesFe_h:3",
+          "sourceRecordId": "* lam01 Tuc:mesFe_h:2",
           "quantity": "spectroscopic effective temperature",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
@@ -458997,7 +458762,15 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "4691995692046507520",
           "gspPhotTemperatureK": 6167.216,
-          "adoptedTemperatureK": 6100.0,
+          "adoptedTemperatureK": 6452.0,
+          "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
+        },
+        "radius_solar": {
+          "value": 2.2240107,
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "sourceRecordId": "4691995692046507520",
+          "gspPhotTemperatureK": 6167.216,
+          "adoptedTemperatureK": 6452.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         },
         "age_gyr": {
@@ -459005,7 +458778,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "4691995692046507520",
           "gspPhotTemperatureK": 6167.216,
-          "adoptedTemperatureK": 6100.0,
+          "adoptedTemperatureK": 6452.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         }
       }
@@ -468537,38 +468310,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 6201.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "* nu. Cep",
-          "sourceRecordId": "HIP 107418"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 18325.49039,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "* nu. Cep",
-          "sourceRecordId": "HIP 107418",
-          "sourceDistancePc": 2083.33,
-          "adoptedDistancePc": 1079.6055000169088
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 117.2889193,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 6201.0,
-            "luminosity_solar": 18325.49039
-          }
-        }
-      }
+      "physicalObservations": {}
     },
     "hip-47956": {
       "simbadId": "* nu. Cha",
@@ -473113,38 +472855,7 @@
         "status": "simbad-compiled",
         "bibcode": "1953GCRV..C......0W"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 5800.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "* omi02 Cen",
-          "sourceRecordId": "HIP 56250"
-        },
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "value": 41400.3888,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "* omi02 Cen",
-          "sourceRecordId": "HIP 56250",
-          "sourceDistancePc": 1639.34,
-          "adoptedDistancePc": 2285.9089999917724
-        },
-        "radius_solar": {
-          "field": "radius_solar",
-          "value": 201.5110507,
-          "status": "derived",
-          "reference": "Stefan-Boltzmann scaling",
-          "inputs": {
-            "temperature_k": 5800.0,
-            "luminosity_solar": 41400.3888
-          }
-        }
-      },
+      "physicalObservations": {},
       "gaiaFlame": "withheld: parallax signal-to-noise below 10"
     },
     "hip-44001": {
@@ -481499,12 +481210,12 @@
       "physicalObservations": {
         "temperature_k": {
           "field": "temperature_k",
-          "value": 8727.0,
+          "value": 10162.0,
           "status": "measured",
-          "reference": "2020AJ....160...83S",
+          "reference": "2012A&A...537A.120Z",
           "uncertainty": null,
           "identity": "* pi. Tuc",
-          "sourceRecordId": "* pi. Tuc:mesFe_h:2",
+          "sourceRecordId": "* pi. Tuc:mesFe_h:4",
           "quantity": "spectroscopic effective temperature",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
@@ -481559,7 +481270,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "4703064819200500096",
           "gspPhotTemperatureK": 10421.495,
-          "adoptedTemperatureK": 8727.0,
+          "adoptedTemperatureK": 10162.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         },
         "radius_solar": {
@@ -481567,7 +481278,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "4703064819200500096",
           "gspPhotTemperatureK": 10421.495,
-          "adoptedTemperatureK": 8727.0,
+          "adoptedTemperatureK": 10162.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         },
         "age_gyr": {
@@ -481575,7 +481286,7 @@
           "reference": "Gaia DR3 astrophysical_parameters",
           "sourceRecordId": "4703064819200500096",
           "gspPhotTemperatureK": 10421.495,
-          "adoptedTemperatureK": 8727.0,
+          "adoptedTemperatureK": 10162.0,
           "reason": "FLAME assumes the GSP-Phot temperature and solar metallicity; the adopted, more accurate temperature differs by over 2 percent or the metallicity lies beyond 0.3 dex"
         }
       }
@@ -496654,7 +496365,7 @@
       "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types",
       "sharedObjectAdoption": {
         "recordId": "* ups01 Pup",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * ups01 Pup / HIP 35363 / HR 2787 (WDS J07183-3644A); Upsilon2 Pup (WDS B) is a separate record.",
         "fields": [
           "spectral_type"
@@ -529796,17 +529507,7 @@
         "status": "simbad-compiled",
         "bibcode": "2022yCat.1355....0G"
       },
-      "physicalObservations": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "value": 5845.0,
-          "status": "model-derived",
-          "reference": "2012MNRAS.427..343M",
-          "uncertainty": null,
-          "identity": "* y Car",
-          "sourceRecordId": "HIP 54751"
-        }
-      },
+      "physicalObservations": {},
       "gaiaFlame": "withheld: parallax signal-to-noise below 10"
     },
     "hd-120987a": {

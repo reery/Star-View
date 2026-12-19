@@ -1,0 +1,709 @@
+{
+  "brownDwarfs": {
+    "WISE J062842.71-805725.0": {
+      "photometric": true,
+      "reference": "Tinn18",
+      "spectralType": "T9.1",
+      "ultracoolSheet": "WISE J062842.71-805725.0"
+    }
+  },
+  "keptBrownDwarf": {
+    "age does not decide": 5,
+    "no UltracoolSheet row": 36,
+    "not an M7-M9.5 dwarf": 7,
+    "youth evidence or none recorded": 22
+  },
+  "policy": "SIMBAD gives LM* to very-low-mass stars and to some young brown dwarfs. At field ages (0.5-7 Gyr) the main sequence ends near L2 (about 2,100 K), so a field-age M7-M9.5 dwarf is a star and a young one a brown dwarf. UltracoolSheet's evolutionary masses for field objects (about 70-100 MJup, +/-25) straddle the limit and do not decide.",
+  "schemaVersion": 1,
+  "source": "UltracoolSheet v2.1.0, Zenodo record 15802304 (2025-07-03)",
+  "sourceUrl": "https://zenodo.org/records/15802304",
+  "stars": {
+    "1RXS J115928.5-524717": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "1RXS J115928.5-524717"
+    },
+    "2MASS J00265632-5428530": {
+      "ageCategory": "Field",
+      "spectralType": "M8V",
+      "ultracoolSheet": "WISEA J002656.73-542854.8"
+    },
+    "2MASS J02540582-1934523": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J02540582-1934523"
+    },
+    "2MASS J03100053+0726506": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASS J03100053+0726506"
+    },
+    "2MASS J03521086+0210479": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J03521086+0210479"
+    },
+    "2MASS J04270723+0859027": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J04270723+0859027"
+    },
+    "2MASS J04362265+5211506": {
+      "absoluteG": 13.647,
+      "bpRp": 3.845,
+      "cns5": "1144",
+      "sequenceAbsoluteG": 13.62,
+      "spectralType": "M7"
+    },
+    "2MASS J05441150-2433018": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J05441150-2433018"
+    },
+    "2MASS J06145280+4536556": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASSI J0614528+453655"
+    },
+    "2MASS J06431389+1631428": {
+      "absoluteG": 14.21,
+      "bpRp": 4.203,
+      "cns5": "1662",
+      "sequenceAbsoluteG": 14.28,
+      "spectralType": "M7V"
+    },
+    "2MASS J06431685-1843375": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J06431685-1843375"
+    },
+    "2MASS J07303040-0339337": {
+      "absoluteG": 13.869,
+      "bpRp": 4.076,
+      "cns5": "1857",
+      "sequenceAbsoluteG": 14.09,
+      "spectralType": ""
+    },
+    "2MASS J08190454-1345384": {
+      "absoluteG": 13.908,
+      "bpRp": 4.027,
+      "cns5": "2063",
+      "sequenceAbsoluteG": 13.99,
+      "spectralType": ""
+    },
+    "2MASS J09282562+4230545": {
+      "ageCategory": "Field",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "2MASS J09282562+4230545"
+    },
+    "2MASS J09424604+5531025": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J09424604+5531025"
+    },
+    "2MASS J11154810+2746157": {
+      "absoluteG": 13.418,
+      "bpRp": 4.223,
+      "cns5": "2755",
+      "sequenceAbsoluteG": 14.29,
+      "spectralType": "M7"
+    },
+    "2MASS J11391107+0841121": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASS J11391107+0841121"
+    },
+    "2MASS J11524266+2438079": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J11524266+2438079"
+    },
+    "2MASS J11592585-3634495": {
+      "ageCategory": "Field",
+      "spectralType": "M9.5",
+      "ultracoolSheet": "Gaia J115925.87-363449.6"
+    },
+    "2MASS J12322390+2528259": {
+      "absoluteG": 13.855,
+      "bpRp": 4.043,
+      "cns5": "3088",
+      "sequenceAbsoluteG": 14.02,
+      "spectralType": "dM7"
+    },
+    "2MASS J13082507+0725512": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J13082507+0725512"
+    },
+    "2MASS J13313937-6513056": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "Gaia J133139.36-651305.5"
+    },
+    "2MASS J14582453+2839580": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J14582453+2839580"
+    },
+    "2MASS J15345704-1418486": {
+      "ageCategory": "Field",
+      "spectralType": "M7",
+      "ultracoolSheet": "2MASS J15345704-1418486"
+    },
+    "2MASS J15531993+1400337": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J15531993+1400337"
+    },
+    "2MASS J16154245+0546400": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J16154245+0546400"
+    },
+    "2MASS J16331306-7553232": {
+      "ageCategory": "Field",
+      "spectralType": "M9.5",
+      "ultracoolSheet": "DENIS J163313.1-755322"
+    },
+    "2MASS J16490419+0444571": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J16490419+0444571"
+    },
+    "2MASS J17001742-1654448": {
+      "absoluteG": 14.114,
+      "bpRp": 4.199,
+      "cns5": "4166",
+      "sequenceAbsoluteG": 14.28,
+      "spectralType": ""
+    },
+    "2MASS J17191934-4736182": {
+      "absoluteG": 14.676,
+      "bpRp": 4.361,
+      "cns5": "4256",
+      "sequenceAbsoluteG": 14.34,
+      "spectralType": ""
+    },
+    "2MASS J17343053-1151388": {
+      "ageCategory": "FLD-G",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "2MASS J17343053-1151388"
+    },
+    "2MASS J17395323+5532417": {
+      "ageCategory": "Field",
+      "spectralType": "M8.0",
+      "ultracoolSheet": "WISE J17395322+5532451"
+    },
+    "2MASS J17574638-4419177": {
+      "absoluteG": 13.741,
+      "bpRp": 4.059,
+      "cns5": "4448",
+      "sequenceAbsoluteG": 14.06,
+      "spectralType": ""
+    },
+    "2MASS J18070621-0625471": {
+      "ageCategory": "Field",
+      "spectralType": "M9 pec",
+      "ultracoolSheet": "Gaia J180706.22-062547.2"
+    },
+    "2MASS J18191963-4032578": {
+      "absoluteG": 13.82,
+      "bpRp": 3.929,
+      "cns5": "4533",
+      "sequenceAbsoluteG": 13.79,
+      "spectralType": ""
+    },
+    "2MASS J19101148+5634259": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "WISEA J191011.03+563429.3"
+    },
+    "2MASS J19423007-4115124": {
+      "absoluteG": 14.071,
+      "bpRp": 4.176,
+      "cns5": "4885",
+      "sequenceAbsoluteG": 14.27,
+      "spectralType": ""
+    },
+    "2MASS J20045369-1416231": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASSI J2004536-141622"
+    },
+    "2MASS J21265788+2531080": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "WISE J212657.77+253059.9"
+    },
+    "2MASS J22341394+2359559": {
+      "ageCategory": "Field",
+      "spectralType": "M9.5",
+      "ultracoolSheet": "2MASSI J2234138+235956"
+    },
+    "2MASS J23590836+2338311": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J23590836+2338311"
+    },
+    "2MASSI J0417374-080000": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASS J04173745-0800007"
+    },
+    "2MASSI J0810586+142039": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J08105865+1420390"
+    },
+    "2MASSI J1627279+810507": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J16272794+8105075"
+    },
+    "2MASSI J1743348+584411": {
+      "ageCategory": "Field",
+      "spectralType": "M9.5",
+      "ultracoolSheet": "2MASSI J1743348+584411"
+    },
+    "2MASSI J2037071-113756": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J20370715-1137569"
+    },
+    "2MASSW J0109216+294925": {
+      "ageCategory": "Field",
+      "spectralType": "M9.5",
+      "ultracoolSheet": "2MASS J01092170+2949255"
+    },
+    "APMPM J2354-3316C": {
+      "ageCategory": "LHS 4039C",
+      "evolutionaryModel": "BHAC15",
+      "massErrorMjup": 0.59,
+      "massMjup": 89.42,
+      "spectralType": "M8.5",
+      "ultracoolSheet": "LHS 4039C"
+    },
+    "BR B1222-1221": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "BRI B1222-1222"
+    },
+    "CE 303": {
+      "ageCategory": "Field",
+      "spectralType": "M7",
+      "ultracoolSheet": "CE 303"
+    },
+    "DENIS J063001.4-184014": {
+      "ageCategory": "Field",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "DENIS-P J0630014-184014"
+    },
+    "DENIS J104814.6-395606": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "DENIS-P J104814.7-395606.1"
+    },
+    "DENIS J114854.2-254441": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J11485427-2544404"
+    },
+    "DENIS J222644.3-750342": {
+      "ageCategory": "FIeld",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J22264440-7503425"
+    },
+    "G 19-16B": {
+      "ageCategory": "FLD-G",
+      "spectralType": "d/sdM7",
+      "ultracoolSheet": "GJ 660.1B"
+    },
+    "G 239-25B": {
+      "ageCategory": "G 239-25B",
+      "evolutionaryModel": "BHAC15",
+      "massErrorMjup": 0.59,
+      "massMjup": 88.9,
+      "spectralType": "L0:",
+      "ultracoolSheet": "G 239-25B"
+    },
+    "LEHPM 2-90": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "LEHPM 2-90"
+    },
+    "LEHPM 3396": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "LEHPM 3396"
+    },
+    "LP 135-272": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASS J15210103+5053230"
+    },
+    "LP 218-8": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASS J12531240+4034038"
+    },
+    "LP 229-30": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "LHS 3406"
+    },
+    "LP 258-51": {
+      "ageCategory": "Field",
+      "spectralType": "M7",
+      "ultracoolSheet": "LP 258-51"
+    },
+    "LP 280-16": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J18451889+3853248"
+    },
+    "LP 310-34": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J08072607+3213101"
+    },
+    "LP 315-53": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J10163470+2751497"
+    },
+    "LP 326-21": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "LP 326-21"
+    },
+    "LP 369-27": {
+      "absoluteG": 13.948,
+      "bpRp": 4.015,
+      "cns5": "2319",
+      "sequenceAbsoluteG": 13.97,
+      "spectralType": "dM7"
+    },
+    "LP 411-8": {
+      "absoluteG": 14.128,
+      "bpRp": 4.196,
+      "cns5": "705",
+      "sequenceAbsoluteG": 14.27,
+      "spectralType": "M8"
+    },
+    "LP 412-31": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "LP 412-31"
+    },
+    "LP 44-162": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "LP 44-162"
+    },
+    "LP 460-44": {
+      "ageCategory": "Field",
+      "spectralType": "M7",
+      "ultracoolSheet": "LP 460-44"
+    },
+    "LP 485-17": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "LHS 2021"
+    },
+    "LP 523-55": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J23494899+1224386"
+    },
+    "LP 546-24": {
+      "absoluteG": 13.412,
+      "bpRp": 3.731,
+      "cns5": "2213",
+      "sequenceAbsoluteG": 13.39,
+      "spectralType": "M7"
+    },
+    "LP 548-37": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "LHS 2195"
+    },
+    "LP 558-26": {
+      "absoluteG": 14.036,
+      "bpRp": 4.13,
+      "cns5": "3383",
+      "sequenceAbsoluteG": 14.2,
+      "spectralType": ""
+    },
+    "LP 593-68": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "LHS 1604"
+    },
+    "LP 609-24": {
+      "ageCategory": "Field",
+      "spectralType": "M7",
+      "ultracoolSheet": "2MASS J10031918-0105079"
+    },
+    "LP 623-40": {
+      "absoluteG": 13.182,
+      "bpRp": 3.942,
+      "cns5": "3883",
+      "sequenceAbsoluteG": 13.82,
+      "spectralType": "dM7"
+    },
+    "LP 647-13": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J01095117-0343264"
+    },
+    "LP 754-41": {
+      "absoluteG": 14.072,
+      "bpRp": 4.213,
+      "cns5": "5029",
+      "sequenceAbsoluteG": 14.28,
+      "spectralType": ""
+    },
+    "LP 771-21": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "BR B0246-1703"
+    },
+    "LP 859-1": {
+      "ageCategory": "Field",
+      "spectralType": "M7",
+      "ultracoolSheet": "2MASS J15041621-2355564"
+    },
+    "LP 885-35": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J02150802-3040011"
+    },
+    "LP 89-187": {
+      "absoluteG": 13.626,
+      "bpRp": 3.919,
+      "cns5": "1982",
+      "sequenceAbsoluteG": 13.77,
+      "spectralType": "dM7"
+    },
+    "LP 942-107": {
+      "absoluteG": 10.618,
+      "bpRp": 2.862,
+      "cns5": "771",
+      "sequenceAbsoluteG": 11.04,
+      "spectralType": "M"
+    },
+    "LSPM J0140+2701": {
+      "ageCategory": "FLD-G",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "2MASSW J0140026+270150"
+    },
+    "LSPM J0225+6229": {
+      "absoluteG": 14.496,
+      "bpRp": 4.402,
+      "cns5": "616",
+      "sequenceAbsoluteG": 14.36,
+      "spectralType": ""
+    },
+    "LSPM J0253+2713": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASSI J0253202+271333"
+    },
+    "LSPM J0530+2956": {
+      "absoluteG": 13.433,
+      "bpRp": 3.998,
+      "cns5": "1371",
+      "sequenceAbsoluteG": 13.93,
+      "spectralType": "M7"
+    },
+    "LSPM J0557+0048": {
+      "absoluteG": 14.087,
+      "bpRp": 4.336,
+      "cns5": "1482",
+      "sequenceAbsoluteG": 14.33,
+      "spectralType": "dM7"
+    },
+    "LSPM J1025+0512": {
+      "absoluteG": 13.691,
+      "bpRp": 3.988,
+      "cns5": "2553",
+      "sequenceAbsoluteG": 13.91,
+      "spectralType": "dM7"
+    },
+    "LSPM J1055+0808": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J10554733+0808427"
+    },
+    "LSPM J1134+0022": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J11345493+0022541"
+    },
+    "LSPM J1403+3007": {
+      "ageCategory": "Field",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "2MASS J14032232+3007547"
+    },
+    "LSPM J1524+2925": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASP J1524248+292535"
+    },
+    "LSPM J1551+6457": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J15510662+6457047"
+    },
+    "LSPM J2138+5257": {
+      "absoluteG": 14.51,
+      "bpRp": 4.404,
+      "cns5": "5332",
+      "sequenceAbsoluteG": 14.36,
+      "spectralType": "M7V"
+    },
+    "LSPM J2346+1129": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J23464599+1129094"
+    },
+    "LSR J0328+1129": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J03283463+1129515"
+    },
+    "LSR J0833+3706": {
+      "absoluteG": 14.537,
+      "bpRp": 4.313,
+      "cns5": "2115",
+      "sequenceAbsoluteG": 14.32,
+      "spectralType": "M8V"
+    },
+    "RG 0050-2722": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "RG 0050-2722"
+    },
+    "RX J1124.1+3808B": {
+      "ageCategory": "Field",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "2MASS J11240487+3808054"
+    },
+    "Ruiz 207-61": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "ESO 207-61"
+    },
+    "SCR J1845-6357": {
+      "ageCategory": "Field",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "SCR J1845-6357"
+    },
+    "SIPS J0004-2058": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J00044144-2058298"
+    },
+    "SIPS J0052-6201": {
+      "absoluteG": 13.99,
+      "bpRp": 4.243,
+      "cns5": "259",
+      "sequenceAbsoluteG": 14.29,
+      "spectralType": "sdM7.0"
+    },
+    "SIPS J0534-1511": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J05345844-1511439"
+    },
+    "SIPS J1021-2044": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J10213232-2044069"
+    },
+    "SIPS J1054-8505": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASSW J1054119-850502"
+    },
+    "SIPS J1259-4336": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "SIPS J1259-4336"
+    },
+    "SIPS J1329-4147": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J13290099-4147133"
+    },
+    "SIPS J1607-0442": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "SIPS J1607-0442"
+    },
+    "SIPS J1632-0631": {
+      "ageCategory": "Field",
+      "spectralType": "M7",
+      "ultracoolSheet": "SIPS J1632-0631"
+    },
+    "SIPS J2126-3143": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "2MASS J21263403-3143224"
+    },
+    "SIPS J2128-3254A": {
+      "absoluteG": 14.13,
+      "bpRp": 4.174,
+      "cns5": "5292",
+      "sequenceAbsoluteG": 14.27,
+      "spectralType": ""
+    },
+    "SSSPM J2307-5009": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "SSSPM J2307-5009"
+    },
+    "SSSPM J2352-2538": {
+      "ageCategory": "FLD-G",
+      "spectralType": "M8",
+      "ultracoolSheet": "2MASS J23515044-2537367"
+    },
+    "SSSPM J2356-3426": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "SSSPM J2356-3426"
+    },
+    "TRAPPIST-1": {
+      "ageCategory": "Field",
+      "spectralType": "M7.5",
+      "ultracoolSheet": "2MASS J23062928-0502285"
+    },
+    "TVLM 832-10443": {
+      "ageCategory": "Field",
+      "spectralType": "M8",
+      "ultracoolSheet": "TVLM 832-10443"
+    },
+    "TVLM 868-110639": {
+      "ageCategory": "Field",
+      "spectralType": "M9",
+      "ultracoolSheet": "TVLM 868-110639"
+    },
+    "UCAC4 289-089602": {
+      "absoluteG": 11.846,
+      "bpRp": 3.173,
+      "cns5": "4016",
+      "sequenceAbsoluteG": 12.07,
+      "spectralType": ""
+    },
+    "V* DG Phe": {
+      "ageCategory": "Field",
+      "spectralType": "M8.5",
+      "ultracoolSheet": "SSSPM J0109-5101"
+    },
+    "VB 8": {
+      "ageCategory": "FLD-G",
+      "spectralType": "M7",
+      "ultracoolSheet": "vB 8"
+    }
+  }
+}

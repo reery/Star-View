@@ -149,7 +149,7 @@ def build():
         variable = sorted(gcvs[name] for name in names if name in gcvs)
         variable = variable[0] if len(variable) == 1 and row["type"] in STELLAR else None
         variability, constant = gcvs_labels(variable[1]) if variable else ([], False)
-        labels = [label for label in labels if not contradicted(label, row) and not gcvs_contradicted(label, variability, constant)
+        labels = [label for label in labels if not contradicted(label, row, main or "") and not gcvs_contradicted(label, variability, constant)
                   and not unconfirmed_cepheid(label, row, variable)]
         labels.extend(label for label in variability if not contradicted(label, row))
         labels.extend(spectral_labels(row))

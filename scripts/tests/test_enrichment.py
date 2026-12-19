@@ -156,6 +156,20 @@ class EnrichmentTests(unittest.TestCase):
         self.assertEqual(select_spectroscopy(agreeing, "teff", "M6V")["teff"], "3538")
         self.assertEqual(select_spectroscopy([apogee_net], "teff", "M6III"), apogee_net)
 
+    def test_failed_rave_solutions_are_withheld(self):
+        def rave(teff, log_g):
+            return {"teff": str(teff), "log_g": str(log_g), "fe_h": "", "bibcode": "2020AJ....160...83S", "mespos": "1"}
+        # HD 171961 (B8III) at the 8000 K node; an M dwarf at 3200 K and log g 1.0.
+        self.assertIsNone(select_spectroscopy([rave(8000, 4.5)], "teff", "B8III"))
+        self.assertIsNone(select_spectroscopy([rave(3200, 1.0), {**rave(3200, 1.0), "bibcode": "2013AJ....146..134K"}], "log_g", "K2III"))
+        self.assertEqual(select_spectroscopy([rave(4297, 4.62)], "teff", "K5V")["teff"], "4297")
+        # L 645-73 (M3.5V): its off-node fit runs 450 K hot; untyped stars are mostly such M dwarfs.
+        self.assertIsNone(select_spectroscopy([rave(3720, 4.681)], "teff", "M3.5V"))
+        self.assertIsNone(select_spectroscopy([rave(3720, 4.681)], "teff"))
+        self.assertEqual(select_spectroscopy([rave(3617, 0.696)], "teff", "M3III")["teff"], "3617")
+        # HD 20144 (B8V): an off-node fit far below its grid-limited range.
+        self.assertIsNone(select_spectroscopy([rave(9698, 3.656)], "teff", "B8V"))
+
     def test_unknown_identity_does_not_match_a_nearby_star(self):
         row = empty_row(name="Procyon", ra_deg="114.825497908", dec_deg="5.224987557")
         self.assertEqual(enrich_from_frozen(row), {})

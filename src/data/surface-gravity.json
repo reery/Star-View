@@ -3,15 +3,15 @@
   "policy": "Values come from the frozen SIMBAD mesFe_h snapshots through exact SIMBAD identities in object-designations.json; no positional matching. A SIMBAD record shared by objects listed together in one catalog, such as unresolved components, cannot be assigned to one of them and is withheld. Each value is one paper's measurement, selected as the newest within 0.3 dex of a strict-majority median, never an average. SIMBAD's log_g column also holds grid points, mis-ingested quantities such as negative values for nearby dwarfs, and constants that abundance analyses assumed. Measurements outside the range plausible for the object's type and luminosity class, and papers that report one value for nearly every star, are therefore not candidates.",
   "sourceChecksumsSha256": {
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "2a7531a4d21e842ed9f2bb581013f6ab9f390cc500cdbd69a61f600984552dcf",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "461819ec7dacf201e25fdaaf19729eab500adbb74d3b57f6679745a600c58ef9",
     "src/data/catalogs/nearest-100/stars.csv": "7f6a8430dcbb05b4f831ca7cfe659574782681add3b86d1c259fb1578b606460",
-    "src/data/catalogs/nearest-1000/stars.csv": "de7097005c8fb303680ba253c65941a63b496445429d56778361d3cea2e88d5a",
-    "src/data/catalogs/nearest-5000/stars.csv": "ed8461be12bb7aba3b4dbfe0a815ebe546c1b556d7b2e4b3ecf10dc675b92e22",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "90095e66c7395e48f06ccd024d35986c127bf50c7ea8fda2906f82899d4f692d",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a",
-    "src/data/stellar-companions.json": "3e2bc71c4836c3cd793571cec512224c84758806366a1ab17ad2115a95d758f2",
-    "src/data/object-designations.json": "942d60045ce867242cc61c6c28ca9f7b03b16c2c7f0332b79eecf649264349c8",
-    "catalog-work/reviewed-data-retirements.json": "726479487a222b66b08c6d9965d3b6d8a58567666594999952e52d2f71a0b0c9",
+    "src/data/catalogs/nearest-1000/stars.csv": "e2be54366e9dc93565d1d87ddb9b905b21d2883bd6135fb586dd696e3fa6eb04",
+    "src/data/catalogs/nearest-5000/stars.csv": "ec8b27ab1fe23439ed03a0ac17bb34c37aa28a2b08dbab1b3dde3664d5e2008c",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978",
+    "src/data/stellar-companions.json": "b473e0cf663d776b4d9494c239408d433ffcb8d445866b4aead8395b49ebd585",
+    "src/data/object-designations.json": "688fca9be52e8ea4045ac6cb8727b622cd590c1dcd298bcce939e93465bb9100",
+    "catalog-work/reviewed-data-retirements.json": "c7206bdd76134eab44a2e3c5848a81dd819cf485e6fe296b0fca9f18ef60372a",
     "catalog-work/nearest-1000/simbad.csv": "0d1ab9881afdfbbac62ea7d05d31cb0d8ca4c4235a4b14eb3d0e5b789a932dbd",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
@@ -721,12 +721,6 @@
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-0036": {
-      "log_g": 4.494,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 217-28:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-0037": {
       "log_g": 4.5,
       "reference": "2013AJ....145..102L",
@@ -751,13 +745,6 @@
       "log_g": 4.71,
       "reference": "2026A&A...706A.166Z",
       "source_record_id": "CD-27 16:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.05
-    },
-    "cns5-0045": {
-      "log_g": 4.412,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "BPM 46052:mesFe_h:3",
       "measurements": 2
     },
     "cns5-0049": {
@@ -865,13 +852,6 @@
       "source_record_id": "L 86-66:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-0075": {
-      "log_g": 4.81,
-      "reference": "2013AJ....146..134K",
-      "source_record_id": "BPS CS 31060-0015:mesFe_h:3",
-      "measurements": 1,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
     "cns5-0078": {
       "log_g": 4.48,
       "reference": "2024A&A...691A..53S",
@@ -955,8 +935,7 @@
       "log_g": 4.7172,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "BPM 46239:mesFe_h:1",
-      "measurements": 4,
-      "scatter_dex": 0.112
+      "measurements": 2
     },
     "cns5-0111": {
       "log_g": 4.3,
@@ -1050,17 +1029,10 @@
       "measurements": 1
     },
     "cns5-0146": {
-      "log_g": 4.984,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "G 270-1:mesFe_h:2",
-      "measurements": 3,
-      "scatter_dex": 0.09
-    },
-    "cns5-0147": {
-      "log_g": 4.78,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-36 171:mesFe_h:2",
-      "measurements": 2
+      "log_g": 5.01,
+      "reference": "2018A&A...615A...6P",
+      "source_record_id": "G 270-1:mesFe_h:3",
+      "measurements": 1
     },
     "cns5-0150": {
       "log_g": 7.875,
@@ -1269,12 +1241,6 @@
       "source_record_id": "2MASS J00452143+1634446:mesFe_h:1",
       "measurements": 2
     },
-    "cns5-0220": {
-      "log_g": 1.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 4391D:mesFe_h:1",
-      "measurements": 2
-    },
     "cns5-0224": {
       "log_g": 4.541,
       "reference": "2024A&A...683A.125P",
@@ -1334,12 +1300,6 @@
       "source_record_id": "* 64 Psc:mesFe_h:1",
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
-    "cns5-0237": {
-      "log_g": 5.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-50 210:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-0238": {
       "log_g": 4.437,
@@ -1540,12 +1500,6 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LSPM J0102+5304:mesFe_h:2",
       "measurements": 2
-    },
-    "cns5-0296": {
-      "log_g": 4.298,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J01033-1348:mesFe_h:2",
-      "measurements": 1
     },
     "cns5-0298": {
       "log_g": 5.0,
@@ -1802,12 +1756,6 @@
       "source_record_id": "G 272-10:mesFe_h:1",
       "measurements": 2
     },
-    "cns5-0371": {
-      "log_g": 4.442,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-31 561:mesFe_h:3",
-      "measurements": 2
-    },
     "cns5-0374": {
       "log_g": 7.562,
       "reference": "2024A&A...682A...5V",
@@ -1825,13 +1773,6 @@
       "reference": "2024A&A...682A...5V",
       "source_record_id": "EGGR 307:mesFe_h:2",
       "measurements": 2
-    },
-    "cns5-0382": {
-      "log_g": 4.95,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "RX J0128.6-1457:mesFe_h:2",
-      "measurements": 2,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-0383": {
       "log_g": 4.31,
@@ -1894,16 +1835,16 @@
       "scatter_dex": 0.11
     },
     "cns5-0404": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "G 271-110:mesFe_h:1",
-      "measurements": 2
+      "log_g": 5.5,
+      "reference": "2014ApJ...792...37M",
+      "source_record_id": "G 271-110:mesFe_h:3",
+      "measurements": 1
     },
     "cns5-0406": {
       "log_g": 4.6251,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-49 451:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-0409": {
       "log_g": 4.49,
@@ -2028,12 +1969,6 @@
       "measurements": 5,
       "scatter_dex": 0.134
     },
-    "cns5-0447": {
-      "log_g": 4.584,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J01439-0654:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-0449": {
       "log_g": 5.0,
       "reference": "2015ApJS..219...33G",
@@ -2071,12 +2006,6 @@
       "reference": "2013AJ....145..102L",
       "source_record_id": "Wolf 87:mesFe_h:2",
       "measurements": 1
-    },
-    "cns5-0461": {
-      "log_g": 5.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 173-39:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-0466": {
       "log_g": 4.5,
@@ -2301,12 +2230,6 @@
       "source_record_id": "HD 13513A:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-0549": {
-      "log_g": 4.907,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 125-51:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-0550": {
       "log_g": 7.959,
       "reference": "2024A&A...682A...5V",
@@ -2445,12 +2368,6 @@
       "scatter_dex": 0.086,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-0590": {
-      "log_g": 4.601,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 174-34:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-0592": {
       "log_g": 5.0,
       "reference": "2013AJ....145..102L",
@@ -2559,18 +2476,6 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "Ross 21:mesFe_h:2",
       "measurements": 2
-    },
-    "cns5-0639": {
-      "log_g": 5.118,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J02317-5432W:mesFe_h:2",
-      "measurements": 1
-    },
-    "cns5-0640": {
-      "log_g": 4.684,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J02317-5432E:mesFe_h:2",
-      "measurements": 1
     },
     "cns5-0642": {
       "log_g": 8.024,
@@ -2819,7 +2724,7 @@
       "log_g": 4.8491,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 127-97:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-0720": {
       "log_g": 4.67,
@@ -3115,8 +3020,7 @@
       "log_g": 4.702,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-30 1270:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.048
+      "measurements": 2
     },
     "cns5-0832": {
       "log_g": 4.67,
@@ -3177,8 +3081,8 @@
       "log_g": 4.72,
       "reference": "2024A&A...687A.205M",
       "source_record_id": "G 77-46:mesFe_h:2",
-      "measurements": 7,
-      "scatter_dex": 0.134
+      "measurements": 6,
+      "scatter_dex": 0.144
     },
     "cns5-0854": {
       "log_g": 4.47,
@@ -3276,12 +3180,6 @@
       "source_record_id": "HD 21531:mesFe_h:1",
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
-    "cns5-0885": {
-      "log_g": 4.51,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 55-11:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-0891": {
       "log_g": 7.44,
@@ -3811,18 +3709,6 @@
       "source_record_id": "V* IO Tau:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-1091": {
-      "log_g": 4.643,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC4 331-005234:mesFe_h:2",
-      "measurements": 2
-    },
-    "cns5-1094": {
-      "log_g": 4.731,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 374-6:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-1097": {
       "log_g": 4.62,
       "reference": "2022ApJS..259...35A",
@@ -3853,7 +3739,7 @@
       "log_g": 4.7813,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 591-6:mesFe_h:2",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-1111": {
       "log_g": 4.66,
@@ -3886,6 +3772,12 @@
       "source_record_id": "PM J04312+4217:mesFe_h:2",
       "measurements": 4,
       "scatter_dex": 0.115
+    },
+    "cns5-1125": {
+      "log_g": 4.87,
+      "reference": "2026AJ....172..121T",
+      "source_record_id": "L 375-2:mesFe_h:1",
+      "measurements": 1
     },
     "cns5-1128": {
       "log_g": 5.12,
@@ -3925,18 +3817,6 @@
       "reference": "2022A&A...660A..38W",
       "source_record_id": "2MASS J04362265+5211506:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-1145": {
-      "log_g": 4.98,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-34 1770:mesFe_h:2",
-      "measurements": 2
-    },
-    "cns5-1147": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 591-42:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-1148": {
       "log_g": 8.05,
@@ -4003,12 +3883,6 @@
       "log_g": 4.682,
       "reference": "2022ApJS..259...35A",
       "source_record_id": "WOH S 27:mesFe_h:1",
-      "measurements": 2
-    },
-    "cns5-1175": {
-      "log_g": 4.242,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UPM J0442-5459:mesFe_h:2",
       "measurements": 2
     },
     "cns5-1176": {
@@ -4187,8 +4061,7 @@
       "log_g": 4.656,
       "reference": "2022ApJS..259...35A",
       "source_record_id": "L 131-12:mesFe_h:1",
-      "measurements": 4,
-      "scatter_dex": 0.124
+      "measurements": 2
     },
     "cns5-1250": {
       "log_g": 4.18,
@@ -4277,12 +4150,6 @@
       "source_record_id": "G 97-15:mesFe_h:1",
       "measurements": 2
     },
-    "cns5-1275": {
-      "log_g": 4.515,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC3 111-13461:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-1276": {
       "log_g": 5.1,
       "reference": "2018A&A...615A...6P",
@@ -4348,12 +4215,6 @@
       "scatter_dex": 0.073,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-1288": {
-      "log_g": 4.49,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "BD-21 1074A:mesFe_h:1",
-      "measurements": 1
-    },
     "cns5-1291": {
       "log_g": 4.113,
       "reference": "2024A&A...683A.125P",
@@ -4376,12 +4237,6 @@
       "source_record_id": "L 737-9:mesFe_h:2",
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
-    "cns5-1296": {
-      "log_g": 4.852,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "SCR J0509-4325:mesFe_h:2",
-      "measurements": 1
     },
     "cns5-1301": {
       "log_g": 4.94,
@@ -4432,7 +4287,7 @@
       "log_g": 4.7685,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-31 2312:mesFe_h:2",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-1315": {
       "log_g": 4.7346,
@@ -4447,12 +4302,6 @@
       "measurements": 3,
       "scatter_dex": 0.062,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
-    "cns5-1321": {
-      "log_g": 4.95,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 377-63:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-1323": {
       "log_g": 4.68,
@@ -4865,12 +4714,6 @@
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-1458": {
-      "log_g": 4.534,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 379-17:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-1460": {
       "log_g": 4.44,
       "reference": "2024A&A...691A..53S",
@@ -4913,11 +4756,10 @@
       "scatter_dex": 0.098
     },
     "cns5-1471": {
-      "log_g": 4.814,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 837-53:mesFe_h:2",
-      "measurements": 3,
-      "scatter_dex": 0.048
+      "log_g": 4.89,
+      "reference": "2017AJ....153...21L",
+      "source_record_id": "LP 837-53:mesFe_h:3",
+      "measurements": 1
     },
     "cns5-1472": {
       "log_g": 5.204,
@@ -4996,12 +4838,6 @@
       "measurements": 13,
       "scatter_dex": 0.123
     },
-    "cns5-1500": {
-      "log_g": 5.12,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 133-11:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-1502": {
       "log_g": 4.81,
       "reference": "2022ApJ...927..122H",
@@ -5034,18 +4870,6 @@
       "measurements": 26,
       "scatter_dex": 0.118
     },
-    "cns5-1521": {
-      "log_g": 4.508,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 524-9:mesFe_h:3",
-      "measurements": 1
-    },
-    "cns5-1523": {
-      "log_g": 4.424,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J06091-4953:mesFe_h:4",
-      "measurements": 1
-    },
     "cns5-1526": {
       "log_g": 4.38,
       "reference": "2024A&A...690A.107S",
@@ -5059,12 +4883,6 @@
       "source_record_id": "G 222-11:mesFe_h:2",
       "measurements": 9,
       "scatter_dex": 0.105
-    },
-    "cns5-1532": {
-      "log_g": 5.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 380-8:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-1534": {
       "log_g": 5.048,
@@ -5176,12 +4994,6 @@
       "source_record_id": "LP 160-22:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-1587": {
-      "log_g": 4.275,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UPM J0624-4605:mesFe_h:2",
-      "measurements": 2
-    },
     "cns5-1591": {
       "log_g": 4.96,
       "reference": "2024A&A...687A.205M",
@@ -5200,12 +5012,6 @@
       "log_g": 5.12,
       "reference": "2024ApJ...961..121H",
       "source_record_id": "2MASS J06244595-4521548:mesFe_h:1",
-      "measurements": 2
-    },
-    "cns5-1595": {
-      "log_g": 4.48,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC4 209-008264:mesFe_h:2",
       "measurements": 2
     },
     "cns5-1598": {
@@ -5282,8 +5088,8 @@
       "log_g": 4.579,
       "reference": "2022ApJS..259...35A",
       "source_record_id": "PM J06353-5737:mesFe_h:1",
-      "measurements": 5,
-      "scatter_dex": 0.083
+      "measurements": 3,
+      "scatter_dex": 0.051
     },
     "cns5-1635": {
       "log_g": 5.0,
@@ -5309,8 +5115,7 @@
       "log_g": 4.7063,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-55 1514:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.113
+      "measurements": 1
     },
     "cns5-1647": {
       "log_g": 4.5995,
@@ -5369,7 +5174,7 @@
       "log_g": 5.0184,
       "reference": "2021MNRAS.506..150B",
       "source_record_id": "L 597-18:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-1672": {
       "log_g": 4.68,
@@ -5431,13 +5236,6 @@
       "reference": "2024MNRAS.531.4464D",
       "source_record_id": "HD 48948:mesFe_h:1",
       "measurements": 2
-    },
-    "cns5-1701": {
-      "log_g": 4.747,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-26 3506:mesFe_h:2",
-      "measurements": 2,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-1702": {
       "log_g": 4.825,
@@ -5537,12 +5335,6 @@
       "source_record_id": "HD 53143:mesFe_h:1",
       "measurements": 9,
       "scatter_dex": 0.123
-    },
-    "cns5-1739": {
-      "log_g": 4.91,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "WT 1539:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-1742": {
       "log_g": 7.929,
@@ -5689,8 +5481,8 @@
       "log_g": 4.8,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 840-16:mesFe_h:2",
-      "measurements": 5,
-      "scatter_dex": 0.166
+      "measurements": 3,
+      "scatter_dex": 0.05
     },
     "cns5-1780": {
       "log_g": 7.917,
@@ -5723,12 +5515,6 @@
       "log_g": 4.14,
       "reference": "2018A&A...614A..55A",
       "source_record_id": "* I Pup:mesFe_h:2",
-      "measurements": 2
-    },
-    "cns5-1794": {
-      "log_g": 5.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 239-39:mesFe_h:1",
       "measurements": 2
     },
     "cns5-1795": {
@@ -5812,8 +5598,7 @@
       "log_g": 4.662,
       "reference": "2022ApJS..259...35A",
       "source_record_id": "L 136-37:mesFe_h:2",
-      "measurements": 3,
-      "scatter_dex": 0.045
+      "measurements": 2
     },
     "cns5-1823": {
       "log_g": 5.1,
@@ -5888,12 +5673,6 @@
       "measurements": 9,
       "scatter_dex": 0.064
     },
-    "cns5-1858": {
-      "log_g": 4.721,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-44 3484:mesFe_h:3",
-      "measurements": 2
-    },
     "cns5-1859": {
       "log_g": 4.583,
       "reference": "2025A&A...699A..46M",
@@ -5924,12 +5703,6 @@
       "log_g": 4.5,
       "reference": "2013AJ....145..102L",
       "source_record_id": "G 250-49:mesFe_h:2",
-      "measurements": 1
-    },
-    "cns5-1869": {
-      "log_g": 4.71,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 456-27:mesFe_h:3",
       "measurements": 1
     },
     "cns5-1871": {
@@ -5999,7 +5772,7 @@
       "log_g": 4.8757,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 240-16:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-1888": {
       "log_g": 4.72,
@@ -6112,7 +5885,7 @@
       "log_g": 4.91,
       "reference": "2026AJ....171...60K",
       "source_record_id": "L 34-26:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-1921": {
       "log_g": 4.81,
@@ -6341,12 +6114,6 @@
       "measurements": 3,
       "scatter_dex": 0.005
     },
-    "cns5-1985": {
-      "log_g": 4.601,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 67199B:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-1986": {
       "log_g": 4.92,
       "reference": "2022ApJ...927..122H",
@@ -6434,7 +6201,7 @@
       "log_g": 4.7987,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 242-66:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-2024": {
       "log_g": 4.36,
@@ -6533,7 +6300,7 @@
       "log_g": 4.9104,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 98-59:mesFe_h:2",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-2058": {
       "log_g": 4.13,
@@ -6586,12 +6353,6 @@
       "reference": "2015ApJS..219...33G",
       "source_record_id": "2MASSI J0825196+211552:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-2082": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "BPM 72763:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-2087": {
       "log_g": 4.762,
@@ -6737,13 +6498,6 @@
       "source_record_id": "LSPM J0837+0333:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-2134": {
-      "log_g": 4.36,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UPM J0838-2843:mesFe_h:2",
-      "measurements": 2,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
     "cns5-2136": {
       "log_g": 4.53,
       "reference": "2022A&A...663A...4S",
@@ -6877,12 +6631,6 @@
       "measurements": 10,
       "scatter_dex": 0.102
     },
-    "cns5-2184": {
-      "log_g": 4.51,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J08531-2017:mesFe_h:2",
-      "measurements": 2
-    },
     "cns5-2186": {
       "log_g": 5.0,
       "reference": "2018A&A...620A.180R",
@@ -6919,8 +6667,7 @@
       "log_g": 4.68,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "BD+12 1944:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.147,
+      "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-2208": {
@@ -7258,12 +7005,6 @@
       "source_record_id": "HD 304636:mesFe_h:1",
       "measurements": 2
     },
-    "cns5-2328": {
-      "log_g": 4.661,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 607-32:mesFe_h:2",
-      "measurements": 2
-    },
     "cns5-2330": {
       "log_g": 4.35,
       "reference": "2003AJ....126.2048G",
@@ -7412,12 +7153,6 @@
       "log_g": 4.94,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 211-22:mesFe_h:1",
-      "measurements": 1
-    },
-    "cns5-2382": {
-      "log_g": 4.158,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UPM J0937-2547:mesFe_h:2",
       "measurements": 1
     },
     "cns5-2383": {
@@ -7575,8 +7310,7 @@
       "log_g": 4.97,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "G 48-43:mesFe_h:2",
-      "measurements": 3,
-      "scatter_dex": 0.138
+      "measurements": 2
     },
     "cns5-2433": {
       "log_g": 4.52,
@@ -7591,18 +7325,6 @@
       "source_record_id": "BD-11 2741:mesFe_h:2",
       "measurements": 7,
       "scatter_dex": 0.054
-    },
-    "cns5-2436": {
-      "log_g": 4.439,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 64-33:mesFe_h:2",
-      "measurements": 1
-    },
-    "cns5-2437": {
-      "log_g": 4.639,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 728-71:mesFe_h:5",
-      "measurements": 1
     },
     "cns5-2440": {
       "log_g": 5.1,
@@ -7673,12 +7395,6 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "G 253-34:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-2462": {
-      "log_g": 4.83,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 463-104:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-2463": {
       "log_g": 8.032,
@@ -7776,18 +7492,6 @@
       "source_record_id": "G 53-25:mesFe_h:2",
       "measurements": 5,
       "scatter_dex": 0.091
-    },
-    "cns5-2496": {
-      "log_g": 4.97,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J10096-1750:mesFe_h:2",
-      "measurements": 2
-    },
-    "cns5-2497": {
-      "log_g": 4.525,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J10096-1748W:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-2498": {
       "log_g": 5.21,
@@ -7922,12 +7626,6 @@
       "measurements": 8,
       "scatter_dex": 0.023
     },
-    "cns5-2535": {
-      "log_g": 4.51,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-41 5778:mesFe_h:1",
-      "measurements": 2
-    },
     "cns5-2537": {
       "log_g": 4.91,
       "reference": "2022ApJ...927..122H",
@@ -7991,12 +7689,6 @@
       "reference": "2022A&A...660A..38W",
       "source_record_id": "LSPM J1025+0512:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-2554": {
-      "log_g": 5.3,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 320-380:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-2555": {
       "log_g": 4.84,
@@ -8159,12 +7851,6 @@
       "measurements": 7,
       "scatter_dex": 0.076
     },
-    "cns5-2619": {
-      "log_g": 4.74,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CPD-35 4332:mesFe_h:1",
-      "measurements": 2
-    },
     "cns5-2622": {
       "log_g": 4.472,
       "reference": "2025A&A...699A..46M",
@@ -8214,8 +7900,8 @@
       "log_g": 4.7705,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "BD-18 3019:mesFe_h:2",
-      "measurements": 5,
-      "scatter_dex": 0.105
+      "measurements": 4,
+      "scatter_dex": 0.099
     },
     "cns5-2642": {
       "log_g": 4.63,
@@ -8285,24 +7971,12 @@
       "source_record_id": "UCAC4 480-049635:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-2671": {
-      "log_g": 4.49,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "G 163-23:mesFe_h:1",
-      "measurements": 2
-    },
     "cns5-2675": {
       "log_g": 4.359,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "HD 94765:mesFe_h:1",
       "measurements": 13,
       "scatter_dex": 0.108
-    },
-    "cns5-2676": {
-      "log_g": 4.49,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 731-28:mesFe_h:4",
-      "measurements": 2
     },
     "cns5-2677": {
       "log_g": 8.198,
@@ -8657,12 +8331,6 @@
       "measurements": 7,
       "scatter_dex": 0.131
     },
-    "cns5-2776": {
-      "log_g": 4.491,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 792-16:mesFe_h:4",
-      "measurements": 2
-    },
     "cns5-2783": {
       "log_g": 5.0,
       "reference": "2022ApJ...927..122H",
@@ -8869,12 +8537,6 @@
       "source_record_id": "G 56-47:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-2840": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 66-86:mesFe_h:1",
-      "measurements": 2
-    },
     "cns5-2842": {
       "log_g": 4.7643,
       "reference": "2024A&A...683A.125P",
@@ -8939,12 +8601,6 @@
       "log_g": 4.8014,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-51 5974:mesFe_h:1",
-      "measurements": 2
-    },
-    "cns5-2873": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 793-33:mesFe_h:2",
       "measurements": 2
     },
     "cns5-2876": {
@@ -9152,12 +8808,6 @@
       "measurements": 1,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-2969": {
-      "log_g": 4.505,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 397-71:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-2970": {
       "log_g": 3.565,
       "reference": "2023ApJS..266...11B",
@@ -9235,12 +8885,6 @@
       "source_record_id": "G 197-47:mesFe_h:2",
       "measurements": 4,
       "scatter_dex": 0.106
-    },
-    "cns5-2999": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC2 26891953:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-3000": {
       "log_g": 4.79,
@@ -9339,18 +8983,6 @@
       "source_record_id": "Ross 690:mesFe_h:5",
       "measurements": 9,
       "scatter_dex": 0.104
-    },
-    "cns5-3042": {
-      "log_g": 4.55,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 326-21:mesFe_h:2",
-      "measurements": 1
-    },
-    "cns5-3044": {
-      "log_g": 4.471,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 327-22:mesFe_h:1",
-      "measurements": 1
     },
     "cns5-3046": {
       "log_g": 4.5,
@@ -9466,8 +9098,8 @@
       "log_g": 4.8,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 795-38:mesFe_h:1",
-      "measurements": 6,
-      "scatter_dex": 0.2
+      "measurements": 4,
+      "scatter_dex": 0.123
     },
     "cns5-3111": {
       "log_g": 4.8048,
@@ -9508,12 +9140,6 @@
       "reference": "2015ApJS..219...33G",
       "source_record_id": "2MASSW J1239272+551537:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-3123": {
-      "log_g": 4.444,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC3 123-152818:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-3124": {
       "log_g": 4.501,
@@ -9625,12 +9251,6 @@
       "measurements": 3,
       "scatter_dex": 0.009
     },
-    "cns5-3153": {
-      "log_g": 4.942,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "SCR J1245-5506:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-3156": {
       "log_g": 4.6,
       "reference": "2024MNRAS.534..695C",
@@ -9720,12 +9340,6 @@
       "reference": "2022ApJS..259...35A",
       "source_record_id": "G 177-4:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-3193": {
-      "log_g": 4.708,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 854-3:mesFe_h:12",
-      "measurements": 2
     },
     "cns5-3195": {
       "log_g": 4.62,
@@ -10022,12 +9636,6 @@
       "measurements": 3,
       "scatter_dex": 0.166
     },
-    "cns5-3290": {
-      "log_g": 4.77,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 257-129:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-3293": {
       "log_g": 5.05,
       "reference": "2024A&A...691A..53S",
@@ -10039,8 +9647,8 @@
       "log_g": 4.91,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "L 617-35:mesFe_h:2",
-      "measurements": 4,
-      "scatter_dex": 0.174
+      "measurements": 3,
+      "scatter_dex": 0.201
     },
     "cns5-3298": {
       "log_g": 4.47,
@@ -10067,7 +9675,7 @@
       "log_g": 4.7786,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-27 9225:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-3309": {
       "log_g": 4.39,
@@ -10092,8 +9700,8 @@
       "log_g": 4.75,
       "reference": "2024A&A...687A.205M",
       "source_record_id": "Ross 486A:mesFe_h:1",
-      "measurements": 7,
-      "scatter_dex": 0.181
+      "measurements": 5,
+      "scatter_dex": 0.09
     },
     "cns5-3319": {
       "log_g": 3.94,
@@ -10139,8 +9747,7 @@
       "log_g": 4.81,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "PM J13306-2039:mesFe_h:2",
-      "measurements": 3,
-      "scatter_dex": 0.159
+      "measurements": 2
     },
     "cns5-3332": {
       "log_g": 4.652,
@@ -10167,12 +9774,6 @@
       "reference": "2022A&A...660A..38W",
       "source_record_id": "LSPM J1332+4240:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-3338": {
-      "log_g": 3.93,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC3 101-133278:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-3339": {
       "log_g": 4.66,
@@ -10259,10 +9860,10 @@
       "scatter_dex": 0.115
     },
     "cns5-3369": {
-      "log_g": 4.442,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "Ross 488:mesFe_h:3",
-      "measurements": 2
+      "log_g": 4.8473,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "Ross 488:mesFe_h:1",
+      "measurements": 1
     },
     "cns5-3371": {
       "log_g": 4.73,
@@ -10362,12 +9963,6 @@
       "source_record_id": "SIPS J1344-4018:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-3398": {
-      "log_g": 4.8,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 258-146:mesFe_h:1",
-      "measurements": 2
-    },
     "cns5-3399": {
       "log_g": 4.74,
       "reference": "2024A&A...687A.205M",
@@ -10393,8 +9988,8 @@
       "log_g": 4.89,
       "reference": "2024A&A...687A.205M",
       "source_record_id": "L 762-51:mesFe_h:3",
-      "measurements": 12,
-      "scatter_dex": 0.074
+      "measurements": 11,
+      "scatter_dex": 0.076
     },
     "cns5-3407": {
       "log_g": 4.71,
@@ -10495,12 +10090,6 @@
       "scatter_dex": 0.095,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-3429": {
-      "log_g": 4.958,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 258-126:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-3430": {
       "log_g": 4.68,
       "reference": "2022A&A...663A...4S",
@@ -10525,8 +10114,7 @@
       "log_g": 4.76,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 798-51:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.123
+      "measurements": 1
     },
     "cns5-3437": {
       "log_g": 8.295,
@@ -10567,8 +10155,7 @@
       "log_g": 4.83,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "G 64-28:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.059
+      "measurements": 1
     },
     "cns5-3449": {
       "log_g": 5.0,
@@ -10826,12 +10413,6 @@
       "reference": "2023ApJS..264...17Z",
       "source_record_id": "BD+46 1951:mesFe_h:1",
       "measurements": 2
-    },
-    "cns5-3531": {
-      "log_g": 4.435,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC2 20165407:mesFe_h:2",
-      "measurements": 1
     },
     "cns5-3535": {
       "log_g": 4.402,
@@ -11456,12 +11037,6 @@
       "source_record_id": "PM J15083+4132:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-3741": {
-      "log_g": 4.422,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 859-11:mesFe_h:3",
-      "measurements": 2
-    },
     "cns5-3742": {
       "log_g": 4.75,
       "reference": "2024A&A...687A.205M",
@@ -11487,12 +11062,6 @@
       "source_record_id": "HD 134060:mesFe_h:2",
       "measurements": 21,
       "scatter_dex": 0.055
-    },
-    "cns5-3751": {
-      "log_g": 5.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 41-77:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-3757": {
       "log_g": 5.0,
@@ -11567,12 +11136,6 @@
       "source_record_id": "PM J15210+3057:mesFe_h:2",
       "measurements": 4,
       "scatter_dex": 0.129
-    },
-    "cns5-3789": {
-      "log_g": 4.795,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "G 151-51:mesFe_h:2",
-      "measurements": 1
     },
     "cns5-3790": {
       "log_g": 4.35,
@@ -11902,6 +11465,12 @@
       "measurements": 8,
       "scatter_dex": 0.104
     },
+    "cns5-3890": {
+      "log_g": 5.0,
+      "reference": "2022ApJ...927..122H",
+      "source_record_id": "LP 803-32:mesFe_h:2",
+      "measurements": 2
+    },
     "cns5-3891": {
       "log_g": 4.89,
       "reference": "2022ApJ...927..122H",
@@ -11987,8 +11556,7 @@
       "log_g": 4.78,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "PM J15552-1010:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.099
+      "measurements": 1
     },
     "cns5-3922": {
       "log_g": 4.1822,
@@ -12586,7 +12154,7 @@
       "log_g": 4.8179,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "L 74-113:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-4118": {
       "log_g": 8.251,
@@ -12673,7 +12241,7 @@
       "log_g": 4.656,
       "reference": "2020AJ....160...83S",
       "source_record_id": "HD 152705:mesFe_h:3",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-4146": {
       "log_g": 4.93,
@@ -12831,12 +12399,6 @@
       "reference": "2024A&A...682A...5V",
       "source_record_id": "WD 1703-267:mesFe_h:2",
       "measurements": 1
-    },
-    "cns5-4188": {
-      "log_g": 4.661,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC3 16-28859:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-4189": {
       "log_g": 5.0,
@@ -13105,12 +12667,6 @@
       "measurements": 13,
       "scatter_dex": 0.096
     },
-    "cns5-4286": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UPM J1727-6016:mesFe_h:1",
-      "measurements": 1
-    },
     "cns5-4291": {
       "log_g": 4.99,
       "reference": "2022ApJ...927..122H",
@@ -13127,12 +12683,6 @@
       "log_g": 4.7164,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "HD 158233:mesFe_h:1",
-      "measurements": 1
-    },
-    "cns5-4299": {
-      "log_g": 4.525,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 21-3:mesFe_h:4",
       "measurements": 1
     },
     "cns5-4301": {
@@ -13265,8 +12815,8 @@
       "log_g": 4.22,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "HD 160346:mesFe_h:1",
-      "measurements": 24,
-      "scatter_dex": 0.12,
+      "measurements": 23,
+      "scatter_dex": 0.123,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-4368": {
@@ -14211,12 +13761,6 @@
       "measurements": 8,
       "scatter_dex": 0.077
     },
-    "cns5-4707": {
-      "log_g": 4.479,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UCAC3 42-239515:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-4709": {
       "log_g": 4.696,
       "reference": "2022ApJS..259...35A",
@@ -14405,7 +13949,7 @@
       "log_g": 4.7198,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-56 7638:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-4766": {
       "log_g": 5.0,
@@ -14929,12 +14473,6 @@
       "measurements": 28,
       "scatter_dex": 0.115
     },
-    "cns5-4967": {
-      "log_g": 5.069,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 115-22:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-4969": {
       "log_g": 4.35,
       "reference": "2024A&A...682A.145S",
@@ -15180,8 +14718,7 @@
       "log_g": 4.7104,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-58 7734:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.099
+      "measurements": 1
     },
     "cns5-5046": {
       "log_g": 5.03,
@@ -15196,17 +14733,11 @@
       "measurements": 7,
       "scatter_dex": 0.059
     },
-    "cns5-5051": {
-      "log_g": 4.476,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 210-11:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-5052": {
       "log_g": 4.7982,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-28 16676:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-5054": {
       "log_g": 4.48,
@@ -15232,12 +14763,6 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 755-19:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-5063": {
-      "log_g": 4.449,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 755-20:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-5064": {
       "log_g": 5.0,
@@ -15312,12 +14837,6 @@
       "reference": "2022ApJ...927..122H",
       "source_record_id": "Wolf 1074:mesFe_h:1",
       "measurements": 1
-    },
-    "cns5-5086": {
-      "log_g": 5.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "CD-36 14261:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-5087": {
       "log_g": 4.96,
@@ -15460,11 +14979,10 @@
       "measurements": 1
     },
     "cns5-5135": {
-      "log_g": 4.947,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 23-30:mesFe_h:3",
-      "measurements": 3,
-      "scatter_dex": 0.029
+      "log_g": 4.93,
+      "reference": "2020A&A...644A..68M",
+      "source_record_id": "L 23-30:mesFe_h:1",
+      "measurements": 1
     },
     "cns5-5140": {
       "log_g": 4.99,
@@ -15498,12 +15016,6 @@
       "source_record_id": "LSPM J2049+3336:mesFe_h:4",
       "measurements": 1
     },
-    "cns5-5148": {
-      "log_g": 4.408,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J20501-2342:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-5151": {
       "log_g": 7.163,
       "reference": "2024A&A...682A...5V",
@@ -15519,10 +15031,10 @@
       "scatter_dex": 0.024
     },
     "cns5-5154": {
-      "log_g": 4.957,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 46-163:mesFe_h:3",
-      "measurements": 2
+      "log_g": 4.8531,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "L 46-163:mesFe_h:1",
+      "measurements": 1
     },
     "cns5-5155": {
       "log_g": 4.77,
@@ -15639,12 +15151,6 @@
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-5188": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 424-30:mesFe_h:1",
-      "measurements": 1
-    },
     "cns5-5190": {
       "log_g": 7.929,
       "reference": "2024A&A...682A...5V",
@@ -15676,12 +15182,6 @@
       "source_record_id": "Wolf 906:mesFe_h:2",
       "measurements": 6,
       "scatter_dex": 0.085
-    },
-    "cns5-5200": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "Ross 768:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-5201": {
       "log_g": 4.45,
@@ -15860,12 +15360,6 @@
       "source_record_id": "BD+10 4534:mesFe_h:2",
       "measurements": 1
     },
-    "cns5-5271": {
-      "log_g": 4.499,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 353-143:mesFe_h:3",
-      "measurements": 1
-    },
     "cns5-5272": {
       "log_g": 5.13,
       "reference": "2022ApJ...927..122H",
@@ -15911,12 +15405,6 @@
       "log_g": 4.792,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "Wolf 920:mesFe_h:1",
-      "measurements": 1
-    },
-    "cns5-5289": {
-      "log_g": 4.563,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UPM J2127-7217:mesFe_h:2",
       "measurements": 1
     },
     "cns5-5297": {
@@ -15981,6 +15469,12 @@
       "source_record_id": "BD+27 4120:mesFe_h:1",
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "cns5-5334": {
+      "log_g": 4.4,
+      "reference": "2019ApJ...878..134K",
+      "source_record_id": "L 714-88:mesFe_h:3",
+      "measurements": 1
     },
     "cns5-5338": {
       "log_g": 5.0,
@@ -16136,8 +15630,7 @@
       "log_g": 4.7348,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-41 14656:mesFe_h:2",
-      "measurements": 3,
-      "scatter_dex": 0.111
+      "measurements": 1
     },
     "cns5-5397": {
       "log_g": 8.029,
@@ -16158,12 +15651,6 @@
       "source_record_id": "HD 208038:mesFe_h:2",
       "measurements": 16,
       "scatter_dex": 0.133
-    },
-    "cns5-5412": {
-      "log_g": 4.481,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 355-62:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-5413": {
       "log_g": 4.44,
@@ -16352,12 +15839,6 @@
       "source_record_id": "Wolf 990:mesFe_h:1",
       "measurements": 1
     },
-    "cns5-5468": {
-      "log_g": 4.44,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "UPM J2206-7653:mesFe_h:2",
-      "measurements": 2
-    },
     "cns5-5470": {
       "log_g": 4.15,
       "reference": "2025A&A...698A..93J",
@@ -16365,12 +15846,6 @@
       "measurements": 13,
       "scatter_dex": 0.088,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
-    "cns5-5472": {
-      "log_g": 4.88,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 24-98:mesFe_h:1",
-      "measurements": 2
     },
     "cns5-5474": {
       "log_g": 4.28,
@@ -16408,10 +15883,9 @@
     },
     "cns5-5484": {
       "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "G 27-17:mesFe_h:3",
-      "measurements": 3,
-      "scatter_dex": 0.0
+      "reference": "2018AJ....155...38G",
+      "source_record_id": "G 27-17:mesFe_h:6",
+      "measurements": 1
     },
     "cns5-5485": {
       "log_g": 4.67,
@@ -16526,22 +16000,10 @@
       "measurements": 33,
       "scatter_dex": 0.084
     },
-    "cns5-5516": {
-      "log_g": 4.691,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 931-41:mesFe_h:2",
-      "measurements": 2
-    },
     "cns5-5518": {
       "log_g": 4.7,
       "reference": "2024Natur.628..511F",
       "source_record_id": "WISE J222055.31-362817.4:mesFe_h:1",
-      "measurements": 1
-    },
-    "cns5-5519": {
-      "log_g": 4.523,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 119-33:mesFe_h:2",
       "measurements": 1
     },
     "cns5-5521": {
@@ -16550,24 +16012,10 @@
       "source_record_id": "HD 211970:mesFe_h:2",
       "measurements": 2
     },
-    "cns5-5522": {
-      "log_g": 5.26,
-      "reference": "2021A&A...656A.162M",
-      "source_record_id": "L 788-34:mesFe_h:2",
-      "measurements": 5,
-      "scatter_dex": 0.097
-    },
     "cns5-5525": {
       "log_g": 4.6931,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-57 8545:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.091
-    },
-    "cns5-5526": {
-      "log_g": 4.536,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 119-62:mesFe_h:2",
       "measurements": 2
     },
     "cns5-5529": {
@@ -16706,12 +16154,6 @@
       "measurements": 1,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "cns5-5584": {
-      "log_g": 4.681,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 645-73:mesFe_h:2",
-      "measurements": 1
-    },
     "cns5-5588": {
       "log_g": 4.6498,
       "reference": "2024A&A...683A.125P",
@@ -16725,12 +16167,6 @@
       "source_record_id": "HD 214683:mesFe_h:1",
       "measurements": 10,
       "scatter_dex": 0.057
-    },
-    "cns5-5593": {
-      "log_g": 3.73,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "PM J22403-4931B:mesFe_h:1",
-      "measurements": 1
     },
     "cns5-5594": {
       "log_g": 4.609,
@@ -16913,12 +16349,6 @@
       "measurements": 5,
       "scatter_dex": 0.115
     },
-    "cns5-5661": {
-      "log_g": 5.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 761-6:mesFe_h:1",
-      "measurements": 1
-    },
     "cns5-5663": {
       "log_g": 4.754,
       "reference": "2025A&A...696A..62O",
@@ -16982,8 +16412,7 @@
       "log_g": 4.6952,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-50 13863:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.092
+      "measurements": 1
     },
     "cns5-5687": {
       "log_g": 4.59,
@@ -17047,8 +16476,7 @@
       "log_g": 4.8038,
       "reference": "2024A&A...683A.125P",
       "source_record_id": "CD-26 16501:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.138
+      "measurements": 2
     },
     "cns5-5707": {
       "log_g": 4.59,
@@ -17070,36 +16498,12 @@
       "measurements": 15,
       "scatter_dex": 0.081
     },
-    "cns5-5713": {
-      "log_g": 4.91,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LEHPM 5577:mesFe_h:2",
-      "measurements": 1
-    },
-    "cns5-5715": {
-      "log_g": 4.512,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 762-3:mesFe_h:1",
-      "measurements": 1
-    },
     "cns5-5718": {
       "log_g": 4.57,
       "reference": "2025ApJ...993..235R",
       "source_record_id": "HD 219134:mesFe_h:5",
       "measurements": 38,
       "scatter_dex": 0.092
-    },
-    "cns5-5722": {
-      "log_g": 4.72,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "BD-20 6558:mesFe_h:4",
-      "measurements": 1
-    },
-    "cns5-5725": {
-      "log_g": 5.279,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 702-50:mesFe_h:2",
-      "measurements": 2
     },
     "cns5-5731": {
       "log_g": 4.31,
@@ -17175,12 +16579,6 @@
       "measurements": 8,
       "scatter_dex": 0.053
     },
-    "cns5-5751": {
-      "log_g": 4.454,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "G 273-22:mesFe_h:2",
-      "measurements": 2
-    },
     "cns5-5754": {
       "log_g": 4.85,
       "reference": "2024A&A...687A.205M",
@@ -17229,12 +16627,6 @@
       "source_record_id": "LP 346-21:mesFe_h:2",
       "measurements": 2
     },
-    "cns5-5764": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "G 273-33:mesFe_h:1",
-      "measurements": 2
-    },
     "cns5-5766": {
       "log_g": 4.95,
       "reference": "2022ApJ...927..122H",
@@ -17277,14 +16669,7 @@
       "log_g": 4.87,
       "reference": "2022ApJ...927..122H",
       "source_record_id": "LP 642-72:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.057
-    },
-    "cns5-5785": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "GR* 219:mesFe_h:1",
-      "measurements": 2
+      "measurements": 1
     },
     "cns5-5786": {
       "log_g": 7.998,
@@ -17391,8 +16776,8 @@
       "log_g": 4.77,
       "reference": "2024A&A...687A.205M",
       "source_record_id": "BD-17 6785:mesFe_h:2",
-      "measurements": 9,
-      "scatter_dex": 0.093
+      "measurements": 7,
+      "scatter_dex": 0.1
     },
     "cns5-5828": {
       "log_g": 4.7748,
@@ -17498,18 +16883,6 @@
       "source_record_id": "G 242-39:mesFe_h:3",
       "measurements": 4,
       "scatter_dex": 0.211
-    },
-    "cns5-5862": {
-      "log_g": 4.734,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "L 288-117:mesFe_h:2",
-      "measurements": 1
-    },
-    "cns5-5863": {
-      "log_g": 4.614,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 987-23:mesFe_h:2",
-      "measurements": 1
     },
     "cns5-5868": {
       "log_g": 4.89,
@@ -17624,13 +16997,6 @@
       "reference": "2019ApJ...878..134K",
       "source_record_id": "LP 704-14:mesFe_h:2",
       "measurements": 1
-    },
-    "cns5-5915": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "LP 704-15:mesFe_h:1",
-      "measurements": 2,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "cns5-5916": {
       "log_g": 4.83,
@@ -18573,6 +17939,12 @@
       "reference": "1990ApJS...74.1075M",
       "source_record_id": "HD 199101:mesFe_h:7",
       "measurements": 1
+    },
+    "hip-103168": {
+      "log_g": 1.51,
+      "reference": "2020AJ....160...83S",
+      "source_record_id": "V* BY Mic:mesFe_h:3",
+      "measurements": 2
     },
     "hip-103200": {
       "log_g": 1.74,
@@ -19599,6 +18971,13 @@
       "measurements": 3,
       "scatter_dex": 0.042
     },
+    "hip-108296": {
+      "log_g": 1.83,
+      "reference": "2024A&A...691A..53S",
+      "source_record_id": "HD 208527:mesFe_h:1",
+      "measurements": 4,
+      "scatter_dex": 0.1
+    },
     "hip-10830": {
       "log_g": 3.99,
       "reference": "2022A&A...663A...4S",
@@ -19871,12 +19250,6 @@
       "scatter_dex": 0.159,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
-    "hip-109442": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 210419:mesFe_h:1",
-      "measurements": 1
-    },
     "hip-109445": {
       "log_g": 2.48,
       "reference": "2022A&A...663A...4S",
@@ -20131,13 +19504,6 @@
       "source_record_id": "* bet Lac:mesFe_h:3",
       "measurements": 11,
       "scatter_dex": 0.137,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
-    "hip-110578": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "* 51 Aqr:mesFe_h:1",
-      "measurements": 1,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "hip-11060": {
@@ -20949,6 +20315,12 @@
       "reference": "2022A&A...663A...4S",
       "source_record_id": "HD 217303:mesFe_h:1",
       "measurements": 2
+    },
+    "hip-113603": {
+      "log_g": 2.77,
+      "reference": "2014ApJ...791...58A",
+      "source_record_id": "HD 217491:mesFe_h:4",
+      "measurements": 1
     },
     "hip-113610": {
       "log_g": 2.93,
@@ -21837,7 +21209,7 @@
       "reference": "2023ApJS..266...11B",
       "source_record_id": "* i03 Aqr:mesFe_h:2",
       "measurements": 6,
-      "scatter_dex": 0.109
+      "scatter_dex": 0.147
     },
     "hip-11767": {
       "log_g": 1.95,
@@ -22769,12 +22141,6 @@
       "source_record_id": "HD 1439:mesFe_h:1",
       "measurements": 2
     },
-    "hip-14972": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 20144:mesFe_h:1",
-      "measurements": 2
-    },
     "hip-15004": {
       "log_g": 3.03,
       "reference": "2022A&A...663A...4S",
@@ -23028,6 +22394,13 @@
       "scatter_dex": 0.092,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
+    "hip-16226": {
+      "log_g": 2.56,
+      "reference": "2022AJ....164...61M",
+      "source_record_id": "HD 21585:mesFe_h:3",
+      "measurements": 6,
+      "scatter_dex": 0.131
+    },
     "hip-16228": {
       "log_g": 1.65,
       "reference": "2012A&A...543A..80F",
@@ -23129,12 +22502,6 @@
       "reference": "2022A&A...663A...4S",
       "source_record_id": "* d Psc:mesFe_h:1",
       "measurements": 2
-    },
-    "hip-1647": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "* pi. Tuc:mesFe_h:1",
-      "measurements": 1
     },
     "hip-16489": {
       "log_g": 2.5,
@@ -23365,13 +22732,6 @@
       "measurements": 3,
       "scatter_dex": 0.207
     },
-    "hip-17531": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "* q Tau:mesFe_h:2",
-      "measurements": 1,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
     "hip-17534": {
       "log_g": 2.98,
       "reference": "2024A&A...683A.125P",
@@ -23431,6 +22791,12 @@
       "measurements": 3,
       "scatter_dex": 0.088
     },
+    "hip-17608": {
+      "log_g": 2.92,
+      "reference": "2001A&A...378..861C",
+      "source_record_id": "* 23 Tau:mesFe_h:2",
+      "measurements": 1
+    },
     "hip-17651": {
       "log_g": 4.21,
       "reference": "2020AJ....160...83S",
@@ -23457,6 +22823,12 @@
       "source_record_id": "* 27 Tau:mesFe_h:2",
       "measurements": 1,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
+    "hip-17851": {
+      "log_g": 3.82,
+      "reference": "2001A&A...378..861C",
+      "source_record_id": "* 28 Tau:mesFe_h:3",
+      "measurements": 1
     },
     "hip-17874": {
       "log_g": 2.92,
@@ -25064,7 +24436,7 @@
       "log_g": 3.861,
       "reference": "2020AJ....160...83S",
       "source_record_id": "HD 33875:mesFe_h:2",
-      "measurements": 2
+      "measurements": 1
     },
     "hip-23766": {
       "log_g": 1.638,
@@ -25227,8 +24599,7 @@
       "log_g": 1.24,
       "reference": "2022A&A...663A...4S",
       "source_record_id": "* tet Dor:mesFe_h:1",
-      "measurements": 3,
-      "scatter_dex": 0.113
+      "measurements": 1
     },
     "hip-24426": {
       "log_g": 2.771,
@@ -25250,6 +24621,12 @@
       "source_record_id": "HD 34043:mesFe_h:2",
       "measurements": 6,
       "scatter_dex": 0.074
+    },
+    "hip-24451": {
+      "log_g": 2.9,
+      "reference": "2014A&A...562A..84R",
+      "source_record_id": "HD 33654:mesFe_h:1",
+      "measurements": 1
     },
     "hip-24479": {
       "log_g": 2.496,
@@ -25415,12 +24792,6 @@
       "source_record_id": "CD-24 3023:mesFe_h:1",
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
-    "hip-25098": {
-      "log_g": 3.513,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "* kap Pic:mesFe_h:2",
-      "measurements": 1
     },
     "hip-25110": {
       "log_g": 4.22,
@@ -28649,9 +28020,9 @@
     },
     "hip-36496": {
       "log_g": 0.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 60228:mesFe_h:2",
-      "measurements": 2
+      "reference": "2013AJ....146..134K",
+      "source_record_id": "HD 60228:mesFe_h:3",
+      "measurements": 1
     },
     "hip-36514": {
       "log_g": 1.51,
@@ -28686,12 +28057,6 @@
       "source_record_id": "HD 59984:mesFe_h:1",
       "measurements": 33,
       "scatter_dex": 0.135
-    },
-    "hip-36641": {
-      "log_g": 3.64,
-      "reference": "2011A&A...531A.165P",
-      "source_record_id": "* del01 CMi:mesFe_h:6",
-      "measurements": 1
     },
     "hip-36732": {
       "log_g": 2.584,
@@ -29670,9 +29035,9 @@
       "scatter_dex": 0.163
     },
     "hip-4084": {
-      "log_g": 3.898,
+      "log_g": 4.22,
       "reference": "2020AJ....160...83S",
-      "source_record_id": "* lam01 Tuc:mesFe_h:3",
+      "source_record_id": "* lam01 Tuc:mesFe_h:2",
       "measurements": 1
     },
     "hip-40843": {
@@ -31664,12 +31029,6 @@
       "source_record_id": "* alf Leo:mesFe_h:1",
       "measurements": 2
     },
-    "hip-49689": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 88025:mesFe_h:1",
-      "measurements": 1
-    },
     "hip-49698": {
       "log_g": 2.72,
       "reference": "2022A&A...663A...4S",
@@ -31813,12 +31172,6 @@
       "log_g": 3.4,
       "reference": "2016A&A...589A..83G",
       "source_record_id": "* 32 UMa:mesFe_h:2",
-      "measurements": 1
-    },
-    "hip-50456": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 89353:mesFe_h:1",
       "measurements": 1
     },
     "hip-50493": {
@@ -32075,12 +31428,6 @@
       "log_g": 3.6,
       "reference": "2018A&A...609A.108S",
       "source_record_id": "HD 91120:mesFe_h:2",
-      "measurements": 1
-    },
-    "hip-51495": {
-      "log_g": 1.34,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 91496:mesFe_h:1",
       "measurements": 1
     },
     "hip-51551": {
@@ -32518,13 +31865,6 @@
       "measurements": 4,
       "scatter_dex": 0.139
     },
-    "hip-5348": {
-      "log_g": 4.5,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "* zet Phe:mesFe_h:1",
-      "measurements": 1,
-      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
-    },
     "hip-53492": {
       "log_g": 2.7,
       "reference": "2008AJ....135..209M",
@@ -32565,18 +31905,12 @@
       "measurements": 4,
       "scatter_dex": 0.079
     },
-    "hip-53723": {
-      "log_g": 1.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 95234:mesFe_h:1",
-      "measurements": 2
-    },
     "hip-53740": {
       "log_g": 2.44,
       "reference": "2022A&A...666A.125F",
       "source_record_id": "* alf Crt:mesFe_h:2",
       "measurements": 9,
-      "scatter_dex": 0.113
+      "scatter_dex": 0.168
     },
     "hip-53781": {
       "log_g": 1.85,
@@ -32822,6 +32156,13 @@
       "reference": "2016A&A...589A..83G",
       "source_record_id": "* sig Leo:mesFe_h:1",
       "measurements": 1
+    },
+    "hip-5544": {
+      "log_g": 2.3,
+      "reference": "2016A&A...589A..83G",
+      "source_record_id": "* g Psc:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
     "hip-55560": {
       "log_g": 2.666,
@@ -35324,6 +34665,13 @@
       "measurements": 2,
       "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
     },
+    "hip-67485": {
+      "log_g": 2.44,
+      "reference": "2022A&A...663A...4S",
+      "source_record_id": "HD 120787:mesFe_h:2",
+      "measurements": 2,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "hip-67494": {
       "log_g": 2.58,
       "reference": "2022A&A...663A...4S",
@@ -36132,6 +35480,13 @@
       "measurements": 31,
       "scatter_dex": 0.08
     },
+    "hip-71729": {
+      "log_g": 3.41,
+      "reference": "2017AJ....153...21L",
+      "source_record_id": "HD 129132:mesFe_h:1",
+      "measurements": 1,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "hip-71759": {
       "log_g": 4.16,
       "reference": "2003A&A...398.1121E",
@@ -36325,7 +35680,7 @@
       "reference": "2022A&A...663A...4S",
       "source_record_id": "HD 9562:mesFe_h:2",
       "measurements": 30,
-      "scatter_dex": 0.137
+      "scatter_dex": 0.139
     },
     "hip-72772": {
       "log_g": 4.04,
@@ -38106,11 +37461,10 @@
       "measurements": 1
     },
     "hip-80227": {
-      "log_g": 3.708,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 147550:mesFe_h:2",
-      "measurements": 3,
-      "scatter_dex": 0.066
+      "log_g": 3.82,
+      "reference": "2019A&A...627A.138A",
+      "source_record_id": "HD 147550:mesFe_h:3",
+      "measurements": 2
     },
     "hip-80331": {
       "log_g": 2.8,
@@ -38199,6 +37553,13 @@
       "source_record_id": "* g Her:mesFe_h:6",
       "measurements": 3,
       "scatter_dex": 0.0
+    },
+    "hip-80708": {
+      "log_g": 2.49,
+      "reference": "2022A&A...666A.125F",
+      "source_record_id": "HD 148531:mesFe_h:2",
+      "measurements": 5,
+      "scatter_dex": 0.004
     },
     "hip-80710": {
       "log_g": 2.45,
@@ -38731,6 +38092,13 @@
       "source_record_id": "* 57 Her:mesFe_h:1",
       "measurements": 1
     },
+    "hip-82989": {
+      "log_g": 3.453,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "HD 153226:mesFe_h:1",
+      "measurements": 7,
+      "scatter_dex": 0.071
+    },
     "hip-83000": {
       "log_g": 2.49,
       "reference": "2024A&A...682A.145S",
@@ -38816,6 +38184,13 @@
       "reference": "2023A&A...671A...7S",
       "source_record_id": "V* VX UMi:mesFe_h:3",
       "measurements": 1
+    },
+    "hip-83359": {
+      "log_g": 2.91,
+      "reference": "2024A&A...691A.160S",
+      "source_record_id": "HD 154633:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.033
     },
     "hip-83367": {
       "log_g": 2.47,
@@ -39806,6 +39181,13 @@
       "source_record_id": "HD 162396:mesFe_h:1",
       "measurements": 24,
       "scatter_dex": 0.083
+    },
+    "hip-87540": {
+      "log_g": 2.734,
+      "reference": "2024A&A...683A.125P",
+      "source_record_id": "HD 162757:mesFe_h:1",
+      "measurements": 3,
+      "scatter_dex": 0.068
     },
     "hip-87558": {
       "log_g": 4.25,
@@ -40798,12 +40180,6 @@
       "source_record_id": "HD 171856:mesFe_h:3",
       "measurements": 1
     },
-    "hip-91369": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 171957:mesFe_h:1",
-      "measurements": 1
-    },
     "hip-91438": {
       "log_g": 4.462,
       "reference": "2024A&A...683A.125P",
@@ -40850,12 +40226,6 @@
       "reference": "2021MNRAS.505.4496G",
       "source_record_id": "HD 172958:mesFe_h:1",
       "measurements": 2
-    },
-    "hip-91723": {
-      "log_g": 4.0,
-      "reference": "2020AJ....160...83S",
-      "source_record_id": "HD 169904:mesFe_h:2",
-      "measurements": 1
     },
     "hip-91726": {
       "log_g": 3.5,
@@ -42339,6 +41709,14 @@
       "source_record_id": "* 42 Aql:mesFe_h:3",
       "measurements": 1
     },
+    "hip-96572": {
+      "log_g": 3.0,
+      "reference": "2008A&A...480...91S",
+      "source_record_id": "HD 185657:mesFe_h:10",
+      "measurements": 3,
+      "scatter_dex": 0.0,
+      "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
+    },
     "hip-96601": {
       "log_g": 2.64,
       "reference": "2022ApJS..259...35A",
@@ -42805,6 +42183,13 @@
       "source_record_id": "HD 190252:mesFe_h:1",
       "measurements": 1
     },
+    "hip-98337": {
+      "log_g": 1.6956,
+      "reference": "2023A&A...671A..61N",
+      "source_record_id": "* gam Sge:mesFe_h:11",
+      "measurements": 3,
+      "scatter_dex": 0.161
+    },
     "hip-98346": {
       "log_g": 4.2,
       "reference": "2017AJ....154...31G",
@@ -42963,7 +42348,7 @@
       "reference": "2022A&A...663A...4S",
       "source_record_id": "HD 190009:mesFe_h:1",
       "measurements": 8,
-      "scatter_dex": 0.103
+      "scatter_dex": 0.105
     },
     "hip-98823": {
       "log_g": 2.95,

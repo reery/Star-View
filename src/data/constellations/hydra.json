@@ -129,7 +129,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.7954,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -1.677546,
         "epoch": 2000.0,
@@ -138,7 +138,7 @@
         "name": "Eta Hya",
         "constellation": "Hydra",
         "spectral_type": "B3V",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 42799; Stellarium Hya). SIMBAD identity * eta Hya; SIMBAD compiled Johnson V=4.3; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Shared exact-identity physical supplements (mass_solar: Gaia DR3 astrophysical_parameters). Reviewed hot-star temperature: 2023MNRAS.519.5472M, * eta Hya mesFe_h record 1, 20000 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 42799"
@@ -504,9 +504,9 @@
         "id": "hip-46776",
         "name": "Tau2 Hya",
         "constellation": "Hydra",
-        "spectral_type": "A2V",
+        "spectral_type": "A2",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 46776; Stellarium Hya). SIMBAD identity * tau02 Hya; SIMBAD compiled Johnson V=4.548; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 46776; Stellarium Hya). SIMBAD identity * tau02 Hya; SIMBAD compiled Johnson V=4.548; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. SIMBAD's spectral type A2V is shown without its dwarf class V: absolute V -1.73 lies 3.1 mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "designations": [
           "HIP 46776"
         ],
@@ -2629,7 +2629,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

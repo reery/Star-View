@@ -24,7 +24,7 @@ from catalog_sources.enrichment import GAIA_REPUBLICATIONS, contradicts_class, e
 from catalog_sources.ordinary_binaries import orbit_pairs, matching_members
 from catalog_sources.spectroscopic_binaries import FILES as SB9_FILES, best_orbit, sb9_systems
 from catalog_sources.companion_properties import apply_literature, property_coverage
-from catalog_sources.classification import contradicted, gcvs_labels, prune_subtypes, spectral_labels
+from catalog_sources.classification import ULTRACOOL_TYPES, contradicted, gcvs_labels, prune_subtypes, simbad_brown_dwarf, spectral_labels
 from catalog_sources.preservation import catalog_withheld, pool_losses, retain_frozen_source, reviewed_record_removal
 from catalog_sources.shared_objects import REVIEW as SHARED_OBJECT_REVIEW, reviewed_objects
 from catalog_sources.bright_system_motion import apply_bright_system_motion, placed_vector
@@ -473,7 +473,7 @@ def build():
         withheld_match = re.search(r"Withheld individual fields: ([a-z_, ]+)\.", star["notes"])
         withheld = set(withheld_match[1].split(", ")) if withheld_match else set()
         if source and not COMPOSITE.search(source["sp_type"]) and not source["sp_type"].endswith("+"):
-            star["type"] = "white_dwarf" if source["otype"] == "WD*" or source["sp_type"].startswith("D") else "brown_dwarf" if source["otype"] in {"BD*", "LM*"} else star["type"]
+            star["type"] = "white_dwarf" if source["otype"] == "WD*" or source["sp_type"].startswith("D") else "brown_dwarf" if simbad_brown_dwarf(source["otype"], source["sp_type"], source["main_id"]) else star["type"]
             star["spectral_type"] = spectrum(source["sp_type"]) or star["spectral_type"]
             star["designations"] = unique([*star["designations"], source["main_id"], *source["ids"].split("|")])
             evidence["simbad"] = {"queryId": source["query_id"], "mainId": source["main_id"], "oid": source["oid"], "spectralBibcode": source["sp_bibcode"]}
@@ -907,6 +907,7 @@ def build():
     # so it is split only after a reviewed confirmation of the pair.
     ultracool_path = WORK / "ultracool-binaries-review.json"
     inputs.append(ultracool_path)
+    inputs.append(ULTRACOOL_TYPES)
     ultracool = read_json(ultracool_path)
     audit["ultracoolCompositeCoverage"] = [{"id": identifier, "decision": "withheld-spectral-binary-candidate", **review}
                                            for identifier, review in ultracool["candidates"].items()]
@@ -1405,8 +1406,10 @@ def build():
             for source in match[1].get("retainedCatalogSources", []):
                 retain_frozen_source(star.setdefault("catalog_sources", []), source)
     # Adoptions superseded when spectroscopy began to outrank Gaia GSP-Phot, FLAME masses and ages withheld for
-    # Gaia's own non-solar GSP-Phot metallicity, and component-fill values that no longer pass the fill rules.
-    for retained_path in (WORK / "retained-gsp-phot-adoptions.json", WORK / "retained-flame-metallicity-adoptions.json", WORK / "retained-component-fill-adoptions.json"):
+    # Gaia's own non-solar GSP-Phot metallicity, component-fill values that no longer pass the fill rules, and
+    # Cifuentes component values that a star's own catalog record supersedes after the SIMBAD LM* type review.
+    for retained_path in (WORK / "retained-gsp-phot-adoptions.json", WORK / "retained-flame-metallicity-adoptions.json", WORK / "retained-component-fill-adoptions.json",
+                          WORK / "retained-ultracool-type-adoptions.json"):
         retained = read_json(retained_path)
         inputs.append(retained_path)
         for identifier, record in retained["records"].items():

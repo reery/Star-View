@@ -20,6 +20,7 @@ from astropy.utils import iers
 
 from catalog_sources.adapters import read_cns5, read_gaia_tap, read_simbad_tap
 from catalog_sources.admissions import REVIEW as ADMISSIONS, admitted_candidates
+from catalog_sources.classification import simbad_brown_dwarf
 from catalog_sources.enrichment import catalog_gaia_physical, enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, gsp_spec_metallicity, stellar_visual_magnitude, white_dwarf_visual_magnitude, manifest_sha256, normalized_id, select_spectroscopy, spectroscopy_index
 from catalog_sources.gaia_dr4 import nearby_distances
 from catalog_sources.ultracool_motion import enrich_reviewed_motion
@@ -151,10 +152,10 @@ def simbad_by_cns5():
     return result
 
 
-def source_type(simbad_type):
+def source_type(simbad_type, spectral_type, main_id):
     if simbad_type == "WD*":
         return "white_dwarf"
-    if simbad_type in {"BD*", "LM*"}:
+    if simbad_brown_dwarf(simbad_type, spectral_type, main_id):
         return "brown_dwarf"
     return "star"
 
@@ -265,7 +266,7 @@ def normalize(record, simbad, gaia, supplements, extended=False):
 def normalized_row(record, simbad, gaia, supplements, extended):
     astrometry = record.astrometry
     raw = simbad.raw or {}
-    object_type = source_type(raw.get("otype"))
+    object_type = source_type(raw.get("otype"), raw.get("sp_type"), raw.get("main_id") or "")
     radial_velocity, radial_velocity_status = radial_velocity_choice(astrometry, gaia, object_type, reviewed_radial_velocity(simbad, astrometry))
     use_rv = radial_velocity is not None and radial_velocity_status not in {"withheld-white-dwarf", "withheld-reviewed"}
     motion = {"radial_velocity": radial_velocity.radial_velocity_kms * units.km / units.s} if use_rv else {}

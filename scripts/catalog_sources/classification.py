@@ -1,6 +1,70 @@
 """Conservative physical labels from a record's own spectral classification."""
 
+import json
 import re
+from functools import cache
+from pathlib import Path
+
+ULTRACOOL_TYPES = Path(__file__).resolve().parents[2] / "catalog-work/shared-enrichment/reviewed-ultracool-types.json"
+DWARF_SEQUENCE = Path(__file__).resolve().parents[2] / "catalog-work/component-fill/mean-dwarf-sequence.txt"
+# A dwarf this much brighter than the mean dwarf sequence is no dwarf: an unresolved twin adds 0.75 mag, and fast
+# rotation, emission and evolution on the main sequence stay well below it. Giants reach absolute V 3.5 at most.
+DWARF_EXCESS_MAG = 3.0
+GIANT_ABSOLUTE_V = 3.5
+
+
+@cache
+def dwarf_absolute_v():
+    """Absolute V of the Pecaut-Mamajek mean dwarf sequence, by spectral class letter: sorted (subtype, M_V)."""
+    header, rows = None, {}
+    for line in DWARF_SEQUENCE.read_text().splitlines():
+        parts = line.split()
+        if line.startswith("#SpT") and header is None:
+            header = parts
+        elif header and (match := re.match(r"([OBAFGKM])(\d(?:\.\d+)?)V\s", line)) and len(parts) > header.index("Mv"):
+            try:
+                rows.setdefault(match[1], []).append((float(match[2]), float(parts[header.index("Mv")])))
+            except ValueError:
+                continue
+    return {letter: sorted(values) for letter, values in rows.items()}
+
+
+def contradicted_dwarf_class(spectral_type, absolute_mag):
+    """The type without its luminosity class V when the star's absolute V rules out a dwarf, else None.
+
+    Old HD and Michigan classifications label some giants V: HD 148513 (K3V) has absolute V -0.24, 6.7 mag above a
+    K3 dwarf. No replacement class is inferred.
+    """
+    spectrum = re.sub(r"\s+", "", spectral_type or "")
+    match = re.match(r"(d?([OBAFGKM])(\d(?:\.\d+)?)(?:/\d(?:\.\d+)?)?)V:?(?![I])", spectrum)
+    if not match or absolute_mag is None or absolute_mag > GIANT_ABSOLUTE_V:
+        return None
+    points = dwarf_absolute_v().get(match[2], [])
+    subtype = float(match[3])
+    expected = next((low_v + (high_v - low_v) * (subtype - low) / (high - low) for (low, low_v), (high, high_v) in zip(points, points[1:])
+                     if low <= subtype <= high and high > low), next((value for number, value in points if number == subtype), None))
+    if expected is None or absolute_mag > expected - DWARF_EXCESS_MAG:
+        return None
+    return match[1] + spectrum[match.end():], expected
+
+
+def late_low_mass(otype, spectral_type):
+    """A SIMBAD low-mass star (LM*) from M7 on, or unclassified: SIMBAD also gives LM* to young brown dwarfs there."""
+    return otype == "LM*" and not re.match(r"\s*(?:d/sd|sd|esd|usd|d)?\s*([OBAFGK]|M[0-6](?![0-9]))", spectral_type or "")
+
+
+@cache
+def ultracool_review():
+    return json.loads(ULTRACOOL_TYPES.read_text())
+
+
+def simbad_brown_dwarf(otype, spectral_type, main_id=""):
+    """Whether a SIMBAD object type makes a brown dwarf. LM* means a low-mass star, but SIMBAD also gives it to some
+    known brown dwarfs near the hydrogen-burning limit (Eta Tel B, LP 944-20): LM* from M7 on is a star only when
+    the UltracoolSheet review (author-ultracool-types.py) finds a field age."""
+    if otype == "BD*":
+        return True
+    return late_low_mass(otype, spectral_type) and " ".join(main_id.split()) not in ultracool_review()["stars"]
 
 
 def spectral_labels(row):
@@ -52,11 +116,13 @@ SPECTRAL_RANGE = {"Herbig Ae/Be": "BAF", "Delta Scuti variable": "AF", "Beta Cep
 INTERACTING = {"Cataclysmic variable", "Nova", "Symbiotic star", "X-ray binary", "Low-mass X-ray binary", "High-mass X-ray binary"}
 
 
-def contradicted(label, row):
+def contradicted(label, row, simbad_id=""):
     """True when the record's own object type or single-star spectrum rules out a SIMBAD class."""
     base = label.removesuffix(" candidate")
     if row["type"] in {"white_dwarf", "brown_dwarf", "sub_brown_dwarf"}:
-        return base in EVOLVED | PRE_MAIN_SEQUENCE | INTERACTING | set(SPECTRAL_RANGE) | {"Chemically peculiar"}
+        # No star is as cool as a T or Y dwarf; UltracoolSheet supplies the type a record lacks.
+        cool = re.match(r"(?:esd|usd|sd|d)?[TY]", re.sub(r"\s+", "", row.get("spectral_type") or "")) or " ".join(simbad_id.split()) in ultracool_review()["brownDwarfs"]
+        return base in EVOLVED | PRE_MAIN_SEQUENCE | INTERACTING | set(SPECTRAL_RANGE) | {"Chemically peculiar"} or (base == "Low-mass star" and bool(cool))
     if row["type"] != "star":
         return False
     # A bare trailing "+" only notes an unseen companion; a named second spectrum is composite.

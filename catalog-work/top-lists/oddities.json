@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-19",
+  "source": "npm run catalog:plausibility (scripts/audit-catalog-plausibility.ts), 2026-12-19: stars whose values contradict ordinary stellar physics because the star itself is unusual, not because of a data error.",
+  "groups": [
+    {
+      "title": "Magnetic Ap and Bp stars",
+      "note": "Strong magnetic fields hold silicon, chromium, strontium or europium in surface patches; temperatures, colours and surface abundances depart from their spectral class.",
+      "ids": [
+        "hip-28499",
+        "hip-115908",
+        "hip-52221",
+        "hip-37982",
+        "hip-69389",
+        "hip-73937",
+        "hip-635",
+        "hip-82554",
+        "hip-19171",
+        "hip-17543",
+        "hip-18673",
+        "hip-42177",
+        "hip-64320",
+        "hip-67036",
+        "hip-68673",
+        "hip-21278",
+        "hip-97749",
+        "hip-35029",
+        "hip-66700",
+        "hip-41644",
+        "hip-103616",
+        "hip-83150",
+        "hip-21486",
+        "hip-70809",
+        "hip-49642",
+        "hip-35054",
+        "hip-43528",
+        "hip-25471",
+        "hip-50885",
+        "hip-63125",
+        "hip-117629",
+        "hip-82129",
+        "hip-20186",
+        "hip-16974",
+        "hip-42146",
+        "hip-92599",
+        "hip-90074",
+        "hip-96178",
+        "hip-92989",
+        "hip-9677",
+        "hip-51437"
+      ]
+    },
+    {
+      "title": "Mercury-manganese stars",
+      "note": "Calm, slowly rotating B stars whose atmospheres collect mercury and manganese.",
+      "ids": [
+        "hip-85783",
+        "hip-56754",
+        "hip-17573"
+      ]
+    },
+    {
+      "title": "Metallic-line Am stars",
+      "note": "Slowly rotating A stars with weak calcium and strong metal lines: their spectral type depends on which lines are used.",
+      "ids": [
+        "hip-22157",
+        "hip-20400",
+        "hip-59608",
+        "hip-70663"
+      ]
+    },
+    {
+      "title": "Pulsating red giants",
+      "note": "Mira, semiregular and irregular variables whose visual brightness changes by up to several magnitudes.",
+      "ids": [
+        "hip-110736",
+        "hip-28041",
+        "hip-118188",
+        "hip-25412",
+        "hip-61532",
+        "hip-24126",
+        "hip-106642",
+        "hip-1728",
+        "hip-84345",
+        "hip-113881"
+      ]
+    },
+    {
+      "title": "Hot variable stars",
+      "note": "Young eclipsing binaries, Be shell stars and an eclipsing supergiant whose light varies.",
+      "ids": [
+        "trapezium-theta1-orionis-a",
+        "trapezium-theta1-orionis-b",
+        "hip-89341",
+        "hip-17608",
+        "hip-8886",
+        "hip-78207"
+      ]
+    },
+    {
+      "title": "Hypervelocity stars",
+      "note": "Stars fast enough to leave the Milky Way.",
+      "ids": [
+        "s5-hvs1",
+        "us-708"
+      ]
+    },
+    {
+      "title": "White-dwarf merger remnant",
+      "note": "The central star of the nebula Pa 30, left by the merger of two white dwarfs.",
+      "ids": [
+        "iras-00500p6713"
+      ]
+    }
+  ]
+}

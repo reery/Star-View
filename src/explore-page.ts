@@ -1,5 +1,7 @@
 // Explore pages at /lists/<id> and /constellations/<slug>, shared by the app, the generator, the sitemap, vite.config.ts and the Worker.
-import { escapeHtml, objectPath, renderPage, SITE_ORIGIN, summaryLink } from './object-page.ts'
+import { constellationSlug, escapeHtml, linkedText, objectPath, renderPage, SITE_ORIGIN, summaryLink } from './object-page.ts'
+
+export { constellationSlug }
 
 export type ExploreKind = 'lists' | 'constellations'
 export interface ExploreRoute { kind: ExploreKind; id: string }
@@ -42,13 +44,7 @@ export function exploreRouteFromPath(pathname: string): ExploreRoute | null {
   return match ? { kind: match[1] as ExploreKind, id: match[2]! } : null
 }
 
-export const constellationSlug = (name: string) => name.toLowerCase().replace(/\s+/g, '-')
 export const constellationPageTitle = (name: string) => `${name} constellation`
-
-const linkedText = (text: string) => text.split(/(\[[^\]]+\]\(\/(?:objects|lists|constellations)\/[^)]+\))/).map((part) => {
-  const match = /^\[([^\]]+)\]\((\/(?:objects|lists|constellations)\/[^)]+)\)$/.exec(part)
-  return match ? summaryLink(match[2]!, match[1]!) : escapeHtml(part)
-}).join('')
 
 function table({ title, ranked, columns, rows }: ExploreTable): string {
   const head = [...ranked ? ['#'] : [], ...columns].map((column) => `<th scope="col">${escapeHtml(column)}</th>`).join('')

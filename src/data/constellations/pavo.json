@@ -437,10 +437,10 @@
         "vx_kms": -6.062043,
         "vy_kms": -21.62939,
         "vz_kms": -1.559501,
-        "temperature_k": 12023.0,
+        "temperature_k": 17560.0,
         "mass_solar": null,
         "luminosity_solar": 1438.16,
-        "radius_solar": 8.7404,
+        "radius_solar": null,
         "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -1.776876,
@@ -451,7 +451,7 @@
         "constellation": "Pavo",
         "spectral_type": "B2IV",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 100751; Stellarium Pav). SIMBAD identity * alf Pav; SIMBAD compiled Johnson V=1.918; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 100751; Stellarium Pav). SIMBAD identity * alf Pav; SIMBAD compiled Johnson V=1.918; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar. Reviewed hot-star temperature: 1995A&AS..110..553S, * alf Pav mesFe_h record 1, 17560 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The radius derived from the old evolutionary-model temperature is withheld; no component-safe replacement is adopted in this review. The McDonald et al. 2012 luminosity is kept: its fit temperature, 16637 K, lies 5 percent from the adopted value.",
         "designations": [
           "HIP 100751"
         ],
@@ -1346,7 +1346,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

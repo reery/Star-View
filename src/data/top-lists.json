@@ -1304,6 +1304,941 @@
    ]
   },
   {
+   "id": "oddities",
+   "title": "Stellar oddities",
+   "description": "Stars that break the usual rules: magnetic and chemically peculiar stars, pulsating red giants, hypervelocity stars and a white-dwarf merger remnant, nearest first.",
+   "method": "Stars whose catalog values contradict ordinary stellar physics because the star itself is unusual, found by Star View’s plausibility audit and reviewed one by one. Chemically peculiar stars have surface abundances, colours and temperatures unlike their spectral class; the brightness of pulsating giants changes by several magnitudes; hypervelocity stars are fast enough to leave the Milky Way.",
+   "groups": [
+    {
+     "title": "Magnetic Ap and Bp stars",
+     "columns": [
+      "Spectral type"
+     ],
+     "entries": [
+      {
+       "name": "Cor Caroli A",
+       "distance_pc": 32.67,
+       "fields": [
+        "A0VpSiEu"
+       ],
+       "constellation": "Canes Venatici",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-63125",
+        "designation": "HIP 63125"
+       }
+      },
+      {
+       "name": "CU Vir",
+       "distance_pc": 75.32,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Virgo",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-69389",
+        "designation": "HIP 69389"
+       }
+      },
+      {
+       "name": "56 Tau A",
+       "distance_pc": 87.36,
+       "fields": [
+        "A0VpSi"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-20186",
+        "designation": "HIP 20186"
+       }
+      },
+      {
+       "name": "CQ UMa",
+       "distance_pc": 90.61,
+       "fields": [
+        "A2IVpSrCr"
+       ],
+       "constellation": "Ursa Major",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-66700",
+        "designation": "HIP 66700"
+       }
+      },
+      {
+       "name": "V3961 Sgr",
+       "distance_pc": 96.56,
+       "fields": [
+        "ApCr(Si)"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-97749",
+        "designation": "HIP 97749"
+       }
+      },
+      {
+       "name": "i03 Aqr",
+       "distance_pc": 99.99,
+       "fields": [
+        "A0VpSiSr"
+       ],
+       "constellation": "Aquarius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-117629",
+        "designation": "HIP 117629"
+       }
+      },
+      {
+       "name": "Tau9 Eri",
+       "distance_pc": 100.2,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Eridanus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-18673",
+        "designation": "HIP 18673"
+       }
+      },
+      {
+       "name": "3 Hya",
+       "distance_pc": 103.4,
+       "fields": [
+        "A1VpSrCr"
+       ],
+       "constellation": "Hydra",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-42146",
+        "designation": "HIP 42146"
+       }
+      },
+      {
+       "name": "25 Sex",
+       "distance_pc": 105.5,
+       "fields": [
+        "ApSiCr"
+       ],
+       "constellation": "Sextans",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-50885",
+        "designation": "HIP 50885"
+       }
+      },
+      {
+       "name": "Nu For",
+       "distance_pc": 106.2,
+       "fields": [
+        "B9.5IIIspSi"
+       ],
+       "constellation": "Fornax",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-9677",
+        "designation": "HIP 9677"
+       }
+      },
+      {
+       "name": "V824 Cen",
+       "distance_pc": 107.9,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-64320",
+        "designation": "HIP 64320"
+       }
+      },
+      {
+       "name": "Beta Sex",
+       "distance_pc": 112.0,
+       "fields": [
+        "B6V"
+       ],
+       "constellation": "Sextans",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-51437",
+        "designation": "HIP 51437"
+       }
+      },
+      {
+       "name": "CG Tuc",
+       "distance_pc": 118.6,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Tucana",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-115908",
+        "designation": "HIP 115908"
+       }
+      },
+      {
+       "name": "PW Tel",
+       "distance_pc": 121.3,
+       "fields": [
+        "ApCrEuSr"
+       ],
+       "constellation": "Telescopium",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-96178",
+        "designation": "HIP 96178"
+       }
+      },
+      {
+       "name": "HZ Lup",
+       "distance_pc": 121.8,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Lupus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-73937",
+        "designation": "HIP 73937"
+       }
+      },
+      {
+       "name": "41 Tau",
+       "distance_pc": 123.3,
+       "fields": [
+        "Ap"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-19171",
+        "designation": "HIP 19171"
+       }
+      },
+      {
+       "name": "HD 29435",
+       "distance_pc": 130.8,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Eridanus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-21486",
+        "designation": "HIP 21486"
+       }
+      },
+      {
+       "name": "V827 Cen",
+       "distance_pc": 133.8,
+       "fields": [
+        "ApSiCr"
+       ],
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-67036",
+        "designation": "HIP 67036"
+       }
+      },
+      {
+       "name": "PR Pup",
+       "distance_pc": 135.3,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Puppis",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-35029",
+        "designation": "HIP 35029"
+       }
+      },
+      {
+       "name": "KZ Cam",
+       "distance_pc": 136.5,
+       "fields": [
+        "B9p"
+       ],
+       "constellation": "Camelopardalis",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-16974",
+        "designation": "HIP 16974"
+       }
+      },
+      {
+       "name": "HD 126759",
+       "distance_pc": 139.2,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Lupus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-70809",
+        "designation": "HIP 70809"
+       }
+      },
+      {
+       "name": "V686 CrA",
+       "distance_pc": 145.8,
+       "fields": [
+        "B3V"
+       ],
+       "constellation": "Corona Australis",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-92989",
+        "designation": "HIP 92989"
+       }
+      },
+      {
+       "name": "47 Vel",
+       "distance_pc": 149.2,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Vela",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-42177",
+        "designation": "HIP 42177"
+       }
+      },
+      {
+       "name": "V364 Car",
+       "distance_pc": 152.8,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-52221",
+        "designation": "HIP 52221"
+       }
+      },
+      {
+       "name": "CT Hyi",
+       "distance_pc": 153.3,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Hydrus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-17543",
+        "designation": "HIP 17543"
+       }
+      },
+      {
+       "name": "V828 Cen",
+       "distance_pc": 157.3,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-68673",
+        "designation": "HIP 68673"
+       }
+      },
+      {
+       "name": "V911 Sco",
+       "distance_pc": 173.8,
+       "fields": [
+        "ApSiSr:"
+       ],
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-82554",
+        "designation": "HIP 82554"
+       }
+      },
+      {
+       "name": "HD 56410",
+       "distance_pc": 177.1,
+       "fields": [
+        "B8pSi"
+       ],
+       "constellation": "Puppis",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-35054",
+        "designation": "HIP 35054"
+       }
+      },
+      {
+       "name": "OX Pup",
+       "distance_pc": 184.2,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Puppis",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-37982",
+        "designation": "HIP 37982"
+       }
+      },
+      {
+       "name": "MX TrA",
+       "distance_pc": 191.8,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Triangulum Australe",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-83150",
+        "designation": "HIP 83150"
+       }
+      },
+      {
+       "name": "V4050 Sgr",
+       "distance_pc": 195.6,
+       "fields": [
+        "B7Ib/II"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-90074",
+        "designation": "HIP 90074"
+       }
+      },
+      {
+       "name": "LP TrA",
+       "distance_pc": 200.4,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Triangulum Australe",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-82129",
+        "designation": "HIP 82129"
+       }
+      },
+      {
+       "name": "HD 72303",
+       "distance_pc": 200.6,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-41644",
+        "designation": "HIP 41644"
+       }
+      },
+      {
+       "name": "20 Cap",
+       "distance_pc": 212.4,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Capricornus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-103616",
+        "designation": "HIP 103616"
+       }
+      },
+      {
+       "name": "4 Cet",
+       "distance_pc": 216.2,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Pisces",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-635",
+        "designation": "HIP 635"
+       }
+      },
+      {
+       "name": "46 Eri",
+       "distance_pc": 238.9,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Eridanus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-21278",
+        "designation": "HIP 21278"
+       }
+      },
+      {
+       "name": "V495 Car",
+       "distance_pc": 283.4,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-49642",
+        "designation": "HIP 49642"
+       }
+      },
+      {
+       "name": "36 Aur",
+       "distance_pc": 313.7,
+       "fields": [
+        "A1VpSi"
+       ],
+       "constellation": "Auriga",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-28499",
+        "designation": "HIP 28499"
+       }
+      },
+      {
+       "name": "HD 175132",
+       "distance_pc": 316.4,
+       "fields": [
+        "B9IIIpSi"
+       ],
+       "constellation": "Lyra",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-92599",
+        "designation": "HIP 92599"
+       }
+      },
+      {
+       "name": "HD 75989",
+       "distance_pc": 360.0,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Vela",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-43528",
+        "designation": "HIP 43528"
+       }
+      },
+      {
+       "name": "HD 35520",
+       "distance_pc": 607.2,
+       "fields": [
+        "A1p"
+       ],
+       "constellation": "Auriga",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-25471",
+        "designation": "HIP 25471"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Mercury-manganese stars",
+     "columns": [
+      "Spectral type"
+     ],
+     "entries": [
+      {
+       "name": "HD 101189",
+       "distance_pc": 96.2,
+       "fields": [
+        "ApHgMn"
+       ],
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-56754",
+        "designation": "HIP 56754"
+       }
+      },
+      {
+       "name": "Maia",
+       "distance_pc": 133.2,
+       "fields": [
+        "B7III"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-17573",
+        "designation": "HIP 17573"
+       }
+      },
+      {
+       "name": "HD 158704 A",
+       "distance_pc": 138.8,
+       "fields": [
+        "B9pHgMn"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-85783",
+        "designation": "HIP 85783"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Metallic-line Am stars",
+     "columns": [
+      "Spectral type"
+     ],
+     "entries": [
+      {
+       "name": "60 Tau",
+       "distance_pc": 45.3,
+       "fields": [
+        "kA3hF2mF2(III)"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-20400",
+        "designation": "HIP 20400"
+       }
+      },
+      {
+       "name": "HD 126504",
+       "distance_pc": 48.5,
+       "fields": [
+        "A1mA5/7-F2"
+       ],
+       "constellation": "Lupus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-70663",
+        "designation": "HIP 70663"
+       }
+      },
+      {
+       "name": "12 Vir",
+       "distance_pc": 51.22,
+       "fields": [
+        "kA3hF2mF2"
+       ],
+       "constellation": "Virgo",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-59608",
+        "designation": "HIP 59608"
+       }
+      },
+      {
+       "name": "HD 30210",
+       "distance_pc": 64.65,
+       "fields": [
+        "Am"
+       ],
+       "constellation": "Orion",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-22157",
+        "designation": "HIP 22157"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Pulsating red giants",
+     "columns": [
+      "Spectral type"
+     ],
+     "entries": [
+      {
+       "name": "Scheat",
+       "distance_pc": 60.1,
+       "fields": [
+        "M2.5II-III"
+       ],
+       "constellation": "Pegasus",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-113881",
+        "designation": "HIP 113881"
+       }
+      },
+      {
+       "name": "Rasalgethi A",
+       "distance_pc": 100.9,
+       "fields": [
+        "M5Ib-II"
+       ],
+       "constellation": "Hercules",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-84345",
+        "designation": "HIP 84345"
+       }
+      },
+      {
+       "name": "R Cas",
+       "distance_pc": 173.2,
+       "fields": [
+        "M6.5-9e"
+       ],
+       "constellation": "Cassiopeia",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-118188",
+        "designation": "HIP 118188"
+       }
+      },
+      {
+       "name": "W Cyg",
+       "distance_pc": 191.9,
+       "fields": [
+        "M4e-M6eIII"
+       ],
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-106642",
+        "designation": "HIP 106642"
+       }
+      },
+      {
+       "name": "T Cet",
+       "distance_pc": 260.2,
+       "fields": [
+        "M5-6Se"
+       ],
+       "constellation": "Cetus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-1728",
+        "designation": "HIP 1728"
+       }
+      },
+      {
+       "name": "Gore's Nova",
+       "distance_pc": 287.6,
+       "fields": [
+        "M6-9.5e"
+       ],
+       "constellation": "Orion",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-28041",
+        "designation": "HIP 28041"
+       }
+      },
+      {
+       "name": "S Pic",
+       "distance_pc": 517.5,
+       "fields": [
+        "M7e"
+       ],
+       "constellation": "Pictor",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-24126",
+        "designation": "HIP 24126"
+       }
+      },
+      {
+       "name": "S Gru",
+       "distance_pc": 560.7,
+       "fields": [
+        "M8(III)e"
+       ],
+       "constellation": "Grus",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-110736",
+        "designation": "HIP 110736"
+       }
+      },
+      {
+       "name": "R Oct",
+       "distance_pc": 588.1,
+       "fields": [
+        "M5.5e"
+       ],
+       "constellation": "Octans",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-25412",
+        "designation": "HIP 25412"
+       }
+      },
+      {
+       "name": "T UMa",
+       "distance_pc": 1012.0,
+       "fields": [
+        "M4-7e"
+       ],
+       "constellation": "Ursa Major",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-61532",
+        "designation": "HIP 61532"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Hot variable stars",
+     "columns": [
+      "Spectral type"
+     ],
+     "entries": [
+      {
+       "name": "48 Lib",
+       "distance_pc": 138.9,
+       "fields": [
+        "B5IIIp_sh"
+       ],
+       "constellation": "Libra",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-78207",
+        "designation": "HIP 78207"
+       }
+      },
+      {
+       "name": "Merope",
+       "distance_pc": 141.4,
+       "fields": [
+        "B6IV(e)"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-17608",
+        "designation": "HIP 17608"
+       }
+      },
+      {
+       "name": "Segin",
+       "distance_pc": 143.1,
+       "fields": [
+        "B3Vp_sh"
+       ],
+       "constellation": "Cassiopeia",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-8886",
+        "designation": "HIP 8886"
+       }
+      },
+      {
+       "name": "Theta1 Orionis B",
+       "distance_pc": 374.7,
+       "fields": [
+        "B1V"
+       ],
+       "constellation": "Orion",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "trapezium-theta1-orionis-b",
+        "designation": "HIP 26220B"
+       }
+      },
+      {
+       "name": "Theta1 Orionis Aa1",
+       "distance_pc": 403.2,
+       "fields": [
+        "B0V"
+       ],
+       "constellation": "Orion",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "trapezium-theta1-orionis-a",
+        "designation": "HIP 26220"
+       }
+      },
+      {
+       "name": "Polis",
+       "distance_pc": 1500.0,
+       "fields": [
+        "B8Iab(e)"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-89341",
+        "designation": "HIP 89341"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Hypervelocity stars",
+     "columns": [
+      "Spectral type"
+     ],
+     "entries": [
+      {
+       "name": "US 708",
+       "distance_pc": 8500.0,
+       "fields": [
+        ""
+       ],
+       "constellation": "Ursa Major",
+       "object": {
+        "catalog": "notable-distant-stars",
+        "id": "us-708",
+        "designation": null
+       }
+      },
+      {
+       "name": "S5-HVS1",
+       "distance_pc": 8630.0,
+       "fields": [
+        ""
+       ],
+       "constellation": "Grus",
+       "object": {
+        "catalog": "notable-distant-stars",
+        "id": "s5-hvs1",
+        "designation": null
+       }
+      }
+     ]
+    },
+    {
+     "title": "White-dwarf merger remnant",
+     "columns": [
+      "Spectral type"
+     ],
+     "entries": [
+      {
+       "name": "IRAS 00500+6713",
+       "distance_pc": 2297.0,
+       "fields": [
+        ""
+       ],
+       "constellation": "Cassiopeia",
+       "object": {
+        "catalog": "notable-distant-stars",
+        "id": "iras-00500p6713",
+        "designation": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "supernova",
    "title": "Supernova candidates",
    "description": "Stars that may one day explode as supernovae, from white dwarf pairs to blue giants and hypergiants, with the type of supernova each could become.",

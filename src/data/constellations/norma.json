@@ -186,10 +186,10 @@
         "vx_kms": -19.791509,
         "vy_kms": -13.930388,
         "vz_kms": -5.110937,
-        "temperature_k": 10888.0,
+        "temperature_k": 20600.0,
         "mass_solar": null,
-        "luminosity_solar": 653.2305442746501,
-        "radius_solar": 7.182732,
+        "luminosity_solar": null,
+        "radius_solar": null,
         "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -1.883006,
@@ -200,7 +200,7 @@
         "constellation": "Norma",
         "spectral_type": "B2V",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 80582; Stellarium Nor). SIMBAD identity * eps Nor; SIMBAD compiled Johnson V=4.521; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 80582; Stellarium Nor). SIMBAD identity * eps Nor; SIMBAD compiled Johnson V=4.521; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Estimated temperature from Pecaut-Mamajek 2022.04.16 B2V mean dwarf sequence (interpolation where needed); not an object-specific measurement.",
         "designations": [
           "HIP 80582"
         ],
@@ -701,7 +701,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -118,3 +118,13 @@ The 2026-10-26 comparison covered temperatures selected directly from McDonald e
 An APL99 radius came from the rejected solution and is withheld. Its luminosity is withheld when it was either derived from that solution (Sirrah, Alnair) or taken from a McDonald fit that is itself far too cool (Eta Cen 13,511 K, Alpha Ara 7,905 K, Theta CrB 10,799 K). Alkaid keeps its luminosity, whose McDonald fit (15,716 K) is close to the adopted value, and its interferometric radius (2018AJ....155...30B). As before, masses are unchanged, including the APL99 masses fitted with the rejected temperatures.
 
 Because the Western catalog refills blank fields from the retired bright archive, that archive was regenerated with the same shared adoption. Mintaka, Sirrah and Theta CrB have component records; their earlier catalog source records are kept as `retainedCatalogSources`. 4 Lac and Merope also lie more than 20 percent from their pool medians, but their pools have no strict-majority consensus, so they are unchanged.
+
+## 2026-12-19 extension
+
+The plausibility audit (`npm run catalog:plausibility`) flagged Peacock: 12,023 K for a B2IV star. The value is the Allende Prieto & Lambert 1999 model temperature, inherited through the retired bright archive, which bypasses the naked-eye check against the spectral class. Its only frozen SIMBAD `mesFe_h` value is 17,560 K.
+
+| Catalog object | Exact identity | Spectral type | Rejected model | Previous K | Adopted K | Source | Withheld |
+| --- | --- | --- | --- | ---: | ---: | --- | --- |
+| Peacock | HIP 100751 / HD 193924 | B2IV | APL99 | 12,023 | 17,560 | [1995A&AS..110..553S](https://ui.adsabs.harvard.edu/abs/1995A%26AS..110..553S) | radius |
+
+As with Alkaid, the luminosity (1,438 L☉) is kept: its McDonald et al. 2012 fit gives 16,637 K, 5 percent from the adopted value. The radius, 8.74 R☉, was derived from the rejected temperature and is withheld.

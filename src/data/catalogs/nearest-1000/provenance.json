@@ -11378,16 +11378,16 @@
   ],
   "catalogId": "nearest-1000",
   "coverage": {
-    "absolute_mag": 718,
+    "absolute_mag": 720,
     "age_gyr": 39,
     "constellation": 1096,
-    "luminosity_solar": 724,
+    "luminosity_solar": 731,
     "mass_solar": 685,
-    "metallicity_dex": 612,
+    "metallicity_dex": 627,
     "radial_velocity_kms": 736,
-    "radius_solar": 747,
+    "radius_solar": 750,
     "spectral_type": 1034,
-    "temperature_k": 934
+    "temperature_k": 944
   },
   "cutoff": {
     "baselineRank": 999,
@@ -11507,7 +11507,7 @@
           "constellation"
         ],
         "recordId": "* alf Cen A",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component alpha-centauri-a; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11624,7 +11624,7 @@
           "radial_velocity_kms"
         ],
         "recordId": "* alf CMa",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component sirius-a; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11688,7 +11688,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "compact-system:luyten-726-8-a",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact Luyten 726-8 A component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11739,7 +11739,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "compact-system:luyten-726-8-b",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact Luyten 726-8 B component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11843,7 +11843,7 @@
           "age_gyr"
         ],
         "recordId": "* eps Eri",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component epsilon-eridani; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11924,7 +11924,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 A",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "EZ Aquarii A retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12050,7 +12050,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 B",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "EZ Aquarii B retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12184,7 +12184,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 C",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "EZ Aquarii C retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12340,7 +12340,7 @@
           "age_gyr"
         ],
         "recordId": "* alf CMi",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component 10pc-0031; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12484,7 +12484,7 @@
           "radial_velocity_kms"
         ],
         "recordId": "* tau Cet",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component 10pc-0044; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12562,7 +12562,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 825 / AX Mic / HIP 105090 / Lacaille 8760",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact individual GJ 825 / AX Mic / HIP 105090 / Lacaille 8760, Gaia DR3 6583272171336048640; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12654,7 +12654,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0066",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact V577 Mon A component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12750,7 +12750,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0067",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact V577 Mon B component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12862,7 +12862,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0074",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact FL Vir A component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12967,7 +12967,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0075",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact FL Vir B component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13070,7 +13070,7 @@
           "mass_solar"
         ],
         "recordId": "GJ 687 / HIP 86162",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact individual GJ 687 / HIP 86162, Gaia DR3 1637645127018395776; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13144,7 +13144,7 @@
           "absolute_mag"
         ],
         "recordId": "compact-system:10pc-0089",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact GJ 1245 B component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13248,7 +13248,7 @@
           "luminosity_solar"
         ],
         "recordId": "compact-system:10pc-0087",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact GJ 1245 A component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13377,7 +13377,7 @@
           "luminosity_solar"
         ],
         "recordId": "compact-system:10pc-0088",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact GJ 1245 C component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13520,7 +13520,7 @@
           "absolute_mag"
         ],
         "recordId": "GJ 412 A / BD+44 2051 A",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact individual GJ 412 A / BD+44 2051 A, Gaia DR3 778947814402602752; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13558,7 +13558,7 @@
           "absolute_mag"
         ],
         "recordId": "GJ 412 B / WX UMa",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact individual GJ 412 B / WX UMa, Gaia DR3 778947608243864320; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13803,7 +13803,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Aql",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component 10pc-0117; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -18642,7 +18642,7 @@
           "constellation"
         ],
         "recordId": "* e Eri",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-0843; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -19141,7 +19141,7 @@
           "metallicity_kind"
         ],
         "recordId": "* del Pav",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-4994; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -22686,7 +22686,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -22814,6 +22814,20 @@
           "valueKms": 15.39
         },
         "status": "compiled-cns5"
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "VB 8",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2021A&A...656A.162M",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "VB 8:mesFe_h:3",
+          "status": "measured",
+          "uncertainty": null,
+          "value": -0.08
+        }
       },
       "simbadId": "VB  8",
       "sourceType": "LM*"
@@ -29201,7 +29215,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet Hyi",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-0125; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -31896,7 +31910,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Lyr",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-4607; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -32104,7 +32118,7 @@
           "age_gyr"
         ],
         "recordId": "* alf PsA",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-5665; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -35342,7 +35356,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "* pi.03 Ori",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-1208; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -37477,7 +37491,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "measured"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "4719430087707860736",
       "id": "cns5-0511",
@@ -37555,23 +37569,18 @@
           "field": "luminosity_solar",
           "inputs": {
             "radius_solar": 0.2881,
-            "temperature_k": 3200.0
+            "temperature_k": 3560.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.007841174884
+          "value": 0.01201105675
         },
         "temperature_k": {
           "field": "temperature_k",
-          "identity": "L 173-19",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 173-19:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 3200.0
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M2.0Ve",
+          "status": "estimated",
+          "value": 3560
         }
       },
       "simbadId": "L  173-19",
@@ -41680,7 +41689,7 @@
           "constellation"
         ],
         "recordId": "* zet Tuc",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-0102; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -43967,7 +43976,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -43976,6 +43985,50 @@
       "id": "cns5-2906",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
       "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4031586157514097024",
+          "status": "model-derived",
+          "uncertainty": 0.6484999999997854,
+          "value": 3590.288
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4031586157514097024",
+          "status": "model-derived",
+          "uncertainty": 0.004900000000000002,
+          "value": -0.0859
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4031586157514097024",
+          "status": "model-derived",
+          "uncertainty": 0.005007659999999997,
+          "value": 0.033977915
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4031586157514097024",
+          "status": "model-derived",
+          "uncertainty": 0.042002850000000036,
+          "value": 0.5500943
+        },
         {
           "field": "temperature_k",
           "quality_flags": [],
@@ -44096,8 +44149,59 @@
         },
         "status": "compiled-cns5"
       },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "BD+36 2219",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2021ApJS..255....8R",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "BD+36 2219:mesFe_h:3",
+          "status": "measured",
+          "uncertainty": null,
+          "value": -0.08
+        }
+      },
       "simbadId": "BD+36  2219",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "metallicity_dex": {
+            "field": "metallicity_dex",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "4031586157514097024",
+            "status": "model-derived",
+            "uncertainty": 0.004900000000000002,
+            "value": -0.0859
+          },
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "4031586157514097024",
+            "status": "model-derived",
+            "uncertainty": 0.042002850000000036,
+            "value": 0.5500943
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "4031586157514097024",
+            "status": "model-derived",
+            "uncertainty": 0.6484999999997854,
+            "value": 3590.288
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -44314,7 +44418,7 @@
           "radius_solar"
         ],
         "recordId": "* 41 Ara",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * 41 Ara / HIP 84720 / HD 156274; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -47798,7 +47902,7 @@
           "constellation"
         ],
         "recordId": "* gam Lep",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-1427; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -48434,7 +48538,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* del Eri",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-0938; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -49795,7 +49899,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Com",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-3247; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -51156,7 +51260,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -51284,6 +51388,20 @@
           "valueKms": 23.084858
         },
         "status": "gaia-dr3-fallback"
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "LP 469-67",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2014AJ....147...20N",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "LP 469-67:mesFe_h:3",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 0.2
+        }
       },
       "simbadId": "LP  469-67",
       "sourceType": "LM*"
@@ -51688,7 +51806,7 @@
           "constellation"
         ],
         "recordId": "* gam Pav",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-5277; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -54384,7 +54502,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "5368479017141170304",
       "id": "cns5-2937",
@@ -54435,6 +54553,15 @@
       },
       "radialVelocity": {
         "status": "unknown"
+      },
+      "sharedPhysicalEnrichment": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M9Ve",
+          "status": "estimated",
+          "value": 2380
+        }
       },
       "simbadId": "1RXS J115928.5-524717",
       "sourceType": "LM*"
@@ -57852,20 +57979,20 @@
       "simbadId": "G 161-7",
       "sourceType": "**",
       "withheldIntegratedFields": {
-        "temperature_k": "3200"
+        "temperature_k": "3076"
       },
       "withheldSharedEnrichment": {
         "temperature_k": {
           "field": "temperature_k",
           "identity": "G 161-7",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "G 161-7:mesFe_h:1",
+          "sourceRecordId": "G 161-7:mesFe_h:2",
           "status": "measured",
           "uncertainty": null,
-          "value": 3200.0
+          "value": 3076.0
         }
       }
     },
@@ -62912,17 +63039,62 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "radius_solar": "derived",
+        "temperature_k": "measured"
       },
       "gaiaDr3Id": "4535928365908541440",
       "id": "cns5-4626",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4535928365908541440",
+          "status": "model-derived",
+          "uncertainty": 0.39649999999983265,
+          "value": 2899.0293
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4535928365908541440",
+          "status": "model-derived",
+          "uncertainty": 0.0022999999999999965,
+          "value": -0.1436
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4535928365908541440",
+          "status": "model-derived",
+          "uncertainty": 2.088999999996788e-07,
+          "value": 0.002089238
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "4535928365908541440",
+          "status": "model-derived",
+          "uncertainty": 0.0036237900000000156,
+          "value": 0.18118869
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -62962,8 +63134,81 @@
         },
         "status": "gaia-dr3-fallback"
       },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "G 184-19B",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2015ApJS..220...16T",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "G 184-19B:mesFe_h:4",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 0.35
+        },
+        "radius_solar": {
+          "field": "radius_solar",
+          "inputs": {
+            "luminosity_solar": 0.002089238,
+            "temperature_k": 3289.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.1407728347
+        },
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "G 184-19B",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2015ApJS..220...16T",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "G 184-19B:mesFe_h:3",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 3289.0
+        }
+      },
       "simbadId": "G 184-19B",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "metallicity_dex": {
+            "field": "metallicity_dex",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "4535928365908541440",
+            "status": "model-derived",
+            "uncertainty": 0.0022999999999999965,
+            "value": -0.1436
+          },
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "4535928365908541440",
+            "status": "model-derived",
+            "uncertainty": 0.0036237900000000156,
+            "value": 0.18118869
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "4535928365908541440",
+            "status": "model-derived",
+            "uncertainty": 0.39649999999983265,
+            "value": 2899.0293
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -67827,23 +68072,23 @@
           "field": "luminosity_solar",
           "inputs": {
             "radius_solar": 0.2045,
-            "temperature_k": 3200.0
+            "temperature_k": 3095.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.00395076546
+          "value": 0.003457195575
         },
         "temperature_k": {
           "field": "temperature_k",
           "identity": "SCR J1245-5506",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "SCR J1245-5506:mesFe_h:1",
+          "sourceRecordId": "SCR J1245-5506:mesFe_h:3",
           "status": "measured",
           "uncertainty": null,
-          "value": 3200.0
+          "value": 3095.0
         }
       },
       "simbadId": "SCR J1245-5506",
@@ -69442,7 +69687,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Gem",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-1912; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -70810,14 +71055,14 @@
       },
       "cns5Id": "1381",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "4805600119646735616",
       "id": "cns5-1381",
@@ -70889,6 +71134,25 @@
           "valueKms": -3.188462
         },
         "status": "gaia-dr3-fallback"
+      },
+      "sharedPhysicalEnrichment": {
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3076,
+            "temperature_k": 3210.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009050811129
+        },
+        "temperature_k": {
+          "field": "temperature_k",
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M4.0Ve",
+          "status": "estimated",
+          "value": 3210
+        }
       },
       "simbadId": "1RXS J053328.4-425713",
       "sourceType": "LM*"
@@ -74285,7 +74549,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "2531195858721613056",
       "id": "cns5-0324",
@@ -74344,6 +74608,15 @@
           "valueKms": -7.0
         },
         "status": "compiled-cns5"
+      },
+      "sharedPhysicalEnrichment": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M9Ve",
+          "status": "estimated",
+          "value": 2380
+        }
       },
       "simbadId": "LP  647-13",
       "sourceType": "LM*"
@@ -77404,11 +77677,11 @@
           "field": "luminosity_solar",
           "inputs": {
             "radius_solar": 0.349,
-            "temperature_k": 3704.0
+            "temperature_k": 3436.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.02065520341
+          "value": 0.01529530652
         },
         "metallicity_dex": {
           "field": "metallicity_dex",
@@ -77426,13 +77699,13 @@
           "field": "temperature_k",
           "identity": "L 23-30",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2020A&A...644A..68M",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 23-30:mesFe_h:3",
+          "sourceRecordId": "L 23-30:mesFe_h:1",
           "status": "measured",
           "uncertainty": null,
-          "value": 3704.0
+          "value": 3436.0
         }
       },
       "simbadId": "L   23-30",
@@ -80937,7 +81210,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -81065,6 +81338,20 @@
           "valueKms": -16.392843
         },
         "status": "gaia-dr3-fallback"
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "L 763-63",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2021MNRAS.508.5148C",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "L 763-63:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": -0.05
+        }
       },
       "simbadId": "L  763-63",
       "sourceType": "LM*"
@@ -82270,17 +82557,61 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "measured"
       },
       "gaiaDr3Id": "5213167330349528064",
       "id": "cns5-1920",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
       "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5213167330349528064",
+          "status": "model-derived",
+          "uncertainty": 18.5628999999999,
+          "value": 3101.484
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5213167330349528064",
+          "status": "model-derived",
+          "uncertainty": 0.10050000000000003,
+          "value": -0.8225
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5213167330349528064",
+          "status": "model-derived",
+          "uncertainty": 0.005000873000000003,
+          "value": 0.02008732
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5213167330349528064",
+          "status": "model-derived",
+          "uncertainty": 0.06185946000000003,
+          "value": 0.4906567
+        },
         {
           "field": "mass_solar",
           "quality_flags": [
@@ -82348,8 +82679,49 @@
         },
         "status": "gaia-dr3-fallback"
       },
+      "sharedPhysicalEnrichment": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "L 34-26",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2026AJ....171...60K",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "L 34-26:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 3552.0
+        }
+      },
       "simbadId": "L   34-26",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5213167330349528064",
+            "status": "model-derived",
+            "uncertainty": 0.06185946000000003,
+            "value": 0.4906567
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5213167330349528064",
+            "status": "model-derived",
+            "uncertainty": 18.5628999999999,
+            "value": 3101.484
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -82372,11 +82744,11 @@
       },
       "cns5Id": "4594",
       "fieldStatus": {
-        "absolute_mag": "unknown",
+        "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -82472,6 +82844,20 @@
           "valueKms": 12.571062
         },
         "status": "gaia-dr3-fallback"
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "LP 229-17",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2021ApJS..255....8R",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "LP 229-17:mesFe_h:4",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 0.224
+        }
       },
       "simbadId": "LP  229-17",
       "sourceType": "LM*"
@@ -85794,7 +86180,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Leo",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-2899; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -87150,13 +87536,13 @@
           "field": "temperature_k",
           "identity": "CD-56 1032A",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "CD-56 1032A:mesFe_h:1",
+          "sourceRecordId": "CD-56 1032A:mesFe_h:2",
           "status": "measured",
           "uncertainty": null,
-          "value": 3600.0
+          "value": 3628.0
         }
       },
       "simbadId": "CD-56  1032A",
@@ -87339,13 +87725,13 @@
           "field": "temperature_k",
           "identity": "CD-56 1032B",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "CD-56 1032B:mesFe_h:1",
+          "sourceRecordId": "CD-56 1032B:mesFe_h:2",
           "status": "measured",
           "uncertainty": null,
-          "value": 3200.0
+          "value": 3254.0
         }
       },
       "simbadId": "CD-56  1032B",
@@ -90086,13 +90472,13 @@
           "field": "temperature_k",
           "identity": "L 380-8",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 380-8:mesFe_h:2",
+          "sourceRecordId": "L 380-8:mesFe_h:3",
           "status": "measured",
           "uncertainty": null,
-          "value": 3449.0
+          "value": 3369.0
         }
       },
       "simbadId": "L  380-8",
@@ -92295,7 +92681,7 @@
           "constellation"
         ],
         "recordId": "* gam Ser",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-3922; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -92447,7 +92833,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -92456,6 +92842,50 @@
       "id": "cns5-4048",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
       "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1332966881549315456",
+          "status": "model-derived",
+          "uncertainty": 3.796899999999823,
+          "value": 2915.1675
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1332966881549315456",
+          "status": "model-derived",
+          "uncertainty": 0.0633,
+          "value": -0.0215
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1332966881549315456",
+          "status": "model-derived",
+          "uncertainty": 2.7069999999993627e-07,
+          "value": 0.0027049317
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1332966881549315456",
+          "status": "model-derived",
+          "uncertainty": 0.004076070000000015,
+          "value": 0.20380265
+        },
         {
           "field": "temperature_k",
           "quality_flags": [],
@@ -92577,7 +93007,34 @@
         "status": "gaia-dr3-fallback"
       },
       "simbadId": "G 180-60",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "1332966881549315456",
+            "status": "model-derived",
+            "uncertainty": 0.004076070000000015,
+            "value": 0.20380265
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "1332966881549315456",
+            "status": "model-derived",
+            "uncertainty": 3.796899999999823,
+            "value": 2915.1675
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -92679,7 +93136,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Boo",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-3517; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -94972,7 +95429,7 @@
           "age_gyr"
         ],
         "recordId": "* eta Boo",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-3442; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -100834,12 +101291,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "derived",
+        "luminosity_solar": "unknown",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "measured"
+        "temperature_k": "unknown"
       },
       "gaiaDr3Id": "5550620058937466880",
       "id": "cns5-1571",
@@ -100917,30 +101374,6 @@
         },
         "status": "gaia-dr3-fallback"
       },
-      "sharedPhysicalEnrichment": {
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "inputs": {
-            "radius_solar": 0.209,
-            "temperature_k": 3200.0
-          },
-          "reference": "Stefan-Boltzmann scaling",
-          "status": "derived",
-          "value": 0.004126550799
-        },
-        "temperature_k": {
-          "field": "temperature_k",
-          "identity": "L 308-57",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 308-57:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 3200.0
-        }
-      },
       "simbadId": "L  308-57",
       "sourceType": "PM*"
     },
@@ -100967,17 +101400,62 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "radius_solar": "derived",
+        "temperature_k": "measured"
       },
       "gaiaDr3Id": "605079910398496640",
       "id": "cns5-2203",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "605079910398496640",
+          "status": "model-derived",
+          "uncertainty": 4.594500000000153,
+          "value": 3018.1387
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "605079910398496640",
+          "status": "model-derived",
+          "uncertainty": 0.12270000000000002,
+          "value": -0.2315
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "605079910398496640",
+          "status": "model-derived",
+          "uncertainty": 2.717999999998777e-07,
+          "value": 0.002717358
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "605079910398496640",
+          "status": "model-derived",
+          "uncertainty": 0.003810380000000002,
+          "value": 0.19051805
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -101016,8 +101494,81 @@
         },
         "status": "gaia-dr3-fallback"
       },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "G 41-8",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2015ApJS..220...16T",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "G 41-8:mesFe_h:3",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 0.21
+        },
+        "radius_solar": {
+          "field": "radius_solar",
+          "inputs": {
+            "luminosity_solar": 0.002717358,
+            "temperature_k": 3256.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.1638163638
+        },
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "G 41-8",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2015ApJS..220...16T",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "G 41-8:mesFe_h:2",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 3256.0
+        }
+      },
       "simbadId": "G  41-8",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "metallicity_dex": {
+            "field": "metallicity_dex",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "605079910398496640",
+            "status": "model-derived",
+            "uncertainty": 0.12270000000000002,
+            "value": -0.2315
+          },
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "605079910398496640",
+            "status": "model-derived",
+            "uncertainty": 0.003810380000000002,
+            "value": 0.19051805
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "605079910398496640",
+            "status": "model-derived",
+            "uncertainty": 4.594500000000153,
+            "value": 3018.1387
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -102206,7 +102757,7 @@
           "age_gyr"
         ],
         "recordId": "* zet Dor",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * zet Dor / HIP 23693 / HD 33262; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -102476,12 +103027,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "4822636399484228224",
       "id": "cns5-1322",
@@ -102553,6 +103104,25 @@
           "valueKms": -1.9771314
         },
         "status": "gaia-dr3-fallback"
+      },
+      "sharedPhysicalEnrichment": {
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.4124,
+            "temperature_k": 3210.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01626867387
+        },
+        "temperature_k": {
+          "field": "temperature_k",
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M4Ve",
+          "status": "estimated",
+          "value": 3210
+        }
       },
       "simbadId": "CD-35  2213",
       "sourceType": "LM*"
@@ -105803,7 +106373,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "measured"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "6608187792013181312",
       "id": "cns5-5584",
@@ -105881,23 +106451,18 @@
           "field": "luminosity_solar",
           "inputs": {
             "radius_solar": 0.2736,
-            "temperature_k": 3200.0
+            "temperature_k": 3270.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.007071748544
+          "value": 0.007711127908
         },
         "temperature_k": {
           "field": "temperature_k",
-          "identity": "L 645-73",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 645-73:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 3200.0
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M3.5V",
+          "status": "estimated",
+          "value": 3270
         }
       },
       "simbadId": "L  645-73",
@@ -107065,7 +107630,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* del Cap",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-5370; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -107453,7 +108018,7 @@
           "metallicity_kind"
         ],
         "recordId": "HD 97101",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object HD 97101 / HIP 54646 / HD 97101; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -109078,7 +109643,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "measured"
+        "temperature_k": "unknown"
       },
       "gaiaDr3Id": "6517274535632335872",
       "id": "cns5-5593",
@@ -109105,20 +109670,6 @@
           "valueKms": -16.628258
         },
         "status": "gaia-dr3-fallback"
-      },
-      "sharedPhysicalEnrichment": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "identity": "PM J22403-4931B",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "PM J22403-4931B:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 4250.0
-        }
       },
       "simbadId": "PM J22403-4931B",
       "sourceType": "PM*"
@@ -111817,7 +112368,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "measured"
       },
       "gaiaDr3Id": "4015042738059517440",
       "id": "cns5-3032",
@@ -111861,6 +112412,20 @@
           "valueKms": 3.6444683
         },
         "status": "gaia-dr3-fallback"
+      },
+      "sharedPhysicalEnrichment": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "G 148-48",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2022A&A...660A..38W",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "G 148-48:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 3124.0
+        }
       },
       "simbadId": "G 148-48",
       "sourceType": "LM*"
@@ -112545,7 +113110,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* gam Vir",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-3135; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -119926,23 +120491,23 @@
           "field": "luminosity_solar",
           "inputs": {
             "radius_solar": 0.2745,
-            "temperature_k": 3200.0
+            "temperature_k": 3365.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.007118349726
+          "value": 0.008704016029
         },
         "temperature_k": {
           "field": "temperature_k",
           "identity": "L 85-31",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 85-31:mesFe_h:1",
+          "sourceRecordId": "L 85-31:mesFe_h:2",
           "status": "measured",
           "uncertainty": null,
-          "value": 3200.0
+          "value": 3365.0
         }
       },
       "simbadId": "L   85-31",
@@ -121026,7 +121591,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet TrA",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-3915; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -122854,7 +123419,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -122970,6 +123535,20 @@
           "valueKms": -54.0
         },
         "status": "compiled-cns5"
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "TRAPPIST-1",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2025AJ....170..213D",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "TRAPPIST-1:mesFe_h:2",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 0.052
+        }
       },
       "simbadId": "TRAPPIST-1",
       "sourceType": "LM*"
@@ -128182,7 +128761,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "unknown",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -128191,6 +128770,50 @@
       "id": "cns5-3603",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
       "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1172618435080418176",
+          "status": "model-derived",
+          "uncertainty": 7.614700000000084,
+          "value": 2878.0027
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1172618435080418176",
+          "status": "model-derived",
+          "uncertainty": 0.04460000000000003,
+          "value": -0.2845
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1172618435080418176",
+          "status": "model-derived",
+          "uncertainty": 1.7770000000009827e-07,
+          "value": 0.0017765645
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "1172618435080418176",
+          "status": "model-derived",
+          "uncertainty": 0.0033860599999999963,
+          "value": 0.16930196
+        },
         {
           "field": "temperature_k",
           "quality_flags": [],
@@ -128303,8 +128926,47 @@
       "radialVelocity": {
         "status": "unknown"
       },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "LP 560-35",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2021A&A...656A.162M",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "LP 560-35:mesFe_h:5",
+          "status": "measured",
+          "uncertainty": null,
+          "value": -0.13
+        }
+      },
       "simbadId": "LP  560-35",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "metallicity_dex": {
+            "field": "metallicity_dex",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "1172618435080418176",
+            "status": "model-derived",
+            "uncertainty": 0.04460000000000003,
+            "value": -0.2845
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "1172618435080418176",
+            "status": "model-derived",
+            "uncertainty": 7.614700000000084,
+            "value": 2878.0027
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -128668,13 +129330,13 @@
           "field": "temperature_k",
           "identity": "L 21-3",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 21-3:mesFe_h:4",
+          "sourceRecordId": "L 21-3:mesFe_h:5",
           "status": "measured",
           "uncertainty": null,
-          "value": 3749.0
+          "value": 3462.0
         }
       },
       "simbadId": "L   21-3",
@@ -131737,13 +132399,13 @@
           "field": "temperature_k",
           "identity": "L 217-28",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2019ApJ...878..134K",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 217-28:mesFe_h:1",
+          "sourceRecordId": "L 217-28:mesFe_h:3",
           "status": "measured",
           "uncertainty": null,
-          "value": 3200.0
+          "value": 3306.0
         }
       },
       "simbadId": "L  217-28",
@@ -132728,23 +133390,23 @@
           "field": "luminosity_solar",
           "inputs": {
             "radius_solar": 0.248,
-            "temperature_k": 3643.0
+            "temperature_k": 3670.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.009759661543
+          "value": 0.01005222796
         },
         "temperature_k": {
           "field": "temperature_k",
           "identity": "L 115-22",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 115-22:mesFe_h:2",
+          "sourceRecordId": "L 115-22:mesFe_h:3",
           "status": "measured",
           "uncertainty": null,
-          "value": 3643.0
+          "value": 3670.0
         }
       },
       "simbadId": "L  115-22",
@@ -133641,17 +134303,61 @@
       "fieldStatus": {
         "absolute_mag": "unknown",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "measured"
       },
       "gaiaDr3Id": "5315595737654226304",
       "id": "cns5-2074",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
       "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5315595737654226304",
+          "status": "model-derived",
+          "uncertainty": 2.481199999999717,
+          "value": 3102.8274
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5315595737654226304",
+          "status": "model-derived",
+          "uncertainty": 0.0229,
+          "value": 0.004
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5315595737654226304",
+          "status": "model-derived",
+          "uncertainty": 0.0050002786,
+          "value": 0.0069863214
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5315595737654226304",
+          "status": "model-derived",
+          "uncertainty": 0.10296528999999999,
+          "value": 0.28727517
+        },
         {
           "field": "mass_solar",
           "quality_flags": [
@@ -133719,8 +134425,49 @@
         },
         "status": "gaia-dr3-fallback"
       },
+      "sharedPhysicalEnrichment": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "L 186-67",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2014MNRAS.443.2561G",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "L 186-67:mesFe_h:2",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 3248.0
+        }
+      },
       "simbadId": "L  186-67",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5315595737654226304",
+            "status": "model-derived",
+            "uncertainty": 0.10296528999999999,
+            "value": 0.28727517
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5315595737654226304",
+            "status": "model-derived",
+            "uncertainty": 2.481199999999717,
+            "value": 3102.8274
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -135648,7 +136395,7 @@
           "temperature_k"
         ],
         "recordId": "HD 36003",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object HD 36003 / HIP 25623 / HD 36003; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -138121,7 +138868,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "withheld-unresolved-pair",
-        "temperature_k": "measured"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "2452167910719793664",
       "id": "cns5-0382",
@@ -138241,21 +138988,16 @@
       "sharedPhysicalEnrichment": {
         "temperature_k": {
           "field": "temperature_k",
-          "identity": "RX J0128.6-1457",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
-          "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "RX J0128.6-1457:mesFe_h:2",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 3327.0
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M3.0Ve",
+          "status": "estimated",
+          "value": 3430
         }
       },
       "simbadId": "RX J0128.6-1457",
       "sourceType": "**",
       "withheldIntegratedFields": {
-        "luminosity_solar": "0.006620388628",
+        "luminosity_solar": "0.007479090024",
         "radius_solar": "0.2449"
       },
       "withheldSharedEnrichment": {
@@ -138263,11 +139005,11 @@
           "field": "luminosity_solar",
           "inputs": {
             "radius_solar": 0.2449,
-            "temperature_k": 3327.0
+            "temperature_k": 3430.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.006620388628
+          "value": 0.007479090024
         }
       }
     },
@@ -138400,7 +139142,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "1272178319624018816",
       "id": "cns5-3801",
@@ -138451,6 +139193,15 @@
       },
       "radialVelocity": {
         "status": "unknown"
+      },
+      "sharedPhysicalEnrichment": {
+        "temperature_k": {
+          "field": "temperature_k",
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M7.5V",
+          "status": "estimated",
+          "value": 2630
+        }
       },
       "simbadId": "LSPM J1524+2925",
       "sourceType": "LM*"
@@ -141577,7 +142328,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "unknown",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "unknown",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -141586,6 +142337,50 @@
       "id": "cns5-2415",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
       "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5690846274384548864",
+          "status": "model-derived",
+          "uncertainty": 6.615200000000186,
+          "value": 2911.166
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5690846274384548864",
+          "status": "model-derived",
+          "uncertainty": 0.0322,
+          "value": -0.0055
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5690846274384548864",
+          "status": "model-derived",
+          "uncertainty": 0.005000507999999999,
+          "value": 0.009738019
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5690846274384548864",
+          "status": "model-derived",
+          "uncertainty": 0.09990208,
+          "value": 0.38792452
+        },
         {
           "field": "temperature_k",
           "quality_flags": [
@@ -141662,8 +142457,59 @@
       "radialVelocity": {
         "status": "unknown"
       },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "G 161-71",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2021A&A...656A.162M",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "G 161-71:mesFe_h:4",
+          "status": "measured",
+          "uncertainty": null,
+          "value": -0.21
+        }
+      },
       "simbadId": "G 161-71",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "metallicity_dex": {
+            "field": "metallicity_dex",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5690846274384548864",
+            "status": "model-derived",
+            "uncertainty": 0.0322,
+            "value": -0.0055
+          },
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5690846274384548864",
+            "status": "model-derived",
+            "uncertainty": 0.09990208,
+            "value": 0.38792452
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5690846274384548864",
+            "status": "model-derived",
+            "uncertainty": 6.615200000000186,
+            "value": 2911.166
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -144040,7 +144886,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "measured"
+        "temperature_k": "estimated"
       },
       "gaiaDr3Id": "3637980098784983936",
       "id": "cns5-3318",
@@ -144088,15 +144934,10 @@
       "sharedPhysicalEnrichment": {
         "temperature_k": {
           "field": "temperature_k",
-          "identity": "Ross 486B",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "Ross 486B:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 3603.0
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "M4V",
+          "status": "estimated",
+          "value": 3210
         }
       },
       "simbadId": "Ross  486B",
@@ -147290,12 +148131,12 @@
       "fieldStatus": {
         "absolute_mag": "unknown",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "measured"
       },
       "gaiaDr3Id": "65829792677145344",
       "id": "cns5-0981",
@@ -147359,6 +148200,42 @@
       },
       "radialVelocity": {
         "status": "unknown"
+      },
+      "sharedPhysicalEnrichment": {
+        "luminosity_solar": {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.1468,
+            "temperature_k": 2815.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.001219159194
+        },
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "LP 357-56",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2025AJ....170..213D",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "LP 357-56:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 0.365
+        },
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "LP 357-56",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2022A&A...660A..38W",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "LP 357-56:mesFe_h:2",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 2815.0
+        }
       },
       "simbadId": "LP  357-56",
       "sourceType": "LM*"
@@ -149294,31 +150171,19 @@
           "field": "temperature_k",
           "identity": "L 294-112",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2013A&A...556A..15R",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 294-112:mesFe_h:1",
+          "sourceRecordId": "L 294-112:mesFe_h:2",
           "status": "measured",
           "uncertainty": null,
-          "value": 3449.0
+          "value": 3100.0
         }
       },
       "simbadId": "L  294-112",
       "sourceType": "PM*",
       "supersededGaiaPhysical": {
         "observations": {
-          "radius_solar": {
-            "field": "radius_solar",
-            "quality_flags": [
-              "20"
-            ],
-            "reference": "Gaia DR3 astrophysical_parameters",
-            "source_id": "gaia-dr3",
-            "source_record_id": "4941774600386872960",
-            "status": "model-derived",
-            "uncertainty": 0.12087083000000001,
-            "value": 0.24878469
-          },
           "temperature_k": {
             "field": "temperature_k",
             "quality_flags": [],
@@ -149824,17 +150689,62 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "radius_solar": "derived",
+        "temperature_k": "measured"
       },
       "gaiaDr3Id": "5684037136313018368",
       "id": "cns5-2410",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5684037136313018368",
+          "status": "model-derived",
+          "uncertainty": 0.808100000000195,
+          "value": 3206.2996
+        },
+        {
+          "field": "metallicity_dex",
+          "quality_flags": [],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5684037136313018368",
+          "status": "model-derived",
+          "uncertainty": 0.006599999999999939,
+          "value": -1.0832
+        },
+        {
+          "field": "luminosity_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5684037136313018368",
+          "status": "model-derived",
+          "uncertainty": 4.1260000000018643e-07,
+          "value": 0.004124775
+        },
+        {
+          "field": "radius_solar",
+          "quality_flags": [
+            "20"
+          ],
+          "reference": "Gaia DR3 astrophysical_parameters",
+          "source_id": "gaia-dr3",
+          "source_record_id": "5684037136313018368",
+          "status": "model-derived",
+          "uncertainty": 0.004162500000000013,
+          "value": 0.208124
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -149857,8 +150767,81 @@
         },
         "status": "compiled-cns5"
       },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "L 750-42",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2019ApJ...878..134K",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "L 750-42:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": -0.88
+        },
+        "radius_solar": {
+          "field": "radius_solar",
+          "inputs": {
+            "luminosity_solar": 0.004124775,
+            "temperature_k": 3355.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.1900937016
+        },
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "L 750-42",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2019ApJ...878..134K",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "L 750-42:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 3355.0
+        }
+      },
       "simbadId": "L  750-42",
-      "sourceType": "LM*"
+      "sourceType": "LM*",
+      "supersededGaiaPhysical": {
+        "observations": {
+          "metallicity_dex": {
+            "field": "metallicity_dex",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5684037136313018368",
+            "status": "model-derived",
+            "uncertainty": 0.006599999999999939,
+            "value": -1.0832
+          },
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5684037136313018368",
+            "status": "model-derived",
+            "uncertainty": 0.004162500000000013,
+            "value": 0.208124
+          },
+          "temperature_k": {
+            "field": "temperature_k",
+            "quality_flags": [],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "5684037136313018368",
+            "status": "model-derived",
+            "uncertainty": 0.808100000000195,
+            "value": 3206.2996
+          }
+        },
+        "reason": "Published spectroscopic consensus outranks Gaia DR3 GSP-Phot; FLAME radius, mass and age derived from a GSP-Phot temperature more than 2% off, or with solar-metallicity tracks for |[Fe/H]| > 0.3, are withheld."
+      }
     },
     {
       "astrometry": {
@@ -150075,10 +151058,10 @@
           "field": "temperature_k",
           "identity": "WT 766",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2013A&A...556A..15R",
           "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "WT 766:mesFe_h:1",
+          "sourceRecordId": "WT 766:mesFe_h:2",
           "status": "measured",
           "uncertainty": null,
           "value": 3200.0
@@ -152515,7 +153498,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* tet UMa",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-2366; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -157243,7 +158226,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet Aql",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-4929; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -157887,7 +158870,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "withheld-unresolved-pair"
+        "temperature_k": "unknown"
       },
       "gaiaDr3Id": "5645479806157346688",
       "id": "cns5-2134",
@@ -157950,26 +158933,8 @@
         },
         "status": "gaia-dr3-fallback"
       },
-      "sharedPhysicalEnrichment": {},
       "simbadId": "UPM J0838-2843",
-      "sourceType": "**",
-      "withheldIntegratedFields": {
-        "temperature_k": "3511"
-      },
-      "withheldSharedEnrichment": {
-        "temperature_k": {
-          "field": "temperature_k",
-          "identity": "UPM J0838-2843",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
-          "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "UPM J0838-2843:mesFe_h:2",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 3511.0
-        }
-      }
+      "sourceType": "**"
     },
     {
       "astrometry": {
@@ -159632,7 +160597,7 @@
           "constellation"
         ],
         "recordId": "* iot Psc",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Reviewed catalog object/component cns5-5836; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -161510,7 +162475,7 @@
           "age_gyr"
         ],
         "recordId": "HD 166",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object HD 166 / HIP 544 / HD 166; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -165857,19 +166822,31 @@
           "field": "temperature_k",
           "identity": "L 174-28",
           "quantity": "spectroscopic effective temperature",
-          "reference": "2020AJ....160...83S",
+          "reference": "2014MNRAS.443.2561G",
           "scope": "catalogued stellar object",
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "L 174-28:mesFe_h:1",
+          "sourceRecordId": "L 174-28:mesFe_h:2",
           "status": "measured",
           "uncertainty": null,
-          "value": 3200.0
+          "value": 3482.0
         }
       },
       "simbadId": "L  174-28",
       "sourceType": "PM*",
       "supersededGaiaPhysical": {
         "observations": {
+          "radius_solar": {
+            "field": "radius_solar",
+            "quality_flags": [
+              "20"
+            ],
+            "reference": "Gaia DR3 astrophysical_parameters",
+            "source_id": "gaia-dr3",
+            "source_record_id": "4726357491998516480",
+            "status": "model-derived",
+            "uncertainty": 0.07764751999999997,
+            "value": 0.35938278
+          },
           "temperature_k": {
             "field": "temperature_k",
             "quality_flags": [],
@@ -166277,7 +167254,7 @@
   "reviewedComponentPropertiesSha256": "31eecf2eca90f0d17c11254a4e37fb3d70e5a1e2a57ec5db12731e069d48a261",
   "reviewedMembershipExclusionsSha256": "bf4583b1c92b22aa3086824ab69ffb6a7d75b86d72b65d45c648c18cffe3336f",
   "schemaVersion": 1,
-  "sharedEnrichmentManifestSha256": "9fdc17c3dea63d4951a9e9654ba476ad39cc0977e0fbd8561976e81d983f80fb",
+  "sharedEnrichmentManifestSha256": "b2aab85aad58665288d5c5edf1468a7fedb344468433ad2cdeb47fc6cd2598ca",
   "sourceManifestSha256": "61fbe62f6f4254e5e0b4a1ce1d57036874c47a0b6c8d8adb9b266a535423483d",
   "sources": [
     {

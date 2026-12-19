@@ -3364,7 +3364,7 @@
         "sourceStarId": "hip-365",
         "sourceAbsoluteMagnitude": -1.56873,
         "sourceDistancePc": 348.133599996,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.14 (2002A&A...384..180F). SIMBAD identity HD 225218; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.14 (2002A&A...384..180F). SIMBAD identity HD 225218; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. SIMBAD's spectral type A3Vs is shown without its dwarf class V: absolute V -1.57 lies 3.3 mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred. Shared exact-identity physical supplements (temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -3376,17 +3376,10 @@
       "spectralTypeConflict": {
         "id": "hip-365",
         "name": "HD 225218 Aa",
-        "simbad": "A3Vs",
+        "simbad": "A3s",
         "msc": "B9III",
-        "adopted": "A3Vs",
+        "adopted": "A3s",
         "resolvedBy": "SIMBAD classification"
-      },
-      "spectralSubtypes": {
-        "spectralType": "A3Vs",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
       },
       "sourceSubtypes": [
         {
@@ -4425,9 +4418,9 @@
       "spectralTypeConflict": {
         "id": "hip-1076",
         "name": "HD 895 A",
-        "simbad": "F8V",
+        "simbad": "F8",
         "msc": "G0III",
-        "adopted": "F8V",
+        "adopted": "F8",
         "resolvedBy": "SIMBAD classification"
       },
       "blendedCatalogRow": {
@@ -10168,7 +10161,7 @@
       "withheldIntegratedFields": {
         "temperature_k": 12589.0,
         "luminosity_solar": 325.4494082137407,
-        "radius_solar": 3.7620835,
+        "radius_solar": 3.792381,
         "metallicity_dex": 0.7945,
         "absolute_mag": -0.727518
       },
@@ -10181,7 +10174,7 @@
         "sourceStarId": "hip-5348",
         "sourceAbsoluteMagnitude": -0.727518,
         "sourceDistancePc": 88.77764,
-        "sourceNotes": "Western constellation line-figure star (HIP 5348; Stellarium Phe). SIMBAD identity * zet Phe; SIMBAD compiled Johnson V=4.014; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 5348; Stellarium Phe). SIMBAD identity * zet Phe; SIMBAD compiled Johnson V=4.014; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -29081,9 +29074,7 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 8601.0,
-        "luminosity_solar": 147.564008007837,
-        "radius_solar": 5.470726,
+        "temperature_k": 13366.0,
         "absolute_mag": -0.600458
       },
       "unresolvedPhotometry": {
@@ -29095,7 +29086,7 @@
         "sourceStarId": "hip-17851",
         "sourceAbsoluteMagnitude": -0.600458,
         "sourceDistancePc": 137.433169991,
-        "sourceNotes": "Pleiades landmark star; The Seven Sisters plus Atlas and Pleione; exact Hipparcos identifiers with SIMBAD Melotte 22 membership aliases. SIMBAD identity *  28 Tau; SIMBAD compiled Johnson V=5.09; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Pleiades landmark star; The Seven Sisters plus Atlas and Pleione; exact Hipparcos identifiers with SIMBAD Melotte 22 membership aliases. SIMBAD identity *  28 Tau; SIMBAD compiled Johnson V=5.09; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2001A&A...378..861C).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "reviewedParallax": {
@@ -29345,7 +29336,6 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "temperature_k": 27160.0,
-        "metallicity_dex": -0.503,
         "absolute_mag": -3.488239
       },
       "unresolvedPhotometry": {
@@ -29844,7 +29834,6 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "temperature_k": 16970.0,
-        "metallicity_dex": -0.8,
         "absolute_mag": -2.055682
       },
       "unresolvedPhotometry": {
@@ -35413,10 +35402,7 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 12483.0,
-        "luminosity_solar": 433.2547260415225,
-        "radius_solar": 4.105426,
-        "metallicity_dex": 0.4366,
+        "temperature_k": 17000.0,
         "absolute_mag": -1.174063
       },
       "unresolvedPhotometry": {
@@ -35428,7 +35414,7 @@
         "sourceStarId": "hip-21881",
         "sourceAbsoluteMagnitude": -1.174063,
         "sourceDistancePc": 122.014799992,
-        "sourceNotes": "Western constellation line-figure star (HIP 21881; Stellarium Tau). SIMBAD identity * tau Tau; SIMBAD compiled Johnson V=4.258; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 21881; Stellarium Tau). SIMBAD identity * tau Tau; SIMBAD compiled Johnson V=4.258; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Estimated temperature from Pecaut-Mamajek 2022.04.16 B3V mean dwarf sequence (interpolation where needed); not an object-specific measurement.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -49501,8 +49487,8 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 10400.0,
-        "luminosity_solar": 1150.2182632223873,
+        "temperature_k": 12485.0,
+        "luminosity_solar": 2030.6426,
         "radius_solar": 9.641543,
         "metallicity_dex": -1.4197,
         "absolute_mag": -2.613876
@@ -49516,7 +49502,7 @@
         "sourceStarId": "hip-30883",
         "sourceAbsoluteMagnitude": -2.613876,
         "sourceDistancePc": 224.272059992,
-        "sourceNotes": "Western constellation line-figure star (HIP 30883; Stellarium Gem). SIMBAD identity * nu. Gem; SIMBAD compiled Johnson V=4.14; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 30883; Stellarium Gem). SIMBAD identity * nu. Gem; SIMBAD compiled Johnson V=4.14; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for temperature_k, metallicity_dex, luminosity_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -69763,7 +69749,6 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "temperature_k": 20880.0,
-        "metallicity_dex": 0.7895,
         "absolute_mag": -2.077526
       },
       "unresolvedPhotometry": {
@@ -89100,9 +89085,7 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 16218.0,
-        "luminosity_solar": 1399.0845637659852,
-        "radius_solar": 4.737836,
+        "temperature_k": 21640.0,
         "absolute_mag": -2.059983
       },
       "unresolvedPhotometry": {
@@ -89114,7 +89097,7 @@
         "sourceStarId": "hip-62322",
         "sourceAbsoluteMagnitude": -2.059983,
         "sourceDistancePc": 104.712041883,
-        "sourceNotes": "Western constellation line-figure star (HIP 62322; Stellarium Mus). SIMBAD identity * bet Mus; Hipparcos Johnson V=3.04 (SIMBAD V unavailable); inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 62322; Stellarium Mus). SIMBAD identity * bet Mus; Hipparcos Johnson V=3.04 (SIMBAD V unavailable); inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 1995A&AS..110..553S).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -96945,7 +96928,6 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "temperature_k": 23950.0,
-        "metallicity_dex": 0.79,
         "absolute_mag": -2.330193
       },
       "unresolvedPhotometry": {
@@ -100835,32 +100817,17 @@
         "sourceStarId": "hip-71729",
         "sourceAbsoluteMagnitude": 1.182201,
         "sourceDistancePc": 98.528009997,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.15 (1991A&AS...89..415O). SIMBAD identity HD 129132; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2017AJ....153...21L; metallicity_dex: 2017AJ....153...21L; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.15 (1991A&AS...89..415O). SIMBAD identity HD 129132; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. SIMBAD's spectral type G0V is shown without its dwarf class V: absolute V 1.18 lies 3.3 mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred. Shared exact-identity physical supplements (temperature_k: 2017AJ....153...21L; metallicity_dex: 2017AJ....153...21L; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
         "V": 6.1,
         "reason": "Unresolved parent flux; secondary brightness unavailable"
       },
-      "spectralTypeConflict": {
-        "id": "hip-71729",
-        "name": "HD 129132 Aa1",
-        "simbad": "G0V",
-        "msc": "G0III",
-        "adopted": "G0V",
-        "resolvedBy": "SIMBAD classification"
-      },
-      "temperature_k": {
-        "field": "temperature_k",
-        "value": 5930,
-        "status": "estimated",
-        "reference": "Pecaut-Mamajek 2022.04.16",
-        "spectralType": "G0V"
-      },
       "spectralSubtypes": {
-        "spectralType": "G0V",
+        "spectralType": "G0III",
         "labels": [
-          "Main-sequence"
+          "Giant"
         ],
         "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
       },
@@ -107152,9 +107119,6 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 6126.0,
-        "luminosity_solar": 275.31633223923086,
-        "radius_solar": 14.730404,
         "absolute_mag": -1.212328
       },
       "unresolvedPhotometry": {
@@ -107166,7 +107130,7 @@
         "sourceStarId": "hip-75323",
         "sourceAbsoluteMagnitude": -1.212328,
         "sourceDistancePc": 137.551581836,
-        "sourceNotes": "Western constellation line-figure star (HIP 75323; Stellarium Cir). SIMBAD identity * gam Cir; Hipparcos Johnson V=4.48 (SIMBAD V unavailable); inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 75323; Stellarium Cir). SIMBAD identity * gam Cir; Hipparcos Johnson V=4.48 (SIMBAD V unavailable); inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -110830,9 +110794,6 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 17232.0,
-        "luminosity_solar": 3917.942330306869,
-        "radius_solar": 7.0228,
         "absolute_mag": -2.776571
       },
       "unresolvedPhotometry": {
@@ -110844,7 +110805,7 @@
         "sourceStarId": "hip-78265",
         "sourceAbsoluteMagnitude": -2.776571,
         "sourceDistancePc": 137.187384238,
-        "sourceNotes": "Western constellation line-figure star (HIP 78265; Stellarium Sco). SIMBAD identity * pi. Sco; SIMBAD compiled Johnson V=2.91; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Parallax: reviewed Gaia DR4 value, replacing 7.1 mas; distance-dependent values scaled with it.",
+        "sourceNotes": "Western constellation line-figure star (HIP 78265; Stellarium Sco). SIMBAD identity * pi. Sco; SIMBAD compiled Johnson V=2.91; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 7.1 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "reviewedParallax": {
@@ -111105,6 +111066,16 @@
         "mainId": "* eta Lup",
         "oid": "2312565",
         "spectralBibcode": ""
+      },
+      "metallicity_dex": {
+        "source_id": "gaia-dr3",
+        "source_record_id": "5998019895874780928",
+        "field": "metallicity_dex",
+        "value": 0.2943,
+        "uncertainty": 0.008000000000000007,
+        "status": "model-derived",
+        "reference": "Gaia DR3 astrophysical_parameters",
+        "quality_flags": []
       },
       "absolute_mag": {
         "method": "individual SIMBAD Johnson V and adopted component distance; no extinction correction",
@@ -114735,9 +114706,7 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 10888.0,
-        "luminosity_solar": 653.2305442746501,
-        "radius_solar": 7.182732,
+        "temperature_k": 20600.0,
         "absolute_mag": -1.883006
       },
       "unresolvedPhotometry": {
@@ -114749,7 +114718,7 @@
         "sourceStarId": "hip-80582",
         "sourceAbsoluteMagnitude": -1.883006,
         "sourceDistancePc": 190.897949988,
-        "sourceNotes": "Western constellation line-figure star (HIP 80582; Stellarium Nor). SIMBAD identity * eps Nor; SIMBAD compiled Johnson V=4.521; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 80582; Stellarium Nor). SIMBAD identity * eps Nor; SIMBAD compiled Johnson V=4.521; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Estimated temperature from Pecaut-Mamajek 2022.04.16 B2V mean dwarf sequence (interpolation where needed); not an object-specific measurement.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -116634,10 +116603,6 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "temperature_k": 15348.0,
-        "luminosity_solar": 3505.1022887707236,
-        "radius_solar": 8.373353,
-        "metallicity_dex": -0.3694,
         "absolute_mag": -2.952095
       },
       "unresolvedPhotometry": {
@@ -116649,7 +116614,7 @@
         "sourceStarId": "hip-82514",
         "sourceAbsoluteMagnitude": -2.952095,
         "sourceDistancePc": 153.609831019,
-        "sourceNotes": "Western constellation line-figure star (HIP 82514; Stellarium Sco). SIMBAD identity * mu.01 Sco; SIMBAD compiled Johnson V=2.98; inverse Hipparcos 2007 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 82514; Stellarium Sco). SIMBAD identity * mu.01 Sco; SIMBAD compiled Johnson V=2.98; inverse Hipparcos 2007 parallax distance; absolute V uses no extinction correction.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -131778,7 +131743,7 @@
         "sourceStarId": "hip-96840",
         "sourceAbsoluteMagnitude": -5.55902,
         "sourceDistancePc": 2040.81632659,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.99 (2002A&A...384..180F). SIMBAD identity V* QS Aql; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2023MNRAS.519.5472M).",
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.99 (2002A&A...384..180F). SIMBAD identity V* QS Aql; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. SIMBAD's spectral type B5V is shown without its dwarf class V: absolute V -5.56 lies 4.7 mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred. Shared exact-identity physical supplements (temperature_k: 2023MNRAS.519.5472M).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -146174,6 +146139,14 @@
         "V": 6.45,
         "distancePc": 124.378109455,
         "method": "Individual V and adopted component distance; no extinction correction"
+      },
+      "blendedCatalogRow": {
+        "companion": "B",
+        "separationArcsec": 0.402,
+        "deltaV": 0.17999999999999972,
+        "withheld": {
+          "temperature_k": 10328.0
+        }
       }
     },
     "msc-22241-0450-b": {
@@ -151159,6 +151132,8 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
+        "temperature_k": 3282.0,
+        "metallicity_dex": -0.12,
         "absolute_mag": 10.101724
       },
       "unresolvedPhotometry": {
@@ -151170,7 +151145,7 @@
         "sourceStarId": "cns5-5790",
         "sourceAbsoluteMagnitude": 10.101724,
         "sourceDistancePc": 15.894804654,
-        "sourceNotes": "Corrected CNS5 5790; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld.",
+        "sourceNotes": "Corrected CNS5 5790; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2019ApJ...878..134K; metallicity_dex: 2019ApJ...878..134K).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -154661,11 +154636,6 @@
       }
     },
     "cns5-4137": {
-      "metallicity_dex": {
-        "source": "2025A&A...693A.228C:Table A.1",
-        "recordId": "1898",
-        "method": "published component measurement/calibration estimate"
-      },
       "simbad": {
         "queryId": "WDS J16555-0820F",
         "mainId": "VB  8",
@@ -154899,11 +154869,6 @@
     "cns5-4528": {},
     "cns5-4626": {
       "mass_solar": {
-        "source": "2025A&A...693A.228C:Table A.1",
-        "recordId": "2080",
-        "method": "published component measurement/calibration estimate"
-      },
-      "radius_solar": {
         "source": "2025A&A...693A.228C:Table A.1",
         "recordId": "2080",
         "method": "published component measurement/calibration estimate"
@@ -170095,9 +170060,6 @@
         "spectralBibcode": null
       },
       "withheldIntegratedFields": {
-        "temperature_k": 20001.0,
-        "luminosity_solar": 28433.369634482617,
-        "radius_solar": 14.043113,
         "metallicity_dex": 0.01,
         "absolute_mag": -4.331879
       },
@@ -170110,7 +170072,7 @@
         "sourceStarId": "hip-26207",
         "sourceAbsoluteMagnitude": -4.331879,
         "sourceDistancePc": 396.620999984,
-        "sourceNotes": "Western constellation line-figure star (HIP 26207; Stellarium Ori). SIMBAD identity * lam Ori; SIMBAD compiled Johnson V=3.66; bound-companion parallax (lambda Ori B) distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...530A..19B).",
+        "sourceNotes": "Western constellation line-figure star (HIP 26207; Stellarium Ori). SIMBAD identity * lam Ori; SIMBAD compiled Johnson V=3.66; bound-companion parallax (lambda Ori B) distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...530A..19B).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "simbad": {
@@ -170238,9 +170200,6 @@
         "spectralBibcode": null
       },
       "withheldIntegratedFields": {
-        "temperature_k": 20001.0,
-        "luminosity_solar": 28433.369634482617,
-        "radius_solar": 14.043113,
         "metallicity_dex": 0.01,
         "absolute_mag": -4.331879
       },
@@ -170784,7 +170743,7 @@
         "sourceStarId": "cns5-0075",
         "sourceAbsoluteMagnitude": 11.925482,
         "sourceDistancePc": 17.819835283,
-        "sourceNotes": "Corrected CNS5 75; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k.",
+        "sourceNotes": "Corrected CNS5 75; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Shared exact-identity physical supplements (temperature_k: 2018MNRAS.475.1960F). Measured on the combined light of an unresolved pair and withheld: temperature_k.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       }
     },
@@ -176964,7 +176923,9 @@
         ]
       },
       "withheldIntegratedFields": {
+        "temperature_k": 3060.0,
         "mass_solar": 0.1365,
+        "luminosity_solar": 0.002166212618,
         "radius_solar": 0.1656,
         "vx_kms": -26.259178,
         "vy_kms": -21.978524,
@@ -177738,7 +177699,9 @@
         ]
       },
       "withheldIntegratedFields": {
+        "temperature_k": 3210.0,
         "mass_solar": 0.4054,
+        "luminosity_solar": 0.01626867387,
         "radius_solar": 0.4124,
         "absolute_mag": 11.349434,
         "vx_kms": 10.438196,
@@ -177754,7 +177717,7 @@
         "sourceStarId": "cns5-1322",
         "sourceAbsoluteMagnitude": 11.349434,
         "sourceDistancePc": 11.698042387,
-        "sourceNotes": "Corrected CNS5 1322; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M).",
+        "sourceNotes": "Corrected CNS5 1322; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Estimated temperature from Pecaut-Mamajek 2022.04.16 M4Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "sourceSubtypes": [
@@ -178195,11 +178158,26 @@
         ]
       },
       "withheldIntegratedFields": {
+        "temperature_k": 3210.0,
         "mass_solar": 0.2854,
+        "luminosity_solar": 0.009050811129,
         "radius_solar": 0.3076,
+        "absolute_mag": 12.447914,
         "vx_kms": -0.81129,
         "vy_kms": 3.589193,
         "vz_kms": 1.14033
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 12.5376,
+        "error_mag": null,
+        "scope": "1RXS J053328.4-425713 catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=1RXS+J053328.4-425713",
+        "sourceStarId": "cns5-1381",
+        "sourceAbsoluteMagnitude": 12.447914,
+        "sourceDistancePc": 10.421669185,
+        "sourceNotes": "Corrected CNS5 1381; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Johnson V=12.538 from Gaia DR4 source 4805600119646735616: G = 11.094 minus the mean dwarf G-V at BP-RP = 3.008 (Pecaut & Mamajek); 0.074 mag scatter against compiled V in its colour range; no compiled V. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Estimated temperature from Pecaut-Mamajek 2022.04.16 M4.0Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       }
     },
     "orb6-05335-4257-a-b-b": {
@@ -178221,7 +178199,11 @@
           "cns5-1381"
         ]
       },
-      "withheldIntegratedFields": {}
+      "withheldIntegratedFields": {},
+      "systemLight": {
+        "mapStarId": "cns5-1381",
+        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
     },
     "trapezium-theta1-orionis-c": {
       "membership": {
@@ -183934,7 +183916,7 @@
         "sourceStarId": "cns5-2206",
         "sourceAbsoluteMagnitude": 9.521648,
         "sourceDistancePc": 16.295601803,
-        "sourceNotes": "Corrected CNS5 2206; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2022ApJ...927..122H; metallicity_dex: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k, metallicity_dex.",
+        "sourceNotes": "Corrected CNS5 2206; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2022ApJ...927..122H; metallicity_dex: 2019ApJ...878..134K). Measured on the combined light of an unresolved pair and withheld: temperature_k, metallicity_dex.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       }
     },
@@ -184909,7 +184891,7 @@
         "sourceStarId": "cns5-2299",
         "sourceAbsoluteMagnitude": 13.875132,
         "sourceDistancePc": 9.677731562,
-        "sourceNotes": "Corrected CNS5 2299; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k.",
+        "sourceNotes": "Corrected CNS5 2299; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       }
     },
@@ -185515,7 +185497,7 @@
         "sourceStarId": "hip-46776",
         "sourceAbsoluteMagnitude": -1.725002,
         "sourceDistancePc": 179.721650005,
-        "sourceNotes": "Western constellation line-figure star (HIP 46776; Stellarium Hya). SIMBAD identity * tau02 Hya; SIMBAD compiled Johnson V=4.548; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 46776; Stellarium Hya). SIMBAD identity * tau02 Hya; SIMBAD compiled Johnson V=4.548; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. SIMBAD's spectral type A2V is shown without its dwarf class V: absolute V -1.73 lies 3.1 mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "constellationSystemMotion": {
@@ -187715,7 +187697,7 @@
         "sourceStarId": "g-13-33",
         "sourceAbsoluteMagnitude": 12.961583,
         "sourceDistancePc": 16.977876092,
-        "sourceNotes": "J2000 Sun-relative Galactic position. Exact SIMBAD identity. Full source space motion.",
+        "sourceNotes": "J2000 Sun-relative Galactic position. Exact SIMBAD identity. Full source space motion. Estimated temperature from Pecaut-Mamajek 2022.04.16 M4.5V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Measured on the combined light of an unresolved pair and withheld: temperature_k.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       }
     },
@@ -191926,7 +191908,6 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 17000.0,
-        "mass_solar": 3.86,
         "metallicity_dex": 0.13,
         "absolute_mag": -1.174901,
         "vx_kms": -10.799592,
@@ -195906,7 +195887,7 @@
         "sourceStarId": "hip-88136",
         "sourceAbsoluteMagnitude": 2.274937,
         "sourceDistancePc": 47.142490001,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.642 (2000A&A...355L..27H). SIMBAD identity *  41 Dra; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2022A&A...663A...4S; metallicity_dex: 2022A&A...663A...4S; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.642 (2000A&A...355L..27H). SIMBAD identity *  41 Dra; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. SIMBAD's spectral type K2Vv is shown without its dwarf class V: absolute V 2.27 lies 3.8 mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred. Shared exact-identity physical supplements (temperature_k: 2022A&A...663A...4S; metallicity_dex: 2022A&A...663A...4S; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "sourceSubtypes": [
@@ -202723,9 +202704,24 @@
         ]
       },
       "withheldIntegratedFields": {
+        "temperature_k": 3300.0,
+        "metallicity_dex": -0.08,
+        "absolute_mag": 11.005233,
         "vx_kms": -18.691347,
         "vy_kms": -16.247831,
         "vz_kms": -15.735257
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 12.08496,
+        "error_mag": null,
+        "scope": "G 68-5 catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=G++68-5",
+        "sourceStarId": "cns5-5737",
+        "sourceAbsoluteMagnitude": 11.005233,
+        "sourceDistancePc": 16.441647916,
+        "sourceNotes": "Corrected CNS5 5737; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Johnson V=12.085 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V. Shared exact-identity physical supplements (temperature_k: 2022ApJ...927..122H; metallicity_dex: 2019ApJ...878..134K).",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       }
     },
     "orb6-23175+1937-a-b-b": {
@@ -202747,7 +202743,11 @@
           "cns5-5737"
         ]
       },
-      "withheldIntegratedFields": {}
+      "withheldIntegratedFields": {},
+      "systemLight": {
+        "mapStarId": "cns5-5737",
+        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
     },
     "hd-219916a": {
       "membership": {
@@ -211885,7 +211885,7 @@
         "uniqueIdentity": true
       },
       "withheldIntegratedFields": {
-        "temperature_k": 16589.0,
+        "temperature_k": 22120.0,
         "luminosity_solar": 8622.07,
         "radius_solar": 11.2413,
         "absolute_mag": -3.747626,
@@ -213678,7 +213678,6 @@
         "temperature_k": 21001.0,
         "luminosity_solar": 3294.6788561579488,
         "radius_solar": 4.3359,
-        "metallicity_dex": 0.7966,
         "absolute_mag": -2.083419,
         "vx_kms": -4.846231,
         "vy_kms": -20.637016,
@@ -213693,7 +213692,7 @@
         "sourceStarId": "hip-67464",
         "sourceAbsoluteMagnitude": -2.083419,
         "sourceDistancePc": 124.132029994,
-        "sourceNotes": "Western constellation line-figure star (HIP 67464; Stellarium Cen). SIMBAD identity * nu. Cen; SIMBAD compiled Johnson V=3.386; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 67464; Stellarium Cen). SIMBAD identity * nu. Cen; SIMBAD compiled Johnson V=3.386; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -247589,7 +247588,7 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3327.0,
+          "temperature_k": 3430.0,
           "mass_solar": 0.2155,
           "luminosity_solar": null,
           "radius_solar": null,
@@ -247627,7 +247626,7 @@
             "WISE J012839.51-145804.7",
             "RX J0128.6-1457"
           ],
-          "notes": "Corrected CNS5 382; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: luminosity_solar, radius_solar.",
+          "notes": "Corrected CNS5 382; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Estimated temperature from Pecaut-Mamajek 2022.04.16 M3.0Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: luminosity_solar, radius_solar.",
           "raw_astrometry": {
             "ra_deg": 22.16461895808497,
             "dec_deg": -14.968106174896121,
@@ -248707,7 +248706,7 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3200.0,
+          "temperature_k": null,
           "mass_solar": 0.2991,
           "luminosity_solar": null,
           "radius_solar": null,
@@ -248742,7 +248741,7 @@
             "WISEA J022730.26-190742.6",
             "LP 770-20"
           ],
-          "notes": "Corrected CNS5 620; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: luminosity_solar, radius_solar.",
+          "notes": "Corrected CNS5 620; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Measured on the combined light of an unresolved pair and withheld: radius_solar.",
           "raw_astrometry": {
             "ra_deg": 36.875530606173776,
             "dec_deg": -19.12877052888649,
@@ -251316,7 +251315,7 @@
             "WISEA J070938.08-570338.6",
             "APMPM J0710-5704"
           ],
-          "notes": "Corrected CNS5 1783; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar.",
+          "notes": "Corrected CNS5 1783; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Estimated temperature from Pecaut-Mamajek 2022.04.16 M4V mean dwarf sequence (interpolation where needed); not an object-specific measurement. luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar.",
           "raw_astrometry": {
             "ra_deg": 107.40960930410569,
             "dec_deg": -57.06023470133151,
@@ -252313,7 +252312,7 @@
             "WISEA J083833.80-284327.8",
             "UPM J0838-2843"
           ],
-          "notes": "Corrected CNS5 2134; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k.",
+          "notes": "Corrected CNS5 2134; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback.",
           "raw_astrometry": {
             "ra_deg": 129.640992950549,
             "dec_deg": -28.72463006600081,
@@ -252592,11 +252591,11 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": null,
+          "temperature_k": 3256.0,
           "mass_solar": null,
-          "luminosity_solar": null,
-          "radius_solar": null,
-          "metallicity_dex": null,
+          "luminosity_solar": 0.002717358,
+          "radius_solar": 0.1638163638,
+          "metallicity_dex": 0.21,
           "age_gyr": null,
           "absolute_mag": 14.14804,
           "epoch": 2000.0,
@@ -252606,12 +252605,12 @@
           "vx_kms": 15.48739,
           "vy_kms": -2.914712,
           "vz_kms": -16.773327,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-2203",
           "name": "G 41-8",
           "spectral_type": "M6V",
           "constellation": "Cancer",
-          "metallicity_kind": null,
+          "metallicity_kind": "[Fe/H]",
           "designations": [
             "1RXS J085619.2+123943",
             "2MASS J08561956+1239500",
@@ -252633,7 +252632,7 @@
             "WISEA J085619.51+123947.1",
             "G 41-8"
           ],
-          "notes": "Corrected CNS5 2203; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback.",
+          "notes": "Corrected CNS5 2203; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Shared exact-identity physical supplements (temperature_k: 2015ApJS..220...16T; metallicity_dex: 2015ApJS..220...16T). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 134.08122584963937,
             "dec_deg": 12.662731415781227,
@@ -252650,7 +252649,8 @@
             "radial_velocity_ref": "Gaia DR3"
           },
           "subtypes": [
-            "Low-mass star"
+            "Low-mass star",
+            "Main-sequence"
           ],
           "known_planets": 0,
           "apparent_mag": 14.480000142
@@ -258593,9 +258593,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3200.0,
+          "temperature_k": 3391.0,
           "mass_solar": 0.4686,
-          "luminosity_solar": 0.0209484553,
+          "luminosity_solar": 0.02641576852,
           "radius_solar": 0.4709,
           "metallicity_dex": null,
           "age_gyr": null,
@@ -258627,7 +258627,7 @@
             "UCAC4 068-035083",
             "L 47-48"
           ],
-          "notes": "Corrected CNS5 5237; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+          "notes": "Corrected CNS5 5237; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 318.55258126329943,
             "dec_deg": -76.55799954138365,
@@ -259319,9 +259319,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3000.0,
+          "temperature_k": 3100.0,
           "mass_solar": 0.21,
-          "luminosity_solar": 0.004196411676,
+          "luminosity_solar": 0.004784536182,
           "radius_solar": 0.2398,
           "metallicity_dex": null,
           "age_gyr": null,
@@ -259353,7 +259353,7 @@
             "WISEA J223009.37-534503.2",
             "LEHPM 4771"
           ],
-          "notes": "Corrected CNS5 5559; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+          "notes": "Corrected CNS5 5559; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2013A&A...556A..15R). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 337.5388272892954,
             "dec_deg": -53.75205402083646,
@@ -260543,7 +260543,7 @@
           "vx_kms": -31.241984,
           "vy_kms": -46.942242,
           "vz_kms": -9.442111,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "g-165-61",
           "name": "G 165-61",
           "spectral_type": "M4.5Ve",
@@ -260578,7 +260578,7 @@
             "WISEA J141702.38+314245.4",
             "GJ 3839"
           ],
-          "notes": "J2000 Sun-relative Galactic position. Exact SIMBAD identity. Full source space motion.",
+          "notes": "J2000 Sun-relative Galactic position. Exact SIMBAD identity. Full source space motion. Estimated temperature from Pecaut-Mamajek 2022.04.16 M4.5Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. Measured on the combined light of an unresolved pair and withheld: temperature_k.",
           "raw_astrometry": {
             "ra_deg": 214.25868955955778,
             "dec_deg": 31.712304359853917,
@@ -260597,7 +260597,8 @@
           "subtypes": [
             "Eruptive variable",
             "Low-mass star",
-            "Spectroscopic binary"
+            "Spectroscopic binary",
+            "Main-sequence"
           ],
           "known_planets": 0,
           "apparent_mag": 13.108000308
@@ -263897,7 +263898,7 @@
             "WISEA J000639.16-070534.4",
             "PM J00066-0705"
           ],
-          "notes": "Corrected CNS5 27; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S; metallicity_dex: 2015ApJS..220...16T). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex.",
+          "notes": "Corrected CNS5 27; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2015ApJS..220...16T; metallicity_dex: 2015ApJS..220...16T). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex.",
           "raw_astrometry": {
             "ra_deg": 1.6630516226151786,
             "dec_deg": -7.092789216379468,
@@ -267761,7 +267762,7 @@
           "vx_kms": -11.700934,
           "vy_kms": 6.691376,
           "vz_kms": -1.989448,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "upm-j0151p4652",
           "name": "UPM J0151+4652",
           "spectral_type": "dM6",
@@ -269659,7 +269660,7 @@
           "vx_kms": null,
           "vy_kms": null,
           "vz_kms": null,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-3131",
           "name": "SIPS J1241-3843",
           "spectral_type": "M5.0e",
@@ -270382,9 +270383,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3677.0,
+          "temperature_k": 3567.0,
           "mass_solar": 0.4443,
-          "luminosity_solar": 0.03303933935,
+          "luminosity_solar": 0.02925965982,
           "radius_solar": 0.4479,
           "metallicity_dex": -0.23,
           "age_gyr": null,
@@ -270417,7 +270418,7 @@
             "USNO-B1.0 0722-01202457",
             "G 273-33"
           ],
-          "notes": "Corrected CNS5 5764; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+          "notes": "Corrected CNS5 5764; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 351.0463741615646,
             "dec_deg": -17.76436094815798,
@@ -271385,9 +271386,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3600.0,
+          "temperature_k": 3422.0,
           "mass_solar": 0.4938,
-          "luminosity_solar": 0.03718283943,
+          "luminosity_solar": 0.03035656092,
           "radius_solar": 0.4957,
           "metallicity_dex": -0.05,
           "age_gyr": null,
@@ -271420,7 +271421,7 @@
             "WISEA J125319.15-051954.0",
             "G 14-8"
           ],
-          "notes": "Corrected CNS5 3180; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax reviewed on 2026-12-16, replacing 49.5000 mas. DR4 measures both stars, 32.42 and 32.84; it replaces a ground-based value with an 18 percent error.",
+          "notes": "Corrected CNS5 3180; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax reviewed on 2026-12-16, replacing 49.5000 mas. DR4 measures both stars, 32.42 and 32.84; it replaces a ground-based value with an 18 percent error.",
           "raw_astrometry": {
             "ra_deg": 193.3292554001,
             "dec_deg": -5.33194399375,
@@ -271741,11 +271742,11 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": null,
+          "temperature_k": 3050.0,
           "mass_solar": null,
           "luminosity_solar": null,
           "radius_solar": null,
-          "metallicity_dex": null,
+          "metallicity_dex": 0.13,
           "age_gyr": null,
           "absolute_mag": null,
           "epoch": 2000.0,
@@ -271755,12 +271756,12 @@
           "vx_kms": null,
           "vy_kms": null,
           "vz_kms": null,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-1586",
           "name": "LP 160-22",
           "spectral_type": "M5.0V",
           "constellation": "Auriga",
-          "metallicity_kind": null,
+          "metallicity_kind": "[Fe/H]",
           "designations": [
             "2MASS J06235123+4540050",
             "CNS5 1586",
@@ -271775,7 +271776,7 @@
             "WISEA J062351.19+454001.6",
             "LP 160-22"
           ],
-          "notes": "Corrected CNS5 1586; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Parallax reviewed on 2026-12-16, replacing 48.9486 mas. DR4 orbit solution. The second star, 0.8 arcsec away, gives 42.78.",
+          "notes": "Corrected CNS5 1586; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2022A&A...660A..38W; metallicity_dex: 2014AJ....147...20N). Parallax reviewed on 2026-12-16, replacing 48.9486 mas. DR4 orbit solution. The second star, 0.8 arcsec away, gives 42.78.",
           "raw_astrometry": {
             "ra_deg": 95.96333845639192,
             "dec_deg": 45.66666338604626,
@@ -271792,7 +271793,8 @@
             "radial_velocity_ref": null
           },
           "subtypes": [
-            "Low-mass star"
+            "Low-mass star",
+            "Main-sequence"
           ],
           "known_planets": 0,
           "apparent_mag": null
@@ -273515,7 +273517,7 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3327.0,
+          "temperature_k": 3430.0,
           "mass_solar": 0.2155,
           "luminosity_solar": null,
           "radius_solar": null,
@@ -273553,7 +273555,7 @@
             "WISE J012839.51-145804.7",
             "RX J0128.6-1457"
           ],
-          "notes": "Corrected CNS5 382; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: luminosity_solar, radius_solar.",
+          "notes": "Corrected CNS5 382; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Estimated temperature from Pecaut-Mamajek 2022.04.16 M3.0Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: luminosity_solar, radius_solar.",
           "raw_astrometry": {
             "ra_deg": 22.16461895808497,
             "dec_deg": -14.968106174896121,
@@ -274750,7 +274752,7 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3200.0,
+          "temperature_k": null,
           "mass_solar": 0.2991,
           "luminosity_solar": null,
           "radius_solar": null,
@@ -274785,7 +274787,7 @@
             "WISEA J022730.26-190742.6",
             "LP 770-20"
           ],
-          "notes": "Corrected CNS5 620; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: luminosity_solar, radius_solar.",
+          "notes": "Corrected CNS5 620; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Measured on the combined light of an unresolved pair and withheld: radius_solar.",
           "raw_astrometry": {
             "ra_deg": 36.875530606173776,
             "dec_deg": -19.12877052888649,
@@ -276811,7 +276813,7 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3200.0,
+          "temperature_k": 3076.0,
           "mass_solar": 0.4645,
           "luminosity_solar": 0.032716632,
           "radius_solar": 0.467,
@@ -276843,7 +276845,7 @@
             "WDS J04474-2750B",
             "CD-28 1745B"
           ],
-          "notes": "Corrected CNS5 1197; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Systemic space velocity of CD-28 1745 adopted from CD-28 1745 (cns5-1196); individual orbital motion is not modelled.",
+          "notes": "Corrected CNS5 1197; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Systemic space velocity of CD-28 1745 adopted from CD-28 1745 (cns5-1196); individual orbital motion is not modelled.",
           "raw_astrometry": {
             "ra_deg": 71.84678323756246,
             "dec_deg": -27.842462894558413,
@@ -276964,7 +276966,7 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3200.0,
+          "temperature_k": 3076.0,
           "mass_solar": 0.4645,
           "luminosity_solar": 0.032716632,
           "radius_solar": 0.467,
@@ -276996,7 +276998,7 @@
             "WDS J04474-2750B",
             "CD-28 1745B"
           ],
-          "notes": "Corrected CNS5 1197; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Systemic space velocity of CD-28 1745 adopted from CD-28 1745 (cns5-1196); individual orbital motion is not modelled.",
+          "notes": "Corrected CNS5 1197; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Systemic space velocity of CD-28 1745 adopted from CD-28 1745 (cns5-1196); individual orbital motion is not modelled.",
           "raw_astrometry": {
             "ra_deg": 71.84678323756246,
             "dec_deg": -27.842462894558413,
@@ -280346,7 +280348,7 @@
             "WISEA J070938.08-570338.6",
             "APMPM J0710-5704"
           ],
-          "notes": "Corrected CNS5 1783; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar.",
+          "notes": "Corrected CNS5 1783; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Estimated temperature from Pecaut-Mamajek 2022.04.16 M4V mean dwarf sequence (interpolation where needed); not an object-specific measurement. luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar.",
           "raw_astrometry": {
             "ra_deg": 107.40960930410569,
             "dec_deg": -57.06023470133151,
@@ -282092,11 +282094,11 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": null,
+          "temperature_k": 3248.0,
           "mass_solar": 0.2567,
-          "luminosity_solar": null,
+          "luminosity_solar": 0.0069863214,
           "radius_solar": 0.2823,
-          "metallicity_dex": null,
+          "metallicity_dex": 0.004,
           "age_gyr": null,
           "absolute_mag": null,
           "epoch": 2000.0,
@@ -282106,12 +282108,12 @@
           "vx_kms": -36.365007,
           "vy_kms": -14.712996,
           "vz_kms": -5.61913,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-2074",
           "name": "L 186-67",
           "spectral_type": "M4.5",
           "constellation": "Carina",
-          "metallicity_kind": null,
+          "metallicity_kind": "[M/H]",
           "designations": [
             "1RXS J082248.5-572655",
             "2MASS J08224744-5726530",
@@ -282136,7 +282138,7 @@
             "WISE J082246.95-572648.2",
             "L 186-67"
           ],
-          "notes": "Corrected CNS5 2074; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M).",
+          "notes": "Corrected CNS5 2074; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G).",
           "raw_astrometry": {
             "ra_deg": 125.69448341721363,
             "dec_deg": -57.4459015804563,
@@ -282236,11 +282238,11 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": null,
+          "temperature_k": 3248.0,
           "mass_solar": 0.2567,
-          "luminosity_solar": null,
+          "luminosity_solar": 0.0069863214,
           "radius_solar": 0.2823,
-          "metallicity_dex": null,
+          "metallicity_dex": 0.004,
           "age_gyr": null,
           "absolute_mag": null,
           "epoch": 2000.0,
@@ -282250,12 +282252,12 @@
           "vx_kms": -36.365007,
           "vy_kms": -14.712996,
           "vz_kms": -5.61913,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-2074",
           "name": "L 186-67",
           "spectral_type": "M4.5",
           "constellation": "Carina",
-          "metallicity_kind": null,
+          "metallicity_kind": "[M/H]",
           "designations": [
             "1RXS J082248.5-572655",
             "2MASS J08224744-5726530",
@@ -282280,7 +282282,7 @@
             "WISE J082246.95-572648.2",
             "L 186-67"
           ],
-          "notes": "Corrected CNS5 2074; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M).",
+          "notes": "Corrected CNS5 2074; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G).",
           "raw_astrometry": {
             "ra_deg": 125.69448341721363,
             "dec_deg": -57.4459015804563,
@@ -282555,7 +282557,7 @@
             "WISEA J083833.80-284327.8",
             "UPM J0838-2843"
           ],
-          "notes": "Corrected CNS5 2134; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k.",
+          "notes": "Corrected CNS5 2134; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback.",
           "raw_astrometry": {
             "ra_deg": 129.640992950549,
             "dec_deg": -28.72463006600081,
@@ -282820,11 +282822,11 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": null,
+          "temperature_k": 3256.0,
           "mass_solar": null,
-          "luminosity_solar": null,
-          "radius_solar": null,
-          "metallicity_dex": null,
+          "luminosity_solar": 0.002717358,
+          "radius_solar": 0.1638163638,
+          "metallicity_dex": 0.21,
           "age_gyr": null,
           "absolute_mag": 14.14804,
           "epoch": 2000.0,
@@ -282834,12 +282836,12 @@
           "vx_kms": 15.48739,
           "vy_kms": -2.914712,
           "vz_kms": -16.773327,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-2203",
           "name": "G 41-8",
           "spectral_type": "M6V",
           "constellation": "Cancer",
-          "metallicity_kind": null,
+          "metallicity_kind": "[Fe/H]",
           "designations": [
             "1RXS J085619.2+123943",
             "2MASS J08561956+1239500",
@@ -282861,7 +282863,7 @@
             "WISEA J085619.51+123947.1",
             "G 41-8"
           ],
-          "notes": "Corrected CNS5 2203; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback.",
+          "notes": "Corrected CNS5 2203; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Shared exact-identity physical supplements (temperature_k: 2015ApJS..220...16T; metallicity_dex: 2015ApJS..220...16T). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 134.08122584963937,
             "dec_deg": 12.662731415781227,
@@ -282878,7 +282880,8 @@
             "radial_velocity_ref": "Gaia DR3"
           },
           "subtypes": [
-            "Low-mass star"
+            "Low-mass star",
+            "Main-sequence"
           ],
           "known_planets": 0,
           "apparent_mag": 14.480000142
@@ -292525,9 +292528,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3200.0,
+          "temperature_k": 3391.0,
           "mass_solar": 0.4686,
-          "luminosity_solar": 0.0209484553,
+          "luminosity_solar": 0.02641576852,
           "radius_solar": 0.4709,
           "metallicity_dex": null,
           "age_gyr": null,
@@ -292559,7 +292562,7 @@
             "UCAC4 068-035083",
             "L 47-48"
           ],
-          "notes": "Corrected CNS5 5237; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+          "notes": "Corrected CNS5 5237; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 318.55258126329943,
             "dec_deg": -76.55799954138365,
@@ -293967,9 +293970,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3000.0,
+          "temperature_k": 3100.0,
           "mass_solar": 0.21,
-          "luminosity_solar": 0.004196411676,
+          "luminosity_solar": 0.004784536182,
           "radius_solar": 0.2398,
           "metallicity_dex": null,
           "age_gyr": null,
@@ -294001,7 +294004,7 @@
             "WISEA J223009.37-534503.2",
             "LEHPM 4771"
           ],
-          "notes": "Corrected CNS5 5559; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+          "notes": "Corrected CNS5 5559; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2013A&A...556A..15R). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 337.5388272892954,
             "dec_deg": -53.75205402083646,
@@ -294947,7 +294950,7 @@
                 "WISEA J235720.73-125848.6",
                 "GJ 4378"
               ],
-              "notes": "Corrected CNS5 5915; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k. Systemic space velocity of LP 704-14 adopted from LP 704-14 (cns5-5914); individual orbital motion is not modelled.",
+              "notes": "Corrected CNS5 5915; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k. Systemic space velocity of LP 704-14 adopted from LP 704-14 (cns5-5914); individual orbital motion is not modelled.",
               "raw_astrometry": {
                 "ra_deg": 359.33671447287855,
                 "dec_deg": -12.980168707826211,
@@ -295115,7 +295118,7 @@
             "WISEA J235720.73-125848.6",
             "GJ 4378"
           ],
-          "notes": "Corrected CNS5 5915; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k. Systemic space velocity of LP 704-14 adopted from LP 704-14 (cns5-5914); individual orbital motion is not modelled.",
+          "notes": "Corrected CNS5 5915; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k. Systemic space velocity of LP 704-14 adopted from LP 704-14 (cns5-5914); individual orbital motion is not modelled.",
           "raw_astrometry": {
             "ra_deg": 359.33671447287855,
             "dec_deg": -12.980168707826211,
@@ -295386,7 +295389,7 @@
                 "WISEA J235720.73-125848.6",
                 "GJ 4378"
               ],
-              "notes": "Corrected CNS5 5915; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S). Measured on the combined light of an unresolved pair and withheld: temperature_k. Systemic space velocity of LP 704-14 adopted from LP 704-14 (cns5-5914); individual orbital motion is not modelled.",
+              "notes": "Corrected CNS5 5915; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k. Systemic space velocity of LP 704-14 adopted from LP 704-14 (cns5-5914); individual orbital motion is not modelled.",
               "raw_astrometry": {
                 "ra_deg": 359.33671447287855,
                 "dec_deg": -12.980168707826211,
@@ -296146,7 +296149,7 @@
           "vx_kms": -31.241984,
           "vy_kms": -46.942242,
           "vz_kms": -9.442111,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "g-165-61",
           "name": "G 165-61",
           "spectral_type": "M4.5Ve",
@@ -296181,7 +296184,7 @@
             "WISEA J141702.38+314245.4",
             "GJ 3839"
           ],
-          "notes": "J2000 Sun-relative Galactic position. Exact SIMBAD identity. Full source space motion.",
+          "notes": "J2000 Sun-relative Galactic position. Exact SIMBAD identity. Full source space motion. Estimated temperature from Pecaut-Mamajek 2022.04.16 M4.5Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. Measured on the combined light of an unresolved pair and withheld: temperature_k.",
           "raw_astrometry": {
             "ra_deg": 214.25868955955778,
             "dec_deg": 31.712304359853917,
@@ -296200,7 +296203,8 @@
           "subtypes": [
             "Eruptive variable",
             "Low-mass star",
-            "Spectroscopic binary"
+            "Spectroscopic binary",
+            "Main-sequence"
           ],
           "known_planets": 0,
           "apparent_mag": 13.108000308
@@ -299899,7 +299903,7 @@
             "WISEA J000639.16-070534.4",
             "PM J00066-0705"
           ],
-          "notes": "Corrected CNS5 27; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S; metallicity_dex: 2015ApJS..220...16T). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex.",
+          "notes": "Corrected CNS5 27; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2015ApJS..220...16T; metallicity_dex: 2015ApJS..220...16T). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex.",
           "raw_astrometry": {
             "ra_deg": 1.6630516226151786,
             "dec_deg": -7.092789216379468,
@@ -303457,7 +303461,7 @@
           "vx_kms": -11.700934,
           "vy_kms": 6.691376,
           "vz_kms": -1.989448,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "upm-j0151p4652",
           "name": "UPM J0151+4652",
           "spectral_type": "dM6",
@@ -305613,7 +305617,7 @@
           "vx_kms": null,
           "vy_kms": null,
           "vz_kms": null,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-3131",
           "name": "SIPS J1241-3843",
           "spectral_type": "M5.0e",
@@ -306308,9 +306312,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3677.0,
+          "temperature_k": 3567.0,
           "mass_solar": 0.4443,
-          "luminosity_solar": 0.03303933935,
+          "luminosity_solar": 0.02925965982,
           "radius_solar": 0.4479,
           "metallicity_dex": -0.23,
           "age_gyr": null,
@@ -306343,7 +306347,7 @@
             "USNO-B1.0 0722-01202457",
             "G 273-33"
           ],
-          "notes": "Corrected CNS5 5764; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+          "notes": "Corrected CNS5 5764; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
           "raw_astrometry": {
             "ra_deg": 351.0463741615646,
             "dec_deg": -17.76436094815798,
@@ -307966,9 +307970,9 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": 3600.0,
+          "temperature_k": 3422.0,
           "mass_solar": 0.4938,
-          "luminosity_solar": 0.03718283943,
+          "luminosity_solar": 0.03035656092,
           "radius_solar": 0.4957,
           "metallicity_dex": -0.05,
           "age_gyr": null,
@@ -308001,7 +308005,7 @@
             "WISEA J125319.15-051954.0",
             "G 14-8"
           ],
-          "notes": "Corrected CNS5 3180; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2020AJ....160...83S; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax reviewed on 2026-12-16, replacing 49.5000 mas. DR4 measures both stars, 32.42 and 32.84; it replaces a ground-based value with an 18 percent error.",
+          "notes": "Corrected CNS5 3180; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G; metallicity_dex: 2014MNRAS.443.2561G). luminosity_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax reviewed on 2026-12-16, replacing 49.5000 mas. DR4 measures both stars, 32.42 and 32.84; it replaces a ground-based value with an 18 percent error.",
           "raw_astrometry": {
             "ra_deg": 193.3292554001,
             "dec_deg": -5.33194399375,
@@ -308308,11 +308312,11 @@
       },
       "retainedUnresolvedParent": {
         "record": {
-          "temperature_k": null,
+          "temperature_k": 3050.0,
           "mass_solar": null,
           "luminosity_solar": null,
           "radius_solar": null,
-          "metallicity_dex": null,
+          "metallicity_dex": 0.13,
           "age_gyr": null,
           "absolute_mag": null,
           "epoch": 2000.0,
@@ -308322,12 +308326,12 @@
           "vx_kms": null,
           "vy_kms": null,
           "vz_kms": null,
-          "type": "brown_dwarf",
+          "type": "star",
           "id": "cns5-1586",
           "name": "LP 160-22",
           "spectral_type": "M5.0V",
           "constellation": "Auriga",
-          "metallicity_kind": null,
+          "metallicity_kind": "[Fe/H]",
           "designations": [
             "2MASS J06235123+4540050",
             "CNS5 1586",
@@ -308342,7 +308346,7 @@
             "WISEA J062351.19+454001.6",
             "LP 160-22"
           ],
-          "notes": "Corrected CNS5 1586; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Parallax reviewed on 2026-12-16, replacing 48.9486 mas. DR4 orbit solution. The second star, 0.8 arcsec away, gives 42.78.",
+          "notes": "Corrected CNS5 1586; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Shared exact-identity physical supplements (temperature_k: 2022A&A...660A..38W; metallicity_dex: 2014AJ....147...20N). Parallax reviewed on 2026-12-16, replacing 48.9486 mas. DR4 orbit solution. The second star, 0.8 arcsec away, gives 42.78.",
           "raw_astrometry": {
             "ra_deg": 95.96333845639192,
             "dec_deg": 45.66666338604626,
@@ -308359,7 +308363,8 @@
             "radial_velocity_ref": null
           },
           "subtypes": [
-            "Low-mass star"
+            "Low-mass star",
+            "Main-sequence"
           ],
           "known_planets": 0,
           "apparent_mag": null
@@ -314982,7 +314987,66 @@
       }
     },
     "cns5-2263": {},
-    "cns5-2262": {},
+    "cns5-2262": {
+      "reviewedLiterature": {
+        "expectedName": "BD-08 2582B",
+        "systemId": "cns5-gj-334",
+        "component": "B",
+        "gaiaDr3Id": "5743705398968422400",
+        "fields": {
+          "mass_solar": {
+            "value": 0.12,
+            "source": "Mann relation",
+            "uncertainty": 0.0025,
+            "status": "empirical-relation",
+            "reference": "2019ApJ...871...63M",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
+            "section": "2MASS 09064481-0848256, Ks = 9.758, M_Ks = 8.95 at the adopted distance"
+          },
+          "radius_solar": {
+            "value": 0.147,
+            "source": "Mann relation",
+            "uncertainty": 0.0043,
+            "status": "empirical-relation",
+            "reference": "2015ApJ...804...64M",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
+            "section": "2MASS 09064481-0848256, Ks = 9.758, M_Ks = 8.95 at the adopted distance"
+          }
+        },
+        "note": "Blank fields filled from Mann relation (2026-12-10).",
+        "adopted": {
+          "mass_solar": {
+            "value": 0.12,
+            "source": "Mann relation",
+            "uncertainty": 0.0025,
+            "status": "empirical-relation",
+            "reference": "2019ApJ...871...63M",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
+            "section": "2MASS 09064481-0848256, Ks = 9.758, M_Ks = 8.95 at the adopted distance"
+          },
+          "radius_solar": {
+            "value": 0.147,
+            "source": "Mann relation",
+            "uncertainty": 0.0043,
+            "status": "empirical-relation",
+            "reference": "2015ApJ...804...64M",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
+            "section": "2MASS 09064481-0848256, Ks = 9.758, M_Ks = 8.95 at the adopted distance"
+          }
+        },
+        "retained": {}
+      },
+      "luminosity_solar": {
+        "field": "luminosity_solar",
+        "value": 0.001213821035,
+        "status": "derived",
+        "reference": "Stefan-Boltzmann scaling",
+        "inputs": {
+          "temperature_k": 2810.0,
+          "radius_solar": 0.147
+        }
+      }
+    },
     "cns5-2280": {},
     "cns5-2279": {
       "reviewedLiterature": {
@@ -316867,16 +316931,6 @@
           }
         },
         "retained": {}
-      },
-      "luminosity_solar": {
-        "field": "luminosity_solar",
-        "value": 0.003741112571,
-        "status": "derived",
-        "reference": "Stefan-Boltzmann scaling",
-        "inputs": {
-          "temperature_k": 3200.0,
-          "radius_solar": 0.199
-        }
       }
     },
     "cns5-0294": {},
@@ -319883,9 +319937,17 @@
             "reference": "2015ApJ...804...64M",
             "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
             "section": "2MASS 01365516-0647379, Ks = 8.862, M_Ks = 6.96 at the adopted distance"
+          },
+          "luminosity_solar": {
+            "value": 0.00775,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 2478001486169801216",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, lum_flame_spec"
           }
         },
-        "note": "Blank fields filled from Mann relation (2026-12-10).",
+        "note": "Blank fields filled from Gaia DR4, Mann relation (2026-12-10).",
         "adopted": {
           "mass_solar": {
             "value": 0.294,
@@ -319904,19 +319966,17 @@
             "reference": "2015ApJ...804...64M",
             "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
             "section": "2MASS 01365516-0647379, Ks = 8.862, M_Ks = 6.96 at the adopted distance"
+          },
+          "luminosity_solar": {
+            "value": 0.00775,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 2478001486169801216",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, lum_flame_spec"
           }
         },
         "retained": {}
-      },
-      "luminosity_solar": {
-        "field": "luminosity_solar",
-        "value": 0.0119603075,
-        "status": "derived",
-        "reference": "Stefan-Boltzmann scaling",
-        "inputs": {
-          "temperature_k": 3401.0,
-          "radius_solar": 0.315
-        }
       }
     },
     "cns5-0412": {},
@@ -320090,9 +320150,17 @@
             "reference": "2015ApJ...804...64M",
             "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
             "section": "2MASS 02314328-5432248, Ks = 9.108, M_Ks = 7.30 at the adopted distance"
+          },
+          "temperature_k": {
+            "value": 3362.0,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 4741518516098734592",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, GSP-Spec, calibrated"
           }
         },
-        "note": "Blank fields filled from Mann relation (2026-12-10).",
+        "note": "Blank fields filled from Gaia DR4, Mann relation (2026-12-10).",
         "adopted": {
           "mass_solar": {
             "value": 0.251,
@@ -320111,17 +320179,25 @@
             "reference": "2015ApJ...804...64M",
             "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
             "section": "2MASS 02314328-5432248, Ks = 9.108, M_Ks = 7.30 at the adopted distance"
+          },
+          "temperature_k": {
+            "value": 3362.0,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 4741518516098734592",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, GSP-Spec, calibrated"
           }
         },
         "retained": {}
       },
       "luminosity_solar": {
         "field": "luminosity_solar",
-        "value": 0.007301031386,
+        "value": 0.008895597796,
         "status": "derived",
         "reference": "Stefan-Boltzmann scaling",
         "inputs": {
-          "temperature_k": 3200.0,
+          "temperature_k": 3362.0,
           "radius_solar": 0.278
         }
       }
@@ -320150,9 +320226,17 @@
             "reference": "2015ApJ...804...64M",
             "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
             "section": "2MASS 02314217-5432213, Ks = 9.141, M_Ks = 7.33 at the adopted distance"
+          },
+          "temperature_k": {
+            "value": 3372.0,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 4741518520394986752",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, GSP-Spec, calibrated"
           }
         },
-        "note": "Blank fields filled from Mann relation (2026-12-10).",
+        "note": "Blank fields filled from Gaia DR4, Mann relation (2026-12-10).",
         "adopted": {
           "mass_solar": {
             "value": 0.247,
@@ -320171,17 +320255,25 @@
             "reference": "2015ApJ...804...64M",
             "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
             "section": "2MASS 02314217-5432213, Ks = 9.141, M_Ks = 7.33 at the adopted distance"
+          },
+          "temperature_k": {
+            "value": 3372.0,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 4741518520394986752",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, GSP-Spec, calibrated"
           }
         },
         "retained": {}
       },
       "luminosity_solar": {
         "field": "luminosity_solar",
-        "value": 0.007092441286,
+        "value": 0.008744723857,
         "status": "derived",
         "reference": "Stefan-Boltzmann scaling",
         "inputs": {
-          "temperature_k": 3200.0,
+          "temperature_k": 3372.0,
           "radius_solar": 0.274
         }
       }
@@ -321059,18 +321151,21 @@
           }
         },
         "note": "Blank fields filled from SIMBAD component (2026-12-10).",
-        "adopted": {
+        "adopted": {},
+        "retained": {
           "metallicity_dex": {
-            "value": -0.128,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2020AJ....160...83S; 2021MNRAS.506..150B; 2022AJ....163..152S; 2022ApJS..259...35A",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407596666",
-            "section": "SIMBAD PM J06353-5737: median of 4 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
+            "value": -0.1478,
+            "unusedLiterature": {
+              "value": -0.128,
+              "source": "SIMBAD component",
+              "status": "compiled",
+              "reference": "2020AJ....160...83S; 2021MNRAS.506..150B; 2022AJ....163..152S; 2022ApJS..259...35A",
+              "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407596666",
+              "section": "SIMBAD PM J06353-5737: median of 4 published spectroscopic measurements",
+              "quantity": "[Fe/H]"
+            }
           }
-        },
-        "retained": {}
+        }
       }
     },
     "cns5-1632": {},
@@ -321977,7 +322072,46 @@
     },
     "cns5-3621": {},
     "cns5-3622": {},
-    "cns5-3635": {},
+    "cns5-3635": {
+      "reviewedLiterature": {
+        "expectedName": "Wolf 1501",
+        "systemId": "cns5-gj-12118",
+        "component": "A",
+        "gaiaDr3Id": "6285679964774140928",
+        "fields": {
+          "temperature_k": {
+            "value": 3361.0,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 6285679964774140928",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, GSP-Spec, calibrated"
+          }
+        },
+        "note": "Blank fields filled from Gaia DR4 (2026-12-10).",
+        "adopted": {
+          "temperature_k": {
+            "value": 3361.0,
+            "source": "Gaia DR4",
+            "status": "model-derived",
+            "reference": "Gaia DR4 6285679964774140928",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+            "section": "ap_rvs, GSP-Spec, calibrated"
+          }
+        },
+        "retained": {}
+      },
+      "luminosity_solar": {
+        "field": "luminosity_solar",
+        "value": 0.01237602622,
+        "status": "derived",
+        "reference": "Stefan-Boltzmann scaling",
+        "inputs": {
+          "temperature_k": 3361.0,
+          "radius_solar": 0.3281
+        }
+      }
+    },
     "cns5-3634": {},
     "cns5-3663": {
       "reviewedLiterature": {
@@ -323720,16 +323854,6 @@
           }
         },
         "retained": {}
-      },
-      "luminosity_solar": {
-        "field": "luminosity_solar",
-        "value": 0.007619584746,
-        "status": "derived",
-        "reference": "Stefan-Boltzmann scaling",
-        "inputs": {
-          "temperature_k": 3200.0,
-          "radius_solar": 0.284
-        }
       }
     },
     "cns5-5189": {},
@@ -324170,17 +324294,17 @@
     {
       "id": "hip-365",
       "name": "HD 225218 Aa",
-      "simbad": "A3Vs",
+      "simbad": "A3s",
       "msc": "B9III",
-      "adopted": "A3Vs",
+      "adopted": "A3s",
       "resolvedBy": "SIMBAD classification"
     },
     {
       "id": "hip-1076",
       "name": "HD 895 A",
-      "simbad": "F8V",
+      "simbad": "F8",
       "msc": "G0III",
-      "adopted": "F8V",
+      "adopted": "F8",
       "resolvedBy": "SIMBAD classification"
     },
     {
@@ -324534,14 +324658,6 @@
       "msc": "B8III",
       "adopted": "B8III",
       "resolvedBy": "measured temperature"
-    },
-    {
-      "id": "hip-71729",
-      "name": "HD 129132 Aa1",
-      "simbad": "G0V",
-      "msc": "G0III",
-      "adopted": "G0V",
-      "resolvedBy": "SIMBAD classification"
     },
     {
       "id": "hip-72773",
@@ -395835,6 +395951,15 @@
         "class": "G8III",
         "method": "class median"
       },
+      "hip-71729": {
+        "teff": 5753,
+        "stars": 35,
+        "p16": 5542,
+        "p84": 6106,
+        "qualifies": true,
+        "class": "G0III",
+        "method": "class median"
+      },
       "msc-14509-1603-ba": {
         "teff": 6461,
         "stars": 384,
@@ -416439,7 +416564,7 @@
       "id": "hip-102032",
       "name": "HD 196815",
       "simbadType": null,
-      "spectralType": "G0/1V",
+      "spectralType": "G0/1",
       "wdsIds": [
         "WDS J20406-2639AB"
       ],
@@ -419323,7 +419448,7 @@
       "id": "hip-96572",
       "name": "HD 185657",
       "simbadType": null,
-      "spectralType": "G6V",
+      "spectralType": "G6",
       "wdsIds": [
         "WDS J19379+4917A"
       ],
@@ -423394,7 +423519,7 @@
       "id": "hip-5544",
       "name": "g Psc",
       "simbadType": null,
-      "spectralType": "F0V",
+      "spectralType": "F0",
       "wdsIds": [
         "WDS J01111+3125AB"
       ],
@@ -426032,7 +426157,7 @@
       "id": "hd-59067",
       "name": "HD 59067",
       "simbadType": null,
-      "spectralType": "G2V",
+      "spectralType": "G2",
       "wdsIds": [
         "WDS J07279-1133A"
       ],
@@ -431926,8 +432051,8 @@
   "components": 4534,
   "selectedFieldCoverage": {
     "individualApparentMagnitude": 2269,
-    "unresolvedSourcePhotometry": 1659,
-    "subtypes": 2845,
+    "unresolvedSourcePhotometry": 1663,
+    "subtypes": 2844,
     "missingSubtypes": [
       "gj-105-c",
       "cns5-1723",
@@ -432356,6 +432481,7 @@
       "msc-00046+4206-ab",
       "msc-00090-5400-b",
       "msc-00090-5400-c",
+      "hip-1076",
       "msc-00243+5201-b",
       "msc-00282+4424-b",
       "msc-00284-2020-b",
@@ -434062,8 +434188,6 @@
       "orb6-04293-3124-a-b-b",
       "cns5-1242",
       "orb6-04589+6435-a-b-b",
-      "cns5-1381",
-      "orb6-05335-4257-a-b-b",
       "orb6-05597+3713-a-b-b",
       "orb6-06003-3102-a-c-a",
       "orb6-06047-4505-a-b-b",
@@ -434104,8 +434228,6 @@
       "orb6-21000+4004-a-b-b",
       "cns5-5641",
       "orb6-22522-1730-a-b-b",
-      "cns5-5737",
-      "orb6-23175+1937-a-b-b",
       "orb6-23186+6807-a-b-b",
       "g-273-130",
       "orb6-23455-1610-a-b-b",
@@ -434241,17 +434363,18 @@
     ],
     "available": {
       "spectral_type": 2740,
-      "temperature_k": 2527,
-      "mass_solar": 970,
-      "luminosity_solar": 1060,
-      "radius_solar": 1370,
-      "metallicity_dex": 941,
+      "temperature_k": 2538,
+      "mass_solar": 972,
+      "luminosity_solar": 1069,
+      "radius_solar": 1373,
+      "metallicity_dex": 947,
       "age_gyr": 124,
       "absolute_mag": 2269
     },
     "withoutProperties": [
       "cns5-1615",
       "cns5-1616",
+      "cns5-5593",
       "cns5-2075",
       "hd-50281-bb",
       "cns5-2945",
@@ -435651,6 +435774,7 @@
       ],
       "cns5-5593": [
         "spectral_type",
+        "temperature_k",
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
@@ -435659,7 +435783,6 @@
         "absolute_mag"
       ],
       "cns5-3032": [
-        "temperature_k",
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
@@ -435949,9 +436072,6 @@
         "absolute_mag"
       ],
       "cns5-4626": [
-        "temperature_k",
-        "luminosity_solar",
-        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3688": [
@@ -436869,10 +436989,6 @@
         "age_gyr"
       ],
       "cns5-2262": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
@@ -437613,6 +437729,8 @@
       ],
       "cns5-0220": [
         "spectral_type",
+        "temperature_k",
+        "luminosity_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
@@ -437696,8 +437814,6 @@
         "age_gyr"
       ],
       "cns5-0890": [
-        "temperature_k",
-        "luminosity_solar",
         "metallicity_dex",
         "age_gyr"
       ],
@@ -438459,11 +438575,7 @@
         "absolute_mag"
       ],
       "cns5-1315": [
-        "temperature_k",
         "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1316": [
@@ -438507,11 +438619,6 @@
         "age_gyr"
       ],
       "cns5-1544": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1545": [
@@ -438763,7 +438870,6 @@
         "absolute_mag"
       ],
       "cns5-3425": [
-        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3424": [
@@ -438994,9 +439100,6 @@
         "age_gyr"
       ],
       "cns5-5543": [
-        "temperature_k",
-        "luminosity_solar",
-        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439204,7 +439307,6 @@
         "age_gyr"
       ],
       "cns5-4220": [
-        "temperature_k",
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
@@ -439976,8 +440078,6 @@
         "age_gyr"
       ],
       "cns5-1481": [
-        "temperature_k",
-        "luminosity_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
@@ -440226,9 +440326,6 @@
         "absolute_mag"
       ],
       "cns5-2367": [
-        "temperature_k",
-        "luminosity_solar",
-        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440364,7 +440461,6 @@
         "age_gyr"
       ],
       "cns5-2796": [
-        "temperature_k",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -440538,8 +440634,6 @@
         "age_gyr"
       ],
       "cns5-3543": [
-        "temperature_k",
-        "luminosity_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
@@ -440581,8 +440675,6 @@
         "age_gyr"
       ],
       "cns5-3635": [
-        "temperature_k",
-        "luminosity_solar",
         "metallicity_dex",
         "age_gyr"
       ],
@@ -440840,8 +440932,6 @@
         "age_gyr"
       ],
       "cns5-4205": [
-        "temperature_k",
-        "luminosity_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
@@ -441227,6 +441317,8 @@
         "absolute_mag"
       ],
       "cns5-5188": [
+        "temperature_k",
+        "luminosity_solar",
         "metallicity_dex",
         "age_gyr"
       ],
@@ -441363,7 +441455,6 @@
         "age_gyr"
       ],
       "cns5-5547": [
-        "temperature_k",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -441464,7 +441555,6 @@
         "age_gyr"
       ],
       "cns5-5898": [
-        "temperature_k",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -453452,6 +453542,7 @@
         "age_gyr"
       ],
       "hip-110578": [
+        "temperature_k",
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
@@ -465018,6 +465109,7 @@
         "absolute_mag"
       ],
       "cns5-0620": [
+        "temperature_k",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -468435,17 +468527,17 @@
     }
   },
   "sourcePreservation": {
-    "componentRecordsWithSources": 2633,
-    "sourceRecords": 3775,
+    "componentRecordsWithSources": 2634,
+    "sourceRecords": 3777,
     "missingIndividualFieldsWithSourceValues": {
-      "temperature_k": 432,
+      "temperature_k": 441,
       "mass_solar": 242,
-      "luminosity_solar": 667,
-      "radius_solar": 686,
-      "metallicity_dex": 483,
+      "luminosity_solar": 668,
+      "radius_solar": 682,
+      "metallicity_dex": 489,
       "age_gyr": 225,
-      "absolute_mag": 944,
-      "apparent_mag": 944,
+      "absolute_mag": 946,
+      "apparent_mag": 946,
       "spectral_type": 351,
       "vx_kms": 62,
       "vy_kms": 62,
@@ -468453,25 +468545,25 @@
     }
   },
   "coverage": {
-    "temperature_k": 2527,
-    "mass_solar": 970,
-    "luminosity_solar": 1060,
-    "radius_solar": 1370,
-    "metallicity_dex": 941,
+    "temperature_k": 2538,
+    "mass_solar": 972,
+    "luminosity_solar": 1069,
+    "radius_solar": 1373,
+    "metallicity_dex": 947,
     "age_gyr": 124
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "942d60045ce867242cc61c6c28ca9f7b03b16c2c7f0332b79eecf649264349c8",
-    "src/data/object-stats.json": "f9621199e5e5e57144326a123285d6fbce9ebc8c135f7f947f16d9bbfee8795d",
+    "src/data/object-designations.json": "688fca9be52e8ea4045ac6cb8727b622cd590c1dcd298bcce939e93465bb9100",
+    "src/data/object-stats.json": "71c37c677cfca020e2533df3c3d15890ad7955bf78e9e19b84015c8b32b9fb62",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
-    "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "c93bcc1ca97b9c3f31c0b2f49c4170b0c0342d34f38a3796a717aff0e931dbb5",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "2a7531a4d21e842ed9f2bb581013f6ab9f390cc500cdbd69a61f600984552dcf",
+    "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "e269664dd4e7680918d66376a5038433d7dea52b1c4907498403dae70397cf78",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "461819ec7dacf201e25fdaaf19729eab500adbb74d3b57f6679745a600c58ef9",
     "src/data/catalogs/nearest-100/stars.csv": "7f6a8430dcbb05b4f831ca7cfe659574782681add3b86d1c259fb1578b606460",
-    "src/data/catalogs/nearest-1000/stars.csv": "de7097005c8fb303680ba253c65941a63b496445429d56778361d3cea2e88d5a",
-    "src/data/catalogs/nearest-5000/stars.csv": "ed8461be12bb7aba3b4dbfe0a815ebe546c1b556d7b2e4b3ecf10dc675b92e22",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "90095e66c7395e48f06ccd024d35986c127bf50c7ea8fda2906f82899d4f692d",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a",
+    "src/data/catalogs/nearest-1000/stars.csv": "e2be54366e9dc93565d1d87ddb9b905b21d2883bd6135fb586dd696e3fa6eb04",
+    "src/data/catalogs/nearest-5000/stars.csv": "ec8b27ab1fe23439ed03a0ac17bb34c37aa28a2b08dbab1b3dde3664d5e2008c",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978",
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
@@ -468506,6 +468598,7 @@
     "catalog-work/famous-cluster-stars/simbad.csv": "31f7d87d2f684fca025388ed409856ab5fbe0038de62d9a214c77b1f5a3c1c01",
     "catalog-work/nearest-1000/simbad.csv": "0d1ab9881afdfbbac62ea7d05d31cb0d8ca4c4235a4b14eb3d0e5b789a932dbd",
     "catalog-work/star-systems/ultracool-binaries-review.json": "5f7cdf4df6d3b894fe348753e00b686934cf1569a0ea8adaee65be7ac367f8c2",
+    "catalog-work/shared-enrichment/reviewed-ultracool-types.json": "0b91cce3046d057bfb9ea4235bd240f719fd28465ba57178355c545b9aa0f270",
     "catalog-work/star-systems/orb6-20261009.txt": "dbca5302763cbb9d39ec71f016cd46905d8b58e97aeb30a19cf3346043125852",
     "catalog-work/star-systems/ordinary-binaries-simbad.csv": "15d6867d9fb08a27265f771a67cba8c879619ffdc2a654d3badee757d3a333da",
     "catalog-work/star-systems/ordinary-binaries-simbad.adql": "0369959ac428054150a68dac473067d040aaffb03ea6798141919f70f8778969",
@@ -468603,11 +468696,11 @@
     "src/data/long-baseline-motion.json": "f65bd4ebd4a83b1cbd04d1060400c613641da2871701bd7f5c03bf15d95f60fa",
     "catalog-work/star-systems/duplicate-component-merges.json": "3d84bb94e130f8179d4c8443c3c8a0487af24153e473d0eb0658a1c323ff6cb9",
     "catalog-work/nearest-100/physical-overrides.json": "447961791cea7492a7d7503890c4cd19bd9cb61645755f06570961710cdf7f5a",
-    "catalog-work/shared-enrichment/source-manifest.json": "9fdc17c3dea63d4951a9e9654ba476ad39cc0977e0fbd8561976e81d983f80fb",
+    "catalog-work/shared-enrichment/source-manifest.json": "b2aab85aad58665288d5c5edf1468a7fedb344468433ad2cdeb47fc6cd2598ca",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
     "catalog-work/star-systems/reviewed-published-masses.json": "ce8599a71e753d2db5ba40158555e6f491443ef5b0c670f5e4fee589085bd50c",
-    "catalog-work/star-systems/reviewed-component-fill.json": "8365021c2746ece5ea554828ea5a361a00a41659c8e71bf89c3d9e125ac8a08a",
+    "catalog-work/star-systems/reviewed-component-fill.json": "6b2c4ffb8cf6cf57af2efdd8c6b3c3cb716d08199fe7302f013297370cdd52c7",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -468665,10 +468758,11 @@
     "catalog-work/bright-western-enrichment-20261021/target-identities.json": "09dda103a0b7c344098464e3e979cecf5c08b97ef7ec1105860d9a55fb5d3cfd",
     "catalog-work/bright-western-enrichment-20261021/source-crossmatches.json": "d07ff0547ad9d2f8156ce5c6ab3ae8493c0936788189f8fa3254f8a2499b8429",
     "catalog-work/bright-western-enrichment-20261021/baseline-scope.json": "51609482ec225d696925c18c702d3b1f070b3b60615ce80e95585509f75cc36a",
-    "catalog-work/shared-enrichment/reviewed-objects.json": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+    "catalog-work/shared-enrichment/reviewed-objects.json": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
     "catalog-work/star-systems/retained-gsp-phot-adoptions.json": "93c7a568164e1417a2c7374d061153cd5055c7582c4330eb2b89ad508e31852c",
     "catalog-work/star-systems/retained-flame-metallicity-adoptions.json": "72edbc2c4820b1ce19304e8f520d1c9b4abb27994413a5d092b6bd4ae32b3f9c",
     "catalog-work/star-systems/retained-component-fill-adoptions.json": "c36e3fda955af36648ccf5a0fe5f6b6b9f5f27cce5c0e39c57aef0151f061a40",
+    "catalog-work/star-systems/retained-ultracool-type-adoptions.json": "00733179745c7e8bbca9c63b24935b41b8a45deaa51f1e1719e75879a53aacd2",
     "catalog-work/star-systems/giant-temperatures-combined-simbad-20261120.csv": "cc08522d939d729361025974bf48be2f9985fa36ceace1fe681ea8f724082948",
     "catalog-work/star-systems/giant-temperatures-combined-simbad-20261120.adql": "0d16f0f07499a875a143b7098bc665fda918c52f63ebd15711be7738245f4752",
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.csv": "ac1ee74852988fbd833780fb002f4fa85dd83aea6a84422cfdd41e94dcdefac2",

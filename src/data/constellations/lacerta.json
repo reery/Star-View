@@ -125,10 +125,10 @@
         "vx_kms": 26.121973,
         "vy_kms": -18.310585,
         "vz_kms": 2.789222,
-        "temperature_k": 7919.0,
+        "temperature_k": null,
         "mass_solar": null,
-        "luminosity_solar": 6360.610232458159,
-        "radius_solar": 42.370282,
+        "luminosity_solar": null,
+        "radius_solar": null,
         "metallicity_dex": 0.3,
         "age_gyr": null,
         "absolute_mag": -4.840109,
@@ -139,7 +139,7 @@
         "constellation": "Lacerta",
         "spectral_type": "B9Iab-Ib",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 110609; Stellarium Lac). SIMBAD identity *   4 Lac; SIMBAD compiled Johnson V=4.58; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P).",
+        "notes": "Western constellation line-figure star (HIP 110609; Stellarium Lac). SIMBAD identity *   4 Lac; SIMBAD compiled Johnson V=4.58; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P).",
         "designations": [
           "HIP 110609"
         ],
@@ -849,7 +849,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

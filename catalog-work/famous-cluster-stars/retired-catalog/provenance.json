@@ -193,14 +193,14 @@
     }
   ],
   "physicalCoverage": {
-    "temperature_k": 42,
+    "temperature_k": 41,
     "mass_solar": 17,
-    "luminosity_solar": 36,
-    "radius_solar": 36,
-    "metallicity_dex": 34,
+    "luminosity_solar": 31,
+    "radius_solar": 31,
+    "metallicity_dex": 32,
     "age_gyr": 7
   },
-  "sharedEnrichmentManifestSha256": "9fdc17c3dea63d4951a9e9654ba476ad39cc0977e0fbd8561976e81d983f80fb",
+  "sharedEnrichmentManifestSha256": "b2aab85aad58665288d5c5edf1468a7fedb344468433ad2cdeb47fc6cd2598ca",
   "objects": {
     "sun": {
       "id": "sun",
@@ -291,30 +291,12 @@
       },
       "gaiaDr3Id": "65287458566524928",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-17489",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-17489",
         "metallicity_dex": "gaia-dr3:65287458566524928",
-        "radius_solar": "derived:stefan-boltzmann"
+        "luminosity_solar": "gaia-dr3:65287458566524928",
+        "temperature_k": "shared:2012A&A...537A.120Z",
+        "radius_solar": "shared:Stefan-Boltzmann scaling"
       },
       "physicalObservations": [
-        {
-          "field": "temperature_k",
-          "value": 9599.0,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 17489",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 111.98962750731181,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 17489",
-          "bibcode": "2012MNRAS.427..343M"
-        },
         {
           "field": "age_gyr",
           "value": 0.20730804,
@@ -343,6 +325,15 @@
           "qualityFlags": "00"
         },
         {
+          "field": "temperature_k",
+          "value": 11576.752,
+          "uncertainty": 38.298000000000684,
+          "status": "superseded-by-spectroscopy",
+          "source": "Gaia DR3 astrophysical_parameters",
+          "sourceId": "65287458566524928",
+          "qualityFlags": "00"
+        },
+        {
           "field": "metallicity_dex",
           "value": 0.7671,
           "uncertainty": 0.03310000000000002,
@@ -352,15 +343,40 @@
           "qualityFlags": "00"
         },
         {
+          "field": "luminosity_solar",
+          "value": 190.20555,
+          "uncertainty": 4.099350000000015,
+          "status": "model-derived",
+          "source": "Gaia DR3 astrophysical_parameters",
+          "sourceId": "65287458566524928",
+          "qualityFlags": "00"
+        },
+        {
+          "field": "temperature_k",
+          "value": 12246.0,
+          "status": "measured",
+          "reference": "2012A&A...537A.120Z",
+          "uncertainty": null,
+          "identity": "* 16 Tau",
+          "sourceRecordId": "* 16 Tau:mesFe_h:3",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
+        },
+        {
           "field": "radius_solar",
-          "value": 3.8263928959458746,
+          "value": 3.063908046,
           "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
+          "reference": "Stefan-Boltzmann scaling",
+          "inputs": {
+            "temperature_k": 12246.0,
+            "luminosity_solar": 190.20555
+          }
         }
       ],
       "sharedObjectAdoption": {
         "recordId": "* 16 Tau",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * 16 Tau / HIP 17489 / HD 23288; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -428,36 +444,10 @@
       },
       "gaiaDr3Id": "65271996684817280",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-17499",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-17499",
-        "radius_solar": "derived:stefan-boltzmann",
-        "mass_solar": "shared:2017MNRAS.471.2882W"
+        "mass_solar": "shared:2017MNRAS.471.2882W",
+        "temperature_k": "shared:2001A&A...378..861C"
       },
       "physicalObservations": [
-        {
-          "field": "temperature_k",
-          "value": 9800.0,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 17499",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 550.8455202380657,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 17499",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 8.1417057863233,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
-        },
         {
           "field": "mass_solar",
           "value": 4.7,
@@ -471,6 +461,18 @@
           "caveat": null,
           "quantity": null,
           "sourceUrl": "https://doi.org/10.1093/mnras/stx1050"
+        },
+        {
+          "field": "temperature_k",
+          "value": 14655.0,
+          "status": "measured",
+          "reference": "2001A&A...378..861C",
+          "uncertainty": null,
+          "identity": "* 17 Tau",
+          "sourceRecordId": "* 17 Tau:mesFe_h:2",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       ]
     },
@@ -660,37 +662,11 @@
       },
       "gaiaDr3Id": "65283232316451328",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-17573",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-17573",
-        "radius_solar": "derived:stefan-boltzmann",
         "mass_solar": "shared:2017MNRAS.471.2882W",
+        "temperature_k": "shared:2021ApJ...921..117T",
         "metallicity_dex": "shared:1979ApJS...41..675H"
       },
       "physicalObservations": [
-        {
-          "field": "temperature_k",
-          "value": 9530.0,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 17573",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 449.72106592560743,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 17573",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 7.779263088711458,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
-        },
         {
           "field": "mass_solar",
           "value": 4.22,
@@ -704,6 +680,18 @@
           "caveat": null,
           "quantity": null,
           "sourceUrl": "https://doi.org/10.1093/mnras/stx1050"
+        },
+        {
+          "field": "temperature_k",
+          "value": 12250.0,
+          "status": "measured",
+          "reference": "2021ApJ...921..117T",
+          "uncertainty": null,
+          "identity": "* 20 Tau",
+          "sourceRecordId": "* 20 Tau:mesFe_h:1",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         },
         {
           "field": "metallicity_dex",
@@ -720,7 +708,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 20 Tau",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * 20 Tau / HIP 17573 / HD 23408; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -788,36 +776,10 @@
       },
       "gaiaDr3Id": "65205373152172032",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-17608",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-17608",
-        "radius_solar": "derived:stefan-boltzmann",
-        "mass_solar": "shared:2017MNRAS.471.2882W"
+        "mass_solar": "shared:2017MNRAS.471.2882W",
+        "temperature_k": "shared:2012A&A...537A.120Z"
       },
       "physicalObservations": [
-        {
-          "field": "temperature_k",
-          "value": 9363.0,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 17608",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 389.57335578348574,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 17608",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 7.500966420454141,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
-        },
         {
           "field": "mass_solar",
           "value": 4.25,
@@ -831,6 +793,18 @@
           "caveat": null,
           "quantity": null,
           "sourceUrl": "https://doi.org/10.1093/mnras/stx1050"
+        },
+        {
+          "field": "temperature_k",
+          "value": 12246.0,
+          "status": "measured",
+          "reference": "2012A&A...537A.120Z",
+          "uncertainty": null,
+          "identity": "* 23 Tau",
+          "sourceRecordId": "* 23 Tau:mesFe_h:3",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       ]
     },
@@ -857,36 +831,10 @@
       },
       "gaiaDr3Id": "66714384142368256",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-17702",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-17702",
-        "radius_solar": "derived:stefan-boltzmann",
-        "mass_solar": "shared:2017MNRAS.471.2882W"
+        "mass_solar": "shared:2017MNRAS.471.2882W",
+        "temperature_k": "shared:2001A&A...378..861C"
       },
       "physicalObservations": [
-        {
-          "field": "temperature_k",
-          "value": 10168.0,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 17702",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 1401.1019996933005,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 17702",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 12.061920069295457,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
-        },
         {
           "field": "mass_solar",
           "value": 5.9,
@@ -900,11 +848,23 @@
           "caveat": null,
           "quantity": null,
           "sourceUrl": "https://doi.org/10.1093/mnras/stx1050"
+        },
+        {
+          "field": "temperature_k",
+          "value": 13490.0,
+          "status": "measured",
+          "reference": "2001A&A...378..861C",
+          "uncertainty": null,
+          "identity": "* eta Tau",
+          "sourceRecordId": "* eta Tau:mesFe_h:1",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Tau",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * eta Tau / HIP 17702 / HD 23630; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -1064,34 +1024,20 @@
       },
       "gaiaDr3Id": "66529975427235712",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-17851",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-17851",
-        "radius_solar": "derived:stefan-boltzmann"
+        "temperature_k": "shared:2001A&A...378..861C"
       },
       "physicalObservations": [
         {
           "field": "temperature_k",
-          "value": 8601.0,
+          "value": 13366.0,
+          "status": "measured",
+          "reference": "2001A&A...378..861C",
           "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 17851",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 147.564008007837,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 17851",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 5.470726088798079,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
+          "identity": "* 28 Tau",
+          "sourceRecordId": "* 28 Tau:mesFe_h:3",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       ]
     },
@@ -2613,35 +2559,21 @@
       },
       "gaiaDr3Id": "5239828735016184448",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-52419",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-52419",
-        "radius_solar": "derived:stefan-boltzmann",
+        "temperature_k": "shared:2023A&A...676A.129H",
         "metallicity_dex": "shared:2023A&A...676A.129H"
       },
       "physicalObservations": [
         {
           "field": "temperature_k",
-          "value": 21001.0,
+          "value": 31103.0,
+          "status": "measured",
+          "reference": "2023A&A...676A.129H",
           "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 52419",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 7595.657228551216,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 52419",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 6.583477777848864,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
+          "identity": "* tet Car",
+          "sourceRecordId": "* tet Car:mesFe_h:1",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
         },
         {
           "field": "metallicity_dex",
@@ -2658,7 +2590,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Car",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object * tet Car / HIP 52419 / HD 93030; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2724,37 +2656,8 @@
         "reference": "SIMBAD TAP snapshot 2026-10-01"
       },
       "gaiaDr3Id": "5239865225059167744",
-      "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-52502",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-52502",
-        "radius_solar": "derived:stefan-boltzmann"
-      },
-      "physicalObservations": [
-        {
-          "field": "temperature_k",
-          "value": 11828.0,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 52502",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 354.432089922269,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 52502",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 4.483286892388543,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
-        }
-      ]
+      "adoptedPhysicalFields": {},
+      "physicalObservations": []
     },
     "hip-52370": {
       "group": "Southern Pleiades",
@@ -2778,67 +2681,25 @@
       },
       "gaiaDr3Id": "5239823134370969088",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-52370",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-52370",
-        "metallicity_dex": "gaia-dr3:5239823134370969088",
-        "radius_solar": "derived:stefan-boltzmann"
+        "temperature_k": "shared:2018MNRAS.474.5287A"
       },
       "physicalObservations": [
         {
           "field": "temperature_k",
-          "value": 11558.0,
+          "value": 19000.0,
+          "status": "measured",
+          "reference": "2018MNRAS.474.5287A",
           "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 52370",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 356.41551412134163,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 52370",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "mass_solar",
-          "value": 4.550562,
-          "uncertainty": 0.046311999999999465,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5239823134370969088",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "radius_solar",
-          "value": 4.1323,
-          "uncertainty": 0.09668900000000047,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5239823134370969088",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "metallicity_dex",
-          "value": -0.6699,
-          "uncertainty": 0.000300000000000078,
-          "status": "model-derived",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5239823134370969088",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "radius_solar",
-          "value": 4.70831558310771,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
+          "identity": "HD 92938",
+          "sourceRecordId": "HD 92938:mesFe_h:1",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 92938",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object HD 92938 / HIP 52370 / HD 92938; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2905,56 +2766,15 @@
       },
       "gaiaDr3Id": "5239835710037143296",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-52736",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-52736",
-        "metallicity_dex": "gaia-dr3:5239835710037143296",
-        "radius_solar": "gaia-dr3:5239835710037143296"
+        "temperature_k": "shared:Pecaut-Mamajek 2022.04.16"
       },
       "physicalObservations": [
         {
           "field": "temperature_k",
-          "value": 13508.0,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 52736",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 461.647369773467,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 52736",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "mass_solar",
-          "value": 4.4830995,
-          "uncertainty": 0.060470500000000094,
-          "status": "withheld-gaia-metallicity",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5239835710037143296",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "metallicity_dex",
-          "value": 0.3384,
-          "uncertainty": 0.15480000000000005,
-          "status": "model-derived",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5239835710037143296",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "radius_solar",
-          "value": 3.9475212,
-          "uncertainty": 0.10498140000000022,
-          "status": "model-derived",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5239835710037143296",
-          "qualityFlags": "00"
+          "value": 16400,
+          "status": "estimated",
+          "reference": "Pecaut-Mamajek 2022.04.16",
+          "spectralType": "B4V"
         }
       ]
     },
@@ -2980,35 +2800,21 @@
       },
       "gaiaDr3Id": "5239845949239370240",
       "adoptedPhysicalFields": {
-        "temperature_k": "published:2012MNRAS.427..343M:HIP-52701",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-52701",
-        "radius_solar": "derived:stefan-boltzmann",
+        "temperature_k": "shared:2021MNRAS.502.3670G",
         "metallicity_dex": "shared:2021MNRAS.502.3670G"
       },
       "physicalObservations": [
         {
           "field": "temperature_k",
-          "value": 10471.0,
+          "value": 13300.0,
+          "status": "measured",
+          "reference": "2021MNRAS.502.3670G",
           "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012",
-          "sourceId": "HIP 52701",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "luminosity_solar",
-          "value": 196.39272654470284,
-          "uncertainty": null,
-          "status": "model-derived",
-          "source": "McDonald et al. 2012 SED rescaled to adopted distance",
-          "sourceId": "HIP 52701",
-          "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "radius_solar",
-          "value": 4.258327169251324,
-          "status": "derived",
-          "source": "Stefan-Boltzmann scaling"
+          "identity": "HD 93549",
+          "sourceRecordId": "HD 93549:mesFe_h:1",
+          "quantity": "spectroscopic effective temperature",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
         },
         {
           "field": "metallicity_dex",
@@ -3025,7 +2831,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 93549",
-        "reviewSha256": "99ec37d2c9262606044ffd322c41541b4d6d1a2ac2049a6b09b1f4a752738485",
+        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
         "scope": "Exact named catalog object HD 93549 / HIP 52701 / HD 93549; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -3117,33 +2923,6 @@
           "bibcode": "2012MNRAS.427..343M"
         },
         {
-          "field": "mass_solar",
-          "value": 5.730755,
-          "uncertainty": 0.1528640000000001,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5318547273548061824",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "metallicity_dex",
-          "value": 0.7441,
-          "uncertainty": 0.4346,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5318547273548061824",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "radius_solar",
-          "value": 6.592267,
-          "uncertainty": 0.31827200000000033,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5318547273548061824",
-          "qualityFlags": "00"
-        },
-        {
           "field": "radius_solar",
           "value": 5.479528531110129,
           "status": "derived",
@@ -3208,33 +2987,6 @@
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
           "sourceId": "HIP 42726",
           "bibcode": "2012MNRAS.427..343M"
-        },
-        {
-          "field": "mass_solar",
-          "value": 4.403055,
-          "uncertainty": 0.051766999999999896,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5318486456810851072",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "metallicity_dex",
-          "value": 0.7933,
-          "uncertainty": 0.011700000000000044,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5318486456810851072",
-          "qualityFlags": "00"
-        },
-        {
-          "field": "radius_solar",
-          "value": 3.846748,
-          "uncertainty": 0.09604229999999969,
-          "status": "superseded-by-spectroscopy",
-          "source": "Gaia DR3 astrophysical_parameters",
-          "sourceId": "5318486456810851072",
-          "qualityFlags": "00"
         },
         {
           "field": "radius_solar",

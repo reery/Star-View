@@ -29,8 +29,11 @@ it('renders the object head and an escaped summary into index.html', () => {
   expect(rendered).toContain('<meta property="og:url" content="https://starview-app.com/objects/sirius-a" />')
   expect(rendered).toContain('<h1>Sirius &#60;A&#62;</h1>')
   expect(rendered).toContain('<a href="/objects/sirius-b" tabindex="-1">Sirius B</a>')
+  expect(rendered).toContain('in <a href="/constellations/canis-major" tabindex="-1">Canis Major</a>.')
+  const breadcrumbs = JSON.parse(rendered.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema.org","@type":"BreadcrumbList".*?)<\/script>/)![1]!)
+  expect(breadcrumbs.itemListElement.map(({ item }: { item: string }) => item)).toEqual(['https://starview-app.com/', 'https://starview-app.com/constellations/canis-major', 'https://starview-app.com/objects/sirius-a'])
   expect(rendered.match(/<meta name="description" content="([^"]*)"/)?.[1]).toBe(page.description)
-  expect(rendered).toContain('<article id="page-summary" class="sr-only"><h1>Sirius &#60;A&#62;</h1>')
+  expect(rendered).toContain('<article id="page-summary" class="sr-only"><nav aria-label="Breadcrumb"><ol><li><a href="/" tabindex="-1">Star View</a></li>')
 })
 
 it('lists only generated objects in the sitemap and marks exactly those indexable', () => {

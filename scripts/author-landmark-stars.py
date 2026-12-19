@@ -11,8 +11,9 @@ from pathlib import Path
 from astropy import units
 from astropy.coordinates import SkyCoord
 from catalog_sources import gaia_dr4
+from catalog_sources.classification import contradicted_dwarf_class
 from catalog_sources.adapters import flame_age_truncated
-from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, retired_gaia_values, reviewed_physical, select_spectroscopy, spectroscopy_index
+from catalog_sources.enrichment import contradicts_class, enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, retired_gaia_values, reviewed_physical, select_spectroscopy, spectroscopy_index
 from catalog_sources.shared_objects import adopt_shared_objects, reviewed_objects
 from catalog_sources.overlay_companions import expand_overlay
 from catalog_sources.solar import adopt_solar_reference, solar_provenance
@@ -442,12 +443,68 @@ def eligible_gaia_physical(source):
     return values, observations
 
 
-def published_hip_physical(source, distance):
+def failed_hot_star_models(source, measured_temperature):
+    """Bibcodes of the Hipparcos-model solutions of an O or B star that are not used.
+
+    Zero-reddening McDonald et al. 2012 fits of O and B stars run cool (the naked-eye catalog drops them all); one is
+    kept only where a measured temperature confirms it within 20 percent, as for Alkaid and Peacock. An Allende Prieto
+    & Lambert 1999 temperature must lie within 20 percent of the measurement, or within 35 percent of its spectral
+    class where none exists, the naked-eye criteria. A failed solution takes its luminosity, radius and mass along.
+    """
+    if not re.match(r"[OB]\d", re.sub(r"\s+", "", source["sp_type"] or "")):
+        return set()
+    identifier = hip_id(source)
+    fit = optional_number(sed_rows().get(identifier, {}).get("Teff"))
+    log_temperature = optional_number(fundamental_rows().get(identifier, {}).get("logTeff"))
+    model = 10 ** log_temperature if log_temperature is not None else None
+    off = lambda teff: measured_temperature is not None and abs(teff - measured_temperature) > .2 * measured_temperature
+    failed = set()
+    if fit is not None and (measured_temperature is None or off(fit)):
+        failed.add("2012MNRAS.427..343M")
+    if model is not None and (off(model) or measured_temperature is None and contradicts_class(model, source["sp_type"], 0.35)):
+        failed.add("1999A&A...352..555A")
+    return failed
+
+
+def failed_archive_fields(candidate, source, failed, distance):
+    """Retired-archive fields of an O or B star that repeat, or derive from, a failed Hipparcos-model solution."""
+    if not failed:
+        return set()
+    identifier = hip_id(source)
+    values = {field: optional_number(candidate[field]) for field in ("temperature_k", "luminosity_solar", "radius_solar", "mass_solar")}
+    sed, fundamental = sed_rows().get(identifier, {}), fundamental_rows().get(identifier, {})
+    close = lambda value, other, tolerance: value is not None and other is not None and abs(value - other) <= tolerance * abs(other)
+    found = set()
+    if "2012MNRAS.427..343M" in failed:
+        if close(values["temperature_k"], optional_number(sed.get("Teff")), 2e-4):
+            found.add("temperature_k")
+        source_distance = optional_number(sed.get("Dist"))
+        archive_distance = math.hypot(*(float(candidate[field]) for field in ("x_pc", "y_pc", "z_pc"))) if candidate.get("x_pc") else distance
+        if source_distance and close(values["luminosity_solar"], optional_number(sed.get("Lum")) * (archive_distance / source_distance) ** 2, .02):
+            found.add("luminosity_solar")
+    if "1999A&A...352..555A" in failed and fundamental:
+        if close(values["temperature_k"], 10 ** optional_number(fundamental.get("logTeff")), 2e-4):
+            found.add("temperature_k")
+        if fundamental.get("logRad") and close(values["radius_solar"], 10 ** optional_number(fundamental.get("logRad")), .01):
+            found.add("radius_solar")
+        if close(values["mass_solar"], optional_number(fundamental.get("Mass")), 1e-3):
+            found.add("mass_solar")
+    temperature, luminosity, radius = values["temperature_k"], values["luminosity_solar"], values["radius_solar"]
+    # The archive derived one of temperature, luminosity and radius from the other two; a failed input takes it along.
+    if temperature and luminosity and radius and close(radius, math.sqrt(luminosity) / (temperature / 5772) ** 2, .01):
+        if found & {"temperature_k", "luminosity_solar"}:
+            found.add("radius_solar")
+        elif "radius_solar" in found:
+            found.add("luminosity_solar")
+    return found
+
+
+def published_hip_physical(source, distance, failed=frozenset()):
     identifier = hip_id(source)
     if identifier is None:
         return {}, []
-    fundamental = fundamental_rows().get(identifier, {})
-    sed = sed_rows().get(identifier, {})
+    fundamental = {} if "1999A&A...352..555A" in failed else fundamental_rows().get(identifier, {})
+    sed = {} if "2012MNRAS.427..343M" in failed else sed_rows().get(identifier, {})
     values = {}
     observations = []
 
@@ -495,11 +552,19 @@ def published_hip_physical(source, distance):
 def enrich_physical(row, source, distance):
     adopted = {}
     observations = []
+    spectra = spectroscopy_index().get(normalized_id(source["main_id"]), [])
+    measured = {field: float(selected[column]) for field, column in (("temperature_k", "teff"), ("metallicity_dex", "fe_h"))
+                if (selected := select_spectroscopy(spectra, column, source["sp_type"]))}
+    failed = failed_hot_star_models(source, measured.get("temperature_k"))
     curated = curated_physical_match(source, row["name"])
     if curated:
         catalog_id, candidate = curated
+        withheld = failed_archive_fields(candidate, source, failed, distance)
         for field in PHYSICAL_FIELDS:
-            if candidate[field]:
+            if candidate[field] and field in withheld:
+                observations.append({"field": field, "value": float(candidate[field]), "status": "withheld-failed-hot-star-model", "source": catalog_id,
+                                     "sourceId": candidate["id"], "rejectedModels": sorted(failed)})
+            elif candidate[field]:
                 row[field] = candidate[field]
                 if field == "metallicity_dex":
                     row["metallicity_kind"] = candidate["metallicity_kind"]
@@ -524,19 +589,19 @@ def enrich_physical(row, source, distance):
         reviewed = enrich_from_frozen(row, source["main_id"], aliases(source), reviewed_only=True)
         adopted.update({field: f"shared:{item['reference']}" for field, item in reviewed.items()})
         observations.extend(reviewed.values())
-    published_values, published_observations = published_hip_physical(source, distance)
+    published_values, published_observations = published_hip_physical(source, distance, failed)
     for field, value in published_values.items():
         if not row[field]:
             row[field] = value
             source_id = next(observation["bibcode"] for observation in published_observations if observation["field"] == field)
             adopted[field] = f"published:{source_id}:HIP-{hip_id(source)}"
             observations.extend(observation for observation in published_observations if observation["field"] == field)
-    gaia_values, gaia_observations = eligible_gaia_physical(source)
+    # As in the naked-eye catalog, GSP-Phot and FLAME values are not used for O and B0-B4 stars: against the
+    # spectroscopic consensus GSP-Phot misses by over 20 percent for 62% of O and 47% of B0-B4 stars.
+    gaia_hot = bool(re.match(r"(?:O|B[0-4])", re.sub(r"\s+", "", source["sp_type"] or "")))
+    gaia_values, gaia_observations = ({}, []) if gaia_hot else eligible_gaia_physical(source)
     # A published spectroscopic consensus outranks GSP-Phot temperature and [M/H].
     # FLAME radius, mass and age then inherit an invalid temperature or solar-metallicity assumption.
-    spectra = spectroscopy_index().get(normalized_id(source["main_id"]), [])
-    measured = {field: float(selected[column]) for field, column in (("temperature_k", "teff"), ("metallicity_dex", "fe_h"))
-                if (selected := select_spectroscopy(spectra, column, source["sp_type"]))}
     gaia_temperature = optional_number(gaia_values.get("temperature_k"))
     replaced = {field for field in measured if field in gaia_values and not row[field]}
     superseded = replaced | flame_withheld(gaia_temperature, measured.get("temperature_k"), measured.get("metallicity_dex"))
@@ -588,7 +653,7 @@ def enrich_physical(row, source, distance):
         if derived:
             details.append(f"Stefan-Boltzmann scaling for {', '.join(derived)}")
         row["notes"] += f" Physical parameters: {'; '.join(details)}."
-    shared_enrichment = enrich_from_frozen(row, source["main_id"], aliases(source))
+    shared_enrichment = enrich_from_frozen(row, source["main_id"], aliases(source), rejected_models=failed, **({"gaia_fields": ()} if gaia_hot else {}))
     adopted.update({field: f"shared:{item['reference']}" for field, item in shared_enrichment.items()})
     observations.extend(shared_enrichment.values())
     return {
@@ -659,6 +724,10 @@ def source_row(source, identifier, name, constellation, context, visual_magnitud
         "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01" + (f"; parallax {source['plx_bibcode']}" if "parallaxReview" in distance_provenance else ""),
         "radial_velocity_ref": radial_velocity_reference,
     })
+    if corrected := contradicted_dwarf_class(row["spectral_type"], float(row["absolute_mag"])):
+        row["notes"] += (f" SIMBAD's spectral type {row['spectral_type']} is shown without its dwarf class V: absolute V {float(row['absolute_mag']):.2f} lies "
+                         f"{corrected[1] - float(row['absolute_mag']):.1f} mag above the Pecaut-Mamajek dwarf sequence for its type. No other class is inferred.")
+        row["spectral_type"] = corrected[0]
     radial_velocity_provenance = {
         "status": "reviewed-literature-override" if radial_velocity_override else "simbad-compiled" if radial_velocity else "unknown",
         "frozenSimbadValueKms": optional_number(source_radial_velocity),
