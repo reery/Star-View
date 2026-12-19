@@ -15,6 +15,8 @@ export interface ObjectPage {
   introduction?: string
   planets?: number
   related: { id: string; name: string }[]
+  // The constellation the object lies in, when it has a page.
+  constellation?: string
   indexable?: true
 }
 
@@ -50,6 +52,14 @@ export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character)
 /** A crawlable link in a page summary; it stays out of the tab order, which belongs to the app. */
 export const summaryLink = (path: string, name: string) => `<a href="${escapeHtml(path)}" tabindex="-1">${escapeHtml(name)}</a>`
 
+export const constellationSlug = (name: string) => name.toLowerCase().replace(/\s+/g, '-')
+
+/** Escapes generated text and turns its `[label](/path)` page links into summary links. */
+export const linkedText = (text: string) => text.split(/(\[[^\]]+\]\(\/(?:objects|lists|constellations)\/[^)]+\))/).map((part) => {
+  const match = /^\[([^\]]+)\]\((\/(?:objects|lists|constellations)\/[^)]+)\)$/.exec(part)
+  return match ? summaryLink(match[2]!, match[1]!) : escapeHtml(part)
+}).join('')
+
 /** The sr-only element in index.html that holds the served page's crawlable summary; the app removes it once the visitor moves on. */
 export const PAGE_SUMMARY_TAG = '<article id="page-summary" class="sr-only">'
 
@@ -81,14 +91,20 @@ export function renderPage(html: string, page: PageContent): string {
   return page.structuredData ? result.replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(page.structuredData).replaceAll('<', '\\u003c')}</script>\n  </head>`) : result
 }
 
-/** Gives index.html the object's head and a summary of its facts and system components. */
+/** Gives index.html the object's head, a summary of its facts and system components, and its constellation as breadcrumbs. */
 export function renderObjectPage(html: string, id: string, page: ObjectPage): string {
+  const crumbs = page.constellation ? [{ name: SITE_NAME, path: '/' }, { name: page.constellation, path: `/constellations/${constellationSlug(page.constellation)}` }, { name: page.name, path: objectPath(id) }] : []
   const summary = [
+    crumbs.length ? `<nav aria-label="Breadcrumb"><ol>${crumbs.map(({ name, path }, index) => `<li>${index < crumbs.length - 1 ? summaryLink(path, name) : escapeHtml(name)}</li>`).join('')}</ol></nav>` : '',
     `<h1>${escapeHtml(page.name)}</h1>`,
-    `<p>${escapeHtml(page.introduction ?? page.description)}</p>`,
+    `<p>${linkedText(page.introduction ?? page.description)}</p>`,
     `<dl>${page.facts.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`,
     page.related.length ? `<nav aria-label="System components"><ul>${page.related.map((object) =>
       `<li>${summaryLink(objectPath(object.id), object.name)}</li>`).join('')}</ul></nav>` : '',
   ].join('')
-  return renderPage(html, { name: page.name, description: page.description, path: objectPath(id), summary })
+  const structuredData = crumbs.length ? {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(({ name, path }, index) => ({ '@type': 'ListItem', position: index + 1, name, item: `${SITE_ORIGIN}${path}` })),
+  } : undefined
+  return renderPage(html, { name: page.name, description: page.description, path: objectPath(id), summary, structuredData })
 }

@@ -34,6 +34,8 @@ GALAXIES = ROOT / "src/data/generated/overlays/galaxies.json"
 COMPANIONS = ROOT / "src/data/stellar-companions.json"
 PLANETS = ROOT / "src/data/nearby-planets.json"
 DESIGNATIONS = ROOT / "src/data/object-designations.json"
+# Reviewed stars that the plausibility audit flags because the star itself is unusual.
+ODDITIES = ROOT / "catalog-work/top-lists/oddities.json"
 # Frozen SIMBAD mesFe_h measurements that the catalogs select their [Fe/H] from.
 SPECTROSCOPY = [ROOT / f"catalog-work/{path}/spectroscopy.csv" for path in ("naked-eye-stars", "nearest-5000", "shared-enrichment/literature")]
 LY_PER_PC = 3.261563777
@@ -684,6 +686,16 @@ def pioneer(remnants, name, j_name, period, distance_pc, constellation):
             "fields": [period, j_name]}
 
 
+def oddity_groups(objects):
+    """Reviewed oddities by kind, nearest first, with their spectral type."""
+    groups = []
+    for group in json.loads(ODDITIES.read_text())["groups"]:
+        stars = sorted((objects[identifier] for identifier in group["ids"]), key=lambda item: distance(item[1]))
+        groups.append({"title": group["title"], "columns": ["Spectral type"],
+                       "entries": [computed(record, star, fields=[star.get("spectral_type") or ""]) for record, star in stars]})
+    return groups
+
+
 def build():
     frozen = json.loads(FROZEN.read_text())["objects"]
     index, records, objects = catalog_index()
@@ -719,6 +731,12 @@ def build():
          "source": {"label": "Wikipedia · List of hottest stars (Milky Way)", "url": HOTTEST},
          "entries": [entry(index, frozen, name, identifier, value, ly / LY_PER_PC)
                      for name, identifier, value, ly in HOTTEST_STARS]},
+        {"id": "oddities", "title": "Stellar oddities",
+         "description": "Stars that break the usual rules: magnetic and chemically peculiar stars, pulsating red giants, hypervelocity stars and a white-dwarf merger remnant, nearest first.",
+         "method": "Stars whose catalog values contradict ordinary stellar physics because the star itself is unusual, found by Star View’s plausibility audit and reviewed one by one. "
+                   "Chemically peculiar stars have surface abundances, colours and temperatures unlike their spectral class; the brightness of pulsating giants changes "
+                   "by several magnitudes; hypervelocity stars are fast enough to leave the Milky Way.",
+         "groups": oddity_groups(objects)},
         {"id": "supernova", "title": "Supernova candidates",
          "description": "Stars that may one day explode as supernovae, from white dwarf pairs to blue giants and hypergiants, with the type of supernova each could become.",
          "columns": ["Spectral class", "Evolutionary stage", "Supernova type"],

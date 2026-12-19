@@ -2871,7 +2871,7 @@ async function renderActiveObjectSection(): Promise<void> {
         .then((module) => { systemCardModule = module })
         .catch((error: unknown) => { systemLoad = undefined; throw error })
       const system = starSystems.get(star.id)
-      await streamWhenLoaded(container, Promise.all([systemLoad, loadPlanetarySystem(star.id), system ? loadStellarOrbits(system.id) : Promise.resolve()]))
+      await streamWhenLoaded(container, Promise.all([systemLoad, ...systemPlanetHosts(star).map(loadPlanetarySystem), system ? loadStellarOrbits(system.id) : Promise.resolve()]))
     }
     if (request !== objectSectionRequest || selectedId !== star.id || container.hidden || !element<HTMLDetailsElement>('object-card-details').open) return
     container.removeAttribute('aria-busy')
@@ -2881,7 +2881,7 @@ async function renderActiveObjectSection(): Promise<void> {
       if (starInfoModule!.renderStarInfo(container, star.id, infoLinks(star.id)) && seeAlso?.querySelector('a')) container.append(seeAlso)
       infoContentStarId = star.id
     } else {
-      systemCardModule!.renderSystemCard(container, planetarySystemForStar(star.id), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool)
+      systemCardModule!.renderSystemCard(container, systemPlanetHosts(star).flatMap((id) => planetarySystemForStar(id) ?? []), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool, selectStar)
       if (activePlanetId && !element('planet-card').hidden) highlightSystemPlanet(container, activePlanetId, activePlanetId)
     }
     syncSelectedObjectLayout()
@@ -2935,6 +2935,10 @@ for (const section of objectSections) {
   }, { signal: events.signal })
 }
 element('object-card-details').addEventListener('toggle', syncObjectSections, { signal: events.signal })
+element('star-name').addEventListener('click', (event) => {
+  // WebKit also activates the label after dragging to select its text.
+  if (window.getSelection()?.isCollapsed === false) event.preventDefault()
+}, { signal: events.signal })
 element('object-card-toggle').addEventListener('click', () => {
   const details = element<HTMLDetailsElement>('object-card-details')
   details.open = !details.open
@@ -2994,6 +2998,12 @@ const starComparison = initializeStarComparison({
     else element(COMPARISON_DETAIL_TOGGLES[metric]!).click()
   },
 }, events.signal)
+
+/** Planet hosts shown in a star's System tab: the star itself, then its system's other components. */
+function systemPlanetHosts(star: Star): string[] {
+  const ids = new Set([star.id, ...starSystems.get(star.id)?.components.map((component) => component.star.id) ?? []])
+  return [...ids].filter((id) => planetCountForStar(id) !== undefined)
+}
 
 function renderSystemComponents(system: StarSystem | undefined, selectedComponentId: string): void {
   const group = element('star-components')
@@ -3108,15 +3118,17 @@ function renderSelection(): void {
     element('object-system').dataset.starId = star.id
   }
   const openPlanet = activePlanetId ? planetModules?.planetDescriptionForId(activePlanetId) : undefined
-  const ownsOpenPlanet = openPlanet?.hostStarId === planetHostId(star.id)
+  const planetHosts = systemPlanetHosts(star)
+  const ownsOpenPlanet = planetHosts.some((id) => openPlanet?.hostStarId === planetHostId(id))
   if (!lockedDetailCards.has('planet') && !ownsOpenPlanet) closePlanetCard()
   if (!element('planet-card').hidden && ownsOpenPlanet) highlightSystemPlanet(element('object-system'), activePlanetId, activePlanetId)
   const systemToggle = element<HTMLButtonElement>('object-system-toggle')
-  const systemAvailable = Boolean(availablePlanetCount || system)
+  const systemPlanetCount = planetHosts.reduce((count, id) => count + planetCountForStar(id)!, 0)
+  const systemAvailable = Boolean(systemPlanetCount || system)
   systemToggle.disabled = !systemAvailable
   systemToggle.title = systemAvailable ? 'System' : 'System · No data yet'
   systemToggle.setAttribute('aria-label', systemAvailable
-    ? `System${system ? `, ${system.components.length} stars` : ''}${availablePlanetCount ? `, ${availablePlanetCount} known planets` : ''}` : systemToggle.title)
+    ? `System${system ? `, ${system.components.length} stars` : ''}${systemPlanetCount ? `, ${systemPlanetCount} known planets` : ''}` : systemToggle.title)
   element<HTMLButtonElement>('known-planets').disabled = !availablePlanetCount
   if (!systemAvailable && activeObjectSection === 'system') {
     activeObjectSection = 'specs'

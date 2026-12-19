@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewed": "2026-10-11",
-  "scope": "Original 2026-10-11 set: the 13 remaining distinct, non-composite O/early-B (B0-B5) entries with catalog Teff below 10000 K flagged after the Zeta1 Sco correction. Extended 2026-10-26: 42 further O/B/A entries whose McDonald et al. 2012 broadband SED temperature lies more than 20 percent below the frozen SIMBAD mesFe_h consensus, plus Nu Hya and Wasat, whose SED fits are far hotter than every catalogued value. This is a reviewed candidate set, not a blanket temperature cut or full stellar-catalog audit. Extended 2026-10-28: 14 further O/B entries inherited through the retired bright catalog or selected from the Allende Prieto & Lambert 1999 models, whose temperature lies more than 20 percent from the frozen SIMBAD mesFe_h consensus, including the far too hot Algenib fit. Extended 2026-12-01: Alnitak (* zet Ori), whose McDonald et al. 2012 fit gave 17188 K for an O9.7 supergiant; its measurements are catalogued under * zet Ori A. Revised 2026-12-01: Alnilam (* eps Ori) adopts the self-consistent temperature, luminosity and radius of Opli\u0161tilov\u00e1 et al. 2025.",
+  "scope": "Original 2026-10-11 set: the 13 remaining distinct, non-composite O/early-B (B0-B5) entries with catalog Teff below 10000 K flagged after the Zeta1 Sco correction. Extended 2026-10-26: 42 further O/B/A entries whose McDonald et al. 2012 broadband SED temperature lies more than 20 percent below the frozen SIMBAD mesFe_h consensus, plus Nu Hya and Wasat, whose SED fits are far hotter than every catalogued value. This is a reviewed candidate set, not a blanket temperature cut or full stellar-catalog audit. Extended 2026-10-28: 14 further O/B entries inherited through the retired bright catalog or selected from the Allende Prieto & Lambert 1999 models, whose temperature lies more than 20 percent from the frozen SIMBAD mesFe_h consensus, including the far too hot Algenib fit. Extended 2026-12-01: Alnitak (* zet Ori), whose McDonald et al. 2012 fit gave 17188 K for an O9.7 supergiant; its measurements are catalogued under * zet Ori A. Revised 2026-12-01: Alnilam (* eps Ori) adopts the self-consistent temperature, luminosity and radius of Opli\u0161tilov\u00e1 et al. 2025. Extended 2026-12-19: Peacock (* alf Pav), whose 12023 K Allende Prieto & Lambert 1999 model temperature, inherited through the retired bright catalog, lies 31 percent below its only frozen SIMBAD mesFe_h value and far below a B2IV class; its luminosity, from a McDonald et al. 2012 fit at 16637 K, is kept.",
   "policy": "Exact SIMBAD/HIP/HD and stable IDs only. Keep heterogeneous temperatures and component scope explicit. Reject dependent luminosity/radius when the original SED fit is unsuitable; do not infer a temperature from spectral type. Preserve membership, spectra, coordinates, motion and unrelated physical fields.",
   "objects": {
     "* bet01 Sco": {
@@ -4458,7 +4458,71 @@
           "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
         }
       }
+    },
+    "* alf Pav": {
+      "label": "Peacock",
+      "starIds": [
+        "hip-100751"
+      ],
+      "identity": {
+        "simbadId": "* alf Pav",
+        "hip": 100751,
+        "hd": 193924
+      },
+      "spectralType": "B2IV",
+      "previousValues": {
+        "hip-100751": {
+          "temperature_k": "12023",
+          "radius_solar": "8.7404"
+        }
+      },
+      "evidence": {
+        "selected": {
+          "teff": "17560",
+          "log_g": "",
+          "fe_h": "",
+          "bibcode": "1995A&AS..110..553S",
+          "mespos": "1"
+        },
+        "poolTemperaturesK": {
+          "count": 1,
+          "minimum": 17560.0,
+          "median": 17560.0,
+          "maximum": 17560.0
+        },
+        "rejectedModel": {
+          "reference": "1999A&A...352..555A",
+          "sourceRecordId": "HIP 100751",
+          "temperatureK": 12023.0,
+          "method": "Evolutionary-track interpolation from Hipparcos absolute magnitude and colour"
+        },
+        "retainedLuminosity": {
+          "reference": "2012MNRAS.427..343M",
+          "sourceRecordId": "HIP 100751",
+          "luminositySolar": 1438.16,
+          "fitTemperatureK": 16637.0,
+          "reason": "The broadband SED fit's own temperature lies 5 percent from the adopted value, so its luminosity is kept, as for Alkaid."
+        }
+      },
+      "adoptedFields": {
+        "temperature_k": {
+          "value": 17560,
+          "status": "measured",
+          "uncertainty": null,
+          "reference": "1995A&AS..110..553S",
+          "url": "https://ui.adsabs.harvard.edu/abs/1995A%26AS..110..553S",
+          "table": "SIMBAD mesFe_h, frozen 2026-10-05 literature snapshot",
+          "sourceRecordId": "* alf Pav:mesFe_h:1",
+          "method": "Catalogued effective temperature: the only frozen SIMBAD mesFe_h value (Gaia DR3 republications excluded)",
+          "caveat": "SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
+        },
+        "radius_solar": {
+          "value": null,
+          "status": "withheld",
+          "reason": "Radius was derived by Stefan-Boltzmann scaling from the rejected temperature; no independently verified replacement adopted."
+        }
+      }
     }
   },
-  "extended": "2026-12-01"
+  "extended": "2026-12-19"
 }

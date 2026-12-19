@@ -178,7 +178,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.7937,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -1.583821,
         "epoch": 2000.0,
@@ -187,7 +187,7 @@
         "name": "Sigma Cen",
         "constellation": "Centaurus",
         "spectral_type": "B2V",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 60823; Stellarium Cen). SIMBAD identity * sig Cen; SIMBAD compiled Johnson V=3.91; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Reviewed hot-star temperature: 1995A&AS..110..553S, * sig Cen mesFe_h record 1, 22350 K. Unresolved named multiple: this is the apparent, primary-dominated temperature of the catalogued light, not a resolved measurement of every member. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 60823"
@@ -382,7 +382,7 @@
         "vx_kms": -5.743864,
         "vy_kms": -9.797237,
         "vz_kms": -4.837705,
-        "temperature_k": 21002.0,
+        "temperature_k": 26450.0,
         "mass_solar": null,
         "luminosity_solar": 9910.21,
         "radius_solar": 7.5192,
@@ -441,7 +441,7 @@
         "mass_solar": null,
         "luminosity_solar": 3294.6788561579488,
         "radius_solar": 4.3359,
-        "metallicity_dex": 0.7966,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.083419,
         "epoch": 2000.0,
@@ -450,8 +450,8 @@
         "name": "Heng",
         "constellation": "Centaurus",
         "spectral_type": "B2V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 67464; Stellarium Cen). SIMBAD identity * nu. Cen; SIMBAD compiled Johnson V=3.386; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 67464; Stellarium Cen). SIMBAD identity * nu. Cen; SIMBAD compiled Johnson V=3.386; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "designations": [
           "HIP 67464"
         ],
@@ -490,7 +490,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.79,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.330193,
         "epoch": 2000.0,
@@ -499,7 +499,7 @@
         "name": "Mu Cen",
         "constellation": "Centaurus",
         "spectral_type": "B2Vnpe",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 67472; Stellarium Cen). SIMBAD identity * mu. Cen; SIMBAD compiled Johnson V=3.43; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Reviewed hot-star temperature: 2018MNRAS.474.5287A, * mu. Cen mesFe_h record 1, 23950 K. Rapidly rotating Be star: the temperature describes the star, not its much cooler disk or separately resolved polar/equatorial surfaces. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 67472"
@@ -639,7 +639,7 @@
         "vx_kms": -14.522515,
         "vy_kms": -16.565197,
         "vz_kms": -7.38295,
-        "temperature_k": 21001.0,
+        "temperature_k": 33250.0,
         "mass_solar": null,
         "luminosity_solar": 36925.3,
         "radius_solar": 14.5156,
@@ -2042,7 +2042,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

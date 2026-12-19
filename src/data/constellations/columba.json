@@ -184,7 +184,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.1478,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -3.199187,
         "epoch": 2000.0,
@@ -193,7 +193,7 @@
         "name": "Gamma Col",
         "constellation": "Columba",
         "spectral_type": "B2.5IV",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 28199; Stellarium Col). SIMBAD identity * gam Col; SIMBAD compiled Johnson V=4.36; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Reviewed hot-star temperature: 1995A&AS..110..553S, * gam Col mesFe_h record 1, 16870 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 28199"
@@ -804,7 +804,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

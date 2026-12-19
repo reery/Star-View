@@ -170,7 +170,7 @@
 /* Instead of an amber edge, a warm glow fades in from its left side across the bar's first third. */
 :root[data-theme="glass"] .card-subgroup-heading.stellar-orbit-heading { background: linear-gradient(90deg, #e7a05b38, #e7a05b0f 15%, #e7a05b00 33%) border-box; }
 :root[data-theme="glass"] .stellar-orbit-heading .stellar-orbit-controls { margin-right: -14px; }
-:root[data-theme="glass"] .stellar-orbit-heading .stellar-orbit-pair:last-child { border-radius: 0 9px 9px 0; }
+:root[data-theme="glass"] .stellar-orbit-heading .stellar-orbit-controls > :last-child { border-radius: 0 9px 9px 0; }
 :root[data-theme="glass"] .stellar-orbit-pair { min-height: 0; }
 
 /* Buttons: frosted glass tiles like the cards. A layer behind the icon blurs the sky and lets its color through, lightly darkened,

@@ -127,9 +127,9 @@
         "vz_kms": -4.049684,
         "temperature_k": 12882.0,
         "mass_solar": null,
-        "luminosity_solar": 220.52852837004454,
+        "luminosity_solar": 226.270476,
         "radius_solar": 3.019951720402016,
-        "metallicity_dex": 0.7961,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -0.618848,
         "epoch": 2000.0,
@@ -138,8 +138,8 @@
         "name": "Beta Cha",
         "constellation": "Chamaeleon",
         "spectral_type": "B4V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 60000; Stellarium Cha). SIMBAD identity * bet Cha; SIMBAD compiled Johnson V=4.229; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 60000; Stellarium Cha). SIMBAD identity * bet Cha; SIMBAD compiled Johnson V=4.229; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Stefan-Boltzmann scaling for luminosity_solar.",
         "designations": [
           "HIP 60000"
         ],
@@ -1042,7 +1042,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

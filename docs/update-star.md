@@ -1,5 +1,25 @@
 # Updating one star or system
 
+## Terminal workflow
+
+Run a comparison first.
+
+    python3 scripts/lookup-star.py "UPM J0838-2843"
+
+The default run only prints results. It compares current Star View values with source measurements, lists conflicts and recommends next steps. A dash means no matching value was returned. Use `--raw` to include the full source records, including nearby stars and candidate matches. A Gaia DR4 candidate has the same source number as DR3 but lacks a confirmed DR4 designation.
+
+The source list shows each attempted mirror and elapsed time. The script tries SIMBAD TAP at Harvard and IDIA, then their Sesame name resolvers, then an exact local match. Sesame supplies basic measurements and aliases only. Its response cannot authorize an update.
+
+ESA is the primary Gaia source. If the DR3 search fails, the script can check a single exact DR3 identifier through VizieR. Kervella and Washington Double Star (WDS) queries also use Harvard VizieR with IDIA as backup. A valid empty result ends that query. The comparison uses Kervella mass and radius only when the row's own EDR3 identifier matches the target's unique DR3 identifier. WDS observations describe pairs. Inspect the returned rows with `--raw` to check component labels.
+
+For unresolved systems, check the component labels. UPM J0838-2843 has separate model masses for A and B. A spectrum of their combined light cannot supply a temperature for either member.
+
+When the report offers an update, rerun the command it prints with `--apply`. The script repeats the lookup and checks the new results. Automatic additions are limited to blank spectral type, temperature and [Fe/H] fields supported by cited SIMBAD observations of an exact system member with a matching Gaia DR3 identity. Other measurements need the manual review below.
+
+The update saves a source snapshot in `catalog-work/star-systems/literature-components/` and adds its checksum and adopted fields to `reviewed-companion-literature.json`. It stages regeneration and preservation checks in a temporary directory, using the project's Python environment and installed npm dependencies. If validation fails, inspect the reported log and correct the problem before retrying. On success, review the changed files with `git diff` and reload the app.
+
+## Manual review
+
 For requests such as "update star xyz". Aim for about ten minutes. One lookup, one decision per field, one regeneration.
 
 1. **Look up.** `python3 scripts/lookup-star.py "ome Lup"` prints what the app ships, and what SIMBAD, Gaia DR3 and DR4, AMBRE, Kervella et al. 2022

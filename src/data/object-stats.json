@@ -6472,6 +6472,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "barnards-galaxy": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "barnards-loop": {
       "subtypes": [],
       "known_planets": null,
@@ -7895,6 +7902,13 @@
       ],
       "planetHosts": []
     },
+    "centaurus-a": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "centaurus-x-4": {
       "subtypes": [
         "Low-mass X-ray binary"
@@ -7936,6 +7950,27 @@
         "BD*",
         "MIR"
       ],
+      "planetHosts": []
+    },
+    "chamaeleon-i": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "chamaeleon-ii": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "chamaeleon-iii": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "chi-draconis-b": {
@@ -8143,7 +8178,8 @@
     "cns5-0014": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "UCAC4 365-000106",
@@ -8442,7 +8478,8 @@
     },
     "cns5-0041": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  191-43",
@@ -9209,7 +9246,8 @@
     "cns5-0106": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "L  290-28",
@@ -9514,7 +9552,8 @@
     "cns5-0131": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J00265632-5428530",
@@ -9977,7 +10016,8 @@
     },
     "cns5-0171": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  645-53",
@@ -11929,7 +11969,8 @@
     "cns5-0324": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  647-13",
@@ -12128,7 +12169,8 @@
     "cns5-0339": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "[PS78] 151",
@@ -13251,7 +13293,8 @@
     },
     "cns5-0431": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J0140+2701",
@@ -14308,7 +14351,8 @@
     },
     "cns5-0516": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  469-67",
@@ -15448,7 +15492,8 @@
     },
     "cns5-0597": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J0219+5919",
@@ -15587,7 +15632,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LEHPM 2421",
@@ -16643,7 +16689,8 @@
     },
     "cns5-0696": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  651-7",
@@ -16788,7 +16835,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  771-21",
@@ -16947,7 +16995,8 @@
     },
     "cns5-0721": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "TVLM 832-10443",
@@ -17041,7 +17090,8 @@
     "cns5-0729": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J02540582-1934523",
@@ -17144,7 +17194,8 @@
     "cns5-0737": {
       "subtypes": [
         "Low-mass star",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  591-156",
@@ -17890,7 +17941,8 @@
     "cns5-0799": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J03111547+0106307",
@@ -18510,7 +18562,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  412-31",
@@ -18997,7 +19050,8 @@
     },
     "cns5-0885": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "L   55-11",
@@ -19064,7 +19118,8 @@
       "subtypes": [
         "Eruptive variable",
         "Low-mass star",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  888-63",
@@ -20018,7 +20073,8 @@
     "cns5-0967": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  593-68",
@@ -20036,7 +20092,8 @@
     },
     "cns5-0969": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J03521086+0210479",
@@ -20192,7 +20249,8 @@
     },
     "cns5-0981": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  357-56",
@@ -21243,7 +21301,8 @@
     },
     "cns5-1066": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  474-219",
@@ -21294,7 +21353,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASSI J0417374-080000",
@@ -21676,7 +21736,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  535-12",
@@ -21723,7 +21784,8 @@
     },
     "cns5-1103": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J04270723+0859027",
@@ -21830,7 +21892,8 @@
     },
     "cns5-1112": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "RX J0429.3-3124",
@@ -23190,7 +23253,8 @@
     "cns5-1215": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "APMPM J0452-5819",
@@ -23692,7 +23756,8 @@
     },
     "cns5-1254": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J0501+2237",
@@ -24517,7 +24582,8 @@
     "cns5-1315": {
       "subtypes": [
         "Low-mass star",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "L   57-44",
@@ -24623,7 +24689,8 @@
         "Eruptive variable",
         "Low-mass star",
         "Rotating variable",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "CD-35  2213",
@@ -25391,7 +25458,8 @@
     "cns5-1381": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "1RXS J053328.4-425713",
@@ -25489,7 +25557,8 @@
     },
     "cns5-1389": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "SIPS J0534-1511",
@@ -25658,7 +25727,8 @@
     },
     "cns5-1403": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP   16-36",
@@ -25784,7 +25854,8 @@
     "cns5-1411": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J0540+0854",
@@ -25953,7 +26024,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J05441150-2433018",
@@ -26250,7 +26322,8 @@
     },
     "cns5-1447": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J05512511+5511208",
@@ -26555,7 +26628,8 @@
     },
     "cns5-1476": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "1RXS J055641.0-101837",
@@ -26879,7 +26953,8 @@
     },
     "cns5-1503": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J06020172-1001565",
@@ -27403,7 +27478,8 @@
     "cns5-1544": {
       "subtypes": [
         "BY Draconis variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "HD  43162",
@@ -27883,7 +27959,8 @@
     },
     "cns5-1586": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  160-22",
@@ -28164,9 +28241,7 @@
       "planetHosts": []
     },
     "cns5-1607": {
-      "subtypes": [
-        "Low-mass star"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "WISE J062842.71-805725.0",
       "sourceTypes": [
@@ -28179,7 +28254,8 @@
     },
     "cns5-1611": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "DENIS J063001.4-184014",
@@ -28831,7 +28907,8 @@
     "cns5-1662": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J06431389+1631428",
@@ -28849,7 +28926,8 @@
     "cns5-1663": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J06431685-1843375",
@@ -29812,7 +29890,8 @@
     },
     "cns5-1749": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSR J0702+2154",
@@ -30166,7 +30245,8 @@
     },
     "cns5-1777": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "Ruiz 207-61",
@@ -31543,7 +31623,8 @@
     },
     "cns5-1894": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J0738+1829",
@@ -31897,7 +31978,8 @@
       "subtypes": [
         "Eruptive variable",
         "Low-mass star",
-        "Rotating variable"
+        "Rotating variable",
+        "Main-sequence"
       ],
       "known_planets": 1,
       "simbadId": "L   34-26",
@@ -32358,7 +32440,8 @@
     "cns5-1954": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J07552745-2404374",
@@ -32919,7 +33002,8 @@
     },
     "cns5-1997": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J0805+0417",
@@ -33313,7 +33397,8 @@
     },
     "cns5-2027": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASSI J0810586+142039",
@@ -34132,7 +34217,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  485-17",
@@ -34373,7 +34459,8 @@
     "cns5-2115": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSR J0833+3706",
@@ -34786,7 +34873,8 @@
     },
     "cns5-2145": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  258-51",
@@ -35473,7 +35561,8 @@
     },
     "cns5-2203": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G  41-8",
@@ -36004,7 +36093,8 @@
     "cns5-2246": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  606-35",
@@ -36124,7 +36214,8 @@
     "cns5-2262": {
       "subtypes": [
         "Low-mass star",
-        "Variable star"
+        "Variable star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "BD-08  2582B",
@@ -37112,7 +37203,8 @@
     },
     "cns5-2341": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J09282562+4230545",
@@ -37441,7 +37533,8 @@
     "cns5-2367": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J09332510-4353384",
@@ -37691,7 +37784,8 @@
     "cns5-2385": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  314-44",
@@ -37866,7 +37960,8 @@
     "cns5-2401": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J09424604+5531025",
@@ -38062,7 +38157,8 @@
     "cns5-2415": {
       "subtypes": [
         "Low-mass star",
-        "Rotating variable"
+        "Rotating variable",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G 161-71",
@@ -38246,7 +38342,8 @@
     "cns5-2428": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  548-37",
@@ -39307,7 +39404,8 @@
     },
     "cns5-2511": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  167-17",
@@ -39441,7 +39539,8 @@
     "cns5-2519": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  315-53",
@@ -39720,7 +39819,8 @@
     },
     "cns5-2539": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "SIPS J1021-2044",
@@ -39799,7 +39899,8 @@
     "cns5-2544": {
       "subtypes": [
         "Low-mass star",
-        "Rotating variable"
+        "Rotating variable",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  212-62",
@@ -40347,7 +40448,8 @@
     },
     "cns5-2584": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  550-135",
@@ -40468,7 +40570,8 @@
     "cns5-2595": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  430-46",
@@ -41372,7 +41475,8 @@
     },
     "cns5-2672": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J1055+0808",
@@ -42638,7 +42742,8 @@
     },
     "cns5-2773": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  792-14",
@@ -42675,7 +42780,8 @@
     "cns5-2775": {
       "subtypes": [
         "Low-mass star",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  733-99",
@@ -42836,7 +42942,8 @@
     },
     "cns5-2787": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  264-45",
@@ -42882,7 +42989,8 @@
     },
     "cns5-2790": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J11231964-0509045",
@@ -42986,7 +43094,8 @@
     "cns5-2796": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "RX J1124.1+3808B",
@@ -44377,7 +44486,8 @@
     "cns5-2906": {
       "subtypes": [
         "Low-mass star",
-        "Rotating variable"
+        "Rotating variable",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "BD+36  2219",
@@ -44448,7 +44558,8 @@
     },
     "cns5-2912": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J11524266+2438079",
@@ -44765,7 +44876,8 @@
     "cns5-2937": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "1RXS J115928.5-524717",
@@ -45001,7 +45113,8 @@
     },
     "cns5-2962": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP   94-367",
@@ -45332,7 +45445,8 @@
     },
     "cns5-2993": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  734-34",
@@ -45999,7 +46113,8 @@
     "cns5-3047": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  908-68",
@@ -47641,7 +47756,8 @@
     },
     "cns5-3179": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  218-8",
@@ -48260,7 +48376,8 @@
     },
     "cns5-3228": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  322-628",
@@ -48416,7 +48533,8 @@
     },
     "cns5-3242": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G 177-25",
@@ -49271,7 +49389,8 @@
     "cns5-3314": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  617-64",
@@ -49488,7 +49607,8 @@
     },
     "cns5-3329": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "WT 426",
@@ -50666,7 +50786,8 @@
     },
     "cns5-3425": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "L  691-20",
@@ -51126,7 +51247,8 @@
       "subtypes": [
         "Eruptive variable",
         "Low-mass star",
-        "Rotating variable"
+        "Rotating variable",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "L  763-63",
@@ -51336,7 +51458,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J1403+3007",
@@ -51600,7 +51723,8 @@
     },
     "cns5-3500": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "PM J14111-6155",
@@ -52341,7 +52465,8 @@
     },
     "cns5-3556": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  381-49",
@@ -52558,7 +52683,8 @@
     "cns5-3572": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "UPM J1425+2540",
@@ -53010,7 +53136,8 @@
     },
     "cns5-3603": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  560-35",
@@ -53040,7 +53167,8 @@
       "subtypes": [
         "Eruptive variable",
         "Low-mass star",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  440-38",
@@ -54558,7 +54686,8 @@
     },
     "cns5-3725": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  859-1",
@@ -54793,7 +54922,8 @@
     },
     "cns5-3746": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "TVLM 868-110639",
@@ -55492,7 +55622,8 @@
     },
     "cns5-3801": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J1524+2925",
@@ -56001,7 +56132,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J15345704-1418486",
@@ -56368,7 +56500,8 @@
     },
     "cns5-3870": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Subdwarf"
       ],
       "known_planets": 0,
       "simbadId": "L  696-92",
@@ -57763,7 +57896,8 @@
     "cns5-3983": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  624-54",
@@ -58626,7 +58760,8 @@
     "cns5-4048": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G 180-60",
@@ -59798,7 +59933,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "VB  8",
@@ -60722,7 +60858,8 @@
     },
     "cns5-4205": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "CTI 170958.5+275905",
@@ -60859,7 +60996,8 @@
     "cns5-4216": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  687-8",
@@ -62239,7 +62377,8 @@
     },
     "cns5-4328": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J17343053-1151388",
@@ -62394,7 +62533,8 @@
     "cns5-4344": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J17364180-3425459",
@@ -63601,7 +63741,8 @@
     "cns5-4445": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP   44-162",
@@ -65529,7 +65670,8 @@
     },
     "cns5-4594": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  229-17",
@@ -65726,7 +65868,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J18365842-3507176",
@@ -65784,7 +65927,8 @@
     },
     "cns5-4614": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  335-12",
@@ -65937,7 +66081,8 @@
     },
     "cns5-4626": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G 184-19B",
@@ -66106,9 +66251,11 @@
     },
     "cns5-4642": {
       "subtypes": [
+        "Cataclysmic variable",
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  229-30",
@@ -69076,7 +69223,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J19395199-5750339",
@@ -70891,7 +71039,8 @@
     "cns5-5015": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J20125255+1246315",
@@ -71470,7 +71619,8 @@
     },
     "cns5-5060": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  755-19",
@@ -71799,7 +71949,8 @@
     "cns5-5086": {
       "subtypes": [
         "BY Draconis variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "CD-36 14261",
@@ -71876,7 +72027,8 @@
     "cns5-5091": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  927-32",
@@ -74099,7 +74251,8 @@
     },
     "cns5-5280": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "2MASS J21265788+2531080",
@@ -74733,7 +74886,8 @@
     },
     "cns5-5332": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LSPM J2138+5257",
@@ -75190,7 +75344,8 @@
     "cns5-5367": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "L  715-38",
@@ -77394,7 +77549,8 @@
     "cns5-5543": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "Wolf 1201 B",
@@ -77537,7 +77693,8 @@
       "subtypes": [
         "Emission-line star",
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  760-3",
@@ -79648,7 +79805,8 @@
     "cns5-5725": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  702-50",
@@ -79767,7 +79925,8 @@
     "cns5-5737": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G  68-5",
@@ -80442,7 +80601,8 @@
         "Eruptive variable",
         "Low-mass star",
         "Rotating variable",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G 273-59",
@@ -81434,7 +81594,8 @@
     "cns5-5873": {
       "subtypes": [
         "Emission-line star",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  523-55",
@@ -81708,7 +81869,8 @@
     "cns5-5898": {
       "subtypes": [
         "Eruptive variable",
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "APMPM J2354-3316C",
@@ -81842,7 +82004,8 @@
     },
     "cns5-5909": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "SSSPM J2356-3426",
@@ -82751,6 +82914,13 @@
       "planetHosts": []
     },
     "egg-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "eos-cloud": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -83955,7 +84125,8 @@
     },
     "g-13-33": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G  13-33",
@@ -84072,7 +84243,8 @@
       "subtypes": [
         "Eruptive variable",
         "Low-mass star",
-        "Spectroscopic binary"
+        "Spectroscopic binary",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "G 165-61",
@@ -87234,9 +87406,7 @@
       "planetHosts": []
     },
     "hd-59067": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD  59067",
       "sourceTypes": [
@@ -90240,8 +90410,7 @@
     },
     "hip-102032": {
       "subtypes": [
-        "Spectroscopic binary",
-        "Main-sequence"
+        "Spectroscopic binary"
       ],
       "known_planets": 0,
       "simbadId": "HD 196815",
@@ -96828,9 +96997,7 @@
       "planetHosts": []
     },
     "hip-1076": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD    895",
       "sourceTypes": [
@@ -97504,9 +97671,7 @@
       "planetHosts": []
     },
     "hip-108296": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 1,
       "simbadId": "HD 208527",
       "sourceTypes": [
@@ -102691,9 +102856,7 @@
       "planetHosts": []
     },
     "hip-112998": {
-      "subtypes": [
-        "Main-sequence candidate"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 216595",
       "sourceTypes": [
@@ -103395,9 +103558,7 @@
       "planetHosts": []
     },
     "hip-113603": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 217491",
       "sourceTypes": [
@@ -113179,8 +113340,7 @@
     "hip-16226": {
       "subtypes": [
         "Horizontal-branch",
-        "Red giant",
-        "Main-sequence"
+        "Red giant"
       ],
       "known_planets": 0,
       "simbadId": "HD  21585",
@@ -123559,9 +123719,7 @@
       "planetHosts": []
     },
     "hip-24451": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD  33654",
       "sourceTypes": [
@@ -135000,8 +135158,7 @@
     },
     "hip-32431": {
       "subtypes": [
-        "Red giant",
-        "Main-sequence"
+        "Red giant"
       ],
       "known_planets": 0,
       "simbadId": "HD  48805",
@@ -140612,8 +140769,7 @@
     "hip-365": {
       "subtypes": [
         "Spectroscopic binary",
-        "Variable star",
-        "Main-sequence"
+        "Variable star"
       ],
       "known_planets": 0,
       "simbadId": "HD 225218",
@@ -140757,9 +140913,7 @@
       "planetHosts": []
     },
     "hip-36641": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "* del01 CMi",
       "sourceTypes": [
@@ -154650,9 +154804,7 @@
       "planetHosts": []
     },
     "hip-46776": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "* tau02 Hya",
       "sourceTypes": [
@@ -164190,9 +164342,7 @@
       "planetHosts": []
     },
     "hip-5544": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "* g Psc",
       "sourceTypes": [
@@ -175002,9 +175152,7 @@
       "planetHosts": []
     },
     "hip-65862": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 117404",
       "sourceTypes": [
@@ -176915,8 +177063,7 @@
     "hip-67485": {
       "subtypes": [
         "Red giant",
-        "Spectroscopic binary",
-        "Main-sequence"
+        "Spectroscopic binary"
       ],
       "known_planets": 0,
       "simbadId": "HD 120787",
@@ -181001,8 +181148,7 @@
     },
     "hip-71729": {
       "subtypes": [
-        "Spectroscopic binary",
-        "Main-sequence"
+        "Spectroscopic binary"
       ],
       "known_planets": 0,
       "simbadId": "HD 129132",
@@ -183573,8 +183719,7 @@
     },
     "hip-74121": {
       "subtypes": [
-        "Spectroscopic binary",
-        "Main-sequence candidate"
+        "Spectroscopic binary"
       ],
       "known_planets": 0,
       "simbadId": "HD 134323",
@@ -191245,9 +191390,7 @@
       "planetHosts": []
     },
     "hip-80693": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 148513",
       "sourceTypes": [
@@ -191280,9 +191423,7 @@
       "planetHosts": []
     },
     "hip-80708": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 148531",
       "sourceTypes": [
@@ -194074,9 +194215,7 @@
       "planetHosts": []
     },
     "hip-82989": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 153226",
       "sourceTypes": [
@@ -194570,9 +194709,7 @@
       "planetHosts": []
     },
     "hip-83359": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 154633",
       "sourceTypes": [
@@ -199417,9 +199554,7 @@
       "planetHosts": []
     },
     "hip-87540": {
-      "subtypes": [
-        "Main-sequence"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "HD 162757",
       "sourceTypes": [
@@ -200189,8 +200324,7 @@
     },
     "hip-88136": {
       "subtypes": [
-        "Spectroscopic binary",
-        "Main-sequence"
+        "Spectroscopic binary"
       ],
       "known_planets": 0,
       "simbadId": "*  41 Dra",
@@ -210937,8 +211071,7 @@
       "subtypes": [
         "Eruptive variable",
         "Red giant",
-        "Spectroscopic binary",
-        "Main-sequence"
+        "Spectroscopic binary"
       ],
       "known_planets": 0,
       "simbadId": "HD 185657",
@@ -211316,8 +211449,7 @@
     "hip-96840": {
       "subtypes": [
         "Eclipsing binary",
-        "Spectroscopic binary",
-        "Main-sequence"
+        "Spectroscopic binary"
       ],
       "known_planets": 0,
       "simbadId": "V* QS Aql",
@@ -215503,6 +215635,13 @@
       ],
       "planetHosts": []
     },
+    "ic-10": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ic-1287": {
       "subtypes": [],
       "known_planets": null,
@@ -215513,6 +215652,13 @@
         "ISM",
         "RNe"
       ],
+      "planetHosts": []
+    },
+    "ic-1613": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "ic-348": {
@@ -218487,6 +218633,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ldn-483": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ldn-485": {
       "subtypes": [],
       "known_planets": null,
@@ -219054,6 +219207,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "leo-a": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "leo-i-dwarf-galaxy": {
       "subtypes": [],
       "known_planets": null,
@@ -219062,6 +219222,13 @@
       "planetHosts": []
     },
     "leo-ii-dwarf-galaxy": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "leo-t": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -219115,7 +219282,8 @@
     },
     "lp-162-47": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  162-47",
@@ -219175,7 +219343,8 @@
     },
     "lp-728-23": {
       "subtypes": [
-        "Low-mass star"
+        "Low-mass star",
+        "Main-sequence"
       ],
       "known_planets": 0,
       "simbadId": "LP  728-23",
@@ -219369,6 +219538,13 @@
       ],
       "planetHosts": []
     },
+    "lupus-complex": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "luyten-726-8-a": {
       "subtypes": [
         "Flare star",
@@ -219511,6 +219687,20 @@
       ],
       "planetHosts": []
     },
+    "messier-81": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "messier-82": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "milky-way": {
       "subtypes": [],
       "known_planets": null,
@@ -219548,6 +219738,13 @@
         "**",
         "PM*"
       ],
+      "planetHosts": []
+    },
+    "musca-cloud": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "mwp-1": {
@@ -219603,6 +219800,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ngc-1569": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ngc-185": {
       "subtypes": [],
       "known_planets": null,
@@ -219646,6 +219850,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ngc-300": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ngc-3532": {
       "subtypes": [],
       "known_planets": null,
@@ -219657,6 +219868,13 @@
       "subtypes": [],
       "known_planets": null,
       "simbadId": "NGC  3603",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "ngc-55": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
       "sourceTypes": [],
       "planetHosts": []
     },
@@ -224439,6 +224657,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "reticulum-ii": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "rigel-ba": {
       "subtypes": [
         "Main-sequence"
@@ -224525,7 +224750,6 @@
     },
     "ross-19b": {
       "subtypes": [
-        "Low-mass star",
         "T-type"
       ],
       "known_planets": 0,
@@ -224780,6 +225004,20 @@
       "planetHosts": []
     },
     "sculptor-dwarf-galaxy": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "sculptor-galaxy": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "segue-1": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -225046,6 +225284,13 @@
       "planetHosts": []
     },
     "southern-crab-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "spica-nebula": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -225875,9 +226120,7 @@
       "planetHosts": []
     },
     "wise-j181006-21-101000-3": {
-      "subtypes": [
-        "Low-mass star"
-      ],
+      "subtypes": [],
       "known_planets": 0,
       "simbadId": "WISE J181006.21-101000.3",
       "sourceTypes": [
@@ -225949,6 +226192,13 @@
         "RNe",
         "X"
       ],
+      "planetHosts": []
+    },
+    "wlm": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "woh-g64": {

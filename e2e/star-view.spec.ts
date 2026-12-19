@@ -278,8 +278,7 @@ async function sceneFits(page: Page) {
     }
     for (const control of document.querySelectorAll<HTMLElement>('button, summary')) {
       if (!control.checkVisibility()) continue
-      // The selected object's name is its card toggle, with a hit area stretched over the whole identity row.
-      const bounds = (control.matches('.identity-title') ? control.closest('.identity')! : control).getBoundingClientRect()
+      const bounds = control.getBoundingClientRect()
       // Compact in-card selectors follow the WCAG 2.2 AA 24px target minimum; other controls keep 44px.
       // Spec value toggles span whole clickable rows and use the WCAG spacing exception instead.
       const minimum = control.matches('.object-type-toggle, .mass-metric-help, #object-subtypes-row > summary, #designations-row > summary') ? 0 : control.matches('.catalog-entry, #info-close') ? 36 : control.matches('.star-component, .object-section-button, .visibility-lock, .legal-notice > summary, .filter-tile-all, .filter-dropdown > summary') ? 24 : 44
@@ -2442,6 +2441,23 @@ test('the selected object header toggles the card from its name, with no buttons
     summaries.filter((summary) => summary.querySelector('button, a[href], input, select, textarea')).length)).toBe(0)
   const initial = await isOpen()
   await expect(toggle).toHaveAttribute('aria-expanded', String(initial))
+
+  const name = page.locator('#star-name')
+  if (!isMobile) {
+    const { x, y, width, height } = (await name.boundingBox())!
+    await page.mouse.move(x + 1, y + height / 2)
+    await page.mouse.down()
+    await page.mouse.move(x + width - 1, y + height / 2, { steps: 8 })
+    await page.mouse.up()
+    expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(await name.innerText())
+    expect(await isOpen()).toBe(initial)
+    await page.evaluate(() => window.getSelection()?.removeAllRanges())
+  }
+  if (isMobile) await name.tap()
+  else await name.click()
+  await expect.poll(isOpen).toBe(!initial)
+  await toggle.press('Space')
+  await expect.poll(isOpen).toBe(initial)
 
   // The swatch beside the name is part of the toggle's area.
   const swatch = (await page.locator('#selected-swatch').boundingBox())!

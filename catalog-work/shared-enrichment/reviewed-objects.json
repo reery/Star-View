@@ -4142,9 +4142,11 @@
         "pm_dec_masyr": "-86.02",
         "pm_dec_error_masyr": "",
         "radial_velocity_kms": "2.0",
-        "radial_velocity_error_kms": ""
+        "radial_velocity_error_kms": "",
+        "temperature_k": "17560",
+        "radius_solar": ""
       },
-      "notes": "Western constellation line-figure star (HIP 100751; Stellarium Pav). SIMBAD identity * alf Pav; SIMBAD compiled Johnson V=1.918; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar.",
+      "notes": "Western constellation line-figure star (HIP 100751; Stellarium Pav). SIMBAD identity * alf Pav; SIMBAD compiled Johnson V=1.918; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar. Reviewed hot-star temperature: 1995A&AS..110..553S, * alf Pav mesFe_h record 1, 17560 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The radius derived from the old evolutionary-model temperature is withheld; no component-safe replacement is adopted in this review. The McDonald et al. 2012 luminosity is kept: its fit temperature, 16637 K, lies 5 percent from the adopted value.",
       "sourceSelections": {
         "astrometryAndMotion": {
           "source": "western-constellation-stars:hip-100751",
@@ -4172,6 +4174,33 @@
             "radial_velocity_ref"
           ],
           "decision": "Retain the curated nearest-catalog coordinate/motion bundle where available; otherwise use the later Western snapshot. For the eleven reviewed stellar objects with missing CNS5 RV but an existing adopted SIMBAD RV, use the complete Western position/motion bundle to retain full-space motion. Spectroscopic binaries and composite Porrima retain the nearest-catalog RV withholding. Keep positions, velocities, reference epoch, raw measurements, uncertainties and bibliographies together. Withheld individual/system velocities remain withheld."
+        },
+        "physicalTemperatureReview": {
+          "source": "catalog-work/shared-enrichment/hot-star-temperature-review.json",
+          "recordId": "* alf Pav",
+          "fields": [
+            "temperature_k",
+            "radius_solar"
+          ],
+          "decision": "Supersede the unsuitable evolutionary-model temperature with the catalogued spectroscopic value; withhold its dependent fields unless separately supported.",
+          "adoptedFields": {
+            "temperature_k": {
+              "value": 17560,
+              "status": "measured",
+              "uncertainty": null,
+              "reference": "1995A&AS..110..553S",
+              "url": "https://ui.adsabs.harvard.edu/abs/1995A%26AS..110..553S",
+              "table": "SIMBAD mesFe_h, frozen 2026-10-05 literature snapshot",
+              "sourceRecordId": "* alf Pav:mesFe_h:1",
+              "method": "Catalogued effective temperature: the only frozen SIMBAD mesFe_h value (Gaia DR3 republications excluded)",
+              "caveat": "SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label."
+            },
+            "radius_solar": {
+              "value": null,
+              "status": "withheld",
+              "reason": "Radius was derived by Stefan-Boltzmann scaling from the rejected temperature; no independently verified replacement adopted."
+            }
+          }
         }
       }
     },
@@ -18852,6 +18881,32 @@
             "simbadQuality": "C"
           },
           "evidence": "SIMBAD mesSpT: A7V (1955ApJ...121..653S, 1959MtSOM...3....1B, 1962MtSOM...4....1B, 1969AJ.....74..375C, 1975A&AS...19...91L), A6V (1970ApJS...19..281B), A7IV (1957MNRAS.117..449D, 1961CapMi..12....1), A5 (1993yCat.3135....0C); only 1999MSS...C05....0H gives K0III. SIMBAD photometry B 4.86, V 4.69, J 4.35, K 4.252 (B-V 0.17, V-K 0.44: an early-A to F0 dwarf, not a K0 giant at B-V near 1.0). mesFe_h: 7691 K, log g 3.76, [Fe/H] -0.03 (2003A&A...398.1121E); 7925 K (2012A&A...537A.120Z). MSC 2026-06-19 hierarchy 21378-0751 gives A7V for A."
+        }
+      }
+    },
+    "2MASS J15445518+3301447": {
+      "label": "2MASS J15445518+3301447",
+      "starIds": [
+        "cns5-3876"
+      ],
+      "scope": "Exact CNS5 3876 / 2MASS J15445518+3301447 / SDSS J154455.20+330145.1 / Gaia DR3 1370790111609798144.",
+      "values": {
+        "spectral_type": ""
+      },
+      "notes": "Corrected CNS5 3876; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. SIMBAD's spectral type M16 is not a valid MK class (M subclasses end at M9.5) and is withheld; no spectral type is inferred.",
+      "sourceSelections": {
+        "spectralTypeReview": {
+          "source": "SIMBAD basic, frozen nearest-5000 snapshot (catalog-work/nearest-5000/simbad.csv); UltracoolSheet v2.1.0 (Zenodo 15802304)",
+          "recordId": "2MASS J15445518+3301447",
+          "fields": [
+            "spectral_type"
+          ],
+          "decision": "Withhold the invalid classification; do not infer a replacement.",
+          "withheldValue": {
+            "value": "M16",
+            "source": "SIMBAD sp_type"
+          },
+          "evidence": "M spectral subclasses run from M0 to M9.5, so M16 is no MK type. UltracoolSheet lists the object with only a photometric type flag (Zhang et al. 2009; Kimani-Stephens et al. 2019) and no optical or infrared spectral type."
         }
       }
     }

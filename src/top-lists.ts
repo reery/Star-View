@@ -1,4 +1,4 @@
-import { Aperture, Atom, ChevronUp, CircleDot, Cloud, Equal, EqualApproximately, Flame, Galaxy, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, Zap, createElement, type IconNode } from 'lucide'
+import { Aperture, Asterisk, Atom, ChevronUp, CircleDot, Cloud, Equal, EqualApproximately, Flame, Galaxy, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, Zap, createElement, type IconNode } from 'lucide'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
 import { formatNumber } from './format'
@@ -56,12 +56,12 @@ const lists = data.lists as TopList[]
 // Collapsed sidebar icons; lists added later fall back to the Top lists trophy.
 const listIcons: Record<string, IconNode> = {
   largest: Maximize, brightest: StarIcon, 'most-luminous': Zap, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
-  'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, 'fastest-stars': Rocket, metallicity: Atom, planets: Orbit, 'fastest-pulsars': Gauge,
+  'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, 'fastest-stars': Rocket, metallicity: Atom, oddities: Asterisk, planets: Orbit, 'fastest-pulsars': Gauge,
   nebulae: Cloud, 'black-holes': CircleDot, galaxies: Galaxy,
 }
 // Sidebar groups, like the Glossary's; lists keep this order within a group.
 export const listGroups: readonly (readonly [string, readonly string[]])[] = [
-  ['Stars', ['largest', 'largest-in-sky', 'brightest', 'most-luminous', 'hottest', 'metallicity', 'supernova']],
+  ['Stars', ['largest', 'largest-in-sky', 'brightest', 'most-luminous', 'hottest', 'metallicity', 'oddities', 'supernova']],
   ['Sun-like stars', ['solar-type', 'solar-analogs', 'solar-twins']],
   ['Motion', ['encounters', 'proper-motion', 'fastest-stars']],
   ['Near the Sun', ['nearest-kinds', 'planets']],

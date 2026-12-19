@@ -37,7 +37,7 @@ class SharedObjectTests(unittest.TestCase):
 
     def test_hot_star_corrections_replace_bad_models_and_preserve_other_fields(self):
         review = json.loads((Path(__file__).resolve().parents[2] / "catalog-work/shared-enrichment/hot-star-temperature-review.json").read_text())
-        self.assertEqual(len(review["objects"]), 72)
+        self.assertEqual(len(review["objects"]), 73)
         for key, record in review["objects"].items():
             for identifier in record["starIds"]:
                 with self.subTest(identity=key, identifier=identifier):

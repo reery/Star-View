@@ -1574,6 +1574,8 @@
       "temperature_note": "the illustrated non-LTE wind model of Lykou et al. 2023 at 2.3 kpc; their best fit spans 200,000–280,000 K",
       "luminosity_solar": 36000,
       "luminosity_note": "36,000 L_sun from the same model; their best fit spans 30,000–60,000 L_sun",
+      "magnitude_v": 15.49,
+      "magnitude_v_note": "Johnson V 15.49 ± 0.01: mean of CCD photometry from 2017–2018, Gvaramadze et al. 2019, https://arxiv.org/abs/1904.00012",
       "atmosphere_source": {
         "label": "Lykou et al. 2023",
         "url": "https://arxiv.org/abs/2208.03946"
@@ -1593,7 +1595,7 @@
         "astrometry_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211",
         "radial_velocity_ref": null
       },
-      "note": "Central star of the supernova remnant Pa 30, probably the merged remains of two white dwarfs that survived SN 1181. Its wind blows at about 15,000–16,000 km/s. Spectral type WO1 (Gvaramadze et al. 2019, https://arxiv.org/abs/1904.00012) is recorded here rather than in the spectral type field, which reads only Morgan–Keenan and white-dwarf classes. The model radius and the luminosity of Gvaramadze et al. 2019 assume the Gaia DR2 distance of 3.07 kpc and are not adopted; the radius of Lykou et al. 2023 refers to a deeper layer than their temperature, so it is not adopted either. No mass is adopted: Lykou et al. 2023 give a range of 1.0–1.65 M_sun."
+      "note": "Central star of the supernova remnant Pa 30, probably the merged remains of two white dwarfs that survived SN 1181. Its wind blows at about 15,000–16,000 km/s. If its mass exceeds the Chandrasekhar limit, it is expected to collapse into a neutron star, with a fast, faint supernova, within a few tens of thousands of years (Gvaramadze et al. 2019). Spectral type WO1 (Gvaramadze et al. 2019, https://arxiv.org/abs/1904.00012) is recorded here rather than in the spectral type field, which reads only Morgan–Keenan and white-dwarf classes. The model radius and the luminosity of Gvaramadze et al. 2019 assume the Gaia DR2 distance of 3.07 kpc and are not adopted; the radius of Lykou et al. 2023 refers to a deeper layer than their temperature, so it is not adopted either. No mass is adopted: Lykou et al. 2023 give a range of 1.0–1.65 M_sun."
     },
     "gcirs-7": {
       "id": "gcirs-7",

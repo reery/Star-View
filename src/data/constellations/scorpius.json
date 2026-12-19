@@ -21,10 +21,10 @@
         "vx_kms": -8.115607,
         "vy_kms": -16.037721,
         "vz_kms": -9.554754,
-        "temperature_k": 17232.0,
+        "temperature_k": null,
         "mass_solar": null,
-        "luminosity_solar": 3917.942330306869,
-        "radius_solar": 7.0228,
+        "luminosity_solar": null,
+        "radius_solar": null,
         "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.776571,
@@ -35,7 +35,7 @@
         "constellation": "Scorpius",
         "spectral_type": "B1V+B2:V:",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 78265; Stellarium Sco). SIMBAD identity * pi. Sco; SIMBAD compiled Johnson V=2.91; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Parallax: reviewed Gaia DR4 value, replacing 7.1 mas; distance-dependent values scaled with it.",
+        "notes": "Western constellation line-figure star (HIP 78265; Stellarium Sco). SIMBAD identity * pi. Sco; SIMBAD compiled Johnson V=2.91; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 7.1 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 78265"
         ],
@@ -327,11 +327,11 @@
         "vx_kms": -10.823385,
         "vy_kms": -12.919022,
         "vz_kms": -3.081501,
-        "temperature_k": 15348.0,
+        "temperature_k": null,
         "mass_solar": null,
-        "luminosity_solar": 3505.1022887707236,
-        "radius_solar": 8.373353,
-        "metallicity_dex": -0.3694,
+        "luminosity_solar": null,
+        "radius_solar": null,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.952095,
         "epoch": 2000.0,
@@ -340,8 +340,8 @@
         "name": "Xamidimura",
         "constellation": "Scorpius",
         "spectral_type": "B1V+B",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 82514; Stellarium Sco). SIMBAD identity * mu.01 Sco; SIMBAD compiled Johnson V=2.98; inverse Hipparcos 2007 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 82514; Stellarium Sco). SIMBAD identity * mu.01 Sco; SIMBAD compiled Johnson V=2.98; inverse Hipparcos 2007 parallax distance; absolute V uses no extinction correction.",
         "designations": [
           "HIP 82514"
         ],
@@ -380,7 +380,7 @@
         "mass_solar": null,
         "luminosity_solar": 851138.0382,
         "radius_solar": 103.0,
-        "metallicity_dex": -1.5744,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -6.255058,
         "epoch": 2000.0,
@@ -389,8 +389,8 @@
         "name": "Zeta1 Sco",
         "constellation": "Scorpius",
         "spectral_type": "B1.5Ia+",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 82671; Stellarium Sco). SIMBAD identity * zet01 Sco; SIMBAD compiled Johnson V=4.79; open-cluster parallax (NGC 6231) distance; absolute V uses no extinction correction. Reviewed physical values describe Zeta1 Scorpii (HD 152236). Exact SIMBAD * zet01 Sco / HIP 82671 / HD 152236; not the unrelated visual neighbour Zeta2 Scorpii. Clark et al. 2012 Table 4 and section 4.2: dedicated non-LTE atmosphere analysis, including reddening E(B-V)=0.66 and R_V=3.3. Supersedes the McDonald et al. 2012 zero-reddening broadband SED fit (HIP 82671: 5830 K, 7204.66 solar luminosities at 787.4 pc) and its derived radius. Adopt the internally consistent published 1.64-kpc solution (log L/Lsun=5.93, R=103 solar radii); the paper also gives a 2-kpc solution. Luminosity/radius remain at the publication distance rather than rescaled to the catalog distance. No mass, age or metallicity correction is adopted here. Physical parameters: Gaia DR3 model values for metallicity_dex.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 82671; Stellarium Sco). SIMBAD identity * zet01 Sco; SIMBAD compiled Johnson V=4.79; open-cluster parallax (NGC 6231) distance; absolute V uses no extinction correction. Reviewed physical values describe Zeta1 Scorpii (HD 152236). Exact SIMBAD * zet01 Sco / HIP 82671 / HD 152236; not the unrelated visual neighbour Zeta2 Scorpii. Clark et al. 2012 Table 4 and section 4.2: dedicated non-LTE atmosphere analysis, including reddening E(B-V)=0.66 and R_V=3.3. Supersedes the McDonald et al. 2012 zero-reddening broadband SED fit (HIP 82671: 5830 K, 7204.66 solar luminosities at 787.4 pc) and its derived radius. Adopt the internally consistent published 1.64-kpc solution (log L/Lsun=5.93, R=103 solar radii); the paper also gives a 2-kpc solution. Luminosity/radius remain at the publication distance rather than rescaled to the catalog distance. No mass, age or metallicity correction is adopted here. Physical parameters: .",
         "designations": [
           "HIP 82671"
         ],
@@ -1546,7 +1546,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

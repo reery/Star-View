@@ -168,9 +168,9 @@
         "vx_kms": -37.372622,
         "vy_kms": -17.488436,
         "vz_kms": -9.815557,
-        "temperature_k": 10400.0,
+        "temperature_k": 12485.0,
         "mass_solar": null,
-        "luminosity_solar": 1150.2182632223873,
+        "luminosity_solar": 2030.6426,
         "radius_solar": 9.641543,
         "metallicity_dex": -1.4197,
         "age_gyr": null,
@@ -182,7 +182,7 @@
         "constellation": "Gemini",
         "spectral_type": "B6IVe",
         "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 30883; Stellarium Gem). SIMBAD identity * nu. Gem; SIMBAD compiled Johnson V=4.14; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 30883; Stellarium Gem). SIMBAD identity * nu. Gem; SIMBAD compiled Johnson V=4.14; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for temperature_k, metallicity_dex, luminosity_solar, radius_solar.",
         "designations": [
           "HIP 30883"
         ],
@@ -1706,7 +1706,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

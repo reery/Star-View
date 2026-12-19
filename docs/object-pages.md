@@ -14,7 +14,7 @@ Every top list has a page at `/lists/<id>` and every constellation at `/constell
 
 1. reads the object's entry from the object-page shards (their hashes are listed in `object-page-shards.json`),
 2. fills `index.html` with the object's title, description, canonical URL and Open Graph tags (`renderObjectPage` in `src/object-page.ts`),
-3. adds a screen-reader summary with the key facts, the Info introduction and links to the other system components. It replaces the start page's summary in `index.html`, and the app removes it once the URL names another page. Summary links stay out of the tab order.
+3. adds a screen-reader summary with the key facts, the Info introduction and links to the other system components. The introduction links the objects, constellations and top lists it mentions, as the Info card does. An object in one of the 88 constellations gets breadcrumbs, Star View › constellation › object, both in the summary and as schema.org `BreadcrumbList` data. It replaces the start page's summary in `index.html`, and the app removes it once the URL names another page. Summary links stay out of the tab order.
 
 Unknown IDs, on object and Explore pages alike, return the start page with status 404. A record that the map merges into another catalog's record of the same object (for example the constellation catalog's `hip-32349` into `sirius-a`) redirects with 301, so each object has one URL. Pages not listed in the sitemap, and every page on `*.workers.dev`, are sent with `X-Robots-Tag: noindex`. The Worker sets the security headers from `worker/security-headers.ts` itself, the same values that `vite.config.ts` writes to `_headers`.
 

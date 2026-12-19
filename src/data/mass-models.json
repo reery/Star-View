@@ -4612,6 +4612,10 @@
       "source": "casagrande-2011",
       "fills_blank": true
     },
+    "cns5-1544": {
+      "value_solar": 1.02,
+      "source": "allende-prieto-1999"
+    },
     "cns5-1555": {
       "value_solar": 1.33,
       "source": "allende-prieto-1999"
@@ -12908,8 +12912,8 @@
       "fills_blank": true
     },
     "hip-32431": {
-      "value_solar": 2.91,
-      "source": "gaia-dr4-photometric",
+      "value_solar": 2.49,
+      "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
     "hip-32434": {
@@ -20924,6 +20928,11 @@
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
+    "hip-80227": {
+      "value_solar": 2.49,
+      "source": "gaia-dr4-photometric",
+      "fills_blank": true
+    },
     "hip-80247": {
       "value_solar": 2.75,
       "source": "zorec-2012",
@@ -21886,8 +21895,9 @@
       "source": "allende-prieto-1999"
     },
     "hip-85792": {
-      "value_solar": 4.37,
-      "source": "allende-prieto-1999"
+      "value_solar": 8.6,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
     },
     "hip-85822": {
       "value_solar": 2.49,
@@ -22909,10 +22919,6 @@
     },
     "hip-92040": {
       "value_solar": 1.71,
-      "source": "allende-prieto-1999"
-    },
-    "hip-92041": {
-      "value_solar": 3.67,
       "source": "allende-prieto-1999"
     },
     "hip-9207": {

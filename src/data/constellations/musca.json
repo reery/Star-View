@@ -119,7 +119,7 @@
         "vx_kms": -9.000721,
         "vy_kms": -19.841963,
         "vz_kms": -8.269679,
-        "temperature_k": 15849.0,
+        "temperature_k": 21900.0,
         "mass_solar": null,
         "luminosity_solar": 1860.5,
         "radius_solar": 5.7209,
@@ -168,10 +168,10 @@
         "vx_kms": 4.702077,
         "vy_kms": -46.050086,
         "vz_kms": -8.647407,
-        "temperature_k": 16218.0,
+        "temperature_k": 21640.0,
         "mass_solar": null,
-        "luminosity_solar": 1399.0845637659852,
-        "radius_solar": 4.737836,
+        "luminosity_solar": null,
+        "radius_solar": null,
         "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.059983,
@@ -182,7 +182,7 @@
         "constellation": "Musca",
         "spectral_type": "B2V+B3V",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 62322; Stellarium Mus). SIMBAD identity * bet Mus; Hipparcos Johnson V=3.04 (SIMBAD V unavailable); inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 62322; Stellarium Mus). SIMBAD identity * bet Mus; Hipparcos Johnson V=3.04 (SIMBAD V unavailable); inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 1995A&AS..110..553S).",
         "designations": [
           "HIP 62322"
         ],
@@ -709,7 +709,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -354,9 +354,17 @@
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
      "section": "2MASS 01365516-0647379, Ks = 8.862, M_Ks = 6.96 at the adopted distance"
+    },
+    "luminosity_solar": {
+     "value": 0.00775,
+     "source": "Gaia DR4",
+     "status": "model-derived",
+     "reference": "Gaia DR4 2478001486169801216",
+     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+     "section": "ap_rvs, lum_flame_spec"
     }
    },
-   "note": "Blank fields filled from Mann relation (2026-12-10)."
+   "note": "Blank fields filled from Gaia DR4, Mann relation (2026-12-10)."
   },
   "cns5-0409": {
    "expectedName": "EX Cet",
@@ -508,9 +516,17 @@
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
      "section": "2MASS 02314217-5432213, Ks = 9.141, M_Ks = 7.33 at the adopted distance"
+    },
+    "temperature_k": {
+     "value": 3372.0,
+     "source": "Gaia DR4",
+     "status": "model-derived",
+     "reference": "Gaia DR4 4741518520394986752",
+     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+     "section": "ap_rvs, GSP-Spec, calibrated"
     }
    },
-   "note": "Blank fields filled from Mann relation (2026-12-10)."
+   "note": "Blank fields filled from Gaia DR4, Mann relation (2026-12-10)."
   },
   "cns5-0640": {
    "expectedName": "PM J02317-5432E",
@@ -535,9 +551,17 @@
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
      "section": "2MASS 02314328-5432248, Ks = 9.108, M_Ks = 7.30 at the adopted distance"
+    },
+    "temperature_k": {
+     "value": 3362.0,
+     "source": "Gaia DR4",
+     "status": "model-derived",
+     "reference": "Gaia DR4 4741518516098734592",
+     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+     "section": "ap_rvs, GSP-Spec, calibrated"
     }
    },
-   "note": "Blank fields filled from Mann relation (2026-12-10)."
+   "note": "Blank fields filled from Gaia DR4, Mann relation (2026-12-10)."
   },
   "cns5-0664": {
    "expectedName": "G 74-34B",
@@ -2011,6 +2035,33 @@
    },
    "note": "Blank fields filled from Gaia DR4 (2026-12-10)."
   },
+  "cns5-2262": {
+   "expectedName": "BD-08 2582B",
+   "systemId": "cns5-gj-334",
+   "component": "B",
+   "gaiaDr3Id": "5743705398968422400",
+   "fields": {
+    "mass_solar": {
+     "value": 0.12,
+     "source": "Mann relation",
+     "uncertainty": 0.0025,
+     "status": "empirical-relation",
+     "reference": "2019ApJ...871...63M",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
+     "section": "2MASS 09064481-0848256, Ks = 9.758, M_Ks = 8.95 at the adopted distance"
+    },
+    "radius_solar": {
+     "value": 0.147,
+     "source": "Mann relation",
+     "uncertainty": 0.0043,
+     "status": "empirical-relation",
+     "reference": "2015ApJ...804...64M",
+     "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
+     "section": "2MASS 09064481-0848256, Ks = 9.758, M_Ks = 8.95 at the adopted distance"
+    }
+   },
+   "note": "Blank fields filled from Mann relation (2026-12-10)."
+  },
   "cns5-2279": {
    "expectedName": "Sigma2 UMa B",
    "systemId": "cns5-gj-335",
@@ -3458,6 +3509,23 @@
      "reference": "Gaia DR4 1618370615167692544",
      "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
      "section": "ap_rvs, GSP-Spec, calibrated; a neighbour lies in the window, both DR4 methods agree within 5 percent"
+    }
+   },
+   "note": "Blank fields filled from Gaia DR4 (2026-12-10)."
+  },
+  "cns5-3635": {
+   "expectedName": "Wolf 1501",
+   "systemId": "cns5-gj-12118",
+   "component": "A",
+   "gaiaDr3Id": "6285679964774140928",
+   "fields": {
+    "temperature_k": {
+     "value": 3361.0,
+     "source": "Gaia DR4",
+     "status": "model-derived",
+     "reference": "Gaia DR4 6285679964774140928",
+     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_rvs.html",
+     "section": "ap_rvs, GSP-Spec, calibrated"
     }
    },
    "note": "Blank fields filled from Gaia DR4 (2026-12-10)."
@@ -17637,7 +17705,7 @@
   {
    "source": "Gaia DR4",
    "field": "luminosity_solar",
-   "components": 23
+   "components": 24
   },
   {
    "source": "Gaia DR4",
@@ -17652,7 +17720,7 @@
   {
    "source": "Gaia DR4",
    "field": "temperature_k",
-   "components": 96
+   "components": 99
   },
   {
    "source": "Gaia DR4 V",
@@ -17692,12 +17760,12 @@
   {
    "source": "Mann relation",
    "field": "mass_solar",
-   "components": 76
+   "components": 77
   },
   {
    "source": "Mann relation",
    "field": "radius_solar",
-   "components": 36
+   "components": 37
   },
   {
    "source": "SB9 velocities with an inclination",
@@ -17731,13 +17799,13 @@
    "source": "Gaia DR4",
    "field": "luminosity_solar",
    "reason": "DR4 temperature differs from the adopted one",
-   "components": 3
+   "components": 2
   },
   {
    "source": "Gaia DR4",
    "field": "luminosity_solar",
    "reason": "bright neighbour in the spectrum window",
-   "components": 175
+   "components": 177
   },
   {
    "source": "Gaia DR4",
@@ -17749,7 +17817,7 @@
    "source": "Gaia DR4",
    "field": "luminosity_solar",
    "reason": "no reliable DR4 temperature",
-   "components": 57
+   "components": 61
   },
   {
    "source": "Gaia DR4",
@@ -17791,7 +17859,7 @@
    "source": "Gaia DR4",
    "field": "metallicity_dex",
    "reason": "outside 4,000-7,000 K",
-   "components": 68
+   "components": 70
   },
   {
    "source": "Gaia DR4",
@@ -17809,7 +17877,7 @@
    "source": "Gaia DR4",
    "field": "radius_solar",
    "reason": "bright neighbour in the spectrum window",
-   "components": 174
+   "components": 175
   },
   {
    "source": "Gaia DR4",
@@ -17821,7 +17889,7 @@
    "source": "Gaia DR4",
    "field": "radius_solar",
    "reason": "no reliable DR4 temperature",
-   "components": 47
+   "components": 50
   },
   {
    "source": "Gaia DR4",
@@ -17851,7 +17919,7 @@
    "source": "Gaia DR4",
    "field": "temperature_k",
    "reason": "no reliable DR4 temperature",
-   "components": 237
+   "components": 241
   },
   {
    "source": "Gaia DR4",
@@ -17875,7 +17943,7 @@
    "source": "Gaia DR4 V",
    "field": "apparent_mag",
    "reason": "bright neighbour in the spectrum window",
-   "components": 126
+   "components": 127
   },
   {
    "source": "Gaia DR4 V",
@@ -17887,7 +17955,7 @@
    "source": "Gaia DR4 V",
    "field": "apparent_mag",
    "reason": "colour outside the calibrated range",
-   "components": 41
+   "components": 50
   },
   {
    "source": "Gaia DR4 V",
@@ -17935,7 +18003,7 @@
    "source": "Gaia DR4 model mass",
    "field": "mass_solar",
    "reason": "light shared with a companion",
-   "components": 453
+   "components": 452
   },
   {
    "source": "Gaia DR4 model mass",
@@ -18097,7 +18165,7 @@
    "source": "Mann relation",
    "field": "mass_solar",
    "reason": "neighbour blended in 2MASS",
-   "components": 161
+   "components": 163
   },
   {
    "source": "Mann relation",
@@ -18139,7 +18207,7 @@
    "source": "Mann relation",
    "field": "radius_solar",
    "reason": "neighbour blended in 2MASS",
-   "components": 121
+   "components": 122
   },
   {
    "source": "Mann relation",
@@ -18236,6 +18304,12 @@
    "field": "temperature_k",
    "reason": "light shared with a companion",
    "components": 6
+  },
+  {
+   "source": "SIMBAD component",
+   "field": "temperature_k",
+   "reason": "retired by an earlier review",
+   "components": 4
   }
  ],
  "withheldPairs": [

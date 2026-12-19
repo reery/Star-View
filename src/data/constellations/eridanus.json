@@ -121,7 +121,7 @@
         "vz_kms": -0.793164,
         "temperature_k": 12882.0,
         "mass_solar": null,
-        "luminosity_solar": 244.31174129993462,
+        "luminosity_solar": 119.68707,
         "radius_solar": 2.3988329190194904,
         "metallicity_dex": -0.2009,
         "age_gyr": null,
@@ -133,7 +133,7 @@
         "constellation": "Eridanus",
         "spectral_type": "B8IV",
         "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 10602; Stellarium Eri). SIMBAD identity * phi Eri; SIMBAD compiled Johnson V=3.57; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex.",
+        "notes": "Western constellation line-figure star (HIP 10602; Stellarium Eri). SIMBAD identity * phi Eri; SIMBAD compiled Johnson V=3.57; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for metallicity_dex, luminosity_solar.",
         "designations": [
           "HIP 10602"
         ],
@@ -3157,7 +3157,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -1,7 +1,7 @@
 import { formatOrbitalDistance, type KnownPlanet, type PlanetarySystem } from './planetary-systems'
 import { smallBodies } from './small-body-properties'
 import { svgNode as svgElement } from './spectral-chart'
-import type { StarColorMode } from './astronomy'
+import { starDisplayColor, type StarColorMode } from './astronomy'
 import type { StarSystem } from './star-systems'
 import type { BinaryPair } from './stellar-orbits'
 import { renderStellarSystem } from './stellar-system-card'
@@ -10,10 +10,11 @@ import type { Star } from './catalog-model'
 import { habitableZoneForStar, type HabitableZone } from './habitable-zone'
 
 const renderedSystems = new WeakMap<HTMLElement, string>()
-const habitableZoneVisibility = new WeakMap<HTMLElement, { hostStarId: string; visible: boolean }>()
+// Hosts whose habitable zone is shown; a host's zone starts hidden.
+const habitableZoneVisibility = new WeakMap<HTMLElement, Set<string>>()
 const diagramUpdates = new WeakMap<HTMLElement, (selectedId: string | null) => void>()
 
-function orbitalDiagram(system: PlanetarySystem, stellarCount: number, zone: HabitableZone | null = null, selectedId: string | null = null): SVGSVGElement {
+function orbitalDiagram(system: PlanetarySystem, hostColor: string, zone: HabitableZone | null = null, selectedId: string | null = null): SVGSVGElement {
   const selectedBody = system.hostStarId === 'sun' ? smallBodies.find((body) => body.id === selectedId) : undefined
   const displayed = selectedBody ? [...system.planets, selectedBody] : system.planets
   const positioned = displayed.filter((planet) => planet.semiMajorAxisAu !== null && planet.semiMajorAxisAu > 0 && !('distanceLimit' in planet && planet.distanceLimit))
@@ -63,18 +64,17 @@ function orbitalDiagram(system: PlanetarySystem, stellarCount: number, zone: Hab
     body.append(marker)
     bodies.append(body)
   })
-  const glow = svgElement('radialGradient', { id: 'system-star-glow' })
-  glow.append(svgElement('stop', { offset: 0, 'stop-color': 'var(--selected-star-color)', 'stop-opacity': 0.6 }),
-    svgElement('stop', { offset: 1, 'stop-color': 'var(--selected-star-color)', 'stop-opacity': 0 }))
+  const glowId = `system-star-glow-${system.hostStarId}`
+  const glow = svgElement('radialGradient', { id: glowId })
+  glow.append(svgElement('stop', { offset: 0, 'stop-color': hostColor, 'stop-opacity': 0.6 }),
+    svgElement('stop', { offset: 1, 'stop-color': hostColor, 'stop-opacity': 0 }))
   const definitions = svgElement('defs', {})
   definitions.append(glow)
   const star = svgElement('g', {})
-  star.append(svgElement('circle', { cx: sunX, cy: centerY, r: 20, fill: 'url(#system-star-glow)' }),
-    svgElement('circle', { cx: sunX, cy: centerY, r: 6, fill: 'var(--selected-star-color)' }),
+  star.append(svgElement('circle', { cx: sunX, cy: centerY, r: 20, fill: `url(#${glowId})` }),
+    svgElement('circle', { cx: sunX, cy: centerY, r: 6, fill: hostColor }),
     svgElement('circle', { cx: sunX, cy: centerY, r: 3, fill: '#fff8ed' }))
-  const sunLabel = svgElement('text', { x: 8, y: 86, 'text-anchor': 'start', class: 'planet-diagram-label' }, system.name)
   svg.append(definitions, habitableZone, orbits, star, bodies)
-  if (stellarCount > 1) svg.append(sunLabel)
   return svg
 }
 
@@ -121,79 +121,109 @@ function planetList(planets: readonly KnownPlanet[], hostName: string, onPlanetS
   return list
 }
 
-export function renderSystemCard(container: HTMLElement, planets: PlanetarySystem | undefined, system: StarSystem | undefined,
-  selectedStar: Star, colorMode: StarColorMode, onPlanetSelect: (planetId: string) => void, onOrbitTool: (pair: BinaryPair) => void): void {
+export function renderSystemCard(container: HTMLElement, planetSystems: readonly PlanetarySystem[], system: StarSystem | undefined,
+  selectedStar: Star, colorMode: StarColorMode, onPlanetSelect: (planetId: string) => void, onOrbitTool: (pair: BinaryPair) => void,
+  onStarSelect: (starId: string) => void): void {
   const selectedId = selectedStar.id
   const stellarCount = system?.components.length ?? 1
-  const key = `${planets?.hostStarId ?? ''}:${system?.components.map(({ star }) => star.id).join('|') ?? ''}:${selectedId}:${colorMode}:${selectedStar.luminosity_solar}:${selectedStar.temperature_k}`
+  const key = `${planetSystems.map(({ hostStarId }) => hostStarId).join('|')}:${system?.components.map(({ star }) => star.id).join('|') ?? ''}:${selectedId}:${colorMode}:${selectedStar.luminosity_solar}:${selectedStar.temperature_k}`
   if (renderedSystems.get(container) === key && container.childElementCount > 0) return
-  diagramUpdates.delete(container)
+  const zonesVisible = habitableZoneVisibility.get(container) ?? new Set<string>()
+  for (const hostId of zonesVisible) if (!planetSystems.some(({ hostStarId }) => hostStarId === hostId)) zonesVisible.delete(hostId)
+  habitableZoneVisibility.set(container, zonesVisible)
+  const updates: ((selectedPlanet: string | null) => void)[] = []
+  diagramUpdates.set(container, (selectedPlanet) => { for (const update of updates) update(selectedPlanet) })
   const content: HTMLElement[] = []
-  if (planets?.planets.length) {
+  const hosts = planetSystems.filter(({ planets }) => planets.length)
+  if (hosts.length) {
     const section = document.createElement('section')
     const heading = document.createElement('h3')
     heading.className = 'card-subgroup-heading stellar-system-heading'
     heading.id = 'system-planets-heading'
-    heading.textContent = `${planets.planets.length} known ${planets.planets.length === 1 ? 'planet' : 'planets'}`
+    const total = hosts.reduce((count, { planets }) => count + planets.length, 0)
+    heading.textContent = `${total} known ${total === 1 ? 'planet' : 'planets'}`
     heading.prepend(createElement(Earth, { class: 'system-heading-icon', width: 18, height: 18, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
     section.setAttribute('aria-labelledby', heading.id)
-    const figure = document.createElement('figure')
-    figure.id = 'planet-system-figure'
-    figure.className = 'planet-system-figure'
-    figure.hidden = !planets.planets.some((planet) => planet.semiMajorAxisAu !== null && planet.semiMajorAxisAu > 0 && !planet.distanceLimit)
-    const zone = selectedId === planets.hostStarId ? habitableZoneForStar(selectedStar) : null
-    const state = habitableZoneVisibility.get(container)
-    let zoneVisible = Boolean(zone && state?.hostStarId === planets.hostStarId && state.visible)
-    const zoneToggle = document.createElement('button')
-    zoneToggle.id = 'habitable-zone-toggle'
-    zoneToggle.type = 'button'
-    zoneToggle.className = 'panel-lock stellar-header-control stellar-orbit-view-toggle habitable-zone-toggle'
-    zoneToggle.disabled = !zone || figure.hidden
-    zoneToggle.setAttribute('aria-label', 'Habitable zone')
-    zoneToggle.setAttribute('aria-controls', figure.id)
-    zoneToggle.append(createElement(Leaf, { width: 18, height: 18, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
-    function updateDiagram(resetSelection = false): void {
-      zoneToggle.setAttribute('aria-pressed', String(zoneVisible))
-      zoneToggle.title = zoneToggle.disabled
-        ? 'Habitable zone unavailable · Requires orbital distances, host luminosity and temperature within 2600–7200 K'
-        : `${zoneVisible ? 'Hide' : 'Show'} habitable zone · ${zone!.innerAu.toPrecision(3)}–${zone!.outerAu.toPrecision(3)} AU · Kopparapu (2014), conservative, 1 Earth mass, host star only`
-      const selectedPlanet = resetSelection ? null : container.querySelector<HTMLElement>('.planet-row:has(button[aria-pressed="true"])')?.dataset.planetId ?? null
-      const openPlanet = container.querySelector<HTMLElement>('.planet-row:has(button[aria-expanded="true"])')?.dataset.planetId ?? null
-      highlightSystemPlanet(container, selectedPlanet, openPlanet)
-    }
-    diagramUpdates.set(container, (selectedPlanet) => {
-      figure.replaceChildren(orbitalDiagram(planets, stellarCount, zoneVisible ? zone : null, selectedPlanet))
-    })
-    zoneToggle.addEventListener('click', () => {
-      zoneVisible = !zoneVisible
-      habitableZoneVisibility.set(container, { hostStarId: planets.hostStarId, visible: zoneVisible })
-      updateDiagram()
-    })
-    updateDiagram(true)
-    heading.append(zoneToggle)
-    const list = planetList(planets.planets, planets.name, onPlanetSelect)
-    list.title = planets.source.note
-    section.append(heading, figure, list)
-    if (planets.hostStarId === 'sun') {
-      for (const [group, label] of [['asteroid-belt', 'Asteroid belt'], ['dwarf-planets', 'Dwarf planets']] as const) {
-        const disclosure = document.createElement('details')
-        disclosure.className = 'designation-details system-body-group'
-        disclosure.dataset.bodyGroup = group
-        const summary = document.createElement('summary')
-        summary.textContent = label
-        const bodies = planetList(smallBodies.filter((body) => body.group === group).sort((a, b) => a.semiMajorAxisAu - b.semiMajorAxisAu), planets.name, onPlanetSelect)
-        bodies.title = 'JPL osculating heliocentric orbital semi-major axes; epochs and provenance in each object’s Specs. Not current distances.'
-        disclosure.append(summary, bodies)
-        section.append(disclosure)
+    section.append(heading)
+    // In a multiple system every component's planets show, the selected star's first, each under
+    // its host's own heading with that component's name, as in the card's star list.
+    hosts.forEach((hostSystem, index) => {
+      const hostStar = hostSystem.hostStarId === selectedId ? selectedStar : system?.components.find(({ star }) => star.id === hostSystem.hostStarId)?.star
+      const planets = stellarCount > 1 && hostStar ? { ...hostSystem, name: hostStar.name } : hostSystem
+      const suffix = index ? `-${index + 1}` : ''
+      const figure = document.createElement('figure')
+      figure.id = `planet-system-figure${suffix}`
+      figure.className = 'planet-system-figure'
+      figure.hidden = !planets.planets.some((planet) => planet.semiMajorAxisAu !== null && planet.semiMajorAxisAu > 0 && !planet.distanceLimit)
+      const zone = hostStar ? habitableZoneForStar(hostStar) : null
+      const hostColor = hostStar ? starDisplayColor(hostStar, colorMode).getStyle() : 'var(--selected-star-color)'
+      const zoneToggle = document.createElement('button')
+      zoneToggle.id = `habitable-zone-toggle${suffix}`
+      zoneToggle.type = 'button'
+      zoneToggle.className = 'panel-lock stellar-header-control habitable-zone-toggle'
+      zoneToggle.disabled = !zone || figure.hidden
+      zoneToggle.setAttribute('aria-label', planets.hostStarId === selectedId ? 'Habitable zone' : `Habitable zone of ${planets.name}`)
+      zoneToggle.setAttribute('aria-controls', figure.id)
+      zoneToggle.append(createElement(Leaf, { width: 18, height: 18, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
+      function updateZoneToggle(): void {
+        const zoneVisible = Boolean(zone && zonesVisible.has(planets.hostStarId))
+        zoneToggle.setAttribute('aria-pressed', String(zoneVisible))
+        zoneToggle.title = zoneToggle.disabled
+          ? 'Habitable zone unavailable · Requires orbital distances, host luminosity and temperature within 2600–7200 K'
+          : `${zoneVisible ? 'Hide' : 'Show'} habitable zone · ${zone!.innerAu.toPrecision(3)}–${zone!.outerAu.toPrecision(3)} AU · Kopparapu (2014), conservative, 1 Earth mass, host star only`
       }
-    }
+      updates.push((selectedPlanet) => {
+        figure.replaceChildren(orbitalDiagram(planets, hostColor, zone && zonesVisible.has(planets.hostStarId) ? zone : null, selectedPlanet))
+      })
+      zoneToggle.addEventListener('click', () => {
+        if (!zonesVisible.delete(planets.hostStarId)) zonesVisible.add(planets.hostStarId)
+        updateZoneToggle()
+        const selectedPlanet = container.querySelector<HTMLElement>('.planet-row:has(button[aria-pressed="true"])')?.dataset.planetId ?? null
+        const openPlanet = container.querySelector<HTMLElement>('.planet-row:has(button[aria-expanded="true"])')?.dataset.planetId ?? null
+        highlightSystemPlanet(container, selectedPlanet, openPlanet)
+      })
+      updateZoneToggle()
+      if (stellarCount > 1) {
+        const hostHeading = document.createElement('div')
+        hostHeading.className = 'card-subgroup-heading stellar-orbit-heading planet-host-heading'
+        const hostTitle = document.createElement('h3')
+        hostTitle.textContent = `${planets.planets.length} around `
+        if (planets.hostStarId === selectedId) hostTitle.append(planets.name)
+        else {
+          const hostLink = Object.assign(document.createElement('button'), { type: 'button', className: 'constellation-info-link', textContent: planets.name, title: `Select ${planets.name}` })
+          hostLink.addEventListener('click', () => onStarSelect(planets.hostStarId))
+          hostTitle.append(hostLink)
+        }
+        const controls = document.createElement('div')
+        controls.className = 'stellar-orbit-controls'
+        controls.append(zoneToggle)
+        hostHeading.append(hostTitle, controls)
+        section.append(hostHeading)
+      } else {
+        zoneToggle.classList.add('stellar-orbit-view-toggle')
+        heading.append(zoneToggle)
+      }
+      const list = planetList(planets.planets, planets.name, onPlanetSelect)
+      list.title = planets.source.note
+      section.append(figure, list)
+      if (planets.hostStarId === 'sun') {
+        for (const [group, label] of [['asteroid-belt', 'Asteroid belt'], ['dwarf-planets', 'Dwarf planets']] as const) {
+          const disclosure = document.createElement('details')
+          disclosure.className = 'designation-details system-body-group'
+          disclosure.dataset.bodyGroup = group
+          const summary = document.createElement('summary')
+          summary.textContent = label
+          const bodies = planetList(smallBodies.filter((body) => body.group === group).sort((a, b) => a.semiMajorAxisAu - b.semiMajorAxisAu), planets.name, onPlanetSelect)
+          bodies.title = 'JPL osculating heliocentric orbital semi-major axes; epochs and provenance in each object’s Specs. Not current distances.'
+          disclosure.append(summary, bodies)
+          section.append(disclosure)
+        }
+      }
+    })
     content.push(section)
   }
   if (system) content.push(renderStellarSystem(system, selectedId, colorMode, onOrbitTool))
   container.replaceChildren(...content)
-  if (!planets?.planets.length) habitableZoneVisibility.delete(container)
-  else if (habitableZoneVisibility.get(container)?.hostStarId !== planets.hostStarId) {
-    habitableZoneVisibility.set(container, { hostStarId: planets.hostStarId, visible: false })
-  }
+  highlightSystemPlanet(container, null)
   renderedSystems.set(container, key)
 }

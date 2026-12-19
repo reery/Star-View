@@ -21,9 +21,9 @@
         "vx_kms": -19.797585,
         "vy_kms": -7.466001,
         "vz_kms": -9.222735,
-        "temperature_k": 16260.0,
+        "temperature_k": 13750.0,
         "mass_solar": null,
-        "luminosity_solar": 2335.3401917130727,
+        "luminosity_solar": 1910.558,
         "radius_solar": 7.7052927,
         "metallicity_dex": 0.41,
         "age_gyr": null,
@@ -35,7 +35,7 @@
         "constellation": "Sculptor",
         "spectral_type": "B7IIIp",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 4577; Stellarium Scl). SIMBAD identity * alf Scl; SIMBAD compiled Johnson V=4.27; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2014A&A...562A.128S).",
+        "notes": "Western constellation line-figure star (HIP 4577; Stellarium Scl). SIMBAD identity * alf Scl; SIMBAD compiled Johnson V=4.27; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for temperature_k, luminosity_solar, radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2014A&A...562A.128S).",
         "designations": [
           "HIP 4577"
         ],
@@ -708,7 +708,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

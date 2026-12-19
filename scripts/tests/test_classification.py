@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from catalog_sources.classification import contradicted, gcvs_contradicted, gcvs_labels, spectral_labels
+from catalog_sources.classification import contradicted, contradicted_dwarf_class, gcvs_contradicted, gcvs_labels, simbad_brown_dwarf, spectral_labels
 
 
 class SpectralSubtypeTests(unittest.TestCase):
@@ -75,6 +75,40 @@ class ContradictedSubtypeTests(unittest.TestCase):
         self.assertTrue(gcvs_contradicted("Cataclysmic variable", *gcvs_labels("RS")))
         self.assertFalse(gcvs_contradicted("Cataclysmic variable", *gcvs_labels("RS:")))
         self.assertFalse(gcvs_contradicted("Cataclysmic variable", *gcvs_labels("UGSS")))
+
+
+class ContradictedDwarfClassTests(unittest.TestCase):
+    def test_dwarf_class_of_a_giant_is_withheld(self):
+        # HD 148513 (K3V) at absolute V -0.24; HD 216595's uncertain K2V:.
+        self.assertEqual(contradicted_dwarf_class("K3V", -0.24), ("K3", 6.5))
+        self.assertEqual(contradicted_dwarf_class("K2V:", -2.51)[0], "K2")
+
+    def test_dwarfs_near_the_sequence_and_faint_stars_keep_their_class(self):
+        self.assertIsNone(contradicted_dwarf_class("B9Ve", -2.09))  # Phact: a Be star, 2.6 mag above the mean sequence
+        self.assertIsNone(contradicted_dwarf_class("M5V", 10.8))  # far too faint for a giant
+        self.assertIsNone(contradicted_dwarf_class("K0IV", 1.0))
+
+
+class SimbadBrownDwarfTests(unittest.TestCase):
+    def test_low_mass_stars_earlier_than_m7_are_stars(self):
+        for spectrum in ("M1.5V", "dM5.0", "M6.5V", "sdM6", "d/sdM2", "G6.5V"):
+            self.assertFalse(simbad_brown_dwarf("LM*", spectrum), spectrum)
+
+    def test_late_or_unclassified_low_mass_objects_stay_brown_dwarfs(self):
+        for spectrum in ("M7.5V", "M9.5Ve", "d/sdM7", "L2", "", None):
+            self.assertTrue(simbad_brown_dwarf("LM*", spectrum), spectrum)
+        self.assertTrue(simbad_brown_dwarf("LM*", "M9.5Ve", "LP  944-20"))
+        self.assertTrue(simbad_brown_dwarf("BD*", "M3V"))
+        self.assertFalse(simbad_brown_dwarf("**", "M9"))
+
+    def test_ultracoolsheet_field_dwarfs_are_stars(self):
+        self.assertFalse(simbad_brown_dwarf("LM*", "M7.5e", "TRAPPIST-1"))
+
+    def test_t_and_y_dwarfs_are_no_low_mass_stars(self):
+        brown_dwarf = {"type": "brown_dwarf", "spectral_type": "T9.5"}
+        self.assertTrue(contradicted("Low-mass star", brown_dwarf))
+        self.assertTrue(contradicted("Low-mass star", {"type": "brown_dwarf", "spectral_type": None}, "WISE J062842.71-805725.0"))
+        self.assertFalse(contradicted("Low-mass star", {"type": "brown_dwarf", "spectral_type": "M8"}))
 
 
 if __name__ == "__main__":

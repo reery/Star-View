@@ -486,10 +486,10 @@
         "vx_kms": -26.606352,
         "vy_kms": -11.739187,
         "vz_kms": -9.55341,
-        "temperature_k": 20001.0,
+        "temperature_k": null,
         "mass_solar": null,
-        "luminosity_solar": 28433.369634482617,
-        "radius_solar": 14.043113,
+        "luminosity_solar": null,
+        "radius_solar": null,
         "metallicity_dex": 0.01,
         "age_gyr": null,
         "absolute_mag": -4.331879,
@@ -500,7 +500,7 @@
         "constellation": "Orion",
         "spectral_type": "O8IIIf+B0.5V",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 26207; Stellarium Ori). SIMBAD identity * lam Ori; SIMBAD compiled Johnson V=3.66; bound-companion parallax (lambda Ori B) distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...530A..19B).",
+        "notes": "Western constellation line-figure star (HIP 26207; Stellarium Ori). SIMBAD identity * lam Ori; SIMBAD compiled Johnson V=3.66; bound-companion parallax (lambda Ori B) distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...530A..19B).",
         "designations": [
           "HIP 26207"
         ],
@@ -940,11 +940,11 @@
         "vx_kms": -13.217434,
         "vy_kms": -22.937911,
         "vz_kms": -9.611621,
-        "temperature_k": 15476.0,
+        "temperature_k": null,
         "mass_solar": null,
-        "luminosity_solar": 1885.0148395316255,
-        "radius_solar": 6.5976057,
-        "metallicity_dex": 0.7887,
+        "luminosity_solar": null,
+        "radius_solar": null,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.200741,
         "epoch": 2000.0,
@@ -953,8 +953,8 @@
         "name": "Xi Ori",
         "constellation": "Orion",
         "spectral_type": "B3IV",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 29426; Stellarium Ori). SIMBAD identity * ksi Ori; SIMBAD compiled Johnson V=4.48; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 29426; Stellarium Ori). SIMBAD identity * ksi Ori; SIMBAD compiled Johnson V=4.48; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
         "designations": [
           "HIP 29426"
         ],
@@ -1899,7 +1899,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

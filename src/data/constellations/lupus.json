@@ -72,9 +72,9 @@
         "vz_kms": -6.087679,
         "temperature_k": 14791.0,
         "mass_solar": null,
-        "luminosity_solar": 439.90705613425735,
+        "luminosity_solar": 472.808046,
         "radius_solar": 3.311311214825911,
-        "metallicity_dex": 0.7957,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -1.083932,
         "epoch": 2000.0,
@@ -83,8 +83,8 @@
         "name": "Rho Lup",
         "constellation": "Lupus",
         "spectral_type": "B3/4V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 71536; Stellarium Lup). SIMBAD identity * rho Lup; SIMBAD compiled Johnson V=4.05; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 71536; Stellarium Lup). SIMBAD identity * rho Lup; SIMBAD compiled Johnson V=4.05; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Stefan-Boltzmann scaling for luminosity_solar.",
         "designations": [
           "HIP 71536"
         ],
@@ -180,7 +180,7 @@
         "vx_kms": -13.509607,
         "vy_kms": -24.808476,
         "vz_kms": -9.460691,
-        "temperature_k": 15722.0,
+        "temperature_k": 24090.0,
         "mass_solar": null,
         "luminosity_solar": 2916.89,
         "radius_solar": 7.2794,
@@ -545,7 +545,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": 0.2943,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.187103,
         "epoch": 2000.0,
@@ -554,7 +554,7 @@
         "name": "Eta Lup",
         "constellation": "Lupus",
         "spectral_type": "B2.5IV",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 78384; Stellarium Lup). SIMBAD identity * eta Lup; SIMBAD compiled Johnson V=3.41; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Reviewed hot-star temperature: 1995A&AS..110..553S, * eta Lup mesFe_h record 1, 21490 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 78384"
@@ -1273,7 +1273,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "27219bceddab902323f5f691539c5581285514f97df633b986ec14997e01263a"
+      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

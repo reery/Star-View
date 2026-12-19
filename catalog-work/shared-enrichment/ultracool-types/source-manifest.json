@@ -1,0 +1,39 @@
+{
+  "dataset": "UltracoolSheet v2.1.0, Zenodo record 15802304 (2025-07-03)",
+  "files": {
+    "ucs-fundamental.csv": {
+      "columns": [
+        "name",
+        "age_category",
+        "evo_model_name",
+        "mass_evo",
+        "mass_evo_err"
+      ],
+      "original": "UltracoolSheet - FundamentalProperties.csv",
+      "originalSha256": "06c0e0940d114395d6c36ac8969c658c2a1a2695862ba5619ee3870d457bfed8",
+      "sha256": "87f69d4a3c56b5731b4e21d2ebc429ab69b481be02fb923214e06116c254d0a5"
+    },
+    "ucs-main.csv": {
+      "columns": [
+        "name",
+        "name_simbadable",
+        "name_simbad",
+        "designation_2mass",
+        "identifiers_simbad",
+        "literature_flag",
+        "spt_opt",
+        "ref_spt_opt",
+        "spt_ir",
+        "ref_spt_ir",
+        "age_category",
+        "age_category_justification",
+        "youth_evidence"
+      ],
+      "original": "UltracoolSheet - Main.csv",
+      "originalSha256": "2307303072ebf729be6e7af6ec67c0a9feed6c2ab6f0adb35444bfab5724a184",
+      "sha256": "7b27707a1693902cd56ff0e9676d73812f2991ab9920dafc32595b0e5cb26cb7"
+    }
+  },
+  "record": "https://zenodo.org/records/15802304",
+  "selection": "Rows sharing an exact identifier with a SIMBAD LM* row from M7 on in the frozen nearest-1000, nearest-5000 and companion snapshots; listed columns only."
+}
