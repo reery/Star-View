@@ -47,15 +47,25 @@ function contentSecurityPolicy(): Plugin {
   }
 }
 
-// Stamps the Info card with the package version and the UTC date of the build (or dev server start).
-function buildDate(): Plugin {
+// The Info card links to the repository license and shows the package version and UTC build date.
+function projectInfo(): Plugin {
+  const license = readFileSync(new URL('./LICENSE', import.meta.url), 'utf8')
   const now = new Date()
   const iso = now.toISOString().slice(0, 10)
   const label = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(now)
   const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }
   const appVersion = `v${version}`
   return {
-    name: 'star-view-build-date',
+    name: 'star-view-project-info',
+    configureServer(server) {
+      server.middlewares.use('/LICENSE.txt', (_, response) => {
+        response.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        response.end(license)
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'LICENSE.txt', source: license })
+    },
     transformIndexHtml: {
       order: 'pre',
       handler: (html) => html.replaceAll('%BUILD_DATE_ISO%', iso).replaceAll('%BUILD_DATE%', label).replaceAll('%APP_VERSION%', appVersion),
@@ -292,7 +302,7 @@ function brotliAssets(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [contentSecurityPolicy(), buildDate(), imprint(loadEnv(mode, process.cwd(), 'IMPRINT_')), preloadMainChunks(), dataShardFiles(), explorePages(), cloudflareAssetConfig(), brotliAssets()],
+  plugins: [contentSecurityPolicy(), projectInfo(), imprint(loadEnv(mode, process.cwd(), 'IMPRINT_')), preloadMainChunks(), dataShardFiles(), explorePages(), cloudflareAssetConfig(), brotliAssets()],
   // Keep a manual-refresh option for long inspection sessions in Safari.
   server: {
     ...(mode === 'manual' ? { hmr: false } : {}),

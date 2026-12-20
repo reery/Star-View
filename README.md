@@ -88,4 +88,8 @@ Positions are a fixed J2000 snapshot in a Sun-centered, Galactic-aligned frame. 
 
 ## License
 
-See [LICENSE](LICENSE).
+Copyright © 2026 Slavko Stanic.
+
+Star View is free software licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). It is distributed without any warranty.
+
+Third-party software, images and catalog data retain their own terms. See the credits in [src/assets](src/assets) and the [catalog sourcing guide](docs/catalog-sourcing.md) before reusing them. Some images are restricted to noncommercial use.
