@@ -2090,6 +2090,8 @@ async function toggleMassCard(): Promise<void> {
 
 let distanceReference: 'selected' | 'origin' | 'neighborhood' | 'sun' = 'origin'
 let distanceYears = 0
+// Sun-relative space velocity is measured from the local standard of rest while this is on.
+let distanceLsr = false
 // The facts don't change with the timeline, so they render only when their inputs do.
 let distanceFactsKey = ''
 let distanceCardModule: typeof import('./distance-comparison') | undefined
@@ -2133,10 +2135,10 @@ function renderDistanceCard(star: Star): void {
   for (const object of measured) {
     if (!starDetailsLoaded(object)) void loadStarDetails(object).then(refreshDistanceCard, (error: unknown) => console.error('Could not load source details.', error))
   }
-  const factsKey = [star.id, other?.id, reference.id, distanceUnit, starColorMode, ...measured.map(starDetailsLoaded)].join('|')
+  const factsKey = [star.id, other?.id, reference.id, distanceUnit, starColorMode, distanceLsr, ...measured.map(starDetailsLoaded)].join('|')
   if (factsKey !== distanceFactsKey) {
     distanceFactsKey = factsKey
-    distanceCardModule.renderDistanceFacts(element('distance-card'), star, sun, starColorMode, distanceUnit, other, reference)
+    distanceCardModule.renderDistanceFacts(element('distance-card'), star, sun, starColorMode, distanceUnit, other, reference, distanceLsr)
   }
   syncObjectTypeLayout()
 }
@@ -6300,6 +6302,13 @@ element('time-now').addEventListener('click', () => {
   setSimulationYears(0)
 }, { signal: events.signal })
 element('distance-time-reset').addEventListener('click', () => setDistanceYears(0), { signal: events.signal })
+// The facts re-render with a new LSR button, so focus moves to it.
+element('distance-facts').addEventListener('click', (event) => {
+  if (!(event.target instanceof Element && event.target.closest('#distance-lsr'))) return
+  distanceLsr = !distanceLsr
+  refreshDistanceCard()
+  document.getElementById('distance-lsr')?.focus()
+}, { signal: events.signal })
 element('time-follow').addEventListener('click', () => {
   followSelection = !followSelection
   viewer?.setFollowSelection(followSelection)

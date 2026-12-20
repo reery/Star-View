@@ -1,7 +1,7 @@
 import { ArrowLeftRight, CalendarClock, Gauge, Ruler } from 'lucide'
 import { BufferGeometry, Float32BufferAttribute, OrthographicCamera, Points, Scene, Uint16BufferAttribute, Vector2, Vector3, WebGLRenderer } from 'three'
 import {
-  displayMotionForStar, galacticToWorld, galacticVelocityToWorld, LIGHT_YEARS_PER_PARSEC, rawAstrometryVelocityToWorld, starDisplayColor, sunRelativeMetrics,
+  displayMotionForStar, galacticToWorld, galacticVelocityToWorld, LIGHT_YEARS_PER_PARSEC, rawAstrometryVelocityToWorld, SOLAR_PECULIAR_VELOCITY_KMS, starDisplayColor, sunRelativeMetrics,
   type DistanceUnit, type MotionFrame, type StarColorMode,
 } from './astronomy'
 import { equatorialToGalacticPc, type RawAstrometry, type Star } from './catalog-model'
@@ -204,15 +204,28 @@ function lightFact(distancePc: number, errorPc: number | null): Fact {
   return { title: 'Light we see left in', icon: CalendarClock, value: `${step > 1 ? '~' : ''}${value}`, unit, notes: [`${number(years)} years in transit`] }
 }
 
-/** 10th–90th percentile space velocities (km/s) of the nearest-5000 stars relative to the Sun, and between two of them. */
+/**
+ * 10th–90th percentile space velocities (km/s) of the nearest-5000 stars relative to the Sun, to the local standard
+ * of rest, and between two of them.
+ */
 const TYPICAL_SPEED_FROM_SUN: MassRange = [17, 84]
+const TYPICAL_SPEED_FROM_LSR: MassRange = [15, 79]
 const TYPICAL_SPEED_BETWEEN_STARS: MassRange = [24, 106]
 
-/** Radial velocity and space velocity from the reference, or from the Sun when none is given. */
-function motionFacts(star: Star, reference: Star | null, unit: DistanceUnit, comparing: boolean): [Fact, Fact] {
+/**
+ * Radial velocity and space velocity from the reference, or from the Sun when none is given;
+ * `lsr` measures the Sun-relative space velocity from the local standard of rest instead.
+ */
+function motionFacts(star: Star, reference: Star | null, unit: DistanceUnit, comparing: boolean, lsr: boolean): [Fact, Fact] {
   const from = reference ? ` from ${reference.name}` : ''
-  const radialFact = { title: `Radial velocity${from}`, icon: ArrowLeftRight }
-  const spaceFact = { title: `Space velocity${from}`, icon: Gauge }
+  const radialFact = {
+    title: `Radial velocity${from}`, icon: ArrowLeftRight,
+    tooltip: `How fast the distance from ${reference?.name ?? 'the Sun'} changes. Sideways motion is not included.`,
+  }
+  const spaceFact = {
+    title: `Space velocity${from}`, icon: Gauge,
+    tooltip: `Full speed through space, including sideways motion, relative to ${reference?.name ?? (lsr ? 'the local standard of rest, the average motion of stars near the Sun' : 'the Sun')}.`,
+  }
   const missing = (fact: typeof radialFact, note: string): Fact => ({ ...fact, value: MISSING_VALUE, unit: '', notes: [note] })
   const unavailable = (object: Star) => {
     const note = object.raw_astrometry ? 'radial velocity unavailable; only motion across the sky is measured.' : 'motion data unavailable.'
@@ -221,6 +234,8 @@ function motionFacts(star: Star, reference: Star | null, unit: DistanceUnit, com
   let speed: number | null
   let error: number | null | undefined
   let space: { speed: number; error: number | null } | null = null
+  // Today's rate predicts the distance only while the motion runs mostly along the line between them.
+  let alongLine = true
   let scope: string
   if (reference) {
     // Both space velocities are needed to find how fast the separation changes.
@@ -236,6 +251,7 @@ function motionFacts(star: Star, reference: Star | null, unit: DistanceUnit, com
     speed = relative.speed
     error = relative.error
     space = { speed: relative.spaceSpeed!, error: relative.spaceError }
+    alongLine = Math.abs(speed) * Math.SQRT2 >= relative.spaceSpeed!
     scope = [star, reference].some((object) => spaceMotionForStar(object).systemicMotion) ? 'System bulk motion' : ''
   } else {
     const velocity = galacticVelocityToWorld(star)
@@ -245,15 +261,19 @@ function motionFacts(star: Star, reference: Star | null, unit: DistanceUnit, com
     if (speed === null) return [missing(radialFact, unavailable(star)), missing(spaceFact, unavailable(star))]
     error = velocity ? star.raw_astrometry?.radial_velocity_error_kms ?? source?.radial_velocity_error_kms : observed ? observed.error_kms : source?.radial_velocity_error_kms
     scope = velocity ? spaceMotionForStar(star).systemicMotion ? 'System bulk motion' : '' : observed ? 'Includes orbital motion' : 'System velocity'
-    if (velocity) space = { speed: velocity.length(), error: propagatedErrors([star], galacticToWorld(star), velocity, (_, shifted) => [shifted.length()])?.[0] ?? null }
+    if (velocity) {
+      // Relative to the local standard of rest, the Sun's own peculiar motion adds to the star's.
+      const offset = lsr ? galacticVelocityToWorld(SOLAR_PECULIAR_VELOCITY_KMS)! : new Vector3()
+      const measure = (_: Vector3, shifted: Vector3) => [shifted.clone().add(offset).length()]
+      space = { speed: measure(galacticToWorld(star), velocity)[0]!, error: propagatedErrors([star], galacticToWorld(star), velocity, measure)?.[0] ?? null }
+      alongLine = Math.abs(speed) * Math.SQRT2 >= velocity.length()
+    }
   }
   const closest = closestApproach(star, reference ?? undefined)
   const scale = unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
   const when = closest && rounded(Math.abs(closest.years), coarseStep(closest.years, closest.yearsError))
   const where = closest && `${rounded(closest.distancePc * scale, coarseStep(closest.distancePc * scale, closest.distanceErrorPc * scale))} ${unit}`
-  // Today's rate predicts the distance only while the motion runs mostly along the line between them.
-  const alongLine = !space || Math.abs(speed) * Math.SQRT2 >= space.speed
-  const typical = reference ? TYPICAL_SPEED_BETWEEN_STARS : TYPICAL_SPEED_FROM_SUN
+  const typical = reference ? TYPICAL_SPEED_BETWEEN_STARS : lsr ? TYPICAL_SPEED_FROM_LSR : TYPICAL_SPEED_FROM_SUN
   const placement = space && space.speed > 0 ? classRangePlacement(space.speed, typical) : null
   return [{
     ...radialFact, value: number(Math.abs(speed)), unit: `km/s ${speed < 0 ? 'approaching' : 'receding'}`,
@@ -288,11 +308,16 @@ function sunDistance(star: Star, sun: Star) {
  * Distance and radial velocity from the reference, for the selected object and any comparison object;
  * the reference itself is omitted. The light-travel time always counts from the Sun, where we see it.
  */
-export function renderDistanceFacts(card: HTMLElement, selected: Star, sun: Star, colorMode: StarColorMode, unit: DistanceUnit, other?: Star, reference = sun): void {
+export function renderDistanceFacts(card: HTMLElement, selected: Star, sun: Star, colorMode: StarColorMode, unit: DistanceUnit, other?: Star, reference = sun, lsr = false): void {
   const shown = [selected, ...(other ? [other] : [])].filter((star) => star.id !== reference.id)
   const comparing = shown.length > 1
   card.classList.toggle('has-comparison', comparing)
   const fromSun = reference.id === sun.id
+  // Only Sun-relative motion has a choice of frame; between two stars it cancels.
+  const lsrButton = fromSun ? Object.assign(document.createElement('button'), {
+    id: 'distance-lsr', type: 'button', className: 'panel-lock quiet-button distance-lsr', textContent: 'LSR', title: 'Measure space velocity from the local standard of rest',
+  }) : undefined
+  lsrButton?.setAttribute('aria-pressed', String(lsr))
   const referenceDistance = sunDistance(reference, sun)
   const facts = shown.map((star) => {
     const fromEarth = sunDistance(star, sun)
@@ -308,10 +333,11 @@ export function renderDistanceFacts(card: HTMLElement, selected: Star, sun: Star
         referenceDistance.errorPc * galacticToWorld(reference).normalize().dot(separation),
       )
     }
+    const [radial, space] = motionFacts(star, fromSun ? null : reference, unit, comparing, lsr)
     return [
       distanceFact(star, fromSun ? null : reference, distancePc, errorPc, unit, sharedParallax),
       lightFact(fromEarth.distancePc, fromEarth.errorPc),
-      ...motionFacts(star, fromSun ? null : reference, unit, comparing),
+      radial, { ...space, corner: lsrButton },
     ]
   })
   const container = card.querySelector<HTMLElement>('#distance-facts')!
