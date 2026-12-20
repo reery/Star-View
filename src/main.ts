@@ -2088,7 +2088,7 @@ async function toggleMassCard(): Promise<void> {
   element('mass-close').focus({ preventScroll: true })
 }
 
-let distanceReference: 'origin' | 'neighborhood' | 'sun' = 'origin'
+let distanceReference: 'selected' | 'origin' | 'neighborhood' | 'sun' = 'origin'
 let distanceYears = 0
 // The facts don't change with the timeline, so they render only when their inputs do.
 let distanceFactsKey = ''
@@ -2109,9 +2109,13 @@ function renderDistanceCard(star: Star): void {
   const { sun, origin, other } = cardReferences()
   // A neighborhood centered elsewhere than the selection, the Sun or the origin adds its own tab.
   const center = neighborhoodCenter && ![star.id, sun.id, origin.id].includes(neighborhoodCenter.id) ? neighborhoodCenter : undefined
-  const references = { origin: other || origin.id === sun.id ? undefined : origin, neighborhood: other ? undefined : center, sun }
+  // A comparison can also be measured from the selection instead of the Sun.
+  const references = {
+    selected: other && star.id !== sun.id ? star : undefined,
+    origin: other || origin.id === sun.id ? undefined : origin, neighborhood: other ? undefined : center, sun,
+  }
   const referenceMode = references[distanceReference] ? distanceReference : references.origin ? 'origin' : 'sun'
-  for (const mode of ['origin', 'neighborhood', 'sun'] as const) {
+  for (const mode of ['selected', 'origin', 'neighborhood', 'sun'] as const) {
     const button = element(`distance-reference-${mode}`)
     const object = references[mode]
     button.hidden = !object
@@ -6783,7 +6787,7 @@ element('constellation-grid').addEventListener('click', () => {
 for (const section of planetSections) {
   element(`planet-${section}-toggle`).addEventListener('click', () => showPlanetSection(section), { signal: events.signal })
 }
-for (const mode of ['origin', 'neighborhood', 'sun'] as const) {
+for (const mode of ['selected', 'origin', 'neighborhood', 'sun'] as const) {
   element(`distance-reference-${mode}`).addEventListener('click', () => {
     distanceReference = mode
     refreshDistanceCard()

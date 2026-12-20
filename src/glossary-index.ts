@@ -138,6 +138,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     ['star-m', 'Red dwarf', 'The smallest, coolest and most common true stars: dim, red and extremely long-lived.', 'M-type spectral class main sequence'],
     ['brown_dwarf', 'Brown dwarf', 'A brown dwarf is an object too heavy to be called a planet but too light to shine like a star.'],
     ['sub_brown_dwarf', 'Sub-brown dwarf', 'A sub-brown dwarf is a lonely object with the mass of a planet that forms the way a star does.'],
+    ['barium-star', 'Barium star', 'A barium star is a yellow or orange star whose atmosphere is rich in barium and other heavy elements, received from a companion star.', 'Ba star Ba II s-process heavy elements mild weak CH star'],
   ]),
   ...terms('Star lives', [
     ['stellar-evolution', 'Stellar evolution', 'Stellar evolution is the story of how a star changes from birth to death, a path set mainly by its mass.', 'life cycle of stars birth death'],
@@ -279,6 +280,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     ['exoplanet', 'Exoplanet', 'An exoplanet is a planet orbiting a star other than the Sun.', 'extrasolar planet detection radial velocity transit'],
     ['habitable-zone', 'Habitable zone', 'The habitable zone is the range of distances from a star where liquid water could exist on a planet’s surface.', 'Goldilocks zone HZ water life'],
     ['transit', 'Transit', 'A transit is the passage of a planet across the face of its star, seen as a tiny dip in the star’s light.', 'transit method Kepler TESS eclipse'],
+    ['debris-disk', 'Debris disk', 'A debris disk is a ring of dust around a star, kept up by collisions between the asteroids and comets that orbit it.', 'debris disc dust disk dust ring infrared excess exozodiacal Kuiper belt planetesimals'],
     ['tidal-locking', 'Tidal locking', 'Tidal locking is when an orbiting body always shows the same side to the body it orbits.', 'synchronous rotation Moon tidal force'],
   ]),
   ...terms('Catalogs & data', [
@@ -334,6 +336,11 @@ const UNLINKED_TITLES = new Set(['Star', 'Sun', 'Giant', 'Bubble', 'Galaxy'])
 const LINK_NAMES: [name: string, id: string][] = [
   ...GLOSSARY_TERMS.filter(({ title }) => !UNLINKED_TITLES.has(title)).map(({ title, id }): [string, string] => [title.toLowerCase(), id]),
   ['light-year', 'lightyear'], ['main sequence', 'subtype-main-sequence'], ['supernovae', 'supernova'], ['spectral class', 'spectral-type'], ['cepheid', 'subtype-cepheid-variable'], ['spectra', 'spectrum'], ['barlow', 'barlow-lens'], ['dobsonian', 'reflector'], ['schmidt–cassegrain', 'catadioptric'],
+  // Other names the Info articles use for a term.
+  ['debris disc', 'debris-disk'], ['binaries', 'binary'], ['double star', 'binary'], ['triple star', 'multiple_system'], ['triple system', 'multiple_system'],
+  ['orange giant', 'subtype-giant'], ['yellow giant', 'subtype-giant'], ['white giant', 'subtype-giant'], ['blue giant', 'subtype-giant'], ['red clump', 'subtype-horizontal-branch'],
+  ['am star', 'subtype-chemically-peculiar'], ['ap star', 'subtype-chemically-peculiar'], ['protostar', 'subtype-young-stellar-object'], ['magnetar', 'magnetic-field'],
+  ['metal-poor', 'metallicity'], ['metal-rich', 'metallicity'], ['fusion', 'nuclear-fusion'], ['core-collapse', 'supernova-types'], ['eccentric orbit', 'eccentricity'],
 ]
 LINK_NAMES.sort((first, second) => second[0].length - first[0].length)
 const linkIds = new Map(LINK_NAMES)

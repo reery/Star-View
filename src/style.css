@@ -1819,10 +1819,10 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .distance-card:not(.has-comparison) .mass-fact:not(:last-child:nth-child(odd)) .mass-fact-cell { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .distance-card:not(.has-comparison) .mass-fact:not(:last-child:nth-child(odd)) .mass-fact-notes { margin-top: 2px; text-align: left; }
 }
-/* Narrow single-object cards give the radial velocity bar and notes their own full-width row. */
+/* Narrow single-object cards give the velocity bars and notes their own full-width row. */
 @container (max-width: 439px) {
-  .distance-card:not(.has-comparison) .mass-fact:last-child .mass-fact-cell { display: contents; }
-  .distance-card:not(.has-comparison) .mass-fact:last-child .mass-fact-notes { grid-column: 1 / -1; margin-top: 8px; text-align: left; }
+  .distance-card:not(.has-comparison) .mass-fact:has(.mass-fact-bar) .mass-fact-cell { display: contents; }
+  .distance-card:not(.has-comparison) .mass-fact:has(.mass-fact-bar) .mass-fact-notes { grid-column: 1 / -1; margin-top: 8px; text-align: left; }
 }
 #distance-comparison { display: block; width: 100%; aspect-ratio: 560 / 232; background: #090b10; }
 .radius-body { padding: 0 16px 18px; font-size: var(--property-text-size); line-height: 1.55; }

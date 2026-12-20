@@ -104,11 +104,11 @@ test('keeps the distance heading on one row and radial velocity readable on phon
   await openViewer(page)
   await selectObject(page, 'Proxima Centauri', { showSpecs: true })
   await page.locator('#distance-toggle').click()
-  const tile = page.locator('#distance-facts .mass-fact').last()
+  const tile = page.locator('#distance-facts .mass-fact').nth(2)
   await expect(tile).toContainText('Closest approach')
   const layout = await page.locator('#distance-card').evaluate((card) => {
     const box = (selector: string) => card.querySelector(selector)!.getBoundingClientRect()
-    const fact = [...card.querySelectorAll('#distance-facts .mass-fact')].at(-1)!
+    const fact = card.querySelectorAll('#distance-facts .mass-fact')[2]!
     return {
       reference: box('#distance-reference-sun'), lock: box('#distance-lock'), title: box('#distance-heading'),
       tile: fact.getBoundingClientRect(), bar: fact.querySelector('.mass-fact-progress')!.getBoundingClientRect(),
