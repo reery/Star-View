@@ -1812,6 +1812,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .distance-time { display: flex; align-items: center; gap: 4px; padding: 10px 4px 2px 12px; border-bottom: 1px solid var(--line); }
 .distance-time .time-range { flex: 1; }
 .distance-time-value { color: var(--accent-strong); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mass-fact > .distance-lsr { position: absolute; z-index: 1; top: 4px; right: 4px; font-size: 12px; font-weight: 600; }
 /* Wide single-object cards pair the tiles, stacking their notes as paired cells do; an odd last tile spans the row. */
 @container (min-width: 440px) {
   .distance-card:not(.has-comparison) .mass-facts.planet-facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

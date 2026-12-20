@@ -1,6 +1,7 @@
 import { createElement, type IconNode } from 'lucide'
 import { starDisplayColor, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
+import { attachPopoverTooltip } from './popover-tooltips'
 
 /** Fills a paired comparison tile heading with the star's scene-color swatch and name. */
 export function renderComparisonName(target: HTMLElement, star: Star, mode: StarColorMode): void {
@@ -17,7 +18,10 @@ export function renderComparisonName(target: HTMLElement, star: Star, mode: Star
 // A bar segment from `from` to `to` (percent), or a gradient track with the marker in the object's color,
 // with an optional marker for the object itself, a caption above it and end labels beside it.
 interface FactBar { from?: number; to?: number; gradient?: string; marker?: number; caption?: string; ends?: readonly [string, string] }
-export interface Fact { title: string; icon: IconNode; value: string; unit: string; notes: string[]; bar?: FactBar; unresolved?: string }
+/** `tooltip` explains the title; `corner` is a control for the whole row, such as a toggle. */
+export interface Fact { title: string; icon: IconNode; value: string; unit: string; notes: string[]; bar?: FactBar; unresolved?: string; tooltip?: string; corner?: HTMLElement }
+
+let tooltipCount = 0
 
 /** One horizontal row per quantity, with a value cell for each shown object. */
 export function renderFact(facts: Fact[], objects: Star[], colorMode: StarColorMode, glow: boolean): HTMLElement {
@@ -37,10 +41,19 @@ export function renderFact(facts: Fact[], objects: Star[], colorMode: StarColorM
   const title = document.createElement('h3')
   title.className = 'luminosity-factor-title mass-fact-title'
   title.textContent = [...new Set(facts.map((fact) => fact.title))].join(' · ')
+  if (facts[0]!.tooltip) {
+    const help = Object.assign(document.createElement('button'), { type: 'button', className: 'mass-metric-help', textContent: title.textContent })
+    const tooltip = Object.assign(document.createElement('span'), { id: `fact-tooltip-${++tooltipCount}`, className: 'tooltip mass-metric-tooltip', textContent: facts[0]!.tooltip })
+    tooltip.setAttribute('role', 'tooltip')
+    attachPopoverTooltip(help, tooltip)
+    title.classList.add('mass-metric-copy')
+    title.replaceChildren(help, tooltip)
+  }
   // Single rows lay the icon and title out separately; paired rows show them as a centered header.
   const header = document.createElement('div')
   header.className = 'mass-fact-header'
   header.append(icon, title)
+  if (facts[0]!.corner) row.append(facts[0]!.corner)
   row.append(header, ...facts.map((fact, index) => {
     const cell = document.createElement('div')
     cell.className = 'mass-fact-cell'
