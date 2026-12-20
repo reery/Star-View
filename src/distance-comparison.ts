@@ -1,4 +1,4 @@
-import { ArrowLeftRight, CalendarClock, Ruler } from 'lucide'
+import { ArrowLeftRight, CalendarClock, Gauge, Ruler } from 'lucide'
 import { BufferGeometry, Float32BufferAttribute, OrthographicCamera, Points, Scene, Uint16BufferAttribute, Vector2, Vector3, WebGLRenderer } from 'three'
 import {
   displayMotionForStar, galacticToWorld, galacticVelocityToWorld, LIGHT_YEARS_PER_PARSEC, rawAstrometryVelocityToWorld, starDisplayColor, sunRelativeMetrics,
@@ -7,6 +7,7 @@ import {
 import { equatorialToGalacticPc, type RawAstrometry, type Star } from './catalog-model'
 import { renderFact, type Fact } from './comparison-tiles'
 import { MISSING_VALUE } from './format'
+import { classRangePlacement, type MassRange } from './mass-classification'
 import { spaceMotionForStar } from './space-motion'
 import { radialVelocityKms, radialVelocitySource } from './spec-values'
 import { createStarAppearance } from './star-appearance'
@@ -20,16 +21,22 @@ const RADIUS = 82
 const CENTER_Y = 116
 /** About 80% of the catalog's radial velocities lie within this many km/s of rest. */
 const RADIAL_VELOCITY_LIMIT = 40
+/** Motion arrows, in canvas pixels: full length, shortest drawn, and gap from the star's center. */
+const ARROW_PX = 20
+const ARROW_MIN_PX = 6
+const ARROW_GAP_PX = 7
 
 export function distanceGeometry(selected: Star, reference: Star, years = 0, frame: MotionFrame = 'galactic') {
+  // Objects without a catalog motion stay in place.
+  const velocity = (star: Star) => displayMotionForStar(star, frame)?.velocity ?? new Vector3()
   const position = (star: Star) => {
     const result = galacticToWorld(star)
-    const motion = displayMotionForStar(star, frame)
     // The travel helper only measures forward distances; the sign moves the star into the past.
-    if (motion && years !== 0) result.addScaledVector(motion.velocity, Math.sign(years) * motionTravelDistancePc(1, Math.abs(years)))
+    if (years !== 0) result.addScaledVector(velocity(star), Math.sign(years) * motionTravelDistancePc(1, Math.abs(years)))
     return result
   }
   const offset = position(selected).sub(position(reference))
+  const motion = velocity(selected).sub(velocity(reference))
   return {
     distancePc: offset.length(),
     // Top: forward (Galactic +Y / world -Z) is up; Galactic center (+X) is right.
@@ -37,6 +44,8 @@ export function distanceGeometry(selected: Star, reference: Star, years = 0, fra
     // Side: look toward Galactic +X, with Galactic north up.
     sideX: offset.z, sideY: -offset.y,
     heightPc: offset.y,
+    // The motion relative to the reference, in km/s, projected the same way.
+    speedKms: motion.length(), topMotion: { x: motion.x, y: motion.z }, sideMotion: { x: motion.z, y: -motion.y },
   }
 }
 
@@ -149,15 +158,18 @@ export function closestApproach(star: Star, reference?: Star) {
 }
 
 /**
- * The rate the star's distance from the reference changes, with its 1σ error when both objects have one.
- * Null without both space velocities; the speed is null when the catalog gives both one position or motion.
+ * The rate the star's distance from the reference changes and the relative space speed, with 1σ errors when
+ * both objects have them. Null without both space velocities; the speeds are null when the catalog gives both
+ * one position or motion.
  */
-export function relativeRadialVelocity(star: Star, reference: Star) {
+export function relativeVelocity(star: Star, reference: Star) {
   const motion = relativeMotion(star, reference)
   if (!motion) return null
-  if (motion.position.lengthSq() === 0 || motion.velocity.lengthSq() === 0) return { speed: null, error: null }
-  const measure = (position: Vector3, velocity: Vector3) => [velocity.dot(position) / position.length()]
-  return { speed: measure(motion.position, motion.velocity)[0]!, error: propagatedErrors([star, reference], motion.position, motion.velocity, measure)?.[0] ?? null }
+  if (motion.position.lengthSq() === 0 || motion.velocity.lengthSq() === 0) return { speed: null, error: null, spaceSpeed: null, spaceError: null }
+  const measure = (position: Vector3, velocity: Vector3) => [velocity.dot(position) / position.length(), velocity.length()]
+  const [speed, spaceSpeed] = measure(motion.position, motion.velocity) as [number, number]
+  const errors = propagatedErrors([star, reference], motion.position, motion.velocity, measure)
+  return { speed, error: errors?.[0] ?? null, spaceSpeed, spaceError: errors?.[1] ?? null }
 }
 
 function distanceFact(star: Star, reference: Star | null, distancePc: number, errorPc: number | null, unit: DistanceUnit, sharedParallax = false): Fact {
@@ -192,41 +204,59 @@ function lightFact(distancePc: number, errorPc: number | null): Fact {
   return { title: 'Light we see left in', icon: CalendarClock, value: `${step > 1 ? '~' : ''}${value}`, unit, notes: [`${number(years)} years in transit`] }
 }
 
-function radialFact(star: Star, reference: Star | null, unit: DistanceUnit, comparing: boolean): Fact {
-  const fact = { title: `Radial velocity${reference ? ` from ${reference.name}` : ''}`, icon: ArrowLeftRight }
+/** 10th–90th percentile space velocities (km/s) of the nearest-5000 stars relative to the Sun, and between two of them. */
+const TYPICAL_SPEED_FROM_SUN: MassRange = [17, 84]
+const TYPICAL_SPEED_BETWEEN_STARS: MassRange = [24, 106]
+
+/** Radial velocity and space velocity from the reference, or from the Sun when none is given. */
+function motionFacts(star: Star, reference: Star | null, unit: DistanceUnit, comparing: boolean): [Fact, Fact] {
+  const from = reference ? ` from ${reference.name}` : ''
+  const radialFact = { title: `Radial velocity${from}`, icon: ArrowLeftRight }
+  const spaceFact = { title: `Space velocity${from}`, icon: Gauge }
+  const missing = (fact: typeof radialFact, note: string): Fact => ({ ...fact, value: MISSING_VALUE, unit: '', notes: [note] })
   const unavailable = (object: Star) => {
     const note = object.raw_astrometry ? 'radial velocity unavailable; only motion across the sky is measured.' : 'motion data unavailable.'
-    return { ...fact, value: MISSING_VALUE, unit: '', notes: [reference ? `${object.name}: ${note}` : note[0]!.toUpperCase() + note.slice(1)] }
+    return reference ? `${object.name}: ${note}` : note[0]!.toUpperCase() + note.slice(1)
   }
   let speed: number | null
   let error: number | null | undefined
+  let space: { speed: number; error: number | null } | null = null
   let scope: string
   if (reference) {
     // Both space velocities are needed to find how fast the separation changes.
-    const relative = relativeRadialVelocity(star, reference)
-    if (!relative) return unavailable(galacticVelocityToWorld(star) ? reference : star)
+    const relative = relativeVelocity(star, reference)
+    if (!relative) {
+      const note = unavailable(galacticVelocityToWorld(star) ? reference : star)
+      return [missing(radialFact, note), missing(spaceFact, note)]
+    }
     if (relative.speed === null) {
       const note = sunRelativeMetrics(star, reference).distancePc === 0 ? `Same catalog position as ${reference.name}` : `Shares one catalog motion with ${reference.name}; orbital motion is not modeled`
-      return { ...fact, value: MISSING_VALUE, unit: '', notes: [note] }
+      return [missing(radialFact, note), missing(spaceFact, note)]
     }
     speed = relative.speed
     error = relative.error
+    space = { speed: relative.spaceSpeed!, error: relative.spaceError }
     scope = [star, reference].some((object) => spaceMotionForStar(object).systemicMotion) ? 'System bulk motion' : ''
   } else {
     const velocity = galacticVelocityToWorld(star)
     const observed = star.radial_velocity_observation
     const source = radialVelocitySource(star)?.record.raw_astrometry
     speed = radialVelocityKms(star)
-    if (speed === null) return unavailable(star)
+    if (speed === null) return [missing(radialFact, unavailable(star)), missing(spaceFact, unavailable(star))]
     error = velocity ? star.raw_astrometry?.radial_velocity_error_kms ?? source?.radial_velocity_error_kms : observed ? observed.error_kms : source?.radial_velocity_error_kms
     scope = velocity ? spaceMotionForStar(star).systemicMotion ? 'System bulk motion' : '' : observed ? 'Includes orbital motion' : 'System velocity'
+    if (velocity) space = { speed: velocity.length(), error: propagatedErrors([star], galacticToWorld(star), velocity, (_, shifted) => [shifted.length()])?.[0] ?? null }
   }
   const closest = closestApproach(star, reference ?? undefined)
   const scale = unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
   const when = closest && rounded(Math.abs(closest.years), coarseStep(closest.years, closest.yearsError))
   const where = closest && `${rounded(closest.distancePc * scale, coarseStep(closest.distancePc * scale, closest.distanceErrorPc * scale))} ${unit}`
-  return {
-    ...fact, value: number(Math.abs(speed)), unit: `km/s ${speed < 0 ? 'approaching' : 'receding'}`,
+  // Today's rate predicts the distance only while the motion runs mostly along the line between them.
+  const alongLine = !space || Math.abs(speed) * Math.SQRT2 >= space.speed
+  const typical = reference ? TYPICAL_SPEED_BETWEEN_STARS : TYPICAL_SPEED_FROM_SUN
+  const placement = space && space.speed > 0 ? classRangePlacement(space.speed, typical) : null
+  return [{
+    ...radialFact, value: number(Math.abs(speed)), unit: `km/s ${speed < 0 ? 'approaching' : 'receding'}`,
     bar: {
       gradient: radialGradient(DEFAULT_PAINT_LEVEL, DEFAULT_PAINT_CONTROLS),
       marker: 50 + 50 * Math.max(-1, Math.min(1, speed / RADIAL_VELOCITY_LIMIT)),
@@ -235,9 +265,16 @@ function radialFact(star: Star, reference: Star | null, unit: DistanceUnit, comp
       ...(error ? [`± ${number(error)} km/s`] : []), scope,
       ...(closest ? [closest.years >= 0 ? `Closest approach in ${when} years at ${where}` : `Closest approach was ${when} years ago at ${where}`] : []),
       // Paired cells are too narrow for a conversion.
-      ...(comparing ? [] : [`${number(motionTravelDistancePc(Math.abs(speed), 1000) * scale)} ${unit} ${speed < 0 ? 'closer' : 'farther'} every 1,000 years`]),
+      ...(comparing || !alongLine ? [] : [`${number(motionTravelDistancePc(Math.abs(speed), 1000) * scale)} ${unit} ${speed < 0 ? 'closer' : 'farther'} every 1,000 years`]),
     ],
-  }
+  }, space ? {
+    ...spaceFact, value: number(space.speed), unit: 'km/s',
+    bar: placement ? {
+      from: placement.rangeLowPosition, to: placement.rangeHighPosition, marker: placement.position,
+      caption: reference ? 'Typical between nearby stars' : 'Typical for nearby stars', ends: [String(typical[0]), `${typical[1]}\u00a0km/s`],
+    } : undefined,
+    notes: [...(space.error ? [`± ${number(space.error)} km/s`] : []), scope],
+  } : missing(spaceFact, star.raw_astrometry ? 'Motion across the sky unavailable.' : 'Motion data unavailable.')]
 }
 
 /** Distance from the Sun and its 1σ error: the parallax error when the catalog adopts it, otherwise a catalog error. */
@@ -274,7 +311,7 @@ export function renderDistanceFacts(card: HTMLElement, selected: Star, sun: Star
     return [
       distanceFact(star, fromSun ? null : reference, distancePc, errorPc, unit, sharedParallax),
       lightFact(fromEarth.distancePc, fromEarth.errorPc),
-      radialFact(star, fromSun ? null : reference, unit, comparing),
+      ...motionFacts(star, fromSun ? null : reference, unit, comparing),
     ]
   })
   const container = card.querySelector<HTMLElement>('#distance-facts')!
@@ -362,8 +399,11 @@ export function renderDistanceComparison(
   canvas: HTMLCanvasElement, selected: Star, reference: Star, colorMode: StarColorMode, unit: DistanceUnit = 'ly',
   years = 0, frame: MotionFrame = 'galactic', other?: Star,
 ): void {
-  const comparisons = [selected, ...(other ? [other] : [])].map((star) => ({ star, geometry: distanceGeometry(star, reference, years, frame) }))
-  const { distancePc, heightPc } = comparisons[0]!.geometry
+  // A compared star that is the reference is drawn only at the center; each star keeps its line color.
+  const comparisons = [selected, ...(other ? [other] : [])]
+    .map((star, index) => ({ star, color: index === 0 ? '#de995f' : '#94b7da', geometry: distanceGeometry(star, reference, years, frame) }))
+    .filter(({ star }, _, all) => all.length === 1 || star.id !== reference.id)
+  const { heightPc } = comparisons[0]!.geometry
   // Each view zooms to its own projected distances: the top view to the separation in the Galactic plane.
   const now = performance.now()
   const [ringPc, sidePc] = zooms.map((zoom, pane) => zoomRing(zoom, Math.max(...comparisons.map(({ geometry }) =>
@@ -376,8 +416,8 @@ export function renderDistanceComparison(
   const [ringLabel, sideLabel] = zooms.map(({ ringPc }) => ringPc > 0 ? `${number(ringPc * (unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1))} ${unit}` : null)
   const left = { x: WIDTH / 4, y: CENTER_Y }
   const right = { x: WIDTH * 3 / 4, y: CENTER_Y }
-  const projections = comparisons.map(({ star, geometry }, index) => ({
-    star, geometry, color: index === 0 ? '#de995f' : '#94b7da',
+  const projections = comparisons.map(({ star, geometry, color }) => ({
+    star, geometry, color,
     top: { x: left.x + geometry.topX * scale, y: left.y + geometry.topY * scale },
     side: { x: right.x + geometry.sideX * sideScale, y: right.y + geometry.sideY * sideScale },
   }))
@@ -459,7 +499,6 @@ export function renderDistanceComparison(
     line(side.x, side.y, side.x, right.y, color, true)
     if (Math.abs(geometry.heightPc) > 1e-9) line(side.x - 3, right.y, side.x + 3, right.y, color)
   }
-  const [ly, pc] = units(distancePc)
   const [heightLy, heightPcLabel] = units(Math.abs(heightPc))
   const points = pointRenderer ??= createPointRenderer()
   const renderWidth = WIDTH * displayScale
@@ -505,6 +544,29 @@ export function renderDistanceComparison(
   // Place each measurement directly below its star name, using one shared color.
   type Bounds = { left: number; top: number; right: number; bottom: number }
   const occupied: Bounds[] = marks.map(({ point }) => ({ left: point.x - 8, right: point.x + 8, top: point.y - 8, bottom: point.y + 8 }))
+  // A thin arrow from each moving star points along its motion relative to the center object.
+  // Motion out of the view's plane shortens it; nearly face-on motion has none.
+  for (const { star, geometry, top, side } of projections) {
+    for (const [point, direction] of [[top, geometry.topMotion], [side, geometry.sideMotion]] as const) {
+      const projected = Math.hypot(direction.x, direction.y)
+      const length = ARROW_PX * projected / geometry.speedKms
+      if (!(length >= ARROW_MIN_PX)) continue
+      const [x, y] = [direction.x / projected, direction.y / projected]
+      const [startX, startY] = [point.x + x * ARROW_GAP_PX, point.y + y * ARROW_GAP_PX]
+      const [tipX, tipY] = [startX + x * length, startY + y * length]
+      const head = (sign: number) => [tipX - 4 * (x * Math.cos(0.5) - sign * y * Math.sin(0.5)), tipY - 4 * (y * Math.cos(0.5) + sign * x * Math.sin(0.5))] as const
+      context.strokeStyle = starDisplayColor(star, colorMode).getStyle()
+      context.lineWidth = 1
+      context.beginPath()
+      context.moveTo(startX, startY)
+      context.lineTo(tipX, tipY)
+      context.moveTo(...head(1))
+      context.lineTo(tipX, tipY)
+      context.lineTo(...head(-1))
+      context.stroke()
+      occupied.push({ left: Math.min(startX, tipX) - 2, right: Math.max(startX, tipX) + 2, top: Math.min(startY, tipY) - 2, bottom: Math.max(startY, tipY) + 2 })
+    }
+  }
   if (ringLabel) {
     context.font = `10px ${fontFamily}`
     const halfWidth = context.measureText(ringLabel).width / 2
@@ -598,6 +660,7 @@ export function renderDistanceComparison(
     output.fillStyle = '#262c36'
     output.fillRect(0, paneHeight, paneWidth, displayScale * ratio)
   }
-  const otherDescription = other ? ` ${other.name} from ${reference.name}: ${units(comparisons[1]!.geometry.distancePc).join(', ')}. Shared distance scale for both stars in each view.` : ''
-  canvas.setAttribute('aria-label', `${selected.name} from ${reference.name}: ${ly}, ${pc}.${otherDescription} Top view: Galactic center right${ringLabel ? `, outer ring ${ringLabel}` : ''}. Side view${sideLabel ? `, outer tick ${sideLabel}` : ''}: ${heightSign}${heightLy}, ${heightSign}${heightPcLabel} vertical separation. Measurements use ${unit}.`)
+  const description = comparisons.map(({ star, geometry }) => `${star.name} from ${reference.name}: ${units(geometry.distancePc).join(', ')}.`).join(' ')
+  const shared = comparisons.length > 1 ? ' Shared distance scale for both stars in each view.' : ''
+  canvas.setAttribute('aria-label', `${description}${shared} Top view: Galactic center right${ringLabel ? `, outer ring ${ringLabel}` : ''}. Side view${sideLabel ? `, outer tick ${sideLabel}` : ''}: ${heightSign}${heightLy}, ${heightSign}${heightPcLabel} vertical separation. Measurements use ${unit}.`)
 }

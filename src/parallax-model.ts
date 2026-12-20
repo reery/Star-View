@@ -106,8 +106,8 @@ export function photoMonths({ ra, dec }: Pick<ParallaxStar, 'ra' | 'dec'>): [str
 /** The distance you would work out when the backdrop jumps as well and hides part of the star’s jump. */
 export const distanceAgainst = (starLy: number, backdropLy: number) => distanceOf(jumpOf(starLy) - jumpOf(backdropLy))
 
-/** Betelgeuse’s jump, twice its catalog parallax. */
-export const FAR_JUMP = 2 * 6.55
+/** Betelgeuse’s jump, twice the parallax at its catalog distance. */
+export const FAR_JUMP = 2 * 5.95
 
 export interface Observation {
   space: boolean
@@ -119,8 +119,8 @@ export interface Observation {
 
 /**
  * How finely the middle of a star’s image can be placed, simplified and step by step: a blur, narrowed by the light
- * collected, then averaged over the visits. Full settings end at Gaia’s 0.01 mas for a steady star, and at the
- * catalog’s uncertainty (twice 0.83 mas, for the whole jump) for Betelgeuse.
+ * collected, then averaged over the visits. Full settings end at Gaia’s 0.01 mas for a steady star, and at
+ * Hipparcos’s uncertainty (twice 0.83 mas, for the whole jump) for Betelgeuse.
  */
 export function placingSteps({ space, light, visits, betelgeuse }: Observation) {
   // Air also makes the star wander, whatever the light.

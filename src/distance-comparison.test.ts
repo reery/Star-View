@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parseStarCatalog } from './catalog'
 import type { Star } from './catalog-model'
-import { closestApproach, distanceGeometry, parallaxDistance, relativeRadialVelocity } from './distance-comparison'
+import { closestApproach, distanceGeometry, parallaxDistance, relativeVelocity } from './distance-comparison'
 import { catalogSourceUrl } from './test-support/catalog-source'
 
 function star(id: string, x: number, y: number, z: number): Star {
@@ -74,17 +74,19 @@ describe('distance card measurements', () => {
     expect(closestApproach({ ...proxima, x_pc: proxima.x_pc * 1.1, y_pc: proxima.y_pc * 1.1, z_pc: proxima.z_pc * 1.1 })).toBeNull()
   })
 
-  it('measures radial velocity and closest approach from a non-Sun origin', () => {
+  it('measures radial and space velocity and closest approach from a non-Sun origin', () => {
     const selected = { ...star('selected', 3, 4, 0), vx_kms: 10, vy_kms: 0, vz_kms: 0 }
     const origin = (vx: number) => ({ ...star('origin', 0, 4, 0), vx_kms: vx, vy_kms: 0, vz_kms: 5 })
-    expect(relativeRadialVelocity(selected, origin(1))!.speed).toBeCloseTo(9, 9)
-    expect(relativeRadialVelocity(selected, origin(20))!.speed).toBeCloseTo(-10, 9)
-    expect(relativeRadialVelocity(selected, { ...origin(1), vx_kms: null })).toBeNull()
+    expect(relativeVelocity(selected, origin(1))!.speed).toBeCloseTo(9, 9)
+    expect(relativeVelocity(selected, origin(1))!.spaceSpeed).toBeCloseTo(Math.hypot(9, 5), 9)
+    expect(relativeVelocity(selected, origin(20))!.speed).toBeCloseTo(-10, 9)
+    expect(relativeVelocity(selected, { ...origin(1), vx_kms: null })).toBeNull()
     const [alpha, barnard, proxima] = [byId('alpha-centauri-a'), byId('barnards-star'), byId('proxima-centauri')]
-    expect(relativeRadialVelocity(alpha, barnard)!.speed).toBeCloseTo(relativeRadialVelocity(barnard, alpha)!.speed!, 9)
-    expect(relativeRadialVelocity(alpha, barnard)!.error).toBeGreaterThan(0)
+    expect(relativeVelocity(alpha, barnard)!.speed).toBeCloseTo(relativeVelocity(barnard, alpha)!.speed!, 9)
+    expect(relativeVelocity(alpha, barnard)!.error).toBeGreaterThan(0)
+    expect(relativeVelocity(alpha, barnard)!.spaceError).toBeGreaterThan(0)
     // Components sharing one catalog motion have no measured relative velocity.
-    expect(relativeRadialVelocity(alpha, byId('alpha-centauri-b'))!.speed).toBeNull()
+    expect(relativeVelocity(alpha, byId('alpha-centauri-b'))!.speed).toBeNull()
     const encounter = closestApproach(barnard, proxima)!
     expect(encounter.years).toBeCloseTo(closestApproach(proxima, barnard)!.years, 6)
     expect(encounter.years).toBeGreaterThan(4_000)

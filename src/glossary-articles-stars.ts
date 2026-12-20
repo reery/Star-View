@@ -166,6 +166,16 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     details: 'Their spectra show strong bands of zirconium oxide, in place of the titanium oxide found in ordinary cool stars. They are a rare stage on the way from a red giant to a carbon star.',
     related: [subtypeId('Carbon star'), subtypeId('Red giant'), subtypeId('Asymptotic giant branch')],
   },
+  'barium-star': {
+    source: wiki('Barium_star'),
+    details: 'Ordinary yellow and orange giants are not far enough along in their lives to make these elements, let alone bring them to the surface. The barium came from somewhere else: a companion that has since died.',
+    sections: [
+      { title: 'A gift from a dead partner', text: 'The partner aged first. As a carbon star on the asymptotic giant branch, it forged carbon and heavy elements such as barium, and some of the matter it lost settled on its companion’s surface. It then became a white dwarf, and ultraviolet observations have found white dwarfs beside some barium stars.' },
+      { title: 'A puzzle solved by a wobble', text: 'William Bidelman and Philip Keenan defined the class in 1951. The stars made no sense until measurements of their radial velocity suggested that every one of them has a companion.' },
+    ],
+    deeper: 'The class is recognized by a strong line of singly ionized barium, Ba II, at 455.4 nm, along with enhanced bands of CH, CN and C₂. Barium stars are spectral types G and K; cooler ones show zirconium oxide bands and appear as extrinsic S-type stars. Zeta Capricorni, HR 774 and HR 4474 are prototypes. The same signature has been found in main-sequence stars, and CH stars are thought to be the older, metal-poor counterparts of barium stars.',
+    related: [subtypeId('Chemically peculiar'), subtypeId('Carbon star'), subtypeId('S-type star'), subtypeId('Asymptotic giant branch'), 'white_dwarf'],
+  },
   [subtypeId('L-type')]: {
     source: wiki('L_dwarf'), reference: IPAC_DWARFS,
     details: 'Too cool for the old O-to-M sequence, these objects needed new letters. At these temperatures, the metal oxides of M stars condense into dust, leaving thick clouds in the atmosphere.',

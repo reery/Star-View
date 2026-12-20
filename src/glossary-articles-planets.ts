@@ -34,6 +34,16 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
     deeper: 'Depth is about (R_planet / R_star)². The chance of a transit is about R_star / a: roughly 10% for a hot Jupiter and about 0.5% for an Earth twin orbiting a Sun-like star. Timing variations can reveal other unseen planets.',
     related: ['exoplanet', 'inclination', 'subtype-eclipsing-binary', 'light-curve'],
   },
+  'debris-disk': {
+    source: wiki('Debris_disk'),
+    details: 'Our own Kuiper belt is a faint example. Around other stars, most of these belts lie 10–100 times as far out as Earth is from the Sun, and their dust gives itself away by glowing in infrared light the star alone cannot explain.',
+    sections: [
+      { title: 'The fabulous four', text: 'The IRAS satellite found cool dust circling Vega, reported in 1984. It found the same around Beta Pictoris, Fomalhaut and Epsilon Eridani, and these first four became known as the fabulous four. Lumps in the disk of Beta Pictoris hinted at an unseen planet, and in 2008 the planet Beta Pictoris b was found.' },
+      { title: 'Dust that must be replaced', text: 'The grains are tiny, mostly 1–100 micrometers across. Starlight pushes the smallest out of the system or makes them spiral inward, so a disk would vanish within about 10 million years. Disks that last longer are fed by asteroids and comets smashing into each other, stirred up by planets, a companion star or a passing star.' },
+    ],
+    deeper: 'Unlike the gas-rich disks of newborn stars, which are cleared within about 1–20 million years, debris disks hold second-generation dust made by collisions. Warm dust within about 10 AU is called exozodiacal dust. Extreme debris disks give off more than 1% of their star’s luminosity in the infrared; about 24 were known in 2024. At some point in their lives, at least 45% of Sun-like stars have a debris disk.',
+    related: ['exoplanet', 'accretion-disk', 'interstellar-medium'],
+  },
   'tidal-locking': {
     source: wiki('Tidal_locking'), figure: tidalLocking,
     details: 'Gravity stretches a nearby body slightly, and that bulge acts as a brake on its spin until one rotation matches one orbit. This is why we only ever see one side of the Moon. Most large moons in the Solar System are locked to their planets.',

@@ -93,12 +93,12 @@ const TOPICS: Record<Topic, { name: string; title: string; body: string; sources
   },
   precision: {
     name: 'Precision', title: 'How can anyone measure that?',
-    body: 'No telescope sees a person on the Moon. But a star’s blurry image has a middle, and the middle can be found far more finely than the blur is wide. Gaia places a steady star to about 0.01 mas: a coin on the Moon. The picture shows a star that jumps 13.1 mas, as Betelgeuse does. Each circle shows where the star could be, half a year apart.',
+    body: 'No telescope sees a person on the Moon. But a star’s blurry image has a middle, and the middle can be found far more finely than the blur is wide. Gaia places a steady star to about 0.01 mas: a coin on the Moon. The picture shows a star that jumps 11.9 mas, as Betelgeuse does. Each circle shows where the star could be, half a year apart.',
     facts: [
-      ['Why space, light and visits?', 'Air smears a star into a blur about 75 times as wide as Betelgeuse’s jump; in space the blur is about ten times smaller. Each bit of light lands somewhere in the blur, and thousands show where its middle is. Repeat visits cancel small errors. Gaia visited each star about 70 times in five years.'],
+      ['Why space, light and visits?', 'Air smears a star into a blur about 85 times as wide as Betelgeuse’s jump; in space the blur is about ten times smaller. Each bit of light lands somewhere in the blur, and thousands show where its middle is. Repeat visits cancel small errors. Gaia visited each star about 70 times in five years.'],
       ['Why is Betelgeuse still uncertain?', 'Its disc is more than three times as wide as its jump, and bright patches on it come and go. So its middle wanders, and a sharper telescope alone would not fix that. Gaia’s release of December 2026 lists it for the first time, but with no parallax.'],
     ],
-    sources: [['Gaia’s fourth data release', 'https://arxiv.org/abs/2612.03167'], ['Betelgeuse’s distance', 'https://arxiv.org/abs/1706.06020'], ['How giants’ middles wander', 'https://arxiv.org/abs/2409.03422']],
+    sources: [['Gaia’s fourth data release', 'https://arxiv.org/abs/2612.03167'], ['Betelgeuse’s distance', 'https://arxiv.org/abs/2006.09837'], ['How giants’ middles wander', 'https://arxiv.org/abs/2409.03422']],
   },
   uncertainty: {
     name: 'Limits', title: 'How far can we measure?',
@@ -348,7 +348,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
       points(scatter.slice(0, Math.round(light)).map(([dx, dy]) => [x + dx * wide, y + dy * wide] as const), 2.2, '#ffe0c4', 0.8),
       svgNode('circle', { cx: x, cy: y, r: 8, fill: 'none', stroke: BLUE, 'stroke-width': 1.5 }), line(x + 7, y - 4, lens.x - lens.r * 0.9, lens.y - lens.r * 0.44, `${BLUE}88`), line(x + 7, y + 4, lens.x - lens.r * 0.9, lens.y + lens.r * 0.44, `${BLUE}88`),
       clip, circle(lens.x, lens.y, lens.r, '#0b1119'), inside, svgNode('circle', { cx: lens.x, cy: lens.y, r: lens.r, fill: 'none', stroke: BLUE, 'stroke-width': 2 }),
-      ruler(lens.x, arrow, half, WARM), label('Jump 13.1 mas', lens.x, arrow - 10),
+      ruler(lens.x, arrow, half, WARM), label('Jump 11.9 mas', lens.x, arrow - 10),
       label(`Each ±${masText(total)}`, lens.x, lens.y + Math.min(80, Math.max(30, size + 20))),
       label(space ? 'One photo, from space' : 'One photo, through air', 8, 22, 'start', MUTED), label(state, MIDDLE, 264), label(share > 100 ? 'No useful distance' : `Distance known to ±${percent(share)}%`, MIDDLE, 282, 'middle', ACCENT)]
   }
@@ -537,7 +537,7 @@ export function initializeParallax(host: HTMLElement, signal: AbortSignal, app: 
       const { blur, photo, averaged, total } = placingSteps(observation), { light, visits, betelgeuse } = observation
       rows(moreFacts, [['1. The star’s image is a blur', `${blur.toLocaleString('en-US')} mas wide`], ['2. Its middle, from one photo', `±${masText(photo)}, from ${significant(light, 1)} bits of light`],
         ['3. Averaged over all visits', `±${masText(averaged)}, after ${visits} ${visits === 1 ? 'visit' : 'visits'}`], ...betelgeuse ? [['4. Betelgeuse’s middle wanders', `±${masText(total)} at best`] as const] : [],
-        ['So its distance is known to', `${100 * total / FAR_JUMP > 100 ? 'nothing: the error exceeds the jump' : `±${percent(100 * total / FAR_JUMP)}% (${masText(total)} out of 13.1 mas)`}`]])
+        ['So its distance is known to', `${100 * total / FAR_JUMP > 100 ? 'nothing: the error exceeds the jump' : `±${percent(100 * total / FAR_JUMP)}% (${masText(total)} out of 11.9 mas)`}`]])
     } else if (topic === 'next') {
       const own = star ?? PROXIMA, [, name, step] = BASELINES.find(([id]) => id === baseline)!, jump = own.parallaxMas * step
       rows(moreFacts, [['Step aside', baseline === 'horizons' ? '47 Earth–Sun distances, from Earth to the spacecraft in 2020' : `${step} Earth–Sun distances, across ${name}`], [`Jump of ${own.name}`, baseline === 'earth' ? masText(jump) : `${baseline === 'horizons' ? 'up to ' : ''}${masText(jump)}, ${significant(step / 2, 2)} times as much as across Earth’s orbit`], ['As big as, on the Moon', length(metersOnMoon(jump))]])

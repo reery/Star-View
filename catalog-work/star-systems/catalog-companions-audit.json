@@ -431618,18 +431618,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-27989",
-      "name": "Betelgeuse",
-      "simbadType": "s*r",
-      "spectralType": "M1-M2Ia-Iab",
-      "wdsIds": [
-        "WDS J05552+0724A",
-        "WDS J05552+0724Aa,Ab",
-        "WDS J05552+0724Aa,Ac"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-86414",
       "name": "Iota Her",
       "simbadType": "bC*",
@@ -431677,6 +431665,18 @@
       "spectralType": "K4Ib",
       "wdsIds": [
         "WDS J09080-4326A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-27989",
+      "name": "Betelgeuse",
+      "simbadType": "s*r",
+      "spectralType": "M1-M2Ia-Iab",
+      "wdsIds": [
+        "WDS J05552+0724A",
+        "WDS J05552+0724Aa,Ab",
+        "WDS J05552+0724Aa,Ac"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -468554,16 +468554,16 @@
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "688fca9be52e8ea4045ac6cb8727b622cd590c1dcd298bcce939e93465bb9100",
+    "src/data/object-designations.json": "78efde8a974e102f551959235f72fe01db0f8c5d499558b70496341e01ed131a",
     "src/data/object-stats.json": "71c37c677cfca020e2533df3c3d15890ad7955bf78e9e19b84015c8b32b9fb62",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "e269664dd4e7680918d66376a5038433d7dea52b1c4907498403dae70397cf78",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "461819ec7dacf201e25fdaaf19729eab500adbb74d3b57f6679745a600c58ef9",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "52a26946cdf4a4e917b40b78719d3ceb814a9ec4cec3f1bcca0579ba1b7d37ac",
     "src/data/catalogs/nearest-100/stars.csv": "7f6a8430dcbb05b4f831ca7cfe659574782681add3b86d1c259fb1578b606460",
     "src/data/catalogs/nearest-1000/stars.csv": "e2be54366e9dc93565d1d87ddb9b905b21d2883bd6135fb586dd696e3fa6eb04",
     "src/data/catalogs/nearest-5000/stars.csv": "ec8b27ab1fe23439ed03a0ac17bb34c37aa28a2b08dbab1b3dde3664d5e2008c",
     "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1",
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
@@ -468696,7 +468696,7 @@
     "src/data/long-baseline-motion.json": "f65bd4ebd4a83b1cbd04d1060400c613641da2871701bd7f5c03bf15d95f60fa",
     "catalog-work/star-systems/duplicate-component-merges.json": "3d84bb94e130f8179d4c8443c3c8a0487af24153e473d0eb0658a1c323ff6cb9",
     "catalog-work/nearest-100/physical-overrides.json": "447961791cea7492a7d7503890c4cd19bd9cb61645755f06570961710cdf7f5a",
-    "catalog-work/shared-enrichment/source-manifest.json": "b2aab85aad58665288d5c5edf1468a7fedb344468433ad2cdeb47fc6cd2598ca",
+    "catalog-work/shared-enrichment/source-manifest.json": "dff4f57ed555d81fd9dec55fac5173b4429182e84ee380fd62dfde0037322590",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
     "catalog-work/star-systems/reviewed-published-masses.json": "ce8599a71e753d2db5ba40158555e6f491443ef5b0c670f5e4fee589085bd50c",
@@ -468758,7 +468758,7 @@
     "catalog-work/bright-western-enrichment-20261021/target-identities.json": "09dda103a0b7c344098464e3e979cecf5c08b97ef7ec1105860d9a55fb5d3cfd",
     "catalog-work/bright-western-enrichment-20261021/source-crossmatches.json": "d07ff0547ad9d2f8156ce5c6ab3ae8493c0936788189f8fa3254f8a2499b8429",
     "catalog-work/bright-western-enrichment-20261021/baseline-scope.json": "51609482ec225d696925c18c702d3b1f070b3b60615ce80e95585509f75cc36a",
-    "catalog-work/shared-enrichment/reviewed-objects.json": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+    "catalog-work/shared-enrichment/reviewed-objects.json": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
     "catalog-work/star-systems/retained-gsp-phot-adoptions.json": "93c7a568164e1417a2c7374d061153cd5055c7582c4330eb2b89ad508e31852c",
     "catalog-work/star-systems/retained-flame-metallicity-adoptions.json": "72edbc2c4820b1ce19304e8f520d1c9b4abb27994413a5d092b6bd4ae32b3f9c",
     "catalog-work/star-systems/retained-component-fill-adoptions.json": "c36e3fda955af36648ccf5a0fe5f6b6b9f5f27cce5c0e39c57aef0151f061a40",

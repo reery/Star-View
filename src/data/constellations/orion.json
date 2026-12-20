@@ -732,19 +732,19 @@
       "magnitude_v": 0.45,
       "bayer": "α",
       "object": {
-        "x_pc": -141.904978899,
-        "y_pc": -51.053212667,
-        "z_pc": -23.774175799,
-        "vx_kms": -22.640061,
-        "vy_kms": -10.843775,
-        "vz_kms": 17.721276,
+        "x_pc": -156.245186541,
+        "y_pc": -56.212395073,
+        "z_pc": -26.176675135,
+        "vx_kms": -22.869982,
+        "vy_kms": -11.199196,
+        "vz_kms": 19.856883,
         "temperature_k": 3659.0,
         "mass_solar": null,
-        "luminosity_solar": 73524.2,
-        "radius_solar": 674.7501,
+        "luminosity_solar": 89137.0,
+        "radius_solar": 742.9,
         "metallicity_dex": -0.111,
         "age_gyr": 0.00925,
-        "absolute_mag": -5.498794,
+        "absolute_mag": -5.707839,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-27989",
@@ -752,7 +752,7 @@
         "constellation": "Orion",
         "spectral_type": "M1-M2Ia-Iab",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 27989; Stellarium Ori). SIMBAD identity * alf Ori; SIMBAD compiled Johnson V=0.42; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex, age_gyr.",
+        "notes": "Western constellation line-figure star (HIP 27989; Stellarium Ori). SIMBAD identity * alf Ori; SIMBAD compiled Johnson V=0.42; seismic distance; absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex, age_gyr. Distance: Joyce et al. (2020) combine a seismic radius with the angular diameter, 168.1 +27.5/-14.9 pc (3-sigma range); the Hipparcos parallax of 6.55 +/- 0.83 mas is kept as the source measurement. The McDonald et al. 2012 luminosity is scaled to this distance and the radius follows from it and the temperature; both agree with Joyce et al. (log L = 4.94 +0.10/-0.06, 764 +116/-62 solar radii).",
         "designations": [
           "HIP 27989"
         ],
@@ -1899,7 +1899,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "3a8112993cc06d9fe199a165c482424e402a37747babfca10593e1d2d6d30978"
+      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

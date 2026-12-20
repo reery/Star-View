@@ -27,11 +27,11 @@ describe('Parallax insight', () => {
   })
 
   it('finds the same problem in every star as big as Betelgeuse, near or far', () => {
-    expect(widthInOrbits(betelgeuse)).toBeCloseTo(3.14, 2)
+    expect(widthInOrbits(betelgeuse)).toBeCloseTo(3.455, 2)
     const percent = (parallaxMas: number) => 100 * telescopeError({ ...betelgeuse, parallaxMas }, 'radio')! / parallaxMas
-    // The catalog's own uncertainty is 0.83 of 6.55 mas, or 13%.
-    expect(percent(6.55)).toBeCloseTo(12.6, 1)
-    expect(percent(65.5)).toBeCloseTo(12.6, 1)
+    // Hipparcos's own uncertainty, 0.83 of 5.95 mas, is 14%.
+    expect(percent(5.95)).toBeCloseTo(13.8, 1)
+    expect(percent(59.5)).toBeCloseTo(13.8, 1)
   })
 
   it('follows Gaia’s published errors and limits', () => {
@@ -49,13 +49,13 @@ describe('Parallax insight', () => {
 
   it('compares jumps with a coin', () => {
     expect(coinDistanceKm(2 * 768.0851)).toBeCloseTo(3.1, 1)
-    expect(coinDistanceKm(FAR_JUMP)).toBeCloseTo(366, 0)
+    expect(coinDistanceKm(FAR_JUMP)).toBeCloseTo(403, 0)
   })
 
   it('pictures a milliarcsecond as a person on the Moon', () => {
     expect(metersOnMoon(1)).toBeCloseTo(1.86, 2)
     expect(landmarkFor(metersOnMoon(FAR_JUMP))[2]).toBe('a tennis court')
-    expect(metersOnMoon(FAR_JUMP)).toBeCloseTo(24.4, 1)
+    expect(metersOnMoon(FAR_JUMP)).toBeCloseTo(22.2, 1)
   })
 
   it('finds the Andromeda Galaxy’s distance from Hubble’s pulsing star', () => {

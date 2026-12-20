@@ -269,11 +269,12 @@ function report(result: Result, previous: Result | null, previousName: string | 
   console.log('Spread is half the range across runs. Changes are flagged above 10% and twice the spread.')
 }
 
-/** Bundles every result for scripts/perf-report.html, which cannot list a folder when opened from disk. */
+/** Bundles every result for scripts/perf-report.html, which cannot list a folder when opened from disk.
+ * The bundle sits beside the page because Safari blocks local pages from loading scripts in other folders. */
 function writeReport(): string {
   mkdirSync(resultDir, { recursive: true })
   const results = readdirSync(resultDir).filter((name) => name.endsWith('.json')).sort().map((name) => ({ name, ...JSON.parse(readFileSync(join(resultDir, name), 'utf8')) }))
-  writeFileSync(join(resultDir, 'results.js'), `window.PERF_RESULTS = ${JSON.stringify(results)}\n`)
+  writeFileSync('scripts/perf-results.js', `window.PERF_RESULTS = ${JSON.stringify(results)}\n`)
   return 'scripts/perf-report.html'
 }
 

@@ -372,7 +372,7 @@
     {
      "name": "Betelgeuse",
      "value": 0.42,
-     "distance_pc": 152.7,
+     "distance_pc": 168.1,
      "constellation": "Orion",
      "object": {
       "catalog": "western-constellation-stars",
@@ -866,7 +866,7 @@
     {
      "name": "Betelgeuse",
      "value": 41.1,
-     "distance_pc": 152.7,
+     "distance_pc": 168.1,
      "constellation": "Orion",
      "object": {
       "catalog": "western-constellation-stars",
@@ -4855,16 +4855,6 @@
        }
       },
       {
-       "name": "Betelgeuse",
-       "distance_pc": 152.7,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "western-constellation-stars",
-        "id": "hip-27989",
-        "designation": "HIP 27989"
-       }
-      },
-      {
        "name": "Mirfak",
        "distance_pc": 155.3,
        "constellation": "Perseus",
@@ -4892,6 +4882,16 @@
         "catalog": "western-constellation-stars",
         "id": "hip-44816",
         "designation": "HIP 44816"
+       }
+      },
+      {
+       "name": "Betelgeuse",
+       "distance_pc": 168.1,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-27989",
+        "designation": "HIP 27989"
        }
       }
      ]
