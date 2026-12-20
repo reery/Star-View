@@ -174,7 +174,7 @@ function distanceFact(star: Star, reference: Star | null, distancePc: number, er
     notes: [errorPc ? `± ${rounded(errorPc * scale, step)} ${unit}`
       : parallax ? `Parallax alone: ${rounded(parallax.parallaxPc * scale, parallaxStep)} ± ${rounded(parallax.errorPc * scale, parallaxStep)} ${unit}`
         // A shared parallax places both at one distance, so its error does not measure their separation.
-        : (reference ? sharedParallax ? 'Uncertainty unavailable; both share one parallax' : null : star.compact?.distance_method) ?? 'Uncertainty unavailable'],
+        : (reference ? sharedParallax ? 'Both share one parallax' : null : star.compact?.distance_method) ?? ''],
   }
 }
 

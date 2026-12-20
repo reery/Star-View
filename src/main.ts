@@ -7,7 +7,7 @@ import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
 import { FIRST_BIRTH_YEAR, NEIGHBORHOOD_RADIUS_LY, NeighborhoodIcon, neighborhoodBounds } from './neighborhood'
-import { initializeInsights, InsightsIcon } from './insights'
+import { InsightsIcon, ParallaxIcon } from './insights'
 import { BUBBLE_OBJECT_TYPES, clusterHasCatalogMembers, COMPACT_OBJECT_TYPES, describeObject, isBubbleObject, isCompactObject, isGalaxyObject, isMolecularCloudObject, isNebulaObject, isStarClusterObject, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES, type GalaxyDetails, type Star, type StarClusterDetails } from './catalog-model'
 import { cloudExtent, type CloudExtent } from './cloud-extent'
 import { catalogSelection, mergeCatalogStars } from './catalog-runtime'
@@ -196,7 +196,8 @@ icon('tools-menu-light-icon', Radio)
 icon('light-active-icon', Radio)
 icon('tools-minimize-icon', Minus)
 icon('tools-reset-icon', RotateCcw)
-icon('insights-back-icon', ArrowLeft)
+icon('insights-minimize-icon', Minus)
+icon('insights-menu-parallax-icon', ParallaxIcon)
 icon('spaceship-icon', Rocket)
 icon('spaceship-active-icon', Rocket)
 icon('rotation-active-icon', Rotate3d)
@@ -376,7 +377,7 @@ let orbitTool: ReturnType<typeof import('./orbit-tool').initializeOrbitTool> | u
 let telescopeTool: ReturnType<typeof import('./telescope-tool').initializeTelescopeTool> | undefined
 let starBuilder: ReturnType<typeof import('./star-builder').initializeStarBuilder> | undefined
 let parallaxTool: ReturnType<typeof import('./parallax').initializeParallax> | undefined
-let parallaxShown = false
+let parallaxActive = false
 let telescopeStars: Promise<readonly Star[]> | undefined
 /** The tool the Tools card shows. */
 let lightFronts: import('./light-fronts').LightFrontTool | undefined
@@ -608,7 +609,7 @@ const objectOverlays = [
 /** The landmark catalogs the current filter adds to the selected catalog. */
 const additiveCatalogIds = (selected: string) => [
   // The Parallax insight needs a sky of stars at many distances.
-  ...(showWesternConstellationStars || parallaxShown ? [WESTERN_CONSTELLATION_CATALOG_ID] : []),
+  ...(showWesternConstellationStars || parallaxActive ? [WESTERN_CONSTELLATION_CATALOG_ID] : []),
   ...(showNakedEyeStars ? [NAKED_EYE_CATALOG_ID] : []),
   // Pulsar companions live here, so visible pulsars bring their systems along.
   ...(showNotableDistantStars || compactObjectsVisible(visibleKeys) ? [NOTABLE_DISTANT_CATALOG_ID] : []),
@@ -733,6 +734,8 @@ const lockablePanelNames = ['motion', 'filter', 'objects', 'glossary', 'constell
 // Explore panels and Demo mode open from a flyout, so focus returns to its toggle.
 // The observer card opens with observer view and has no toggle of its own; closed, its indicator reopens it.
 const panelToggleId = (name: typeof panelNames[number]) => name === 'observer' ? 'observer-active' : name === 'demo' ? 'info-toggle' : name === 'constellations' || name === 'top-lists' || name === 'graphs' || name === 'paint' || name === 'wavelength' || name === 'insights' || name === 'neighborhood' || name === 'motion' || name === 'tools' || name === 'spaceship' ? 'discover-toggle' : `${name}-toggle`
+// These Explore buttons open a menu of entries instead of a card.
+const exploreMenuNames = ['insights', 'tools'] as const
 const lockedPanels = new Set<typeof lockablePanelNames[number]>()
 // Only the observer card remembers its lock between visits.
 try {
@@ -892,7 +895,8 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
   if (name !== 'observer') element<HTMLButtonElement>(`${name}-toggle`).setAttribute('aria-expanded', String(open))
   element(`${name}-panel`).hidden = !open
   if (name === 'observer') setActiveIndicator('observer-active', observerView && !open)
-  if (name === 'insights' && !element('insights-parallax').hidden) {
+  if (name === 'insights') {
+    // Both look out from an object, so one ends before the other starts.
     if (open && observerView) setObserverViewAnchor(null, false)
     if (open && !parallaxTool) void loadParallax()
     else syncParallax()
@@ -1123,24 +1127,31 @@ async function loadOrbitTool(): Promise<void> {
   syncPanelLayout()
 }
 
-/** Closes the Tools menu; the Explore icons it holds open retract too, unless the visitor is still among them. */
-function closeToolsMenu(restoreFocus = false, keepExplore = false): void {
-  const menu = element('tools-menu')
-  if (menu.hidden) return
-  menu.hidden = true
+/** Closes the open Insights or Tools menu; the Explore icons it holds open retract too, unless the visitor is still among them. */
+function closeExploreMenu(restoreFocus = false, keepExplore = false): void {
+  const name = openExploreMenuName()
+  if (!name) return
+  element(`${name}-menu`).hidden = true
+  element(`${name}-toggle`).removeAttribute('data-menu-source')
   const explore = element('discover-toggle').parentElement!
   explore.removeAttribute('data-menu-open')
   if (!keepExplore) explore.setAttribute('data-dismissed', '')
   if (restoreFocus) focusToolbarButton('discover-toggle')
 }
 
-/** The Tools button lists the tools in a menu that leaves the Explore icons uncovered. */
-function openToolsMenu(): void {
-  const menu = element('tools-menu')
-  if (!menu.hidden) return closeToolsMenu(false, true)
-  const anchor = element('tools-toggle').getBoundingClientRect()
+function openExploreMenuName(): typeof exploreMenuNames[number] | undefined {
+  return exploreMenuNames.find((name) => !element(`${name}-menu`).hidden)
+}
+
+/** The Insights and Tools buttons list their entries in a menu that leaves the Explore icons uncovered. */
+function toggleExploreMenu(name: typeof exploreMenuNames[number]): void {
+  const menu = element(`${name}-menu`), toggle = element(`${name}-toggle`), opening = menu.hidden
+  closeExploreMenu(false, true)
+  if (!opening) return
+  const anchor = toggle.getBoundingClientRect()
   // The Explore icons stay out while the menu is open, so another Explore card is one click away.
   element('discover-toggle').parentElement!.setAttribute('data-menu-open', '')
+  toggle.setAttribute('data-menu-source', '')
   menu.style.left = '0px'
   menu.style.top = '0px'
   menu.hidden = false
@@ -2448,31 +2459,32 @@ function syncObjectTypeLayout(): void {
     const to = card.getBoundingClientRect()
     card.animate({ transform: [`translate(${from.left - to.left}px, ${from.top - to.top}px)`, 'none'] }, { id: 'glide', ...(open ? FOLD_OPEN : FOLD_CLOSE) })
   }
-  const motion = element('motion-panel')
-  const cards = detailCardNames.map((name) => element(`${name}-card`))
-  for (const card of cards) card.style.removeProperty('max-height')
-  if (motion.hidden) return
-  // Read every rectangle before writing, so playback refreshes cause one layout.
-  const motionBounds = motion.getBoundingClientRect()
-  const limits = cards.map((card) => {
-    if (card.hidden) return null
-    const bounds = card.getBoundingClientRect()
-    return bounds.left < motionBounds.right && bounds.right > motionBounds.left
-      ? `${Math.max(120, Math.floor(motionBounds.top - bounds.top - 10))}px` : null
-  })
-  cards.forEach((card, index) => {
-    const limit = limits[index]
-    if (limit) card.style.maxHeight = limit
-  })
+  endAboveDockCards(detailCardNames.map((name) => element(`${name}-card`)))
 }
 
 function syncSelectedObjectLayout(): void {
-  const selectedCard = element('selected-object-card')
-  selectedCard.style.removeProperty('max-height')
-  const motionPanel = element('motion-panel')
-  if (motionPanel.hidden || selectedCard.hidden) return
-  const availableHeight = Math.floor(motionPanel.getBoundingClientRect().top - selectedCard.getBoundingClientRect().top - 10)
-  selectedCard.style.maxHeight = `${Math.max(68, availableHeight)}px`
+  endAboveDockCards([element('selected-object-card')])
+}
+
+/** Cards reaching down to an open dock card end above it. One too tall to leave them room covers them instead, as Info always does; Stellar motion never does. */
+function endAboveDockCards(cards: HTMLElement[]): void {
+  for (const card of cards) card.style.removeProperty('max-height')
+  // Read every rectangle before writing, so playback refreshes cause one layout.
+  const dockBounds = panelNames.filter((name) => name !== 'info' && panelIsOpen(name))
+    .map((name) => ({ bounds: element(`${name}-panel`).getBoundingClientRect(), room: name === 'motion' ? 68 : 180 }))
+  if (!dockBounds.length) return
+  const limits = cards.map((card) => {
+    if (card.hidden) return Infinity
+    const bounds = card.getBoundingClientRect()
+    return Math.min(...dockBounds
+      .filter((dock) => bounds.left < dock.bounds.right && bounds.right > dock.bounds.left)
+      .map((dock) => ({ height: Math.floor(dock.bounds.top - bounds.top - 10), room: dock.room }))
+      .filter(({ height, room }) => height >= room)
+      .map(({ height }) => height))
+  })
+  cards.forEach((card, index) => {
+    if (limits[index] !== Infinity) card.style.maxHeight = `${limits[index]}px`
+  })
 }
 
 function setActiveIndicator(id: 'graph-filter-active' | 'objects-filter-active' | 'paint-active' | 'wavelength-active' | 'top-lists-active' | 'motion-active' | 'insights-active' | 'light-active' | 'neighborhood-active' | 'spaceship-active' | 'rotation-active' | 'observer-active' | 'demo-active', active: boolean): void {
@@ -2535,7 +2547,7 @@ function dismissOpenPanel(): void {
   let changed = false
   for (const name of panelNames) {
     // The Parallax lesson and Light fronts happen on the map, so touching the map must not close their cards.
-    if (!panelIsOpen(name) || name === 'spaceship' || name === 'insights' && parallaxOpen() || name === 'tools' && lightFrontsOpen()) continue
+    if (!panelIsOpen(name) || name === 'spaceship' || name === 'insights' || name === 'tools' && lightFrontsOpen()) continue
     const lockable = lockablePanelNames.find((candidate) => candidate === name)
     if (lockable && lockedPanels.has(lockable)) continue
     setPanelOpen(name, false)
@@ -5188,7 +5200,7 @@ element('objects-maximize').addEventListener('click', () => resizeCard(element('
 const discoverControls = element('discover-toggle').parentElement!
 element('discover-options').addEventListener('click', (event) => {
   // The Tools button opens a menu instead of a card, so the icons stay until a tool is chosen.
-  if (event.target instanceof Element && event.target.closest('button:not(#tools-toggle)')) discoverControls.setAttribute('data-dismissed', '')
+  if (event.target instanceof Element && event.target.closest('button:not([aria-haspopup="menu"])')) discoverControls.setAttribute('data-dismissed', '')
 }, { signal: events.signal })
 // Any press in the origin and observer flyouts retracts them, on touch as well.
 for (const flyout of [element('origin-controls'), element('observer-view-controls')]) {
@@ -5230,6 +5242,11 @@ element('top-lists-minimize').addEventListener('click', () => {
 }, { signal: events.signal })
 element('motion-active').addEventListener('click', () => togglePanel('motion'), { signal: events.signal })
 element('insights-active').addEventListener('click', () => togglePanel('insights'), { signal: events.signal })
+element('insights-minimize').addEventListener('click', () => {
+  setPanelOpen('insights', false)
+  syncPanelLayout()
+  focusToolbarButton('insights-active')
+}, { signal: events.signal })
 element('light-active').addEventListener('click', () => togglePanel('tools'), { signal: events.signal })
 element('tools-minimize').addEventListener('click', () => {
   setLightMinimized(true)
@@ -5382,25 +5399,14 @@ function syncParallax(): void {
 }
 
 function parallaxOpen(): boolean {
-  return panelIsOpen('insights') && !element('insights-parallax').hidden
+  return panelIsOpen('insights')
 }
 
-/** Shows the list of insights, or the one insight it has in its place. The insight stays active until the visitor returns to the list. */
-function showInsight(parallax: boolean): void {
-  // Both look out from an object, so one ends before the other starts.
-  if (parallax && observerView) setObserverViewAnchor(null, false)
-  setActiveIndicator('insights-active', parallax)
-  element('insights-panel').dataset.insight = parallax ? 'parallax' : ''
-  element('insights-heading').textContent = parallax ? 'Parallax' : 'Insights'
-  element('insights-menu').hidden = parallax
-  element('insights-parallax').hidden = element('insights-back').hidden = !parallax
-  if (parallax) element('insights-back').focus({ preventScroll: true })
-  else element('insights-list').querySelector('button')?.focus({ preventScroll: true })
-  if (parallax && !parallaxTool) void loadParallax()
-  else syncParallax()
-  syncPanelLayout()
-  if (parallaxShown === parallax) return
-  parallaxShown = parallax
+/** Parallax stays active while its card is minimized or gives way to another, until the visitor closes it. */
+function setParallaxActive(active: boolean): void {
+  if (parallaxActive === active) return
+  parallaxActive = active
+  setActiveIndicator('insights-active', active)
   if (showWesternConstellationStars) return
   const selected = starById(selectedId)
   // A star picked from the insight's extra stars stays on the map.
@@ -5412,7 +5418,7 @@ async function loadParallax(): Promise<void> {
   const result = await streamWhenLoaded(body, loadWithRecovery(body, () => import('./parallax'), {
     label: 'Parallax', silent: true, retry: () => { void loadParallax() },
     isCurrent: () => !events.signal.aborted && panelIsOpen('insights'),
-    focusTarget: element('insights-back'), onChange: syncPanelLayout,
+    focusTarget: element('insights-close'), onChange: syncPanelLayout,
   }))
   if (!result || parallaxTool) return
   parallaxTool = result.value.initializeParallax(body, events.signal, {
@@ -5453,8 +5459,6 @@ async function loadParallax(): Promise<void> {
   syncPanelLayout()
   syncParallax()
 }
-element('insights-back').addEventListener('click', () => showInsight(false), { signal: events.signal })
-initializeInsights(element('insights-list'), () => showInsight(true), events.signal)
 const birthYears = element<HTMLSelectElement>('neighborhood-birth-year')
 for (let year = new Date().getFullYear(); year >= FIRST_BIRTH_YEAR; year--) birthYears.add(new Option(String(year)))
 element('neighborhood-radius').addEventListener('input', () => {
@@ -6353,41 +6357,48 @@ filterTiles.addEventListener('click', (event) => {
   if (isFilterCategoryId(id)) enableFilterCategory(id)
 }, { signal: events.signal })
 for (const name of panelNames) {
-  element(name === 'observer' ? 'observer-active' : `${name}-toggle`).addEventListener('click', () => name === 'tools' ? openToolsMenu() : togglePanel(name), { signal: events.signal })
+  element(name === 'observer' ? 'observer-active' : `${name}-toggle`).addEventListener('click', () => name === 'insights' || name === 'tools' ? toggleExploreMenu(name) : togglePanel(name), { signal: events.signal })
 }
 element('info-close').addEventListener('click', () => {
   togglePanel('info')
   focusToolbarButton('info-toggle')
 }, { signal: events.signal })
+element('insights-menu-parallax').addEventListener('click', () => {
+  closeExploreMenu()
+  if (!panelIsOpen('insights')) togglePanel('insights')
+  setParallaxActive(true)
+  element('insights-minimize').focus({ preventScroll: true })
+}, { signal: events.signal })
 element('tools-menu-orbit').addEventListener('click', () => {
-  closeToolsMenu()
+  closeExploreMenu()
   openOrbitTool()
 }, { signal: events.signal })
 element('tools-menu-telescope').addEventListener('click', () => {
-  closeToolsMenu()
+  closeExploreMenu()
   openTelescopeTool()
 }, { signal: events.signal })
 element('tools-menu-builder').addEventListener('click', () => {
-  closeToolsMenu()
+  closeExploreMenu()
   showTool('builder')
   if (!panelIsOpen('tools')) return togglePanel('tools')
   void openStarBuilder()
   syncPanelLayout()
 }, { signal: events.signal })
 element('tools-menu-light').addEventListener('click', () => {
-  closeToolsMenu()
+  closeExploreMenu()
   showTool('light')
   if (!panelIsOpen('tools')) return togglePanel('tools')
   void openLightFronts()
   syncPanelLayout()
 }, { signal: events.signal })
-// A press outside the Tools menu only closes it and does nothing more, as the other context menus' backdrops do.
+// A press outside the Insights or Tools menu only closes it and does nothing more, as the other context menus' backdrops do.
 // Among the Explore icons it keeps them out, faded no longer, so the next press can choose another card.
 document.addEventListener('pointerdown', (event) => {
-  if (element('tools-menu').hidden) return
+  const name = openExploreMenuName()
+  if (!name) return
   const target = event.target instanceof Element ? event.target : null
-  if (target?.closest('#tools-menu, #tools-toggle')) return
-  closeToolsMenu(false, Boolean(target?.closest('.discover-controls')))
+  if (target?.closest(`#${name}-menu, #${name}-toggle`)) return
+  closeExploreMenu(false, Boolean(target?.closest('.discover-controls')))
   event.preventDefault()
   event.stopPropagation()
   const swallow = (click: Event) => {
@@ -6402,7 +6413,7 @@ document.addEventListener('pointerdown', (event) => {
     document.removeEventListener('contextmenu', swallow, true)
   }), { capture: true, once: true })
 }, { capture: true, signal: events.signal })
-element('tools-menu').addEventListener('keydown', navigateContextMenu, { signal: events.signal })
+for (const name of exploreMenuNames) element(`${name}-menu`).addEventListener('keydown', navigateContextMenu, { signal: events.signal })
 for (const name of lockablePanelNames) {
   element(`${name}-lock`).addEventListener('click', () => togglePanelLock(name), { signal: events.signal })
 }
@@ -6418,6 +6429,7 @@ document.addEventListener('click', (event) => {
 for (const name of ['views', 'motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'insights', 'neighborhood', 'preferences', 'tools', 'spaceship', 'rotation', 'observer', 'demo'] as const) {
   element(`${name}-close`).addEventListener('click', () => {
     setPanelOpen(name, false)
+    if (name === 'insights') setParallaxActive(false)
     syncPanelLayout()
     focusToolbarButton(panelToggleId(name))
   }, { signal: events.signal })
@@ -6644,7 +6656,7 @@ document.addEventListener('click', (event) => {
 window.addEventListener('resize', () => {
   closeSavedViewContextMenu()
   closeSceneContextMenu()
-  closeToolsMenu()
+  closeExploreMenu()
 }, { signal: events.signal })
 document.addEventListener('keydown', (event) => {
   if (element<HTMLDialogElement>('browser-data-dialog').open) return
@@ -6662,9 +6674,9 @@ document.addEventListener('keydown', (event) => {
       return
     }
   }
-  if (!element('tools-menu').hidden) {
+  if (openExploreMenuName()) {
     if (event.key === 'Escape' || event.key === 'Tab') {
-      closeToolsMenu(true)
+      closeExploreMenu(true)
       event.preventDefault()
       return
     }
@@ -7121,10 +7133,17 @@ element('observer-roll-clockwise').addEventListener('click', () => viewer?.rollO
 
 const selectedObjectLayout = new ResizeObserver(syncObjectTypeLayout)
 selectedObjectLayout.observe(element('selected-object-card'))
+// Dock cards also change height while open, as their sections unfold.
+const dockCardLayout = new ResizeObserver(() => {
+  syncSelectedObjectLayout()
+  syncObjectTypeLayout()
+})
+for (const name of panelNames) dockCardLayout.observe(element(`${name}-panel`))
 
 import.meta.hot?.dispose(() => {
   events.abort()
   selectedObjectLayout.disconnect()
+  dockCardLayout.disconnect()
   if (playbackFrameRequest !== null) cancelAnimationFrame(playbackFrameRequest)
   viewer?.dispose()
   distanceCardModule?.disposeDistanceComparison()

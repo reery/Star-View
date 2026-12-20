@@ -200,12 +200,19 @@ const FINAL_RULES: typeof RULES = [
   [/\b([MRL])sun\b/g, '$1☉'],
 ]
 
+// Thousands of records share the same texts.
+const readableTexts = new Map<string, string>()
+
 export function readableSourceText(text: string): string {
+  const known = readableTexts.get(text)
+  if (known !== undefined) return known
   let result = text
   for (const [pattern, replacement] of RULES) result = result.replace(pattern, replacement as string)
   result = result.replace(/ {2,}/g, ' ').replace(REMARK, (remark) => REWRITES.get(remark)!)
   for (const [pattern, replacement] of FINAL_RULES) result = result.replace(pattern, replacement as string)
-  return result.replace(/ {2,}/g, ' ').replace(/ +(?=\n|$)/g, '').trim()
+  result = result.replace(/ {2,}/g, ' ').replace(/ +(?=\n|$)/g, '').trim()
+  readableTexts.set(text, result)
+  return result
 }
 
 /** A combined record can repeat a qualifier; the parts of a reference are separated by semicolons. */

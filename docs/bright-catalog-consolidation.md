@@ -23,7 +23,7 @@ Class reference statistics retain exactly the same 2,074 distinct objects and nu
 
 Older saved views and filters with the bright switch enabled load the constellation catalog, and their selected, origin and observer IDs are restored on the surviving records. New saved views write the legacy flag as false.
 
-The source package is archived verbatim under `catalog-work/bright-stars/retired-catalog/`, outside the application registry and browser bundle, and remains the authoring source for `author-bright-stars.py`, companion completion, designations and statistics. The relocation and ID map are declared in `catalog-work/catalog-migrations.json`; `npm run catalog:preservation` checks every original row against its surviving record.
+The source package is archived verbatim under `catalog-work/bright-stars/retired-catalog/`, outside the application registry and browser bundle, and remains the frozen authoring source for companion completion, designations and statistics. The relocation and ID map are declared in `catalog-work/catalog-migrations.json`; `npm run catalog:preservation` checks every original row against its surviving record.
 
 The [machine-readable comparison](../catalog-work/bright-stars/consolidation-audit.json) compares all original source catalogs, hydrated effective catalogs and the 846 component records: **5,337 records checked**, with no record, measurement, uncertainty, photometry or provenance loss. Reproduce it against a pre-migration snapshot of `src/data`:
 

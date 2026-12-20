@@ -16,6 +16,7 @@ import io
 import json
 import math
 import re
+from collections import Counter
 from pathlib import Path
 from statistics import median
 
@@ -99,6 +100,8 @@ def identity_key(value):
 
 
 def separation_arcsec(first, second):
+    if abs(first[1] - second[1]) > MATCH_DEC_WINDOW_DEG:
+        return math.inf
     return landmarks.angular_separation_arcsec(*first, *second)
 
 
@@ -327,13 +330,14 @@ def build():
             audit.append({"simbadId": source["main_id"], "otype": "**", "v": source["v"], "status": "represented", "reason": f"aggregate of {', '.join(nearby)}"})
     new = [item for item in new if item not in represented]
     # A component without its own parallax is shown by the new system record at its position.
+    sources = {row["main_id"]: row for row in simbad}
+    placed = [(item["source"]["main_id"], (float(item["source"]["ra"]), float(item["source"]["dec"]))) for item in new]
     for entry in audit:
-        source = next(row for row in simbad if row["main_id"] == entry["simbadId"])
+        source = sources[entry["simbadId"]]
         if entry["reason"] != "no positive SIMBAD parallax" or not source["ra"]:
             continue
         direction = (float(source["ra"]), float(source["dec"]))
-        nearby = [item["source"]["main_id"] for item in new
-                  if separation_arcsec(direction, (float(item["source"]["ra"]), float(item["source"]["dec"]))) <= MATCH_ARCSEC]
+        nearby = [main_id for main_id, position in placed if separation_arcsec(direction, position) <= MATCH_ARCSEC]
         if nearby:
             entry.update({"status": "represented", "reason": f"component of {', '.join(nearby)}; no parallax of its own"})
     rows, provenance = [], {"sun": {"origin": "Map origin; not a naked-eye selection."}}
@@ -387,12 +391,11 @@ def build():
         # A shared review corrects this catalog's own rows as well (Bunda's contradicted K0III).
         adopt_shared_object(row, provenance[identifier])
     # A Lacaille letter can equal a variable-star name (* V Pup, V* V Pup); the letter star takes its HD name.
-    names = [row["name"] for row in rows]
+    names = Counter(row["name"] for row in rows)
     for row, item in zip(rows, new):
-        if names.count(row["name"]) > 1 and not item["source"]["main_id"].startswith("V* "):
+        if names[row["name"]] > 1 and not item["source"]["main_id"].startswith("V* "):
             row["name"] = next(value for value in aliases(item["source"]) if value.startswith("HD "))
-    names = [row["name"] for row in rows]
-    duplicates = sorted({name for name in names if names.count(name) > 1})
+    duplicates = sorted(name for name, count in Counter(row["name"] for row in rows).items() if count > 1)
     if duplicates:
         raise ValueError(f"Naked-eye star names are not unique: {duplicates}")
     for identifier, entry in copied.items():

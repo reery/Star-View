@@ -350,7 +350,13 @@ const WHITE_DWARF_REFERENCES = join(root, 'src/data/white-dwarf-class-references
 const retirements = (JSON.parse(readFileSync(join(root, 'catalog-work/reviewed-data-retirements.json'), 'utf8')) as { retirements: ReviewedRetirement[] }).retirements
 // Measured log g is attached, and model masses are set apart, after completion so that companion records are covered too.
 const supplementCompleted = (stars: readonly Star[]) => withoutRetiredValues(supplementMasses(supplementSurfaceGravity(stars)), retirements).map(withReadableSources)
-const shipped = (stars: Parameters<typeof completeCatalogCompanions>[0]) => supplementCompleted(completeCatalogCompanions(stars))
+// Generation needs each catalog's completed records several times.
+const shippedCatalogs = new WeakMap<readonly Star[], Star[]>()
+const shipped = (stars: readonly Star[]): Star[] => {
+  let records = shippedCatalogs.get(stars)
+  if (!records) shippedCatalogs.set(stars, records = supplementCompleted(completeCatalogCompanions(stars)))
+  return records
+}
 
 /** The selected-object card shows these records' source texts. */
 function requirePublicText(files: Record<string, string>): void {

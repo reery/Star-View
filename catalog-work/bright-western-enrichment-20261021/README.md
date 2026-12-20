@@ -20,15 +20,13 @@ Regenerate using the project's catalog-authoring Python dependencies. Order matt
 python3 scripts/author-nearest100.py default --write
 python3 scripts/author-nearest100.py build --force
 python3 scripts/author-nearest1000.py build --force
-python3 scripts/author-bright-stars.py --write
 python3 scripts/author-landmark-stars.py --write
 python3 scripts/author-stellar-companions.py --write
 python3 scripts/author-constellations.py --write
 npm run catalog:generate
 npm run catalog:preservation
-python3 scripts/audit-bright-western-enrichment.py
 ```
 
-The focused audit verifies every adoption, unit-conversion pitfalls, exact primary membership, frozen source checksums, all original raw/component values and provenance, and the unchanged secondary records against the recorded baseline commit. Its optional `--baseline-effective PATH` additionally compares a saved pre-regeneration hydrated snapshot across all catalogs; `--write` exports its report. The saved result includes that full effective-record comparison from this review.
+A focused one-time audit, since removed, verified every adoption, unit-conversion pitfalls, exact primary membership, frozen source checksums, all original raw/component values and provenance, and the unchanged secondary records against the baseline commit. `results.json` is its saved report, including a full effective-record comparison across all catalogs.
 
 The full test suite requires explicit user authorization after inspection, per AGENTS.md.
