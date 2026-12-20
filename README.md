@@ -1,10 +1,10 @@
-<img src="starview_v20.png" alt="Star View v0.10.0 screenshot" width="800">
+<img src="starview_v20.webp" alt="Star View v0.10.0 screenshot" width="800">
 
-<img src="starview_v21.png" alt="Star View v0.10.0 screenshot" width="800">
+<img src="starview_v21.webp" alt="Star View v0.10.0 screenshot" width="800">
 
-<img src="starview_v18.png" alt="Star View v0.10.0 screenshot" width="800">
+<img src="starview_v18.webp" alt="Star View v0.10.0 screenshot" width="800">
 
-<img src="starview_v17.png" alt="Star View v0.10.0 screenshot" width="800">
+<img src="starview_v17.webp" alt="Star View v0.10.0 screenshot" width="800">
 
 # Star View
 

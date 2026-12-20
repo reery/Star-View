@@ -61,7 +61,6 @@ The review is applied by `scripts/catalog_sources/component_enrichment.py` after
 
 ```sh
 python3 scripts/author-nearest1000.py build --force
-python3 scripts/author-bright-stars.py --write
 python3 scripts/author-landmark-stars.py --write
 python3 scripts/audit-star-systems.py
 python3 scripts/audit-overlay-systems.py

@@ -88,7 +88,6 @@ as four components of one star. Existing physical properties and selection remai
 
 ## Reproduction and validation
 
-- `python3 scripts/author-bright-stars.py --write`
 - `python3 scripts/author-landmark-stars.py --write`
 - `python3 scripts/audit-overlay-systems.py`
 - `python3 scripts/author-object-designations.py`

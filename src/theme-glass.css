@@ -205,15 +205,15 @@
   pointer-events: none;
 }
 :root[data-theme="glass"] :is(.icon-button[aria-pressed="true"], .panel-button[aria-expanded="true"], .discover-controls:not([data-dismissed]):is(:focus-within, [data-touch-open]) > .icon-button, .discover-controls[data-menu-open] > .icon-button):not(:disabled) { --glass-button-tint: #e7a05b29; box-shadow: 0 6px 18px #00000066, var(--glass-glow); }
-:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle):hover { background: transparent; }
+:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]):hover { background: transparent; }
 /* A fading ancestor cuts the buttons' blur off from the sky, which flashes them light. Flyouts and the hiding toolbar
    therefore slide without fading; the hidden toolbar sits fully off-screen. */
 :root[data-theme="glass"] [data-toolbar-options] { transition-property: transform, visibility; }
 /* While the Tools menu is open, the other Explore buttons dim their icon and glass rather than their opacity, for the same reason. */
 :root[data-theme="glass"] .discover-options > button { transition: color 120ms ease, background 120ms ease, border-color 120ms ease; }
 :root[data-theme="glass"] .discover-options > button::before { transition: opacity 120ms ease; }
-:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle) { opacity: 1; color: color-mix(in srgb, var(--ink) 35%, transparent); }
-:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle)::before { opacity: 0.35; }
+:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]) { opacity: 1; color: color-mix(in srgb, var(--ink) 35%, transparent); }
+:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not([data-menu-source])::before { opacity: 0.35; }
 :root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-property: translate, background, border-color; }
 :root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { opacity: 1; }
 :root[data-theme="glass"] .icon-button:disabled::before { opacity: 0.5; }

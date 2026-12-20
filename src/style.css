@@ -446,7 +446,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .panel-heading.filter-heading { padding-right: 186px; }
 .panel-heading #filter-save { right: 131px; border-radius: 0; }
 .panel-heading #filter-reset { right: 87px; border-radius: 0; }
-.panel-heading:is(.preferences-heading, .insights-heading:has(> #insights-back:not([hidden]))) { padding-right: 98px; }
+.panel-heading:is(.preferences-heading, .insights-heading) { padding-right: 98px; }
 .panel-heading:is(.paint-heading, .wavelength-heading) { padding-right: 186px; }
 /* Only the mobile card shrinks while painting, so only there the button to expand it shows. */
 .panel-heading #paint-expand { display: none; right: 175px; border-radius: 0; }
@@ -462,10 +462,10 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .top-lists-card .glossary-heading #top-lists-width { right: 131px; border-radius: 0; }
 .top-lists-card .glossary-heading #top-lists-lock { right: 87px; }
 .top-lists-card .glossary-heading #top-lists-minimize { right: 43px; border-radius: 0; }
-/* Wide enough for the paint setting titles beside their scale buttons, and for an insight's description. */
-#paint-panel, #insights-panel, #wavelength-panel { width: min(400px, calc(var(--ui-width) - var(--dock-gutter))); }
-#insights-panel[data-insight="parallax"] { width: min(380px, calc(var(--ui-width) - var(--dock-gutter))); }
-.panel-heading :is(#insights-back, #tools-minimize) { right: 43px; border-radius: 0; }
+/* Wide enough for the paint setting titles beside their scale buttons. */
+#paint-panel, #wavelength-panel { width: min(400px, calc(var(--ui-width) - var(--dock-gutter))); }
+#insights-panel { width: min(380px, calc(var(--ui-width) - var(--dock-gutter))); }
+.panel-heading :is(#insights-minimize, #tools-minimize) { right: 43px; border-radius: 0; }
 /* The Graphs size toggle switches between the compact card and a wide one at the constellations card's full height. */
 .control-dock { --graphs-width: 630px; }
 .control-dock[data-graphs-compact] { --graphs-width: 440px; }
@@ -616,11 +616,11 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 /* Tools and Spaceship hang in the two right columns, directly below Wavelength vision and Graphs. */
 .discover-options { top: auto; bottom: -48px; display: grid; grid-template-columns: repeat(4, 44px); }
 #tools-toggle { grid-column: 3; }
-/* While the Tools menu is open, its button stays lit and the other icons fade until a press among them restores them. */
-.discover-controls[data-menu-open] #tools-toggle { background: var(--panel-selected); color: var(--accent-strong); border-color: var(--border-active); }
+/* While the Insights or Tools menu is open, its button stays lit and the other icons fade until a press among them restores them. */
+.discover-controls[data-menu-open] .discover-options > [data-menu-source] { background: var(--panel-selected); color: var(--accent-strong); border-color: var(--border-active); }
 .discover-options > button { transition: opacity 120ms ease; }
-.discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle) { opacity: 0.35; }
-.discover-controls[data-menu-open] .discover-options > button:not(#tools-toggle):hover { color: var(--ink); background: #1d1e20f2; border-color: var(--line); }
+.discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]) { opacity: 0.35; }
+.discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]):hover { color: var(--ink); background: #1d1e20f2; border-color: var(--line); }
 .discover-controls[data-menu-open] .tooltip { display: none !important; }
 #spaceship-toggle { grid-column: 4; }
 .discover-options::after { content: ''; position: absolute; top: 0; right: -44px; width: 44px; height: 44px; }
@@ -794,7 +794,6 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 @media (hover: hover) {
   .browser-data-delete:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 18%, transparent); }
   :is(.browser-data-actions button, .browser-data-transfer > button, .neighborhood-recenter, .spaceship-exit):hover { background: var(--panel-hover); }
-  .mass-facts.planet-facts-grid > .insight-tile:hover { border-color: color-mix(in srgb, var(--luminosity-real-color) 80%, var(--line)); }
 }
 .preferences-group { display: grid; gap: 12px; }
 .preferences-group > .card-subgroup-heading { margin: 0 -14px; padding-inline: 14px; }
@@ -846,10 +845,6 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .paint-setting-heading > .paint-setting-chevron { flex-shrink: 0; margin: 0 12px 0 8px; cursor: pointer; }
 .paint-setting-heading:has(.paint-setting-expand[aria-expanded="false"]) > .paint-setting-chevron { transform: rotate(180deg); }
 #neighborhood-birth:has([aria-pressed="true"]) { border-color: var(--border-vibrant-pressed); }
-/* An insight tile looks like the tinted tile at the top of the Mass card. */
-.insight-tile { color: var(--ink); text-align: left; }
-.insight-tile > .mass-fact-title { font-size: var(--property-text-size); font-weight: 600; }
-.insight-tile:focus-visible { outline-color: var(--accent-vibrant); }
 .neighborhood-birth-heading > label { flex: 1; padding: 0 8px 0 12px; cursor: pointer; }
 .neighborhood-birth-heading > select { flex: 0 0 auto; width: auto; min-height: 30px; margin: 5px 6px 5px 0; padding: 4px 6px; font-size: 13px; }
 .paint-setting-body { display: grid; gap: 5px; padding: 10px 12px 12px; }
@@ -2097,7 +2092,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   /* Locked, Filter, Preferences, Paint, Graphs and the orbit tool, and always the Parallax lesson and Light fronts, leave the upper 60% to the 3D view, which centers above them. */
   #filter-panel:has(#filter-lock[aria-pressed="true"]), #preferences-panel:has(#preferences-lock[aria-pressed="true"]),
   #paint-panel:has(#paint-lock[aria-pressed="true"]), #graphs-panel:has(#graphs-lock[aria-pressed="true"]),
-  #tools-panel:is(:has(#tools-lock[aria-pressed="true"]), [data-tool="light"]), #insights-panel[data-insight="parallax"]:has([data-page="move"], [data-page="measure"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
+  #tools-panel:is(:has(#tools-lock[aria-pressed="true"]), [data-tool="light"]), #insights-panel:has([data-page="move"], [data-page="measure"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
   /* While painting, the Paint card shows only the painting settings, leaving the map in view. */
   #paint-panel.is-compact .paint-setting:not(:has(.paint-setting-toggle[aria-pressed="true"])) { display: none; }
   .panel-heading #paint-expand { display: grid; }

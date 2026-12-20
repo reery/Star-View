@@ -238,7 +238,7 @@ test.describe('Parallax under the production security policy', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await openViewer(page)
     await openDiscoverCard(page, isMobile, 'Insights')
-    await page.getByRole('button', { name: /^Parallax/ }).click()
+    await page.getByRole('menuitem', { name: 'Parallax' }).click()
     const card = page.locator('#insights-parallax'), orbit = card.getByRole('button', { name: 'Go around the Sun' })
     await expect(page.locator('.parallax-sky')).toContainText('Jump: 761 mas')
     await expect(page.locator('#scene-status')).toBeHidden()
@@ -261,7 +261,7 @@ test.describe('Parallax under the production security policy', () => {
     await openViewer(page)
     const scene = page.locator('#scene'), panel = page.locator('#insights-panel'), card = page.locator('#insights-parallax')
     await openDiscoverCard(page, isMobile, 'Insights')
-    await page.getByRole('button', { name: /^Parallax/ }).click()
+    await page.getByRole('menuitem', { name: 'Parallax' }).click()
     // The lesson looks out from the Sun, with the star's real jump on the sky.
     await expect(page.locator('.parallax-sky')).toContainText('Jump: 761 mas')
     await expect(page.locator('.parallax-sky')).toContainText('The real jump, seen by Gaia')
@@ -322,14 +322,14 @@ test.describe('Parallax under the production security policy', () => {
     await card.evaluate((element) => { element.scrollTop = element.scrollHeight })
     await expect(card.getByRole('button', { name: 'Move', exact: true })).toBeInViewport()
 
-    // Closing gives the map back and leaves the insight active; returning to the list ends it.
+    // Minimizing gives the map back and leaves the insight active; closing ends it.
     await card.getByRole('button', { name: 'Move', exact: true }).click()
     await expect(scene).toHaveAttribute('data-observer-view', 'true')
-    await panel.getByRole('button', { name: 'Close insights card' }).click()
+    await panel.getByRole('button', { name: 'Minimize Parallax card' }).click()
     await expect(scene).toHaveAttribute('data-observer-view', 'false')
     await page.getByRole('button', { name: 'Parallax active' }).click()
     await expect(scene).toHaveAttribute('data-observer-view', 'true')
-    await panel.getByRole('button', { name: 'All insights' }).click()
+    await panel.getByRole('button', { name: 'Close Parallax card' }).click()
     await expect(page.locator('#insights-active')).toBeHidden()
     await expect(page.locator('#scene-status')).toBeHidden()
     await expect(scene).not.toHaveAttribute('data-observer-view', 'true')
