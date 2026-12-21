@@ -4578,7 +4578,9 @@
      "label": "Ba",
      "name": "HD 43162 Ba",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J06138-2352Ba"
+     ],
      "retainedFields": [
       "spectral_type",
       "known_planets"
@@ -4590,7 +4592,9 @@
      "label": "Bb",
      "name": "HD 43162 Bb",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J06138-2352Bb"
+     ],
      "note": "Companion of HD 43162 Ba."
     }
    ]
@@ -4690,7 +4694,9 @@
      "label": "Aa",
      "name": "HD 43587 Aa",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J06173+0506Aa"
+     ],
      "retainedFields": [
       "temperature_k",
       "metallicity_dex",
@@ -4705,7 +4711,9 @@
      "label": "Ab",
      "name": "HD 43587 Ab",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J06173+0506Ab"
+     ],
      "note": "Companion of HD 43587 Aa."
     }
    ]
@@ -4727,7 +4735,9 @@
      "label": "Aa",
      "name": "HD 45088 Aa",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J06262+1845Aa"
+     ],
      "retainedFields": [
       "spectral_type"
      ],
@@ -4738,7 +4748,9 @@
      "label": "Ab",
      "name": "HD 45088 Ab",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J06262+1845Ab"
+     ],
      "note": "Companion of HD 45088 Aa."
     }
    ]
@@ -4831,7 +4843,8 @@
      "name": "HD 53705 Ca",
      "type": "star",
      "designations": [
-      "HD 53680 A"
+      "HD 53680 A",
+      "WDS J07040-4337Ca"
      ],
      "retainedFields": [
       "temperature_k",
@@ -4847,7 +4860,8 @@
      "name": "HD 53705 Cb",
      "type": "star",
      "designations": [
-      "HD 53680 B"
+      "HD 53680 B",
+      "WDS J07040-4337Cb"
      ],
      "note": "Companion of HD 53705 Ca."
     }
@@ -5077,7 +5091,8 @@
      "name": "HD 61606 Ca",
      "type": "star",
      "designations": [
-      "BD-02 2198 A"
+      "BD-02 2198 A",
+      "WDS J07400-0336Ia"
      ],
      "retainedFields": [
       "temperature_k",
@@ -5094,7 +5109,8 @@
      "name": "HD 61606 Cb",
      "type": "star",
      "designations": [
-      "BD-02 2198 B"
+      "BD-02 2198 B",
+      "WDS J07400-0336Ib"
      ],
      "note": "Companion of HD 61606 Ca."
     }
@@ -5117,7 +5133,9 @@
      "label": "Aa",
      "name": "171 Pup Aa",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J07456-3410Aa"
+     ],
      "retainedFields": [
       "temperature_k",
       "metallicity_dex",
@@ -5132,7 +5150,9 @@
      "label": "Ab",
      "name": "171 Pup Ab",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J07456-3410Ab"
+     ],
      "note": "Companion of 171 Pup Aa."
     }
    ]
@@ -6600,7 +6620,8 @@
      "name": "BY Dra Aa",
      "type": "star",
      "designations": [
-      "BY Dra A"
+      "BY Dra A",
+      "WDS J18339+5144Aa"
      ],
      "retainedFields": [],
      "note": "Values measured on the combined light are withheld."
@@ -6611,7 +6632,8 @@
      "name": "BY Dra Ab",
      "type": "star",
      "designations": [
-      "BY Dra B"
+      "BY Dra B",
+      "WDS J18339+5144Ab"
      ],
      "note": "Companion of BY Dra Aa."
     }
@@ -6805,7 +6827,9 @@
      "label": "Aa",
      "name": "HD 188088 Aa",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J19543-2356Aa"
+     ],
      "retainedFields": [
       "spectral_type"
      ],
@@ -6816,7 +6840,9 @@
      "label": "Ab",
      "name": "HD 188088 Ab",
      "type": "star",
-     "designations": [],
+     "designations": [
+      "WDS J19543-2356Ab"
+     ],
      "note": "Companion of HD 188088 Aa."
     }
    ]

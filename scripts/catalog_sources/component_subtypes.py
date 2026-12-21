@@ -34,6 +34,10 @@ FIT = {
     "Evolved supergiant": ("OBAFGKM", "supergiant"),
 }
 DOMINANCE_MAG = 2.0
+# (source row, label): the one component a publication gives it to, and that evidence.
+REVIEWED = {
+    ("cns5-0396", "Eclipsing binary"): ("orb6-01350-2955-a-b-b", "HD 9770 B is itself the 0.48 d eclipsing binary BB Scl: 1997A&A...320..586C, arXiv:astro-ph/9902329"),
+}
 
 
 def base(label):
@@ -167,14 +171,19 @@ def apply_component_subtypes(root, systems, pool, catalog_sources, identities, a
                     if other == component or own_rows and all(identities.get(i, {}).get("simbadId") != simbad for i in own_rows):
                         continue
                     subsystem = subsystems.get(other)
+                    # Only an orbit with the two on opposite sides measures their separation: a wide AB-C orbit leaves A and B blended.
                     wide = subsystem and (separation_arcsec(subsystem) or 0) >= 1 or any(
-                        component in {*orbit["primaryIds"], *orbit["secondaryIds"]} and (orbit.get("axisDerivation") or {}).get("angularAxisArcsec", 0) >= 1
+                        component in orbit["secondaryIds" if other in orbit["primaryIds"] else "primaryIds"] and (orbit.get("axisDerivation") or {}).get("angularAxisArcsec", 0) >= 1
                         for orbit in containing[other])
                     if not wide:
                         group.add(other)
                 for label in row_labels:
                     kind = base(label)
                     if kind in OWN_SPECTRUM:
+                        continue
+                    if (source_id, label) in REVIEWED:
+                        target, evidence = REVIEWED[source_id, label]
+                        assign(target, label, source_id, "reviewed component", evidence)
                         continue
                     review = {"system": system["name"], "componentId": component, "sourceStarIds": [source_id], "label": label}
                     if kind in PAIR:

@@ -101,6 +101,12 @@
       "adoptedScope": "Aa1,Aa2",
       "frozenInput": "catalog-work/star-systems/catalog-companions-msc.json",
       "detail": "sys.tsv associates SB9_340 65.432 days with Aa1|Aa2. The Aa|Ab visual pair has a roughly 200-year estimated period; do not attach the spectroscopic orbit to it."
+    },
+    {
+      "systemId": "cns5-gj-719",
+      "adoptedScope": "Aa,Ab",
+      "source": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz",
+      "detail": "The unlabelled ORB6 row BY Dra (Hel2012, 143.403 h = 5.975 d) is MSC Aa,Ab and SB9 1069. The wide companion BY Dra C (WDS B, 17 arcsec) is not part of it. MSC orb.tsv gives this period as 143.4 days, a unit error."
     }
   ],
   "retainedUnavailableExamples": [

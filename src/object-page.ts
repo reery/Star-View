@@ -11,8 +11,9 @@ export interface ObjectPage {
   catalog: string
   description: string
   facts: [term: string, value: string][]
-  // The Info article introduction, led by the article's name.
+  // The Info article, led by its name, on the one page that carries it.
   introduction?: string
+  sections?: { title: string; text: string }[]
   planets?: number
   related: { id: string; name: string }[]
   // The constellation the object lies in, when it has a page.
@@ -91,7 +92,7 @@ export function renderPage(html: string, page: PageContent): string {
   return page.structuredData ? result.replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(page.structuredData).replaceAll('<', '\\u003c')}</script>\n  </head>`) : result
 }
 
-/** Gives index.html the object's head, a summary of its facts and system components, and its constellation as breadcrumbs. */
+/** Gives index.html the object's head, a summary of its facts, article and related objects, and its constellation as breadcrumbs. */
 export function renderObjectPage(html: string, id: string, page: ObjectPage): string {
   const crumbs = page.constellation ? [{ name: SITE_NAME, path: '/' }, { name: page.constellation, path: `/constellations/${constellationSlug(page.constellation)}` }, { name: page.name, path: objectPath(id) }] : []
   const summary = [
@@ -99,7 +100,8 @@ export function renderObjectPage(html: string, id: string, page: ObjectPage): st
     `<h1>${escapeHtml(page.name)}</h1>`,
     `<p>${linkedText(page.introduction ?? page.description)}</p>`,
     `<dl>${page.facts.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`,
-    page.related.length ? `<nav aria-label="System components"><ul>${page.related.map((object) =>
+    ...page.sections?.map(({ title, text }) => `<section><h2>${escapeHtml(title)}</h2><p>${linkedText(text)}</p></section>`) ?? [],
+    page.related.length ? `<nav aria-label="Related objects"><ul>${page.related.map((object) =>
       `<li>${summaryLink(objectPath(object.id), object.name)}</li>`).join('')}</ul></nav>` : '',
   ].join('')
   const structuredData = crumbs.length ? {

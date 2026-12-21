@@ -1493,12 +1493,11 @@
     "mass_solar": {
      "value": 0.539,
      "uncertainty": 0.008,
-     "status": "model-derived",
-     "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "status": "dynamical",
+     "reference": "Biller et al. 2022; 2022A&A...658A.145B",
+     "sourceUrl": "https://doi.org/10.1051/0004-6361/202142438",
+     "section": "HIP 36985 orbital fits table, adopted DI+RV+HIP+Gaia fit",
+     "scope": "From the 18.25-year orbit of Ca and Cb: imaging, radial velocities and Hipparcos-Gaia proper motions. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -1511,12 +1510,11 @@
     "mass_solar": {
      "value": 0.185,
      "uncertainty": 0.001,
-     "status": "model-derived",
-     "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "status": "dynamical",
+     "reference": "Biller et al. 2022; 2022A&A...658A.145B",
+     "sourceUrl": "https://doi.org/10.1051/0004-6361/202142438",
+     "section": "HIP 36985 orbital fits table, adopted DI+RV+HIP+Gaia fit",
+     "scope": "From the 18.25-year orbit of Ca and Cb: imaging, radial velocities and Hipparcos-Gaia proper motions. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
     }
    },
    "note": "Component values of the nearby-companion review."

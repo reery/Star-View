@@ -11,7 +11,7 @@ import { hydrateBubbleSurfaceGridFiles, parseBubbleOverlayManifest, parseBubbleO
 import { parseGalaxyOverlayManifest, parseGalaxyOverlayPayload } from '../src/galaxy-overlay-model.ts'
 import { parseStarClusterOverlayManifest, parseStarClusterOverlayPayload } from '../src/star-cluster-overlay-model.ts'
 import { containedInput, safeOutputDirectory, writeManagedFiles } from './filesystem.ts'
-import { objectDesignations, parseObjectIdentities, supplementObjectIdentities } from '../src/designations.ts'
+import { objectDesignations, parseObjectIdentities, supplementObjectIdentities, uniqueDesignations } from '../src/designations.ts'
 import { buildCatalogClassReferences } from '../src/catalog-class-references.ts'
 import { buildWhiteDwarfClassReferences } from '../src/white-dwarf-models.ts'
 import { requiredWhiteDwarfReferences } from '../src/white-dwarf-class.ts'
@@ -39,6 +39,7 @@ import { indexStarSystems, starComponentIdentity } from '../src/star-systems.ts'
 import type { ConstellationChart } from '../src/constellations.ts'
 import type { ConstellationFigures } from '../src/constellation-figures-layer.ts'
 import { describeObject, objectTypeLabel, type Star } from '../src/catalog-model.ts'
+import { quantity } from '../src/format.ts'
 import { objectPath, type ObjectPage, type ObjectPageAlias } from '../src/object-page.ts'
 import { constellationPageTitle, constellationSlug, explorePath, type ExplorePage, type ExplorePages, type ExploreTable } from '../src/explore-page.ts'
 import { infoLink, parseInfoLinks } from '../src/info-links.ts'
@@ -200,12 +201,16 @@ function writeGeneratedData(directory: string, files: Record<string, string>): v
   }
 }
 
-interface ArticleSummary { name: string; introduction: string }
+interface ArticleSummary { name: string; introduction: string; sections: { title: string; text: string }[] }
 
+// Planet names by the ID of their host star.
+const planetNames = new Map([...planetarySystems.systems, ...nearbyPlanets.systems].map((system) => [system.hostStarId, system.planets.map(({ name }) => name)]))
 const LIGHT_YEARS_PER_PARSEC = 3.261563777
 // main.ts merges these into the selected nearby catalog; nearby catalogs share IDs instead.
 const ADDITIVE_CATALOGS = ['western-constellation-stars', 'naked-eye-stars', 'notable-distant-stars']
 const brief = (text: string) => text.length <= 160 ? text : `${text.slice(0, 159).replace(/\s+\S*$/, '')}…`
+// Names and the main catalogs come first; the card lists the survey numbers after them.
+const PAGE_DESIGNATIONS = 6
 // Whole leading sentences read better in search results than a cut one.
 function leadSentences(text: string): string {
   let lead = ''
@@ -217,7 +222,7 @@ function leadSentences(text: string): string {
 }
 
 /** Page summaries for /objects/<id>; each object is listed under the smallest catalog that holds it. */
-function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'notes'>[] }[], articleFor: (starId: string) => ArticleSummary | undefined, constellations: ReadonlySet<string>): Record<string, ObjectPage | ObjectPageAlias> {
+function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'notes'>[] }[], constellations: ReadonlySet<string>): Record<string, ObjectPage | ObjectPageAlias> {
   // Catalogs repeat a star under different IDs, so systems are indexed within the owning catalog.
   const owners = new Map<string, { catalog: string; star: Omit<Star, 'notes'>; systems: ReturnType<typeof indexStarSystems> }>()
   const sorted = [...sources].sort((first, second) => first.stars.length - second.stars.length)
@@ -236,7 +241,6 @@ function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'not
   const canonical = (id: string) => aliases.get(id) ?? id
   return Object.fromEntries([...owners].sort(([first], [second]) => first < second ? -1 : 1).map(([id, { catalog, star, systems }]) => {
     if (aliases.has(id)) return [id, { canonical: canonical(id) }]
-    const article = articleFor(id)
     const distanceLy = Math.hypot(star.x_pc, star.y_pc, star.z_pc) * LIGHT_YEARS_PER_PARSEC
     const kind = describeObject(star)
     const planets = star.known_planets ?? 0
@@ -244,15 +248,25 @@ function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'not
       ['Object type', objectTypeLabel(star.type)],
       ...distanceLy > 0 ? [['Distance from Sun', `${distanceLy.toFixed(2)} ly`] as [string, string]] : [],
       ...star.spectral_type ? [['Spectral type', star.spectral_type] as [string, string]] : [],
+      ...star.subtypes?.length ? [['Sub-type', star.subtypes.join(', ')] as [string, string]] : [],
+      // Measured values of the object itself, rounded as on the card; model and whole-system values need the card's explanations.
+      ...([
+        ['Temperature', star.temperature_k, 'K', 0],
+        ['Bolometric luminosity', star.luminosity_solar, 'L☉', 1],
+        ['Mass', star.mass_solar, 'M☉', star.compact ? 3 : 1],
+        ['Radius', star.radius_solar, 'R☉', 1],
+        [`Metallicity ${star.metallicity_kind ?? ''}`.trim(), star.metallicity_dex, 'dex', 3],
+        star.age_gyr !== null && star.age_gyr < 0.01 ? ['Age', star.age_gyr * 1000, 'Myr', 2] : ['Age', star.age_gyr, 'Gyr', 3],
+        ['Absolute mag. (V)', star.absolute_mag, '', 2],
+      ] as [string, number | null, string, number][]).flatMap(([term, value, unit, digits]) => value === null ? [] : [[term, quantity(value, unit, digits).replace(/^-/, '−')] as [string, string]]),
       ...star.apparent_mag != null ? [['Apparent mag. (V)', star.apparent_mag.toFixed(2).replace('-', '−')] as [string, string]] : [],
-      ...planets > 0 ? [['Known planets', String(planets)] as [string, string]] : [],
+      ...planets > 0 ? [['Known planets', [String(planets), planetNames.get(id)?.join(', ')].filter(Boolean).join(': ')] as [string, string]] : [],
     ]
-    const description = article ? `${article.name} ${article.introduction}`
-      : `${star.name} is ${/^[AEIOU]/.test(kind) ? 'an' : 'a'} ${kind === 'Sun-like star' ? kind : kind.toLowerCase()}${distanceLy > 0 ? ` ${distanceLy.toFixed(2)} light-years from the Sun` : ''}${star.spectral_type ? ` with spectral type ${star.spectral_type}` : ''}.`
+    const description = `${star.name} is ${/^[AEIOU]/.test(kind) ? 'an' : 'a'} ${kind === 'Sun-like star' ? kind : kind.toLowerCase()}${distanceLy > 0 ? ` ${distanceLy.toFixed(2)} light-years from the Sun` : ''}${star.constellation && constellations.has(star.constellation) ? ` in ${star.constellation}` : ''}${star.spectral_type ? ` with spectral type ${star.spectral_type}` : ''}.`
     // Components absorbed by another record link to the surviving page.
     const related = [...new Map(systems.get(id)?.components.filter((component) => component.star.id !== id)
       .map((component) => [canonical(component.star.id), component.star.name] as const))].map(([componentId, name]) => ({ id: componentId, name }))
-    const page: ObjectPage = { name: star.name, catalog, description: brief(description), facts, ...(article ? { introduction: `${article.name} ${article.introduction}` } : {}), ...(planets > 0 ? { planets } : {}), related, ...(star.constellation && constellations.has(star.constellation) ? { constellation: star.constellation } : {}) }
+    const page: ObjectPage = { name: star.name, catalog, description: brief(description), facts, ...(planets > 0 ? { planets } : {}), related, ...(star.constellation && constellations.has(star.constellation) ? { constellation: star.constellation } : {}) }
     return [id, page]
   }))
 }
@@ -543,9 +557,8 @@ function generate(): void {
     const identity = starComponentIdentity(starId)
     return [identity?.systemId ?? starId, identity?.canonicalStarId ?? starId, starInfoAliases[starId]].find((candidate) => candidate !== undefined && articles.has(candidate))
   }
-  const articleFor = (starId: string) => articles.get(articleIdFor(starId) ?? '')
   const constellationEntries = loadConstellations()
-  const pages = objectPages([...catalogs.map(({ id }) => ({ catalog: id, stars: effective.get(id)! })), { catalog: overlayManifest.id, stars: objects }], articleFor,
+  const pages = objectPages([...catalogs.map(({ id }) => ({ catalog: id, stars: effective.get(id)! })), { catalog: overlayManifest.id, stars: objects }],
     new Set(constellationEntries.map(({ chart }) => chart.name)))
   // Named objects in the order that claims a shared name: what an article is about, then overlays, then catalogs.
   const overlays = [{ manifest: overlayManifest, objects }, nebulae, starClusters, galaxies, bubbles, molecularClouds]
@@ -575,18 +588,30 @@ function generate(): void {
   })
   const linkArticle = infoLinker([...articleObjects, ...linkable.values()], constellationEntries.map(({ chart }) => chart.name), new Map((topLists.lists as TopList[]).map((list) =>
     [list.id, new Set((list.groups?.flatMap((group) => group.entries) ?? list.entries!).flatMap(({ object }) => object ? [object.id] : []))])))
-  const linkedIntroductions = new Map<string, string>()
+  const linkedArticles = new Map<string, ArticleSummary>()
   writeGeneratedData('star-articles', Object.fromEntries(articleEntries.map(({ id, reviewedAt, article }) => {
     const [introduction, ...texts] = linkArticle([article.introduction, ...article.sections.map(({ text }) => text)], { name: article.name, ids: articleSubjects.get(id) ?? [id] })
-    linkedIntroductions.set(id, introduction!)
-    const linked = { ...article, introduction, sections: article.sections.map((section, index) => ({ ...section, text: texts[index] })) }
+    const linked = { ...article, introduction: introduction!, sections: article.sections.map((section, index) => ({ ...section, text: texts[index]! })) }
+    linkedArticles.set(id, linked)
     return [`star-article-${id}.json`, JSON.stringify({ reviewedAt, article: linked }) + '\n']
   })))
-  // Object pages link the mentions in their introduction, as the Info card does.
+  // One page carries each article, with its mentions linked as on the Info card; the other objects it covers link to that page.
   for (const [id, page] of Object.entries(pages)) {
-    if ('canonical' in page || !page.introduction) continue
-    const article = articleIdFor(id)
-    if (article) page.introduction = pageLinks(pages, `${articles.get(article)!.name} ${linkedIntroductions.get(article)!}`, id)
+    if ('canonical' in page) continue
+    const names = uniqueDesignations([...split.values()].flatMap((rows) => rows.get(id)?.designations ?? []), page.name).slice(0, PAGE_DESIGNATIONS)
+    if (names.length) page.facts.push(['Designations', names.join(', ')])
+    const articleId = articleIdFor(id)
+    if (!articleId) continue
+    const owner = [articleId, ...systemComponents.get(articleId) ?? [], ...articleSubjects.get(articleId) ?? []].map((candidate) => pageId(pages, candidate))
+      .find((candidate) => candidate !== undefined && articleIdFor(candidate) === articleId)!
+    const article = linkedArticles.get(articleId)!
+    if (owner !== id) {
+      if (!page.related.some((object) => object.id === owner)) page.related.push({ id: owner, name: (pages[owner] as ObjectPage).name })
+      continue
+    }
+    page.description = brief(`${article.name} ${articles.get(articleId)!.introduction}`)
+    page.introduction = pageLinks(pages, `${article.name} ${article.introduction}`, id)
+    if (article.sections.length) page.sections = article.sections.map(({ title, text }) => ({ title, text: pageLinks(pages, text, id) }))
   }
   // Authored `hip:` and `id:` references name an object; the linker adds the mentions without one.
   const linkedConstellations = constellationEntries.map(({ slug, chart, article }) => {

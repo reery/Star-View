@@ -383,6 +383,20 @@
     "parallaxMas": 42.0,
     "parallaxErrorMas": 10.0
    }
+  },
+  {
+   "starId": "cns5-1886",
+   "name": "BD-02 2198",
+   "decidedOn": "2026-12-21",
+   "parallaxMas": 71.0601144389422,
+   "parallaxErrorMas": 0.02764984,
+   "reference": "2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
+   "kind": "bound-companion",
+   "basis": "Its own fits are perturbed by the 18-year orbit of Ca and Cb: Gaia DR3 70.30 +/- 0.15, DR4 70.65 +/- 0.07 (RUWE 4.3). HD 61606 A and B agree in DR4, 71.03 and 71.04 +/- 0.01.",
+   "replaces": {
+    "parallaxMas": 70.30475346664424,
+    "parallaxErrorMas": 0.1475659
+   }
   }
  ],
  "kept": [

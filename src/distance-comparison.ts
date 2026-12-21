@@ -1,19 +1,21 @@
 import { ArrowLeftRight, CalendarClock, Gauge, Ruler } from 'lucide'
-import { BufferGeometry, Float32BufferAttribute, OrthographicCamera, Points, Scene, Uint16BufferAttribute, Vector2, Vector3, WebGLRenderer } from 'three'
+import { BufferGeometry, Float32BufferAttribute, OrthographicCamera, PerspectiveCamera, Points, Scene, Sphere, Uint16BufferAttribute, Vector2, Vector3, WebGLRenderer } from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import {
   displayMotionForStar, galacticToWorld, galacticVelocityToWorld, LIGHT_YEARS_PER_PARSEC, rawAstrometryVelocityToWorld, SOLAR_PECULIAR_VELOCITY_KMS, starDisplayColor, sunRelativeMetrics,
   type DistanceUnit, type MotionFrame, type StarColorMode,
 } from './astronomy'
 import { equatorialToGalacticPc, type RawAstrometry, type Star } from './catalog-model'
 import { renderFact, type Fact } from './comparison-tiles'
+import type { StarLook } from './constellation-star-appearance'
 import { MISSING_VALUE } from './format'
 import { classRangePlacement, type MassRange } from './mass-classification'
 import { spaceMotionForStar } from './space-motion'
 import { radialVelocityKms, radialVelocitySource } from './spec-values'
-import { createStarAppearance } from './star-appearance'
+import { createStarAppearance, displayMagnitude, STAR_SELECTED_FLUX } from './star-appearance'
 import { DEFAULT_PAINT_CONTROLS, DEFAULT_PAINT_LEVEL, radialGradient } from './star-paint'
-import { SIMULATION_YEAR_LIMIT } from './viewer'
-import { motionTravelDistancePc, STAR_DIAMETER_PX, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
+import { CAMERA_FOV_DEG, SIMULATION_YEAR_LIMIT } from './viewer'
+import { motionTravelDistancePc, STAR_DIAMETER_PX, starApparentDiameter, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
 
 const WIDTH = 560
 const HEIGHT = 232
@@ -38,6 +40,7 @@ export function distanceGeometry(selected: Star, reference: Star, years = 0, fra
   const offset = position(selected).sub(position(reference))
   const motion = velocity(selected).sub(velocity(reference))
   return {
+    offset, motion,
     distancePc: offset.length(),
     // Top: forward (Galactic +Y / world -Z) is up; Galactic center (+X) is right.
     topX: offset.x, topY: offset.z,
@@ -359,7 +362,7 @@ function createPointRenderer() {
   const geometry = new BufferGeometry()
   for (const [name, size] of Object.entries({
     position: 3, color: 3, coreDiameter: 1, coreEmphasis: 1, coreWhiteStrength: 1,
-    haloDiameter: 1, haloOpacity: 1,
+    haloDiameter: 1, haloOpacity: 1, starFlux: 1, coreShape: 1,
   })) geometry.setAttribute(name, new Float32BufferAttribute(new Float32Array(6 * size), size))
   geometry.setIndex(new Uint16BufferAttribute(new Uint16Array(6), 1))
   const cores = new Points(geometry, appearance.starMaterial)
@@ -368,7 +371,7 @@ function createPointRenderer() {
   cores.renderOrder = 2
   halos.renderOrder = 3
   scene.add(cores, halos)
-  return { renderer, scene, camera, geometry, appearance }
+  return { renderer, scene, camera, geometry, appearance, halos }
 }
 let pointRenderer: ReturnType<typeof createPointRenderer> | undefined
 let portraitSource: HTMLCanvasElement | undefined
@@ -404,9 +407,48 @@ function zoomRing(zoom: Zoom, distancePc: number, unit: DistanceUnit, now: numbe
   return current()
 }
 
+// The 3D view's camera orbits at distance 1 where the stars fit the view, so its distance holds only the user's zoom.
+let orbit: { camera: PerspectiveCamera; controls: OrbitControls; key: string } | undefined
+let redraw: (() => void) | undefined
+
+function closeOrbit(): void {
+  orbit?.controls.dispose()
+  orbit = undefined
+}
+
+/** The orbit camera, seen from beside the farthest star's line and a little above the Galactic plane whenever the objects change. */
+function orbitCamera(canvas: HTMLCanvasElement, key: string, farthest: Vector3): PerspectiveCamera {
+  if (!orbit) {
+    const camera = new PerspectiveCamera(CAMERA_FOV_DEG)
+    const controls = new OrbitControls(camera, canvas)
+    controls.enablePan = false
+    controls.rotateSpeed = 0.6
+    controls.minDistance = 0.2
+    controls.maxDistance = 5
+    controls.cursorStyle = 'grab'
+    controls.addEventListener('change', () => {
+      cancelAnimationFrame(zoomFrame)
+      zoomFrame = requestAnimationFrame(() => redraw?.())
+    })
+    orbit = { camera, controls, key: '' }
+  }
+  if (orbit.key !== key) {
+    orbit.key = key
+    // Like the side view, look toward Galactic +X rather than away from it.
+    const side = new Vector3(farthest.z, 0, -farthest.x)
+    if (side.lengthSq() === 0) side.x = -1
+    else if (side.x > 0) side.negate()
+    orbit.camera.position.copy(side.normalize().multiplyScalar(Math.cos(0.42)).setY(Math.sin(0.42)))
+    orbit.camera.lookAt(0, 0, 0)
+  }
+  return orbit.camera
+}
+
 export function disposeDistanceComparison(): void {
   cancelAnimationFrame(zoomFrame)
   zoomFrame = 0
+  closeOrbit()
+  redraw = undefined
   for (const zoom of zooms) Object.assign(zoom, { ringPc: 0, fromPc: 0, start: 0 })
   if (!pointRenderer) return
   const { renderer, geometry, appearance } = pointRenderer
@@ -421,10 +463,14 @@ export function disposeDistanceComparison(): void {
   portraitSource = undefined
 }
 
+/** Draws the top and side views or, given the map's star look, one 3D view the user can turn and zoom. */
 export function renderDistanceComparison(
   canvas: HTMLCanvasElement, selected: Star, reference: Star, colorMode: StarColorMode, unit: DistanceUnit = 'ly',
-  years = 0, frame: MotionFrame = 'galactic', other?: Star,
+  years = 0, frame: MotionFrame = 'galactic', other?: Star, look?: StarLook,
 ): void {
+  redraw = () => renderDistanceComparison(canvas, selected, reference, colorMode, unit, years, frame, other, look)
+  canvas.dataset.view = look ? '3d' : '2d'
+  if (!look) closeOrbit()
   // A compared star that is the reference is drawn only at the center; each star keeps its line color.
   const comparisons = [selected, ...(other ? [other] : [])]
     .map((star, index) => ({ star, color: index === 0 ? '#de995f' : '#94b7da', geometry: distanceGeometry(star, reference, years, frame) }))
@@ -435,32 +481,35 @@ export function renderDistanceComparison(
   const [ringPc, sidePc] = zooms.map((zoom, pane) => zoomRing(zoom, Math.max(...comparisons.map(({ geometry }) =>
     pane === 0 ? Math.hypot(geometry.topX, geometry.topY) : Math.hypot(geometry.sideX, geometry.sideY))), unit, now)) as [number, number]
   cancelAnimationFrame(zoomFrame)
-  zoomFrame = zooms.every((zoom, pane) => zoom.ringPc === [ringPc, sidePc][pane]) ? 0
-    : requestAnimationFrame(() => renderDistanceComparison(canvas, selected, reference, colorMode, unit, years, frame, other))
+  zoomFrame = look || zooms.every((zoom, pane) => zoom.ringPc === [ringPc, sidePc][pane]) ? 0 : requestAnimationFrame(redraw)
   const scale = ringPc > 0 ? RADIUS / ringPc : 0
   const sideScale = sidePc > 0 ? RADIUS / sidePc : 0
   const [ringLabel, sideLabel] = zooms.map(({ ringPc }) => ringPc > 0 ? `${number(ringPc * (unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1))} ${unit}` : null)
   const left = { x: WIDTH / 4, y: CENTER_Y }
   const right = { x: WIDTH * 3 / 4, y: CENTER_Y }
+  const portrait = window.matchMedia('(max-width: 720px) and (orientation: portrait)').matches
+  // The 3D view is a single pane; phones show it at half the width instead of stacking two.
+  const width = look && portrait ? WIDTH / 2 : WIDTH
+  const paneWidth = look ? width : WIDTH / 2
   const projections = comparisons.map(({ star, geometry, color }) => ({
     star, geometry, color,
     top: { x: left.x + geometry.topX * scale, y: left.y + geometry.topY * scale },
     side: { x: right.x + geometry.sideX * sideScale, y: right.y + geometry.sideY * sideScale },
   }))
-  const portrait = window.matchMedia('(max-width: 720px) and (orientation: portrait)').matches
+  const stacked = portrait && !look
   // Draw both projections at their usual scale, then stack the panes for phones.
-  const source = portrait ? portraitSource ??= document.createElement('canvas') : canvas
+  const source = stacked ? portraitSource ??= document.createElement('canvas') : canvas
   const context = source.getContext('2d')
   if (!context) return
   const ratio = Math.min(3, window.devicePixelRatio || 1)
   // Keep text and point sizes consistent at every card width.
-  const displayWidth = portrait ? WIDTH / 2 : WIDTH
+  const displayWidth = stacked ? WIDTH / 2 : width
   const displayScale = (canvas.getBoundingClientRect().width || displayWidth) / displayWidth
-  source.width = portrait ? 2 * Math.round(WIDTH / 2 * displayScale * ratio) : Math.round(WIDTH * displayScale * ratio)
+  source.width = stacked ? 2 * Math.round(WIDTH / 2 * displayScale * ratio) : Math.round(width * displayScale * ratio)
   source.height = Math.round(HEIGHT * displayScale * ratio)
-  context.scale(source.width / WIDTH, source.height / HEIGHT)
+  context.scale(source.width / width, source.height / HEIGHT)
   context.fillStyle = '#090b10'
-  context.fillRect(0, 0, WIDTH, HEIGHT)
+  context.fillRect(0, 0, width, HEIGHT)
   const fontFamily = getComputedStyle(canvas).fontFamily
   const line = (x1: number, y1: number, x2: number, y2: number, color = '#47515f', dashed = false) => {
     context.strokeStyle = color
@@ -478,12 +527,10 @@ export function renderDistanceComparison(
     context.textAlign = 'center'
     context.fillText(value, x, y)
   }
-  if (!portrait) line(WIDTH / 2, 0, WIDTH / 2, HEIGHT, '#262c36')
-  // The horizontal arrow points toward Galactic +X, on the right of this view.
-  label('Galactic center →', WIDTH / 2 - 77, 24, '#8a98ac', 10)
   // Rings sit at fixed 1–2–5 distances, so they sweep in or out while the view zooms.
   // They fade in away from the center and fade out past the outer ring; outer rings carry their distance.
   const ringLabelY = left.y - RADIUS - 5
+  const sideTickY = right.y - 9
   const unitScale = unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
   const gridSteps = (pixelsPerUnit: number) => {
     const steps = pixelsPerUnit > 0 ? [] : [{ radius: RADIUS, alpha: 1, distance: 0 }]
@@ -496,57 +543,190 @@ export function renderDistanceComparison(
     }
     return steps
   }
-  context.strokeStyle = '#27313e'
-  for (const { radius, alpha, distance } of gridSteps(scale / unitScale)) {
-    context.globalAlpha = alpha
+  // Overlay text keeps clear of these.
+  type Bounds = { left: number; top: number; right: number; bottom: number }
+  const occupied: Bounds[] = []
+  const arrow = (startX: number, startY: number, tipX: number, tipY: number, color: string) => {
+    const length = Math.hypot(tipX - startX, tipY - startY)
+    const [x, y] = [(tipX - startX) / length, (tipY - startY) / length]
+    const head = (sign: number) => [tipX - 4 * (x * Math.cos(0.5) - sign * y * Math.sin(0.5)), tipY - 4 * (y * Math.cos(0.5) + sign * x * Math.sin(0.5))] as const
+    context.strokeStyle = color
+    context.lineWidth = 1
     context.beginPath()
-    context.arc(left.x, left.y, radius, 0, 2 * Math.PI)
+    context.moveTo(startX, startY)
+    context.lineTo(tipX, tipY)
+    context.moveTo(...head(1))
+    context.lineTo(tipX, tipY)
+    context.lineTo(...head(-1))
     context.stroke()
-    if (distance && radius >= RADIUS * 0.6) label(`${number(distance)} ${unit}`, left.x, left.y - radius - 5, '#7e8999', 10)
+    occupied.push({ left: Math.min(startX, tipX) - 2, right: Math.max(startX, tipX) + 2, top: Math.min(startY, tipY) - 2, bottom: Math.max(startY, tipY) + 2 })
   }
-  context.globalAlpha = 1
-  for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
-    line(left.x, left.y, left.x + Math.cos(angle) * RADIUS, left.y + Math.sin(angle) * RADIUS, '#1d2632')
-  }
-  for (const { top, color } of projections) line(left.x, left.y, top.x, top.y, color)
-  // The height guide retains the map's relative world-Y separation.
-  context.fillStyle = '#283b551d'
-  context.fillRect(WIDTH / 2 + 18, right.y - 5, WIDTH / 2 - 36, 10)
-  line(WIDTH / 2 + 18, right.y, WIDTH - 18, right.y, '#536579')
-  const sideTickY = right.y - 9
-  for (const { radius, alpha, distance } of gridSteps(sideScale / unitScale)) {
-    context.globalAlpha = alpha
-    for (const x of [right.x - radius, right.x + radius]) line(x, right.y - 4, x, right.y + 4, '#536579')
-    if (distance && radius >= RADIUS * 0.6) label(`${number(distance)} ${unit}`, right.x + radius, sideTickY, '#7e8999', 10)
-  }
-  context.globalAlpha = 1
-  for (const { side, geometry, color } of projections) {
-    line(right.x, right.y, side.x, side.y, color)
-    line(side.x, side.y, side.x, right.y, color, true)
-    if (Math.abs(geometry.heightPc) > 1e-9) line(side.x - 3, right.y, side.x + 3, right.y, color)
+  type Mark = { star: Star; point: { x: number; y: number }; depth: number; pane: number; reference: boolean }
+  let marks: Mark[]
+  // Each moving star's direction of motion on the canvas; its length is the share of the motion that is not along the view.
+  let motions: { star: Star; point: { x: number; y: number }; x: number; y: number }[]
+  if (look) {
+    const farthest = comparisons.reduce((best, { geometry }) => geometry.distancePc > best.length() ? geometry.offset : best, new Vector3())
+    const reachPc = farthest.length()
+    const camera = orbitCamera(canvas, [selected.id, reference.id, other?.id].join('|'), farthest)
+    const tangent = Math.tan(CAMERA_FOV_DEG * Math.PI / 360)
+    const focal = HEIGHT / 2 / tangent
+    // A sphere around the stars fits from every side, so turning the view never changes the distance.
+    const { center: pivot, radius } = new Sphere().setFromPoints([new Vector3(), ...comparisons.map(({ geometry }) => geometry.offset)])
+    const eyeDistance = (radius || 1) * Math.hypot(1, focal / RADIUS) * camera.position.length()
+    const toCamera = camera.quaternion.clone().invert()
+    const near = eyeDistance * 0.01
+    const local = (point: Vector3) => {
+      const placed = point.clone().sub(pivot).applyQuaternion(toCamera)
+      return placed.setZ(placed.z - eyeDistance)
+    }
+    const project = ({ x, y, z }: Vector3) => ({ x: width / 2 - x * focal / z, y: HEIGHT / 2 + y * focal / z })
+    // Lines are cut off just before the camera, where they would flip to the other side.
+    const path = (points: Vector3[], color: string, dashed = false) => {
+      const placed = points.map(local)
+      context.strokeStyle = color
+      context.lineWidth = 1
+      context.setLineDash(dashed ? [2, 4] : [])
+      context.beginPath()
+      for (let index = 1; index < placed.length; index++) {
+        const [start, end] = [placed[index - 1]!, placed[index]!]
+        if (start.z > -near && end.z > -near) continue
+        const cut = (from: Vector3, to: Vector3) => project(from.z <= -near ? from : from.clone().lerp(to, (from.z + near) / (from.z - to.z)))
+        const [from, to] = [cut(start, end), cut(end, start)]
+        if (index === 1 || start.z > -near) context.moveTo(from.x, from.y)
+        context.lineTo(to.x, to.y)
+      }
+      context.stroke()
+      context.setLineDash([])
+    }
+    const center = new Vector3()
+    if (reachPc > 0) {
+      // The rings lie in the plane through the center object, parallel to the Galactic plane.
+      const onPlane = (angle: number, radius: number) => new Vector3(Math.cos(angle) * radius, 0, Math.sin(angle) * radius)
+      const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion)
+      const rightAngle = Math.atan2(right.z, right.x)
+      // A label continues outward from its line or ring, and stays whole at the frame's edge.
+      const placeLabel = (value: string, at: Vector3, color: string) => {
+        const [placed, middle] = [local(at), local(center)]
+        if (placed.z > -near || middle.z > -near) return
+        const [{ x, y }, from] = [project(placed), project(middle)]
+        if (x < 0 || x > width || y < 0 || y > HEIGHT) return
+        const length = Math.hypot(x - from.x, y - from.y) || 1
+        context.font = `10px ${fontFamily}`
+        const half = context.measureText(value).width / 2
+        const outward = x + (x - from.x) / length * (half + 5)
+        const labelX = Math.max(half + 6, Math.min(width - half - 6, outward))
+        // Pushed back over its line by the edge, it moves above it.
+        const labelY = y + (y - from.y) / length * 9 + (labelX === outward ? 3 : -5)
+        label(value, labelX, labelY, color, 10)
+        occupied.push({ left: labelX - half, right: labelX + half, top: labelY - 9, bottom: labelY + 2 })
+      }
+      for (let index = 1; index < 8; index++) path([center, onPlane(index * Math.PI / 4, reachPc)], '#1d2632')
+      for (const { radius, alpha, distance } of gridSteps(RADIUS / (reachPc * unitScale))) {
+        const ring = radius / RADIUS * reachPc
+        context.globalAlpha = alpha
+        path(Array.from({ length: 97 }, (_, index) => onPlane(index * Math.PI / 48, ring)), '#27313e')
+        if (radius >= RADIUS * 0.25) placeLabel(`${number(distance)} ${unit}`, onPlane(rightAngle, ring), '#7e8999')
+      }
+      context.globalAlpha = 1
+      path([center, onPlane(0, reachPc)], '#536579')
+      placeLabel('Galactic center', onPlane(0, reachPc), '#8a98ac')
+    }
+    for (const { geometry: { offset }, color } of comparisons) {
+      const foot = offset.clone().setY(0)
+      path([center, foot], '#47515f', true)
+      path([foot, offset], color, true)
+      path([center, offset], color)
+    }
+    marks = [{ star: reference, offset: center }, ...comparisons.map(({ star, geometry }) => ({ star, offset: geometry.offset }))]
+      .map(({ star, offset }, index) => ({ star, placed: local(offset), reference: index === 0 }))
+      .filter(({ placed }) => placed.z < -near)
+      .map(({ star, placed, reference }) => ({ star, point: project(placed), depth: -placed.z / near, pane: 0, reference }))
+    // Labels also keep clear of the distance lines.
+    const middle = marks.find((mark) => mark.reference)?.point
+    for (const { point, reference } of marks) {
+      if (reference || !middle) continue
+      for (let share = 0.1; share < 0.95; share += 0.1) {
+        const [x, y] = [middle.x + (point.x - middle.x) * share, middle.y + (point.y - middle.y) * share]
+        occupied.push({ left: x, right: x, top: y, bottom: y })
+      }
+    }
+    motions = comparisons.flatMap(({ star, geometry }) => {
+      const mark = marks.find((candidate) => candidate.star.id === star.id && !candidate.reference)
+      if (!mark) return []
+      const direction = geometry.motion.clone().applyQuaternion(toCamera).divideScalar(geometry.speedKms || 1)
+      return { star, point: mark.point, x: direction.x, y: -direction.y }
+    })
+  } else {
+    if (!stacked) line(WIDTH / 2, 0, WIDTH / 2, HEIGHT, '#262c36')
+    // The horizontal arrow points toward Galactic +X, on the right of this view.
+    label('Galactic center →', WIDTH / 2 - 77, 24, '#8a98ac', 10)
+    context.strokeStyle = '#27313e'
+    for (const { radius, alpha, distance } of gridSteps(scale / unitScale)) {
+      context.globalAlpha = alpha
+      context.beginPath()
+      context.arc(left.x, left.y, radius, 0, 2 * Math.PI)
+      context.stroke()
+      if (distance && radius >= RADIUS * 0.6) label(`${number(distance)} ${unit}`, left.x, left.y - radius - 5, '#7e8999', 10)
+    }
+    context.globalAlpha = 1
+    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
+      line(left.x, left.y, left.x + Math.cos(angle) * RADIUS, left.y + Math.sin(angle) * RADIUS, '#1d2632')
+    }
+    for (const { top, color } of projections) line(left.x, left.y, top.x, top.y, color)
+    // The height guide retains the map's relative world-Y separation.
+    context.fillStyle = '#283b551d'
+    context.fillRect(WIDTH / 2 + 18, right.y - 5, WIDTH / 2 - 36, 10)
+    line(WIDTH / 2 + 18, right.y, WIDTH - 18, right.y, '#536579')
+    for (const { radius, alpha, distance } of gridSteps(sideScale / unitScale)) {
+      context.globalAlpha = alpha
+      for (const x of [right.x - radius, right.x + radius]) line(x, right.y - 4, x, right.y + 4, '#536579')
+      if (distance && radius >= RADIUS * 0.6) label(`${number(distance)} ${unit}`, right.x + radius, sideTickY, '#7e8999', 10)
+    }
+    context.globalAlpha = 1
+    for (const { side, geometry, color } of projections) {
+      line(right.x, right.y, side.x, side.y, color)
+      line(side.x, side.y, side.x, right.y, color, true)
+      if (Math.abs(geometry.heightPc) > 1e-9) line(side.x - 3, right.y, side.x + 3, right.y, color)
+    }
+    marks = [0, 1].flatMap((pane) => [
+      { star: reference, point: pane === 0 ? left : right, depth: 0, pane, reference: true },
+      ...projections.map(({ star, top, side }) => ({ star, point: pane === 0 ? top : side, depth: 0, pane, reference: false })),
+    ])
+    motions = projections.flatMap(({ star, geometry, top, side }) => ([[top, geometry.topMotion], [side, geometry.sideMotion]] as const)
+      .map(([point, { x, y }]) => ({ star, point, x: x / (geometry.speedKms || 1), y: y / (geometry.speedKms || 1) })))
   }
   const [heightLy, heightPcLabel] = units(Math.abs(heightPc))
   const points = pointRenderer ??= createPointRenderer()
-  const renderWidth = WIDTH * displayScale
+  const renderWidth = width * displayScale
   const renderHeight = HEIGHT * displayScale
   const currentSize = points.renderer.getSize(renderSize)
   if (points.renderer.getPixelRatio() !== ratio) points.renderer.setPixelRatio(ratio)
   if (currentSize.x !== renderWidth || currentSize.y !== renderHeight) points.renderer.setSize(renderWidth, renderHeight, false)
-  const marks = [0, 1].flatMap((pane) => [
-    { star: reference, point: pane === 0 ? left : right, pane, reference: true },
-    ...projections.map(({ star, top, side }) => ({ star, point: pane === 0 ? top : side, pane, reference: false })),
-  ])
-  for (const [index, { star, point }] of marks.entries()) {
+  points.camera.right = width
+  points.camera.updateProjectionMatrix()
+  const realistic = look?.style === 'realistic'
+  points.appearance.setStyle(look?.style ?? 'exaggerated')
+  points.appearance.pixelRatio.value = ratio
+  points.halos.visible = !realistic
+  for (const [index, { star, point, depth, reference: isReference }] of marks.entries()) {
     const color = starDisplayColor(star, colorMode)
     const isSelected = star.id === selected.id
-    const magnitude = star.absolute_mag
+    const magnitude = look ? displayMagnitude(star.absolute_mag, star, look.brightness) : star.absolute_mag
+    // In 3D the shown stars take the map's selection glow, and the center object its usual look there.
+    const glows = isSelected || !isReference
+    const diameter = look ? Math.max(starApparentDiameter(magnitude), glows ? STAR_DIAMETER_PX : 0) : STAR_DIAMETER_PX
     const emphasis = starHaloEmphasis(magnitude)
-    points.geometry.getAttribute('position').setXYZ(index, point.x, -point.y, 0)
+    points.geometry.getAttribute('position').setXYZ(index, point.x, -point.y, -depth / 100)
     points.geometry.getAttribute('color').setXYZ(index, color.r, color.g, color.b)
     const attributes = {
-      coreDiameter: STAR_DIAMETER_PX * displayScale, coreEmphasis: emphasis,
-      coreWhiteStrength: starCoreWhiteStrength(star), haloDiameter: Math.max(36, starHaloDiameter(magnitude)) * displayScale,
-      haloOpacity: Math.max(0.5, starHaloOpacity(magnitude, isSelected)),
+      coreDiameter: diameter * displayScale, coreEmphasis: emphasis,
+      coreWhiteStrength: starCoreWhiteStrength(star),
+      haloDiameter: Math.max(look && glows ? 68 : 36, starHaloDiameter(magnitude, diameter)) * displayScale,
+      haloOpacity: Math.max(look && glows ? 0.75 : 0.5, starHaloOpacity(magnitude, isSelected)),
+      // The center object stays as visible as a magnitude 3 star.
+      starFlux: Math.max(magnitude === null ? 0 : 10 ** (-0.4 * magnitude), glows ? STAR_SELECTED_FLUX : 10 ** -1.2),
+      coreShape: look ? starCoreShape(star) : 0,
     }
     for (const [name, value] of Object.entries(attributes)) points.geometry.getAttribute(name).setX(index, value)
   }
@@ -565,40 +745,24 @@ export function renderDistanceComparison(
   // premultiplied-alpha artifacts from the map's additive halo materials.
   context.save()
   context.globalCompositeOperation = 'screen'
-  context.drawImage(points.renderer.domElement, 0, 0, WIDTH, HEIGHT)
+  context.drawImage(points.renderer.domElement, 0, 0, width, HEIGHT)
   context.restore()
   // Place each measurement directly below its star name, using one shared color.
-  type Bounds = { left: number; top: number; right: number; bottom: number }
-  const occupied: Bounds[] = marks.map(({ point }) => ({ left: point.x - 8, right: point.x + 8, top: point.y - 8, bottom: point.y + 8 }))
+  occupied.push(...marks.map(({ point }) => ({ left: point.x - 8, right: point.x + 8, top: point.y - 8, bottom: point.y + 8 })))
   // A thin arrow from each moving star points along its motion relative to the center object.
   // Motion out of the view's plane shortens it; nearly face-on motion has none.
-  for (const { star, geometry, top, side } of projections) {
-    for (const [point, direction] of [[top, geometry.topMotion], [side, geometry.sideMotion]] as const) {
-      const projected = Math.hypot(direction.x, direction.y)
-      const length = ARROW_PX * projected / geometry.speedKms
-      if (!(length >= ARROW_MIN_PX)) continue
-      const [x, y] = [direction.x / projected, direction.y / projected]
-      const [startX, startY] = [point.x + x * ARROW_GAP_PX, point.y + y * ARROW_GAP_PX]
-      const [tipX, tipY] = [startX + x * length, startY + y * length]
-      const head = (sign: number) => [tipX - 4 * (x * Math.cos(0.5) - sign * y * Math.sin(0.5)), tipY - 4 * (y * Math.cos(0.5) + sign * x * Math.sin(0.5))] as const
-      context.strokeStyle = starDisplayColor(star, colorMode).getStyle()
-      context.lineWidth = 1
-      context.beginPath()
-      context.moveTo(startX, startY)
-      context.lineTo(tipX, tipY)
-      context.moveTo(...head(1))
-      context.lineTo(tipX, tipY)
-      context.lineTo(...head(-1))
-      context.stroke()
-      occupied.push({ left: Math.min(startX, tipX) - 2, right: Math.max(startX, tipX) + 2, top: Math.min(startY, tipY) - 2, bottom: Math.max(startY, tipY) + 2 })
-    }
+  for (const { star, point, x, y } of motions) {
+    const share = Math.hypot(x, y)
+    if (!(ARROW_PX * share >= ARROW_MIN_PX)) continue
+    const [startX, startY] = [point.x + x / share * ARROW_GAP_PX, point.y + y / share * ARROW_GAP_PX]
+    arrow(startX, startY, startX + x * ARROW_PX, startY + y * ARROW_PX, starDisplayColor(star, colorMode).getStyle())
   }
-  if (ringLabel) {
+  if (!look && ringLabel) {
     context.font = `10px ${fontFamily}`
     const halfWidth = context.measureText(ringLabel).width / 2
     occupied.push({ left: left.x - halfWidth, right: left.x + halfWidth, top: ringLabelY - 9, bottom: ringLabelY + 2 })
   }
-  if (sideLabel) {
+  if (!look && sideLabel) {
     context.font = `10px ${fontFamily}`
     const halfWidth = context.measureText(sideLabel).width / 2
     occupied.push({ left: right.x + RADIUS - halfWidth, right: right.x + RADIUS + halfWidth, top: sideTickY - 9, bottom: sideTickY + 2 })
@@ -609,17 +773,17 @@ export function renderDistanceComparison(
     return displayed === name ? name : `${displayed.slice(0, -1)}…`
   }
   context.font = `11px ${fontFamily}`
-  for (const pane of [0, 1]) {
+  for (const pane of look ? [0] : [0, 1]) {
     const rows = comparisons.map(({ star, geometry }) => ({
       star,
       value: units(pane === 0 ? geometry.distancePc : Math.abs(geometry.heightPc))[unit === 'ly' ? 1 : 0],
     }))
     const valueWidth = Math.max(...rows.map(({ value }) => context.measureText(value).width))
-    const right = (pane + 1) * WIDTH / 2 - 12
+    const right = (pane + 1) * paneWidth - 12
     for (const [index, { star, value }] of rows.entries()) {
       const y = HEIGHT - 12 - (rows.length - 1 - index) * 17
       const nameRight = right - valueWidth - 8
-      const name = fitName(star.name, WIDTH / 2 - 32 - valueWidth)
+      const name = fitName(star.name, paneWidth - 32 - valueWidth)
       context.fillStyle = starDisplayColor(star, colorMode).getStyle()
       context.textAlign = 'right'
       context.fillText(name, nameRight, y)
@@ -629,7 +793,7 @@ export function renderDistanceComparison(
   }
   const overlaps = (a: Bounds, b: Bounds) => a.left < b.right + 3 && a.right > b.left - 3 && a.top < b.bottom + 3 && a.bottom > b.top - 3
   const annotate = (lines: string[], candidates: { x: number; y: number }[], pane: number, color: string) => {
-    const maxWidth = WIDTH / 2 - 32
+    const maxWidth = paneWidth - 32
     context.font = `11px ${fontFamily}`
     const displayed = [fitName(lines[0]!, maxWidth), ...lines.slice(1)]
     const width = Math.max(...displayed.map((value, index) => {
@@ -638,7 +802,7 @@ export function renderDistanceComparison(
     }))
     const height = displayed.length === 1 ? 14 : 30
     const placements = candidates.map(({ x, y }) => {
-      const left = Math.max(pane + 12, Math.min(pane + WIDTH / 2 - 12 - width, x))
+      const left = Math.max(pane + 12, Math.min(pane + paneWidth - 12 - width, x))
       const top = Math.max(34, Math.min(HEIGHT - 12 - height, y - 11))
       return { left, top, right: left + width, bottom: top + height }
     })
@@ -664,29 +828,33 @@ export function renderDistanceComparison(
     const lines = [star.name, ...(metric === null ? [] : [units(metric)[unit === 'ly' ? 0 : 1]])]
     context.font = `11px ${fontFamily}`
     const width = Math.max(...lines.map((value) => context.measureText(value).width))
-    const center = pane === 0 ? left : right
-    const coincident = !isReference && Math.hypot(point.x - center.x, point.y - center.y) < 8
+    const center = marks.find((mark) => mark.pane === pane && mark.reference)?.point
+    const coincident = !isReference && center && Math.hypot(point.x - center.x, point.y - center.y) < 8
     const preferredY = point.y + (coincident ? 22 : -13)
     annotate(lines, [
       { x: point.x + 12, y: preferredY }, { x: point.x - width - 12, y: preferredY },
       { x: point.x + 12, y: point.y + 24 }, { x: point.x - width - 12, y: point.y + 24 },
       { x: point.x - width / 2, y: point.y - 34 }, { x: point.x - width / 2, y: point.y + 32 },
-    ], pane * WIDTH / 2, starDisplayColor(star, colorMode).getStyle())
+    ], pane * paneWidth, starDisplayColor(star, colorMode).getStyle())
   }
   const heightSign = heightPc < 0 ? '−' : heightPc > 0 ? '+' : ''
-  if (portrait) {
+  if (stacked) {
     const output = canvas.getContext('2d')
     if (!output) return
-    const paneWidth = source.width / 2
+    const stackWidth = source.width / 2
     const paneHeight = source.height
-    canvas.width = paneWidth
+    canvas.width = stackWidth
     canvas.height = paneHeight * 2
-    output.drawImage(source, 0, 0, paneWidth, paneHeight, 0, 0, paneWidth, paneHeight)
-    output.drawImage(source, paneWidth, 0, paneWidth, paneHeight, 0, paneHeight, paneWidth, paneHeight)
+    output.drawImage(source, 0, 0, stackWidth, paneHeight, 0, 0, stackWidth, paneHeight)
+    output.drawImage(source, stackWidth, 0, stackWidth, paneHeight, 0, paneHeight, stackWidth, paneHeight)
     output.fillStyle = '#262c36'
-    output.fillRect(0, paneHeight, paneWidth, displayScale * ratio)
+    output.fillRect(0, paneHeight, stackWidth, displayScale * ratio)
   }
   const description = comparisons.map(({ star, geometry }) => `${star.name} from ${reference.name}: ${units(geometry.distancePc).join(', ')}.`).join(' ')
+  if (look) {
+    canvas.setAttribute('aria-label', `${description} 3D view: drag to rotate, scroll or pinch to zoom. ${heightSign}${heightLy}, ${heightSign}${heightPcLabel} vertical separation.`)
+    return
+  }
   const shared = comparisons.length > 1 ? ' Shared distance scale for both stars in each view.' : ''
   canvas.setAttribute('aria-label', `${description}${shared} Top view: Galactic center right${ringLabel ? `, outer ring ${ringLabel}` : ''}. Side view${sideLabel ? `, outer tick ${sideLabel}` : ''}: ${heightSign}${heightLy}, ${heightSign}${heightPcLabel} vertical separation. Measurements use ${unit}.`)
 }

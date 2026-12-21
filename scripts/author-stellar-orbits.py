@@ -87,6 +87,10 @@ def main():
     def members(sid, label):
         labels = identities[sid]
         if label in labels:
+            # The WDS letter of a star the app itself splits names the whole star (HD 45088 A is our Aa and Ab).
+            split = re.fullmatch(r'([A-Z])[a-z]\d?', app_labels.get(sid, {}).get(labels[label], ''))
+            if split and re.fullmatch('[A-Z]', label):
+                return [identifier for identifier, app_label in app_labels[sid].items() if app_label.startswith(split[1])]
             return [labels[label]]
         # A node can denote the center of mass of its explicitly cataloged children.
         if re.fullmatch(r'[A-Z][a-z]?', label):
@@ -142,6 +146,8 @@ def main():
         'gj-105': {'Aa,Ab': ('A', 'C'), 'AB': ('A', 'C')},
         'gj-570': {'Ba,Bb': ('B', 'C'), 'AB': ('A', 'BC')},
         'gj-667': {'AC': ('AB', 'C')},
+        # Unlabelled BY Dra row: the 5.975 d orbit of MSC Aa,Ab, not of the wide companion.
+        'cns5-gj-719': {'': ('Aa', 'Ab')},
         'msc-00084+2905': {'Aa,Ab': ('A', 'B')},
         'msc-02449+1007': {'Aa,Ab': ('A', 'B')},
         'msc-03082+4057': {'Aa1,2': ('Aa', 'Ab'), 'Aa,Ab': ('A', 'B')},
@@ -155,7 +161,9 @@ def main():
             rejected.append({'systemId': sid, 'pair': f'{first},{second}', 'reason': 'Unresolved or overlapping component scope', 'reference': data['reference']})
             return
         if sid in app_labels:
-            app_first, app_second = (''.join(app_labels[sid][identifier] for identifier in ids) for ids in (primary, secondary))
+            # Several components are named by their letters: B and C are BC, Aa and Ab are A.
+            app_first, app_second = (''.join(dict.fromkeys(app_labels[sid][identifier][:1 if len(ids) > 1 else None] for identifier in ids))
+                                     for ids in (primary, secondary))
             data['argumentComponent'] = {first: app_first, second: app_second}.get(data['argumentComponent'])
             first, second = app_first, app_second
         data.update(primaryIds=primary, secondaryIds=secondary, primary=first, secondary=second)
@@ -227,6 +235,8 @@ def main():
                 second = first[:-1] + second
         elif re.fullmatch('[A-Z]{2}', pair):
             first, second = pair
+        elif not pair and '' in orb6_scopes.get(sid, {}):
+            first, second = orb6_scopes[sid]['']
         # An unlabelled CNS5 entry may name a star's inner orbit (BY Dra,
         # LHS3738); require its discoverer or ADS pair on both components.
         elif not pair and set(identities[sid]) == {'A', 'B'} and (sid not in cns5_designations or any(
@@ -283,6 +293,14 @@ def main():
     renamings = {'capella': {'A': 'Aa', 'B': 'Ab', 'C': 'H', 'D': 'L'},
                  'gj-105': {'B': 'C', 'C': 'B'},
                  'gj-570': {'B': 'BC', 'Ba': 'B', 'Bb': 'C', 'G': 'D'}}
+    sb9 = sb9_orbits(WORK / 'sb9-20240621')
+
+    def outdated_sb9(reference):
+        # MSC can list several solutions of one SB9 system; every one but the most accurate ranks lower.
+        match = re.match(r'SB9_(\d+) (\S+)$', reference)
+        best = best_orbit(sb9.get(match[1], [])) if match else None
+        return bool(best) and best['bibcode'] != match[2]
+
     for line in msc['tables']['orb.tsv']:
         row = [s.strip() for s in line.split('|')]
         candidates = wds_index[row[0]]
@@ -323,10 +341,9 @@ def main():
             'angularAxisArcsec': angular if angular and angular > 0 else None, 'grade': None,
             'reference': row[14], 'catalog': 'MSC', 'sourceUrl': msc['url'],
             'nodeAmbiguous': True, 'argumentComponent': first if row[12] == 'A' else second if row[12] == 'B' else None,
-        }, (1 if angular else 2, 0))
+        }, (1 if angular else 2, outdated_sb9(row[14])))
 
     # SB9 elements give the period and shape, without the orbit's size or orientation.
-    sb9 = sb9_orbits(WORK / 'sb9-20240621')
     for sid, system in systems.items():
         best = best_orbit(sb9.get(system.get('sb9Id'), []))
         period = number(best['periodDays']) if best else None

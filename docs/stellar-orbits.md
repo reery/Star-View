@@ -36,7 +36,10 @@ an explicitly defined inner group. Reversed duplicate pairs are deduplicated.
 ORB6 takes precedence over a compiled alternative for the same scoped pair.
 Published component naming differences for Capella, Mu Cassiopeiae, Chi
 Draconis, Iota Pegasi, Gamma Persei and GJ 105 are reconciled explicitly in the
-generator. Proxima's ORB6 AC solution is scoped to AB–C, consistent with the
+generator. In CNS5 systems, the WDS letter of a star that the app itself splits
+means the whole star: the 287-year A,B orbit of HD 45088 belongs to Aa and Ab
+together. 16 Cygni, which the app labels A, B and C, keeps its single-star scope.
+Proxima's ORB6 AC solution is scoped to AB–C, consistent with the
 source's orbit around the Alpha Centauri AB center of mass.
 
 The [coverage audit](stellar-orbit-coverage-audit.md) also checks the UI's

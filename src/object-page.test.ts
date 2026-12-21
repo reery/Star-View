@@ -36,6 +36,21 @@ it('renders the object head and an escaped summary into index.html', () => {
   expect(rendered).toContain('<article id="page-summary" class="sr-only"><nav aria-label="Breadcrumb"><ol><li><a href="/" tabindex="-1">Star View</a></li>')
 })
 
+it('carries each article in full on one page and links the other objects it covers there', () => {
+  const served = Object.values(pages).filter((page): page is ObjectPage => 'catalog' in page)
+  const introductions = served.flatMap(({ introduction }) => introduction ?? [])
+  expect(introductions.length).toBeGreaterThan(900)
+  expect(new Set(introductions).size).toBe(introductions.length)
+  expect(new Set(served.map(({ description }) => description)).size).toBe(served.length)
+  const sirius = pages['sirius-a'] as ObjectPage
+  const rendered = renderObjectPage(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), 'sirius-a', sirius)
+  expect(sirius.sections!.length).toBeGreaterThan(1)
+  for (const { title } of sirius.sections!) expect(rendered).toContain(`<h2>${title}</h2>`)
+  const companion = pages['sirius-b'] as ObjectPage
+  expect(companion).not.toHaveProperty('introduction')
+  expect(companion.related).toContainEqual({ id: 'sirius-a', name: 'Sirius A' })
+})
+
 it('lists only generated objects in the sitemap and marks exactly those indexable', () => {
   const listed = [...readFileSync(sitemap, 'utf8').matchAll(SITEMAP_OBJECT_URL)].map((match) => match[1]!)
   expect(listed.length).toBeGreaterThan(0)

@@ -69,6 +69,19 @@ describe('reviewed stellar orbits', () => {
     }
   })
 
+  it('attaches the orbits of split nearby stars to their inner pairs only', () => {
+    const pairs = (id: string) => data.systems.find((system) => system.systemId === id)!.orbits.map((orbit) => [...orbit.primaryIds, ...orbit.secondaryIds])
+    expect(pairs('cns5-gj-719')).toEqual([['cns5-4590', 'cns5-4590-ab']])
+    expect(pairs('cns5-gj-233')).toContainEqual(['cns5-1600', 'cns5-1600-ab'])
+    // The outer orbit of HD 45088 belongs to Aa and Ab together; 16 Cyg A and C are separate stars in the app.
+    expect(data.systems.find((system) => system.systemId === 'cns5-gj-233')!.orbits.find((orbit) => orbit.secondary === 'B'))
+      .toMatchObject({ primary: 'A', primaryIds: ['cns5-1600', 'cns5-1600-ab'], secondaryIds: ['cns5-1599'] })
+    expect(pairs('cns5-gj-765.1')).toEqual([['cns5-4877', 'cns5-4878']])
+    // WDS A,B of HD 51849 are both inside our A; the ORB6 pair at HD 200560's WDS position is the background star HD 200595.
+    expect(pairs('cns5-gj-256')).toEqual([])
+    expect(pairs('cns5-gj-816.1')).toEqual([])
+  })
+
   it('audits every reviewed system and retains exact disjoint component scopes', () => {
     const systems = [...data.systems, ...compactData.systems]
     const reviewed = [...reviewedStarSystems, ...reviewedCompactSystems]
@@ -199,13 +212,13 @@ describe('reviewed stellar orbits', () => {
   })
 
   it('requires source cross-references for implicit ORB6 pair labels and preserves photocenter limits', () => {
-    const wasat = data.systems.find((s) => s.systemId === 'msc-07201+2159')!.orbits
-    expect(wasat.every((o) => o.catalog === 'ORB6')).toBe(true)
-    const inner = wasat.find((o) => o.primary === 'Aa')!
+    const rhoTau = data.systems.find((s) => s.systemId === 'msc-04338+1451')!.orbits
+    expect(rhoTau.every((o) => o.catalog === 'ORB6')).toBe(true)
+    const inner = rhoTau.find((o) => o.primary === 'Aa')!
     expect(inner.grade).toBe(9)
     expect(inner.semiMajorAxisAu).toBeNull()
     expect(orbitHasGeometry(inner)).toBe(false)
-    expect(audit.reconciled.some((r) => r.systemId === 'msc-07201+2159' && r.sourcePair === '')).toBe(true)
+    expect(audit.reconciled.some((r) => r.systemId === 'msc-04338+1451' && r.sourcePair === '')).toBe(true)
   })
 
   it('does not turn missing subcomponents, planets or adjacent systems into stellar pairs', () => {

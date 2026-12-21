@@ -1,4 +1,4 @@
-import { scientificPlanetValue } from './planet-value'
+import { scientificPlanetValue } from './planet-value.ts'
 
 export const MISSING_VALUE = '—'
 

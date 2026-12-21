@@ -4460,11 +4460,11 @@
     "luminosity_solar": 2447,
     "mass_solar": 2342,
     "metallicity_dex": 2305,
-    "radial_velocity_kms": 2910,
+    "radial_velocity_kms": 2911,
     "radius_solar": 2680,
     "spectral_type": 3406,
     "temperature_k": 3136,
-    "vx_kms": 3069
+    "vx_kms": 3070
   },
   "cutoff": {
     "distancePc": 24.159723369060046,
@@ -12811,11 +12811,11 @@
     },
     {
       "astrometry": {
-        "astrometry_ref": "2020yCat.1350....0G",
+        "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
         "dec_deg": -3.1120644097654666,
         "epoch": 2016.0,
-        "parallax_error_mas": 0.1475659,
-        "parallax_mas": 70.30475346664424,
+        "parallax_error_mas": 0.02764984,
+        "parallax_mas": 71.0601144389422,
         "pm_dec_error_masyr": 0.09520241618156433,
         "pm_dec_masyr": -293.118459698539,
         "pm_ra_cosdec_masyr": 74.12861818710937,
@@ -12835,7 +12835,7 @@
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
-        "radial_velocity_kms": "compiled-cns5",
+        "radial_velocity_kms": "reviewed-literature-override",
         "radius_solar": "unknown",
         "temperature_k": "measured"
       },
@@ -12874,14 +12874,31 @@
       },
       "radialVelocity": {
         "observation": {
-          "qualityFlags": [],
-          "reference": "2020yCat.1350....0G",
-          "sourceId": "cns5",
-          "sourceRecordId": "1886",
-          "uncertaintyKms": 0.37046417593955994,
-          "valueKms": -17.19171714782715
+          "qualityFlags": [
+            "Baroch et al. 2021",
+            "Systemic velocity of the 18-year orbit of GJ 282 Ca and Cb (Table 5, +0.11/-0.12 km/s). It replaces Gaia DR3's -17.19 km/s, which includes orbital motion, and matches GJ 282 A (-18.35 km/s)."
+          ],
+          "reference": "2021A&A...653A..49B",
+          "sourceId": "reviewed-literature-rv",
+          "sourceRecordId": "HIP 36985",
+          "uncertaintyKms": 0.12,
+          "valueKms": -18.35
         },
-        "status": "compiled-cns5"
+        "status": "reviewed-literature-override"
+      },
+      "reviewedDistance": {
+        "basis": "Its own fits are perturbed by the 18-year orbit of Ca and Cb: Gaia DR3 70.30 +/- 0.15, DR4 70.65 +/- 0.07 (RUWE 4.3). HD 61606 A and B agree in DR4, 71.03 and 71.04 +/- 0.01.",
+        "decidedOn": "2026-12-21",
+        "kind": "bound-companion",
+        "name": "BD-02 2198",
+        "parallaxErrorMas": 0.02764984,
+        "parallaxMas": 71.0601144389422,
+        "reference": "2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
+        "replaces": {
+          "parallaxErrorMas": 0.1475659,
+          "parallaxMas": 70.30475346664424
+        },
+        "starId": "cns5-1886"
       },
       "sharedPhysicalEnrichment": {
         "metallicity_dex": {
@@ -12913,9 +12930,9 @@
       "sourceType": "SB*",
       "systemMotion": {
         "originalVelocity": {
-          "vx_kms": "25.267902",
-          "vy_kms": "-4.314725",
-          "vz_kms": "-7.353861"
+          "vx_kms": "26.002374",
+          "vy_kms": "-3.401024",
+          "vz_kms": "-7.473364"
         },
         "scope": "Shared CNS5 system bulk motion; raw astrometry and radial velocity remain this component's source measurements.",
         "sourceStarId": "cns5-1897",
@@ -82619,7 +82636,7 @@
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "model-derived",
-        "radial_velocity_kms": "unknown",
+        "radial_velocity_kms": "reviewed-literature-override",
         "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
@@ -82708,7 +82725,18 @@
         }
       },
       "radialVelocity": {
-        "status": "unknown"
+        "observation": {
+          "qualityFlags": [
+            "Gontcharov 2006",
+            "CNS5 and Gaia give no velocity for this bright star. The Pulkovo compilation value agrees with the other SIMBAD measurements since 1953 (-4.2 to -5.3 km/s)."
+          ],
+          "reference": "2006AstL...32..759G",
+          "sourceId": "reviewed-literature-rv",
+          "sourceRecordId": "HIP 50954",
+          "uncertaintyKms": 0.6,
+          "valueKms": -4.7
+        },
+        "status": "reviewed-literature-override"
       },
       "sharedPhysicalEnrichment": {
         "age_gyr": {
@@ -118053,7 +118081,7 @@
           "age_gyr"
         ],
         "recordId": "HD 111395",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 111395 / HIP 62523 / HD 111395; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -126249,7 +126277,7 @@
           "age_gyr"
         ],
         "recordId": "HD 94765",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 94765 / HIP 53486 / HD 94765; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -155289,7 +155317,7 @@
           "spectral_type"
         ],
         "recordId": "UPM J0901-6526",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact CNS5 2243 / UPM J0901-6526 / Gaia DR3 5296347755815266816 / 2MASS J09013172-6526402.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -156774,7 +156802,7 @@
           "age_gyr"
         ],
         "recordId": "HD 153525",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 153525 / HIP 83006 / HD 153525; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -160755,7 +160783,7 @@
           "age_gyr"
         ],
         "recordId": "HD 82443",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 82443 / HIP 46843 / HD 82443; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -167747,7 +167775,7 @@
           "age_gyr"
         ],
         "recordId": "HD 130948",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 130948 / HIP 72567 / HD 130948; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -265604,7 +265632,7 @@
           "age_gyr"
         ],
         "recordId": "HD 180161",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 180161 / HIP 94346 / HD 180161; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -335685,7 +335713,7 @@
           "age_gyr"
         ],
         "recordId": "* 9 Cet",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object * 9 Cet / HIP 1803 / HD 1835 / BE Cet; the 214-arcsecond optical companion is excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -342282,7 +342310,7 @@
           "age_gyr"
         ],
         "recordId": "HD 220182",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 220182 / HIP 115331 / HD 220182; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -353408,7 +353436,7 @@
           "age_gyr"
         ],
         "recordId": "HD 116956",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 116956 / HIP 65515 / HD 116956; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -369554,7 +369582,7 @@
           "age_gyr"
         ],
         "recordId": "HD 211472",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 211472 / HIP 109926 / HD 211472; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -473785,7 +473813,7 @@
           "age_gyr"
         ],
         "recordId": "HD 1461",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact named catalog object HD 1461 / HIP 1499; planets and distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -519912,7 +519940,7 @@
           "spectral_type"
         ],
         "recordId": "2MASS J15445518+3301447",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
         "scope": "Exact CNS5 3876 / 2MASS J15445518+3301447 / SDSS J154455.20+330145.1 / Gaia DR3 1370790111609798144.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {

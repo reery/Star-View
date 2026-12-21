@@ -20,6 +20,16 @@ const dubhe = bright.find((star) => star.id === 'bright-dubhe')!
 const sun = bright.find((star) => star.id === 'sun')!
 
 describe('component coverage shared by every catalog', () => {
+  it('withdraws the unconfirmed Wasat Ab and keeps the eclipses of HD 9770 on its B component', () => {
+    const pool = JSON.parse(readFileSync(new URL('./data/stellar-companions.json', import.meta.url), 'utf8')) as { stars: Star[] }
+    const wasat = reviewedStarSystems.find((system) => system.id === 'msc-07201+2159')!
+    expect(wasat.components.map(({ starId, label }) => [starId, label])).toEqual([['hip-35550', 'A'], ['msc-07201+2159-b', 'B']])
+    const labels = (id: string) => pool.stars.find((star) => star.id === id)!.subtypes
+    expect(labels('hip-35550')).toEqual(['Main-sequence'])
+    expect(labels('cns5-0396')).toEqual(['Spectroscopic binary'])
+    expect(labels('orb6-01350-2955-a-b-b')).toContain('Eclipsing binary')
+  })
+
   it.each([['bright stars', bright], ['constellation stars', western]])('exposes the reviewed Castor and Spica individuals in %s', (_label, input) => {
     const completed = completeCatalogCompanions(input)
     const byId = new Map(completed.map((star) => [starComponentIdentity(star.id)?.canonicalStarId ?? star.id, star]))
