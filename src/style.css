@@ -1796,7 +1796,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .planet-info-hero figcaption { padding-right: 16px; padding-left: 16px; }
 :is(#planet-info, #object-info, .constellation-info) .card-subgroup-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .planet-info-source { flex-shrink: 0; padding: 0 4px; font-size: var(--property-text-size); }
-.panel-heading.distance-heading { gap: 10px; }
+.object-type-card > .panel-heading.distance-heading { gap: 10px; padding-right: 142px; }
+.panel-heading #distance-3d { right: 87px; font-size: 12px; }
 .distance-heading h2 { flex-shrink: 0; }
 .distance-reference-buttons { display: flex; flex: 0 1 auto; align-self: stretch; align-items: stretch; gap: 0; min-width: 0; }
 .object-section-button.distance-reference-button { display: block; min-width: 0; min-height: 44px; margin: -1px 0; padding: 0 10px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line); border-top-color: transparent; border-radius: 0; font-size: 13px; font-weight: 400; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 120ms ease, background 120ms ease, border-color 120ms ease; }
@@ -1813,6 +1814,8 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .distance-time .time-range { flex: 1; }
 .distance-time-value { color: var(--accent-strong); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .mass-fact > .distance-lsr { position: absolute; z-index: 1; top: 4px; right: 4px; font-size: 12px; font-weight: 600; }
+/* Ends above the paired object names. */
+.has-comparison .mass-fact > .distance-lsr { height: 28px; }
 /* Wide single-object cards pair the tiles, stacking their notes as paired cells do; an odd last tile spans the row. */
 @container (min-width: 440px) {
   .distance-card:not(.has-comparison) .mass-facts.planet-facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2133,9 +2136,9 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .dock-card.object-type-card.constellation-card { width: min(420px, calc(var(--ui-width) - 78px)); }
   .dock-card.object-type-card.planet-card { width: min(420px, calc(var(--ui-width) - 78px)); }
   /* The two spectral diagram buttons and a lone distance reference fit beside the title. */
-  .object-type-card > .panel-heading:not(.spectral-heading, .distance-heading:has(> [role="group"] > [hidden])):has(> [role="group"]) { flex-wrap: wrap; gap: 0; padding: 0; }
-  .object-type-card > .panel-heading:not(.spectral-heading, .distance-heading:has(> [role="group"] > [hidden])):has(> [role="group"]) > h2 { display: flex; align-items: center; flex: 0 0 calc(100% - 98px); min-height: 44px; margin-right: 98px; padding: 0 14px; }
-  .object-type-card > .panel-heading:not(.spectral-heading, .distance-heading:has(> [role="group"] > [hidden])) > [role="group"] { flex: 0 0 100%; margin: 0; border-top: 1px solid var(--line); }
+  .object-type-card > .panel-heading:not(.spectral-heading, .distance-heading:not(:has(> [role="group"] > :not([hidden]) ~ :not([hidden])))):has(> [role="group"]) { flex-wrap: wrap; gap: 0; padding: 0; }
+  .object-type-card > .panel-heading:not(.spectral-heading, .distance-heading:not(:has(> [role="group"] > :not([hidden]) ~ :not([hidden])))):has(> [role="group"]) > h2 { display: flex; align-items: center; flex: 0 0 calc(100% - 98px); min-height: 44px; margin-right: 98px; padding: 0 14px; }
+  .object-type-card > .panel-heading:not(.spectral-heading, .distance-heading:not(:has(> [role="group"] > :not([hidden]) ~ :not([hidden])))) > [role="group"] { flex: 0 0 100%; margin: 0; border-top: 1px solid var(--line); }
   .object-type-card > .panel-heading > [role="group"] > button { height: 44px; margin: 0; border-top: 0; border-bottom: 0; }
   .object-type-card > .panel-heading > [role="group"] > button:first-child { border-left: 0; }
   /* Like the planet sections, the constellation Info and chart controls take a second row. */
@@ -2153,10 +2156,11 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 }
 
 @media (max-width: 720px) and (orientation: portrait) {
-  /* Narrow enough that both stacked views and the time slider fit below the heading: 183px is a two-row heading, slider and bottom gap. 242px keeps the title and lone reference on one row. */
-  .dock-card.object-type-card.distance-card { width: min(560px, calc(var(--ui-width) - 78px), max(242px, calc((var(--ui-height) - var(--object-detail-top, 90px) - 183px) * 280 / 464))); }
+  /* Narrow enough that both stacked views and the time slider fit below the heading: 183px is a two-row heading, slider and bottom gap. 286px keeps the title and lone reference on one row. */
+  .dock-card.object-type-card.distance-card { width: min(560px, calc(var(--ui-width) - 78px), max(286px, calc((var(--ui-height) - var(--object-detail-top, 90px) - 183px) * 280 / 464))); }
   #distance-comparison { aspect-ratio: 280 / 464; }
-  .object-type-card > .panel-heading.distance-heading { gap: 6px; padding-right: 87px; }
+  #distance-comparison[data-view="3d"] { aspect-ratio: 280 / 232; }
+  .object-type-card > .panel-heading.distance-heading { gap: 6px; padding-right: 131px; }
   .distance-heading .object-section-button.distance-reference-button { padding: 0 6px; }
 }
 
@@ -2230,6 +2234,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   }
   .dock-card.object-type-card:is(.distance-card, .planet-card, .constellation-card) { width: min(420px, calc(var(--ui-width) - 346px)); }
   .object-type-card > .panel-heading:has(> [role="group"]) { flex-wrap: nowrap; padding: 0 98px 0 14px; }
+  .object-type-card > .panel-heading.distance-heading:has(> [role="group"]) { padding-right: 142px; }
   .object-type-card > .panel-heading:has(> [role="group"]) > h2 { flex: 0 0 auto; max-width: 45%; margin: 0; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #planet-name { white-space: nowrap; text-overflow: ellipsis; }
   .object-type-card > .panel-heading > [role="group"] { flex: 1 1 auto; min-width: 0; margin: 0 0 0 8px; overflow-x: auto; border-top: 0; scrollbar-width: thin; }

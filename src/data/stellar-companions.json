@@ -15453,11 +15453,7 @@
       "components": [
         {
           "starId": "hip-35550",
-          "label": "Aa"
-        },
-        {
-          "starId": "msc-07201+2159-ab",
-          "label": "Ab"
+          "label": "A"
         },
         {
           "starId": "msc-07201+2159-b",
@@ -47886,8 +47882,7 @@
         "radial_velocity_ref": "2020yCat.1350....0G"
       },
       "subtypes": [
-        "Main-sequence",
-        "Emission-line star"
+        "Main-sequence"
       ],
       "known_planets": null,
       "apparent_mag": null,
@@ -48207,8 +48202,7 @@
               "radial_velocity_ref": "2020yCat.1350....0G"
             },
             "subtypes": [
-              "Main-sequence",
-              "Emission-line star"
+              "Main-sequence"
             ],
             "known_planets": null,
             "apparent_mag": null,
@@ -97439,7 +97433,8 @@
         "WEB 6110",
         "WISEA J062610.15+184523.3",
         "YZ 18 2140",
-        "GJ 233"
+        "GJ 233",
+        "WDS J06262+1845Aa"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Values measured on the combined light are withheld; the spectral type is that of the combined light. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Estimated temperature from Pecaut-Mamajek 2022.04.16 K2Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. Reviewed individual literature: Component values of the nearby-companion review. Proper motion is the Hipparcos-Gaia long-baseline value (Brandt 2021), replacing the catalog's -131.61803260888314, -150.5645222715154 mas/yr.",
       "raw_astrometry": {
@@ -98979,19 +98974,19 @@
     },
     {
       "temperature_k": 3809.0,
-      "mass_solar": null,
+      "mass_solar": 0.539,
       "luminosity_solar": null,
       "radius_solar": null,
       "metallicity_dex": -0.01,
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000.0,
-      "x_pc": -10.639567199,
-      "y_pc": -9.204744725,
-      "z_pc": 2.096776058,
-      "vx_kms": 24.305614,
-      "vy_kms": -1.175103,
-      "vz_kms": -7.904643,
+      "x_pc": -10.526486219,
+      "y_pc": -9.106913532,
+      "z_pc": 2.074490801,
+      "vx_kms": 24.316491,
+      "vy_kms": -1.186685,
+      "vz_kms": -7.900299,
       "type": "star",
       "id": "cns5-1886",
       "name": "HD 61606 Ca",
@@ -99018,23 +99013,24 @@
         "TYC 4834-1644-1",
         "UCAC4 435-038646",
         "GJ 282 C",
-        "BD-02 2198 A"
+        "BD-02 2198 A",
+        "WDS J07400-0336Ia"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. The companion is at least 2 magnitudes fainter; luminosity and radius include its light and are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Proper motion is the Hipparcos-Gaia long-baseline value (Brandt 2021), replacing the catalog's 74.12861818710937, -293.118459698539 mas/yr.",
       "raw_astrometry": {
         "ra_deg": 114.02980309738263,
         "dec_deg": -3.1120644097654666,
-        "parallax_mas": 70.30475346664424,
-        "parallax_error_mas": 0.1475659,
+        "parallax_mas": 71.0601144389422,
+        "parallax_error_mas": 0.02764984,
         "pm_ra_cosdec_masyr": 58.311,
         "pm_ra_error_masyr": 0.053,
         "pm_dec_masyr": -276.442,
         "pm_dec_error_masyr": 0.03,
-        "radial_velocity_kms": -17.19171714782715,
-        "radial_velocity_error_kms": 0.37046417593955994,
+        "radial_velocity_kms": -18.35,
+        "radial_velocity_error_kms": 0.12,
         "epoch": 2016.0,
-        "astrometry_ref": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
-        "radial_velocity_ref": "2020yCat.1350....0G"
+        "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+        "radial_velocity_ref": "2021A&A...653A..49B"
       },
       "subtypes": [
         "Main-sequence",
@@ -99052,11 +99048,11 @@
             "radius_solar": null,
             "metallicity_dex": -0.01,
             "age_gyr": null,
-            "absolute_mag": 9.10588,
+            "absolute_mag": 9.129083,
             "epoch": 2000.0,
-            "x_pc": -10.639567199,
-            "y_pc": -9.204744725,
-            "z_pc": 2.096776058,
+            "x_pc": -10.526486219,
+            "y_pc": -9.106913532,
+            "z_pc": 2.074490801,
             "vx_kms": 25.329011,
             "vy_kms": -2.26487,
             "vz_kms": -7.495908,
@@ -99087,21 +99083,21 @@
               "UCAC4 435-038646",
               "GJ 282 C"
             ],
-            "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
+            "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using a reviewed literature radial velocity override. Systemic velocity of the 18-year orbit of GJ 282 Ca and Cb (Table 5, +0.11/-0.12 km/s). It replaces Gaia DR3's -17.19 km/s, which includes orbital motion, and matches GJ 282 A (-18.35 km/s). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Parallax reviewed on 2026-12-21, replacing 70.3048 mas. Its own fits are perturbed by the 18-year orbit of Ca and Cb: Gaia DR3 70.30 +/- 0.15, DR4 70.65 +/- 0.07 (RUWE 4.3). HD 61606 A and B agree in DR4, 71.03 and 71.04 +/- 0.01. Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
             "raw_astrometry": {
               "ra_deg": 114.02980309738263,
               "dec_deg": -3.1120644097654666,
-              "parallax_mas": 70.30475346664424,
-              "parallax_error_mas": 0.1475659,
+              "parallax_mas": 71.0601144389422,
+              "parallax_error_mas": 0.02764984,
               "pm_ra_cosdec_masyr": 74.12861818710937,
               "pm_ra_error_masyr": 0.14431026577949524,
               "pm_dec_masyr": -293.118459698539,
               "pm_dec_error_masyr": 0.09520241618156433,
-              "radial_velocity_kms": -17.19171714782715,
-              "radial_velocity_error_kms": 0.37046417593955994,
+              "radial_velocity_kms": -18.35,
+              "radial_velocity_error_kms": 0.12,
               "epoch": 2016.0,
-              "astrometry_ref": "2020yCat.1350....0G",
-              "radial_velocity_ref": "2020yCat.1350....0G"
+              "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
+              "radial_velocity_ref": "2021A&A...653A..49B"
             },
             "subtypes": [
               "Emission-line star",
@@ -99110,7 +99106,7 @@
               "Main-sequence"
             ],
             "known_planets": 0,
-            "apparent_mag": 9.870999502
+            "apparent_mag": 9.870999823
           },
           "scope": "Original BD-02 2198 catalog source; component contributions are not separated here. Retained source measurements, not individual component measurements."
         },
@@ -99123,11 +99119,11 @@
             "radius_solar": null,
             "metallicity_dex": -0.01,
             "age_gyr": null,
-            "absolute_mag": 9.10588,
+            "absolute_mag": 9.129083,
             "epoch": 2000.0,
-            "x_pc": -10.639567199,
-            "y_pc": -9.204744725,
-            "z_pc": 2.096776058,
+            "x_pc": -10.526486219,
+            "y_pc": -9.106913532,
+            "z_pc": 2.074490801,
             "vx_kms": 25.329011,
             "vy_kms": -2.26487,
             "vz_kms": -7.495908,
@@ -99158,21 +99154,21 @@
               "UCAC4 435-038646",
               "GJ 282 C"
             ],
-            "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
+            "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using a reviewed literature radial velocity override. Systemic velocity of the 18-year orbit of GJ 282 Ca and Cb (Table 5, +0.11/-0.12 km/s). It replaces Gaia DR3's -17.19 km/s, which includes orbital motion, and matches GJ 282 A (-18.35 km/s). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Parallax reviewed on 2026-12-21, replacing 70.3048 mas. Its own fits are perturbed by the 18-year orbit of Ca and Cb: Gaia DR3 70.30 +/- 0.15, DR4 70.65 +/- 0.07 (RUWE 4.3). HD 61606 A and B agree in DR4, 71.03 and 71.04 +/- 0.01. Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
             "raw_astrometry": {
               "ra_deg": 114.02980309738263,
               "dec_deg": -3.1120644097654666,
-              "parallax_mas": 70.30475346664424,
-              "parallax_error_mas": 0.1475659,
+              "parallax_mas": 71.0601144389422,
+              "parallax_error_mas": 0.02764984,
               "pm_ra_cosdec_masyr": 74.12861818710937,
               "pm_ra_error_masyr": 0.14431026577949524,
               "pm_dec_masyr": -293.118459698539,
               "pm_dec_error_masyr": 0.09520241618156433,
-              "radial_velocity_kms": -17.19171714782715,
-              "radial_velocity_error_kms": 0.37046417593955994,
+              "radial_velocity_kms": -18.35,
+              "radial_velocity_error_kms": 0.12,
               "epoch": 2016.0,
-              "astrometry_ref": "2020yCat.1350....0G",
-              "radial_velocity_ref": "2020yCat.1350....0G"
+              "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
+              "radial_velocity_ref": "2021A&A...653A..49B"
             },
             "subtypes": [
               "Emission-line star",
@@ -99181,26 +99177,17 @@
               "Main-sequence"
             ],
             "known_planets": 0,
-            "apparent_mag": 9.870999502
+            "apparent_mag": 9.870999823
           },
           "scope": "BD-02 2198 catalog source; the light of Ca and Cb together, not an individual measurement."
         }
       ],
       "unresolved_photometry": {
-        "magnitude_v": 9.870999502,
+        "magnitude_v": 9.870999823,
         "error_mag": null,
         "scope": "BD-02 2198 catalog source; the light of Ca and Cb together, not an individual measurement.",
         "source": "Retained unresolved parent catalog source",
         "source_url": "https://doi.org/10.3847/1538-4365/ad24e2"
-      },
-      "stellar_observations": {
-        "mass_model": {
-          "value_solar": 0.539,
-          "status": "model-derived",
-          "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-          "source_url": "https://doi.org/10.3847/1538-4365/ad24e2",
-          "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
-        }
       }
     },
     {
@@ -99265,7 +99252,8 @@
         "WDS J07456-3410A",
         "WEB 7475",
         "WISEA J074534.73-341003.3",
-        "171 Pup"
+        "171 Pup",
+        "WDS J07456-3410Aa"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. The companion is at least 2 magnitudes fainter; luminosity and radius include its light and are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
       "raw_astrometry": {
@@ -114904,7 +114892,8 @@
         "YZC 26 5661",
         "ZUC 16A",
         "BY Dra",
-        "BY Dra A"
+        "BY Dra A",
+        "WDS J18339+5144Aa"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Values measured on the combined light are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Shown at the system distance of BY Dra Ab (16.49 pc); its own parallax gives 16.56 pc.",
       "raw_astrometry": {
@@ -115237,7 +115226,8 @@
               "YZC 26 5661",
               "ZUC 16A",
               "BY Dra",
-              "BY Dra A"
+              "BY Dra A",
+              "WDS J18339+5144Aa"
             ],
             "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Values measured on the combined light are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
             "raw_astrometry": {
@@ -116119,7 +116109,8 @@
         "WDS J19543-2356A",
         "WEB 17233",
         "YZ 114 13860",
-        "GJ 770"
+        "GJ 770",
+        "WDS J19543-2356Aa"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Values measured on the combined light are withheld; the spectral type is that of the combined light. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Shown at the system distance of HD 188088B (14.13 pc); its own parallax gives 14.14 pc.",
       "raw_astrometry": {
@@ -116409,7 +116400,8 @@
               "WDS J19543-2356A",
               "WEB 17233",
               "YZ 114 13860",
-              "GJ 770"
+              "GJ 770",
+              "WDS J19543-2356Aa"
             ],
             "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Values measured on the combined light are withheld; the spectral type is that of the combined light. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
             "raw_astrometry": {
@@ -129930,7 +129922,8 @@
         "YPAC 415",
         "YZ 0 2047",
         "YZ 5 2770",
-        "HD 43587"
+        "HD 43587",
+        "WDS J06173+0506Aa"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. The companion is at least 2 magnitudes fainter; luminosity and radius include its light and are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Shown at the system distance of HD 43587 Ab (19.18 pc); its own parallax gives 19.37 pc.",
       "raw_astrometry": {
@@ -130233,7 +130226,8 @@
               "YPAC 415",
               "YZ 0 2047",
               "YZ 5 2770",
-              "HD 43587"
+              "HD 43587",
+              "WDS J06173+0506Aa"
             ],
             "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. The companion is at least 2 magnitudes fainter; luminosity and radius include its light and are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
             "raw_astrometry": {
@@ -130980,7 +130974,8 @@
         "WDS J07040-4337C",
         "WEB 6826",
         "GJ 264",
-        "HD 53680 A"
+        "HD 53680 A",
+        "WDS J07040-4337Ca"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. The companion is at least 2 magnitudes fainter; luminosity and radius include its light and are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Shown at the system distance of HD 53705 (17.06 pc); its own parallax gives 17.42 pc.",
       "raw_astrometry": {
@@ -131225,7 +131220,8 @@
               "WDS J07040-4337C",
               "WEB 6826",
               "GJ 264",
-              "HD 53680 A"
+              "HD 53680 A",
+              "WDS J07040-4337Ca"
             ],
             "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. The companion is at least 2 magnitudes fainter; luminosity and radius include its light and are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred.",
             "raw_astrometry": {
@@ -138512,7 +138508,8 @@
         "WDS J06138-2352B",
         "WISE J061345.36-235206.3",
         "WISEA J061345.36-235206.2",
-        "HD 43162B"
+        "HD 43162B",
+        "WDS J06138-2352Ba"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. The companion is at least 2 magnitudes fainter; luminosity and radius include its light and are withheld. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
       "raw_astrometry": {
@@ -201202,7 +201199,10 @@
       "designations": [
         "WDS J01084-5515Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Eclipsing binary",
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 01084-5515, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: Detached eclipsing binary zeta Phe (DEBCat star 2); mapped through the MSC orbit with the same 1.67 d period. Adopted common system motion from Wurren Aa: RV 15.4 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance of Wurren D (86.40 pc); its own parallax gives 89.21 pc.",
       "catalog_sources": [
         {
@@ -223025,7 +223025,9 @@
         "WDS J03368+0035Ab"
       ],
       "subtypes": [
-        "Subgiant"
+        "Subgiant",
+        "RS CVn variable",
+        "Spectroscopic binary"
       ],
       "notes": " MSC physical hierarchy 03368+0035, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled.",
       "stellar_observations": {
@@ -241783,7 +241785,9 @@
       "designations": [
         "WDS J04573+5345Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 04573+5345, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled.",
       "unresolved_photometry": {
         "magnitude_v": 4.433,
@@ -259789,7 +259793,10 @@
       "designations": [
         "WDS J06149+2230Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Eclipsing binary",
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 06149+2230, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Propus Aa: RV 22.39 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
       "catalog_sources": [
         {
@@ -264649,7 +264656,9 @@
       "designations": [
         "WDS J06380-6132Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 06380-6132, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shown at the system distance of HD 48189 C (22.20 pc); its own parallax gives 21.88 pc."
     },
     {
@@ -271427,43 +271436,26 @@
       "notes": " MSC physical hierarchy 07187-2457, component E. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled."
     },
     {
-      "temperature_k": 6906,
+      "temperature_k": 6966.0,
       "mass_solar": null,
-      "luminosity_solar": null,
-      "radius_solar": null,
+      "luminosity_solar": 11.04,
+      "radius_solar": 2.414,
       "metallicity_dex": null,
       "age_gyr": null,
-      "metallicity_kind": null,
-      "absolute_mag": 2.359985985,
-      "apparent_mag": 3.7,
-      "vx_kms": -4.550173,
-      "vy_kms": -1.47374,
-      "vz_kms": -1.817794,
-      "raw_astrometry": {
-        "ra_deg": 110.030669,
-        "dec_deg": 21.982275,
-        "epoch": 2000,
-        "parallax_mas": 53.95071404890075,
-        "parallax_error_mas": 0.045229941606521606,
-        "pm_ra_cosdec_masyr": -31.2,
-        "pm_ra_error_masyr": null,
-        "pm_dec_masyr": -15.5,
-        "pm_dec_error_masyr": null,
-        "radial_velocity_kms": 4.1,
-        "radial_velocity_error_kms": null,
-        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-        "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy; shared systemic velocity approximation"
-      },
-      "spectral_type": "F2VkF0mF0",
-      "known_planets": null,
-      "x_pc": -17.138302626,
-      "y_pc": -4.909447534,
-      "z_pc": 5.073291892,
+      "absolute_mag": 2.182701359,
       "epoch": 2000.0,
-      "constellation": "Gemini",
-      "id": "hip-35550",
-      "name": "Wasat Aa",
+      "x_pc": -17.195888178,
+      "y_pc": -4.92594176,
+      "z_pc": 5.09035892,
+      "vx_kms": -4.455632,
+      "vy_kms": -1.506473,
+      "vz_kms": -1.530087,
       "type": "star",
+      "id": "hip-35550",
+      "name": "Wasat A",
+      "spectral_type": "F2VkF0mF0",
+      "constellation": "Gemini",
+      "metallicity_kind": null,
       "designations": [
         "Delta Geminorum",
         "Delta Geminorum A",
@@ -271527,7 +271519,6 @@
         "WISE J072007.29+215857.4",
         "WISEA J072007.35+215855.8",
         "Wasat",
-        "WDS J07201+2159Aa",
         "hip-35550",
         "* del Gem",
         "AG+22  862",
@@ -271559,53 +271550,52 @@
         "*  55 Gem A",
         "BD+22  1645A"
       ],
+      "notes": "Western constellation line-figure star (HIP 35550; Stellarium Gem). SIMBAD identity * del Gem; SIMBAD compiled Johnson V=3.53; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed temperature: 2012A&A...537A.120Z, * del Gem mesFe_h record 1, 6966 K. Unresolved named multiple: this is the apparent, primary-dominated temperature of the catalogued light, not a resolved measurement of every member. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review. MSC physical hierarchy 07201+2159, component A. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Wasat A: RV 4.1 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Reviewed individual literature: Blank fields filled from Gaia DR4 (2026-12-10).",
+      "raw_astrometry": {
+        "ra_deg": 110.03072735754377,
+        "dec_deg": 21.98230404962861,
+        "parallax_mas": 53.7692,
+        "parallax_error_mas": 0.2403,
+        "pm_ra_cosdec_masyr": -27.722,
+        "pm_ra_error_masyr": null,
+        "pm_dec_masyr": -14.702,
+        "pm_dec_error_masyr": null,
+        "radial_velocity_kms": 4.1,
+        "radial_velocity_error_kms": null,
+        "epoch": 2000.0,
+        "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+        "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy; shared systemic velocity approximation"
+      },
       "subtypes": [
-        "Main-sequence",
-        "Spectroscopic binary"
+        "Main-sequence"
       ],
-      "notes": " MSC physical hierarchy 07201+2159, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Wasat Aa: RV 4.1 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
+      "known_planets": 0,
+      "apparent_mag": 3.53,
       "catalog_sources": [
         {
           "catalog_id": "constellation-motion-before-20261019",
           "scope": "Original component observations and adopted velocity before shared system propagation. Individual/source RVs include their original scope and may contain orbital motion; not the adopted common bulk velocity.",
           "record": {
-            "temperature_k": 6906,
+            "temperature_k": 6966.0,
             "mass_solar": null,
             "luminosity_solar": null,
             "radius_solar": null,
             "metallicity_dex": null,
             "age_gyr": null,
-            "metallicity_kind": null,
-            "absolute_mag": 2.359985985,
-            "apparent_mag": 3.7,
-            "vx_kms": null,
-            "vy_kms": null,
-            "vz_kms": null,
-            "raw_astrometry": {
-              "ra_deg": 110.030669,
-              "dec_deg": 21.982275,
-              "epoch": 2000,
-              "parallax_mas": 53.95071404890075,
-              "parallax_error_mas": 0.045229941606521606,
-              "pm_ra_cosdec_masyr": -31.2,
-              "pm_ra_error_masyr": null,
-              "pm_dec_masyr": -15.5,
-              "pm_dec_error_masyr": null,
-              "radial_velocity_kms": null,
-              "radial_velocity_error_kms": null,
-              "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-              "radial_velocity_ref": null
-            },
-            "spectral_type": "F2VkF0mF0",
-            "known_planets": null,
-            "x_pc": -17.138302626,
-            "y_pc": -4.909447534,
-            "z_pc": 5.073291892,
+            "absolute_mag": 2.182701359,
             "epoch": 2000.0,
-            "constellation": "Gemini",
-            "id": "hip-35550",
-            "name": "Wasat Aa",
+            "x_pc": -17.195888178,
+            "y_pc": -4.92594176,
+            "z_pc": 5.09035892,
+            "vx_kms": -4.455632,
+            "vy_kms": -1.506473,
+            "vz_kms": -1.530087,
             "type": "star",
+            "id": "hip-35550",
+            "name": "Wasat A",
+            "spectral_type": "F2VkF0mF0",
+            "constellation": "Gemini",
+            "metallicity_kind": null,
             "designations": [
               "Delta Geminorum",
               "Delta Geminorum A",
@@ -271669,7 +271659,6 @@
               "WISE J072007.29+215857.4",
               "WISEA J072007.35+215855.8",
               "Wasat",
-              "WDS J07201+2159Aa",
               "hip-35550",
               "* del Gem",
               "AG+22  862",
@@ -271701,8 +271690,27 @@
               "*  55 Gem A",
               "BD+22  1645A"
             ],
-            "subtypes": [],
-            "notes": " MSC physical hierarchy 07201+2159, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json."
+            "notes": "Western constellation line-figure star (HIP 35550; Stellarium Gem). SIMBAD identity * del Gem; SIMBAD compiled Johnson V=3.53; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed temperature: 2012A&A...537A.120Z, * del Gem mesFe_h record 1, 6966 K. Unresolved named multiple: this is the apparent, primary-dominated temperature of the catalogued light, not a resolved measurement of every member. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review. MSC physical hierarchy 07201+2159, component A. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json.",
+            "raw_astrometry": {
+              "ra_deg": 110.03072735754377,
+              "dec_deg": 21.98230404962861,
+              "parallax_mas": 53.7692,
+              "parallax_error_mas": 0.2403,
+              "pm_ra_cosdec_masyr": -27.722,
+              "pm_ra_error_masyr": null,
+              "pm_dec_masyr": -14.702,
+              "pm_dec_error_masyr": null,
+              "radial_velocity_kms": 4.1,
+              "radial_velocity_error_kms": null,
+              "epoch": 2000.0,
+              "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+              "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+            },
+            "subtypes": [
+              "Main-sequence"
+            ],
+            "known_planets": 0,
+            "apparent_mag": 3.53
           }
         },
         {
@@ -271809,7 +271817,6 @@
               "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
             },
             "subtypes": [
-              "Spectroscopic binary",
               "Main-sequence"
             ],
             "known_planets": 0,
@@ -271921,7 +271928,6 @@
               "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
             },
             "subtypes": [
-              "Spectroscopic binary",
               "Main-sequence"
             ],
             "known_planets": 0,
@@ -272033,7 +272039,6 @@
               "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
             },
             "subtypes": [
-              "Spectroscopic binary",
               "Main-sequence"
             ],
             "known_planets": 0,
@@ -272145,7 +272150,6 @@
               "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
             },
             "subtypes": [
-              "Spectroscopic binary",
               "Main-sequence"
             ],
             "known_planets": 0,
@@ -272156,123 +272160,6 @@
       ]
     },
     {
-      "temperature_k": 5990.0,
-      "mass_solar": null,
-      "luminosity_solar": null,
-      "radius_solar": 1.1,
-      "metallicity_dex": null,
-      "age_gyr": null,
-      "metallicity_kind": null,
-      "absolute_mag": 4.359985985,
-      "apparent_mag": 5.7,
-      "vx_kms": -4.550173,
-      "vy_kms": -1.47374,
-      "vz_kms": -1.817794,
-      "raw_astrometry": {
-        "ra_deg": 110.030669,
-        "dec_deg": 21.982275,
-        "epoch": 2000,
-        "parallax_mas": 53.95071404890075,
-        "parallax_error_mas": 0.045229941606521606,
-        "pm_ra_cosdec_masyr": -31.2,
-        "pm_ra_error_masyr": null,
-        "pm_dec_masyr": -15.5,
-        "pm_dec_error_masyr": null,
-        "radial_velocity_kms": 4.1,
-        "radial_velocity_error_kms": null,
-        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-        "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy; shared systemic velocity approximation"
-      },
-      "spectral_type": null,
-      "known_planets": null,
-      "x_pc": -17.138302626,
-      "y_pc": -4.909447534,
-      "z_pc": 5.073291892,
-      "epoch": 2000.0,
-      "constellation": "Gemini",
-      "id": "msc-07201+2159-ab",
-      "name": "Wasat Ab",
-      "type": "star",
-      "designations": [
-        "WDS J07201+2159Ab"
-      ],
-      "subtypes": [],
-      "notes": " MSC physical hierarchy 07201+2159, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Wasat Aa: RV 4.1 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Reviewed individual literature: Blank fields filled from Main-sequence estimate (2026-12-10).",
-      "catalog_sources": [
-        {
-          "catalog_id": "constellation-motion-before-20261019",
-          "scope": "Original component observations and adopted velocity before shared system propagation. Individual/source RVs include their original scope and may contain orbital motion; not the adopted common bulk velocity.",
-          "record": {
-            "temperature_k": null,
-            "mass_solar": null,
-            "luminosity_solar": null,
-            "radius_solar": null,
-            "metallicity_dex": null,
-            "age_gyr": null,
-            "metallicity_kind": null,
-            "absolute_mag": 4.359985985,
-            "apparent_mag": 5.7,
-            "vx_kms": null,
-            "vy_kms": null,
-            "vz_kms": null,
-            "raw_astrometry": {
-              "ra_deg": 110.030669,
-              "dec_deg": 21.982275,
-              "epoch": 2000,
-              "parallax_mas": 53.95071404890075,
-              "parallax_error_mas": 0.045229941606521606,
-              "pm_ra_cosdec_masyr": -31.2,
-              "pm_ra_error_masyr": null,
-              "pm_dec_masyr": -15.5,
-              "pm_dec_error_masyr": null,
-              "radial_velocity_kms": null,
-              "radial_velocity_error_kms": null,
-              "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-              "radial_velocity_ref": null
-            },
-            "spectral_type": null,
-            "known_planets": null,
-            "x_pc": -17.138302626,
-            "y_pc": -4.909447534,
-            "z_pc": 5.073291892,
-            "epoch": 2000.0,
-            "constellation": "Gemini",
-            "id": "msc-07201+2159-ab",
-            "name": "Wasat Ab",
-            "type": "star",
-            "designations": [
-              "WDS J07201+2159Ab"
-            ],
-            "subtypes": [],
-            "notes": " MSC physical hierarchy 07201+2159, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json."
-          }
-        }
-      ],
-      "stellar_observations": {
-        "modelled_values": {
-          "temperature_k": {
-            "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "source_url": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit."
-          },
-          "radius_solar": {
-            "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "source_url": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit."
-          }
-        },
-        "mass_model": {
-          "value_solar": 1.1,
-          "status": "model-derived",
-          "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-          "source_url": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-          "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit."
-        }
-      }
-    },
-    {
       "temperature_k": 4300.0,
       "mass_solar": null,
       "luminosity_solar": null,
@@ -272280,11 +272167,11 @@
       "metallicity_dex": null,
       "age_gyr": null,
       "metallicity_kind": null,
-      "absolute_mag": 6.839985985,
+      "absolute_mag": 6.832701359,
       "apparent_mag": 8.18,
-      "vx_kms": -4.550173,
-      "vy_kms": -1.47374,
-      "vz_kms": -1.817794,
+      "vx_kms": -4.457866,
+      "vy_kms": -1.507886,
+      "vz_kms": -1.539,
       "raw_astrometry": {
         "ra_deg": 110.030669,
         "dec_deg": 21.982275,
@@ -272302,9 +272189,9 @@
       },
       "spectral_type": "K6V",
       "known_planets": null,
-      "x_pc": -17.138302626,
-      "y_pc": -4.909447534,
-      "z_pc": 5.073291892,
+      "x_pc": -17.195892938,
+      "y_pc": -4.925944886,
+      "z_pc": 5.090339815,
       "epoch": 2000.0,
       "constellation": "Gemini",
       "id": "msc-07201+2159-b",
@@ -272331,7 +272218,7 @@
       "subtypes": [
         "Main-sequence"
       ],
-      "notes": " MSC physical hierarchy 07201+2159, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Estimated temperature from Pecaut-Mamajek 2022.04.16 K6V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Wasat Aa: RV 4.1 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
+      "notes": " MSC physical hierarchy 07201+2159, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Estimated temperature from Pecaut-Mamajek 2022.04.16 K6V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Wasat A: RV 4.1 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance of Wasat A (18.60 pc); its own parallax gives 18.54 pc.",
       "catalog_sources": [
         {
           "catalog_id": "constellation-motion-before-20261019",
@@ -285342,7 +285229,9 @@
       "designations": [
         "WDS J08358+0637Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 08358+0637, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled.",
       "unresolved_photometry": {
         "magnitude_v": 5.92,
@@ -285756,7 +285645,9 @@
       "designations": [
         "WDS J08391-2240Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 08391-2240, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Proper motion is the Hipparcos-Gaia long-baseline value (Brandt 2021), replacing the catalog's -240.319, 459.973 mas/yr.",
       "unresolved_photometry": {
         "magnitude_v": 5.17,
@@ -290382,7 +290273,9 @@
       "designations": [
         "WDS J08447-5443Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Eclipsing binary"
+      ],
       "notes": " MSC physical hierarchy 08447-5443, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Alsephina Aa: RV 2.2 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
       "catalog_sources": [
         {
@@ -290656,7 +290549,6 @@
       ],
       "subtypes": [
         "Giant",
-        "Rotating variable",
         "Spectroscopic binary"
       ],
       "notes": " MSC physical hierarchy 08468+0625, component A. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: MAP estimates and 95 percent highest-density posterior intervals, not Gaussian one-sigma errors. SB1 masses are conditional on both priors; secondary bounds use products of marginal bounds, not independent credible intervals. Dubhe mass solution is not adopted because of conflicting current primary mass; RV solution remains useful. Adopted common system motion from Ashlesha A: RV 35.526 km/s (Anguita-Aguero et al. 2023; 2023AJ....166..172A; published-systemic). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
@@ -291133,7 +291025,8 @@
         "WDS J08468+0625B"
       ],
       "subtypes": [
-        "Subgiant"
+        "Subgiant",
+        "Spectroscopic binary"
       ],
       "notes": " MSC physical hierarchy 08468+0625, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: MAP estimates and 95 percent highest-density posterior intervals, not Gaussian one-sigma errors. SB1 masses are conditional on both priors; secondary bounds use products of marginal bounds, not independent credible intervals. Dubhe mass solution is not adopted because of conflicting current primary mass; RV solution remains useful. Adopted common system motion from Ashlesha A: RV 35.526 km/s (Anguita-Aguero et al. 2023; 2023AJ....166..172A; published-systemic). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference.",
       "catalog_sources": [
@@ -310182,7 +310075,9 @@
         "* ksi UMa Bb",
         "HD  98230b"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "RS CVn variable"
+      ],
       "notes": " MSC physical hierarchy 11182+3132, component Bb. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json.",
       "unresolved_photometry": {
         "magnitude_v": 3.79,
@@ -405122,7 +405017,9 @@
       "designations": [
         "WDS J21198-2621Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 21198-2621, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json.",
       "unresolved_photometry": {
         "magnitude_v": 6.65,
@@ -412604,7 +412501,9 @@
       "designations": [
         "WDS J22266+0424Ab"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
       "notes": " MSC physical hierarchy 22266+0424, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled.",
       "unresolved_photometry": {
         "magnitude_v": 5.81,
@@ -425010,7 +424909,8 @@
         "WDS J23524+7533Ab"
       ],
       "subtypes": [
-        "Main-sequence"
+        "Main-sequence",
+        "Spectroscopic binary"
       ],
       "notes": " MSC physical hierarchy 23524+7533, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Estimated temperature from Pecaut-Mamajek 2022.04.16 K3V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Reviewed individual literature: Blank fields filled from Gaia DR4 nss_masses (2026-12-10)."
     },
@@ -467355,7 +467255,6 @@
         "cns5-0396"
       ],
       "subtypes": [
-        "Eclipsing binary",
         "Spectroscopic binary"
       ],
       "notes": "Detected ORB6 visual pair 01350-2955 DAW  31AB, component A. Unresolved parent photometry, physical parameters and space motion withheld. Shared parent position/distance is approximate unless individual astrometry is available. ORB6 magnitudes are withheld because their photometric band is not guaranteed to be Johnson V. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json.",
@@ -467502,7 +467401,10 @@
       "designations": [
         "WDS J01350-2955B"
       ],
-      "subtypes": [],
+      "subtypes": [
+        "Eclipsing binary",
+        "Spectroscopic binary"
+      ],
       "notes": "Detected ORB6 visual pair 01350-2955 DAW  31AB, component B. Unresolved parent photometry, physical parameters and space motion withheld. Shared parent position/distance is approximate unless individual astrometry is available. ORB6 magnitudes are withheld because their photometric band is not guaranteed to be Johnson V. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json.",
       "unresolved_photometry": {
         "magnitude_v": 7.096,
@@ -619636,7 +619538,9 @@
       "spectral_type": null,
       "constellation": "Canis Major",
       "metallicity_kind": null,
-      "designations": [],
+      "designations": [
+        "WDS J06138-2352Bb"
+      ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of HD 43162 Ba. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
       "raw_astrometry": {
         "ra_deg": 93.43901141965836,
@@ -619999,7 +619903,9 @@
       "spectral_type": null,
       "constellation": "Orion",
       "metallicity_kind": null,
-      "designations": [],
+      "designations": [
+        "WDS J06173+0506Ab"
+      ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of HD 43587 Aa. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Shown at the system distance of HD 43587 Bb (19.18 pc); its own parallax gives 19.37 pc.",
       "raw_astrometry": {
         "ra_deg": 94.31626320939142,
@@ -620161,7 +620067,9 @@
       "spectral_type": null,
       "constellation": "Gemini",
       "metallicity_kind": null,
-      "designations": [],
+      "designations": [
+        "WDS J06262+1845Ab"
+      ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of HD 45088 Aa. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
       "raw_astrometry": {
         "ra_deg": 96.54210989551521,
@@ -620178,7 +620086,9 @@
         "astrometry_ref": "2020yCat.1350....0G",
         "radial_velocity_ref": null
       },
-      "subtypes": [],
+      "subtypes": [
+        "Spectroscopic binary"
+      ],
       "known_planets": null,
       "apparent_mag": null,
       "catalog_sources": [
@@ -620578,7 +620488,8 @@
       "constellation": "Puppis",
       "metallicity_kind": null,
       "designations": [
-        "HD 53680 B"
+        "HD 53680 B",
+        "WDS J07040-4337Cb"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of HD 53705 Ca. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Shown at the system distance of HD 53705 Ca (17.06 pc); its own parallax gives 17.42 pc.",
       "raw_astrometry": {
@@ -621477,19 +621388,19 @@
     },
     {
       "temperature_k": null,
-      "mass_solar": null,
+      "mass_solar": 0.185,
       "luminosity_solar": null,
       "radius_solar": null,
       "metallicity_dex": null,
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000.0,
-      "x_pc": -10.639567199,
-      "y_pc": -9.204744725,
-      "z_pc": 2.096776058,
-      "vx_kms": 24.305614,
-      "vy_kms": -1.175103,
-      "vz_kms": -7.904643,
+      "x_pc": -10.526486219,
+      "y_pc": -9.106913532,
+      "z_pc": 2.074490801,
+      "vx_kms": 24.316491,
+      "vy_kms": -1.186685,
+      "vz_kms": -7.900299,
       "type": "star",
       "id": "cns5-1886-cb",
       "name": "HD 61606 Cb",
@@ -621497,27 +621408,26 @@
       "constellation": "Monoceros",
       "metallicity_kind": null,
       "designations": [
-        "BD-02 2198 B"
+        "BD-02 2198 B",
+        "WDS J07400-0336Ib"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of HD 61606 Ca. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Proper motion is the Hipparcos-Gaia long-baseline value (Brandt 2021), replacing the catalog's 74.12861818710937, -293.118459698539 mas/yr.",
       "raw_astrometry": {
         "ra_deg": 114.02980309738263,
         "dec_deg": -3.1120644097654666,
-        "parallax_mas": 70.30475346664424,
-        "parallax_error_mas": 0.1475659,
+        "parallax_mas": 71.0601144389422,
+        "parallax_error_mas": 0.02764984,
         "pm_ra_cosdec_masyr": 58.311,
         "pm_ra_error_masyr": 0.053,
         "pm_dec_masyr": -276.442,
         "pm_dec_error_masyr": 0.03,
-        "radial_velocity_kms": -17.19171714782715,
-        "radial_velocity_error_kms": 0.37046417593955994,
+        "radial_velocity_kms": -18.35,
+        "radial_velocity_error_kms": 0.12,
         "epoch": 2016.0,
-        "astrometry_ref": "2020yCat.1350....0G; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
-        "radial_velocity_ref": "2020yCat.1350....0G"
+        "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+        "radial_velocity_ref": "2021A&A...653A..49B"
       },
-      "subtypes": [
-        "Spectroscopic binary"
-      ],
+      "subtypes": [],
       "known_planets": null,
       "apparent_mag": null,
       "catalog_sources": [
@@ -621530,11 +621440,11 @@
             "radius_solar": null,
             "metallicity_dex": -0.01,
             "age_gyr": null,
-            "absolute_mag": 9.10588,
+            "absolute_mag": 9.129083,
             "epoch": 2000.0,
-            "x_pc": -10.639567199,
-            "y_pc": -9.204744725,
-            "z_pc": 2.096776058,
+            "x_pc": -10.526486219,
+            "y_pc": -9.106913532,
+            "z_pc": 2.074490801,
             "vx_kms": 25.329011,
             "vy_kms": -2.26487,
             "vz_kms": -7.495908,
@@ -621565,21 +621475,21 @@
               "UCAC4 435-038646",
               "GJ 282 C"
             ],
-            "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
+            "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using a reviewed literature radial velocity override. Systemic velocity of the 18-year orbit of GJ 282 Ca and Cb (Table 5, +0.11/-0.12 km/s). It replaces Gaia DR3's -17.19 km/s, which includes orbital motion, and matches GJ 282 A (-18.35 km/s). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Parallax reviewed on 2026-12-21, replacing 70.3048 mas. Its own fits are perturbed by the 18-year orbit of Ca and Cb: Gaia DR3 70.30 +/- 0.15, DR4 70.65 +/- 0.07 (RUWE 4.3). HD 61606 A and B agree in DR4, 71.03 and 71.04 +/- 0.01. Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
             "raw_astrometry": {
               "ra_deg": 114.02980309738263,
               "dec_deg": -3.1120644097654666,
-              "parallax_mas": 70.30475346664424,
-              "parallax_error_mas": 0.1475659,
+              "parallax_mas": 71.0601144389422,
+              "parallax_error_mas": 0.02764984,
               "pm_ra_cosdec_masyr": 74.12861818710937,
               "pm_ra_error_masyr": 0.14431026577949524,
               "pm_dec_masyr": -293.118459698539,
               "pm_dec_error_masyr": 0.09520241618156433,
-              "radial_velocity_kms": -17.19171714782715,
-              "radial_velocity_error_kms": 0.37046417593955994,
+              "radial_velocity_kms": -18.35,
+              "radial_velocity_error_kms": 0.12,
               "epoch": 2016.0,
-              "astrometry_ref": "2020yCat.1350....0G",
-              "radial_velocity_ref": "2020yCat.1350....0G"
+              "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
+              "radial_velocity_ref": "2021A&A...653A..49B"
             },
             "subtypes": [
               "Emission-line star",
@@ -621588,26 +621498,17 @@
               "Main-sequence"
             ],
             "known_planets": 0,
-            "apparent_mag": 9.870999502
+            "apparent_mag": 9.870999823
           },
           "scope": "BD-02 2198 catalog source; the light of Ca and Cb together, not an individual measurement."
         }
       ],
       "unresolved_photometry": {
-        "magnitude_v": 9.870999502,
+        "magnitude_v": 9.870999823,
         "error_mag": null,
         "scope": "BD-02 2198 catalog source; the light of Ca and Cb together, not an individual measurement.",
         "source": "Retained unresolved parent catalog source",
         "source_url": "https://doi.org/10.3847/1538-4365/ad24e2"
-      },
-      "stellar_observations": {
-        "mass_model": {
-          "value_solar": 0.185,
-          "status": "model-derived",
-          "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-          "source_url": "https://doi.org/10.3847/1538-4365/ad24e2",
-          "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
-        }
       }
     },
     {
@@ -621631,7 +621532,9 @@
       "spectral_type": null,
       "constellation": "Puppis",
       "metallicity_kind": null,
-      "designations": [],
+      "designations": [
+        "WDS J07456-3410Ab"
+      ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of 171 Pup Aa. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review.",
       "raw_astrometry": {
         "ra_deg": 116.39431122718193,
@@ -621648,9 +621551,7 @@
         "astrometry_ref": "2020yCat.1350....0G",
         "radial_velocity_ref": "2020yCat.1350....0G"
       },
-      "subtypes": [
-        "Spectroscopic binary"
-      ],
+      "subtypes": [],
       "known_planets": null,
       "apparent_mag": null,
       "catalog_sources": [
@@ -627259,7 +627160,8 @@
       "constellation": "Draco",
       "metallicity_kind": null,
       "designations": [
-        "BY Dra B"
+        "BY Dra B",
+        "WDS J18339+5144Ab"
       ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of BY Dra Aa. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Estimated temperature from Pecaut-Mamajek 2022.04.16 K7.5Ve mean dwarf sequence (interpolation where needed); not an object-specific measurement. Shown at the system distance of BY Dra C (16.49 pc); its own parallax gives 16.56 pc.",
       "raw_astrometry": {
@@ -627278,7 +627180,8 @@
         "radial_velocity_ref": null
       },
       "subtypes": [
-        "Main-sequence"
+        "Main-sequence",
+        "Spectroscopic binary"
       ],
       "known_planets": null,
       "apparent_mag": null,
@@ -628075,7 +627978,9 @@
       "spectral_type": null,
       "constellation": "Sagittarius",
       "metallicity_kind": null,
-      "designations": [],
+      "designations": [
+        "WDS J19543-2356Ab"
+      ],
       "notes": "Kirkpatrick et al. 2024, 20 pc census, Table 4. Companion of HD 188088 Aa. Position and bulk-motion inputs are shared from the former unresolved source; no individual orbital phase or velocity is inferred. Reviewed individual literature: Component values of the nearby-companion review. Shown at the system distance of HD 188088 Aa (14.13 pc); its own parallax gives 14.14 pc.",
       "raw_astrometry": {
         "ra_deg": 298.573333453915,

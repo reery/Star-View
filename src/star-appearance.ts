@@ -25,6 +25,9 @@ export function starCrowdCoverage(brightness: StarBrightness): number {
   return brightness === 'high' ? 0.3 : 1
 }
 
+/** The least flux of a selected star, in units of a 0 mag star. */
+export const STAR_SELECTED_FLUX = 10 ** 0.8
+
 // Realistic stars are drawn like a photograph: a Moffat point spread function
 // (with a faint scattered-light wing and diffraction spikes) scaled by flux,
 // then saturated, so bright cores clip to white and only the wings keep color.
@@ -37,7 +40,7 @@ const PSF = {
   // A normalized Moffat profile's central value, so the exposure applies to total flux.
   peakPerFlux: PSF_EXPOSURE * (PSF_CORE_POWER - 1) / (Math.PI * PSF_CORE_WIDTH ** 2), minPeak: 0.2,
   // A selected star glows at least like a −2 mag star, slightly brighter than Sirius from Earth, at any zoom.
-  selectedFlux: 10 ** 0.8,
+  selectedFlux: STAR_SELECTED_FLUX,
   // Light beyond −1.5 mag compresses smoothly towards −3 mag, so a companion's glare seen
   // from its neighbor (Rigel A from Rigel Ba is about −22 mag) stays a star, not a clipped disc.
   brightFlux: 10 ** 0.6, brightRangeMagnitudes: 1.5,

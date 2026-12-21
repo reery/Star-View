@@ -258,7 +258,7 @@ def normalize(record, simbad, gaia, supplements, extended=False):
     if "retiredCompiledV" in reviewed:
         simbad = replace(simbad, raw={**simbad.raw, "V": ""})
     row, provenance, _ = normalized_row(record, simbad, gaia, supplements, extended)
-    row["notes"] += f" Parallax reviewed on 2026-12-16, replacing {previous.parallax_mas:.4f} mas. {reviewed['basis']}"
+    row["notes"] += f" Parallax reviewed on {reviewed.get('decidedOn', '2026-12-16')}, replacing {previous.parallax_mas:.4f} mas. {reviewed['basis']}"
     provenance["reviewedDistance"] = reviewed
     return row, provenance, 1000 / previous.parallax_mas
 

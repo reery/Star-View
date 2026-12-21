@@ -90,7 +90,7 @@ Two cooler stars had the opposite failure: the SED fit returned a temperature fa
 | Nu Hya | HIP 52943 / HD 93813 | K1.5IIIHdel-0.5 | 17,296 | 4,202 | [2024A&A...690A..97C](https://ui.adsabs.harvard.edu/abs/2024A%26A...690A..97C) |
 | Wasat | HIP 35550 / HD 56986 | F2VkF0mF0 | 11,994 | 6,966 | [2012A&A...537A.120Z](https://ui.adsabs.harvard.edu/abs/2012A%26A...537A.120Z) |
 
-Their luminosity and radius are withheld in the same way. Wasat is an unresolved spectroscopic binary, so its temperature is primary-dominated.
+Their luminosity and radius are withheld in the same way. Wasat was treated as an unresolved spectroscopic binary; its companion was withdrawn on 2026-12-21 (see [catalog-sourcing.md](catalog-sourcing.md)).
 
 Thirteen of these stars also have component records in the companion pool. Their original catalog source records, including the rejected luminosity and radius, are kept with explicit scope as `retainedCatalogSources` in the shared review. Every withheld catalog field is listed with its reason in `catalog-work/reviewed-data-retirements.json`.
 

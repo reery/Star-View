@@ -6634,6 +6634,31 @@
    },
    "note": "Blank fields filled from Gaia DR4 (2026-12-10)."
   },
+  "hip-35550": {
+   "expectedName": "Wasat A",
+   "systemId": "msc-07201+2159",
+   "component": "A",
+   "gaiaDr3Id": "866177431955478144",
+   "fields": {
+    "luminosity_solar": {
+     "value": 11.04,
+     "source": "Gaia DR4",
+     "status": "model-derived",
+     "reference": "Gaia DR4 866177431955478144",
+     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+     "section": "ap_xp, lum_flame"
+    },
+    "radius_solar": {
+     "value": 2.414,
+     "source": "Gaia DR4",
+     "status": "model-derived",
+     "reference": "Gaia DR4 866177431955478144",
+     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+     "section": "ap_xp, radius_flame"
+    }
+   },
+   "note": "Blank fields filled from Gaia DR4 (2026-12-10)."
+  },
   "hip-37843": {
    "expectedName": "2 Pup A",
    "systemId": "msc-07455-1441",
@@ -10337,44 +10362,6 @@
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
      "section": "Mean dwarf sequence at M_V = 13.34"
-    }
-   },
-   "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
-  },
-  "msc-07201+2159-ab": {
-   "expectedName": "Wasat Ab",
-   "systemId": "msc-07201+2159",
-   "component": "Ab",
-   "fields": {
-    "temperature_k": {
-     "value": 5990.0,
-     "source": "Main-sequence estimate",
-     "modelled": true,
-     "status": "model-derived",
-     "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-     "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-     "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.36"
-    },
-    "radius_solar": {
-     "value": 1.1,
-     "source": "Main-sequence estimate",
-     "modelled": true,
-     "status": "model-derived",
-     "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-     "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-     "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.36"
-    },
-    "mass_solar": {
-     "value": 1.1,
-     "source": "Main-sequence estimate",
-     "modelled": true,
-     "status": "model-derived",
-     "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-     "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-     "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.36"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -17705,7 +17692,7 @@
   {
    "source": "Gaia DR4",
    "field": "luminosity_solar",
-   "components": 24
+   "components": 25
   },
   {
    "source": "Gaia DR4",
@@ -17715,7 +17702,7 @@
   {
    "source": "Gaia DR4",
    "field": "radius_solar",
-   "components": 22
+   "components": 23
   },
   {
    "source": "Gaia DR4",
@@ -17745,17 +17732,17 @@
   {
    "source": "Main-sequence estimate",
    "field": "mass_solar",
-   "components": 272
+   "components": 271
   },
   {
    "source": "Main-sequence estimate",
    "field": "radius_solar",
-   "components": 278
+   "components": 277
   },
   {
    "source": "Main-sequence estimate",
    "field": "temperature_k",
-   "components": 278
+   "components": 277
   },
   {
    "source": "Mann relation",
@@ -17811,7 +17798,7 @@
    "source": "Gaia DR4",
    "field": "luminosity_solar",
    "reason": "light shared with a companion",
-   "components": 619
+   "components": 618
   },
   {
    "source": "Gaia DR4",
@@ -17883,7 +17870,7 @@
    "source": "Gaia DR4",
    "field": "radius_solar",
    "reason": "light shared with a companion",
-   "components": 618
+   "components": 617
   },
   {
    "source": "Gaia DR4",
@@ -18003,7 +17990,7 @@
    "source": "Gaia DR4 model mass",
    "field": "mass_solar",
    "reason": "light shared with a companion",
-   "components": 452
+   "components": 451
   },
   {
    "source": "Gaia DR4 model mass",
@@ -18016,6 +18003,12 @@
    "field": "mass_solar",
    "reason": "no validated model mass for this type",
    "components": 6
+  },
+  {
+   "source": "Gaia DR4 model mass",
+   "field": "mass_solar",
+   "reason": "retired by an earlier review",
+   "components": 1
   },
   {
    "source": "Gaia DR4 model mass",
@@ -18243,7 +18236,7 @@
    "source": "SB9 velocities with an inclination",
    "field": "mass_solar",
    "reason": "visual and DR4 inclinations disagree",
-   "components": 7
+   "components": 6
   },
   {
    "source": "SB9 velocities with an inclination",
@@ -18456,15 +18449,6 @@
     1.28
    ],
    "reason": "no published velocity errors"
-  },
-  {
-   "pair": "BY Dra Aa",
-   "source": "SB9 velocities with an inclination",
-   "massesSolar": [
-    0.77,
-    0.687
-   ],
-   "reason": "visual and DR4 inclinations disagree"
   },
   {
    "pair": "CD-33 10873A",

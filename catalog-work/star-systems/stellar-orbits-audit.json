@@ -33,16 +33,16 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "b473e0cf663d776b4d9494c239408d433ffcb8d445866b4aead8395b49ebd585"
+      "sha256": "1c2e8e7b55b4d46bac00c6aed3a06f2be95ea8ef4800fb27c5393fdee6e67d6e"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "78efde8a974e102f551959235f72fe01db0f8c5d499558b70496341e01ed131a"
+      "sha256": "c6fe33a210181df17ba50ce599ae3f8c03931f1d650b2bd0d16accc7b4738628"
     }
   ],
   "systemsReviewed": 1929,
-  "systemsWithSolutions": 1102,
-  "orbitCount": 1264,
+  "systemsWithSolutions": 1107,
+  "orbitCount": 1270,
   "reconciled": [
     {
       "systemId": "msc-00084+2905",
@@ -629,6 +629,14 @@
       "evidence": "Exact WDS/reference/designation/period cross-reference in frozen MSC orb.tsv"
     },
     {
+      "systemId": "cns5-gj-719",
+      "catalog": "ORB6",
+      "sourcePair": "",
+      "adoptedPair": "Aa,Ab",
+      "reference": "Hel2012",
+      "evidence": "Reviewed component naming reconciliation; see orbit-coverage-review.json"
+    },
+    {
       "systemId": "msc-18339+5221",
       "catalog": "ORB6",
       "sourcePair": "B",
@@ -1000,21 +1008,9 @@
       "reason": "Ambiguous ORB6 pair label"
     },
     {
-      "systemId": "cns5-gj-3389",
-      "pair": "Ba,Bb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Jnn2022"
-    },
-    {
       "systemId": "msc-06159+0110",
       "pair": "",
       "reason": "Ambiguous ORB6 pair label"
-    },
-    {
-      "systemId": "cns5-gj-231.1",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2018e"
     },
     {
       "systemId": "msc-06197-0749",
@@ -1028,16 +1024,16 @@
       "reference": "Tok2019c"
     },
     {
-      "systemId": "cns5-gj-264.1",
-      "pair": "Ca,Cb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2019c"
-    },
-    {
       "systemId": "msc-07135-4438",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Gln2007"
+    },
+    {
+      "systemId": "msc-07201+2159",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "HIP1997d"
     },
     {
       "systemId": "orb6-07277+2127-aa-ab",
@@ -1064,18 +1060,6 @@
       "pair": "Ba,Bb",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Mut2010d"
-    },
-    {
-      "systemId": "cns5-gj-282",
-      "pair": "Ia,Ib",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "VSP2022d"
-    },
-    {
-      "systemId": "cns5-gj-288",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2018e"
     },
     {
       "systemId": "msc-07528-0526",
@@ -1490,12 +1474,6 @@
       "reference": "GaA2025"
     },
     {
-      "systemId": "cns5-gj-770",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "GaA2023"
-    },
-    {
       "systemId": "spectroscopic-hip-99848",
       "pair": "yg",
       "reason": "Ambiguous ORB6 pair label"
@@ -1870,64 +1848,10 @@
       "reference": "Circ.205 Josties, Mason"
     },
     {
-      "systemId": "cns5-gj-3389",
-      "pair": "Ba,Bb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "VB6_Tok2022f JNN_50Ba,Bb Gr.2"
-    },
-    {
-      "systemId": "cns5-gj-231.1",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "VB6_Hrt2012a CAT_1Aa, Gr.5"
-    },
-    {
-      "systemId": "cns5-gj-231.1",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "SB9_3220 2013AJ....145...41K"
-    },
-    {
-      "systemId": "cns5-gj-231.1",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "Tok2018e IAU#195, combined"
-    },
-    {
-      "systemId": "cns5-gj-233",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "SB9_402 1975Obs....95...23G"
-    },
-    {
-      "systemId": "cns5-gj-233",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "SB9_402 2018A&A...619A..81H"
-    },
-    {
       "systemId": "cns5-gj-256",
       "pair": "A,B",
       "reason": "Unresolved or overlapping component scope",
       "reference": "Tok2025 update Gr.5"
-    },
-    {
-      "systemId": "cns5-gj-264.1",
-      "pair": "Ca,Cb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "VB6_SaJ2011 TOK_390Ca, Gr.9"
-    },
-    {
-      "systemId": "cns5-gj-264.1",
-      "pair": "Ca,Cb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "VB6_Tok2019c TOK_390Ca, Gr.4"
-    },
-    {
-      "systemId": "cns5-gj-264.1",
-      "pair": "Ca,Cb",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "2023A&A...674A.114B"
     },
     {
       "systemId": "msc-07102-1841",
@@ -1940,6 +1864,18 @@
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
       "reference": "VB6_Gln2007  HJ_3943A Gr.9"
+    },
+    {
+      "systemId": "msc-07201+2159",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "VB6_HIP1997d STF1066A Gr.9"
+    },
+    {
+      "systemId": "msc-07201+2159",
+      "pair": "Aa,Ab",
+      "reason": "Unresolved or overlapping component scope",
+      "reference": "SB9_442 1965ApJS...11..429A"
     },
     {
       "systemId": "msc-07346+3153",
@@ -1969,12 +1905,6 @@
       "pair": "Ca,Cb",
       "reason": "Unresolved or overlapping component scope",
       "reference": "2021A&A...653A..49B Baroch+"
-    },
-    {
-      "systemId": "cns5-gj-288",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "2023A&A...674A.114B 23.01y"
     },
     {
       "systemId": "cns5-gj-288",
@@ -2263,18 +2193,6 @@
       "reference": "2026AJ....171..109T"
     },
     {
-      "systemId": "cns5-gj-719",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "VB6_Hel2012 BY_Dra Gr.8"
-    },
-    {
-      "systemId": "cns5-gj-719",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "SB9_1069 2018A&A...619A..81H"
-    },
-    {
       "systemId": "msc-18339+5221",
       "pair": "Aa,Ab",
       "reason": "Unresolved or overlapping component scope",
@@ -2297,12 +2215,6 @@
       "pair": "Aa1,Aa2",
       "reason": "Unresolved or overlapping component scope",
       "reference": "2022AJ....164..184G ???"
-    },
-    {
-      "systemId": "cns5-gj-770",
-      "pair": "Aa,Ab",
-      "reason": "Unresolved or overlapping component scope",
-      "reference": "SB9_1182 1983ApJ...267..682F"
     },
     {
       "systemId": "cns5-gj-781",
@@ -3090,14 +3002,6 @@
       "name": "Rho Gem"
     },
     {
-      "systemId": "cns5-gj-282",
-      "name": "HD 61606"
-    },
-    {
-      "systemId": "cns5-gj-288",
-      "name": "171 Pup"
-    },
-    {
       "systemId": "cns5-gj-292",
       "name": "212 Pup"
     },
@@ -3256,10 +3160,6 @@
     {
       "systemId": "cns5-gj-765",
       "name": "Theta Cyg"
-    },
-    {
-      "systemId": "cns5-gj-770",
-      "name": "HD 188088"
     },
     {
       "systemId": "cns5-gj-773",
@@ -3450,10 +3350,6 @@
       "name": "BD-20 6558"
     },
     {
-      "systemId": "cns5-gj-231.1",
-      "name": "HD 43587"
-    },
-    {
       "systemId": "cns5-gj-240.1",
       "name": "23 H. Cam"
     },
@@ -3580,10 +3476,6 @@
     {
       "systemId": "cns5-gj-3376",
       "name": "HD 40397"
-    },
-    {
-      "systemId": "cns5-gj-3389",
-      "name": "HD 43162"
     },
     {
       "systemId": "cns5-gj-3404",

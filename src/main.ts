@@ -2092,6 +2092,9 @@ let distanceReference: 'selected' | 'origin' | 'neighborhood' | 'sun' = 'origin'
 let distanceYears = 0
 // Sun-relative space velocity is measured from the local standard of rest while this is on.
 let distanceLsr = false
+let distance3d = false
+try { distance3d = localStorage.getItem('star-view-distance-3d') === 'true' } catch {}
+try { distanceLsr = localStorage.getItem('star-view-distance-lsr') === 'true' } catch {}
 // The facts don't change with the timeline, so they render only when their inputs do.
 let distanceFactsKey = ''
 let distanceCardModule: typeof import('./distance-comparison') | undefined
@@ -2129,7 +2132,9 @@ function renderDistanceCard(star: Star): void {
     button.setAttribute('aria-label', label)
   }
   const reference = references[referenceMode]!
-  distanceCardModule.renderDistanceComparison(element<HTMLCanvasElement>('distance-comparison'), star, reference, starColorMode, distanceUnit, distanceYears, motionFrame, other)
+  element('distance-3d').setAttribute('aria-pressed', String(distance3d))
+  distanceCardModule.renderDistanceComparison(element<HTMLCanvasElement>('distance-comparison'), star, reference, starColorMode, distanceUnit, distanceYears, motionFrame, other,
+    distance3d ? { style: starStyle, brightness: starBrightness } : undefined)
   // Uncertainties and radial velocities arrive with the details.
   const measured = [...new Set([star, other ?? reference])].filter((object) => object.id !== sun.id)
   for (const object of measured) {
@@ -5314,6 +5319,10 @@ for (const [id, brightness] of [['spaceship-brightness-realistic', 'realistic'],
     applySpaceship()
   }, { signal: events.signal })
 }
+// Long explanations stay in templates until first opened, so a served page's text is about its object.
+document.addEventListener('toggle', (event) => {
+  for (const template of (event.target as Element).querySelectorAll<HTMLTemplateElement>('.mass-method template, .radius-method template')) template.replaceWith(template.content)
+}, { capture: true, signal: events.signal })
 // The legal notice opens in German for German-language browsers.
 const legalLanguage = element('legal-language')
 function showLegalLanguage(lang: string): void {
@@ -6081,12 +6090,14 @@ element('star-style').addEventListener('change', () => {
   viewer?.setStarStyle(starStyle)
   syncFaintStarsAvailability()
   refreshConstellationCharts()
+  refreshDistanceCard()
 }, { signal: events.signal })
 element('star-brightness').addEventListener('change', () => {
   starBrightness = element<HTMLInputElement>('star-brightness-high').checked ? 'high' : 'normal'
   try { localStorage.setItem('star-view-star-brightness', starBrightness) } catch {}
   viewer?.setStarBrightness(starBrightness)
   refreshConstellationCharts()
+  refreshDistanceCard()
 }, { signal: events.signal })
 element('label-style').addEventListener('change', () => {
   labelStyle = element<HTMLInputElement>('label-style-futuristic').checked ? 'futuristic' : 'basic'
@@ -6301,13 +6312,22 @@ element('time-now').addEventListener('click', () => {
   simulationDirection = 1
   setSimulationYears(0)
 }, { signal: events.signal })
+element('distance-3d').addEventListener('click', () => {
+  distance3d = !distance3d
+  try { localStorage.setItem('star-view-distance-3d', String(distance3d)) } catch {}
+  refreshDistanceCard()
+}, { signal: events.signal })
 element('distance-time-reset').addEventListener('click', () => setDistanceYears(0), { signal: events.signal })
-// The facts re-render with a new LSR button, so focus moves to it.
+// The facts re-render with a new LSR button, so focus moves to it. Safari also resets the scroll position then.
 element('distance-facts').addEventListener('click', (event) => {
   if (!(event.target instanceof Element && event.target.closest('#distance-lsr'))) return
   distanceLsr = !distanceLsr
+  try { localStorage.setItem('star-view-distance-lsr', String(distanceLsr)) } catch {}
+  const scroller = element('distance-facts').closest('.card-scroll-content')!
+  const { scrollTop } = scroller
   refreshDistanceCard()
-  document.getElementById('distance-lsr')?.focus()
+  document.getElementById('distance-lsr')?.focus({ preventScroll: true })
+  scroller.scrollTop = scrollTop
 }, { signal: events.signal })
 element('time-follow').addEventListener('click', () => {
   followSelection = !followSelection

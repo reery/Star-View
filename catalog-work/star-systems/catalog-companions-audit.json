@@ -644,6 +644,12 @@
       "status": "A"
     },
     {
+      "wds": "07201+2159",
+      "primary": "Aa",
+      "secondary": "Ab",
+      "status": "A,S1,o"
+    },
+    {
       "wds": "07291-3849",
       "primary": "A",
       "secondary": "B",
@@ -10553,7 +10559,21 @@
           "vz_kms": null
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Eclipsing binary",
+          "sourceStarId": "hip-5348",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-01084-5515-1"
+        },
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-5348",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-01084-5515-1"
+        }
+      ]
     },
     "msc-01084-5515-b": {
       "membership": {
@@ -26045,7 +26065,21 @@
           "Subgiant"
         ],
         "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "RS CVn variable",
+          "sourceStarId": "hip-16846",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-03368+0035-1"
+        },
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-16846",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-03368+0035-1"
+        }
+      ]
     },
     "msc-03368+0035-b": {
       "membership": {
@@ -37332,6 +37366,14 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-23040",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-04573+5345-1"
+        }
+      ],
       "systemLight": {
         "mapStarId": "hip-23040",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
@@ -45157,13 +45199,13 @@
           "label": "Emission-line star",
           "sourceStarId": "bright-alnitak",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         },
         {
           "label": "Variable star",
           "sourceStarId": "bright-alnitak",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         }
       ]
     },
@@ -48277,7 +48319,21 @@
           "vz_kms": null
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Eclipsing binary",
+          "sourceStarId": "hip-29655",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-06149+2230-1"
+        },
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-29655",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-06149+2230-1"
+        }
+      ]
     },
     "msc-06149+2230-b": {
       "membership": {
@@ -51095,7 +51151,7 @@
           "label": "Eruptive variable",
           "sourceStarId": "cns5-1641",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         },
         {
           "label": "Spectroscopic binary",
@@ -51133,7 +51189,15 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
-      "withheldIntegratedFields": {}
+      "withheldIntegratedFields": {},
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "cns5-1641",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-06380-6132-1"
+        }
+      ]
     },
     "orb6-06380-6132-a-b-b": {
       "membership": {
@@ -54747,57 +54811,34 @@
       "membership": {
         "source": "MSC 2026-06-19",
         "wds": "07201+2159",
-        "component": "Aa",
+        "component": "A",
         "subsystem": [
           "07201+2159",
-          "Aa",
-          "Ab",
           "A",
-          "A,S1,o",
-          "2238.6001",
-          "d",
-          "0.268",
+          "B",
+          "*",
+          "V",
+          "1418.0000",
+          "y",
+          "7.761",
           "\"",
-          "0.0",
-          "3.70",
+          "230.0",
+          "3.55",
           "F2IV",
-          "5.70",
-          "",
-          "1.59",
+          "8.18",
+          "K3V",
+          "2.66",
+          "s",
+          "0.74",
           "v",
-          "1.07",
-          "v",
-          "SB9_442"
+          "STF_1066 Orb.Gr.5?"
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
-      "withheldIntegratedFields": {
-        "temperature_k": 6966.0,
-        "absolute_mag": 2.182701
-      },
-      "unresolvedPhotometry": {
-        "magnitude_v": 3.53,
-        "error_mag": null,
-        "scope": "Wasat catalog source; unresolved component contributions",
-        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
-        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+del+Gem",
-        "sourceStarId": "hip-35550",
-        "sourceAbsoluteMagnitude": 2.182701,
-        "sourceDistancePc": 18.597721,
-        "sourceNotes": "Western constellation line-figure star (HIP 35550; Stellarium Gem). SIMBAD identity * del Gem; SIMBAD compiled Johnson V=3.53; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed temperature: 2012A&A...537A.120Z, * del Gem mesFe_h record 1, 6966 K. Unresolved named multiple: this is the apparent, primary-dominated temperature of the catalogued light, not a resolved measurement of every member. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
-        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
-      },
-      "reviewedParallax": {
-        "parallaxMas": 53.95071404890075,
-        "errorMas": 0.045229941606521606,
-        "source": "Gaia DR3 866177431955017600",
-        "mscParallax": 57.74,
-        "mscCode": "DR2"
-      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
-        "V": 3.7,
-        "distancePc": 18.535435862,
+        "V": 3.55,
+        "distancePc": 18.597721,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "simbad": {
@@ -54806,34 +54847,9 @@
         "oid": "969524",
         "spectralBibcode": "2003AJ....126.2048G"
       },
-      "temperature_k": {
-        "method": "median of published individual-object measurements in SIMBAD",
-        "measurements": [
-          {
-            "oidref": "969524",
-            "teff": "6966",
-            "log_g": "",
-            "fe_h": "",
-            "fe_h_prec": "",
-            "bibcode": "2012A&A...537A.120Z"
-          },
-          {
-            "oidref": "969524",
-            "teff": "6906",
-            "log_g": "3.68",
-            "fe_h": "",
-            "fe_h_prec": "",
-            "bibcode": "2003AJ....126.2048G"
-          },
-          {
-            "oidref": "969524",
-            "teff": "6865",
-            "log_g": "",
-            "fe_h": "",
-            "fe_h_prec": "",
-            "bibcode": "2011A&A...530A.138C"
-          }
-        ]
+      "absolute_mag": {
+        "method": "individual SIMBAD Johnson V and adopted component distance; no extinction correction",
+        "V": 3.53
       },
       "constellationSystemMotion": {
         "systemId": "msc-07201+2159",
@@ -54849,227 +54865,87 @@
           "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
         },
         "motionInputs": {
-          "ra_deg": 110.030669,
-          "dec_deg": 21.982275,
-          "epoch": 2000,
-          "parallax_mas": 53.95071404890075,
-          "parallax_error_mas": 0.045229941606521606,
-          "pm_ra_cosdec_masyr": -31.2,
+          "ra_deg": 110.03072735754377,
+          "dec_deg": 21.98230404962861,
+          "parallax_mas": 53.7692,
+          "parallax_error_mas": 0.2403,
+          "pm_ra_cosdec_masyr": -27.722,
           "pm_ra_error_masyr": null,
-          "pm_dec_masyr": -15.5,
+          "pm_dec_masyr": -14.702,
           "pm_dec_error_masyr": null,
-          "radial_velocity_kms": null,
+          "radial_velocity_kms": 4.1,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-          "radial_velocity_ref": null
+          "epoch": 2000.0,
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "adoptedVectorKms": [
-          -4.550173,
-          -1.47374,
-          -1.817794
+          -4.455632,
+          -1.506473,
+          -1.530087
         ],
         "retainedOriginal": {
           "raw_astrometry": {
-            "ra_deg": 110.030669,
-            "dec_deg": 21.982275,
-            "epoch": 2000,
-            "parallax_mas": 53.95071404890075,
-            "parallax_error_mas": 0.045229941606521606,
-            "pm_ra_cosdec_masyr": -31.2,
+            "ra_deg": 110.03072735754377,
+            "dec_deg": 21.98230404962861,
+            "parallax_mas": 53.7692,
+            "parallax_error_mas": 0.2403,
+            "pm_ra_cosdec_masyr": -27.722,
             "pm_ra_error_masyr": null,
-            "pm_dec_masyr": -15.5,
+            "pm_dec_masyr": -14.702,
             "pm_dec_error_masyr": null,
-            "radial_velocity_kms": null,
+            "radial_velocity_kms": 4.1,
             "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-            "radial_velocity_ref": null
+            "epoch": 2000.0,
+            "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+            "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
           },
-          "vx_kms": null,
-          "vy_kms": null,
-          "vz_kms": null
-        },
-        "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
-      },
-      "spectralSubtypes": {
-        "spectralType": "F2VkF0mF0",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-35550",
-          "rule": "pair label on both stars",
-          "evidence": "orbit msc-07201+2159-0"
-        }
-      ]
-    },
-    "msc-07201+2159-ab": {
-      "membership": {
-        "source": "MSC 2026-06-19",
-        "wds": "07201+2159",
-        "component": "Ab",
-        "subsystem": [
-          "07201+2159",
-          "Aa",
-          "Ab",
-          "A",
-          "A,S1,o",
-          "2238.6001",
-          "d",
-          "0.268",
-          "\"",
-          "0.0",
-          "3.70",
-          "F2IV",
-          "5.70",
-          "",
-          "1.59",
-          "v",
-          "1.07",
-          "v",
-          "SB9_442"
-        ]
-      },
-      "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
-      "withheldIntegratedFields": {},
-      "reviewedParallax": {
-        "parallaxMas": 53.95071404890075,
-        "errorMas": 0.045229941606521606,
-        "source": "Gaia DR3 866177431955017600",
-        "mscParallax": 57.74,
-        "mscCode": "DR2"
-      },
-      "photometry": {
-        "source": "MSC individual subsystem magnitude",
-        "V": 5.7,
-        "distancePc": 18.535435862,
-        "method": "Individual V and adopted component distance; no extinction correction"
-      },
-      "constellationSystemMotion": {
-        "systemId": "msc-07201+2159",
-        "primaryStarId": "hip-35550",
-        "radialVelocity": {
-          "valueKms": 4.1,
-          "uncertaintyKms": null,
-          "uncertaintyKind": "unreported",
-          "reference": "SIMBAD TAP snapshot 2026-10-01",
-          "sourceUrl": "https://simbad.cds.unistra.fr/simbad/",
-          "section": "Existing frozen primary/source RV adoption",
-          "status": "compiled-primary-proxy",
-          "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
-        },
-        "motionInputs": {
-          "ra_deg": 110.030669,
-          "dec_deg": 21.982275,
-          "epoch": 2000,
-          "parallax_mas": 53.95071404890075,
-          "parallax_error_mas": 0.045229941606521606,
-          "pm_ra_cosdec_masyr": -31.2,
-          "pm_ra_error_masyr": null,
-          "pm_dec_masyr": -15.5,
-          "pm_dec_error_masyr": null,
-          "radial_velocity_kms": null,
-          "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-          "radial_velocity_ref": null
-        },
-        "adoptedVectorKms": [
-          -4.550173,
-          -1.47374,
-          -1.817794
-        ],
-        "retainedOriginal": {
-          "raw_astrometry": {
-            "ra_deg": 110.030669,
-            "dec_deg": 21.982275,
-            "epoch": 2000,
-            "parallax_mas": 53.95071404890075,
-            "parallax_error_mas": 0.045229941606521606,
-            "pm_ra_cosdec_masyr": -31.2,
-            "pm_ra_error_masyr": null,
-            "pm_dec_masyr": -15.5,
-            "pm_dec_error_masyr": null,
-            "radial_velocity_kms": null,
-            "radial_velocity_error_kms": null,
-            "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-            "radial_velocity_ref": null
-          },
-          "vx_kms": null,
-          "vy_kms": null,
-          "vz_kms": null
+          "vx_kms": -4.455632,
+          "vy_kms": -1.506473,
+          "vz_kms": -1.530087
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
       },
       "reviewedLiterature": {
-        "expectedName": "Wasat Ab",
+        "expectedName": "Wasat A",
         "systemId": "msc-07201+2159",
-        "component": "Ab",
+        "component": "A",
+        "gaiaDr3Id": "866177431955478144",
         "fields": {
-          "temperature_k": {
-            "value": 5990.0,
-            "source": "Main-sequence estimate",
-            "modelled": true,
+          "luminosity_solar": {
+            "value": 11.04,
+            "source": "Gaia DR4",
             "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.36"
+            "reference": "Gaia DR4 866177431955478144",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+            "section": "ap_xp, lum_flame"
           },
           "radius_solar": {
-            "value": 1.1,
-            "source": "Main-sequence estimate",
-            "modelled": true,
+            "value": 2.414,
+            "source": "Gaia DR4",
             "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.36"
-          },
-          "mass_solar": {
-            "value": 1.1,
-            "source": "Main-sequence estimate",
-            "modelled": true,
-            "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.36"
+            "reference": "Gaia DR4 866177431955478144",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+            "section": "ap_xp, radius_flame"
           }
         },
-        "note": "Blank fields filled from Main-sequence estimate (2026-12-10).",
+        "note": "Blank fields filled from Gaia DR4 (2026-12-10).",
         "adopted": {
-          "temperature_k": {
-            "value": 5990.0,
-            "source": "Main-sequence estimate",
-            "modelled": true,
+          "luminosity_solar": {
+            "value": 11.04,
+            "source": "Gaia DR4",
             "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.36"
+            "reference": "Gaia DR4 866177431955478144",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+            "section": "ap_xp, lum_flame"
           },
           "radius_solar": {
-            "value": 1.1,
-            "source": "Main-sequence estimate",
-            "modelled": true,
+            "value": 2.414,
+            "source": "Gaia DR4",
             "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.36"
-          },
-          "mass_solar": {
-            "value": 1.1,
-            "source": "Main-sequence estimate",
-            "modelled": true,
-            "status": "model-derived",
-            "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
-            "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
-            "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.36"
+            "reference": "Gaia DR4 866177431955478144",
+            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_xp.html",
+            "section": "ap_xp, radius_flame"
           }
         },
         "retained": {}
@@ -55148,24 +55024,24 @@
           "scope": "Compiled primary/source radial velocity used as a system bulk-motion proxy. It may contain orbital, pulsation, wind, gravitational or instrumental shifts; a measurement error does not bound those systematics."
         },
         "motionInputs": {
-          "ra_deg": 110.030669,
-          "dec_deg": 21.982275,
-          "epoch": 2000,
-          "parallax_mas": 53.95071404890075,
-          "parallax_error_mas": 0.045229941606521606,
-          "pm_ra_cosdec_masyr": -31.2,
+          "ra_deg": 110.03072735754377,
+          "dec_deg": 21.98230404962861,
+          "parallax_mas": 53.7692,
+          "parallax_error_mas": 0.2403,
+          "pm_ra_cosdec_masyr": -27.722,
           "pm_ra_error_masyr": null,
-          "pm_dec_masyr": -15.5,
+          "pm_dec_masyr": -14.702,
           "pm_dec_error_masyr": null,
-          "radial_velocity_kms": null,
+          "radial_velocity_kms": 4.1,
           "radial_velocity_error_kms": null,
-          "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax Gaia DR3 866177431955017600, reviewed 2026-12-01; shared parent astrometry for unresolved members (approximate)",
-          "radial_velocity_ref": null
+          "epoch": 2000.0,
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "adoptedVectorKms": [
-          -4.550173,
-          -1.47374,
-          -1.817794
+          -4.455632,
+          -1.506473,
+          -1.530087
         ],
         "retainedOriginal": {
           "raw_astrometry": {
@@ -56486,7 +56362,7 @@
           "label": "Variable star",
           "sourceStarId": "bright-castor",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         }
       ]
     },
@@ -64970,6 +64846,14 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-42172",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-08358+0637-2"
+        }
+      ],
       "systemLight": {
         "mapStarId": "hip-42172",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
@@ -65265,6 +65149,14 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-42430",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-08391-2240-1"
+        }
+      ],
       "systemLight": {
         "mapStarId": "hip-42430",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
@@ -67367,7 +67259,15 @@
           "vz_kms": null
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Eclipsing binary",
+          "sourceStarId": "hip-42913",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-08447-5443-0"
+        }
+      ]
     },
     "msc-08447-5443-b": {
       "membership": {
@@ -67645,12 +67545,6 @@
       },
       "sourceSubtypes": [
         {
-          "label": "Rotating variable",
-          "sourceStarId": "hip-43109",
-          "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
-        },
-        {
           "label": "Spectroscopic binary",
           "sourceStarId": "hip-43109",
           "rule": "pair label on both stars",
@@ -67797,7 +67691,15 @@
           "Subgiant"
         ],
         "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-43109",
+          "rule": "pair label on both stars",
+          "evidence": "MSC subsystem A,B code V,S1"
+        }
+      ]
     },
     "msc-08468+0625-ca": {
       "membership": {
@@ -79416,6 +79318,14 @@
         "oid": "1801453",
         "spectralBibcode": ""
       },
+      "sourceSubtypes": [
+        {
+          "label": "RS CVn variable",
+          "sourceStarId": "cns5-2767",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-11182+3132-2"
+        }
+      ],
       "systemLight": {
         "mapStarId": "cns5-2767",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
@@ -89180,7 +89090,7 @@
           "label": "Pulsating variable",
           "sourceStarId": "hip-62322",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         },
         {
           "label": "Spectroscopic binary",
@@ -96824,7 +96734,7 @@
           "label": "Rotating variable",
           "sourceStarId": "cns5-3408",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         }
       ]
     },
@@ -142239,6 +142149,14 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "cns5-5256",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-21198-2621-1"
+        }
+      ],
       "systemLight": {
         "mapStarId": "cns5-5256",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
@@ -146465,7 +146383,7 @@
           "label": "Rotating variable",
           "sourceStarId": "hip-110785",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         },
         {
           "label": "Spectroscopic binary",
@@ -146504,6 +146422,14 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-110785",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-22266+0424-0"
+        }
+      ],
       "systemLight": {
         "mapStarId": "hip-110785",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
@@ -152735,7 +152661,15 @@
           "Main-sequence"
         ],
         "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "cns5-5888",
+          "rule": "pair label on both stars",
+          "evidence": "orbit msc-23524+7533-1"
+        }
+      ]
     },
     "msc-23524+7533-b": {
       "membership": {
@@ -172408,12 +172342,6 @@
       },
       "sourceSubtypes": [
         {
-          "label": "Eclipsing binary",
-          "sourceStarId": "cns5-0396",
-          "rule": "pair label on both stars",
-          "evidence": "orbit orb6-01350-2955-a-b-0"
-        },
-        {
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-0396",
           "rule": "pair label on both stars",
@@ -172442,6 +172370,20 @@
         ]
       },
       "withheldIntegratedFields": {},
+      "sourceSubtypes": [
+        {
+          "label": "Eclipsing binary",
+          "sourceStarId": "cns5-0396",
+          "rule": "reviewed component",
+          "evidence": "HD 9770 B is itself the 0.48 d eclipsing binary BB Scl: 1997A&A...320..586C, arXiv:astro-ph/9902329"
+        },
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "cns5-0396",
+          "rule": "pair label on both stars",
+          "evidence": "orbit orb6-01350-2955-a-b-0"
+        }
+      ],
       "systemLight": {
         "mapStarId": "cns5-0396",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
@@ -237938,15 +237880,7 @@
           "Main-sequence"
         ],
         "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Emission-line star",
-          "sourceStarId": "cns5-4254",
-          "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
-        }
-      ]
+      }
     },
     "cns5-3700": {
       "simbad": {
@@ -278031,7 +277965,9 @@
               "label": "Ba",
               "name": "HD 43162 Ba",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06138-2352Ba"
+              ],
               "retainedFields": [
                 "spectral_type",
                 "known_planets"
@@ -278043,7 +277979,9 @@
               "label": "Bb",
               "name": "HD 43162 Bb",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06138-2352Bb"
+              ],
               "note": "Companion of HD 43162 Ba."
             }
           ]
@@ -278166,7 +278104,9 @@
               "label": "Ba",
               "name": "HD 43162 Ba",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06138-2352Ba"
+              ],
               "retainedFields": [
                 "spectral_type",
                 "known_planets"
@@ -278178,7 +278118,9 @@
               "label": "Bb",
               "name": "HD 43162 Bb",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06138-2352Bb"
+              ],
               "note": "Companion of HD 43162 Ba."
             }
           ]
@@ -278772,7 +278714,9 @@
               "label": "Aa",
               "name": "HD 43587 Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06173+0506Aa"
+              ],
               "retainedFields": [
                 "temperature_k",
                 "metallicity_dex",
@@ -278787,7 +278731,9 @@
               "label": "Ab",
               "name": "HD 43587 Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06173+0506Ab"
+              ],
               "note": "Companion of HD 43587 Aa."
             }
           ]
@@ -278963,7 +278909,9 @@
               "label": "Aa",
               "name": "HD 43587 Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06173+0506Aa"
+              ],
               "retainedFields": [
                 "temperature_k",
                 "metallicity_dex",
@@ -278978,7 +278926,9 @@
               "label": "Ab",
               "name": "HD 43587 Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06173+0506Ab"
+              ],
               "note": "Companion of HD 43587 Aa."
             }
           ]
@@ -279138,7 +279088,9 @@
               "label": "Aa",
               "name": "HD 45088 Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06262+1845Aa"
+              ],
               "retainedFields": [
                 "spectral_type"
               ],
@@ -279149,7 +279101,9 @@
               "label": "Ab",
               "name": "HD 45088 Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06262+1845Ab"
+              ],
               "note": "Companion of HD 45088 Aa."
             }
           ]
@@ -279314,8 +279268,8 @@
         {
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-1600",
-          "rule": "pair label on the catalogued star",
-          "evidence": null
+          "rule": "pair label on both stars",
+          "evidence": "orbit cns5-gj-233-1"
         }
       ]
     },
@@ -279338,7 +279292,9 @@
               "label": "Aa",
               "name": "HD 45088 Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06262+1845Aa"
+              ],
               "retainedFields": [
                 "spectral_type"
               ],
@@ -279349,7 +279305,9 @@
               "label": "Ab",
               "name": "HD 45088 Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J06262+1845Ab"
+              ],
               "note": "Companion of HD 45088 Aa."
             }
           ]
@@ -279495,7 +279453,15 @@
           }
         },
         "retained": {}
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "cns5-1600",
+          "rule": "pair label on both stars",
+          "evidence": "orbit cns5-gj-233-1"
+        }
+      ]
     },
     "cns5-1635-b": {
       "membership": {
@@ -279824,7 +279790,8 @@
               "name": "HD 53705 Ca",
               "type": "star",
               "designations": [
-                "HD 53680 A"
+                "HD 53680 A",
+                "WDS J07040-4337Ca"
               ],
               "retainedFields": [
                 "temperature_k",
@@ -279840,7 +279807,8 @@
               "name": "HD 53705 Cb",
               "type": "star",
               "designations": [
-                "HD 53680 B"
+                "HD 53680 B",
+                "WDS J07040-4337Cb"
               ],
               "note": "Companion of HD 53705 Ca."
             }
@@ -279942,7 +279910,7 @@
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-1756",
           "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
+          "evidence": "orbit cns5-gj-264.1-0"
         }
       ]
     },
@@ -279967,7 +279935,8 @@
               "name": "HD 53705 Ca",
               "type": "star",
               "designations": [
-                "HD 53680 A"
+                "HD 53680 A",
+                "WDS J07040-4337Ca"
               ],
               "retainedFields": [
                 "temperature_k",
@@ -279983,7 +279952,8 @@
               "name": "HD 53705 Cb",
               "type": "star",
               "designations": [
-                "HD 53680 B"
+                "HD 53680 B",
+                "WDS J07040-4337Cb"
               ],
               "note": "Companion of HD 53705 Ca."
             }
@@ -280109,7 +280079,7 @@
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-1756",
           "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
+          "evidence": "orbit cns5-gj-264.1-0"
         }
       ]
     },
@@ -281078,7 +281048,8 @@
               "name": "HD 61606 Ca",
               "type": "star",
               "designations": [
-                "BD-02 2198 A"
+                "BD-02 2198 A",
+                "WDS J07400-0336Ia"
               ],
               "retainedFields": [
                 "temperature_k",
@@ -281095,7 +281066,8 @@
               "name": "HD 61606 Cb",
               "type": "star",
               "designations": [
-                "BD-02 2198 B"
+                "BD-02 2198 B",
+                "WDS J07400-0336Ib"
               ],
               "note": "Companion of HD 61606 Ca."
             }
@@ -281111,11 +281083,11 @@
           "radius_solar": null,
           "metallicity_dex": -0.01,
           "age_gyr": null,
-          "absolute_mag": 9.10588,
+          "absolute_mag": 9.129083,
           "epoch": 2000.0,
-          "x_pc": -10.639567199,
-          "y_pc": -9.204744725,
-          "z_pc": 2.096776058,
+          "x_pc": -10.526486219,
+          "y_pc": -9.106913532,
+          "z_pc": 2.074490801,
           "vx_kms": 25.329011,
           "vy_kms": -2.26487,
           "vz_kms": -7.495908,
@@ -281146,21 +281118,21 @@
             "UCAC4 435-038646",
             "GJ 282 C"
           ],
-          "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
+          "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using a reviewed literature radial velocity override. Systemic velocity of the 18-year orbit of GJ 282 Ca and Cb (Table 5, +0.11/-0.12 km/s). It replaces Gaia DR3's -17.19 km/s, which includes orbital motion, and matches GJ 282 A (-18.35 km/s). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Parallax reviewed on 2026-12-21, replacing 70.3048 mas. Its own fits are perturbed by the 18-year orbit of Ca and Cb: Gaia DR3 70.30 +/- 0.15, DR4 70.65 +/- 0.07 (RUWE 4.3). HD 61606 A and B agree in DR4, 71.03 and 71.04 +/- 0.01. Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
           "raw_astrometry": {
             "ra_deg": 114.02980309738263,
             "dec_deg": -3.1120644097654666,
-            "parallax_mas": 70.30475346664424,
-            "parallax_error_mas": 0.1475659,
+            "parallax_mas": 71.0601144389422,
+            "parallax_error_mas": 0.02764984,
             "pm_ra_cosdec_masyr": 74.12861818710937,
             "pm_ra_error_masyr": 0.14431026577949524,
             "pm_dec_masyr": -293.118459698539,
             "pm_dec_error_masyr": 0.09520241618156433,
-            "radial_velocity_kms": -17.19171714782715,
-            "radial_velocity_error_kms": 0.37046417593955994,
+            "radial_velocity_kms": -18.35,
+            "radial_velocity_error_kms": 0.12,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
-            "radial_velocity_ref": "2020yCat.1350....0G"
+            "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
+            "radial_velocity_ref": "2021A&A...653A..49B"
           },
           "subtypes": [
             "Emission-line star",
@@ -281169,7 +281141,7 @@
             "Main-sequence"
           ],
           "known_planets": 0,
-          "apparent_mag": 9.870999502
+          "apparent_mag": 9.870999823
         },
         "evidence": {}
       },
@@ -281182,12 +281154,11 @@
           "mass_solar": {
             "value": 0.539,
             "uncertainty": 0.008,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "Biller et al. 2022; 2022A&A...658A.145B",
+            "sourceUrl": "https://doi.org/10.1051/0004-6361/202142438",
+            "section": "HIP 36985 orbital fits table, adopted DI+RV+HIP+Gaia fit",
+            "scope": "From the 18.25-year orbit of Ca and Cb: imaging, radial velocities and Hipparcos-Gaia proper motions. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -281195,12 +281166,11 @@
           "mass_solar": {
             "value": 0.539,
             "uncertainty": 0.008,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "Biller et al. 2022; 2022A&A...658A.145B",
+            "sourceUrl": "https://doi.org/10.1051/0004-6361/202142438",
+            "section": "HIP 36985 orbital fits table, adopted DI+RV+HIP+Gaia fit",
+            "scope": "From the 18.25-year orbit of Ca and Cb: imaging, radial velocities and Hipparcos-Gaia proper motions. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "retained": {}
@@ -281216,8 +281186,8 @@
         {
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-1886",
-          "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
+          "rule": "pair label on the catalogued star",
+          "evidence": null
         }
       ]
     },
@@ -281242,7 +281212,8 @@
               "name": "HD 61606 Ca",
               "type": "star",
               "designations": [
-                "BD-02 2198 A"
+                "BD-02 2198 A",
+                "WDS J07400-0336Ia"
               ],
               "retainedFields": [
                 "temperature_k",
@@ -281259,7 +281230,8 @@
               "name": "HD 61606 Cb",
               "type": "star",
               "designations": [
-                "BD-02 2198 B"
+                "BD-02 2198 B",
+                "WDS J07400-0336Ib"
               ],
               "note": "Companion of HD 61606 Ca."
             }
@@ -281275,11 +281247,11 @@
           "radius_solar": null,
           "metallicity_dex": -0.01,
           "age_gyr": null,
-          "absolute_mag": 9.10588,
+          "absolute_mag": 9.129083,
           "epoch": 2000.0,
-          "x_pc": -10.639567199,
-          "y_pc": -9.204744725,
-          "z_pc": 2.096776058,
+          "x_pc": -10.526486219,
+          "y_pc": -9.106913532,
+          "z_pc": 2.074490801,
           "vx_kms": 25.329011,
           "vy_kms": -2.26487,
           "vz_kms": -7.495908,
@@ -281310,21 +281282,21 @@
             "UCAC4 435-038646",
             "GJ 282 C"
           ],
-          "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
+          "notes": "Corrected CNS5 1886; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using a reviewed literature radial velocity override. Systemic velocity of the 18-year orbit of GJ 282 Ca and Cb (Table 5, +0.11/-0.12 km/s). It replaces Gaia DR3's -17.19 km/s, which includes orbital motion, and matches GJ 282 A (-18.35 km/s). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S). Parallax reviewed on 2026-12-21, replacing 70.3048 mas. Its own fits are perturbed by the 18-year orbit of Ca and Cb: Gaia DR3 70.30 +/- 0.15, DR4 70.65 +/- 0.07 (RUWE 4.3). HD 61606 A and B agree in DR4, 71.03 and 71.04 +/- 0.01. Systemic space velocity of HD 61606 adopted from HD 61606 (cns5-1897); individual orbital motion is not modelled.",
           "raw_astrometry": {
             "ra_deg": 114.02980309738263,
             "dec_deg": -3.1120644097654666,
-            "parallax_mas": 70.30475346664424,
-            "parallax_error_mas": 0.1475659,
+            "parallax_mas": 71.0601144389422,
+            "parallax_error_mas": 0.02764984,
             "pm_ra_cosdec_masyr": 74.12861818710937,
             "pm_ra_error_masyr": 0.14431026577949524,
             "pm_dec_masyr": -293.118459698539,
             "pm_dec_error_masyr": 0.09520241618156433,
-            "radial_velocity_kms": -17.19171714782715,
-            "radial_velocity_error_kms": 0.37046417593955994,
+            "radial_velocity_kms": -18.35,
+            "radial_velocity_error_kms": 0.12,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
-            "radial_velocity_ref": "2020yCat.1350....0G"
+            "astrometry_ref": "2020yCat.1350....0G; parallax 2020yCat.1350....0G; clean parallax of the bound companion HD 61606 (cns5-1897)",
+            "radial_velocity_ref": "2021A&A...653A..49B"
           },
           "subtypes": [
             "Emission-line star",
@@ -281333,7 +281305,7 @@
             "Main-sequence"
           ],
           "known_planets": 0,
-          "apparent_mag": 9.870999502
+          "apparent_mag": 9.870999823
         },
         "evidence": {}
       },
@@ -281346,12 +281318,11 @@
           "mass_solar": {
             "value": 0.185,
             "uncertainty": 0.001,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "Biller et al. 2022; 2022A&A...658A.145B",
+            "sourceUrl": "https://doi.org/10.1051/0004-6361/202142438",
+            "section": "HIP 36985 orbital fits table, adopted DI+RV+HIP+Gaia fit",
+            "scope": "From the 18.25-year orbit of Ca and Cb: imaging, radial velocities and Hipparcos-Gaia proper motions. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -281359,24 +281330,15 @@
           "mass_solar": {
             "value": 0.185,
             "uncertainty": 0.001,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "Biller et al. 2022; 2022A&A...658A.145B",
+            "sourceUrl": "https://doi.org/10.1051/0004-6361/202142438",
+            "section": "HIP 36985 orbital fits table, adopted DI+RV+HIP+Gaia fit",
+            "scope": "From the 18.25-year orbit of Ca and Cb: imaging, radial velocities and Hipparcos-Gaia proper motions. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "retained": {}
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "cns5-1886",
-          "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
-        }
-      ]
+      }
     },
     "cns5-1913": {
       "membership": {
@@ -281397,7 +281359,9 @@
               "label": "Aa",
               "name": "171 Pup Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J07456-3410Aa"
+              ],
               "retainedFields": [
                 "temperature_k",
                 "metallicity_dex",
@@ -281412,7 +281376,9 @@
               "label": "Ab",
               "name": "171 Pup Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J07456-3410Ab"
+              ],
               "note": "Companion of 171 Pup Aa."
             }
           ]
@@ -281552,8 +281518,8 @@
         {
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-1913",
-          "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
+          "rule": "pair label on the catalogued star",
+          "evidence": null
         }
       ]
     },
@@ -281576,7 +281542,9 @@
               "label": "Aa",
               "name": "171 Pup Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J07456-3410Aa"
+              ],
               "retainedFields": [
                 "temperature_k",
                 "metallicity_dex",
@@ -281591,7 +281559,9 @@
               "label": "Ab",
               "name": "171 Pup Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J07456-3410Ab"
+              ],
               "note": "Companion of 171 Pup Aa."
             }
           ]
@@ -281719,15 +281689,7 @@
           }
         },
         "retained": {}
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "cns5-1913",
-          "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
-        }
-      ]
+      }
     },
     "cns5-2011": {
       "membership": {
@@ -289302,7 +289264,8 @@
               "name": "BY Dra Aa",
               "type": "star",
               "designations": [
-                "BY Dra A"
+                "BY Dra A",
+                "WDS J18339+5144Aa"
               ],
               "retainedFields": [],
               "note": "Values measured on the combined light are withheld."
@@ -289313,7 +289276,8 @@
               "name": "BY Dra Ab",
               "type": "star",
               "designations": [
-                "BY Dra B"
+                "BY Dra B",
+                "WDS J18339+5144Ab"
               ],
               "note": "Companion of BY Dra Aa."
             }
@@ -289493,7 +289457,8 @@
               "name": "BY Dra Aa",
               "type": "star",
               "designations": [
-                "BY Dra A"
+                "BY Dra A",
+                "WDS J18339+5144Aa"
               ],
               "retainedFields": [],
               "note": "Values measured on the combined light are withheld."
@@ -289504,7 +289469,8 @@
               "name": "BY Dra Ab",
               "type": "star",
               "designations": [
-                "BY Dra B"
+                "BY Dra B",
+                "WDS J18339+5144Ab"
               ],
               "note": "Companion of BY Dra Aa."
             }
@@ -289682,7 +289648,15 @@
           "Main-sequence"
         ],
         "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      }
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "cns5-4590",
+          "rule": "pair label on both stars",
+          "evidence": "orbit cns5-gj-719-0"
+        }
+      ]
     },
     "cns5-4625": {
       "membership": {
@@ -290659,7 +290633,9 @@
               "label": "Aa",
               "name": "HD 188088 Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J19543-2356Aa"
+              ],
               "retainedFields": [
                 "spectral_type"
               ],
@@ -290670,7 +290646,9 @@
               "label": "Ab",
               "name": "HD 188088 Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J19543-2356Ab"
+              ],
               "note": "Companion of HD 188088 Aa."
             }
           ]
@@ -290818,7 +290796,7 @@
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-4923",
           "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
+          "evidence": "orbit cns5-gj-770-0"
         }
       ]
     },
@@ -290841,7 +290819,9 @@
               "label": "Aa",
               "name": "HD 188088 Aa",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J19543-2356Aa"
+              ],
               "retainedFields": [
                 "spectral_type"
               ],
@@ -290852,7 +290832,9 @@
               "label": "Ab",
               "name": "HD 188088 Ab",
               "type": "star",
-              "designations": [],
+              "designations": [
+                "WDS J19543-2356Ab"
+              ],
               "note": "Companion of HD 188088 Aa."
             }
           ]
@@ -290993,7 +290975,7 @@
           "label": "Spectroscopic binary",
           "sourceStarId": "cns5-4923",
           "rule": "pair label on both stars",
-          "evidence": "the row's only unresolved members"
+          "evidence": "orbit cns5-gj-770-0"
         }
       ]
     },
@@ -309984,7 +309966,7 @@
           "label": "Eruptive variable",
           "sourceStarId": "10pc-0087",
           "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
+          "evidence": "other members at least 2 mag fainter or unseen"
         }
       ]
     },
@@ -310077,15 +310059,7 @@
             }
           }
         }
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Eruptive variable",
-          "sourceStarId": "10pc-0088",
-          "rule": "the component dominating the row's light",
-          "evidence": "only member of the row"
-        }
-      ]
+      }
     },
     "cns5-3857": {
       "reviewedLiterature": {
@@ -391683,7 +391657,7 @@
   ],
   "constellationMotion": {
     "systems": 199,
-    "components": 524,
+    "components": 523,
     "excludedComponents": {
       "proxima-centauri": "Preserve the previously requested independent measured motion of this wide companion.",
       "msc-06290+2013-ba": "Wide MSC B subsystem outside the explicitly identified close triple in Klement 2021; physical association and relative velocity require a separate review.",
@@ -396911,6 +396885,15 @@
       "status": "unassigned; no component dominates the light"
     },
     {
+      "system": "41 Ara",
+      "componentId": "cns5-4254",
+      "sourceStarIds": [
+        "cns5-4254"
+      ],
+      "label": "Emission-line star",
+      "status": "unassigned; no component dominates the light"
+    },
+    {
       "system": "GJ 11217",
       "componentId": "cns5-2074",
       "sourceStarIds": [
@@ -396983,15 +396966,6 @@
       "status": "unassigned; no component dominates the light"
     },
     {
-      "system": "HD 45088",
-      "componentId": "cns5-1600",
-      "sourceStarIds": [
-        "cns5-1600"
-      ],
-      "label": "Spectroscopic binary",
-      "status": "assigned to the catalogued star; no pair with evidence for this label"
-    },
-    {
       "system": "HD 61606",
       "componentId": "cns5-1886",
       "sourceStarIds": [
@@ -397008,6 +396982,24 @@
       ],
       "label": "Rotating variable",
       "status": "unassigned; no component dominates the light"
+    },
+    {
+      "system": "HD 61606",
+      "componentId": "cns5-1886",
+      "sourceStarIds": [
+        "cns5-1886"
+      ],
+      "label": "Spectroscopic binary",
+      "status": "assigned to the catalogued star; no pair with evidence for this label"
+    },
+    {
+      "system": "171 Pup",
+      "componentId": "cns5-1913",
+      "sourceStarIds": [
+        "cns5-1913"
+      ],
+      "label": "Spectroscopic binary",
+      "status": "assigned to the catalogued star; no pair with evidence for this label"
     },
     {
       "system": "Eta CrB",
@@ -397773,6 +397765,15 @@
         "hip-42712"
       ],
       "label": "Variable star",
+      "status": "unassigned; no component dominates the light"
+    },
+    {
+      "system": "Ashlesha",
+      "componentId": "hip-43109",
+      "sourceStarIds": [
+        "hip-43109"
+      ],
+      "label": "Rotating variable",
       "status": "unassigned; no component dominates the light"
     },
     {
@@ -405529,6 +405530,13 @@
           ],
           "withheld": []
         }
+      },
+      "msc-07201+2159-b": {
+        "systemId": "msc-07201+2159",
+        "referenceId": "hip-35550",
+        "ownDistancePc": 18.535435862,
+        "systemDistancePc": 18.597721,
+        "projectedSeparationAu": 4
       },
       "msc-07223+5954-b": {
         "systemId": "msc-07223+5954",
@@ -432048,11 +432056,11 @@
   "schemaVersion": 1,
   "reviewedOn": "2026-10-13",
   "systems": 1929,
-  "components": 4534,
+  "components": 4533,
   "selectedFieldCoverage": {
-    "individualApparentMagnitude": 2269,
+    "individualApparentMagnitude": 2268,
     "unresolvedSourcePhotometry": 1663,
-    "subtypes": 2844,
+    "subtypes": 2854,
     "missingSubtypes": [
       "gj-105-c",
       "cns5-1723",
@@ -432501,7 +432509,6 @@
       "msc-01051+1457-c",
       "hip-5131",
       "msc-01057+2128-ab",
-      "msc-01084-5515-ab",
       "msc-01084-5515-d",
       "msc-01137+0735-c",
       "msc-01137+2435-ba",
@@ -432600,7 +432607,6 @@
       "msc-04551+5516-ab",
       "msc-04551+5516-b",
       "msc-04564-0510-ab",
-      "msc-04573+5345-ab",
       "msc-04573+5345-b",
       "msc-04573+5345-c",
       "msc-05003+3924-ab",
@@ -432652,7 +432658,6 @@
       "msc-06079-4209-c",
       "msc-06098-2246-ab",
       "msc-06098-2246-b",
-      "msc-06149+2230-ab",
       "msc-06149+2230-b",
       "msc-06197-0749-b",
       "msc-06221+5922-b",
@@ -432664,7 +432669,6 @@
       "msc-06359-3605-ab",
       "msc-06359-3605-bb",
       "msc-06374+0608-ab",
-      "msc-06380-6132-ab",
       "orb6-06380-6132-a-b-b",
       "msc-06454-3148-ba",
       "msc-06454-3148-bb",
@@ -432684,7 +432688,6 @@
       "msc-07123-4030-b",
       "msc-07135-4438-c",
       "msc-07187-2457-e",
-      "msc-07201+2159-ab",
       "hip-35735",
       "msc-07223+5954-b",
       "msc-07223+5954-c",
@@ -432731,13 +432734,10 @@
       "msc-08285-0231-ba",
       "msc-08285-0231-bb",
       "msc-08285-0231-c",
-      "msc-08358+0637-ab",
       "msc-08358+0637-bb",
       "msc-08358+0637-g",
-      "msc-08391-2240-ab",
       "msc-08423-4806-b",
       "msc-08424-5307-c",
-      "msc-08447-5443-ab",
       "msc-08468+0625-ca",
       "msc-08468+0625-cb",
       "msc-08468+0625-d",
@@ -432798,7 +432798,6 @@
       "msc-11037+6145-ca",
       "msc-11037+6145-cb",
       "msc-11182+3132-ab",
-      "msc-11182+3132-bb",
       "msc-11191+3811-d",
       "msc-11387-1312-b",
       "msc-11387-1312-c",
@@ -433083,7 +433082,6 @@
       "orb6-21148+3803-a-b-b",
       "msc-21173+5837-ab",
       "msc-21173+5837-b",
-      "msc-21198-2621-ab",
       "orb6-21198-2621-a-b-b",
       "msc-21199-5327-ba",
       "msc-21199-5327-bb",
@@ -433114,7 +433112,6 @@
       "msc-22241-0450-b",
       "msc-22241-0450-c",
       "msc-22241-0450-d",
-      "msc-22266+0424-ab",
       "msc-22266+0424-b",
       "msc-22273-6458-ab",
       "msc-22288-0001-ab",
@@ -433210,7 +433207,6 @@
       "cns5-0326",
       "orb6-01104-6727-a-b-b",
       "orb6-01315+1521-a-b-b",
-      "orb6-01350-2955-a-b-b",
       "tau-scl-a",
       "orb6-01361-2954-a-b-b",
       "orb6-01418+4237-a-b-b",
@@ -433598,7 +433594,6 @@
       "cns5-1545-bb",
       "cns5-1565-bb",
       "cns5-1566-ab",
-      "cns5-1600-ab",
       "cns5-1635-b",
       "cns5-1752-b",
       "cns5-1774-b",
@@ -433607,6 +433602,8 @@
       "cns5-1812-b",
       "cns5-1846-b",
       "cns5-1882-b",
+      "cns5-1886-cb",
+      "cns5-1913-ab",
       "cns5-2074-ab",
       "cns5-2133-b",
       "cns5-2134-b",
@@ -434363,13 +434360,13 @@
     ],
     "available": {
       "spectral_type": 2740,
-      "temperature_k": 2538,
-      "mass_solar": 972,
-      "luminosity_solar": 1069,
+      "temperature_k": 2537,
+      "mass_solar": 974,
+      "luminosity_solar": 1070,
       "radius_solar": 1373,
       "metallicity_dex": 947,
       "age_gyr": 124,
-      "absolute_mag": 2269
+      "absolute_mag": 2268
     },
     "withoutProperties": [
       "cns5-1615",
@@ -435147,7 +435144,6 @@
       "cns5-1812-b",
       "cns5-1846-b",
       "cns5-1882-b",
-      "cns5-1886-cb",
       "cns5-1913-ab",
       "cns5-2011-bb",
       "cns5-2133-b",
@@ -436861,7 +436857,6 @@
         "age_gyr"
       ],
       "cns5-1886": [
-        "mass_solar",
         "luminosity_solar",
         "radius_solar",
         "age_gyr",
@@ -445861,15 +445856,6 @@
       ],
       "hip-35550": [
         "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr"
-      ],
-      "msc-07201+2159-ab": [
-        "spectral_type",
-        "mass_solar",
-        "luminosity_solar",
         "metallicity_dex",
         "age_gyr"
       ],
@@ -466853,7 +466839,6 @@
       "cns5-1886-cb": [
         "spectral_type",
         "temperature_k",
-        "mass_solar",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -468527,13 +468512,13 @@
     }
   },
   "sourcePreservation": {
-    "componentRecordsWithSources": 2634,
-    "sourceRecords": 3777,
+    "componentRecordsWithSources": 2633,
+    "sourceRecords": 3776,
     "missingIndividualFieldsWithSourceValues": {
       "temperature_k": 441,
       "mass_solar": 242,
-      "luminosity_solar": 668,
-      "radius_solar": 682,
+      "luminosity_solar": 667,
+      "radius_solar": 681,
       "metallicity_dex": 489,
       "age_gyr": 225,
       "absolute_mag": 946,
@@ -468545,23 +468530,23 @@
     }
   },
   "coverage": {
-    "temperature_k": 2538,
-    "mass_solar": 972,
-    "luminosity_solar": 1069,
+    "temperature_k": 2537,
+    "mass_solar": 974,
+    "luminosity_solar": 1070,
     "radius_solar": 1373,
     "metallicity_dex": 947,
     "age_gyr": 124
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "78efde8a974e102f551959235f72fe01db0f8c5d499558b70496341e01ed131a",
-    "src/data/object-stats.json": "71c37c677cfca020e2533df3c3d15890ad7955bf78e9e19b84015c8b32b9fb62",
+    "src/data/object-designations.json": "c6fe33a210181df17ba50ce599ae3f8c03931f1d650b2bd0d16accc7b4738628",
+    "src/data/object-stats.json": "bce549f1f5f3e5392c82c194c48fba03997d5c6ea5298a6b669d69e70d0e49b8",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "e269664dd4e7680918d66376a5038433d7dea52b1c4907498403dae70397cf78",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "52a26946cdf4a4e917b40b78719d3ceb814a9ec4cec3f1bcca0579ba1b7d37ac",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "e585939bcde19e960adc919c598a332a6a33110acdf960f3bb1b28538ba22aa8",
     "src/data/catalogs/nearest-100/stars.csv": "7f6a8430dcbb05b4f831ca7cfe659574782681add3b86d1c259fb1578b606460",
     "src/data/catalogs/nearest-1000/stars.csv": "e2be54366e9dc93565d1d87ddb9b905b21d2883bd6135fb586dd696e3fa6eb04",
-    "src/data/catalogs/nearest-5000/stars.csv": "ec8b27ab1fe23439ed03a0ac17bb34c37aa28a2b08dbab1b3dde3664d5e2008c",
+    "src/data/catalogs/nearest-5000/stars.csv": "83b7e078a9b460a57a99c7d99f50aba191f0ba82bf77b9edd56fbec24aba8ec8",
     "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
     "src/data/catalogs/western-constellation-stars/stars.csv": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1",
     "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
@@ -468583,6 +468568,7 @@
     "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
     "src/data/compact-system-identities.json": "cbd9f88c94665fe33aa4289b8c3236ccb46839fcb7ee5aa6ea143eb5d47afc80",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
+    "catalog-work/star-systems/reviewed-companion-withdrawals.json": "9d8a81d208d180ff911ec33d2e2876d0c13abe0d4a1f5e6ad35aabcef4f00721",
     "catalog-work/star-systems/reviewed-msc-labels.json": "8212e2f3faff4fbcd87809c06a1eab6b82740c5f7e90f4de46cb81c626b70288",
     "catalog-work/star-systems/reviewed-msc-parallaxes.json": "ff0eea2942c72aa4469140ddc8f55da8637aa4c7d845b1eca982db7cfad1123f",
     "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "e4b743817fcb1ead4ed720f699267b356e94168b1237ce0d6c7db6a8c282d110",
@@ -468614,7 +468600,7 @@
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
     "catalog-work/star-systems/reviewed-component-splits.json": "d44a31bec7893b29cc4f5dc8b3d9c57b6d149488af1e72e7dc046095412ed8e4",
     "catalog-work/star-systems/literature-components/component-splits-20261102-selected.json": "50b5e748148b373860188cce8e3fdcc4b150cf58d404b82d692246baa21b49c8",
-    "catalog-work/star-systems/reviewed-nearby-splits.json": "fcef802caed92cc0626422c4e234e02b27a50481534c713f431a7804c2f67706",
+    "catalog-work/star-systems/reviewed-nearby-splits.json": "e45f416df8636e96f8b855cb3d87688fad995984bc27632d08034cc0caebfb53",
     "catalog-work/nearby-admissions/admissions.json": "44e5350d0d3fc59306a4e414ac042155779c916fb16a9ba9d4d008c10e7ba963",
     "catalog-work/nearby-admissions/census-components.csv": "a83f437148487b1605a7cf07e93bac0818053f14110df89bdb9ebc4de22f9f8c",
     "catalog-work/nearby-admissions/imaged-pairs.csv": "a8e000e3358877b5dcd6542caad9cd6607e3765f3e23c57c7b2d6643df3e68c3",
@@ -468658,7 +468644,7 @@
     "catalog-work/nearest-5000/gaia.csv": "cce37753723808c2155fba1807ac178e22ca12126cabccd418b12165404a3bf5",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/nearest-5000/spectroscopy.csv": "b17853360e0a1b703065139a2a991536a987c44148f69fced4339a1abf552f90",
-    "catalog-work/star-systems/reviewed-nearby-split-data.json": "7ce50449d67f1aa5a8626ade037f0b35de83b4d0a8b995873c1d9dcbb047a068",
+    "catalog-work/star-systems/reviewed-nearby-split-data.json": "4c473fb6dcbd4f83a73741f955b8b880020ad61a7b2e1224d82bfe21ae868d3d",
     "catalog-work/star-systems/reviewed-white-dwarf-components.json": "3d6adbe4120a1a438b99c5229bc75713a5da5946cf3302357f4d36a9457a4066",
     "catalog-work/shared-enrichment/white-dwarfs/literature.json": "926b7af5fbc6d4c8dc64a5d07d5969daced3f539e1f86cacb16a0dd66df93712",
     "catalog-work/shared-enrichment/white-dwarfs/obrien2024-ReadMe.txt": "51f8a0a2fcd9b8b396e5d3b973619ccb2c710132b91786826597832b62e99d0a",
@@ -468687,7 +468673,7 @@
     "catalog-work/famous-cluster-stars/literature/david-2015-table5.json": "5ec5e756cf350042c57fa8d9f36efadaf2b661a830acf7114ae947940ec64948",
     "catalog-work/famous-cluster-stars/literature/reviewed-selected-tables.json": "db4c9ecfc59a78adc4ca0405e4aa4fd613fa5634fe1c1bb0588c493d5adfa929",
     "catalog-work/bright-stars/gap-motion-review.json": "2a5352086374dccb1398c02919fb6c96d3268a30786b44c64d4cc37b6a8c1a96",
-    "catalog-work/star-systems/reviewed-constellation-motion.json": "52b652770d5a718074bd70d8bb3727887861edced3bca5d1e6de9abe26730ccc",
+    "catalog-work/star-systems/reviewed-constellation-motion.json": "85a2be5d0503c9d79e0471c5d5c62e26456035aa7d79a34822cf07fbb42f7c8f",
     "catalog-work/star-systems/literature-components/constellation-20261019-intermediate-adoptions.json": "c5adccca31712f1e7fcbf19a3093109bbf814383529eb2f4dccae4b5b871bbbb",
     "catalog-work/gaia-dr4/system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062",
     "catalog-work/famous-cluster-stars/motion-review.json": "34964f9e053f935226add5d1046a643d88f89c3a464103abdf8da025021584b4",
@@ -468700,7 +468686,7 @@
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
     "catalog-work/star-systems/reviewed-published-masses.json": "ce8599a71e753d2db5ba40158555e6f491443ef5b0c670f5e4fee589085bd50c",
-    "catalog-work/star-systems/reviewed-component-fill.json": "6b2c4ffb8cf6cf57af2efdd8c6b3c3cb716d08199fe7302f013297370cdd52c7",
+    "catalog-work/star-systems/reviewed-component-fill.json": "9689850c7db2d6e7cb39f46e0afd89294e7a8e1f1c95c13a6fef0e80ef07d5ed",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -468769,7 +468755,7 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "c695cc8109dec3d348920ec133af83b87fe333195daf006ee8ee2a45c74f5968",
+    "src/data/stellar-orbits.json": "9f2979c0bb880bc9bcdbe47d518edd3aa4811201943b1e738c80deed225439b8",
     "catalog-work/star-systems/system-distance-gaia-dr3-20261218.csv": "1d0ae27e173790129661413e37a99a0a3c8b34210d5f2a6845e5cd88fb0fa1ab",
     "catalog-work/gaia-dr4/adopted-system-distances-20261218.json": "a39f7ca8354536e08247d13d7da43fa45dcae593bf942c3ade3f2ac8174ad211"
   }

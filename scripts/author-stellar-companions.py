@@ -584,6 +584,11 @@ def build():
     reconciliation_path = WORK / "msc-batch-reconciliation.json"
     inputs.append(reconciliation_path)
     reconciliation = read_json(reconciliation_path)["systems"]
+    # MSC subsystems a review rejected; their companion is not a confirmed star (Wasat Ab).
+    withdrawals_path = WORK / "reviewed-companion-withdrawals.json"
+    inputs.append(withdrawals_path)
+    withdrawals = read_json(withdrawals_path)["objects"]
+    withdrawn = {tuple(item["mscSubsystem"]) for item in withdrawals if "mscSubsystem" in item}
     # The published letter of an MSC component whose MSC letter WDS gives to an optical star (Lambda Mus C, MSC B).
     labels_path = WORK / "reviewed-msc-labels.json"
     inputs.append(labels_path)
@@ -654,7 +659,7 @@ def build():
             root = records.get("A", next(iter(records.values())))
             # E* (eclipse-time variation) detects the outer orbit dynamically, like E (V505 Sgr Aab-Ac).
             physical = "X" not in status and "?" not in status and (bool(re.search(r"(?:^|,)(?:V|v|S[123]|E\*?|o)(?:,|$)", status)) or status.startswith("C") and int(root[20]) >= 3)
-            if not physical:
+            if not physical or (wds, row[1], row[2]) in withdrawn:
                 audit["withheldHierarchies"].append({"wds": wds, "primary": row[1], "secondary": row[2], "status": status})
                 continue
             # A minimum substellar mass without a directly seen spectrum is not a classified star.
@@ -1425,6 +1430,10 @@ def build():
             star["catalog_sources"].sort(key=lambda source: (source["record"]["id"] != identifier, source["catalog_id"]))
     # Last fill: only evolved components that every earlier source left without a temperature.
     inputs += apply_giant_temperatures(ROOT, definitions, pool, catalog_sources, aliases, audit)
+    # A label that rests on a rejected orbit leaves the frozen source records too; author-object-stats.py drops it from the rows.
+    for identifier, rejected in (entry for item in withdrawals for entry in item.get("rejectedLabels", {}).items()):
+        for source in pool[identifier].get("catalog_sources", []):
+            source["record"]["subtypes"] = [label for label in source["record"].get("subtypes") or [] if label not in rejected]
     # After every spectral type is final: the split rows' labels go to the components they describe.
     inputs += apply_component_subtypes(ROOT, definitions, pool, catalog_sources, identities, audit)
     # Last: every position and absolute magnitude is final.

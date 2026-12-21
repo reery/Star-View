@@ -697,6 +697,15 @@ places each label of a split row (current rows and retained earlier records):
   assigned. They stay in the retained source record and in `subtypeReviewQueue` of
   `catalog-companions-audit.json`. Each assigned label records its rule and evidence under
   `componentRecords.<id>.sourceSubtypes`.
+- **Resolved members (2026-12-21):** an orbit of 1" or more separates two stars only when they are on opposite sides
+  of it. A wide AB-C orbit used to count A and B as resolved, so pair labels missed the second star (Wurren Ab, Propus Ab)
+  and one star took labels of blended light (41 Ara Ba emission-line, Ashlesha A rotating; both now in the review queue).
+- **Reviewed component:** `REVIEWED` in `component_subtypes.py` gives a label to the one star a publication names. HD 9770 B is itself the 0.48-day
+  eclipsing binary BB Scl (Cutispoto et al. 1997), so A does not carry "Eclipsing binary".
+- **Withdrawn MSC companion (2026-12-21):** Wasat Ab. It rested on one velocity orbit of 6.1 years (SB9 442, grade 2) that Abt & Levy (1974) could not
+  confirm. The orbit needs at least 6 M☉, and neither a lunar occultation nor interferometry found a companion (Rowan et al. 2025, arXiv:2512.02116).
+  `mscSubsystem` in `reviewed-companion-withdrawals.json` keeps that MSC row out of the hierarchy. Wasat A now shows its own V, position and motion.
+  `rejectedLabels` there drops SIMBAD's "Spectroscopic binary" from Wasat A, which rests on the same orbit.
 - **Guard:** `catalog:preservation` fails when a split row's label is on no component of its system
   and not in the review queue (1,197 such labels before this change).
 - **Effect:** 1,558 labels on 1,194 components; only `subtypes` changed. Pair labels on both stars
@@ -1358,6 +1367,8 @@ Kirkpatrick et al. (2024) 20 pc census, Gaia DR4, SIMBAD, UltracoolSheet and the
   LP 788-1 (DR3). Hipparcos 2007: HD 10307 (78.50; DR4 85.6 with RUWE 13), Kappa For, Alpha Hyi and 10 UMa.
 - **Kept.** DR4 flags its own value as unreliable for most. HD 189340 stays at 45.0, because DR4's 67.2 makes an F9V star too faint. G 152-50, MCC 124,
   G 110-14, LP 12-382 and Aljanah have no trustworthy better value.
+- **Added 2026-12-21.** HD 61606 C (BD-02 2198) takes A's clean parallax, 71.06. Its own, 70.30 in DR3 and 70.65 in DR4, is perturbed by the 18-year
+  orbit of Ca and Cb. The change is about 1%, below the 10% limit of the original review.
 - **How it is applied.** `normalize` in `author-nearest1000.py` replaces the parallax before anything that depends on distance. Gaia DR3 luminosity and
   radius are rescaled, FLAME mass and age are not used, and the Mann relations take the new absolute magnitude. The ranking keeps the old distance,
   so no star leaves the catalog: nine now lie beyond 79 light-years, up to 109.

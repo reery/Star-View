@@ -81,6 +81,19 @@ class ComponentSubtypeTests(unittest.TestCase):
         self.assertEqual(pool["Aa"]["subtypes"] + pool["Ab"]["subtypes"], [])
         self.assertEqual(audit["subtypeReviewQueue"][0]["status"], "unassigned; no component dominates the light")
 
+    def test_only_an_orbit_between_two_stars_resolves_them(self):
+        # HD 45088: the wide AB-C orbit holds Aa and Ab on one side, so the row still blends their light.
+        inner = self.orbit(0.02, "Aa", "Ab")
+        outer = {**self.orbit(287, "Aa", "B", catalog="ORB6"), "primaryIds": ["Aa", "Ab"], "axisDerivation": {"angularAxisArcsec": 3.6}}
+        members = [star("Aa", "K2V", [], 7.3), star("Ab", None, [], 7.8), star("B", None, [], 7.9)]
+        pool, audit = self.run_pass(["Spectroscopic binary", "Eruptive variable"], members, [inner, outer])
+        self.assertEqual([member["subtypes"] for member in pool.values()], [["Spectroscopic binary"], ["Spectroscopic binary"], []])
+        self.assertEqual([entry["label"] for entry in audit["subtypeReviewQueue"]], ["Eruptive variable"])
+        # Its opposite sides are resolved: B, as bright as Aa, does not keep the label from Aa.
+        members = [star("Aa", "K2V", [], 7.3), star("B", None, [], 7.9)]
+        pool, _ = self.run_pass(["Eruptive variable"], members, [{**outer, "primaryIds": ["Aa"]}])
+        self.assertEqual(pool["Aa"]["subtypes"], ["Eruptive variable"])
+
     def test_unseen_single_lined_secondary_does_not_block_dominance(self):
         members = [star("Aa", "B1V", [], None), star("Ab", None, [], None)]
         subsystems = {"Ab": ["w", "Aa", "Ab", "A", "S1", "10", "d", "1", "m", "0", "4.0", "B1V", "", "", "", "", "", "", ""]}
