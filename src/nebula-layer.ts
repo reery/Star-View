@@ -1,7 +1,7 @@
 import {
-  AddEquation, Color, CustomBlending, Data3DTexture, DataTexture, Float32BufferAttribute, FloatType, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry,
-  LinearFilter, Mesh, MinEquation, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, RedFormat, RepeatWrapping, Scene,
-  ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, ZeroFactor,
+  AddEquation, Color, CustomBlending, Data3DTexture, DataTexture, Float32BufferAttribute, FloatType, Frustum, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry,
+  LinearFilter, Matrix4, Mesh, MinEquation, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, RedFormat, RepeatWrapping, Scene,
+  ShaderMaterial, Sphere, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, ZeroFactor,
   type Camera, type Texture, type WebGLRenderer,
 } from 'three'
 import type { NebulaDetails, Star } from './catalog-model'
@@ -10,7 +10,7 @@ import { ORION_DUST_COUNT, ORION_ID, orionSampler } from './orion-nebula'
 import { FLAME_DUST_COUNT, FLAME_ID, flameSampler } from './flame-nebula'
 import { HOMUNCULUS_DUST_COUNT, HOMUNCULUS_ID, homunculusSampler } from './homunculus-nebula'
 import { decodeNebulaMask } from './nebula-overlay-model'
-import { clusterOffset, createMapVolume, hasCluster, hasNebulaVolume, loadNebulaVolume, nebulaFrame, nebulaVolume, type VolumeMesh } from './nebula-volume'
+import { clusterOffset, createMapVolume, hasCluster, hasNebulaVolume, loadNebulaVolume, MOST_VOLUMES, nebulaFrame, nebulaVolume } from './nebula-volume'
 import {
   isCircumstellarNebula, MOLECULAR_CLOUD_BANDS, nebulaBandSurfaceBrightness, remnantBandShape, wavelengthBandColor, type RemnantBandShape, type WavelengthBandId,
 } from './wavelength-vision'
@@ -1604,7 +1604,7 @@ export function createPuffLayer(
   })
   // Drawn back to front. Volumes join as their pictures arrive.
   const layers: { emitter: Mesh; absorber?: Mesh; /** Dust of a volume that dims the nebulae behind it. */ veil?: Mesh | undefined; radius: number; center: Vector3; screenIndex?: number | undefined; depth: number }[] = ordered.filter((entry) => entry !== undefined)
-  const resolved = new Map<number, { volume: VolumeMesh; wide: boolean }>()
+  const resolved = new Map<number, { volume: ReturnType<typeof createMapVolume>; wide: boolean }>()
   function addVolume(index: number): void {
     const source = sources[index]!
     const volume = offscreen && frames && !resolved.has(index) && source.volume?.(uniforms)
@@ -1615,6 +1615,17 @@ export function createPuffLayer(
     if (volume.dust) offscreen.add(volume.dust)
     layers.push({ emitter: volume.mesh, veil: volume.dust, center: source.extent!.center, radius: source.extent!.semiAxes[0], depth: 0 })
   }
+  /** Frees a volume. The puffs stand in until it loads again. */
+  function removeVolume(index: number): void {
+    const { volume } = resolved.get(index)!
+    offscreen!.remove(volume.mesh)
+    if (volume.dust) offscreen!.remove(volume.dust)
+    layers.splice(layers.findIndex(({ emitter }) => emitter === volume.mesh), 1)
+    volume.dispose()
+    resolved.delete(index)
+    refining.delete(index)
+    dirty = true
+  }
   const composite = target && createHalfResolutionComposite(target)
   const mesh = composite?.mesh ?? puffs
   // After opaque-like star cores (2), before additive stellar halos (3).
@@ -1623,6 +1634,9 @@ export function createPuffLayer(
   const drawingSize = new Vector2()
   const clearColor = new Color()
   const cameraPosition = new Vector3()
+  const viewProjection = new Matrix4()
+  const frustum = new Frustum()
+  const bounds = new Sphere()
   const visibility = sources.map(() => false)
   // Puffs each source needs on screen; sources without an extent always draw all of theirs.
   const screenCounts = sources.map((source) => source.extent ? Math.min(source.count, MIN_DETAIL_PUFFS) : source.count)
@@ -1753,6 +1767,8 @@ export function createPuffLayer(
     cameraPosition.setFromMatrixPosition(camera.matrixWorld)
     let hasDetail = false
     const toRefine: { index: number; size: number }[] = []
+    const limited = MOST_VOLUMES < Infinity
+    if (limited) frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
     const projection = camera.projectionMatrix.elements[5]!
     const pixelsPerPcAtUnitDistance = projection * 0.5 * height
     sources.forEach((source, index) => {
@@ -1775,7 +1791,8 @@ export function createPuffLayer(
       }
       const distance = centerDistance - radius
       const size = radius * projection / centerDistance
-      if (source.refine && refined && fraction === 1 && !refining.has(index) && size > REFINE_START) toRefine.push({ index, size })
+      if (source.refine && refined && fraction === 1 && size > REFINE_START
+        && (limited ? frustum.intersectsSphere(bounds.set(source.extent.center, radius)) : !refining.has(index))) toRefine.push({ index, size })
       const screenCount = source.budget
         ? Math.min(source.count, Math.ceil(source.budget(radius * projection / centerDistance, fraction < 1) / fraction))
         : distance > 0 ? detailPuffCount(source, puffRadii[index]!, pixelsPerPcAtUnitDistance / distance) : source.count
@@ -1784,7 +1801,17 @@ export function createPuffLayer(
       dirty = true
     })
     // The largest nebula first, as it matters most.
-    for (const { index, size } of toRefine.sort((a, b) => b.size - a.size)) refineSource(index, size)
+    toRefine.sort((a, b) => b.size - a.size)
+    if (limited) toRefine.length = Math.min(toRefine.length, MOST_VOLUMES)
+    for (const { index, size } of toRefine) {
+      if (refining.has(index)) continue
+      if (limited && !resolved.has(index) && new Set([...resolved.keys(), ...refining]).size >= MOST_VOLUMES) {
+        const spare = [...resolved.keys()].find((held) => !toRefine.some((wanted) => wanted.index === held))
+        if (spare === undefined) break // The end of a download draws another frame, which tries again.
+        removeVolume(spare)
+      }
+      refineSource(index, size)
+    }
     repack()
     visibility.forEach((shown, index) => { if (shown && !waiting.has(index)) seen.add(index) })
     // Camera +Z points toward the viewer. Draw each dusty nebula's light and then

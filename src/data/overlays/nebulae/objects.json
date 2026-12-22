@@ -1277,9 +1277,9 @@
       "name": "Flaming Star Nebula",
       "spectral_type": null,
       "constellation": "Auriga",
-      "x_pc": -384.621144,
-      "y_pc": 52.998241,
-      "z_pc": -13.78448,
+      "x_pc": -380.641281,
+      "y_pc": 52.449843,
+      "z_pc": -13.641845,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -1297,9 +1297,9 @@
         "designations": ["IC 405", "Sh 2-229", "LBN 795"],
         "ra_deg": 79.35,
         "dec_deg": 34.383333,
-        "distance_pc": 388.5,
-        "distance_error_pc": 5.13,
-        "distance_source": "Gaia EDR3 parallax of AE Aur (2.574 ± 0.034 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 384.48,
+        "distance_error_pc": 1.55,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of AE Aur (2.6009 ± 0.0105 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD IC 405",
         "angular_size_arcmin": [65, 65],
         "illuminating_stars": "AE Aurigae (O9.5 V runaway star)",
@@ -1312,7 +1312,7 @@
         ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [4.520607, 4.520607, 4.520607],
+          "semi_axes_pc": [4.47383, 4.47383, 4.47383],
           "position_angle_deg": 0,
           "layer_offsets_pc": [],
           "mask": {
@@ -1331,7 +1331,7 @@
         "seed": 3531,
         "source_label": "Finkbeiner (2003), full-sky H-alpha map",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within an 80-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within an 80-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: a cloud with hollows that the runaway star AE Aurigae lights in passing, with dust around the star that reflects its blue light. Its broad light and colors as seen from the Sun follow a photograph by Adam Block (KPNO/NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. The hollows are placed where the photograph is dark. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -1457,7 +1457,7 @@
         "seed": 9002,
         "source_label": "Finkbeiner (2003), full-sky H-alpha map",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 100-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 100-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: a hollow around Sigma Scorpii that ends in the north at a ragged wall of dust, whose lit edge follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS) and WISE 12 μm maps. Its red light as seen from the Sun follows the same hydrogen map, its blue light the Digitized Sky Survey 2, and its warm dust WISE 12 μm maps. The hollow, all depths and all threads and clumps are illustrative."
       }
     },
     {
@@ -1466,9 +1466,9 @@
       "name": "IC 63",
       "spectral_type": null,
       "constellation": "Cassiopeia",
-      "x_pc": -93.730894,
-      "y_pc": 139.723849,
-      "z_pc": -5.786879,
+      "x_pc": -94.900094,
+      "y_pc": 141.466766,
+      "z_pc": -5.859065,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -1486,9 +1486,9 @@
         "designations": ["IC 63", "LBN 622", "Ced 4b"],
         "ra_deg": 14.755708,
         "dec_deg": 60.888278,
-        "distance_pc": 168.35,
+        "distance_pc": 170.45,
         "distance_error_pc": 3.4,
-        "distance_source": "Hipparcos new reduction parallax of gamma Cas (5.94 ± 0.12 mas); van Leeuwen 2007, A&A 474, 653",
+        "distance_source": "2.1 pc behind gamma Cas (168.35 ± 3.4 pc; Hipparcos 2007): 2.31 pc from the star by its dust temperature, 0.97 pc of that across the sky; Eiermann et al. 2024, arXiv:2401.06941. The [C II] line gives about 2 pc (Caputo et al. 2023, ApJ, doi:10.3847/1538-4357/acd2d5)",
         "position_source": "SIMBAD IC 63",
         "angular_size_arcmin": [10, 3],
         "illuminating_stars": "Gamma Cassiopeiae (B0.5 IVe)",
@@ -1501,7 +1501,7 @@
         ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.134113, 0.134113, 0.134113],
+          "semi_axes_pc": [0.135786, 0.135786, 0.135786],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -1516,7 +1516,7 @@
         "seed": 4004,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the gas is simulated: a dense head that Gamma Cassiopeiae boils away, with tails that stream off it, away from the star and from us. The distance and direction of the star are measured (Eiermann et al. 2024). Its shape, broad light and colors as seen from the Sun follow a photograph by Tom Bash, John Fox and Adam Block (KPNO/NOIRLab/NSF/AURA, CC BY 4.0), and its warm dust WISE 12 μm maps. The depth of the tails and all threads and clumps are illustrative."
       }
     },
     {
@@ -1903,9 +1903,9 @@
       "name": "IC 59",
       "spectral_type": null,
       "constellation": "Cassiopeia",
-      "x_pc": -93.338608,
-      "y_pc": 140.008231,
-      "z_pc": -5.227046,
+      "x_pc": -91.126425,
+      "y_pc": 136.689948,
+      "z_pc": -5.103162,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -1923,9 +1923,9 @@
         "designations": ["IC 59", "LBN 620"],
         "ra_deg": 14.426667,
         "dec_deg": 61.083278,
-        "distance_pc": 168.35,
+        "distance_pc": 164.36,
         "distance_error_pc": 3.4,
-        "distance_source": "Hipparcos new reduction parallax of gamma Cas (5.94 ± 0.12 mas); van Leeuwen 2007, A&A 474, 653",
+        "distance_source": "4.0 pc in front of gamma Cas (168.35 ± 3.4 pc; Hipparcos 2007): 4.15 pc from the star by its dust temperature, 1.13 pc of that across the sky; Eiermann et al. 2024, arXiv:2401.06941. The [C II] line gives 4.5 pc (Caputo et al. 2023, ApJ, doi:10.3847/1538-4357/acd2d5)",
         "position_source": "SIMBAD IC 59",
         "angular_size_arcmin": [10, 5],
         "illuminating_stars": "Gamma Cassiopeiae (B0.5 IVe)",
@@ -1938,7 +1938,7 @@
         ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.173139, 0.173139, 0.173139],
+          "semi_axes_pc": [0.169035, 0.169035, 0.169035],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -1953,7 +1953,7 @@
         "seed": 7777,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: a cloud that Gamma Cassiopeiae lights from behind, with tails that point toward us. The distance and direction of the star are measured (Eiermann et al. 2024). Its shape, broad light and colors as seen from the Sun follow a photograph by Tom Bash, John Fox and Adam Block (KPNO/NOIRLab/NSF/AURA, CC BY 4.0), and its warm dust WISE 12 μm maps. The depth of the tails and all threads and clumps are illustrative."
       }
     },
     {
@@ -4442,9 +4442,9 @@
       "name": "Sh 2-174",
       "spectral_type": null,
       "constellation": "Cepheus",
-      "x_pc": -138.554738,
-      "y_pc": 237.899186,
-      "z_pc": 91.743108,
+      "x_pc": -138.287359,
+      "y_pc": 237.440095,
+      "z_pc": 91.566065,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4462,15 +4462,15 @@
         "designations": ["Sh 2-174", "LBN 120.29+18.39"],
         "ra_deg": 356.25945,
         "dec_deg": 80.949894,
-        "distance_pc": 290.19,
-        "distance_error_pc": 2.57,
-        "distance_source": "Gaia EDR3 parallax of GD 561 (3.446 ± 0.0305 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 289.63,
+        "distance_error_pc": 0.97,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of GD 561 (3.4527 ± 0.0116 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD Sh 2-174",
         "angular_size_arcmin": [10, 10],
         "illuminating_stars": "GD 561 (hot white dwarf, DAO)",
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.422065, 0.422065, 0.422065],
+          "semi_axes_pc": [0.42125, 0.42125, 0.42125],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4485,7 +4485,7 @@
         "seed": 7371,
         "source_label": "Sharpless (1959), Catalogue of H II Regions",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
-        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere; clumping is illustrative."
+        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere; clumping is illustrative. Up close, the gas is simulated: interstellar gas lit by the hot white dwarf GD 561, with glowing oxygen around and ahead of the star and a hoof of hydrogen and nitrogen behind it. The star moves toward the oxygen arc (Gaia DR4). Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
