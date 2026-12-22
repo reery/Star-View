@@ -1085,11 +1085,14 @@ def build():
                         evidence['reviewedSpectralClassification'] = classification
                     star['notes'] = f"Detected ORB6 visual pair {pair['wds']} {pair['designation']}, component {label}. Unresolved parent photometry, physical parameters and space motion withheld. Shared parent position/distance is approximate unless individual astrometry is available. ORB6 magnitudes are withheld because their photometric band is not guaranteed to be Johnson V."
                     if individual:
-                        place(star, number(source['ra']), number(source['dec']), number(source['plx_value']),
+                        # The same star's adopted Gaia DR4 parallax outranks the DR3 value of the frozen SIMBAD row.
+                        dr4 = gaia_dr4.adopted_parallax(identifier)
+                        parallax, error, reference = dr4 or (number(source['plx_value']), number(source['plx_err']), None)
+                        place(star, number(source['ra']), number(source['dec']), parallax,
                             number(source['pmra']), number(source['pmdec']), 2000,
-                            'Frozen exact-component SIMBAD astrometry; ICRS J2000')
+                            'Frozen exact-component SIMBAD astrometry; ICRS J2000' + (f'; parallax {reference}' if reference else ''))
                         if star['raw_astrometry']:
-                            star['raw_astrometry']['parallax_error_mas'] = number(source['plx_err'])
+                            star['raw_astrometry']['parallax_error_mas'] = error
                     enrich(star, source if individual else None, evidence)
                     component = {'starId': identifier, 'label': label}
                     if len(ids) > 1:

@@ -4457,11 +4457,11 @@
     "absolute_mag": 2848,
     "age_gyr": 113,
     "constellation": 4194,
-    "luminosity_solar": 2447,
+    "luminosity_solar": 2446,
     "mass_solar": 2346,
     "metallicity_dex": 1614,
     "radial_velocity_kms": 2987,
-    "radius_solar": 2680,
+    "radius_solar": 2679,
     "spectral_type": 3406,
     "temperature_k": 3136,
     "vx_kms": 3134
@@ -145029,79 +145029,6 @@
     {
       "astrometry": {
         "astrometry_ref": "2020yCat.1350....0G",
-        "dec_deg": 28.587065674736987,
-        "epoch": 2016.0,
-        "parallax_error_mas": 0.633743,
-        "parallax_mas": 57.1557607787988,
-        "pm_dec_error_masyr": 0.4079399108886719,
-        "pm_dec_masyr": -47.74205699185505,
-        "pm_ra_cosdec_masyr": -787.3459385091131,
-        "pm_ra_error_masyr": 0.5841048955917358,
-        "quality_flags": [],
-        "ra_deg": 180.57132237225557,
-        "radial_velocity_error_kms": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_ref": null,
-        "source_id": "cns5",
-        "source_record_id": "2950"
-      },
-      "cns5Id": "2950",
-      "fieldStatus": {
-        "absolute_mag": "derived-from-gaia-photometry",
-        "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
-        "mass_solar": "unknown",
-        "metallicity_dex": "measured",
-        "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
-        "temperature_k": "unknown"
-      },
-      "gaiaDr3Id": "4007861690179758464",
-      "id": "cns5-2950",
-      "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
-      "physicalSupplements": {
-        "adopted": {},
-        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
-        "identity": {
-          "cns5_id": "2950",
-          "gaia_dr2": "4007861690179488640",
-          "identity_method": "exact SIMBAD CNS5 identity",
-          "simbad_id": "G 121-45",
-          "twomass": "12021818+2835142"
-        }
-      },
-      "radialVelocity": {
-        "observation": {
-          "qualityFlags": [],
-          "reference": "Gaia DR3",
-          "sourceId": "gaia-dr3",
-          "sourceRecordId": "4007861690179758464",
-          "uncertaintyKms": 3.2794101,
-          "valueKms": 29.6625
-        },
-        "status": "gaia-dr3-fallback"
-      },
-      "sharedPhysicalEnrichment": {
-        "metallicity_dex": {
-          "field": "metallicity_dex",
-          "identity": "G 121-45",
-          "quantity": "photospheric [Fe/H]",
-          "reference": "2014AJ....147...20N",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "G 121-45:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": -1.1
-        }
-      },
-      "simbadId": "G 121-45",
-      "sourceType": "PM*"
-    },
-    {
-      "astrometry": {
-        "astrometry_ref": "2020yCat.1350....0G",
         "dec_deg": 25.986214128203905,
         "epoch": 2016.0,
         "parallax_error_mas": 0.035720184,
@@ -145285,6 +145212,93 @@
         }
       },
       "simbadId": "G   8-31",
+      "sourceType": "PM*"
+    },
+    {
+      "astrometry": {
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 4007861690179758464 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0646 mas)",
+        "dec_deg": 28.587065674736987,
+        "epoch": 2016.0,
+        "parallax_error_mas": 0.1745,
+        "parallax_mas": 53.7642,
+        "pm_dec_error_masyr": 0.4079399108886719,
+        "pm_dec_masyr": -47.74205699185505,
+        "pm_ra_cosdec_masyr": -787.3459385091131,
+        "pm_ra_error_masyr": 0.5841048955917358,
+        "quality_flags": [],
+        "ra_deg": 180.57132237225557,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": null,
+        "radial_velocity_ref": null,
+        "source_id": "cns5",
+        "source_record_id": "2950"
+      },
+      "cns5Id": "2950",
+      "fieldStatus": {
+        "absolute_mag": "derived-from-gaia-photometry",
+        "age_gyr": "unknown",
+        "luminosity_solar": "unknown",
+        "mass_solar": "unknown",
+        "metallicity_dex": "measured",
+        "radial_velocity_kms": "gaia-dr3-fallback",
+        "radius_solar": "unknown",
+        "temperature_k": "unknown"
+      },
+      "gaiaDr3Id": "4007861690179758464",
+      "id": "cns5-2950",
+      "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
+      "physicalObservations": [],
+      "physicalSupplements": {
+        "adopted": {},
+        "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
+        "identity": {
+          "cns5_id": "2950",
+          "gaia_dr2": "4007861690179488640",
+          "identity_method": "exact SIMBAD CNS5 identity",
+          "simbad_id": "G 121-45",
+          "twomass": "12021818+2835142"
+        }
+      },
+      "radialVelocity": {
+        "observation": {
+          "qualityFlags": [],
+          "reference": "Gaia DR3",
+          "sourceId": "gaia-dr3",
+          "sourceRecordId": "4007861690179758464",
+          "uncertaintyKms": 3.2794101,
+          "valueKms": 29.6625
+        },
+        "status": "gaia-dr3-fallback"
+      },
+      "reviewedDistance": {
+        "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+        "decidedOn": "2026-12-22",
+        "kind": "gaia-dr4",
+        "name": "G 121-45 A",
+        "parallaxErrorMas": 0.1745,
+        "parallaxMas": 53.7642,
+        "reference": "Gaia DR4 4007861690179758464 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0646 mas)",
+        "replaces": {
+          "parallaxErrorMas": 0.633743,
+          "parallaxMas": 57.1557607787988
+        },
+        "starId": "cns5-2950"
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "G 121-45",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2014AJ....147...20N",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "G 121-45:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": -1.1
+        }
+      },
+      "simbadId": "G 121-45",
       "sourceType": "PM*"
     },
     {
@@ -211622,11 +211636,11 @@
     },
     {
       "astrometry": {
-        "astrometry_ref": "2020yCat.1350....0G",
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 5367095178669583360 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0617 mas)",
         "dec_deg": -44.5109041219751,
         "epoch": 2016.0,
-        "parallax_error_mas": 0.20932633,
-        "parallax_mas": 53.27240679286961,
+        "parallax_error_mas": 0.0164,
+        "parallax_mas": 57.4076,
         "pm_dec_error_masyr": 0.16664840281009674,
         "pm_dec_masyr": -143.4388431178582,
         "pm_ra_cosdec_masyr": -43.04090623659969,
@@ -211667,27 +211681,27 @@
           "field": "mass_solar",
           "quality_flags": [
             "2MASS Q=AAA B=111 C=000",
-            "MKs=5.7775+/-0.0245"
+            "MKs=5.9399+/-0.0230"
           ],
           "reference": "2019ApJ...871...63M",
           "source_id": "mann-2019",
           "source_record_id": "10394540-4430368",
           "status": "empirical-relation",
-          "uncertainty": 0.0103,
-          "value": 0.4765
+          "uncertainty": 0.0097,
+          "value": 0.4502
         },
         {
           "field": "radius_solar",
           "quality_flags": [
             "2MASS Q=AAA B=111 C=000",
-            "MKs=5.7775+/-0.0245"
+            "MKs=5.9399+/-0.0230"
           ],
           "reference": "2015ApJ...804...64M",
           "source_id": "mann-2015",
           "source_record_id": "10394540-4430368",
           "status": "empirical-relation",
-          "uncertainty": 0.0144,
-          "value": 0.4786
+          "uncertainty": 0.0136,
+          "value": 0.4534
         }
       ],
       "physicalSupplements": {
@@ -211706,8 +211720,8 @@
           "twomass": "10394540-4430368"
         },
         "mann": {
-          "absoluteKs": 5.7775,
-          "absoluteKsError": 0.0245,
+          "absoluteKs": 5.9399,
+          "absoluteKsError": 0.023,
           "fields": [
             "mass_solar",
             "radius_solar"
@@ -211730,16 +211744,30 @@
         },
         "status": "gaia-dr3-fallback"
       },
+      "reviewedDistance": {
+        "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+        "decidedOn": "2026-12-22",
+        "kind": "gaia-dr4",
+        "name": "PM J10397-4430",
+        "parallaxErrorMas": 0.0164,
+        "parallaxMas": 57.4076,
+        "reference": "Gaia DR4 5367095178669583360 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0617 mas)",
+        "replaces": {
+          "parallaxErrorMas": 0.20932633,
+          "parallaxMas": 53.27240679286961
+        },
+        "starId": "cns5-2612"
+      },
       "sharedPhysicalEnrichment": {
         "luminosity_solar": {
           "field": "luminosity_solar",
           "inputs": {
-            "radius_solar": 0.4786,
+            "radius_solar": 0.4534,
             "temperature_k": 3576.0
           },
           "reference": "Stefan-Boltzmann scaling",
           "status": "derived",
-          "value": 0.03374660898
+          "value": 0.03028640896
         },
         "temperature_k": {
           "field": "temperature_k",
@@ -278619,6 +278647,146 @@
     },
     {
       "astrometry": {
+        "astrometry_ref": "2020yCat.1350....0G; 2018A&A...616A...1G; parallax Gaia DR4 1502523188143833088 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0653 mas)",
+        "dec_deg": 43.716611999031855,
+        "epoch": 2016.0,
+        "parallax_error_mas": 0.05,
+        "parallax_mas": 46.5833,
+        "pm_dec_error_masyr": 0.699999988079071,
+        "pm_dec_masyr": 38.5,
+        "pm_ra_cosdec_masyr": -452.5,
+        "pm_ra_error_masyr": 0.699999988079071,
+        "quality_flags": [],
+        "ra_deg": 209.1699846362829,
+        "radial_velocity_error_kms": 3.0,
+        "radial_velocity_kms": -22.2,
+        "radial_velocity_ref": "2009ApJ...705.1416R",
+        "source_id": "cns5",
+        "source_record_id": "3449"
+      },
+      "cns5Id": "3449",
+      "fieldStatus": {
+        "absolute_mag": "unknown",
+        "age_gyr": "unknown",
+        "luminosity_solar": "unknown",
+        "mass_solar": "empirical-relation",
+        "metallicity_dex": "measured",
+        "radial_velocity_kms": "compiled-cns5",
+        "radius_solar": "unknown",
+        "temperature_k": "measured"
+      },
+      "gaiaDr3Id": "1502523188143833088",
+      "gaiaDr4Bulk": {
+        "decidedOn": "2026-12-22",
+        "dr4SourceId": "1502523188143833088",
+        "previousValues": {
+          "radial_velocity_error_kms": "3.0",
+          "radial_velocity_kms": "-22.2",
+          "radial_velocity_ref": "2009ApJ...705.1416R"
+        }
+      },
+      "id": "cns5-3449",
+      "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
+      "physicalObservations": [
+        {
+          "field": "mass_solar",
+          "quality_flags": [
+            "2MASS Q=AAA B=111 C=000",
+            "MKs=8.9911+/-0.0182"
+          ],
+          "reference": "2019ApJ...871...63M",
+          "source_id": "mann-2019",
+          "source_record_id": "13564148+4342587",
+          "status": "empirical-relation",
+          "uncertainty": 0.0025,
+          "value": 0.1178
+        }
+      ],
+      "physicalSupplements": {
+        "adopted": {
+          "mass_solar": "mann-2019:13564148+4342587"
+        },
+        "cifuentes2020": {
+          "status": "no exact identifier match"
+        },
+        "identity": {
+          "cns5_id": "3449",
+          "gaia_dr2": "1502523188143833088",
+          "identity_method": "exact SIMBAD CNS5 identity",
+          "simbad_id": "LP  220-13",
+          "twomass": "13564148+4342587"
+        },
+        "mann": {
+          "absoluteKs": 8.9911,
+          "absoluteKsError": 0.0182,
+          "fields": [
+            "mass_solar"
+          ],
+          "ksErrorMag": 0.018,
+          "ksMag": 10.65,
+          "reasons": [
+            "Spectral type outside Mann 2015 K7-M7 calibration"
+          ],
+          "status": "adopted",
+          "twomass": "13564148+4342587"
+        }
+      },
+      "radialVelocity": {
+        "observation": {
+          "qualityFlags": [],
+          "reference": "2009ApJ...705.1416R",
+          "sourceId": "cns5",
+          "sourceRecordId": "3449",
+          "uncertaintyKms": 3.0,
+          "valueKms": -22.2
+        },
+        "status": "compiled-cns5"
+      },
+      "reviewedDistance": {
+        "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+        "decidedOn": "2026-12-22",
+        "kind": "gaia-dr4",
+        "name": "LP 220-13",
+        "parallaxErrorMas": 0.05,
+        "parallaxMas": 46.5833,
+        "reference": "Gaia DR4 1502523188143833088 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0653 mas)",
+        "replaces": {
+          "parallaxErrorMas": 0.6,
+          "parallaxMas": 50
+        },
+        "starId": "cns5-3449"
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "identity": "LP 220-13",
+          "quantity": "photospheric [Fe/H]",
+          "reference": "2020ApJ...892...31B",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "LP 220-13:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 0.2
+        },
+        "temperature_k": {
+          "field": "temperature_k",
+          "identity": "LP 220-13",
+          "quantity": "spectroscopic effective temperature",
+          "reference": "2020ApJ...892...31B",
+          "scope": "catalogued stellar object",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "sourceRecordId": "LP 220-13:mesFe_h:1",
+          "status": "measured",
+          "uncertainty": null,
+          "value": 2750.0
+        }
+      },
+      "simbadId": "LP  220-13",
+      "sourceType": "Em*"
+    },
+    {
+      "astrometry": {
         "astrometry_ref": "2018A&A...616A...1G; 2020AJ....159..257B; parallax Gaia DR4 1890433639202023808 (all_source_astrometry; corrected by tentative_parallax_bias -0.0383 mas)",
         "dec_deg": 32.09615309707,
         "epoch": 2015.5,
@@ -278906,132 +279074,6 @@
       },
       "simbadId": "DENIS J063001.4-184014",
       "sourceType": "LM*"
-    },
-    {
-      "astrometry": {
-        "astrometry_ref": "2020yCat.1350....0G; 2018A&A...616A...1G",
-        "dec_deg": 43.716611999031855,
-        "epoch": 2016.0,
-        "parallax_error_mas": 0.6,
-        "parallax_mas": 50.0,
-        "pm_dec_error_masyr": 0.699999988079071,
-        "pm_dec_masyr": 38.5,
-        "pm_ra_cosdec_masyr": -452.5,
-        "pm_ra_error_masyr": 0.699999988079071,
-        "quality_flags": [],
-        "ra_deg": 209.1699846362829,
-        "radial_velocity_error_kms": 3.0,
-        "radial_velocity_kms": -22.2,
-        "radial_velocity_ref": "2009ApJ...705.1416R",
-        "source_id": "cns5",
-        "source_record_id": "3449"
-      },
-      "cns5Id": "3449",
-      "fieldStatus": {
-        "absolute_mag": "unknown",
-        "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
-        "mass_solar": "empirical-relation",
-        "metallicity_dex": "measured",
-        "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
-        "temperature_k": "measured"
-      },
-      "gaiaDr3Id": "1502523188143833088",
-      "gaiaDr4Bulk": {
-        "decidedOn": "2026-12-22",
-        "dr4SourceId": "1502523188143833088",
-        "previousValues": {
-          "radial_velocity_error_kms": "3.0",
-          "radial_velocity_kms": "-22.2",
-          "radial_velocity_ref": "2009ApJ...705.1416R"
-        }
-      },
-      "id": "cns5-3449",
-      "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [
-        {
-          "field": "mass_solar",
-          "quality_flags": [
-            "2MASS Q=AAA B=111 C=000",
-            "MKs=9.1448+/-0.0317"
-          ],
-          "reference": "2019ApJ...871...63M",
-          "source_id": "mann-2019",
-          "source_record_id": "13564148+4342587",
-          "status": "empirical-relation",
-          "uncertainty": 0.0025,
-          "value": 0.1115
-        }
-      ],
-      "physicalSupplements": {
-        "adopted": {
-          "mass_solar": "mann-2019:13564148+4342587"
-        },
-        "cifuentes2020": {
-          "status": "no exact identifier match"
-        },
-        "identity": {
-          "cns5_id": "3449",
-          "gaia_dr2": "1502523188143833088",
-          "identity_method": "exact SIMBAD CNS5 identity",
-          "simbad_id": "LP  220-13",
-          "twomass": "13564148+4342587"
-        },
-        "mann": {
-          "absoluteKs": 9.1448,
-          "absoluteKsError": 0.0317,
-          "fields": [
-            "mass_solar"
-          ],
-          "ksErrorMag": 0.018,
-          "ksMag": 10.65,
-          "reasons": [
-            "Spectral type outside Mann 2015 K7-M7 calibration"
-          ],
-          "status": "adopted",
-          "twomass": "13564148+4342587"
-        }
-      },
-      "radialVelocity": {
-        "observation": {
-          "qualityFlags": [],
-          "reference": "2009ApJ...705.1416R",
-          "sourceId": "cns5",
-          "sourceRecordId": "3449",
-          "uncertaintyKms": 3.0,
-          "valueKms": -22.2
-        },
-        "status": "compiled-cns5"
-      },
-      "sharedPhysicalEnrichment": {
-        "metallicity_dex": {
-          "field": "metallicity_dex",
-          "identity": "LP 220-13",
-          "quantity": "photospheric [Fe/H]",
-          "reference": "2020ApJ...892...31B",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "LP 220-13:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 0.2
-        },
-        "temperature_k": {
-          "field": "temperature_k",
-          "identity": "LP 220-13",
-          "quantity": "spectroscopic effective temperature",
-          "reference": "2020ApJ...892...31B",
-          "scope": "catalogued stellar object",
-          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
-          "sourceRecordId": "LP 220-13:mesFe_h:1",
-          "status": "measured",
-          "uncertainty": null,
-          "value": 2750.0
-        }
-      },
-      "simbadId": "LP  220-13",
-      "sourceType": "Em*"
     },
     {
       "astrometry": {
@@ -477031,11 +477073,11 @@
     },
     {
       "astrometry": {
-        "astrometry_ref": "2007A&A...474..653V",
+        "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 6036117973770712448 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0578 mas)",
         "dec_deg": -33.06087134795095,
         "epoch": 1991.25,
-        "parallax_error_mas": 2.14,
-        "parallax_mas": 43.66999816894531,
+        "parallax_error_mas": 0.2647,
+        "parallax_mas": 40.1733,
         "pm_dec_error_masyr": 2.0899999141693115,
         "pm_dec_masyr": -68.21,
         "pm_ra_cosdec_masyr": -241.02,
@@ -477052,11 +477094,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "derived",
+        "luminosity_solar": "unknown",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
-        "radius_solar": "empirical-relation",
+        "radius_solar": "unknown",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": null,
@@ -477076,33 +477118,19 @@
           "field": "mass_solar",
           "quality_flags": [
             "2MASS Q=AAA B=111 C=000",
-            "MKs=4.7579+/-0.1075"
+            "MKs=4.5767+/-0.0207"
           ],
           "reference": "2019ApJ...871...63M",
           "source_id": "mann-2019",
           "source_record_id": "16042317-3303396",
           "status": "empirical-relation",
-          "uncertainty": 0.0198,
-          "value": 0.6321
-        },
-        {
-          "field": "radius_solar",
-          "quality_flags": [
-            "2MASS Q=AAA B=111 C=000",
-            "MKs=4.7579+/-0.1075"
-          ],
-          "reference": "2015ApJ...804...64M",
-          "source_id": "mann-2015",
-          "source_record_id": "16042317-3303396",
-          "status": "empirical-relation",
-          "uncertainty": 0.0281,
-          "value": 0.657
+          "uncertainty": 0.0135,
+          "value": 0.6578
         }
       ],
       "physicalSupplements": {
         "adopted": {
-          "mass_solar": "mann-2019:16042317-3303396",
-          "radius_solar": "mann-2015:16042317-3303396"
+          "mass_solar": "mann-2019:16042317-3303396"
         },
         "cifuentes2020": {
           "status": "no exact identifier match"
@@ -477115,15 +477143,16 @@
           "twomass": "16042317-3303396"
         },
         "mann": {
-          "absoluteKs": 4.7579,
-          "absoluteKsError": 0.1075,
+          "absoluteKs": 4.5767,
+          "absoluteKsError": 0.0207,
           "fields": [
-            "mass_solar",
-            "radius_solar"
+            "mass_solar"
           ],
           "ksErrorMag": 0.015,
           "ksMag": 6.557,
-          "reasons": [],
+          "reasons": [
+            "M_Ks outside Mann 2015 range 4.6-9.8"
+          ],
           "status": "adopted",
           "twomass": "16042317-3303396"
         }
@@ -477131,17 +477160,21 @@
       "radialVelocity": {
         "status": "unknown"
       },
-      "sharedPhysicalEnrichment": {
-        "luminosity_solar": {
-          "field": "luminosity_solar",
-          "inputs": {
-            "radius_solar": 0.657,
-            "temperature_k": 3995.0
-          },
-          "reference": "Stefan-Boltzmann scaling",
-          "status": "derived",
-          "value": 0.09905869084
+      "reviewedDistance": {
+        "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+        "decidedOn": "2026-12-22",
+        "kind": "gaia-dr4",
+        "name": "CD-32 11389",
+        "parallaxErrorMas": 0.2647,
+        "parallaxMas": 40.1733,
+        "reference": "Gaia DR4 6036117973770712448 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0578 mas)",
+        "replaces": {
+          "parallaxErrorMas": 2.14,
+          "parallaxMas": 43.66999816894531
         },
+        "starId": "cns5-3950"
+      },
+      "sharedPhysicalEnrichment": {
         "temperature_k": {
           "field": "temperature_k",
           "identity": "CD-32 11389",
@@ -477156,7 +477189,17 @@
         }
       },
       "simbadId": "CD-32 11389",
-      "sourceType": "PM*"
+      "sourceType": "PM*",
+      "withheldSourceValues": {
+        "luminosity_solar": {
+          "reason": "Value at the replaced parallax; no source reaches the reviewed distance",
+          "value": 0.09905869084
+        },
+        "radius_solar": {
+          "reason": "Value at the replaced parallax; no source reaches the reviewed distance",
+          "value": 0.657
+        }
+      }
     },
     {
       "astrometry": {
@@ -505477,11 +505520,11 @@
     },
     {
       "astrometry": {
-        "astrometry_ref": "2020yCat.1350....0G",
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2215027510585500672 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0578 mas)",
         "dec_deg": 69.65975436632556,
         "epoch": 2016.0,
-        "parallax_error_mas": 0.86927104,
-        "parallax_mas": 43.00373082227932,
+        "parallax_error_mas": 0.4899,
+        "parallax_mas": 45.2889,
         "pm_dec_error_masyr": 1.2072906494140625,
         "pm_dec_masyr": -117.00793182734826,
         "pm_ra_cosdec_masyr": 254.87626328558486,
@@ -505522,6 +505565,20 @@
       },
       "radialVelocity": {
         "status": "unknown"
+      },
+      "reviewedDistance": {
+        "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+        "decidedOn": "2026-12-22",
+        "kind": "gaia-dr4",
+        "name": "2MASS J23140244+6939368",
+        "parallaxErrorMas": 0.4899,
+        "parallaxMas": 45.2889,
+        "reference": "Gaia DR4 2215027510585500672 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0578 mas)",
+        "replaces": {
+          "parallaxErrorMas": 0.86927104,
+          "parallaxMas": 43.00373082227932
+        },
+        "starId": "cns5-5720"
       },
       "sharedPhysicalEnrichment": {
         "temperature_k": {
@@ -535171,11 +535228,11 @@
     },
     {
       "astrometry": {
-        "astrometry_ref": "2020yCat.1350....0G",
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2499091523644792832 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0637 mas)",
         "dec_deg": 0.939119358580998,
         "epoch": 2016.0,
-        "parallax_error_mas": 0.3788176,
-        "parallax_mas": 42.376747371337764,
+        "parallax_error_mas": 0.1374,
+        "parallax_mas": 38.7292,
         "pm_dec_error_masyr": 0.31872251629829407,
         "pm_dec_masyr": -109.8279981742682,
         "pm_ra_cosdec_masyr": -166.37811063333058,
@@ -535207,14 +535264,14 @@
           "field": "mass_solar",
           "quality_flags": [
             "2MASS Q=AAA B=111 C=000",
-            "MKs=10.0987+/-0.0272"
+            "MKs=9.9032+/-0.0205"
           ],
           "reference": "2019ApJ...871...63M",
           "source_id": "mann-2019",
           "source_record_id": "02522628+0056223",
           "status": "empirical-relation",
           "uncertainty": 0.0018,
-          "value": 0.0853
+          "value": 0.0892
         }
       ],
       "physicalSupplements": {
@@ -535232,8 +535289,8 @@
           "twomass": "02522628+0056223"
         },
         "mann": {
-          "absoluteKs": 10.0987,
-          "absoluteKsError": 0.0272,
+          "absoluteKs": 9.9032,
+          "absoluteKsError": 0.0205,
           "fields": [
             "mass_solar"
           ],
@@ -535256,6 +535313,20 @@
           "valueKms": 13.0
         },
         "status": "compiled-cns5"
+      },
+      "reviewedDistance": {
+        "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+        "decidedOn": "2026-12-22",
+        "kind": "gaia-dr4",
+        "name": "TVLM 832-10443",
+        "parallaxErrorMas": 0.1374,
+        "parallaxMas": 38.7292,
+        "reference": "Gaia DR4 2499091523644792832 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0637 mas)",
+        "replaces": {
+          "parallaxErrorMas": 0.3788176,
+          "parallaxMas": 42.376747371337764
+        },
+        "starId": "cns5-0721"
       },
       "sharedPhysicalEnrichment": {
         "temperature_k": {

@@ -6098,16 +6098,8 @@
       "value_solar": 1.3188322,
       "source": "gaia-dr3-flame"
     },
-    "hd-36351a": {
-      "value_solar": 7.019632,
-      "source": "gaia-dr3-flame"
-    },
     "hd-4294a": {
       "value_solar": 1.9008015,
-      "source": "gaia-dr3-flame"
-    },
-    "hd-44472a": {
-      "value_solar": 2.9396534,
       "source": "gaia-dr3-flame"
     },
     "hd-45572a": {
@@ -6645,6 +6637,11 @@
       "value_solar": 1.67,
       "source": "allende-prieto-1999"
     },
+    "hip-102771": {
+      "value_solar": 15.4,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
+    },
     "hip-102805": {
       "value_solar": 1.21,
       "source": "allende-prieto-1999"
@@ -7139,6 +7136,11 @@
     "hip-106103": {
       "value_solar": 1.68,
       "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
+    "hip-106171": {
+      "value_solar": 3.03,
+      "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
     "hip-106227": {
@@ -7662,6 +7664,11 @@
     "hip-109509": {
       "value_solar": 1.59,
       "source": "allende-prieto-1999"
+    },
+    "hip-109556": {
+      "value_solar": 32.4,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
     },
     "hip-109577": {
       "value_solar": 1.25,
@@ -8362,6 +8369,11 @@
     },
     "hip-113593": {
       "value_solar": 1.5,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
+    "hip-113610": {
+      "value_solar": 2.52,
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
@@ -9219,11 +9231,6 @@
       "source": "tetzlaff-2011",
       "fills_blank": true
     },
-    "hip-12720": {
-      "value_solar": 2.02,
-      "source": "gaia-dr4-spectroscopic",
-      "fills_blank": true
-    },
     "hip-12744": {
       "value_solar": 2.11,
       "source": "gaia-dr4-photometric",
@@ -9276,11 +9283,6 @@
     "hip-1302": {
       "value_solar": 2.17,
       "source": "allende-prieto-1999"
-    },
-    "hip-13036": {
-      "value_solar": 5.57,
-      "source": "gaia-dr4-spectroscopic",
-      "fills_blank": true
     },
     "hip-13061": {
       "value_solar": 1.39,
@@ -10492,6 +10494,11 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hip-19673": {
+      "value_solar": 1.42,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-19719": {
       "value_solar": 1.54,
       "source": "gaia-dr4-photometric",
@@ -10780,11 +10787,6 @@
       "value_solar": 1.58,
       "source": "allende-prieto-1999"
     },
-    "hip-21139": {
-      "value_solar": 3.67,
-      "source": "gaia-dr4-spectroscopic",
-      "fills_blank": true
-    },
     "hip-21152": {
       "value_solar": 1.37,
       "source": "allende-prieto-1999"
@@ -10812,8 +10814,8 @@
       "source": "allende-prieto-1999"
     },
     "hip-21428": {
-      "value_solar": 4.0,
-      "source": "hohle-2010",
+      "value_solar": 4.4,
+      "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
     "hip-21444": {
@@ -10967,11 +10969,6 @@
     "hip-22449": {
       "value_solar": 1.24,
       "source": "allende-prieto-1999"
-    },
-    "hip-22453": {
-      "value_solar": 1.85,
-      "source": "gaia-dr4-spectroscopic",
-      "fills_blank": true
     },
     "hip-22488": {
       "value_solar": 1.56,
@@ -12755,11 +12752,6 @@
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
-    "hip-3175": {
-      "value_solar": 2.24,
-      "source": "gaia-dr4-spectroscopic",
-      "fills_blank": true
-    },
     "hip-31758": {
       "value_solar": 2.89,
       "source": "gaia-dr4-photometric",
@@ -13268,6 +13260,11 @@
       "source": "tetzlaff-2011",
       "fills_blank": true
     },
+    "hip-33878": {
+      "value_solar": 1.6,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-33914": {
       "value_solar": 2.16,
       "source": "gaia-dr4-spectroscopic",
@@ -13456,6 +13453,11 @@
     "hip-34954": {
       "value_solar": 8.8,
       "source": "tetzlaff-2011",
+      "fills_blank": true
+    },
+    "hip-34975": {
+      "value_solar": 1.33,
+      "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
     "hip-34981": {
@@ -13699,6 +13701,11 @@
     "hip-36123": {
       "value_solar": 2.07,
       "source": "allende-prieto-1999"
+    },
+    "hip-36141": {
+      "value_solar": 4.98,
+      "source": "gaia-dr4-photometric",
+      "fills_blank": true
     },
     "hip-36143": {
       "value_solar": 7.9,
@@ -13968,6 +13975,11 @@
       "source": "tetzlaff-2011",
       "fills_blank": true
     },
+    "hip-37375": {
+      "value_solar": 2.08,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-37379": {
       "value_solar": 1.86,
       "source": "gaia-dr4-spectroscopic",
@@ -14114,6 +14126,11 @@
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
+    "hip-38070": {
+      "value_solar": 15.5,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
+    },
     "hip-38089": {
       "value_solar": 1.27,
       "source": "allende-prieto-1999"
@@ -14243,6 +14260,11 @@
       "source": "tetzlaff-2011",
       "fills_blank": true
     },
+    "hip-38518": {
+      "value_solar": 15.5,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
+    },
     "hip-38538": {
       "value_solar": 2.3,
       "source": "allende-prieto-1999"
@@ -14250,11 +14272,6 @@
     "hip-38593": {
       "value_solar": 7.6,
       "source": "tetzlaff-2011",
-      "fills_blank": true
-    },
-    "hip-38623": {
-      "value_solar": 1.61,
-      "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
     "hip-38639": {
@@ -14801,8 +14818,9 @@
       "source": "allende-prieto-1999"
     },
     "hip-41574": {
-      "value_solar": 1.84,
-      "source": "allende-prieto-1999"
+      "value_solar": 1.24,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
     },
     "hip-41578": {
       "value_solar": 1.97,
@@ -15921,6 +15939,11 @@
       "value_solar": 1.96,
       "source": "allende-prieto-1999"
     },
+    "hip-47189": {
+      "value_solar": 4.98,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-47204": {
       "value_solar": 1.76,
       "source": "david-2015",
@@ -16089,6 +16112,16 @@
     "hip-48356": {
       "value_solar": 3.05,
       "source": "allende-prieto-1999"
+    },
+    "hip-48396": {
+      "value_solar": 1.47,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
+    "hip-4844": {
+      "value_solar": 3.02,
+      "source": "gaia-dr4-photometric",
+      "fills_blank": true
     },
     "hip-48455": {
       "value_solar": 1.31,
@@ -16287,6 +16320,11 @@
       "value_solar": 2.85,
       "source": "allende-prieto-1999"
     },
+    "hip-49645": {
+      "value_solar": 2.0,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-49688": {
       "value_solar": 4.0,
       "source": "gaia-dr4-spectroscopic",
@@ -16323,6 +16361,11 @@
     "hip-49893": {
       "value_solar": 1.98,
       "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
+    "hip-49934": {
+      "value_solar": 10.1,
+      "source": "tetzlaff-2011",
       "fills_blank": true
     },
     "hip-50013": {
@@ -17891,6 +17934,11 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hip-60418": {
+      "value_solar": 1.09,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-60454": {
       "value_solar": 2.03,
       "source": "gaia-dr4-photometric",
@@ -17899,6 +17947,11 @@
     "hip-60467": {
       "value_solar": 2.414558,
       "source": "gaia-dr3-flame"
+    },
+    "hip-60468": {
+      "value_solar": 1.43,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
     },
     "hip-60514": {
       "value_solar": 2.44,
@@ -18478,6 +18531,11 @@
     "hip-64906": {
       "value_solar": 2.66,
       "source": "allende-prieto-1999"
+    },
+    "hip-6492": {
+      "value_solar": 1.75,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
     },
     "hip-64927": {
       "value_solar": 2.03,
@@ -19079,6 +19137,11 @@
       "value_solar": 1.19,
       "source": "allende-prieto-1999"
     },
+    "hip-69462": {
+      "value_solar": 4.5,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-695": {
       "value_solar": 4.26,
       "source": "hohle-2010",
@@ -19143,11 +19206,6 @@
     "hip-69735": {
       "value_solar": 1.44,
       "source": "allende-prieto-1999"
-    },
-    "hip-69747": {
-      "value_solar": 2.84,
-      "source": "gaia-dr4-photometric",
-      "fills_blank": true
     },
     "hip-69763": {
       "value_solar": 9.7,
@@ -19422,6 +19480,11 @@
     "hip-7147": {
       "value_solar": 4.01,
       "source": "gaia-dr4-photometric",
+      "fills_blank": true
+    },
+    "hip-71494": {
+      "value_solar": 1.82,
+      "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
     "hip-71530": {
@@ -20486,6 +20549,11 @@
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
+    "hip-77817": {
+      "value_solar": 1.43,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-77835": {
       "value_solar": 1.84,
       "source": "allende-prieto-1999"
@@ -21018,8 +21086,8 @@
       "source": "allende-prieto-1999"
     },
     "hip-80809": {
-      "value_solar": 2.2,
-      "source": "zorec-2012",
+      "value_solar": 2.35,
+      "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
     "hip-80815": {
@@ -22534,6 +22602,11 @@
       "source": "hohle-2010",
       "fills_blank": true
     },
+    "hip-8993": {
+      "value_solar": 2.5,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hip-89935": {
       "value_solar": 2.29,
       "source": "allende-prieto-1999"
@@ -23054,7 +23127,8 @@
     },
     "hip-92609": {
       "value_solar": 12.5,
-      "source": "tetzlaff-2011"
+      "source": "tetzlaff-2011",
+      "fills_blank": true
     },
     "hip-92635": {
       "value_solar": 2.23,
@@ -23466,8 +23540,9 @@
       "source": "allende-prieto-1999"
     },
     "hip-94833": {
-      "value_solar": 2.09,
-      "source": "allende-prieto-1999"
+      "value_solar": 2.56,
+      "source": "david-2015",
+      "fills_blank": true
     },
     "hip-94834": {
       "value_solar": 2.63,
@@ -23591,11 +23666,6 @@
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
-    "hip-95369": {
-      "value_solar": 1.12,
-      "source": "gaia-dr4-spectroscopic",
-      "fills_blank": true
-    },
     "hip-95408": {
       "value_solar": 7.9,
       "source": "tetzlaff-2011",
@@ -23646,6 +23716,11 @@
     "hip-9564": {
       "value_solar": 2.24,
       "source": "allende-prieto-1999"
+    },
+    "hip-95673": {
+      "value_solar": 10.1,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
     },
     "hip-95690": {
       "value_solar": 1.96,

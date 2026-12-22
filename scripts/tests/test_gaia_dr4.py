@@ -150,6 +150,16 @@ class GaiaDr4Tests(unittest.TestCase):
             self.assertAlmostEqual(float(after[key]), expected, places=2)
         self.assertEqual(previous["parallax_mas"], item["replaced_parallax_mas"])
 
+    def test_larger_changes_keep_pairs_together(self):
+        verdicts = json.loads((ROOT / "catalog-work/gaia-dr4/large-changes-20261222.json").read_text())["objects"]
+        held = {identifier for identifier, item in verdicts.items() if item["verdict"] == "hold"}
+        self.assertFalse([identifier for identifier in held if gaia_dr4.larger_change(identifier)])
+        row = catalog_row("naked-eye-stars", "tau-scl-a")
+        self.assertAlmostEqual(math.hypot(*(float(row[key]) for key in ("x_pc", "y_pc", "z_pc"))), 1000 / gaia_dr4.larger_change(row["id"])["parallaxMas"], places=3)
+        pool = {star["id"]: star for star in json.loads((ROOT / "src/data/stellar-companions.json").read_text())["stars"]}
+        distances = [math.hypot(*(pool[key][axis] for axis in ("x_pc", "y_pc", "z_pc"))) for key in ("tau-scl-a", "orb6-01361-2954-a-b-b")]
+        self.assertAlmostEqual(*distances, places=2)
+
     def test_bulk_refresh_is_idempotent_and_rejects_drift(self):
         after, item, _ = self.bulk_row(lambda item: item["parallax_mas"])
         again = dict(after)

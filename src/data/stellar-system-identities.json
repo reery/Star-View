@@ -19720,20 +19720,6 @@
       ]
     },
     {
-      "id": "spectroscopic-hip-105017",
-      "name": "HD 202710",
-      "components": [
-        {
-          "starId": "hip-105017",
-          "label": "A"
-        },
-        {
-          "starId": "hip-105017-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "spectroscopic-hip-69122",
       "name": "V883 Cen",
       "components": [
@@ -19841,6 +19827,20 @@
         },
         {
           "starId": "hip-17587-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "spectroscopic-hip-105017",
+      "name": "HD 202710",
+      "components": [
+        {
+          "starId": "hip-105017",
+          "label": "A"
+        },
+        {
+          "starId": "hip-105017-component-b",
           "label": "B"
         }
       ]
@@ -20098,20 +20098,6 @@
       ]
     },
     {
-      "id": "spectroscopic-hip-65970",
-      "name": "V659 Cen",
-      "components": [
-        {
-          "starId": "hip-65970",
-          "label": "A"
-        },
-        {
-          "starId": "hip-65970-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "spectroscopic-hip-97634",
       "name": "V380 Cyg",
       "components": [
@@ -20126,29 +20112,15 @@
       ]
     },
     {
-      "id": "spectroscopic-hip-32067",
-      "name": "HD 48099",
+      "id": "spectroscopic-hip-65970",
+      "name": "V659 Cen",
       "components": [
         {
-          "starId": "hip-32067",
+          "starId": "hip-65970",
           "label": "A"
         },
         {
-          "starId": "hip-32067-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
-      "id": "spectroscopic-hip-1415",
-      "name": "AO Cas",
-      "components": [
-        {
-          "starId": "hip-1415",
-          "label": "A"
-        },
-        {
-          "starId": "hip-1415-component-b",
+          "starId": "hip-65970-component-b",
           "label": "B"
         }
       ]
@@ -20168,6 +20140,20 @@
       ]
     },
     {
+      "id": "spectroscopic-hip-32067",
+      "name": "HD 48099",
+      "components": [
+        {
+          "starId": "hip-32067",
+          "label": "A"
+        },
+        {
+          "starId": "hip-32067-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "spectroscopic-hip-30541",
       "name": "T Mon",
       "components": [
@@ -20177,6 +20163,20 @@
         },
         {
           "starId": "hip-30541-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "spectroscopic-hip-1415",
+      "name": "AO Cas",
+      "components": [
+        {
+          "starId": "hip-1415",
+          "label": "A"
+        },
+        {
+          "starId": "hip-1415-component-b",
           "label": "B"
         }
       ]
@@ -20210,6 +20210,20 @@
       ]
     },
     {
+      "id": "spectroscopic-hip-117957",
+      "name": "V373 Cas",
+      "components": [
+        {
+          "starId": "hip-117957",
+          "label": "A"
+        },
+        {
+          "starId": "hip-117957-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "spectroscopic-hip-33210",
       "name": "HD 50820",
       "components": [
@@ -20233,20 +20247,6 @@
         },
         {
           "starId": "hip-56961-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
-      "id": "spectroscopic-hip-117957",
-      "name": "V373 Cas",
-      "components": [
-        {
-          "starId": "hip-117957",
-          "label": "A"
-        },
-        {
-          "starId": "hip-117957-component-b",
           "label": "B"
         }
       ]

@@ -714,11 +714,11 @@
   },
   "physicalCoverage": {
     "temperature_k": 721,
-    "mass_solar": 350,
+    "mass_solar": 349,
     "luminosity_solar": 612,
     "radius_solar": 613,
     "metallicity_dex": 484,
-    "age_gyr": 132
+    "age_gyr": 130
   },
   "sharedEnrichmentManifestSha256": "97c32eefd3475215a62a9472ecc626bd343f7b9a43ea7b1ebba1fe94021725cf",
   "objects": {
@@ -1451,12 +1451,20 @@
       "simbadId": "* gam Peg",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 146.2247,
-        "lowerPc": 135.6446,
-        "upperPc": 155.73048,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "2769202742740232960"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 127.13749920539063,
+        "parallaxSignalToNoise": 54.282263630089716,
+        "source": "Gaia DR4 2769202742740232960 (all_source_astrometry; corrected by tentative_parallax_bias -0.0639 mas)",
+        "sourceId": "* gam Peg",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 6.9474,
+            "errorMas": 0.4293,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 7.8655 +/- 0.1449 mas (Gaia DR4 2769202742740232960 (all_source_astrometry; corrected by tentative_parallax_bias -0.0639 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.85 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -10849,12 +10857,20 @@
       "simbadId": "HD  21291",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 949.0476,
-        "lowerPc": 860.4516,
-        "upperPc": 1092.7021,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "462250738616785152"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 1026.4832683227264,
+        "parallaxSignalToNoise": 22.814988290398123,
+        "source": "Gaia DR4 462250738616785152 (all_source_astrometry; corrected by tentative_parallax_bias -0.0553 mas)",
+        "sourceId": "HD  21291",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 1.0527,
+            "errorMas": 0.1311,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 0.9742 +/- 0.0427 mas (Gaia DR4 462250738616785152 (all_source_astrometry; corrected by tentative_parallax_bias -0.0553 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 1.41 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -12631,12 +12647,20 @@
       "simbadId": "* ksi Per",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 417.69293,
-        "lowerPc": 378.66763,
-        "upperPc": 475.8021,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "219375904303684224"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 326.1897772123822,
+        "parallaxSignalToNoise": 30.595808383233535,
+        "source": "Gaia DR4 219375904303684224 (all_source_astrometry; corrected by tentative_parallax_bias -0.0553 mas)",
+        "sourceId": "* ksi Per",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 2.4457,
+            "errorMas": 0.2616,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 3.0657 +/- 0.1002 mas (Gaia DR4 219375904303684224 (all_source_astrometry; corrected by tentative_parallax_bias -0.0553 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.86 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -19626,11 +19650,20 @@
       "simbadId": "* zet Tau",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "inverse SIMBAD compiled parallax",
-        "distancePc": 136.4256480218281,
-        "parallaxSignalToNoise": 8.939024390243903,
-        "source": "SIMBAD TAP snapshot 2026-10-01",
-        "sourceId": "* zet Tau"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 148.674566241953,
+        "parallaxSignalToNoise": 32.57191283292978,
+        "source": "Gaia DR4 3402918982515591168 (all_source_astrometry; corrected by tentative_parallax_bias -0.0538 mas)",
+        "sourceId": "* zet Tau",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 7.33,
+            "errorMas": 0.82,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 6.7261 +/- 0.2065 mas (Gaia DR4 3402918982515591168 (all_source_astrometry; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.71 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -22191,12 +22224,20 @@
       "simbadId": "* gam Col",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 324.96567,
-        "lowerPc": 313.62277,
-        "upperPc": 337.92462,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "2887631548188825600"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 294.62023451770665,
+        "parallaxSignalToNoise": 97.5344827586207,
+        "source": "Gaia DR4 2887631548188825600 (all_source_astrometry; corrected by tentative_parallax_bias -0.0563 mas)",
+        "sourceId": "* gam Col",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 3.0918,
+            "errorMas": 0.1241,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 3.3942 +/- 0.0348 mas (Gaia DR4 2887631548188825600 (all_source_astrometry; corrected by tentative_parallax_bias -0.0563 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 1.94 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -25737,12 +25778,20 @@
       "simbadId": "* iot CMa",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 1135.9376,
-        "lowerPc": 952.4791,
-        "upperPc": 1653.8856,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "2934094096385049728"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 852.0064752492119,
+        "parallaxSignalToNoise": 24.919320594479828,
+        "source": "Gaia DR4 2934094096385049728 (all_source_astrometry; corrected by tentative_parallax_bias -0.0558 mas)",
+        "sourceId": "* iot CMa",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 0.9453,
+            "errorMas": 0.1857,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 1.1737 +/- 0.0471 mas (Gaia DR4 2934094096385049728 (all_source_astrometry; corrected by tentative_parallax_bias -0.0558 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.61 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -31153,12 +31202,20 @@
       "simbadId": "* d Car",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 557.0812,
-        "lowerPc": 515.4562,
-        "upperPc": 614.6296,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5302503371669042688"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 456.20437956204375,
+        "parallaxSignalToNoise": 55.776081424936386,
+        "source": "Gaia DR4 5302503371669042688 (all_source_astrometry; corrected by tentative_parallax_bias -0.0538 mas)",
+        "sourceId": "* d Car",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 1.8023,
+            "errorMas": 0.1615,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.192 +/- 0.0393 mas (Gaia DR4 5302503371669042688 (all_source_astrometry; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.58 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -31437,12 +31494,20 @@
       "simbadId": "* alf Pyx",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 244.90195,
-        "lowerPc": 231.74992,
-        "upperPc": 260.29245,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5639188675501966464"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 259.0673575129534,
+        "parallaxSignalToNoise": 80.92243186582809,
+        "source": "Gaia DR4 5639188675501966464 (all_source_astrometry; corrected by tentative_parallax_bias -0.0514 mas)",
+        "sourceId": "* alf Pyx",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 4.1089,
+            "errorMas": 0.2147,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 3.86 +/- 0.0477 mas (Gaia DR4 5639188675501966464 (all_source_astrometry; corrected by tentative_parallax_bias -0.0514 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 1.01 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -34773,12 +34838,20 @@
       "simbadId": "* phi Vel",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 551.0094,
-        "lowerPc": 506.18082,
-        "upperPc": 602.911,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5308225539451195520"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 457.12196013896505,
+        "parallaxSignalToNoise": 48.61333333333334,
+        "source": "Gaia DR4 5308225539451195520 (all_source_astrometry; corrected by tentative_parallax_bias -0.0531 mas)",
+        "sourceId": "* phi Vel",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 1.903,
+            "errorMas": 0.183,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.1876 +/- 0.045 mas (Gaia DR4 5308225539451195520 (all_source_astrometry; corrected by tentative_parallax_bias -0.0531 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 1.16 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -34806,7 +34879,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 13860.483836548914,
+          "value": 9539.47657097335,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -34815,7 +34888,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 30.554981174605683,
+          "value": 25.348665352251565,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -34958,12 +35031,20 @@
       "simbadId": "* eta Leo",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 598.6782,
-        "lowerPc": 507.67303,
-        "upperPc": 725.73926,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "622052899598187392"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 472.09895194032674,
+        "parallaxSignalToNoise": 34.38636363636363,
+        "source": "Gaia DR4 622052899598187392 (all_source_astrometry; corrected by tentative_parallax_bias -0.0519 mas)",
+        "sourceId": "* eta Leo",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 1.7965,
+            "errorMas": 0.3051,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.1182 +/- 0.0616 mas (Gaia DR4 622052899598187392 (all_source_astrometry; corrected by tentative_parallax_bias -0.0519 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 2.64 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -34991,7 +35072,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 12047.092237774896,
+          "value": 7491.372969759047,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -35000,7 +35081,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 45.144905026612825,
+          "value": 35.59986374735126,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -36168,12 +36249,20 @@
       "simbadId": "* alf Ant",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 111.81766,
-        "lowerPc": 109.7965,
-        "upperPc": 114.022705,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5449188358930264704"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 117.87865571181027,
+        "parallaxSignalToNoise": 160.6685606060606,
+        "source": "Gaia DR4 5449188358930264704 (all_source_astrometry; corrected by tentative_parallax_bias -0.0598 mas)",
+        "sourceId": "* alf Ant",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 8.9069,
+            "errorMas": 0.1513,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 8.4833 +/- 0.0528 mas (Gaia DR4 5449188358930264704 (all_source_astrometry; corrected by tentative_parallax_bias -0.0598 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.87 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -36201,7 +36290,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 445.1508604715339,
+          "value": 494.71692341470174,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -36228,7 +36317,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 38.97101628520382,
+          "value": 41.083412149949226,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -36255,12 +36344,20 @@
       "simbadId": "* s Car",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 491.41403,
-        "lowerPc": 458.3535,
-        "upperPc": 519.53595,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5255378028454342272"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 464.0586570142466,
+        "parallaxSignalToNoise": 56.70789473684211,
+        "source": "Gaia DR4 5255378028454342272 (all_source_astrometry; corrected by tentative_parallax_bias -0.0560 mas)",
+        "sourceId": "* s Car",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 2.1111,
+            "errorMas": 0.1516,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.1549 +/- 0.038 mas (Gaia DR4 5255378028454342272 (all_source_astrometry; corrected by tentative_parallax_bias -0.0560 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 2.19 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -36288,7 +36385,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 5404.817893408695,
+          "value": 4819.829997402096,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -36297,7 +36394,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 54.060990255687145,
+          "value": 51.05159601347656,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -38940,12 +39037,20 @@
       "simbadId": "* lam Cen",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 120.7569,
-        "lowerPc": 117.14064,
-        "upperPc": 124.674706,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5333974693006467328"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 141.97487044793073,
+        "parallaxSignalToNoise": 48.811503811503805,
+        "source": "Gaia DR4 5333974693006467328 (all_source_astrometry; corrected by tentative_parallax_bias -0.0552 mas)",
+        "sourceId": "* lam Cen",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 8.277,
+            "errorMas": 0.2537,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 7.0435 +/- 0.1443 mas (Gaia DR4 5333974693006467328 (all_source_astrometry; corrected by tentative_parallax_bias -0.0552 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 1.97 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -38973,7 +39078,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 650.1996325897107,
+          "value": 898.7642118439096,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -38982,7 +39087,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 11.769201467315028,
+          "value": 13.837145981700816,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -40851,12 +40956,20 @@
       "simbadId": "* del Cru",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 142.68803,
-        "lowerPc": 129.1236,
-        "upperPc": 157.85907,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "6071060144089351808"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 103.09703492927544,
+        "parallaxSignalToNoise": 43.889592760180996,
+        "source": "Gaia DR4 6071060144089351808 (all_source_astrometry; corrected by tentative_parallax_bias -0.0541 mas)",
+        "sourceId": "* del Cru",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 7.1681,
+            "errorMas": 0.7145,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 9.6996 +/- 0.221 mas (Gaia DR4 6071060144089351808 (all_source_astrometry; corrected by tentative_parallax_bias -0.0541 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.93 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -58651,11 +58764,20 @@
       "simbadId": "* alf Ara",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "inverse SIMBAD compiled parallax",
-        "distancePc": 81.9672131147541,
-        "parallaxSignalToNoise": 14.352941176470587,
-        "source": "SIMBAD TAP snapshot 2026-10-01",
-        "sourceId": "* alf Ara"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 73.4635106742481,
+        "parallaxSignalToNoise": 42.45851528384279,
+        "source": "Gaia DR4 5949437149987478016 (all_source_astrometry; corrected by tentative_parallax_bias -0.0567 mas)",
+        "sourceId": "* alf Ara",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 12.2,
+            "errorMas": 0.85,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 13.6122 +/- 0.3206 mas (Gaia DR4 5949437149987478016 (all_source_astrometry; corrected by tentative_parallax_bias -0.0567 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 1.55 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -63618,12 +63740,20 @@
       "simbadId": "V* R Sct",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 391.31018,
-        "lowerPc": 375.9947,
-        "upperPc": 410.4214,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "4253353396643672448"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 369.9319325244155,
+        "parallaxSignalToNoise": 60.20489977728285,
+        "source": "Gaia DR4 4253353396643672448 (all_source_astrometry; corrected by tentative_parallax_bias -0.0455 mas)",
+        "sourceId": "V* R Sct",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 2.5351,
+            "errorMas": 0.0871,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.7032 +/- 0.0449 mas (Gaia DR4 4253353396643672448 (all_source_astrometry; corrected by tentative_parallax_bias -0.0455 mas)), adopted 2026-12-22 (larger distance change; differs from Hipparcos 2007 by 4.06 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -63651,7 +63781,7 @@
         },
         {
           "field": "luminosity_solar",
-          "value": 2178.470695559085,
+          "value": 1946.94226085435,
           "uncertainty": null,
           "status": "model-derived",
           "source": "McDonald et al. 2012 SED rescaled to adopted distance",
@@ -63678,7 +63808,7 @@
         },
         {
           "field": "radius_solar",
-          "value": 84.09914776426189,
+          "value": 79.50460234918953,
           "status": "derived",
           "source": "Stefan-Boltzmann scaling"
         },
@@ -63824,12 +63954,20 @@
       "simbadId": "* lam Pav",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 341.3685,
-        "lowerPc": 320.93088,
-        "upperPc": 363.68402,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "6631708338599353856"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 375.911585595068,
+        "parallaxSignalToNoise": 49.81647940074906,
+        "source": "Gaia DR4 6631708338599353856 (all_source_astrometry; corrected by tentative_parallax_bias -0.0571 mas)",
+        "sourceId": "* lam Pav",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 2.9726,
+            "errorMas": 0.1811,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.6602 +/- 0.0534 mas (Gaia DR4 6631708338599353856 (all_source_astrometry; corrected by tentative_parallax_bias -0.0571 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 2.02 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -63939,6 +64077,18 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "withheldSourceValues": {
+        "mass_solar": {
+          "value": 12.5,
+          "reference": "2011MNRAS.410..190T",
+          "reason": "Model value at the Hipparcos distance (2.28 mas), which differs by over 10 percent from the adopted Gaia DR4 parallax"
+        },
+        "age_gyr": {
+          "value": 0.0158,
+          "reference": "2011MNRAS.410..190T",
+          "reason": "Model value at the Hipparcos distance (2.28 mas), which differs by over 10 percent from the adopted Gaia DR4 parallax"
+        }
       }
     },
     "hip-92791": {
@@ -64029,12 +64179,20 @@
       "simbadId": "HD 175156",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 567.864,
-        "lowerPc": 519.3809,
-        "upperPc": 610.0343,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "4100872505552406784"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 477.9657776503202,
+        "parallaxSignalToNoise": 47.4421768707483,
+        "source": "Gaia DR4 4100872505552406784 (all_source_astrometry; corrected by tentative_parallax_bias -0.0485 mas)",
+        "sourceId": "HD 175156",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 1.7668,
+            "errorMas": 0.1256,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 2.0922 +/- 0.0441 mas (Gaia DR4 4100872505552406784 (all_source_astrometry; corrected by tentative_parallax_bias -0.0485 mas)), adopted 2026-12-22 (larger distance change; agrees with Hipparcos 2007 within 0.97 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -64138,6 +64296,13 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "withheldSourceValues": {
+        "age_gyr": {
+          "value": 0.0251,
+          "reference": "2011MNRAS.410..190T",
+          "reason": "Model value at the Hipparcos distance (2.33 mas), which differs by over 10 percent from the adopted Gaia DR4 parallax"
+        }
       }
     },
     "hip-92855": {
@@ -68286,12 +68451,20 @@
       "simbadId": "* tet01 Sgr",
       "visualMagnitudeSource": "SIMBAD compiled Johnson V",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 208.33723,
-        "lowerPc": 195.01486,
-        "upperPc": 221.91817,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "6698248823807700992"
+        "method": "inverse Gaia DR4 parallax",
+        "distancePc": 180.38494146508648,
+        "parallaxSignalToNoise": 101.3473491773309,
+        "source": "Gaia DR4 6698248823807700992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0526 mas)",
+        "sourceId": "* tet01 Sgr",
+        "parallaxReview": {
+          "replaced": {
+            "parallaxMas": 4.8622,
+            "errorMas": 0.3488,
+            "bibcode": null
+          },
+          "reason": "Reviewed Gaia DR4 parallax 5.5437 +/- 0.0547 mas (Gaia DR4 6698248823807700992 (all_source_astrometry; corrected by tentative_parallax_bias -0.0526 mas)), adopted 2026-12-22 (larger distance change; differs from Hipparcos 2007 by 3.44 sigma)",
+          "adoptionSha256": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f"
+        }
       },
       "radialVelocity": {
         "status": "simbad-compiled",

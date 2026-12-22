@@ -64,19 +64,19 @@
       "magnitude_v": 3.68,
       "bayer": "α",
       "object": {
-        "x_pc": -63.09260392,
-        "y_pc": -235.351152724,
-        "z_pc": 24.619572721,
-        "vx_kms": -23.025187,
-        "vy_kms": -10.23906,
-        "vz_kms": -4.691137,
+        "x_pc": -66.741951937,
+        "y_pc": -248.964131252,
+        "z_pc": 26.043596827,
+        "vx_kms": -24.129001,
+        "vy_kms": -9.980842,
+        "vz_kms": -5.051442,
         "temperature_k": 23400.0,
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
         "metallicity_dex": 0.01,
         "age_gyr": null,
-        "absolute_mag": -3.264961,
+        "absolute_mag": -3.387063,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-42828",
@@ -84,15 +84,15 @@
         "constellation": "Pyxis",
         "spectral_type": "B1.5III",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 42828; Stellarium Pyx). SIMBAD identity * alf Pyx; SIMBAD compiled Johnson V=3.68; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2012A&A...539A.143N). Reviewed hot-star temperature: 2024A&A...687A.228D, * alf Pyx mesFe_h record 1, 23400 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+        "notes": "Western constellation line-figure star (HIP 42828; Stellarium Pyx). SIMBAD identity * alf Pyx; SIMBAD compiled Johnson V=3.68; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2012A&A...539A.143N). Reviewed hot-star temperature: 2024A&A...687A.228D, * alf Pyx mesFe_h record 1, 23400 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review. Parallax: reviewed Gaia DR4 value, replacing 4.1089 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 42828"
         ],
         "raw_astrometry": {
           "ra_deg": 130.8980726264225,
           "dec_deg": -33.18638327946639,
-          "parallax_mas": 4.1089,
-          "parallax_error_mas": 0.2147,
+          "parallax_mas": 3.86,
+          "parallax_error_mas": 0.0477,
           "pm_ra_cosdec_masyr": -14.613,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 10.012,
@@ -100,7 +100,7 @@
           "radial_velocity_kms": 15.3,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5639188675501966464 (all_source_astrometry; corrected by tentative_parallax_bias -0.0514 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "stellar_observations": {
@@ -558,7 +558,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6"
+      "sha256": "f3d792592b48477b9b7232fb3b8b60a64fb7be1773722eb79cfe43e24869b7e8"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

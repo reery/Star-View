@@ -77656,7 +77656,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 6.11,
-        "distancePc": 166.270030002,
+        "distancePc": 131.547791315,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "blendedCatalogRow": {
@@ -77664,8 +77664,8 @@
         "separationArcsec": 0.0187,
         "deltaV": -6.11,
         "withheld": {
-          "luminosity_solar": 104.7091211,
-          "radius_solar": 3.357906385,
+          "luminosity_solar": 65.542603,
+          "radius_solar": 2.656673415,
           "temperature_k": 10076.0
         }
       }
@@ -160731,95 +160731,6 @@
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
-    "hip-105017": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "K0III+A7V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "temperature_k": 5100.0,
-        "luminosity_solar": 283.7022289,
-        "radius_solar": 21.57464541,
-        "metallicity_dex": 0.0954047,
-        "absolute_mag": -1.080691
-      },
-      "unresolvedPhotometry": {
-        "magnitude_v": 6.37,
-        "error_mag": null,
-        "scope": "HD 202710 catalog source; unresolved component contributions",
-        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
-        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+202710",
-        "sourceStarId": "hip-105017",
-        "sourceAbsoluteMagnitude": -1.080691,
-        "sourceDistancePc": 309.127930011,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.37 (2000A&A...355L..27H). SIMBAD identity HD 202710; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R; temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
-        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
-      },
-      "spectralSubtypes": {
-        "spectralType": "K0III",
-        "labels": [
-          "Giant"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Red giant",
-          "sourceStarId": "hip-105017",
-          "rule": "the one component whose own spectrum fits the class",
-          "evidence": "K0III"
-        },
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-105017",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-105017-0"
-        }
-      ]
-    },
-    "hip-105017-component-b": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "K0III+A7V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "temperature_k": 5100.0,
-        "luminosity_solar": 283.7022289,
-        "radius_solar": 21.57464541,
-        "metallicity_dex": 0.0954047,
-        "absolute_mag": -1.080691
-      },
-      "temperature_k": {
-        "field": "temperature_k",
-        "value": 7760,
-        "status": "estimated",
-        "reference": "Pecaut-Mamajek 2022.04.16",
-        "spectralType": "A7V"
-      },
-      "spectralSubtypes": {
-        "spectralType": "A7V",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-105017",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-105017-0"
-        }
-      ],
-      "systemLight": {
-        "mapStarId": "hip-105017",
-        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
-      }
-    },
     "hip-69122": {
       "membership": {
         "source": "frozen SIMBAD composite spectral classification",
@@ -161396,6 +161307,95 @@
       },
       "systemLight": {
         "mapStarId": "hip-17587",
+        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
+    },
+    "hip-105017": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "K0III+A7V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "temperature_k": 5100.0,
+        "luminosity_solar": 354.3065116,
+        "radius_solar": 24.11025811,
+        "metallicity_dex": 0.0954047,
+        "absolute_mag": -1.321982
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 6.37,
+        "error_mag": null,
+        "scope": "HD 202710 catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+202710",
+        "sourceStarId": "hip-105017",
+        "sourceAbsoluteMagnitude": -1.321982,
+        "sourceDistancePc": 345.458942217,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.37 (2000A&A...355L..27H). SIMBAD identity HD 202710; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R; temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 3.2137 mas; distance-dependent values scaled with it.",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "spectralSubtypes": {
+        "spectralType": "K0III",
+        "labels": [
+          "Giant"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Red giant",
+          "sourceStarId": "hip-105017",
+          "rule": "the one component whose own spectrum fits the class",
+          "evidence": "K0III"
+        },
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-105017",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-105017-0"
+        }
+      ]
+    },
+    "hip-105017-component-b": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "K0III+A7V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "temperature_k": 5100.0,
+        "luminosity_solar": 354.3065116,
+        "radius_solar": 24.11025811,
+        "metallicity_dex": 0.0954047,
+        "absolute_mag": -1.321982
+      },
+      "temperature_k": {
+        "field": "temperature_k",
+        "value": 7760,
+        "status": "estimated",
+        "reference": "Pecaut-Mamajek 2022.04.16",
+        "spectralType": "A7V"
+      },
+      "spectralSubtypes": {
+        "spectralType": "A7V",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-105017",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-105017-0"
+        }
+      ],
+      "systemLight": {
+        "mapStarId": "hip-105017",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
@@ -162718,7 +162718,7 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 30570.0,
-        "absolute_mag": -4.640303
+        "absolute_mag": -4.463435
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.542,
@@ -162727,9 +162727,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A++14+Cep",
         "sourceStarId": "hip-108772",
-        "sourceAbsoluteMagnitude": -4.640303,
-        "sourceDistancePc": 1087.578500017,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.542 (2000A&A...355L..27H). SIMBAD identity *  14 Cep; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2009A&A...501..297Z).",
+        "sourceAbsoluteMagnitude": -4.463435,
+        "sourceDistancePc": 1002.506265681,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.542 (2000A&A...355L..27H). SIMBAD identity *  14 Cep; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2009A&A...501..297Z). Parallax: reviewed Gaia DR4 value, replacing 0.907 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralSubtypes": {
@@ -162763,7 +162763,7 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 30570.0,
-        "absolute_mag": -4.640303
+        "absolute_mag": -4.463435
       },
       "spectralSubtypes": {
         "spectralType": "B1:V:",
@@ -162791,80 +162791,6 @@
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
-    "hip-65970": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "F6/7Ib+B6V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "temperature_k": 6089.0,
-        "luminosity_solar": 2664.323826,
-        "radius_solar": 46.3825051,
-        "metallicity_dex": -0.07,
-        "absolute_mag": -3.735346
-      },
-      "unresolvedPhotometry": {
-        "magnitude_v": 6.49,
-        "error_mag": null,
-        "scope": "V659 Cen catalog source; unresolved component contributions",
-        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
-        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+V659+Cen",
-        "sourceStarId": "hip-65970",
-        "sourceAbsoluteMagnitude": -3.735346,
-        "sourceDistancePc": 1109.351599966,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.49 (1967ArA.....4..375L). SIMBAD identity V* V659 Cen; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2023A&A...678A.195D; metallicity_dex: 2023A&A...678A.195D; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
-        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
-      },
-      "spectralSubtypes": {
-        "spectralType": "F6/7Ib",
-        "labels": [
-          "Supergiant"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "gcvsSubtypes": {
-        "gcvs": "V0659 Cen: DCEP",
-        "labels": [
-          "Classical Cepheid"
-        ],
-        "method": "GCVS pulsation class of the system assigned to its only evolved component"
-      }
-    },
-    "hip-65970-component-b": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "F6/7Ib+B6V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "temperature_k": 6089.0,
-        "luminosity_solar": 2664.323826,
-        "radius_solar": 46.3825051,
-        "metallicity_dex": -0.07,
-        "absolute_mag": -3.735346
-      },
-      "temperature_k": {
-        "field": "temperature_k",
-        "value": 14500,
-        "status": "estimated",
-        "reference": "Pecaut-Mamajek 2022.04.16",
-        "spectralType": "B6V"
-      },
-      "spectralSubtypes": {
-        "spectralType": "B6V",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "systemLight": {
-        "mapStarId": "hip-65970",
-        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
-      }
-    },
     "hip-97634": {
       "membership": {
         "source": "frozen SIMBAD composite spectral classification",
@@ -162875,7 +162801,7 @@
       "withheldIntegratedFields": {
         "temperature_k": 21400.0,
         "metallicity_dex": -0.02,
-        "absolute_mag": -4.562052
+        "absolute_mag": -4.338974
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.68,
@@ -162884,9 +162810,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+V380+Cyg",
         "sourceStarId": "hip-97634",
-        "sourceAbsoluteMagnitude": -4.562052,
-        "sourceDistancePc": 1117.919100044,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.68 (2000A&A...355L..27H). SIMBAD identity V* V380 Cyg; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2024A&A...687A.228D; metallicity_dex: 2023ApJS..266...41P).",
+        "sourceAbsoluteMagnitude": -4.338974,
+        "sourceDistancePc": 1008.776354322,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.68 (2000A&A...355L..27H). SIMBAD identity V* V380 Cyg; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2024A&A...687A.228D; metallicity_dex: 2023ApJS..266...41P). Parallax: reviewed Gaia DR4 value, replacing 0.8673 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "reviewedLiterature": {
@@ -163008,7 +162934,7 @@
       "withheldIntegratedFields": {
         "temperature_k": 21400.0,
         "metallicity_dex": -0.02,
-        "absolute_mag": -4.562052
+        "absolute_mag": -4.338974
       },
       "reviewedLiterature": {
         "expectedName": "V380 Cyg B",
@@ -163123,6 +163049,148 @@
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
+    "hip-65970": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "F6/7Ib+B6V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "temperature_k": 6089.0,
+        "luminosity_solar": 2664.323826,
+        "radius_solar": 46.3825051,
+        "metallicity_dex": -0.07,
+        "absolute_mag": -3.735346
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 6.49,
+        "error_mag": null,
+        "scope": "V659 Cen catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+V659+Cen",
+        "sourceStarId": "hip-65970",
+        "sourceAbsoluteMagnitude": -3.735346,
+        "sourceDistancePc": 1109.351599966,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.49 (1967ArA.....4..375L). SIMBAD identity V* V659 Cen; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2023A&A...678A.195D; metallicity_dex: 2023A&A...678A.195D; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "spectralSubtypes": {
+        "spectralType": "F6/7Ib",
+        "labels": [
+          "Supergiant"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "gcvsSubtypes": {
+        "gcvs": "V0659 Cen: DCEP",
+        "labels": [
+          "Classical Cepheid"
+        ],
+        "method": "GCVS pulsation class of the system assigned to its only evolved component"
+      }
+    },
+    "hip-65970-component-b": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "F6/7Ib+B6V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "temperature_k": 6089.0,
+        "luminosity_solar": 2664.323826,
+        "radius_solar": 46.3825051,
+        "metallicity_dex": -0.07,
+        "absolute_mag": -3.735346
+      },
+      "temperature_k": {
+        "field": "temperature_k",
+        "value": 14500,
+        "status": "estimated",
+        "reference": "Pecaut-Mamajek 2022.04.16",
+        "spectralType": "B6V"
+      },
+      "spectralSubtypes": {
+        "spectralType": "B6V",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "systemLight": {
+        "mapStarId": "hip-65970",
+        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
+    },
+    "hip-34536": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "O6.5Vz(n)+O7.5Vz",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -4.104919
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 6.21,
+        "error_mag": null,
+        "scope": "HD 54662 catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++54662",
+        "sourceStarId": "hip-34536",
+        "sourceAbsoluteMagnitude": -4.104919,
+        "sourceDistancePc": 1156.069364182,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.21 (2002yCat.2237....0D). SIMBAD identity HD  54662; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 0.7238 mas; distance-dependent values scaled with it.",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "spectralSubtypes": {
+        "spectralType": "O6.5Vz(n)",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-34536",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-34536-0"
+        }
+      ]
+    },
+    "hip-34536-component-b": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "O6.5Vz(n)+O7.5Vz",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -4.104919
+      },
+      "spectralSubtypes": {
+        "spectralType": "O7.5Vz",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-34536",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-34536-0"
+        }
+      ],
+      "systemLight": {
+        "mapStarId": "hip-34536",
+        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
+    },
     "hip-32067": {
       "membership": {
         "source": "frozen SIMBAD composite spectral classification",
@@ -163132,7 +163200,7 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 30700.0,
-        "absolute_mag": -4.131745
+        "absolute_mag": -4.26456
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.37,
@@ -163141,9 +163209,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++48099",
         "sourceStarId": "hip-32067",
-        "sourceAbsoluteMagnitude": -4.131745,
-        "sourceDistancePc": 1259.937599983,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.37 (2002yCat.2237....0D). SIMBAD identity HD  48099; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2006MNRAS.371..252L).",
+        "sourceAbsoluteMagnitude": -4.26456,
+        "sourceDistancePc": 1339.405304027,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.37 (2002yCat.2237....0D). SIMBAD identity HD  48099; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2006MNRAS.371..252L). Parallax: reviewed Gaia DR4 value, replacing 0.7632 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralSubtypes": {
@@ -163171,7 +163239,7 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 30700.0,
-        "absolute_mag": -4.131745
+        "absolute_mag": -4.26456
       },
       "spectralSubtypes": {
         "spectralType": "O9:V",
@@ -163190,154 +163258,6 @@
       ],
       "systemLight": {
         "mapStarId": "hip-32067",
-        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
-      }
-    },
-    "hip-1415": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "O9.2II+O8V((f))",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -4.408596
-      },
-      "unresolvedPhotometry": {
-        "magnitude_v": 6.14,
-        "error_mag": null,
-        "scope": "AO Cas catalog source; unresolved component contributions",
-        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
-        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+AO+Cas",
-        "sourceStarId": "hip-1415",
-        "sourceAbsoluteMagnitude": -4.408596,
-        "sourceDistancePc": 1287.41699998,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.14 (2002yCat.2237....0D). SIMBAD identity V* AO Cas; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
-        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
-      },
-      "spectralSubtypes": {
-        "spectralType": "O9.2II",
-        "labels": [
-          "Bright giant"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Ellipsoidal variable",
-          "sourceStarId": "hip-1415",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-1415-0"
-        },
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-1415",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-1415-0"
-        }
-      ]
-    },
-    "hip-1415-component-b": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "O9.2II+O8V((f))",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -4.408596
-      },
-      "spectralSubtypes": {
-        "spectralType": "O8V((f))",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Ellipsoidal variable",
-          "sourceStarId": "hip-1415",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-1415-0"
-        },
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-1415",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-1415-0"
-        }
-      ],
-      "systemLight": {
-        "mapStarId": "hip-1415",
-        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
-      }
-    },
-    "hip-34536": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "O6.5Vz(n)+O7.5Vz",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -4.421514
-      },
-      "unresolvedPhotometry": {
-        "magnitude_v": 6.21,
-        "error_mag": null,
-        "scope": "HD 54662 catalog source; unresolved component contributions",
-        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
-        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++54662",
-        "sourceStarId": "hip-34536",
-        "sourceAbsoluteMagnitude": -4.421514,
-        "sourceDistancePc": 1337.528000023,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.21 (2002yCat.2237....0D). SIMBAD identity HD  54662; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
-        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
-      },
-      "spectralSubtypes": {
-        "spectralType": "O6.5Vz(n)",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-34536",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-34536-0"
-        }
-      ]
-    },
-    "hip-34536-component-b": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "O6.5Vz(n)+O7.5Vz",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -4.421514
-      },
-      "spectralSubtypes": {
-        "spectralType": "O7.5Vz",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-34536",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-34536-0"
-        }
-      ],
-      "systemLight": {
-        "mapStarId": "hip-34536",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
@@ -163416,6 +163336,86 @@
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
+    "hip-1415": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "O9.2II+O8V((f))",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -4.795767
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 6.14,
+        "error_mag": null,
+        "scope": "AO Cas catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+AO+Cas",
+        "sourceStarId": "hip-1415",
+        "sourceAbsoluteMagnitude": -4.795767,
+        "sourceDistancePc": 1538.698261247,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.14 (2002yCat.2237....0D). SIMBAD identity V* AO Cas; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 0.7546 mas; distance-dependent values scaled with it.",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "spectralSubtypes": {
+        "spectralType": "O9.2II",
+        "labels": [
+          "Bright giant"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Ellipsoidal variable",
+          "sourceStarId": "hip-1415",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-1415-0"
+        },
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-1415",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-1415-0"
+        }
+      ]
+    },
+    "hip-1415-component-b": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "O9.2II+O8V((f))",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -4.795767
+      },
+      "spectralSubtypes": {
+        "spectralType": "O8V((f))",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Ellipsoidal variable",
+          "sourceStarId": "hip-1415",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-1415-0"
+        },
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-1415",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-1415-0"
+        }
+      ],
+      "systemLight": {
+        "mapStarId": "hip-1415",
+        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
+    },
     "hip-82691": {
       "membership": {
         "source": "frozen SIMBAD composite spectral classification",
@@ -163424,7 +163424,7 @@
         "spectralBibcode": null
       },
       "withheldIntegratedFields": {
-        "absolute_mag": -4.63503
+        "absolute_mag": -4.879404
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.088,
@@ -163433,9 +163433,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+152248",
         "sourceStarId": "hip-82691",
-        "sourceAbsoluteMagnitude": -4.63503,
-        "sourceDistancePc": 1395.102299908,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.088 (2017AJ....154...87K). SIMBAD identity HD 152248; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
+        "sourceAbsoluteMagnitude": -4.879404,
+        "sourceDistancePc": 1561.280249703,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.088 (2017AJ....154...87K). SIMBAD identity HD 152248; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 0.6917 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "reviewedLiterature": {
@@ -163497,7 +163497,7 @@
         "spectralBibcode": null
       },
       "withheldIntegratedFields": {
-        "absolute_mag": -4.63503
+        "absolute_mag": -4.879404
       },
       "reviewedLiterature": {
         "expectedName": "HD 152248 B",
@@ -163616,6 +163616,79 @@
       },
       "systemLight": {
         "mapStarId": "hip-38087",
+        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
+    },
+    "hip-117957": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "B0.5II+B3.5/4III/V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -5.128875
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 6.0,
+        "error_mag": null,
+        "scope": "V373 Cas catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+V373+Cas",
+        "sourceStarId": "hip-117957",
+        "sourceAbsoluteMagnitude": -5.128875,
+        "sourceDistancePc": 1681.802892685,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.0 (2002yCat.2237....0D). SIMBAD identity V* V373 Cas; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 0.5019 mas; distance-dependent values scaled with it.",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "spectralSubtypes": {
+        "spectralType": "B0.5II",
+        "labels": [
+          "Bright giant"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-117957",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-117957-0"
+        },
+        {
+          "label": "Eclipsing binary candidate",
+          "sourceStarId": "hip-117957",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-117957-0"
+        }
+      ]
+    },
+    "hip-117957-component-b": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "B0.5II+B3.5/4III/V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -5.128875
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-117957",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-117957-0"
+        },
+        {
+          "label": "Eclipsing binary candidate",
+          "sourceStarId": "hip-117957",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-117957-0"
+        }
+      ],
+      "systemLight": {
+        "mapStarId": "hip-117957",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
@@ -163746,79 +163819,6 @@
       },
       "systemLight": {
         "mapStarId": "hip-56961",
-        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
-      }
-    },
-    "hip-117957": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "B0.5II+B3.5/4III/V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -5.377531
-      },
-      "unresolvedPhotometry": {
-        "magnitude_v": 6.0,
-        "error_mag": null,
-        "scope": "V373 Cas catalog source; unresolved component contributions",
-        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
-        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=V%2A+V373+Cas",
-        "sourceStarId": "hip-117957",
-        "sourceAbsoluteMagnitude": -5.377531,
-        "sourceDistancePc": 1885.846199983,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.0 (2002yCat.2237....0D). SIMBAD identity V* V373 Cas; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
-        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
-      },
-      "spectralSubtypes": {
-        "spectralType": "B0.5II",
-        "labels": [
-          "Bright giant"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-117957",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-117957-0"
-        },
-        {
-          "label": "Eclipsing binary candidate",
-          "sourceStarId": "hip-117957",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-117957-0"
-        }
-      ]
-    },
-    "hip-117957-component-b": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "B0.5II+B3.5/4III/V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -5.377531
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-117957",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-117957-0"
-        },
-        {
-          "label": "Eclipsing binary candidate",
-          "sourceStarId": "hip-117957",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-117957-0"
-        }
-      ],
-      "systemLight": {
-        "mapStarId": "hip-117957",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
@@ -172006,7 +172006,7 @@
         ]
       },
       "withheldIntegratedFields": {
-        "absolute_mag": 2.062015
+        "absolute_mag": 1.831475
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.93,
@@ -172015,9 +172015,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+tau+Scl+A",
         "sourceStarId": "tau-scl-a",
-        "sourceAbsoluteMagnitude": 2.062015,
-        "sourceDistancePc": 59.374095999,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.93 (2002A&A...384..180F). SIMBAD identity * tau Scl A; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
+        "sourceAbsoluteMagnitude": 1.831475,
+        "sourceDistancePc": 66.024468667,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.93 (2002A&A...384..180F). SIMBAD identity * tau Scl A; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 16.892 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "simbad": {
@@ -174911,10 +174911,10 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 8954.0,
-        "absolute_mag": -0.058804,
-        "vx_kms": 11.842303,
-        "vy_kms": 0.549545,
-        "vz_kms": -2.298053
+        "absolute_mag": -0.229436,
+        "vx_kms": 12.30303,
+        "vy_kms": 0.792358,
+        "vz_kms": -2.833042
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.16,
@@ -174923,9 +174923,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+eps+Ari+A",
         "sourceStarId": "hd-18520",
-        "sourceAbsoluteMagnitude": -0.058804,
-        "sourceDistancePc": 110.601439993,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.16 (2002A&A...384..180F). SIMBAD identity * eps Ari A; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012A&A...537A.120Z).",
+        "sourceAbsoluteMagnitude": -0.229436,
+        "sourceDistancePc": 119.642985324,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.16 (2002A&A...384..180F). SIMBAD identity * eps Ari A; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012A&A...537A.120Z). Parallax: reviewed Gaia DR4 value, replacing 9.0296 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "simbad": {
@@ -176022,13 +176022,12 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 7586.0,
-        "luminosity_solar": 10.75231249,
-        "radius_solar": 1.898357082,
-        "age_gyr": 1.365,
-        "absolute_mag": 2.15262,
-        "vx_kms": -40.136063,
-        "vy_kms": -20.088354,
-        "vz_kms": 1.908765
+        "luminosity_solar": 7.745686913,
+        "radius_solar": 1.611227766,
+        "absolute_mag": 2.508725,
+        "vx_kms": -39.178184,
+        "vy_kms": -17.16225,
+        "vz_kms": -0.526179
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.892,
@@ -176037,9 +176036,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A++76+Tau",
         "sourceStarId": "hip-20873",
-        "sourceAbsoluteMagnitude": 2.15262,
-        "sourceDistancePc": 55.959784996,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.892 (2006AJ....132..111J). SIMBAD identity *  76 Tau; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2016A&A...585A...7K; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2015ApJ...804..146D). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceAbsoluteMagnitude": 2.508725,
+        "sourceDistancePc": 47.495784746,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.892 (2006AJ....132..111J). SIMBAD identity *  76 Tau; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2016A&A...585A...7K; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2015ApJ...804..146D). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 18.0316 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "sourceSubtypes": [
@@ -198664,7 +198663,7 @@
             "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
             "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
             "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.49"
+            "section": "Mean dwarf sequence at M_V = 4.48"
           },
           "radius_solar": {
             "value": 1.1,
@@ -198674,7 +198673,7 @@
             "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
             "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
             "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.49"
+            "section": "Mean dwarf sequence at M_V = 4.48"
           },
           "mass_solar": {
             "value": 1.1,
@@ -198684,7 +198683,7 @@
             "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
             "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
             "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.49"
+            "section": "Mean dwarf sequence at M_V = 4.48"
           }
         },
         "note": "Blank fields filled from Main-sequence estimate (2026-12-10).",
@@ -198697,7 +198696,7 @@
             "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
             "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
             "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.49"
+            "section": "Mean dwarf sequence at M_V = 4.48"
           },
           "radius_solar": {
             "value": 1.1,
@@ -198707,7 +198706,7 @@
             "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
             "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
             "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.49"
+            "section": "Mean dwarf sequence at M_V = 4.48"
           },
           "mass_solar": {
             "value": 1.1,
@@ -198717,7 +198716,7 @@
             "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
             "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
             "scope": "Estimated from the star\u2019s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-            "section": "Mean dwarf sequence at M_V = 4.49"
+            "section": "Mean dwarf sequence at M_V = 4.48"
           }
         },
         "retained": {}
@@ -207153,13 +207152,13 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 4601.0,
-        "luminosity_solar": 858.624713,
-        "radius_solar": 46.1158131,
+        "luminosity_solar": 773.5048842,
+        "radius_solar": 43.77031867,
         "metallicity_dex": -0.0585273064,
-        "absolute_mag": -2.021167,
-        "vx_kms": 1.577668,
-        "vy_kms": -0.876863,
-        "vz_kms": -10.815535
+        "absolute_mag": -1.907816,
+        "vx_kms": 1.69191,
+        "vy_kms": -0.891924,
+        "vz_kms": -10.311291
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.907,
@@ -207168,9 +207167,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++40084",
         "sourceStarId": "hip-28343",
-        "sourceAbsoluteMagnitude": -2.021167,
-        "sourceDistancePc": 385.153139979,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.907 (2000A&A...355L..27H). SIMBAD identity HD  40084; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R; temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceAbsoluteMagnitude": -1.907816,
+        "sourceDistancePc": 365.563882268,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.907 (2000A&A...355L..27H). SIMBAD identity HD  40084; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R; temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 2.5831 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -212679,10 +212678,10 @@
         "uniqueIdentity": true
       },
       "withheldIntegratedFields": {
-        "absolute_mag": -3.557213,
-        "vx_kms": -49.282927,
-        "vy_kms": -12.219029,
-        "vz_kms": 5.542479
+        "absolute_mag": -3.434212,
+        "vx_kms": -46.54856,
+        "vy_kms": -11.613071,
+        "vz_kms": 5.299453
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.264,
@@ -212691,9 +212690,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A++31+Crt",
         "sourceStarId": "hip-58587",
-        "sourceAbsoluteMagnitude": -3.557213,
-        "sourceDistancePc": 581.088999995,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.264 (2000A&A...355L..27H). SIMBAD identity *  31 Crt; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
+        "sourceAbsoluteMagnitude": -3.434212,
+        "sourceDistancePc": 549.088513065,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.264 (2000A&A...355L..27H). SIMBAD identity *  31 Crt; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Parallax: reviewed Gaia DR4 value, replacing 1.6891 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -214047,10 +214046,10 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 35100.0,
-        "absolute_mag": -4.147717,
-        "vx_kms": -23.914827,
-        "vy_kms": -0.268506,
-        "vz_kms": -4.703433
+        "absolute_mag": -3.932301,
+        "vx_kms": -22.936491,
+        "vy_kms": 0.842998,
+        "vz_kms": -4.173858
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.09,
@@ -214059,9 +214058,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+del+Cir",
         "sourceStarId": "hip-74778",
-        "sourceAbsoluteMagnitude": -4.147717,
-        "sourceDistancePc": 703.952499966,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.09 (2002yCat.2237....0D). SIMBAD identity * del Cir; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Estimated temperature from Pecaut-Mamajek 2022.04.16 O8V mean dwarf sequence (interpolation where needed); not an object-specific measurement.",
+        "sourceAbsoluteMagnitude": -3.932301,
+        "sourceDistancePc": 637.470516958,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.09 (2002yCat.2237....0D). SIMBAD identity * del Cir; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Estimated temperature from Pecaut-Mamajek 2022.04.16 O8V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Parallax: reviewed Gaia DR4 value, replacing 1.4345 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -221560,10 +221559,10 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 20600.0,
-        "absolute_mag": -3.213844,
-        "vx_kms": 38.005869,
-        "vy_kms": -13.474743,
-        "vz_kms": -3.227618
+        "absolute_mag": -3.094274,
+        "vx_kms": 35.910382,
+        "vy_kms": -13.223486,
+        "vz_kms": -3.102883
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.443,
@@ -221572,9 +221571,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+193536",
         "sourceStarId": "hip-100142",
-        "sourceAbsoluteMagnitude": -3.213844,
-        "sourceDistancePc": 853.824950032,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.443 (2000A&A...355L..27H). SIMBAD identity HD 193536; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Estimated temperature from Pecaut-Mamajek 2022.04.16 B2V mean dwarf sequence (interpolation where needed); not an object-specific measurement.",
+        "sourceAbsoluteMagnitude": -3.094274,
+        "sourceDistancePc": 808.080808111,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.443 (2000A&A...355L..27H). SIMBAD identity HD 193536; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Estimated temperature from Pecaut-Mamajek 2022.04.16 B2V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Parallax: reviewed Gaia DR4 value, replacing 1.1504 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -233506,12 +233505,12 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 8530.0,
-        "luminosity_solar": 93.4636674,
-        "radius_solar": 4.42665822,
-        "absolute_mag": -0.183111,
-        "vx_kms": -6.755141,
-        "vy_kms": -11.683172,
-        "vz_kms": -10.630035
+        "luminosity_solar": 105.0142298,
+        "radius_solar": 4.692223154,
+        "absolute_mag": -0.309625,
+        "vx_kms": -7.061701,
+        "vy_kms": -11.566101,
+        "vz_kms": -11.139072
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.14,
@@ -233520,9 +233519,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+190781",
         "sourceStarId": "hip-98858",
-        "sourceAbsoluteMagnitude": -0.183111,
-        "sourceDistancePc": 183.917180006,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.14 (1991A&AS...89..415O). SIMBAD identity HD 190781; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
+        "sourceAbsoluteMagnitude": -0.309625,
+        "sourceDistancePc": 194.950774936,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.14 (1991A&AS...89..415O). SIMBAD identity HD 190781; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012MNRAS.427..343M; luminosity_solar: 2012MNRAS.427..343M). radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Parallax: reviewed Gaia DR4 value, replacing 5.4194 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -233740,13 +233739,13 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 6683.0,
-        "luminosity_solar": 13.04291539,
-        "radius_solar": 2.8170133,
+        "luminosity_solar": 14.4129826,
+        "radius_solar": 2.9551817,
         "age_gyr": 1.59,
-        "absolute_mag": 1.977632,
-        "vx_kms": -10.828521,
-        "vy_kms": -29.771612,
-        "vz_kms": 4.038762
+        "absolute_mag": 1.869184,
+        "vx_kms": -10.909562,
+        "vy_kms": -30.04868,
+        "vz_kms": 4.770443
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.316,
@@ -233755,9 +233754,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++45983",
         "sourceStarId": "hip-30849",
-        "sourceAbsoluteMagnitude": 1.977632,
-        "sourceDistancePc": 73.734980002,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.316 (2000A&A...355L..27H). SIMBAD identity HD  45983; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C; radius_solar: Gaia DR3 astrophysical_parameters).",
+        "sourceAbsoluteMagnitude": 1.869184,
+        "sourceDistancePc": 77.510967804,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.316 (2000A&A...355L..27H). SIMBAD identity HD  45983; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C; radius_solar: Gaia DR3 astrophysical_parameters, rescaled from 13.5342 to 12.9014 mas). Parallax: reviewed Gaia DR4 value, replacing 13.5342 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -233854,10 +233853,9 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 6692.0,
-        "luminosity_solar": 7.347016072,
-        "radius_solar": 2.0545576,
-        "age_gyr": 1.81,
-        "absolute_mag": 2.599092
+        "luminosity_solar": 8.104378267,
+        "radius_solar": 2.163343,
+        "absolute_mag": 2.49257
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.494,
@@ -233866,9 +233864,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+153234",
         "sourceStarId": "hip-83202",
-        "sourceAbsoluteMagnitude": 2.599092,
-        "sourceDistancePc": 60.114825997,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.494 (2000A&A...355L..27H). SIMBAD identity HD 153234; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C; radius_solar: Gaia DR3 astrophysical_parameters).",
+        "sourceAbsoluteMagnitude": 2.49257,
+        "sourceDistancePc": 63.137292038,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.494 (2000A&A...355L..27H). SIMBAD identity HD 153234; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2011A&A...530A.138C; luminosity_solar: 2012MNRAS.427..343M; age_gyr: 2011A&A...530A.138C; radius_solar: Gaia DR3 astrophysical_parameters, rescaled from 16.6771 to 15.8385 mas). Parallax: reviewed Gaia DR4 value, replacing 16.6771 mas; distance-dependent values scaled with it.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -235242,13 +235240,12 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 7145.0,
-        "mass_solar": 1.67,
-        "luminosity_solar": 6.374424314,
-        "radius_solar": 1.819700859,
-        "absolute_mag": 2.730709,
-        "vx_kms": -2.309692,
-        "vy_kms": 0.476595,
-        "vz_kms": -16.033056
+        "luminosity_solar": 9.683027631,
+        "radius_solar": 2.030737385,
+        "absolute_mag": 2.276783,
+        "vx_kms": -1.785568,
+        "vy_kms": 0.382356,
+        "vz_kms": -19.59929
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.48,
@@ -235257,9 +235254,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++29867",
         "sourceStarId": "hip-22003",
-        "sourceAbsoluteMagnitude": 2.730709,
-        "sourceDistancePc": 56.215785996,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.48 (1991A&AS...89..415O). SIMBAD identity HD  29867; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012A&A...537A.120Z; mass_solar: 1999A&A...352..555A; radius_solar: 1999A&A...352..555A; luminosity_solar: 2012MNRAS.427..343M).",
+        "sourceAbsoluteMagnitude": 2.276783,
+        "sourceDistancePc": 69.285664791,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.48 (1991A&AS...89..415O). SIMBAD identity HD  29867; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2012A&A...537A.120Z; mass_solar: 1999A&A...352..555A; radius_solar: 1999A&A...352..555A; luminosity_solar: 2012MNRAS.427..343M). Parallax: reviewed Gaia DR4 value, replacing 17.707 mas; distance-dependent values scaled with it. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -253406,14 +253403,14 @@
           "radius_solar": null,
           "metallicity_dex": -1.1,
           "age_gyr": null,
-          "absolute_mag": 11.692793,
+          "absolute_mag": 11.559955,
           "epoch": 2000.0,
-          "x_pc": -3.072735446,
-          "y_pc": -1.268423127,
-          "z_pc": 17.176849464,
-          "vx_kms": -60.407075,
-          "vy_kms": -35.045012,
-          "vz_kms": 16.814799,
+          "x_pc": -3.266575553,
+          "y_pc": -1.348440193,
+          "z_pc": 18.260431949,
+          "vx_kms": -63.888953,
+          "vy_kms": -37.120009,
+          "vz_kms": 16.038447,
           "type": "star",
           "id": "cns5-2950",
           "name": "G 121-45",
@@ -253454,12 +253451,12 @@
             "WISEA J120217.44+283513.6",
             "GJ 455"
           ],
-          "notes": "Corrected CNS5 2950; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Johnson V=12.907 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V. Shared exact-identity physical supplements (metallicity_dex: 2014AJ....147...20N).",
+          "notes": "Corrected CNS5 2950; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Johnson V=12.907 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V. Shared exact-identity physical supplements (metallicity_dex: 2014AJ....147...20N). Parallax reviewed on 2026-12-22, replacing 57.1558 mas. Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
           "raw_astrometry": {
             "ra_deg": 180.57132237225557,
             "dec_deg": 28.587065674736987,
-            "parallax_mas": 57.1557607787988,
-            "parallax_error_mas": 0.633743,
+            "parallax_mas": 53.7642,
+            "parallax_error_mas": 0.1745,
             "pm_ra_cosdec_masyr": -787.3459385091131,
             "pm_ra_error_masyr": 0.5841048955917358,
             "pm_dec_masyr": -47.74205699185505,
@@ -253467,12 +253464,12 @@
             "radial_velocity_kms": 29.6625,
             "radial_velocity_error_kms": 3.2794101,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 4007861690179758464 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0646 mas)",
             "radial_velocity_ref": "Gaia DR3"
           },
           "subtypes": [],
           "known_planets": 0,
-          "apparent_mag": 12.90743273
+          "apparent_mag": 12.907432415
         },
         "evidence": {
           "membership": {
@@ -284109,14 +284106,14 @@
           "radius_solar": null,
           "metallicity_dex": -1.1,
           "age_gyr": null,
-          "absolute_mag": 11.692793,
+          "absolute_mag": 11.559955,
           "epoch": 2000.0,
-          "x_pc": -3.072735446,
-          "y_pc": -1.268423127,
-          "z_pc": 17.176849464,
-          "vx_kms": -60.407075,
-          "vy_kms": -35.045012,
-          "vz_kms": 16.814799,
+          "x_pc": -3.266575553,
+          "y_pc": -1.348440193,
+          "z_pc": 18.260431949,
+          "vx_kms": -63.888953,
+          "vy_kms": -37.120009,
+          "vz_kms": 16.038447,
           "type": "star",
           "id": "cns5-2950",
           "name": "G 121-45",
@@ -284157,12 +284154,12 @@
             "WISEA J120217.44+283513.6",
             "GJ 455"
           ],
-          "notes": "Corrected CNS5 2950; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Johnson V=12.907 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V. Shared exact-identity physical supplements (metallicity_dex: 2014AJ....147...20N).",
+          "notes": "Corrected CNS5 2950; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Johnson V=12.907 from Gaia DR3 G and BP-RP transformed to Johnson V (Riello et al. 2021, Table C.2; 0.03 mag scatter); no compiled V. Shared exact-identity physical supplements (metallicity_dex: 2014AJ....147...20N). Parallax reviewed on 2026-12-22, replacing 57.1558 mas. Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
           "raw_astrometry": {
             "ra_deg": 180.57132237225557,
             "dec_deg": 28.587065674736987,
-            "parallax_mas": 57.1557607787988,
-            "parallax_error_mas": 0.633743,
+            "parallax_mas": 53.7642,
+            "parallax_error_mas": 0.1745,
             "pm_ra_cosdec_masyr": -787.3459385091131,
             "pm_ra_error_masyr": 0.5841048955917358,
             "pm_dec_masyr": -47.74205699185505,
@@ -284170,12 +284167,12 @@
             "radial_velocity_kms": 29.6625,
             "radial_velocity_error_kms": 3.2794101,
             "epoch": 2016.0,
-            "astrometry_ref": "2020yCat.1350....0G",
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 4007861690179758464 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0646 mas)",
             "radial_velocity_ref": "Gaia DR3"
           },
           "subtypes": [],
           "known_planets": 0,
-          "apparent_mag": 12.90743273
+          "apparent_mag": 12.907432415
         },
         "evidence": {
           "membership": {
@@ -395806,15 +395803,6 @@
         "class": "K1III",
         "method": "class median"
       },
-      "hip-105017": {
-        "teff": 4810,
-        "stars": 2419,
-        "p16": 4689,
-        "p84": 4958,
-        "qualifies": true,
-        "class": "K0III",
-        "method": "class median"
-      },
       "hip-72488": {
         "teff": 4467,
         "stars": 1548,
@@ -395831,6 +395819,15 @@
         "p84": 6773,
         "qualifies": true,
         "class": "F5III",
+        "method": "class median"
+      },
+      "hip-105017": {
+        "teff": 4810,
+        "stars": 2419,
+        "p16": 4689,
+        "p84": 4958,
+        "qualifies": true,
+        "class": "K0III",
         "method": "class median"
       },
       "hip-17342": {
@@ -398012,19 +398009,19 @@
       "status": "unassigned; 2 components fit the class"
     },
     {
-      "system": "HD 50820",
-      "componentId": "hip-33210",
+      "system": "V373 Cas",
+      "componentId": "hip-117957",
       "sourceStarIds": [
-        "hip-33210"
+        "hip-117957"
       ],
       "label": "Variable star",
       "status": "unassigned; no component dominates the light"
     },
     {
-      "system": "V373 Cas",
-      "componentId": "hip-117957",
+      "system": "HD 50820",
+      "componentId": "hip-33210",
       "sourceStarIds": [
-        "hip-117957"
+        "hip-33210"
       ],
       "label": "Variable star",
       "status": "unassigned; no component dominates the light"
@@ -407313,12 +407310,12 @@
         "systemDistancePc": 10.896807235,
         "projectedSeparationAu": 21
       },
-      "kappa1-scl-b": {
+      "kappa1-scl-a": {
         "systemId": "orb6-00094-2759-a-b",
-        "referenceId": "kappa1-scl-a",
-        "ownDistancePc": 67.947707444,
-        "systemDistancePc": 68.723799051,
-        "projectedSeparationAu": 97
+        "referenceId": "kappa1-scl-b",
+        "ownDistancePc": 68.723799051,
+        "systemDistancePc": 68.976934113,
+        "projectedSeparationAu": 98
       },
       "36-and-a": {
         "systemId": "orb6-00550+2338-a-b",
@@ -407334,37 +407331,23 @@
         "systemDistancePc": 21.849995408,
         "projectedSeparationAu": 41
       },
-      "tau-scl-a": {
-        "systemId": "orb6-01361-2954-a-b",
-        "referenceId": "orb6-01361-2954-a-b-b",
-        "ownDistancePc": 59.199621121,
-        "systemDistancePc": 59.374095999,
-        "projectedSeparationAu": 0
-      },
       "hd-12558a": {
         "systemId": "orb6-02037+2556-a-b",
         "gaiaDr4SourceId": "105599987245304192",
-        "ownDistancePc": 51.388781826,
+        "ownDistancePc": 51.271796921,
         "systemDistancePc": 51.271796923
       },
       "orb6-02037+2556-a-b-b": {
         "systemId": "orb6-02037+2556-a-b",
         "referenceId": "hd-12558a",
         "ownDistancePc": 43.842150718,
-        "systemDistancePc": 51.271796923,
+        "systemDistancePc": 51.271796922,
         "projectedSeparationAu": 53
-      },
-      "hd-18520": {
-        "systemId": "orb6-02592+2120-a-b",
-        "referenceId": "orb6-02592+2120-a-b-b",
-        "ownDistancePc": 110.746876931,
-        "systemDistancePc": 110.601439993,
-        "projectedSeparationAu": 0
       },
       "hd-26722a": {
         "systemId": "orb6-04139+0916-a-b",
         "referenceId": "orb6-04139+0916-a-b-b",
-        "ownDistancePc": 125.593428944,
+        "ownDistancePc": 126.238717408,
         "systemDistancePc": 126.238717415,
         "projectedSeparationAu": 0
       },
@@ -407379,14 +407362,14 @@
         "systemId": "orb6-04301+1538-a-b",
         "referenceId": "80-tau-a",
         "ownDistancePc": 46.865407234,
-        "systemDistancePc": 46.685122849,
-        "projectedSeparationAu": 78
+        "systemDistancePc": 46.78603343,
+        "projectedSeparationAu": 79
       },
       "hd-48250a": {
         "systemId": "orb6-06462+5927-a-b",
         "referenceId": "hd-48250b",
-        "ownDistancePc": 75.130915617,
-        "systemDistancePc": 73.054023448,
+        "ownDistancePc": 73.04761974,
+        "systemDistancePc": 73.374031459,
         "projectedSeparationAu": 135
       },
       "hip-40167b": {
@@ -407417,18 +407400,18 @@
         "systemDistancePc": 25.340320504,
         "projectedSeparationAu": 0
       },
-      "hd-118623a": {
+      "orb6-13375+3618-a-b-b": {
         "systemId": "orb6-13375+3618-a-b",
-        "referenceId": "orb6-13375+3618-a-b-b",
-        "ownDistancePc": 56.419717562,
-        "systemDistancePc": 55.607455847,
+        "referenceId": "hd-118623a",
+        "ownDistancePc": 55.607455847,
+        "systemDistancePc": 56.025547649,
         "projectedSeparationAu": 101
       },
-      "mu-lib-a": {
+      "orb6-14493-1409-a-b-b": {
         "systemId": "orb6-14493-1409-a-b",
-        "referenceId": "orb6-14493-1409-a-b-b",
-        "ownDistancePc": 75.679602829,
-        "systemDistancePc": 75.276263884,
+        "referenceId": "mu-lib-a",
+        "ownDistancePc": 75.276263884,
+        "systemDistancePc": 76.139426513,
         "projectedSeparationAu": 146
       },
       "hip-74666": {
@@ -407455,7 +407438,7 @@
       "hd-170073a": {
         "systemId": "orb6-18239+5848-a-b",
         "referenceId": "orb6-18239+5848-a-b-b",
-        "ownDistancePc": 58.269964748,
+        "ownDistancePc": 57.916287799,
         "systemDistancePc": 58.040663291,
         "projectedSeparationAu": 219
       },
@@ -407477,8 +407460,8 @@
         "systemId": "orb6-20289-1749-a-b",
         "referenceId": "hd-194943a",
         "ownDistancePc": 30.462728852,
-        "systemDistancePc": 30.093560881,
-        "projectedSeparationAu": 39
+        "systemDistancePc": 30.230020224,
+        "projectedSeparationAu": 40
       },
       "hd-198571a": {
         "systemId": "orb6-20514-0538-a-b",
@@ -407494,12 +407477,12 @@
         "systemDistancePc": 20.202020202,
         "projectedSeparationAu": 45
       },
-      "hd-219916a": {
+      "orb6-23186+6807-a-b-b": {
         "systemId": "orb6-23186+6807-a-b",
-        "referenceId": "orb6-23186+6807-a-b-b",
-        "ownDistancePc": 61.255367501,
-        "systemDistancePc": 61.214870316,
-        "projectedSeparationAu": 204
+        "referenceId": "hd-219916a",
+        "ownDistancePc": 61.214870316,
+        "systemDistancePc": 60.918405887,
+        "projectedSeparationAu": 203
       },
       "hip-73695a": {
         "systemId": "nearby-44-boo",
@@ -409186,6 +409169,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-15244",
+      "name": "14 Eri",
+      "simbadType": null,
+      "spectralType": "F5VFe-0.7CH-0.5",
+      "wdsIds": [
+        "WDS J03158-0849B"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hd-31662a",
       "name": "HD 31662A",
       "simbadType": null,
@@ -409313,16 +409306,6 @@
       "spectralType": "F4V",
       "wdsIds": [
         "WDS J04113+0531A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-15244",
-      "name": "14 Eri",
-      "simbadType": null,
-      "spectralType": "F5VFe-0.7CH-0.5",
-      "wdsIds": [
-        "WDS J03158-0849B"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -410325,16 +410308,6 @@
       "spectralType": "F2V",
       "wdsIds": [
         "WDS J06428-2227A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hd-223024b",
-      "name": "i02 Aqr B",
-      "simbadType": null,
-      "spectralType": "F2V",
-      "wdsIds": [
-        "WDS J23460-1841B"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -411541,6 +411514,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hd-223024b",
+      "name": "i02 Aqr B",
+      "simbadType": null,
+      "spectralType": "F2V",
+      "wdsIds": [
+        "WDS J23460-1841B"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hd-223024a",
       "name": "i02 Aqr A",
       "simbadType": null,
@@ -412523,6 +412506,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hd-198732a",
+      "name": "HD 198732A",
+      "simbadType": null,
+      "spectralType": null,
+      "wdsIds": [
+        "WDS J20530-2347A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-65728",
       "name": "HD 117376",
       "simbadType": null,
@@ -412569,6 +412562,16 @@
       "spectralType": "G8III",
       "wdsIds": [
         "WDS J18209+0323A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-41893",
+      "name": "HD 72462",
+      "simbadType": null,
+      "spectralType": "A7IV/V",
+      "wdsIds": [
+        "WDS J08326-1502AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -412969,6 +412972,16 @@
       "spectralType": "K2IIIb",
       "wdsIds": [
         "WDS J03446-5416A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-54136",
+      "name": "51 UMa",
+      "simbadType": null,
+      "spectralType": "A3Vp",
+      "wdsIds": [
+        "WDS J11045+3814A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -413494,6 +413507,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-117510",
+      "name": "HD 223466",
+      "simbadType": null,
+      "spectralType": "A3V",
+      "wdsIds": [
+        "WDS J23498-2520A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-48029",
       "name": "19 Leo",
       "simbadType": null,
@@ -413571,26 +413594,6 @@
       "spectralType": "A1VbmA2_lB",
       "wdsIds": [
         "WDS J00078-2231A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hd-198732a",
-      "name": "HD 198732A",
-      "simbadType": null,
-      "spectralType": null,
-      "wdsIds": [
-        "WDS J20530-2347A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-41893",
-      "name": "HD 72462",
-      "simbadType": null,
-      "spectralType": "A7IV/V",
-      "wdsIds": [
-        "WDS J08326-1502AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -414185,16 +414188,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-54136",
-      "name": "51 UMa",
-      "simbadType": null,
-      "spectralType": "A3Vp",
-      "wdsIds": [
-        "WDS J11045+3814A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-95456",
       "name": "HD 182286",
       "simbadType": null,
@@ -414535,16 +414528,6 @@
       "spectralType": "K4III",
       "wdsIds": [
         "WDS J07461+1831AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-86831",
-      "name": "61 Oph A",
-      "simbadType": null,
-      "spectralType": "A0IV",
-      "wdsIds": [
-        "WDS J17446+0235A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -415513,6 +415496,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-86831",
+      "name": "61 Oph A",
+      "simbadType": null,
+      "spectralType": "A0IV",
+      "wdsIds": [
+        "WDS J17446+0235A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-60009",
       "name": "Zeta Cru",
       "simbadType": null,
@@ -415589,16 +415582,6 @@
       "spectralType": "A2/3V",
       "wdsIds": [
         "WDS J16249-4521A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-71353",
-      "name": "HD 127971",
-      "simbadType": null,
-      "spectralType": "B7V",
-      "wdsIds": [
-        "WDS J14355-4131A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -415853,16 +415836,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-60157",
-      "name": "HD 107295",
-      "simbadType": null,
-      "spectralType": "K0III+F/G",
-      "wdsIds": [
-        "WDS J12206-2213CD"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-13197",
       "name": "Gamma1 For",
       "simbadType": null,
@@ -416059,16 +416032,6 @@
       "spectralType": "A0V",
       "wdsIds": [
         "WDS J11296-2428A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-104538",
-      "name": "6 Equ",
-      "simbadType": null,
-      "spectralType": "A2Va",
-      "wdsIds": [
-        "WDS J21103+1008D"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -416363,16 +416326,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-117510",
-      "name": "HD 223466",
-      "simbadType": null,
-      "spectralType": "A3V",
-      "wdsIds": [
-        "WDS J23498-2520A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hd-140484",
       "name": "CD-65 2007B",
       "simbadType": null,
@@ -416603,6 +416556,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-60157",
+      "name": "HD 107295",
+      "simbadType": null,
+      "spectralType": "K0III+F/G",
+      "wdsIds": [
+        "WDS J12206-2213CD"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-25781",
       "name": "HD 36876",
       "simbadType": null,
@@ -416819,6 +416782,16 @@
       "spectralType": "G8III",
       "wdsIds": [
         "WDS J19153+5004A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-104538",
+      "name": "6 Equ",
+      "simbadType": null,
+      "spectralType": "A2Va",
+      "wdsIds": [
+        "WDS J21103+1008D"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -417103,6 +417076,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-21763",
+      "name": "54 Eri",
+      "simbadType": null,
+      "spectralType": "M3/4III",
+      "wdsIds": [
+        "WDS J04404-1940AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-41325",
       "name": "HD 71115",
       "simbadType": null,
@@ -417169,16 +417152,6 @@
       "spectralType": "A1Vn",
       "wdsIds": [
         "WDS J10459+3041A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-9207",
-      "name": "HD 12135",
-      "simbadType": null,
-      "spectralType": "K0III",
-      "wdsIds": [
-        "WDS J01584-3304A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -417289,6 +417262,16 @@
       "spectralType": "A1V",
       "wdsIds": [
         "WDS J20161+3854AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hd-105686a",
+      "name": "HD 105686A",
+      "simbadType": null,
+      "spectralType": null,
+      "wdsIds": [
+        "WDS J12100-3442A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -417520,16 +417503,6 @@
       "spectralType": "K5III",
       "wdsIds": [
         "WDS J11417-3230A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-3175",
-      "name": "HD 3794",
-      "simbadType": null,
-      "spectralType": "G8III",
-      "wdsIds": [
-        "WDS J00405-1631A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -417785,16 +417758,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-21763",
-      "name": "54 Eri",
-      "simbadType": null,
-      "spectralType": "M3/4III",
-      "wdsIds": [
-        "WDS J04404-1940AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-1288",
       "name": "HD 1187",
       "simbadType": null,
@@ -417821,6 +417784,16 @@
       "spectralType": "B9.5V",
       "wdsIds": [
         "WDS J10479-6416AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-9207",
+      "name": "HD 12135",
+      "simbadType": null,
+      "spectralType": "K0III",
+      "wdsIds": [
+        "WDS J01584-3304A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -418106,16 +418079,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hd-105686a",
-      "name": "HD 105686A",
-      "simbadType": null,
-      "spectralType": null,
-      "wdsIds": [
-        "WDS J12100-3442A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-97967",
       "name": "57 Aql B",
       "simbadType": null,
@@ -418146,6 +418109,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-71353",
+      "name": "HD 127971",
+      "simbadType": null,
+      "spectralType": "B7V",
+      "wdsIds": [
+        "WDS J14355-4131A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hd-142114a",
       "name": "2 Sco A",
       "simbadType": null,
@@ -418166,6 +418139,17 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-79098",
+      "name": "HD 144844",
+      "simbadType": null,
+      "spectralType": "B9V",
+      "wdsIds": [
+        "WDS J16087-2341A",
+        "WDS J16087-2341Aa,Ab"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-78104",
       "name": "Iklil",
       "simbadType": null,
@@ -418182,6 +418166,16 @@
       "spectralType": "A3Vn",
       "wdsIds": [
         "WDS J23075+3250A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-86118",
+      "name": "HD 159834",
+      "simbadType": null,
+      "spectralType": "A7IV",
+      "wdsIds": [
+        "WDS J17360+2100A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -418252,16 +418246,6 @@
       "spectralType": "K1IIICN1",
       "wdsIds": [
         "WDS J19459+3501A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-6140",
-      "name": "HD 7853",
-      "simbadType": null,
-      "spectralType": "A5m",
-      "wdsIds": [
-        "WDS J01188+3724A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -418442,6 +418426,16 @@
       "spectralType": "M1-III",
       "wdsIds": [
         "WDS J21071-2500A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-9372",
+      "name": "AR Cet",
+      "simbadType": null,
+      "spectralType": "M3II",
+      "wdsIds": [
+        "WDS J02004-0831A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -418657,6 +418651,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-106340",
+      "name": "6 PsA",
+      "simbadType": null,
+      "spectralType": "A2V",
+      "wdsIds": [
+        "WDS J21322-3357A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-96572",
       "name": "HD 185657",
       "simbadType": null,
@@ -418753,6 +418757,16 @@
       "spectralType": null,
       "wdsIds": [
         "WDS J15359-4457A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-6140",
+      "name": "HD 7853",
+      "simbadType": null,
+      "spectralType": "A5m",
+      "wdsIds": [
+        "WDS J01188+3724A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -419077,17 +419091,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-79098",
-      "name": "HD 144844",
-      "simbadType": null,
-      "spectralType": "B9V",
-      "wdsIds": [
-        "WDS J16087-2341A",
-        "WDS J16087-2341Aa,Ab"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-88415",
       "name": "HD 165358",
       "simbadType": null,
@@ -419114,16 +419117,6 @@
       "spectralType": "K3IIIFe1",
       "wdsIds": [
         "WDS J05276+3429A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-86118",
-      "name": "HD 159834",
-      "simbadType": null,
-      "spectralType": "A7IV",
-      "wdsIds": [
-        "WDS J17360+2100A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -419279,22 +419272,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-3175",
+      "name": "HD 3794",
+      "simbadType": null,
+      "spectralType": "G8III",
+      "wdsIds": [
+        "WDS J00405-1631A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-73454",
       "name": "HD 133029",
       "simbadType": null,
       "spectralType": "A0VspSiSrCr",
       "wdsIds": [
         "WDS J15006+4717A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-106340",
-      "name": "6 PsA",
-      "simbadType": null,
-      "spectralType": "A2V",
-      "wdsIds": [
-        "WDS J21322-3357A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -419600,16 +419593,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-9372",
-      "name": "AR Cet",
-      "simbadType": null,
-      "spectralType": "M3II",
-      "wdsIds": [
-        "WDS J02004-0831A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-98401",
       "name": "69 Dra",
       "simbadType": null,
@@ -419690,6 +419673,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-5042",
+      "name": "HD 6403",
+      "simbadType": null,
+      "spectralType": "K0III",
+      "wdsIds": [
+        "WDS J01045-3332A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-18262",
       "name": "HD 24744",
       "simbadType": null,
@@ -419721,12 +419714,32 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hd-44472a",
+      "name": "HD 44472A",
+      "simbadType": null,
+      "spectralType": null,
+      "wdsIds": [
+        "WDS J06282+7032A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-21192",
       "name": "HD 28843",
       "simbadType": null,
       "spectralType": "B9III",
       "wdsIds": [
         "WDS J04326-0313A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-14456",
+      "name": "HD 19349",
+      "simbadType": null,
+      "spectralType": "M2/3II",
+      "wdsIds": [
+        "WDS J03066-0605A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -420131,16 +420144,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-5042",
-      "name": "HD 6403",
-      "simbadType": null,
-      "spectralType": "K0III",
-      "wdsIds": [
-        "WDS J01045-3332A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-91845",
       "name": "Epsilon Sct",
       "simbadType": null,
@@ -420281,22 +420284,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-14456",
-      "name": "HD 19349",
-      "simbadType": null,
-      "spectralType": "M2/3II",
-      "wdsIds": [
-        "WDS J03066-0605A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-89096",
       "name": "HD 166006",
       "simbadType": null,
       "spectralType": "K1IIICNII",
       "wdsIds": [
         "WDS J18111-4731A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-34909",
+      "name": "51 Gem",
+      "simbadType": null,
+      "spectralType": "M4III",
+      "wdsIds": [
+        "WDS J07134+1610A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -420347,6 +420350,16 @@
       "spectralType": "K3III",
       "wdsIds": [
         "WDS J00224+1329A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-30679",
+      "name": "5 Lyn",
+      "simbadType": null,
+      "spectralType": "K4III",
+      "wdsIds": [
+        "WDS J06268+5825A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -420592,6 +420605,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-37300",
+      "name": "f Gem",
+      "simbadType": null,
+      "spectralType": "K5.5III",
+      "wdsIds": [
+        "WDS J07395+1740AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-37248",
       "name": "V390 Car",
       "simbadType": null,
@@ -420648,16 +420671,6 @@
       "spectralType": "B3/5V",
       "wdsIds": [
         "WDS J09144-4314A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hd-44472a",
-      "name": "HD 44472A",
-      "simbadType": null,
-      "spectralType": null,
-      "wdsIds": [
-        "WDS J06282+7032A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -420764,16 +420777,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-30679",
-      "name": "5 Lyn",
-      "simbadType": null,
-      "spectralType": "K4III",
-      "wdsIds": [
-        "WDS J06268+5825A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-79757",
       "name": "Upsilon CrB",
       "simbadType": null,
@@ -420874,16 +420877,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-37300",
-      "name": "f Gem",
-      "simbadType": null,
-      "spectralType": "K5.5III",
-      "wdsIds": [
-        "WDS J07395+1740AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-36657",
       "name": "HD 60312",
       "simbadType": null,
@@ -420920,16 +420913,6 @@
       "spectralType": "M2III",
       "wdsIds": [
         "WDS J16224+3348A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-72208",
-      "name": "EK Boo",
-      "simbadType": null,
-      "spectralType": "M5+IIIab",
-      "wdsIds": [
-        "WDS J14461+1508A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -420981,26 +420964,6 @@
       "wdsIds": [
         "WDS J17083+5051A",
         "WDS J17083+5051Aa,Ab"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-95953",
-      "name": "HD 183986",
-      "simbadType": null,
-      "spectralType": "B9.5III",
-      "wdsIds": [
-        "WDS J19308+3614A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-34909",
-      "name": "51 Gem",
-      "simbadType": null,
-      "spectralType": "M4III",
-      "wdsIds": [
-        "WDS J07134+1610A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -421101,6 +421064,16 @@
       "spectralType": "B8",
       "wdsIds": [
         "WDS J10012-5606Aa,Ab"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-92111",
+      "name": "28 Sgr",
+      "simbadType": null,
+      "spectralType": "K5III",
+      "wdsIds": [
+        "WDS J18463-2224A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -421455,6 +421428,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-95953",
+      "name": "HD 183986",
+      "simbadType": null,
+      "spectralType": "B9.5III",
+      "wdsIds": [
+        "WDS J19308+3614A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-20533",
       "name": "62 Tau",
       "simbadType": null,
@@ -421491,6 +421474,16 @@
       "spectralType": "K4III",
       "wdsIds": [
         "WDS J14308+0446A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-88754",
+      "name": "HD 166228",
+      "simbadType": null,
+      "spectralType": "A2V",
+      "wdsIds": [
+        "WDS J18071+4943A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -421745,12 +421738,32 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-72208",
+      "name": "EK Boo",
+      "simbadType": null,
+      "spectralType": "M5+IIIab",
+      "wdsIds": [
+        "WDS J14461+1508A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-79664",
       "name": "Delta TrA",
       "simbadType": null,
       "spectralType": "G2Ib-IIa",
       "wdsIds": [
         "WDS J16154-6341A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-51718",
+      "name": "44 Hya",
+      "simbadType": null,
+      "spectralType": "K5III",
+      "wdsIds": [
+        "WDS J10340-2345A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -421875,6 +421888,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-68493",
+      "name": "HD 122210",
+      "simbadType": null,
+      "spectralType": "K1III",
+      "wdsIds": [
+        "WDS J14013-4013A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-59008",
       "name": "HD 105078",
       "simbadType": null,
@@ -421891,16 +421914,6 @@
       "spectralType": "K1III",
       "wdsIds": [
         "WDS J22476-6534A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-88754",
-      "name": "HD 166228",
-      "simbadType": null,
-      "spectralType": "A2V",
-      "wdsIds": [
-        "WDS J18071+4943A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -421941,16 +421954,6 @@
       "spectralType": "K3III",
       "wdsIds": [
         "WDS J04334-1047AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-92111",
-      "name": "28 Sgr",
-      "simbadType": null,
-      "spectralType": "K5III",
-      "wdsIds": [
-        "WDS J18463-2224A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -422448,6 +422451,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-34975",
+      "name": "HD 55775",
+      "simbadType": null,
+      "spectralType": "K5III",
+      "wdsIds": [
+        "WDS J07142-0354A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-98738",
       "name": "HD 190211",
       "simbadType": null,
@@ -422468,16 +422481,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-68493",
-      "name": "HD 122210",
-      "simbadType": null,
-      "spectralType": "K1III",
-      "wdsIds": [
-        "WDS J14013-4013A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-40357",
       "name": "HD 69302",
       "simbadType": null,
@@ -422494,16 +422497,6 @@
       "spectralType": "B4V",
       "wdsIds": [
         "WDS J08353-5813AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-70574",
-      "name": "Tau1 Lup",
-      "simbadType": null,
-      "spectralType": "B2IV",
-      "wdsIds": [
-        "WDS J14261-4513A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -422758,6 +422751,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-74539",
+      "name": "HD 135051",
+      "simbadType": null,
+      "spectralType": "G8/K0II",
+      "wdsIds": [
+        "WDS J15139-2612AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-30840",
       "name": "HD 45871",
       "simbadType": null,
@@ -422808,6 +422811,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-70574",
+      "name": "Tau1 Lup",
+      "simbadType": null,
+      "spectralType": "B2IV",
+      "wdsIds": [
+        "WDS J14261-4513A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-48224",
       "name": "u Vel",
       "simbadType": null,
@@ -422824,26 +422837,6 @@
       "spectralType": null,
       "wdsIds": [
         "WDS J09337-4900B"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-106723",
-      "name": "Epsilon Cap",
-      "simbadType": null,
-      "spectralType": "B3V",
-      "wdsIds": [
-        "WDS J21371-1928A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-34975",
-      "name": "HD 55775",
-      "simbadType": null,
-      "spectralType": "K5III",
-      "wdsIds": [
-        "WDS J07142-0354A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -422929,12 +422922,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-51718",
-      "name": "44 Hya",
+      "id": "hip-98438",
+      "name": "13 Sge",
       "simbadType": null,
-      "spectralType": "K5III",
+      "spectralType": "M3/5III",
       "wdsIds": [
-        "WDS J10340-2345A"
+        "WDS J20001+1731C"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -422985,16 +422978,6 @@
       "spectralType": "B4V",
       "wdsIds": [
         "WDS J06412-4021A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-74539",
-      "name": "HD 135051",
-      "simbadType": null,
-      "spectralType": "G8/K0II",
-      "wdsIds": [
-        "WDS J15139-2612AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423099,6 +423082,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-27661",
+      "name": "V440 Aur",
+      "simbadType": null,
+      "spectralType": "M3III",
+      "wdsIds": [
+        "WDS J05514+3207A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hd-72436a",
       "name": "HD 72436A",
       "simbadType": null,
@@ -423179,16 +423172,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-98438",
-      "name": "13 Sge",
-      "simbadType": null,
-      "spectralType": "M3/5III",
-      "wdsIds": [
-        "WDS J20001+1731C"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-28756",
       "name": "72 Col",
       "simbadType": null,
@@ -423215,6 +423198,16 @@
       "spectralType": "B3V",
       "wdsIds": [
         "WDS J06367-2237A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-73536",
+      "name": "2 Ser",
+      "simbadType": null,
+      "spectralType": "M0.5IIb",
+      "wdsIds": [
+        "WDS J15018-0008AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423259,22 +423252,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-85549",
-      "name": "HD 158042",
-      "simbadType": null,
-      "spectralType": "B5III",
-      "wdsIds": [
-        "WDS J17290-4358A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-4655",
       "name": "WW Psc",
       "simbadType": null,
       "spectralType": "M2.5III",
       "wdsIds": [
         "WDS J00598+0629A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-106723",
+      "name": "Epsilon Cap",
+      "simbadType": null,
+      "spectralType": "B3V",
+      "wdsIds": [
+        "WDS J21371-1928A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423355,16 +423348,6 @@
       "spectralType": "B6.6(IV)",
       "wdsIds": [
         "WDS J11347+1648A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-27661",
-      "name": "V440 Aur",
-      "simbadType": null,
-      "spectralType": "M3III",
-      "wdsIds": [
-        "WDS J05514+3207A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423480,16 +423463,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-73536",
-      "name": "2 Ser",
-      "simbadType": null,
-      "spectralType": "M0.5IIb",
-      "wdsIds": [
-        "WDS J15018-0008AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-36264",
       "name": "HD 59235",
       "simbadType": null,
@@ -423516,6 +423489,16 @@
       "spectralType": "G0Ib-II",
       "wdsIds": [
         "WDS J19369+1116A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hd-200614a",
+      "name": "HD 200614A",
+      "simbadType": null,
+      "spectralType": "B8IVs",
+      "wdsIds": [
+        "WDS J21021+5640A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423590,12 +423573,13 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-21428",
-      "name": "HD 29227",
+      "id": "hip-51635",
+      "name": "t Vel",
       "simbadType": null,
-      "spectralType": "B5III",
+      "spectralType": "K1/2III",
       "wdsIds": [
-        "WDS J04360-0337A"
+        "WDS J10329-4700A",
+        "WDS J10329-4700Aa,Ab"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423626,6 +423610,16 @@
       "spectralType": "B2III/IV",
       "wdsIds": [
         "WDS J07573-4407A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-99920",
+      "name": "V4434 Sgr",
+      "simbadType": null,
+      "spectralType": "M4III",
+      "wdsIds": [
+        "WDS J20164-3627A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423670,6 +423664,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-93537",
+      "name": "HD 176884",
+      "simbadType": null,
+      "spectralType": "K0II/III",
+      "wdsIds": [
+        "WDS J19031-1915A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-85049",
       "name": "HD 156768",
       "simbadType": null,
@@ -423696,16 +423700,6 @@
       "spectralType": "M1III",
       "wdsIds": [
         "WDS J08387-1944A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hd-36351a",
-      "name": "n01 Ori A",
-      "simbadType": null,
-      "spectralType": null,
-      "wdsIds": [
-        "WDS J05312+0318A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423750,22 +423744,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-85549",
+      "name": "HD 158042",
+      "simbadType": null,
+      "spectralType": "B5III",
+      "wdsIds": [
+        "WDS J17290-4358A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-111869",
       "name": "HD 214714",
       "simbadType": null,
       "spectralType": "G3Ib-II:CN-1CH2Fe-1",
       "wdsIds": [
         "WDS J22396+3736A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-38070",
-      "name": "Omicron Pup",
-      "simbadType": null,
-      "spectralType": "B1IVe",
-      "wdsIds": [
-        "WDS J07481-2556A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423806,16 +423800,6 @@
       "spectralType": "B6",
       "wdsIds": [
         "WDS J19138+3909A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hd-200614a",
-      "name": "HD 200614A",
-      "simbadType": null,
-      "spectralType": "B8IVs",
-      "wdsIds": [
-        "WDS J21021+5640A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423911,22 +423895,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-99920",
-      "name": "V4434 Sgr",
-      "simbadType": null,
-      "spectralType": "M4III",
-      "wdsIds": [
-        "WDS J20164-3627A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-115756",
       "name": "HD 220759",
       "simbadType": null,
       "spectralType": "K4III",
       "wdsIds": [
         "WDS J23271-6635AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-21428",
+      "name": "HD 29227",
+      "simbadType": null,
+      "spectralType": "B5III",
+      "wdsIds": [
+        "WDS J04360-0337A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -423961,33 +423945,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-93537",
-      "name": "HD 176884",
-      "simbadType": null,
-      "spectralType": "K0II/III",
-      "wdsIds": [
-        "WDS J19031-1915A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-91974",
       "name": "HD 173117",
       "simbadType": null,
       "spectralType": "B8III",
       "wdsIds": [
         "WDS J18448-2501AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-51635",
-      "name": "t Vel",
-      "simbadType": null,
-      "spectralType": "K1/2III",
-      "wdsIds": [
-        "WDS J10329-4700A",
-        "WDS J10329-4700Aa,Ab"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424008,6 +423971,16 @@
       "spectralType": "K4III",
       "wdsIds": [
         "WDS J00388-2506A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hd-36351a",
+      "name": "n01 Ori A",
+      "simbadType": null,
+      "spectralType": null,
+      "wdsIds": [
+        "WDS J05312+0318A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424163,6 +424136,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-51495",
+      "name": "HD 91496",
+      "simbadType": null,
+      "spectralType": "K4/5III",
+      "wdsIds": [
+        "WDS J10310-7313A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hd-202214a",
       "name": "HD 202214A",
       "simbadType": null,
@@ -424180,6 +424163,16 @@
       "spectralType": "B2.5V",
       "wdsIds": [
         "WDS J07289-3151A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-38070",
+      "name": "Omicron Pup",
+      "simbadType": null,
+      "spectralType": "B1IVe",
+      "wdsIds": [
+        "WDS J07481-2556A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424214,6 +424207,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-60468",
+      "name": "HD 107869",
+      "simbadType": null,
+      "spectralType": "K5III",
+      "wdsIds": [
+        "WDS J12238-3020A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-18081",
       "name": "HD 24131",
       "simbadType": null,
@@ -424234,16 +424237,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "sigma-cas-a",
-      "name": "Sigma Cas A",
-      "simbadType": null,
-      "spectralType": null,
-      "wdsIds": [
-        "WDS J23590+5545A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-92398",
       "name": "Nu1 Lyr",
       "simbadType": null,
@@ -424260,6 +424253,16 @@
       "spectralType": "B9.5V",
       "wdsIds": [
         "WDS J19457+3605A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-27750",
+      "name": "56 Ori",
+      "simbadType": null,
+      "spectralType": "K2-IIb",
+      "wdsIds": [
+        "WDS J05524+0151A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424394,16 +424397,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-112031",
-      "name": "12 Lac",
-      "simbadType": null,
-      "spectralType": "B1.5III",
-      "wdsIds": [
-        "WDS J22415+4014A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-96805",
       "name": "HD 186121",
       "simbadType": null,
@@ -424450,16 +424443,6 @@
       "spectralType": "B2V",
       "wdsIds": [
         "WDS J20422+5020A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-51495",
-      "name": "HD 91496",
-      "simbadType": null,
-      "spectralType": "K4/5III",
-      "wdsIds": [
-        "WDS J10310-7313A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424525,26 +424508,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-27750",
-      "name": "56 Ori",
-      "simbadType": null,
-      "spectralType": "K2-IIb",
-      "wdsIds": [
-        "WDS J05524+0151A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-60468",
-      "name": "HD 107869",
-      "simbadType": null,
-      "spectralType": "K5III",
-      "wdsIds": [
-        "WDS J12238-3020A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-26176",
       "name": "lambda Ori X-5",
       "simbadType": null,
@@ -424595,12 +424558,42 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "sigma-cas-a",
+      "name": "Sigma Cas A",
+      "simbadType": null,
+      "spectralType": null,
+      "wdsIds": [
+        "WDS J23590+5545A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-39530",
+      "name": "HD 67536",
+      "simbadType": null,
+      "spectralType": "B2Vn",
+      "wdsIds": [
+        "WDS J08047-6250A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-109272",
       "name": "HD 210289",
       "simbadType": null,
       "spectralType": "K5III",
       "wdsIds": [
         "WDS J22083+4948A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-72959",
+      "name": "HD 131432",
+      "simbadType": null,
+      "spectralType": "K2III",
+      "wdsIds": [
+        "WDS J14546-3318A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424641,6 +424634,17 @@
       "spectralType": "K4Ib-IIa",
       "wdsIds": [
         "WDS J21066+4739A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hd-37479",
+      "name": "Sigma Ori E",
+      "simbadType": null,
+      "spectralType": "B2IV-Vp_He",
+      "wdsIds": [
+        "WDS J05387-0236E",
+        "WDS J05387-0236Ea,Eb"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424765,12 +424769,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-39530",
-      "name": "HD 67536",
+      "id": "hip-55831",
+      "name": "HD 99556",
       "simbadType": null,
-      "spectralType": "B2Vn",
+      "spectralType": "B3III/IV",
       "wdsIds": [
-        "WDS J08047-6250A"
+        "WDS J11266-6107A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424815,43 +424819,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-40943",
-      "name": "HD 70556",
-      "simbadType": null,
-      "spectralType": "B2IV/V",
-      "wdsIds": [
-        "WDS J08214-3629A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hd-37479",
-      "name": "Sigma Ori E",
-      "simbadType": null,
-      "spectralType": "B2IV-Vp_He",
-      "wdsIds": [
-        "WDS J05387-0236E",
-        "WDS J05387-0236Ea,Eb"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-72959",
-      "name": "HD 131432",
-      "simbadType": null,
-      "spectralType": "K2III",
-      "wdsIds": [
-        "WDS J14546-3318A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-31579",
       "name": "UU Aur",
       "simbadType": null,
       "spectralType": "C-N5-",
       "wdsIds": [
         "WDS J06365+3827A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-31125",
+      "name": "Xi1 CMa",
+      "simbadType": null,
+      "spectralType": "B0.7IV",
+      "wdsIds": [
+        "WDS J06319-2325A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424876,22 +424859,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-112031",
+      "name": "12 Lac",
+      "simbadType": null,
+      "spectralType": "B1.5III",
+      "wdsIds": [
+        "WDS J22415+4014A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-65606",
       "name": "HD 116836",
       "simbadType": null,
       "spectralType": "A0III/IV",
       "wdsIds": [
         "WDS J13271-4909AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-84731",
-      "name": "HD 156091",
-      "simbadType": null,
-      "spectralType": "K2IIIaCN1Ca1Ba0.5",
-      "wdsIds": [
-        "WDS J17192-5942A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424912,6 +424895,16 @@
       "spectralType": "B2/3V",
       "wdsIds": [
         "WDS J08291-4410AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-55140",
+      "name": "V535 Car",
+      "simbadType": null,
+      "spectralType": "M2+II-III",
+      "wdsIds": [
+        "WDS J11173-6749A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -424946,16 +424939,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-55831",
-      "name": "HD 99556",
-      "simbadType": null,
-      "spectralType": "B3III/IV",
-      "wdsIds": [
-        "WDS J11266-6107A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-100295",
       "name": "HD 193944",
       "simbadType": null,
@@ -424986,16 +424969,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-111841",
-      "name": "10 Lac",
-      "simbadType": null,
-      "spectralType": "O9V",
-      "wdsIds": [
-        "WDS J22393+3903AC"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hd-208682a",
       "name": "HD 208682A",
       "simbadType": null,
@@ -425006,32 +424979,32 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-40943",
+      "name": "HD 70556",
+      "simbadType": null,
+      "spectralType": "B2IV/V",
+      "wdsIds": [
+        "WDS J08214-3629A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-84731",
+      "name": "HD 156091",
+      "simbadType": null,
+      "spectralType": "K2IIIaCN1Ca1Ba0.5",
+      "wdsIds": [
+        "WDS J17192-5942A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-39225",
       "name": "V461 Car",
       "simbadType": null,
       "spectralType": "B2IV",
       "wdsIds": [
         "WDS J08014-5431A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-55140",
-      "name": "V535 Car",
-      "simbadType": null,
-      "spectralType": "M2+II-III",
-      "wdsIds": [
-        "WDS J11173-6749A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-31125",
-      "name": "Xi1 CMa",
-      "simbadType": null,
-      "spectralType": "B0.7IV",
-      "wdsIds": [
-        "WDS J06319-2325A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425126,6 +425099,36 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-111841",
+      "name": "10 Lac",
+      "simbadType": null,
+      "spectralType": "O9V",
+      "wdsIds": [
+        "WDS J22393+3903AC"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-13036",
+      "name": "HD 17246",
+      "simbadType": null,
+      "spectralType": "F5",
+      "wdsIds": [
+        "WDS J02475+4416AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-13462",
+      "name": "HD 17818",
+      "simbadType": null,
+      "spectralType": "G8II",
+      "wdsIds": [
+        "WDS J02533+4834A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-51265",
       "name": "HD 90966",
       "simbadType": null,
@@ -425166,6 +425169,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-92761",
+      "name": "Ainalrami",
+      "simbadType": null,
+      "spectralType": "K1II",
+      "wdsIds": [
+        "WDS J18542-2245A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-94827",
       "name": "2 Vul",
       "simbadType": null,
@@ -425182,6 +425195,16 @@
       "spectralType": "B3IV",
       "wdsIds": [
         "WDS J14435-6258AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-99968",
+      "name": "HD 193092",
+      "simbadType": null,
+      "spectralType": "K3IIIaFe-1",
+      "wdsIds": [
+        "WDS J20169+4022A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425236,16 +425259,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-13462",
-      "name": "HD 17818",
-      "simbadType": null,
-      "spectralType": "G8II",
-      "wdsIds": [
-        "WDS J02533+4834A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-41737",
       "name": "HD 72350",
       "simbadType": null,
@@ -425256,12 +425269,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-92761",
-      "name": "Ainalrami",
+      "id": "hip-95898",
+      "name": "HD 183589",
       "simbadType": null,
-      "spectralType": "K1II",
+      "spectralType": "K5III",
       "wdsIds": [
-        "WDS J18542-2245A"
+        "WDS J19302+0254A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425356,12 +425369,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-99968",
-      "name": "HD 193092",
+      "id": "hip-53334",
+      "name": "HD 94683",
       "simbadType": null,
-      "spectralType": "K3IIIaFe-1",
+      "spectralType": "K4III",
       "wdsIds": [
-        "WDS J20169+4022A"
+        "WDS J10545-6150A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425372,26 +425385,6 @@
       "spectralType": "S4-8/6e",
       "wdsIds": [
         "WDS J19368+5012A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-95898",
-      "name": "HD 183589",
-      "simbadType": null,
-      "spectralType": "K5III",
-      "wdsIds": [
-        "WDS J19302+0254A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-32385",
-      "name": "HD 49131",
-      "simbadType": null,
-      "spectralType": "B1.5Vne",
-      "wdsIds": [
-        "WDS J06455-3057A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425446,22 +425439,32 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-51624",
-      "name": "Shaomin",
-      "simbadType": null,
-      "spectralType": "B1Iab",
-      "wdsIds": [
-        "WDS J10328+0918AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-34579",
       "name": "HD 54912",
       "simbadType": null,
       "spectralType": "B2V",
       "wdsIds": [
         "WDS J07097-2514Aa,Ab"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-32385",
+      "name": "HD 49131",
+      "simbadType": null,
+      "spectralType": "B1.5Vne",
+      "wdsIds": [
+        "WDS J06455-3057A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-13700",
+      "name": "HD 17958",
+      "simbadType": null,
+      "spectralType": "K3Ib",
+      "wdsIds": [
+        "WDS J02564+6420A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425496,12 +425499,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-53334",
-      "name": "HD 94683",
+      "id": "hip-31190",
+      "name": "HD 46547",
       "simbadType": null,
-      "spectralType": "K4III",
+      "spectralType": "B2V",
       "wdsIds": [
-        "WDS J10545-6150A"
+        "WDS J06326-3202A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425532,16 +425535,6 @@
       "spectralType": "F7Ib/II",
       "wdsIds": [
         "WDS J15198-6630A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-13700",
-      "name": "HD 17958",
-      "simbadType": null,
-      "spectralType": "K3Ib",
-      "wdsIds": [
-        "WDS J02564+6420A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425586,12 +425579,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-105186",
-      "name": "68 Cyg",
+      "id": "hip-109332",
+      "name": "35 Aqr",
       "simbadType": null,
-      "spectralType": "O7.5IIIn((f))",
+      "spectralType": "B2III",
       "wdsIds": [
-        "WDS J21185+4357A"
+        "WDS J22091-1829A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425602,16 +425595,6 @@
       "spectralType": "G1Ib",
       "wdsIds": [
         "WDS J08057-3334A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-13036",
-      "name": "HD 17246",
-      "simbadType": null,
-      "spectralType": "F5",
-      "wdsIds": [
-        "WDS J02475+4416AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425637,16 +425620,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-34940",
-      "name": "HD 55856",
-      "simbadType": null,
-      "spectralType": "B2IV",
-      "wdsIds": [
-        "WDS J07138-2254A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-75742",
       "name": "HD 137465",
       "simbadType": null,
@@ -425667,12 +425640,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-31190",
-      "name": "HD 46547",
+      "id": "hip-105186",
+      "name": "68 Cyg",
       "simbadType": null,
-      "spectralType": "B2V",
+      "spectralType": "O7.5IIIn((f))",
       "wdsIds": [
-        "WDS J06326-3202A"
+        "WDS J21185+4357A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425713,16 +425686,6 @@
       "spectralType": "K5",
       "wdsIds": [
         "WDS J23206+6213A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-109332",
-      "name": "35 Aqr",
-      "simbadType": null,
-      "spectralType": "B2III",
-      "wdsIds": [
-        "WDS J22091-1829A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425777,6 +425740,36 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-34940",
+      "name": "HD 55856",
+      "simbadType": null,
+      "spectralType": "B2IV",
+      "wdsIds": [
+        "WDS J07138-2254A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-103371",
+      "name": "HD 199579",
+      "simbadType": null,
+      "spectralType": "O6.5V((f))z",
+      "wdsIds": [
+        "WDS J20566+4455AA"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-51624",
+      "name": "Shaomin",
+      "simbadType": null,
+      "spectralType": "B1Iab",
+      "wdsIds": [
+        "WDS J10328+0918AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-41639",
       "name": "HD 72127",
       "simbadType": null,
@@ -425817,6 +425810,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hd-141913a",
+      "name": "HD 141913A",
+      "simbadType": null,
+      "spectralType": null,
+      "wdsIds": [
+        "WDS J15549-6045A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-74941",
       "name": "HD 135591",
       "simbadType": null,
@@ -425847,16 +425850,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-103371",
-      "name": "HD 199579",
-      "simbadType": null,
-      "spectralType": "O6.5V((f))z",
-      "wdsIds": [
-        "WDS J20566+4455AA"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-96688",
       "name": "V340 Sge",
       "simbadType": null,
@@ -425867,22 +425860,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hd-141913a",
-      "name": "HD 141913A",
+      "id": "hip-107374",
+      "name": "HD 207198",
       "simbadType": null,
-      "spectralType": null,
+      "spectralType": "O8.5II",
       "wdsIds": [
-        "WDS J15549-6045A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-15192",
-      "name": "HD 20041",
-      "simbadType": null,
-      "spectralType": "A0Ia",
-      "wdsIds": [
-        "WDS J03158+5708A"
+        "WDS J21449+6228A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -425937,16 +425920,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-107374",
-      "name": "HD 207198",
-      "simbadType": null,
-      "spectralType": "O8.5II",
-      "wdsIds": [
-        "WDS J21449+6228A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-100155",
       "name": "HD 193469",
       "simbadType": null,
@@ -425978,12 +425951,22 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-83706",
-      "name": "HD 154368",
+      "id": "hip-15192",
+      "name": "HD 20041",
       "simbadType": null,
-      "spectralType": "O9.5Iab",
+      "spectralType": "A0Ia",
       "wdsIds": [
-        "WDS J17065-3527AB"
+        "WDS J03158+5708A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-84226",
+      "name": "HD 155450",
+      "simbadType": null,
+      "spectralType": "B1Ib",
+      "wdsIds": [
+        "WDS J17130-3226A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426008,12 +425991,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-84226",
-      "name": "HD 155450",
+      "id": "hip-83706",
+      "name": "HD 154368",
       "simbadType": null,
-      "spectralType": "B1Ib",
+      "spectralType": "O9.5Iab",
       "wdsIds": [
-        "WDS J17130-3226A"
+        "WDS J17065-3527AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426038,12 +426021,32 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-34561",
+      "name": "HD 54764",
+      "simbadType": null,
+      "spectralType": "B1Ib/II",
+      "wdsIds": [
+        "WDS J07096-1614A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-89439",
       "name": "15 Sgr",
       "simbadType": null,
       "spectralType": "O9.7Iab",
       "wdsIds": [
         "WDS J18152-2044AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-87294",
+      "name": "Iota2 Sco",
+      "simbadType": null,
+      "spectralType": "A2Ib",
+      "wdsIds": [
+        "WDS J17502-4005A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426064,16 +426067,6 @@
       "spectralType": "O4V((f))z",
       "wdsIds": [
         "WDS J18039-2422AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-87294",
-      "name": "Iota2 Sco",
-      "simbadType": null,
-      "spectralType": "A2Ib",
-      "wdsIds": [
-        "WDS J17502-4005A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426108,26 +426101,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-80945",
-      "name": "HD 148688",
-      "simbadType": null,
-      "spectralType": "B1Iaeqp",
-      "wdsIds": [
-        "WDS J16317-4149A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-34561",
-      "name": "HD 54764",
-      "simbadType": null,
-      "spectralType": "B1Ib/II",
-      "wdsIds": [
-        "WDS J07096-1614A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-36017",
       "name": "HD 58585",
       "simbadType": null,
@@ -426138,12 +426111,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hr-6263",
-      "name": "HD 152249",
+      "id": "hip-102724",
+      "name": "55 Cyg",
       "simbadType": null,
-      "spectralType": "OC9Iab",
+      "spectralType": "B2.5Ia",
       "wdsIds": [
-        "WDS J16542-4151A"
+        "WDS J20489+4607A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426158,6 +426131,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hr-6263",
+      "name": "HD 152249",
+      "simbadType": null,
+      "spectralType": "OC9Iab",
+      "wdsIds": [
+        "WDS J16542-4151A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-82783",
       "name": "HD 152424",
       "simbadType": null,
@@ -426168,13 +426151,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-28500",
-      "name": "HD 40589",
+      "id": "hip-105811",
+      "name": "69 Cyg",
       "simbadType": null,
-      "spectralType": "A0Iab",
+      "spectralType": "B0.2Iab",
       "wdsIds": [
-        "WDS J06010+2734A",
-        "WDS J06010+2734Aa,Ab"
+        "WDS J21258+3640A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426185,6 +426167,26 @@
       "spectralType": "O9.7Ib",
       "wdsIds": [
         "WDS J06386+0137AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-29225",
+      "name": "3 Gem",
+      "simbadType": null,
+      "spectralType": "B2.5Ib",
+      "wdsIds": [
+        "WDS J06097+2307AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-82775",
+      "name": "HD 152408",
+      "simbadType": null,
+      "spectralType": "O8Iape",
+      "wdsIds": [
+        "WDS J16550-4109A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426209,6 +426211,17 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-28500",
+      "name": "HD 40589",
+      "simbadType": null,
+      "spectralType": "A0Iab",
+      "wdsIds": [
+        "WDS J06010+2734A",
+        "WDS J06010+2734Aa,Ab"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-10227",
       "name": "5 Per",
       "simbadType": null,
@@ -426229,22 +426242,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-82775",
-      "name": "HD 152408",
+      "id": "hip-80945",
+      "name": "HD 148688",
       "simbadType": null,
-      "spectralType": "O8Iape",
+      "spectralType": "B1Iaeqp",
       "wdsIds": [
-        "WDS J16550-4109A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-102724",
-      "name": "55 Cyg",
-      "simbadType": null,
-      "spectralType": "B2.5Ia",
-      "wdsIds": [
-        "WDS J20489+4607A"
+        "WDS J16317-4149A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426259,92 +426262,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-105811",
-      "name": "69 Cyg",
-      "simbadType": null,
-      "spectralType": "B0.2Iab",
-      "wdsIds": [
-        "WDS J21258+3640A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-56550",
       "name": "HD 100826",
       "simbadType": null,
       "spectralType": "B9.5Iab/b",
       "wdsIds": [
         "WDS J11357-6117A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-13178",
-      "name": "HD 17378",
-      "simbadType": null,
-      "spectralType": "A5Ia",
-      "wdsIds": [
-        "WDS J02495+5705AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-10633",
-      "name": "HD 13854",
-      "simbadType": null,
-      "spectralType": "B1Iab",
-      "wdsIds": [
-        "WDS J02169+5703A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-84332",
-      "name": "HD 155603",
-      "simbadType": null,
-      "spectralType": "K0Ia-0",
-      "wdsIds": [
-        "WDS J17145-3946A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-85020",
-      "name": "HD 157038",
-      "simbadType": null,
-      "spectralType": "B3Iap",
-      "wdsIds": [
-        "WDS J17227-3748AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-29225",
-      "name": "3 Gem",
-      "simbadType": null,
-      "spectralType": "B2.5Ib",
-      "wdsIds": [
-        "WDS J06097+2307AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hd-223385a",
-      "name": "6 Cas A",
-      "simbadType": null,
-      "spectralType": "A3Ia",
-      "wdsIds": [
-        "WDS J23488+6213A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-54751",
-      "name": "y Car",
-      "simbadType": null,
-      "spectralType": "A5Iae:",
-      "wdsIds": [
-        "WDS J11126-6019A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426359,12 +426282,82 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-84332",
+      "name": "HD 155603",
+      "simbadType": null,
+      "spectralType": "K0Ia-0",
+      "wdsIds": [
+        "WDS J17145-3946A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-13178",
+      "name": "HD 17378",
+      "simbadType": null,
+      "spectralType": "A5Ia",
+      "wdsIds": [
+        "WDS J02495+5705AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-85020",
+      "name": "HD 157038",
+      "simbadType": null,
+      "spectralType": "B3Iap",
+      "wdsIds": [
+        "WDS J17227-3748AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-10633",
+      "name": "HD 13854",
+      "simbadType": null,
+      "spectralType": "B1Iab",
+      "wdsIds": [
+        "WDS J02169+5703A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-54751",
+      "name": "y Car",
+      "simbadType": null,
+      "spectralType": "A5Iae:",
+      "wdsIds": [
+        "WDS J11126-6019A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-35975",
+      "name": "HD 58439",
+      "simbadType": null,
+      "spectralType": "A2Ib/II",
+      "wdsIds": [
+        "WDS J07248-1901A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-41074",
       "name": "HD 70761",
       "simbadType": null,
       "spectralType": "F2Iab",
       "wdsIds": [
         "WDS J08228-2621AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hd-223385a",
+      "name": "6 Cas A",
+      "simbadType": null,
+      "spectralType": "A3Ia",
+      "wdsIds": [
+        "WDS J23488+6213A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -426385,16 +426378,6 @@
       "spectralType": "F0Ia",
       "wdsIds": [
         "WDS J01201+5814A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-35975",
-      "name": "HD 58439",
-      "simbadType": null,
-      "spectralType": "A2Ib/II",
-      "wdsIds": [
-        "WDS J07248-1901A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -430347,6 +430330,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-85792",
+      "name": "Alpha Ara",
+      "simbadType": "Be*",
+      "spectralType": "B2Vne",
+      "wdsIds": [
+        "WDS J17318-4953A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-6867",
       "name": "Gamma Phe",
       "simbadType": "SB*",
@@ -430402,16 +430395,6 @@
       "spectralType": "K1+IIICN0.5",
       "wdsIds": [
         "WDS J00194-0849A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-85792",
-      "name": "Alpha Ara",
-      "simbadType": "Be*",
-      "spectralType": "B2Vne",
-      "wdsIds": [
-        "WDS J17318-4953A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -430670,16 +430653,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-56561",
-      "name": "Lambda Cen",
-      "simbadType": "*",
-      "spectralType": "B9III",
-      "wdsIds": [
-        "WDS J11358-6301A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-96757",
       "name": "Sham",
       "simbadType": "*",
@@ -430696,6 +430669,16 @@
       "spectralType": "A0IV",
       "wdsIds": [
         "WDS J07119-0030A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-1067",
+      "name": "Algenib",
+      "simbadType": "bC*",
+      "spectralType": "B2IV",
+      "wdsIds": [
+        "WDS J00132+1511A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -430730,6 +430713,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-56561",
+      "name": "Lambda Cen",
+      "simbadType": "*",
+      "spectralType": "B9III",
+      "wdsIds": [
+        "WDS J11358-6301A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-71860",
       "name": "Uridim",
       "simbadType": "bC*",
@@ -430746,16 +430739,6 @@
       "spectralType": "B7V",
       "wdsIds": [
         "WDS J05132-1256A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-1067",
-      "name": "Algenib",
-      "simbadType": "bC*",
-      "spectralType": "B2IV",
-      "wdsIds": [
-        "WDS J00132+1511A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -430861,6 +430844,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-98412",
+      "name": "Theta1 Sgr",
+      "simbadType": "SB*",
+      "spectralType": "B3IV",
+      "wdsIds": [
+        "WDS J19597-3517AB"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-97278",
       "name": "Tarazed",
       "simbadType": "*",
@@ -430930,16 +430923,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-98412",
-      "name": "Theta1 Sgr",
-      "simbadType": "SB*",
-      "spectralType": "B3IV",
-      "wdsIds": [
-        "WDS J19597-3517AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-21444",
       "name": "Nu Eri",
       "simbadType": "bC*",
@@ -431000,6 +430983,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-28199",
+      "name": "Gamma Col",
+      "simbadType": "Pu*",
+      "spectralType": "B2.5IV",
+      "wdsIds": [
+        "WDS J05575-3517A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-24845",
       "name": "Lambda Lep",
       "simbadType": "**",
@@ -431018,12 +431011,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-28199",
-      "name": "Gamma Col",
-      "simbadType": "Pu*",
-      "spectralType": "B2.5IV",
+      "id": "hip-18614",
+      "name": "Menkib",
+      "simbadType": "**",
+      "spectralType": "O7.5III(n)((f))",
       "wdsIds": [
-        "WDS J05575-3517A"
+        "WDS J03590+3547AB"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -431079,16 +431072,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-18614",
-      "name": "Menkib",
-      "simbadType": "**",
-      "spectralType": "O7.5III(n)((f))",
-      "wdsIds": [
-        "WDS J03590+3547AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-102098",
       "name": "Deneb",
       "simbadType": "sg*",
@@ -431107,6 +431090,16 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
+      "id": "hip-42568",
+      "name": "d Car",
+      "simbadType": "Pu*",
+      "spectralType": "B2III",
+      "wdsIds": [
+        "WDS J08406-5946A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
       "id": "hip-48774",
       "name": "Phi Vel",
       "simbadType": "*",
@@ -431117,12 +431110,12 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-42568",
-      "name": "d Car",
-      "simbadType": "Pu*",
-      "spectralType": "B2III",
+      "id": "hip-49583",
+      "name": "Eta Leo",
+      "simbadType": "sg*",
+      "spectralType": "A0Ib",
       "wdsIds": [
-        "WDS J08406-5946A"
+        "WDS J10073+1646A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -431143,16 +431136,6 @@
       "spectralType": "F2Ia",
       "wdsIds": [
         "WDS J17476-4008A"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
-      "id": "hip-49583",
-      "name": "Eta Leo",
-      "simbadType": "sg*",
-      "spectralType": "A0Ib",
-      "wdsIds": [
-        "WDS J10073+1646A"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -454750,22 +454733,6 @@
         "age_gyr",
         "absolute_mag"
       ],
-      "hip-105017": [
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
-      "hip-105017-component-b": [
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
       "hip-69122": [
         "mass_solar",
         "luminosity_solar",
@@ -454896,6 +454863,22 @@
       ],
       "hip-17587-component-b": [
         "temperature_k",
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
+      "hip-105017": [
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
+      "hip-105017-component-b": [
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
@@ -455206,22 +455189,6 @@
         "age_gyr",
         "absolute_mag"
       ],
-      "hip-65970": [
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
-      "hip-65970-component-b": [
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
       "hip-97634": [
         "metallicity_dex",
         "age_gyr",
@@ -455232,8 +455199,7 @@
         "age_gyr",
         "absolute_mag"
       ],
-      "hip-32067": [
-        "temperature_k",
+      "hip-65970": [
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
@@ -455241,26 +455207,7 @@
         "age_gyr",
         "absolute_mag"
       ],
-      "hip-32067-component-b": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
-      "hip-1415": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
-      "hip-1415-component-b": [
-        "temperature_k",
+      "hip-65970-component-b": [
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
@@ -455286,6 +455233,24 @@
         "age_gyr",
         "absolute_mag"
       ],
+      "hip-32067": [
+        "temperature_k",
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
+      "hip-32067-component-b": [
+        "temperature_k",
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
       "hip-30541": [
         "temperature_k",
         "mass_solar",
@@ -455296,6 +455261,24 @@
         "absolute_mag"
       ],
       "hip-30541-component-b": [
+        "temperature_k",
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
+      "hip-1415": [
+        "temperature_k",
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
+      "hip-1415-component-b": [
         "temperature_k",
         "mass_solar",
         "luminosity_solar",
@@ -455336,6 +455319,24 @@
         "age_gyr",
         "absolute_mag"
       ],
+      "hip-117957": [
+        "temperature_k",
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
+      "hip-117957-component-b": [
+        "temperature_k",
+        "mass_solar",
+        "luminosity_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
       "hip-33210": [
         "temperature_k",
         "mass_solar",
@@ -455363,24 +455364,6 @@
         "absolute_mag"
       ],
       "hip-56961-component-b": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
-      "hip-117957": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
-      "hip-117957-component-b": [
         "temperature_k",
         "mass_solar",
         "luminosity_solar",
@@ -467880,14 +467863,14 @@
   },
   "sourcePreservation": {
     "componentRecordsWithSources": 2695,
-    "sourceRecords": 3839,
+    "sourceRecords": 3834,
     "missingIndividualFieldsWithSourceValues": {
       "temperature_k": 440,
-      "mass_solar": 239,
+      "mass_solar": 238,
       "luminosity_solar": 666,
       "radius_solar": 680,
       "metallicity_dex": 522,
-      "age_gyr": 225,
+      "age_gyr": 223,
       "absolute_mag": 946,
       "apparent_mag": 946,
       "spectral_type": 351,
@@ -467906,16 +467889,16 @@
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "702e43d7af6e6d9d8961677d6d60760bf5dd01cf9ef05fbad27072c1e1e76ef5",
+    "src/data/object-designations.json": "5f9a9d8e08a11e5fa0241ef9412f06cca448972c25b3c87ebf429d46526d5fac",
     "src/data/object-stats.json": "f4b23b333cefea817c5d4a83c8c443e03fa88bf064ef5e524c7621d6c0ca2613",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "0262de1a6599b5b24f2996625b56f4bc6e04c99dc05a3e4f3a7cca0cdf8d53c3",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "4d7bdc913d6dfd91ff6b5d10e4e1a55c0f3f69cb0e4c42c5b4b5242dda67545d",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "9f7a16210fa4b748a254ff808948e76dd5354b3af413b31884456b04b9af284a",
     "src/data/catalogs/nearest-100/stars.csv": "dae99fa3d1c61791ec1c03d953deb15428062b3b3ca4c041b53c470f2427dac5",
     "src/data/catalogs/nearest-1000/stars.csv": "39a6c4a39221228d6386c32aa74a816e74c883093b7ac56220198a5e0cf8df17",
-    "src/data/catalogs/nearest-5000/stars.csv": "b73fac06ad10d5e288b8ce859714db9e05a0d828f63948616c6c2cd5fef28d06",
+    "src/data/catalogs/nearest-5000/stars.csv": "4c083882952ae1bdb3c57dfc708253da6397af51fe122c74beffb4ab3c565e6f",
     "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "f3d792592b48477b9b7232fb3b8b60a64fb7be1773722eb79cfe43e24869b7e8",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
@@ -467946,6 +467929,7 @@
     "catalog-work/gaia-dr4/adopted-parallaxes-20261204.json": "840c3bc40b1406f44d3299e251bf9d8bbffad0b8c35107513118d176d6c728ae",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261205.json": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261210.json": "f8d31f556fcfd594c237d731e49c89c002f8b9c9d135500f1918a70904d5b9f8",
+    "catalog-work/gaia-dr4/adopted-parallaxes-20261222.json": "e254670542b4a4754b3b1e6a88eb3590c892449d9b552afdece6ce30f9a78b1f",
     "catalog-work/gaia-dr4/adopted-bulk-20261222.csv": "64838ff1c244d52812b303f58bc0b067142212c077c5ce4b072e01e5326e3464",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
@@ -468054,7 +468038,7 @@
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
     "catalog-work/star-systems/reviewed-published-masses.json": "ce8599a71e753d2db5ba40158555e6f491443ef5b0c670f5e4fee589085bd50c",
-    "catalog-work/star-systems/reviewed-component-fill.json": "ead33ee4884c60c275f11339197d42a9c57f0b6f3feb87c37055b8429c1436c0",
+    "catalog-work/star-systems/reviewed-component-fill.json": "d61fb41f15e54d22abd288d7e883b762af8c802e62deb817e8a1660083facfd6",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -468123,7 +468107,7 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "a759eb73983d05930a8b7471ccb8de864f2500ef9d6351defa6f36e27a6c4040",
+    "src/data/stellar-orbits.json": "951a4f488407b2f6ed76a554207e1f27f9bcc91011275f37e45364a21dd36104",
     "catalog-work/star-systems/system-distance-gaia-dr3-20261218.csv": "1d0ae27e173790129661413e37a99a0a3c8b34210d5f2a6845e5cd88fb0fa1ab",
     "catalog-work/gaia-dr4/adopted-system-distances-20261218.json": "a39f7ca8354536e08247d13d7da43fa45dcae593bf942c3ade3f2ac8174ad211"
   }

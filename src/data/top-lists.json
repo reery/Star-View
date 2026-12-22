@@ -4631,6 +4631,16 @@
        }
       },
       {
+       "name": "Menkib",
+       "distance_pc": 326.2,
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-18614",
+        "designation": "HIP 18614"
+       }
+      },
+      {
        "name": "Naos",
        "distance_pc": 332.2,
        "constellation": "Puppis",
@@ -4658,16 +4668,6 @@
         "catalog": "western-constellation-stars",
         "id": "msc-08095-4720-ab",
         "designation": null
-       }
-      },
-      {
-       "name": "Mintaka Aa1",
-       "distance_pc": 381.0,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "western-constellation-stars",
-        "id": "hip-25930",
-        "designation": "HIP 25930"
        }
       }
      ]
@@ -4921,6 +4921,16 @@
        }
       },
       {
+       "name": "HD 152408",
+       "distance_pc": 1654.0,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-82775",
+        "designation": "HIP 82775"
+       }
+      },
+      {
        "name": "WR 136",
        "distance_pc": 1732.0,
        "constellation": "Cygnus",
@@ -4928,16 +4938,6 @@
         "catalog": "notable-distant-stars",
         "id": "wr-136",
         "designation": null
-       }
-      },
-      {
-       "name": "HD 152408",
-       "distance_pc": 1812.0,
-       "constellation": "Scorpius",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-82775",
-        "designation": "HIP 82775"
        }
       },
       {

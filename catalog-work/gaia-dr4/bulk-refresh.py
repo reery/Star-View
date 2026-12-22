@@ -5,6 +5,7 @@ Identity follows the approved cross-match policy (pilot.identity), and parallaxe
   python3 catalog-work/gaia-dr4/bulk-refresh.py --fetch   query ESA; rows go to catalog-work/downloads/gaia-dr4-refresh
   python3 catalog-work/gaia-dr4/bulk-refresh.py           write bulk-refresh-20261222.json from those rows
   python3 catalog-work/gaia-dr4/bulk-refresh.py --review-large-changes   write large-changes-20261222.json (verdicts, nothing adopted)
+  python3 catalog-work/gaia-dr4/bulk-refresh.py --adopt-large-changes    write adopted-parallaxes-20261222.json from the recommended verdicts
   python3 catalog-work/gaia-dr4/bulk-refresh.py --adopt   write adopted-bulk-20261222.csv, which scripts/catalog_sources/gaia_dr4.py applies
 
 The report describes the catalogs of commit BASELINE. Rebuilt after the adoption it gives other counts, so --adopt reads the
@@ -61,6 +62,8 @@ VELOCITY_QUALITY = "SELECT source_id, rv_renormalised_gof FROM gaiadr4.gaia_sour
 VELOCITY_NEIGHBOURS = ("SELECT u.source_id, g.source_id AS neighbour_id, g.phot_g_mean_mag - u.g AS delta_g, DISTANCE(u.ra, u.dec, g.ra, g.dec) * 3600 AS separation_arcsec "
                        "FROM TAP_UPLOAD.stars AS u JOIN gaiadr4.gaia_source AS g ON DISTANCE(u.ra, u.dec, g.ra, g.dec) < 0.0005 WHERE g.source_id <> u.source_id")
 SOLAR_RADII_PER_AU = 215
+LARGE = HERE / f"adopted-parallaxes-{DAY}.json"
+NEARBY = HERE / "adopted-distances-20261216.json"
 LARGE_DR3 = "SELECT source_id, parallax, parallax_error, ruwe FROM gaiadr3.gaia_source WHERE source_id IN ({ids})"
 GEOMETRIC = "geometric posterior median distance"
 DEFAULT_METHODS = {"Bailer-Jones EDR3 geometric posterior median", "inverse SIMBAD compiled parallax"}
@@ -471,6 +474,40 @@ def review_large():
     print(json.dumps(summary, indent=1))
 
 
+def adopt_large():
+    """The 453 parallaxes review_large recommends, approved on 2026-12-22, in the form of the earlier reviewed adoptions. The six nearby stars
+    join the reviewed nearby distances, which recalculate their brightness-based masses and radii."""
+    verdicts, dr3 = json.loads((HERE / f"large-changes-{DAY}.json").read_text())["objects"], catalog_gaia()
+    review, source_rows = large_changes(), {row["source_id"]: row for row in rows("source")}
+    nearby = json.loads(NEARBY.read_text())
+    nearby["objects"] = [item for item in nearby["objects"] if item.get("decidedOn") != "2026-12-22"]
+    objects = []
+    for identifier, item in verdicts.items():
+        if item["verdict"] != "adopt":
+            continue
+        source = source_rows[item["dr4SourceId"]]
+        bias = round(number(source["tentative_parallax_bias"]) or 0, 4)
+        replaces = {"parallaxMas": item["current"], "parallaxErrorMas": item["currentError"]}
+        if review[identifier]["catalogs"] == ["nearest-5000"]:
+            nearby["objects"].append({"starId": identifier, "name": item["name"], "decidedOn": "2026-12-22", "parallaxMas": item["dr4"], "parallaxErrorMas": item["dr4Error"],
+                                      "reference": f"Gaia DR4 {item['dr4SourceId']} ({item['origin']}; corrected by tentative_parallax_bias {bias:+.4f} mas)",
+                                      "kind": "gaia-dr4", "basis": f"Gaia DR4 is more precise and its fit is clean ({item['reason']}).", "replaces": replaces})
+            continue
+        own, value = item["hipparcos2007"], item["dr4"]
+        sigma = lambda other, error: round((value - other) / math.hypot(item["dr4Error"], error), 2)
+        objects.append({"starIds": [identifier], "name": item["name"], "set": "larger distance change", "dr3SourceId": dr3[identifier], "dr4SourceId": item["dr4SourceId"],
+                        "astrometryOrigin": item["origin"], "parallaxMas": value, "parallaxErrorMas": item["dr4Error"], "tentativeParallaxBiasMas": bias,
+                        "agreesWithHipparcosSigma": own and sigma(*own), "agreesWithReplacedSigma": sigma(item["current"], item["currentError"]),
+                        "hipparcosParallaxMas": own and own[0], "basis": item["reason"], "shownDistanceChangePercent": item["shownDistanceChangePercent"],
+                        "replaces": {**replaces, "astrometryRef": review[identifier]["ref"]}})
+    LARGE.write_text(json.dumps({"schemaVersion": 1, "decidedOn": "2026-12-22", "report": f"large-changes-{DAY}.json",
+        "decision": "Adopt the bias-corrected Gaia DR4 parallax of the recommended stars, whose shown distance changes by more than 5 percent.",
+        "scope": "The distance enters before the physical values. Gaia DR3 FLAME luminosity and radius are rescaled to it and FLAME mass and age withheld; model masses, ages and "
+                 "radii that rest on a Hipparcos distance are withheld where that distance differs by over 10 percent.", "objects": objects}, indent=1, ensure_ascii=False) + "\n")
+    NEARBY.write_text(json.dumps(nearby, indent=1, ensure_ascii=False) + "\n")
+    print(f"{len(objects)} reviewed parallaxes, {len(verdicts) and sum(i.get('decidedOn') == '2026-12-22' for i in nearby['objects'])} nearby distances")
+
+
 def adopt():
     """The selection approved on 2026-12-22: parallaxes that move the shown distance by at most 5 percent, proper motions that change by at
     most 1 mas/yr, and radial velocities of stars up to 6,500 K (replacing one DR4 agrees with, or filling a blank with an error up to 2 km/s).
@@ -568,6 +605,7 @@ if __name__ == "__main__":
     parser.add_argument("--fetch-velocity-quality", action="store_true")
     parser.add_argument("--fetch-large-changes", action="store_true")
     parser.add_argument("--review-large-changes", action="store_true")
+    parser.add_argument("--adopt-large-changes", action="store_true")
     parser.add_argument("--adopt", action="store_true")
     arguments = parser.parse_args()
     if arguments.fetch:
@@ -578,6 +616,8 @@ if __name__ == "__main__":
         fetch_large_changes()
     elif arguments.review_large_changes:
         review_large()
+    elif arguments.adopt_large_changes:
+        adopt_large()
     elif arguments.adopt:
         adopt()
     else:

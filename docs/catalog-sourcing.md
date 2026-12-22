@@ -18,10 +18,16 @@ writes `adopted-bulk-20261222.csv` with the new and the replaced values. `adopt_
 - **Radial velocities (4,599).** Stars up to 6,500 K: 4,505 replace a value they agree with within 3 sigma, and 94 fill a blank with an error of at most 2 km/s. Both criteria of
   2026-12-05 apply: a renormalised goodness of fit below 4, when given (287 fail), and no companion within 1.8″ less than 3 mag fainter (119 fail). Hotter stars keep their values,
   because DR4 and DR3 scatter by 2.8 km/s for them.
-- **Larger distance changes: reviewed, not adopted.** 563 parallaxes would move the shown distance by over 5%. `bulk-refresh.py --review-large-changes` writes a verdict for each to
-  `large-changes-20261222.json`: 453 recommended (150 orbit or acceleration solutions, 88 where DR3 was disturbed, 210 clean in both releases, 5 without a DR3 fit quality) and 110 held
+- **Larger distance changes: 453 adopted, 110 held.** 563 parallaxes would move the shown distance by over 5%. `bulk-refresh.py --review-large-changes` writes a verdict for each to
+  `large-changes-20261222.json`: 453 adopted (150 orbit or acceleration solutions, 88 where DR3 was disturbed, 210 clean in both releases, 5 without a DR3 fit quality) and 110 held
   (32 contradict Hipparcos and move away from it, 29 large stars whose photocentre moves, 20 yellow supergiants, 12 reviewed, 8 where two clean releases disagree, 9 held earlier or hand-authored).
   Hipparcos is too imprecise to decide most cases: before any hold, DR4 is closer to it than the current value for 291 of 526 stars.
+  - **How.** `adopted-parallaxes-20261222.json` (447 stars) uses the path of the earlier reviewed parallaxes, so the distance enters before the physical values. Six nearby
+    stars join `adopted-distances-20261216.json`, which recalculates their Mann masses and radii.
+  - **Physical values.** Luminosity scales with the distance squared and a radius from it or from an angular diameter with the distance. Gaia DR3 FLAME luminosity and radius are rescaled from
+    their own parallax; FLAME mass and age are withheld. Literature masses, ages and 1999A&A...352..555A radii rest on a Hipparcos distance: they stay where it lies within 10% of the
+    new one and are withheld otherwise. Withheld values stay in provenance with the reason. CD-32 11389 leaves the range of the Mann radius relation and has no radius or luminosity.
+  - **Components.** ORB6 components with a SIMBAD row of their own now take the adopted DR4 parallax too (13 stars, such as Tau Scl A).
 
 ## Component fill uses the spectroscopy consensus (2026-12-22)
 

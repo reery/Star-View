@@ -56,6 +56,8 @@ def catalog_withheld(root):
     withheld = {}
     for path in (root / "src/data/catalogs").glob("*/provenance.json"):
         objects = json.loads(path.read_text()).get("objects")
+        if isinstance(objects, list):
+            objects = {entry["id"]: entry for entry in objects}
         if isinstance(objects, dict):
             withheld[path.parent.name] = {identifier: entry["withheldSourceValues"] for identifier, entry in objects.items()
                                           if isinstance(entry, dict) and entry.get("withheldSourceValues")}

@@ -24,6 +24,7 @@ from astropy.coordinates import SkyCoord, get_constellation
 import astropy.units as units
 
 from catalog_sources.classification import contradicted_dwarf_class
+from catalog_sources import gaia_dr4
 from catalog_sources.enrichment import enrich_from_frozen, enrichment_sources, normalized_id, number
 from catalog_sources.shared_objects import adopt_shared_object
 from catalog_sources.snapshots import sha256, verify_sha256
@@ -357,7 +358,9 @@ def build():
         gaia_suitable = not re.match(GAIA_UNSUITABLE_TYPES, source["sp_type"] or "")
         error = number(source["plx_err"])
         # FLAME used the Gaia DR3 distance, which a reviewed Hipparcos or Gaia DR4 parallax has replaced.
-        flame_suitable = not item["parallaxReview"] and bool(error) and float(source["plx_value"]) / error >= FLAME_MIN_PARALLAX_SNR
+        # For a larger change of 2026-12-22, catalog_gaia_physical rescales it.
+        rescaled = gaia_dr4.larger_change(identifier)
+        flame_suitable = (not item["parallaxReview"] or bool(rescaled)) and bool(error) and float(source["plx_value"]) / error >= FLAME_MIN_PARALLAX_SNR
         gaia_fields = (GAIA_FIELDS if flame_suitable else GAIA_FIELDS[:1]) if gaia_suitable else ()
         withheld = {}
         flame_probe = dict(row) if gaia_suitable and item["parallaxReview"] else None
@@ -373,6 +376,12 @@ def build():
                     # A value derived from FLAME (Stefan-Boltzmann radius) keeps the FLAME value withheld for its own reason.
                     withheld[field] = {"value": float(flame_probe[field]), "reason": FLAME_REPLACED_PARALLAX,
                                        **({"sourceValue": withheld[field]} if field in withheld else {})}
+        flame = gaia.get(item["gaiaId"]) or {}
+        if rescaled and flame_suitable and gaia_suitable and (flame.get("flags_flame") or "").startswith("0"):
+            # FLAME luminosity and radius follow the new distance; its mass and age do not.
+            for field, column in (("mass_solar", "mass_flame"), ("age_gyr", "age_flame")):
+                if flame[column] and not row[field] and field not in withheld:
+                    withheld[field] = {"value": float(flame[column]), "reference": "Gaia DR3 astrophysical_parameters", "reason": FLAME_REPLACED_PARALLAX}
         rows.append(row)
         provenance[identifier] = {
             "simbadId": source["main_id"], "simbadType": source["otype"], "gaiaDr3Id": item["gaiaId"],
@@ -398,8 +407,12 @@ def build():
     duplicates = sorted(name for name, count in Counter(row["name"] for row in rows).items() if count > 1)
     if duplicates:
         raise ValueError(f"Naked-eye star names are not unique: {duplicates}")
+    western = json.loads((ROOT / "src/data/catalogs/western-constellation-stars/provenance.json").read_text())["objects"]
     for identifier, entry in copied.items():
         rows.append(dict(curated[identifier][1]))
+        # A copied row carries the reasons for the values its own catalog withholds after a larger distance change.
+        if gaia_dr4.larger_change(identifier) and (reasons := western.get(identifier, {}).get("withheldSourceValues")):
+            entry["withheldSourceValues"] = reasons
         provenance[identifier] = entry
     rows.sort(key=lambda row: (math.hypot(float(row["x_pc"]), float(row["y_pc"]), float(row["z_pc"])), row["id"]))
     shared = len(copied)

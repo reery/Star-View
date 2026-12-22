@@ -20,8 +20,8 @@ from .snapshots import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 # The pilot selection (2026-12-03), the low-S/N distances of naked-eye and Western stars (2026-12-04), the resolved pairs of
-# nearby binaries (2026-12-05) and the bright queue stars that agree with DR3 (2026-12-10). A later file may supersede an earlier adoption only by naming its date.
-ADOPTED = tuple(ROOT / f"catalog-work/gaia-dr4/adopted-parallaxes-{day}.json" for day in ("20261203", "20261204", "20261205", "20261210"))
+# nearby binaries (2026-12-05), the bright queue stars that agree with DR3 (2026-12-10) and the larger distance changes (2026-12-22). A later file may supersede an earlier adoption only by naming its date.
+ADOPTED = tuple(ROOT / f"catalog-work/gaia-dr4/adopted-parallaxes-{day}.json" for day in ("20261203", "20261204", "20261205", "20261210", "20261222"))
 ADOPTED_VELOCITIES = ROOT / "catalog-work/gaia-dr4/adopted-radial-velocities-20261205.json"
 PREFIX = "Gaia DR4 "
 # Nearby stars whose shipped parallax DR4 contradicted by more than 10 percent; applied before any distance-dependent value.
@@ -51,6 +51,30 @@ def adopted():
     return by_star, {item["dr3SourceId"]: item for item in objects if item["dr3SourceId"]}
 
 
+def larger_change(identifier):
+    """The reviewed parallax of a star whose distance changed by more than 5 percent on 2026-12-22."""
+    item = adopted()[0].get(identifier)
+    return item if item and item["decidedOn"] == "2026-12-22" else None
+
+
+def withhold_hipparcos_models(row, provenance):
+    """Model masses, ages and radii of the literature rest on a Hipparcos distance. Where the new distance differs from it by over
+    10 percent, the limit of the model-mass selection, they leave the row and stay in provenance. True if the star was checked and failed."""
+    item = larger_change(row["id"])
+    if item is None or not item["hipparcosParallaxMas"] or abs(item["hipparcosParallaxMas"] / item["parallaxMas"] - 1) <= 0.1:
+        return False
+    observations = provenance.get("physicalObservations", {})
+    observations = observations if isinstance(observations, dict) else {observation["field"]: observation for observation in observations}
+    for field in ("mass_solar", "age_gyr", "radius_solar"):
+        reference = observations.get(field, {}).get("reference") or ""
+        if row[field] and (field != "radius_solar" or reference == "1999A&A...352..555A"):
+            provenance.setdefault("withheldSourceValues", {})[field] = {
+                "value": float(row[field]), "reference": reference or None,
+                "reason": f"Model value at the Hipparcos distance ({item['hipparcosParallaxMas']} mas), which differs by over 10 percent from the adopted Gaia DR4 parallax"}
+            row[field] = ""
+    return True
+
+
 @cache
 def nearby_distances():
     return {item["starId"]: item for item in json.loads(NEARBY_DISTANCES.read_text())["objects"]}
@@ -74,6 +98,17 @@ def scaled(text, value):
 
 def for_gaia_dr3(source_id):
     return adopted()[1].get(source_id)
+
+
+def adopted_parallax(identifier):
+    """(parallax, error, reference) of a star's adopted DR4 value, reviewed or from the bulk refresh."""
+    if item := adopted()[0].get(identifier):
+        return item["parallaxMas"], item["parallaxErrorMas"], reference(item)
+    item = bulk().get(identifier)
+    if item and item["parallax_mas"]:
+        return float(item["parallax_mas"]), float(item["parallax_error_mas"]), reference(
+            {"dr4SourceId": item["dr4_source_id"], "astrometryOrigin": item["astrometry_origin"], "tentativeParallaxBiasMas": float(item["parallax_bias_mas"])})
+    return None
 
 
 def line_of_sight(row):

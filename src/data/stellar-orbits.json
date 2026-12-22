@@ -28866,48 +28866,6 @@
       ]
     },
     {
-      "systemId": "spectroscopic-hip-105017",
-      "name": "HD 202710",
-      "orbits": [
-        {
-          "periodYears": 3.3325119780971937,
-          "semiMajorAxisAu": null,
-          "eccentricity": 0.8084,
-          "inclinationDeg": null,
-          "nodeDeg": null,
-          "argumentDeg": 318.3,
-          "periastronEpoch": 49809.1,
-          "epochKind": "MJD",
-          "grade": null,
-          "catalog": "SB9",
-          "reference": "SB9 system 1666, orbit 1; 2000Obs...120..320G",
-          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1666",
-          "nodeAmbiguous": false,
-          "argumentComponent": "A",
-          "uncertainties": {
-            "periodDays": 0.27,
-            "eccentricity": 0.0015,
-            "argumentDeg": 0.4
-          },
-          "sb9Grade": 5.0,
-          "velocitySemiAmplitudesKms": [
-            14.7,
-            null
-          ],
-          "primaryIds": [
-            "hip-105017"
-          ],
-          "secondaryIds": [
-            "hip-105017-component-b"
-          ],
-          "primary": "A",
-          "secondary": "B",
-          "axisDerivation": null,
-          "id": "spectroscopic-hip-105017-0"
-        }
-      ]
-    },
-    {
       "systemId": "spectroscopic-hip-69122",
       "name": "V883 Cen",
       "orbits": []
@@ -29113,6 +29071,48 @@
       "systemId": "spectroscopic-hip-17587",
       "name": "HD 23089",
       "orbits": []
+    },
+    {
+      "systemId": "spectroscopic-hip-105017",
+      "name": "HD 202710",
+      "orbits": [
+        {
+          "periodYears": 3.3325119780971937,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.8084,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": 318.3,
+          "periastronEpoch": 49809.1,
+          "epochKind": "MJD",
+          "grade": null,
+          "catalog": "SB9",
+          "reference": "SB9 system 1666, orbit 1; 2000Obs...120..320G",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1666",
+          "nodeAmbiguous": false,
+          "argumentComponent": "A",
+          "uncertainties": {
+            "periodDays": 0.27,
+            "eccentricity": 0.0015,
+            "argumentDeg": 0.4
+          },
+          "sb9Grade": 5.0,
+          "velocitySemiAmplitudesKms": [
+            14.7,
+            null
+          ],
+          "primaryIds": [
+            "hip-105017"
+          ],
+          "secondaryIds": [
+            "hip-105017-component-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "axisDerivation": null,
+          "id": "spectroscopic-hip-105017-0"
+        }
+      ]
     },
     {
       "systemId": "spectroscopic-hip-33420",
@@ -29645,11 +29645,6 @@
       ]
     },
     {
-      "systemId": "spectroscopic-hip-65970",
-      "name": "V659 Cen",
-      "orbits": []
-    },
-    {
       "systemId": "spectroscopic-hip-97634",
       "name": "V380 Cyg",
       "orbits": [
@@ -29688,6 +29683,47 @@
           "secondary": "B",
           "axisDerivation": null,
           "id": "spectroscopic-hip-97634-0"
+        }
+      ]
+    },
+    {
+      "systemId": "spectroscopic-hip-65970",
+      "name": "V659 Cen",
+      "orbits": []
+    },
+    {
+      "systemId": "spectroscopic-hip-34536",
+      "name": "HD 54662",
+      "orbits": [
+        {
+          "periodYears": 5.758521560574949,
+          "eccentricity": 0.06,
+          "inclinationDeg": 74.87,
+          "nodeDeg": 23.36,
+          "argumentDeg": 72.4,
+          "periastronEpoch": 54045.0,
+          "epochKind": "JD \u2212 2400000",
+          "grade": 5.0,
+          "reference": "LeB2017",
+          "catalog": "ORB6",
+          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": "B",
+          "primaryIds": [
+            "hip-34536"
+          ],
+          "secondaryIds": [
+            "hip-34536-component-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "semiMajorAxisAu": 12.00346821,
+          "axisDerivation": {
+            "angularAxisArcsec": 0.010383,
+            "parallaxMas": 0.865,
+            "parallaxStarId": "hip-34536"
+          },
+          "id": "spectroscopic-hip-34536-0"
         }
       ]
     },
@@ -29734,84 +29770,6 @@
       ]
     },
     {
-      "systemId": "spectroscopic-hip-1415",
-      "name": "AO Cas",
-      "orbits": [
-        {
-          "periodYears": 0.009646781656399726,
-          "semiMajorAxisAu": null,
-          "eccentricity": 0.029,
-          "inclinationDeg": null,
-          "nodeDeg": null,
-          "argumentDeg": 357.0,
-          "periastronEpoch": 35953.295,
-          "epochKind": "JD \u2212 2400000",
-          "grade": null,
-          "catalog": "SB9",
-          "reference": "SB9 system 12, orbit 3; 1988Obs...108..174S",
-          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?12",
-          "nodeAmbiguous": false,
-          "argumentComponent": "A",
-          "uncertainties": {
-            "periodDays": 2e-07,
-            "eccentricity": 0.006,
-            "argumentDeg": 13.0
-          },
-          "sb9Grade": null,
-          "velocitySemiAmplitudesKms": [
-            228.7,
-            null
-          ],
-          "primaryIds": [
-            "hip-1415"
-          ],
-          "secondaryIds": [
-            "hip-1415-component-b"
-          ],
-          "primary": "A",
-          "secondary": "B",
-          "axisDerivation": null,
-          "id": "spectroscopic-hip-1415-0"
-        }
-      ]
-    },
-    {
-      "systemId": "spectroscopic-hip-34536",
-      "name": "HD 54662",
-      "orbits": [
-        {
-          "periodYears": 5.758521560574949,
-          "eccentricity": 0.06,
-          "inclinationDeg": 74.87,
-          "nodeDeg": 23.36,
-          "argumentDeg": 72.4,
-          "periastronEpoch": 54045.0,
-          "epochKind": "JD \u2212 2400000",
-          "grade": 5.0,
-          "reference": "LeB2017",
-          "catalog": "ORB6",
-          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
-          "nodeAmbiguous": true,
-          "argumentComponent": "B",
-          "primaryIds": [
-            "hip-34536"
-          ],
-          "secondaryIds": [
-            "hip-34536-component-b"
-          ],
-          "primary": "A",
-          "secondary": "B",
-          "semiMajorAxisAu": 14.34512296,
-          "axisDerivation": {
-            "angularAxisArcsec": 0.010383,
-            "parallaxMas": 0.7238,
-            "parallaxStarId": "hip-34536"
-          },
-          "id": "spectroscopic-hip-34536-0"
-        }
-      ]
-    },
-    {
       "systemId": "spectroscopic-hip-30541",
       "name": "T Mon",
       "orbits": [
@@ -29850,6 +29808,48 @@
           "secondary": "B",
           "axisDerivation": null,
           "id": "spectroscopic-hip-30541-0"
+        }
+      ]
+    },
+    {
+      "systemId": "spectroscopic-hip-1415",
+      "name": "AO Cas",
+      "orbits": [
+        {
+          "periodYears": 0.009646781656399726,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.029,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": 357.0,
+          "periastronEpoch": 35953.295,
+          "epochKind": "JD \u2212 2400000",
+          "grade": null,
+          "catalog": "SB9",
+          "reference": "SB9 system 12, orbit 3; 1988Obs...108..174S",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?12",
+          "nodeAmbiguous": false,
+          "argumentComponent": "A",
+          "uncertainties": {
+            "periodDays": 2e-07,
+            "eccentricity": 0.006,
+            "argumentDeg": 13.0
+          },
+          "sb9Grade": null,
+          "velocitySemiAmplitudesKms": [
+            228.7,
+            null
+          ],
+          "primaryIds": [
+            "hip-1415"
+          ],
+          "secondaryIds": [
+            "hip-1415-component-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "axisDerivation": null,
+          "id": "spectroscopic-hip-1415-0"
         }
       ]
     },
@@ -29901,6 +29901,48 @@
       "orbits": []
     },
     {
+      "systemId": "spectroscopic-hip-117957",
+      "name": "V373 Cas",
+      "orbits": [
+        {
+          "periodYears": 0.03673976728268309,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.13,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": 16.0,
+          "periastronEpoch": 20801.98,
+          "epochKind": "JD \u2212 2400000",
+          "grade": null,
+          "catalog": "SB9",
+          "reference": "SB9 system 1465, orbit 1; 1987A&A...171..123H",
+          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1465",
+          "nodeAmbiguous": false,
+          "argumentComponent": "A",
+          "uncertainties": {
+            "periodDays": null,
+            "eccentricity": null,
+            "argumentDeg": null
+          },
+          "sb9Grade": 3.0,
+          "velocitySemiAmplitudesKms": [
+            106.7,
+            144.6
+          ],
+          "primaryIds": [
+            "hip-117957"
+          ],
+          "secondaryIds": [
+            "hip-117957-component-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "axisDerivation": null,
+          "id": "spectroscopic-hip-117957-0"
+        }
+      ]
+    },
+    {
       "systemId": "spectroscopic-hip-33210",
       "name": "HD 50820",
       "orbits": [
@@ -29946,48 +29988,6 @@
       "systemId": "spectroscopic-hip-56961",
       "name": "HD 101545",
       "orbits": []
-    },
-    {
-      "systemId": "spectroscopic-hip-117957",
-      "name": "V373 Cas",
-      "orbits": [
-        {
-          "periodYears": 0.03673976728268309,
-          "semiMajorAxisAu": null,
-          "eccentricity": 0.13,
-          "inclinationDeg": null,
-          "nodeDeg": null,
-          "argumentDeg": 16.0,
-          "periastronEpoch": 20801.98,
-          "epochKind": "JD \u2212 2400000",
-          "grade": null,
-          "catalog": "SB9",
-          "reference": "SB9 system 1465, orbit 1; 1987A&A...171..123H",
-          "sourceUrl": "https://sb9.astro.ulb.ac.be/DisplayFull.cgi?1465",
-          "nodeAmbiguous": false,
-          "argumentComponent": "A",
-          "uncertainties": {
-            "periodDays": null,
-            "eccentricity": null,
-            "argumentDeg": null
-          },
-          "sb9Grade": 3.0,
-          "velocitySemiAmplitudesKms": [
-            106.7,
-            144.6
-          ],
-          "primaryIds": [
-            "hip-117957"
-          ],
-          "secondaryIds": [
-            "hip-117957-component-b"
-          ],
-          "primary": "A",
-          "secondary": "B",
-          "axisDerivation": null,
-          "id": "spectroscopic-hip-117957-0"
-        }
-      ]
     },
     {
       "systemId": "spectroscopic-hip-52308",
@@ -31554,10 +31554,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 161.70909306,
+          "semiMajorAxisAu": 180.35177837,
           "axisDerivation": {
             "angularAxisArcsec": 2.73159,
-            "parallaxMas": 16.892,
+            "parallaxMas": 15.1459,
             "parallaxStarId": "tau-scl-a"
           },
           "id": "orb6-01361-2954-a-b-0"
@@ -31773,10 +31773,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 71.43040674,
+          "semiMajorAxisAu": 71.26779772,
           "axisDerivation": {
             "angularAxisArcsec": 1.39,
-            "parallaxMas": 19.4595,
+            "parallaxMas": 19.5039,
             "parallaxStarId": "hd-12558a"
           },
           "id": "orb6-02037+2556-a-b-0"
@@ -32108,10 +32108,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 184.81438823,
+          "semiMajorAxisAu": 199.66021392,
           "axisDerivation": {
             "angularAxisArcsec": 1.6688,
-            "parallaxMas": 9.0296,
+            "parallaxMas": 8.3582,
             "parallaxStarId": "hd-18520"
           },
           "id": "orb6-02592+2120-a-b-0"
@@ -32363,10 +32363,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 132.24988069,
+          "semiMajorAxisAu": 132.92936944,
           "axisDerivation": {
             "angularAxisArcsec": 1.053,
-            "parallaxMas": 7.9622,
+            "parallaxMas": 7.9215,
             "parallaxStarId": "hd-26722a"
           },
           "id": "orb6-04139+0916-a-b-0"
@@ -32544,10 +32544,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 1.49182546,
+          "semiMajorAxisAu": 1.27763661,
           "axisDerivation": {
             "angularAxisArcsec": 0.0269,
-            "parallaxMas": 18.0316,
+            "parallaxMas": 21.0545,
             "parallaxStarId": "hip-20873"
           },
           "id": "orb6-04284+1444-a-b-0"
@@ -32654,10 +32654,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 42.39009155,
+          "semiMajorAxisAu": 42.48171836,
           "axisDerivation": {
             "angularAxisArcsec": 0.908,
-            "parallaxMas": 21.4201,
+            "parallaxMas": 21.3739,
             "parallaxStarId": "80-tau-a"
           },
           "id": "orb6-04301+1538-a-b-0"
@@ -33642,10 +33642,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 192.07819626,
+          "semiMajorAxisAu": 186.75208368,
           "axisDerivation": {
             "angularAxisArcsec": 2.55658,
-            "parallaxMas": 13.3101,
+            "parallaxMas": 13.6897,
             "parallaxStarId": "hd-48250a"
           },
           "id": "orb6-06462+5927-a-b-0"
@@ -36105,10 +36105,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 56.74920871,
+          "semiMajorAxisAu": 56.35273685,
           "axisDerivation": {
             "angularAxisArcsec": 1.00584,
-            "parallaxMas": 17.7243,
+            "parallaxMas": 17.849,
             "parallaxStarId": "hd-118623a"
           },
           "id": "orb6-13375+3618-a-b-0"
@@ -36471,10 +36471,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 120.1035297,
+          "semiMajorAxisAu": 120.83326988,
           "axisDerivation": {
             "angularAxisArcsec": 1.587,
-            "parallaxMas": 13.2136,
+            "parallaxMas": 13.1338,
             "parallaxStarId": "mu-lib-a"
           },
           "id": "orb6-14493-1409-a-b-0"
@@ -37758,10 +37758,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 370.33650905,
+          "semiMajorAxisAu": 368.08870459,
           "axisDerivation": {
             "angularAxisArcsec": 6.35553,
-            "parallaxMas": 17.1615,
+            "parallaxMas": 17.2663,
             "parallaxStarId": "hd-170073a"
           },
           "id": "orb6-18239+5848-a-b-0"
@@ -38600,10 +38600,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 74.45146962,
+          "semiMajorAxisAu": 74.78907003,
           "axisDerivation": {
             "angularAxisArcsec": 2.474,
-            "parallaxMas": 33.2297,
+            "parallaxMas": 33.0797,
             "parallaxStarId": "hd-194943a"
           },
           "id": "orb6-20289-1749-a-b-0"
@@ -39668,10 +39668,10 @@
           ],
           "primary": "A",
           "secondary": "B",
-          "semiMajorAxisAu": 583.58968705,
+          "semiMajorAxisAu": 580.37939983,
           "axisDerivation": {
             "angularAxisArcsec": 9.52716,
-            "parallaxMas": 16.3251,
+            "parallaxMas": 16.4154,
             "parallaxStarId": "hd-219916a"
           },
           "id": "orb6-23186+6807-a-b-0"

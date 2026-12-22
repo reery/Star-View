@@ -64,19 +64,19 @@
       "magnitude_v": 2.83,
       "bayer": "γ",
       "object": {
-        "x_pc": -33.375702022,
-        "y_pc": 94.597246748,
-        "z_pc": -106.39119471,
-        "vx_kms": 3.122434,
-        "vy_kms": -5.039152,
-        "vz_kms": -4.552962,
+        "x_pc": -29.019059634,
+        "y_pc": 82.249150679,
+        "z_pc": -92.503595035,
+        "vx_kms": 2.734516,
+        "vy_kms": -4.437109,
+        "vz_kms": -3.895965,
         "temperature_k": 21631.0,
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
         "metallicity_dex": -0.07,
         "age_gyr": null,
-        "absolute_mag": -2.985104,
+        "absolute_mag": -2.681368,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-1067",
@@ -84,15 +84,15 @@
         "constellation": "Pegasus",
         "spectral_type": "B2IV",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 1067; Stellarium Peg). SIMBAD identity * gam Peg; SIMBAD compiled Johnson V=2.84; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...676A.129H). Reviewed hot-star temperature: 2023A&A...676A.129H, * gam Peg mesFe_h record 8, 21631 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+        "notes": "Western constellation line-figure star (HIP 1067; Stellarium Peg). SIMBAD identity * gam Peg; SIMBAD compiled Johnson V=2.84; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...676A.129H). Reviewed hot-star temperature: 2023A&A...676A.129H, * gam Peg mesFe_h record 8, 21631 K. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review. Parallax: reviewed Gaia DR4 value, replacing 6.9474 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 1067"
         ],
         "raw_astrometry": {
           "ra_deg": 3.3089681209050004,
           "dec_deg": 15.18359842959389,
-          "parallax_mas": 6.9474,
-          "parallax_error_mas": 0.4293,
+          "parallax_mas": 7.8655,
+          "parallax_error_mas": 0.1449,
           "pm_ra_cosdec_masyr": 0.492,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -10.73,
@@ -100,7 +100,7 @@
           "radial_velocity_kms": -0.66,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2769202742740232960 (all_source_astrometry; corrected by tentative_parallax_bias -0.0639 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "stellar_observations": {
@@ -1940,7 +1940,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6"
+      "sha256": "f3d792592b48477b9b7232fb3b8b60a64fb7be1773722eb79cfe43e24869b7e8"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",
