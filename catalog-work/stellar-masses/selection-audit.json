@@ -2,8 +2,8 @@
   "adopted": {
     "casagrande-2011": 127,
     "david-2015": 90,
-    "gaia-dr4-photometric": 500,
-    "gaia-dr4-spectroscopic": 999,
+    "gaia-dr4-photometric": 506,
+    "gaia-dr4-spectroscopic": 1007,
     "hohle-2010": 67,
     "hon-2021": 663,
     "tetzlaff-2011": 515,
@@ -11,9 +11,9 @@
   },
   "replacedModelMasses": 196,
   "withheld": {
-    "no source passes its quality limits": 621,
+    "no source passes its quality limits": 626,
     "no validated source for this spectral class": 932,
-    "not in any source": 1176,
+    "not in any source": 1157,
     "sources disagree by over 35 percent": 24,
     "unresolved binary": 466
   },

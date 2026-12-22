@@ -28,9 +28,8 @@ import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galactic
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
 import { centeredForegroundLabelBounds, pathClearsLabel, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
-import { ORION_ID } from './orion-nebula'
-import { FLAME_ID, flameCenter } from './flame-nebula'
 import { createNebulaLayer, nebulaBasis, nebulaMaskHitTest } from './nebula-layer'
+import { hasNebulaVolume, nebulaFrame } from './nebula-volume'
 import { createMolecularCloudLayer } from './molecular-cloud-layer'
 import { createBubbleLayer } from './bubble-layer'
 import { createLightFrontLayer, type LightFront } from './light-front-layer'
@@ -694,7 +693,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const isNebula = new Uint8Array(stars.length)
   for (const index of nebulaIndices) isNebula[index] = 1
   const nebulaLayer = nebulaIndices.length > 0
-    ? createNebulaLayer(nebulaIndices.map((index) => stars[index]!), galacticToWorld(sun), starColorMode)
+    ? createNebulaLayer(nebulaIndices.map((index) => stars[index]!), galacticToWorld(sun), starColorMode, 'map', () => requestRender())
     : null
   if (nebulaLayer) scene.add(nebulaLayer.mesh)
   // Sky-plane picking radius in pc; the volume center alone is too small a target.
@@ -2655,14 +2654,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     homeBounds.getBoundingSphere(homeSphere)
     const distance = Math.max(HOME_DISTANCE_PC, fitDistance(homeSphere.radius))
     if (stars[index]!.galaxy) extendReach(distance)
-    // The Horsehead silhouette and Orion’s open cavity face the Sun.
-    if (stars[index]!.id === FLAME_ID) {
-      const { lineOfSight, major, minor } = nebulaBasis(homeSphere.center, pickable[sunIndex]!.position, 0)
-      homeSphere.center.addScaledVector(major, flameCenter.y).addScaledVector(minor, -flameCenter.z)
-      placeHomeCamera(Math.min(controls.maxDistance, fitDistance(3.6)), lineOfSight.negate())
-    } else if (stars[index]!.id === ORION_ID) {
+    if (hasNebulaVolume(stars[index]!.id)) {
+      // Simulated nebulae open as seen from the Sun.
       const direction = pickable[sunIndex]!.position.clone().sub(homeSphere.center).normalize()
-      placeHomeCamera(Math.min(controls.maxDistance, fitDistance(2.15)), direction)
+      const { radius, center } = nebulaFrame(stars[index]!)
+      const { major, minor } = nebulaBasis(homeSphere.center, pickable[sunIndex]!.position, 0)
+      homeSphere.center.addScaledVector(major, center.y).addScaledVector(minor, -center.z)
+      placeHomeCamera(Math.min(controls.maxDistance, fitDistance(radius)), direction)
     } else placeHomeCamera(Math.min(controls.maxDistance, distance))
     controls.saveState()
     home = true

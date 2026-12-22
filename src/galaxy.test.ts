@@ -109,27 +109,31 @@ describe('Nearby galaxies', () => {
       expect(layer.group.children).toHaveLength(2)
       // The marched disk draws ahead of the frame; the group holds its composite.
       const glow = layer.group.children[0] as Mesh<BufferGeometry, ShaderMaterial>
-      let drawn: Scene | undefined, draws = 0, painted = 0
+      const drawn = new Set<Scene>()
+      let draws = 0, painted = 0
       const info = { render: { frame: 0 } }
       const renderer = {
         info, getRenderTarget: () => null, setRenderTarget() {}, getClearColor() {}, getClearAlpha: () => 0, setClearColor() {},
         getDrawingBufferSize: (size: Vector2) => size.set(1080, 720),
-        render(scene: Scene) { info.render.frame++; if ((scene as Partial<Scene>).isScene) { drawn = scene; draws++ } else painted++ },
+        render(scene: Scene) { info.render.frame++; if ((scene as Partial<Scene>).isScene) { drawn.add(scene); draws++ } else painted++ },
       } as unknown as WebGLRenderer
       const still = new PerspectiveCamera()
       layer.renderOffscreen(renderer, still)
-      const mesh = drawn!.children[0] as Mesh<BufferGeometry, ShaderMaterial>
+      // First the marched light, then its picture with the dust and wisps over it, in the same place.
+      const [light, whole] = [...drawn]
+      const mesh = light!.children[0] as Mesh<BufferGeometry, ShaderMaterial>
       mesh.updateMatrixWorld()
+      expect(whole!.children[1]!.matrixWorld.equals(mesh.matrixWorld)).toBe(true)
       // A resting view reuses its last drawing until the galaxy changes.
       layer.renderOffscreen(renderer, still)
-      expect(draws).toBe(1)
+      expect(draws).toBe(2)
       layer.setBand('radio')
       layer.renderOffscreen(renderer, still)
-      expect(draws).toBe(2)
+      expect(draws).toBe(4)
       still.position.x = 1
       still.updateMatrixWorld()
       layer.renderOffscreen(renderer, still)
-      expect(draws).toBe(3)
+      expect(draws).toBe(6)
       // The clouds are painted once, and again only after a lost context.
       expect(painted).toBe(1)
       layer.invalidate()

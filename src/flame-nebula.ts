@@ -13,9 +13,6 @@ export function flamePosition(x: number, y: number, depth: number) {
   return new Vector3(depth, -3.84 + sin * x + cos * y, -2.19 + cos * x - sin * y)
 }
 
-// Orbit about the two bright regions rather than the offset Sharpless position.
-export const flameCenter = flamePosition(-1.78, 0.49, 0)
-
 // Tapered spines (x, y, radius). The tilted neck curls back into the shadow
 // beneath the muzzle. Separate forks cross the blister in front of NGC 2024.
 // Optical morphology: the Sh 2-277 Info wide field and ESA/Hubble heic0105a.

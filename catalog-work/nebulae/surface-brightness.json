@@ -234,32 +234,32 @@
       }
     },
     "sh-2-27": {
-      "mag_arcsec2": 23.78,
+      "mag_arcsec2": 23.74,
       "estimated": false,
-      "source": "Finkbeiner (2003) H-alpha map: peak 186.5 R above the diffuse background at 6 arcmin resolution",
+      "source": "Finkbeiner (2003) H-alpha map: peak 193.6 R above the diffuse background at 6 arcmin resolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
       "basis": {
-        "halpha_peak_excess_rayleigh": 186.51,
+        "halpha_peak_excess_rayleigh": 193.64,
         "retired_brightness": 0.3
       }
     },
     "sh-2-7": {
-      "mag_arcsec2": 24.61,
+      "mag_arcsec2": 24.58,
       "estimated": false,
-      "source": "Finkbeiner (2003) H-alpha map: peak 87.3 R above the diffuse background at 6 arcmin resolution",
+      "source": "Finkbeiner (2003) H-alpha map: peak 89.7 R above the diffuse background at 6 arcmin resolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
       "basis": {
-        "halpha_peak_excess_rayleigh": 87.34,
+        "halpha_peak_excess_rayleigh": 89.66,
         "retired_brightness": 0.55
       }
     },
     "abell-35": {
-      "mag_arcsec2": 25.58,
+      "mag_arcsec2": 25.45,
       "estimated": false,
-      "source": "Finkbeiner (2003) H-alpha map: peak 35.6 R above the diffuse background at 6 arcmin resolution",
+      "source": "Finkbeiner (2003) H-alpha map: peak 40.2 R above the diffuse background at 6 arcmin resolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
       "basis": {
-        "halpha_peak_excess_rayleigh": 35.64,
+        "halpha_peak_excess_rayleigh": 40.17,
         "retired_brightness": 0.55
       }
     },

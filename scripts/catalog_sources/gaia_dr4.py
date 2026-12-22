@@ -28,6 +28,7 @@ PREFIX = "Gaia DR4 "
 NEARBY_DISTANCES = ROOT / "catalog-work/gaia-dr4/adopted-distances-20261216.json"
 
 BULK = ROOT / "catalog-work/gaia-dr4/adopted-bulk-20261222.csv"
+PHYSICAL = ROOT / "catalog-work/gaia-dr4/adopted-physical-20261222.json"
 GEOMETRIC = "Bailer-Jones EDR3 geometric posterior median distance"
 KMS_PER_MASYR_KPC = 4.74047
 
@@ -216,6 +217,43 @@ def adopt_radial_velocity(row, provenance=None):
             "replaced": item["replaces"], "previousValues": original,
             "reason": f"Reviewed Gaia DR4 radial velocity {item['radialVelocityKms']} +/- {item['radialVelocityErrorKms']} km/s, adopted {item['decidedOn']}",
             "adoptionSha256": sha256(ADOPTED_VELOCITIES)}
+
+
+@cache
+def physical():
+    return json.loads(PHYSICAL.read_text())["objects"]
+
+
+def fill_physical(row, provenance=None):
+    """Fill the blank physical fields approved on 2026-12-22. A copied row already has them; any other value is an error. True if it filled any."""
+    item = physical().get(row["id"])
+    if item is None:
+        return False
+    values = {field: str(round(value)) if field == "temperature_k" else str(value) for field, value in item["values"].items()}
+    if drifted := [field for field, value in values.items() if row[field] not in ("", value)]:
+        raise ValueError(f"Gaia DR4 physical value fills a field that is no longer blank: {row['id']} {', '.join(drifted)}")
+    values = {field: value for field, value in values.items() if not row[field]}
+    if not values:
+        return False
+    row.update(values)
+    if "metallicity_dex" in values:
+        row["metallicity_kind"] = "[Fe/H]"
+    row["notes"] += f" Shared exact-identity physical supplements ({'; '.join(f'{field}: {PREFIX}{item['dr4SourceId']}' for field in values)})."
+    if provenance is not None:
+        found = [{"field": field, "value": item["values"][field], "status": "model-derived", "reference": f"{PREFIX}{item['dr4SourceId']}",
+                  "table": "ap_rvs" if field == "metallicity_dex" else item["table"]} for field in values]
+        record_physical(provenance, found)
+    return True
+
+
+def record_physical(provenance, observations):
+    kept = provenance.setdefault("physicalObservations", {})
+    if isinstance(kept, list):
+        kept += observations
+    else:
+        kept.update({item["field"]: item for item in observations})
+    if "fieldStatus" in provenance:
+        provenance["fieldStatus"].update({item["field"]: item["status"] for item in observations})
 
 
 def equatorial_axes(row):

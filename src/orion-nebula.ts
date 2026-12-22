@@ -13,8 +13,6 @@ function orionPosition(x: number, y: number, depth: number) {
   return new Vector3(depth, sin * x + cos * y, cos * x - sin * y)
 }
 
-export const orionCenter = orionPosition(0.32, -0.36, 0)
-
 // Inner fronts sketched from ESA/Hubble heic0601a (30′ field, 0.113 pc/arcmin).
 // Widths, the outer skirt, folds in depth and relative intensities are illustrative.
 type Ridge = [number, number][]
@@ -37,7 +35,7 @@ export const orionComposite: Partial<Record<WavelengthBandId, number>> = {
 }
 
 export const orionNotes: Partial<Record<WavelengthBandId, string>> = {
-  visible: 'The dark Fish’s Mouth cuts into the bright gas beside the Trapezium. The diagonal ridge is the Orion Bar.',
+  visible: 'The dark Fish’s Mouth cuts into the bright gas beside the Trapezium.',
   ultraviolet: 'Scattered light near the Trapezium fades sharply behind the foreground dust.',
   'near-infrared': 'Young stars shine through the dust along the illuminated cloud surface.',
   'far-infrared': 'Warm dust traces the Orion Bar and the dense ridge behind the Trapezium.',

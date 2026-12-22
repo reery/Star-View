@@ -6680,12 +6680,21 @@
         {
           "id": "1",
           "title": "The star that lights the California Nebula",
-          "text": "At about 35,000 K and some 30 times the Sun’s mass, Menkib gives off more than 260,000 times the Sun’s energy, mostly as ultraviolet light. This radiation makes the nearby California Nebula glow."
+          "text": "At about 35,000 K and ten times as wide as the Sun, Menkib gives off well over 100,000 times the Sun’s energy, mostly as ultraviolet light. This radiation makes the nearby California Nebula glow."
         },
         {
           "id": "2",
           "title": "A runaway?",
           "text": "Menkib belongs to the Perseus OB2 association of young stars moving together, but it now lies about 650 light-years from the group’s center and has an unusually high velocity. It may have been flung out as a runaway star."
+        },
+        {
+          "id": "3",
+          "title": "A two-day spin",
+          "text": "The wind blowing off Menkib changes in a steady rhythm that repeats every 2.04 days. Ultraviolet spectra from two space telescopes, taken over more than three decades, show the same beat. It is probably the star’s rotation, and a weak magnetic field, not yet detected, may shape the wind.",
+          "source": {
+            "title": "Henrichs, Sudnik & David-Uraz 2026",
+            "url": "https://arxiv.org/abs/2610.12323"
+          }
         }
       ]
     },

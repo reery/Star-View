@@ -3788,6 +3788,13 @@
           "system": "V",
           "max_mag": 4.0,
           "min_mag": 4.06
+        },
+        "rotation": {
+          "period_days": 2.040514,
+          "equatorial_velocity_kms": 243,
+          "reference": "Henrichs, Sudnik & David-Uraz 2026, arXiv:2610.12323",
+          "source_url": "https://arxiv.org/abs/2610.12323",
+          "scope": "Period of 2.040514 +/- 0.000020 d in ultraviolet and optical wind lines, attributed to rotation. Equatorial velocity is derived as 2 pi R / P from the catalog radius of 9.79 solar radii; the measured projected velocity is 215 km/s."
         }
       }
     },

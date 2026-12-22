@@ -6424,29 +6424,6 @@
   },
   {
    "starIds": [
-    "hip-18614"
-   ],
-   "name": "Menkib",
-   "set": "larger distance change",
-   "dr3SourceId": "219375904303684224",
-   "dr4SourceId": "219375904303684224",
-   "astrometryOrigin": "all_source_astrometry",
-   "parallaxMas": 3.0657,
-   "parallaxErrorMas": 0.1002,
-   "tentativeParallaxBiasMas": -0.0553,
-   "agreesWithHipparcosSigma": 0.86,
-   "agreesWithReplacedSigma": 2.21,
-   "hipparcosParallaxMas": 2.62,
-   "basis": "DR3 disturbed, DR4 clean",
-   "shownDistanceChangePercent": -21.91,
-   "replaces": {
-    "parallaxMas": 2.4457,
-    "parallaxErrorMas": 0.2616,
-    "astrometryRef": "SIMBAD, retrieved 2026-10-01; proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
-   }
-  },
-  {
-   "starIds": [
     "hip-40091"
    ],
    "name": "h01 Pup",

@@ -484,6 +484,10 @@ describe('catalog packages and display settings', () => {
       if (id === 'hip-35037') {
         expect(star.radius_solar).toBe(10.5)
         expect(star.luminosity_solar).toBeCloseTo(10.5 ** 2 * (17170 / 5772) ** 4, 5)
+      } else if (id === 'hip-18614') {
+        // Gordon et al. 2018, CHARA angular diameter
+        expect(star.radius_solar).toBe(9.79)
+        expect(star.luminosity_solar).toBe(143000)
       } else {
         expect(star.radius_solar, star.id).toBeNull()
         expect(star.luminosity_solar, star.id).toBeNull()

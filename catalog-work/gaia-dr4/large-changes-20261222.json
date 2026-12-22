@@ -2,14 +2,14 @@
  "schemaVersion": 1,
  "recordedOn": "2026-12-22",
  "status": "Review only. Nothing is adopted.",
- "criteria": "Verdicts for the parallaxes that move the shown distance by more than 5 percent. It adopts nothing. A clean, more precise DR4 value is recommended unless one of these speaks against it, in this order: a hand-authored distant star, an earlier hold, a reviewed distance or motion, a yellow supergiant (user decision on Wezen, 2026-12-21), a star larger than about 1 au whose photocentre moves, a move away from a Hipparcos 2007 parallax (signal-to-noise of at least 5) that DR4 contradicts by over 3 sigma, two clean Gaia releases that differ by over 5 sigma without support from Hipparcos, or an absolute magnitude that no longer fits a dwarf's type.",
+ "criteria": "Verdicts for the parallaxes that move the shown distance by more than 5 percent. It adopts nothing. A clean, more precise DR4 value is recommended unless one of these speaks against it, in this order: a hold decided star by star, a hand-authored distant star, an earlier hold, a reviewed distance or motion, a yellow supergiant (user decision on Wezen, 2026-12-21), a star larger than about 1 au whose photocentre moves, a move away from a Hipparcos 2007 parallax (signal-to-noise of at least 5) that DR4 contradicts by over 3 sigma, two clean Gaia releases that differ by over 5 sigma without support from Hipparcos, or an absolute magnitude that no longer fits a dwarf's type.",
  "counts": {
-  "adopt": 453,
-  "hold": 110,
+  "adopt": 452,
+  "hold": 111,
   "reasons": {
    "adopt: both clean, DR4 more precise": 210,
    "adopt: orbit or acceleration solution": 150,
-   "adopt: DR3 disturbed, DR4 clean": 88,
+   "adopt: DR3 disturbed, DR4 clean": 87,
    "hold: contradicts Hipparcos and moves away from it": 32,
    "hold: large star, its photocentre moves": 29,
    "hold: yellow supergiant": 20,
@@ -17,11 +17,12 @@
    "hold: two clean Gaia releases disagree": 8,
    "adopt: DR3 fit quality unknown": 5,
    "hold: held by an earlier review": 5,
-   "hold: hand-authored distant star": 4
+   "hold: hand-authored distant star": 4,
+   "hold: contradicts the star's size, brightness and nebula": 1
   },
   "adoptWithLuminosityOrRadius": 266,
-  "adoptWithMassOrAge": 178,
-  "adoptOver20Percent": 26
+  "adoptWithMassOrAge": 177,
+  "adoptOver20Percent": 25
  },
  "objects": {
   "cns5-2950": {
@@ -6398,8 +6399,8 @@
   "hip-18614": {
    "name": "Menkib",
    "spectralType": "O7.5III(n)((f))",
-   "verdict": "adopt",
-   "reason": "DR3 disturbed, DR4 clean",
+   "verdict": "hold",
+   "reason": "contradicts the star's size, brightness and nebula",
    "dr4SourceId": "219375904303684224",
    "current": 2.4457,
    "currentError": 0.2616,

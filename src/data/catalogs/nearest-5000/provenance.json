@@ -4451,19 +4451,19 @@
       "selected": false
     }
   ],
-  "baseStarsSha256": "39a6c4a39221228d6386c32aa74a816e74c883093b7ac56220198a5e0cf8df17",
+  "baseStarsSha256": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
   "catalogId": "nearest-5000",
   "coverage": {
     "absolute_mag": 2848,
     "age_gyr": 113,
     "constellation": 4194,
-    "luminosity_solar": 2446,
+    "luminosity_solar": 2496,
     "mass_solar": 2346,
-    "metallicity_dex": 1614,
+    "metallicity_dex": 1619,
     "radial_velocity_kms": 2987,
-    "radius_solar": 2679,
+    "radius_solar": 2692,
     "spectral_type": 3406,
-    "temperature_k": 3136,
+    "temperature_k": 3197,
     "vx_kms": 3134
   },
   "cutoff": {
@@ -29746,11 +29746,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "6854626246593473792",
@@ -29773,7 +29773,22 @@
       },
       "id": "cns5-5094",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 6854626246593473792",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.5534
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 6854626246593473792",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.8672
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -56223,12 +56238,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6203502160773159424",
       "gaiaDr4Bulk": {
@@ -56273,6 +56288,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0065,
           "value": 0.2149
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6203502160773159424",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3266.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2149,
+            "temperature_k": 3266.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.004734043703
         }
       ],
       "physicalSupplements": {
@@ -67089,12 +67121,20 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6012127622177717760",
       "id": "cns5-3903",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6012127622177717760",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3269.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -68225,11 +68265,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "6164998500516764160",
@@ -68252,7 +68292,22 @@
       },
       "id": "cns5-3378",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 6164998500516764160",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.4055
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 6164998500516764160",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.7905
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -127507,7 +127562,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "439595542043685888",
       "gaiaDr4Bulk": {
@@ -127526,7 +127581,15 @@
       },
       "id": "cns5-0746",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 439595542043685888",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3370.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -138977,12 +139040,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "2453195851012123904",
       "gaiaDr4Bulk": {
@@ -139027,6 +139090,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0087,
           "value": 0.2893
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 2453195851012123904",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3372.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2893,
+            "temperature_k": 3372.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009748590806
         }
       ],
       "physicalSupplements": {
@@ -164382,12 +164462,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "2907884728469088384",
       "gaiaDr4Bulk": {
@@ -164432,6 +164512,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0067,
           "value": 0.2214
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 2907884728469088384",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3292.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2214,
+            "temperature_k": 3292.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.005186677554
         }
       ],
       "physicalSupplements": {
@@ -168149,12 +168246,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6856077189625042688",
       "id": "cns5-5077",
@@ -168185,6 +168282,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0104,
           "value": 0.3408
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6856077189625042688",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3472.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3408,
+            "temperature_k": 3472.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01520592165
         }
       ],
       "physicalSupplements": {
@@ -174625,12 +174739,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5861048509766415616",
       "gaiaDr4Bulk": {
@@ -174675,6 +174789,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0102,
           "value": 0.3287
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5861048509766415616",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3467.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3287,
+            "temperature_k": 3467.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01406402032
         }
       ],
       "physicalSupplements": {
@@ -191270,12 +191401,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6371660537113102976",
       "gaiaDr4Bulk": {
@@ -191320,6 +191451,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0092,
           "value": 0.3029
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6371660537113102976",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3413.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3029,
+            "temperature_k": 3413.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01121601057
         }
       ],
       "physicalSupplements": {
@@ -192541,12 +192689,20 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5418743844032438400",
       "id": "cns5-2457",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5418743844032438400",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3292.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -204061,12 +204217,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5082514940600694272",
       "gaiaDr4Bulk": {
@@ -204111,6 +204267,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0085,
           "value": 0.2821
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5082514940600694272",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3410.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2821,
+            "temperature_k": 3410.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009694343379
         }
       ],
       "physicalSupplements": {
@@ -212447,7 +212620,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6725832095922016256",
       "gaiaDr4Bulk": {
@@ -212466,7 +212639,15 @@
       },
       "id": "cns5-4510",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6725832095922016256",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3411.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -238398,7 +238579,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5942630107855861888",
       "gaiaDr4Bulk": {
@@ -238417,7 +238598,15 @@
       },
       "id": "cns5-4087",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5942630107855861888",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3362.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -242672,12 +242861,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "532266024164292352",
       "gaiaDr4Bulk": {
@@ -242722,6 +242911,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0098,
           "value": 0.328
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 532266024164292352",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3471.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.328,
+            "temperature_k": 3471.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01406892299
         }
       ],
       "physicalSupplements": {
@@ -245624,11 +245830,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "model-derived",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "unknown",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "6171375049483037696",
@@ -245648,7 +245854,22 @@
       },
       "id": "cns5-3401",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 6171375049483037696",
+          "status": "model-derived",
+          "table": "ap_xp",
+          "value": 6.181
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 6171375049483037696",
+          "status": "model-derived",
+          "table": "ap_xp",
+          "value": 1.808
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -247232,7 +247453,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6424217300298269568",
       "gaiaDr4Bulk": {
@@ -247251,7 +247472,15 @@
       },
       "id": "cns5-4984",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6424217300298269568",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3354.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -252464,11 +252693,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "2299942278201276288",
@@ -252491,7 +252720,22 @@
       },
       "id": "cns5-5621",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 2299942278201276288",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.3703
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 2299942278201276288",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.8065
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -255578,12 +255822,20 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "4367026096925086464",
       "id": "cns5-4272",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 4367026096925086464",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3308.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -272786,12 +273038,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5380149023092265856",
       "gaiaDr4Bulk": {
@@ -272836,6 +273088,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0085,
           "value": 0.2846
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5380149023092265856",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3392.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2846,
+            "temperature_k": 3392.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009660239109
         }
       ],
       "physicalSupplements": {
@@ -276831,12 +277100,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "2451701339832959232",
       "gaiaDr4Bulk": {
@@ -276881,6 +277150,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0076,
           "value": 0.2518
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 2451701339832959232",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3354.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2518,
+            "temperature_k": 3354.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.007228669933
         }
       ],
       "physicalSupplements": {
@@ -283450,11 +283736,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "4714571105305843456",
@@ -283477,7 +283763,22 @@
       },
       "id": "cns5-0501",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 4714571105305843456",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.199
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 4714571105305843456",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.7045
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -286897,11 +287198,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "2689454850844597504",
@@ -286924,7 +287225,22 @@
       },
       "id": "cns5-5251",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 2689454850844597504",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.273
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 2689454850844597504",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.7926
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -294522,12 +294838,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6531677691280151680",
       "gaiaDr4Bulk": {
@@ -294572,6 +294888,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0085,
           "value": 0.2824
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6531677691280151680",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3361.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2824,
+            "temperature_k": 3361.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009168496952
         }
       ],
       "physicalSupplements": {
@@ -298808,7 +299141,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5605040794974833024",
       "gaiaDr4Bulk": {
@@ -298827,7 +299160,15 @@
       },
       "id": "cns5-1806",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5605040794974833024",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3401.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -301481,12 +301822,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "3155195714240292736",
       "gaiaDr4Bulk": {
@@ -301531,6 +301872,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0079,
           "value": 0.2595
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 3155195714240292736",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3329.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2595,
+            "temperature_k": 3329.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.007451172458
         }
       ],
       "physicalSupplements": {
@@ -301687,11 +302045,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "215395053733297024",
@@ -301714,7 +302072,22 @@
       },
       "id": "cns5-1402",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 215395053733297024",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.3528
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 215395053733297024",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.8224
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -308566,12 +308939,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6149067058064798208",
       "gaiaDr4Bulk": {
@@ -308616,6 +308989,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0086,
           "value": 0.2895
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6149067058064798208",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3377.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2895,
+            "temperature_k": 3377.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.00982010404
         }
       ],
       "physicalSupplements": {
@@ -316998,12 +317388,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6292376372837063808",
       "gaiaDr4Bulk": {
@@ -317048,6 +317438,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0089,
           "value": 0.2946
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6292376372837063808",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3325.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2946,
+            "temperature_k": 3325.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009557114604
         }
       ],
       "physicalSupplements": {
@@ -322068,12 +322475,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5192264446075455744",
       "gaiaDr4Bulk": {
@@ -322118,6 +322525,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.009,
           "value": 0.3021
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5192264446075455744",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3438.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3021,
+            "temperature_k": 3438.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01148734462
         }
       ],
       "physicalSupplements": {
@@ -327252,11 +327676,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "4548462729742343296",
@@ -327279,7 +327703,22 @@
       },
       "id": "cns5-4219",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 4548462729742343296",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.3268
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 4548462729742343296",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.8088
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -344228,12 +344667,20 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5242285490629566592",
       "id": "cns5-2436",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5242285490629566592",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3464.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -363371,7 +363818,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5895473600324039680",
       "gaiaDr4Bulk": {
@@ -363390,7 +363837,15 @@
       },
       "id": "cns5-3532",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5895473600324039680",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3502.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -364188,12 +364643,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "radius_solar": "model-derived",
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "3404065223385705600",
       "gaiaDr4Bulk": {
@@ -364212,7 +364667,29 @@
       },
       "id": "cns5-1384",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 3404065223385705600",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3285.0
+        },
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 3404065223385705600",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.004409
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 3404065223385705600",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.2076
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -371856,12 +372333,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6865562672142017920",
       "gaiaDr4Bulk": {
@@ -371906,6 +372383,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0079,
           "value": 0.2637
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6865562672142017920",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3261.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2637,
+            "temperature_k": 3261.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.007084646171
         }
       ],
       "physicalSupplements": {
@@ -375674,12 +376168,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5945333635111767040",
       "gaiaDr4Bulk": {
@@ -375724,6 +376218,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0095,
           "value": 0.3163
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5945333635111767040",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3422.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3163,
+            "temperature_k": 3422.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01235984758
         }
       ],
       "physicalSupplements": {
@@ -383032,7 +383543,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6577290140883225984",
       "gaiaDr4Bulk": {
@@ -383051,7 +383562,15 @@
       },
       "id": "cns5-5265",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6577290140883225984",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3364.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -383664,7 +384183,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5250413836504584576",
       "gaiaDr4Bulk": {
@@ -383679,7 +384198,15 @@
       },
       "id": "cns5-2337",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5250413836504584576",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3591.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -390021,7 +390548,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "413391568618906880",
       "gaiaDr4Bulk": {
@@ -390053,6 +390580,13 @@
           "status": "empirical-relation",
           "uncertainty": 0.0112,
           "value": 0.5465
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 413391568618906880",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 4002.0
         }
       ],
       "physicalSupplements": {
@@ -395160,12 +395694,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5827483512137991040",
       "gaiaDr4Bulk": {
@@ -395210,6 +395744,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0108,
           "value": 0.3545
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5827483512137991040",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3505.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3545,
+            "temperature_k": 3505.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01708752955
         }
       ],
       "physicalSupplements": {
@@ -395775,12 +396326,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6357192995613035008",
       "gaiaDr4Bulk": {
@@ -395825,6 +396376,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0146,
           "value": 0.4553
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6357192995613035008",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3626.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.4553,
+            "temperature_k": 3626.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.03228503116
         }
       ],
       "physicalSupplements": {
@@ -407190,11 +407758,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "3725115471868587904",
@@ -407217,7 +407785,22 @@
       },
       "id": "cns5-3400",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 3725115471868587904",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.2423
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 3725115471868587904",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.7361
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -412676,12 +413259,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6777414279481335936",
       "gaiaDr4Bulk": {
@@ -412726,6 +413309,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.007,
           "value": 0.2307
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6777414279481335936",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3262.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2307,
+            "temperature_k": 3262.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.005429073561
         }
       ],
       "physicalSupplements": {
@@ -420322,7 +420922,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6494854187871294336",
       "gaiaDr4Bulk": {
@@ -420341,7 +420941,15 @@
       },
       "id": "cns5-5889",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6494854187871294336",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3341.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -427227,12 +427835,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "1123094335422270336",
       "gaiaDr4Bulk": {
@@ -427277,6 +427885,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0109,
           "value": 0.3671
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 1123094335422270336",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3528.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3671,
+            "temperature_k": 3528.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01880952313
         }
       ],
       "physicalSupplements": {
@@ -428987,12 +429612,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6870168805525824384",
       "gaiaDr4Bulk": {
@@ -429037,6 +429662,20 @@
           "status": "empirical-relation",
           "uncertainty": 0.0087,
           "value": 0.284
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6870168805525824384",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3269.0
+        },
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 6870168805525824384",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.007523
         }
       ],
       "physicalSupplements": {
@@ -432801,10 +433440,10 @@
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "unknown",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": null,
       "id": "cns5-1562",
@@ -432822,6 +433461,20 @@
           "status": "empirical-relation",
           "uncertainty": 0.0147,
           "value": 0.7062
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 3426007073132962944",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 4669.0
+        },
+        {
+          "field": "metallicity_dex",
+          "reference": "Gaia DR4 3426007073132962944",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.4
         }
       ],
       "physicalSupplements": {
@@ -441803,12 +442456,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "3545594119595158912",
       "gaiaDr4Bulk": {
@@ -441853,6 +442506,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0116,
           "value": 0.3795
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 3545594119595158912",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3438.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3795,
+            "temperature_k": 3438.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01812766055
         }
       ],
       "physicalSupplements": {
@@ -444008,12 +444678,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5730219785776085632",
       "gaiaDr4Bulk": {
@@ -444058,6 +444728,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0109,
           "value": 0.365
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5730219785776085632",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3500.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.365,
+            "temperature_k": 3500.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.0180116134
         }
       ],
       "physicalSupplements": {
@@ -477096,7 +477783,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "unknown",
         "radius_solar": "unknown",
         "temperature_k": "measured"
@@ -477126,6 +477813,13 @@
           "status": "empirical-relation",
           "uncertainty": 0.0135,
           "value": 0.6578
+        },
+        {
+          "field": "metallicity_dex",
+          "reference": "Gaia DR4 6036117973770712448",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": -0.181
         }
       ],
       "physicalSupplements": {
@@ -479804,12 +480498,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6402563827535838592",
       "gaiaDr4Bulk": {
@@ -479854,6 +480548,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0089,
           "value": 0.2954
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6402563827535838592",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3331.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2954,
+            "temperature_k": 3331.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009678637473
         }
       ],
       "physicalSupplements": {
@@ -481977,7 +482688,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -482068,6 +482779,13 @@
           "status": "empirical-relation",
           "uncertainty": 0.019,
           "value": 0.6432
+        },
+        {
+          "field": "metallicity_dex",
+          "reference": "Gaia DR4 863776987616459392",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": -0.111
         }
       ],
       "physicalSupplements": {
@@ -487439,12 +488157,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "4283420018727986560",
       "gaiaDr4Bulk": {
@@ -487489,6 +488207,20 @@
           "status": "empirical-relation",
           "uncertainty": 0.0077,
           "value": 0.2549
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 4283420018727986560",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3431.0
+        },
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 4283420018727986560",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.0072
         }
       ],
       "physicalSupplements": {
@@ -493090,11 +493822,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "14163878724940672",
@@ -493117,7 +493849,22 @@
       },
       "id": "cns5-0818",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 14163878724940672",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.3893
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 14163878724940672",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.8099
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -493561,12 +494308,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "3017863275957247872",
       "gaiaDr4Bulk": {
@@ -493611,6 +494358,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.009,
           "value": 0.2956
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 3017863275957247872",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3331.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2956,
+            "temperature_k": 3331.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009691747715
         }
       ],
       "physicalSupplements": {
@@ -501667,12 +502431,20 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "440052423484915712",
       "id": "cns5-0763",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 440052423484915712",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3728.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -514672,12 +515444,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6042005308777992192",
       "gaiaDr4Bulk": {
@@ -514722,6 +515494,20 @@
           "status": "empirical-relation",
           "uncertainty": 0.0083,
           "value": 0.2792
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6042005308777992192",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3267.0
+        },
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 6042005308777992192",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.007227
         }
       ],
       "physicalSupplements": {
@@ -520988,12 +521774,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6470039653542791552",
       "gaiaDr4Bulk": {
@@ -521038,6 +521824,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0067,
           "value": 0.2243
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6470039653542791552",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3262.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2243,
+            "temperature_k": 3262.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.005132028793
         }
       ],
       "physicalSupplements": {
@@ -525870,12 +526673,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6841809067745428992",
       "gaiaDr4Bulk": {
@@ -525920,6 +526723,20 @@
           "status": "empirical-relation",
           "uncertainty": 0.0081,
           "value": 0.2674
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6841809067745428992",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3318.0
+        },
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 6841809067745428992",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.00768
         }
       ],
       "physicalSupplements": {
@@ -528119,12 +528936,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5211871624615014400",
       "gaiaDr4Bulk": {
@@ -528169,6 +528986,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.007,
           "value": 0.2339
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5211871624615014400",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3317.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2339,
+            "temperature_k": 3317.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.005966738984
         }
       ],
       "physicalSupplements": {
@@ -530316,7 +531150,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "unknown",
         "mass_solar": "unknown",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
         "temperature_k": "estimated"
@@ -530341,7 +531175,15 @@
       },
       "id": "cns5-2882",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "metallicity_dex",
+          "reference": "Gaia DR4 791297254127958784",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.026
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -532350,7 +533192,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "2206933593176297728",
       "gaiaDr4Bulk": {
@@ -532369,7 +533211,15 @@
       },
       "id": "cns5-5670",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 2206933593176297728",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3295.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -533817,12 +534667,20 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "1117564303034031744",
       "id": "cns5-2289",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 1117564303034031744",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3673.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -545678,7 +546536,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "3749120250244516480",
       "gaiaDr4Bulk": {
@@ -545697,7 +546555,15 @@
       },
       "id": "cns5-2570",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 3749120250244516480",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3449.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -551816,12 +552682,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5371815897485266944",
       "gaiaDr4Bulk": {
@@ -551866,6 +552732,20 @@
           "status": "empirical-relation",
           "uncertainty": 0.0062,
           "value": 0.205
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5371815897485266944",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3265.0
+        },
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 5371815897485266944",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.005254
         }
       ],
       "physicalSupplements": {
@@ -551931,11 +552811,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "1440254133811195904",
@@ -551958,7 +552838,22 @@
       },
       "id": "cns5-4327",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 1440254133811195904",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.002137
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 1440254133811195904",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.1467
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -552801,12 +553696,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "4360144043194583296",
       "gaiaDr4Bulk": {
@@ -552851,6 +553746,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0089,
           "value": 0.2913
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 4360144043194583296",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3360.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2913,
+            "temperature_k": 3360.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009743899347
         }
       ],
       "physicalSupplements": {
@@ -553074,7 +553986,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6904166426608411008",
       "gaiaDr4Bulk": {
@@ -553093,7 +554005,15 @@
       },
       "id": "cns5-5063",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6904166426608411008",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 4053.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -565555,7 +566475,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "unknown",
+        "metallicity_dex": "model-derived",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -565633,6 +566553,13 @@
           "status": "empirical-relation",
           "uncertainty": 0.0134,
           "value": 0.6547
+        },
+        {
+          "field": "metallicity_dex",
+          "reference": "Gaia DR4 1294776032353235968",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.178
         }
       ],
       "physicalSupplements": {
@@ -565715,12 +566642,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "1888914766968562048",
       "gaiaDr4Bulk": {
@@ -565765,6 +566692,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0087,
           "value": 0.2961
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 1888914766968562048",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3333.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.2961,
+            "temperature_k": 3333.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.009747938482
         }
       ],
       "physicalSupplements": {
@@ -569080,7 +570024,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "4518409297395588736",
       "gaiaDr4Bulk": {
@@ -569099,7 +570043,15 @@
       },
       "id": "cns5-4694",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 4518409297395588736",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3434.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {
@@ -569290,11 +570242,11 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
         "metallicity_dex": "measured",
         "radial_velocity_kms": "compiled-cns5",
-        "radius_solar": "unknown",
+        "radius_solar": "model-derived",
         "temperature_k": "measured"
       },
       "gaiaDr3Id": "2475331597059676288",
@@ -569317,7 +570269,22 @@
       },
       "id": "cns5-0341",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 2475331597059676288",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.4001
+        },
+        {
+          "field": "radius_solar",
+          "reference": "Gaia DR4 2475331597059676288",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.7901
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -574401,12 +575368,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "4808788016172681984",
       "gaiaDr4Bulk": {
@@ -574451,6 +575418,20 @@
           "status": "empirical-relation",
           "uncertainty": 0.0064,
           "value": 0.2112
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 4808788016172681984",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3263.0
+        },
+        {
+          "field": "luminosity_solar",
+          "reference": "Gaia DR4 4808788016172681984",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 0.003783
         }
       ],
       "physicalSupplements": {
@@ -577336,12 +578317,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-gaia-photometry",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6613707340384992896",
       "gaiaDr4Bulk": {
@@ -577386,6 +578367,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0104,
           "value": 0.3479
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6613707340384992896",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3367.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.3479,
+            "temperature_k": 3367.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.01401444919
         }
       ],
       "physicalSupplements": {
@@ -577609,12 +578607,20 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5107009925066813568",
       "id": "cns5-0865",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5107009925066813568",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3336.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "eligibility": "Not a parsed K5-M9.5 dwarf spectral type (no subdwarf, giant, composite or peculiar class); supplements not applied.",
@@ -582603,12 +583609,12 @@
       "fieldStatus": {
         "absolute_mag": "derived-from-compiled-Johnson-V",
         "age_gyr": "unknown",
-        "luminosity_solar": "unknown",
+        "luminosity_solar": "derived",
         "mass_solar": "empirical-relation",
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "5580526362897086080",
       "gaiaDr4Bulk": {
@@ -582653,6 +583659,23 @@
           "status": "empirical-relation",
           "uncertainty": 0.0161,
           "value": 0.5228
+        },
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 5580526362897086080",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3532.0
+        },
+        {
+          "field": "luminosity_solar",
+          "inputs": {
+            "radius_solar": 0.5228,
+            "temperature_k": 3532.0
+          },
+          "reference": "Stefan-Boltzmann scaling",
+          "status": "derived",
+          "value": 0.03832204246
         }
       ],
       "physicalSupplements": {
@@ -584888,7 +585911,7 @@
         "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "unknown",
-        "temperature_k": "unknown"
+        "temperature_k": "model-derived"
       },
       "gaiaDr3Id": "6770968147755327360",
       "gaiaDr4Bulk": {
@@ -584907,7 +585930,15 @@
       },
       "id": "cns5-4774",
       "identityMethod": "exact CNS5 identifier; exact Gaia DR3 identifier when present",
-      "physicalObservations": [],
+      "physicalObservations": [
+        {
+          "field": "temperature_k",
+          "reference": "Gaia DR4 6770968147755327360",
+          "status": "model-derived",
+          "table": "ap_rvs",
+          "value": 3377.0
+        }
+      ],
       "physicalSupplements": {
         "adopted": {},
         "cifuentes2020": {

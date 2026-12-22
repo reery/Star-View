@@ -33326,6 +33326,22 @@
       "expectedPrevious": 4826,
       "expectedCurrent": 9009,
       "reason": "temperature_k: the 4826 of Izar B (A0V) belongs to another star (2020A&A...633A..34C); it stayed only in retained source records. The adopted value is 9009 (review of 2026-12-22)."
+    },
+    {
+      "path": "src/data/overlays/nebulae/objects.json",
+      "id": "sh-2-27",
+      "field": "ra_deg",
+      "expectedPrevious": 248.986667,
+      "expectedCurrent": 249.2899,
+      "reason": "The stored center lies 2.1 degrees from the H II region's center in Sharpless (1959) (l = 6.3, b = +23.6) and in the H-alpha map (l = 5.8, b = +23.7; McCallum et al. 2025), and disagrees with its own label, LBN 006.00+24.73."
+    },
+    {
+      "path": "src/data/overlays/nebulae/objects.json",
+      "id": "sh-2-27",
+      "field": "dec_deg",
+      "expectedPrevious": -12.718056,
+      "expectedCurrent": -10.546,
+      "reason": "The stored center lies 2.1 degrees from the H II region's center in Sharpless (1959) (l = 6.3, b = +23.6) and in the H-alpha map (l = 5.8, b = +23.7; McCallum et al. 2025), and disagrees with its own label, LBN 006.00+24.73."
     }
   ],
   "recordRetirements": [

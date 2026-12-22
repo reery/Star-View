@@ -38,14 +38,21 @@ def adopt_shared_object(row, provenance=None):
         gaia_dr4.adopt_parallax(row, provenance, match[1]["values"] if match else {})
         if provenance is not None:
             if gaia_dr4.withhold_hipparcos_models(row, provenance):
-                from .enrichment import derive_physical  # enrichment reads gaia_dr4, so it loads late
-                derived = derive_physical(row)
-                if isinstance(provenance.get("physicalObservations"), dict):
-                    provenance["physicalObservations"].update(derived)
+                derive(row, provenance)
     if row.get("radial_velocity_kms"):
         gaia_dr4.adopt_radial_velocity(row, provenance)
     if row.get("ra_deg"):
         gaia_dr4.adopt_bulk(row, provenance)
+    if gaia_dr4.fill_physical(row, provenance):
+        derive(row, provenance)
+
+
+def derive(row, provenance):
+    """The third value of luminosity, radius and temperature, where the other two are known."""
+    from .enrichment import derive_physical  # enrichment reads gaia_dr4, so it loads late
+    derived = derive_physical(row)
+    if derived and provenance is not None:
+        gaia_dr4.record_physical(provenance, list(derived.values()))
 
 
 def adopt_review(row, provenance, key, review):

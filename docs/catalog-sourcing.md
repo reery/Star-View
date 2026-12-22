@@ -18,16 +18,41 @@ writes `adopted-bulk-20261222.csv` with the new and the replaced values. `adopt_
 - **Radial velocities (4,599).** Stars up to 6,500 K: 4,505 replace a value they agree with within 3 sigma, and 94 fill a blank with an error of at most 2 km/s. Both criteria of
   2026-12-05 apply: a renormalised goodness of fit below 4, when given (287 fail), and no companion within 1.8″ less than 3 mag fainter (119 fail). Hotter stars keep their values,
   because DR4 and DR3 scatter by 2.8 km/s for them.
-- **Larger distance changes: 453 adopted, 110 held.** 563 parallaxes would move the shown distance by over 5%. `bulk-refresh.py --review-large-changes` writes a verdict for each to
-  `large-changes-20261222.json`: 453 adopted (150 orbit or acceleration solutions, 88 where DR3 was disturbed, 210 clean in both releases, 5 without a DR3 fit quality) and 110 held
-  (32 contradict Hipparcos and move away from it, 29 large stars whose photocentre moves, 20 yellow supergiants, 12 reviewed, 8 where two clean releases disagree, 9 held earlier or hand-authored).
+- **Larger distance changes: 452 adopted, 111 held.** 563 parallaxes would move the shown distance by over 5%. `bulk-refresh.py --review-large-changes` writes a verdict for each to
+  `large-changes-20261222.json`: 452 adopted (150 orbit or acceleration solutions, 87 where DR3 was disturbed, 210 clean in both releases, 5 without a DR3 fit quality) and 111 held
+  (32 contradict Hipparcos and move away from it, 29 large stars whose photocentre moves, 20 yellow supergiants, 12 reviewed, 8 where two clean releases disagree, 9 held earlier or hand-authored, and Menkib).
   Hipparcos is too imprecise to decide most cases: before any hold, DR4 is closer to it than the current value for 291 of 526 stars.
-  - **How.** `adopted-parallaxes-20261222.json` (447 stars) uses the path of the earlier reviewed parallaxes, so the distance enters before the physical values. Six nearby
+  - **How.** `adopted-parallaxes-20261222.json` (446 stars) uses the path of the earlier reviewed parallaxes, so the distance enters before the physical values. Six nearby
     stars join `adopted-distances-20261216.json`, which recalculates their Mann masses and radii.
   - **Physical values.** Luminosity scales with the distance squared and a radius from it or from an angular diameter with the distance. Gaia DR3 FLAME luminosity and radius are rescaled from
     their own parallax; FLAME mass and age are withheld. Literature masses, ages and 1999A&A...352..555A radii rest on a Hipparcos distance: they stay where it lies within 10% of the
     new one and are withheld otherwise. Withheld values stay in provenance with the reason. CD-32 11389 leaves the range of the Mann radius relation and has no radius or luminosity.
   - **Components.** ORB6 components with a SIMBAD row of their own now take the adopted DR4 parallax too (13 stars, such as Tau Scl A).
+  - **Menkib (Xi Persei) held.** DR4 gives 3.066 ± 0.100 mas (326 pc) with RUWE 1.25, but its fit is poor (goodness of fit 7.5, excess noise 0.59 mas) and it is 2.2σ from DR3
+    (2.446 ± 0.262 mas, RUWE 2.24). At 326 pc the CHARA diameter of 0.218 ± 0.016 mas (Gordon et al. 2018) gives 7.6 R☉ and 87,000 L☉, too small and faint for an O7.5 giant.
+    Interstellar Ca II gives 486 ± 57 pc (Megier et al. 2009). The star keeps the Bailer-Jones distance of 418 (+58, −39) pc, which gives 9.8 R☉ and 143,000 L☉. The California Nebula,
+    which it lights, takes the same distance instead of the inverse parallax. Dust does not decide it: the densest layer towards the nebula lies at 440–460 pc, a thinner one at
+    280–320 pc (Edenhofer et al. 2024). Extinctions of Gaia DR3 stars behind the nebula rise most at about 435 pc.
+  - **Nebulae that follow their star.** vdB 49 (Omega Ori, 426.5 pc), Sh 2-126 (10 Lac, 498.2), Toby Jug (V341 Car, 418.7), vdB 134 (Omega-1 Cyg, 380.8), vdB 26 (HD 26676, 155.6) and
+    IC 4605 (22 Sco, 133.3) take the DR4 parallax adopted for the star. Five fits are clean (RUWE 0.97–1.06); HD 26676 has an orbit solution at 17σ. Rows not listed in
+    `nebulae/additions.json` (vdB 26, IC 4605) were rescaled in `overlays/nebulae/objects.json`, position and size alike.
+    A second pass moved IC 4604 (Rho Oph A, 139.6 pc), vdB 101 (HD 146834, 127.9), vdB 109 (24 Sco, 120.7), IC 1287 (HD 170740, 231.0) and IC 4591 (c2 Sco, 145.7) to the DR4 parallax of the star,
+    and vdB 7 (RZ Cas, 65.18), vdB 9 (SU Cas, 453.54) and vdB 127 (Delta Sge, 169.27) from the inverse EDR3 parallax to its Bailer-Jones distance. The dust towards vdB 101 and vdB 109 lies
+    at 140–160 pc (Edenhofer et al. 2024), behind both stars, so these two may be chance alignments.
+
+## Blank physical fields from Gaia DR4 (2026-12-22)
+
+`bulk-refresh.py --fetch-physical` fills blank fields of single stars from the DR4 tables `ap_xp` and `ap_rvs`, and `fill_physical` in `scripts/catalog_sources/gaia_dr4.py`
+applies `gaia-dr4/adopted-physical-20261222.json`: 95 temperatures, 73 luminosities, 66 radii and 38 [Fe/H] of 174 stars. A value never replaces another. Where two of
+temperature, luminosity and radius are then known, the third is derived.
+
+- **Rules.** Those of the component fill (2026-12-10): the temperature must fit the colour and the spectral type, luminosity and radius need agreeing DR4 temperatures (or a star hotter than
+  G2 by colour), RUWE up to 1.4 and a distance within 5%, and [Fe/H] needs clean GSP-Spec flags.
+- **Neighbours.** With a star less than 2.5 mag fainter within 3.5″, only a temperature on which both DR4 methods agree is used (8 values dropped).
+- **Left blank.** 237 components of multiple stars, which the component fill already judged; unresolved binaries; hand-authored distant stars; [Fe/H] of M stars; values withheld on purpose.
+- **Accuracy against known values of other catalog stars** (1.48 × the median deviation): temperature 2–4%, luminosity 5–11%, radius 6–8%, [Fe/H] 0.08–0.12 dex for F, G and K stars. M-star luminosities run 12% low
+  and radii 9% low.
+- **Retired RAVE temperatures.** 11 of the blanks were failed RAVE fits retired earlier; the DR4 values are independent of them.
 
 ## Component fill uses the spectroscopy consensus (2026-12-22)
 

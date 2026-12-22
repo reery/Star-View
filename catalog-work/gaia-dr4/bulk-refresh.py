@@ -5,6 +5,7 @@ Identity follows the approved cross-match policy (pilot.identity), and parallaxe
   python3 catalog-work/gaia-dr4/bulk-refresh.py --fetch   query ESA; rows go to catalog-work/downloads/gaia-dr4-refresh
   python3 catalog-work/gaia-dr4/bulk-refresh.py           write bulk-refresh-20261222.json from those rows
   python3 catalog-work/gaia-dr4/bulk-refresh.py --review-large-changes   write large-changes-20261222.json (verdicts, nothing adopted)
+  python3 catalog-work/gaia-dr4/bulk-refresh.py --fetch-physical         query neighbours and write adopted-physical-20261222.json (--adopt-physical: offline)
   python3 catalog-work/gaia-dr4/bulk-refresh.py --adopt-large-changes    write adopted-parallaxes-20261222.json from the recommended verdicts
   python3 catalog-work/gaia-dr4/bulk-refresh.py --adopt   write adopted-bulk-20261222.csv, which scripts/catalog_sources/gaia_dr4.py applies
 
@@ -61,7 +62,10 @@ VELOCITY_QUALITY = "SELECT source_id, rv_renormalised_gof FROM gaiadr4.gaia_sour
 # Uploaded (stars): source_id, ra, dec and G of each star; a join on an ID list times out.
 VELOCITY_NEIGHBOURS = ("SELECT u.source_id, g.source_id AS neighbour_id, g.phot_g_mean_mag - u.g AS delta_g, DISTANCE(u.ra, u.dec, g.ra, g.dec) * 3600 AS separation_arcsec "
                        "FROM TAP_UPLOAD.stars AS u JOIN gaiadr4.gaia_source AS g ON DISTANCE(u.ra, u.dec, g.ra, g.dec) < 0.0005 WHERE g.source_id <> u.source_id")
+# The spectrum window of the component fill (3.5 arcsec).
+WINDOW_NEIGHBOURS = VELOCITY_NEIGHBOURS.replace("0.0005", "0.00097222")
 SOLAR_RADII_PER_AU = 215
+PHYSICAL = HERE / f"adopted-physical-{DAY}.json"
 LARGE = HERE / f"adopted-parallaxes-{DAY}.json"
 NEARBY = HERE / "adopted-distances-20261216.json"
 LARGE_DR3 = "SELECT source_id, parallax, parallax_error, ruwe FROM gaiadr3.gaia_source WHERE source_id IN ({ids})"
@@ -274,6 +278,68 @@ def judge_physical(star, row, parallax, columns):
     return found
 
 
+def blank_fields():
+    """What DR4 could fill for single stars, before the neighbour check, with the current distances. Components of multiple stars were judged by
+    author-component-fill.py on 2026-12-10, distant stars are hand-authored, and an unresolved binary's light describes no single star."""
+    pool = {identifier for system in json.loads((ROOT / "src/data/stellar-system-identities.json").read_text())["systems"] for component in system["components"]
+            for identifier in [component["starId"], *component.get("alternateStarIds", [])]}
+    pool |= {star["id"] for star in json.loads((ROOT / "src/data/stellar-companions.json").read_text())["stars"]}
+    results = json.loads((DOWNLOADS / "objects.json").read_text())
+    source_rows, nss = {row["source_id"]: row for row in rows("source")}, {(row["nss_table"], row["source_id"]): row for row in rows("nss")}
+    columns = sorted({row[5]: row[2] for row in fill.mean_sequence() if row[5] is not None and row[1][0] in "AFGKM"}.items())
+    found = {}
+    for name in CATALOGS[:-1]:
+        objects = json.loads((ROOT / f"src/data/catalogs/{name}/provenance.json").read_text())["objects"]
+        provenance = objects if isinstance(objects, dict) else {item["id"]: item for item in objects}
+        with (ROOT / f"src/data/catalogs/{name}/stars.csv").open(newline="") as handle:
+            stored = {row["id"]: row for row in csv.DictReader(handle)}
+        for star in json.loads((RECORDS / f"{name}.json").read_text())["stars"]:
+            entry, details = results.get(star["id"]), provenance.get(star["id"], {})
+            kind = details.get("simbadType") or details.get("sourceType") or ""
+            if star["id"] in pool or star["id"] in found or not entry or not entry["identity"].startswith("rule") or kind.startswith(("**", "SB*", "EB")):
+                continue
+            row = source_rows[entry["dr4SourceId"]]
+            parallax, _, _ = quality(row, nss)
+            distance = math.hypot(*(star[key] for key in ("x_pc", "y_pc", "z_pc")))
+            fields = judge_physical(star, row, {"shownDistanceChangePercent": (1000 / parallax / distance - 1) * 100} if parallax else {}, columns)
+            withheld = details.get("withheldSourceValues") or {}
+            fields = {field: value for field, value in fields.items() if field not in withheld
+                      and not stored.get(star["id"], {}).get(field)  # the app hides it on purpose (Alpha For B's class estimate)
+                      and not (field == "metallicity_dex" and re.match(r"(?:e?sd|[dkg])?M", star["spectral_type"] or ""))}
+            if fields:
+                found[star["id"]] = (star, row, fields)
+    return found
+
+
+def adopt_physical(refresh):
+    """Fill blank temperatures, luminosities, radii and [Fe/H] of single stars from Gaia DR4 (approved on 2026-12-22), under the rules of
+    author-component-fill.py. With a neighbour less than 2.5 mag fainter within 3.5 arcsec only a temperature on which both DR4 methods agree is used.
+    No [Fe/H] for M stars. A value never replaces another."""
+    found = blank_fields()
+    if PHYSICAL.exists() and json.loads(PHYSICAL.read_text())["objects"].keys() - found.keys():
+        raise SystemExit("The catalogs already have these values. Restore the catalogs from before the adoption to select again.")
+    if refresh:
+        stars = sorted((row["source_id"], row["ra"], row["dec"], row["phot_g_mean_mag"]) for _, row, _ in found.values())
+        save("physical-neighbours", WINDOW_NEIGHBOURS, neighbours_of(stars, WINDOW_NEIGHBOURS))
+    near = {row["source_id"] for row in rows("physical-neighbours") if number(row["delta_g"]) is None or number(row["delta_g"]) < fill.NEIGHBOUR_DELTA_G}
+    dr3, objects, dropped = catalog_gaia(), {}, collections.Counter()
+    for identifier, (star, row, fields) in sorted(found.items()):
+        photometric, spectroscopic = number(row["teff_gspphot"]), number(row["teff_gspspec_calib"])
+        agreeing = bool(photometric and spectroscopic and abs(photometric / spectroscopic - 1) <= fill.AGREEMENT)
+        if row["source_id"] in near:
+            dropped.update(field for field in fields if field != "temperature_k" or not agreeing)
+            fields = {field: value for field, value in fields.items() if field == "temperature_k" and agreeing}
+        if not fields:
+            continue
+        spectral = (spectroscopic < 6000 if agreeing else photometric is None or not (number(row["bp_rp"]) < .95)) if spectroscopic else False
+        objects[identifier] = {"name": star["name"], "dr3SourceId": dr3[identifier], "dr4SourceId": row["source_id"], "table": "ap_rvs" if spectral else "ap_xp",
+                               "values": {field: fill.significant(value, 4) if field in ("luminosity_solar", "radius_solar") else float(value) for field, value in fields.items()}}
+    counts = collections.Counter(field for item in objects.values() for field in item["values"])
+    PHYSICAL.write_text(json.dumps({"schemaVersion": 1, "decidedOn": "2026-12-22", "decision": " ".join(adopt_physical.__doc__.split()),
+                                    "counts": {"stars": len(objects), **counts}, "droppedForNeighbour": dropped, "objects": objects}, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps({"candidates": len(found), "stars": len(objects), **counts, "droppedForNeighbour": dropped}))
+
+
 def build():
     number_of = collections.Counter
     gaia = catalog_gaia()
@@ -358,14 +424,15 @@ def fetch_velocity_quality():
     print(f"{len(found)} fits, {len(neighbours)} neighbours of {len(stars)} stars")
 
 
-def neighbours_of(stars):
-    """DR4 sources within 1.8 arcsec of the uploaded stars. Like query_all, it retries and keeps finished batches."""
-    kept = DOWNLOADS / "batches" / f"neighbours-{hashlib.sha256(repr(stars).encode()).hexdigest()[:16]}.csv"
+def neighbours_of(stars, query=None):
+    """DR4 sources near the uploaded stars, by default within 1.8 arcsec. Like query_all, it retries and keeps finished batches."""
+    query = query or VELOCITY_NEIGHBOURS
+    kept = DOWNLOADS / "batches" / f"neighbours-{hashlib.sha256(repr((query, stars)).encode()).hexdigest()[:16]}.csv"
     fields = "".join(f'<FIELD name="{name}" datatype="{kind}"/>' for name, kind in (("source_id", "long"), ("ra", "double"), ("dec", "double"), ("g", "double")))
     table = "".join("<TR>" + "".join(f"<TD>{value}</TD>" for value in star) + "</TR>" for star in stars)
     votable = ('<?xml version="1.0"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE><TABLE name="stars">'
                f"{fields}<DATA><TABLEDATA>{table}</TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>")
-    parameters = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": VELOCITY_NEIGHBOURS, "UPLOAD": "stars,param:stars"}
+    parameters = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": query, "UPLOAD": "stars,param:stars"}
     boundary = "star-view-upload"
     body = "".join(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n' for name, value in parameters.items())
     body += f'--{boundary}\r\nContent-Disposition: form-data; name="stars"; filename="stars.vot"\r\nContent-Type: application/x-votable+xml\r\n\r\n{votable}\r\n--{boundary}--\r\n'
@@ -410,9 +477,13 @@ def large_changes():
             if abs(item["shownDistanceChangePercent"]) > 5}
 
 
+# Decided one by one on 2026-12-22, with the evidence in docs/catalog-sourcing.md.
+REVIEWED_HOLDS = {"hip-18614": "contradicts the star's size, brightness and nebula"}
+
+
 def review_large():
     """Verdicts for the parallaxes that move the shown distance by more than 5 percent. It adopts nothing. A clean, more precise DR4 value is
-    recommended unless one of these speaks against it, in this order: a hand-authored distant star, an earlier hold, a reviewed distance or motion,
+    recommended unless one of these speaks against it, in this order: a hold decided star by star, a hand-authored distant star, an earlier hold, a reviewed distance or motion,
     a yellow supergiant (user decision on Wezen, 2026-12-21), a star larger than about 1 au whose photocentre moves, a move away from a Hipparcos 2007
     parallax (signal-to-noise of at least 5) that DR4 contradicts by over 3 sigma, two clean Gaia releases that differ by over 5 sigma without support
     from Hipparcos, or an absolute magnitude that no longer fits a dwarf's type."""
@@ -451,7 +522,7 @@ def review_large():
         dwarf = re.search(r"[OBAFGKM]\d", spectrum) if luminosity == "V" and star["absolute_mag"] is not None else None
         expected = sequence.get(dwarf[0] + "V") if dwarf else None
         offsets = expected is not None and [abs(star["absolute_mag"] - 5 * math.log10(distance / shown) - expected) for distance in (shown, new)]
-        hold = ("hand-authored distant star" if "notable-distant-stars" in item["catalogs"] else "held by an earlier review" if identifier in earlier
+        hold = (REVIEWED_HOLDS[identifier] if identifier in REVIEWED_HOLDS else "hand-authored distant star" if "notable-distant-stars" in item["catalogs"] else "held by an earlier review" if identifier in earlier
                 else "reviewed distance or motion" if identifier in settled else "yellow supergiant" if supergiant and class_ in ("F", "G")
                 else "large star, its photocentre moves" if radius and radius * new / shown > SOLAR_RADII_PER_AU
                 or not radius and (supergiant and class_ in ("K", "M") or luminosity != "V" and re.match(r"C|S|M[5-9]", spectrum))
@@ -475,7 +546,7 @@ def review_large():
 
 
 def adopt_large():
-    """The 453 parallaxes review_large recommends, approved on 2026-12-22, in the form of the earlier reviewed adoptions. The six nearby stars
+    """The 452 parallaxes review_large recommends, approved on 2026-12-22, in the form of the earlier reviewed adoptions. The six nearby stars
     join the reviewed nearby distances, which recalculate their brightness-based masses and radii."""
     verdicts, dr3 = json.loads((HERE / f"large-changes-{DAY}.json").read_text())["objects"], catalog_gaia()
     review, source_rows = large_changes(), {row["source_id"]: row for row in rows("source")}
@@ -605,6 +676,8 @@ if __name__ == "__main__":
     parser.add_argument("--fetch-velocity-quality", action="store_true")
     parser.add_argument("--fetch-large-changes", action="store_true")
     parser.add_argument("--review-large-changes", action="store_true")
+    parser.add_argument("--adopt-physical", action="store_true")
+    parser.add_argument("--fetch-physical", action="store_true")
     parser.add_argument("--adopt-large-changes", action="store_true")
     parser.add_argument("--adopt", action="store_true")
     arguments = parser.parse_args()
@@ -616,6 +689,8 @@ if __name__ == "__main__":
         fetch_large_changes()
     elif arguments.review_large_changes:
         review_large()
+    elif arguments.adopt_physical or arguments.fetch_physical:
+        adopt_physical(arguments.fetch_physical)
     elif arguments.adopt_large_changes:
         adopt_large()
     elif arguments.adopt:

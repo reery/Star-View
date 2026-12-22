@@ -200,7 +200,7 @@
     "metallicity_dex": 28,
     "age_gyr": 7
   },
-  "sharedEnrichmentManifestSha256": "97c32eefd3475215a62a9472ecc626bd343f7b9a43ea7b1ebba1fe94021725cf",
+  "sharedEnrichmentManifestSha256": "97a6d27dce46599e0b6e441b5073a7a099f784b10dcdee9d060fea9d0c0763d9",
   "objects": {
     "sun": {
       "id": "sun",
@@ -375,7 +375,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 16 Tau",
-        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
+        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
         "scope": "Exact named catalog object * 16 Tau / HIP 17489 / HD 23288; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -726,7 +726,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 20 Tau",
-        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
+        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
         "scope": "Exact named catalog object * 20 Tau / HIP 17573 / HD 23408; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -882,7 +882,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Tau",
-        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
+        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
         "scope": "Exact named catalog object * eta Tau / HIP 17702 / HD 23630; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2666,7 +2666,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Car",
-        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
+        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
         "scope": "Exact named catalog object * tet Car / HIP 52419 / HD 93030; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2775,7 +2775,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 92938",
-        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
+        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
         "scope": "Exact named catalog object HD 92938 / HIP 52370 / HD 92938; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2927,7 +2927,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 93549",
-        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
+        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
         "scope": "Exact named catalog object HD 93549 / HIP 52701 / HD 93549; distinct companions are excluded.",
         "fields": [
           "temperature_k",

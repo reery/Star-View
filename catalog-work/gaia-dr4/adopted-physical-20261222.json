@@ -1,0 +1,1684 @@
+{
+ "schemaVersion": 1,
+ "decidedOn": "2026-12-22",
+ "decision": "Fill blank temperatures, luminosities, radii and [Fe/H] of single stars from Gaia DR4 (approved on 2026-12-22), under the rules of author-component-fill.py. With a neighbour less than 2.5 mag fainter within 3.5 arcsec only a temperature on which both DR4 methods agree is used. No [Fe/H] for M stars. A value never replaces another.",
+ "counts": {
+  "stars": 174,
+  "luminosity_solar": 73,
+  "radius_solar": 66,
+  "temperature_k": 95,
+  "metallicity_dex": 38
+ },
+ "droppedForNeighbour": {
+  "metallicity_dex": 1,
+  "luminosity_solar": 3,
+  "radius_solar": 3,
+  "temperature_k": 1
+ },
+ "objects": {
+  "cns5-0341": {
+   "name": "HD 7438",
+   "dr3SourceId": "2475331597059676288",
+   "dr4SourceId": "2475331597059676288",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.4001,
+    "radius_solar": 0.7901
+   }
+  },
+  "cns5-0362": {
+   "name": "Ross 9",
+   "dr3SourceId": "413391568618906880",
+   "dr4SourceId": "413391568618906880",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4002.0
+   }
+  },
+  "cns5-0385": {
+   "name": "G 272-25",
+   "dr3SourceId": "2451701339832959232",
+   "dr4SourceId": "2451701339832959232",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3354.0
+   }
+  },
+  "cns5-0390": {
+   "name": "PM J01331+6958",
+   "dr3SourceId": "532266024164292352",
+   "dr4SourceId": "532266024164292352",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3471.0
+   }
+  },
+  "cns5-0456": {
+   "name": "LP 768-712",
+   "dr3SourceId": "2453195851012123904",
+   "dr4SourceId": "2453195851012123904",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3372.0
+   }
+  },
+  "cns5-0501": {
+   "name": "HD 12058",
+   "dr3SourceId": "4714571105305843456",
+   "dr4SourceId": "4714571105305843456",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.199,
+    "radius_solar": 0.7045
+   }
+  },
+  "cns5-0746": {
+   "name": "G 174-25",
+   "dr3SourceId": "439595542043685888",
+   "dr4SourceId": "439595542043685888",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3370.0
+   }
+  },
+  "cns5-0763": {
+   "name": "TYC 3322-300-1",
+   "dr3SourceId": "440052423484915712",
+   "dr4SourceId": "440052423484915712",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3728.0
+   }
+  },
+  "cns5-0818": {
+   "name": "GJ 9112",
+   "dr3SourceId": "14163878724940672",
+   "dr4SourceId": "14163878724940672",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.3893,
+    "radius_solar": 0.8099
+   }
+  },
+  "cns5-0865": {
+   "name": "FBS 0321-150A",
+   "dr3SourceId": "5107009925066813568",
+   "dr4SourceId": "5107009925066813568",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3336.0
+   }
+  },
+  "cns5-0999": {
+   "name": "LP 833-23",
+   "dr3SourceId": "5082514940600694272",
+   "dr4SourceId": "5082514940600694272",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3410.0
+   }
+  },
+  "cns5-1379": {
+   "name": "SCR J0533-3908",
+   "dr3SourceId": "4808788016172681984",
+   "dr4SourceId": "4808788016172681984",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3263.0,
+    "luminosity_solar": 0.003783
+   }
+  },
+  "cns5-1384": {
+   "name": "G 100-19",
+   "dr3SourceId": "3404065223385705600",
+   "dr4SourceId": "3404065223385705600",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3285.0,
+    "luminosity_solar": 0.004409,
+    "radius_solar": 0.2076
+   }
+  },
+  "cns5-1402": {
+   "name": "GJ 3358",
+   "dr3SourceId": "215395053733297024",
+   "dr4SourceId": "215395053733297024",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.3528,
+    "radius_solar": 0.8224
+   }
+  },
+  "cns5-1431": {
+   "name": "LP 893-17",
+   "dr3SourceId": "2907884728469088384",
+   "dr4SourceId": "2907884728469088384",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3292.0
+   }
+  },
+  "cns5-1495": {
+   "name": "LP 659-8",
+   "dr3SourceId": "3017863275957247872",
+   "dr4SourceId": "3017863275957247872",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3331.0
+   }
+  },
+  "cns5-1522": {
+   "name": "SCR J0608-7904",
+   "dr3SourceId": "5211871624615014400",
+   "dr4SourceId": "5211871624615014400",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3317.0
+   }
+  },
+  "cns5-1562": {
+   "name": "HD 254229",
+   "dr3SourceId": "3426007073132962944",
+   "dr4SourceId": "3426007073132962944",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4669.0,
+    "metallicity_dex": 0.4
+   }
+  },
+  "cns5-1571": {
+   "name": "L 308-57",
+   "dr3SourceId": "5550620058937466880",
+   "dr4SourceId": "5550620058937466880",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3283.0,
+    "luminosity_solar": 0.003446
+   }
+  },
+  "cns5-1646": {
+   "name": "L 453-31",
+   "dr3SourceId": "5580526362897086080",
+   "dr4SourceId": "5580526362897086080",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3532.0
+   }
+  },
+  "cns5-1806": {
+   "name": "L 527-16",
+   "dr3SourceId": "5605040794974833024",
+   "dr4SourceId": "5605040794974833024",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3401.0
+   }
+  },
+  "cns5-1814": {
+   "name": "PM J07186+0830E",
+   "dr3SourceId": "3155195714240292736",
+   "dr4SourceId": "3155195714240292736",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3329.0
+   }
+  },
+  "cns5-2103": {
+   "name": "G 252-12",
+   "dr3SourceId": "1123094335422270336",
+   "dr4SourceId": "1123094335422270336",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3528.0
+   }
+  },
+  "cns5-2178": {
+   "name": "LP 786-15",
+   "dr3SourceId": "5730219785776085632",
+   "dr4SourceId": "5730219785776085632",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3500.0
+   }
+  },
+  "cns5-2289": {
+   "name": "G 234-57A",
+   "dr3SourceId": "1117564303034031744",
+   "dr4SourceId": "1117564303034031744",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3673.0
+   }
+  },
+  "cns5-2337": {
+   "name": "L 140-250",
+   "dr3SourceId": "5250413836504584576",
+   "dr4SourceId": "5250413836504584576",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3591.0
+   }
+  },
+  "cns5-2436": {
+   "name": "L 64-33",
+   "dr3SourceId": "5242285490629566592",
+   "dr4SourceId": "5242285490629566592",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3464.0
+   }
+  },
+  "cns5-2457": {
+   "name": "SCR J1000-4130",
+   "dr3SourceId": "5418743844032438400",
+   "dr4SourceId": "5418743844032438400",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3292.0
+   }
+  },
+  "cns5-2570": {
+   "name": "PM J10301-1526",
+   "dr3SourceId": "3749120250244516480",
+   "dr4SourceId": "3749120250244516480",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3449.0
+   }
+  },
+  "cns5-2621": {
+   "name": "L 17-50",
+   "dr3SourceId": "5192264446075455744",
+   "dr4SourceId": "5192264446075455744",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3438.0
+   }
+  },
+  "cns5-2776": {
+   "name": "LP 792-16",
+   "dr3SourceId": "3545594119595158912",
+   "dr4SourceId": "3545594119595158912",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3438.0
+   }
+  },
+  "cns5-2822": {
+   "name": "GJ 430",
+   "dr3SourceId": "863776987616459392",
+   "dr4SourceId": "863776987616459392",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.111
+   }
+  },
+  "cns5-2878": {
+   "name": "SCR J1146-4841",
+   "dr3SourceId": "5371815897485266944",
+   "dr4SourceId": "5371815897485266944",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3265.0,
+    "luminosity_solar": 0.005254
+   }
+  },
+  "cns5-2882": {
+   "name": "BD+51 1697",
+   "dr3SourceId": "791297254127958784",
+   "dr4SourceId": "791297254127958784",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": 0.026
+   }
+  },
+  "cns5-2939": {
+   "name": "SCR J1159-4256",
+   "dr3SourceId": "5380149023092265856",
+   "dr4SourceId": "5380149023092265856",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3392.0
+   }
+  },
+  "cns5-2957": {
+   "name": "SCR J1204-4037",
+   "dr3SourceId": "6149067058064798208",
+   "dr4SourceId": "6149067058064798208",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3377.0
+   }
+  },
+  "cns5-3113": {
+   "name": "UPM J1238-6514",
+   "dr3SourceId": "5861048509766415616",
+   "dr4SourceId": "5861048509766415616",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3467.0
+   }
+  },
+  "cns5-3378": {
+   "name": "GJ 1175",
+   "dr3SourceId": "6164998500516764160",
+   "dr4SourceId": "6164998500516764160",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.4055,
+    "radius_solar": 0.7905
+   }
+  },
+  "cns5-3397": {
+   "name": "LP 798-29",
+   "dr3SourceId": "6292376372837063808",
+   "dr4SourceId": "6292376372837063808",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3325.0
+   }
+  },
+  "cns5-3400": {
+   "name": "HD 119802",
+   "dr3SourceId": "3725115471868587904",
+   "dr4SourceId": "3725115471868587904",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.2423,
+    "radius_solar": 0.7361
+   }
+  },
+  "cns5-3401": {
+   "name": "i Cen",
+   "dr3SourceId": "6171375049483037696",
+   "dr4SourceId": "6171375049483037696",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 6.181,
+    "radius_solar": 1.808
+   }
+  },
+  "cns5-3532": {
+   "name": "L 260-120",
+   "dr3SourceId": "5895473600324039680",
+   "dr4SourceId": "5895473600324039680",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3502.0
+   }
+  },
+  "cns5-3646": {
+   "name": "SCR J1444-3426",
+   "dr3SourceId": "6203502160773159424",
+   "dr4SourceId": "6203502160773159424",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3266.0
+   }
+  },
+  "cns5-3659": {
+   "name": "GJ 563.1",
+   "dr3SourceId": "1294776032353235968",
+   "dr4SourceId": "1294776032353235968",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": 0.178
+   }
+  },
+  "cns5-3829": {
+   "name": "L 152-25",
+   "dr3SourceId": "5827483512137991040",
+   "dr4SourceId": "5827483512137991040",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3505.0
+   }
+  },
+  "cns5-3903": {
+   "name": "UPM J1552-3359",
+   "dr3SourceId": "6012127622177717760",
+   "dr4SourceId": "6012127622177717760",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3269.0
+   }
+  },
+  "cns5-3950": {
+   "name": "CD-32 11389",
+   "dr3SourceId": "6036117973770712448",
+   "dr4SourceId": "6036117973770712448",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.181
+   }
+  },
+  "cns5-3962": {
+   "name": "UCAC4 308-088181",
+   "dr3SourceId": "6042005308777992192",
+   "dr4SourceId": "6042005308777992192",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3267.0,
+    "luminosity_solar": 0.007227
+   }
+  },
+  "cns5-4087": {
+   "name": "SCR J1639-4652",
+   "dr3SourceId": "5942630107855861888",
+   "dr4SourceId": "5942630107855861888",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3362.0
+   }
+  },
+  "cns5-4219": {
+   "name": "HD 155712",
+   "dr3SourceId": "4548462729742343296",
+   "dr4SourceId": "4548462729742343296",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.3268,
+    "radius_solar": 0.8088
+   }
+  },
+  "cns5-4250": {
+   "name": "LP 687-45",
+   "dr3SourceId": "4360144043194583296",
+   "dr4SourceId": "4360144043194583296",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3360.0
+   }
+  },
+  "cns5-4272": {
+   "name": "HD 157347C",
+   "dr3SourceId": "4367026096925086464",
+   "dr4SourceId": "4367026096925086464",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3308.0
+   }
+  },
+  "cns5-4327": {
+   "name": "LSPM J1734+6333",
+   "dr3SourceId": "1440254133811195904",
+   "dr4SourceId": "1440254133811195904",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.002137,
+    "radius_solar": 0.1467
+   }
+  },
+  "cns5-4446": {
+   "name": "L 271-81",
+   "dr3SourceId": "5945333635111767040",
+   "dr4SourceId": "5945333635111767040",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3422.0
+   }
+  },
+  "cns5-4510": {
+   "name": "UCAC4 251-162579",
+   "dr3SourceId": "6725832095922016256",
+   "dr4SourceId": "6725832095922016256",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3411.0
+   }
+  },
+  "cns5-4585": {
+   "name": "G 141-16",
+   "dr3SourceId": "4283420018727986560",
+   "dr4SourceId": "4283420018727986560",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3431.0,
+    "luminosity_solar": 0.0072
+   }
+  },
+  "cns5-4694": {
+   "name": "UPM J1852+1918",
+   "dr3SourceId": "4518409297395588736",
+   "dr4SourceId": "4518409297395588736",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3434.0
+   }
+  },
+  "cns5-4774": {
+   "name": "L 707-63",
+   "dr3SourceId": "6770968147755327360",
+   "dr4SourceId": "6770968147755327360",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3377.0
+   }
+  },
+  "cns5-4886": {
+   "name": "PM J19427-1723",
+   "dr3SourceId": "6870168805525824384",
+   "dr4SourceId": "6870168805525824384",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3269.0,
+    "luminosity_solar": 0.007523
+   }
+  },
+  "cns5-4910": {
+   "name": "UCAC4 347-180846",
+   "dr3SourceId": "6865562672142017920",
+   "dr4SourceId": "6865562672142017920",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3261.0
+   }
+  },
+  "cns5-4984": {
+   "name": "PM J20068-6736",
+   "dr3SourceId": "6424217300298269568",
+   "dr4SourceId": "6424217300298269568",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3354.0
+   }
+  },
+  "cns5-5063": {
+   "name": "LP 755-20",
+   "dr3SourceId": "6904166426608411008",
+   "dr4SourceId": "6904166426608411008",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4053.0
+   }
+  },
+  "cns5-5077": {
+   "name": "UCAC4 344-194568",
+   "dr3SourceId": "6856077189625042688",
+   "dr4SourceId": "6856077189625042688",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3472.0
+   }
+  },
+  "cns5-5094": {
+   "name": "GJ 796",
+   "dr3SourceId": "6854626246593473792",
+   "dr4SourceId": "6854626246593473792",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.5534,
+    "radius_solar": 0.8672
+   }
+  },
+  "cns5-5168": {
+   "name": "SIPS J2053-5506",
+   "dr3SourceId": "6470039653542791552",
+   "dr4SourceId": "6470039653542791552",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3262.0
+   }
+  },
+  "cns5-5231": {
+   "name": "2MASS J21115725-3454105",
+   "dr3SourceId": "6777414279481335936",
+   "dr4SourceId": "6777414279481335936",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3262.0
+   }
+  },
+  "cns5-5251": {
+   "name": "HD 202751",
+   "dr3SourceId": "2689454850844597504",
+   "dr4SourceId": "2689454850844597504",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.273,
+    "radius_solar": 0.7926
+   }
+  },
+  "cns5-5265": {
+   "name": "LEHPM 2-801",
+   "dr3SourceId": "6577290140883225984",
+   "dr4SourceId": "6577290140883225984",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3364.0
+   }
+  },
+  "cns5-5289": {
+   "name": "UPM J2127-7217",
+   "dr3SourceId": "6371660537113102976",
+   "dr4SourceId": "6371660537113102976",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3413.0
+   }
+  },
+  "cns5-5341": {
+   "name": "LP 758-19",
+   "dr3SourceId": "6841809067745428992",
+   "dr4SourceId": "6841809067745428992",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3318.0,
+    "luminosity_solar": 0.00768
+   }
+  },
+  "cns5-5389": {
+   "name": "L 165-120",
+   "dr3SourceId": "6402563827535838592",
+   "dr4SourceId": "6402563827535838592",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3331.0
+   }
+  },
+  "cns5-5468": {
+   "name": "UPM J2206-7653",
+   "dr3SourceId": "6357192995613035008",
+   "dr4SourceId": "6357192995613035008",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3626.0
+   }
+  },
+  "cns5-5520": {
+   "name": "LP 931-48",
+   "dr3SourceId": "6613707340384992896",
+   "dr4SourceId": "6613707340384992896",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3367.0
+   }
+  },
+  "cns5-5602": {
+   "name": "G 189-32",
+   "dr3SourceId": "1888914766968562048",
+   "dr4SourceId": "1888914766968562048",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3333.0
+   }
+  },
+  "cns5-5621": {
+   "name": "HD 216520",
+   "dr3SourceId": "2299942278201276288",
+   "dr4SourceId": "2299942278201276288",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 0.3703,
+    "radius_solar": 0.8065
+   }
+  },
+  "cns5-5670": {
+   "name": "LP 109-57",
+   "dr3SourceId": "2206933593176297728",
+   "dr4SourceId": "2206933593176297728",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3295.0
+   }
+  },
+  "cns5-5842": {
+   "name": "L 360-13",
+   "dr3SourceId": "6531677691280151680",
+   "dr4SourceId": "6531677691280151680",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3361.0
+   }
+  },
+  "cns5-5889": {
+   "name": "L 217-36",
+   "dr3SourceId": "6494854187871294336",
+   "dr4SourceId": "6494854187871294336",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3341.0
+   }
+  },
+  "d-cen-a": {
+   "name": "D Cen A",
+   "dr3SourceId": "6143569843526877056",
+   "dr4SourceId": "6143569843526877056",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4167.0
+   }
+  },
+  "hd-11154": {
+   "name": "1 Ari A",
+   "dr3SourceId": "98209860357332608",
+   "dr4SourceId": "98209860357332608",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4762.0
+   }
+  },
+  "hd-126111": {
+   "name": "HD 126111",
+   "dr3SourceId": "6093032711406699648",
+   "dr4SourceId": "6093032711406699648",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3892.0,
+    "luminosity_solar": 916.7,
+    "radius_solar": 67.03
+   }
+  },
+  "hd-131657a": {
+   "name": "HD 131657A",
+   "dr3SourceId": "5905034639887194624",
+   "dr4SourceId": "5905034639887194624",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 10467.0
+   }
+  },
+  "hd-145976a": {
+   "name": "HD 145976A",
+   "dr3SourceId": "1315697535309853696",
+   "dr4SourceId": "1315697535309853696",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 6721.0
+   }
+  },
+  "hd-164668": {
+   "name": "95 Her B",
+   "dr3SourceId": "4576147848417217536",
+   "dr4SourceId": "4576147848417217536",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 169.8,
+    "radius_solar": 16.55
+   }
+  },
+  "hd-164669": {
+   "name": "Bodu",
+   "dr3SourceId": "4576147844112599424",
+   "dr4SourceId": "4576147844112599424",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 9323.0,
+    "luminosity_solar": 243.4,
+    "radius_solar": 5.968
+   }
+  },
+  "hd-169326": {
+   "name": "HD 169326",
+   "dr3SourceId": "6652929290975546496",
+   "dr4SourceId": "6652929290975546496",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4580.0,
+    "luminosity_solar": 119.5,
+    "radius_solar": 17.45
+   }
+  },
+  "hd-222287a": {
+   "name": "Theta Phe A",
+   "dr3SourceId": "6525488231089676800",
+   "dr4SourceId": "6525488231089676800",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 7602.0
+   }
+  },
+  "hd-223024a": {
+   "name": "i02 Aqr A",
+   "dr3SourceId": "2391133607944627712",
+   "dr4SourceId": "2391133607944627712",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 7615.0,
+    "luminosity_solar": 15.73,
+    "radius_solar": 2.273
+   }
+  },
+  "hd-24555": {
+   "name": "32 Eri A",
+   "dr3SourceId": "3247046373003772032",
+   "dr4SourceId": "3247046373003772032",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 132.5,
+    "radius_solar": 15.51
+   }
+  },
+  "hd-69445a": {
+   "name": "HD 69445A",
+   "dr3SourceId": "5548310466041819392",
+   "dr4SourceId": "5548310466041819392",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 5164.0
+   }
+  },
+  "hd-91106a": {
+   "name": "HD 91106A",
+   "dr3SourceId": "3774505912145362048",
+   "dr4SourceId": "3774505912145362048",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4122.0,
+    "luminosity_solar": 366.6,
+    "radius_solar": 37.72
+   }
+  },
+  "hd-94602": {
+   "name": "54 Leo B",
+   "dr3SourceId": "3996208310033739520",
+   "dr4SourceId": "3996208310033739520",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 9334.0,
+    "luminosity_solar": 26.04,
+    "radius_solar": 1.954
+   }
+  },
+  "hip-10328": {
+   "name": "19 Ari",
+   "dr3SourceId": "78915767751946752",
+   "dr4SourceId": "78915767751946752",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3976.0
+   }
+  },
+  "hip-104557": {
+   "name": "HD 201567",
+   "dr3SourceId": "6896718266120450560",
+   "dr4SourceId": "6896718266120450560",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 47.35,
+    "radius_solar": 10.8
+   }
+  },
+  "hip-105637": {
+   "name": "HD 203857",
+   "dr3SourceId": "1963812021591567872",
+   "dr4SourceId": "1963812021591567872",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.027
+   }
+  },
+  "hip-108626": {
+   "name": "HD 208796",
+   "dr3SourceId": "6412900027111628288",
+   "dr4SourceId": "6412900027111628288",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 158.5,
+    "radius_solar": 3.712
+   }
+  },
+  "hip-109068": {
+   "name": "Nu Peg",
+   "dr3SourceId": "2696225097987563136",
+   "dr4SourceId": "2696225097987563136",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 151.6,
+    "radius_solar": 23.79
+   }
+  },
+  "hip-109111": {
+   "name": "Lambda Gru",
+   "dr3SourceId": "6573503732074732288",
+   "dr4SourceId": "6573503732074732288",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4298.0,
+    "luminosity_solar": 148.7,
+    "radius_solar": 22.12
+   }
+  },
+  "hip-11108": {
+   "name": "HD 14830",
+   "dr3SourceId": "5131602431063039744",
+   "dr4SourceId": "5131602431063039744",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 53.05,
+    "radius_solar": 10.56
+   }
+  },
+  "hip-111967": {
+   "name": "HD 214632",
+   "dr3SourceId": "6504126300710820608",
+   "dr4SourceId": "6504126300710820608",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.332
+   }
+  },
+  "hip-112508": {
+   "name": "HD 215907",
+   "dr3SourceId": "2008194358202221440",
+   "dr4SourceId": "2008194358202221440",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 292.4,
+    "radius_solar": 5.778
+   }
+  },
+  "hip-112623": {
+   "name": "Epsilon Gru",
+   "dr3SourceId": "6513525544581729536",
+   "dr4SourceId": "6513525544581729536",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 50.38,
+    "radius_solar": 3.372
+   }
+  },
+  "hip-112655": {
+   "name": "HD 215769",
+   "dr3SourceId": "6394303196676976640",
+   "dr4SourceId": "6394303196676976640",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 173.8,
+    "radius_solar": 3.776
+   }
+  },
+  "hip-112917": {
+   "name": "15 Lac",
+   "dr3SourceId": "1934658092817644928",
+   "dr4SourceId": "1934658092817644928",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3904.0,
+    "luminosity_solar": 275.4,
+    "radius_solar": 36.49
+   }
+  },
+  "hip-115522": {
+   "name": "HD 220466",
+   "dr3SourceId": "2385475383669250688",
+   "dr4SourceId": "2385475383669250688",
+   "table": "ap_xp",
+   "values": {
+    "metallicity_dex": -0.29
+   }
+  },
+  "hip-115996": {
+   "name": "HD 221246",
+   "dr3SourceId": "1942136485574628992",
+   "dr4SourceId": "1942136485574628992",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.041
+   }
+  },
+  "hip-116368": {
+   "name": "HD 221745",
+   "dr3SourceId": "2395769080247888640",
+   "dr4SourceId": "2395769080247888640",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 87.58,
+    "radius_solar": 16.86
+   }
+  },
+  "hip-116941": {
+   "name": "HD 222641",
+   "dr3SourceId": "1926649147044326784",
+   "dr4SourceId": "1926649147044326784",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.257
+   }
+  },
+  "hip-118076": {
+   "name": "HD 224350",
+   "dr3SourceId": "2334271917437989504",
+   "dr4SourceId": "2334271917437989504",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.287
+   }
+  },
+  "hip-1208": {
+   "name": "HD 1075",
+   "dr3SourceId": "2861681738039234048",
+   "dr4SourceId": "2861681738039234048",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.167
+   }
+  },
+  "hip-13732": {
+   "name": "HD 18153",
+   "dr3SourceId": "440426120000237952",
+   "dr4SourceId": "440426120000237952",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.095
+   }
+  },
+  "hip-17437": {
+   "name": "HD 23049",
+   "dr3SourceId": "248706373407614848",
+   "dr4SourceId": "248706373407614848",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.182
+   }
+  },
+  "hip-18772": {
+   "name": "Iota Ret",
+   "dr3SourceId": "4679898521521138944",
+   "dr4SourceId": "4679898521521138944",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4227.0
+   }
+  },
+  "hip-20376": {
+   "name": "HD 27245",
+   "dr3SourceId": "472182524070291072",
+   "dr4SourceId": "472182524070291072",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3919.0,
+    "luminosity_solar": 504.7,
+    "radius_solar": 49.0
+   }
+  },
+  "hip-20465": {
+   "name": "HD 27881",
+   "dr3SourceId": "4896293027025282816",
+   "dr4SourceId": "4896293027025282816",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": 0.295
+   }
+  },
+  "hip-26108": {
+   "name": "HD 36780",
+   "dr3SourceId": "3217564789771907072",
+   "dr4SourceId": "3217564789771907072",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.095
+   }
+  },
+  "hip-28637": {
+   "name": "HD 40626",
+   "dr3SourceId": "970353341187851008",
+   "dr4SourceId": "970353341187851008",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 64.17,
+    "radius_solar": 2.551
+   }
+  },
+  "hip-28831": {
+   "name": "HD 40055",
+   "dr3SourceId": "1116160127903559040",
+   "dr4SourceId": "1116160127903559040",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.024
+   }
+  },
+  "hip-29736": {
+   "name": "73 Ori",
+   "dr3SourceId": "3332037694121800960",
+   "dr4SourceId": "3332037694121800960",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 10400.0
+   }
+  },
+  "hip-3056": {
+   "name": "HD 3605",
+   "dr3SourceId": "2347049823100806656",
+   "dr4SourceId": "2347049823100806656",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": 0.06
+   }
+  },
+  "hip-30798": {
+   "name": "HD 45563",
+   "dr3SourceId": "3123918147485372416",
+   "dr4SourceId": "3123918147485372416",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 10715.0
+   }
+  },
+  "hip-31362": {
+   "name": "HD 46936",
+   "dr3SourceId": "5583714534301517568",
+   "dr4SourceId": "5583714534301517568",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 174.6,
+    "radius_solar": 3.714
+   }
+  },
+  "hip-31688": {
+   "name": "HD 47536",
+   "dr3SourceId": "5583831735369515008",
+   "dr4SourceId": "5583831735369515008",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 160.0,
+    "radius_solar": 21.87
+   }
+  },
+  "hip-32311": {
+   "name": "28 Gem",
+   "dr3SourceId": "3386586836795298432",
+   "dr4SourceId": "3386586836795298432",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.195
+   }
+  },
+  "hip-33044": {
+   "name": "HD 50056",
+   "dr3SourceId": "940377115162003712",
+   "dr4SourceId": "940377115162003712",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.292
+   }
+  },
+  "hip-34763": {
+   "name": "HD 54986",
+   "dr3SourceId": "3360591358256896000",
+   "dr4SourceId": "3360591358256896000",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.171
+   }
+  },
+  "hip-34914": {
+   "name": "HD 55762",
+   "dr3SourceId": "2927961123609078144",
+   "dr4SourceId": "2927961123609078144",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.279
+   }
+  },
+  "hip-36812": {
+   "name": "Delta3 CMi",
+   "dr3SourceId": "3136371800297365632",
+   "dr4SourceId": "3136371800297365632",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 227.5,
+    "radius_solar": 5.201
+   }
+  },
+  "hip-37406": {
+   "name": "23 Lyn",
+   "dr3SourceId": "1082342036450468224",
+   "dr4SourceId": "1082342036450468224",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.326
+   }
+  },
+  "hip-37478": {
+   "name": "HD 61887",
+   "dr3SourceId": "3136992302813412608",
+   "dr4SourceId": "3136992302813412608",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 142.5,
+    "radius_solar": 4.054
+   }
+  },
+  "hip-38686": {
+   "name": "HD 64974",
+   "dr3SourceId": "5595434194391934976",
+   "dr4SourceId": "5595434194391934976",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.046
+   }
+  },
+  "hip-41822": {
+   "name": "Theta Cnc",
+   "dr3SourceId": "659211857132536960",
+   "dr4SourceId": "659211857132536960",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 309.3,
+    "radius_solar": 37.64
+   }
+  },
+  "hip-52452a": {
+   "name": "35 Sex A",
+   "dr3SourceId": "3858258736489909632",
+   "dr4SourceId": "3858258736489909632",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4459.0,
+    "luminosity_solar": 225.5,
+    "radius_solar": 25.3
+   }
+  },
+  "hip-52797": {
+   "name": "HD 93662",
+   "dr3SourceId": "5351069693654349952",
+   "dr4SourceId": "5351069693654349952",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4129.0,
+    "luminosity_solar": 10720.0,
+    "radius_solar": 203.2
+   }
+  },
+  "hip-53167": {
+   "name": "HD 94237",
+   "dr3SourceId": "3803282880223279232",
+   "dr4SourceId": "3803282880223279232",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.081
+   }
+  },
+  "hip-5510": {
+   "name": "33 Cet",
+   "dr3SourceId": "2538728956480993920",
+   "dr4SourceId": "2538728956480993920",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.208
+   }
+  },
+  "hip-58545": {
+   "name": "FR Cam",
+   "dr3SourceId": "1718111511107661312",
+   "dr4SourceId": "1718111511107661312",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3702.0,
+    "luminosity_solar": 1267.0,
+    "radius_solar": 87.15
+   }
+  },
+  "hip-58697": {
+   "name": "HD 104555",
+   "dr3SourceId": "5769485441949747968",
+   "dr4SourceId": "5769485441949747968",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 65.09,
+    "radius_solar": 13.82
+   }
+  },
+  "hip-58741": {
+   "name": "HD 104625",
+   "dr3SourceId": "3594718615495997184",
+   "dr4SourceId": "3594718615495997184",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4136.0,
+    "metallicity_dex": -0.028,
+    "luminosity_solar": 354.1,
+    "radius_solar": 36.83
+   }
+  },
+  "hip-58921": {
+   "name": "HD 104933",
+   "dr3SourceId": "6058590685796933504",
+   "dr4SourceId": "6058590685796933504",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 3868.0,
+    "luminosity_solar": 773.1,
+    "radius_solar": 62.2
+   }
+  },
+  "hip-59151": {
+   "name": "HD 105340",
+   "dr3SourceId": "5838154100636182016",
+   "dr4SourceId": "5838154100636182016",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4367.0,
+    "luminosity_solar": 291.3,
+    "radius_solar": 29.96
+   }
+  },
+  "hip-59184": {
+   "name": "E Cen",
+   "dr3SourceId": "6130674633722020096",
+   "dr4SourceId": "6130674633722020096",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 216.0,
+    "radius_solar": 5.164
+   }
+  },
+  "hip-59501": {
+   "name": "5 Com",
+   "dr3SourceId": "3951561575236309120",
+   "dr4SourceId": "3951561575236309120",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 71.68,
+    "radius_solar": 11.68
+   }
+  },
+  "hip-59920": {
+   "name": "HD 106884",
+   "dr3SourceId": "1572155809287171456",
+   "dr4SourceId": "1572155809287171456",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 109.6,
+    "radius_solar": 18.64
+   }
+  },
+  "hip-59941": {
+   "name": "HD 106926",
+   "dr3SourceId": "3921428565724860160",
+   "dr4SourceId": "3921428565724860160",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4226.0,
+    "luminosity_solar": 215.1,
+    "radius_solar": 27.5
+   }
+  },
+  "hip-60212": {
+   "name": "70 UMa",
+   "dr3SourceId": "1575017391376658560",
+   "dr4SourceId": "1575017391376658560",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.573
+   }
+  },
+  "hip-62653": {
+   "name": "HD 111591",
+   "dr3SourceId": "3955257343054729984",
+   "dr4SourceId": "3955257343054729984",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 39.29,
+    "radius_solar": 8.932
+   }
+  },
+  "hip-66086": {
+   "name": "HD 117876",
+   "dr3SourceId": "1444837860347893248",
+   "dr4SourceId": "1444837860347893248",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 96.52,
+    "radius_solar": 14.15
+   }
+  },
+  "hip-6822": {
+   "name": "HD 8921",
+   "dr3SourceId": "2458737836293170048",
+   "dr4SourceId": "2458737836293170048",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4279.0,
+    "luminosity_solar": 87.85,
+    "radius_solar": 17.16
+   }
+  },
+  "hip-68431": {
+   "name": "HD 121439",
+   "dr3SourceId": "5786162181486859520",
+   "dr4SourceId": "5786162181486859520",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 10557.0
+   }
+  },
+  "hip-71196": {
+   "name": "HD 129245",
+   "dr3SourceId": "1714744772143696512",
+   "dr4SourceId": "1714744772143696512",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 113.4,
+    "radius_solar": 19.01
+   }
+  },
+  "hip-75572": {
+   "name": "HD 137704",
+   "dr3SourceId": "1278660249905353216",
+   "dr4SourceId": "1278660249905353216",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 324.7,
+    "radius_solar": 34.89
+   }
+  },
+  "hip-76372": {
+   "name": "HD 139087",
+   "dr3SourceId": "1166147877871282816",
+   "dr4SourceId": "1166147877871282816",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.453
+   }
+  },
+  "hip-76397": {
+   "name": "HD 138816",
+   "dr3SourceId": "6001075885364398592",
+   "dr4SourceId": "6001075885364398592",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.205
+   }
+  },
+  "hip-77272": {
+   "name": "HD 141472",
+   "dr3SourceId": "1598335043705057280",
+   "dr4SourceId": "1598335043705057280",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 341.8,
+    "radius_solar": 36.56
+   }
+  },
+  "hip-80057": {
+   "name": "Delta2 Aps",
+   "dr3SourceId": "5778842423342242048",
+   "dr4SourceId": "5778842423342242048",
+   "table": "ap_rvs",
+   "values": {
+    "temperature_k": 4172.0,
+    "luminosity_solar": 496.8,
+    "radius_solar": 42.84
+   }
+  },
+  "hip-81008": {
+   "name": "h Her",
+   "dr3SourceId": "4459409469075689216",
+   "dr4SourceId": "4459409469075689216",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 351.3,
+    "radius_solar": 38.31
+   }
+  },
+  "hip-82402": {
+   "name": "k Her",
+   "dr3SourceId": "4441876484858316928",
+   "dr4SourceId": "4441876484858316928",
+   "table": "ap_xp",
+   "values": {
+    "metallicity_dex": -0.574
+   }
+  },
+  "hip-82526": {
+   "name": "49 Her",
+   "dr3SourceId": "4557675537674323072",
+   "dr4SourceId": "4557675537674323072",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 10627.0,
+    "luminosity_solar": 43.16,
+    "radius_solar": 1.939
+   }
+  },
+  "hip-83984": {
+   "name": "HD 154555",
+   "dr3SourceId": "5913667356646523776",
+   "dr4SourceId": "5913667356646523776",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 11830.0,
+    "luminosity_solar": 1252.0,
+    "radius_solar": 8.414
+   }
+  },
+  "hip-85409": {
+   "name": "HD 157662",
+   "dr3SourceId": "5925324207146772864",
+   "dr4SourceId": "5925324207146772864",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 9323.0,
+    "luminosity_solar": 3863.0,
+    "radius_solar": 23.81
+   }
+  },
+  "hip-85442": {
+   "name": "HD 157955",
+   "dr3SourceId": "4058692765692242432",
+   "dr4SourceId": "4058692765692242432",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 225.0,
+    "radius_solar": 5.17
+   }
+  },
+  "hip-87722": {
+   "name": "HD 162926",
+   "dr3SourceId": "4040346452052736640",
+   "dr4SourceId": "4040346452052736640",
+   "table": "ap_xp",
+   "values": {
+    "temperature_k": 9645.0,
+    "luminosity_solar": 368.7,
+    "radius_solar": 6.886
+   }
+  },
+  "hip-8820": {
+   "name": "HD 11643",
+   "dr3SourceId": "4961654629610389376",
+   "dr4SourceId": "4961654629610389376",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 49.1,
+    "radius_solar": 10.76
+   }
+  },
+  "hip-89006": {
+   "name": "HD 165497",
+   "dr3SourceId": "6647531238638452992",
+   "dr4SourceId": "6647531238638452992",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": 0.086
+   }
+  },
+  "hip-89587": {
+   "name": "HD 167768",
+   "dr3SourceId": "4270573397890617856",
+   "dr4SourceId": "4270573397890617856",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 45.97,
+    "radius_solar": 9.354
+   }
+  },
+  "hip-90037": {
+   "name": "HD 168592",
+   "dr3SourceId": "6727439895482929536",
+   "dr4SourceId": "6727439895482929536",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.062
+   }
+  },
+  "hip-92008": {
+   "name": "HD 172630",
+   "dr3SourceId": "6632728238712866688",
+   "dr4SourceId": "6632728238712866688",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.162
+   }
+  },
+  "hip-93057": {
+   "name": "Xi1 Sgr",
+   "dr3SourceId": "4085003803955277056",
+   "dr4SourceId": "4085003803955277056",
+   "table": "ap_xp",
+   "values": {
+    "luminosity_solar": 5063.0,
+    "radius_solar": 24.85
+   }
+  },
+  "hip-9459": {
+   "name": "Chi Phe",
+   "dr3SourceId": "4944212458184136192",
+   "dr4SourceId": "4944212458184136192",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.394
+   }
+  },
+  "hip-94929": {
+   "name": "HD 180928",
+   "dr3SourceId": "4184270015813520512",
+   "dr4SourceId": "4184270015813520512",
+   "table": "ap_rvs",
+   "values": {
+    "luminosity_solar": 295.1,
+    "radius_solar": 33.3
+   }
+  },
+  "hip-967": {
+   "name": "HD 743",
+   "dr3SourceId": "393130386810314880",
+   "dr4SourceId": "393130386810314880",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.286
+   }
+  },
+  "hip-97569": {
+   "name": "HD 186584",
+   "dr3SourceId": "6427187149924859520",
+   "dr4SourceId": "6427187149924859520",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.32
+   }
+  },
+  "hip-99685": {
+   "name": "HD 192535",
+   "dr3SourceId": "2080897296848794368",
+   "dr4SourceId": "2080897296848794368",
+   "table": "ap_rvs",
+   "values": {
+    "metallicity_dex": -0.032
+   }
+  }
+ }
+}

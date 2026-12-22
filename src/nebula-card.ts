@@ -6,11 +6,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { LIGHT_YEARS_PER_PARSEC, type DistanceUnit } from './astronomy'
 import { cloudContrast, EOS_ID, type CloudExtent } from './cloud-extent'
 import type { Star } from './catalog-model'
-import { FLAME_ID, flameCenter, flameNotes, flameRoll } from './flame-nebula'
+import { FLAME_ID, flameNotes, flameRoll } from './flame-nebula'
 import { HOMUNCULUS_ID, homunculusComposite, homunculusNotes } from './homunculus-nebula'
-import { orionComposite, ORION_ID, orionNotes, orionRoll, orionCenter } from './orion-nebula'
+import { orionComposite, ORION_ID, orionNotes, orionRoll } from './orion-nebula'
 import { nebulaObjects, objectLabels } from './nebula-objects'
-import { FILAMENT_EXTENT, FILAMENT_PREVIEW_COUNT, filamentSpread, filamentProfile, nebulaPuffSource, nebulaPuffVariant, nebulaVolumeShader, nebulaVolumeTextures, puffInstances, SPICA_ID, type PuffInstances } from './nebula-layer'
+import { createCardVolume, hasNebulaVolume, loadNebulaVolume, nebulaFrame, nebulaVolume, VIEW_DISTANCE, volumeNote, type VolumeMesh } from './nebula-volume'
+import { CLUSTER_BANDS, FILAMENT_EXTENT, FILAMENT_PREVIEW_COUNT, filamentSpread, filamentProfile, nebulaPuffSource, nebulaPuffVariant, nebulaVolumeShader, nebulaVolumeTextures, puffInstances, SPICA_ID, type PuffInstances } from './nebula-layer'
 import {
   isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaReferenceInBand, remnantBandShape, WAVELENGTH_BANDS, wavelengthBand,
   wavelengthBandColor, type WavelengthBandId,
@@ -161,6 +162,9 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   const layers: Layer[] = []
   const bands = new Map<WavelengthBandId, { gas: Layer; gain: number }>()
   let dust: Layer | undefined
+  let volume: VolumeMesh | undefined
+  /** Nothing is drawn until the simulated gas has loaded. */
+  let pending = false
   let current: Star
   let unit: DistanceUnit
   let selected: View = 'composite'
@@ -230,7 +234,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   let slowFrames = 0
 
   function draw(moving = false): void {
-    if (!layers.length) return
+    if (!layers.length && !volume && !pending) return
     const detailed = filamentProfile(current) !== 0
     const composite = detailed && selected === 'composite'
     const constrained = composite && slowFrames >= 2
@@ -285,9 +289,23 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     layers.length = 0
     bands.clear()
     dust = undefined
+    volume?.dispose()
+    volume = undefined
+    pending = false
   }
 
   function buildLayers(radius: number) {
+    if (nebulaVolume(current.id)) {
+      volume = createCardVolume(current)
+      scene.add(volume.mesh)
+      const { cluster } = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
+      if (cluster) {
+        const stars = layer(cluster, radius, noise, -1)
+        layers.push(stars)
+        scene.add(stars.mesh)
+      }
+      return
+    }
     // Work in local parsecs. Storing tiny nebulae at Galactic distances loses detail in float32.
     const source = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
     // Bands sharing a shape also share the GPU buffers and one draw in the composite.
@@ -312,6 +330,20 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       layers.push(dust)
     }
     for (const { mesh } of layers) scene.add(mesh)
+  }
+
+  /** Loads simulated gas, then draws it. Power saving and a failed download draw the light model instead. Whether it loads. */
+  function refine(): boolean {
+    const star = current
+    if (saving || !star.nebula || !hasNebulaVolume(star.id) || nebulaVolume(star.id)) return false
+    const rebuild = () => {
+      if (star !== current || events.signal.aborted) return
+      clear()
+      buildLayers(Math.max(...star.nebula!.shape.semi_axes_pc))
+      select(selected)
+    }
+    loadNebulaVolume(star.id).then(rebuild, rebuild)
+    return true
   }
 
   function selectCloud(view: View) {
@@ -350,6 +382,18 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
 
   function selectNebula(view: View) {
     const composite = view === 'composite'
+    if (volume || pending) {
+      const exposure = composite ? 1 : nebulaPuffSource(current, new Vector3()).exposure!(1, view)
+      volume?.setBand(view, false)
+      volume?.setExposure(exposure)
+      for (const { mesh, hot, cool } of layers) {
+        mesh.visible = composite || CLUSTER_BANDS.includes(view)
+        if (composite) hot.setHex(orionComposite['x-ray']!)
+        else wavelengthBandColor(view, 0, hot, false)
+        cool.copy(hot.multiplyScalar(composite ? 1.5 : 4))
+      }
+      return composite ? '' : (current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)) ?? 'Modeled emission in false color.'
+    }
     const orion = current.id === ORION_ID
     const homunculus = current.id === HOMUNCULUS_ID
     const palette = orion ? orionComposite : homunculus ? homunculusComposite : null
@@ -439,7 +483,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   }, { signal: events.signal })
   // Trackpads send several wheel and pointer events per frame. Render once per frame.
   controls.addEventListener('change', () => {
-    if (!layers.length) return // show() resets the controls before drawing the new layers.
+    if (!layers.length && !volume) return // show() resets the controls before drawing the new layers.
     frame ||= requestAnimationFrame(() => {
       frame = 0
       draw(true)
@@ -453,6 +497,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   return {
     setPowerSaving(enabled: boolean) {
       saving = enabled
+      if (current) refine()
       if (current) draw()
     },
     show(star: Star, distanceUnit: DistanceUnit, cloud?: CloudExtent) {
@@ -469,19 +514,19 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       void showObjects(toggle.getAttribute('aria-pressed') === 'true')
       const radius = cloud ? Math.max(...cloud.dimensions) / 2 : Math.max(...star.nebula!.shape.semi_axes_pc)
       // Center the asymmetric fields and rotate the gas and labels together.
-      const flame = star.id === FLAME_ID
       const orion = star.id === ORION_ID
       const homunculus = star.id === HOMUNCULUS_ID
       // Face the system with equatorial north up (polar axis PA 132°).
-      scene.rotation.x = flame ? flameRoll : orion ? orionRoll
+      scene.rotation.x = star.id === FLAME_ID ? flameRoll : orion ? orionRoll
         : homunculus ? (star.nebula!.shape.position_angle_deg - 132) * Math.PI / 180 : 0
       scene.position.set(0, 0, 0)
-      if (flame || orion) scene.position.copy(flame ? flameCenter : orionCenter).applyQuaternion(scene.quaternion).negate()
+      const frameView = hasNebulaVolume(star.id) ? nebulaFrame(star) : null
+      if (frameView) scene.position.copy(frameView.center).applyQuaternion(scene.quaternion).negate()
       scene.updateMatrix()
-      controls.zoomToCursor = !!filamentProfile(star)
-      camera.right = camera.top = flame ? 5.5 : orion ? 2.75 : 1.32 * radius
+      controls.zoomToCursor = !!filamentProfile(star) || hasNebulaVolume(star.id)
+      camera.right = camera.top = frameView ? 1.18 * frameView.radius : 1.32 * radius
       camera.left = camera.bottom = -camera.right
-      controls.position0.set(-4 * radius, 0, 0)
+      controls.position0.set(frameView ? -VIEW_DISTANCE * frameView.radius : -4 * radius, 0, 0)
       camera.near = 0.01 * radius
       camera.far = 10 * radius
       controls.reset()
@@ -491,7 +536,10 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
         if (star.dark_nebula?.geometry?.near_ir) volume.mesh.material.defines.BIPOLAR = ''
         layers.push(volume)
         scene.add(volume.mesh)
-      } else buildLayers(radius)
+      } else {
+        pending = refine()
+        if (!pending) buildLayers(radius)
+      }
       select(selected)
     },
     dispose() {

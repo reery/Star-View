@@ -160,6 +160,17 @@ class GaiaDr4Tests(unittest.TestCase):
         distances = [math.hypot(*(pool[key][axis] for axis in ("x_pc", "y_pc", "z_pc"))) for key in ("tau-scl-a", "orb6-01361-2954-a-b-b")]
         self.assertAlmostEqual(*distances, places=2)
 
+    def test_physical_fill_only_fills_blanks(self):
+        identifier, item = next((key, item) for key, item in gaia_dr4.physical().items() if "temperature_k" in item["values"])
+        row = {"id": identifier, "temperature_k": "", "luminosity_solar": "", "radius_solar": "", "metallicity_dex": "", "metallicity_kind": "", "notes": ""}
+        provenance = {}
+        self.assertTrue(gaia_dr4.fill_physical(row, provenance))
+        self.assertEqual(float(row["temperature_k"]), item["values"]["temperature_k"])
+        self.assertEqual(provenance["physicalObservations"]["temperature_k"]["reference"], f"Gaia DR4 {item['dr4SourceId']}")
+        self.assertFalse(gaia_dr4.fill_physical(row, {}))
+        with self.assertRaisesRegex(ValueError, "no longer blank"):
+            gaia_dr4.fill_physical({**row, "temperature_k": "1"})
+
     def test_bulk_refresh_is_idempotent_and_rejects_drift(self):
         after, item, _ = self.bulk_row(lambda item: item["parallax_mas"])
         again = dict(after)

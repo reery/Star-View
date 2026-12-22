@@ -42,7 +42,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 490}, "palette": "ionized_gas",
       "notes": "Large H II region about 6 degrees across, ionized by the O8 giant Lambda Orionis at the centre of the young Collinder 69 cluster. A ring of dust and molecular gas encloses the glowing bubble.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 490-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 490-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: turbulent gas around a cavity, about 30 pc in radius (Sahan & Haffner 2016), lit by Lambda Orionis, inside a cloud that is both a ring and a shell (Lee et al. 2015). Its broad light as seen from the Sun follows the same H-alpha map in hydrogen's natural red, and its warm dust WISE 12 μm maps. The clouds B30 and B35 are placed by hand. The size of the cavity, all threads and clumps and the young stars are illustrative."
     },
     {
       "id": "sh-2-277", "name": "Flame Nebula and IC 434", "type": "hii_region",
@@ -55,20 +55,20 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 150, "depth_fraction": 0.5}, "puff_count": 8192, "palette": "ionized_gas",
       "notes": "H II region on the western edge of the Orion B cloud. The Flame Nebula (NGC 2024) is lit by a young cluster hidden behind dust, while Sigma Orionis ionizes the IC 434 front against which the dark Horsehead Nebula stands out.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "The Finkbeiner (2003) H-alpha map sets the diffuse glow and peak exposure. The Flame’s dust lanes, the IC 434 front and the Horsehead are modeled from their sky outlines. Depth and relative emission in other bands are illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map; the distant model’s dust lanes, IC 434 front and Horsehead follow their sky outlines. Up close, the gas is simulated: a bubble around the young cluster NGC 2024 inside the Orion B cloud, and the edge of that cloud, IC 434, which Sigma Orionis lights from outside. The broad light and colors as seen from the Sun follow a photograph from Cerro Tololo (Pelayo Fernández Lobón/Rubin Observatory/NSF/AURA, CC BY 4.0) and, around it, the Digitized Sky Survey 2; the warm dust is from WISE at 12 μm. The dark lanes, the cloud’s edge and the Horsehead are placed by hand from the photograph. Their depth, all threads and clumps, cluster members and relative band intensities are illustrative."
     },
     {
       "id": "california-nebula", "name": "California Nebula", "type": "hii_region",
       "designations": ["NGC 1499", "Sh 2-220", "LBN 756"],
       "ra_deg": 60.825, "dec_deg": 36.421667, "position_source": "SIMBAD NGC 1499",
-      "distance": {"parallax_mas": 2.4457, "error_mas": 0.2616, "star": "Xi Per", "reference": "gaia"},
+      "distance": {"pc": 417.69, "error_pc": 48.57, "source": "Distance of Xi Persei, which lights the gas: 418 (+58, −39) pc from its Gaia EDR3 parallax (Bailer-Jones et al. 2021, AJ 161, 147). The densest dust in this direction lies at 440–460 pc (Edenhofer et al. 2024, A&A 685, A82)"},
       "angular_size_arcmin": [160, 40],
       "illuminating_stars": "Xi Persei (O7.5 III runaway star)",
       "illuminating_star_links": [{"catalog": "western-constellation-stars", "id": "hip-18614", "name": "Xi Persei"}],
       "shape": "ellipsoid", "mask": {"box_arcmin": 200, "depth_fraction": 0.4}, "palette": "ionized_gas",
       "notes": "Long, faint H II region ionized by the runaway O star Xi Persei; its outline resembles the US state of California.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 200-arcmin field; the listed extent is the Lynds (1965) size. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 200-arcmin field; the listed extent is the Lynds (1965) size. Depth is illustrative. Up close, the gas is simulated: the ragged edge of a cloud, lit from outside by Xi Persei. Its broad light as seen from the Sun follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. For the light, the star is assumed to be as far away as the gas. The depth of the cloud and all threads and clumps are illustrative."
     },
     {
       "id": "flaming-star-nebula", "name": "Flaming Star Nebula", "type": "hii_region",
@@ -94,7 +94,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 190}, "palette": "ionized_gas",
       "notes": "Faint H II region about 2.5 degrees across, ionized by the hot B stars of the Pi Scorpii system in Upper Scorpius.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 190-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 190-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: a bubble of gas lit by Pi Scorpii that eats into the dusty wall beside it, which reflects the star's blue light. Its red light as seen from the Sun follows the same map, its blue light the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and the wall and its warm dust WISE 12 μm maps. The hollow, all depths and all threads and clumps are illustrative."
     },
     {
       "id": "sh-2-9", "name": "Sh 2-9", "type": "hii_region",
@@ -126,26 +126,26 @@
       "id": "running-man-nebula", "name": "Running Man Nebula", "type": "reflection_nebula",
       "designations": ["NGC 1977", "NGC 1975", "NGC 1973", "Sh 2-279"],
       "ra_deg": 83.815, "dec_deg": -4.818889, "position_source": "SIMBAD NGC 1977",
-      "distance": {"parallax_mas": 2.521, "error_mas": 0.069, "star": "NGC 1977", "reference": "cluster-portrait"},
+      "distance": {"pc": 392.16, "error_pc": 10.6, "source": "Gaia DR2 cluster parallax of NGC 1977 (2.521 ± 0.069 mas, plus 0.029 mas for the zero point), as adopted for 42 Orionis; Cantat-Gaudin et al. 2020, A&A 640, A1"},
       "angular_size_arcmin": [20, 20],
       "illuminating_stars": "42 Orionis (B1 V) and neighbouring B stars",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-26237", "name": "42 Orionis"}],
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.8,
       "notes": "Blue reflection nebulae just north of the Orion Nebula, lit by 42 Orionis and its neighbours; dark dust lanes trace the shape of a running figure.",
       "source_label": "Sharpless (1959), Catalogue of H II Regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
-      "model_note": "Sky extent from the Sharpless (1959) diameter of Sh 2-279, drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent from the Sharpless (1959) diameter of Sh 2-279, drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: a cloud lit by 42 Orionis and its neighbors around a bubble of thin gas (Pabst et al. 2020), with the dark lanes of the running man before it, placed where the photograph shows them. Its broad light and colors as seen from the Sun follow a photograph by Peter Spokes and Adam Block (KPNO/NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
     },
     {
       "id": "messier-78", "name": "Messier 78", "type": "reflection_nebula",
       "designations": ["M78", "NGC 2068", "vdB 59"],
       "ra_deg": 86.690833, "dec_deg": 0.079167, "position_source": "SIMBAD M78",
-      "distance": {"pc": 405, "error_pc": 16, "source": "Dzib et al. (2026), A&A 708, A299; VLBA parallaxes of NGC 2068 members"},
+      "distance": {"pc": 405.2, "error_pc": 1.4, "source": "Bias-corrected Gaia DR4 parallaxes of HD 38563 A and B (2.473 ± 0.011 and 2.457 ± 0.016 mas); Gaia Collaboration 2026, arXiv:2612.06191. VLBA parallaxes of NGC 2068 members give the same, 405 ± 16 pc (Dzib et al. 2026, A&A 708, A299)"},
       "angular_size_arcmin": [13.6, 13.6],
       "illuminating_stars": "HD 38563 A and B (B-type)",
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.85,
       "notes": "Bright reflection nebula in the Orion B cloud, lit by the young B-type pair HD 38563 A and B.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: a cloud lit by HD 38563 A and B, with a dark band before it and the smaller clouds NGC 2067 and NGC 2064 beside it, all placed where the photograph shows them. Its broad light and colors as seen from the Sun follow a photograph by ESO/Igor Chekalin (eso1105a, CC BY 4.0), without NGC 2071, and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
     },
     {
       "id": "ngc-2071", "name": "NGC 2071", "type": "reflection_nebula",
@@ -175,14 +175,14 @@
       "id": "witch-head-nebula", "name": "Witch Head Nebula", "type": "reflection_nebula",
       "designations": ["IC 2118", "NGC 1909", "LBN 959"],
       "ra_deg": 75.5, "dec_deg": -7.9, "position_source": "SIMBAD IC 2118",
-      "distance": {"parallax_mas": 3.78, "error_mas": 0.34, "star": "Rigel", "reference": "hipparcos"},
+      "distance": {"pc": 292.7, "error_pc": 2, "source": "Median bias-corrected Gaia DR4 parallax of seven young stars in the head of the cloud (3.416 mas); Gaia Collaboration 2026, arXiv:2612.06191, stars from Guieu et al. 2010, ApJ 720, 46"},
       "angular_size_arcmin": [180, 60],
       "illuminating_stars": "Rigel (B8 Ia)",
       "illuminating_star_links": [{"catalog": "western-constellation-stars", "id": "hip-24436", "name": "Rigel"}],
-      "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.45,
-      "notes": "Faint reflection nebula about 3 degrees long, lit by the blue supergiant Rigel. Its dust scatters blue light much more strongly than red, so the cloud looks distinctly blue. Rigel lies outside the nebulosity, so its distance only approximates the dust.",
+      "shape": "ellipsoid", "axis_pa_deg": 27, "puff_count": 125, "palette": "hot_star_dust", "brightness": 0.45,
+      "notes": "Faint reflection nebula about 3 degrees long, lit by the blue supergiant Rigel. Its dust scatters blue light much more strongly than red, so the cloud looks distinctly blue. Its distance is that of the young stars in its head. Rigel stands beside it, and its own distance is known only to about 24 pc.",
       "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-      "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle because the orientation is not modelled; depth and clumping are illustrative."
+      "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an ellipsoid along the chain of clouds; depth and clumping are illustrative. Up close, the dust is simulated: a chain of comet-shaped clouds that follows the WISE 12 μm map, in the blue of scattered light, brighter on the side that faces Rigel. For the light, Rigel is assumed to be as far away as the clouds. All depths, threads and clumps are illustrative."
     },
     {
       "id": "ngc-1333", "name": "NGC 1333", "type": "reflection_nebula",
@@ -225,13 +225,13 @@
       "id": "iris-nebula", "name": "Iris Nebula", "type": "reflection_nebula",
       "designations": ["NGC 7023", "LBN 487", "vdB 139"],
       "ra_deg": 315.40375, "dec_deg": 68.163333, "position_source": "SIMBAD NGC 7023",
-      "distance": {"parallax_mas": 2.8175, "error_mas": 0.0374, "star": "HD 200775", "reference": "gaia"},
+      "distance": {"parallax_mas": 2.9002, "error_mas": 0.0174, "star": "HD 200775", "reference": "gaia-dr4"},
       "angular_size_arcmin": [10, 8],
       "illuminating_stars": "HD 200775 (B2 Ve, Herbig Be star)",
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.8,
       "notes": "Bright reflection nebula in Cepheus, lit by the young Herbig Be star HD 200775.",
       "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-      "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+      "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: a cloud that HD 200775 lights from within, with the cavities its outflow carved placed where the photograph shows them. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
     },
     {
       "id": "helix-nebula", "name": "Helix Nebula", "type": "planetary_nebula",
@@ -243,19 +243,19 @@
       "shape": "ring", "puff_count": 1024, "axis_pa_deg": 0, "depth_arcmin": 7, "palette": "planetary_shell", "brightness": 0.7,
       "notes": "One of the nearest planetary nebulae: gas shed by a dying Sun-like star and lit by its hot white-dwarf core.",
       "source_label": "Stanghellini, Shaw & Villaver (2008); SIMBAD-adopted angular diameter", "source_url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...689..194S",
-      "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a thick ring with illustrative depth and clumping."
+      "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a thick ring with illustrative depth and clumping. Up close, the gas is simulated: a thick disk tilted by 28°, an outer ring at an angle to it and thin hot gas inside (O'Dell 2005), with knots and tails that point away from the star. Its broad light and colors as seen from the Sun follow a photograph by ESO (eso0907a, CC BY 4.0), and its warm dust WISE 12 μm maps. The tilt of the outer ring, its depth and all knots and tails are illustrative."
     },
     {
       "id": "dumbbell-nebula", "name": "Dumbbell Nebula", "type": "planetary_nebula",
       "designations": ["M27", "NGC 6853", "PN G060.8-03.6"],
       "ra_deg": 299.901513, "dec_deg": 22.721198, "position_source": "SIMBAD M27 (central star)",
-      "distance": {"parallax_mas": 2.57, "error_mas": 0.0373, "star": "the central star of M27", "reference": "gaia"},
+      "distance": {"parallax_mas": 2.6264, "error_mas": 0.0143, "star": "the central star of M27", "reference": "gaia-dr4"},
       "angular_size_arcmin": [6.7, 6.7],
       "illuminating_stars": "Central white dwarf",
       "shape": "shell", "palette": "planetary_shell", "brightness": 0.9,
       "notes": "Bright planetary nebula in Vulpecula and the first one ever catalogued, by Charles Messier in 1764.",
       "source_label": "Acker et al. (1992), Strasbourg-ESO Catalogue of Galactic Planetary Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1992ESOPN...1....1A",
-      "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; the real nebula is bipolar and the clumping is illustrative."
+      "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; the real nebula is bipolar and the clumping is illustrative. Up close, the gas is simulated: a dense waist seen almost edge on inside a longer ellipsoid whose axis leans about 15 degrees from the plane of the sky. Its broad light and colors as seen from the Sun follow a photograph by the REU program/NOIRLab/NSF/AURA (CC BY 4.0), and its warm dust WISE 12 μm maps. The thickness of the shells and all threads and clumps are illustrative."
     },
     {
       "id": "ngc-1360", "name": "NGC 1360", "type": "planetary_nebula",
@@ -357,7 +357,7 @@
       "id": "vdb-9", "name": "vdB 9", "type": "reflection_nebula",
       "designations": ["vdB 9", "GN 02.47.7"],
       "ra_deg": 42.994797, "dec_deg": 68.888502, "position_source": "SIMBAD SU Cas (illuminating star)",
-      "distance": {"parallax_mas": 2.1655, "error_mas": 0.0624, "star": "SU Cas", "reference": "gaia"},
+      "distance": {"pc": 453.54, "error_pc": 13.11, "source": "453.5 (+15.2, −11.0) pc for SU Cas from its Gaia EDR3 parallax; Bailer-Jones et al. 2021, AJ 161, 147"},
       "angular_size_arcmin": [7.4, 7.4],
       "illuminating_stars": "SU Cassiopeiae (F-type Cepheid variable)",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-13367", "name": "SU Cassiopeiae"}],
@@ -479,7 +479,7 @@
       "id": "vdb-49", "name": "vdB 49", "type": "reflection_nebula",
       "designations": ["vdB 49", "LBN 200.62-14.08"],
       "ra_deg": 84.796441, "dec_deg": 4.121469, "position_source": "SIMBAD omega Ori (illuminating star)",
-      "distance": {"parallax_mas": 1.9761, "error_mas": 0.1508, "star": "omega Ori", "reference": "gaia"},
+      "distance": {"parallax_mas": 2.3444, "error_mas": 0.0528, "star": "omega Ori", "reference": "gaia-dr4"},
       "angular_size_arcmin": [42.0, 42.0],
       "illuminating_stars": "Omega Orionis (B3 IIIe, Be star)",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-26594", "name": "Omega Orionis"}],
@@ -528,7 +528,7 @@
       "id": "ic-1287", "name": "IC 1287", "type": "reflection_nebula",
       "designations": ["IC 1287", "vdB 124", "LBN 021.10-00.60"],
       "ra_deg": 278.0, "dec_deg": -10.8, "position_source": "SIMBAD IC 1287",
-      "distance": {"parallax_mas": 4.4159, "error_mas": 0.0871, "star": "HD 170740", "reference": "gaia"},
+      "distance": {"parallax_mas": 4.3296, "error_mas": 0.0153, "star": "HD 170740", "reference": "gaia-dr4"},
       "angular_size_arcmin": [36.0, 36.0],
       "illuminating_stars": "HD 170740 (B2 V binary)",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-90804", "name": "HD 170740"}],
@@ -541,7 +541,7 @@
       "id": "vdb-127", "name": "vdB 127", "type": "reflection_nebula",
       "designations": ["vdB 127"],
       "ra_deg": 296.84694, "dec_deg": 18.534314, "position_source": "SIMBAD delta Sge (illuminating star)",
-      "distance": {"parallax_mas": 5.9674, "error_mas": 0.2597, "star": "delta Sge", "reference": "gaia"},
+      "distance": {"pc": 169.27, "error_pc": 8.1, "source": "169.3 (+9.9, −6.3) pc for delta Sge from its Gaia EDR3 parallax; Bailer-Jones et al. 2021, AJ 161, 147"},
       "angular_size_arcmin": [66.0, 66.0],
       "illuminating_stars": "Delta Sagittae (M2 II giant with a hot companion)",
       "illuminating_star_links": [{"catalog": "western-constellation-stars", "id": "hip-97365", "name": "Delta Sagittae"}],
@@ -554,7 +554,7 @@
       "id": "vdb-134", "name": "vdB 134", "type": "reflection_nebula",
       "designations": ["vdB 134", "GN 20.28.5"],
       "ra_deg": 307.514754, "dec_deg": 48.951567, "position_source": "SIMBAD omega1 Cyg (illuminating star)",
-      "distance": {"parallax_mas": 2.5459, "error_mas": 0.081, "star": "omega1 Cyg", "reference": "gaia"},
+      "distance": {"parallax_mas": 2.6263, "error_mas": 0.0245, "star": "omega1 Cyg", "reference": "gaia-dr4"},
       "angular_size_arcmin": [22.0, 22.0],
       "illuminating_stars": "Omega-1 Cygni (B2.5 IV)",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-101138", "name": "Omega-1 Cygni"}],
@@ -676,7 +676,7 @@
       "id": "ic-4591", "name": "IC 4591", "type": "reflection_nebula",
       "designations": ["IC 4591", "Ced 127", "LBN 1096", "DG 131"],
       "ra_deg": 243.075853, "dec_deg": -27.926376, "position_source": "SIMBAD c2 Sco (illuminating star); the SIMBAD nebula position is rounded to 0.1 degree",
-      "distance": {"parallax_mas": 6.7848, "error_mas": 0.1448, "star": "c2 Sco", "reference": "gaia"},
+      "distance": {"parallax_mas": 6.8616, "error_mas": 0.0447, "star": "c2 Sco", "reference": "gaia-dr4"},
       "angular_size_arcmin": [12, 10],
       "illuminating_stars": "c2 Scorpii (B2 V)",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-79404", "name": "c2 Scorpii"}],
@@ -739,7 +739,7 @@
       "id": "toby-jug-nebula", "name": "Toby Jug Nebula", "type": "reflection_nebula",
       "designations": ["IC 2220"],
       "ra_deg": 119.21375, "dec_deg": -59.125278, "position_source": "SIMBAD IC 2220",
-      "distance": {"parallax_mas": 2.2993, "error_mas": 0.0516, "star": "V341 Car", "reference": "gaia"},
+      "distance": {"parallax_mas": 2.3886, "error_mas": 0.0152, "star": "V341 Car", "reference": "gaia-dr4"},
       "angular_size_arcmin": [6, 4],
       "illuminating_stars": "V341 Carinae (HD 65750, M1 II)",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-38834", "name": "V341 Carinae"}],
@@ -776,7 +776,7 @@
       "id": "sh-2-126", "name": "Sh 2-126", "type": "hii_region",
       "designations": ["Sh 2-126"],
       "ra_deg": 338.364607, "dec_deg": 38.582222, "position_source": "Sharpless (1959) position precessed to J2000; the SIMBAD position lies 2 degrees from it and from the object's own LBN 094.98-16.95 name",
-      "distance": {"parallax_mas": 2.192, "error_mas": 0.1314, "star": "10 Lac", "reference": "gaia"},
+      "distance": {"parallax_mas": 2.0074, "error_mas": 0.0358, "star": "10 Lac", "reference": "gaia-dr4"},
       "angular_size_arcmin": [160, 160],
       "illuminating_stars": "10 Lacertae (O9 V)",
       "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-111841", "name": "10 Lacertae"}],
@@ -1331,14 +1331,14 @@
       "id": "barnards-loop", "name": "Barnard’s Loop", "type": "hii_region",
       "designations": ["Sh 2-276"],
       "ra_deg": 81.875, "dec_deg": -3.966667, "position_source": "SIMBAD Sh 2-276",
-      "distance": {"pc": 440, "error_pc": null, "source": "Wilson et al. (2005), A&A 430, 523; distance of the Orion molecular clouds"},
+      "distance": {"pc": 354, "error_pc": null, "source": "Center of the bubble in 3D dust maps, at (−312, −130, −105) pc from the Sun; Foley et al. 2023, ApJ 947, 66"},
       "angular_size_arcmin": [1200, 1200],
       "illuminating_stars": "The O and B stars of the Orion OB1 association",
       "calibrate": false, "calibrate_note": "Its LBN 918 plate class rates a 26 x 10 degree region, while the map peak is the brightest 6-arcmin spot on the arc; the pair is 3.9 mag apart and would move the Lynds zero point of every estimated nebula.",
       "shape": "shell", "mask": {"box_arcmin": 1400, "exclude": [[83.82, -5.388, 90], [85.5925, -1.923056, 90], [83.825, 9.933333, 200]]}, "palette": "ionized_gas",
-      "notes": "Faint arc of glowing hydrogen curving around the eastern side of Orion, the brightest part of a shell around the Orion OB1 association. Published distances range from about 160 to 440 pc; the map adopts 440 pc, the distance of the Orion molecular clouds.",
+      "notes": "Faint arc of glowing hydrogen curving around the eastern side of Orion, the brightest part of a shell around the Orion OB1 association. Published distances range from about 160 to 440 pc; the map adopts 354 pc, the center of the bubble around it in 3D maps of the dust. The Orion molecular clouds lie on its far side.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 1400-arcmin field, without the Orion Nebula, the Flame Nebula and IC 434, and the Lambda Orionis Nebula, which are drawn separately; the listed extent is the Sharpless (1959) diameter. Drawn as a shell; its thickness is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 1400-arcmin field, without the Orion Nebula, the Flame Nebula and IC 434, and the Lambda Orionis Nebula, which are drawn separately; the listed extent is the Sharpless (1959) diameter. Drawn as a shell; its thickness is illustrative. Up close, the gas is simulated: a bubble about 40 pc in radius around the older stars of Orion OB1, with a shell about a degree thick (Ochsendorf et al. 2015), lit by the stars of the Belt. Its broad light as seen from the Sun follows the same H-alpha map in hydrogen's natural red, and its warm dust WISE 12 μm maps, both without the three nebulae above. Its depth is taken as equal to its width; Foley et al. (2023) find its far side deeper than its near side. The depth and all threads and clumps are illustrative."
     },
     {
       "id": "lagoon-nebula", "name": "Lagoon Nebula", "type": "hii_region",
@@ -1352,7 +1352,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 112, "depth_fraction": 0.5}, "palette": "ionized_gas",
       "notes": "With the Orion Nebula, one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes, in Sagittarius. The hot stars of its young cluster, led by 9 Sagittarii, light the gas.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 112-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 112-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: turbulent gas with cavities in the face of its cloud, lit by Herschel 36 in the bright Hourglass near the back wall, by 9 Sagittarii some 1.5 pc in front of it, and by HD 165052 (Damiani et al. 2017). Its broad light and colors as seen from the Sun follow a photograph by ESO (eso0936a, CC BY 4.0), and its warm dust WISE 12 μm maps. The larger dark clouds are placed by hand. The sizes of the cavities, all threads and clumps and the young stars are illustrative."
     },
     {
       "id": "trifid-nebula", "name": "Trifid Nebula", "type": "hii_region",
@@ -1365,7 +1365,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 25, "depth_fraction": 0.6}, "palette": "ionized_gas",
       "notes": "A red H II region split into three lobes by dark dust lanes, next to a blue reflection nebula, in Sagittarius. A single O star at its centre lights the glowing gas.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 25-arcmin field, which barely resolves the nebula; the dust lanes and the blue reflection nebula are not drawn. The listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 25-arcmin field, which barely resolves the nebula. The listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: a bubble of glowing hydrogen around HD 164492 A with most of its dust on the near side, and beside it a blue cloud that reflects the light of its own star. The broad light and colors as seen from the Sun follow a photograph by ESO (eso0930a, CC BY 4.0) and, around it, the Digitized Sky Survey 2; the warm dust follows WISE 12 μm maps. The dark lanes are placed by hand where the photograph shows them. All depths, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "eagle-nebula", "name": "Eagle Nebula", "type": "hii_region",
@@ -1389,7 +1389,7 @@
       },
       "notes": "The H II region around the young cluster NGC 6611 in Serpens, home of the Pillars of Creation: columns of cold gas and dust that the cluster’s ultraviolet light is slowly eroding.",
       "source_label": "ESO eso0926a; ESA/Hubble heic1501a; Karim et al. (2025); McLeod et al. (2015)", "source_url": "https://www.eso.org/public/images/eso0926a/",
-      "model_note": "Sky shape and relative brightness traced from the ESO wide-field image eso0926a (CC BY 4.0) on a 96 x 96 grid across 28 arcminutes, the brightest part of the Sharpless (1959) extent. The 3D layout follows the model of Karim et al. (2025): NGC 6611 has blown a single cavity about as deep along the line of sight as it is wide, so the glowing gas fills a volume as deep as it is wide; the dark lanes, mostly the Northern Cloud, lie in front of it; and the Pillars of Creation and the Spire belong to the natal cloud around the cluster. The pillars, measured on the 2015 Hubble image heic1501a, rise from a broad, unlit dust base that narrows into the dusty ridge traced from eso0926a (registered on the pillars and two cluster stars, 3.3 arcminutes from its published centre); the Spire is measured on eso0926a. The pillars' order and tilt along the line of sight follow McLeod et al. (2015): Pillar 3 nearest, then Pillar 2, both in front of the cluster, and Pillar 1 with its lower part in front of the cluster and its upper part behind it. Exact depths are illustrative. The skin of the pillars and the Spire glows where it faces the cluster; dust fills them. The Spire's thinner dust is drawn reddish and rises out of the glow from its base."
+      "model_note": "Sky shape and relative brightness traced from the ESO wide-field image eso0926a (CC BY 4.0) on a 96 x 96 grid across 28 arcminutes, the brightest part of the Sharpless (1959) extent. The 3D layout follows the model of Karim et al. (2025): NGC 6611 has blown a single cavity about as deep along the line of sight as it is wide, so the glowing gas fills a volume as deep as it is wide; the dark lanes, mostly the Northern Cloud, lie in front of it; and the Pillars of Creation and the Spire belong to the natal cloud around the cluster. The pillars, measured on the 2015 Hubble image heic1501a, rise from a broad, unlit dust base that narrows into the dusty ridge traced from eso0926a (registered on the pillars and two cluster stars, 3.3 arcminutes from its published centre); the Spire is measured on eso0926a. The pillars' order and tilt along the line of sight follow McLeod et al. (2015): Pillar 3 nearest, then Pillar 2, both in front of the cluster, and Pillar 1 with its lower part in front of the cluster and its upper part behind it. Exact depths are illustrative. The skin of the pillars and the Spire glows where it faces the cluster; dust fills them. The Spire's thinner dust is drawn reddish and rises out of the glow from its base. Up close, the gas is simulated: turbulent gas around the cavity, lit by HD 168076, the brightest star of NGC 6611. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector and B.A. Wolpa (NRAO/AUI/NSF, NOIRLab/NSF/AURA; noao-04086, CC BY 4.0), whose green hydrogen light is shown in gold; its warm dust follows WISE 12 μm maps. The pillars, the ridge below them and the Spire are eroded columns of dust placed where the photograph shows them, in the same order along the line of sight. The roughness of their surfaces, all exact depths, the other hollows, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "omega-nebula", "name": "Omega Nebula", "type": "hii_region",
@@ -1402,7 +1402,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 75, "depth_fraction": 0.5}, "palette": "ionized_gas",
       "notes": "One of the brightest and most massive star-forming regions in the Milky Way, also called the Swan Nebula, in Sagittarius. Its young cluster NGC 6618 is embedded in the glowing gas.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 75-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 75-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: a bowl around the young cluster NGC 6618 that eats into the dark cloud beside it and opens into thinner gas (Townsley et al. 2003), with further hollows in that gas. Its broad light and colors as seen from the Sun follow a photograph by ESO (eso1537a, CC BY 4.0) and, around it, the Digitized Sky Survey 2; its warm dust follows WISE 12 μm maps. The larger dark clouds are placed by hand where the photograph shows them. All depths, the sizes of the hollows, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "rosette-nebula", "name": "Rosette Nebula", "type": "hii_region",
@@ -1415,7 +1415,7 @@
       "shape": "shell", "mask": {"box_arcmin": 125}, "palette": "ionized_gas",
       "notes": "A round H II region in Monoceros whose central cluster NGC 2244 has blown a hole in its middle, so the glowing gas forms a ring like a rose.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 125-arcmin field; the listed extent is the Sharpless (1959) diameter. Drawn as a shell around the cavity; its thickness is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 125-arcmin field; the listed extent is the Sharpless (1959) diameter. Up close, the gas is simulated: turbulent gas in the measured shell from 7 to 19 pc (Celnik 1985; Planck Collaboration 2016, A&A 586, A137), lit by the central stars. Its broad light and colors as seen from the Sun follow a photograph by the Dark Energy Camera (noirlab2424a; CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector, D. de Martin and M. Zamani, CC BY 4.0), and its warm dust WISE 12 μm maps. All threads, clumps, dust lanes and the shape of the opening toward the Sun and the young stars are illustrative."
     },
     {
       "id": "carina-nebula", "name": "Carina Nebula", "type": "hii_region",
@@ -1429,7 +1429,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 262, "depth_fraction": 0.5}, "palette": "ionized_gas",
       "notes": "One of the largest nebulae in the sky, four times the size of the Orion Nebula and brighter, in Carina. It holds Eta Carinae, one of the most massive and luminous stars known.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 262-arcmin field; the listed extent is the RCW (1960) size of RCW 53. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 262-arcmin field; the listed extent is the RCW (1960) size of RCW 53. Depth is illustrative. Up close, the gas is simulated: turbulent gas around cavities above and below the Galactic plane, shaped by Trumpler 14 and by Eta Carinae and Trumpler 16 (Rebolledo et al. 2021), lit by their stars. Its broad light and colors as seen from the Sun follow a photograph by ESO (eso1250a, CC BY 4.0) and, around it, the Digitized Sky Survey 2; its warm dust follows WISE 12 μm maps. The dark V before the core, the southern pillar and the western lanes are placed by hand. The outermost faint gas is left out. All depths, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "north-america-nebula", "name": "North America and Pelican Nebulae", "type": "hii_region",
@@ -1442,7 +1442,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 300, "depth_fraction": 0.4}, "palette": "ionized_gas",
       "notes": "One H II region in Cygnus split in two by the dark cloud LDN 935: the North America Nebula on one side and the Pelican Nebula on the other. The star that lights it is hidden behind the dust.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 300-arcmin field; the gap between the two nebulae is where the dark cloud blocks the light. The listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 300-arcmin field; the gap between the two nebulae is where the dark cloud blocks the light. The listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: one bubble around the Bajamar Star, split in two by dark clouds on its near side, the largest of them LDN 935 (Kuhn et al. 2020; Kong et al. 2021). Its broad light as seen from the Sun follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. The dark clouds are placed by hand where the images show them. All depths, hollows, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "veil-nebula", "name": "Veil Nebula", "type": "supernova_remnant",
@@ -1455,7 +1455,7 @@
       "shape": "filaments", "mask": {"box_arcmin": 288}, "puff_count": 4096, "palette": "shock_filaments",
       "notes": "The Cygnus Loop: the expanding shell of a star that exploded 10,000–20,000 years ago, about 3 degrees across in Cygnus. Its brightest filaments form the Veil Nebula.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "A sphere of the catalogued size, about 3 degrees across (radius about 20 pc at 725 pc), centered on the Green (2024) position. Where the filaments lie on it follows the Finkbeiner (2003) H-alpha map at 6 arcmin resolution, which shows the shell's bright eastern and western arcs; the thin wavy filaments themselves are illustrative, red for hydrogen-alpha with teal [O III] sheaths just outside them. The listed extent is the Green (2024) size.",
+      "model_note": "A sphere of the catalogued size, about 3 degrees across (radius about 20 pc at 725 pc), centered on the Green (2024) position. Where the filaments lie on it follows the Finkbeiner (2003) H-alpha map at 6 arcmin resolution, which shows the shell's bright eastern and western arcs; the thin wavy filaments themselves are illustrative, red for hydrogen-alpha with teal [O III] sheaths just outside them. The listed extent is the Green (2024) size. Up close, the gas is simulated: crumpled sheets of shocked gas on the blast wave and its extension in the south, which look like threads where they are seen edge on, with [O III] in teal beside hydrogen in red. Where they shine follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS) without the glare of 52 Cygni, and the warm dust WISE 12 μm maps, which also show dust before and behind the remnant. The depths, the folds and which threads shine in which color are illustrative.",
       "remnant": {
         "age_yr": [10000, 20000],
         "age_source": "Between 10,000 and 20,000 years; Wikipedia: Veil Nebula",
@@ -1476,7 +1476,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 50, "depth_fraction": 0.6}, "palette": "ionized_gas",
       "notes": "The most active star-forming region in the Local Group of galaxies, in the Large Magellanic Cloud. If it were as close as the Orion Nebula, it would cast shadows on Earth. It probably lies behind the galaxy’s disk, but how far is uncertain.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 50-arcmin field, against the diffuse glow of the Large Magellanic Cloud; the listed extent is the SIMBAD size. Depth is illustrative. The distance is that of the whole galaxy; the nebula’s own depth is not measured. It probably lies behind the disk, at least 250–400 pc from its plane (Luks & Rohlfs 1992, reviewed by van der Marel 2004, arXiv:astro-ph/0404192)."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 50-arcmin field, against the diffuse glow of the Large Magellanic Cloud; the listed extent is the SIMBAD size. Depth is illustrative. The distance is that of the whole galaxy; the nebula’s own depth is not measured. It probably lies behind the disk, at least 250–400 pc from its plane (Luks & Rohlfs 1992, reviewed by van der Marel 2004, arXiv:astro-ph/0404192). Up close, the gas is simulated: a cloud with cavities around R136 whose walls form the bright arcs where they are seen edge on (Pellegrini et al. 2011). Its broad light and colors as seen from the Sun follow a photograph by ESO/R. Fosbury (ST-ECF) (eso0650a, CC BY 4.0), and its warm dust WISE 12 μm maps. The loops and the larger dark clouds are placed by hand where the photograph shows them. All depths, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "simeis-147", "name": "Simeis 147", "type": "supernova_remnant",
@@ -1660,7 +1660,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 440, "depth_fraction": 0.5, "exclude": [[306.86183, 37.38025, 10]]}, "palette": "ionized_gas",
       "notes": "The richest star-forming complex within 6,500 light-years, behind the Cygnus Rift. Its gas and newborn stars are best seen in infrared light; the H-alpha glow reaches Earth through gaps in the dust.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 440-arcmin field, with Sh 2-106 left out; the listed extent is 7° × 7° (Wikipedia: Cygnus X). Dust in front dims and patches the traced light. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 440-arcmin field, with Sh 2-106 left out; the listed extent is 7° × 7° (Wikipedia: Cygnus X). Dust in front dims and patches the traced light. Depth is illustrative. Up close, the gas is simulated as it would look without the dust of the Cygnus Rift in front: a bubble some 40 pc in radius around Cygnus OB2 (Schneider et al. 2016) in a flattened cloud with smaller hollows. Its broad light as seen from the Sun follows the Planck 70 GHz map, in which the hot gas shines through all dust, in hydrogen's natural red, and its warm dust WISE 12 μm maps. The ridge of DR21 and W75N, the southern clouds and the lane LDN 889 are placed by hand. The smaller hollows, all depths, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "rcw-49", "name": "RCW 49", "type": "hii_region",
@@ -1686,7 +1686,7 @@
       "shape": "shell", "mask": {"box_arcmin": 188, "exclude": [[42.855, 60.418889, 60]]}, "palette": "ionized_gas",
       "notes": "An H II region in Cassiopeia whose central cluster IC 1805 has blown a cavity into it. With the Soul Nebula next door, it forms the Heart and Soul, part of the W3/W4/W5 complex in the Perseus Arm.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 188-arcmin field, with the Soul Nebula left out; the listed extent is the Sharpless (1959) diameter. Drawn as a shell around the cavity; its thickness is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 188-arcmin field, with the Soul Nebula left out; the listed extent is the Sharpless (1959) diameter. Up close, the gas is simulated: turbulent gas lit by the cluster's stars, around a lower cavity of 19 pc radius after radio observations (Costa & Spangler 2018), with an estimated upper lobe and the neighboring Fish Head (IC 1795). Its broad light and colors as seen from the Sun follow a narrowband photograph by Patrice Baumelle (Wikimedia Commons, CC0), and its warm dust WISE 12 μm maps. All threads, clumps, dust lanes and openings and the young stars are illustrative."
     },
     {
       "id": "soul-nebula", "name": "Soul Nebula", "type": "hii_region",
@@ -1699,7 +1699,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 150, "depth_fraction": 0.5, "exclude": [[38.175, 61.45, 75]]}, "palette": "ionized_gas",
       "notes": "The eastern half of the Heart and Soul in Cassiopeia. Its massive stars have carved cavities into the gas, and successive generations of younger stars line their edges.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 150-arcmin field, with the Heart Nebula left out; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 150-arcmin field, with the Heart Nebula left out; the listed extent is the Sharpless (1959) diameter. Up close, the gas is simulated: two bubbles side by side, the western one of two merged hollows, lit by HD 18326 and by the stars of IC 1848, in a flattened cloud, as the little neutral gas around them suggests (Deharveng et al. 2012, A&A 546, A74). Its broad light and colors as seen from the Sun follow a photograph by castro.pic (Wikimedia Commons, CC BY 2.0), and its warm dust WISE 12 μm maps. All threads, clumps, dust lanes and openings, the depth and the young stars are illustrative."
     },
     {
       "id": "sh-2-106", "name": "Sh 2-106", "type": "hii_region",
@@ -2318,6 +2318,44 @@
       "model_note": "Two shells surround the Pistol Star. The model rounds their corners and uses the angular sizes implied by the published 8 kpc scale. Depth, texture and brightness are illustrative."
     },
     {
+      "id": "sh-2-27", "name": "Sh 2-27", "type": "hii_region",
+      "designations": ["Sh 2-27", "LBN 24"],
+      "ra_deg": 249.2899, "dec_deg": -10.546, "position_source": "Sharpless (1959) center, l = 6.3°, b = +23.6° (VizieR VII/20)",
+      "distance": {"pc": 138.57, "error_pc": 15.9, "source": "Distance of Zeta Ophiuchi, which lights the gas: 139 (+17, −15) pc from its Gaia EDR3 parallax (Bailer-Jones et al. 2021, AJ 161, 147)"},
+      "angular_size_arcmin": [480, 480],
+      "illuminating_stars": "zeta Ophiuchi (O9.5 V runaway star)",
+      "illuminating_star_links": [{"catalog": "western-constellation-stars", "id": "hip-81377", "name": "zeta Ophiuchi"}],
+      "shape": "ellipsoid", "mask": {"box_arcmin": 680}, "palette": "ionized_gas",
+      "notes": "Faint, roughly spherical H II region about 8 degrees across, photoionized by the runaway O star zeta Ophiuchi.",
+      "source_label": "Sharpless (1959), Catalogue of H II Regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 680-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: turbulent gas about 12 pc in radius, as wide as in H-alpha (McCallum et al. 2025), lit by Zeta Ophiuchi. The dark clouds L156, across its near side, and L204, toward its eastern edge, follow Tachihara et al. (2000) and the lanes in the H-alpha map. Its broad light as seen from the Sun follows the same map in hydrogen's natural red, and its warm dust WISE 12 μm maps. The hollows, all depths and all threads and clumps are illustrative."
+    },
+    {
+      "id": "sh-2-7", "name": "Sh 2-7", "type": "hii_region",
+      "designations": ["Sh 2-7", "LBN 1099"],
+      "ra_deg": 240.15, "dec_deg": -22.933333, "position_source": "SIMBAD LBN 1099 (Sh 2-7)",
+      "distance": {"parallax_mas": 6.64, "error_mas": 0.89, "star": "delta Sco", "reference": "hipparcos"},
+      "angular_size_arcmin": [240, 240],
+      "illuminating_stars": "delta Scorpii (B0.3 IV)",
+      "illuminating_star_links": [{"catalog": "western-constellation-stars", "id": "hip-78401", "name": "delta Scorpii"}],
+      "shape": "ellipsoid", "mask": {"box_arcmin": 360, "exclude": [[239.71, -26.0, 75]]}, "palette": "ionized_gas",
+      "notes": "Diffuse H II region around delta Scorpii in the Upper Scorpius association.",
+      "source_label": "Sharpless (1959), Catalogue of H II Regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 360-arcmin field, without Sh 2-1, which is drawn separately; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: turbulent gas lit by Delta Scorpii, about 6.5 pc in radius as in H-alpha. Its broad light as seen from the Sun follows the same map in hydrogen's natural red, and its warm dust WISE 12 μm maps. The hollows, all depths and all threads and clumps are illustrative."
+    },
+    {
+      "id": "abell-35", "name": "Abell 35", "type": "hii_region",
+      "designations": ["Abell 35", "Sh 2-313", "PN G303.6+40.0"],
+      "ra_deg": 193.386607, "dec_deg": -22.872936, "position_source": "SIMBAD PN A66 35",
+      "distance": {"parallax_mas": 6.0775, "error_mas": 0.0221, "star": "BD-22 3467", "reference": "gaia-dr4"},
+      "angular_size_arcmin": [17, 14],
+      "illuminating_stars": "Hot DAO white dwarf in the binary LW Hydrae (BD-22 3467)",
+      "shape": "ellipsoid", "puff_count": 128, "palette": "ionized_gas",
+      "notes": "Long catalogued as planetary nebula Abell 35; Frew & Parker (2010) argue it is ionized interstellar gas around the hot white dwarf (a planetary-nebula mimic), so it is typed here as an H II region.",
+      "source_label": "Ziegler et al. (2012)", "source_url": "https://doi.org/10.1051/0004-6361/201219536",
+      "model_note": "Sky extent from Ziegler et al. (2012), drawn from afar as a filled sphere of the same area. Up close, the gas is simulated: interstellar gas lit by the hot white dwarf, with the bow shock it drives and a bright ridge beside it. The shock opens away from the star's motion across the sky (Gaia DR4). Its broad light and colors as seen from the Sun follow a narrowband photograph by Jerry Macon (Wikimedia Commons, CC BY 4.0), with hydrogen's fainter blue lines added, and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
+    },
+    {
       "id": "spica-nebula",
       "name": "Spica Nebula",
       "type": "hii_region",
@@ -2355,7 +2393,7 @@
       "notes": "Diffuse H II region around the binary Spica. The southern part is brighter in H-alpha. The adopted boundary follows Park et al. (2010).",
       "source_label": "Park et al. (2010)",
       "source_url": "https://doi.org/10.1088/0004-637X/719/2/1964",
-      "model_note": "Finkbeiner (2003) H-alpha excess across 17.5 degrees with a tapered edge and a three-cell median filter to suppress stellar residuals. Depth is illustrative. Foreground and background hydrogen can contribute to the map."
+      "model_note": "Finkbeiner (2003) H-alpha excess across 17.5 degrees with a tapered edge and a three-cell median filter to suppress stellar residuals. Depth is illustrative. Foreground and background hydrogen can contribute to the map. Up close, the gas is simulated: thin turbulent gas about 12 pc in radius, lit by Spica. In the south it ends in the denser wall where the Local Bubble meets Loop I, and in the north it thins out (Park et al. 2010; Choi et al. 2013). Its broad light as seen from the Sun follows the same map in hydrogen's natural red, and its cold dust the Planck 857 GHz map. The hollows, all depths and all threads and clumps are illustrative."
     }
   ]
 }
