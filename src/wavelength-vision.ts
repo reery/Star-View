@@ -123,7 +123,7 @@ export function registerWavelengthBandData(band: WavelengthBandId, data: Wavelen
 /** A band's measured values with their unit and sources, once loaded. */
 export const wavelengthBandData = (band: WavelengthBandId): WavelengthBandData | undefined => bandData.get(band)
 
-export const measuredInBand = (id: string, band: WavelengthBandId): MeasuredEntry | undefined => bandData.get(band)?.objects[id]
+const measuredInBand = (id: string, band: WavelengthBandId): MeasuredEntry | undefined => bandData.get(band)?.objects[id]
 
 // Display magnitudes of measured fluxes: 1e-10 erg cm⁻² s⁻¹ in X-rays, 1 Jy in radio and 1e-8 erg cm⁻² s⁻¹ in gamma rays
 // show like magnitude 0, so the brightest coronal stars, Vela's radio pulsar and Vela's gamma-ray pulsar lead their skies.
@@ -179,9 +179,12 @@ function dwarfKelvinFromMass(mass: number): number | null {
 /** The temperature a brightness estimate uses: the shade's, else an ordinary star's on the dwarf sequence from its mass. Never shown. */
 const estimateKelvin = (star: Star) => appearanceKelvin(star) ?? (star.type === 'star' && star.mass_solar ? dwarfKelvinFromMass(star.mass_solar) : null)
 
+// The sequence's rows that have a value in each of columns 1 to 3.
+const DWARF_K_ROWS = ([1, 2, 3] as const).map((column) => DWARF_K_SEQUENCE.filter((row) => row[column] !== null))
+
 /** A column of the dwarf K sequence interpolated linearly in Teff, held at the hottest row; null below its coolest row. */
 function dwarfK(kelvin: number, column: 1 | 2 | 3): number | null {
-  const rows = DWARF_K_SEQUENCE.filter((row) => row[column] !== null)
+  const rows = DWARF_K_ROWS[column - 1]!
   const index = rows.findIndex((row) => row[0] <= kelvin)
   if (index <= 0) return index < 0 ? null : rows[0]![column]
   const [hot, cool] = [rows[index - 1]!, rows[index]!]
@@ -196,7 +199,7 @@ function absoluteK(star: Star, kelvin: number): number | null {
   const correction = dwarfK(kelvin, 2)
   if (star.luminosity_solar && star.luminosity_solar > 0 && correction !== null) return SUN_BOLOMETRIC - 2.5 * Math.log10(star.luminosity_solar) - correction
   // Brown dwarfs always; other dwarfs where the sequence has the V − Ks that the visible estimate uses too.
-  return star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf' || onDwarfSequence(star) && dwarfK(kelvin, 1) !== null ? dwarfK(kelvin, 3) : null
+  return star.type === 'brown_dwarf' || star.type === 'sub_brown_dwarf' || onDwarfSequence(star) && color !== null ? dwarfK(kelvin, 3) : null
 }
 
 /** Whether the mean dwarf sequence may stand in for a star's missing light: no white dwarf, giant, subgiant or star whose light another shows. */
@@ -274,7 +277,8 @@ export function wavelengthAbsoluteMagnitude(star: Star, band: WavelengthBandId):
   if (band === 'radio') return -2.5 * Math.log10(star.compact!.radio_luminosity_1400_mjy_kpc2!) + RADIO_MAGNITUDE_OFFSET
   if (band === 'gamma') return GAMMA_PULSAR_ABSOLUTE
   if (band === 'x-ray') return X_RAY_REMNANT_ABSOLUTE
-  const kelvin = STELLAR_TYPES.has(star.type) ? estimateKelvin(star) : null
+  // Only stellar objects get here: compact remnants show in the remaining bands only where measured.
+  const kelvin = estimateKelvin(star)
   // Without a temperature the band color is unknown, so the object keeps its visible brightness.
   if (kelvin === null) return mapAbsoluteMagnitude(star)
   if (band === 'near-infrared') return absoluteK(star, kelvin) ?? mapAbsoluteMagnitude(star)

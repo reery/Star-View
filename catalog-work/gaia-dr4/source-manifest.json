@@ -5,7 +5,8 @@
     "20261204": "low-S/N distances",
     "20261205": "nearby systems",
     "20261210": "orbits of every catalog star with a Gaia DR3 ID",
-    "20261213": "synthetic V of the catalog white dwarfs"
+    "20261213": "synthetic V of the catalog white dwarfs",
+    "20261222": "bulk refresh of the nearby, naked-eye and Western catalogs (rows in catalog-work/downloads/gaia-dr4-refresh; the adopted values are in adopted-bulk-20261222.csv)"
   },
   "scope": "Frozen Gaia DR4, Gaia DR3 and Hipparcos 2007 rows behind the DR4 baseline, the pilot and the reviewed adoptions. Each query is in the .adql or .txt file beside its rows.",
   "identityPolicy": "Exact Gaia DR3 source_id, then the official gaiadr4.dr3_neighbourhood cross-match: exactly one probable_match that no other DR3 ID in use claims, or the same source_id without DR4 proper motion within 60 mas at J2017.5 and -0.25 <= G(DR4) - G(DR3) <= 0.35. Anything else is held for review. Rows of nearest_stars_dynamics use that table's own dr3_source_id, and nss_resolved_pair rows the two reviewed components. Only the 49 bright_source_astrometry rows, which have no DR3 counterpart, are matched by position (one object within 3 arcsec at J2017.5); see brightSource in baseline-20261203.json. Acrux's two solutions are held.",
@@ -65,7 +66,14 @@
     "system-orbits-rows-20261210.adql": "08e6ca63a9dffbfa61dc994490a99810a89d779ff85401fedb74f73274c09b99",
     "system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062",
     "white-dwarf-v-20261213.adql": "de4be644e70b1fd1a4e2def840851abcc8cbaf0d85503fa858a07fee3670127b",
-    "white-dwarf-v-20261213.csv": "dc7965881a7c28ccc9e67f5d14ff1ebe1f060e9f359e066f79cf2a79e8aa5646"
+    "white-dwarf-v-20261213.csv": "dc7965881a7c28ccc9e67f5d14ff1ebe1f060e9f359e066f79cf2a79e8aa5646",
+    "bulk-refresh-identity-20261222.adql": "dd1019f9ea41cdf1adc45d1fa993c94e6b86460c37e5a8c64e25062c04b63576",
+    "bulk-refresh-nss-20261222.adql": "cdf9a2ff3588114e62e655db3101935f7e19a96a05526a7713fedf02467bef6a",
+    "bulk-refresh-source-20261222.adql": "b54ac1d4246afe7583a03bfc489b49431fdea432bfc144dbb8ff2e0b6c045f8d",
+    "adopted-bulk-20261222.csv": "64838ff1c244d52812b303f58bc0b067142212c077c5ce4b072e01e5326e3464",
+    "bulk-refresh-large-changes-dr3-20261222.adql": "0eaeb3793140f632d5f83e3d84b42ace2bbe5a9a6eb5b7928e874da47451eee7",
+    "bulk-refresh-velocity-neighbours-20261222.adql": "0796602d9ebbc0391cd6f05cf952f69110bd9a9f5f7dd55be7395790da918fe0",
+    "bulk-refresh-velocity-quality-20261222.adql": "53654d35014640ecb5d6f793e245cfb20f3e6ffb61db20b31220c2a28a545668"
   },
   "issueLists": {
     "url": "https://www.cosmos.esa.int/web/gaia/dr4-known-issues",

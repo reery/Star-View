@@ -106,6 +106,7 @@ export function createStarAppearance(starViewDistance: { value: number }, select
   // A magnifying view gathers light like an aperture: zoom² more flux per star, while the sky's surface brightness stays.
   // Uncapped, very bright stars keep their full flux; the exposure then stands in for the eye adapting to them.
   const gasMap = { value: null as Texture | null }
+  const laneMap = { value: null as Texture | null }
   const gasEnabled = { value: false }
   const realism = {
     starRealism: { value: 0 }, starCrowdCoverage: { value: 1 }, starPixelRatio: { value: 1 }, starZoomGain: { value: 1 }, starFaintLift: { value: 0 },
@@ -237,8 +238,9 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     if (selectionEnabled) {
       // The PSF's transparent wings cannot write depth. Compare each surviving
       // fragment against the resolved gas in the same camera-space units.
-      Object.assign(shader.uniforms, { gasMap, gasEnabled })
+      Object.assign(shader.uniforms, { gasMap, laneMap, gasEnabled })
       shader.fragmentShader = `uniform sampler2D gasMap;
+        uniform sampler2D laneMap;
         uniform bool gasEnabled;
         ${shader.fragmentShader}`.replaceAll('#include <premultiplied_alpha_fragment>', `
           #include <premultiplied_alpha_fragment>
@@ -246,8 +248,10 @@ export function createStarAppearance(starViewDistance: { value: number }, select
             ivec2 size = textureSize(gasMap, 0);
             float depth = texelFetch(gasMap, ivec2(gl_FragCoord.xy * .5), 0).a;
             if (depth < 1. && depth * ${OFFSCREEN_DEPTH_RANGE}.0 < 1. / gl_FragCoord.w) {
-              vec3 gas = texture2D(gasMap, gl_FragCoord.xy * .5 / vec2(size)).rgb;
-              gl_FragColor *= pow(1. - max(gas.r, max(gas.g, gas.b)), ${GAS_DEPTH_SCALE}.0);
+              vec2 gasUv = gl_FragCoord.xy * .5 / vec2(size);
+              vec3 gas = texture2D(gasMap, gasUv).rgb;
+              // Glowing gas is nearly transparent, and about half of the dust lies behind a star inside the nebula.
+              gl_FragColor *= pow(1. - max(gas.r, max(gas.g, gas.b)), ${GAS_DEPTH_SCALE}.0 * .25) * sqrt(texture2D(laneMap, gasUv).a);
             }
           }
         `)
@@ -310,9 +314,10 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     starMaterial.depthWrite = !realistic
     starMaterial.alphaTest = realistic ? 0.002 : 0.2
   }
-  const setResolvedGas = (texture: Texture | null) => {
-    gasMap.value = texture
-    gasEnabled.value = !!texture
+  const setResolvedGas = (textures: readonly Texture[] | null) => {
+    gasMap.value = textures?.[0] ?? null
+    laneMap.value = textures?.[2] ?? null
+    gasEnabled.value = !!textures
   }
   return { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle, pixelRatio: realism.starPixelRatio, crowdCoverage: realism.starCrowdCoverage, zoomGain: realism.starZoomGain, faintLift: realism.starFaintLift, brightCap: realism.starBrightCap, exposure: realism.starExposure, maxRadius: realism.starMaxRadius, fade: realism.starFade, lightFront: lightFront.value }
 }

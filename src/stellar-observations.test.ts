@@ -60,14 +60,15 @@ describe('Eta Carinae', () => {
   })
 
   it('keeps wind layers, model ranges and luminosity limit separate from measured scalars', () => {
-    for (const star of [a, b]) {
-      expect(star).toMatchObject({ mass_solar: null, radius_solar: null, luminosity_solar: null, temperature_k: null, age_gyr: null })
+    // A's luminosity comes from the infrared light of its nebula (Hillier et al. 2001) and outranks the wind model's 4 million.
+    for (const [star, luminosity_solar] of [[a, 5_000_000], [b, null]] as const) {
+      expect(star).toMatchObject({ mass_solar: null, radius_solar: null, luminosity_solar, temperature_k: null, age_gyr: null })
       expect(specValues(star, sun, 'ly').age?.text).toBe('≈ 2–3 Myr')
     }
     expect(knownMass(a)).toBe(100)
     expect(knownMass(b)).toBeNull()
     expect(specValues(a, sun, 'ly')).toMatchObject({
-      mass: { text: '100 M☉', label: 'Mass (model)' }, luminosity: { text: '4,000,000 L☉' },
+      mass: { text: '100 M☉', label: 'Mass (model)' }, luminosity: { text: '5,000,000 L☉' },
       radius: { text: '128 / 742 R☉', label: 'Wind radii (model)' },
     })
     expect(specValues(b, sun, 'ly')).toMatchObject({

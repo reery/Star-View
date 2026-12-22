@@ -14,8 +14,8 @@ from functools import cache
 from pathlib import Path
 from statistics import median
 
-from .adapters import eligible_gaia_physical, read_gaia_tap
-from .gaia_dr4 import nearby_distances
+from .adapters import eligible_gaia_physical, gsp_phot_metallicity_rejected, read_gaia_tap
+from .gaia_dr4 import larger_change, nearby_distances
 from .metallicity import metallicity_kind
 from .snapshots import sha256, verify_sha256
 
@@ -411,7 +411,7 @@ def catalog_gaia_physical(record, identifier):
     for field in [field for field, observation in physical.items() if (identifier, field, observation.value) in retired_gaia_values()]:
         del physical[field]
     # FLAME used the DR3 parallax. At a reviewed distance its luminosity and radius scale; mass and age do not.
-    if (distance := nearby_distances().get(identifier)) and record is not None and record.astrometry is not None:
+    if (distance := nearby_distances().get(identifier) or larger_change(identifier)) and record is not None and record.astrometry is not None:
         scale = record.astrometry.parallax_mas / distance["parallaxMas"]
         for field, power in (("luminosity_solar", 2), ("radius_solar", 1)):
             if item := physical.get(field):
@@ -670,7 +670,7 @@ def enrich_from_frozen(row, main_id=None, aliases=(), derive=True, reviewed_only
                                      number(row.get("metallicity_dex")) if row.get("metallicity_kind") == "[Fe/H]" else None,
                                      physical["metallicity_dex"].value if "metallicity_dex" in physical else None)
             for field, observation in physical.items():
-                if field not in gaia_fields:
+                if field not in gaia_fields or field == "metallicity_dex" and gsp_phot_metallicity_rejected(row.get("spectral_type")):
                     continue
                 if field in invalid:
                     if withheld is not None:

@@ -93,19 +93,21 @@ describe('bolometric luminosity physics and class references', () => {
     expect(luminosityComparisonClass({ ...sun, type: 'brown_dwarf', spectral_type: 'L8+/-1' })?.key).toBe('brown_dwarf:L')
   })
 
-  it('uses measured class distributions and falls back to published envelopes without inventing a median', () => {
+  it('uses measured class distributions and shows no central band for small samples', () => {
     const range = luminosityClassRange({ ...sun, spectral_type: 'A1V' })!
-    expect(range.low).toBeGreaterThan(5)
-    expect(range.low).toBeLessThan(6)
+    // The faintest is HD 103928 (A9V).
+    expect(range.low).toBeGreaterThan(4)
+    expect(range.low).toBeLessThan(5)
     expect(range.high).toBeGreaterThan(100)
     expect(range.median).toBeGreaterThan(range.low)
     expect(range.median).toBeLessThan(range.high)
     expect(range.centralRange).not.toBeNull()
     expect(range.context).toMatch(/^Catalog range/)
-    const referenceOnly = luminosityClassRange({ ...sun, spectral_type: 'O3V' })!
-    expect(referenceOnly.median).toBeNull()
-    expect(referenceOnly.centralRange).toBeNull()
-    expect(referenceOnly.source).not.toBe('')
+    // Two O dwarfs have a luminosity: Theta1 Orionis Ca and Delta Circini Aa.
+    const small = luminosityClassRange({ ...sun, spectral_type: 'O3V' })!
+    expect(small.context).toBe('Catalog range · 2 objects')
+    expect(small.median).toBeGreaterThan(small.low)
+    expect(small.centralRange).toBeNull()
     expect(luminosityClassRange({ ...sun, spectral_type: 'G2' })).toBeNull()
   })
 

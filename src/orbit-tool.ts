@@ -1,20 +1,20 @@
-import { Orbit, Sparkles, Telescope, Timer, createElement, type IconNode } from 'lucide'
+import { Orbit, Sparkles, Telescope, Timer, type IconNode } from 'lucide'
 import { starDisplayColor, temperatureToColor, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
 import { drawing, note, number, player, readouts, slider, svgNode, text } from './glossary-widget'
 import type { StarSystem } from './star-systems'
 import { barycenterMarker, orbitScaleBar, stellarMarker } from './stellar-system-card'
-import { TILE_ICON_SIZE, tile, tileGrid, tileHeading } from './tool-tiles'
+import { tile, tileGrid, tileHeading, wordContent } from './tool-tiles'
 import { binaryForOrbit, eccentricAnomaly, loadStellarOrbits, orbitalPlanePoint, stellarOrbitsForSystem, type BinaryPair } from './stellar-orbits'
 
 /** Notable pairs with well-measured orbits; their values come from the catalog's orbit and star records. */
 export const NOTABLE_ORBITS = [
-  ['alpha-centauri', 'alpha-centauri-0'],
-  ['sirius', 'sirius-0'],
-  ['procyon', 'procyon-0'],
-  ['capella', 'capella-0'],
-  ['kruger-60', 'kruger-60-0'],
-  ['luyten-726-8', 'luyten-726-8-0'],
+  ['alpha-centauri', 'alpha-centauri-0', 'Alpha Centauri A–B'],
+  ['sirius', 'sirius-0', 'Sirius A–B'],
+  ['procyon', 'procyon-0', 'Procyon A–B'],
+  ['capella', 'capella-0', 'Capella Aa–Ab'],
+  ['kruger-60', 'kruger-60-0', 'Kruger 60 A–B'],
+  ['luyten-726-8', 'luyten-726-8-0', 'Luyten 726-8 A–B'],
 ] as const
 
 const BASIC = { masses: [1, 0.5], axisAu: 10, eccentricity: 0.3 } as const
@@ -23,17 +23,19 @@ const AXIS_RANGE_AU = [0.01, 2000] as const
 const PERIOD_RANGE_YEARS = [0.001, 100_000] as const
 /** One astronomical unit per Julian year, in km/s. */
 const KM_S_PER_AU_YEAR = 149_597_870.7 / (365.25 * 86_400)
-const SPEEDS = [['slow', 'Slow', 20_000], ['normal', 'Normal', 8000], ['fast', 'Fast', 3000]] as const
+/** Playback speeds and how long an orbit takes at each, in milliseconds. */
+const SPEEDS = [['½×', 16_000], ['1×', 8000], ['3×', 8000 / 3]] as const
 const NORMAL_SPEED = 1
-const CENTER = { x: 220, y: 118 }
+const CENTER = { x: 220, y: 128 }
+/** How far the orbits may reach from the center of mass, sideways and up. */
+const REACH = { x: 200, y: 104 }
+/** The view's zoom steps within a factor of ten, fine enough that an orbit always nearly fills it. */
+const ZOOM_STEPS = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 4, 5, 6, 7.5, 9, 10]
 const TRAIL_SAMPLES = 32
 
-/** Three columns rising left to right, one more filled per faster speed. */
-const speedIcon = (speed: number): IconNode => [4, 10, 16].map((x, index) =>
-  ['rect', { x, y: 15 - 5 * index, width: 4, height: 5 + 5 * index, rx: 1, fill: index <= speed ? 'currentColor' : 'none' }])
 /** Two stars held apart by a line: the orbit set by its separation. */
 const SeparationIcon: IconNode = [['circle', { cx: 5, cy: 12, r: 3 }], ['circle', { cx: 19, cy: 12, r: 3 }], ['path', { d: 'M8 12h8' }]]
-const SET_BY = { axis: ['separation', SeparationIcon], period: ['period', Timer] } as const
+const SET_BY = { axis: ['By separation', SeparationIcon], period: ['By period', Timer] } as const
 
 /** Kepler's third law in solar units: years, astronomical units and solar masses. */
 export const keplerPeriodYears = (axisAu: number, totalMass: number) => Math.sqrt(axisAu ** 3 / totalMass)
@@ -71,6 +73,8 @@ export interface OrbitToolHost {
   /** The same system from a catalog that holds every notable pair, for pairs the map lacks. */
   catalogSystemById(id: string): Promise<StarSystem | undefined>
   colorMode(): StarColorMode
+  /** The map's selected star and the system it belongs to. */
+  selected(): { star?: Star; system?: StarSystem }
 }
 
 /** Greys a catalog value that comes from models until the reader changes it. */
@@ -100,7 +104,10 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   /** The pair last chosen or opened, which a reset returns to; null for the basic setup. */
   let chosen: BinaryPair | null = null
   let opened: BinaryPair | null = null
-  const notable = new Map<string, BinaryPair>()
+  /** The list's entry for what is on display. */
+  let shown = 'basic'
+  /** Counts choices and changes, so a pair that loads late does not replace what came after it. */
+  let request = 0
 
   // The system and its orbit's size side by side.
   const summary = tile(tileGrid(container), 'orbit-tool-summary')
@@ -110,7 +117,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   system.append(select)
   const [periodValue, axisValue, closest, farthest] = readouts(summary, ['Orbit', 'Semi-major axis', 'Closest approach', 'Farthest apart'])
 
-  const svg = drawing(container, 214, 'Two stars orbiting their common center of mass, seen face-on', 440)
+  const svg = drawing(container, 250, 'Two stars orbiting their common center of mass, seen face-on', 440)
   const orbits = [svgNode('path', { class: 'planet-orbit stellar-orbit' }), svgNode('path', { class: 'planet-orbit stellar-orbit' })]
   const trails = [svgNode('path', { class: 'orbit-tool-trail' }), svgNode('path', { class: 'orbit-tool-trail' })]
   const link = svgNode('line', { class: 'gw-guide' })
@@ -120,19 +127,19 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   const speeds = [text('', 432, 14, 'end', 'planet-diagram-label orbit-tool-live'), text('', 432, 32, 'end', 'planet-diagram-label orbit-tool-live')]
   svg.append(...orbits, ...trails, link,
     barycenterMarker(CENTER.x, CENTER.y, 'Center of mass: the point both stars orbit. Star symbols are enlarged.'),
-    markerLayer, scaleLayer, apart, ...speeds, text('Center of mass ⊕', 8, 208, 'start', 'planet-diagram-label'))
+    markerLayer, scaleLayer, apart, ...speeds, text('Center of mass ⊕', 8, 244, 'start', 'planet-diagram-label'))
   const markers: SVGGElement[] = []
 
   const timeline = Object.assign(document.createElement('div'), { className: 'orbit-tool-timeline' })
   container.append(timeline)
   const pause = player(timeline, signal, (elapsedMs) => {
-    phase = (phase + elapsedMs / SPEEDS[speed]![2]) % 1
+    phase = (phase + elapsedMs / SPEEDS[speed]![1]) % 1
     time.set(phase)
     renderPositions()
   }, 'orbit')
   const time = slider(timeline, { label: 'Time since closest approach', term: 'periastron', min: 0, max: 1, value: 0,
     format: (value) => `${formatElapsed(value * period, period)} of ${formatDuration(period)}`, signal, onInput: (value) => { phase = value; renderPositions() } })
-  const speedButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button orbit-tool-speed' })
+  const speedButton = Object.assign(document.createElement('button'), { type: 'button', className: 'tool-word-button', title: 'Playback speed' })
   timeline.append(speedButton)
   speedButton.addEventListener('click', () => setSpeed((speed + 1) % SPEEDS.length), { signal })
 
@@ -140,7 +147,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
   const starsGroup = tile(groups, 'orbit-tool-group')
   tileHeading(starsGroup, Sparkles, Object.assign(document.createElement('h3'), { textContent: 'Stars' }))
   const orbitGroup = tile(groups, 'orbit-tool-group')
-  const setByButton = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button orbit-tool-set-by' })
+  const setByButton = Object.assign(document.createElement('button'), { type: 'button', className: 'tool-word-button orbit-tool-set-by', title: 'Set the orbit by its separation or its period' })
   tileHeading(orbitGroup, Orbit, Object.assign(document.createElement('h3'), { textContent: 'Orbit' })).append(setByButton)
   setByButton.addEventListener('click', () => setSetBy(setBy === 'axis' ? 'period' : 'axis'), { signal })
   const massSliders = members.map((member, index) => slider(starsGroup, {
@@ -165,22 +172,18 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
 
   function setSpeed(next: number): void {
     speed = next
-    const [id, label] = SPEEDS[speed]!
-    speedButton.dataset.speed = id
-    speedButton.replaceChildren(createElement(speedIcon(speed), TILE_ICON_SIZE))
-    speedButton.title = `${label} playback`
-    speedButton.setAttribute('aria-label', `Playback speed: ${label.toLowerCase()}. Change speed`)
+    const [label] = SPEEDS[speed]!
+    speedButton.textContent = label
+    speedButton.setAttribute('aria-label', `Playback speed ${label}. Change speed`)
   }
 
-  /** The slider the orbit is set by shows; the button shows that choice's icon. */
+  /** Only the slider the orbit is set by shows. */
   function setSetBy(next: typeof setBy): void {
     setBy = next
     axisSlider.row.hidden = setBy !== 'axis'
     periodSlider.row.hidden = setBy !== 'period'
-    const [name, icon] = SET_BY[setBy]
-    setByButton.replaceChildren(createElement(icon, TILE_ICON_SIZE))
-    setByButton.title = `Orbit set by ${name}`
-    setByButton.setAttribute('aria-label', `Orbit set by ${name}. Set it by ${SET_BY[setBy === 'axis' ? 'period' : 'axis'][0]} instead`)
+    const [label, icon] = SET_BY[setBy]
+    setByButton.replaceChildren(...wordContent(icon, label))
   }
 
   function totalMass(): number {
@@ -189,6 +192,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
 
   /** A value changed: the period or the axis follows from Kepler's third law, and the pair is no longer the catalog's. */
   function changed(): void {
+    request++
     if (setBy === 'axis') {
       period = keplerPeriodYears(axis, totalMass())
       periodSlider.set(Math.min(PERIOD_RANGE_YEARS[1], Math.max(PERIOD_RANGE_YEARS[0], period)))
@@ -198,11 +202,12 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     }
     loaded = null
     markModelled(axisSlider.row, null)
-    select.value = ''
+    select.value = shown = ''
     render()
   }
 
   function apply(pair: BinaryPair | null): void {
+    request++
     loaded = chosen = pair
     members.forEach((member, index) => {
       member.star = pair?.stars[index] ?? null
@@ -219,7 +224,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     periodSlider.set(period)
     eccentricitySlider.set(eccentricity)
     phase = 0
-    select.value = pair?.orbit.id ?? 'basic'
+    select.value = shown = pair?.orbit.id ?? 'basic'
     render()
   }
 
@@ -244,9 +249,9 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     // The view keeps the center of mass fixed and zooms in steps, so a growing orbit visibly grows before the view rescales.
     // The lighter star's orbit is the larger one; it reaches farthest at apastron.
     const reach = Math.max(-a, b) * axis
-    const auPerPixel = Math.max(reach * (1 + eccentricity) / 200, reach * Math.sqrt(1 - eccentricity ** 2) / 68)
+    const auPerPixel = Math.max(reach * (1 + eccentricity) / REACH.x, reach * Math.sqrt(1 - eccentricity ** 2) / REACH.y)
     const step = 10 ** Math.floor(Math.log10(auPerPixel))
-    pixelsPerAu = 1 / ([1, 1.5, 2, 3, 5, 7.5, 10].find((multiple) => multiple * step >= auPerPixel)! * step)
+    pixelsPerAu = 1 / (ZOOM_STEPS.find((multiple) => multiple * step >= auPerPixel)! * step)
     const samples = Array.from({ length: 129 }, (_, index) => orbitalPlanePoint({ eccentricity }, index / 128 * 2 * Math.PI))
     ;[a, b].forEach((factor, index) => {
       orbits[index]!.setAttribute('d', samples.map((point, i) => {
@@ -254,7 +259,7 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
         return `${i ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`
       }).join(' ') + ' Z')
     })
-    scaleLayer.replaceChildren(orbitScaleBar(pixelsPerAu, 'Distance scale in the orbital plane, in astronomical units.', 432, 190))
+    scaleLayer.replaceChildren(orbitScaleBar(pixelsPerAu, 'Distance scale in the orbital plane, in astronomical units.', 432, 226))
     markers.splice(0, markers.length, ...members.map((member, index) => {
       const label = index ? 'B' : 'A'
       const color = memberColor(member)
@@ -310,43 +315,63 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
     speeds.forEach((label, index) => { label.textContent = `${index ? 'B' : 'A'}  ${fixed(relativeSpeed * members[1 - index]!.mass / totalMass(), speedDigits)} km/s` })
   }
 
+  /** Lists the notable pairs, and an opened pair that is not one of them. */
   function renderOptions(): void {
     const option = (value: string, label: string, hidden = false) => Object.assign(document.createElement('option'), { value, textContent: label, hidden, disabled: hidden })
     const real = Object.assign(document.createElement('optgroup'), { label: 'Real systems' })
-    const pairs = [...notable.values()]
-    if (opened && !notable.has(opened.orbit.id)) pairs.unshift(opened)
-    real.append(...pairs.map((pair) => option(pair.orbit.id, pair.name)))
-    // New options select the first one that can be chosen, so the current choice is read first.
-    const current = loaded?.orbit.id ?? select.value
+    if (opened && !NOTABLE_ORBITS.some(([, id]) => id === opened!.orbit.id)) real.append(option(opened.orbit.id, opened.name))
+    real.append(...NOTABLE_ORBITS.map(([, id, name]) => option(id, name)))
     select.replaceChildren(option('', 'Custom', true), option('basic', 'Basic setup'), real)
-    select.value = current
+    select.value = shown
+  }
+
+  /** The pairs of a system the tool can replay. */
+  async function pairsOf(system: StarSystem): Promise<BinaryPair[]> {
+    await loadStellarOrbits(system.id)
+    return stellarOrbitsForSystem(system).flatMap((orbit) => binaryForOrbit(system, orbit) ?? [])
+  }
+
+  /** A notable pair, from the map's records where it has both stars. */
+  async function notablePair(systemId: string, orbitId: string): Promise<BinaryPair | undefined> {
+    for (const lookup of [async (id: string) => host.systemById(id), host.catalogSystemById]) {
+      const system = await lookup(systemId)
+      const pair = system && (await pairsOf(system)).find(({ orbit }) => orbit.id === orbitId)
+      if (pair) return pair
+    }
+  }
+
+  function applyWhenLoaded(loading: Promise<BinaryPair | undefined>, show: (pair: BinaryPair) => void): void {
+    const current = ++request
+    void loading.catch((error: unknown) => { console.error('Could not load the orbit.', error); return undefined }).then((pair) => {
+      if (current !== request || signal.aborted) return
+      if (pair) show(pair)
+      else select.value = shown
+    })
+  }
+
+  function openPair(pair: BinaryPair): void {
+    opened = pair
+    renderOptions()
+    apply(pair)
   }
 
   select.addEventListener('change', () => {
+    const notable = NOTABLE_ORBITS.find(([, id]) => id === select.value)
     if (select.value === 'basic') apply(null)
-    else {
-      const pair = notable.get(select.value) ?? (opened?.orbit.id === select.value ? opened : null)
-      if (pair) apply(pair)
-    }
+    else if (notable) applyWhenLoaded(notablePair(notable[0], notable[1]), apply)
+    else if (opened?.orbit.id === select.value) apply(opened)
   }, { signal })
 
-  // Notable pairs load once, from the map's records where it has both stars.
-  let notableLoad: Promise<void> | undefined
-  function loadNotable(): void {
-    notableLoad ??= Promise.all(NOTABLE_ORBITS.map(async ([systemId, orbitId]) => {
-      for (const lookup of [async (id: string) => host.systemById(id), host.catalogSystemById]) {
-        const system = await lookup(systemId)
-        if (!system) continue
-        await loadStellarOrbits(system.id)
-        const orbit = stellarOrbitsForSystem(system).find(({ id }) => id === orbitId)
-        const pair = orbit && binaryForOrbit(system, orbit)
-        if (pair) return pair
-      }
-      return null
-    })).then((pairs) => {
-      for (const pair of pairs) if (pair) notable.set(pair.orbit.id, pair)
-      renderOptions()
-    }, () => { notableLoad = undefined })
+  /** The selected star last looked up, so reopening the card keeps the reader's changes. */
+  let lookedUp: string | undefined
+  /** Opens the selected star's own orbit, its closest one if it has several. */
+  function openSelected(): void {
+    const { star, system } = host.selected()
+    if (star?.id === lookedUp) return
+    lookedUp = star?.id
+    if (!star || !system) return
+    applyWhenLoaded(pairsOf(system).then((pairs) => pairs.filter(({ stars }) => stars.some(({ id }) => id === star.id))
+      .sort((one, other) => one.orbit.semiMajorAxisAu - other.orbit.semiMajorAxisAu)[0]), openPair)
   }
 
   setSpeed(NORMAL_SPEED)
@@ -362,11 +387,13 @@ export function initializeOrbitTool(container: HTMLElement, signal: AbortSignal,
       apply(chosen)
     },
     open(pair) {
-      loadNotable()
-      if (!pair) return render()
-      opened = pair
-      renderOptions()
-      apply(pair)
+      if (pair) {
+        lookedUp = host.selected().star?.id
+        openPair(pair)
+      } else {
+        render()
+        openSelected()
+      }
     },
   }
 }

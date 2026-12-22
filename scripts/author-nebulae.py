@@ -67,6 +67,7 @@ PALETTES = {
 }
 REFERENCES = {
     "gaia": ("Gaia EDR3", "Gaia Collaboration 2021, A&A 649, A1"),
+    "gaia-dr4": ("Bias-corrected Gaia DR4", "Gaia Collaboration 2026, arXiv:2612.06191"),
     "hipparcos": ("Hipparcos new reduction", "van Leeuwen 2007, A&A 474, 653"),
     "cluster-mirages": ("Gaia DR2 cluster", "Cantat-Gaudin & Anders 2020, A&A 633, A99"),
     "cluster-portrait": ("Gaia DR2 cluster", "Cantat-Gaudin et al. 2020, A&A 640, A1"),

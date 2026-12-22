@@ -10,6 +10,7 @@ import { equatorialToGalacticPc, type Star } from './catalog-model'
 import { galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor } from './astronomy'
 import { decodeNebulaMask, parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-overlay-model'
 import { createNebulaLayer, detailPuffCount, generateNebulaDust, generateNebulaPuffs, nebulaBasis, nebulaExposure, nebulaPuffSource, nebulaPuffVariant, packNebulaInstances, puffSource, seededRandom } from './nebula-layer'
+import { hasNebulaVolume, nebulaFrame } from './nebula-volume'
 import { nebulaObjects } from './nebula-objects'
 import { nebulaReferenceInBand, shownInBand, WAVELENGTH_BANDS } from './wavelength-vision'
 
@@ -66,10 +67,10 @@ describe('nebula overlay data', () => {
     expect(() => parseNebulaOverlayPayload(payloadWith((object) => { object.nebula.illuminating_star_links = [{ catalog: 'naked-eye-stars', id: 'hip-1', name: 'Not in the text' }] }), manifest)).toThrow(/row/)
   })
 
-  it('draws Barnard’s Loop as an H-alpha shell at the distance of the Orion clouds', () => {
+  it('draws Barnard’s Loop as an H-alpha shell at the center of its bubble', () => {
     const loop = byId('barnards-loop')
     expect(loop).toMatchObject({ type: 'hii_region', constellation: 'Orion' })
-    expect(loop.nebula).toMatchObject({ distance_pc: 440, distance_error_pc: null, angular_size_arcmin: [1200, 1200] })
+    expect(loop.nebula).toMatchObject({ distance_pc: 354, distance_error_pc: null, angular_size_arcmin: [1200, 1200] })
     expect(loop.nebula!.shape.kind).toBe('shell')
     expect(loop.nebula!.shape.mask).toBeDefined()
   })
@@ -175,6 +176,35 @@ describe('modeled extent object labels', () => {
     const [iris] = await objects('iris-nebula')
     expect(iris!.name).toBe('HD 200775')
     expect(iris!.position.length()).toBeLessThan(0.01)
+  })
+})
+
+describe('simulated nebulae', () => {
+  it('holds the gas of each nebula around its opening view, inside the images it follows', () => {
+    const files = import.meta.glob<{ field_arcmin: number; gas: { size: number; half: number; north: number; east: number } }>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
+    expect(Object.keys(files)).toHaveLength(29)
+    for (const [path, { gas, field_arcmin }] of Object.entries(files)) {
+      const id = path.split('/').at(-1)!.replace('.json', '')
+      const star = byId(id)
+      const { radius, center } = nebulaFrame(star)
+      const arcmin = star.nebula!.distance_pc * Math.PI / 10800
+      // The volume holds the middle of the opening view and lies within the photographed field.
+      expect(Math.hypot(gas.north * arcmin - center.y, -gas.east * arcmin - center.z), id).toBeLessThan(0.35 * radius)
+      expect(gas.half * arcmin, id).toBeGreaterThan(radius)
+      expect(gas.half, id).toBeLessThanOrEqual(field_arcmin / 2)
+      // Slices fill whole rows of the picture.
+      expect(gas.size % 12).toBe(0)
+    }
+  })
+
+  it('gives H II regions of simulated gas young stars, but not those that lone or scattered stars light, or the Helix', () => {
+    for (const id of ['orion-nebula', 'lambda-orionis-nebula', 'carina-nebula', 'lagoon-nebula', 'trifid-nebula', 'omega-nebula', 'tarantula-nebula', 'north-america-nebula', 'rosette-nebula', 'heart-nebula', 'soul-nebula', 'cygnus-x', 'sh-2-277', 'eagle-nebula']) {
+      const star = byId(id)
+      expect(hasNebulaVolume(id), id).toBe(true)
+      expect(nebulaPuffSource(star, sun).cluster!.centers.every(Number.isFinite), id).toBe(true)
+    }
+    // Xi Persei lights the California Nebula from outside, the scattered stars of Orion Barnard’s Loop, and single stars the last five.
+    for (const id of ['helix-nebula', 'dumbbell-nebula', 'pleiades-nebula', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'california-nebula', 'barnards-loop', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
   })
 })
 
@@ -382,6 +412,8 @@ describe('nebula puff volumes', () => {
     }
     try {
       layer.setVisible([true, true])
+      // Seen from afar first, the Flame keeps its puffs while its gas loads.
+      count(400)
       const full = count(16)
       expect(full).toBe(flame.nebula!.puff_count + reflection.nebula!.puff_count)
       expect(count(400)).toBeLessThan(full / 20)

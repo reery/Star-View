@@ -228,15 +228,17 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .orbit-tool-timeline { display: flex; align-items: center; gap: 8px; }
 .orbit-tool-timeline > .range-filter { flex: 1; min-width: 0; }
 .orbit-tool-timeline .range-heading { flex-wrap: wrap; gap: 0 12px; }
-/* The buttons of a tool's tile share its corner. */
-.orbit-tool-tile-heading > :is(.light-front-buttons, .orbit-tool-set-by) { margin: -6px -8px -6px auto; }
-.light-front-buttons { display: flex; gap: 2px; }
+.orbit-tool-tile-heading > select { flex: 1; min-width: 0; }
+/* Buttons that name themselves, so that one touch is enough. */
+.tool-word-button { display: inline-flex; align-items: center; gap: 5px; flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tool-word-button:disabled { opacity: 0.5; cursor: default; }
+.orbit-tool-set-by { margin-left: auto; }
+.tool-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+/* On a phone the words alone fit one row. */
+@media (max-width: 600px) { .tool-buttons svg { display: none; } }
 .light-fronts .top-list-select { text-decoration: underline; text-underline-offset: 3px; }
 /* WebKit does not bring back a removed underline when the button is enabled again, so it only turns transparent. */
 .light-fronts .top-list-select:disabled { text-decoration-color: transparent; }
-/* Playback speed: the usual color at normal, the reference blue when slow, red when fast. */
-.orbit-tool .panel-lock.orbit-tool-speed[data-speed="slow"] { color: var(--stat-bar-reference); }
-.orbit-tool .panel-lock.orbit-tool-speed[data-speed="fast"] { color: var(--danger); }
 /* Light fronts: narrow, to leave the map in view. */
 #tools-panel[data-tool="light"] { width: min(380px, calc(var(--ui-width) - var(--dock-gutter))); }
 /* Star builder */
@@ -245,9 +247,10 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .star-builder .planet-facts-grid > .builder-scene { grid-area: scene; align-content: center; }
 .builder-scene canvas { width: 100%; mask-image: linear-gradient(transparent, #000a 6%, black 11%, black 89%, #000a 94%, transparent), linear-gradient(to right, transparent, black 6%, black 94%, transparent); mask-composite: intersect; }
 .builder-captions { display: flex; color: var(--ink); font-size: 11px; text-align: center; text-wrap: balance; font-variant-numeric: tabular-nums; }
-.builder-captions span { flex: 1; overflow-wrap: anywhere; }
-.builder-captions span::before { content: ''; display: inline-block; margin-right: 6px; width: 7px; height: 7px; border: 1px solid currentColor; }
-.builder-captions span:first-child::before { border: 2px solid var(--accent-vibrant); border-radius: 50%; }
+.builder-captions > span { flex: 1; overflow-wrap: anywhere; }
+.star-builder :is(.builder-captions, .glossary-widget-choices) .star-swatch { margin-right: 6px; }
+/* Your star wears the same ring as in the diagram. */
+.builder-captions > :first-child > .star-swatch { outline: 2px solid var(--accent-vibrant); outline-offset: 1px; }
 .builder-chart { grid-area: chart; }
 .builder-chart svg[role="img"] { display: block; width: 100%; cursor: crosshair; touch-action: none; -webkit-user-select: none; user-select: none; }
 .builder-chart svg[role="img"] > * { pointer-events: none; }
@@ -262,12 +265,10 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .builder-controls button:disabled { opacity: 0.5; cursor: default; }
 .builder-results { grid-area: results; }
 .builder-results .glossary-widget-readouts { grid-template-columns: 1fr 1fr; }
-.builder-results .glossary-widget-readouts dd { color: var(--muted); }
-.builder-results .glossary-widget-readouts dt { color: var(--ink); }
 .builder-results dt button { font-size: inherit; }
-.star-builder details { color: var(--muted); font-size: 12px; }
-.star-builder details p { margin-top: 6px; }
-.star-builder summary { color: var(--accent-strong); cursor: pointer; }
+:is(.star-builder, .telescope-tool) details { color: var(--muted); font-size: 12px; }
+:is(.star-builder, .telescope-tool) details p { margin-top: 6px; }
+:is(.star-builder, .telescope-tool) summary { color: var(--accent-strong); cursor: pointer; }
 @media (max-width: 760px) {
   .star-builder .planet-facts-grid.orbit-tool-tiles { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scene" "controls" "results" "chart"; }
 }
@@ -275,6 +276,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 #tools-panel[data-tool="telescope"] { width: min(900px, calc(var(--ui-width) - var(--dock-gutter))); }
 .telescope-tool svg:is([role="img"], [role="group"]) { display: block; width: 100%; height: auto; }
 .telescope-tool-pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 24px; align-items: center; }
+/* The view is the main picture. */
+@media (min-width: 900px) { .telescope-tool-pictures { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
 .telescope-tool-path { display: grid; gap: 10px; min-width: 0; }
 .telescope-tool-target { display: flex; align-items: center; gap: 12px; }
 .telescope-tool-target > select { flex: 1; }
@@ -323,6 +326,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
   .telescope-tool .telescope-tool-result .planet-diagram-label { font-size: 10px; }
   .telescope-tool > * { order: 4; }
   .telescope-tool-pictures > * { order: 0; }
+  /* The view stays in sight while the controls below change it. */
+  .telescope-tool-pictures > .telescope-tool-view { position: sticky; z-index: 1; top: -12px; margin: -12px -14px; padding: 12px 14px; background: var(--telescope-view-background, var(--panel)); }
   .telescope-tool-pictures > .telescope-tool-verdict { order: 1; }
   .telescope-tool > .telescope-tool-controls { order: 2; }
   .telescope-tool-pictures > .telescope-tool-path { order: 3; }
@@ -537,8 +542,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .glossary-widget-detail { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .glossary-widget-path { color: var(--ink); }
 .glossary-widget-choices { display: flex; flex-wrap: wrap; gap: 6px; }
-:is(.glossary-widget-choices > button, .glossary-widget-play, #observer-cone-time-now, #observer-zoom-reset) { min-height: 32px; padding: 4px 10px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
-:is(.glossary-widget-choices > button, #observer-cone-time-now)[aria-pressed="true"] { color: var(--accent-vibrant); background: var(--surface-vibrant-pressed); border-color: var(--border-vibrant-pressed); }
+:is(.glossary-widget-choices > button, .glossary-widget-play, .tool-word-button, #observer-cone-time-now) { min-height: 32px; padding: 4px 10px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+:is(.glossary-widget-choices > button, .tool-word-button, #observer-cone-time-now)[aria-pressed="true"] { color: var(--accent-vibrant); background: var(--surface-vibrant-pressed); border-color: var(--border-vibrant-pressed); }
 .glossary-widget-play { justify-self: start; min-width: 64px; }
 .gw-text { fill: var(--muted); font-size: 13px; }
 .gw-small { font-size: 11px; }
@@ -981,17 +986,6 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .observer-cone-time-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; }
 /* The bar's track lines up with the middle of the Now button. */
 .observer-cone-time-row > .range-filter { flex: 1; padding-top: 6px; }
-/* The zoom bar stands upright, the deepest zoom on top, with each step's icon beside its stop and Reset below them. */
-.object-column-filter.observer-zoom-popover { width: auto; }
-.observer-zoom-row { display: flex; align-items: flex-end; gap: 10px; margin-top: 8px; }
-.observer-zoom-levels { display: flex; flex-direction: column; justify-content: space-between; height: 128px; }
-.observer-zoom-levels > button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
-.observer-zoom-levels > button:hover { color: var(--ink); }
-.observer-zoom-levels > button[aria-pressed="true"] { color: var(--accent-vibrant); }
-/* A turned horizontal bar: engines differ in drawing upright range tracks. */
-.observer-zoom-bar { position: relative; width: 20px; height: 128px; }
-#observer-zoom-slider { position: absolute; top: 54px; left: -54px; width: 128px; height: 20px; margin: 0; transform: rotate(-90deg); cursor: pointer; }
-#observer-zoom-reset:disabled { opacity: 0.45; cursor: default; }
 .object-filter-actions { display: flex; gap: 5px; margin: 8px 0; }
 .object-filter-actions button { padding: 3px 9px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; font-size: 12px; }
 .object-filter-options { display: grid; gap: 2px; }
@@ -1306,6 +1300,10 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* The small card's magnifier: a tool tile's quiet button in the chart's top-right corner. */
 .constellation-card [data-constellation-part="constellation-sky"] { position: relative; }
 .constellation-chart-button { position: absolute; z-index: 1; top: 4px; right: 4px; }
+.globe-band-buttons { display: flex; }
+.globe-magnify { position: absolute; z-index: 1; top: 4px; left: 4px; display: flex; align-items: center; gap: 6px; pointer-events: none; }
+.globe-magnify > button { pointer-events: auto; }
+.globe-magnify > span, .moon-globe-frame > .planet-earth-button { display: none; }
 /* Isolated, so the star canvas blends with the chart alone: blending beyond it would cost the card's glass its blur in Chrome. */
 .constellation-chart { position: relative; isolation: isolate; margin: 0; background: #090b10; }
 .constellation-chart > svg { position: relative; width: 100%; height: auto; }
@@ -1663,11 +1661,11 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .planet-physical-header .card-subgroup-heading { display: flex; align-items: center; flex: 1; margin: 0; border: 0; }
 .planet-earth-button, .planet-stats-button { height: auto; min-height: 44px; border-left-color: var(--line); border-radius: 0; }
 .planet-earth-symbol { position: relative; display: block; width: 28px; height: 28px; }
-#planet-earth-icon { position: absolute; bottom: 0; left: 0; }
+.planet-earth-globe { position: absolute; bottom: 0; left: 0; }
 .planet-earth-mark { position: absolute; top: 0; right: 0; }
 .planet-earth-mark svg { width: 12px; height: 12px; }
-.planet-earth-button[aria-pressed="false"] #planet-earth-minus-icon,
-.planet-earth-button[aria-pressed="true"] #planet-earth-plus-icon { display: none; }
+.planet-earth-button[aria-pressed="false"] .is-minus,
+.planet-earth-button[aria-pressed="true"] .is-plus { display: none; }
 .planet-earth-button:disabled { color: var(--muted); }
 .planet-properties > div { grid-template-columns: minmax(0, min(160px, 38%)) minmax(0, 1fr); gap: 10px; }
 .planet-properties dd { text-align: left; }
@@ -1689,6 +1687,58 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .planet-ratio-range { position: absolute; top: 3px; border-top: var(--mass-metric-divider); }
 .planet-ratio-endpoint { position: absolute; top: -1px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
 .planet-ratio-endpoint.is-high { background: var(--muted); }
+.exoplanet-metric + .exoplanet-metric { margin-top: 10px; padding-top: 7px; border-top: var(--mass-metric-divider); }
+#exoplanet-specs .is-estimated :is(dd, dd a) { color: var(--muted); }
+.exoplanet-scale { position: relative; height: var(--stat-bar-height); margin: 9px 7px 24px; background: #ffffff24; border-radius: var(--stat-bar-radius); font-size: 12px; line-height: 1.2; }
+.exoplanet-scale.is-staggered { margin-bottom: 39px; }
+.exoplanet-scale.is-light { background: linear-gradient(90deg, #e0553f, #e7a05b88 38%, #ffffff30 60%, #6f9fd088); }
+.exoplanet-scale.is-classes { background: linear-gradient(90deg, #ffffff10, #ffffff1c); }
+.exoplanet-scale > span { position: absolute; }
+.exoplanet-scale-tick { top: -2px; width: 1px; height: calc(var(--stat-bar-height) + 4px); background: var(--stat-bar-reference); }
+.exoplanet-scale-tick > span, .exoplanet-scale-class > span { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); color: var(--muted); white-space: nowrap; }
+.is-staggered > .exoplanet-scale-tick:nth-child(even of .exoplanet-scale-tick) { height: 24px; }
+.is-staggered > .exoplanet-scale-tick:nth-child(even of .exoplanet-scale-tick) > span { top: 27px; }
+.exoplanet-scale-zone { top: -4px; height: calc(var(--stat-bar-height) + 8px); background: #8cbd9b38; border: 1px solid #8cbd9b90; border-radius: 3px; }
+.exoplanet-scale-class { top: 0; height: 100%; background: #ffffff38; border-radius: inherit; }
+.exoplanet-scale-class > span { top: 11px; }
+.exoplanet-scale-minimum { top: 0; height: 100%; background: linear-gradient(90deg, var(--accent), transparent 60%); }
+.exoplanet-scale-dot { top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--accent-strong); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--accent); }
+.exoplanet-scale-dot.is-estimated { background: var(--panel); box-shadow: 0 0 0 1.5px var(--muted); }
+.exoplanet-note { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.exoplanet-note.is-zone { color: #8cbd9b; }
+.exoplanet-sizes { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: space-evenly; row-gap: 8px; container-type: inline-size; margin: 6px 0 2px; padding: 12px 0 8px; background: #000; border-radius: 8px; }
+.exoplanet-sizes > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; justify-items: center; color: var(--muted); font-size: 12px; line-height: 1.2; text-align: center; }
+.exoplanet-sizes img { display: block; height: auto; }
+.exoplanet-sizes > div > :first-child { align-self: center; }
+.exoplanet-sphere { display: block; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--planet-color) 70%, #fff), var(--planet-color) 45%, #494441 82%, #242221); }
+.exoplanet-sphere.is-estimated { outline: 1px dashed var(--muted); outline-offset: 2px; }
+.exoplanet-sizes > div:has(.exoplanet-sphere) { color: var(--ink); font-weight: 600; }
+.exoplanet-orbit-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 14px; }
+.exoplanet-orbit-layout.is-text { grid-template-columns: minmax(0, 1fr); }
+.exoplanet-orbit-layout .properties + .properties { margin-top: 8px; padding-top: 5px; border-top: var(--mass-metric-divider); }
+.exoplanet-orbit-layout .properties > div { grid-template-columns: auto minmax(0, 1fr); }
+.exoplanet-orbit-layout .properties > .exoplanet-period { display: block; }
+.exoplanet-period dd { margin-top: 4px; color: var(--accent-strong); font-size: 24px; font-weight: 700; text-align: left; }
+.exoplanet-period dd a { text-decoration-thickness: 1px; }
+.exoplanet-orbit, .exoplanet-signal { display: block; width: 100%; height: auto; }
+:is(.exoplanet-orbit, .exoplanet-signal) text { fill: var(--muted); font-size: 12px; }
+.exoplanet-orbit-path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.exoplanet-orbit-path.is-assumed { stroke-dasharray: 3 3; }
+.exoplanet-orbit-planet { fill: var(--accent-strong); stroke: var(--panel); stroke-width: 1.5; }
+.exoplanet-bracket { fill: none; stroke: var(--muted); }
+.exoplanet-signal { margin-top: 6px; }
+.exoplanet-signal-guide { fill: none; stroke: var(--line); stroke-dasharray: 4 4; }
+.exoplanet-signal-curve { fill: none; stroke: var(--accent); stroke-width: 2; }
+.exoplanet-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; gap: 8px; margin-top: 10px; }
+.exoplanet-details-grid > .exoplanet-details { margin: 0; }
+.exoplanet-details > summary > svg { margin-left: auto; }
+.exoplanet-details[open] > summary > svg { transform: rotate(180deg); }
+.exoplanet-details > div { padding: 8px 12px 10px; }
+@container (max-width: 340px) {
+  .exoplanet-orbit-layout:not(.is-text) { grid-template-columns: minmax(0, 1fr) 152px; gap: 10px; }
+  .is-light > .exoplanet-scale-tick:nth-child(1 of .exoplanet-scale-tick) { display: none; }
+  .is-light > .exoplanet-scale-tick:nth-child(3 of .exoplanet-scale-tick) > span { transform: translateX(-20%); }
+}
 .planet-magnitude-comparison { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.2; font-weight: 400; --magnitude-visible-color: var(--accent-strong); }
 .planet-magnitude-track { display: block; }
 .planet-magnitude-limit { height: 12px; transform: translateX(-50%); opacity: 0.65; }
@@ -1776,6 +1826,25 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .moon-properties dt, .moon-properties dd { overflow-wrap: anywhere; }
 .moon-globe-unavailable { min-height: var(--moon-media-height); padding: 20px 16px; background: #000; }
 .planet-earth-comparison { color: var(--muted); font-weight: 400; }
+/* The larger view: the globe alone, as wide as the card may get. The height leaves room for the heading and credit. */
+.dock-card.object-type-card.planet-card.is-globe-enlarged { --globe-view-width: min(640px, var(--globe-view-room, calc(var(--ui-width) - 402px))); width: var(--globe-view-width); }
+.is-globe-enlarged :is(#planet-globe, #planet-moon-globe) { height: max(156px, min(520px, var(--globe-view-width), calc(var(--ui-height) - var(--object-detail-top, 20px) - var(--globe-view-chrome, 116px)))); }
+.is-globe-enlarged :is(.planet-physical-header > :not(.planet-earth-button), .moon-system-figure, .moon-list, .moon-details),
+.planet-card.is-globe-enlarged:has(#planet-moons[hidden]) > .planet-card-body { display: none; }
+.dock-card.planet-card.is-globe-enlarged > .planet-specs-pinned { position: relative; display: grid; background: #000; }
+.is-globe-enlarged .planet-specs-pinned > .planet-globe-frame { display: contents; }
+.is-globe-enlarged .planet-specs-pinned .media-credit { grid-row: 2; }
+.is-globe-enlarged .planet-specs-pinned :is(#planet-globe, .planet-physical-header) { grid-area: 1 / 1; }
+.is-globe-enlarged .planet-physical-header { place-self: end; z-index: 1; border: 0; }
+.is-globe-enlarged .moon-browser { display: block; }
+.is-globe-enlarged .moon-visual { border: 0; }
+.is-globe-enlarged .moon-globe-frame { display: grid; }
+.is-globe-enlarged .moon-globe-frame > :is(#planet-moon-globe, .planet-earth-button) { grid-area: 1 / 1; }
+.is-globe-enlarged .moon-globe-frame > .planet-earth-button { display: grid; place-self: end; z-index: 1; }
+/* Quiet in the globe's corner, like the magnifier and wavelength buttons. */
+.dock-card.planet-card.is-globe-enlarged .planet-earth-button { height: 44px; margin: 0 4px 4px 0; border-color: transparent; border-radius: 10px; }
+.dock-card.planet-card.is-globe-enlarged .planet-earth-button::after { display: none; }
+.is-globe-enlarged .globe-magnify > span { display: block; color: var(--muted); font-size: var(--property-text-size); }
 .planet-composition { margin: 0; padding: 0; list-style: none; }
 .planet-composition li { padding: 1px 0; }
 :is(#planet-info, #object-info, .constellation-info) { font-size: var(--property-text-size); line-height: 1.5; }
@@ -2151,6 +2220,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .panel-heading :is(#constellation-grid, #discover-constellation-grid) { left: 87px; }
   .panel-heading #discover-constellation-magnify { left: 131px; }
   .moon-browser { --moon-media-height: 156px; }
+  .planet-card { --globe-view-room: calc(var(--ui-width) - 78px); --globe-view-chrome: 158px; }
   .planet-heading h2 { gap: 5px; }
   .object-type-hero { height: 180px; }
 }
@@ -2233,6 +2303,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     max-height: calc(var(--ui-height) - var(--object-detail-top, 12px) - 12px);
   }
   .dock-card.object-type-card:is(.distance-card, .planet-card, .constellation-card) { width: min(420px, calc(var(--ui-width) - 346px)); }
+  .planet-card { --globe-view-room: calc(var(--ui-width) - 346px); --globe-view-chrome: 102px; }
   .object-type-card > .panel-heading:has(> [role="group"]) { flex-wrap: nowrap; padding: 0 98px 0 14px; }
   .object-type-card > .panel-heading.distance-heading:has(> [role="group"]) { padding-right: 142px; }
   .object-type-card > .panel-heading:has(> [role="group"]) > h2 { flex: 0 0 auto; max-width: 45%; margin: 0; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

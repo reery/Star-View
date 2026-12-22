@@ -16,6 +16,18 @@ The selected-star preview includes a decorative orbital ring and planet dot for 
 
 Solar System planet comparison bars mark Earth with a blue, full-opacity 2 px indicator matching the Earth icon. Moon specifications reuse the same fact tiles in a compact single column beneath the image: 18 px icons, existing 12 px labels and 14 px values, with 6 px gaps and no metric dividers or dotted label underlines. Definition tooltips remain available on hover and keyboard focus. Photographs are fitted to the frame at up to 2× density; their prepared sizes and source crops are recorded in [the moon imagery README](../src/assets/moons/README.md).
 
+## Extrasolar planet card
+
+`src/exoplanet-card.ts` lays out the card and `src/exoplanet-visuals.ts` draws it. Every archive value keeps its source link, definition and limit; anything without a chart is listed under More measurements. Estimated values are grey, with a hollow marker. All scales are logarithmic.
+
+- **Starlight:** flux relative to Earth, hottest on the left like the star temperature scales. The habitable zone comes from the host's luminosity and temperature, so it can differ slightly from the archive's flux. The archive rounds to four decimals, so its zeros read “< 0.0001×Earth”.
+- **Radius:** the planet beside Earth and the Solar System bodies just smaller and just larger, all at one scale. The planet is a plain sphere because its appearance is unknown. The images are described in `src/assets/planet-sizes/README.md`.
+- **Likely type:** a guess from the radius alone, and never made from a limit. Below 1.6 Earth radii is rocky ([Rogers 2015](https://arxiv.org/abs/1407.4457)); 1.6–2 is ambiguous, around the radius gap ([Fulton et al. 2017](https://arxiv.org/abs/1703.10375)); 2–4 is Neptune-like; 4–8 can be an ice or gas giant ([Petigura et al. 2017](https://arxiv.org/abs/1702.00013)); above 8 is a gas giant. Above 13 Jupiter masses the card adds “or brown dwarf”. Most radii are themselves estimated from mass, and the tooltip then says so.
+- **Mass and density:** a minimum mass fades out toward larger values. An upper limit gets no marker.
+- **Orbit:** seen from above, to scale, with the star at the focus. Its direction is arbitrary. The habitable zone is left out when the orbit lies so far inside it that it would shrink to a dot. An unknown or limit-only eccentricity is drawn as a dashed circle. Projected separations get no drawing.
+- **Tidally locked:** a guess from the tidal-locking radius of [Kasting, Whitmire & Reynolds (1993)](https://doi.org/10.1006/icar.1993.1010), `0.46 AU × (M/M_sun)^(1/3) × (age / 4.5 Gyr)^(1/6)` for a rocky planet that began with a 13.5-hour day and has a tidal quality factor Q of 100. Planets of 2 Earth radii or more, or of unknown size, use Q = 100,000, which shrinks the radius by `1000^(1/6)`. By Kepler's third law the star's mass cancels when both distances are written as orbital periods, so only the period is needed. The upper end of a published age range stands in for a missing age; otherwise it counts as 4.5 billion years. Orbits below 0.8 of this radius read “Likely”, or “Possibly” when the eccentricity is unknown or at least 0.1, because such a planet may settle into another spin, as Mercury has. Up to 1.25 reads “Possibly”, beyond that “Unlikely”. The row is left out when the period is unknown or only a limit.
+- **Signal:** the star's wobble as a plain wave, which ignores eccentricity, or the transit from its measured depth and duration.
+
 ## Mercury specifications
 
 `src/data/planet-details.json` stores reviewed Mercury values and the matching Earth references from the [NASA Mercury fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html) and [Earth fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html). Definitions and sources are available in the specification rows' hover details. The card reuses the selected-object property layout and subgroup headers. Specs and Info are populated; Orbit remains disabled, and the Moons control is hidden for Mercury's zero moon count.
@@ -113,6 +125,23 @@ Uranus includes only Miranda, Ariel, Umbriel, Titania and Oberon. Neptune includ
 The six inner Neptune additions were reviewed October 14, 2026. Orbital sizes and periods use the same Neptunian satellite sheet. Naiad through Larissa use [JPL satellite physical parameters](https://ssd.jpl.nasa.gov/sats/phys_par/), preserving radius uncertainties and the NEP097 gravitational parameters with their uncertainties. Naiad and Thalassa show approximate masses derived using `G = 6.67430 × 10⁻¹¹ m³/(kg s²)` and spherical gravity estimates. Despina, Galatea and Larissa have GM uncertainties larger than their values, so mass and gravity remain `—`. Hippocamp's 17 km fact-sheet radius is a photometric estimate; the [Hubble discovery paper](https://doi.org/10.1038/s41586-019-0909-9) explains its albedo dependence. Its unmeasured mass and gravity remain `—`, with the fact-sheet mass estimate retained separately. All six use published photographs in the existing frame, including labelled faint detections for Thalassa and Hippocamp, with media provenance in [the moon imagery README](../src/assets/moons/README.md).
 
 The globes use 1-bar oblate shapes, soft visible-color tints and documented illustrative JPL textures; faint rings are omitted. Uranus starts with its rotation axis tipped sideways. Info instead displays unchanged, full-frame Voyager images; Neptune's published color processing is explicitly described. Scientific background and historical context link to NASA facts, exploration and Voyager records, with Oxford's 2024 visible-color reconstruction supporting the color explanation. Full file provenance, sizes, credits and rendering limitations are in [the imagery README](../src/assets/planets/README.md).
+
+## Globes in other wavelengths
+
+Buttons in the top-right corner of a globe switch it to a map in another wavelength, one button per map, with the icons of the wavelength card. Clicking the active button returns to visible light.
+
+| Icon | Globes |
+| --- | --- |
+| Ultraviolet | Venus, Jupiter, Saturn |
+| Near infrared | Jupiter, Saturn, Uranus, Neptune, Titan |
+| Far infrared, for heat given off by the surface or clouds | Earth, Moon, Mars |
+| Rainbow, for infrared, green and ultraviolet combined | Mimas, Enceladus, Tethys, Dione, Rhea, Iapetus |
+
+The credit line below the globe names the band and marks it as false color. The view keeps its rotation and zoom. The haze, tint and exposure of the visible globes are switched off, so the map shows unchanged. Saturn swaps its cube-atlas mesh for an ellipsoid of the same shape while a band is shown. Uranus starts with its sunlit north pole toward the viewer, the side its map covers. Each map downloads when first selected; if it fails, the globe stays as it was. The list of bands is in `src/globe-bands.ts`, and sources and processing are in the [planet](../src/assets/planets/README.md) and [moon](../src/assets/moons/README.md) imagery READMEs.
+
+## Larger globe view
+
+The magnifier in the top-left corner of a planet or moon globe hides the rest of the card and shows the globe alone, up to 640 × 520 px or as large as the screen allows; on a phone, it is about square and fills the card's width. The minus magnifier, Escape or any section button returns to the card. The Earth button sits in the bottom-right corner of the larger view. Moons can be compared with Earth only there, sized by their mean radius, and return without Earth. The button is disabled for Phobos and Deimos, which would be smaller than a pixel. Spacecraft photographs have no magnifier, because they are stored at about the size they are shown. The code is in `src/globe-controls.ts`.
 
 ## Habitable-zone overlay
 

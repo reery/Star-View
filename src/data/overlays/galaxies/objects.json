@@ -1599,6 +1599,263 @@
     },
     {
       "type": "galaxy",
+      "id": "phoenix-dwarf",
+      "name": "Phoenix Dwarf",
+      "designations": [
+        "Phoenix Dwarf Galaxy",
+        "ESO 245-7",
+        "PGC 6830"
+      ],
+      "spectral_type": null,
+      "constellation": "Phoenix",
+      "x_pc": 5544.4,
+      "y_pc": -146896.8,
+      "z_pc": -381949.2,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A small galaxy at the edge of the Local Group, with young stars in its center and gas beside it.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dIrr/dSph",
+        "classification": "Transition dwarf galaxy",
+        "ra_deg": 27.775,
+        "dec_deg": -44.445,
+        "distance_pc": 409261,
+        "distance_error_pc": 31098,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Battaglia et al. (2012)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2012MNRAS.424.1113B/abstract"
+        },
+        "diameter_pc": 580.0,
+        "angular_size_deg": [
+          0.081,
+          0.0567
+        ],
+        "size_source": {
+          "label": "Battaglia et al. (2012), twice the half-light radius",
+          "url": "https://ui.adsabs.harvard.edu/abs/2012MNRAS.424.1113B/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -21.2,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Kacharov et al. (2017)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2017MNRAS.466.2006K/abstract"
+        },
+        "model_radius_pc": 870.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -9.87,
+          "error_v": 0.4,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "hi_mass_solar": 117000.0,
+          "feh": -1.49,
+          "feh_error": 0.04
+        },
+        "spheroid": {
+          "half_light_radius_pc": 289.3,
+          "ellipticity": 0.3,
+          "position_angle_deg": 8.0,
+          "surface_brightness_v": 25.62,
+          "source": {
+            "label": "Battaglia et al. (2012)",
+            "url": "https://ui.adsabs.harvard.edu/abs/2012MNRAS.424.1113B/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 272.16°, b = -68.95°) at the Battaglia et al. (2012) distance",
+        "model_note": "A smooth spheroid of old stars, 289 pc in half-light radius along its long axis at position angle 8°, with a 0.70 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "antlia-ii",
+      "name": "Antlia II",
+      "designations": [
+        "Antlia 2",
+        "Ant II"
+      ],
+      "spectral_type": null,
+      "constellation": "Antlia",
+      "x_pc": -11035.0,
+      "y_pc": -121276.4,
+      "z_pc": 24232.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A ghostly satellite of the Milky Way, nearly as wide as the Large Magellanic Cloud but thousands of times fainter.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dSph",
+        "classification": "Dwarf spheroidal galaxy",
+        "ra_deg": 143.8079,
+        "dec_deg": -36.6991,
+        "distance_pc": 124165,
+        "distance_error_pc": 5146,
+        "distance_method": "RR Lyrae stars",
+        "distance_source": {
+          "label": "Vivas et al. (2022)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2022ApJ...926...78V/abstract"
+        },
+        "diameter_pc": 7560.0,
+        "angular_size_deg": [
+          3.4867,
+          1.3947
+        ],
+        "size_source": {
+          "label": "Ji et al. (2021), twice the half-light radius",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...921...32J/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 288.8,
+        "radial_velocity_error_kms": 0.4,
+        "radial_velocity_source": {
+          "label": "Ji et al. (2021)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...921...32J/abstract"
+        },
+        "model_radius_pc": 11340.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -9.73,
+          "error_v": 0.08,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "feh": -1.9,
+          "feh_error": 0.04
+        },
+        "spheroid": {
+          "half_light_radius_pc": 3779.1,
+          "ellipticity": 0.6,
+          "position_angle_deg": 156.0,
+          "surface_brightness_v": 30.72,
+          "source": {
+            "label": "Ji et al. (2021)",
+            "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...921...32J/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 264.80°, b = 11.25°) at the Vivas et al. (2022) distance",
+        "model_note": "A smooth spheroid of old stars, 3,779 pc in half-light radius along its long axis at position angle 156°, with a 0.40 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "crater-ii",
+      "name": "Crater II",
+      "designations": [
+        "Crater 2",
+        "Cra II"
+      ],
+      "spectral_type": null,
+      "constellation": "Crater",
+      "x_pc": 19344.5,
+      "y_pc": -84405.4,
+      "z_pc": 78045.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A wide, extremely faint satellite of the Milky Way with unusually slow stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dSph",
+        "classification": "Dwarf spheroidal galaxy",
+        "ra_deg": 177.31,
+        "dec_deg": -18.413,
+        "distance_pc": 116574,
+        "distance_error_pc": 3651,
+        "distance_method": "RR Lyrae stars",
+        "distance_source": {
+          "label": "Vivas et al. (2020)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2020MNRAS.492.1061V/abstract"
+        },
+        "diameter_pc": 2120.0,
+        "angular_size_deg": [
+          1.04,
+          1.04
+        ],
+        "size_source": {
+          "label": "Torrealba et al. (2016), twice the half-light radius",
+          "url": "https://ui.adsabs.harvard.edu/abs/2016MNRAS.459.2370T/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 89.3,
+        "radial_velocity_error_kms": 0.3,
+        "radial_velocity_source": {
+          "label": "Ji et al. (2021)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...921...32J/abstract"
+        },
+        "model_radius_pc": 3170.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "half_light_diameter": true,
+        "population": {
+          "absolute_v": -8.18,
+          "error_v": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          },
+          "feh": -2.16,
+          "feh_error": 0.04
+        },
+        "spheroid": {
+          "half_light_radius_pc": 1058.0,
+          "ellipticity": 0,
+          "position_angle_deg": 0,
+          "surface_brightness_v": 30.5,
+          "source": {
+            "label": "Torrealba et al. (2016)",
+            "url": "https://ui.adsabs.harvard.edu/abs/2016MNRAS.459.2370T/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 282.91°, b = 42.03°) at the Vivas et al. (2020) distance",
+        "model_note": "A smooth spheroid of old stars, 1,058 pc in half-light radius along its long axis at position angle 0°, with a 1.00 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
       "id": "barnards-galaxy",
       "name": "Barnard’s Galaxy",
       "designations": [
@@ -2856,6 +3113,3972 @@
         },
         "position_source": "Local Volume Database J2000 center (l = 97.37°, b = -87.96°) at the Radburn-Smith et al. (2011) distance",
         "model_note": "A steeply tilted spiral with a dusty central starburst and a galactic wind. Illustrative disk at position angle 53°, inclined 78°."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ic-342",
+      "name": "IC 342",
+      "designations": [
+        "Hidden Galaxy",
+        "Caldwell 5",
+        "UGC 2847",
+        "PGC 13826"
+      ],
+      "spectral_type": null,
+      "constellation": "Camelopardalis",
+      "x_pc": -2527112.0,
+      "y_pc": 2261624.8,
+      "z_pc": 633449.4,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A large face-on spiral behind the dust of the Milky Way.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)cd",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 56.70374999999999,
+        "dec_deg": 68.09583333333333,
+        "distance_pc": 3450000,
+        "distance_error_pc": 130000,
+        "distance_method": "Tip of the red giant branch in the near infrared (HST)",
+        "distance_source": {
+          "label": "Wu et al. (2014)",
+          "url": "https://doi.org/10.1088/0004-6256/148/1/7"
+        },
+        "diameter_pc": 21480.0,
+        "angular_size_deg": [
+          0.3567,
+          0.3483
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 29.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "model_radius_pc": 10740.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 37,
+          "inclination_deg": 31
+        },
+        "population": {
+          "absolute_v": -21.89,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 138.17°, b = 10.58°) at the Wu et al. (2014) distance",
+        "model_note": "A large face-on spiral behind the dust of the Milky Way. The disk follows infrared survey images, seen from above, at position angle 37°, inclined 31°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-2403",
+      "name": "NGC 2403",
+      "designations": [
+        "Caldwell 7",
+        "UGC 3918",
+        "PGC 21396"
+      ],
+      "spectral_type": null,
+      "constellation": "Camelopardalis",
+      "x_pc": -2426857.9,
+      "y_pc": 1368988.6,
+      "z_pc": 1556324.4,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Short, patchy arms full of star-forming regions.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(s)cd",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 114.214,
+        "dec_deg": 65.5994,
+        "distance_pc": 3191538,
+        "distance_error_pc": 73488,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 20330.0,
+        "angular_size_deg": [
+          0.365,
+          0.205
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 125.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "model_radius_pc": 10170.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 124,
+          "inclination_deg": 63
+        },
+        "population": {
+          "absolute_v": -19.17,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 150.57°, b = 29.19°) at the Tully et al. (2009) distance",
+        "model_note": "Short, patchy arms full of star-forming regions. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 124°, inclined 63°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "black-eye-galaxy",
+      "name": "Black Eye Galaxy",
+      "designations": [
+        "M64",
+        "Messier 64",
+        "NGC 4826",
+        "Evil Eye Galaxy",
+        "Sleeping Beauty Galaxy",
+        "UGC 8062",
+        "PGC 44182"
+      ],
+      "spectral_type": null,
+      "constellation": "Coma Berenices",
+      "x_pc": 306366.7,
+      "y_pc": -298907.3,
+      "z_pc": 4384707.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A dark band of dust crosses the near side of its bright center.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "(R)SA(rs)ab",
+        "classification": "Spiral galaxy",
+        "ra_deg": 194.18416666666664,
+        "dec_deg": 21.684722222222224,
+        "distance_pc": 4405549,
+        "distance_error_pc": 40577,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 12820.0,
+        "angular_size_deg": [
+          0.1667,
+          0.09
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 409.0,
+        "radial_velocity_error_kms": 8.2,
+        "radial_velocity_source": {
+          "label": "Springob et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005ApJS..160..149S/abstract"
+        },
+        "model_radius_pc": 6410.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 121,
+          "inclination_deg": 60
+        },
+        "population": {
+          "absolute_v": -19.81,
+          "error_v": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 315.71°, b = 84.42°) at the Tully et al. (2009) distance",
+        "model_note": "A dark band of dust crosses the near side of its bright center. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 121°, inclined 60°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-94",
+      "name": "Messier 94",
+      "designations": [
+        "M94",
+        "NGC 4736",
+        "Croc’s Eye Galaxy",
+        "UGC 7996",
+        "PGC 43495"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -585691.8,
+      "y_pc": 889694.7,
+      "z_pc": 4274841.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A ring of newborn stars surrounds its bright center.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "(R)SA(r)ab",
+        "classification": "Spiral galaxy",
+        "ra_deg": 192.723,
+        "dec_deg": 41.1194,
+        "distance_pc": 4405549,
+        "distance_error_pc": 81153,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 14360.0,
+        "angular_size_deg": [
+          0.1867,
+          0.1517
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 308.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "model_radius_pc": 7180.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 116,
+          "inclination_deg": 41
+        },
+        "population": {
+          "absolute_v": -20.03,
+          "error_v": 0.14,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 123.36°, b = 76.01°) at the Tully et al. (2009) distance",
+        "model_note": "A ring of newborn stars surrounds its bright center. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 116°, inclined 41°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-83",
+      "name": "Messier 83",
+      "designations": [
+        "M83",
+        "Southern Pinwheel Galaxy",
+        "NGC 5236",
+        "PGC 48082"
+      ],
+      "spectral_type": null,
+      "constellation": "Hydra",
+      "x_pc": 2916296.0,
+      "y_pc": -2959402.9,
+      "z_pc": 2593352.9,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A bright bar feeds two main arms lined with star-forming regions.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(s)c",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 204.2504167,
+        "dec_deg": -29.8678,
+        "distance_pc": 4897788,
+        "distance_error_pc": 67665,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 18380.0,
+        "angular_size_deg": [
+          0.215,
+          0.1917
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 519.1,
+        "radial_velocity_error_kms": 18.0,
+        "radial_velocity_source": {
+          "label": "Doyle et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005MNRAS.361...34D/abstract"
+        },
+        "model_radius_pc": 9190.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 45,
+          "inclination_deg": 24
+        },
+        "population": {
+          "absolute_v": -21.09,
+          "error_v": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 314.58°, b = 31.97°) at the Tully et al. (2009) distance",
+        "model_note": "A bright bar feeds two main arms lined with star-forming regions. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 45°, inclined 24°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "pinwheel-galaxy",
+      "name": "Pinwheel Galaxy",
+      "designations": [
+        "M101",
+        "Messier 101",
+        "NGC 5457",
+        "UGC 8981",
+        "PGC 50063"
+      ],
+      "spectral_type": null,
+      "constellation": "Ursa Major",
+      "x_pc": -729818.5,
+      "y_pc": 3422344.3,
+      "z_pc": 6005064.7,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A large, lopsided spiral seen almost face-on.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)cd",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 210.8033333,
+        "dec_deg": 54.35055556,
+        "distance_pc": 6950243,
+        "distance_error_pc": 192042,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 58230.0,
+        "angular_size_deg": [
+          0.48,
+          0.4483
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 240.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "model_radius_pc": 29110.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 39,
+          "inclination_deg": 18
+        },
+        "population": {
+          "absolute_v": -21.37,
+          "error_v": 0.12,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 102.04°, b = 59.77°) at the Tully et al. (2009) distance",
+        "model_note": "A large, lopsided spiral seen almost face-on. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 39°, inclined 18°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "whale-galaxy",
+      "name": "Whale Galaxy",
+      "designations": [
+        "NGC 4631",
+        "Caldwell 32",
+        "UGC 7865",
+        "PGC 42637"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -588898.8,
+      "y_pc": 446901.3,
+      "z_pc": 7307841.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A distorted starburst galaxy seen from the side.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)d",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 190.533333,
+        "dec_deg": 32.541389,
+        "distance_pc": 7345139,
+        "distance_error_pc": 101477,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 33110.0,
+        "angular_size_deg": [
+          0.2583,
+          0.045
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 616.0,
+        "radial_velocity_error_kms": 3.0,
+        "radial_velocity_source": {
+          "label": "Makarov et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...570A..13M/abstract"
+        },
+        "model_radius_pc": 16560.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 86,
+          "inclination_deg": 85
+        },
+        "population": {
+          "absolute_v": -20.18,
+          "error_v": 0.16,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 142.81°, b = 84.22°) at the Tully et al. (2009) distance",
+        "model_note": "A distorted starburst galaxy seen from the side. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 86°, inclined 85°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "whirlpool-galaxy",
+      "name": "Whirlpool Galaxy",
+      "designations": [
+        "M51",
+        "Messier 51",
+        "M51a",
+        "NGC 5194",
+        "UGC 8493",
+        "PGC 47404"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -710681.2,
+      "y_pc": 2680083.2,
+      "z_pc": 7060884.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Two bold spiral arms, one reaching toward the companion NGC 5195.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)bc pec",
+        "classification": "Grand-design spiral galaxy",
+        "ra_deg": 202.469625,
+        "dec_deg": 47.195167,
+        "distance_pc": 7585776,
+        "distance_error_pc": 314404,
+        "distance_method": "Expanding photospheres of Supernovae 2005cs and 2011dh",
+        "distance_source": {
+          "label": "Csörnyei et al. (2023)",
+          "url": "https://doi.org/10.1051/0004-6361/202346971"
+        },
+        "diameter_pc": 24720.0,
+        "angular_size_deg": [
+          0.1867,
+          0.115
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 446.0,
+        "radial_velocity_error_kms": 7.0,
+        "radial_velocity_source": {
+          "label": "Pace (2025), Local Volume Database v1.1.2",
+          "url": "https://doi.org/10.33232/001c.144859"
+        },
+        "model_radius_pc": 12360.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 172,
+          "inclination_deg": 22
+        },
+        "population": {
+          "absolute_v": -21.13,
+          "error_v": 0.11,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 104.85°, b = 68.56°) at the Csörnyei et al. (2023) distance",
+        "model_note": "Two bold spiral arms, one reaching toward the companion NGC 5195. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 172°, inclined 22°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-5195",
+      "name": "NGC 5195",
+      "designations": [
+        "M51b",
+        "UGC 8494",
+        "PGC 47413"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -715213.7,
+      "y_pc": 2689855.7,
+      "z_pc": 7061249.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The Whirlpool Galaxy’s companion, distorted by their encounter.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "I0 pec",
+        "classification": "Peculiar galaxy",
+        "ra_deg": 202.4946,
+        "dec_deg": 47.2681,
+        "distance_pc": 7590000,
+        "distance_error_pc": 310000,
+        "distance_method": "That of the Whirlpool Galaxy, with which it is interacting",
+        "distance_source": {
+          "label": "Csörnyei et al. (2023)",
+          "url": "https://doi.org/10.1051/0004-6361/202346971"
+        },
+        "diameter_pc": 12810.0,
+        "angular_size_deg": [
+          0.0967,
+          0.0767
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 455.0,
+        "radial_velocity_error_kms": 10.9,
+        "radial_velocity_source": {
+          "label": "Springob et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005ApJS..160..149S/abstract"
+        },
+        "model_radius_pc": 6400.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 79,
+          "inclination_deg": 38
+        },
+        "population": {
+          "absolute_v": -19.95,
+          "error_v": 0.11,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 104.89°, b = 68.49°) at the Csörnyei et al. (2023) distance",
+        "model_note": "The Whirlpool Galaxy’s companion, distorted by their encounter. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 79°, inclined 38°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-106",
+      "name": "Messier 106",
+      "designations": [
+        "M106",
+        "NGC 4258",
+        "UGC 7353",
+        "PGC 39600"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -2042311.0,
+      "y_pc": 1818328.7,
+      "z_pc": 7065297.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Two extra arms of hot gas cross its normal spiral arms.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(s)bc",
+        "classification": "Active intermediate spiral galaxy",
+        "ra_deg": 184.739583,
+        "dec_deg": 47.303889,
+        "distance_pc": 7576000,
+        "distance_error_pc": 112000,
+        "distance_method": "Orbits of water masers around its central black hole (VLBI)",
+        "distance_source": {
+          "label": "Reid, Pesce & Riess (2019)",
+          "url": "https://doi.org/10.3847/2041-8213/ab552d"
+        },
+        "diameter_pc": 40990.0,
+        "angular_size_deg": [
+          0.31,
+          0.12
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 454.0,
+        "radial_velocity_error_kms": 6.0,
+        "radial_velocity_source": {
+          "label": "Makarov et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...570A..13M/abstract"
+        },
+        "model_radius_pc": 20500.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "black_hole_mass": {
+          "value_solar": 40000000.0,
+          "lower_error_solar": 900000.0,
+          "upper_error_solar": 900000.0,
+          "scope": "Central black hole from the orbits of water masers",
+          "source": {
+            "label": "Humphreys et al. (2013)",
+            "url": "https://arxiv.org/abs/1307.6031"
+          }
+        },
+        "disk": {
+          "position_angle_deg": 150,
+          "inclination_deg": 72
+        },
+        "population": {
+          "absolute_v": -21.03,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 138.32°, b = 68.84°) at the Reid, Pesce & Riess (2019) distance",
+        "model_note": "Two extra arms of hot gas cross its normal spiral arms. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 150°, inclined 72°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "fireworks-galaxy",
+      "name": "Fireworks Galaxy",
+      "designations": [
+        "NGC 6946",
+        "Caldwell 12",
+        "UGC 11597",
+        "PGC 65001"
+      ],
+      "spectral_type": null,
+      "constellation": "Cepheus",
+      "x_pc": -753868.8,
+      "y_pc": 7529298.4,
+      "z_pc": 1563610.4,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Ragged arms full of star-forming regions, behind the dust of the Milky Way.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)cd",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 308.712917,
+        "dec_deg": 60.154167,
+        "distance_pc": 7726806,
+        "distance_error_pc": 462582,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Anand et al. (2018)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2018AJ....156..105A/abstract"
+        },
+        "diameter_pc": 25850.0,
+        "angular_size_deg": [
+          0.1917,
+          0.1633
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 46.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Makarov et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...570A..13M/abstract"
+        },
+        "model_radius_pc": 12920.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 63,
+          "inclination_deg": 33
+        },
+        "population": {
+          "absolute_v": -21.54,
+          "error_v": 0.17,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 95.72°, b = 11.68°) at the Anand et al. (2018) distance",
+        "model_note": "Ragged arms full of star-forming regions, behind the dust of the Milky Way. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 63°, inclined 33°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "sunflower-galaxy",
+      "name": "Sunflower Galaxy",
+      "designations": [
+        "M63",
+        "Messier 63",
+        "NGC 5055",
+        "UGC 8334",
+        "PGC 46153"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -674408.4,
+      "y_pc": 2352375.5,
+      "z_pc": 8698835.8,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Many short, patchy arm segments wind around a bright center.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(rs)bc",
+        "classification": "Flocculent spiral galaxy",
+        "ra_deg": 198.955417,
+        "dec_deg": 42.029167,
+        "distance_pc": 9036495,
+        "distance_error_pc": 83229,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 33120.0,
+        "angular_size_deg": [
+          0.21,
+          0.1217
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 500.0,
+        "radial_velocity_error_kms": 8.2,
+        "radial_velocity_source": {
+          "label": "Springob et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005ApJS..160..149S/abstract"
+        },
+        "model_radius_pc": 16560.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 102,
+          "inclination_deg": 59
+        },
+        "population": {
+          "absolute_v": -21.24,
+          "error_v": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 106.00°, b = 74.29°) at the Tully et al. (2009) distance",
+        "model_note": "Many short, patchy arm segments wind around a bright center. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 102°, inclined 59°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-6744",
+      "name": "NGC 6744",
+      "designations": [
+        "Caldwell 101",
+        "Pavo Galaxy",
+        "PGC 62836"
+      ],
+      "spectral_type": null,
+      "constellation": "Pavo",
+      "x_pc": 7550059.4,
+      "y_pc": -3976708.4,
+      "z_pc": -4188954.7,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Long, branching arms start from a ring around a short bar.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(r)bc",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 287.44125,
+        "dec_deg": -63.857778,
+        "distance_pc": 9506048,
+        "distance_error_pc": 612878,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 55300.0,
+        "angular_size_deg": [
+          0.3333,
+          0.215
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 841.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 27650.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 14,
+          "inclination_deg": 53
+        },
+        "population": {
+          "absolute_v": -21.57,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 332.22°, b = -26.15°) at the Tully et al. (2009) distance",
+        "model_note": "Long, branching arms start from a ring around a short bar. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 14°, inclined 53°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "sombrero-galaxy",
+      "name": "Sombrero Galaxy",
+      "designations": [
+        "M104",
+        "Messier 104",
+        "NGC 4594",
+        "PGC 42407"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 2854654.5,
+      "y_pc": -5266729.9,
+      "z_pc": 7437310.7,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A ring of dust circles a huge, bright bulge.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)a",
+        "classification": "Spiral galaxy",
+        "ra_deg": 189.99625,
+        "dec_deg": -11.62305,
+        "distance_pc": 9549926,
+        "distance_error_pc": 439790,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "McQuinn et al. (2016)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2016AJ....152..144M/abstract"
+        },
+        "diameter_pc": 24170.0,
+        "angular_size_deg": [
+          0.145,
+          0.0583
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1095.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Kourkchi et al. (2020)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2020ApJ...902..145K/abstract"
+        },
+        "model_radius_pc": 12080.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "black_hole_mass": {
+          "value_solar": 660000000.0,
+          "lower_error_solar": 40000000.0,
+          "upper_error_solar": 40000000.0,
+          "scope": "Central black hole from stellar motions",
+          "source": {
+            "label": "Jardel et al. (2011)",
+            "url": "https://arxiv.org/abs/1107.1238"
+          }
+        },
+        "disk": {
+          "position_angle_deg": 90,
+          "inclination_deg": 84
+        },
+        "population": {
+          "absolute_v": -22.04,
+          "error_v": 0.12,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 298.46°, b = 51.15°) at the McQuinn et al. (2016) distance",
+        "model_note": "A ring of dust circles a huge, bright bulge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 90°, inclined 84°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-74",
+      "name": "Messier 74",
+      "designations": [
+        "M74",
+        "Phantom Galaxy",
+        "NGC 628",
+        "UGC 1149",
+        "PGC 5974"
+      ],
+      "spectral_type": null,
+      "constellation": "Pisces",
+      "x_pc": -5120426.1,
+      "y_pc": 4512160.0,
+      "z_pc": -6994348.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Two long, regular arms seen almost exactly face-on.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)c",
+        "classification": "Grand-design spiral galaxy",
+        "ra_deg": 24.172083,
+        "dec_deg": 15.786667,
+        "distance_pc": 9772372,
+        "distance_error_pc": 180014,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "McQuinn et al. (2017)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2017AJ....154...51M/abstract"
+        },
+        "diameter_pc": 29850.0,
+        "angular_size_deg": [
+          0.175,
+          0.16
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 657.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Haynes et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011AJ....142..170H/abstract"
+        },
+        "model_radius_pc": 14920.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 20,
+          "inclination_deg": 9
+        },
+        "population": {
+          "absolute_v": -20.75,
+          "error_v": 0.11,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 138.61°, b = -45.70°) at the McQuinn et al. (2017) distance",
+        "model_note": "Two long, regular arms seen almost exactly face-on. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 20°, inclined 9°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-891",
+      "name": "NGC 891",
+      "designations": [
+        "Silver Sliver Galaxy",
+        "Caldwell 23",
+        "UGC 1831",
+        "PGC 9031"
+      ],
+      "spectral_type": null,
+      "constellation": "Andromeda",
+      "x_pc": -7316247.0,
+      "y_pc": 6056278.6,
+      "z_pc": -2979464.8,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A spiral like the Milky Way seen exactly from the side, split by its dust.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)b",
+        "classification": "Spiral galaxy",
+        "ra_deg": 35.6367,
+        "dec_deg": 42.3467,
+        "distance_pc": 9954054,
+        "distance_error_pc": 320881,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 39090.0,
+        "angular_size_deg": [
+          0.225,
+          0.0417
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 526.0,
+        "radial_velocity_error_kms": 7.0,
+        "radial_velocity_source": {
+          "label": "Pace (2025), Local Volume Database v1.1.2",
+          "url": "https://doi.org/10.33232/001c.144859"
+        },
+        "model_radius_pc": 19540.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 22.5,
+          "inclination_deg": 89
+        },
+        "population": {
+          "absolute_v": -20.23,
+          "error_v": 0.19,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 140.38°, b = -17.42°) at the Tully et al. (2009) distance",
+        "model_note": "A spiral like the Milky Way seen exactly from the side, split by its dust. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 22.5°, inclined 89°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-66",
+      "name": "Messier 66",
+      "designations": [
+        "M66",
+        "NGC 3627",
+        "UGC 6346",
+        "PGC 34695"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -2256524.5,
+      "y_pc": -4236971.2,
+      "z_pc": 10027507.7,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A lopsided spiral with bright, dusty arms, distorted by its neighbor NGC 3628.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(s)b",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 170.0625,
+        "dec_deg": 12.991389,
+        "distance_pc": 11117317,
+        "distance_error_pc": 511971,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Hoyt et al. (2019)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2019ApJ...882..150H/abstract"
+        },
+        "diameter_pc": 29430.0,
+        "angular_size_deg": [
+          0.1517,
+          0.07
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 716.0,
+        "radial_velocity_error_kms": 1.5,
+        "radial_velocity_source": {
+          "label": "Haynes et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011AJ....142..170H/abstract"
+        },
+        "model_radius_pc": 14710.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 173,
+          "inclination_deg": 62
+        },
+        "population": {
+          "absolute_v": -21.4,
+          "error_v": 0.16,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 241.96°, b = 64.42°) at the Hoyt et al. (2019) distance",
+        "model_note": "A lopsided spiral with bright, dusty arms, distorted by its neighbor NGC 3628. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 173°, inclined 62°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-65",
+      "name": "Messier 65",
+      "designations": [
+        "M65",
+        "NGC 3623",
+        "UGC 6328",
+        "PGC 34612"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -2320007.1,
+      "y_pc": -4243180.3,
+      "z_pc": 10013360.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A calm, steeply tilted spiral of mostly old stars with a dark lane along its near edge.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)a",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 169.733,
+        "dec_deg": 13.092,
+        "distance_pc": 11120000,
+        "distance_error_pc": 510000,
+        "distance_method": "That of Messier 66, in the same small group",
+        "distance_source": {
+          "label": "Hoyt et al. (2019)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2019ApJ...882..150H/abstract"
+        },
+        "diameter_pc": 31690.0,
+        "angular_size_deg": [
+          0.1633,
+          0.0483
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 803.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Pace (2025), Local Volume Database v1.1.2",
+          "url": "https://doi.org/10.33232/001c.144859"
+        },
+        "model_radius_pc": 15850.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 174,
+          "inclination_deg": 75
+        },
+        "population": {
+          "absolute_v": -20.97,
+          "error_v": 0.11,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 241.33°, b = 64.22°) at the Hoyt et al. (2019) distance",
+        "model_note": "A calm, steeply tilted spiral of mostly old stars with a dark lane along its near edge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 174°, inclined 75°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-3628",
+      "name": "NGC 3628",
+      "designations": [
+        "Hamburger Galaxy",
+        "UGC 6350",
+        "PGC 34697"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -2307797.7,
+      "y_pc": -4137919.9,
+      "z_pc": 10060123.7,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A thick, distorted disk seen from the side behind a broad band of dust.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "Sb pec",
+        "classification": "Peculiar spiral galaxy",
+        "ra_deg": 170.071,
+        "dec_deg": 13.59,
+        "distance_pc": 11120000,
+        "distance_error_pc": 510000,
+        "distance_method": "That of Messier 66, with which it has interacted",
+        "distance_source": {
+          "label": "Hoyt et al. (2019)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2019ApJ...882..150H/abstract"
+        },
+        "diameter_pc": 47880.0,
+        "angular_size_deg": [
+          0.2467,
+          0.05
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 845.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Makarov et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...570A..13M/abstract"
+        },
+        "model_radius_pc": 23940.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 104,
+          "inclination_deg": 87
+        },
+        "population": {
+          "absolute_v": -20.82,
+          "error_v": 0.12,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 240.85°, b = 64.78°) at the Hoyt et al. (2019) distance",
+        "model_note": "A thick, distorted disk seen from the side behind a broad band of dust. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 104°, inclined 87°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "needle-galaxy",
+      "name": "Needle Galaxy",
+      "designations": [
+        "NGC 4565",
+        "Caldwell 38",
+        "UGC 7772",
+        "PGC 42038"
+      ],
+      "spectral_type": null,
+      "constellation": "Coma Berenices",
+      "x_pc": -463918.8,
+      "y_pc": -567947.8,
+      "z_pc": 11780402.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A thin, long disk seen almost exactly from the side, with a small boxy bulge.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)b",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 189.086625,
+        "dec_deg": 25.987583,
+        "distance_pc": 11803206,
+        "distance_error_pc": 108712,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 54240.0,
+        "angular_size_deg": [
+          0.2633,
+          0.035
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1226.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Makarov et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014A&A...570A..13M/abstract"
+        },
+        "model_radius_pc": 27120.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 135.5,
+          "inclination_deg": 87.5
+        },
+        "population": {
+          "absolute_v": -20.82,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 230.76°, b = 86.44°) at the Tully et al. (2009) distance",
+        "model_note": "A thin, long disk seen almost exactly from the side, with a small boxy bulge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 135.5°, inclined 87.5°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-58",
+      "name": "Messier 58",
+      "designations": [
+        "M58",
+        "NGC 4579",
+        "UGC 7796",
+        "PGC 42168"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1889116.9,
+      "y_pc": -5080552.3,
+      "z_pc": 19355341.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A smooth barred spiral with little gas left for new stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)b",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 189.431342,
+        "dec_deg": 11.818194,
+        "distance_pc": 20100000,
+        "distance_error_pc": 1400000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Tully et al. (2023), Cosmicflows-4",
+          "url": "https://doi.org/10.3847/1538-4357/ac94d8"
+        },
+        "diameter_pc": 34480.0,
+        "angular_size_deg": [
+          0.0983,
+          0.0783
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1517.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Kent et al. (2008)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2008AJ....136..713K/abstract"
+        },
+        "model_radius_pc": 17250.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 91,
+          "inclination_deg": 40
+        },
+        "population": {
+          "absolute_v": -21.96,
+          "error_v": 0.17,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 290.40°, b = 74.36°) at the Tully et al. (2023), Cosmicflows-4 distance",
+        "model_note": "A smooth barred spiral with little gas left for new stars. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 91°, inclined 40°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-61",
+      "name": "Messier 61",
+      "designations": [
+        "M61",
+        "NGC 4303",
+        "UGC 7420",
+        "PGC 40001"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1696584.8,
+      "y_pc": -6621760.6,
+      "z_pc": 15554227.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A bright, nearly face-on spiral whose arms bend at sharp angles.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)bc",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 185.478836,
+        "dec_deg": 4.473786,
+        "distance_pc": 16990000,
+        "distance_error_pc": 3040000,
+        "distance_method": "That of its group of galaxies",
+        "distance_source": {
+          "label": "Anand et al. (2021), distances to PHANGS galaxies",
+          "url": "https://doi.org/10.1093/mnras/staa3668"
+        },
+        "diameter_pc": 32110.0,
+        "angular_size_deg": [
+          0.1083,
+          0.0967
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1566.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Carr et al. (2025)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2025AJ....169..150C/abstract"
+        },
+        "model_radius_pc": 16060.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 132,
+          "inclination_deg": 24
+        },
+        "population": {
+          "absolute_v": -21.56,
+          "error_v": 0.4,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 284.37°, b = 66.28°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
+        "model_note": "A bright, nearly face-on spiral whose arms bend at sharp angles. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 132°, inclined 24°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-88",
+      "name": "Messier 88",
+      "designations": [
+        "M88",
+        "NGC 4501",
+        "UGC 7675",
+        "PGC 41517"
+      ],
+      "spectral_type": null,
+      "constellation": "Coma Berenices",
+      "x_pc": 821995.4,
+      "y_pc": -3760918.0,
+      "z_pc": 16044619.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A regular, tilted spiral with many fine arms, falling into the Virgo Cluster.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(rs)b",
+        "classification": "Spiral galaxy",
+        "ra_deg": 187.996538,
+        "dec_deg": 14.420271,
+        "distance_pc": 16500000,
+        "distance_error_pc": 1600000,
+        "distance_method": "That of the Virgo Cluster, to which it belongs",
+        "distance_source": {
+          "label": "Mei et al. (2007)",
+          "url": "https://doi.org/10.1086/509598"
+        },
+        "diameter_pc": 33120.0,
+        "angular_size_deg": [
+          0.115,
+          0.0617
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 2284.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Springob et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005ApJS..160..149S/abstract"
+        },
+        "model_radius_pc": 16560.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 140,
+          "inclination_deg": 63
+        },
+        "population": {
+          "absolute_v": -21.56,
+          "error_v": 0.21,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 282.33°, b = 76.51°) at the Mei et al. (2007) distance",
+        "model_note": "A regular, tilted spiral with many fine arms, falling into the Virgo Cluster. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 140°, inclined 63°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-90",
+      "name": "Messier 90",
+      "designations": [
+        "M90",
+        "NGC 4569",
+        "UGC 7786",
+        "Arp 76",
+        "PGC 42089"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1239577.0,
+      "y_pc": -3711747.9,
+      "z_pc": 15266433.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A tilted spiral that lost most of its gas in the Virgo Cluster.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)ab",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 189.207533,
+        "dec_deg": 13.162943,
+        "distance_pc": 15760000,
+        "distance_error_pc": 2360000,
+        "distance_method": "That of its group of galaxies",
+        "distance_source": {
+          "label": "Anand et al. (2021), distances to PHANGS galaxies",
+          "url": "https://doi.org/10.1093/mnras/staa3668"
+        },
+        "diameter_pc": 43540.0,
+        "angular_size_deg": [
+          0.1583,
+          0.0717
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -235.0,
+        "radial_velocity_error_kms": 4.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 21780.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 20,
+          "inclination_deg": 68
+        },
+        "population": {
+          "absolute_v": -21.57,
+          "error_v": 0.33,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 288.47°, b = 75.62°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
+        "model_note": "A tilted spiral that lost most of its gas in the Virgo Cluster. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 20°, inclined 68°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-91",
+      "name": "Messier 91",
+      "designations": [
+        "M91",
+        "NGC 4548",
+        "UGC 7753",
+        "PGC 41934"
+      ],
+      "spectral_type": null,
+      "constellation": "Coma Berenices",
+      "x_pc": 999628.1,
+      "y_pc": -3557908.7,
+      "z_pc": 15793366.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A strong bar with an arm sweeping from each end.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(rs)b",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 188.860228,
+        "dec_deg": 14.496372,
+        "distance_pc": 16220000,
+        "distance_error_pc": 380000,
+        "distance_method": "Cepheid variables (HST)",
+        "distance_source": {
+          "label": "Freedman et al. (2001)",
+          "url": "https://doi.org/10.1086/320638"
+        },
+        "diameter_pc": 25480.0,
+        "angular_size_deg": [
+          0.09,
+          0.0717
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 486.0,
+        "radial_velocity_error_kms": 4.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 12740.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 138,
+          "inclination_deg": 38
+        },
+        "population": {
+          "absolute_v": -21.0,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 285.69°, b = 76.83°) at the Freedman et al. (2001) distance",
+        "model_note": "A strong bar with an arm sweeping from each end. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 138°, inclined 38°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-95",
+      "name": "Messier 95",
+      "designations": [
+        "M95",
+        "NGC 3351",
+        "UGC 5850",
+        "PGC 32007"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -3244303.6,
+      "y_pc": -4457487.2,
+      "z_pc": 8287852.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A bar inside a nearly closed ring of young stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(r)b",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 160.990417,
+        "dec_deg": 11.703611,
+        "distance_pc": 9954054,
+        "distance_error_pc": 137520,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 21420.0,
+        "angular_size_deg": [
+          0.1233,
+          0.0833
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 777.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Haynes et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011AJ....142..170H/abstract"
+        },
+        "model_radius_pc": 10710.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 13,
+          "inclination_deg": 45
+        },
+        "population": {
+          "absolute_v": -20.33,
+          "error_v": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 233.95°, b = 56.37°) at the Tully et al. (2009) distance",
+        "model_note": "A bar inside a nearly closed ring of young stars. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 13°, inclined 45°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-96",
+      "name": "Messier 96",
+      "designations": [
+        "M96",
+        "NGC 3368",
+        "UGC 5882",
+        "PGC 32192"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -3619652.6,
+      "y_pc": -5062577.6,
+      "z_pc": 9587143.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A bright inner disk inside faint, uneven outer arms.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(rs)ab",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 161.69083333333333,
+        "dec_deg": 11.819722222222222,
+        "distance_pc": 11430000,
+        "distance_error_pc": 330000,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Hoyt et al. (2019)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2019ApJ...882..150H/abstract"
+        },
+        "diameter_pc": 25280.0,
+        "angular_size_deg": [
+          0.1267,
+          0.0883
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 893.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "model_radius_pc": 12630.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 172,
+          "inclination_deg": 53
+        },
+        "population": {
+          "absolute_v": -21.11,
+          "error_v": 0.14,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 234.44°, b = 57.01°) at the Hoyt et al. (2019) distance",
+        "model_note": "A bright inner disk inside faint, uneven outer arms. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 172°, inclined 53°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-98",
+      "name": "Messier 98",
+      "designations": [
+        "M98",
+        "NGC 4192",
+        "UGC 7231",
+        "PGC 39028"
+      ],
+      "spectral_type": null,
+      "constellation": "Coma Berenices",
+      "x_pc": -308572.5,
+      "y_pc": -3861946.4,
+      "z_pc": 14418566.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A steeply tilted spiral that approaches us.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(s)ab",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 183.451242,
+        "dec_deg": 14.900526,
+        "distance_pc": 14930000,
+        "distance_error_pc": 2680000,
+        "distance_method": "Rotation speed (Tully–Fisher relation)",
+        "distance_source": {
+          "label": "Kourkchi et al. (2020)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2020ApJ...902..145K/abstract"
+        },
+        "diameter_pc": 42550.0,
+        "angular_size_deg": [
+          0.1633,
+          0.0467
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -142.0,
+        "radial_velocity_error_kms": 4.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 21280.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 154,
+          "inclination_deg": 78
+        },
+        "population": {
+          "absolute_v": -20.82,
+          "error_v": 0.4,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 265.43°, b = 74.96°) at the Kourkchi et al. (2020) distance",
+        "model_note": "A steeply tilted spiral that approaches us. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 154°, inclined 78°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-99",
+      "name": "Messier 99",
+      "designations": [
+        "M99",
+        "NGC 4254",
+        "Coma Pinwheel Galaxy",
+        "UGC 7345",
+        "PGC 39578"
+      ],
+      "spectral_type": null,
+      "constellation": "Coma Berenices",
+      "x_pc": 25196.0,
+      "y_pc": -3348486.3,
+      "z_pc": 12664793.9,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A lopsided spiral with one long, unwound arm.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)c",
+        "classification": "Spiral galaxy",
+        "ra_deg": 184.706809,
+        "dec_deg": 14.416494,
+        "distance_pc": 13100000,
+        "distance_error_pc": 2800000,
+        "distance_method": "Brightness of its Type II supernovae",
+        "distance_source": {
+          "label": "Anand et al. (2021), distances to PHANGS galaxies",
+          "url": "https://doi.org/10.1093/mnras/staa3668"
+        },
+        "diameter_pc": 20580.0,
+        "angular_size_deg": [
+          0.09,
+          0.0783
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 2406.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Springob et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005ApJS..160..149S/abstract"
+        },
+        "model_radius_pc": 10290.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 68,
+          "inclination_deg": 34
+        },
+        "population": {
+          "absolute_v": -20.82,
+          "error_v": 0.47,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 270.43°, b = 75.19°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
+        "model_note": "A lopsided spiral with one long, unwound arm. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 68°, inclined 34°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-108",
+      "name": "Messier 108",
+      "designations": [
+        "M108",
+        "NGC 3556",
+        "Surfboard Galaxy",
+        "UGC 6225",
+        "PGC 34030"
+      ],
+      "spectral_type": null,
+      "constellation": "Ursa Major",
+      "x_pc": -4339712.6,
+      "y_pc": 2678731.9,
+      "z_pc": 7633065.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A dusty, mottled spiral seen nearly from the side, with hardly any bulge.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)cd",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 167.87917,
+        "dec_deg": 55.67389,
+        "distance_pc": 9180000,
+        "distance_error_pc": 1700000,
+        "distance_method": "Rotation speed (Tully–Fisher relation)",
+        "distance_source": {
+          "label": "Tully et al. (2023), Cosmicflows-4",
+          "url": "https://doi.org/10.3847/1538-4357/ac94d8"
+        },
+        "diameter_pc": 23230.0,
+        "angular_size_deg": [
+          0.145,
+          0.0367
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 696.0,
+        "radial_velocity_error_kms": 22.0,
+        "radial_velocity_source": {
+          "label": "Huchtmeier & Seiradakis (1985)",
+          "url": "https://ui.adsabs.harvard.edu/abs/1985A&A...143..216H/abstract"
+        },
+        "model_radius_pc": 11620.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 80,
+          "inclination_deg": 77
+        },
+        "population": {
+          "absolute_v": -19.83,
+          "error_v": 0.41,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 148.31°, b = 56.25°) at the Tully et al. (2023), Cosmicflows-4 distance",
+        "model_note": "A dusty, mottled spiral seen nearly from the side, with hardly any bulge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 80°, inclined 77°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-109",
+      "name": "Messier 109",
+      "designations": [
+        "M109",
+        "NGC 3992",
+        "UGC 6937",
+        "PGC 37617"
+      ],
+      "spectral_type": null,
+      "constellation": "Ursa Major",
+      "x_pc": -9097853.8,
+      "y_pc": 7609263.5,
+      "z_pc": 22234391.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A straight bar crosses its center and feeds long, thin arms.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(rs)bc",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 179.399852,
+        "dec_deg": 53.374711,
+        "distance_pc": 25200000,
+        "distance_error_pc": 4600000,
+        "distance_method": "Rotation speed (Tully–Fisher relation)",
+        "distance_source": {
+          "label": "Tully et al. (2023), Cosmicflows-4",
+          "url": "https://doi.org/10.3847/1538-4357/ac94d8"
+        },
+        "diameter_pc": 55730.0,
+        "angular_size_deg": [
+          0.1267,
+          0.0783
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1047.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "DESI Collaboration (2024)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2024AJ....168...58D/abstract"
+        },
+        "model_radius_pc": 27860.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 68,
+          "inclination_deg": 56
+        },
+        "population": {
+          "absolute_v": -22.26,
+          "error_v": 0.42,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 140.09°, b = 61.92°) at the Tully et al. (2023), Cosmicflows-4 distance",
+        "model_note": "A straight bar crosses its center and feeds long, thin arms. The disk follows infrared survey images, seen from above, at position angle 68°, inclined 56°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-4945",
+      "name": "NGC 4945",
+      "designations": [
+        "Caldwell 83",
+        "ESO 219-24",
+        "PGC 45279"
+      ],
+      "spectral_type": null,
+      "constellation": "Centaurus",
+      "x_pc": 1948072.0,
+      "y_pc": -2754613.6,
+      "z_pc": 799854.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A dusty spiral seen nearly from the side, with a hidden active nucleus.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)cd",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 196.35875,
+        "dec_deg": -49.471111111,
+        "distance_pc": 3467369,
+        "distance_error_pc": 31936,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 20170.0,
+        "angular_size_deg": [
+          0.3333,
+          0.0633
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 563.0,
+        "radial_velocity_error_kms": 3.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 10090.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 43,
+          "inclination_deg": 78
+        },
+        "population": {
+          "absolute_v": -20.65,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 305.27°, b = 13.34°) at the Tully et al. (2009) distance",
+        "model_note": "A dusty spiral seen nearly from the side, with a hidden active nucleus. The disk follows infrared survey images, seen from above, at position angle 43°, inclined 78°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "circinus-galaxy",
+      "name": "Circinus Galaxy",
+      "designations": [
+        "ESO 97-13",
+        "PGC 50779"
+      ],
+      "spectral_type": null,
+      "constellation": "Circinus",
+      "x_pc": 2773846.0,
+      "y_pc": -3154634.0,
+      "z_pc": -279575.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An active spiral hidden behind the plane of the Milky Way.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)b",
+        "classification": "Active spiral galaxy",
+        "ra_deg": 213.28875,
+        "dec_deg": -65.339167,
+        "distance_pc": 4210000,
+        "distance_error_pc": 780000,
+        "distance_method": "Rotation speed (Tully–Fisher relation)",
+        "distance_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "diameter_pc": 8450.0,
+        "angular_size_deg": [
+          0.115,
+          0.05
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 434.0,
+        "radial_velocity_error_kms": 18.0,
+        "radial_velocity_source": {
+          "label": "Doyle et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005MNRAS.361...34D/abstract"
+        },
+        "model_radius_pc": 4230.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "black_hole_mass": {
+          "value_solar": 1700000.0,
+          "lower_error_solar": 300000.0,
+          "upper_error_solar": 300000.0,
+          "scope": "Central black hole from the orbits of water masers",
+          "source": {
+            "label": "Greenhill et al. (2003)",
+            "url": "https://arxiv.org/abs/astro-ph/0302533"
+          }
+        },
+        "disk": {
+          "position_angle_deg": 40,
+          "inclination_deg": 65
+        },
+        "population": {
+          "absolute_v": -20.96,
+          "error_v": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 311.32°, b = -3.81°) at the Karachentsev et al. (2013) distance",
+        "model_note": "An active spiral hidden behind the plane of the Milky Way. The disk follows infrared survey images, seen from above, at position angle 40°, inclined 65°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1313",
+      "name": "NGC 1313",
+      "designations": [
+        "Topsy Turvy Galaxy",
+        "ESO 82-11",
+        "PGC 12286"
+      ],
+      "spectral_type": null,
+      "constellation": "Reticulum",
+      "x_pc": 707734.0,
+      "y_pc": -2980240.7,
+      "z_pc": -3025325.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A ragged barred spiral with scattered patches of newborn stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)d",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 49.564167,
+        "dec_deg": -66.4975,
+        "distance_pc": 4305266,
+        "distance_error_pc": 59479,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 11400.0,
+        "angular_size_deg": [
+          0.1517,
+          0.115
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 470.0,
+        "radial_velocity_error_kms": 18.0,
+        "radial_velocity_source": {
+          "label": "Doyle et al. (2005)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2005MNRAS.361...34D/abstract"
+        },
+        "model_radius_pc": 5700.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 0,
+          "inclination_deg": 48
+        },
+        "population": {
+          "absolute_v": -19.75,
+          "error_v": 0.2,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 283.36°, b = -44.64°) at the Tully et al. (2009) distance",
+        "model_note": "A ragged barred spiral with scattered patches of newborn stars. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 0°, inclined 48°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-247",
+      "name": "NGC 247",
+      "designations": [
+        "Caldwell 62",
+        "Claw Galaxy",
+        "ESO 540-22",
+        "PGC 2758"
+      ],
+      "spectral_type": null,
+      "constellation": "Cetus",
+      "x_pc": -169222.6,
+      "y_pc": 381024.4,
+      "z_pc": -3691886.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A faint, steeply tilted spiral with a dark gap on one side of its disk.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SAB(s)d",
+        "classification": "Intermediate spiral galaxy",
+        "ra_deg": 11.78562,
+        "dec_deg": -20.76039,
+        "distance_pc": 3715352,
+        "distance_error_pc": 34220,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Jacobs et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..332J/abstract"
+        },
+        "diameter_pc": 23130.0,
+        "angular_size_deg": [
+          0.3567,
+          0.115
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 153.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Westmeier et al. (2017)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2017MNRAS.472.4832W/abstract"
+        },
+        "model_radius_pc": 11560.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 171,
+          "inclination_deg": 76
+        },
+        "population": {
+          "absolute_v": -18.79,
+          "error_v": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 113.95°, b = -83.56°) at the Jacobs et al. (2009) distance",
+        "model_note": "A faint, steeply tilted spiral with a dark gap on one side of its disk. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 171°, inclined 76°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-7793",
+      "name": "NGC 7793",
+      "designations": [
+        "ESO 349-12",
+        "PGC 73049"
+      ],
+      "spectral_type": null,
+      "constellation": "Sculptor",
+      "x_pc": 803713.7,
+      "y_pc": 63569.5,
+      "z_pc": -3540137.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A small disk of countless star-forming patches without clear arms.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)d",
+        "classification": "Flocculent spiral galaxy",
+        "ra_deg": 359.45583333333326,
+        "dec_deg": -32.59,
+        "distance_pc": 3630781,
+        "distance_error_pc": 133763,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 9820.0,
+        "angular_size_deg": [
+          0.155,
+          0.105
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 227.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 4910.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 100,
+          "inclination_deg": 50
+        },
+        "population": {
+          "absolute_v": -18.76,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 4.52°, b = -77.17°) at the Tully et al. (2009) distance",
+        "model_note": "A small disk of countless star-forming patches without clear arms. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 100°, inclined 50°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-4449",
+      "name": "NGC 4449",
+      "designations": [
+        "Caldwell 21",
+        "UGC 7592",
+        "PGC 40973"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -941052.8,
+      "y_pc": 882119.3,
+      "z_pc": 4066115.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A small galaxy forming stars almost everywhere at once.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IBm",
+        "classification": "Magellanic irregular galaxy",
+        "ra_deg": 187.04666666666665,
+        "dec_deg": 44.09444444444445,
+        "distance_pc": 4265795,
+        "distance_error_pc": 19645,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 7690.0,
+        "angular_size_deg": [
+          0.1033,
+          0.0733
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 201.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Karachentsev et al. (2013)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2013AJ....145..101K/abstract"
+        },
+        "model_radius_pc": 3850.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 45,
+          "inclination_deg": 47
+        },
+        "population": {
+          "absolute_v": -18.62,
+          "error_v": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 136.85°, b = 72.40°) at the Tully et al. (2009) distance",
+        "model_note": "A small galaxy forming stars almost everywhere at once. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 45°, inclined 47°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-4214",
+      "name": "NGC 4214",
+      "designations": [
+        "UGC 7278",
+        "PGC 39225"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -548156.4,
+      "y_pc": 196778.9,
+      "z_pc": 2757550.6,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A dwarf with brilliant star-forming regions in its center.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IAB(s)m",
+        "classification": "Magellanic irregular galaxy",
+        "ra_deg": 183.9132,
+        "dec_deg": 36.3274,
+        "distance_pc": 2818383,
+        "distance_error_pc": 90854,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 6970.0,
+        "angular_size_deg": [
+          0.1417,
+          0.11
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 293.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "model_radius_pc": 3480.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 65,
+          "inclination_deg": 30
+        },
+        "population": {
+          "absolute_v": -17.53,
+          "error_v": 0.17,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 160.25°, b = 78.07°) at the Tully et al. (2009) distance",
+        "model_note": "A dwarf with brilliant star-forming regions in its center. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 65°, inclined 30°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-4236",
+      "name": "NGC 4236",
+      "designations": [
+        "Caldwell 3",
+        "UGC 7306",
+        "PGC 39346"
+      ],
+      "spectral_type": null,
+      "constellation": "Draco",
+      "x_pc": -1813153.8,
+      "y_pc": 2370346.9,
+      "z_pc": 3240801.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A large, faint, steeply tilted spiral with a few bright knots.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)dm",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 184.180417,
+        "dec_deg": 69.465556,
+        "distance_pc": 4405549,
+        "distance_error_pc": 81153,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 28070.0,
+        "angular_size_deg": [
+          0.365,
+          0.1217
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -8.0,
+        "radial_velocity_error_kms": null,
+        "radial_velocity_source": {
+          "label": "Kourkchi et al. (2020)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2020ApJ...902..145K/abstract"
+        },
+        "model_radius_pc": 14030.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 162,
+          "inclination_deg": 75
+        },
+        "population": {
+          "absolute_v": -18.63,
+          "error_v": 0.18,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 127.41°, b = 47.36°) at the Tully et al. (2009) distance",
+        "model_note": "A large, faint, steeply tilted spiral with a few bright knots. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 162°, inclined 75°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-4244",
+      "name": "NGC 4244",
+      "designations": [
+        "Silver Needle Galaxy",
+        "Caldwell 26",
+        "UGC 7322",
+        "PGC 39422"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": -864193.3,
+      "y_pc": 411020.3,
+      "z_pc": 4197564.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A very thin disk seen from the side, without a noticeable bulge.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA(s)cd",
+        "classification": "Spiral galaxy",
+        "ra_deg": 184.374583,
+        "dec_deg": 37.8075,
+        "distance_pc": 4305266,
+        "distance_error_pc": 138785,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009AJ....138..323T/abstract"
+        },
+        "diameter_pc": 20790.0,
+        "angular_size_deg": [
+          0.2767,
+          0.0317
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 247.5,
+        "radial_velocity_error_kms": 17.0,
+        "radial_velocity_source": {
+          "label": "Kovač et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009MNRAS.400..743K/abstract"
+        },
+        "model_radius_pc": 10390.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 48,
+          "inclination_deg": 88
+        },
+        "population": {
+          "absolute_v": -17.84,
+          "error_v": 0.17,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 154.56°, b = 77.16°) at the Tully et al. (2009) distance",
+        "model_note": "A very thin disk seen from the side, without a noticeable bulge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 48°, inclined 88°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-3109",
+      "name": "NGC 3109",
+      "designations": [
+        "UGCA 194",
+        "DDO 236",
+        "ESO 499-36",
+        "PGC 29128"
+      ],
+      "spectral_type": null,
+      "constellation": "Hydra",
+      "x_pc": -164372.3,
+      "y_pc": -1184842.9,
+      "z_pc": 509481.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A small, gas-rich disk seen nearly from the side, at the edge of the Local Group.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)m",
+        "classification": "Magellanic barred galaxy",
+        "ra_deg": 150.77875,
+        "dec_deg": -26.15972222,
+        "distance_pc": 1300170,
+        "distance_error_pc": 47900,
+        "distance_method": "Cepheid variables",
+        "distance_source": {
+          "label": "McConnachie (2012)",
+          "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+        },
+        "diameter_pc": 7220.0,
+        "angular_size_deg": [
+          0.3183,
+          0.0617
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 403.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "McConnachie (2012)",
+          "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+        },
+        "model_radius_pc": 3610.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 93,
+          "inclination_deg": 75
+        },
+        "position_source": "Local Volume Database J2000 center (l = 262.10°, b = 23.07°) at the McConnachie (2012) distance",
+        "model_note": "A small, gas-rich disk seen nearly from the side, at the edge of the Local Group. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 93°, inclined 75°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "sextans-a",
+      "name": "Sextans A",
+      "designations": [
+        "UGCA 205",
+        "DDO 75",
+        "PGC 29653"
+      ],
+      "spectral_type": null,
+      "constellation": "Sextans",
+      "x_pc": -436340.6,
+      "y_pc": -986898.4,
+      "z_pc": 901448.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A squarish dwarf with groups of young stars at its rim.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IBm",
+        "classification": "Dwarf irregular galaxy",
+        "ra_deg": 152.7533333,
+        "dec_deg": -4.692777778,
+        "distance_pc": 1406048,
+        "distance_error_pc": 37556,
+        "distance_method": "RR Lyrae stars (HST and JWST)",
+        "distance_source": {
+          "label": "Yan et al. (2025)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2025ApJ...986...54Y/abstract"
+        },
+        "diameter_pc": 2410.0,
+        "angular_size_deg": [
+          0.0983,
+          0.0817
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 324.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 1210.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 0,
+          "inclination_deg": 36
+        },
+        "population": {
+          "absolute_v": -14.39,
+          "error_v": 0.12,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 246.15°, b = 39.88°) at the Yan et al. (2025) distance",
+        "model_note": "A squarish dwarf with groups of young stars at its rim. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 0°, inclined 36°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "sextans-b",
+      "name": "Sextans B",
+      "designations": [
+        "UGC 5373",
+        "DDO 70",
+        "PGC 28913"
+      ],
+      "spectral_type": null,
+      "constellation": "Sextans",
+      "x_pc": -602495.9,
+      "y_pc": -805374.9,
+      "z_pc": 963979.4,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A loose dwarf of old stars with scattered young ones.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IB(s)m",
+        "classification": "Dwarf irregular galaxy",
+        "ra_deg": 150.0004167,
+        "dec_deg": 5.332222222,
+        "distance_pc": 1393157,
+        "distance_error_pc": 35928,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Dalcanton et al. (2009)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2009ApJS..183...67D/abstract"
+        },
+        "diameter_pc": 2070.0,
+        "angular_size_deg": [
+          0.085,
+          0.0583
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 304.0,
+        "radial_velocity_error_kms": 1.0,
+        "radial_velocity_source": {
+          "label": "Hoffman et al. (1996)",
+          "url": "https://ui.adsabs.harvard.edu/abs/1996ApJS..105..269H/abstract"
+        },
+        "model_radius_pc": 1030.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 110,
+          "inclination_deg": 46
+        },
+        "population": {
+          "absolute_v": -14.47,
+          "error_v": 0.15,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 233.20°, b = 43.78°) at the Dalcanton et al. (2009) distance",
+        "model_note": "A loose dwarf of old stars with scattered young ones. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 110°, inclined 46°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "pegasus-dwarf",
+      "name": "Pegasus Dwarf Irregular Galaxy",
+      "designations": [
+        "Pegasus Dwarf",
+        "Peg DIG",
+        "UGC 12613",
+        "DDO 216",
+        "PGC 71538"
+      ],
+      "spectral_type": null,
+      "constellation": "Pegasus",
+      "x_pc": -53541.7,
+      "y_pc": 640709.6,
+      "z_pc": -611285.7,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A faint companion of the Andromeda Galaxy with a sprinkling of young stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "dIrr/dSph",
+        "classification": "Transition dwarf galaxy",
+        "ra_deg": 352.15125,
+        "dec_deg": 14.74305556,
+        "distance_pc": 887156,
+        "distance_error_pc": 20428,
+        "distance_method": "RR Lyrae stars (HST)",
+        "distance_source": {
+          "label": "Savino et al. (2022)",
+          "url": "https://doi.org/10.3847/1538-4357/ac91cb"
+        },
+        "diameter_pc": 1290.0,
+        "angular_size_deg": [
+          0.0833,
+          0.045
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -179.5,
+        "radial_velocity_error_kms": 1.5,
+        "radial_velocity_source": {
+          "label": "Kirby et al. (2014)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2014MNRAS.439.1015K/abstract"
+        },
+        "model_radius_pc": 650.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 122,
+          "inclination_deg": 58
+        },
+        "population": {
+          "absolute_v": -12.33,
+          "error_v": 0.17,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Local Volume Database J2000 center (l = 94.78°, b = -43.55°) at the Savino et al. (2022) distance",
+        "model_note": "A faint companion of the Andromeda Galaxy with a sprinkling of young stars. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 122°, inclined 58°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-49",
+      "name": "Messier 49",
+      "designations": [
+        "M49",
+        "NGC 4472",
+        "Arp 134",
+        "UGC 7629",
+        "PGC 41220"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1646849.3,
+      "y_pc": -5413023.4,
+      "z_pc": 15712322.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The brightest galaxy of the Virgo Cluster, a smooth swarm of old stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E2",
+        "classification": "Giant elliptical galaxy",
+        "ra_deg": 187.444841,
+        "dec_deg": 8.000476,
+        "distance_pc": 16700000,
+        "distance_error_pc": 600000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 49550.0,
+        "angular_size_deg": [
+          0.17,
+          0.1383
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 981.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Cappellari et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413..813C/abstract"
+        },
+        "model_radius_pc": 28020.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "population": {
+          "absolute_v": -22.76,
+          "error_v": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 9341.4,
+          "ellipticity": 0.19,
+          "position_angle_deg": 163.0,
+          "surface_brightness_v": 20.43,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 286.92°, b = 70.20°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 9,341 pc in half-light radius along its long axis at position angle 163°, with a 0.81 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-59",
+      "name": "Messier 59",
+      "designations": [
+        "M59",
+        "NGC 4621",
+        "UGC 7858",
+        "PGC 42628"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1656866.7,
+      "y_pc": -3658719.3,
+      "z_pc": 14348469.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An elongated elliptical whose innermost stars turn against the rest.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E5",
+        "classification": "Elliptical galaxy",
+        "ra_deg": 190.509397,
+        "dec_deg": 11.646952,
+        "distance_pc": 14900000,
+        "distance_error_pc": 500000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 23400.0,
+        "angular_size_deg": [
+          0.09,
+          0.0617
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 467.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Cappellari et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413..813C/abstract"
+        },
+        "model_radius_pc": 11700.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "population": {
+          "absolute_v": -21.32,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 3514.7,
+          "ellipticity": 0.31,
+          "position_angle_deg": 165.0,
+          "surface_brightness_v": 19.58,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 294.36°, b = 74.36°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 3,515 pc in half-light radius along its long axis at position angle 165°, with a 0.69 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-60",
+      "name": "Messier 60",
+      "designations": [
+        "M60",
+        "NGC 4649",
+        "UGC 7898",
+        "PGC 42831"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1946265.7,
+      "y_pc": -4012916.9,
+      "z_pc": 15885797.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A massive elliptical with one of the heaviest black holes measured.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E2",
+        "classification": "Giant elliptical galaxy",
+        "ra_deg": 190.916645,
+        "dec_deg": 11.552612,
+        "distance_pc": 16500000,
+        "distance_error_pc": 600000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 35510.0,
+        "angular_size_deg": [
+          0.1233,
+          0.1
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1110.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Cappellari et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413..813C/abstract"
+        },
+        "model_radius_pc": 18290.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "black_hole_mass": {
+          "value_solar": 4500000000.0,
+          "lower_error_solar": 1000000000.0,
+          "upper_error_solar": 1000000000.0,
+          "scope": "Central black hole from stellar motions",
+          "source": {
+            "label": "Shen & Gebhardt (2010)",
+            "url": "https://arxiv.org/abs/0910.4168"
+          }
+        },
+        "population": {
+          "absolute_v": -22.32,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 6097.9,
+          "ellipticity": 0.19,
+          "position_angle_deg": 108.0,
+          "surface_brightness_v": 19.95,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 295.87°, b = 74.32°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 6,098 pc in half-light radius along its long axis at position angle 108°, with a 0.81 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-85",
+      "name": "Messier 85",
+      "designations": [
+        "M85",
+        "NGC 4382",
+        "UGC 7508",
+        "PGC 40515"
+      ],
+      "spectral_type": null,
+      "constellation": "Coma Berenices",
+      "x_pc": -133451.4,
+      "y_pc": -3340037.7,
+      "z_pc": 17585117.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A lenticular galaxy with faint ripples left by a merger.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA0+(s) pec",
+        "classification": "Lenticular galaxy",
+        "ra_deg": 186.35022,
+        "dec_deg": 18.19108,
+        "distance_pc": 17900000,
+        "distance_error_pc": 500000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 36960.0,
+        "angular_size_deg": [
+          0.1183,
+          0.0917
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 729.0,
+        "radial_velocity_error_kms": 2.0,
+        "radial_velocity_source": {
+          "label": "Smith et al. (2000)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2000MNRAS.313..469S/abstract"
+        },
+        "model_radius_pc": 18480.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "population": {
+          "absolute_v": -22.23,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 5377.1,
+          "ellipticity": 0.22,
+          "position_angle_deg": 12.0,
+          "surface_brightness_v": 19.71,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 267.71°, b = 79.24°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 5,377 pc in half-light radius along its long axis at position angle 12°, with a 0.78 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-89",
+      "name": "Messier 89",
+      "designations": [
+        "M89",
+        "NGC 4552",
+        "UGC 7760",
+        "PGC 41968"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1277782.5,
+      "y_pc": -3948447.7,
+      "z_pc": 15452411.9,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An almost perfectly round elliptical inside faint shells of stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E0",
+        "classification": "Elliptical galaxy",
+        "ra_deg": 188.915863,
+        "dec_deg": 12.556342,
+        "distance_pc": 16000000,
+        "distance_error_pc": 500000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 23740.0,
+        "angular_size_deg": [
+          0.085,
+          0.0783
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 340.0,
+        "radial_velocity_error_kms": 4.0,
+        "radial_velocity_source": {
+          "label": "Smith et al. (2000)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2000MNRAS.313..469S/abstract"
+        },
+        "model_radius_pc": 11870.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "population": {
+          "absolute_v": -21.38,
+          "error_v": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 2381.3,
+          "ellipticity": 0.09,
+          "position_angle_deg": 150.0,
+          "surface_brightness_v": 18.97,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 287.93°, b = 74.97°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 2,381 pc in half-light radius along its long axis at position angle 150°, with a 0.91 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-105",
+      "name": "Messier 105",
+      "designations": [
+        "M105",
+        "NGC 3379",
+        "UGC 5902",
+        "PGC 32256"
+      ],
+      "spectral_type": null,
+      "constellation": "Leo",
+      "x_pc": -3525893.2,
+      "y_pc": -4763243.8,
+      "z_pc": 9350106.2,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A round, regular elliptical, the largest in the M96 Group.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E1",
+        "classification": "Elliptical galaxy",
+        "ra_deg": 161.956667,
+        "dec_deg": 12.581667,
+        "distance_pc": 11070000,
+        "distance_error_pc": 100000,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2023), Cosmicflows-4",
+          "url": "https://doi.org/10.3847/1538-4357/ac94d8"
+        },
+        "diameter_pc": 17390.0,
+        "angular_size_deg": [
+          0.09,
+          0.08
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 918.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Cappellari et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413..813C/abstract"
+        },
+        "model_radius_pc": 8690.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "population": {
+          "absolute_v": -21.01,
+          "error_v": 0.04,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 2003.8,
+          "ellipticity": 0.11,
+          "position_angle_deg": 67.0,
+          "surface_brightness_v": 18.95,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 233.49°, b = 57.63°) at the Tully et al. (2023), Cosmicflows-4 distance",
+        "model_note": "A smooth spheroid of old stars, 2,004 pc in half-light radius along its long axis at position angle 67°, with a 0.89 axis ratio."
       }
     }
   ]

@@ -24,7 +24,7 @@ Object-specific errors, method assumptions, original table rows, and exact catal
 
 The rejected fit also supplied luminosity and dependent radius. Both are withheld for 12 objects instead of combining the new temperature with a rejected luminosity or assigning blended angular diameters to components. Omega CMa retains the same BeSOS model's 10.5-solar-radius photosphere at its published 279-pc distance; its luminosity is derived from that model's own temperature and radius. The BeSOS temperature/radius errors are assumed percentages, not independently determined statistical errors.
 
-HD 175156 retains the directly inspected Huang & Gies 2008 H-gamma fit (14,001 K, formal error 77 K). Other frozen library entries report roughly 15,750-16,361 K; this review does not average heterogeneous determinations or claim that the formal error captures that disagreement. Menkib uses the 35.9-kK IACOB spectroscopic value; the table's spectroscopic luminosity parameter T^4/g is not a bolometric luminosity.
+HD 175156 retains the directly inspected Huang & Gies 2008 H-gamma fit (14,001 K, formal error 77 K). Other frozen library entries report roughly 15,750-16,361 K; this review does not average heterogeneous determinations or claim that the formal error captures that disagreement. Menkib uses the 35.9-kK IACOB spectroscopic value; the table's spectroscopic luminosity parameter T^4/g is not a bolometric luminosity. Its radius (added 2026-12-22) comes from the CHARA angular diameter of Gordon et al. 2018 at 418 pc, and its luminosity from that radius and the temperature.
 
 Shared values are authored in `catalog-work/shared-enrichment/reviewed-objects.json`; the review ledger and reviewed-object checksum are frozen in `source-manifest.json`. Catalog membership, spectral classifications, astrometry, motion, mass, age and metallicity remain unchanged.
 
@@ -128,3 +128,13 @@ The plausibility audit (`npm run catalog:plausibility`) flagged Peacock: 12,023 
 | Peacock | HIP 100751 / HD 193924 | B2IV | APL99 | 12,023 | 17,560 | [1995A&AS..110..553S](https://ui.adsabs.harvard.edu/abs/1995A%26AS..110..553S) | radius |
 
 As with Alkaid, the luminosity (1,438 L☉) is kept: its McDonald et al. 2012 fit gives 16,637 K, 5 percent from the adopted value. The radius, 8.74 R☉, was derived from the rejected temperature and is withheld.
+
+## 2026-12-21 extension
+
+Mimosa had 24,107 K from the McDonald et al. 2012 zero-reddening fit. That is only 10 percent below spectroscopy, inside the audit limit, but all four frozen spectroscopic papers lie higher, at 26,650–28,200 K.
+
+| Catalog object | Exact identity | Spectral type | Rejected model | Previous K | Adopted K | Source | Withheld |
+| --- | --- | --- | --- | ---: | ---: | --- | --- |
+| Mimosa | HIP 62434 / HD 111123 | B1IV | SED | 24,107 | 26,800 (+400/−300) | [2024A&A...687A.228D](https://arxiv.org/abs/2312.00241) | — |
+
+The radius changes from 9.02 R☉, derived from the rejected temperature, to 8.2 ± 0.5 R☉ from the interferometric angular diameter at the adopted distance (Gratton et al. 2023, [arXiv:2308.09962](https://arxiv.org/abs/2308.09962)). The luminosity follows from both: 24,748 → 31,251 L☉. The companion Ab is about 6 magnitudes fainter in the near-infrared, so Mimosa Aa now carries the temperature and radius itself, with the asteroseismic mass of 14.5 ± 0.5 M☉ (Cotton et al. 2022, [arXiv:2205.11679](https://arxiv.org/abs/2205.11679)).

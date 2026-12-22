@@ -76,9 +76,6 @@ REVIEWS = {
 # Records whose position and velocity rest on a reviewed system parallax rather than their own parallax column
 # (GRAVITY Collaboration 2024 / Kervella et al. 2022), so the DR4 distance scales from it.
 SYSTEM_POSITION_PARALLAX = {"Luyten 726-8": 371.92, "Sirius": 378.9}
-# The parallax a shared system velocity rests on, where it differs from the position's: Sirius's common motion is computed from
-# Sirius A's Hipparcos astrometry (reviewed-constellation-motion.json).
-SYSTEM_VELOCITY_PARALLAX = {"Sirius": 379.21}
 # Hipparcos parallaxes that describe the system (an unresolved pair, or the primary of a wide one).
 SYSTEM_HIP = {"Kruger 60": "110893", "Sirius": "32349", "61 Cyg": "104217", "70 Oph": "88601", "Ross 614": "30920"}
 # Reviewed systems for the nearest_stars_dynamics refresh: our records and their DR4 sources. Records without a Gaia DR3 ID of
@@ -400,8 +397,6 @@ def nearest_star_results(known, nearest, hipparcos, aliases, paired, earlier):
                 "replaces": {"parallaxMas": item["current"]["parallaxMas"], "parallaxErrorMas": item["current"]["parallaxErrorMas"], "astrometryRef": item["current"]["ref"]}}
             if name in SYSTEM_POSITION_PARALLAX:
                 entry["positionParallaxMas"] = SYSTEM_POSITION_PARALLAX[name]
-            if name in SYSTEM_VELOCITY_PARALLAX:
-                entry["velocityParallaxMas"] = SYSTEM_VELOCITY_PARALLAX[name]
             if name in REVIEWS:
                 entry["review"] = REVIEWS[name]
             if len(members) > 1 and SHARED_VELOCITY.intersection(members):

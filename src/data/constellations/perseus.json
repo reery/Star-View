@@ -70,19 +70,19 @@
       "magnitude_v": 3.77,
       "bayer": "η",
       "object": {
-        "x_pc": -230.510814848,
-        "y_pc": 199.358485506,
-        "z_pc": -16.911716528,
-        "vx_kms": -17.896867,
-        "vy_kms": -24.013811,
-        "vz_kms": -6.942306,
+        "x_pc": -219.785484338,
+        "y_pc": 190.082627242,
+        "z_pc": -16.124839134,
+        "vx_kms": -17.001465,
+        "vy_kms": -22.950699,
+        "vz_kms": -6.614692,
         "temperature_k": 4037.0,
         "mass_solar": null,
         "luminosity_solar": 6585.636452530467,
         "radius_solar": 165.895277,
         "metallicity_dex": 0.09,
         "age_gyr": null,
-        "absolute_mag": -3.633133,
+        "absolute_mag": -3.529672,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-13268",
@@ -90,15 +90,15 @@
         "constellation": "Perseus",
         "spectral_type": "K3-Ib-IIa",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 13268; Stellarium Per). SIMBAD identity * eta Per; SIMBAD compiled Johnson V=3.79; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 1998A&A...338..623M).",
+        "notes": "Western constellation line-figure star (HIP 13268; Stellarium Per). SIMBAD identity * eta Per; SIMBAD compiled Johnson V=3.79; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 1998A&A...338..623M).",
         "designations": [
           "HIP 13268"
         ],
         "raw_astrometry": {
           "ra_deg": 42.67420822277708,
           "dec_deg": 55.895494367171665,
-          "parallax_mas": 3.2657,
-          "parallax_error_mas": 0.1873,
+          "parallax_mas": 3.4361,
+          "parallax_error_mas": 0.0576,
           "pm_ra_cosdec_masyr": 16.346,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -13.518,
@@ -106,7 +106,7 @@
           "radial_velocity_kms": -1.784,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 454491381981202944 (all_source_astrometry; corrected by tentative_parallax_bias -0.0588 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "stellar_observations": {
@@ -543,8 +543,8 @@
         "vz_kms": -10.063644,
         "temperature_k": 35900.0,
         "mass_solar": null,
-        "luminosity_solar": null,
-        "radius_solar": null,
+        "luminosity_solar": 143000.0,
+        "radius_solar": 9.79,
         "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -4.044286,
@@ -555,7 +555,7 @@
         "constellation": "Perseus",
         "spectral_type": "O7.5III(n)((f))",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 18614; Stellarium Per). SIMBAD identity * ksi Per; SIMBAD compiled Johnson V=4.06; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2022A&A...665A.150H, HD 24912, J/A+A/665/A150/tablef1, 35900 K. Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+        "notes": "Western constellation line-figure star (HIP 18614; Stellarium Per). SIMBAD identity * ksi Per; SIMBAD compiled Johnson V=4.06; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2022A&A...665A.150H, HD 24912, J/A+A/665/A150/tablef1, 35900 K. Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar. Radius 9.79 +/- 0.72 from the CHARA angular diameter of 0.218 +/- 0.016 mas (Gordon et al. 2018, 2018ApJ...869...37G) at 417.69 pc; luminosity derived from radius and temperature. The old broadband SED fit is rejected.",
         "designations": [
           "HIP 18614"
         ],
@@ -1606,7 +1606,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "7772845c7a03be2a16e884b8d30a025aa6143ff606723b6e508f4d3c2479db34"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

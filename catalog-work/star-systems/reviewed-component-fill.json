@@ -128,7 +128,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 00454156-4733310, Ks = 9.029, M_Ks = 8.15 at the adopted distance"
+     "section": "2MASS 00454156-4733310, Ks = 9.029, M_Ks = 8.14 at the adopted distance"
     },
     "radius_solar": {
      "value": 0.199,
@@ -137,7 +137,7 @@
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
-     "section": "2MASS 00454156-4733310, Ks = 9.029, M_Ks = 8.15 at the adopted distance"
+     "section": "2MASS 00454156-4733310, Ks = 9.029, M_Ks = 8.14 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -155,7 +155,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.70"
+     "section": "Mean dwarf sequence at M_V = 12.69"
     },
     "radius_solar": {
      "value": 0.27,
@@ -165,7 +165,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.70"
+     "section": "Mean dwarf sequence at M_V = 12.69"
     },
     "mass_solar": {
      "value": 0.23,
@@ -175,7 +175,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.70"
+     "section": "Mean dwarf sequence at M_V = 12.69"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -338,18 +338,18 @@
    "gaiaDr3Id": "2478001486169801216",
    "fields": {
     "mass_solar": {
-     "value": 0.294,
+     "value": 0.295,
      "source": "Mann relation",
-     "uncertainty": 0.0065,
+     "uncertainty": 0.0066,
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
      "section": "2MASS 01365516-0647379, Ks = 8.862, M_Ks = 6.96 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.315,
+     "value": 0.316,
      "source": "Mann relation",
-     "uncertainty": 0.0094,
+     "uncertainty": 0.0095,
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
@@ -399,7 +399,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 01374027-6427022, Ks = 9.844, M_Ks = 8.10 at the adopted distance"
+     "section": "2MASS 01374027-6427022, Ks = 9.844, M_Ks = 8.09 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -411,7 +411,7 @@
    "gaiaDr3Id": "4955395178633330432",
    "fields": {
     "mass_solar": {
-     "value": 0.492,
+     "value": 0.491,
      "source": "Mann relation",
      "uncertainty": 0.01,
      "status": "empirical-relation",
@@ -679,16 +679,16 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 03114240-1537183, Ks = 10.558, M_Ks = 8.71 at the adopted distance"
+     "section": "2MASS 03114240-1537183, Ks = 10.558, M_Ks = 8.70 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.16,
+     "value": 0.161,
      "source": "Mann relation",
      "uncertainty": 0.0048,
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
-     "section": "2MASS 03114240-1537183, Ks = 10.558, M_Ks = 8.71 at the adopted distance"
+     "section": "2MASS 03114240-1537183, Ks = 10.558, M_Ks = 8.70 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -820,13 +820,13 @@
    "gaiaDr3Id": "235263503724564608",
    "fields": {
     "mass_solar": {
-     "value": 0.237,
+     "value": 0.238,
      "source": "Mann relation",
      "uncertainty": 0.0054,
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 03263459+3929072, Ks = 8.835, M_Ks = 7.42 at the adopted distance"
+     "section": "2MASS 03263459+3929072, Ks = 8.835, M_Ks = 7.41 at the adopted distance"
     },
     "radius_solar": {
      "value": 0.265,
@@ -835,7 +835,7 @@
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
-     "section": "2MASS 03263459+3929072, Ks = 8.835, M_Ks = 7.42 at the adopted distance"
+     "section": "2MASS 03263459+3929072, Ks = 8.835, M_Ks = 7.41 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -1238,7 +1238,7 @@
      "section": "2MASS 05341507+1019091, Ks = 8.425, M_Ks = 6.70 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.348,
+     "value": 0.347,
      "source": "Mann relation",
      "uncertainty": 0.014,
      "status": "empirical-relation",
@@ -1371,7 +1371,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 06011889-6047092, Ks = 8.759, M_Ks = 7.22 at the adopted distance"
+     "section": "2MASS 06011889-6047092, Ks = 8.759, M_Ks = 7.23 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -1439,7 +1439,7 @@
    "gaiaDr3Id": "3369198846380425344",
    "fields": {
     "mass_solar": {
-     "value": 0.469,
+     "value": 0.47,
      "source": "Mann relation",
      "uncertainty": 0.01,
      "status": "empirical-relation",
@@ -1465,12 +1465,12 @@
    "component": "A",
    "fields": {
     "metallicity_dex": {
-     "value": -0.128,
+     "value": 0.012,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "2020AJ....160...83S; 2021MNRAS.506..150B; 2022AJ....163..152S; 2022ApJS..259...35A",
+     "reference": "2021MNRAS.506..150B; 2022ApJS..259...35A",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407596666",
-     "section": "SIMBAD PM J06353-5737: median of 4 published spectroscopic measurements",
+     "section": "SIMBAD PM J06353-5737: median of 2 published spectroscopic measurements",
      "quantity": "[Fe/H]"
     }
    },
@@ -1609,13 +1609,13 @@
    "gaiaDr3Id": "2949559723859043456",
    "fields": {
     "mass_solar": {
-     "value": 0.245,
+     "value": 0.246,
      "source": "Mann relation",
-     "uncertainty": 0.0055,
+     "uncertainty": 0.0056,
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 06582939-1259414, Ks = 9.097, M_Ks = 7.35 at the adopted distance"
+     "section": "2MASS 06582939-1259414, Ks = 9.097, M_Ks = 7.34 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -1753,26 +1753,6 @@
    },
    "note": "Blank fields filled from Gaia DR4, Gaia DR4 model mass (2026-12-10)."
   },
-  "cns5-1935": {
-   "expectedName": "212 Pup",
-   "systemId": "cns5-gj-292",
-   "component": "A",
-   "gaiaDr3Id": "5593584059914156800",
-   "fields": {
-    "mass_solar": {
-     "value": 1.21,
-     "source": "Gaia DR4 model mass",
-     "uncertainty": 0.047,
-     "modelled": true,
-     "status": "model-derived",
-     "reference": "Gaia DR4 FLAME with GSP-Phot inputs",
-     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_flame.html",
-     "scope": "Read from stellar-evolution models that match Gaia's colors and luminosity.",
-     "section": "Gaia DR4 5593584059914156800, mass_flame"
-    }
-   },
-   "note": "Blank fields filled from Gaia DR4 model mass (2026-12-10)."
-  },
   "cns5-1951": {
    "expectedName": "L 601-78 A",
    "systemId": "l-601-78",
@@ -1786,7 +1766,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.00"
+     "section": "Mean dwarf sequence at M_V = 12.99"
     },
     "radius_solar": {
      "value": 0.25,
@@ -1796,7 +1776,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.00"
+     "section": "Mean dwarf sequence at M_V = 12.99"
     },
     "mass_solar": {
      "value": 0.21,
@@ -1806,7 +1786,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.00"
+     "section": "Mean dwarf sequence at M_V = 12.99"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -1998,13 +1978,13 @@
    "gaiaDr3Id": "583257319006770176",
    "fields": {
     "mass_solar": {
-     "value": 0.391,
+     "value": 0.392,
      "source": "Mann relation",
      "uncertainty": 0.0087,
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 09005033+0514293, Ks = 8.032, M_Ks = 6.31 at the adopted distance"
+     "section": "2MASS 09005033+0514293, Ks = 8.032, M_Ks = 6.30 at the adopted distance"
     },
     "radius_solar": {
      "value": 0.4,
@@ -2013,7 +1993,7 @@
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
-     "section": "2MASS 09005033+0514293, Ks = 8.032, M_Ks = 6.31 at the adopted distance"
+     "section": "2MASS 09005033+0514293, Ks = 8.032, M_Ks = 6.30 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -2053,7 +2033,7 @@
     "radius_solar": {
      "value": 0.147,
      "source": "Mann relation",
-     "uncertainty": 0.0043,
+     "uncertainty": 0.0044,
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
@@ -2407,7 +2387,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 10222461-6010377, Ks = 6.848, M_Ks = 5.11 at the adopted distance"
+     "section": "2MASS 10222461-6010377, Ks = 6.848, M_Ks = 5.12 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -2428,9 +2408,9 @@
      "section": "2MASS 10222501-6010293, Ks = 7.901, M_Ks = 6.17 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.42,
+     "value": 0.419,
      "source": "Mann relation",
-     "uncertainty": 0.013,
+     "uncertainty": 0.012,
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
@@ -2527,7 +2507,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 10311162+8233321, Ks = 8.879, M_Ks = 7.11 at the adopted distance"
+     "section": "2MASS 10311162+8233321, Ks = 8.879, M_Ks = 7.10 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -2680,7 +2660,7 @@
    "gaiaDr3Id": "3558078971047964800",
    "fields": {
     "radius_solar": {
-     "value": 0.648,
+     "value": 0.649,
      "source": "Mann relation",
      "uncertainty": 0.02,
      "status": "empirical-relation",
@@ -2928,20 +2908,20 @@
      "section": "SIMBAD * gam Vir, spectral type quality C"
     },
     "temperature_k": {
-     "value": 6941.0,
+     "value": 6922.0,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+     "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-     "section": "SIMBAD * gam Vir: median of 18 published spectroscopic measurements"
+     "section": "SIMBAD * gam Vir: median of 17 published spectroscopic measurements"
     },
     "metallicity_dex": {
-     "value": -0.08,
+     "value": -0.07,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+     "reference": "1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-     "section": "SIMBAD * gam Vir: median of 15 published spectroscopic measurements",
+     "section": "SIMBAD * gam Vir: median of 11 published spectroscopic measurements",
      "quantity": "[Fe/H]"
     },
     "apparent_mag": {
@@ -3134,13 +3114,13 @@
    "gaiaDr3Id": "1473166433840437888",
    "fields": {
     "mass_solar": {
-     "value": 0.312,
+     "value": 0.308,
      "source": "Mann relation",
-     "uncertainty": 0.0069,
+     "uncertainty": 0.0068,
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 13193466+3506258, Ks = 7.518, M_Ks = 6.83 at the adopted distance"
+     "section": "2MASS 13193466+3506258, Ks = 7.518, M_Ks = 6.86 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -3289,7 +3269,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 14132953-4431546, Ks = 9.414, M_Ks = 7.80 at the adopted distance"
+     "section": "2MASS 14132953-4431546, Ks = 9.414, M_Ks = 7.81 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -3439,7 +3419,7 @@
    "gaiaDr3Id": "3642410791343099008",
    "fields": {
     "mass_solar": {
-     "value": 0.176,
+     "value": 0.177,
      "source": "Mann relation",
      "uncertainty": 0.004,
      "status": "empirical-relation",
@@ -3448,7 +3428,7 @@
      "section": "2MASS 14193585-0509080, Ks = 9.592, M_Ks = 8.04 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.207,
+     "value": 0.208,
      "source": "Mann relation",
      "uncertainty": 0.0063,
      "status": "empirical-relation",
@@ -3636,7 +3616,7 @@
    "gaiaDr3Id": "6232094063001925504",
    "fields": {
     "mass_solar": {
-     "value": 0.253,
+     "value": 0.252,
      "source": "Mann relation",
      "uncertainty": 0.0058,
      "status": "empirical-relation",
@@ -3654,7 +3634,7 @@
    "gaiaDr3Id": "6232094067297707392",
    "fields": {
     "mass_solar": {
-     "value": 0.345,
+     "value": 0.344,
      "source": "Mann relation",
      "uncertainty": 0.0076,
      "status": "empirical-relation",
@@ -3719,7 +3699,7 @@
      "section": "2MASS 15120816-3941593, Ks = 7.402, M_Ks = 5.54 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.517,
+     "value": 0.518,
      "source": "Mann relation",
      "uncertainty": 0.015,
      "status": "empirical-relation",
@@ -4059,23 +4039,6 @@
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
   },
-  "cns5-4152": {
-   "expectedName": "HD 153557B",
-   "systemId": "cns5-gj-649.1",
-   "component": "B",
-   "fields": {
-    "metallicity_dex": {
-     "value": 0.379,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2018A&A...615A...6P; 2018MNRAS.475.1960F",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%40385642",
-     "section": "SIMBAD HD 153557B: median of 2 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "cns5-4158": {
    "expectedName": "HD 153026A",
    "systemId": "cns5-gj-646",
@@ -4106,7 +4069,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 16585612-5311430, Ks = 9.560, M_Ks = 7.78 at the adopted distance"
+     "section": "2MASS 16585612-5311430, Ks = 9.560, M_Ks = 7.79 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -4642,7 +4605,7 @@
    "gaiaDr3Id": "4038724053950164096",
    "fields": {
     "mass_solar": {
-     "value": 0.296,
+     "value": 0.297,
      "source": "Mann relation",
      "uncertainty": 0.0064,
      "status": "empirical-relation",
@@ -4787,23 +4750,6 @@
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
   },
-  "cns5-4641": {
-   "expectedName": "CD-33 13497",
-   "systemId": "cns5-gj-12716",
-   "component": "A",
-   "fields": {
-    "metallicity_dex": {
-     "value": 0.1,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2014MNRAS.443.2561G; 2021MNRAS.508.5148C",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402372174",
-     "section": "SIMBAD CD-33 13497: median of 2 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "cns5-4656": {
    "expectedName": "PM J18453-3253",
    "systemId": "cns5-gj-12729",
@@ -4889,7 +4835,7 @@
      "section": "2MASS 18565922-4011415, Ks = 9.729, M_Ks = 7.86 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.223,
+     "value": 0.222,
      "source": "Mann relation",
      "uncertainty": 0.0066,
      "status": "empirical-relation",
@@ -4942,23 +4888,6 @@
     }
    },
    "note": "Blank fields filled from Gaia DR4 V, SIMBAD component (2026-12-10)."
-  },
-  "cns5-4772": {
-   "expectedName": "Ross 733",
-   "systemId": "cns5-gj-9652",
-   "component": "A",
-   "fields": {
-    "metallicity_dex": {
-     "value": -0.031,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2014MNRAS.443.2561G; 2018AJ....155...38G; 2020AJ....160..120J; 2022AJ....163..152S",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402770016",
-     "section": "SIMBAD Ross  733: median of 4 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
   },
   "cns5-4814": {
    "expectedName": "HD 182488 A",
@@ -5099,7 +5028,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 20004297+2242342, Ks = 9.323, M_Ks = 7.85 at the adopted distance"
+     "section": "2MASS 20004297+2242342, Ks = 9.323, M_Ks = 7.84 at the adopted distance"
     }
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
@@ -5311,7 +5240,7 @@
    "gaiaDr3Id": "2688566793341935616",
    "fields": {
     "mass_solar": {
-     "value": 0.179,
+     "value": 0.18,
      "source": "Mann relation",
      "uncertainty": 0.0042,
      "status": "empirical-relation",
@@ -5320,7 +5249,7 @@
      "section": "2MASS 21334914+0147012, Ks = 9.140, M_Ks = 8.00 at the adopted distance"
     },
     "radius_solar": {
-     "value": 0.21,
+     "value": 0.211,
      "source": "Mann relation",
      "uncertainty": 0.0064,
      "status": "empirical-relation",
@@ -5501,7 +5430,7 @@
    "gaiaDr3Id": "6408551802221816576",
    "fields": {
     "mass_solar": {
-     "value": 0.259,
+     "value": 0.26,
      "source": "Mann relation",
      "uncertainty": 0.006,
      "status": "empirical-relation",
@@ -5570,12 +5499,12 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 3648.0,
+     "value": 3030.0,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "2013AJ....146..134K; 2014ApJ...792...37M; 2018MNRAS.475.1960F; 2020AJ....160...83S",
+     "reference": "2014ApJ...792...37M; 2018MNRAS.475.1960F",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401206547",
-     "section": "SIMBAD V* TX PsA: median of 4 published spectroscopic measurements"
+     "section": "SIMBAD V* TX PsA: median of 2 published spectroscopic measurements"
     }
    },
    "note": "Blank fields filled from SIMBAD component (2026-12-10)."
@@ -5631,7 +5560,7 @@
      "status": "empirical-relation",
      "reference": "2019ApJ...871...63M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2019ApJ...871...63M/abstract",
-     "section": "2MASS 23071981-0415254, Ks = 8.084, M_Ks = 6.47 at the adopted distance"
+     "section": "2MASS 23071981-0415254, Ks = 8.084, M_Ks = 6.46 at the adopted distance"
     },
     "radius_solar": {
      "value": 0.378,
@@ -5640,7 +5569,7 @@
      "status": "empirical-relation",
      "reference": "2015ApJ...804...64M",
      "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2015ApJ...804...64M/abstract",
-     "section": "2MASS 23071981-0415254, Ks = 8.084, M_Ks = 6.47 at the adopted distance"
+     "section": "2MASS 23071981-0415254, Ks = 8.084, M_Ks = 6.46 at the adopted distance"
     },
     "temperature_k": {
      "value": 3334.0,
@@ -7015,17 +6944,17 @@
      "value": 4830.0,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+     "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-     "section": "SIMBAD * del Boo: median of 32 published spectroscopic measurements"
+     "section": "SIMBAD * del Boo: median of 31 published spectroscopic measurements"
     },
     "metallicity_dex": {
-     "value": -0.39,
+     "value": -0.385,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+     "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-     "section": "SIMBAD * del Boo: median of 27 published spectroscopic measurements",
+     "section": "SIMBAD * del Boo: median of 26 published spectroscopic measurements",
      "quantity": "[Fe/H]"
     },
     "apparent_mag": {
@@ -7660,7 +7589,7 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 3330.0,
+     "value": 3340.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
@@ -7736,14 +7665,14 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 3170.0,
+     "value": 3160.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.04"
+     "section": "Mean dwarf sequence at M_V = 13.05"
     },
     "radius_solar": {
      "value": 0.25,
@@ -7753,7 +7682,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.04"
+     "section": "Mean dwarf sequence at M_V = 13.05"
     },
     "mass_solar": {
      "value": 0.21,
@@ -7763,7 +7692,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.04"
+     "section": "Mean dwarf sequence at M_V = 13.05"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -7912,7 +7841,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 6.53"
+     "section": "Mean dwarf sequence at M_V = 6.52"
     },
     "radius_solar": {
      "value": 0.75,
@@ -7922,7 +7851,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 6.53"
+     "section": "Mean dwarf sequence at M_V = 6.52"
     },
     "mass_solar": {
      "value": 0.78,
@@ -7932,7 +7861,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 6.53"
+     "section": "Mean dwarf sequence at M_V = 6.52"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -8019,14 +7948,14 @@
    "component": "Bb",
    "fields": {
     "temperature_k": {
-     "value": 5290.0,
+     "value": 5300.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.74"
+     "section": "Mean dwarf sequence at M_V = 5.72"
     },
     "radius_solar": {
      "value": 0.82,
@@ -8036,17 +7965,17 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.74"
+     "section": "Mean dwarf sequence at M_V = 5.72"
     },
     "mass_solar": {
-     "value": 0.88,
+     "value": 0.89,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.74"
+     "section": "Mean dwarf sequence at M_V = 5.72"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -8305,7 +8234,7 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 3360.0,
+     "value": 3370.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
@@ -8978,7 +8907,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 15.14"
+     "section": "Mean dwarf sequence at M_V = 15.12"
     },
     "radius_solar": {
      "value": 0.16,
@@ -8988,7 +8917,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 15.14"
+     "section": "Mean dwarf sequence at M_V = 15.12"
     },
     "mass_solar": {
      "value": 0.13,
@@ -8998,7 +8927,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 15.14"
+     "section": "Mean dwarf sequence at M_V = 15.12"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -9130,7 +9059,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.48"
+     "section": "Mean dwarf sequence at M_V = 4.47"
     },
     "radius_solar": {
      "value": 1.1,
@@ -9140,7 +9069,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.48"
+     "section": "Mean dwarf sequence at M_V = 4.47"
     },
     "mass_solar": {
      "value": 1.1,
@@ -9150,7 +9079,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.48"
+     "section": "Mean dwarf sequence at M_V = 4.47"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -9168,7 +9097,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.65"
+     "section": "Mean dwarf sequence at M_V = 7.64"
     },
     "radius_solar": {
      "value": 0.67,
@@ -9178,7 +9107,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.65"
+     "section": "Mean dwarf sequence at M_V = 7.64"
     },
     "mass_solar": {
      "value": 0.69,
@@ -9188,7 +9117,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.65"
+     "section": "Mean dwarf sequence at M_V = 7.64"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -9746,24 +9675,24 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 4240.0,
+     "value": 4230.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.80"
+     "section": "Mean dwarf sequence at M_V = 7.82"
     },
     "radius_solar": {
-     "value": 0.66,
+     "value": 0.65,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.80"
+     "section": "Mean dwarf sequence at M_V = 7.82"
     },
     "mass_solar": {
      "value": 0.67,
@@ -9773,7 +9702,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.80"
+     "section": "Mean dwarf sequence at M_V = 7.82"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -9936,7 +9865,7 @@
    "component": "C",
    "fields": {
     "temperature_k": {
-     "value": 2930.0,
+     "value": 2920.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
@@ -10379,7 +10308,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.67"
+     "section": "Mean dwarf sequence at M_V = 5.66"
     },
     "radius_solar": {
      "value": 0.83,
@@ -10389,7 +10318,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.67"
+     "section": "Mean dwarf sequence at M_V = 5.66"
     },
     "mass_solar": {
      "value": 0.89,
@@ -10399,7 +10328,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.67"
+     "section": "Mean dwarf sequence at M_V = 5.66"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -10417,7 +10346,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 9.02"
+     "section": "Mean dwarf sequence at M_V = 9.01"
     },
     "radius_solar": {
      "value": 0.56,
@@ -10427,7 +10356,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 9.02"
+     "section": "Mean dwarf sequence at M_V = 9.01"
     },
     "mass_solar": {
      "value": 0.55,
@@ -10437,7 +10366,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 9.02"
+     "section": "Mean dwarf sequence at M_V = 9.01"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -10714,14 +10643,14 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 4480.0,
+     "value": 4470.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.21"
+     "section": "Mean dwarf sequence at M_V = 7.23"
     },
     "radius_solar": {
      "value": 0.7,
@@ -10731,7 +10660,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.21"
+     "section": "Mean dwarf sequence at M_V = 7.23"
     },
     "mass_solar": {
      "value": 0.71,
@@ -10741,7 +10670,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.21"
+     "section": "Mean dwarf sequence at M_V = 7.23"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -10759,7 +10688,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.25"
+     "section": "Mean dwarf sequence at M_V = 8.27"
     },
     "radius_solar": {
      "value": 0.62,
@@ -10769,7 +10698,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.25"
+     "section": "Mean dwarf sequence at M_V = 8.27"
     },
     "mass_solar": {
      "value": 0.63,
@@ -10779,7 +10708,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.25"
+     "section": "Mean dwarf sequence at M_V = 8.27"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -10886,7 +10815,7 @@
      "section": "Mean dwarf sequence at M_V = 7.23"
     },
     "mass_solar": {
-     "value": 0.71,
+     "value": 0.7,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
@@ -12276,7 +12205,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.34"
+     "section": "Mean dwarf sequence at M_V = 5.35"
     },
     "radius_solar": {
      "value": 0.9,
@@ -12286,7 +12215,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.34"
+     "section": "Mean dwarf sequence at M_V = 5.35"
     },
     "mass_solar": {
      "value": 0.93,
@@ -12296,7 +12225,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 5.34"
+     "section": "Mean dwarf sequence at M_V = 5.35"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -12542,17 +12471,17 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.59"
+     "section": "Mean dwarf sequence at M_V = 12.58"
     },
     "radius_solar": {
-     "value": 0.27,
+     "value": 0.28,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.59"
+     "section": "Mean dwarf sequence at M_V = 12.58"
     },
     "mass_solar": {
      "value": 0.23,
@@ -12562,7 +12491,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.59"
+     "section": "Mean dwarf sequence at M_V = 12.58"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -12580,7 +12509,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.82"
+     "section": "Mean dwarf sequence at M_V = 12.81"
     },
     "radius_solar": {
      "value": 0.26,
@@ -12590,7 +12519,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.82"
+     "section": "Mean dwarf sequence at M_V = 12.81"
     },
     "mass_solar": {
      "value": 0.22,
@@ -12600,7 +12529,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.82"
+     "section": "Mean dwarf sequence at M_V = 12.81"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -12628,14 +12557,14 @@
    "component": "Ca",
    "fields": {
     "temperature_k": {
-     "value": 3320.0,
+     "value": 3330.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.77"
+     "section": "Mean dwarf sequence at M_V = 11.76"
     },
     "radius_solar": {
      "value": 0.32,
@@ -12645,7 +12574,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.77"
+     "section": "Mean dwarf sequence at M_V = 11.76"
     },
     "mass_solar": {
      "value": 0.3,
@@ -12655,7 +12584,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.77"
+     "section": "Mean dwarf sequence at M_V = 11.76"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -12673,7 +12602,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.80"
+     "section": "Mean dwarf sequence at M_V = 11.79"
     },
     "radius_solar": {
      "value": 0.32,
@@ -12683,7 +12612,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.80"
+     "section": "Mean dwarf sequence at M_V = 11.79"
     },
     "mass_solar": {
      "value": 0.3,
@@ -12693,7 +12622,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.80"
+     "section": "Mean dwarf sequence at M_V = 11.79"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -13143,23 +13072,6 @@
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
   },
-  "msc-14450+2704-b": {
-   "expectedName": "Izar B",
-   "systemId": "msc-14450+2704",
-   "component": "B",
-   "fields": {
-    "metallicity_dex": {
-     "value": 0.05,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2020A&A...633A..34C",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402285300",
-     "section": "SIMBAD * eps Boo B: median of 1 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "msc-14462-2111-b": {
    "expectedName": "HD 129980 B",
    "systemId": "msc-14462-2111",
@@ -13432,14 +13344,14 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 5810.0,
+     "value": 5800.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.72"
+     "section": "Mean dwarf sequence at M_V = 4.73"
     },
     "radius_solar": {
      "value": 1.0,
@@ -13449,7 +13361,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.72"
+     "section": "Mean dwarf sequence at M_V = 4.73"
     },
     "mass_solar": {
      "value": 1.0,
@@ -13459,7 +13371,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.72"
+     "section": "Mean dwarf sequence at M_V = 4.73"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -13477,7 +13389,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.71"
+     "section": "Mean dwarf sequence at M_V = 13.72"
     },
     "radius_solar": {
      "value": 0.21,
@@ -13487,7 +13399,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.71"
+     "section": "Mean dwarf sequence at M_V = 13.72"
     },
     "mass_solar": {
      "value": 0.18,
@@ -13497,7 +13409,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 13.71"
+     "section": "Mean dwarf sequence at M_V = 13.72"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -13584,14 +13496,14 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 4400.0,
+     "value": 4380.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.39"
+     "section": "Mean dwarf sequence at M_V = 7.42"
     },
     "radius_solar": {
      "value": 0.69,
@@ -13601,7 +13513,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.39"
+     "section": "Mean dwarf sequence at M_V = 7.42"
     },
     "mass_solar": {
      "value": 0.7,
@@ -13611,7 +13523,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.39"
+     "section": "Mean dwarf sequence at M_V = 7.42"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -13705,7 +13617,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.82"
+     "section": "Mean dwarf sequence at M_V = 7.83"
     },
     "radius_solar": {
      "value": 0.65,
@@ -13715,7 +13627,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.82"
+     "section": "Mean dwarf sequence at M_V = 7.83"
     },
     "mass_solar": {
      "value": 0.67,
@@ -13725,7 +13637,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.82"
+     "section": "Mean dwarf sequence at M_V = 7.83"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -13743,7 +13655,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.92"
+     "section": "Mean dwarf sequence at M_V = 7.93"
     },
     "radius_solar": {
      "value": 0.65,
@@ -13753,7 +13665,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.92"
+     "section": "Mean dwarf sequence at M_V = 7.93"
     },
     "mass_solar": {
      "value": 0.66,
@@ -13763,7 +13675,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.92"
+     "section": "Mean dwarf sequence at M_V = 7.93"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -14186,7 +14098,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 6.00"
+     "section": "Mean dwarf sequence at M_V = 6.01"
     },
     "radius_solar": {
      "value": 0.79,
@@ -14196,7 +14108,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 6.00"
+     "section": "Mean dwarf sequence at M_V = 6.01"
     },
     "mass_solar": {
      "value": 0.84,
@@ -14206,7 +14118,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 6.00"
+     "section": "Mean dwarf sequence at M_V = 6.01"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -14597,14 +14509,14 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 3360.0,
+     "value": 3370.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.53"
+     "section": "Mean dwarf sequence at M_V = 11.48"
     },
     "radius_solar": {
      "value": 0.34,
@@ -14614,7 +14526,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.53"
+     "section": "Mean dwarf sequence at M_V = 11.48"
     },
     "mass_solar": {
      "value": 0.33,
@@ -14624,7 +14536,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 11.53"
+     "section": "Mean dwarf sequence at M_V = 11.48"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -14787,7 +14699,7 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 4440.0,
+     "value": 4450.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
@@ -15609,7 +15521,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.91"
+     "section": "Mean dwarf sequence at M_V = 7.92"
     },
     "radius_solar": {
      "value": 0.65,
@@ -15619,7 +15531,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.91"
+     "section": "Mean dwarf sequence at M_V = 7.92"
     },
     "mass_solar": {
      "value": 0.66,
@@ -15629,7 +15541,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 7.91"
+     "section": "Mean dwarf sequence at M_V = 7.92"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -15647,7 +15559,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.13"
+     "section": "Mean dwarf sequence at M_V = 12.14"
     },
     "radius_solar": {
      "value": 0.3,
@@ -15657,7 +15569,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.13"
+     "section": "Mean dwarf sequence at M_V = 12.14"
     },
     "mass_solar": {
      "value": 0.27,
@@ -15667,7 +15579,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.13"
+     "section": "Mean dwarf sequence at M_V = 12.14"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -15982,14 +15894,14 @@
    "component": "C",
    "fields": {
     "temperature_k": {
-     "value": 6090.0,
+     "value": 6080.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.19"
+     "section": "Mean dwarf sequence at M_V = 4.20"
     },
     "radius_solar": {
      "value": 1.2,
@@ -15999,7 +15911,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.19"
+     "section": "Mean dwarf sequence at M_V = 4.20"
     },
     "mass_solar": {
      "value": 1.1,
@@ -16009,7 +15921,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.19"
+     "section": "Mean dwarf sequence at M_V = 4.20"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -16204,7 +16116,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.20"
+     "section": "Mean dwarf sequence at M_V = 12.22"
     },
     "radius_solar": {
      "value": 0.29,
@@ -16214,7 +16126,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.20"
+     "section": "Mean dwarf sequence at M_V = 12.22"
     },
     "mass_solar": {
      "value": 0.26,
@@ -16224,7 +16136,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 12.20"
+     "section": "Mean dwarf sequence at M_V = 12.22"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -16395,7 +16307,7 @@
      "section": "Mean dwarf sequence at M_V = 10.23"
     },
     "radius_solar": {
-     "value": 0.44,
+     "value": 0.45,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
@@ -16506,7 +16418,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.59"
+     "section": "Mean dwarf sequence at M_V = 8.58"
     },
     "radius_solar": {
      "value": 0.61,
@@ -16516,7 +16428,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.59"
+     "section": "Mean dwarf sequence at M_V = 8.58"
     },
     "mass_solar": {
      "value": 0.59,
@@ -16526,7 +16438,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.59"
+     "section": "Mean dwarf sequence at M_V = 8.58"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -16537,14 +16449,14 @@
    "component": "Bb",
    "fields": {
     "temperature_k": {
-     "value": 3850.0,
+     "value": 3860.0,
      "source": "Main-sequence estimate",
      "modelled": true,
      "status": "model-derived",
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.79"
+     "section": "Mean dwarf sequence at M_V = 8.78"
     },
     "radius_solar": {
      "value": 0.59,
@@ -16554,7 +16466,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.79"
+     "section": "Mean dwarf sequence at M_V = 8.78"
     },
     "mass_solar": {
      "value": 0.57,
@@ -16564,7 +16476,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 8.79"
+     "section": "Mean dwarf sequence at M_V = 8.78"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -17335,23 +17247,6 @@
    },
    "note": "Blank fields filled from Gaia DR4, Gaia DR4 model mass (2026-12-10)."
   },
-  "orb6-19482+7016-a-b-b": {
-   "expectedName": "Tyl B",
-   "systemId": "orb6-19482+7016-a-b",
-   "component": "B",
-   "fields": {
-    "metallicity_dex": {
-     "value": -0.32,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2020ApJS..248...19T",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407026178",
-     "section": "SIMBAD * eps Dra B: median of 1 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "orb6-19598-0957-a-b-b": {
    "expectedName": "HD 189340 B",
    "systemId": "msc-19598-0957",
@@ -17403,7 +17298,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.49"
+     "section": "Mean dwarf sequence at M_V = 4.48"
     },
     "radius_solar": {
      "value": 1.1,
@@ -17413,7 +17308,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.49"
+     "section": "Mean dwarf sequence at M_V = 4.48"
     },
     "mass_solar": {
      "value": 1.1,
@@ -17423,7 +17318,7 @@
      "reference": "Pecaut & Mamajek 2013, table of 2022.04.16",
      "sourceUrl": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
      "scope": "Estimated from the star’s visual brightness, assuming an ordinary main-sequence star. A white dwarf or a close pair would not fit.",
-     "section": "Mean dwarf sequence at M_V = 4.49"
+     "section": "Mean dwarf sequence at M_V = 4.48"
     }
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
@@ -17717,7 +17612,7 @@
   {
    "source": "Gaia DR4 model mass",
    "field": "mass_solar",
-   "components": 79
+   "components": 78
   },
   {
    "source": "Gaia DR4 nss_masses",
@@ -17762,7 +17657,7 @@
   {
    "source": "SIMBAD component",
    "field": "metallicity_dex",
-   "components": 22
+   "components": 17
   },
   {
    "source": "SIMBAD component",
@@ -17822,7 +17717,7 @@
    "source": "Gaia DR4",
    "field": "metallicity_dex",
    "reason": "DR4 spectrum flags set",
-   "components": 24
+   "components": 31
   },
   {
    "source": "Gaia DR4",
@@ -17834,7 +17729,7 @@
    "source": "Gaia DR4",
    "field": "metallicity_dex",
    "reason": "bright neighbour in the spectrum window",
-   "components": 99
+   "components": 135
   },
   {
    "source": "Gaia DR4",
@@ -17846,7 +17741,7 @@
    "source": "Gaia DR4",
    "field": "metallicity_dex",
    "reason": "outside 4,000-7,000 K",
-   "components": 70
+   "components": 141
   },
   {
    "source": "Gaia DR4",
@@ -17960,7 +17855,7 @@
    "source": "Gaia DR4 model mass",
    "field": "mass_solar",
    "reason": "DR4 RUWE above 1.4",
-   "components": 65
+   "components": 64
   },
   {
    "source": "Gaia DR4 model mass",
@@ -17990,7 +17885,7 @@
    "source": "Gaia DR4 model mass",
    "field": "mass_solar",
    "reason": "light shared with a companion",
-   "components": 451
+   "components": 450
   },
   {
    "source": "Gaia DR4 model mass",
@@ -18152,7 +18047,7 @@
    "source": "Mann relation",
    "field": "mass_solar",
    "reason": "light shared with a companion",
-   "components": 28
+   "components": 27
   },
   {
    "source": "Mann relation",
@@ -18248,19 +18143,13 @@
    "source": "SIMBAD component",
    "field": "metallicity_dex",
    "reason": "SIMBAD object may be the whole system",
-   "components": 38
+   "components": 34
   },
   {
    "source": "SIMBAD component",
    "field": "metallicity_dex",
    "reason": "light shared with a companion",
    "components": 7
-  },
-  {
-   "source": "SIMBAD component",
-   "field": "metallicity_dex",
-   "reason": "retired by an earlier review",
-   "components": 4
   },
   {
    "source": "SIMBAD component",
@@ -18290,19 +18179,13 @@
    "source": "SIMBAD component",
    "field": "temperature_k",
    "reason": "SIMBAD object may be the whole system",
-   "components": 31
+   "components": 28
   },
   {
    "source": "SIMBAD component",
    "field": "temperature_k",
    "reason": "light shared with a companion",
    "components": 6
-  },
-  {
-   "source": "SIMBAD component",
-   "field": "temperature_k",
-   "reason": "retired by an earlier review",
-   "components": 4
   }
  ],
  "withheldPairs": [

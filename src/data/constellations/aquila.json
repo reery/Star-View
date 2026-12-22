@@ -64,19 +64,19 @@
       "magnitude_v": 2.99,
       "bayer": "ζ",
       "object": {
-        "x_pc": 17.838397933,
-        "y_pc": 19.032105085,
-        "z_pc": 1.47911807,
-        "vx_kms": -8.904436,
-        "vy_kms": -25.499165,
-        "vz_kms": -6.104964,
+        "x_pc": 17.420512416,
+        "y_pc": 18.58625557,
+        "z_pc": 1.444467984,
+        "vx_kms": -9.0957,
+        "vy_kms": -25.328435,
+        "vz_kms": -5.995104,
         "temperature_k": 9333.0,
         "mass_solar": null,
         "luminosity_solar": 34.98324499622822,
         "radius_solar": 2.290867652767773,
         "metallicity_dex": null,
         "age_gyr": 0.231,
-        "absolute_mag": 0.904557,
+        "absolute_mag": 0.956032,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-93747",
@@ -84,15 +84,15 @@
         "constellation": "Aquila",
         "spectral_type": "A0IV-Vnn",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 93747; Stellarium Aql). SIMBAD identity * zet Aql; SIMBAD compiled Johnson V=2.99; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "notes": "Western constellation line-figure star (HIP 93747; Stellarium Aql). SIMBAD identity * zet Aql; SIMBAD compiled Johnson V=2.99; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 93747"
         ],
         "raw_astrometry": {
           "ra_deg": 286.35253339791666,
           "dec_deg": 13.86347728111111,
-          "parallax_mas": 38.2329,
-          "parallax_error_mas": 0.3492,
+          "parallax_mas": 39.1928,
+          "parallax_error_mas": 0.1002,
           "pm_ra_cosdec_masyr": -6.575,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -95.909,
@@ -100,7 +100,7 @@
           "radial_velocity_kms": -25.0,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 4314399312979641728 (all_source_astrometry; corrected by tentative_parallax_bias -0.0474 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "stellar_observations": {
@@ -129,7 +129,7 @@
         "mass_solar": null,
         "luminosity_solar": 58.11151035390524,
         "radius_solar": 2.2387211385683394,
-        "metallicity_dex": 0.7472,
+        "metallicity_dex": null,
         "age_gyr": 0.195,
         "absolute_mag": 0.477488,
         "epoch": 2000.0,
@@ -138,8 +138,8 @@
         "name": "Lambda Aql",
         "constellation": "Aquila",
         "spectral_type": "B8.5V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 93805; Stellarium Aql). SIMBAD identity * lam Aql; SIMBAD compiled Johnson V=3.43; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 93805; Stellarium Aql). SIMBAD identity * lam Aql; SIMBAD compiled Johnson V=3.43; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 93805"
         ],
@@ -1308,7 +1308,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "7772845c7a03be2a16e884b8d30a025aa6143ff606723b6e508f4d3c2479db34"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -1,4 +1,4 @@
-import type { Star } from './catalog-model'
+import { STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
 
 export const TEMPERATURE_MIN_K = 2400
 export const TEMPERATURE_MAX_K = 30000
@@ -6,7 +6,7 @@ export const WIEN_NM_K = 2.897771955e6
 export const SOLAR_TEMPERATURE_K = 5772
 
 export function temperatureCardAvailable(star: Pick<Star, 'type' | 'temperature_k'>): boolean {
-  return ['star', 'white_dwarf', 'brown_dwarf', 'sub_brown_dwarf'].includes(star.type)
+  return STELLAR_OBJECT_TYPES.some((type) => type === star.type)
     && star.temperature_k !== null && Number.isFinite(star.temperature_k) && star.temperature_k > 0
 }
 

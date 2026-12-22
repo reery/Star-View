@@ -5,7 +5,7 @@ import { completeLoadedCompanions as completeCatalogCompanions, loadConstellatio
 import { constellationCharts } from './data/constellations'
 
 export interface SkyPosition { ra_deg: number; dec_deg: number }
-export interface ConstellationStar extends SkyPosition { hip: number; name: string; magnitude_v: number; bayer: string | null; object: Star }
+interface ConstellationStar extends SkyPosition { hip: number; name: string; magnitude_v: number; bayer: string | null; object: Star }
 export interface ConstellationChart {
   schemaVersion: number
   abbreviation: string

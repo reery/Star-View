@@ -96,7 +96,7 @@ export const TIPS: readonly Tip[] = [
     text: 'See the sky as it looks from {selected} in [Observer view].',
     step: {
       title: 'Observer view',
-      body: 'The camera stands on the selected object, and the stars shine as bright as they would from there. Its card zooms in with a [telescope] and rolls the view.',
+      body: 'The camera stands on the selected object, and the stars shine as bright as they would from there. Scroll or pinch to [zoom]; its card resets the zoom and rolls the view.',
       target: '#observer-view-controls', flyout: '#observer-view-controls',
     },
   },

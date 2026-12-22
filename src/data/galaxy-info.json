@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-18",
+  "reviewedAt": "2026-12-22",
   "articles": {
     "milky-way": {
       "name": "Milky Way",
@@ -1361,6 +1361,2020 @@
             "title": "Starbursting sculptor galaxy | ESO",
             "url": "https://www.eso.org/public/images/potw1017a/"
           }
+        }
+      ]
+    },
+    "ic-342": {
+      "name": "IC 342",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_342",
+      "introduction": "is the Hidden Galaxy, a large spiral seen almost face-on in Camelopardalis, about 11.3 million light-years away. It would be visible to the naked eye if the dust of the Milky Way did not stand in front of it.",
+      "image": {
+        "width": 600,
+        "height": 594,
+        "credit": "NOIRLab/NSF/AURA/T.A. Rector (NSF’s NOIRLab/University of Alaska Anchorage), H. Schweiker (WIYN and NSF’s NOIRLab). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Spiral Galaxy IC 342 (noao0703a) | NOIRLab",
+          "url": "https://commons.wikimedia.org/wiki/File:Spiral_Galaxy_IC_342_(noao0703a).jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ic-342.avif",
+        "alt": "A face-on spiral with a small yellow center and faint, open arms dotted with pink, behind many foreground stars.",
+        "caption": "NOIRLab/NSF/AURA/T.A. Rector · IC 342 behind the stars of the Milky Way"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hidden in plain sight",
+          "text": "IC 342 lies close to the plane of the Milky Way, where dust dims everything behind it. William Frederick Denning only found it in 1892. In 1935 Harlow Shapley measured it to be wider than the full Moon, the third-largest spiral then known in the sky after the Andromeda Galaxy and the Triangulum Galaxy."
+        },
+        {
+          "id": "2",
+          "title": "Seeing through the dust",
+          "text": "The same dust made its distance hard to pin down. Modern estimates ran from about 7 to 11 million light-years. In 2014 astronomers used the Hubble Space Telescope to find its red giants in near-infrared light, which passes through dust more easily, and arrived at 3.45 megaparsecs, or 11.3 million light-years.",
+          "source": {
+            "title": "Wu et al. (2014) · Distances to the Maffei/IC 342 group",
+            "url": "https://arxiv.org/abs/1404.2987"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Almost one of our own",
+          "text": "IC 342 is one of the brightest members of a galaxy group next to our own Local Group. Edwin Hubble first took it for a member of the Local Group itself."
+        }
+      ]
+    },
+    "ngc-2403": {
+      "name": "NGC 2403",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_2403",
+      "introduction": "is a spiral galaxy in Camelopardalis, about 10.4 million light-years away. Its short, patchy arms and glowing gas clouds make it look like a larger relative of the Triangulum Galaxy.",
+      "image": {
+        "width": 600,
+        "height": 422,
+        "credit": "KPNO/NOIRLab/NSF/AURA/M. T. Patterson (New Mexico State University). Image processing: T. A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), M. Zamani & D. de Martin (NSF’s NOIRLab). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "A Galaxy of Birth and Death (iotw2221a) | NOIRLab",
+          "url": "https://commons.wikimedia.org/wiki/File:NGC_2403_-_A_Galaxy_of_Birth_and_Death_(iotw2221a).jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-2403.avif",
+        "alt": "A tilted spiral with a yellowish center and ragged blue arms strewn with pink clouds.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/M. T. Patterson · NGC 2403"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The first step beyond our neighborhood",
+          "text": "NGC 2403 was the first galaxy beyond the Local Group in which anyone found a Cepheid, a star whose pulsing reveals its distance. Edwin Hubble spotted them with the Hale Telescope. In 1950 he still placed the galaxy just under 2 million light-years away. By 1968 its Cepheids had pushed it almost five times farther."
+        },
+        {
+          "id": "2",
+          "title": "A cloud with its own catalog number",
+          "text": "One of its star-forming regions is so bright that it has its own number, NGC 2404. At 940 light-years across it is among the largest known, and it resembles NGC 604 in the Triangulum Galaxy in both size and place."
+        },
+        {
+          "id": "3",
+          "title": "The star that faked its death",
+          "text": "In 1954 a star here flared up and was later listed as a supernova. It had survived: it was a very massive star throwing off a dusty shell, much as Eta Carinae did in the 1840s. A real supernova followed in 2004. SN 2004dj was the nearest and brightest seen in the 21st century at the time."
+        }
+      ]
+    },
+    "black-eye-galaxy": {
+      "name": "Black Eye Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/Black_Eye_Galaxy",
+      "introduction": "is a spiral galaxy in Coma Berenices, about 14.4 million light-years away. A dark band of dust in front of its bright center gave M64 its name, and hides a stranger fact: its inner and outer gas turn in opposite directions.",
+      "image": {
+        "width": 600,
+        "height": 712,
+        "credit": "NASA/ESA and the Hubble Heritage Team (AURA/STScI). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "An abrasive collision gives one galaxy a “black eye” | ESA/Hubble",
+          "url": "https://esahubble.org/images/opo0404a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "black-eye-galaxy.avif",
+        "alt": "A bright oval center half covered by a thick, dark band of dust with pink and blue knots.",
+        "caption": "NASA/ESA and the Hubble Heritage Team (AURA/STScI) · The center of the Black Eye Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two disks at odds",
+          "text": "Gas in the Black Eye Galaxy forms two disks of about equal mass that rotate against each other. The inner one holds the famous dust. The stars show no such split. The galaxy may have swallowed a gas-rich neighbor that came in backward, or collected gas from the space around it."
+        },
+        {
+          "id": "2",
+          "title": "A favorite of small telescopes",
+          "text": "Edward Pigott found it in March 1779. Johann Elert Bode came across it on his own the following month, and Charles Messier a year later. Amateur astronomers still seek it out, because the dark eye shows in small telescopes."
+        },
+        {
+          "id": "3",
+          "title": "Busy inside the eye",
+          "text": "The inner disk of cold gas ends about 2,300 light-years from the center and is forming stars at a vigorous rate. At the very center sits a black hole of about 8.4 million Suns."
+        }
+      ]
+    },
+    "messier-94": {
+      "name": "Messier 94",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_94",
+      "introduction": "is a spiral galaxy in Canes Venatici, about 14.4 million light-years away. A bright ring where stars are being born in a burst surrounds the heart of M94, and a much fainter ring encircles the whole galaxy.",
+      "image": {
+        "width": 600,
+        "height": 628,
+        "credit": "ESA/Hubble & NASA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Elegant spiral hides a hungry monster | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1541a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-94.avif",
+        "alt": "A brilliant white center inside a ring of blue star clusters and thin, dark dust lanes.",
+        "caption": "ESA/Hubble & NASA · The starburst ring of Messier 94"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A ring of newborn stars",
+          "text": "The inner ring is about 70 arcseconds wide and forms stars so quickly that it is called a starburst ring. An oval, bar-like shape in the middle of the galaxy drives gas into the ring and keeps it supplied."
+        },
+        {
+          "id": "2",
+          "title": "The ring that was not a ring",
+          "text": "Photographs show a second, faint ring far out. In 2009 ultraviolet and infrared images revealed that it is really a set of spiral arms. This outer disk holds about 23% of the galaxy’s stars by mass and makes new ones about twice as efficiently as the inner disk."
+        },
+        {
+          "id": "3",
+          "title": "Where is the dark matter?",
+          "text": "A study in 2008 found that the stars and gas of Messier 94 seem to account for all of its mass, with little or no dark matter. The result is controversial and unconfirmed, because no model explains how a galaxy could form without dark matter."
+        }
+      ]
+    },
+    "messier-83": {
+      "name": "Messier 83",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_83",
+      "introduction": "is the Southern Pinwheel Galaxy, one of the closest and brightest barred spirals in the sky. M83 lies about 16 million light-years away in Hydra, near the border with Centaurus, and can be seen with binoculars.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Spiral galaxy Messier 83 | ESO",
+          "url": "https://www.eso.org/public/images/eso0825a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-83.avif",
+        "alt": "A face-on spiral with a yellow bar and sweeping arms studded with ruby-red clouds.",
+        "caption": "ESO · Messier 83"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Six supernovae in sixty years",
+          "text": "Between 1923 and 1983, observers saw six stars explode in Messier 83. The last, SN 1983N, was picked up by the Very Large Array days after its discovery and became the first of its type detected in radio waves. It also became the model for a class of supernovae whose stars had lost their hydrogen before they exploded."
+        },
+        {
+          "id": "2",
+          "title": "Stars where none should be",
+          "text": "In 2008 NASA’s GALEX ultraviolet telescope found many young stars far outside the bright disk, about 65,000 light-years from the center. Astronomers had thought these outskirts lacked the material to make stars."
+        },
+        {
+          "id": "3",
+          "title": "A brush with a neighbor",
+          "text": "The small galaxy NGC 5253 lies near Messier 83. The two probably passed each other within the last billion years, and the encounter set off bursts of star formation in the centers of both."
+        }
+      ]
+    },
+    "pinwheel-galaxy": {
+      "name": "Pinwheel Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/Pinwheel_Galaxy",
+      "introduction": "is a giant spiral galaxy in Ursa Major that we see almost exactly from above, about 22.7 million light-years away. M101 is lopsided: its companions have pulled its arms out of shape and set off waves of star birth.",
+      "image": {
+        "width": 600,
+        "height": 469,
+        "credit": "European Space Agency & NASA. Acknowledgements: project investigators for the original Hubble data: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), and Y.-H. Chu (University of Illinois, Urbana). Image processing: Davide De Martin (ESA/Hubble). CFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum. NOAO image: George Jacoby, Bruce Bohannan, Mark Hanna/NOAO/AURA/NSF. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Largest ever galaxy portrait - stunning HD image of Pinwheel Galaxy | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic0602a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "pinwheel-galaxy.avif",
+        "alt": "A face-on spiral with a small golden center and many blue arms spreading across the frame.",
+        "caption": "European Space Agency & NASA · The Pinwheel Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Clouds that earned their own names",
+          "text": "The Pinwheel Galaxy is rich in glowing clouds where stars form. A count in 1990 listed 1,264 of them. Three are so bright that they have their own catalog numbers: NGC 5461, NGC 5462 and NGC 5471."
+        },
+        {
+          "id": "2",
+          "title": "Two bright supernovae in twelve years",
+          "text": "On 19 May 2023 Kōichi Itagaki discovered SN 2023ixf, a massive star exploding in one of the arms. Twelve years earlier SN 2011fe, the brightest supernova of 2011, had appeared in the same galaxy and reached magnitude 9.9."
+        },
+        {
+          "id": "3",
+          "title": "An overfed black hole",
+          "text": "The X-ray source M101 ULX-1 outshines any single star. It turned out to be a black hole of only 20 to 30 Suns that swallows gas from a companion star faster than theory had expected."
+        }
+      ]
+    },
+    "whale-galaxy": {
+      "name": "Whale Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4631",
+      "introduction": "is a spiral galaxy in Canes Venatici that we see from the side, about 24 million light-years away. The thick, uneven outline of NGC 4631 looks like a whale, and exploding stars have wrapped it in a giant halo of hot gas.",
+      "image": {
+        "width": 600,
+        "height": 404,
+        "credit": "KPNO/NOIRLab/NSF/AURA/John Vickery and Jim Matthes/Adam Block. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "NGC 4631: The Whale (noao-n4631vickery) | NOIRLab",
+          "url": "https://commons.wikimedia.org/wiki/File:NGC_4631-_The_Whale_(noao-n4631vickery).jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "whale-galaxy.avif",
+        "alt": "A long, bluish galaxy seen edge-on, thicker at one end, with a small companion above it.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/John Vickery and Jim Matthes/Adam Block · The Whale Galaxy and its companion NGC 4627"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A galaxy blowing bubbles",
+          "text": "Stars form in a burst at the center of the Whale Galaxy. The heaviest ones live briefly and explode, and so many have gone off that they blow gas right out of the disk. X-ray telescopes see the result: a huge corona of hot gas around the whole galaxy."
+        },
+        {
+          "id": "2",
+          "title": "A whale with a pup",
+          "text": "The small elliptical galaxy NGC 4627 floats just above the Whale. The pair is in the Atlas of Peculiar Galaxies as a double galaxy."
+        },
+        {
+          "id": "3",
+          "title": "The flash that would not fade",
+          "text": "On 29 January 2021 a red flash appeared here, named AT 2021biy. It was a luminous red nova, most likely from a pair of stars of which one had 17 to 24 times the mass of the Sun. Its light held steady for 210 days, the longest such plateau observed until then."
+        }
+      ]
+    },
+    "whirlpool-galaxy": {
+      "name": "Whirlpool Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/Whirlpool_Galaxy",
+      "introduction": "is the galaxy that showed the world what a spiral is. M51 lies about 24.8 million light-years away in Canes Venatici, and one of its two bold arms seems to reach out and touch its companion, NGC 5195.",
+      "image": {
+        "width": 600,
+        "height": 416,
+        "credit": "NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Out of this whirl: The Whirlpool Galaxy (M51) and companion galaxy | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic0506a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "whirlpool-galaxy.avif",
+        "alt": "Two curving arms lined with pink clouds and dark dust wind around a bright center; a smaller yellowish galaxy sits at the tip of one arm.",
+        "caption": "NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA) · The Whirlpool Galaxy and NGC 5195"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The first spiral",
+          "text": "Charles Messier found the Whirlpool in 1773 while looking for things that could be mistaken for comets. Later William Parsons, the Earl of Rosse, turned his 1.8-meter telescope in Ireland on it and saw a spiral, the first ever recognized. Decades passed before Edwin Hubble showed that such “spiral nebulae” are separate galaxies."
+        },
+        {
+          "id": "2",
+          "title": "Shaped by a collision",
+          "text": "The arms owe their striking form to NGC 5195. It may have plunged through the Whirlpool’s disk 500 to 600 million years ago and crossed it again 50 to 100 million years ago. It now sits slightly behind the larger galaxy."
+        },
+        {
+          "id": "3",
+          "title": "A planet in another galaxy?",
+          "text": "In 2020 astronomers reported that something the size of Saturn may have blocked an X-ray source in the Whirlpool for a while. If the candidate, M51-ULS-1b, is confirmed, it will be the first planet known outside the Milky Way."
+        },
+        {
+          "id": "4",
+          "title": "Three supernovae in seventeen years",
+          "text": "Stars exploded here in 1994, 2005 and 2011. The last, SN 2011dh, probably came from a yellow supergiant, a kind of star that astronomers had not expected to end this way."
+        }
+      ]
+    },
+    "ngc-5195": {
+      "name": "NGC 5195",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_5195",
+      "introduction": "is the small galaxy at the tip of the Whirlpool Galaxy’s arm, about 25 million light-years away in Canes Venatici. Their encounter has bent M51b so far out of shape that it fits no standard galaxy type.",
+      "image": {
+        "width": 600,
+        "height": 507,
+        "credit": "NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA). Cropped. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Out of this whirl: The Whirlpool Galaxy (M51) and companion galaxy | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic0506a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-5195.avif",
+        "alt": "A hazy, yellowish galaxy with a bright center, crossed by dark dust from the arm of its larger neighbor.",
+        "caption": "NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA) · NGC 5195, cropped from the Whirlpool image"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A shadow gives away the depth",
+          "text": "A bridge of dust joins the two galaxies, and part of it shows as a dark silhouette against the center of NGC 5195. The small galaxy must therefore lie behind the Whirlpool Galaxy."
+        },
+        {
+          "id": "2",
+          "title": "The galaxy that burped",
+          "text": "In January 2016 astronomers announced two huge waves of hot gas that NASA’s Chandra X-ray Observatory had found in NGC 5195. The black hole at its center had driven them out, sweeping cooler hydrogen ahead of them. Such outbursts can keep a galaxy from growing too large."
+        },
+        {
+          "id": "3",
+          "title": "Overlooked for seven years",
+          "text": "Charles Messier noted the Whirlpool in 1773, but Pierre Méchain first saw its companion on 20 March 1781."
+        }
+      ]
+    },
+    "messier-106": {
+      "name": "Messier 106",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_106",
+      "introduction": "is a large spiral galaxy in Canes Venatici, about 24.7 million light-years away. Natural microwave lasers circling the black hole of M106 gave astronomers the first direct measurement of the distance to a galaxy.",
+      "image": {
+        "width": 600,
+        "height": 468,
+        "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), and R. Gendler (for the Hubble Heritage Team). Acknowledgment: J. GaBany. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Hubble view of Messier 106 | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic1302a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-106.avif",
+        "alt": "A tilted spiral with a yellow center, blue outer arms, and red filaments that cut across them.",
+        "caption": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), and R. Gendler · Messier 106 with its red anomalous arms"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A yardstick for the universe",
+          "text": "Clouds of water vapor around the central black hole shine like lasers in microwaves. Radio telescopes across the Earth followed them as they orbit, and simple geometry gave the distance: 7.58 megaparsecs, known to about 1.5%. The result anchors the scale by which other galaxies are measured, and with it the expansion rate of the universe.",
+          "source": {
+            "title": "Reid, Pesce & Riess (2019) · An improved distance to NGC 4258",
+            "url": "https://arxiv.org/abs/1908.05625"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Two arms too many",
+          "text": "Besides its two ordinary spiral arms, Messier 106 has two extra ones made of hot gas instead of stars. The black hole seems to be behind them: its jets plow through the galaxy, heat the gas around them and make it glow red.",
+          "source": {
+            "title": "The secrets of Messier 106 · ESA/Hubble",
+            "url": "https://esahubble.org/news/heic1302/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Weighing the black hole",
+          "text": "The orbiting water clouds also reveal the mass they circle: about 40 million Suns, packed inside a disk less than a light-year across."
+        }
+      ]
+    },
+    "fireworks-galaxy": {
+      "name": "Fireworks Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6946",
+      "introduction": "is a spiral galaxy on the border of Cepheus and Cygnus, about 25 million light-years away. NGC 6946 owes its nickname to its supernovae: ten have been seen there since 1917, about ten times the rate of our Milky Way.",
+      "image": {
+        "width": 600,
+        "height": 536,
+        "credit": "ESA/Hubble & NASA, A. Leroy, K. S. Long. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "A Galaxy to Take Your Breath Away | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw2101a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "fireworks-galaxy.avif",
+        "alt": "A small bright center in wide, faint blue arms with threads of dust and red clouds.",
+        "caption": "ESA/Hubble & NASA, A. Leroy, K. S. Long · The center of the Fireworks Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Ten explosions in a century",
+          "text": "The first supernova here was found in 1917 and the tenth, SN 2017eaw, by Patrick Wiggins on 14 May 2017. That one and SN 2004et were both red supergiants of about 15 times the mass of the Sun. The Milky Way has twice as many stars, yet far fewer explosions."
+        },
+        {
+          "id": "2",
+          "title": "The star that vanished",
+          "text": "In 2009 a bright star in this galaxy flared to more than a million times the brightness of the Sun, then faded away. Hubble found almost nothing left in its place but a faint infrared glow. The star, N6946-BH1, may have collapsed straight into a black hole without a proper supernova."
+        },
+        {
+          "id": "3",
+          "title": "Behind a dusty curtain",
+          "text": "Like IC 342, the galaxy lies close to the plane of the Milky Way, and our own dust dims it heavily. William Herschel discovered it all the same, on 9 September 1798."
+        }
+      ]
+    },
+    "sunflower-galaxy": {
+      "name": "Sunflower Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_63",
+      "introduction": "is a spiral galaxy in Canes Venatici, about 29 million light-years away. Instead of a few long arms, M63 has countless short, patchy ones that crowd around its bright center like the florets of a sunflower.",
+      "image": {
+        "width": 600,
+        "height": 562,
+        "credit": "ESA/Hubble & NASA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "A galactic sunflower | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1536a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "sunflower-galaxy.avif",
+        "alt": "Many short, dusty arm segments dotted with blue stars wind tightly around a yellow center.",
+        "caption": "ESA/Hubble & NASA · The inner part of the Sunflower Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two arms in disguise",
+          "text": "In visible light no arm can be followed for long. The near infrared, which shows the old stars, tells another story: two symmetric arms, each wrapping 150° around the galaxy and reaching 13,000 light-years from the center."
+        },
+        {
+          "id": "2",
+          "title": "A bent disk of gas",
+          "text": "Radio telescopes trace the galaxy’s hydrogen out to 130,000 light-years from the center, far beyond its visible stars. The outer gas is strongly warped, like the brim of a hat. Why is unclear, but the warp points toward a small companion galaxy."
+        },
+        {
+          "id": "3",
+          "title": "Among the first spirals",
+          "text": "Pierre Méchain discovered it, and Charles Messier confirmed it on 14 June 1779. In the mid-19th century Lord Rosse made out its spiral structure, one of the first galaxies in which anyone did. It belongs to the same group as the Whirlpool Galaxy."
+        }
+      ]
+    },
+    "ngc-6744": {
+      "name": "NGC 6744",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6744",
+      "introduction": "is a large spiral galaxy in Pavo, about 31 million light-years away. With its long, fluffy arms and stretched core, it is thought to look much like our own Milky Way seen from outside.",
+      "image": {
+        "width": 600,
+        "height": 505,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Wide Field Imager view of a Milky Way look-alike, NGC 6744 | ESO",
+          "url": "https://www.eso.org/public/images/eso1118a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-6744.avif",
+        "alt": "A pale oval center surrounded by many loose blue arms dotted with pink, and a small smudge of a galaxy at the lower right.",
+        "caption": "ESO · NGC 6744 and its companion NGC 6744A"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A postcard from home",
+          "text": "We live inside the Milky Way and can never photograph it whole. NGC 6744 is one of the best stand-ins nearby. It even has a distorted companion, NGC 6744A, that resembles one of the Magellanic Clouds."
+        },
+        {
+          "id": "2",
+          "title": "Found from Australia",
+          "text": "The galaxy lies too far south for observers in most of Europe. James Dunlop discovered it on 30 June 1826 from Parramatta, near Sydney."
+        },
+        {
+          "id": "3",
+          "title": "A supernova that barely was",
+          "text": "On 13 September 2024 the BlackGEM telescopes found a new point of light here. SN 2024vjm first passed for an odd nova, then turned out to be a faint type of supernova, likely the closest known of its kind."
+        }
+      ]
+    },
+    "sombrero-galaxy": {
+      "name": "Sombrero Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sombrero_Galaxy",
+      "introduction": "is the galaxy that looks like a hat: a huge, glowing bulge inside a broad, dark brim of dust. M104 lies in Virgo, near the border with Corvus, about 31 million light-years away.",
+      "image": {
+        "width": 600,
+        "height": 336,
+        "credit": "NASA/ESA and The Hubble Heritage Team (STScI/AURA). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Hubble mosaic of the majestic Sombrero Galaxy | ESA/Hubble",
+          "url": "https://esahubble.org/images/opo0328a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "sombrero-galaxy.avif",
+        "alt": "A brilliant white glow above and below a thin disk with a dark band of dust along its near edge.",
+        "caption": "NASA/ESA and The Hubble Heritage Team (STScI/AURA) · The Sombrero Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The brim is a ring",
+          "text": "The dark band is the near side of a ring of dust that circles the whole bulge. Most of the galaxy’s cold hydrogen and dust lies in it, and so do most of its newborn stars. We see the ring from just 6° above its plane."
+        },
+        {
+          "id": "2",
+          "title": "A giant in the middle",
+          "text": "Stars near the center race around something unseen. In the 1990s a team led by John Kormendy concluded that it is a black hole. Later work puts it at about 660 million times the mass of the Sun, some 150 times the one in the Milky Way, Sagittarius A*.",
+          "source": {
+            "title": "Jardel et al. (2011) · Orbit-based dynamical models of the Sombrero Galaxy",
+            "url": "https://arxiv.org/abs/1107.1238"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A swarm of old clusters",
+          "text": "Between 1,200 and 2,000 globular clusters surround the galaxy, many times more than the Milky Way has. Galaxies with large bulges tend to have many, and few bulges are as large as this one."
+        },
+        {
+          "id": "4",
+          "title": "A late addition",
+          "text": "Messier noted this galaxy by hand after his catalog was printed. Camille Flammarion found the note in 1921 and had it added as M104."
+        }
+      ]
+    },
+    "messier-74": {
+      "name": "Messier 74",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_74",
+      "introduction": "is a spiral galaxy in Pisces, about 32 million light-years away. M74 turns its face almost exactly toward us, and its two sweeping arms make it a textbook example of a grand-design spiral.",
+      "image": {
+        "width": 600,
+        "height": 577,
+        "credit": "NASA, ESA, and The Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Holiday wishes from the Hubble Space Telescope | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic0719a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-74.avif",
+        "alt": "Two blue arms lined with dark dust and pink clouds wind out from a creamy white center.",
+        "caption": "NASA, ESA, and The Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration · Messier 74"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The Phantom",
+          "text": "For all its beauty, M74 is the hardest object in Messier’s list to see. Its light is spread so thinly over the sky that it vanishes at the slightest haze or city glow, which earned it the name Phantom Galaxy."
+        },
+        {
+          "id": "2",
+          "title": "An echo of light",
+          "text": "A star exploded here in June 2003. Later a ring of light appeared around the spot: the flash of SN 2003gd, reflected by a sheet of dust in front of it. Few supernovae have shown such an echo."
+        },
+        {
+          "id": "3",
+          "title": "A strange pulse",
+          "text": "In 2005 the Chandra X-ray Observatory found a source here that brightens about every two hours and outshines any neutron star in X-rays. It may be a black hole of about 10,000 Suns, a rare size between those left by stars and the giants in the centers of galaxies."
+        }
+      ]
+    },
+    "ngc-891": {
+      "name": "NGC 891",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_891",
+      "introduction": "is a spiral galaxy in Andromeda that we see exactly from the side, about 32 million light-years away. Seen from outside, our own Milky Way would look much like it: a thin disk split by a dark band of dust.",
+      "image": {
+        "width": 600,
+        "height": 473,
+        "credit": "KPNO/NOIRLab/NSF/AURA. Acknowledgments: PI: M. T. Patterson (New Mexico State University). Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Silver Galactic Sliver (iotw2023a) | NOIRLab",
+          "url": "https://commons.wikimedia.org/wiki/File:Silver_Galactic_Sliver_(iotw2023a).tiff"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-891.avif",
+        "alt": "A long, thin galaxy seen edge-on, split along its length by a ragged dark band of dust, behind many stars.",
+        "caption": "KPNO/NOIRLab/NSF/AURA · NGC 891, the Silver Sliver Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Chimneys of dust",
+          "text": "Sharp images show hundreds of dark threads rising out of the disk. Exploding stars have probably blown the dust out of the plane, though the pressure of starlight may help."
+        },
+        {
+          "id": "2",
+          "title": "A meal still in progress",
+          "text": "Faint streams of stars loop around NGC 891 as far as 160,000 light-years out. A thick cocoon of stars wraps its disk. Both seem to be the remains of a smaller galaxy that it is swallowing."
+        },
+        {
+          "id": "3",
+          "title": "A star of screen and stereo",
+          "text": "The galaxy appears in the end credits of the television series The Outer Limits, along with the Sombrero Galaxy, the Pinwheel Galaxy and the Andromeda Galaxy. The 1974 film Dark Star has a tune called “When Twilight Falls on NGC 891”, and Edgar Froese named a track after it in the same year."
+        }
+      ]
+    },
+    "messier-66": {
+      "name": "Messier 66",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_66",
+      "introduction": "is the brightest galaxy of the Leo Triplet, about 36 million light-years away in Leo. Its neighbor NGC 3628 has pulled M66 out of shape, and its arms and dust lanes are strangely lopsided.",
+      "image": {
+        "width": 600,
+        "height": 415,
+        "credit": "NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgment: Davide De Martin and Robert Gendler. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Hubble snaps heavyweight of the Leo Triplet | ESA/Hubble",
+          "url": "https://esahubble.org/images/heic1006a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-66.avif",
+        "alt": "A bright, tilted bar with dusty, uneven arms that carry pink clouds and blue star clusters.",
+        "caption": "NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration · The center of Messier 66"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Marks of an encounter",
+          "text": "When the two galaxies passed each other, gas poured toward the center of M66. A clump of hydrogen was torn from one of its arms and no longer turns with the rest. The result was odd enough for a place in the Atlas of Peculiar Galaxies."
+        },
+        {
+          "id": "2",
+          "title": "Five flashes",
+          "text": "Five supernovae or similar outbursts were seen here between 1973 and 2016. One of them, SN 1997bs, may have been no supernova at all but the eruption of a very massive star that survived."
+        },
+        {
+          "id": "3",
+          "title": "Very long and very faint",
+          "text": "That is how Charles Messier described it when he discovered it on 1 March 1780. Together with Messier 65, just 20 arcminutes away, it fits into one view of a small telescope."
+        }
+      ]
+    },
+    "messier-65": {
+      "name": "Messier 65",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_65",
+      "introduction": "is the calm member of the Leo Triplet, a steeply tilted spiral galaxy in Leo about 36 million light-years away. While its neighbors M66 and NGC 3628 tore at each other, M65 kept its smooth shape.",
+      "image": {
+        "width": 600,
+        "height": 400,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Doc. G. and Dick Goddard/Adam Block. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M65 (noao-m65greiner) | NOIRLab",
+          "url": "https://commons.wikimedia.org/wiki/File:M65_(noao-m65greiner).jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-65.avif",
+        "alt": "A smooth, tilted, yellowish spiral with a thin dark line of dust along one edge.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Doc. G. and Dick Goddard/Adam Block · Messier 65"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Few newborn stars",
+          "text": "The galaxy has little gas and dust left, so few stars form here. Old stars far outnumber young ones and give it an even, yellowish glow."
+        },
+        {
+          "id": "2",
+          "title": "Not quite untouched",
+          "text": "Its disk looks slightly warped, and some stars in the arms are fairly young. Its neighbors may have tugged at it after all, though much more weakly than at each other."
+        },
+        {
+          "id": "3",
+          "title": "A slip that spread",
+          "text": "Charles Messier discovered the galaxy in 1780. In a popular 19th-century book William Henry Smyth credited Pierre Méchain by mistake, and later authors copied the error."
+        }
+      ]
+    },
+    "ngc-3628": {
+      "name": "NGC 3628",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3628",
+      "introduction": "is the Hamburger Galaxy, a spiral in Leo seen from the side, about 36 million light-years away. A thick, ragged layer of dust runs through its middle like the filling in a bun.",
+      "image": {
+        "width": 600,
+        "height": 498,
+        "credit": "T. A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Edge-on Spiral Galaxy NGC 3628 (noao-ngc3628) | NOIRLab",
+          "url": "https://commons.wikimedia.org/wiki/File:Edge-on_Spiral_Galaxy_NGC_3628_(noao-ngc3628).jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-3628.avif",
+        "alt": "A boxy, edge-on galaxy with a dark band of dust and flaring ends; a faint blue streak leads away from it.",
+        "caption": "T. A. Rector and H. Schweiker (WIYN and NOIRLab/NSF/AURA) · NGC 3628 and its tidal tail"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A tail of stars",
+          "text": "A faint stream of stars about 300,000 light-years long trails from the galaxy, about twice as long as the galaxy itself. Its neighbors in the Leo Triplet, M65 and M66, seem to have drawn it out as they passed."
+        },
+        {
+          "id": "2",
+          "title": "An X in the middle",
+          "text": "The bulge is shaped like an X. Stars in a bar seen from the end make this pattern, so NGC 3628 is probably a barred spiral. Close encounters often create such bars."
+        },
+        {
+          "id": "3",
+          "title": "The faint third",
+          "text": "William Herschel found it in 1784, four years after Messier had cataloged the two others. In small telescopes it is only a dim glow, and it is also called the Vanishing Galaxy."
+        }
+      ]
+    },
+    "needle-galaxy": {
+      "name": "Needle Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4565",
+      "introduction": "is a giant spiral galaxy in Coma Berenices seen almost exactly from the side, about 38 million light-years away. In a telescope NGC 4565 is a fine, bright line with a small swelling in the middle.",
+      "image": {
+        "width": 600,
+        "height": 599,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Spiral galaxy NGC 4565 | ESO",
+          "url": "https://www.eso.org/public/images/eso0525a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "needle-galaxy.avif",
+        "alt": "A glowing yellow bulge crossed by a long, thin disk with a dark, mottled band of dust.",
+        "caption": "ESO · The middle of the Needle Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A hidden bar",
+          "text": "From the side, nobody can see what pattern the disk has. The infrared Spitzer Space Telescope found the clues: a bar in the center and a ring around it. From above, the galaxy would look like a barred spiral."
+        },
+        {
+          "id": "2",
+          "title": "Bent at the tips",
+          "text": "The ends of the needle curve slightly. The disk is warped, most likely by a small neighbor: a bridge of hydrogen links the galaxy to IC 3571. Radio observations suggest that the warp is at least 130 million years old."
+        },
+        {
+          "id": "3",
+          "title": "Rich in clusters",
+          "text": "About 240 globular clusters surround it, more than the Milky Way has. William Herschel discovered the galaxy on 6 April 1785."
+        }
+      ]
+    },
+    "messier-49": {
+      "name": "Messier 49",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_49",
+      "introduction": "is the most luminous galaxy of the Virgo Cluster, a giant elliptical galaxy about 54 million light-years away in Virgo. No galaxy closer to us gives off more light.",
+      "image": {
+        "width": 600,
+        "height": 493,
+        "credit": "NOIRLab/NSF/AURA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M49, NGC 4472 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m49/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-49.avif",
+        "alt": "A smooth, round glow that brightens steadily toward a brilliant center, with one star beside it.",
+        "caption": "NOIRLab/NSF/AURA · Messier 49"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "First of the cluster",
+          "text": "Charles Messier found M49 in 1777. It was the first member of the Virgo Cluster anyone discovered, long before astronomers knew that the many faint patches in this part of the sky belong together. It leads a subcluster of its own, 4.5° away from Messier 87 at the heart of the cluster."
+        },
+        {
+          "id": "2",
+          "title": "Thousands of star clusters",
+          "text": "About 5,900 globular clusters surround the galaxy; the Milky Way has roughly 200. They are about 10 billion years old on average. One of them gave astronomers strong evidence for a black hole left by a star, something long sought in such clusters."
+        },
+        {
+          "id": "3",
+          "title": "A dwarf coming apart",
+          "text": "M49 is pulling on its small neighbor UGC 7636. The dwarf galaxy trails a stream of debris about 100,000 light-years long."
+        }
+      ]
+    },
+    "messier-58": {
+      "name": "Messier 58",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_58",
+      "introduction": "is a barred spiral galaxy in Virgo, about 66 million light-years away. M58 is one of the brightest galaxies of the Virgo Cluster, yet it has lost much of the gas it would need to make new stars.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "NOIRLab/NSF/AURA. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M58, NGC 4579 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m58/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-58.avif",
+        "alt": "A bright center crossed by a short bar, wrapped in faint, smooth spiral arms.",
+        "caption": "NOIRLab/NSF/AURA · Messier 58"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "An anemic spiral",
+          "text": "Astronomers call galaxies like M58 anemic. It holds little hydrogen for a spiral of its kind, and few stars form in its disk. The hot gas that fills the Virgo Cluster has probably swept the rest away."
+        },
+        {
+          "id": "2",
+          "title": "The ring bearer",
+          "text": "A tiny ring of star-forming regions circles the very center. Very few galaxies are known to have such an ultra-compact ring. Inside it sits a black hole of about 70 million times the mass of the Sun."
+        },
+        {
+          "id": "3",
+          "title": "A comet hunter’s catch",
+          "text": "Messier discovered it on 15 April 1779 while following a comet, together with Messier 59 and Messier 60. He called it so faint that the slightest light on his instrument made it disappear. In 1833 John Herschel described the same object as very bright."
+        }
+      ]
+    },
+    "messier-59": {
+      "name": "Messier 59",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_59",
+      "introduction": "is an elliptical galaxy in Virgo, about 49 million light-years away. M59 looks like a simple oval of old stars, but the stars at its core turn the opposite way from the rest.",
+      "image": {
+        "width": 600,
+        "height": 537,
+        "credit": "NOIRLab/NSF/AURA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M59, NGC 4621 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m59/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-59.avif",
+        "alt": "A smooth oval glow with a bright core, among a few foreground stars.",
+        "caption": "NOIRLab/NSF/AURA · Messier 59"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A core in reverse",
+          "text": "The center of M59 is slightly bluer than its surroundings and spins against the rest of the galaxy. A small disk of younger stars lies within it. A merger with another galaxy, followed by a burst of star formation, may have left it behind."
+        },
+        {
+          "id": "2",
+          "title": "More than an oval",
+          "text": "The galaxy’s outline is pointed at both ends instead of a perfect ellipse. Its light can be split into three parts: a main oval, a flat disk within it, and a round halo around both."
+        },
+        {
+          "id": "3",
+          "title": "Found beside a comet",
+          "text": "Johann Gottfried Koehler discovered M59 and its neighbor Messier 60 in April 1779 while observing a comet. Charles Messier listed both about three days later."
+        }
+      ]
+    },
+    "messier-60": {
+      "name": "Messier 60",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_60",
+      "introduction": "is a giant elliptical galaxy in Virgo, about 54 million light-years away. At its center lies one of the most massive black holes ever found, with about 4.5 billion times the mass of the Sun.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "NOIRLab/NSF/AURA. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M60, NGC 4649 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m60/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-60.avif",
+        "alt": "A bright, round yellow galaxy with a small, dimmer spiral galaxy close to its upper right.",
+        "caption": "NOIRLab/NSF/AURA · Messier 60 and the spiral galaxy NGC 4647"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A sleeping giant",
+          "text": "The black hole outweighs Sagittarius A*, the one in the Milky Way, about a thousand times. It is quiet today. Long ago it fired jets that blew a cavity into the hot gas around the galaxy, which X-ray telescopes can still see."
+        },
+        {
+          "id": "2",
+          "title": "Neighbors or not?",
+          "text": "The spiral galaxy NGC 4647 appears to touch M60. For a long time no sign of a pull between the two could be found, so they might merely lie along the same line of sight. Hubble images hint that the encounter may just have begun."
+        },
+        {
+          "id": "3",
+          "title": "Hubble’s fastest galaxy",
+          "text": "Edwin Hubble used M60 in his famous 1929 paper on the expanding universe. It was the fastest-moving galaxy he included. He placed it only two million parsecs away, far short of its true distance."
+        }
+      ]
+    },
+    "messier-61": {
+      "name": "Messier 61",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_61",
+      "introduction": "is a spiral galaxy in Virgo, about 55 million light-years away, that we see almost face-on. Eight supernovae have been observed in M61, more than in almost any other galaxy.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M61 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m61block/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-61.avif",
+        "alt": "A face-on spiral with a small bright bar and crooked blue arms.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Adam Block · Messier 61"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Eight explosions",
+          "text": "Max Wolf and Karl Reinmuth discovered the first supernova here in 1926. Seven more followed by 2020. Kōichi Itagaki alone found three of them, in 2006, 2008 and 2014."
+        },
+        {
+          "id": "2",
+          "title": "Busy to the core",
+          "text": "New stars form all over the disk, and at the very center sits a cluster of about a million Suns that is only four million years old. Most spirals of the Virgo Cluster have lost much of their gas. M61 still has plenty."
+        },
+        {
+          "id": "3",
+          "title": "Messier’s false comet",
+          "text": "Barnaba Oriani discovered it on 5 May 1779. Charles Messier saw it the same night but took it for the comet he was following. He realized his mistake six days later."
+        }
+      ]
+    },
+    "messier-85": {
+      "name": "Messier 85",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_85",
+      "introduction": "is a lens-shaped galaxy in Coma Berenices, about 58 million light-years away. Shells and ripples in the outer parts of M85 are the marks of a galaxy it swallowed billions of years ago.",
+      "image": {
+        "width": 600,
+        "height": 493,
+        "credit": "NOIRLab/NSF/AURA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M85, NGC 4382 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m85/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-85.avif",
+        "alt": "A large, smooth, slightly oval glow with a star just above its bright center.",
+        "caption": "NOIRLab/NSF/AURA · Messier 85"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Ripples of a merger",
+          "text": "The merger probably took place between 4 and 7 billion years ago. Near the center, some stars are less than 3 billion years old, and part of them form a ring. They may come from a late burst of star birth."
+        },
+        {
+          "id": "2",
+          "title": "A new kind of flash",
+          "text": "On 7 January 2006 a search for supernovae found a strange red outburst at the edge of the galaxy. It became the first event to be recognized as a luminous red nova."
+        },
+        {
+          "id": "3",
+          "title": "Between two shapes",
+          "text": "Some astronomers class M85 as lenticular, others as elliptical. It may be on its way from one to the other. It has almost no hydrogen left. Pierre Méchain discovered it in 1781, at the outskirts of the Virgo Cluster."
+        }
+      ]
+    },
+    "messier-88": {
+      "name": "Messier 88",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_88",
+      "introduction": "is a spiral galaxy in Coma Berenices, about 54 million light-years away. M88 is falling toward the heart of the Virgo Cluster, and the journey is stripping away its gas.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Jim Quinn/Adam Block. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M88 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m88quinn/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-88.avif",
+        "alt": "A tilted spiral with a yellow center and many fine, evenly wound arms.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Jim Quinn/Adam Block · Messier 88"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Flying into the wind",
+          "text": "The space between the galaxies of the cluster is filled with thin, hot gas. As M88 plows through it, the pressure pushes hydrogen out of its western, leading edge. It will come closest to Messier 87 at the cluster’s center in about 200 to 300 million years."
+        },
+        {
+          "id": "2",
+          "title": "Arms in good order",
+          "text": "Its many arms are strikingly regular and can be followed right down to the core. Gas flows inward along them and feeds the center, where a black hole of about 80 million Suns lights up its surroundings."
+        },
+        {
+          "id": "3",
+          "title": "One of a crowd",
+          "text": "Charles Messier discovered it in 1781. It is one of fifteen objects in his list that belong to the Virgo Cluster."
+        }
+      ]
+    },
+    "messier-89": {
+      "name": "Messier 89",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_89",
+      "introduction": "is an elliptical galaxy in Virgo, about 52 million light-years away, that looks almost perfectly round. Around its calm face, faint shells and plumes tell of galaxies it has swallowed.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "NOIRLab/NSF/AURA. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M89, NGC 4552 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m89/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-89.avif",
+        "alt": "A bright, perfectly round glow with a few faint stars around it.",
+        "caption": "NOIRLab/NSF/AURA · Messier 89"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A true ball?",
+          "text": "Nearly all elliptical galaxies are visibly flattened. M89 may be close to a perfect sphere, or it may be an oval that happens to point straight at us."
+        },
+        {
+          "id": "2",
+          "title": "A violent past",
+          "text": "Gas and dust reach up to 150,000 light-years from the galaxy, and jets of hot particles stretch two-thirds as far. It may once have been a quasar or radio galaxy. X-ray images show two rings of hot gas near its center, likely from an outburst 1 to 2 million years ago."
+        },
+        {
+          "id": "3",
+          "title": "A rich retinue",
+          "text": "About 2,000 globular clusters surround it, some ten times as many as the Milky Way has. Its central black hole holds about 480 million times the mass of the Sun. Charles Messier discovered the galaxy on 18 March 1781."
+        }
+      ]
+    },
+    "messier-90": {
+      "name": "Messier 90",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_90",
+      "introduction": "is a large spiral galaxy in Virgo, about 51 million light-years away. While almost all other galaxies recede from us, M90 is coming closer.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Paul and Daniel Koblas/Adam Block. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M90 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m90koblas/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-90.avif",
+        "alt": "A tilted galaxy with an orange center, a dusty inner spiral and wide, smooth outer arms.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Paul and Daniel Koblas/Adam Block · Messier 90"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Against the current",
+          "text": "The light of M90 is shifted to the blue. For a while this was taken as a sign that it lies well in front of the Virgo Cluster. In fact, galaxies inside the massive cluster move so fast that some of them head our way."
+        },
+        {
+          "id": "2",
+          "title": "Stripped bare",
+          "text": "Gas in the cluster has torn away much of the galaxy’s own. Tails of glowing gas trail behind it for up to 260,000 light-years. With so little left, few stars form in its arms, which look unusually smooth."
+        },
+        {
+          "id": "3",
+          "title": "Fireworks inside",
+          "text": "The center is far from quiet. About 50,000 hot, massive stars were born there 5 to 6 million years ago. Up to 100,000 supernovae have driven powerful winds out of the galaxy."
+        }
+      ]
+    },
+    "messier-91": {
+      "name": "Messier 91",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_91",
+      "introduction": "is a barred spiral galaxy in Coma Berenices, about 53 million light-years away. M91 was missing for almost two centuries, because Charles Messier wrote down the wrong place for it.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Thomas and Gail Haynes/Adam Block. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M91 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m91haynes/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-91.avif",
+        "alt": "A bright bar with a round center and two faint arms curling from its ends.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Thomas and Gail Haynes/Adam Block · Messier 91"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Lost and found",
+          "text": "Messier discovered it in 1781 but recorded its position from Messier 58, when he had really started from Messier 89. No one could find anything at the place he gave. In 1969 the amateur astronomer William C. Williams spotted the mix-up and showed that M91 is NGC 4548."
+        },
+        {
+          "id": "2",
+          "title": "Pulsing yardsticks",
+          "text": "In 1997 astronomers measured the distance with Cepheid variables, stars whose rhythm reveals their true brightness. That confirmed the galaxy as a member of the Virgo Cluster."
+        },
+        {
+          "id": "3",
+          "title": "Hard to see",
+          "text": "Its light is spread over a large area, so M91 fades easily into a bright sky. It ranks with Messier 33, Messier 74 and Messier 101 among the most difficult objects in Messier’s list for observers in the suburbs."
+        }
+      ]
+    },
+    "messier-95": {
+      "name": "Messier 95",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_95",
+      "introduction": "is a barred spiral galaxy in Leo, about 32 million light-years away. In M95 a ring surrounds a bright bar, and new star clusters are forming close to the center.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Michael and Michael McGuiggan/Adam Block. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M95 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m95mcguiggan/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-95.avif",
+        "alt": "A bright bar inside a round ring, with faint arms fading outward.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Michael and Michael McGuiggan/Adam Block · Messier 95"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Clusters in the making",
+          "text": "Gas gathers in a small ring around the center and turns into stars there, in at least five large regions. The clusters inside hold between about 2 and 9 million times the mass of the Sun each. They may be on the way to becoming globular clusters."
+        },
+        {
+          "id": "2",
+          "title": "A star that is gone",
+          "text": "On 16 March 2012 a supernova was discovered in M95. Older images showed the red supergiant that had exploded, with about 12.5 times the mass of the Sun. Later images confirmed that the star had disappeared."
+        },
+        {
+          "id": "3",
+          "title": "Three in Leo",
+          "text": "Pierre Méchain discovered it in 1781. It belongs to the same group of galaxies as Messier 96 and Messier 105."
+        }
+      ]
+    },
+    "messier-96": {
+      "name": "Messier 96",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_96",
+      "introduction": "is the brightest galaxy of its group, a lopsided spiral galaxy in Leo about 37 million light-years away. The pull of its neighbors has probably bent M96 out of shape.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M96 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m96block/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-96.avif",
+        "alt": "A yellow center in a dusty inner spiral, surrounded by faint, uneven outer arms.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Adam Block · Messier 96"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Off balance",
+          "text": "Gas and dust are spread unevenly through the weak arms, and the core does not sit in the middle of the galaxy. In mass and size M96 is still much like the Milky Way."
+        },
+        {
+          "id": "2",
+          "title": "Brightest supernova of its year",
+          "text": "Mirko Villi discovered SN 1998bu here on 9 May 1998. Twelve days later it peaked near magnitude 11.6, the brightest supernova of the year. The explosion made about 0.4 times the mass of the Sun in iron."
+        },
+        {
+          "id": "3",
+          "title": "The nearest group of its kind",
+          "text": "No closer group of galaxies has both bright spirals and a bright elliptical galaxy. The spirals are M96 and Messier 95, the elliptical is Messier 105. Pierre Méchain discovered M96 on 20 March 1781."
+        }
+      ]
+    },
+    "messier-98": {
+      "name": "Messier 98",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_98",
+      "introduction": "is a spiral galaxy in Coma Berenices, about 49 million light-years away, that we see almost from the side. M98 is one of the few galaxies coming toward us, at about 140 km/s.",
+      "image": {
+        "width": 600,
+        "height": 500,
+        "credit": "ESO. Acknowledgements: Flickr user jbarring. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Why so blue? | ESO",
+          "url": "https://www.eso.org/public/images/potw1636a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-98.avif",
+        "alt": "A long, steeply tilted spiral with a yellow center, dark dust and pale blue arms.",
+        "caption": "ESO · Messier 98"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A galaxy in a hurry",
+          "text": "The universe’s expansion carries most galaxies away from us. M98 belongs to the Virgo Cluster, where the pull of many galaxies makes the members race around. Its own motion more than cancels the expansion."
+        },
+        {
+          "id": "2",
+          "title": "A close call",
+          "text": "About 750 million years ago M98 may have passed near Messier 99, a large spiral galaxy in the same part of the sky."
+        },
+        {
+          "id": "3",
+          "title": "Found on a good night",
+          "text": "Pierre Méchain discovered it in 1781, together with its neighbors Messier 99 and Messier 100. In the sky it lies about 6° east of the bright star Denebola."
+        }
+      ]
+    },
+    "messier-99": {
+      "name": "Messier 99",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_99",
+      "introduction": "is a spiral galaxy in Coma Berenices, about 43 million light-years away, seen nearly face-on. One arm of M99 swings out far wider than the others, a sign that something disturbed it.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M99 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m99block/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-99.avif",
+        "alt": "A face-on spiral with one long arm that opens wide to the right.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Adam Block · Messier 99"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Who pulled the arm?",
+          "text": "A bridge of hydrogen leads from M99 to a cloud called VIRGOHI21. Some astronomers have suggested that the cloud is a dark galaxy without stars. It may instead be debris torn loose about 280 million years ago, when M99 met the galaxy NGC 4262."
+        },
+        {
+          "id": "2",
+          "title": "Stars at triple speed",
+          "text": "M99 forms stars about three times as fast as similar galaxies, and the encounter may be the reason. It is probably entering the Virgo Cluster for the first time, and the cluster’s hot gas has begun to strip its own away."
+        },
+        {
+          "id": "3",
+          "title": "An early spiral",
+          "text": "Pierre Méchain discovered it on 17 March 1781. In spring 1846 Lord Rosse made out its spiral pattern, one of the first ever seen in a galaxy. It is also called the Coma Pinwheel."
+        }
+      ]
+    },
+    "messier-105": {
+      "name": "Messier 105",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_105",
+      "introduction": "is an elliptical galaxy in Leo, about 36 million light-years away. M105 is almost perfectly smooth, yet a vast ring of cold gas surrounds it and its neighbor.",
+      "image": {
+        "width": 600,
+        "height": 480,
+        "credit": "NOIRLab/NSF/AURA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M105, NGC 3379 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m105/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-105.avif",
+        "alt": "Two smooth, bright galaxies and a small blue spiral on a dark sky.",
+        "caption": "NOIRLab/NSF/AURA · Messier 105 (right) with NGC 3384 and NGC 3389"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The great ring",
+          "text": "A ring of hydrogen with a radius of about 650,000 light-years encircles M105 and the galaxy NGC 3384. It holds 1.8 billion times the mass of the Sun, and stars have been found forming in it."
+        },
+        {
+          "id": "2",
+          "title": "Missing from the list",
+          "text": "Pierre Méchain discovered it in 1781, a few days after Messier 95 and Messier 96. Charles Messier never checked it, so it was missing from his printed list. Helen Sawyer Hogg later found it described in one of Méchain’s letters and had it added."
+        },
+        {
+          "id": "3",
+          "title": "Old, but not finished",
+          "text": "The light of M105 comes mostly from old stars. A few young stars and clusters have been found among them, so some elliptical galaxies still make new stars, only very slowly. The black hole at its center has between 140 and 200 million times the mass of the Sun."
+        }
+      ]
+    },
+    "messier-108": {
+      "name": "Messier 108",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_108",
+      "introduction": "is a dusty spiral galaxy in Ursa Major, about 30 million light-years away. We see M108 almost from the side, a long, ragged streak that earned it the name Surfboard Galaxy.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "NOIRLab/NSF/AURA. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M108, NGC 3556 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m108/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-108.avif",
+        "alt": "A long, narrow, mottled galaxy with dark patches of dust and hardly any bright center.",
+        "caption": "NOIRLab/NSF/AURA · Messier 108"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Bubbles of gas",
+          "text": "Huge shells of hydrogen are expanding out of the disk, several thousand light-years across. Supernovae among many newborn stars may have inflated them."
+        },
+        {
+          "id": "2",
+          "title": "The supernova behind the dust",
+          "text": "In August 2016 the Spitzer Space Telescope found a supernova in M108 that no one could see in visible light. Dust dimmed it by 8 to 9 magnitudes, making it one of the most heavily hidden explosions known."
+        },
+        {
+          "id": "3",
+          "title": "A field of X-rays",
+          "text": "The Chandra X-ray Observatory found 83 X-ray sources in this galaxy. The brightest could be a black hole of medium size. The one at the center has about 24 million times the mass of the Sun."
+        }
+      ]
+    },
+    "messier-109": {
+      "name": "Messier 109",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_109",
+      "introduction": "is the most distant object in Messier’s list, a barred spiral galaxy in Ursa Major about 82 million light-years away. In the sky, M109 lies close to Phecda, one of the stars of the Big Dipper.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "KPNO/NOIRLab/NSF/AURA/George Hatfield and Flynn Haase. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "M109 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-m109hatfield/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-109.avif",
+        "alt": "A tilted spiral with a yellow bar and thin, pale blue arms.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/George Hatfield and Flynn Haase · Messier 109"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A hole in the gas",
+          "text": "The bar at the center sits in a hole with almost no hydrogen. The bar itself may have moved the gas inward. Because the hole is still empty, M109 cannot have swallowed anything large in recent times."
+        },
+        {
+          "id": "2",
+          "title": "A late entry",
+          "text": "Pierre Méchain discovered the galaxy in 1781, but for a long time Messier’s list officially ended at 103. The last objects, M109 among them, came into common use only by the late 1970s."
+        },
+        {
+          "id": "3",
+          "title": "Head of a large family",
+          "text": "At least three small galaxies accompany it: UGC 6923, UGC 6940 and UGC 6969. M109 is also the brightest member of a group that may count more than 50 galaxies."
+        }
+      ]
+    },
+    "ngc-4945": {
+      "name": "NGC 4945",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4945",
+      "introduction": "is a spiral galaxy in Centaurus, about 11 million light-years away, seen almost from the side. Behind its dust, NGC 4945 hides one of the closest active black holes and a storm of star birth.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Spiral galaxy NGC 4945 | ESO",
+          "url": "https://www.eso.org/public/images/eso0931a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-4945.avif",
+        "alt": "A long, narrow, reddish-brown galaxy with dark dust, behind many stars.",
+        "caption": "ESO · NGC 4945"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hidden behind dust",
+          "text": "In visible light the center is invisible. In infrared light it shines so strongly that NGC 4945 was the third-brightest galaxy found by the IRAS satellite. Only one galaxy of its kind sends us more high-energy X-rays."
+        },
+        {
+          "id": "2",
+          "title": "Stars and wind",
+          "text": "A burst of star formation fills the innermost 330 light-years. Its supernovae have blown out a hollow cone, and a hot wind carries off about 1.6 times the mass of the Sun every year."
+        },
+        {
+          "id": "3",
+          "title": "A mysterious point",
+          "text": "In 2023 astronomers using the ALMA telescopes found a compact source about 200 light-years from the center. Punctum, Latin for “point”, shines in strongly polarized light. It most resembles a magnetar, but is far brighter than those usually are."
+        },
+        {
+          "id": "4",
+          "title": "A look into the halo",
+          "text": "NGC 4945 was the first galaxy outside the Local Group in whose halo single stars could be seen. The halo seems to turn against the disk, so it was probably collected from smaller galaxies. James Dunlop discovered the galaxy in 1826."
+        }
+      ]
+    },
+    "circinus-galaxy": {
+      "name": "Circinus Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/Circinus_Galaxy",
+      "introduction": "is one of the closest galaxies with an active black hole, about 14 million light-years away in Circinus. It hid so well behind the dust of our own Milky Way that no one noticed it until 1977.",
+      "image": {
+        "width": 600,
+        "height": 579,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The Circinus galaxy | ESO",
+          "url": "https://www.eso.org/public/images/eso0832b/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "circinus-galaxy.avif",
+        "alt": "A bright white center with pink and purple clouds, seen through many stars.",
+        "caption": "ESO · The Circinus Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hidden in plain sight",
+          "text": "The galaxy lies only 4° from the plane of the Milky Way. A small telescope is enough to see it, but the dust and the many stars in front kept it from being recognized."
+        },
+        {
+          "id": "2",
+          "title": "Rings of gas",
+          "text": "The galaxy is in turmoil. Two rings of gas surround its center, one about 1,400 light-years across and the other only 260. The core is probably throwing this gas out."
+        },
+        {
+          "id": "3",
+          "title": "A supernova found years late",
+          "text": "In 2001 the Chandra X-ray Observatory noticed a bright source that kept changing. Years later it was confirmed as a supernova, SN 1996cr. No one had noticed it until more than ten years after the star exploded."
+        }
+      ]
+    },
+    "ngc-1313": {
+      "name": "NGC 1313",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1313",
+      "introduction": "is a ragged spiral galaxy in Reticulum, about 14 million light-years away. NGC 1313 looks as if it had been in a collision, but there is no neighbor to blame, which gave it the name Topsy Turvy Galaxy.",
+      "image": {
+        "width": 600,
+        "height": 541,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The topsy-turvy galaxy NGC 1313 | ESO",
+          "url": "https://www.eso.org/public/images/eso0643a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-1313.avif",
+        "alt": "A broad blue bar with two short, broken arms full of glowing clouds.",
+        "caption": "ESO · The central parts of NGC 1313"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A lonely mess",
+          "text": "Its shape is lopsided, and it does not even turn about its own middle. New stars form in scattered patches, and huge bubbles of gas surround them. A small companion swallowed long ago might explain it, but none has been identified."
+        },
+        {
+          "id": "2",
+          "title": "Stars set loose",
+          "text": "Blue, young stars are strewn all over the galaxy. They were born in clusters that soon fell apart and let them go."
+        },
+        {
+          "id": "3",
+          "title": "A rare star",
+          "text": "In 2007 astronomers found a WO star here, a massive star near the end of its life that has shed its outer layers. Few of this type are known. James Dunlop discovered the galaxy on 27 September 1826."
+        }
+      ]
+    },
+    "ngc-247": {
+      "name": "NGC 247",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_247",
+      "introduction": "is a spiral galaxy in Cetus, about 12 million light-years away. On one side of its disk, NGC 247 has a large, dark hole where no young stars shine.",
+      "image": {
+        "width": 600,
+        "height": 373,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Wide Field Imager view of the spiral galaxy NGC 247 | ESO",
+          "url": "https://www.eso.org/public/images/eso1107a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-247.avif",
+        "alt": "A long, tilted, dusty blue galaxy with a darker gap at one end.",
+        "caption": "ESO · NGC 247"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The empty side",
+          "text": "The hole is not completely empty: some older, redder stars remain in it. Only the young blue ones are missing. The dark gap gives the galaxy its nickname, the Claw Galaxy."
+        },
+        {
+          "id": "2",
+          "title": "A partner of the Sculptor Galaxy",
+          "text": "NGC 247 is bound by gravity to the Sculptor Galaxy. Together they form the core of the Sculptor Group, one of the nearest groups of galaxies."
+        },
+        {
+          "id": "3",
+          "title": "A chain in the distance",
+          "text": "Just northeast of it lie five small galaxies in a row, far in the background. Geoffrey and Margaret Burbidge described them in 1963, and they are known as Burbidge’s Chain. William Herschel discovered NGC 247 itself on 20 October 1784."
+        }
+      ]
+    },
+    "ngc-7793": {
+      "name": "NGC 7793",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_7793",
+      "introduction": "is a fluffy spiral galaxy in Sculptor, about 12 million light-years away. NGC 7793 has no clear arms, only countless short, woolly tufts of stars and dust.",
+      "image": {
+        "width": 600,
+        "height": 493,
+        "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Acknowledgment: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "A Very Wooly Galaxy | NOIRLab",
+          "url": "https://noirlab.edu/public/images/iotw2136a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-7793.avif",
+        "alt": "A yellowish center with patches of brown dust, surrounded by countless blue stars.",
+        "caption": "International Gemini Observatory/NOIRLab/NSF/AURA · The central parts of NGC 7793"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The impossible pulsar",
+          "text": "One X-ray source here shines so strongly that it was thought to be a black hole. It turned out to be a neutron star that spins once every 0.42 seconds. This pulsar, P13, orbits a blue star of about 20 times the mass of the Sun every 64 days."
+        },
+        {
+          "id": "2",
+          "title": "Caught before the end",
+          "text": "In March 2008 a red supergiant exploded here as SN 2008bk, the second-brightest supernova of that year. The same star had been photographed only 547 days before."
+        },
+        {
+          "id": "3",
+          "title": "A southern find",
+          "text": "James Dunlop discovered it on 14 July 1826. It is one of the five brightest galaxies of the Sculptor Group."
+        }
+      ]
+    },
+    "ngc-4449": {
+      "name": "NGC 4449",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4449",
+      "introduction": "is a small, irregular galaxy in Canes Venatici, about 14 million light-years away, that is bursting with new stars. NGC 4449 resembles the Large Magellanic Cloud, but makes stars twice as fast.",
+      "image": {
+        "width": 600,
+        "height": 615,
+        "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Image processing: J. Miller, M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani (NSF NOIRLab). Acknowledgements: PI: P. Frank Winkler (Middlebury College), Knox S. Long (STScI/Eureka Scientific Inc), William P. Blair (Johns Hopkins University). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Starburst Galaxy NGC 4449 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noirlab2416a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-4449.avif",
+        "alt": "A blue-white cloud of stars framed by many bright red patches of glowing gas.",
+        "caption": "International Gemini Observatory/NOIRLab/NSF/AURA · NGC 4449"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two small victims",
+          "text": "In 2012 astronomers found the likely cause of the unrest: two tiny companions that NGC 4449 is pulling apart. One is a faint dwarf galaxy. The other is a flattened star cluster with two tails of young stars, perhaps the core of a galaxy that is now gone."
+        },
+        {
+          "id": "2",
+          "title": "Born in bunches",
+          "text": "Massive young star clusters are scattered through the galaxy, one of them right at its center. The gas around them glows pink, the color of hydrogen lit by hot stars."
+        },
+        {
+          "id": "3",
+          "title": "An old acquaintance",
+          "text": "William Herschel discovered it on 27 April 1788. Like Messier 106 and Messier 94, it lies in Canes Venatici, and it belongs to the group named after M94."
+        }
+      ]
+    },
+    "ngc-4214": {
+      "name": "NGC 4214",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4214",
+      "introduction": "is a small, irregular galaxy in Canes Venatici, about 9 million light-years away. For its size, NGC 4214 is making a remarkable number of stars, in two great clouds near its center.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA). Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Dwarf Galaxy NGC 4214 | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-ngc4214/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-4214.avif",
+        "alt": "A bright white patch of stars with red and purple clouds around it, among scattered stars.",
+        "caption": "T.A. Rector and H. Schweiker, WIYN and NOIRLab/NSF/AURA · NGC 4214"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two stellar nurseries",
+          "text": "The larger one holds a super star cluster rich in Wolf–Rayet stars, very hot and massive stars that blow off their outer layers. The smaller one is even younger, less than 3 million years old."
+        },
+        {
+          "id": "2",
+          "title": "Tiny companions",
+          "text": "Two much smaller galaxies accompany it. One, DDO 113, stopped making stars about a billion years ago. The other, MADCASH-2, is among the faintest kinds of galaxies, yet it formed stars as late as about 400 million years ago."
+        },
+        {
+          "id": "3",
+          "title": "Larger than a Magellanic Cloud",
+          "text": "NGC 4214 is both larger and brighter than the Small Magellanic Cloud. William Herschel discovered it on 28 April 1785."
+        }
+      ]
+    },
+    "ngc-4236": {
+      "name": "NGC 4236",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4236",
+      "introduction": "is a pale, stretched-out spiral galaxy in Draco, about 14 million light-years away. NGC 4236 makes stars throughout its disk, but hardly any at its center.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "Matt Smith (Mattrsmith77). Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "NGC 4236 by Matt Smith | Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:NGC_4236_by_Matt_Smith.jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-4236.avif",
+        "alt": "A long, tilted, faint galaxy with a pale bar and patches of blue stars.",
+        "caption": "Matt Smith · NGC 4236"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A quiet middle",
+          "text": "Bright clouds of glowing gas dot the whole disk. The core has few of them. It holds three small radio sources, which could be the remains of supernovae."
+        },
+        {
+          "id": "2",
+          "title": "An outpost of the M81 Group",
+          "text": "NGC 4236 belongs to the same group as Messier 81 and Messier 82, but it lies well away from both, on the group’s outskirts. William Herschel discovered it in April 1793."
+        }
+      ]
+    },
+    "ngc-4244": {
+      "name": "NGC 4244",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4244",
+      "introduction": "is a spiral galaxy in Canes Venatici, about 14 million light-years away, that we see exactly from the side. It is a slim, blue streak, with hardly any bulge in the middle.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "Sloan Digital Sky Survey. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "SDSS Data Release 18",
+          "url": "https://skyserver.sdss.org/dr18/SkyServerWS/ImgCutout/getjpeg?ra=184.3736&dec=37.8071&scale=1.0&width=1200&height=900"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-4244.avif",
+        "alt": "A long, thin, smooth galaxy, yellowish in the middle and blue toward both ends.",
+        "caption": "Sloan Digital Sky Survey · NGC 4244"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A spinning heart",
+          "text": "A small, dense cluster of stars marks the exact center of the galaxy. In 2008 astronomers using the Gemini North telescope showed that the whole cluster is turning quickly.",
+          "source": {
+            "title": "NGC 4244 | NOIRLab",
+            "url": "https://noirlab.edu/public/announcements/geminiann08018/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Where to look",
+          "text": "NGC 4244 belongs to the same group as Messier 94. In the sky it lies near Beta Canum Venaticorum and the irregular galaxy NGC 4214."
+        }
+      ]
+    },
+    "ngc-3109": {
+      "name": "NGC 3109",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3109",
+      "introduction": "is a small galaxy at the very edge of the Local Group, about 4.2 million light-years away in Hydra. If NGC 3109 is a spiral, as some astronomers think, it is the smallest one in the group.",
+      "image": {
+        "width": 600,
+        "height": 333,
+        "credit": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA. Image processing: R. Colombari & M. Zamani (NSF NOIRLab). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The Value of Being Metal-Poor | NOIRLab",
+          "url": "https://noirlab.edu/public/images/iotw2508a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-3109.avif",
+        "alt": "A long, pale blue streak of stars behind many foreground stars.",
+        "caption": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA · NGC 3109"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Bent by a neighbor",
+          "text": "The hydrogen disk of the galaxy is warped, and the bent part moves in step with gas in the little Antlia Dwarf. The two probably passed close to each other about a billion years ago."
+        },
+        {
+          "id": "2",
+          "title": "Hardly any metal",
+          "text": "Its young stars contain few elements heavier than helium, about as few as those of the Small Magellanic Cloud. That makes it one of the best places nearby to study what stars were like when the universe was younger.",
+          "source": {
+            "title": "The Value of Being Metal-Poor | NOIRLab",
+            "url": "https://noirlab.edu/public/images/iotw2508a/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "In or out?",
+          "text": "NGC 3109 seems to recede faster than the Local Group could hold it, so its membership is uncertain. John Herschel discovered it on 24 March 1835 from what is now South Africa."
+        }
+      ]
+    },
+    "sextans-a": {
+      "name": "Sextans A",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sextans_A",
+      "introduction": "is a dwarf galaxy that looks strangely square. It lies in Sextans, about 4.6 million light-years away, at the outskirts of the Local Group.",
+      "image": {
+        "width": 600,
+        "height": 344,
+        "credit": "KPNO/NOIRLab/NSF/AURA. Data obtained and processed by: P. Massey (Lowell Obs.), G. Jacoby, K. Olsen, & C. Smith (AURA/NSF). Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani (NSF NOIRLab) & D. de Martin (NSF NOIRLab). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The Cosmic Jewels of Sextans A | NOIRLab",
+          "url": "https://noirlab.edu/public/images/iotw2126a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "sextans-a.avif",
+        "alt": "A roughly square patch of blue stars and pink clouds, with several bright orange stars nearby.",
+        "caption": "KPNO/NOIRLab/NSF/AURA · Sextans A"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "How to make a square",
+          "text": "Massive stars lived fast and exploded as supernovae. The shocks set off the birth of more stars, which exploded in turn, and together they drove out an expanding shell of gas. Young blue stars now light up its edges, and from our side the shell looks like a square."
+        },
+        {
+          "id": "2",
+          "title": "Small, but not dull",
+          "text": "Sextans A is only about 8,000 light-years across. Even so, it has giant clouds of glowing gas, lit by some of the hottest kinds of stars."
+        }
+      ]
+    },
+    "sextans-b": {
+      "name": "Sextans B",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sextans_B",
+      "introduction": "is a small, irregular galaxy in Sextans, about 4.5 million light-years away. Together with its neighbor Sextans A, it lies right at the edge of the Local Group, or just beyond.",
+      "image": {
+        "width": 600,
+        "height": 376,
+        "credit": "KPNO/NOIRLab/NSF/AURA. Data obtained and processed by: P. Massey (Lowell Obs.), G. Jacoby, K. Olsen, & C. Smith (AURA/NSF). Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani (NSF NOIRLab) & D. de Martin (NSF NOIRLab). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Sextans B | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noirlab2115a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "sextans-b.avif",
+        "alt": "A faint, irregular patch of blue stars with a few reddish spots.",
+        "caption": "KPNO/NOIRLab/NSF/AURA · Sextans B"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Stop and go",
+          "text": "Sextans B has formed stars in several mild bursts with quiet pauses between them. Its gas and stars hold very few heavy elements, a sign that little has been recycled through earlier generations."
+        },
+        {
+          "id": "2",
+          "title": "Its first nova",
+          "text": "On 10 November 2024 the ATLAS survey discovered a nova here, the first one confirmed in this galaxy. No supernova has ever been seen in it."
+        },
+        {
+          "id": "3",
+          "title": "More than its size suggests",
+          "text": "It has five known planetary nebulae, and few smaller galaxies have any known at all. A massive globular cluster belongs to it as well."
+        }
+      ]
+    },
+    "phoenix-dwarf": {
+      "name": "Phoenix Dwarf",
+      "wikipedia": "https://en.wikipedia.org/wiki/Phoenix_Dwarf",
+      "introduction": "is a small, faint galaxy of the Local Group, about 1.3 million light-years away in Phoenix. Its young stars and its old stars form two shapes that lie across each other.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "ESA/Hubble and NASA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The Phoenix dwarf galaxy | ESO",
+          "url": "https://www.eso.org/public/images/ann11075a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "phoenix-dwarf.avif",
+        "alt": "A field full of small stars, a little denser toward the middle, with distant galaxies between them.",
+        "caption": "ESA/Hubble and NASA · The Phoenix Dwarf"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two galaxies in one",
+          "text": "The young stars gather in the middle, in a patch stretched from east to west. The old stars surround them in a larger oval that runs from north to south."
+        },
+        {
+          "id": "2",
+          "title": "Mistaken for a cluster",
+          "text": "Hans-Emil Schuster and Richard Martin West discovered it in 1976 and took it for a globular cluster. A cloud of hydrogen found just west of it in 1999 may belong to the galaxy."
+        }
+      ]
+    },
+    "pegasus-dwarf": {
+      "name": "Pegasus Dwarf",
+      "wikipedia": "https://en.wikipedia.org/wiki/Pegasus_Dwarf_Irregular_Galaxy",
+      "introduction": "is a small, irregular galaxy in Pegasus, about 2.9 million light-years away. It is a companion of the Andromeda Galaxy and one of the outlying members of the Local Group.",
+      "image": {
+        "width": 600,
+        "height": 450,
+        "credit": "P. Massey/Lowell Observatory and K. Olsen/NOIRLab/NSF/AURA. Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "The Pegasus Local Group dwarf galaxy | NOIRLab",
+          "url": "https://noirlab.edu/public/images/noao-peg/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "pegasus-dwarf.avif",
+        "alt": "A small, faint, elongated patch of stars on a dark sky.",
+        "caption": "P. Massey/Lowell Observatory and K. Olsen/NOIRLab/NSF/AURA · The Pegasus Dwarf"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Late to the family",
+          "text": "A. G. Wilson discovered the galaxy in the 1950s. Only in 1975 did R. Brent Tully and J. Richard Fisher establish that it belongs to the Local Group. Its distance was disputed for years, until its brightest red giants settled the question."
+        },
+        {
+          "id": "2",
+          "title": "Home of Atlantis?",
+          "text": "The television series Stargate Atlantis is set in the “Pegasus galaxy”, 3 million light-years away. The show never says which one it means, but the distance fits this galaxy best."
+        }
+      ]
+    },
+    "antlia-ii": {
+      "name": "Antlia II",
+      "wikipedia": "https://en.wikipedia.org/wiki/Antlia_2",
+      "introduction": "is a ghost of a galaxy: about as large as the Large Magellanic Cloud, but 10,000 times fainter. It circles the Milky Way about 405,000 light-years away in Antlia.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "E. Slawik/NOIRLab/NSF/AURA/M. Zamani. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Antlia | NOIRLab",
+          "url": "https://noirlab.edu/public/images/antlia/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "antlia-ii.avif",
+        "alt": "A field of countless stars with the Milky Way glowing at the lower right.",
+        "caption": "E. Slawik/NOIRLab/NSF/AURA/M. Zamani · The constellation Antlia; the galaxy is far too faint to show"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Found by motion",
+          "text": "No one had ever noticed Antlia II in a picture. In November 2018 astronomers found it in data from the Gaia spacecraft. No galaxy discovered before it had its light spread so thinly over the sky, even though it covers more than twice the width of the full Moon."
+        },
+        {
+          "id": "2",
+          "title": "Coming apart",
+          "text": "A galaxy so large and so faint is probably being torn apart by the Milky Way’s tides. Its southeastern side is farther from us than its northwestern side, as expected if it is being stretched into a stream of stars."
+        }
+      ]
+    },
+    "crater-ii": {
+      "name": "Crater II",
+      "wikipedia": "https://en.wikipedia.org/wiki/Crater_2_dwarf",
+      "introduction": "is a huge but almost invisible companion of the Milky Way, about 380,000 light-years away in Crater. It is one of our galaxy’s largest satellites, yet no one knew of it until 2016.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "DESI Legacy Imaging Surveys DR10",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=177.310&dec=-18.413&layer=ls-dr10&pixscale=9&size=800"
+        },
+        "file": "crater-ii.avif",
+        "alt": "A field of faint stars and galaxies with no visible sign of the dwarf galaxy among them.",
+        "caption": "DESI Legacy Imaging Surveys · Field centered on Crater II"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Twice the full Moon",
+          "text": "On the sky Crater II is about twice as wide as the Moon. Its stars are spread so thinly that it slipped past every earlier search. It was finally found in images of the VST ATLAS survey, and many more like it may still be waiting."
+        },
+        {
+          "id": "2",
+          "title": "Unusually calm",
+          "text": "The stars of Crater II move remarkably slowly. It may have formed in a thin halo of dark matter, or the tides of the Milky Way may have pulled most of the dark matter away."
         }
       ]
     }

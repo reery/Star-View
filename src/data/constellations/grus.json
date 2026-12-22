@@ -70,19 +70,19 @@
       "magnitude_v": 4.47,
       "bayer": "λ",
       "object": {
-        "x_pc": 45.186734742,
-        "y_pc": 1.74799974,
-        "z_pc": -61.502459477,
-        "vx_kms": 36.422545,
-        "vy_kms": -42.488179,
-        "vz_kms": -23.103019,
-        "temperature_k": null,
+        "x_pc": 45.768045517,
+        "y_pc": 1.770487116,
+        "z_pc": -62.293666068,
+        "vx_kms": 36.5926,
+        "vy_kms": -43.046321,
+        "vz_kms": -22.99394,
+        "temperature_k": 4298.0,
         "mass_solar": null,
-        "luminosity_solar": null,
-        "radius_solar": null,
+        "luminosity_solar": 148.7,
+        "radius_solar": 22.12,
         "metallicity_dex": 0.1706086784,
         "age_gyr": null,
-        "absolute_mag": 0.044304,
+        "absolute_mag": 0.016547,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-109111",
@@ -90,15 +90,15 @@
         "constellation": "Grus",
         "spectral_type": "K3III",
         "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 109111; Stellarium Gru). SIMBAD identity * lam Gru; SIMBAD compiled Johnson V=4.458; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R).",
+        "notes": "Western constellation line-figure star (HIP 109111; Stellarium Gru). SIMBAD identity * lam Gru; SIMBAD compiled Johnson V=4.458; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R). Shared exact-identity physical supplements (temperature_k: Gaia DR4 6573503732074732288; luminosity_solar: Gaia DR4 6573503732074732288; radius_solar: Gaia DR4 6573503732074732288).",
         "designations": [
           "HIP 109111"
         ],
         "raw_astrometry": {
           "ra_deg": 331.52868672390497,
           "dec_deg": -39.543353005568605,
-          "parallax_mas": 13.0876,
-          "parallax_error_mas": 0.1253,
+          "parallax_mas": 12.9333,
+          "parallax_error_mas": 0.0429,
           "pm_ra_cosdec_masyr": -24.133,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -125.199,
@@ -106,8 +106,14 @@
           "radial_velocity_kms": 39.2,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 6573503732074732288 (all_source_astrometry; corrected by tentative_parallax_bias -0.0523 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
+        },
+        "stellar_observations": {
+          "mass_model": {
+            "value_solar": 1.8,
+            "source": "gaia-dr4-spectroscopic"
+          }
         }
       }
     },
@@ -278,19 +284,19 @@
       "magnitude_v": 3.49,
       "bayer": "ε",
       "object": {
-        "x_pc": 19.85813899,
-        "y_pc": -7.900587103,
-        "z_pc": -32.322129265,
-        "vx_kms": -15.365033,
-        "vy_kms": -16.081444,
-        "vz_kms": -5.029635,
+        "x_pc": 20.066695445,
+        "y_pc": -7.983561567,
+        "z_pc": -32.661586487,
+        "vx_kms": -15.524249,
+        "vy_kms": -16.251193,
+        "vz_kms": -5.085962,
         "temperature_k": 8511.0,
         "mass_solar": null,
-        "luminosity_solar": null,
-        "radius_solar": null,
+        "luminosity_solar": 50.38,
+        "radius_solar": 3.372,
         "metallicity_dex": null,
         "age_gyr": null,
-        "absolute_mag": 0.524698,
+        "absolute_mag": 0.502011,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-112623",
@@ -298,15 +304,15 @@
         "constellation": "Grus",
         "spectral_type": "A2IVn",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 112623; Stellarium Gru). SIMBAD identity * eps Gru; SIMBAD compiled Johnson V=3.466; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k.",
+        "notes": "Western constellation line-figure star (HIP 112623; Stellarium Gru). SIMBAD identity * eps Gru; SIMBAD compiled Johnson V=3.466; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k. Shared exact-identity physical supplements (luminosity_solar: Gaia DR4 6513525544581729536; radius_solar: Gaia DR4 6513525544581729536).",
         "designations": [
           "HIP 112623"
         ],
         "raw_astrometry": {
           "ra_deg": 342.13874192297,
           "dec_deg": -51.31686481202,
-          "parallax_mas": 25.7902,
-          "parallax_error_mas": 0.2352,
+          "parallax_mas": 25.5389,
+          "parallax_error_mas": 0.0545,
           "pm_ra_cosdec_masyr": 107.195,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -62.575,
@@ -314,7 +320,7 @@
           "radial_velocity_kms": -0.4,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 6513525544581729536 (all_source_astrometry; corrected by tentative_parallax_bias -0.0569 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -1024,7 +1030,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "7772845c7a03be2a16e884b8d30a025aa6143ff606723b6e508f4d3c2479db34"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

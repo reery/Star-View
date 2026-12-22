@@ -1,6 +1,6 @@
 import { isCompactObject, type Star } from './catalog-model.ts'
 import { massComparisonClass } from './mass-classification.ts'
-import { SOLAR_RADIUS_METERS as SOLAR_RADIUS_M } from './luminosity-properties.ts'
+import { positiveMeasurement, SOLAR_RADIUS_METERS as SOLAR_RADIUS_M } from './luminosity-properties.ts'
 import { knownMass } from './stellar-mass.ts'
 
 // IAU 2015 B3 nominal GM: https://arxiv.org/abs/1510.07674
@@ -20,7 +20,7 @@ export function massCardAvailable(star: Star): boolean {
 }
 
 function positive(value: number | null): number | null {
-  return value !== null && Number.isFinite(value) && value > 0 ? value : null
+  return positiveMeasurement(value) ? value : null
 }
 
 /** Uses the model mass where none is measured; `massModel` tells which one it is. */

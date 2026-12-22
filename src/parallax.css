@@ -11,6 +11,8 @@
 .parallax-tool > .parallax-steps { position: sticky; z-index: 2; top: -12px; margin: -12px -14px 0; padding: 10px 14px; background: #1112158c; -webkit-backdrop-filter: blur(14px) brightness(0.7); backdrop-filter: blur(14px) brightness(0.7); border-bottom: 1px solid var(--line); }
 .parallax-answer > strong { color: var(--accent-strong); font-size: 20px; font-weight: 600; }
 .parallax-tool .parallax-actions > button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; font-size: 13px; }
+/* The next step of the measurement; the id outweighs the shared button style. */
+#insights-parallax .parallax-actions > .is-primary { color: var(--accent-strong); background: var(--panel-selected); border-color: var(--accent); }
 /* The button keeps its width when its text changes, so a second press stops what the first one started. */
 .parallax-tool .parallax-actions > .parallax-orbit { min-width: 164px; }
 .parallax-actions > .is-away { visibility: hidden; }
@@ -53,6 +55,8 @@
 .parallax-sky > .parallax-frame { inset: auto; border: 1px solid #79d4ff; border-radius: 8px; mix-blend-mode: normal; }
 .parallax-names { position: absolute; inset: 0; }
 .parallax-names > span { position: absolute; padding: 2px 7px; color: var(--ink); background: #060c14e0; border-radius: 5px; font-size: 13px; line-height: 1.25; white-space: nowrap; translate: -50% -50%; }
+/* The lesson names both images of the star itself. */
+#scene:has(+ .parallax-sky.is-naming) .map-anchor.is-selected .star-label { visibility: hidden; }
 .parallax-names > .is-value { color: var(--accent-strong); font-weight: 600; }
 .parallax-names > .is-left { translate: 0 -50%; }
 .parallax-names > .is-right { translate: -100% -50%; }

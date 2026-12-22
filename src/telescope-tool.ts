@@ -2,7 +2,7 @@ import { Aperture, CloudMoon, Focus, MoonStar, Sun, Telescope, ZoomIn, type Icon
 import { starDisplayColor, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
 import { objectSkyPosition } from './constellations'
-import { choices, clamp, drawing, note, number, slider, svgNode, text } from './glossary-widget'
+import { choices, clamp, drawing, glossaryLabel, note, number, slider, svgNode, text } from './glossary-widget'
 import { finiteMagnitude } from './magnitude-properties'
 import { seededRandom } from './nebula-layer'
 import { attachPopoverTooltip } from './popover-tooltips'
@@ -31,14 +31,16 @@ const AIRS = { steady: { name: 'Steady', blur: 0.5 }, average: { name: 'Average'
 const EyepieceIcon: IconNode = [['path', { d: 'M7 3h10l2 4v5H5V7Z' }], ['path', { d: 'M8 12v9h8v-9' }], ['path', { d: 'M5 8h14' }], ['path', { d: 'M8 17h8' }]]
 
 /** Drawing units per degree as the eye sees it in the eyepiece, so a wider eyepiece is a wider circle. */
-const VIEW_SCALE = 2.8
-const VIEW = { x: 325, y: 0 }
+const VIEW_SCALE = 4
+const VIEW = { x: 272, y: 0 }
 /** A patch of sky eight degrees wide, where the Moon is a small disc. The ring in it is what the telescope shows. */
-const NAKED_EYE = { x: 75, y: 0, radius: 73, scale: 18.25 }
+const NAKED_EYE = { x: 44, y: 0, radius: 42, scale: 10.5 }
 /** The view is drawn far smaller than it looks in the eyepiece, which would hide its blur; drawn this much stronger, it shows. */
 const VIEW_BLUR = 3
-/** The middle of the eyepiece view, enlarged until its blur shows. */
+/** Part of the eyepiece view, enlarged until its blur shows. */
 const CLOSE_UP = { x: 42, y: 40, radius: 38, scale: 18 }
+/** The close-up's widest radius in arcminutes, at the lowest magnification the sliders allow. */
+const CLOSE_UP_REACH = CLOSE_UP.radius / CLOSE_UP.scale * 60 * EYEPIECE_RANGE[1] / FOCAL_RANGE[0]
 const FIELD_STARS = { radius: 4.5, limit: 12.5, deepRadius: 1.5, deepLimit: 15.5 }
 
 function angle(degrees: number): string {
@@ -86,12 +88,15 @@ function skyWindow(svg: SVGSVGElement, id: string, center: { x: number; y: numbe
   const target = svgNode('g')
   const rim = svgNode('circle', { class: 'telescope-rim' })
   blurred.append(target)
-  content.append(svgNode('circle', { r: 160, class: 'telescope-sky' }), glow, stars, blurred)
+  content.append(svgNode('circle', { r: 170, class: 'telescope-sky' }), glow, stars, blurred)
   root.append(clip, content, rim)
   svg.append(root)
   return { root, opening, glow, stars, blurred, target, rim, content }
 }
 type SkyWindow = ReturnType<typeof skyWindow>
+
+/** The stars a window shows: the target's own and those around it. */
+interface StarField { own: readonly FieldStar[]; background: readonly FieldStar[] }
 
 export interface TelescopeToolHost {
   selectedObject(): Star | undefined
@@ -122,21 +127,19 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   let selectedFor: string | undefined
   /** The sky the naked-eye view was last drawn for; null once its target changes. */
   let nakedSky: keyof typeof SKIES | null = null
+  /** The setup and sky the results were last drawn for; empty once the target or its stars change. */
+  let drawnResults = ''
   /** The stars around the target: real ones as far as the catalogs reach, scattered ones beyond. */
   let background: readonly FieldStar[] = []
   /** The catalogs' stars and the magnitude down to which they cover the sky. */
   let catalogStars: { stars: readonly Star[]; reach: number } | undefined
+  /** What the close-up shows: the middle of the view, or a star field's brightest star where the middle may be empty. */
+  let closeUpStars: Pick<StarField, 'own' | 'background'> & { onStar: boolean } = { own: [], background: [], onStar: false }
   /** The sky's brightness in magnitudes per square arcsecond, set by each render. */
   let skySurface = 0
 
   const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string) => Object.assign(document.createElement(tag), { className })
   const title = (content: string) => Object.assign(document.createElement('h3'), { textContent: content })
-  /** A label that opens its glossary term, with the app's dotted underline for explained words. */
-  const glossaryLink = <T extends HTMLElement>(label: T, term: string) => {
-    label.classList.add('mass-metric-help')
-    label.dataset.glossaryTerm = term
-    return label
-  }
 
   const pictures = container.appendChild(element('div', 'telescope-tool-pictures'))
   const controls = tileGrid(container)
@@ -153,7 +156,7 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   const nightVision = svgNode('filter', { id: 'telescope-night-vision', filterUnits: 'userSpaceOnUse', x: -90, y: -90, width: 180, height: 180 })
   nightVision.append(svgNode('feGaussianBlur', { stdDeviation: 10 / 60 * NAKED_EYE.scale / 2 }))
   const viewBlur = svgNode('feGaussianBlur', { stdDeviation: 0 })
-  const viewBlurFilter = svgNode('filter', { id: 'telescope-view-blur', filterUnits: 'userSpaceOnUse', x: -130, y: -130, width: 260, height: 260 })
+  const viewBlurFilter = svgNode('filter', { id: 'telescope-view-blur', filterUnits: 'userSpaceOnUse', x: -170, y: -170, width: 340, height: 340 })
   viewBlurFilter.append(viewBlur)
   view.append(nightVision, viewBlurFilter)
   const nakedEye = skyWindow(view, 'telescope-naked-eye', NAKED_EYE)
@@ -161,7 +164,7 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   const patch = svgNode('circle', { class: 'telescope-patch' })
   nakedEye.content.append(patch)
   const guides = [svgNode('line', { class: 'gw-guide' }), svgNode('line', { class: 'gw-guide' })]
-  const nakedTitle = text('Unaided eye', NAKED_EYE.x, 0, 'middle', 'planet-diagram-label gw-strong')
+  const nakedTitle = text('Unaided eye', NAKED_EYE.x, NAKED_EYE.y - NAKED_EYE.radius - 7, 'middle', 'planet-diagram-label gw-strong')
   const viewTitle = text('', VIEW.x, 0, 'middle', 'planet-diagram-label gw-strong')
   const fieldLabel = text('', VIEW.x, 0, 'middle', 'planet-diagram-label')
   view.append(...guides, viewTitle, nakedTitle, fieldLabel,
@@ -186,15 +189,15 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
       group.setAttribute('visibility', nodes ? 'visible' : 'hidden')
       group.setAttribute('aria-label', name)
       group.replaceChildren(...nodes ?? [])
-      // The app's dotted underline for explained words; Safari draws a text decoration in a drawing solid.
-      for (const word of group.querySelectorAll<SVGTextElement>('.telescope-name')) {
-        const { x, y, width, height } = word.getBBox()
-        group.append(svgNode('path', { d: `M${x},${y + height}h${width}`, class: 'telescope-underline' }))
-      }
       tooltip.textContent = explanation
     }
   }
   const parts = { main: part('main'), small: part('small'), eyepiece: part('eyepiece'), eye: part('eye') }
+  /** The app's dotted underline for explained words; Safari draws a text decoration in a drawing solid. Measured together, so the drawing is laid out once. */
+  const underlineNames = () => {
+    const words = [...path.querySelectorAll<SVGTextElement>('.telescope-name')].map((word) => [word, word.getBBox()] as const)
+    for (const [word, { x, y, width, height }] of words) word.after(svgNode('path', { d: `M${x},${y + height}h${width}`, class: 'telescope-underline' }))
+  }
 
   // The parts to play with.
   const telescopeTile = tile(controls, 'orbit-tool-group')
@@ -207,7 +210,7 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   const setupSlider = (tileHost: HTMLElement, key: keyof TelescopeSetup, label: string, term: string, range: readonly [number, number], log: boolean, unit: string, format = length) =>
     slider(tileHost, { label, term, min: range[0], max: range[1], log, value: setup[key], unit, format, signal, onInput: (value) => change(key, value) })
   const eyepieceTile = tile(controls, 'orbit-tool-group')
-  tileHeading(eyepieceTile, EyepieceIcon, glossaryLink(title('Eyepiece'), 'eyepiece'))
+  tileHeading(eyepieceTile, EyepieceIcon, glossaryLabel(title('Eyepiece'), 'eyepiece'))
   const sliders = {
     aperture: setupSlider(telescopeTile, 'aperture', 'Aperture', 'aperture', APERTURE_RANGE, true, 'mm'),
     focalLength: setupSlider(telescopeTile, 'focalLength', 'Focal length', 'focal-length', FOCAL_RANGE, true, 'mm'),
@@ -218,22 +221,29 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   const skyTile = tile(controls, 'orbit-tool-group')
   tileHeading(skyTile, CloudMoon, title('Sky and air'))
   const entries = <T extends string>(options: Record<T, { name: string }>) => (Object.keys(options) as T[]).map((key) => [key, options[key].name] as const)
-  const caption = (content: string, term: string) => skyTile.append(glossaryLink(Object.assign(element('span', 'telescope-tool-caption'), { textContent: content }), term))
+  const caption = (content: string, term: string) => skyTile.append(glossaryLabel(Object.assign(element('span', 'telescope-tool-caption'), { textContent: content }), term))
   caption('Darkness of the sky', 'light-pollution')
   const setSky = choices(skyTile, 'Sky darkness', entries(SKIES), sky, signal, (value) => { sky = value; render() })
   caption('Steadiness of the air', 'seeing')
   const setAir = choices(skyTile, 'Steadiness of the air', entries(AIRS), air, signal, (value) => { air = value; render() })
 
+  /** Text that stays out of the way until asked for. */
+  const foldedText = (host: HTMLElement, summary: string) => {
+    const details = host.appendChild(document.createElement('details'))
+    details.append(Object.assign(document.createElement('summary'), { textContent: summary }))
+    return details
+  }
+
   // One small picture for each result, with the sum behind it.
   const results = tileGrid(container)
   const result = (icon: IconNode, name: string, term: string, label: string) => {
     const host = tile(results, 'orbit-tool-group telescope-tool-result')
-    const heading = tileHeading(host, icon, glossaryLink(title(name), term))
+    const heading = tileHeading(host, icon, glossaryLabel(title(name), term))
     const value = heading.appendChild(element('output', 'telescope-tool-value'))
     const svg = drawing(host, 80, label, 220)
     const layer = svgNode('g')
     svg.append(layer)
-    const sum = host.appendChild(element('p', 'glossary-widget-note'))
+    const sum = note(foldedText(host, 'What this means'), '')
     return { svg, show(shown: string, explanation: string, nodes: readonly SVGElement[]) {
       value.textContent = shown
       sum.textContent = explanation
@@ -243,7 +253,7 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   const { show: showMagnification } = result(ZoomIn, 'Magnification', 'magnification', 'The magnification on a scale with its useful range')
   const { show: showLight } = result(Aperture, 'Light', 'aperture', 'The telescope’s opening and your pupil at the same scale')
   const { show: showBrightness } = result(Sun, 'Brightness', 'exit-pupil', 'The beam leaving the eyepiece and your pupil at the same scale')
-  const { svg: detailView, show: showDetail } = result(Focus, 'Finest detail', 'resolving-power', 'The middle of the view enlarged, beside the blur of the telescope, of the air and of both together')
+  const { svg: detailView, show: showDetail } = result(Focus, 'Finest detail', 'resolving-power', 'Part of the view enlarged, beside the blur of the telescope, of the air and of both together')
   const blur = svgNode('feGaussianBlur', { stdDeviation: 0 })
   const blurFilter = svgNode('filter', { id: 'telescope-blur', filterUnits: 'userSpaceOnUse', x: -60, y: -60, width: 120, height: 120 })
   blurFilter.append(blur)
@@ -259,7 +269,7 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
   const closeUpNote = ['Map detail', 'ends here'].map((line, index) => text(line, 0, index * 14, 'middle', 'planet-diagram-label'))
   closeUp.root.append(...closeUpNote)
 
-  const credit = note(container, '')
+  const credit = note(foldedText(container, 'About the model'), '')
 
   function change(key: keyof TelescopeSetup, value: number): void {
     setup = buildable({ ...setup, [key]: value }, key)
@@ -331,8 +341,21 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
         void target.cluster?.members?.().then((found) => { if (target === shown) showBackground(found) }, () => {})
       }
     }
+    closeUpStars = aroundBrightest()
     nakedSky = null
+    drawnResults = ''
     render()
+  }
+
+  function aroundBrightest(): typeof closeUpStars {
+    const own = target.stars ?? []
+    // A picture or a pair belongs in the middle; so does a single star.
+    const field = !target.mount && target.separation === undefined && target.size > 0
+      ? [...own, ...background].filter(([x, y]) => Math.hypot(x, y) < target.size / 2) : []
+    const [atX, atY] = field.reduce<FieldStar>((brightest, star) => star[2] < brightest[2] ? star : brightest, [0, 0, Infinity])
+    const near = (stars: readonly FieldStar[]) => stars.flatMap(([x, y, magnitude]): FieldStar[] =>
+      Math.hypot(x - atX, y - atY) < CLOSE_UP_REACH ? [[x - atX, y - atY, magnitude]] : [])
+    return { own: near(own), background: near(background), onStar: field.length > 0 }
   }
 
   const dots = (stars: readonly FieldStar[], perArcminute: number, radius: number, limit: number, color: string, widest = Infinity, scale = 1): SVGPathElement[] => {
@@ -346,11 +369,10 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
     return steps.flatMap((d, step) => d ? [svgNode('path', { d, class: 'telescope-stars', stroke: color, 'stroke-width': Math.min(widest, (0.7 + step ** 2 * 0.045) * scale), 'stroke-opacity': Math.min(1, 0.45 + step * 0.16) })] : [])
   }
 
-  function renderWindow(window: SkyWindow, radius: number, perArcminute: number, limit: number, surfaceBrightness: number, beam: number, blurUnits = 0, starScale = 1): void {
+  function renderWindow(window: SkyWindow, { own, background }: StarField, radius: number, perArcminute: number, limit: number, surfaceBrightness: number, beam: number, blurUnits = 0, starScale = 1): void {
     for (const circle of [window.opening, window.rim, window.glow]) circle.setAttribute('r', radius.toFixed(2))
     const skyLight = 10 ** (-0.4 * (skySurface - 17))
     window.glow.setAttribute('opacity', (0.35 * (skyLight * surfaceBrightness) ** 0.4).toFixed(3))
-    const own = target.stars ?? []
     // Stars blur into spots; their drawn size grows only once the blur is wider than the dot.
     const spots = blurUnits > 2.2 ? own.filter(([x, y, magnitude]) => magnitude <= limit && Math.hypot(x, y) * perArcminute < radius + blurUnits) : []
     window.stars.replaceChildren(...dots(background, perArcminute, radius, limit, '#e8e4dc'),
@@ -385,14 +407,15 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
     const perArcminute = magnification * VIEW_SCALE / 60
     const radius = setup.apparentField / 2 * VIEW_SCALE
     const viewBlurUnits = blurArcsec / 60 * perArcminute
-    renderWindow(eyepieceView, radius, perArcminute, limit, surfaceBrightness, exitBeam, viewBlurUnits)
+    const field = { own: target.stars ?? [], background }
+    renderWindow(eyepieceView, field, radius, perArcminute, limit, surfaceBrightness, exitBeam, viewBlurUnits)
     // Only discs and surfaces are blurred more strongly; a double star that splits must look split.
     const drawnBlur = viewBlurUnits * VIEW_BLUR / 2.355
     viewBlur.setAttribute('stdDeviation', drawnBlur.toFixed(2))
     if (drawnBlur > 0.2 && target.surface === undefined) eyepieceView.blurred.setAttribute('filter', 'url(#telescope-view-blur)')
     else eyepieceView.blurred.removeAttribute('filter')
     // No slider changes what the naked eye sees.
-    if (nakedSky !== sky) renderWindow(nakedEye, NAKED_EYE.radius, NAKED_EYE.scale / 60, nakedLimit, 1, EYE_PUPIL_MM, 0, 1.6)
+    if (nakedSky !== sky) renderWindow(nakedEye, field, NAKED_EYE.radius, NAKED_EYE.scale / 60, nakedLimit, 1, EYE_PUPIL_MM, 0, 1.3)
     nakedSky = sky
     // Never so small that the ring hides what it marks.
     const patchRadius = clamp(trueField / 2 * NAKED_EYE.scale, 5, NAKED_EYE.radius)
@@ -405,24 +428,33 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
       for (const [key, value] of Object.entries({ x1: NAKED_EYE.x - patchRadius * sine, y1: NAKED_EYE.y + side * patchRadius * cosine, x2: VIEW.x - radius * sine, y2: VIEW.y + side * radius * cosine })) guide.setAttribute(key, value.toFixed(2))
     })
 
-    const closePerArcminute = magnification * CLOSE_UP.scale / 60
-    const blurUnits = blurArcsec / 60 * closePerArcminute
-    const pixelated = target.detail !== undefined && target.detail / 60 * closePerArcminute > 2.4
-    renderWindow(closeUp, CLOSE_UP.radius, closePerArcminute, limit, surfaceBrightness, exitBeam, blurUnits)
-    blur.setAttribute('stdDeviation', (blurUnits / 2.355).toFixed(2))
-    closeUp.target.setAttribute('visibility', pixelated ? 'hidden' : 'visible')
-    for (const line of closeUpNote) line.setAttribute('visibility', pixelated ? 'visible' : 'hidden')
     viewTitle.textContent = `Eyepiece · ${number(magnification)}×`
-    // Only as high as the larger circle and its label.
-    const reach = Math.max(radius, NAKED_EYE.radius) + 3
-    for (const label of [nakedTitle, viewTitle]) label.setAttribute('y', String(-reach - 4))
+    // Only as high as the view, always the larger circle, and its label.
+    const reach = radius + 3
+    viewTitle.setAttribute('y', String(-reach - 4))
     view.setAttribute('viewBox', `0 ${(-reach - 18).toFixed(1)} 440 ${(2 * reach + 35).toFixed(1)}`)
     fieldLabel.setAttribute('y', (VIEW.y + radius + 15).toFixed(2))
     fieldLabel.textContent = `${angle(trueField)} of sky, ${angle(setup.apparentField)} wide to your eye`
 
     verdict.textContent = describeTarget(limit, magnification, trueField * 60, blurArcsec)
     renderPath(optics)
+    // A wider eyepiece shows more sky, but changes none of the results.
+    const { aperture, focalLength, eyepiece, barlow } = setup
+    const key = `${aperture} ${focalLength} ${eyepiece} ${barlow} ${sky} ${air}`
+    if (key === drawnResults) return
+    drawnResults = key
+    renderCloseUp(optics, limit, blurArcsec)
     renderResults(optics, limit, blurArcsec)
+  }
+
+  function renderCloseUp({ magnification, surfaceBrightness, exitBeam }: ReturnType<typeof opticsOf>, limit: number, blurArcsec: number): void {
+    const perArcminute = magnification * CLOSE_UP.scale / 60
+    const blurUnits = blurArcsec / 60 * perArcminute
+    const pixelated = target.detail !== undefined && target.detail / 60 * perArcminute > 2.4
+    renderWindow(closeUp, closeUpStars, CLOSE_UP.radius, perArcminute, limit, surfaceBrightness, exitBeam, blurUnits)
+    blur.setAttribute('stdDeviation', (blurUnits / 2.355).toFixed(2))
+    closeUp.target.setAttribute('visibility', pixelated ? 'hidden' : 'visible')
+    for (const line of closeUpNote) line.setAttribute('visibility', pixelated ? 'visible' : 'hidden')
   }
 
   const targetName = () => target.name.split(' (')[0]!.replace(/^(?=Moon$|Pleiades$|.*(?:Nebula|Galaxy|Cluster|Cloud|Remnant|Loop|Ring)$)/, 'The ')
@@ -474,6 +506,7 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
     parts.eyepiece('Eyepiece', names.eyepiece, `${setup.barlow > 1 ? `The Barlow lens makes the telescope’s ${number(setup.focalLength)} mm act like ${focused}. ` : ''}The eyepiece is a magnifying glass for the small image. It lets you see it from ${number(setup.eyepiece)} mm, not ${focused}: ${number(magnification)}× closer. This focal length is the distance from the image to the lens, not the size of the eyepiece itself.`)
     parts.eye('Your eye', names.eye, exitBeam > EYE_PUPIL_MM ? `The light leaves the eyepiece as a beam ${number(exitBeam, 2)} mm wide, but your pupil takes in only ${EYE_PUPIL_MM} mm. The red part is lost.`
       : `The light leaves the eyepiece as a beam ${number(exitBeam, 2)} mm wide and enters your pupil, which opens to ${EYE_PUPIL_MM} mm in the dark.`)
+    underlineNames()
   }
 
   function renderResults({ magnification, effectiveFocalLength, exitBeam, usedAperture, lightGrasp, surfaceBrightness }: ReturnType<typeof opticsOf>, limit: number, blurArcsec: number): void {
@@ -528,7 +561,7 @@ export function initializeTelescopeTool(container: HTMLElement, signal: AbortSig
     // How many blur spots fit across a disc or glow says what the arcseconds mean for it; star fields have the verdict.
     const across = target.size > 0 && !target.stars && !target.cluster && target.separation === undefined
       ? ` ${targetName()} spans ${angle(target.size / 60)}, about ${number(target.size * 60 / blurArcsec)} spots across.` : ''
-    showDetail(`${number(blurArcsec, 2)}″`, `The middle of the view, enlarged. Each point of light blurs into a spot: ${number(own, 2)}″ from the telescope, ${
+    showDetail(`${number(blurArcsec, 2)}″`, `${closeUpStars.onStar ? 'The brightest star' : 'The middle of the view'}, enlarged. Each point of light blurs into a spot: ${number(own, 2)}″ from the telescope, ${
       number(airBlur, 2)}″ from the air, ${number(blurArcsec, 2)}″ together. Smaller spots show finer detail.${across} ${
       own < airBlur ? 'Here the air sets the limit.' : 'Here a wider telescope would show finer detail.'}`, [
       ...blob(14, own, 'is-center', 'Telescope'), ...blob(40, airBlur, 'is-edge', 'Air'), ...blob(66, blurArcsec, 'is-both', 'Both'),

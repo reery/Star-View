@@ -1,6 +1,6 @@
 import { Camera, Matrix4, Vector3, Vector4 } from 'three'
 import type { Star } from './catalog-model'
-import { appearanceKelvin, isMapVisibilityBase, LIGHT_YEARS_PER_PARSEC, type VisibilityTier } from './astronomy'
+import { appearanceKelvin, displayMotionForStar, isMapVisibilityBase, LIGHT_YEARS_PER_PARSEC, type MotionFrame, type VisibilityTier } from './astronomy'
 import type { LabelRect, LayoutViewport } from './label-layout'
 import { filterKeyForObject, type FilterKey } from './object-filter'
 
@@ -94,11 +94,8 @@ export function starCoreWhiteStrength(star: Pick<Star, 'type' | 'temperature_k' 
   return 0.4 + 0.6 * (temperature - 4000) / 1000
 }
 
-/** Width in device pixels from which a galaxy's model is drawn in full; a narrower galaxy is ringed so it can be found. */
-export const GALAXY_RING_PX = 12
-
-/** Enough room for the M81 group and Centaurus A beyond the Local Group. */
-const GALAXY_REACH_PC = 18_000_000 / LIGHT_YEARS_PER_PARSEC
+/** Enough room for the galaxies out to Messier 109, 82 million ly away. */
+const GALAXY_REACH_PC = 95_000_000 / LIGHT_YEARS_PER_PARSEC
 
 /**
  * The farthest orbit distance. Zoom-out reach follows the object visibility distance, reaching its full 181,000 ly at
@@ -165,6 +162,11 @@ const KILOMETERS_PER_PARSEC = 30_856_775_814_913.673
 export function motionTravelDistancePc(speedKms: number, years: number): number {
   if (!Number.isFinite(speedKms) || !Number.isFinite(years) || speedKms <= 0 || years <= 0) return 0
   return speedKms * years * SECONDS_PER_JULIAN_YEAR / KILOMETERS_PER_PARSEC
+}
+
+/** Yearly displacement in parsecs along world axes; null without a catalog motion. */
+export function yearlyMotionPc(star: Parameters<typeof displayMotionForStar>[0], frame: MotionFrame): Vector3 | null {
+  return displayMotionForStar(star, frame)?.velocity.multiplyScalar(motionTravelDistancePc(1, 1)) ?? null
 }
 
 export const MOTION_ARROW_TAIL_OFFSET_PX = STAR_DIAMETER_PX / 2

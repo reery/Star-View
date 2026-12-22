@@ -2,7 +2,7 @@
   "name": "star-view",
   "private": true,
   "license": "GPL-3.0-only",
-  "version": "0.10.6",
+  "version": "0.10.7",
   "type": "module",
   "scripts": {
     "dev": "npm run catalog:generate && vite",

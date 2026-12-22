@@ -19,26 +19,26 @@
     "catalog-work/object-designations/simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
     "catalog-work/object-designations/source-manifest.json": "734c6c45c99f04fe692a14a36e1500d92174d2f20523792e7f3d7d51fe701db5",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
-    "src/data/catalogs/naked-eye-stars/provenance.json": "fecd804f231794f5c408af3ee44879c0dedd6687406db9b70863ef09b3427a1d",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "e585939bcde19e960adc919c598a332a6a33110acdf960f3bb1b28538ba22aa8",
-    "src/data/catalogs/nearest-100/provenance.json": "7315b4146a954fba3921241fe003e3e79fdf82de5b23ebefe4c9f05d8478f418",
-    "src/data/catalogs/nearest-100/stars.csv": "7f6a8430dcbb05b4f831ca7cfe659574782681add3b86d1c259fb1578b606460",
-    "src/data/catalogs/nearest-1000/provenance.json": "47feb50a36abc5413f96678735c76e92ca6bd395922c86bb31a3c6fbf84c5e89",
-    "src/data/catalogs/nearest-1000/stars.csv": "e2be54366e9dc93565d1d87ddb9b905b21d2883bd6135fb586dd696e3fa6eb04",
-    "src/data/catalogs/nearest-5000/provenance.json": "d1c1767e2fc0c70bf3909ecf5f01f6241c13d52018c17ffbeab4e58968f03fcc",
-    "src/data/catalogs/nearest-5000/stars.csv": "83b7e078a9b460a57a99c7d99f50aba191f0ba82bf77b9edd56fbec24aba8ec8",
+    "src/data/catalogs/naked-eye-stars/provenance.json": "8c4d8156a244fdb39e1d3a92fc04cbf945f0ff40d5e52fbbc5efd892eb8b3375",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "d05395b3e151f8f316f7affffe4007a7af0008ea46b1bcf53665f72191f7602e",
+    "src/data/catalogs/nearest-100/provenance.json": "c32564f5a16949c06056d6018449c8ec82fbb87c138517ac5688a88cbab56eea",
+    "src/data/catalogs/nearest-100/stars.csv": "dae99fa3d1c61791ec1c03d953deb15428062b3b3ca4c041b53c470f2427dac5",
+    "src/data/catalogs/nearest-1000/provenance.json": "1c8bcc1299ba7f051db32378b35a5939f191d396c02df5888f23d16428e817c3",
+    "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
+    "src/data/catalogs/nearest-5000/provenance.json": "8332a86f6a9f691256d12ae512e2c11cdf2482583e19ac4138f93f9cc472bedb",
+    "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
     "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
-    "src/data/catalogs/western-constellation-stars/provenance.json": "7e0c56112b658283735ad7487080c927bd351fa68214c5c56701fdf0fd24c474",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1",
+    "src/data/catalogs/western-constellation-stars/provenance.json": "5c1443833528a505c5f39fbe00ec109a74d93717b6dd6ba02be9b75e71542cda",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "7772845c7a03be2a16e884b8d30a025aa6143ff606723b6e508f4d3c2479db34",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
     "src/data/overlays/compact-remnants/objects.json": "6f9836c71e164027c111cb921a923e9781a7c8fde05292c9d26b40c8846e74b7",
-    "src/data/overlays/galaxies/objects.json": "a049817432fdf77e1013e3b57e413dbf934afe3d7edf25d4d88d4d01b151c3d9",
+    "src/data/overlays/galaxies/objects.json": "3008621b4dc42f64273d5b66a66ef8d997fb1a2f8861599ca6f2a4126ee3a3f9",
     "src/data/overlays/molecular-clouds/objects.json": "75ce67f68192655fa1949b8ba001cb3f367d0e808f486ef41f540e3e15d9de79",
-    "src/data/overlays/nebulae/objects.json": "703f614168d687f03368df5ef3f48ea0087c9effc841d0a2dcff9a5e32970770",
+    "src/data/overlays/nebulae/objects.json": "ac4b530ed4858490a53aa2a2d53881797a08a398128cf2744841911cd6194170",
     "src/data/overlays/star-clusters/objects.json": "425908467313075c8c86e2fce12724d803fe86fab7d9441e65e8fe1459627a95",
-    "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
-    "src/data/stellar-companions.json": "1c2e8e7b55b4d46bac00c6aed3a06f2be95ea8ef4800fb27c5393fdee6e67d6e"
+    "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
+    "src/data/stellar-companions.json": "01175c8abb0975f6ccf25bfb48de99d51f1f9f578a113e845b63bab696f3d13e"
   },
   "objects": {
     "10pc-0029": {
@@ -4526,6 +4526,16 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "antlia-ii": {
+      "name": "Antlia II",
+      "designations": [
+        "Ant II",
+        "Antlia 2"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "arches-cluster": {
       "name": "Arches Cluster",
       "designations": [
@@ -4930,6 +4940,21 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NGC  2632"
+    },
+    "black-eye-galaxy": {
+      "name": "Black Eye Galaxy",
+      "designations": [
+        "Evil Eye Galaxy",
+        "M64",
+        "Messier 64",
+        "NGC 4826",
+        "PGC 44182",
+        "Sleeping Beauty Galaxy",
+        "UGC 8062"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
     },
     "bps-cs-22879-0089": {
       "name": "BPS CS 22879-0089",
@@ -8350,6 +8375,16 @@
         "src/data/catalogs/naked-eye-stars/stars.csv",
         "src/data/catalogs/nearest-1000/stars.csv",
         "src/data/catalogs/western-constellation-stars/stars.csv"
+      ]
+    },
+    "circinus-galaxy": {
+      "name": "Circinus Galaxy",
+      "designations": [
+        "ESO 97-13",
+        "PGC 50779"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
       ]
     },
     "cns5-0001": {
@@ -146877,6 +146912,16 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "crater-ii": {
+      "name": "Crater II",
+      "designations": [
+        "Cra II",
+        "Crater 2"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "crescent-nebula": {
       "name": "Crescent Nebula",
       "designations": [
@@ -149822,6 +149867,18 @@
         "src/data/overlays/molecular-clouds/objects.json"
       ],
       "simbadId": "DCld 011.3-10.3"
+    },
+    "fireworks-galaxy": {
+      "name": "Fireworks Galaxy",
+      "designations": [
+        "Caldwell 12",
+        "NGC 6946",
+        "PGC 65001",
+        "UGC 11597"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
     },
     "flaming-star-nebula": {
       "name": "Flaming Star Nebula",
@@ -482598,6 +482655,18 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "ic-342": {
+      "name": "IC 342",
+      "designations": [
+        "Caldwell 5",
+        "Hidden Galaxy",
+        "PGC 13826",
+        "UGC 2847"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "ic-348": {
       "name": "IC 348",
       "designations": [
@@ -488945,6 +489014,55 @@
       ],
       "simbadId": "PN A66   21"
     },
+    "messier-105": {
+      "name": "Messier 105",
+      "designations": [
+        "M105",
+        "NGC 3379",
+        "PGC 32256",
+        "UGC 5902"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-106": {
+      "name": "Messier 106",
+      "designations": [
+        "M106",
+        "NGC 4258",
+        "PGC 39600",
+        "UGC 7353"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-108": {
+      "name": "Messier 108",
+      "designations": [
+        "M108",
+        "NGC 3556",
+        "PGC 34030",
+        "Surfboard Galaxy",
+        "UGC 6225"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-109": {
+      "name": "Messier 109",
+      "designations": [
+        "M109",
+        "NGC 3992",
+        "PGC 37617",
+        "UGC 6937"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "messier-110": {
       "name": "Messier 110",
       "designations": [
@@ -489052,6 +489170,91 @@
       ],
       "simbadId": "M   4"
     },
+    "messier-49": {
+      "name": "Messier 49",
+      "designations": [
+        "Arp 134",
+        "M49",
+        "NGC 4472",
+        "PGC 41220",
+        "UGC 7629"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-58": {
+      "name": "Messier 58",
+      "designations": [
+        "M58",
+        "NGC 4579",
+        "PGC 42168",
+        "UGC 7796"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-59": {
+      "name": "Messier 59",
+      "designations": [
+        "M59",
+        "NGC 4621",
+        "PGC 42628",
+        "UGC 7858"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-60": {
+      "name": "Messier 60",
+      "designations": [
+        "M60",
+        "NGC 4649",
+        "PGC 42831",
+        "UGC 7898"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-61": {
+      "name": "Messier 61",
+      "designations": [
+        "M61",
+        "NGC 4303",
+        "PGC 40001",
+        "UGC 7420"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-65": {
+      "name": "Messier 65",
+      "designations": [
+        "M65",
+        "NGC 3623",
+        "PGC 34612",
+        "UGC 6328"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-66": {
+      "name": "Messier 66",
+      "designations": [
+        "M66",
+        "NGC 3627",
+        "PGC 34695",
+        "UGC 6346"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "messier-67": {
       "name": "Messier 67",
       "designations": [
@@ -489074,6 +489277,19 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NGC  2682"
+    },
+    "messier-74": {
+      "name": "Messier 74",
+      "designations": [
+        "M74",
+        "NGC 628",
+        "PGC 5974",
+        "Phantom Galaxy",
+        "UGC 1149"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
     },
     "messier-78": {
       "name": "Messier 78",
@@ -489110,6 +489326,141 @@
         "Cigar Galaxy",
         "M82",
         "NGC 3034"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-83": {
+      "name": "Messier 83",
+      "designations": [
+        "M83",
+        "NGC 5236",
+        "PGC 48082",
+        "Southern Pinwheel Galaxy"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-85": {
+      "name": "Messier 85",
+      "designations": [
+        "M85",
+        "NGC 4382",
+        "PGC 40515",
+        "UGC 7508"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-88": {
+      "name": "Messier 88",
+      "designations": [
+        "M88",
+        "NGC 4501",
+        "PGC 41517",
+        "UGC 7675"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-89": {
+      "name": "Messier 89",
+      "designations": [
+        "M89",
+        "NGC 4552",
+        "PGC 41968",
+        "UGC 7760"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-90": {
+      "name": "Messier 90",
+      "designations": [
+        "Arp 76",
+        "M90",
+        "NGC 4569",
+        "PGC 42089",
+        "UGC 7786"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-91": {
+      "name": "Messier 91",
+      "designations": [
+        "M91",
+        "NGC 4548",
+        "PGC 41934",
+        "UGC 7753"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-94": {
+      "name": "Messier 94",
+      "designations": [
+        "Croc’s Eye Galaxy",
+        "M94",
+        "NGC 4736",
+        "PGC 43495",
+        "UGC 7996"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-95": {
+      "name": "Messier 95",
+      "designations": [
+        "M95",
+        "NGC 3351",
+        "PGC 32007",
+        "UGC 5850"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-96": {
+      "name": "Messier 96",
+      "designations": [
+        "M96",
+        "NGC 3368",
+        "PGC 32192",
+        "UGC 5882"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-98": {
+      "name": "Messier 98",
+      "designations": [
+        "M98",
+        "NGC 4192",
+        "PGC 39028",
+        "UGC 7231"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-99": {
+      "name": "Messier 99",
+      "designations": [
+        "Coma Pinwheel Galaxy",
+        "M99",
+        "NGC 4254",
+        "PGC 39578",
+        "UGC 7345"
       ],
       "sources": [
         "src/data/overlays/galaxies/objects.json"
@@ -489187,6 +489538,29 @@
       "designations": [],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "needle-galaxy": {
+      "name": "Needle Galaxy",
+      "designations": [
+        "Caldwell 38",
+        "NGC 4565",
+        "PGC 42038",
+        "UGC 7772"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1313": {
+      "name": "NGC 1313",
+      "designations": [
+        "ESO 82-11",
+        "PGC 12286",
+        "Topsy Turvy Galaxy"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
       ]
     },
     "ngc-1333": {
@@ -489293,11 +489667,46 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "ngc-2403": {
+      "name": "NGC 2403",
+      "designations": [
+        "Caldwell 7",
+        "PGC 21396",
+        "UGC 3918"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-247": {
+      "name": "NGC 247",
+      "designations": [
+        "Caldwell 62",
+        "Claw Galaxy",
+        "ESO 540-22",
+        "PGC 2758"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "ngc-300": {
       "name": "NGC 300",
       "designations": [
         "Caldwell 70",
         "PGC 3238"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-3109": {
+      "name": "NGC 3109",
+      "designations": [
+        "DDO 236",
+        "ESO 499-36",
+        "PGC 29128",
+        "UGCA 194"
       ],
       "sources": [
         "src/data/overlays/galaxies/objects.json"
@@ -489353,6 +489762,83 @@
       ],
       "simbadId": "NGC  3603"
     },
+    "ngc-3628": {
+      "name": "NGC 3628",
+      "designations": [
+        "Hamburger Galaxy",
+        "PGC 34697",
+        "UGC 6350"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-4214": {
+      "name": "NGC 4214",
+      "designations": [
+        "PGC 39225",
+        "UGC 7278"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-4236": {
+      "name": "NGC 4236",
+      "designations": [
+        "Caldwell 3",
+        "PGC 39346",
+        "UGC 7306"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-4244": {
+      "name": "NGC 4244",
+      "designations": [
+        "Caldwell 26",
+        "PGC 39422",
+        "Silver Needle Galaxy",
+        "UGC 7322"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-4449": {
+      "name": "NGC 4449",
+      "designations": [
+        "Caldwell 21",
+        "PGC 40973",
+        "UGC 7592"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-4945": {
+      "name": "NGC 4945",
+      "designations": [
+        "Caldwell 83",
+        "ESO 219-24",
+        "PGC 45279"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-5195": {
+      "name": "NGC 5195",
+      "designations": [
+        "M51b",
+        "PGC 47413",
+        "UGC 8494"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "ngc-55": {
       "name": "NGC 55",
       "designations": [
@@ -489376,6 +489862,27 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "NGC  6726"
+    },
+    "ngc-6744": {
+      "name": "NGC 6744",
+      "designations": [
+        "Caldwell 101",
+        "Pavo Galaxy",
+        "PGC 62836"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-7793": {
+      "name": "NGC 7793",
+      "designations": [
+        "ESO 349-12",
+        "PGC 73049"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
     },
     "ngc-869": {
       "name": "NGC 869",
@@ -489430,6 +489937,18 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NGC   884"
+    },
+    "ngc-891": {
+      "name": "NGC 891",
+      "designations": [
+        "Caldwell 23",
+        "PGC 9031",
+        "Silver Sliver Galaxy",
+        "UGC 1831"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
     },
     "north-america-nebula": {
       "name": "North America and Pelican Nebulae",
@@ -489578,6 +490097,19 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "pegasus-dwarf": {
+      "name": "Pegasus Dwarf Irregular Galaxy",
+      "designations": [
+        "DDO 216",
+        "Peg DIG",
+        "Pegasus Dwarf",
+        "PGC 71538",
+        "UGC 12613"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "per-tau-shell": {
       "name": "Per-Tau Shell",
       "designations": [
@@ -489592,6 +490124,17 @@
       "designations": [],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "phoenix-dwarf": {
+      "name": "Phoenix Dwarf",
+      "designations": [
+        "ESO 245-7",
+        "PGC 6830",
+        "Phoenix Dwarf Galaxy"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
       ]
     },
     "pi-ari-a": {
@@ -489641,6 +490184,19 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "* pi. Cep A"
+    },
+    "pinwheel-galaxy": {
+      "name": "Pinwheel Galaxy",
+      "designations": [
+        "M101",
+        "Messier 101",
+        "NGC 5457",
+        "PGC 50063",
+        "UGC 8981"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
     },
     "pistol-nebula": {
       "name": "Pistol Nebula",
@@ -496704,6 +497260,28 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "sextans-a": {
+      "name": "Sextans A",
+      "designations": [
+        "DDO 75",
+        "PGC 29653",
+        "UGCA 205"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "sextans-b": {
+      "name": "Sextans B",
+      "designations": [
+        "DDO 70",
+        "PGC 28913",
+        "UGC 5373"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "sextans-dwarf-galaxy": {
       "name": "Sextans Dwarf Galaxy",
       "designations": [
@@ -497176,6 +497754,18 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "sombrero-galaxy": {
+      "name": "Sombrero Galaxy",
+      "designations": [
+        "M104",
+        "Messier 104",
+        "NGC 4594",
+        "PGC 42407"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "soul-nebula": {
       "name": "Soul Nebula",
       "designations": [
@@ -497352,6 +497942,19 @@
         "src/data/catalogs/notable-distant-stars/stars.csv",
         "src/data/catalogs/western-constellation-stars/stars.csv",
         "src/data/stars.csv"
+      ]
+    },
+    "sunflower-galaxy": {
+      "name": "Sunflower Galaxy",
+      "designations": [
+        "M63",
+        "Messier 63",
+        "NGC 5055",
+        "PGC 46153",
+        "UGC 8334"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
       ]
     },
     "tarantula-nebula": {
@@ -498657,6 +499260,32 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "Cl Westerlund    2"
+    },
+    "whale-galaxy": {
+      "name": "Whale Galaxy",
+      "designations": [
+        "Caldwell 32",
+        "NGC 4631",
+        "PGC 42637",
+        "UGC 7865"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "whirlpool-galaxy": {
+      "name": "Whirlpool Galaxy",
+      "designations": [
+        "M51",
+        "M51a",
+        "Messier 51",
+        "NGC 5194",
+        "PGC 47404",
+        "UGC 8493"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
     },
     "wise-0855-0714": {
       "name": "WISE 0855-0714",

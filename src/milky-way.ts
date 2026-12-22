@@ -524,8 +524,7 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
       attribute float order;
       vec3 eye;
       ${smoothLight}
-      varying vec2 upright;
-      varying vec3 offset, toward;
+      varying vec2 upright, lie;
       flat varying vec4 look;
       flat varying vec4 shape;
       varying vec3 front, behind, shine;
@@ -543,9 +542,14 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
         float lying = smoothstep(.3, .62, abs(view.z));
         vec3 right = normalize(vec3(view.y, -view.x, 0.) + vec3(1e-5, 0., 0.)), up = cross(right, view);
         float height = mix(look.y, max(abs(view.z), look.y), step(1e-3, lying));
-        offset = radius * (position.x * right + position.y * height * up);
+        vec3 offset = radius * (position.x * right + position.y * height * up);
         upright = position.xy * vec2(1., height / look.y);
-        toward = view;
+        // Where the ray meets the cloud's lying picture. Shear draws clouds out along the arms.
+        lie = vec2(0.);
+        if (lying > 0.) {
+          float c = cos(look.w), s = sin(look.w);
+          lie = mat2(c, s, -s, c) * ((offset.xy - view.xy / view.z * offset.z) / radius) * vec2(1., 1.75);
+        }
         shape = vec4(radius, lying, place.z, 0.);
         vec4 at = modelViewMatrix * vec4((place.xyz + offset) * 1000., 1.);
         gl_Position = projectionMatrix * at;
@@ -553,7 +557,11 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
         shape.w = smoothstep(1., 2.8, s / radius) * smoothstep(0., 1., (17. - length(place.xy)) * 2.);
         // Within the plane, the nearest dust would hide everything beyond. The Sun's own clouds are small and stay.
         if (look.z > 0.) shape.w *= mix(1., .62 * mix(1., smoothstep(.2, 2.4, s), smoothstep(.06, .12, radius)), within);
-        if (-at.z < 0. || shape.w <= 0. || (look.z < 0. ? weights.z == 0. : absorption == 0. && !farIR && !radio && !gamma)) {
+        // Skip the light behind clouds that lie wholly outside the view.
+        vec4 middle = projectionMatrix * modelViewMatrix * vec4(place.xyz * 1000., 1.);
+        vec2 zoom = vec2(projectionMatrix[0][0], projectionMatrix[1][1]), shift = 1. + abs(projectionMatrix[2].xy);
+        bool outside = any(greaterThan(abs(middle.xy), middle.w + 1420. * radius * sqrt(zoom * zoom + shift * shift)));
+        if (outside || -at.z < 0. || shape.w <= 0. || (look.z < 0. ? weights.z == 0. : absorption == 0. && !farIR && !radio && !gamma)) {
           gl_Position = vec4(2., 2., 2., 1.);
           return;
         }
@@ -584,8 +592,7 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
       uniform sampler2D pictures;
       uniform float absorption;
       uniform bool visibleLight;
-      varying vec2 upright;
-      varying vec3 offset, toward;
+      varying vec2 upright, lie;
       flat varying vec4 look;
       flat varying vec4 shape;
       varying vec3 front, behind, shine;
@@ -599,22 +606,15 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
         return texture(pictures, at).rgb;
       }
       void main() {
-        vec3 paint = vec3(0.);
-        vec2 lie = vec2(0.);
-        if (shape.y > 0.) {
-          vec2 flat2 = (offset.xy - toward.xy / toward.z * offset.z) / shape.x;
-          float c = cos(look.w), s = sin(look.w);
-          // Shear draws clouds out along the arms.
-          lie = mat2(c, s, -s, c) * flat2 * vec2(1., 1.75);
-        }
-        vec3 standing = picture(upright), lying = picture(lie);
+        // Most clouds show one of their pictures only. Leave the other unread.
+        vec3 standing = shape.y < 1. ? picture(upright) : vec3(0.), lying = shape.y > 0. ? picture(lie) : vec3(0.);
         if (dot(upright, upright) > 1.) standing = vec3(0.);
         if (dot(lie, lie) > 1.) lying = vec3(0.);
         // Seen along the plane, many clouds line up. Thin each, or they would merge into a wall.
         standing.r *= uprightDust;
         standing.g *= uprightLight;
         lying.r *= lane;
-        paint = mix(standing, lying, shape.y);
+        vec3 paint = mix(standing, lying, shape.y);
         if (look.z < 0.) {
           gl_FragColor = vec4(shine * paint.g * 3. * -look.z * shape.w * mix(1., paint.b * 3., .5), 0.);
           return;

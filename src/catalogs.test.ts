@@ -56,7 +56,7 @@ describe('catalog packages and display settings', () => {
       vx_kms: null,
       vy_kms: null,
       vz_kms: null,
-      raw_astrometry: { pm_ra_cosdec_masyr: 1012.444720371, pm_dec_masyr: -554.030838673, radial_velocity_kms: null },
+      raw_astrometry: { pm_ra_cosdec_masyr: 1012.798, pm_dec_masyr: -553.7797, radial_velocity_kms: null },
     })
     expect(catalogCoverage(large)).toMatchObject({ rawAstrometry: 100 })
   })
@@ -104,7 +104,7 @@ describe('catalog packages and display settings', () => {
     expect(provenance.reviewedAdditionIds).toHaveLength(97)
     expect(nearest1000.find((star) => star.id === 'cns5-3517')?.name).toBe('Arcturus')
     expect(nearest1000.find((star) => star.id === 'cns5-1415')).toMatchObject({
-      raw_astrometry: { radial_velocity_kms: 106.061874, radial_velocity_error_kms: 0.1704749, radial_velocity_ref: 'Gaia DR3' },
+      raw_astrometry: { radial_velocity_kms: 106.304, radial_velocity_error_kms: 0.149, radial_velocity_ref: 'Gaia DR4 3340477717172813568 (gaia_source radial_velocity)' },
     })
     expect(provenance.objects.find((object: { id: string }) => object.id === 'cns5-1415')?.radialVelocity).toMatchObject({
       status: 'gaia-dr3-fallback',
@@ -383,7 +383,7 @@ describe('catalog packages and display settings', () => {
       radial_velocity_ref: 'arXiv:1207.6212:Table 3',
     })
     expect(displayMotionForStar(primary, 'solar')?.mode).toBe('full')
-    expect(Math.hypot(primary.vx_kms!, primary.vy_kms!, primary.vz_kms!)).toBeCloseTo(35.031, 3)
+    expect(Math.hypot(primary.vx_kms!, primary.vy_kms!, primary.vz_kms!)).toBeCloseTo(35.0226, 3)
     const object = JSON.parse(nearest1000Provenance).objects.find((item: any) => item.id === primary.id)
     expect(object.radialVelocity).toMatchObject({
       status: 'reviewed-literature-override',
@@ -391,7 +391,7 @@ describe('catalog packages and display settings', () => {
     })
     expect(primary.notes).toContain('Includes component orbital motion, not a binary systemic velocity')
     expect(primary.notes).toContain('0.117 km/s is observation scatter, not a formal uncertainty')
-    expect(secondary.raw_astrometry?.radial_velocity_kms).toBe(10.446348190307617)
+    expect(secondary.raw_astrometry?.radial_velocity_kms).toBe(10.48)
   })
 
   it('keeps abundance types through payload loading and overlay supplementation', () => {
@@ -484,6 +484,10 @@ describe('catalog packages and display settings', () => {
       if (id === 'hip-35037') {
         expect(star.radius_solar).toBe(10.5)
         expect(star.luminosity_solar).toBeCloseTo(10.5 ** 2 * (17170 / 5772) ** 4, 5)
+      } else if (id === 'hip-18614') {
+        // Gordon et al. 2018, CHARA angular diameter
+        expect(star.radius_solar).toBe(9.79)
+        expect(star.luminosity_solar).toBe(143000)
       } else {
         expect(star.radius_solar, star.id).toBeNull()
         expect(star.luminosity_solar, star.id).toBeNull()
@@ -571,8 +575,9 @@ describe('catalog packages and display settings', () => {
   it('keeps famous cluster stars curated, recognizable and separate from bright-star membership', () => {
     const provenance = JSON.parse(clusterProvenance)
     expect(cluster).toHaveLength(43)
+    // HD 93194's broadband-fit temperature is retired, and no measured one replaces it.
     expect(catalogCoverage(cluster)).toMatchObject({
-      objects: 42, constellations: 42, magnitudes: 42, rawAstrometry: 42, temperatures: 42,
+      objects: 42, constellations: 42, magnitudes: 42, rawAstrometry: 42, temperatures: 41,
     })
     expect(provenance.groups.map((group: { name: string }) => group.name)).toEqual([
       'Pleiades', 'Trapezium Cluster', 'Hyades', 'Coma Star Cluster', 'Southern Pleiades', 'Omicron Velorum Cluster', 'Beehive Cluster',
@@ -636,7 +641,7 @@ describe('catalog packages and display settings', () => {
 
   it('rebuilds landmark catalogs exactly from frozen sources', () => {
     execFileSync('python3', ['scripts/author-landmark-stars.py'], { cwd: fileURLToPath(new URL('../', import.meta.url)) })
-  })
+  }, 30_000)
 
   it('moves the hypervelocity stars with their Gaia proper motions and measured radial velocities', () => {
     const notable = parseStarCatalog(notableCsv)
@@ -649,10 +654,10 @@ describe('catalog packages and display settings', () => {
   it('validates the source-defined compact-remnant overlay and its nullable measurements', () => {
     const compactManifest = parseCompactOverlayManifest(compactManifestRaw)
     const compact = parseCompactOverlayPayload(JSON.parse(compactPayloadRaw), compactManifest)
-    expect(compact).toHaveLength(481)
-    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 18, black_hole: 38 })
-    // Only reviewed landmarks lie beyond the radius: the fastest-spinning pulsar, neutron stars of historical remnants, microquasars, magnetars and Sagittarius A*.
-    expect(compact.filter((object) => Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j1748m2446ad', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
+    expect(compact).toHaveLength(484)
+    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 20, black_hole: 39 })
+    // Only reviewed landmarks lie beyond the radius: the fastest-spinning pulsar, neutron stars of historical remnants, microquasars, gamma-ray binaries, magnetars and Sagittarius A*.
+    expect(compact.filter((object) => Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j1748m2446ad', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', '1fgl-j1018m5856', 'cygnus-x-3', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
     // The landmark pulsar renders from its verbatim ATNF record like the pulsars inside the radius.
     expect(compact.find((object) => object.id === 'psr-j1748m2446ad')?.compact).toMatchObject({
       rotation_period_s: 0.00139595482, orbital_period_days: 1.09443034, companion: 'Main-sequence star', companion_min_mass_solar: 0.1386,

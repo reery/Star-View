@@ -18,7 +18,7 @@ from astropy.coordinates import SkyCoord, get_constellation
 from astropy.time import Time
 from astropy.utils import iers
 
-from catalog_sources.adapters import read_cns5, read_gaia_tap, read_simbad_tap
+from catalog_sources.adapters import gsp_phot_metallicity_rejected, read_cns5, read_gaia_tap, read_simbad_tap
 from catalog_sources.admissions import REVIEW as ADMISSIONS, admitted_candidates
 from catalog_sources.classification import simbad_brown_dwarf
 from catalog_sources.enrichment import catalog_gaia_physical, enrich_from_frozen, enrichment_sources, flame_withheld, gaia_visual_magnitude, gsp_spec_metallicity, stellar_visual_magnitude, white_dwarf_visual_magnitude, manifest_sha256, normalized_id, select_spectroscopy, spectroscopy_index
@@ -260,6 +260,12 @@ def normalize(record, simbad, gaia, supplements, extended=False):
     row, provenance, _ = normalized_row(record, simbad, gaia, supplements, extended)
     row["notes"] += f" Parallax reviewed on {reviewed.get('decidedOn', '2026-12-16')}, replacing {previous.parallax_mas:.4f} mas. {reviewed['basis']}"
     provenance["reviewedDistance"] = reviewed
+    if reviewed.get("decidedOn") == "2026-12-22":
+        # A brightness-based relation may not reach the new absolute magnitude; what it gave at the replaced distance stays in provenance.
+        before, _, _ = normalized_row(replace(record, astrometry=previous), simbad, gaia, supplements, extended)
+        lost = [field for field in ("mass_solar", "luminosity_solar", "radius_solar", "age_gyr") if before[field] and not row[field]]
+        if lost:
+            provenance["withheldSourceValues"] = {field: {"value": float(before[field]), "reason": "Value at the replaced parallax; no source reaches the reviewed distance"} for field in lost}
     return row, provenance, 1000 / previous.parallax_mas
 
 
@@ -374,6 +380,9 @@ def normalized_row(record, simbad, gaia, supplements, extended):
             row[field] = ""
             if field == "metallicity_dex":
                 row["metallicity_kind"] = ""
+    if "metallicity_dex" in by_field and gsp_phot_metallicity_rejected(row["spectral_type"]):
+        del by_field["metallicity_dex"]
+        row["metallicity_dex"] = row["metallicity_kind"] = ""
     supplement_obs, supplement_audit = supplement_observations(row_context(row), supplements)
     supplemented = resolve_supplemented_fields(row, supplement_obs, {field: by_field[field] for field in SUPPLEMENT_FIELDS if field in by_field})
     physical += [item.to_dict() for item in supplement_obs]

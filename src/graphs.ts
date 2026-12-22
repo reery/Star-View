@@ -2,6 +2,7 @@ import { ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleX, Chev
 import { Quaternion, Vector3 } from 'three'
 import { LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, galacticVelocityToWorld, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
 import { STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
+import { choiceButtons } from './choice-buttons'
 import { significant } from './format'
 import { MAGNITUDE_VISIBILITY_GUIDES } from './magnitude-properties'
 import { clamp } from './math'
@@ -75,7 +76,7 @@ const spectralGroups = ['O', 'B', 'A', 'F', 'G', 'K', 'M', 'L', 'T', 'Y', 'D'] a
 const multiplicityLabels = ['Single', 'Binary', 'Triple', 'Quadruple', '5+ components']
 const svg = (icon: IconNode, size = 20) => createElement(icon, { width: size, height: size, 'stroke-width': 1.7, 'aria-hidden': 'true' })
 const number = (value: number) => significant(value).replace('-', '−')
-const isStellar = (star: Star) => STELLAR_OBJECT_TYPES.includes(star.type as never)
+const isStellar = (star: Pick<Star, 'type'>) => STELLAR_OBJECT_TYPES.includes(star.type as never)
 const selections = new WeakMap<Element, Selection>()
 // Histogram columns and scatter plots rebuild a saved range, whose bins may differ once restored, with its key and label.
 const rangeSelections = new WeakMap<Element, (...ends: number[]) => Selection>()
@@ -141,7 +142,7 @@ export function objectTypeCensus(objects: readonly Star[]) {
 /** Harvard class letter; white dwarfs form the D class. Subdwarf and Am (k…h…m…) prefixes are skipped. */
 export function spectralGroup(star: Pick<Star, 'type' | 'spectral_type'>): typeof spectralGroups[number] | null {
   if (star.type === 'white_dwarf') return 'D'
-  if (!STELLAR_OBJECT_TYPES.includes(star.type as never)) return null
+  if (!isStellar(star)) return null
   return (star.spectral_type?.trim().match(/^(?:e?sd|usd|d|k)?([OBAFGKMLTY])/)?.[1] as typeof spectralGroups[number] | undefined) ?? null
 }
 
@@ -340,10 +341,10 @@ function histogram({ values, full, label, ticks, tickLabels, floor = -Infinity, 
     // The tooltip sits above the taller of the column and its full-view shadow.
     const chartBounds = chart.getBoundingClientRect(), fillBounds = [...bin.children].map((fill) => fill.getBoundingClientRect())
     const center = fillBounds[0]!.left + fillBounds[0]!.width / 2 - chartBounds.left
-    const left = Math.max(0, Math.min(chartBounds.width - tooltip.offsetWidth, center - tooltip.offsetWidth / 2))
+    const left = clamp(center - tooltip.offsetWidth / 2, 0, chartBounds.width - tooltip.offsetWidth)
     tooltip.style.left = `${left}px`
     tooltip.style.top = `${Math.min(...fillBounds.map(({ top }) => top)) - chartBounds.top - 8}px`
-    tooltip.style.setProperty('--constellation-tooltip-arrow', `${Math.max(10, Math.min(tooltip.offsetWidth - 18, center - left - 4))}px`)
+    tooltip.style.setProperty('--constellation-tooltip-arrow', `${clamp(center - left - 4, 10, tooltip.offsetWidth - 18)}px`)
   }
   const hideTooltip = () => tooltip.classList.remove('is-visible')
   const zoom = (scale: number, start: number) => {
@@ -418,15 +419,15 @@ function distanceHistogram({ items, full, distanceUnit, referenceName, logScale,
   })]
 }
 
+// The local standard of rest moves opposite to the Sun's motion relative to it.
+const LSR_VELOCITY = { vx_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vx_kms, vy_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vy_kms, vz_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vz_kms }
 /**
  * Velocity in km/s along the galactic axes, relative to the reference or to the local standard of rest (`lsr`), the average motion of the stars
  * around the Sun. It needs a full space motion, and relative to the reference that of the reference too.
  */
 function relativeVelocity(star: Star, reference: Star, frame: MotionReference): readonly [number, number, number] | null {
   if (!moving(star) || (frame === 'reference' && !moving(reference))) return null
-  const origin = frame === 'lsr'
-    ? { vx_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vx_kms, vy_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vy_kms, vz_kms: -SOLAR_PECULIAR_VELOCITY_KMS.vz_kms }
-    : reference
+  const origin = frame === 'lsr' ? LSR_VELOCITY : reference
   return [star.vx_kms! - origin.vx_kms!, star.vy_kms! - origin.vy_kms!, star.vz_kms! - origin.vz_kms!]
 }
 
@@ -448,12 +449,12 @@ function motionBars(context: GraphContext): Node[] {
     const velocity = radialVelocity(star, reference)
     return velocity === null ? null : motionLabels[velocity < 0 ? 0 : 1]
   }
-  const { full, total, fullTotal, tally } = groupBoth(context, ({ stellar }) => stellar, motion)
+  const { groups, full, total, fullTotal } = groupBoth(context, ({ stellar }) => stellar, motion)
   return [
-    ...countBars(motionLabels.filter((label) => full.has(label)).map((label) => {
-      const { count, full } = tally(label)
-      return { label, count, full, select: { key: `${label} ${reference.id}`, label: `${label} ${reference.name}`, test: (star: Star) => isStellar(star) && motion(star) === label } }
-    }), total, fullTotal),
+    ...countBars(motionLabels.filter((label) => full.has(label)).map((label) => ({
+      label, count: groups.get(label)?.length ?? 0, full: full.get(label)!.length,
+      select: { key: `${label} ${reference.id}`, label: `${label} ${reference.name}`, test: (star: Star) => isStellar(star) && motion(star) === label },
+    })), total, fullTotal),
     ...missingNote(stellar.filter((star) => !moving(star)).length, 'a full space motion'),
   ]
 }
@@ -612,13 +613,20 @@ function directionGlobe(context: GraphContext): Node[] {
   if (!all.length) return missing
   // Dots share one color, follow temperature as in the HR diagram, with gray for objects without one, or follow radial velocity relative
   // to the reference, on a scale that ends at a round speed most objects stay below.
-  const velocity = (star: Star) => radialVelocity(star, reference, motionReference) ?? 0
-  const speeds = coloring === 'velocity' ? all.map(({ star }) => Math.abs(velocity(star))).sort((a, b) => a - b) : []
+  const velocities = new Map(coloring === 'velocity' ? all.map(({ star }) => [star, radialVelocity(star, reference, motionReference) ?? 0]) : [])
+  const speeds = [...velocities.values()].map(Math.abs).sort((a, b) => a - b)
   const limit = niceStep(speeds[Math.floor(speeds.length * 0.9)] ?? 1, 1)
   const temperatures = coloring === 'temperature' ? finite(all.map(({ star }) => logValue(star.temperature_k))) : []
+  // Thousands of dots share a few dozen temperature colors.
+  const shades = new Map<number, string>()
+  const shade = (temperature_k: number) => {
+    const step = Math.round(Math.log10(temperature_k) * 50)
+    if (!shades.has(step)) shades.set(step, temperatureColor(10 ** (step / 50), colorMode))
+    return shades.get(step)!
+  }
   const color = coloring === 'plain' ? () => 'plain' : coloring === 'velocity'
-    ? (star: Star) => velocityColor(Math.round(clamp(velocity(star) / limit, -1, 1) * 10) / 10)
-    : (star: Star) => star.temperature_k ? temperatureColor(10 ** (Math.round(Math.log10(star.temperature_k) * 50) / 50), colorMode) : 'none'
+    ? (star: Star) => velocityColor(Math.round(clamp(velocities.get(star)! / limit, -1, 1) * 10) / 10)
+    : (star: Star) => star.temperature_k ? shade(star.temperature_k) : 'none'
   // Dots outside this graph's own cones recede, like unselected bars; layers draw the full view, then those outside, then those inside.
   const dots = [
     ...full ? all.map(({ direction }) => ({ direction, layer: 0, color: '' })) : [],
@@ -773,11 +781,9 @@ const hrPoint = (star: Star) => {
   const temperature = logValue(star.temperature_k), luminosity = logValue(star.luminosity_solar)
   return temperature === null || luminosity === null ? null : [temperature, luminosity] as const
 }
-const hrTest = (t0: number, t1: number, l0: number, l1: number): ObjectTest => (star) =>
-  isStellar(star) && inRange(star.temperature_k, t0, t1) && inRange(star.luminosity_solar, l0, l1)
 const hrSelection = (t0: number, t1: number, l0: number, l1: number): Selection => ({
   key: [t0, t1, l0, l1].map((end) => end.toPrecision(4)).join(' '), label: `${number(t0)} to ${number(t1)} K, ${number(l0)} to ${number(l1)} L☉`,
-  test: hrTest(t0, t1, l0, l1), range: [t0, t1, l0, l1],
+  test: (star) => isStellar(star) && inRange(star.temperature_k, t0, t1) && inRange(star.luminosity_solar, l0, l1), range: [t0, t1, l0, l1],
 })
 
 /** Temperature against luminosity, hot stars left and bright ones on top; dragging a box selects the stars inside it. */
@@ -796,7 +802,7 @@ function hrScatter({ items, stellar, full, chosen, sun, colorMode, zoom }: Graph
   }
   const [cool, hot] = zoom ? [zoom[0]!, zoom[1]!] : extent(0), [faint, bright] = zoom ? [zoom[2]!, zoom[3]!] : extent(1)
   const x = (temperature: number) => (hot - temperature) / (hot - cool), y = (luminosity: number) => (bright - luminosity) / (bright - faint)
-  const position = (fraction: number) => `${Math.max(0, Math.min(1, fraction)) * 100}%`
+  const position = (fraction: number) => `${clamp(fraction, 0, 1) * 100}%`
 
   // One path per temperature color keeps thousands of dots cheap to draw; 1,000 units span the plot.
   const layer = (className: string, list: typeof all, colored: boolean) => {
@@ -983,6 +989,15 @@ export const topics: GraphTopic[] = [
   ] },
 ]
 
+/** An icon button in a graph's heading, named by `label` where its title is too short. */
+function headingButton(icon: IconNode, title: string, { label, className = '', disabled = false, pressed }: { label?: string; className?: string; disabled?: boolean; pressed?: boolean }): HTMLButtonElement {
+  const button = Object.assign(document.createElement('button'), { type: 'button', className: `panel-lock quiet-button ${className}`.trim(), title, disabled })
+  if (label) button.setAttribute('aria-label', label)
+  if (pressed !== undefined) button.setAttribute('aria-pressed', String(pressed))
+  button.append(svg(icon, 16))
+  return button
+}
+
 // Collapsed sections persist for the browser session.
 const COLLAPSED_STORAGE_KEY = 'star-view-graph-sections-collapsed'
 
@@ -1095,14 +1110,15 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const objects = items.map(({ star }) => star)
     return { items, objects, stellar: objects.filter(isStellar) }
   }
-  // Each graph applies every other graph's selection but not its own, so its alternatives stay visible; the full view shows behind when they narrow it.
   // A globe that doesn't follow the scene keeps the camera's orientation from when it first showed.
   const globeTurn = (id: string) => {
     if (!turns.has(id)) turns.set(id, camera.clone().invert())
     return turns.get(id)!
   }
+  // Each graph applies every other graph's selection but not its own, so its alternatives stay visible; the full view shows behind when they narrow it.
+  // A collapsed graph needs only its heading, so it skips the filtering.
   const contextFor = (section: GraphSection, graphOptions: GraphOptions, full: GraphView): GraphContext => {
-    const items = graphOptions.items.filter((item) => matches(item, section.id))
+    const items = filters.size && !collapsed.has(section.id) ? full.items.filter((item) => matches(item, section.id)) : full.items
     const narrowed = items.length < full.items.length
     return {
       ...graphOptions, ...(narrowed ? view(items) : full), full: narrowed ? full : null, chosen: [...filters.get(section.id)?.values() ?? []],
@@ -1114,12 +1130,18 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const renderBody = (body: HTMLElement, section: GraphSection, context: GraphContext) => {
     const chosen = filters.get(section.id)
     const content = context.objects.length ? section.render(context) : []
-    body.replaceChildren(...(content.length ? content : [Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: 'No matching objects.' })]))
+    body.replaceChildren(...(content.length ? content : [hint('No matching objects.')]))
     for (const button of body.querySelectorAll<HTMLElement>('[data-select]')) button.setAttribute('aria-pressed', String(!!chosen?.has(button.dataset.select!)))
     const zoom = histogramZooms.get(section.id), columns = body.querySelector('.graph-columns-view')
     if (zoom && columns) setColumnZoom(columns, zoom.scale, zoom.start)
     const slider = body.parentElement?.querySelector<HTMLInputElement>('.graph-bins > input')
     if (slider) slider.setAttribute('aria-valuetext', `${body.querySelectorAll('.graph-bin').length} bars`)
+  }
+  // Collapsed graphs stay empty until they open.
+  const drawBody = (details: HTMLElement) => {
+    const section = selected.sections.find(({ id }) => id === details.dataset.section)!
+    const graphOptions = options()
+    renderBody(details.querySelector<HTMLElement>('.graph-body')!, section, contextFor(section, graphOptions, view(graphOptions.items)))
   }
   const render = () => {
     const graphOptions = options()
@@ -1162,86 +1184,49 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       }
       summary.append(svg(section.icon), label)
       if (section.scalable) {
-        const scale = document.createElement('span')
-        scale.className = 'unit-options graph-scale'
-        scale.setAttribute('role', 'group')
-        scale.setAttribute('aria-label', 'Axis scale')
-        scale.append(...(['Log', 'Linear'] as const).map((name) => {
-          const button = document.createElement('button')
-          button.type = 'button'
-          button.textContent = name
-          button.dataset.scale = name
-          button.title = `${name === 'Log' ? 'Logarithmic' : 'Linear'} axis`
-          button.setAttribute('aria-pressed', String((name === 'Log') === context.logScale))
-          return button
-        }))
-        summary.append(scale)
+        summary.append(choiceButtons('scale', 'Axis scale', context.logScale ? 'Log' : 'Linear', [['Log', 'Log', 'Logarithmic axis'], ['Linear', 'Linear', 'Linear axis']]))
       }
       // Fewer bars to the left, more to the right; the default sits in the middle.
       if (section.binned) {
-        const bins = document.createElement('span')
-        bins.className = 'graph-bins'
+        const bins = Object.assign(document.createElement('span'), { className: 'graph-bins' })
         const slider = Object.assign(document.createElement('input'), { type: 'range', min: '-4', max: '4', step: '1', value: String(context.bins), title: 'Fewer or more bars' })
         slider.setAttribute('aria-label', 'Number of bars')
-        const reset = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button', title: 'Reset bars', disabled: !context.bins })
-        reset.setAttribute('aria-label', 'Reset number of bars')
-        reset.append(svg(RotateCcw, 16))
-        const unzoom = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button graph-unzoom', title: 'Reset zoom', disabled: !histogramZooms.has(section.id) })
-        unzoom.setAttribute('aria-label', 'Reset bar zoom')
-        unzoom.append(svg(ZoomOut, 16))
-        bins.append(slider, reset, unzoom)
+        bins.append(
+          slider,
+          headingButton(RotateCcw, 'Reset bars', { label: 'Reset number of bars', disabled: !context.bins }),
+          headingButton(ZoomOut, 'Reset zoom', { label: 'Reset bar zoom', className: 'graph-unzoom', disabled: !histogramZooms.has(section.id) }),
+        )
         summary.append(bins)
       }
       if (section.boxed) {
-        const clearBoxes = Object.assign(document.createElement('span'), { className: 'graph-reset' })
+        const controls = Object.assign(document.createElement('span'), { className: 'graph-reset' })
         const zoomed = zooms.has(section.id)
-        const zoom = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button graph-zoom', title: zoomed ? 'Zoom out' : 'Zoom in' })
-        zoom.setAttribute('aria-pressed', String(zoomed))
-        zoom.append(svg(zoomed ? ZoomOut : ZoomIn, 16))
-        const reset = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button', title: 'Clear boxes and zoom', disabled: !chosen && !zoomed })
-        reset.setAttribute('aria-label', 'Clear drawn boxes and zoom')
-        reset.append(svg(RotateCcw, 16))
-        clearBoxes.append(zoom, reset)
-        summary.append(clearBoxes)
+        controls.append(
+          headingButton(zoomed ? ZoomOut : ZoomIn, zoomed ? 'Zoom out' : 'Zoom in', { className: 'graph-zoom', pressed: zoomed }),
+          headingButton(RotateCcw, 'Clear boxes and zoom', { label: 'Clear drawn boxes and zoom', disabled: !chosen && !zoomed }),
+        )
+        summary.append(controls)
       }
       if (section.globe) {
-        const coloring = document.createElement('span')
-        coloring.className = 'unit-options graph-scale graph-coloring'
-        coloring.setAttribute('role', 'group')
-        coloring.setAttribute('aria-label', 'Dot colors')
-        coloring.append(...([['plain', 'No filter', 'One color for every object'], ['temperature', 'Temperature', 'Color dots by temperature'], ['velocity', 'Radial velocity', 'Color dots by radial velocity']] as const).map(([value, name, title]) => {
-          const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name, title })
-          button.dataset.coloring = value
-          button.setAttribute('aria-pressed', String(value === context.coloring))
-          return button
-        }))
-        const frame = document.createElement('span')
-        frame.className = 'unit-options graph-scale'
-        frame.setAttribute('role', 'group')
-        frame.setAttribute('aria-label', 'Motion relative to')
-        frame.append(...([['reference', context.referenceName, `Motion relative to ${context.referenceName}`],
-          ['lsr', 'Nearby stars', 'Motion relative to the average of the stars around the Sun, the local standard of rest']] as const).map(([value, name, title]) => {
-          const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name, title })
-          button.dataset.motionReference = value
-          button.setAttribute('aria-pressed', String(value === context.motionReference))
-          return button
-        }))
-        summary.append(coloring, frame)
+        const coloring = choiceButtons('coloring', 'Dot colors', context.coloring, [
+          ['plain', 'No filter', 'One color for every object'], ['temperature', 'Temperature', 'Color dots by temperature'], ['velocity', 'Radial velocity', 'Color dots by radial velocity'],
+        ])
+        coloring.classList.add('graph-coloring')
         const controls = Object.assign(document.createElement('span'), { className: 'graph-reset' })
-        const follow = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button graph-follow', title: 'Turn with the 3D view' })
-        follow.setAttribute('aria-pressed', String(following.has(section.id)))
-        follow.append(svg(Rotate3d, 16))
-        const reset = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button', title: 'Clear cones', disabled: !chosen })
-        reset.setAttribute('aria-label', 'Clear drawn cones')
-        reset.append(svg(RotateCcw, 16))
-        controls.append(follow, reset)
-        summary.append(controls)
+        controls.append(
+          headingButton(Rotate3d, 'Turn with the 3D view', { className: 'graph-follow', pressed: following.has(section.id) }),
+          headingButton(RotateCcw, 'Clear cones', { label: 'Clear drawn cones', disabled: !chosen }),
+        )
+        summary.append(coloring, choiceButtons('motionReference', 'Motion relative to', context.motionReference, [
+          ['reference', context.referenceName, `Motion relative to ${context.referenceName}`],
+          ['lsr', 'Nearby stars', 'Motion relative to the average of the stars around the Sun, the local standard of rest'],
+        ]), controls)
       }
       summary.append(chevron)
       const body = document.createElement('div')
       body.className = 'graph-body'
       details.append(summary, body)
-      renderBody(body, section, context)
+      if (details.open) renderBody(body, section, context)
       return details
     }))
     sections.scrollTop = scroll
@@ -1269,7 +1254,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const graphOptions = options()
     const full = view(graphOptions.items)
     for (const section of selected.sections) {
-      if (!cleared && section.id !== id) continue
+      if (collapsed.has(section.id) || (!cleared && section.id !== id)) continue
       renderBody(sections.querySelector<HTMLElement>(`[data-section="${section.id}"] > .graph-body`)!, section, contextFor(section, graphOptions, full))
     }
   }
@@ -1350,8 +1335,14 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       event.preventDefault()
       const button = event.target instanceof Element ? event.target.closest('button') : null
       const id = clearBoxes.closest<HTMLElement>('[data-section]')!.dataset.section!
-      const plot = sections.querySelector<HTMLElement>(`[data-section="${id}"] .graph-plot`)
+      const plotSelector = `[data-section="${id}"] .graph-plot`
+      let plot = sections.querySelector<HTMLElement>(plotSelector)
       if (button?.classList.contains('graph-zoom')) {
+        // Zooming a collapsed graph needs its axes.
+        if (!plot) {
+          drawBody(clearBoxes.closest<HTMLElement>('[data-section]')!)
+          plot = sections.querySelector<HTMLElement>(plotSelector)
+        }
         if (!zooms.delete(id) && plot) zooms.set(id, zoomWindow(plot))
         render()
       } else if (button?.classList.contains('graph-follow')) {
@@ -1461,8 +1452,8 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const zoomWindow = (plot: HTMLElement) => {
     // A collapsed graph has no size, so it zooms into the center.
     const bounds = plot.getBoundingClientRect(), boxes = bounds.width ? [...plot.querySelectorAll('.graph-brush')].map((box) => box.getBoundingClientRect()) : []
-    const start = (low: 'left' | 'top', high: 'right' | 'bottom', size: 'width' | 'height') => Math.max(0, Math.min(0.5, (boxes.length
-      ? ((Math.min(...boxes.map((box) => box[low])) + Math.max(...boxes.map((box) => box[high]))) / 2 - bounds[low]) / bounds[size] : 0.5) - 0.25))
+    const start = (low: 'left' | 'top', high: 'right' | 'bottom', size: 'width' | 'height') => clamp((boxes.length
+      ? ((Math.min(...boxes.map((box) => box[low])) + Math.max(...boxes.map((box) => box[high]))) / 2 - bounds[low]) / bounds[size] : 0.5) - 0.25, 0, 0.5)
     const x0 = start('left', 'right', 'width'), y0 = start('top', 'bottom', 'height')
     return brushes.get(plot)!(x0, y0, x0 + 0.5, y0 + 0.5).range!.map(Math.log10)
   }
@@ -1489,7 +1480,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const box = existing ?? Object.assign(document.createElement('span'), { className: 'graph-brush' })
     const move = (moveEvent: PointerEvent) => {
       const [x, y] = at(moveEvent)
-      const dx = Math.max(-left, Math.min(1 - right, x - startX)), dy = Math.max(-top, Math.min(1 - bottom, y - startY))
+      const dx = clamp(x - startX, -left, 1 - right), dy = clamp(y - startY, -top, 1 - bottom)
       const next = existing && !resizing ? [left + dx, top + dy, right + dx, bottom + dy] as const : [left, top, x, y] as const
       // A box needs some height and width, and a move some distance; smaller moves stay a click.
       if (!ends && (existing && !resizing ? Math.hypot(dx * bounds.width, dy * bounds.height) < 3
@@ -1637,8 +1628,14 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   // Collapsed sections stay collapsed across view and color changes.
   sections.addEventListener('toggle', (event) => {
     const details = event.target as HTMLDetailsElement
-    if (details.open) collapsed.delete(details.dataset.section!)
-    else collapsed.add(details.dataset.section!)
+    const body = details.querySelector('.graph-body')!
+    if (details.open) {
+      collapsed.delete(details.dataset.section!)
+      if (!body.hasChildNodes()) drawBody(details)
+    } else {
+      collapsed.add(details.dataset.section!)
+      body.replaceChildren()
+    }
     saveCollapsed()
     syncToggleAll()
   }, { signal, capture: true })
@@ -1647,9 +1644,8 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const collapse = !selected.sections.every(({ id }) => collapsed.has(id))
     collapsed.clear()
     if (collapse) for (const { id } of topics.flatMap((topic) => topic.sections)) collapsed.add(id)
-    for (const details of sections.querySelectorAll('details')) details.open = !collapse
     saveCollapsed()
-    syncToggleAll()
+    render()
   }, { signal })
   // A link to one graph opens its topic with the graph expanded and in view.
   const open = (section?: string) => {

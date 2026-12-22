@@ -1,6 +1,6 @@
 import {
-  AmbientLight, BufferGeometry, Color, DirectionalLight, DoubleSide, Euler, Float32BufferAttribute, Mesh, MeshStandardMaterial, OrthographicCamera,
-  PCFShadowMap, Quaternion, RepeatWrapping, RingGeometry, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
+  AmbientLight, BufferGeometry, Color, DirectionalLight, DoubleSide, Float32BufferAttribute, HalfFloatType, MathUtils, Mesh, MeshStandardMaterial, OrthographicCamera,
+  PCFShadowMap, RepeatWrapping, RingGeometry, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
   type Texture,
 } from 'three'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
@@ -22,6 +22,7 @@ import neptuneMap from './assets/planets/neptune-cloud-map.jpg'
 import plutoMap from './assets/small-bodies/pluto-map.jpg'
 import { solarPlanetDescriptionForId as planetDescriptionForId } from './planet-properties'
 import { smallBodies } from './small-body-properties'
+import type { GlobeBand } from './globe-bands'
 
 export interface GlobeAppearance {
   readonly name: string
@@ -32,13 +33,15 @@ export interface GlobeAppearance {
   readonly roughness: number
   readonly mapBlend: number
   readonly tint: string
+  /** Sizes a moon beside Earth; planets use their reviewed radius. */
+  readonly meanRadiusKm?: number
 }
 
 const appearances: Record<string, GlobeAppearance> = {
   pluto: {
     name: 'Pluto', map: plutoMap, roughness: 1, mapBlend: 1, tint: '#ffffff',
-    description: 'New Horizons surface imagery in approximate natural color. The non-encounter hemisphere has lower resolution; the unobserved southern cap is plain gray.',
-    credit: 'NASA / JHUAPL / SwRI / VTAD · texture from NASA’s Pluto model (2023 archive). Approximate photographic color, not a calibrated global true-color map. Unobserved terrain south of 30° S is masked to plain gray. Lighting and orientation are illustrative.',
+    description: 'New Horizons surface imagery in approximate natural color. The non-encounter hemisphere has lower resolution; the unobserved southern cap fades into a plain neutral tone.',
+    credit: 'NASA / JHUAPL / SwRI / VTAD · texture from NASA’s Pluto model (2023 archive). Approximate photographic color, not a calibrated global true-color map. The south was in polar night and not observed: near the edge of the imagery (13° to 36° S) the surface is progressively blurred into Pluto’s average map color, which shows no real terrain. Lighting and orientation are illustrative.',
   },
   mercury: {
     name: 'Mercury', map: mercuryMap, roughness: 0.62, mapBlend: 1, tint: '#ffffff',
@@ -144,7 +147,7 @@ const titanLimbFragment = `
 `
 
 function createPlanetGlobe(canvas: HTMLCanvasElement) {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' })
+  const renderer = new WebGLRenderer({ canvas, powerPreference: 'low-power' })
   renderer.setClearColor(0x000000, 1)
   renderer.outputColorSpace = SRGBColorSpace
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
@@ -170,7 +173,8 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   // mapped latitude, as in the existing radius comparison, to avoid black bands.
   const jupiterUv = jupiterGeometry.getAttribute('uv')
   for (let i = 0; i < jupiterUv.count; i++) jupiterUv.setY(i, Math.max(0.06, Math.min(0.94, jupiterUv.getY(i))))
-  const iceGiantGeometries = new Map(['uranus', 'neptune'].map((id) => {
+  // Saturn's ellipsoid carries its wavelength maps; its visible map is a cube atlas with its own mesh.
+  const ellipsoidGeometries = new Map(['saturn', 'uranus', 'neptune'].map((id) => {
     const planet = planetDescriptionForId(id)!
     const ellipsoid = geometry.clone()
     ellipsoid.scale(planet.equatorialRadiusKm! / planet.meanRadiusKm, planet.polarRadiusKm! / planet.meanRadiusKm, planet.equatorialRadiusKm! / planet.meanRadiusKm)
@@ -196,7 +200,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
       saturnShape.setIndex(saturnMesh.indices)
       saturnGeometry = saturnShape
       if (planetId === 'saturn') {
-        sphere.geometry = saturnShape
+        if (!band) sphere.geometry = saturnShape
         sphere.visible = true
         rings.visible = ringMaterial.map !== null
         canvas.dataset.modelReady = 'true'
@@ -213,7 +217,6 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   const mapBlend = { value: 1 }
   const planetExposure = { value: 1 }
   const earthOceanAdjustment = { value: 0 }
-  const plutoUnobservedCap = { value: 0 }
   const jupiterLimbHaze = { value: 0 }
   const titanHaze = { value: 0 }
   const titanHazeColor = { value: new Color('#d6ad67') }
@@ -225,22 +228,18 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     shader.uniforms.planetExposure = planetExposure
     shader.uniforms.earthOceanLift = { value: earthOceanLift }
     shader.uniforms.earthOceanAdjustment = earthOceanAdjustment
-    shader.uniforms.plutoUnobservedCap = plutoUnobservedCap
     shader.uniforms.jupiterLimbHaze = jupiterLimbHaze
     shader.uniforms.jupiterHazeColor = { value: new Color('#eef0f4') }
     shader.uniforms.titanHaze = titanHaze
     shader.uniforms.titanHazeColor = titanHazeColor
-    shader.fragmentShader = `${oceanUniforms}uniform float planetExposure;\nuniform float plutoUnobservedCap;\nuniform float jupiterLimbHaze;\nuniform vec3 jupiterHazeColor;\nuniform float titanHaze;\nuniform vec3 titanHazeColor;\nuniform vec3 planetCloudTint;\nuniform float planetMapBlend;\n${shader.fragmentShader}`
+    shader.fragmentShader = `${oceanUniforms}uniform float planetExposure;\nuniform float jupiterLimbHaze;\nuniform vec3 jupiterHazeColor;\nuniform float titanHaze;\nuniform vec3 titanHazeColor;\nuniform vec3 planetCloudTint;\nuniform float planetMapBlend;\n${shader.fragmentShader}`
       .replaceAll('#include <map_pars_fragment>', `#include <map_pars_fragment>
         #ifdef USE_MAP
           vec3 jupiterCloudSample(vec2 uv) {
             return texture2D(map, vec2(uv.x, clamp(uv.y, 0.06, 0.94))).rgb;
           }
         #endif`)
-      .replaceAll('#include <map_fragment>', `#include <map_fragment>\n${jupiterCloudFragment}\n${titanCloudFragment}\ndiffuseColor.rgb = mix(planetCloudTint, diffuseColor.rgb, planetMapBlend);\n${earthOceanFragment}
-        #ifdef USE_MAP
-          if (plutoUnobservedCap > 0.0 && vMapUv.y < plutoUnobservedCap) diffuseColor.rgb = vec3(0.12);
-        #endif`)
+      .replaceAll('#include <map_fragment>', `#include <map_fragment>\n${jupiterCloudFragment}\n${titanCloudFragment}\ndiffuseColor.rgb = mix(planetCloudTint, diffuseColor.rgb, planetMapBlend);\n${earthOceanFragment}`)
       .replaceAll('#include <opaque_fragment>', `${jupiterLimbFragment}\n${titanLimbFragment}\noutgoingLight *= planetExposure;\n#include <opaque_fragment>`)
   }
   const sphere = new Mesh<BufferGeometry, MeshStandardMaterial>(geometry, material)
@@ -339,7 +338,8 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   light.shadow.normalBias = 0.015
   scene.add(light)
   // Restrained bloom catches the brightest surface highlights.
-  const composer = new EffectComposer(renderer)
+  // The scene renders into the composer's buffers, so antialiasing belongs there, not on the canvas.
+  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }))
   const renderPass = new RenderPass(scene, camera)
   const bloomPass = new UnrealBloomPass(new Vector2(1, 1), 0.08, 0.18, 0.22)
   const outputPass = new OutputPass()
@@ -420,6 +420,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   }
 
   let planetId: string | undefined
+  let band: GlobeBand | undefined
   let texture: Texture | undefined
   let earthTexture: Texture | undefined
   let textureVersion = 0
@@ -461,6 +462,45 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
       }, undefined, failed)
     }).catch(failed)
   }
+  /** Haze, tint and exposure suit the visible map only; a false-color band shows its map unchanged. */
+  function applyLook(id: string, appearance: GlobeAppearance): void {
+    const visible = !band
+    cloudTint.value.set(appearance.tint)
+    mapBlend.value = visible ? appearance.mapBlend : 1
+    // Keep Venus's near-white diffuse clouds below display clipping. Apply this
+    // before output conversion, without dimming the Earth comparison or sunlight.
+    planetExposure.value = visible && id === 'venus' ? 0.68 : 1
+    earthOceanAdjustment.value = visible && id === 'earth' ? 1 : 0
+    jupiterLimbHaze.value = visible && id === 'jupiter' ? 1 : 0
+    titanHaze.value = visible && id === 'titan' ? 1 : 0
+    titanAtmosphere.visible = visible && id === 'titan'
+    bloomPass.strength = !visible ? 0 : id === 'mercury' ? 0.08 : ['venus', 'jupiter', 'saturn', 'uranus', 'neptune'].includes(id) || moonAppearanceIds.has(id) ? 0 : 0.03
+    bloomPass.enabled = bloomPass.strength > 0
+  }
+  function configureMap(map: Texture, flipY: boolean): void {
+    map.colorSpace = SRGBColorSpace
+    map.flipY = flipY
+    map.wrapS = RepeatWrapping
+    map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
+  }
+  /** Swaps the map once the new one has loaded; false when it failed or another planet or band took over. */
+  async function setBand(next?: GlobeBand): Promise<boolean> {
+    const id = planetId, appearance = appearances[id ?? '']
+    if (!id || !appearance) return false
+    const version = ++textureVersion
+    const map = await new TextureLoader().loadAsync((next ?? appearance).map).catch(() => undefined)
+    if (disposed || version !== textureVersion || !map) { map?.dispose(); return false }
+    configureMap(map, !appearance.model)
+    texture?.dispose()
+    texture = material.map = map
+    band = next
+    if (id === 'saturn' && saturnGeometry) sphere.geometry = band ? ellipsoidGeometries.get(id)! : saturnGeometry
+    applyLook(id, appearance)
+    material.needsUpdate = true
+    canvas.dataset.textureReady = 'true'
+    setComparison(comparingEarth)
+    return true
+  }
   function setPlanet(id: string, appearance: GlobeAppearance): void {
     if (planetId === id) return
     planetId = id
@@ -470,7 +510,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     material.map = null
     material.roughness = appearance.roughness
     const shape = id === 'saturn' ? saturnGeometry : moonGeometries.get(id)
-    sphere.geometry = id === 'jupiter' ? jupiterGeometry : shape ?? iceGiantGeometries.get(id) ?? geometry
+    sphere.geometry = id === 'jupiter' ? jupiterGeometry : shape ?? ellipsoidGeometries.get(id) ?? geometry
     sphere.visible = !appearance.model && id !== 'saturn' || shape !== undefined
     canvas.dataset.modelReady = String(sphere.visible)
     loadMoonGeometry(id, appearance)
@@ -478,19 +518,9 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     rings.visible = id === 'saturn' && ringMaterial.map !== null && saturnGeometry !== undefined
     sphere.castShadow = sphere.receiveShadow = light.castShadow = id === 'saturn'
     canvas.dataset.ringsVisible = String(rings.visible)
-    cloudTint.value.set(appearance.tint)
-    mapBlend.value = appearance.mapBlend
-    // Keep Venus's near-white diffuse clouds below display clipping. Apply this
-    // before output conversion, without dimming the Earth comparison or sunlight.
-    planetExposure.value = id === 'venus' ? 0.68 : 1
-    earthOceanAdjustment.value = id === 'earth' ? 1 : 0
-    plutoUnobservedCap.value = id === 'pluto' ? 1 / 3 : 0
-    jupiterLimbHaze.value = id === 'jupiter' ? 1 : 0
-    titanHaze.value = id === 'titan' ? 1 : 0
-    titanAtmosphere.visible = id === 'titan'
+    band = undefined
+    applyLook(id, appearance)
     material.needsUpdate = true
-    bloomPass.strength = id === 'mercury' ? 0.08 : ['venus', 'jupiter', 'saturn', 'uranus', 'neptune'].includes(id) || moonAppearanceIds.has(id) ? 0 : 0.03
-    bloomPass.enabled = bloomPass.strength > 0
     resetRotation()
     canvas.dataset.planetId = id
     canvas.dataset.textureReady = 'false'
@@ -498,10 +528,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     canvas.setAttribute('aria-label', `${appearance.name} ${appearance.model ? '3D view' : 'globe'}. ${appearance.description} Drag or use arrow keys to rotate.`)
     texture = new TextureLoader().load(appearance.map, (map) => {
       if (disposed || version !== textureVersion) { map.dispose(); return }
-      map.colorSpace = SRGBColorSpace
-      map.flipY = !appearance.model
-      map.wrapS = RepeatWrapping
-      map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
+      configureMap(map, !appearance.model)
       material.map = map
       material.needsUpdate = true
       canvas.dataset.textureReady = 'true'
@@ -538,12 +565,12 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     requestRender()
   }
   function setComparison(enabled: boolean): void {
-    if (enabled && !comparingEarth) earthSphere.quaternion.copy(sphere.quaternion)
+    if (enabled && !comparingEarth) earthSphere.rotation.copy(sphere.rotation)
     const nextComparison = enabled && planetId !== 'earth'
     if (comparingEarth !== nextComparison) controls.reset()
     comparingEarth = nextComparison
     controls.enableZoom = controls.enablePan = !comparingEarth
-    const radius = planetDescriptionForId(planetId ?? '')?.meanRadiusKm
+    const radius = appearances[planetId ?? '']?.meanRadiusKm ?? planetDescriptionForId(planetId ?? '')?.meanRadiusKm
       ?? smallBodies.find((body) => body.id === planetId)?.metrics['mean-radius']?.value ?? 1
     const earthMeanRadius = planetDescriptionForId('earth')!.meanRadiusKm
     const largestRadius = Math.max(radius, earthMeanRadius)
@@ -552,8 +579,9 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     canvas.dataset.comparingEarth = String(comparingEarth)
     const appearance = appearances[planetId ?? '']
     if (appearance) {
-      canvas.title = `${appearance.credit}${comparingEarth ? ` Earth: ${appearances.earth!.credit} Both globes use the same diameter scale.` : ''}`
-      canvas.setAttribute('aria-label', `${appearance.name}${comparingEarth ? ' and Earth globes at the same diameter scale' : appearance.model ? ' 3D view' : ' globe'}. ${appearance.description} Drag or use arrow keys to rotate${comparingEarth ? ' both globes' : ''}. Release to coast; click to stop.${comparingEarth ? '' : ' Scroll or pinch to zoom; Command/Ctrl-drag or drag with two fingers to pan.'}`)
+      const { credit, description } = band ?? appearance
+      canvas.title = `${credit}${comparingEarth ? ` Earth: ${appearances.earth!.credit} Both globes use the same diameter scale.` : ''}`
+      canvas.setAttribute('aria-label', `${appearance.name}${comparingEarth ? ' and Earth globes at the same diameter scale' : appearance.model ? ' 3D view' : ' globe'}${band ? ` in ${band.label.toLowerCase()} light, false color` : ''}. ${description} Drag or use arrow keys to rotate${comparingEarth ? ' both globes' : ''}. Release to coast; click to stop.${comparingEarth ? '' : ' Scroll or pinch to zoom; Command/Ctrl-drag or drag with two fingers to pan.'}`)
     }
     if (comparingEarth && !earthTexture) {
       canvas.dataset.earthTextureReady = 'false'
@@ -589,13 +617,10 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     // Disabled comparison zoom must not scroll or overscroll the containing card.
     if (comparingEarth) event.preventDefault()
   }, { ...options, passive: false })
-  const turn = new Quaternion()
-  const angles = new Euler(0, 0, 0, 'YXZ')
-  function rotate(x: number, y: number): void {
-    angles.set(y, x, 0, 'YXZ')
-    turn.setFromEuler(angles)
-    sphere.quaternion.premultiply(turn).normalize()
-    if (comparingEarth) earthSphere.quaternion.premultiply(turn).normalize()
+  function rotate(spin: number, tilt: number): void {
+    sphere.rotation.y += spin
+    sphere.rotation.x = MathUtils.clamp(sphere.rotation.x + tilt, -Math.PI / 2, Math.PI / 2)
+    if (comparingEarth) earthSphere.rotation.copy(sphere.rotation)
     requestRender()
   }
   let drag: { id: number; x: number; y: number; time: number } | null = null
@@ -607,10 +632,12 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     drag = null
     canvas.classList.remove('is-dragging')
     if (pointerId !== undefined && canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId)
-    // Start with the Great Red Spot slightly left of center.
-    sphere.rotation.set(planetId === 'saturn' ? 0.48 : planetId === 'pluto' ? 0.45 : 0.08, planetId === 'jupiter' ? 0 : planetId === 'pluto' ? 2.8 : -1.2,
-      planetId === 'saturn' ? -0.15 : planetId === 'uranus' ? 97.77 * Math.PI / 180 : 0)
-    earthSphere.quaternion.copy(sphere.quaternion)
+    // Start with the Great Red Spot slightly left of center, and Uranus with its sunlit north pole toward the viewer.
+    sphere.rotation.set(planetId === 'saturn' ? 0.48 : planetId === 'pluto' ? 0.45 : 0.08, planetId === 'jupiter' ? 0 : planetId === 'pluto' ? 2.8 : planetId === 'uranus' ? 1.2 : -1.2,
+      planetId === 'saturn' ? -0.15 : planetId === 'uranus' ? 97.77 * Math.PI / 180 : 0, 'XYZ')
+    // Turning then spins every globe about its own poles. Uranus lies on its side, so it keeps turning about the upright axis.
+    if (planetId !== 'uranus') sphere.rotation.reorder('XZY')
+    earthSphere.rotation.copy(sphere.rotation)
     requestRender()
   }
   canvas.addEventListener('pointerdown', (event) => {
@@ -635,8 +662,11 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   canvas.addEventListener('pointermove', (event) => {
     if (drag?.id !== event.pointerId) return
     const speed = Math.PI / (height || 172)
-    const x = (event.clientX - drag.x) * speed
-    const y = (event.clientY - drag.y) * speed
+    const deltaX = event.clientX - drag.x
+    const deltaY = event.clientY - drag.y
+    const x = deltaX * speed
+    // Drags follow the equator: only a mostly vertical movement tilts the globe, at half speed.
+    const y = Math.abs(deltaY) > 2 * Math.abs(deltaX) ? deltaY * speed / 2 : 0
     const elapsed = Math.max(1, event.timeStamp - drag.time)
     // Carry the actual drag speed into the coast, including short, fast flicks.
     velocityX = x / elapsed
@@ -682,6 +712,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   return {
     canvas,
     setPlanet,
+    setBand,
     setComparison,
     resetRotation,
     requestRender,
@@ -698,7 +729,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
       earthTexture?.dispose()
       geometry.dispose()
       jupiterGeometry.dispose()
-      for (const ellipsoid of iceGiantGeometries.values()) ellipsoid.dispose()
+      for (const ellipsoid of ellipsoidGeometries.values()) ellipsoid.dispose()
       for (const moonGeometry of moonGeometries.values()) moonGeometry.dispose()
       saturnGeometry?.dispose()
       ringGeometry.dispose()
@@ -726,8 +757,9 @@ export function planetHasGlobe(planetId: string): boolean {
 }
 
 /** Creator part of a globe's credit, shown visibly below the globe; the full credit stays in the tooltip. */
-export function planetGlobeCreditLine(planetId: string): string {
-  return appearances[planetId]?.credit.split(' · ')[0] ?? ''
+export function planetGlobeCreditLine(planetId: string, band?: GlobeBand): string {
+  const creator = (band ?? appearances[planetId])?.credit.split(' · ')[0] ?? ''
+  return band ? `${band.label}, false color · ${creator}` : creator
 }
 
 export function renderPlanetGlobe(canvas: HTMLCanvasElement, planetId: string, compareEarth = false, moonAppearance?: GlobeAppearance): boolean {
@@ -746,6 +778,11 @@ export function renderPlanetGlobe(canvas: HTMLCanvasElement, planetId: string, c
   globe.setComparison(compareEarth)
   globe.requestRender()
   return true
+}
+
+/** Shows the globe in another band, or in visible light without one; resolves to whether it appeared. */
+export async function setPlanetGlobeBand(canvas: HTMLCanvasElement, band?: GlobeBand): Promise<boolean> {
+  return await globes.get(canvas)?.setBand(band) ?? false
 }
 
 export function disposePlanetGlobe(canvas?: HTMLCanvasElement): void {

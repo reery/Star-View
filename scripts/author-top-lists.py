@@ -399,64 +399,65 @@ def when(myr):
     return f"in {text} years" if myr > 0 else f"{text} years ago"
 
 
-def encounters(objects):
-    """Closest approaches to the Sun on straight lines from today's positions and space velocities."""
-    approaches = {}
+def moving(objects):
+    """Each object with a known space velocity, and that velocity in km/s."""
     for identifier, (_, star) in objects.items():
         velocity = [star[f"v{axis}_kms"] for axis in "xyz"]
-        if None in velocity or not any(velocity):
-            continue
+        if None not in velocity and any(velocity):
+            yield identifier, star, velocity
+
+
+def encounters(objects, system_root):
+    """Closest approaches to the Sun on straight lines from today's positions and space velocities."""
+    approaches = {}
+    for identifier, star, velocity in moving(objects):
         position = [star[f"{axis}_pc"] for axis in "xyz"]
         time = -sum(p * v for p, v in zip(position, velocity)) / sum(v * v for v in velocity)
         if abs(time * MYR_PER_PC_KMS) <= ENCOUNTER_WINDOW_MYR:
             approaches[identifier] = math.dist([p + v * time for p, v in zip(position, velocity)], (0, 0, 0)), time * MYR_PER_PC_KMS
-    chosen = best([(approach[0], identifier) for identifier, approach in approaches.items()], identity(objects, systems=True), 20)
+    chosen = best([(approach[0], identifier) for identifier, approach in approaches.items()], system_root, 20)
     return [computed(*objects[identifier], float(f"{approaches[identifier][0]:.4g}"), [when(approaches[identifier][1])]) for identifier in chosen]
 
 
-def proper_motions(objects):
+def proper_motions(objects, system_root):
     motions = {identifier: math.hypot(star["raw_astrometry"]["pm_ra_cosdec_masyr"], star["raw_astrometry"]["pm_dec_masyr"]) / 1000
                for identifier, (_, star) in objects.items() if (star.get("raw_astrometry") or {}).get("pm_dec_masyr") is not None}
-    chosen = best([(-motion, identifier) for identifier, motion in motions.items()], identity(objects, systems=True), 20)
+    chosen = best([(-motion, identifier) for identifier, motion in motions.items()], system_root, 20)
     return [computed(*objects[identifier], round(motions[identifier], 2)) for identifier in chosen]
 
 
-def apparent_sizes(objects):
+def apparent_sizes(objects, system_root):
     """Angular diameters seen from Earth, 2 R / d, one entry per star system."""
     sizes = {identifier: 2000 * star["radius_solar"] / AU_SOLAR_RADII / distance(star)
              for identifier, (_, star) in objects.items() if star.get("radius_solar")}
-    chosen = best([(-size, identifier) for identifier, size in sizes.items()], identity(objects, systems=True), 20)
+    chosen = best([(-size, identifier) for identifier, size in sizes.items()], system_root, 20)
     return [computed(*objects[identifier], round(sizes[identifier], 1)) for identifier in chosen]
 
 
-def luminosities(objects):
+def luminosities(objects, system_root):
     """Bolometric luminosities, one entry per star system, to three significant digits."""
     values = {identifier: star["luminosity_solar"] for identifier, (_, star) in objects.items() if star.get("luminosity_solar")}
-    chosen = best([(-value, identifier) for identifier, value in values.items()], identity(objects, systems=True), 20)
+    chosen = best([(-value, identifier) for identifier, value in values.items()], system_root, 20)
     return [computed(*objects[identifier], float(f"{values[identifier]:.3g}")) for identifier in chosen]
 
 
-def fastest(objects):
+def fastest(objects, system_root):
     """Heliocentric space velocities, one entry per star system, with their radial and tangential parts."""
     speeds = {}
-    for identifier, (_, star) in objects.items():
-        velocity = [star[f"v{axis}_kms"] for axis in "xyz"]
-        if None in velocity or not any(velocity):
-            continue
+    for identifier, star, velocity in moving(objects):
         speed = math.hypot(*velocity)
         radial = sum(star[f"{axis}_pc"] * v for axis, v in zip("xyz", velocity)) / distance(star)
         speeds[identifier] = speed, radial, math.sqrt(max(speed * speed - radial * radial, 0))
-    chosen = best([(-speed[0], identifier) for identifier, speed in speeds.items()], identity(objects, systems=True), 20)
+    chosen = best([(-speed[0], identifier) for identifier, speed in speeds.items()], system_root, 20)
     return [computed(*objects[i], round(speeds[i][0]), [f"{speeds[i][1]:,.0f}".replace("-", "−"), f"{speeds[i][2]:,.0f}"]) for i in chosen]
 
 
-def brightest(objects):
+def brightest(objects, system_root):
     """Brightest stars seen from Earth, one entry per star system, ranked by the system's combined V."""
-    root = identity(objects, systems=True)
-    systems = {root(members[0]): (name, members) for name, members in system_components(objects) if members}
+    systems = {system_root(members[0]): (name, members) for name, members in system_components(objects) if members}
     groups = {}
     for identifier in objects:
-        groups.setdefault(root(identifier), []).append(identifier)
+        groups.setdefault(system_root(identifier), []).append(identifier)
     ranked = []
     for group, identifiers in groups.items():
         # A system's components are distinct stars; other records of one object are aliases and are not added up.
@@ -556,8 +557,7 @@ STAR_KINDS = (
 REMNANT_KINDS = (("neutron-stars", "Neutron stars", "neutron_star"), ("pulsars", "Pulsars", "pulsar"), ("black-holes", "Black holes", "black_hole"))
 
 
-def nearest_kinds(objects, remnants):
-    root = identity(objects)
+def nearest_kinds(objects, root, remnants):
     groups = [{"kind": kind, "title": title, "entries": [computed(*objects[identifier]) for identifier in
                best([(distance(star), identifier) for identifier, (_, star) in objects.items() if test(star)], root, 5)]}
               for kind, title, test in STAR_KINDS]
@@ -591,8 +591,8 @@ def corroborated_metallicities(objects):
     return values
 
 
-def metallicity_groups(objects):
-    values, root = corroborated_metallicities(objects), identity(objects)
+def metallicity_groups(objects, root):
+    values = corroborated_metallicities(objects)
     poorest = best([(value, identifier) for identifier, value in values.items()], root, 5)
     richest = best([(-value, identifier) for identifier, value in values.items()], root, 5)
     group = lambda title, chosen, ascending: {"title": title, "metric": "[Fe/H]", "unit": "dex", "digits": 2, **({"ascending": True} if ascending else {}),
@@ -699,6 +699,7 @@ def oddity_groups(objects):
 def build():
     frozen = json.loads(FROZEN.read_text())["objects"]
     index, records, objects = catalog_index()
+    object_root, system_root = identity(objects), identity(objects, systems=True)
     overlay = json.loads(COMPACT_REMNANTS.read_text())["objects"]
     remnants = {o["id"] for o in overlay}
     return {"schemaVersion": 1, "lists": [
@@ -712,19 +713,19 @@ def build():
          "metric": "Apparent magnitude", "unit": "V", "digits": 2, "ascending": True,
          "method": "Johnson V from Star View’s catalogs. Each star system appears once, with the combined light of its stars, "
                    "or the measured V of the unresolved system where that is brighter. Variable stars show their catalog value.",
-         "entries": brightest(objects)},
+         "entries": brightest(objects, system_root)},
         {"id": "most-luminous", "title": "Most luminous stars",
          "description": "The stars that give off the most light, ranked by luminosity, with each star’s distance and constellation.",
          "metric": "Luminosity", "unit": "L☉",
          "method": "Bolometric luminosity from Star View’s catalogs; one entry per star system. A luminosity grows with the square of the "
                    "distance, so those of distant supergiants can be off by a factor of two.",
-         "entries": luminosities(objects)},
+         "entries": luminosities(objects, system_root)},
         {"id": "largest-in-sky", "title": "Largest stars in the sky",
          "description": "The stars that look largest from Earth, ranked by angular diameter, with each star’s distance and constellation.",
          "metric": "Angular diameter", "unit": "mas", "digits": 1,
          "method": "Twice the radius divided by the distance, from Star View’s catalogs; one entry per star system. Where a radius comes from "
                    "a measured angular diameter, this is that diameter. Measured sizes of red giants depend on the wavelength observed.",
-         "entries": apparent_sizes(objects)},
+         "entries": apparent_sizes(objects, system_root)},
         {"id": "hottest", "title": "Hottest stars",
          "description": "The hottest known stars in the Milky Way, ranked by surface temperature, with each star’s distance and constellation.",
          "metric": "Temperature", "unit": "K",
@@ -770,29 +771,29 @@ def build():
         {"id": "nearest-kinds", "title": "Nearest of each kind",
          "description": "The nearest known red dwarf, white dwarf, giant, Cepheid, pulsar, black hole and more: the closest object of each kind to the Sun.",
          "method": "From Star View’s catalogs and compact-object overlay, by each object’s type, spectral class and luminosity class.",
-         "groups": nearest_kinds(objects, overlay)},
+         "groups": nearest_kinds(objects, object_root, overlay)},
         {"id": "encounters", "title": "Closest stellar encounters",
          "description": "The stars that come closest to the Sun, in the past or the future, with their closest approach and when it happens.",
          "metric": "Closest approach", "unit": "distance", "ascending": True, "columns": ["When"],
          "method": f"Straight-line motion from today’s positions and space velocities in Star View’s catalogs, for closest approaches within {ENCOUNTER_WINDOW_MYR} million years. "
                    "Stars without a radial velocity are not included.",
-         "entries": encounters(objects)},
+         "entries": encounters(objects, system_root)},
         {"id": "proper-motion", "title": "Highest proper motion",
          "description": "The stars that move fastest across our sky, ranked by proper motion, with each star’s distance and constellation.",
          "metric": "Proper motion", "unit": "″/yr", "digits": 2,
          "method": "From Star View’s catalogs; one entry per star system.",
-         "entries": proper_motions(objects)},
+         "entries": proper_motions(objects, system_root)},
         {"id": "fastest-stars", "title": "Fastest stars relative to the Sun",
          "description": "The stars that move fastest relative to the Sun, ranked by space velocity, with the parts along and across our line of sight.",
          "metric": "Speed", "unit": "km/s", "columns": ["Radial (km/s)", "Tangential (km/s)"],
          "method": "From the positions and space velocities in Star View’s catalogs; one entry per star system. Positive radial velocities point away "
                    "from the Sun. Stars without a radial velocity are not included.",
-         "entries": fastest(objects)},
+         "entries": fastest(objects, system_root)},
         {"id": "metallicity", "title": "Metal-poor and metal-rich stars",
          "description": "The most metal-poor and metal-rich stars in Star View’s catalogs, ranked by their iron abundance [Fe/H].",
          "method": "Spectroscopic [Fe/H] of F- to M-type stars in Star View’s catalogs, confirmed by a second paper within 0.3 dex. "
                    "Hotter stars are left out: their surface abundances reflect atomic diffusion rather than their composition.",
-         "groups": metallicity_groups(objects)},
+         "groups": metallicity_groups(objects, object_root)},
         {"id": "planets", "title": "Planets",
          "description": "Planets of nearby stars: the systems with the most planets, planets in the habitable zone, and the hottest and smallest planets.",
          "method": "Confirmed planets of stars in Star View’s catalogs, with measured values only. The habitable zone is the conservative zone "
@@ -814,11 +815,12 @@ def build():
          "method": "From Star View’s compact-object overlay, nearest first. Candidates are not included.",
          "entries": black_holes(overlay)},
         {"id": "galaxies", "title": "Galaxies",
-         "description": "Every galaxy in Star View, from the Milky Way and its satellites to the spirals and starbursts beyond the Local Group, nearest first.",
+         "description": "Every galaxy in Star View, from the Milky Way and its satellites to the great spirals beyond the Local Group such as the Whirlpool Galaxy, nearest first.",
          "metric": "Diameter", "unit": "distance", "order": "distance", "columns": ["Classification", "Absolute magnitude (V)"],
          "method": "From Star View’s galaxy overlay, nearest first; the Milky Way’s distance is that of its center. Diameter is the optical extent, "
                    "or the half-light diameter for faint dwarf galaxies without a clear edge. Absolute magnitudes are integrated V magnitudes "
-                   "from the Local Volume Database, the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
+                   "from the Local Volume Database, those of the larger spirals from the Third Reference Catalogue of Bright Galaxies, "
+                   "the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
          "entries": galaxies()},
     ]}
 

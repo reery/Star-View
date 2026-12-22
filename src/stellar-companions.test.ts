@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import type { Star } from './catalog-model'
 import { parseStarCatalog } from './catalog'
+import { completeCompanionRecords } from './companion-records'
 import { completeCatalogCompanions } from './stellar-companions'
 import { indexStarSystems, reviewedStarSystems, starComponentIdentity } from './star-systems'
 import { mergeCatalogStars } from './catalog-runtime'
@@ -20,6 +21,15 @@ const dubhe = bright.find((star) => star.id === 'bright-dubhe')!
 const sun = bright.find((star) => star.id === 'sun')!
 
 describe('component coverage shared by every catalog', () => {
+  it('finds a companion that a catalog carries under an alternate ID', () => {
+    const pool = new Map(completeCatalogCompanions([{ id: 'capella-ab', name: 'Capella Ab' } as Star]).map((star) => [star.id, star]))
+    const primary = { ...pool.get('cns5-1318')!, id: 'hip-24608' }
+    pool.delete('cns5-1318')
+    pool.set(primary.id, primary)
+    const ids = completeCompanionRecords([pool.get('capella-ab')!], pool).map((star) => star.id)
+    expect(ids.sort()).toEqual(['capella-ab', 'cns5-1323', 'cns5-1324', 'hip-24608'])
+  })
+
   it('withdraws the unconfirmed Wasat Ab and keeps the eclipses of HD 9770 on its B component', () => {
     const pool = JSON.parse(readFileSync(new URL('./data/stellar-companions.json', import.meta.url), 'utf8')) as { stars: Star[] }
     const wasat = reviewedStarSystems.find((system) => system.id === 'msc-07201+2159')!
@@ -181,7 +191,8 @@ describe('component coverage shared by every catalog', () => {
     expect(catalogMeasurement(a, 'temperature_k')).toBe(18500)
     expect(missingCatalogMeasurements(furud, a)).toEqual([])
     expect(b).toMatchObject({ apparent_mag: null, absolute_mag: null, spectral_type: null, subtypes: ['Spectroscopic binary'] })
-    expect(b.unresolved_photometry).toBeUndefined()
+    // Ab sits at Aa's position, so it refers to the pair's light there without drawing it again.
+    expect(b.unresolved_photometry).toEqual({ ...a.unresolved_photometry, map_star_id: a.id })
     expect(b.catalog_sources?.every((source) => source.catalog_id === 'constellation-motion-before-20261019')).toBe(true)
     expect(completeCatalogCompanions([b]).find((star) => star.id === furud.id)).toEqual(a)
   })
@@ -495,7 +506,7 @@ describe('reviewed naked-eye binaries', () => {
       objects: Record<string, { fields: Record<string, { value: number; source: string }> }> }
     const estimated = Object.entries(plan.objects).filter(([, { fields }]) => fields.mass_solar?.source === 'Main-sequence estimate')
     // Alpha Mus B and Theta PsA C (MSC's co-moving stars, not the optical WDS stars SIMBAD names) are estimated from MSC's V.
-    expect(estimated).toHaveLength(262)
+    expect(estimated).toHaveLength(271)
     for (const [id, { fields }] of estimated) {
       const { absolute_mag, mass_solar, luminosity_solar, spectral_type, stellar_observations } = star(id)
       expect(absolute_mag).toBeGreaterThanOrEqual(4)
@@ -595,6 +606,11 @@ describe('reviewed naked-eye binaries', () => {
       expect(star(id).raw_astrometry).toMatchObject({ parallax_mas: 9.25, parallax_error_mas: 0.61, radial_velocity_kms: 10.3 })
       expect(star(id).vx_kms).not.toBeNull()
     }
+    // Spectroscopy, asteroseismology and interferometry of the primary (2026-12-21), not the 24107 K SED fit.
+    expect(star('hip-62434')).toMatchObject({ temperature_k: 26800, mass_solar: 14.5, radius_solar: 8.2 })
+    expect(star('sb9-2446-ab').temperature_k).toBeNull()
+    // L2 Pup A keeps SIMBAD's class, not MSC's M2III.
+    expect(star('hip-34922').spectral_type).toBe('M5IIIe')
     // Alnitak Ab: 2.2 mag fainter than Aa (Hummel et al. 2013), not MSC's 4.0.
     expect(star('msc-05407-0157-ab').apparent_mag).toBe(4.23)
     // Acrux B lies 4.0" from A at 112.7 deg (Tycho double-star positions); MSC had 1.5". Both take C's Gaia DR3 parallax.

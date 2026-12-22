@@ -124,7 +124,7 @@ describe('reviewed stellar orbits', () => {
     const system = systems.get('sirius-b')!
     const [orbit] = stellarOrbitsForSystem(system)
     expect(orbit!.periodYears).toBeCloseTo(50.1284)
-    expect(orbit!.semiMajorAxisAu).toBeCloseTo(19.7666, 3)
+    expect(orbit!.semiMajorAxisAu).toBeCloseTo(7.4957 / 0.3806693, 3)
     expect(orbitHasGeometry(orbit!)).toBe(true)
     expect(orbitBarycenterVisible(system, orbit!)).toBe(true)
     const fraction = orbitMassFraction(system, orbit!)!
@@ -259,7 +259,7 @@ describe('reviewed stellar orbits', () => {
     const pair = binaryForOrbit(sirius, orbit)!
     expect(pair.name).toBe('Sirius A–B')
     expect(pair.stars.map((star) => star.id)).toEqual(['sirius-a', 'sirius-b'])
-    expect(pair.orbit.semiMajorAxisAu).toBeCloseTo(19.7666, 3)
+    expect(pair.orbit.semiMajorAxisAu).toBeCloseTo(7.4957 / 0.3806693, 3)
     expect(pair.masses.map(({ modelScope }) => modelScope)).toEqual([null, null])
     expect(binaryForOrbit({ ...sirius, components: sirius.components.map((c) => ({ ...c, star: { ...c.star, mass_solar: null } })) }, orbit)).toBeNull()
     const mass_model = { value_solar: 2, status: 'model-derived' as const, reference: 'model paper', source_url: 'https://example.org', scope: 'Isochrone fit.' }
@@ -276,9 +276,9 @@ describe('reviewed stellar orbits', () => {
   it('keeps every notable orbit tool pair complete in the nearest-1000 catalog the tool falls back to', () => {
     const catalog = JSON.parse(readFileSync(new URL('./data/generated/catalogs/nearest-1000.json', import.meta.url), 'utf8')) as { stars: Parameters<typeof indexStarSystems>[0] }
     const byId = new Map([...indexStarSystems(catalog.stars).values()].map((system) => [system.id, system]))
-    for (const [systemId, orbitId] of NOTABLE_ORBITS) {
+    for (const [systemId, orbitId, name] of NOTABLE_ORBITS) {
       const system = byId.get(systemId)!
-      expect(binaryForOrbit(system, stellarOrbitsForSystem(system).find(({ id }) => id === orbitId)!), orbitId).not.toBeNull()
+      expect(binaryForOrbit(system, stellarOrbitsForSystem(system).find(({ id }) => id === orbitId)!)?.name, orbitId).toBe(name)
     }
   })
 

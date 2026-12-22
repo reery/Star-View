@@ -1023,9 +1023,9 @@
             "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "2006AstL...32..759G"
           },
-          "vx_kms": 14.924,
-          "vy_kms": 0.28,
-          "vz_kms": -11.295
+          "vx_kms": 14.917,
+          "vy_kms": 0.284,
+          "vz_kms": -11.285
         },
         "sirius-b": {
           "raw_astrometry": {
@@ -1043,9 +1043,9 @@
             "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "Bond et al. 2017 Section V.1; arXiv:1703.10625; published-systemic; shared systemic velocity approximation"
           },
-          "vx_kms": 14.924,
-          "vy_kms": 0.28,
-          "vz_kms": -11.295
+          "vx_kms": 14.917,
+          "vy_kms": 0.284,
+          "vz_kms": -11.285
         }
       },
       "excludedComponents": {},

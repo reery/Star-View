@@ -19,7 +19,7 @@ from statistics import median
 from urllib.parse import urlencode
 
 from catalog_sources import gaia_dr4
-from catalog_sources.adapters import eligible_gaia_physical, read_gaia_tap
+from catalog_sources.adapters import eligible_gaia_physical, gsp_phot_metallicity_rejected, read_gaia_tap
 from catalog_sources.enrichment import GAIA_REPUBLICATIONS, contradicts_class, estimate_temperature, derive_physical, flame_withheld
 from catalog_sources.ordinary_binaries import orbit_pairs, matching_members
 from catalog_sources.spectroscopic_binaries import FILES as SB9_FILES, best_orbit, sb9_systems
@@ -28,7 +28,7 @@ from catalog_sources.classification import ULTRACOOL_TYPES, contradicted, gcvs_l
 from catalog_sources.preservation import catalog_withheld, pool_losses, retain_frozen_source, reviewed_record_removal
 from catalog_sources.shared_objects import REVIEW as SHARED_OBJECT_REVIEW, reviewed_objects
 from catalog_sources.bright_system_motion import apply_bright_system_motion, placed_vector
-from catalog_sources.constellation_motion import apply_constellation_motion
+from catalog_sources.constellation_motion import VELOCITY, apply_constellation_motion
 from catalog_sources.hierarchy_splits import apply_hierarchy_splits
 from catalog_sources.cluster_astrometry import apply_cluster_astrometry, apply_related_astrometry
 from catalog_sources.precision import calculated_float
@@ -270,13 +270,13 @@ def apply_system_light(definitions, pool, audit):
 def apply_system_distances(definitions, pool, catalog_ids, audit):
     """Independent parallaxes of bound stars scatter them along the line of sight: 128 Car C sat 341,000 AU behind A,
     19" away. Members are placed best first: own astrometry before shared approximations; a reviewed distance, then a
-    clean Gaia DR3 parallax (RUWE <= CLEAN_RUWE), then another measured one, then a perturbed Gaia DR3 parallax; within
+    clean Gaia parallax (DR4 bulk refresh, or DR3 with RUWE <= CLEAN_RUWE), then another measured one, then a perturbed Gaia DR3 parallax; within
     each, the most precise, in component order. Each later member is judged against the placed member nearest to it on
     the sky; if its own distance puts it more than SYSTEM_DISTANCE_PLAUSIBLE projected separations in front of or behind
     that member, it moves to that member's distance along its own direction (AT Mic C joins AT Mic B, not AU Mic 1.3
     degrees away; Proxima Cen keeps its resolved offset). Its own parallax stays in raw_astrometry; the transverse
-    velocity and absolute magnitude follow the position, and a catalog row keeps its own-parallax record as a retained
-    source. Corrections above SYSTEM_DISTANCE_AUTOMATIC mean the parallaxes disagree; those members keep their own
+    velocity and absolute magnitude follow the position, members that shared one motion keep sharing the vector of the star it
+    came from, and a catalog row keeps its own-parallax record as a retained source. Corrections above SYSTEM_DISTANCE_AUTOMATIC mean the parallaxes disagree; those members keep their own
     distance and are held for review, unless SYSTEM_DISTANCE_DR4 settles the system: its anchor star moves first to the
     clean Gaia DR4 distance, and no correction in that system is held. A star moved by more than that limit takes the
     physical values of the 2026-12-16 distance review: luminosity scales with the distance squared and radius with the
@@ -293,6 +293,12 @@ def apply_system_distances(definitions, pool, catalog_ids, audit):
         methods = set(re.findall(r"; ([^;]+) distance; absolute V", star["notes"]))
         reviewed = bool(REVIEWED_ASTROMETRY.search(raw.get("astrometry_ref") or "") or methods - DEFAULT_DISTANCES or "Parallax: reviewed" in star["notes"])
         parallax, error = raw.get("parallax_mas"), raw.get("parallax_error_mas")
+        # The bulk refresh names Gaia DR4 for clean but not individually reviewed values.
+        bulk = gaia_dr4.bulk().get(star["id"])
+        if bulk and bulk["parallax_mas"] and parallax == float(bulk["parallax_mas"]):
+            return (False, 1, error / parallax)
+        if bulk and not bulk["parallax_mas"]:
+            reviewed = bool(REVIEWED_ASTROMETRY.search(re.sub(r"proper motion Gaia DR4 \d+", "", raw["astrometry_ref"])) or methods - DEFAULT_DISTANCES or "Parallax: reviewed" in star["notes"])
         # RUWE describes the star's parallax only when that parallax is its Gaia DR3 one, possibly zero-point corrected (CNS5).
         ruwe = next((gaia[name[9:]][1] for name in star["designations"] if name.startswith("Gaia DR3 ") and name[9:] in gaia
                      and parallax and abs(parallax - gaia[name[9:]][0]) <= 0.1), None)
@@ -362,6 +368,10 @@ def apply_system_distances(definitions, pool, catalog_ids, audit):
     for system in definitions:
         members = [pool[c["starId"]] for c in system["components"] if c["starId"] in pool and c["starId"] not in done and pool[c["starId"]]["x_pc"] is not None]
         done |= {star["id"] for star in members}
+        sharing = collections.defaultdict(list)
+        for star in members:
+            if star["vx_kms"] is not None:
+                sharing[tuple(star[key] for key in VELOCITY)].append(star)
         order, limit = sorted(members, key=rank), SYSTEM_DISTANCE_AUTOMATIC
         if adoption := adopted.get(system["id"]):
             anchor = pool.get(adoption["anchorStarId"])
@@ -388,6 +398,16 @@ def apply_system_distances(definitions, pool, catalog_ids, audit):
                 held.append({"id": star["id"], "name": star["name"], **entry})
                 continue
             move(star, current, target, f"of {nearest['name']}", entry)
+        # A shared motion is one vector for the whole system; rescaling it per star would pull bound members apart.
+        for sharers in sharing.values():
+            source = audit["componentRecords"].get(sharers[0]["id"], {}).get("constellationSystemMotion", {}).get("motionSourceStarId")
+            donor = next((star for star in sharers if star["id"] == source), sharers[0])
+            for star in sharers:
+                if star["id"] in catalog_ids and star["id"] not in moved and any(star[key] != donor[key] for key in VELOCITY):
+                    retain_frozen_source(star.setdefault("catalog_sources", []), {"catalog_id": "system-distance-before-20261218",
+                        "record": {key: copy.deepcopy(value) for key, value in star.items() if key not in {"catalog_sources", "unresolved_photometry"}},
+                        "scope": "This star before its shared system motion followed the shown distance of the star it came from. Retained source values, not the shown motion."})
+                star.update({key: donor[key] for key in VELOCITY})
     audit["systemDistances"] = {"policy": " ".join(apply_system_distances.__doc__.split()), "moved": moved, "held": held}
 
 
@@ -496,6 +516,8 @@ def build():
                 invalid = flame_withheld(gaia_temperature, star["temperature_k"],
                                          star["metallicity_dex"] if star["metallicity_kind"] == "[Fe/H]" else None,
                                          physical["metallicity_dex"].value if "metallicity_dex" in physical else None)
+                if gsp_phot_metallicity_rejected(star["spectral_type"]):
+                    invalid = invalid | {"metallicity_dex"}
                 for field, observation in physical.items():
                     if star[field] is None and field not in withheld | invalid and star["type"] == "star":
                         star[field] = observation.value
@@ -605,7 +627,7 @@ def build():
                         "hipparcos1997": {},
                         "gaiaDr4": {item["dr4SourceId"]: (item["parallaxMas"], item["parallaxErrorMas"]) for item in gaia_dr4.adopted()[1].values()}}
     gaia_dr4_dates = {item["dr4SourceId"]: item["decidedOn"] for item in gaia_dr4.adopted()[1].values()}
-    inputs += gaia_dr4.ADOPTED
+    inputs += (*gaia_dr4.ADOPTED, gaia_dr4.BULK)
     for row in frozen["hipparcos"]:
         kind = {"I/239": "hipparcos1997", "I/311": "hipparcos2007"}[row["catalog"]]
         if row["Plx"] and reviewed_sources[kind].setdefault(row["HIP"], (row["Plx"], row["e_Plx"])) != (row["Plx"], row["e_Plx"]):
@@ -1063,11 +1085,14 @@ def build():
                         evidence['reviewedSpectralClassification'] = classification
                     star['notes'] = f"Detected ORB6 visual pair {pair['wds']} {pair['designation']}, component {label}. Unresolved parent photometry, physical parameters and space motion withheld. Shared parent position/distance is approximate unless individual astrometry is available. ORB6 magnitudes are withheld because their photometric band is not guaranteed to be Johnson V."
                     if individual:
-                        place(star, number(source['ra']), number(source['dec']), number(source['plx_value']),
+                        # The same star's adopted Gaia DR4 parallax outranks the DR3 value of the frozen SIMBAD row.
+                        dr4 = gaia_dr4.adopted_parallax(identifier)
+                        parallax, error, reference = dr4 or (number(source['plx_value']), number(source['plx_err']), None)
+                        place(star, number(source['ra']), number(source['dec']), parallax,
                             number(source['pmra']), number(source['pmdec']), 2000,
-                            'Frozen exact-component SIMBAD astrometry; ICRS J2000')
+                            'Frozen exact-component SIMBAD astrometry; ICRS J2000' + (f'; parallax {reference}' if reference else ''))
                         if star['raw_astrometry']:
-                            star['raw_astrometry']['parallax_error_mas'] = number(source['plx_err'])
+                            star['raw_astrometry']['parallax_error_mas'] = error
                     enrich(star, source if individual else None, evidence)
                     component = {'starId': identifier, 'label': label}
                     if len(ids) > 1:

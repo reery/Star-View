@@ -2699,7 +2699,7 @@
             },
             "subtypes": [
               "Spectroscopic binary",
-              "Alpha\u00b2 CVn variable"
+              "Alpha² CVn variable"
             ],
             "known_planets": 0,
             "apparent_mag": 2.060000454
@@ -2814,7 +2814,7 @@
             },
             "subtypes": [
               "Spectroscopic binary",
-              "Alpha\u00b2 CVn variable"
+              "Alpha² CVn variable"
             ],
             "known_planets": 0,
             "apparent_mag": 2.22
@@ -2925,7 +2925,7 @@
             },
             "subtypes": [
               "Spectroscopic binary",
-              "Alpha\u00b2 CVn variable"
+              "Alpha² CVn variable"
             ],
             "known_planets": 0,
             "apparent_mag": 2.060000454
@@ -4859,10 +4859,11 @@
         "pm_dec_error_masyr": "",
         "radial_velocity_kms": "10.3",
         "radial_velocity_error_kms": "",
-        "luminosity_solar": "24748.3",
-        "radius_solar": "9.0186"
+        "luminosity_solar": "31250.8",
+        "radius_solar": "8.2",
+        "temperature_k": "26800"
       },
-      "notes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex.",
+      "notes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex. Reviewed hot-star temperature: 2024A&A...687A.228D, 26800 K (+400/-300). Radius from the interferometric angular diameter (Gratton et al. 2023) at the adopted distance; luminosity follows from both.",
       "sourceSelections": {
         "astrometryAndMotion": {
           "source": "western-constellation-stars:hip-62434",
@@ -4891,28 +4892,46 @@
           ],
           "decision": "Retain the curated nearest-catalog coordinate/motion bundle where available; otherwise use the later Western snapshot. For the eleven reviewed stellar objects with missing CNS5 RV but an existing adopted SIMBAD RV, use the complete Western position/motion bundle to retain full-space motion. Spectroscopic binaries and composite Porrima retain the nearest-catalog RV withholding. Keep positions, velocities, reference epoch, raw measurements, uncertainties and bibliographies together. Withheld individual/system velocities remain withheld."
         },
-        "physicalDistanceRescale": {
-          "source": "catalog-work/bright-stars/sed.csv (McDonald et al. 2012, 2012MNRAS.427..343M)",
+        "physicalTemperatureReview": {
+          "source": "catalog-work/shared-enrichment/hot-star-temperature-review.json",
+          "recordId": "* bet Cru",
           "fields": [
-            "luminosity_solar",
-            "radius_solar"
+            "temperature_k",
+            "radius_solar",
+            "luminosity_solar"
           ],
-          "decision": "The inherited SED luminosity was fitted at 85.4 pc. At the reviewed 108.108 pc (Hipparcos 1997 acceleration-solution parallax) it is rescaled by the squared distance ratio, the landmark builder's rule for McDonald et al. 2012 luminosities, and the Stefan-Boltzmann radius from it and the SED temperature (24107 K) follows. These describe the unresolved Aa+Ab light; the close companion is about 6 mag fainter in J and H (Gratton et al. 2023, Table 9).",
+          "decision": "Supersede the cool broadband fit and the luminosity and radius that depended on it (24107 K, 24748.3 solar luminosities, 9.0186 solar radii) with spectroscopy and interferometry.",
           "adoptedFields": {
-            "luminosity_solar": {
-              "value": 24748.3,
-              "status": "derived",
-              "reference": "McDonald et al. 2012, 2012MNRAS.427..343M",
-              "method": "15443.5 L_sun at 85.4 pc times (108.108/85.4)^2",
-              "previousValue": 15443.5
+            "temperature_k": {
+              "value": 26800,
+              "status": "model-derived",
+              "uncertainty": {
+                "lower": 300,
+                "upper": 400
+              },
+              "reference": "2024A&A...687A.228D",
+              "url": "https://arxiv.org/abs/2312.00241",
+              "table": "J/A+A/687/A228/tabled1",
+              "sourceRecordId": "HD 111123",
+              "method": "FASTWIND non-LTE optical diagnostic-line fit",
+              "caveat": "Formal asymmetric uncertainties. The spectrum is the unresolved pair, but the companion is about 6 mag fainter in J and H, so this is the primary. No temperature is inferred from the spectral label."
             },
             "radius_solar": {
-              "value": 9.0186,
+              "value": 8.2,
               "status": "derived",
-              "reference": "McDonald et al. 2012, 2012MNRAS.427..343M",
-              "method": "Stefan-Boltzmann radius from the rescaled luminosity and 24107 K",
-              "previousValue": 7.1243,
-              "caveat": "Gratton et al. 2023 (arXiv:2308.09962) give 8.2 +/- 0.5 R_sun from the interferometric angular diameter at the original Hipparcos parallax."
+              "uncertainty": 0.5,
+              "reference": "Gratton et al. 2023; 2023A&A...678A..93G",
+              "url": "https://arxiv.org/abs/2308.09962",
+              "table": "Appendix A, HIP 62434",
+              "sourceRecordId": "HIP 62434",
+              "method": "Interferometric angular diameter at the original Hipparcos parallax of 9.25 mas, the adopted distance"
+            },
+            "luminosity_solar": {
+              "value": 31250.8,
+              "status": "derived",
+              "reference": "Stefan-Boltzmann from 26800 K (2024A&A...687A.228D) and 8.2 solar radii (Gratton et al. 2023)",
+              "method": "R^2 (T/5772)^4",
+              "caveat": "Replaces the McDonald et al. 2012 broadband-fit luminosity, which belongs to the rejected 24107 K. The radius uncertainty alone makes this uncertain by 12 percent."
             }
           }
         }
@@ -8248,7 +8267,7 @@
         "radius_solar": "27.36",
         "mass_solar": ""
       },
-      "notes": "Western constellation line-figure star (HIP 26311; Stellarium Ori). SIMBAD identity * eps Ori; SIMBAD compiled Johnson V=1.69; OB-association distance (Opli\u0161tilov\u00e1 et al. 2025, 384 \u00b1 8 pc); absolute V uses no extinction correction. Physical parameters: Opli\u0161tilov\u00e1 et al. 2025 (arXiv:2507.02276, Table 5), VLTI interferometry, spectroscopy and SED at 384 pc: temperature 24985 +/- 1000 K, luminosity 271000 +/- 38000, radius 27.36 +/- 1.5 (equivalent radius of the rotating star), The fitted mass 28.42 +/- 2.0 is shown only as a model value: it is a free parameter of the rotating-star model, tied to the adopted log g and distance. Catalogued spectroscopic temperatures (up to 28000 K) are retained as alternatives; the old broadband SED fit is rejected.",
+      "notes": "Western constellation line-figure star (HIP 26311; Stellarium Ori). SIMBAD identity * eps Ori; SIMBAD compiled Johnson V=1.69; OB-association distance (Oplištilová et al. 2025, 384 ± 8 pc); absolute V uses no extinction correction. Physical parameters: Oplištilová et al. 2025 (arXiv:2507.02276, Table 5), VLTI interferometry, spectroscopy and SED at 384 pc: temperature 24985 +/- 1000 K, luminosity 271000 +/- 38000, radius 27.36 +/- 1.5 (equivalent radius of the rotating star), The fitted mass 28.42 +/- 2.0 is shown only as a model value: it is a free parameter of the rotating-star model, tied to the adopted log g and distance. Catalogued spectroscopic temperatures (up to 28000 K) are retained as alternatives; the old broadband SED fit is rejected.",
       "sourceSelections": {
         "astrometryAndMotion": {
           "source": "western-constellation-stars:hip-26311",
@@ -8291,7 +8310,7 @@
               "value": 24985,
               "status": "measured",
               "uncertainty": 1000,
-              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "reference": "Oplištilová et al. 2025, arXiv:2507.02276",
               "url": "https://arxiv.org/html/2507.02276",
               "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
               "method": "Compromise of VLTI interferometry, spectroscopy and SED; agrees with the SED fit (24880 K) and the angular-diameter/bolometric-flux value of Code et al. 1976 (24820 +/- 920 K)",
@@ -8301,7 +8320,7 @@
               "value": 271000,
               "status": "derived",
               "uncertainty": 38000,
-              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "reference": "Oplištilová et al. 2025, arXiv:2507.02276",
               "url": "https://arxiv.org/html/2507.02276",
               "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
               "method": "Derived in the compromise model from the observed flux (57.8 +/- 4 nW m-2) at 384 pc"
@@ -8310,7 +8329,7 @@
               "value": 27.36,
               "status": "derived",
               "uncertainty": 1.5,
-              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "reference": "Oplištilová et al. 2025, arXiv:2507.02276",
               "url": "https://arxiv.org/html/2507.02276",
               "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
               "method": "Equivalent radius of the rotating model (polar 22.29, equatorial 33.61 R_sun); equivalent angular diameter 0.667 +/- 0.035 mas"
@@ -8318,7 +8337,7 @@
           }
         },
         "literatureReview": {
-          "source": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "source": "Oplištilová et al. 2025, arXiv:2507.02276",
           "fields": [
             "mass_solar"
           ],
@@ -8327,7 +8346,7 @@
               "value": 28.42,
               "status": "withheld",
               "uncertainty": 2.0,
-              "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+              "reference": "Oplištilová et al. 2025, arXiv:2507.02276",
               "url": "https://arxiv.org/html/2507.02276",
               "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
               "method": "Free parameter of the PHOEBE2 rotating-star model fitted to interferometric visibilities, spectra and the SED, with log g fixed at 3.011 and the distance at 384 pc (R_equiv = sqrt(Gm/g)). The paper calls the mass 'not well-constrained' by spectroscopy and 'certainly correlated with the distance'; its own fits span 20.3-28.6 (spherical model 23.5 +/- 0.5), and the +/- 2.0 has no stated method. No dynamical mass exists: the paper rules out the suspected companion."
@@ -10014,10 +10033,10 @@
       "scope": "Exact named catalog object * ksi Per / HIP 18614 / HD 24912; distinct companions are excluded.",
       "values": {
         "temperature_k": "35900",
-        "luminosity_solar": "",
-        "radius_solar": ""
+        "luminosity_solar": "143000",
+        "radius_solar": "9.79"
       },
-      "notes": "Western constellation line-figure star (HIP 18614; Stellarium Per). SIMBAD identity * ksi Per; SIMBAD compiled Johnson V=4.06; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2022A&A...665A.150H, HD 24912, J/A+A/665/A150/tablef1, 35900 K. Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
+      "notes": "Western constellation line-figure star (HIP 18614; Stellarium Per). SIMBAD identity * ksi Per; SIMBAD compiled Johnson V=4.06; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Reviewed hot-star temperature: 2022A&A...665A.150H, HD 24912, J/A+A/665/A150/tablef1, 35900 K. Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar. Radius 9.79 +/- 0.72 from the CHARA angular diameter of 0.218 +/- 0.016 mas (Gordon et al. 2018, 2018ApJ...869...37G) at 417.69 pc; luminosity derived from radius and temperature. The old broadband SED fit is rejected.",
       "sourceSelections": {
         "physicalTemperatureReview": {
           "source": "catalog-work/shared-enrichment/hot-star-temperature-review.json",
@@ -10027,7 +10046,7 @@
             "luminosity_solar",
             "radius_solar"
           ],
-          "decision": "Supersede the unsuitable cool broadband fit with inspected object-specific evidence; withhold its dependent fields unless separately supported.",
+          "decision": "Supersede the unsuitable cool broadband fit with inspected object-specific evidence; take the radius from the measured angular diameter and derive the luminosity from it.",
           "adoptedFields": {
             "temperature_k": {
               "value": 35900,
@@ -10041,14 +10060,24 @@
               "caveat": "Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar."
             },
             "luminosity_solar": {
-              "value": null,
-              "status": "withheld",
-              "reason": "Rejected zero-reddening broadband-fit luminosity; no independently verified component-safe replacement adopted in this temperature review."
+              "value": 143000,
+              "status": "derived",
+              "uncertainty": null,
+              "reference": "2018ApJ...869...37G; 2022A&A...665A.150H",
+              "url": "https://arxiv.org/abs/1812.05511",
+              "method": "Stefan-Boltzmann law from the adopted radius of 9.79 solar radii and temperature of 35,900 K (solar Teff = 5772 K)",
+              "caveat": "Scales with the square of the distance, which is uncertain by about 12 percent."
             },
             "radius_solar": {
-              "value": null,
-              "status": "withheld",
-              "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
+              "value": 9.79,
+              "status": "derived",
+              "uncertainty": 0.72,
+              "reference": "2018ApJ...869...37G",
+              "url": "https://arxiv.org/abs/1812.05511",
+              "table": "Table 6 (angular diameter), Table 9 (published radius 10.1 +/- 1.3 at 433 +/- 46 pc)",
+              "sourceRecordId": "JMDC HD24912",
+              "method": "CHARA/PAVO limb-darkened angular diameter of 0.218 +/- 0.016 mas and the adopted distance of 417.69 pc; uncertainty from the diameter only",
+              "caveat": "Limited interferometric coverage; the paper's fit to the star's spectrum gives 0.245 +/- 0.010 mas, or 11.0 solar radii."
             }
           }
         }
@@ -18444,7 +18473,7 @@
         "mass_solar": "1.09",
         "age_gyr": "0.85"
       },
-      "notes": "Corrected CNS5 111; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2025A&A...698A..93J; metallicity_dex: 2025A&A...698A..93J). Reviewed literature age and mass: 0.85 Gyr and 1.09 solar masses from isochrone fits to high-precision spectroscopic parameters, Ram\u00edrez, Mel\u00e9ndez & Asplund (2014), replace the Gaia DR3 FLAME age of 9.9 Gyr and mass of 0.94; the young age agrees with the star's chromospheric activity and BY Draconis variability.",
+      "notes": "Corrected CNS5 111; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2025A&A...698A..93J; metallicity_dex: 2025A&A...698A..93J). Reviewed literature age and mass: 0.85 Gyr and 1.09 solar masses from isochrone fits to high-precision spectroscopic parameters, Ramírez, Meléndez & Asplund (2014), replace the Gaia DR3 FLAME age of 9.9 Gyr and mass of 0.94; the young age agrees with the star's chromospheric activity and BY Draconis variability.",
       "sourceSelections": {
         "physicalLiteratureReview": {
           "source": "catalog-work/shared-enrichment/literature-conflict-review.json",
@@ -18811,7 +18840,7 @@
       "values": {
         "age_gyr": "6.07"
       },
-      "notes": "Corrected CNS5 92; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S; mass_solar: 1999A&A...352..555A; radius_solar: 1999A&A...352..555A). Reviewed literature age: 6.07 Gyr from isochrone fits to high-precision spectroscopic parameters, Ram\u00edrez, Mel\u00e9ndez & Asplund (2014); it agrees with the star's low chromospheric activity and lies within the 3.7-7.1 Gyr range of published isochrone ages.",
+      "notes": "Corrected CNS5 92; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion. Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2024A&A...691A..53S; mass_solar: 1999A&A...352..555A; radius_solar: 1999A&A...352..555A). Reviewed literature age: 6.07 Gyr from isochrone fits to high-precision spectroscopic parameters, Ramírez, Meléndez & Asplund (2014); it agrees with the star's low chromospheric activity and lies within the 3.7-7.1 Gyr range of published isochrone ages.",
       "sourceSelections": {
         "physicalLiteratureReview": {
           "source": "catalog-work/shared-enrichment/literature-conflict-review.json",

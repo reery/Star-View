@@ -103,9 +103,9 @@ export function nebulaObjects(star: Star, active: Star[], load: (catalog: string
     // already has its position angle applied, so don't rotate the stars again.
     const { lineOfSight, major, minor } = nebulaBasis(center, new Vector3(), 0)
     const objects: Landmark[] = star.id === FLAME_ID ? [
-      { name: 'Horsehead (B33)', position: flamePosition(0, 0, -0.2) },
+      { name: 'Horsehead (B33)', position: flamePosition(0, 0, -1.25) },
       { name: 'Flame (NGC 2024)', position: flamePosition(-4.14, -0.68, 0) },
-      { name: 'IC 434', position: flamePosition(1, 0.3, 0.4) },
+      { name: 'IC 434', position: flamePosition(1, 0.3, 1.3) },
     ] : []
     function add(record: Star, linked: boolean, name = record.name) {
       const delta = galacticToWorld(record).sub(center)

@@ -53,6 +53,16 @@ class CatalogPreservationTests(unittest.TestCase):
         self.assertEqual(preservation.pool_losses({"stars": [old]}, {"stars": [new]}, [vague]),
                          ["a: catalog_sources.nearest.subtypes"])
 
+    def test_nested_retained_source_retirement_must_state_the_exact_value(self):
+        source = lambda observations: {"id": "a", "catalog_sources": [{"catalog_id": "before", "record": {"id": "a", "stellar_observations": observations}}]}
+        old, new = source({"mass_model": {"value_solar": 0.792}}), source({})
+        field = "catalog_sources.before.stellar_observations.mass_model.value_solar"
+        entry = {"path": "src/data/stellar-companions.json", "id": "a", "field": field,
+                 "expectedPrevious": 0.792, "expectedCurrent": None, "reason": "reviewed"}
+        self.assertEqual(preservation.pool_losses({"stars": [old]}, {"stars": [new]}, [entry]), [])
+        for wrong in (None, 0.8):
+            self.assertEqual(preservation.pool_losses({"stars": [old]}, {"stars": [new]}, [{**entry, "expectedPrevious": wrong}]), [f"a: {field}"])
+
     def test_withheld_source_value_must_match_and_state_a_reason(self):
         source = lambda mass: {"id": "a", "catalog_sources": [{"catalog_id": "naked", "record": {"id": "a", "mass_solar": mass}}]}
         old, new = source("2.3928595"), source("")

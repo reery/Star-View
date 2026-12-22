@@ -1,10 +1,10 @@
 import { isEarthOrbitMode, type EarthOrbitMode } from './earth-orbit'
 import { isVisibilityConeMode, type VisibilityConeMode } from './constellation-visibility'
 import { isFilterCategoryId, isFilterKey, type FilterCategoryId, type FilterKey } from './object-filter'
-import { MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, observerZoomOf, SIMULATION_YEAR_LIMIT, type MotionYears, type ViewerViewState } from './viewer'
+import { MOTION_YEAR_OPTIONS, OBSERVER_ZOOM_RANGE, OBSERVER_ZOOMS, observerZoomOf, SIMULATION_YEAR_LIMIT, type MotionYears, type ViewerViewState } from './viewer'
 import type { MotionFrame } from './astronomy'
 import type { SkyGridMode } from './sky-grid'
-import { isPaintSettingId, PAINT_CHANNELS, PAINT_LEVEL_RANGE, type PaintChannel, type PaintSettingId } from './star-paint'
+import { isPaintSettingId, PAINT_CHANNELS, PAINT_LEVEL_RANGE, type PaintChannel, type PaintOptions, type PaintSettingId } from './star-paint'
 import type { SavedGraphSelection } from './graphs'
 import { NEIGHBORHOOD_RADIUS_LY } from './neighborhood'
 import { isWavelengthBandId, type WavelengthBandId } from './wavelength-vision'
@@ -63,8 +63,10 @@ export interface SavedViewSettings {
   viewState: ViewerViewState
   /** Absent in views saved before graph filters and paint were stored. */
   graphFilter?: SavedGraphSelection[]
-  /** Channels are absent in views saved before settings could share the paint. */
-  paint?: [PaintSettingId, number, PaintChannel[]?][]
+  /** Channels are absent in views saved before settings could share the paint, options in views saved before they were stored and at their defaults. */
+  paint?: [PaintSettingId, number, PaintChannel[]?, PaintOptions?][]
+  /** Whether painted stars keep their size when zooming out; absent unless they do. */
+  paintKeepSize?: boolean
   /** Absent in views saved without a neighborhood. The birth year stays private and is never saved. */
   neighborhood?: { centerId: string; radiusLy: number }
   /** Absent in views saved before Wavelength vision, which show visible light. */
@@ -95,8 +97,14 @@ function isPaintChannels(value: unknown): value is PaintChannel[] {
   return Array.isArray(value) && value.length > 0 && value.every((channel, index) => PAINT_CHANNELS.includes(channel) && value.indexOf(channel) === index)
 }
 
-function isPaintEntry(value: unknown): value is [PaintSettingId, number, PaintChannel[]?] {
-  return Array.isArray(value) && (value.length === 2 || (value.length === 3 && isPaintChannels(value[2]))) && isPaintSettingId(value[0])
+function isPaintOptions(value: unknown): value is PaintOptions {
+  return isRecord(value) && [value.linear, value.reversed].every((entry) => entry === undefined || typeof entry === 'boolean')
+    && [value.dimness, value.width].every((entry) => entry === undefined || (typeof entry === 'number' && entry >= 0 && entry <= 1))
+}
+
+function isPaintEntry(value: unknown): value is [PaintSettingId, number, PaintChannel[]?, PaintOptions?] {
+  return Array.isArray(value) && value.length >= 2 && value.length <= 4 && (value.length < 3 || isPaintChannels(value[2]))
+    && (value.length < 4 || isPaintOptions(value[3])) && isPaintSettingId(value[0])
     && typeof value[1] === 'number' && value[1] >= PAINT_LEVEL_RANGE[0] && value[1] <= PAINT_LEVEL_RANGE[1]
 }
 
@@ -146,9 +154,11 @@ function isSavedView(value: unknown): value is SavedView {
     && typeof viewState.home === 'boolean' && typeof viewState.observerRollRadians === 'number' && Number.isFinite(viewState.observerRollRadians)
     && (viewState.observerTelescope === undefined || typeof viewState.observerTelescope === 'boolean')
     && (viewState.observerObservatory === undefined || typeof viewState.observerObservatory === 'boolean')
-    && (viewState.observerZoom == null || (typeof viewState.observerZoom === 'string' && Object.hasOwn(OBSERVER_ZOOMS, viewState.observerZoom)))
+    && (viewState.observerZoom == null || (typeof viewState.observerZoom === 'string' && Object.hasOwn(OBSERVER_ZOOMS, viewState.observerZoom))
+      || (typeof viewState.observerZoom === 'number' && viewState.observerZoom >= OBSERVER_ZOOM_RANGE.min && viewState.observerZoom <= OBSERVER_ZOOM_RANGE.max))
     && (settings.graphFilter === undefined || (Array.isArray(settings.graphFilter) && settings.graphFilter.every(isGraphSelection)))
     && (settings.paint === undefined || (Array.isArray(settings.paint) && settings.paint.every(isPaintEntry)))
+    && (settings.paintKeepSize === undefined || typeof settings.paintKeepSize === 'boolean')
     && (settings.neighborhood === undefined || (isRecord(settings.neighborhood) && typeof settings.neighborhood.centerId === 'string'
       && Number.isInteger(settings.neighborhood.radiusLy) && (settings.neighborhood.radiusLy as number) >= NEIGHBORHOOD_RADIUS_LY.min
       && (settings.neighborhood.radiusLy as number) <= NEIGHBORHOOD_RADIUS_LY.max))
@@ -177,10 +187,10 @@ const LINK_VALUES = {
 const LINK_FILTERS = new Set<string>(['compact_objects', 'sun', 'star', 'brown_dwarf', 'white_dwarf', 'molecular_cloud', 'reflection_nebula', 'hii_region', 'planetary_nebula', 'supernova_remnant', 'bubble'])
 /**
  * Bit order of the `b` flags; append only. Each bit marks a flag that differs from its link default.
- * The two older zoom bits keep their 1.6× and 4×, which became binoculars and telescope.
+ * Links made before free zoom mark 1.6×, 4× or 10× with the three zoom bits; new ones write the magnification as `z`.
  */
 const LINK_FLAGS = ['showWesternConstellationStars', 'showNakedEyeStars', 'showNotableDistantStars', 'hideFainterObjects', 'milkyWayVisible', 'oortCloudVisible',
-  'motionArrowsVisible', 'gridVisible', 'observerView', 'home', 'binocularsZoom', 'telescopeZoom', 'observatoryZoom'] as const
+  'motionArrowsVisible', 'gridVisible', 'observerView', 'home', 'binocularsZoom', 'telescopeZoom', 'observatoryZoom', 'paintKeepSize'] as const
 const LINK_FLAGS_ON: readonly string[] = ['milkyWayVisible', 'oortCloudVisible', 'gridVisible']
 /** Camera offsets keep five significant digits of the viewing distance. */
 const LINK_CAMERA_DIGITS = 5
@@ -200,10 +210,8 @@ export function encodeSavedViewLink({ name, settings }: Pick<SavedView, 'name' |
     if (value !== fallback) params.push([key, encodeLinkText(String(value))])
   }
   // Views saved before the Oort cloud option existed show it; the retired catalog flags map to the constellation catalog, as on load.
-  const zoom = observerZoomOf(settings.viewState)
   const flags: Partial<Record<typeof LINK_FLAGS[number], unknown>> = {
     ...settings, ...settings.viewState, oortCloudVisible: settings.oortCloudVisible ?? true,
-    binocularsZoom: zoom === 'binoculars', telescopeZoom: zoom === 'telescope', observatoryZoom: zoom === 'observatory',
     showWesternConstellationStars: settings.showWesternConstellationStars || settings.showFamousClusterStars || settings.showAlwaysBright,
   }
   const bits = LINK_FLAGS.reduce((sum, flag, bit) => sum | Number(Boolean(flags[flag]) !== LINK_FLAGS_ON.includes(flag)) << bit, 0)
@@ -219,10 +227,14 @@ export function encodeSavedViewLink({ name, settings }: Pick<SavedView, 'name' |
   params.push(['v', [exponent, ...camera.map((value) => Math.round(value / 10 ** exponent).toString(36))].join(',')])
   const roll = Math.round(observerRollRadians * 1000)
   if (settings.observerView && roll) params.push(['w', roll])
+  const zoom = Math.round(observerZoomOf(settings.viewState) * 100) / 100
+  if (settings.observerView && zoom !== 1) params.push(['z', zoom])
   if (settings.observerView && settings.observerViewAnchorId !== settings.selectedId) params.push(['l', settings.observerViewAnchorId ?? ''])
   if (!settings.observerView && settings.observerId !== settings.selectedId) params.push(['i', settings.observerId])
-  for (const [id, level, channels] of settings.paint ?? []) {
-    params.push(['p', [id, level, ...(channels && channels.length < PAINT_CHANNELS.length ? channels : [])].join('~')])
+  for (const [id, level, channels, options = {}] of settings.paint ?? []) {
+    params.push(['p', [id, level, ...(channels && channels.length < PAINT_CHANNELS.length ? channels : []),
+      ...(options.linear ? ['linear'] : []), ...(options.reversed ? ['reversed'] : []),
+      ...(['dimness', 'width'] as const).flatMap((name) => options[name] === undefined ? [] : [`${name}:${options[name]}`])].join('~')])
   }
   // Graphs rebuild a picked group from its key and a range's key and label from its ends.
   for (const { section, key, range } of settings.graphFilter ?? []) {
@@ -287,12 +299,18 @@ export function decodeSavedViewLink(fragment: string): SavedView | null {
         viewState: {
           position: offset.map((value, index) => value + target[index]!), target, home: flag('home'),
           observerRollRadians: Number(one('w') ?? 0) / 1000,
-          observerZoom: flag('observatoryZoom') ? 'observatory' : flag('telescopeZoom') ? 'telescope' : flag('binocularsZoom') ? 'binoculars' : null,
+          observerZoom: one('z') !== undefined ? Number(one('z')) : observerZoomOf({ observerZoom: flag('observatoryZoom') ? 'observatory' : flag('telescopeZoom') ? 'telescope' : flag('binocularsZoom') ? 'binoculars' : null }),
         },
         paint: (params.get('p') ?? []).map((entry) => {
-          const [id, level, ...channels] = entry.split('~')
+          const [id, level, ...parts] = entry.split('~')
+          // Anything that names no option is a channel, which validation checks.
+          const isOption = (part: string) => part === 'linear' || part === 'reversed' || /^(dimness|width):/.test(part)
+          const channels = parts.filter((part) => !isOption(part))
+          const options = parts.filter(isOption).map((part) => part.split(':')).map(([name, value]) => [name, value === undefined || Number(value)])
+          if (options.length) return [id, Number(level), channels.length ? channels : [...PAINT_CHANNELS], Object.fromEntries(options)]
           return channels.length ? [id, Number(level), channels] : [id, Number(level)]
         }),
+        ...flag('paintKeepSize') && { paintKeepSize: true },
         graphFilter: (params.get('h') ?? []).map((entry) => {
           const [section, ...parts] = entry.split('~').map(decodeLinkText)
           return parts.length === 1 ? { section, key: parts[0], label: parts[0] } : { section, key: '', label: '', range: parts.map((end) => end === '' ? null : Number(end)) }

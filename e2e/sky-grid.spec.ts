@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { PNG } from 'pngjs'
-import { hideMilkyWay, openViewer, selectCatalog, starPoint } from './support'
+import { hideMilkyWay, openViewer, selectCatalog, starPoint, zoomViewer } from './support'
 
 test('sky grids reveal beside the grid button and remain mutually exclusive @mobile', async ({ page, isMobile }, testInfo) => {
   await openViewer(page)
@@ -78,7 +78,7 @@ test('sky grids draw in map and rolled observer views without WebGL errors @mobi
   await page.locator('#observer-roll-counterclockwise').click()
   await expect(page.locator('#scene')).toHaveAttribute('data-observer-roll-degrees', '15')
   await expect.poll(labels).not.toEqual(beforeRoll)
-  await page.locator('#observer-telescope').click()
+  await zoomViewer(page, 'in')
   await expect(page.locator('#scene')).toHaveAttribute('data-sky-grid', 'galactic')
   await page.screenshot({ path: testInfo.outputPath('galactic-observer-grid.png') })
   expect(errors).toEqual([])

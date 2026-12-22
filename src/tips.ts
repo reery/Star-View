@@ -75,7 +75,7 @@ export const TIP_FEATURES: readonly Feature[] = [
   open('selection-history', '#selection-back, #selection-forward'),
   open('set-origin', '#set-origin, #set-sun-origin, #go-to-origin, #scene-context-origin'),
   open('observer', '#observer-view, #observer-view-origin, #observer-active'),
-  deep('observer', 'observer-telescope', '#observer-zoom'),
+  deep('observer', 'observer-telescope', '#observer-zoom-reset'),
   deep('observer', 'observer-roll', '#observer-roll-counterclockwise, #observer-roll-reset, #observer-roll-clockwise'),
   deep('observer', 'observer-latitude', '#observer-latitude'),
   deep('observer', 'observer-planets', '#observer-planets'),

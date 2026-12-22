@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parseStarCatalog } from './catalog'
-import { filterAndSortObjectDatabaseItems, objectDatabaseValue, objectSpectralClass, type ObjectDatabaseItem, type ObjectDatabaseState } from './object-database'
+import { filterObjectDatabaseItems, objectDatabaseValue, objectSpectralClass, sortObjectDatabaseItems, type ObjectDatabaseItem, type ObjectDatabaseState } from './object-database'
 
 const sun = parseStarCatalog(readFileSync(new URL('./data/stars.csv', import.meta.url), 'utf8')).find((star) => star.id === 'sun')!
 const state = (overrides: Partial<ObjectDatabaseState> = {}): ObjectDatabaseState => ({
@@ -9,29 +9,32 @@ const state = (overrides: Partial<ObjectDatabaseState> = {}): ObjectDatabaseStat
   filters: { type: null, subtype: null, spectral: null, motion: null, info: null }, ...overrides,
 })
 const item = (name: string, fields: Partial<ObjectDatabaseItem['star']> = {}, distances = [1, 1]): ObjectDatabaseItem => ({
-  star: { ...sun, name, id: name, ...fields }, sunDistancePc: distances[0]!, distancePc: distances[1]!, color: '#ffffff',
+  star: { ...sun, name, id: name, ...fields }, sunDistancePc: distances[0]!, distancePc: distances[1]!,
 })
+
+const filterAndSort = (items: readonly ObjectDatabaseItem[], current: ObjectDatabaseState) =>
+  sortObjectDatabaseItems(filterObjectDatabaseItems(items, current.filters), current)
 
 describe('Objects database', () => {
   it('sorts actual numbers and keeps unknown measurements last in either direction', () => {
     const items = [item('Unknown', { mass_solar: null }), item('Heavy', { mass_solar: 10 }), item('Light', { mass_solar: 0.04 }), item('Invalid', { mass_solar: NaN })]
-    expect(filterAndSortObjectDatabaseItems(items, state({ sort: 'mass' })).map(({ star }) => star.name)).toEqual(['Light', 'Heavy', 'Invalid', 'Unknown'])
-    expect(filterAndSortObjectDatabaseItems(items, state({ sort: 'mass', direction: 'descending' })).map(({ star }) => star.name)).toEqual(['Heavy', 'Light', 'Invalid', 'Unknown'])
+    expect(filterAndSort(items, state({ sort: 'mass' })).map(({ star }) => star.name)).toEqual(['Light', 'Heavy', 'Invalid', 'Unknown'])
+    expect(filterAndSort(items, state({ sort: 'mass', direction: 'descending' })).map(({ star }) => star.name)).toEqual(['Heavy', 'Light', 'Invalid', 'Unknown'])
     expect(items[0]?.star.name).toBe('Unknown')
   })
 
   it('distinguishes a reviewed zero planet count from unavailable host coverage', () => {
     const items = [item('Unknown', { known_planets: null }), item('Companion', { known_planets: 0 }), item('Host', { known_planets: 3 })]
-    expect(filterAndSortObjectDatabaseItems(items, state({ sort: 'planets', direction: 'descending' })).map(({ star }) => star.name)).toEqual(['Host', 'Companion', 'Unknown'])
+    expect(filterAndSort(items, state({ sort: 'planets', direction: 'descending' })).map(({ star }) => star.name)).toEqual(['Host', 'Companion', 'Unknown'])
     expect(objectDatabaseValue(items[1]!, 'planets', 'sun')).toBe(0)
   })
 
   it('sorts objects with Info articles before those without when descending', () => {
     const items = [item('Without'), { ...item('Sun'), star: sun }]
-    expect(filterAndSortObjectDatabaseItems(items, state({ sort: 'info', direction: 'descending' })).map(({ star }) => star.name)).toEqual(['Sun', 'Without'])
+    expect(filterAndSort(items, state({ sort: 'info', direction: 'descending' })).map(({ star }) => star.name)).toEqual(['Sun', 'Without'])
     expect(objectDatabaseValue(items[0]!, 'info', 'sun')).toBe(0)
     const filters = { type: null, subtype: null, spectral: null, motion: null, info: new Set(['unavailable']) }
-    expect(filterAndSortObjectDatabaseItems(items, state({ filters })).map(({ star }) => star.name)).toEqual(['Without'])
+    expect(filterAndSort(items, state({ filters })).map(({ star }) => star.name)).toEqual(['Without'])
   })
 
   it('combines columns with AND and multiple values within each column with OR', () => {
@@ -41,11 +44,11 @@ describe('Objects database', () => {
       item('Giant', { type: 'star', spectral_type: 'M2I', subtypes: ['Red supergiant'] }),
       item('White dwarf', { type: 'white_dwarf', spectral_type: 'DA2', subtypes: ['Variable star'] }),
     ]
-    const filtered = filterAndSortObjectDatabaseItems(items, state({ filters: {
+    const filtered = filterAndSort(items, state({ filters: {
       type: new Set(['star', 'white_dwarf']), subtype: new Set(['Main-sequence', 'Variable star']), spectral: new Set(['G', 'M']), motion: null, info: null,
     } }))
     expect(filtered.map(({ star }) => star.name)).toEqual(['Cool dwarf', 'Sun-like'])
-    expect(filterAndSortObjectDatabaseItems(items, state({ filters: { type: new Set(), subtype: null, spectral: null, motion: null, info: null } }))).toEqual([])
+    expect(filterAndSort(items, state({ filters: { type: new Set(), subtype: null, spectral: null, motion: null, info: null } }))).toEqual([])
   })
 
   it('combines selected motion statuses and applies other column filters', () => {
@@ -55,11 +58,11 @@ describe('Objects database', () => {
       item('Unavailable', { type: 'star', vx_kms: null, vy_kms: null, vz_kms: null, raw_astrometry: null }),
     ]
     const filters = { type: new Set(['star']), subtype: null, spectral: null, motion: new Set(['Full space motion']), info: null }
-    expect(filterAndSortObjectDatabaseItems(items, state({ filters })).map(({ star }) => star.name)).toEqual(['Full star'])
+    expect(filterAndSort(items, state({ filters })).map(({ star }) => star.name)).toEqual(['Full star'])
     filters.motion.add('unavailable')
-    expect(filterAndSortObjectDatabaseItems(items, state({ filters })).map(({ star }) => star.name)).toEqual(['Full star', 'Unavailable'])
+    expect(filterAndSort(items, state({ filters })).map(({ star }) => star.name)).toEqual(['Full star', 'Unavailable'])
     filters.motion.clear()
-    expect(filterAndSortObjectDatabaseItems(items, state({ filters }))).toEqual([])
+    expect(filterAndSort(items, state({ filters }))).toEqual([])
   })
 
   it('filters the leading spectral class without treating white or brown dwarfs as main classes', () => {
@@ -73,8 +76,8 @@ describe('Objects database', () => {
 
   it('changes displayed-distance sorting when switching from Sun to origin', () => {
     const items = [item('Sun', {}, [0, 4]), item('Origin', {}, [4, 0]), item('Third', {}, [3, 2])]
-    expect(filterAndSortObjectDatabaseItems(items, state()).map(({ star }) => star.name)).toEqual(['Sun', 'Third', 'Origin'])
-    expect(filterAndSortObjectDatabaseItems(items, state({ distance: 'origin' })).map(({ star }) => star.name)).toEqual(['Origin', 'Third', 'Sun'])
+    expect(filterAndSort(items, state()).map(({ star }) => star.name)).toEqual(['Sun', 'Third', 'Origin'])
+    expect(filterAndSort(items, state({ distance: 'origin' })).map(({ star }) => star.name)).toEqual(['Origin', 'Third', 'Sun'])
   })
 
   it('keeps catalog photometry and age independent of the distance reference', () => {
@@ -107,7 +110,7 @@ describe('Objects database', () => {
     const unavailable = item('Unavailable', { vx_kms: null, vy_kms: null, vz_kms: null, raw_astrometry: null })
     expect(objectDatabaseValue(unavailable, 'motion', 'sun')).toBeNull()
     for (const direction of ['ascending', 'descending'] as const) {
-      expect(filterAndSortObjectDatabaseItems([unavailable, transverse], state({ sort: 'motion', direction })).at(-1)).toBe(unavailable)
+      expect(filterAndSort([unavailable, transverse], state({ sort: 'motion', direction })).at(-1)).toBe(unavailable)
     }
   })
 })

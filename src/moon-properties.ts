@@ -50,7 +50,7 @@ export function planetMoonSpecs(moon: PlanetMoon, planetName: string): PlanetSpe
     'phase-cycle': moon.phaseCycleDetail,
   }
   return specs.map(([id, label, value, definition]) => ({
-    id: `moon-${moon.id}-${id}`, label, value, comparison: '',
+    id: `moon-${moon.id}-${id}`, iconId: id, label, value, comparison: '',
     definition,
     detail: `${notes[id] ? `${notes[id]} ` : ''}${moon.sourceLabel}.`,
     sourceUrl: moon.source,

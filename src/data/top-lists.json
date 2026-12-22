@@ -668,7 +668,7 @@
     {
      "name": "P Cyg",
      "value": 610000.0,
-     "distance_pc": 1551.0,
+     "distance_pc": 1593.0,
      "constellation": "Cygnus",
      "object": {
       "catalog": "naked-eye-stars",
@@ -1041,8 +1041,8 @@
     },
     {
      "name": "RS Cnc",
-     "value": 17.2,
-     "distance_pc": 153.7,
+     "value": 17.0,
+     "distance_pc": 155.9,
      "constellation": "Cancer",
      "object": {
       "catalog": "naked-eye-stars",
@@ -1330,7 +1330,7 @@
       },
       {
        "name": "CU Vir",
-       "distance_pc": 75.32,
+       "distance_pc": 75.87,
        "fields": [
         "ApSi"
        ],
@@ -1343,7 +1343,7 @@
       },
       {
        "name": "56 Tau A",
-       "distance_pc": 87.36,
+       "distance_pc": 87.88,
        "fields": [
         "A0VpSi"
        ],
@@ -1356,7 +1356,7 @@
       },
       {
        "name": "CQ UMa",
-       "distance_pc": 90.61,
+       "distance_pc": 90.12,
        "fields": [
         "A2IVpSrCr"
        ],
@@ -1382,7 +1382,7 @@
       },
       {
        "name": "i03 Aqr",
-       "distance_pc": 99.99,
+       "distance_pc": 99.04,
        "fields": [
         "A0VpSiSr"
        ],
@@ -1408,7 +1408,7 @@
       },
       {
        "name": "3 Hya",
-       "distance_pc": 103.4,
+       "distance_pc": 103.7,
        "fields": [
         "A1VpSrCr"
        ],
@@ -1420,21 +1420,8 @@
        }
       },
       {
-       "name": "25 Sex",
-       "distance_pc": 105.5,
-       "fields": [
-        "ApSiCr"
-       ],
-       "constellation": "Sextans",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-50885",
-        "designation": "HIP 50885"
-       }
-      },
-      {
        "name": "Nu For",
-       "distance_pc": 106.2,
+       "distance_pc": 104.4,
        "fields": [
         "B9.5IIIspSi"
        ],
@@ -1446,8 +1433,21 @@
        }
       },
       {
+       "name": "25 Sex",
+       "distance_pc": 104.7,
+       "fields": [
+        "ApSiCr"
+       ],
+       "constellation": "Sextans",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-50885",
+        "designation": "HIP 50885"
+       }
+      },
+      {
        "name": "V824 Cen",
-       "distance_pc": 107.9,
+       "distance_pc": 110.6,
        "fields": [
         "ApSi"
        ],
@@ -1460,7 +1460,7 @@
       },
       {
        "name": "Beta Sex",
-       "distance_pc": 112.0,
+       "distance_pc": 113.8,
        "fields": [
         "B6V"
        ],
@@ -1473,7 +1473,7 @@
       },
       {
        "name": "CG Tuc",
-       "distance_pc": 118.6,
+       "distance_pc": 121.0,
        "fields": [
         "ApSi"
        ],
@@ -1512,7 +1512,7 @@
       },
       {
        "name": "41 Tau",
-       "distance_pc": 123.3,
+       "distance_pc": 123.1,
        "fields": [
         "Ap"
        ],
@@ -1525,7 +1525,7 @@
       },
       {
        "name": "HD 29435",
-       "distance_pc": 130.8,
+       "distance_pc": 131.4,
        "fields": [
         "ApSi"
        ],
@@ -1538,7 +1538,7 @@
       },
       {
        "name": "V827 Cen",
-       "distance_pc": 133.8,
+       "distance_pc": 131.9,
        "fields": [
         "ApSiCr"
        ],
@@ -1547,6 +1547,19 @@
         "catalog": "naked-eye-stars",
         "id": "hip-67036",
         "designation": "HIP 67036"
+       }
+      },
+      {
+       "name": "KZ Cam",
+       "distance_pc": 134.4,
+       "fields": [
+        "B9p"
+       ],
+       "constellation": "Camelopardalis",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-16974",
+        "designation": "HIP 16974"
        }
       },
       {
@@ -1563,21 +1576,8 @@
        }
       },
       {
-       "name": "KZ Cam",
-       "distance_pc": 136.5,
-       "fields": [
-        "B9p"
-       ],
-       "constellation": "Camelopardalis",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-16974",
-        "designation": "HIP 16974"
-       }
-      },
-      {
        "name": "HD 126759",
-       "distance_pc": 139.2,
+       "distance_pc": 137.4,
        "fields": [
         "ApSi"
        ],
@@ -1629,7 +1629,7 @@
       },
       {
        "name": "CT Hyi",
-       "distance_pc": 153.3,
+       "distance_pc": 155.2,
        "fields": [
         "ApSi"
        ],
@@ -1655,7 +1655,7 @@
       },
       {
        "name": "V911 Sco",
-       "distance_pc": 173.8,
+       "distance_pc": 175.0,
        "fields": [
         "ApSiSr:"
        ],
@@ -1668,7 +1668,7 @@
       },
       {
        "name": "HD 56410",
-       "distance_pc": 177.1,
+       "distance_pc": 176.9,
        "fields": [
         "B8pSi"
        ],
@@ -1707,7 +1707,7 @@
       },
       {
        "name": "V4050 Sgr",
-       "distance_pc": 195.6,
+       "distance_pc": 194.0,
        "fields": [
         "B7Ib/II"
        ],
@@ -1716,19 +1716,6 @@
         "catalog": "naked-eye-stars",
         "id": "hip-90074",
         "designation": "HIP 90074"
-       }
-      },
-      {
-       "name": "LP TrA",
-       "distance_pc": 200.4,
-       "fields": [
-        "ApSi"
-       ],
-       "constellation": "Triangulum Australe",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-82129",
-        "designation": "HIP 82129"
        }
       },
       {
@@ -1746,7 +1733,7 @@
       },
       {
        "name": "20 Cap",
-       "distance_pc": 212.4,
+       "distance_pc": 205.5,
        "fields": [
         "ApSi"
        ],
@@ -1758,8 +1745,21 @@
        }
       },
       {
+       "name": "LP TrA",
+       "distance_pc": 209.7,
+       "fields": [
+        "ApSi"
+       ],
+       "constellation": "Triangulum Australe",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-82129",
+        "designation": "HIP 82129"
+       }
+      },
+      {
        "name": "4 Cet",
-       "distance_pc": 216.2,
+       "distance_pc": 222.5,
        "fields": [
         "ApSi"
        ],
@@ -1772,7 +1772,7 @@
       },
       {
        "name": "46 Eri",
-       "distance_pc": 238.9,
+       "distance_pc": 242.9,
        "fields": [
         "ApSi"
        ],
@@ -1785,7 +1785,7 @@
       },
       {
        "name": "V495 Car",
-       "distance_pc": 283.4,
+       "distance_pc": 282.1,
        "fields": [
         "ApSi"
        ],
@@ -1811,7 +1811,7 @@
       },
       {
        "name": "HD 175132",
-       "distance_pc": 316.4,
+       "distance_pc": 326.7,
        "fields": [
         "B9IIIpSi"
        ],
@@ -1824,7 +1824,7 @@
       },
       {
        "name": "HD 75989",
-       "distance_pc": 360.0,
+       "distance_pc": 353.3,
        "fields": [
         "ApSi"
        ],
@@ -1905,7 +1905,7 @@
      "entries": [
       {
        "name": "60 Tau",
-       "distance_pc": 45.3,
+       "distance_pc": 45.16,
        "fields": [
         "kA3hF2mF2(III)"
        ],
@@ -1931,7 +1931,7 @@
       },
       {
        "name": "12 Vir",
-       "distance_pc": 51.22,
+       "distance_pc": 51.0,
        "fields": [
         "kA3hF2mF2"
        ],
@@ -1944,7 +1944,7 @@
       },
       {
        "name": "HD 30210",
-       "distance_pc": 64.65,
+       "distance_pc": 65.18,
        "fields": [
         "Am"
        ],
@@ -2103,7 +2103,7 @@
      "entries": [
       {
        "name": "48 Lib",
-       "distance_pc": 138.9,
+       "distance_pc": 138.0,
        "fields": [
         "B5IIIp_sh"
        ],
@@ -2112,6 +2112,19 @@
         "catalog": "naked-eye-stars",
         "id": "hip-78207",
         "designation": "HIP 78207"
+       }
+      },
+      {
+       "name": "Segin",
+       "distance_pc": 140.9,
+       "fields": [
+        "B3Vp_sh"
+       ],
+       "constellation": "Cassiopeia",
+       "object": {
+        "catalog": "western-constellation-stars",
+        "id": "hip-8886",
+        "designation": "HIP 8886"
        }
       },
       {
@@ -2125,19 +2138,6 @@
         "catalog": "western-constellation-stars",
         "id": "hip-17608",
         "designation": "HIP 17608"
-       }
-      },
-      {
-       "name": "Segin",
-       "distance_pc": 143.1,
-       "fields": [
-        "B3Vp_sh"
-       ],
-       "constellation": "Cassiopeia",
-       "object": {
-        "catalog": "western-constellation-stars",
-        "id": "hip-8886",
-        "designation": "HIP 8886"
        }
       },
       {
@@ -4428,7 +4428,7 @@
       },
       {
        "name": "Xi Boo A",
-       "distance_pc": 6.754,
+       "distance_pc": 6.742,
        "constellation": "Bootes",
        "object": {
         "catalog": "nearest-1000",
@@ -4454,7 +4454,7 @@
      "entries": [
       {
        "name": "Achird",
-       "distance_pc": 5.926,
+       "distance_pc": 5.925,
        "constellation": "Cassiopeia",
        "object": {
         "catalog": "nearest-1000",
@@ -4790,7 +4790,7 @@
      "entries": [
       {
        "name": "Tureis",
-       "distance_pc": 19.45,
+       "distance_pc": 19.7,
        "constellation": "Puppis",
        "object": {
         "catalog": "western-constellation-stars",
@@ -4800,7 +4800,7 @@
       },
       {
        "name": "Psi Oct",
-       "distance_pc": 38.82,
+       "distance_pc": 38.73,
        "constellation": "Octans",
        "object": {
         "catalog": "naked-eye-stars",
@@ -4830,7 +4830,7 @@
       },
       {
        "name": "57 Gem",
-       "distance_pc": 54.8,
+       "distance_pc": 55.24,
        "constellation": "Gemini",
        "object": {
         "catalog": "naked-eye-stars",
@@ -4921,6 +4921,16 @@
        }
       },
       {
+       "name": "HD 152408",
+       "distance_pc": 1654.0,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-82775",
+        "designation": "HIP 82775"
+       }
+      },
+      {
        "name": "WR 136",
        "distance_pc": 1732.0,
        "constellation": "Cygnus",
@@ -4931,23 +4941,13 @@
        }
       },
       {
-       "name": "HD 152408",
-       "distance_pc": 1812.0,
-       "constellation": "Scorpius",
+       "name": "HD 92740 A",
+       "distance_pc": 2345.0,
+       "constellation": "Carina",
        "object": {
         "catalog": "naked-eye-stars",
-        "id": "hip-82775",
-        "designation": "HIP 82775"
-       }
-      },
-      {
-       "name": "Theta Mus A",
-       "distance_pc": 2394.0,
-       "constellation": "Musca",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-64094",
-        "designation": "HIP 64094"
+        "id": "hip-52308",
+        "designation": "HIP 52308"
        }
       }
      ]
@@ -4958,7 +4958,7 @@
      "entries": [
       {
        "name": "U Hya",
-       "distance_pc": 208.3,
+       "distance_pc": 200.8,
        "constellation": "Hydra",
        "object": {
         "catalog": "naked-eye-stars",
@@ -4968,7 +4968,7 @@
       },
       {
        "name": "19 Psc",
-       "distance_pc": 243.6,
+       "distance_pc": 243.1,
        "constellation": "Pisces",
        "object": {
         "catalog": "naked-eye-stars",
@@ -4978,7 +4978,7 @@
       },
       {
        "name": "U Ant",
-       "distance_pc": 276.3,
+       "distance_pc": 279.2,
        "constellation": "Antlia",
        "object": {
         "catalog": "naked-eye-stars",
@@ -4998,7 +4998,7 @@
       },
       {
        "name": "X TrA",
-       "distance_pc": 349.3,
+       "distance_pc": 338.2,
        "constellation": "Triangulum Australe",
        "object": {
         "catalog": "naked-eye-stars",
@@ -5044,7 +5044,7 @@
       },
       {
        "name": "Omega Gem",
-       "distance_pc": 282.5,
+       "distance_pc": 277.1,
        "constellation": "Gemini",
        "object": {
         "catalog": "naked-eye-stars",
@@ -5070,7 +5070,7 @@
      "entries": [
       {
        "name": "W Pup",
-       "distance_pc": 67.66,
+       "distance_pc": 67.23,
        "constellation": "Puppis",
        "object": {
         "catalog": "naked-eye-stars",
@@ -5472,7 +5472,7 @@
    "entries": [
     {
      "name": "GJ 710",
-     "value": 0.05081,
+     "value": 0.05219,
      "distance_pc": 19.07,
      "fields": [
       "in 1.3 million years"
@@ -5486,10 +5486,10 @@
     },
     {
      "name": "LSPM J2146+3813",
-     "value": 0.5686,
-     "distance_pc": 7.046,
+     "value": 0.5677,
+     "distance_pc": 7.05,
      "fields": [
-      "in 83,000 years"
+      "in 82,000 years"
      ],
      "constellation": "Cygnus",
      "object": {
@@ -5500,8 +5500,8 @@
     },
     {
      "name": "UPM J1121-5549",
-     "value": 0.8596,
-     "distance_pc": 22.23,
+     "value": 0.8554,
+     "distance_pc": 22.22,
      "fields": [
       "280,000 years ago"
      ],
@@ -5514,10 +5514,10 @@
     },
     {
      "name": "StKM 1-928",
-     "value": 0.9044,
-     "distance_pc": 16.68,
+     "value": 0.9229,
+     "distance_pc": 16.69,
      "fields": [
-      "510,000 years ago"
+      "520,000 years ago"
      ],
      "constellation": "Leo",
      "object": {
@@ -5570,10 +5570,10 @@
     },
     {
      "name": "UPM J1358+2752",
-     "value": 1.071,
-     "distance_pc": 19.36,
+     "value": 1.081,
+     "distance_pc": 19.47,
      "fields": [
-      "in 430,000 years"
+      "in 440,000 years"
      ],
      "constellation": "Bootes",
      "object": {
@@ -5584,7 +5584,7 @@
     },
     {
      "name": "GJ 3618",
-     "value": 1.14,
+     "value": 1.143,
      "distance_pc": 4.832,
      "fields": [
       "29,000 years ago"
@@ -5626,8 +5626,8 @@
     },
     {
      "name": "UPM J0815-2344",
-     "value": 1.312,
-     "distance_pc": 9.894,
+     "value": 1.337,
+     "distance_pc": 9.896,
      "fields": [
       "210,000 years ago"
      ],
@@ -5696,8 +5696,8 @@
     },
     {
      "name": "UPM J1941-4602",
-     "value": 1.492,
-     "distance_pc": 20.49,
+     "value": 1.484,
+     "distance_pc": 20.48,
      "fields": [
       "460,000 years ago"
      ],
@@ -5711,7 +5711,7 @@
     {
      "name": "VV Lyn B",
      "value": 1.527,
-     "distance_pc": 11.99,
+     "distance_pc": 11.98,
      "fields": [
       "75,000 years ago"
      ],
@@ -5724,8 +5724,8 @@
     },
     {
      "name": "GJ 3478",
-     "value": 1.552,
-     "distance_pc": 18.31,
+     "value": 1.558,
+     "distance_pc": 18.32,
      "fields": [
       "in 1.1 million years"
      ],
@@ -5738,8 +5738,8 @@
     },
     {
      "name": "PSS 418-2",
-     "value": 1.599,
-     "distance_pc": 16.61,
+     "value": 1.602,
+     "distance_pc": 16.63,
      "fields": [
       "150,000 years ago"
      ],
@@ -5797,7 +5797,7 @@
     {
      "name": "GJ 451",
      "value": 7.06,
-     "distance_pc": 9.171,
+     "distance_pc": 9.172,
      "constellation": "Ursa Major",
      "object": {
       "catalog": "nearest-1000",
@@ -5841,7 +5841,7 @@
     {
      "name": "Ross 619",
      "value": 5.21,
-     "distance_pc": 6.769,
+     "distance_pc": 6.77,
      "constellation": "Cancer",
      "object": {
       "catalog": "nearest-1000",
@@ -5918,7 +5918,7 @@
     {
      "name": "Wolf 489",
      "value": 3.9,
-     "distance_pc": 8.347,
+     "distance_pc": 8.35,
      "constellation": "Virgo",
      "object": {
       "catalog": "nearest-1000",
@@ -5973,7 +5973,7 @@
     {
      "name": "SSSPM J1444-2019",
      "value": 3.51,
-     "distance_pc": 17.2,
+     "distance_pc": 17.17,
      "constellation": "Libra",
      "object": {
       "catalog": "nearest-5000",
@@ -6058,7 +6058,7 @@
     {
      "name": "GJ 451",
      "value": 322,
-     "distance_pc": 9.171,
+     "distance_pc": 9.172,
      "fields": [
       "−98",
       "307"
@@ -6072,11 +6072,11 @@
     },
     {
      "name": "HD 122563",
-     "value": 307,
-     "distance_pc": 318.8,
+     "value": 298,
+     "distance_pc": 309.4,
      "fields": [
       "−26",
-      "306"
+      "297"
      ],
      "constellation": "Bootes",
      "object": {
@@ -6102,11 +6102,11 @@
     },
     {
      "name": "HD 215504",
-     "value": 273,
-     "distance_pc": 199.9,
+     "value": 276,
+     "distance_pc": 201.7,
      "fields": [
       "2",
-      "273"
+      "276"
      ],
      "constellation": "Grus",
      "object": {
@@ -6118,7 +6118,7 @@
     {
      "name": "Ross 578",
      "value": 250,
-     "distance_pc": 16.16,
+     "distance_pc": 16.18,
      "fields": [
       "−85",
       "235"
@@ -6132,17 +6132,32 @@
     },
     {
      "name": "HD 122443",
-     "value": 243,
-     "distance_pc": 527.5,
+     "value": 239,
+     "distance_pc": 518.8,
      "fields": [
       "−33",
-      "241"
+      "237"
      ],
      "constellation": "Bootes",
      "object": {
       "catalog": "naked-eye-stars",
       "id": "hip-68516",
       "designation": "HIP 68516"
+     }
+    },
+    {
+     "name": "HD 206642",
+     "value": 238,
+     "distance_pc": 269.5,
+     "fields": [
+      "−57",
+      "231"
+     ],
+     "constellation": "Grus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-107344",
+      "designation": "HIP 107344"
      }
     },
     {
@@ -6161,27 +6176,12 @@
      }
     },
     {
-     "name": "HD 206642",
-     "value": 234,
-     "distance_pc": 264.8,
-     "fields": [
-      "−57",
-      "227"
-     ],
-     "constellation": "Grus",
-     "object": {
-      "catalog": "naked-eye-stars",
-      "id": "hip-107344",
-      "designation": "HIP 107344"
-     }
-    },
-    {
      "name": "HD 180928",
-     "value": 232,
-     "distance_pc": 165.4,
+     "value": 237,
+     "distance_pc": 168.9,
      "fields": [
-      "−18",
-      "231"
+      "−16",
+      "236"
      ],
      "constellation": "Sagittarius",
      "object": {
@@ -6192,11 +6192,11 @@
     },
     {
      "name": "HD 106572",
-     "value": 223,
-     "distance_pc": 122.0,
+     "value": 224,
+     "distance_pc": 122.4,
      "fields": [
       "27",
-      "221"
+      "222"
      ],
      "constellation": "Centaurus",
      "object": {
@@ -6207,10 +6207,10 @@
     },
     {
      "name": "HD 219580",
-     "value": 211,
+     "value": 213,
      "distance_pc": 394.9,
      "fields": [
-      "−63",
+      "−69",
       "201"
      ],
      "constellation": "Sculptor",
@@ -6222,11 +6222,11 @@
     },
     {
      "name": "Omega Pav",
-     "value": 206,
-     "distance_pc": 161.5,
+     "value": 208,
+     "distance_pc": 167.1,
      "fields": [
       "181",
-      "99"
+      "103"
      ],
      "constellation": "Pavo",
      "object": {
@@ -6236,26 +6236,11 @@
      }
     },
     {
-     "name": "HD 214690",
-     "value": 204,
-     "distance_pc": 167.3,
-     "fields": [
-      "81",
-      "188"
-     ],
-     "constellation": "Piscis Austrinus",
-     "object": {
-      "catalog": "naked-eye-stars",
-      "id": "hip-111934",
-      "designation": "HIP 111934"
-     }
-    },
-    {
      "name": "GJ 3180",
      "value": 203,
      "distance_pc": 16.69,
      "fields": [
-      "33",
+      "36",
       "200"
      ],
      "constellation": "Eridanus",
@@ -6266,12 +6251,27 @@
      }
     },
     {
-     "name": "Nu Ind",
+     "name": "HD 214690",
      "value": 201,
-     "distance_pc": 28.46,
+     "distance_pc": 164.0,
      "fields": [
-      "33",
-      "198"
+      "81",
+      "184"
+     ],
+     "constellation": "Piscis Austrinus",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-111934",
+      "designation": "HIP 111934"
+     }
+    },
+    {
+     "name": "Nu Ind",
+     "value": 200,
+     "distance_pc": 28.38,
+     "fields": [
+      "32",
+      "197"
      ],
      "constellation": "Indus",
      "object": {
@@ -6283,7 +6283,7 @@
     {
      "name": "GJ 158",
      "value": 195,
-     "distance_pc": 18.49,
+     "distance_pc": 18.5,
      "fields": [
       "−26",
       "193"
@@ -6313,7 +6313,7 @@
       {
        "name": "HD 122563",
        "value": -2.8,
-       "distance_pc": 318.8,
+       "distance_pc": 309.4,
        "constellation": "Bootes",
        "object": {
         "catalog": "naked-eye-stars",
@@ -6324,7 +6324,7 @@
       {
        "name": "GJ 158",
        "value": -1.76,
-       "distance_pc": 18.49,
+       "distance_pc": 18.5,
        "constellation": "Perseus",
        "object": {
         "catalog": "nearest-5000",
@@ -6335,7 +6335,7 @@
       {
        "name": "Nu Ind",
        "value": -1.478,
-       "distance_pc": 28.46,
+       "distance_pc": 28.38,
        "constellation": "Indus",
        "object": {
         "catalog": "naked-eye-stars",
@@ -6357,7 +6357,7 @@
       {
        "name": "GJ 451",
        "value": -1.33,
-       "distance_pc": 9.171,
+       "distance_pc": 9.172,
        "constellation": "Ursa Major",
        "object": {
         "catalog": "nearest-1000",
@@ -6398,7 +6398,7 @@
       {
        "name": "GJ 134",
        "value": 0.52,
-       "distance_pc": 15.95,
+       "distance_pc": 15.96,
        "constellation": "Perseus",
        "object": {
         "catalog": "nearest-5000",
@@ -6409,7 +6409,7 @@
       {
        "name": "LP 804-27",
        "value": 0.51,
-       "distance_pc": 14.56,
+       "distance_pc": 14.59,
        "constellation": "Scorpius",
        "object": {
         "catalog": "nearest-5000",
@@ -6420,7 +6420,7 @@
       {
        "name": "GJ 1084",
        "value": 0.509,
-       "distance_pc": 20.77,
+       "distance_pc": 20.76,
        "constellation": "Pictor",
        "object": {
         "catalog": "nearest-5000",
@@ -6471,7 +6471,7 @@
       {
        "name": "Copernicus",
        "value": 5,
-       "distance_pc": 12.59,
+       "distance_pc": 12.56,
        "constellation": "Cancer",
        "object": {
         "catalog": "nearest-1000",
@@ -6626,7 +6626,7 @@
       {
        "name": "55 Cnc e",
        "value": 1958.0,
-       "distance_pc": 12.59,
+       "distance_pc": 12.56,
        "constellation": "Cancer",
        "object": {
         "catalog": "nearest-1000",
@@ -6638,7 +6638,7 @@
       {
        "name": "G 196-3 b",
        "value": 1670.0,
-       "distance_pc": 21.79,
+       "distance_pc": 21.8,
        "constellation": "Ursa Major",
        "object": {
         "catalog": "nearest-5000",
@@ -6650,7 +6650,7 @@
       {
        "name": "bet Pic b",
        "value": 1612.0,
-       "distance_pc": 19.63,
+       "distance_pc": 19.47,
        "constellation": "Pictor",
        "object": {
         "catalog": "western-constellation-stars",
@@ -6674,7 +6674,7 @@
       {
        "name": "GJ 367 b",
        "value": 1329.0,
-       "distance_pc": 9.416,
+       "distance_pc": 9.417,
        "constellation": "Vela",
        "object": {
         "catalog": "nearest-1000",
@@ -6695,7 +6695,7 @@
       {
        "name": "GJ 238 b",
        "value": 0.566,
-       "distance_pc": 15.21,
+       "distance_pc": 15.2,
        "constellation": "Pictor",
        "object": {
         "catalog": "nearest-5000",
@@ -6707,7 +6707,7 @@
       {
        "name": "LHS 1678 b",
        "value": 0.685,
-       "distance_pc": 19.86,
+       "distance_pc": 19.88,
        "constellation": "Caelum",
        "object": {
         "catalog": "nearest-5000",
@@ -6719,7 +6719,7 @@
       {
        "name": "GJ 367 b",
        "value": 0.736,
-       "distance_pc": 9.416,
+       "distance_pc": 9.417,
        "constellation": "Vela",
        "object": {
         "catalog": "nearest-1000",
@@ -6780,28 +6780,6 @@
        }
       },
       {
-       "name": "Sh 2-27",
-       "value": 18.88,
-       "distance_pc": 135.0,
-       "constellation": "Ophiuchus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "sh-2-27",
-        "designation": null
-       }
-      },
-      {
-       "name": "Abell 35",
-       "value": 0.478,
-       "distance_pc": 136.9,
-       "constellation": "Hydra",
-       "object": {
-        "catalog": "nebulae",
-        "id": "abell-35",
-        "designation": null
-       }
-      },
-      {
        "name": "Sh 2-1",
        "value": 5.987,
        "distance_pc": 137.2,
@@ -6813,6 +6791,17 @@
        }
       },
       {
+       "name": "Sh 2-27",
+       "value": 19.38,
+       "distance_pc": 138.6,
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "sh-2-27",
+        "designation": null
+       }
+      },
+      {
        "name": "Sh 2-7",
        "value": 10.52,
        "distance_pc": 150.6,
@@ -6820,6 +6809,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "sh-2-7",
+        "designation": null
+       }
+      },
+      {
+       "name": "Abell 35",
+       "value": 0.8137,
+       "distance_pc": 164.5,
+       "constellation": "Hydra",
+       "object": {
+        "catalog": "nebulae",
+        "id": "abell-35",
         "designation": null
        }
       },
@@ -6853,6 +6853,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "sh-2-174",
+        "designation": null
+       }
+      },
+      {
+       "name": "Barnard’s Loop",
+       "value": 124.8,
+       "distance_pc": 354.0,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "barnards-loop",
         "designation": null
        }
       },
@@ -6902,8 +6913,8 @@
       },
       {
        "name": "California Nebula",
-       "value": 19.03,
-       "distance_pc": 408.9,
+       "value": 19.44,
+       "distance_pc": 417.7,
        "constellation": "Perseus",
        "object": {
         "catalog": "nebulae",
@@ -6912,20 +6923,9 @@
        }
       },
       {
-       "name": "Barnard’s Loop",
-       "value": 155.2,
-       "distance_pc": 440.0,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "barnards-loop",
-        "designation": null
-       }
-      },
-      {
        "name": "Sh 2-126",
-       "value": 21.24,
-       "distance_pc": 456.2,
+       "value": 23.19,
+       "distance_pc": 498.2,
        "constellation": "Lacerta",
        "object": {
         "catalog": "nebulae",
@@ -7185,8 +7185,8 @@
      "entries": [
       {
        "name": "vdB 7",
-       "value": 0.1178,
-       "distance_pc": 65.3,
+       "value": 0.1176,
+       "distance_pc": 65.18,
        "constellation": "Cassiopeia",
        "object": {
         "catalog": "nebulae",
@@ -7218,8 +7218,8 @@
       },
       {
        "name": "vdB 109",
-       "value": 1.235,
-       "distance_pc": 117.9,
+       "value": 1.264,
+       "distance_pc": 120.7,
        "constellation": "Ophiuchus",
        "object": {
         "catalog": "nebulae",
@@ -7228,20 +7228,9 @@
        }
       },
       {
-       "name": "IC 4605",
-       "value": 1.099,
-       "distance_pc": 125.9,
-       "constellation": "Scorpius",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ic-4605",
-        "designation": null
-       }
-      },
-      {
        "name": "vdB 101",
-       "value": 0.4294,
-       "distance_pc": 129.5,
+       "value": 0.4241,
+       "distance_pc": 127.9,
        "constellation": "Scorpius",
        "object": {
         "catalog": "nebulae",
@@ -7257,6 +7246,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "ic-4601",
+        "designation": null
+       }
+      },
+      {
+       "name": "IC 4605",
+       "value": 1.163,
+       "distance_pc": 133.3,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ic-4605",
         "designation": null
        }
       },
@@ -7283,17 +7283,6 @@
        }
       },
       {
-       "name": "Rho Ophiuchi Nebula",
-       "value": 2.404,
-       "distance_pc": 137.7,
-       "constellation": "Ophiuchus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ic-4604",
-        "designation": null
-       }
-      },
-      {
        "name": "vdB 27",
        "value": 0.3458,
        "distance_pc": 138.2,
@@ -7301,6 +7290,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "vdb-27",
+        "designation": null
+       }
+      },
+      {
+       "name": "Rho Ophiuchi Nebula",
+       "value": 2.436,
+       "distance_pc": 139.6,
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ic-4604",
         "designation": null
        }
       },
@@ -7323,17 +7323,6 @@
        "object": {
         "catalog": "nebulae",
         "id": "vdb-111",
-        "designation": null
-       }
-      },
-      {
-       "name": "vdB 26",
-       "value": 0.4782,
-       "distance_pc": 144.2,
-       "constellation": "Taurus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "vdb-26",
         "designation": null
        }
       },
@@ -7361,8 +7350,8 @@
       },
       {
        "name": "IC 4591",
-       "value": 0.5145,
-       "distance_pc": 147.4,
+       "value": 0.5087,
+       "distance_pc": 145.7,
        "constellation": "Scorpius",
        "object": {
         "catalog": "nebulae",
@@ -7393,6 +7382,17 @@
        }
       },
       {
+       "name": "vdB 26",
+       "value": 0.5161,
+       "distance_pc": 155.6,
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "vdb-26",
+        "designation": null
+       }
+      },
+      {
        "name": "vdB 31",
        "value": 0.4083,
        "distance_pc": 155.9,
@@ -7415,17 +7415,6 @@
        }
       },
       {
-       "name": "vdB 127",
-       "value": 3.217,
-       "distance_pc": 167.6,
-       "constellation": "Sagitta",
-       "object": {
-        "catalog": "nebulae",
-        "id": "vdb-127",
-        "designation": null
-       }
-      },
-      {
        "name": "IC 59",
        "value": 0.4897,
        "distance_pc": 168.4,
@@ -7433,6 +7422,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "ic-59",
+        "designation": null
+       }
+      },
+      {
+       "name": "vdB 127",
+       "value": 3.25,
+       "distance_pc": 169.3,
+       "constellation": "Sagitta",
+       "object": {
+        "catalog": "nebulae",
+        "id": "vdb-127",
         "designation": null
        }
       },
@@ -7460,23 +7460,12 @@
       },
       {
        "name": "IC 1287",
-       "value": 2.371,
-       "distance_pc": 226.5,
+       "value": 2.419,
+       "distance_pc": 231.0,
        "constellation": "Scutum",
        "object": {
         "catalog": "nebulae",
         "id": "ic-1287",
-        "designation": null
-       }
-      },
-      {
-       "name": "Witch Head Nebula",
-       "value": 13.85,
-       "distance_pc": 264.6,
-       "constellation": "Eridanus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "witch-head-nebula",
         "designation": null
        }
       },
@@ -7499,6 +7488,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "vdb-16",
+        "designation": null
+       }
+      },
+      {
+       "name": "Witch Head Nebula",
+       "value": 15.33,
+       "distance_pc": 292.7,
+       "constellation": "Eridanus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "witch-head-nebula",
         "designation": null
        }
       },
@@ -7559,8 +7559,8 @@
       },
       {
        "name": "Iris Nebula",
-       "value": 1.032,
-       "distance_pc": 354.9,
+       "value": 1.003,
+       "distance_pc": 344.8,
        "constellation": "Cepheus",
        "object": {
         "catalog": "nebulae",
@@ -7613,6 +7613,17 @@
        }
       },
       {
+       "name": "vdB 134",
+       "value": 2.437,
+       "distance_pc": 380.8,
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "vdb-134",
+        "designation": null
+       }
+      },
+      {
        "name": "vdB 38",
        "value": 3.185,
        "distance_pc": 391.1,
@@ -7624,6 +7635,17 @@
        }
       },
       {
+       "name": "Running Man Nebula",
+       "value": 2.282,
+       "distance_pc": 392.2,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "running-man-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "IC 432",
        "value": 1.165,
        "distance_pc": 392.7,
@@ -7631,28 +7653,6 @@
        "object": {
         "catalog": "nebulae",
         "id": "ic-432",
-        "designation": null
-       }
-      },
-      {
-       "name": "vdB 134",
-       "value": 2.514,
-       "distance_pc": 392.8,
-       "constellation": "Cygnus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "vdb-134",
-        "designation": null
-       }
-      },
-      {
-       "name": "Running Man Nebula",
-       "value": 2.308,
-       "distance_pc": 396.7,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "running-man-nebula",
         "designation": null
        }
       },
@@ -7690,17 +7690,6 @@
        }
       },
       {
-       "name": "Messier 78",
-       "value": 1.602,
-       "distance_pc": 405.0,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "messier-78",
-        "designation": null
-       }
-      },
-      {
        "name": "NGC 2071",
        "value": 0.8247,
        "distance_pc": 405.0,
@@ -7708,6 +7697,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "ngc-2071",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 78",
+       "value": 1.603,
+       "distance_pc": 405.2,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "messier-78",
         "designation": null
        }
       },
@@ -7745,6 +7745,17 @@
        }
       },
       {
+       "name": "Toby Jug Nebula",
+       "value": 0.7307,
+       "distance_pc": 418.7,
+       "constellation": "Carina",
+       "object": {
+        "catalog": "nebulae",
+        "id": "toby-jug-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "IC 426",
        "value": 1.221,
        "distance_pc": 419.7,
@@ -7767,35 +7778,24 @@
        }
       },
       {
-       "name": "Toby Jug Nebula",
-       "value": 0.7591,
-       "distance_pc": 434.9,
-       "constellation": "Carina",
+       "name": "vdB 49",
+       "value": 5.211,
+       "distance_pc": 426.6,
+       "constellation": "Orion",
        "object": {
         "catalog": "nebulae",
-        "id": "toby-jug-nebula",
+        "id": "vdb-49",
         "designation": null
        }
       },
       {
        "name": "vdB 9",
-       "value": 0.994,
-       "distance_pc": 461.8,
+       "value": 0.9763,
+       "distance_pc": 453.5,
        "constellation": "Cassiopeia",
        "object": {
         "catalog": "nebulae",
         "id": "vdb-9",
-        "designation": null
-       }
-      },
-      {
-       "name": "vdB 49",
-       "value": 6.183,
-       "distance_pc": 506.1,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "vdb-49",
         "designation": null
        }
       },
@@ -7930,8 +7930,8 @@
       },
       {
        "name": "Dumbbell Nebula",
-       "value": 0.7584,
-       "distance_pc": 389.1,
+       "value": 0.7421,
+       "distance_pc": 380.7,
        "constellation": "Vulpecula",
        "object": {
         "catalog": "nebulae",
@@ -9171,7 +9171,7 @@
   {
    "id": "galaxies",
    "title": "Galaxies",
-   "description": "Every galaxy in Star View, from the Milky Way and its satellites to the spirals and starbursts beyond the Local Group, nearest first.",
+   "description": "Every galaxy in Star View, from the Milky Way and its satellites to the great spirals beyond the Local Group such as the Whirlpool Galaxy, nearest first.",
    "metric": "Diameter",
    "unit": "distance",
    "order": "distance",
@@ -9179,7 +9179,7 @@
     "Classification",
     "Absolute magnitude (V)"
    ],
-   "method": "From Star View’s galaxy overlay, nearest first; the Milky Way’s distance is that of its center. Diameter is the optical extent, or the half-light diameter for faint dwarf galaxies without a clear edge. Absolute magnitudes are integrated V magnitudes from the Local Volume Database, the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
+   "method": "From Star View’s galaxy overlay, nearest first; the Milky Way’s distance is that of its center. Diameter is the optical extent, or the half-light diameter for faint dwarf galaxies without a clear edge. Absolute magnitudes are integrated V magnitudes from the Local Volume Database, those of the larger spirals from the Third Reference Catalogue of Bright Galaxies, the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
    "entries": [
     {
      "name": "Milky Way",
@@ -9347,6 +9347,36 @@
      }
     },
     {
+     "name": "Crater II",
+     "value": 2120,
+     "distance_pc": 116600.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−8.18"
+     ],
+     "constellation": "Crater",
+     "object": {
+      "catalog": "galaxies",
+      "id": "crater-ii",
+      "designation": null
+     }
+    },
+    {
+     "name": "Antlia II",
+     "value": 7560,
+     "distance_pc": 124200.0,
+     "fields": [
+      "Dwarf spheroidal galaxy",
+      "−9.73"
+     ],
+     "constellation": "Antlia",
+     "object": {
+      "catalog": "galaxies",
+      "id": "antlia-ii",
+      "designation": null
+     }
+    },
+    {
      "name": "Fornax Dwarf Galaxy",
      "value": 1650,
      "distance_pc": 142600.0,
@@ -9388,6 +9418,21 @@
      "object": {
       "catalog": "galaxies",
       "id": "leo-i-dwarf-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Phoenix Dwarf",
+     "value": 580,
+     "distance_pc": 409300.0,
+     "fields": [
+      "Transition dwarf galaxy",
+      "−9.87"
+     ],
+     "constellation": "Phoenix",
+     "object": {
+      "catalog": "galaxies",
+      "id": "phoenix-dwarf",
       "designation": null
      }
     },
@@ -9557,6 +9602,21 @@
      }
     },
     {
+     "name": "Pegasus Dwarf Irregular Galaxy",
+     "value": 1290,
+     "distance_pc": 887200.0,
+     "fields": [
+      "Transition dwarf galaxy",
+      "−12.33"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "pegasus-dwarf",
+      "designation": null
+     }
+    },
+    {
      "name": "Wolf–Lundmark–Melotte",
      "value": 2360,
      "distance_pc": 989500.0,
@@ -9568,6 +9628,51 @@
      "object": {
       "catalog": "galaxies",
       "id": "wlm",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 3109",
+     "value": 7220,
+     "distance_pc": 1300000.0,
+     "fields": [
+      "Magellanic barred galaxy",
+      ""
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-3109",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sextans B",
+     "value": 2070,
+     "distance_pc": 1393000.0,
+     "fields": [
+      "Dwarf irregular galaxy",
+      "−14.47"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sextans-b",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sextans A",
+     "value": 2410,
+     "distance_pc": 1406000.0,
+     "fields": [
+      "Dwarf irregular galaxy",
+      "−14.39"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sextans-a",
       "designation": null
      }
     },
@@ -9602,6 +9707,36 @@
      }
     },
     {
+     "name": "NGC 4214",
+     "value": 6970,
+     "distance_pc": 2818000.0,
+     "fields": [
+      "Magellanic irregular galaxy",
+      "−17.53"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-4214",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 2403",
+     "value": 20330,
+     "distance_pc": 3192000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−19.17"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-2403",
+      "designation": null
+     }
+    },
+    {
      "name": "NGC 1569",
      "value": 3630,
      "distance_pc": 3192000.0,
@@ -9613,6 +9748,36 @@
      "object": {
       "catalog": "galaxies",
       "id": "ngc-1569",
+      "designation": null
+     }
+    },
+    {
+     "name": "IC 342",
+     "value": 21480,
+     "distance_pc": 3450000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−21.89"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ic-342",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 4945",
+     "value": 20170,
+     "distance_pc": 3467000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−20.65"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-4945",
       "designation": null
      }
     },
@@ -9662,6 +9827,21 @@
      }
     },
     {
+     "name": "NGC 7793",
+     "value": 9820,
+     "distance_pc": 3631000.0,
+     "fields": [
+      "Flocculent spiral galaxy",
+      "−18.76"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-7793",
+      "designation": null
+     }
+    },
+    {
      "name": "Centaurus A",
      "value": 27710,
      "distance_pc": 3681000.0,
@@ -9673,6 +9853,621 @@
      "object": {
       "catalog": "galaxies",
       "id": "centaurus-a",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 247",
+     "value": 23130,
+     "distance_pc": 3715000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−18.79"
+     ],
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-247",
+      "designation": null
+     }
+    },
+    {
+     "name": "Circinus Galaxy",
+     "value": 8450,
+     "distance_pc": 4210000.0,
+     "fields": [
+      "Active spiral galaxy",
+      "−20.96"
+     ],
+     "constellation": "Circinus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "circinus-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 4449",
+     "value": 7690,
+     "distance_pc": 4266000.0,
+     "fields": [
+      "Magellanic irregular galaxy",
+      "−18.62"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-4449",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1313",
+     "value": 11400,
+     "distance_pc": 4305000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−19.75"
+     ],
+     "constellation": "Reticulum",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1313",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 4244",
+     "value": 20790,
+     "distance_pc": 4305000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−17.84"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-4244",
+      "designation": null
+     }
+    },
+    {
+     "name": "Black Eye Galaxy",
+     "value": 12820,
+     "distance_pc": 4406000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−19.81"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "galaxies",
+      "id": "black-eye-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 94",
+     "value": 14360,
+     "distance_pc": 4406000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−20.03"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-94",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 4236",
+     "value": 28070,
+     "distance_pc": 4406000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−18.63"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-4236",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 83",
+     "value": 18380,
+     "distance_pc": 4898000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−21.09"
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-83",
+      "designation": null
+     }
+    },
+    {
+     "name": "Pinwheel Galaxy",
+     "value": 58230,
+     "distance_pc": 6950000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−21.37"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "galaxies",
+      "id": "pinwheel-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Whale Galaxy",
+     "value": 33110,
+     "distance_pc": 7345000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−20.18"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "whale-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 106",
+     "value": 40990,
+     "distance_pc": 7576000.0,
+     "fields": [
+      "Active intermediate spiral galaxy",
+      "−21.03"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-106",
+      "designation": null
+     }
+    },
+    {
+     "name": "Whirlpool Galaxy",
+     "value": 24720,
+     "distance_pc": 7586000.0,
+     "fields": [
+      "Grand-design spiral galaxy",
+      "−21.13"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "whirlpool-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 5195",
+     "value": 12810,
+     "distance_pc": 7590000.0,
+     "fields": [
+      "Peculiar galaxy",
+      "−19.95"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-5195",
+      "designation": null
+     }
+    },
+    {
+     "name": "Fireworks Galaxy",
+     "value": 25850,
+     "distance_pc": 7727000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−21.54"
+     ],
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "fireworks-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sunflower Galaxy",
+     "value": 33120,
+     "distance_pc": 9036000.0,
+     "fields": [
+      "Flocculent spiral galaxy",
+      "−21.24"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sunflower-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 108",
+     "value": 23230,
+     "distance_pc": 9180000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−19.83"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-108",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 6744",
+     "value": 55300,
+     "distance_pc": 9506000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−21.57"
+     ],
+     "constellation": "Pavo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-6744",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sombrero Galaxy",
+     "value": 24170,
+     "distance_pc": 9550000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−22.04"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "sombrero-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 74",
+     "value": 29850,
+     "distance_pc": 9772000.0,
+     "fields": [
+      "Grand-design spiral galaxy",
+      "−20.75"
+     ],
+     "constellation": "Pisces",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-74",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 95",
+     "value": 21420,
+     "distance_pc": 9954000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−20.33"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-95",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 891",
+     "value": 39090,
+     "distance_pc": 9954000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−20.23"
+     ],
+     "constellation": "Andromeda",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-891",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 105",
+     "value": 17390,
+     "distance_pc": 11070000.0,
+     "fields": [
+      "Elliptical galaxy",
+      "−21.01"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-105",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 66",
+     "value": 29430,
+     "distance_pc": 11120000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−21.40"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-66",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 3628",
+     "value": 47880,
+     "distance_pc": 11120000.0,
+     "fields": [
+      "Peculiar spiral galaxy",
+      "−20.82"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-3628",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 65",
+     "value": 31690,
+     "distance_pc": 11120000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−20.97"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-65",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 96",
+     "value": 25280,
+     "distance_pc": 11430000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−21.11"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-96",
+      "designation": null
+     }
+    },
+    {
+     "name": "Needle Galaxy",
+     "value": 54240,
+     "distance_pc": 11800000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−20.82"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "galaxies",
+      "id": "needle-galaxy",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 99",
+     "value": 20580,
+     "distance_pc": 13100000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−20.82"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-99",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 59",
+     "value": 23400,
+     "distance_pc": 14900000.0,
+     "fields": [
+      "Elliptical galaxy",
+      "−21.32"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-59",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 98",
+     "value": 42550,
+     "distance_pc": 14930000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−20.82"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-98",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 90",
+     "value": 43540,
+     "distance_pc": 15760000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−21.57"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-90",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 89",
+     "value": 23740,
+     "distance_pc": 16000000.0,
+     "fields": [
+      "Elliptical galaxy",
+      "−21.38"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-89",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 91",
+     "value": 25480,
+     "distance_pc": 16220000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−21.00"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-91",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 60",
+     "value": 35510,
+     "distance_pc": 16500000.0,
+     "fields": [
+      "Giant elliptical galaxy",
+      "−22.32"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-60",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 88",
+     "value": 33120,
+     "distance_pc": 16500000.0,
+     "fields": [
+      "Spiral galaxy",
+      "−21.56"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-88",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 49",
+     "value": 49550,
+     "distance_pc": 16700000.0,
+     "fields": [
+      "Giant elliptical galaxy",
+      "−22.76"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-49",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 61",
+     "value": 32110,
+     "distance_pc": 16990000.0,
+     "fields": [
+      "Intermediate spiral galaxy",
+      "−21.56"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-61",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 85",
+     "value": 36960,
+     "distance_pc": 17900000.0,
+     "fields": [
+      "Lenticular galaxy",
+      "−22.23"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-85",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 58",
+     "value": 34480,
+     "distance_pc": 20100000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−21.96"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-58",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 109",
+     "value": 55730,
+     "distance_pc": 25200000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−22.26"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-109",
       "designation": null
      }
     }

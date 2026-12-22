@@ -1,5 +1,98 @@
 # Offline Catalog Sourcing
 
+## Gaia DR4 bulk refresh (2026-12-22)
+
+9,050 parallaxes, 8,230 proper motions and 4,599 radial velocities of 9,887 stars now come from Gaia DR4. They cover the nearest-1000, nearest-5000, naked-eye and Western catalogs;
+nearest-100 stars that appear there changed too. `gaia-dr4/bulk-refresh.py` compares every star with DR4 (report `bulk-refresh-20261222.json`), and `--adopt`
+writes `adopted-bulk-20261222.csv` with the new and the replaced values. `adopt_bulk` in `scripts/catalog_sources/gaia_dr4.py` applies it after all reviewed values.
+
+- **Adopted.** A clean DR4 solution (RUWE below 1.4 or a significant orbit solution, signal-to-noise of at least 5) that is more precise than the current value. Parallaxes
+  are corrected by `tentative_parallax_bias` and may move the shown distance by at most 5%; proper motions may change by at most 1 mas/yr. Parallax errors
+  shrink to a median third and distances move by a median 0.2%.
+- **Differences over 3 sigma** within those limits are adopted too: the formal errors of both releases are too small, and the values barely differ.
+- **What follows.** The star moves along its direction; velocity and absolute magnitude follow. Bailer-Jones distances of these stars become the inverse
+  DR4 parallax. Luminosity, radius, mass and age stay, as in the earlier adoptions below 5%.
+- **Reviewed values stay.** Held are literature bundles, group and reviewed distances, members of a reviewed common motion (Fomalhaut B and C), stars
+  an earlier DR4 review held, and the hand-authored distant stars. The reasons and star IDs are in `adopted-bulk-20261222.json`.
+- **System distances.** Bulk parallaxes rank as clean Gaia values, below reviewed distances.
+- **Radial velocities (4,599).** Stars up to 6,500 K: 4,505 replace a value they agree with within 3 sigma, and 94 fill a blank with an error of at most 2 km/s. Both criteria of
+  2026-12-05 apply: a renormalised goodness of fit below 4, when given (287 fail), and no companion within 1.8″ less than 3 mag fainter (119 fail). Hotter stars keep their values,
+  because DR4 and DR3 scatter by 2.8 km/s for them.
+- **Larger distance changes: 452 adopted, 111 held.** 563 parallaxes would move the shown distance by over 5%. `bulk-refresh.py --review-large-changes` writes a verdict for each to
+  `large-changes-20261222.json`: 452 adopted (150 orbit or acceleration solutions, 87 where DR3 was disturbed, 210 clean in both releases, 5 without a DR3 fit quality) and 111 held
+  (32 contradict Hipparcos and move away from it, 29 large stars whose photocentre moves, 20 yellow supergiants, 12 reviewed, 8 where two clean releases disagree, 9 held earlier or hand-authored, and Menkib).
+  Hipparcos is too imprecise to decide most cases: before any hold, DR4 is closer to it than the current value for 291 of 526 stars.
+  - **How.** `adopted-parallaxes-20261222.json` (446 stars) uses the path of the earlier reviewed parallaxes, so the distance enters before the physical values. Six nearby
+    stars join `adopted-distances-20261216.json`, which recalculates their Mann masses and radii.
+  - **Physical values.** Luminosity scales with the distance squared and a radius from it or from an angular diameter with the distance. Gaia DR3 FLAME luminosity and radius are rescaled from
+    their own parallax; FLAME mass and age are withheld. Literature masses, ages and 1999A&A...352..555A radii rest on a Hipparcos distance: they stay where it lies within 10% of the
+    new one and are withheld otherwise. Withheld values stay in provenance with the reason. CD-32 11389 leaves the range of the Mann radius relation and has no radius or luminosity.
+  - **Components.** ORB6 components with a SIMBAD row of their own now take the adopted DR4 parallax too (13 stars, such as Tau Scl A).
+  - **Menkib (Xi Persei) held.** DR4 gives 3.066 ± 0.100 mas (326 pc) with RUWE 1.25, but its fit is poor (goodness of fit 7.5, excess noise 0.59 mas) and it is 2.2σ from DR3
+    (2.446 ± 0.262 mas, RUWE 2.24). At 326 pc the CHARA diameter of 0.218 ± 0.016 mas (Gordon et al. 2018) gives 7.6 R☉ and 87,000 L☉, too small and faint for an O7.5 giant.
+    Interstellar Ca II gives 486 ± 57 pc (Megier et al. 2009). The star keeps the Bailer-Jones distance of 418 (+58, −39) pc, which gives 9.8 R☉ and 143,000 L☉. The California Nebula,
+    which it lights, takes the same distance instead of the inverse parallax. Dust does not decide it: the densest layer towards the nebula lies at 440–460 pc, a thinner one at
+    280–320 pc (Edenhofer et al. 2024). Extinctions of Gaia DR3 stars behind the nebula rise most at about 435 pc.
+  - **Nebulae that follow their star.** vdB 49 (Omega Ori, 426.5 pc), Sh 2-126 (10 Lac, 498.2), Toby Jug (V341 Car, 418.7), vdB 134 (Omega-1 Cyg, 380.8), vdB 26 (HD 26676, 155.6) and
+    IC 4605 (22 Sco, 133.3) take the DR4 parallax adopted for the star. Five fits are clean (RUWE 0.97–1.06); HD 26676 has an orbit solution at 17σ. Rows not listed in
+    `nebulae/additions.json` (vdB 26, IC 4605) were rescaled in `overlays/nebulae/objects.json`, position and size alike.
+    A second pass moved IC 4604 (Rho Oph A, 139.6 pc), vdB 101 (HD 146834, 127.9), vdB 109 (24 Sco, 120.7), IC 1287 (HD 170740, 231.0) and IC 4591 (c2 Sco, 145.7) to the DR4 parallax of the star,
+    and vdB 7 (RZ Cas, 65.18), vdB 9 (SU Cas, 453.54) and vdB 127 (Delta Sge, 169.27) from the inverse EDR3 parallax to its Bailer-Jones distance. The dust towards vdB 101 and vdB 109 lies
+    at 140–160 pc (Edenhofer et al. 2024), behind both stars, so these two may be chance alignments.
+
+## Blank physical fields from Gaia DR4 (2026-12-22)
+
+`bulk-refresh.py --fetch-physical` fills blank fields of single stars from the DR4 tables `ap_xp` and `ap_rvs`, and `fill_physical` in `scripts/catalog_sources/gaia_dr4.py`
+applies `gaia-dr4/adopted-physical-20261222.json`: 95 temperatures, 73 luminosities, 66 radii and 38 [Fe/H] of 174 stars. A value never replaces another. Where two of
+temperature, luminosity and radius are then known, the third is derived.
+
+- **Rules.** Those of the component fill (2026-12-10): the temperature must fit the colour and the spectral type, luminosity and radius need agreeing DR4 temperatures (or a star hotter than
+  G2 by colour), RUWE up to 1.4 and a distance within 5%, and [Fe/H] needs clean GSP-Spec flags.
+- **Neighbours.** With a star less than 2.5 mag fainter within 3.5″, only a temperature on which both DR4 methods agree is used (8 values dropped).
+- **Left blank.** 237 components of multiple stars, which the component fill already judged; unresolved binaries; hand-authored distant stars; [Fe/H] of M stars; values withheld on purpose.
+- **Accuracy against known values of other catalog stars** (1.48 × the median deviation): temperature 2–4%, luminosity 5–11%, radius 6–8%, [Fe/H] 0.08–0.12 dex for F, G and K stars. M-star luminosities run 12% low
+  and radii 9% low.
+- **Retired RAVE temperatures.** 11 of the blanks were failed RAVE fits retired earlier; the DR4 values are independent of them.
+
+## Component fill uses the spectroscopy consensus (2026-12-22)
+
+The component fill took a plain median of SIMBAD's spectroscopic measurements. It now drops papers whose temperature contradicts the star's class by more than
+20 percent and applies `consistent_spectroscopy`, as the catalogs do.
+
+- **Wrong star:** Izar B (A0V) had [Fe/H] +0.05 from a 4,826 K fit, and Tyl B (F5III) −0.32 from a 4,966 K fit. Both are withdrawn.
+- **Failed fits:** TX PsA (M5IVe) changes from 3,648 to 3,030 K without two RAVE solutions of 4,266 K.
+- **Contradictory papers:** BD-18 3019, HD 153557B, Ross 733 and CD-33 13497 lose their averaged [Fe/H].
+- **Small changes:** PM J06353-5737 [Fe/H] −0.13 → +0.01, Porrima A 6,941 → 6,922 K and −0.08 → −0.07, Delta Boo A −0.39 → −0.385.
+
+## Gaia GSP-Phot metallicities withdrawn (2026-12-21)
+
+Gaia DR3 GSP-Phot [M/H] is now used only for K stars, in every catalog (`gsp_phot_metallicity_rejected` in `scripts/catalog_sources/adapters.py`). O and B0–B4 stars of the bright catalogs had already lost it on 2026-12-19.
+
+- **Evidence.** GSP-Phot minus spectroscopy of the same catalog stars, median ± robust scatter in dex:
+
+  | Class | Difference | Stars |
+  |---|---|---|
+  | M | −0.61 ± 0.36 | 646 |
+  | A | −0.59 ± 0.72 | 23 |
+  | B5–B9 | −0.18 ± 1.21 | 12 |
+  | F | −0.41 ± 0.19 | 64 |
+  | G | −0.32 ± 0.19 | 132 |
+  | K (kept) | −0.07 ± 0.28 | 326 |
+
+  F and G were compared in the nearest-5000 catalog only.
+- **Stars without a spectral class.** Of 308 nearby ones, 289 have the BP−RP of an M dwarf (1.84 or redder), 14 more its temperature
+  (2,809–3,671 K), 4 are late K and 84 Cet A is an F star. In the same colour ranges GSP-Phot misses spectroscopy by more than 0.3 dex for
+  35 to 92 percent of the stars, so a missing class rejects the value too.
+
+- **Effect of the B, A and M rule.** 510 catalog stars and 23 companions that exist only in the companion pool lose the value. A literature [Fe/H] takes over for 24 of the nearest stars, which the Gaia value had been blocking: Barnard's Star −0.91 → −0.34, GX And −1.44 → −0.39.
+- **Effect of the wider rule.** 324 catalog stars change: the 308 without a class and 16 F and G stars, such as 212 Pup (−0.83) and HD 144415 (−1.12).
+  Only 188 Pup has a replacement, Gaia's spectroscopic +0.12. In the companion pool 99 components change, among them Epsilon Vol B (−1.37 at 10,444 K).
+  UPM J0901-6526 has its own ledger entry, because its wrong K5 class is withheld after the rule runs.
+- **Masses that became available.** The rejected values had blocked published masses that assume near-solar metallicity (1999A&A...352..555A):
+  I Car 1.40, 212 Pup 1.28, Kappa Tuc 1.56 and HD 190422 0.99 M☉.
+- **Kept.** GSP-Spec [M/H] from Gaia's own spectra, and GSP-Phot values of K stars.
+- **FLAME unchanged.** The raw GSP-Phot value still decides whether a FLAME mass or age is usable, so no FLAME mass, age, radius or luminosity changed.
+
 ## Plausibility audit fixes (2026-12-19)
 
 `npm run catalog:plausibility` flagged 550 objects. The largest errors came from three sources:
@@ -1252,9 +1345,9 @@ DR4. Both now use the adopted distance.
 
   - **Superseded:** 61 Cyg A's single-star DR4 value of 2026-12-03 (`supersedes`).
   - **Sirius.** Sirius A is too bright for Gaia, so it takes Sirius B's value.
-    - The position rested on Bond et al.'s 378.9 mas (`positionParallaxMas`). The shared velocity rests on
-      Sirius A's Hipparcos 379.21 mas (`velocityParallaxMas`), so each scales from its own basis. A and B keep one
-      vector.
+    - The position and the shared velocity both rested on Bond et al.'s 378.9 mas (`positionParallaxMas`) and scale
+      from it. A and B keep one vector. Until 2026-12-21 the velocity was scaled from Hipparcos' 379.21 mas by mistake,
+      which left it 0.01 km/s off.
     - The Sirius pin in `star-systems/reviewed-constellation-motion.json` was refreshed: parallax, error, reference
       and the resulting velocity.
     - Bond et al.'s dynamical masses keep their scope at 378.9 mas.
@@ -1394,6 +1487,8 @@ at one distance. Its policy and every move are in `star-systems/catalog-companio
 - **Limit.** Moves above 5% mean the parallaxes disagree. Those systems were matched to Gaia DR4 (`gaia-dr4/system-distances.py`, pilot rules):
   88 of 125 take their best clean DR4 parallax (`gaia-dr4/adopted-system-distances-20261218.json`), for example Regor at 340 pc and Albireo at 123 pc.
   37 stay held: 31 without a clean DR4 match (Eta Ori, Almach, Porrima) and 6 whose members contradict each other (14 Ari, Delta Ser, HD 142165).
+- **Shared motion** (corrected 2026-12-21). Members that share one system velocity keep one vector, that of the star it came from, at that star's shown
+  distance. Before the correction each moved member was rescaled on its own, which split the shared vectors of 582 moved stars (Ross 614, Capella, Beta1 Tuc).
 - **Physical values** of a star moved by more than 5% follow the 2026-12-16 review: luminosity scales with the distance squared and radius with the
   distance; masses and ages that rest on its own distance are withheld, except masses from velocity amplitudes and an inclination. Main-sequence and
   Mann estimates follow the new absolute magnitude, because `regenerate-companions.py` now reruns `author-component-fill.py` until both settle.

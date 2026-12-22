@@ -49,6 +49,14 @@ describe('nearby exoplanet coverage and scientific qualifications', () => {
     expect(specs.map((spec) => spec.id)).not.toContain('surface-gravity')
   })
 
+  it('shortens orbital distances and converts them to kilometers', () => {
+    const distance = (name: string) => extrasolarOrbitalSpecs(extrasolarPlanets.find((planet) => planet.name === name)!).find(({ id }) => id === 'semi-major-axis')
+    expect(distance('Proxima Cen d')).toMatchObject({ value: '0.029 AU', conversions: ['4.31 million km', 'Listed as 0.02881 AU'] })
+    expect(distance('GJ 163 d')).toMatchObject({ value: '1.03 AU', conversions: ['154 million km'] })
+    expect(distance('COCONUTS-2 b')).toMatchObject({ value: '7,510 AU', conversions: ['1.12 trillion km', 'Listed as 7,506 AU'] })
+    expect(distance('GJ 508.2 b')!.value).toBe('> 4.85 AU')
+  })
+
   it('omits unavailable properties and preserves upper limits in comparisons', () => {
     const planet = extrasolarPlanets[0]!
     expect(extrasolarPhysicalSpecs({ ...planet, metrics: {} })).toEqual([])

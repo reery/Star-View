@@ -34,14 +34,23 @@ describe('reviewed GJ 412, GJ 687 and Lacaille 8760 gaps', () => {
       expect(lacaille.luminosity_solar).toBeCloseTo(0.593 ** 2 * (3795 / 5772) ** 4, 11)
       const gj687 = stars.find((star) => star.id === '10pc-0080')!
       expect(gj687).toMatchObject({ mass_solar: 0.413, temperature_k: 3430, radius_solar: 0.47864288, luminosity_solar: 0.021436334 })
-      for (const id of ['10pc-0060', '10pc-0080', '10pc-0100', '10pc-0101'] as const) {
+      for (const [id, metallicity] of [['10pc-0060', 0], ['10pc-0080', 0.08], ['10pc-0100', -0.451], ['10pc-0101', -0.52]] as const) {
         const star = stars.find((candidate) => candidate.id === id)!
         const previous = review.previousCatalogs[catalog][id].record
-        for (const field of ['x_pc', 'y_pc', 'z_pc', 'vx_kms', 'vy_kms', 'vz_kms', 'metallicity_dex'] as const) {
-          // WX UMa has since adopted a measured [Fe/H] (2021A&A...656A.162M).
-          if (id === '10pc-0101' && field === 'metallicity_dex') continue
-          expect(star[field]).toBe(Number(previous[field]))
+        // The Gaia DR4 parallaxes move each star along its direction; the transverse velocity scales with the distance.
+        const position = (['x_pc', 'y_pc', 'z_pc'] as const).map((field) => Number(previous[field]))
+        const velocity = (['vx_kms', 'vy_kms', 'vz_kms'] as const).map((field) => Number(previous[field]))
+        const distance = Math.hypot(...position)
+        const scale = Number(previous.parallax_mas) / star.raw_astrometry!.parallax_mas!
+        const radial = velocity.reduce((sum, value, axis) => sum + value * position[axis]! / distance, 0)
+        for (const [axis, key] of (['x', 'y', 'z'] as const).entries()) {
+          const along = radial * position[axis]! / distance
+          expect(star[`${key}_pc`]).toBeCloseTo(position[axis]! * scale, 5)
+          // The DR4 proper motions of 2026-12-22 change the velocity by a few m/s.
+          expect(star[`v${key}_kms`]).toBeCloseTo(along + (velocity[axis]! - along) * scale, 1)
         }
+        // Measured [Fe/H] replaced the Gaia GSP-Phot [M/H] of GJ 687, GJ 412 A and WX UMa.
+        expect(star).toMatchObject({ metallicity_dex: metallicity, metallicity_kind: '[Fe/H]' })
       }
     }
   })

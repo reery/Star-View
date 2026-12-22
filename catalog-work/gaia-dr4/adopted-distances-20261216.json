@@ -397,6 +397,90 @@
     "parallaxMas": 70.30475346664424,
     "parallaxErrorMas": 0.1475659
    }
+  },
+  {
+   "starId": "cns5-2950",
+   "name": "G 121-45 A",
+   "decidedOn": "2026-12-22",
+   "parallaxMas": 53.7642,
+   "parallaxErrorMas": 0.1745,
+   "reference": "Gaia DR4 4007861690179758464 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0646 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+   "replaces": {
+    "parallaxMas": 57.1557607787988,
+    "parallaxErrorMas": 0.633743
+   }
+  },
+  {
+   "starId": "cns5-2612",
+   "name": "PM J10397-4430",
+   "decidedOn": "2026-12-22",
+   "parallaxMas": 57.4076,
+   "parallaxErrorMas": 0.0164,
+   "reference": "Gaia DR4 5367095178669583360 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0617 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+   "replaces": {
+    "parallaxMas": 53.27240679286961,
+    "parallaxErrorMas": 0.20932633
+   }
+  },
+  {
+   "starId": "cns5-3449",
+   "name": "LP 220-13",
+   "decidedOn": "2026-12-22",
+   "parallaxMas": 46.5833,
+   "parallaxErrorMas": 0.05,
+   "reference": "Gaia DR4 1502523188143833088 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0653 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+   "replaces": {
+    "parallaxMas": 50,
+    "parallaxErrorMas": 0.6
+   }
+  },
+  {
+   "starId": "cns5-3950",
+   "name": "CD-32 11389",
+   "decidedOn": "2026-12-22",
+   "parallaxMas": 40.1733,
+   "parallaxErrorMas": 0.2647,
+   "reference": "Gaia DR4 6036117973770712448 (nss_multiple_orbits; corrected by tentative_parallax_bias -0.0578 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+   "replaces": {
+    "parallaxMas": 43.66999816894531,
+    "parallaxErrorMas": 2.14
+   }
+  },
+  {
+   "starId": "cns5-5720",
+   "name": "2MASS J23140244+6939368",
+   "decidedOn": "2026-12-22",
+   "parallaxMas": 45.2889,
+   "parallaxErrorMas": 0.4899,
+   "reference": "Gaia DR4 2215027510585500672 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0578 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+   "replaces": {
+    "parallaxMas": 43.00373082227932,
+    "parallaxErrorMas": 0.86927104
+   }
+  },
+  {
+   "starId": "cns5-0721",
+   "name": "TVLM 832-10443",
+   "decidedOn": "2026-12-22",
+   "parallaxMas": 38.7292,
+   "parallaxErrorMas": 0.1374,
+   "reference": "Gaia DR4 2499091523644792832 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0637 mas)",
+   "kind": "gaia-dr4",
+   "basis": "Gaia DR4 is more precise and its fit is clean (orbit or acceleration solution).",
+   "replaces": {
+    "parallaxMas": 42.376747371337764,
+    "parallaxErrorMas": 0.3788176
+   }
   }
  ],
  "kept": [

@@ -3,7 +3,7 @@ import { Globe, type IconNode } from 'lucide'
 export const NEIGHBORHOOD_RADIUS_LY = { min: 1, max: 100, initial: 10 } as const
 export const FIRST_BIRTH_YEAR = 1900
 /** Half-width of the birth-year shell. */
-export const BIRTH_YEAR_SHELL_LY = 1
+const BIRTH_YEAR_SHELL_LY = 1
 
 // The equatorial-grid globe with its equator opened around a four-point star.
 export const NeighborhoodIcon: IconNode = [

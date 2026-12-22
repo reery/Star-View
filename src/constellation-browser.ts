@@ -42,14 +42,14 @@ export function initializeConstellationBrowser(signal: AbortSignal, options: () 
       renderConstellationCard(detail, null, chart, { ...options(), magnified, equatorialGrid })
     }
   }
-  const show = async (name: string) => {
+  const show = async (name: string, redraw = true) => {
     selected = name
     options().onShow(name)
     for (const button of terms.querySelectorAll<HTMLButtonElement>('button')) {
       button.setAttribute('aria-current', String(button.dataset.constellation === name))
     }
     const current = ++request
-    if (chart?.name === name) { clearLoadRecovery(detail); refresh(); return }
+    if (chart?.name === name) { clearLoadRecovery(detail); if (redraw) refresh(); return }
     detail.querySelector<HTMLElement>('[data-constellation-part="constellation-heading"]')!.textContent = name
     // The first chart streams in with the panel; later ones keep the loading message.
     const first = !chart
@@ -64,7 +64,9 @@ export function initializeConstellationBrowser(signal: AbortSignal, options: () 
     refresh()
     detail.querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
   }
-  const renderTerms = () => {
+  // Typing keeps a chart that is already on screen.
+  const renderTerms = (typing = false) => {
+    const keepChart = typing && !detail.hidden
     const query = normalize(search.value)
     const matches = names.filter((name) => normalize(name).includes(query))
     terms.replaceChildren(...matches.map((name) => {
@@ -80,10 +82,10 @@ export function initializeConstellationBrowser(signal: AbortSignal, options: () 
     }))
     detail.hidden = !matches.length
     empty.hidden = Boolean(matches.length)
-    if (matches.length) void show(matches.includes(selected) ? selected : matches[0]!)
+    if (matches.length) void show(matches.includes(selected) ? selected : matches[0]!, !keepChart)
     else { request++; clearLoadRecovery(detail) }
   }
-  search.addEventListener('input', renderTerms, { signal })
+  search.addEventListener('input', () => renderTerms(true), { signal })
   document.getElementById('discover-constellation-magnify')!.addEventListener('click', () => {
     magnified = !magnified
     refresh()

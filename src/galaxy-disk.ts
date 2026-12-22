@@ -1,6 +1,6 @@
-import { BackSide, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type Camera, type Object3D, type WebGLRenderer } from 'three'
+import { BackSide, ClampToEdgeWrapping, LinearFilter, LinearMipmapLinearFilter, Texture, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, RedFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type Camera, type Object3D, type WebGLRenderer } from 'three'
 import type { StarColorMode } from './astronomy'
-import { nebulaVolumeNoise, nebulaVolumeTextures, noiseTexture } from './nebula-layer'
+import { MOST_PIXELS, nebulaVolumeNoise, nebulaVolumeTextures, noiseTexture } from './nebula-layer'
 import type { GalaxyComponent } from './galaxy-layer'
 import { GALAXY_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
@@ -33,6 +33,34 @@ export interface DiskAppearance {
   volume?: boolean
   /** A disk’s extent in shader units. Its functions supply gasAt and starsAt, whose sums along the ray the shader receives. */
   layers?: { radius: number; gas: number; stars: number; step: number }
+  /** Image of the disk's measured structure, bound to structureMap once the galaxy is first shown; a missing one is black. */
+  structureMap?: string
+}
+
+async function loadStructureMap(url: string): Promise<Texture> {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Could not load a galaxy map (${response.status}).`)
+  // Brightnesses are data, so no color profile may change them.
+  const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  // One channel takes a quarter of the memory.
+  const texture = new Texture(image)
+  texture.format = RedFormat
+  texture.flipY = false
+  texture.wrapS = texture.wrapT = ClampToEdgeWrapping
+  texture.magFilter = LinearFilter
+  texture.minFilter = LinearMipmapLinearFilter
+  // The decoded copy is as large as the texture.
+  texture.onUpdate = () => image.close()
+  texture.needsUpdate = true
+  return texture
+}
+
+/** A disk's structure map, held only while the galaxy is wide enough on screen to show it. */
+interface StructureMap {
+  readonly loaded: boolean
+  load(onLoad: () => void): void
+  /** Frees its graphics memory; it loads again when needed, usually from the browser's cache. */
+  release(): void
 }
 
 /** GLSL for the part of a ray inside a disk of this radius (kpc). */
@@ -180,8 +208,8 @@ export function acquireGalaxyNoise() {
 // starlight and emits in FIR.
 export function createGalaxyDisk(
   sky: [Vector3, Vector3, Vector3], diskToSky: Matrix4, mode: StarColorMode,
-  { sizePc, unitPc = 1000, profiles, shader, functions = '', uniforms: extra, volume = false, contents, linear = false, tone = '', layers }: DiskAppearance,
-): GalaxyComponent & { uniforms: Record<string, { value: unknown }>; tone: string; prepare?: ReturnType<NonNullable<DiskAppearance['contents']>>['prepare'] } {
+  { sizePc, unitPc = 1000, profiles, shader, functions = '', uniforms: extra, volume = false, contents, linear = false, tone = '', layers, structureMap }: DiskAppearance,
+): GalaxyComponent & { map?: StructureMap; uniforms: Record<string, { value: unknown }>; tone: string; contents?: ReturnType<NonNullable<DiskAppearance['contents']>> } {
   const volumes = volume ? acquireGalaxyNoise() : undefined
   const uniforms = {
     ...extra,
@@ -251,9 +279,31 @@ ${linear ? '        gl_FragColor = vec4(light, transmission.g);' : `
   const mesh = new Mesh(new BoxGeometry(...sizePc), material)
   mesh.setRotationFromMatrix(new Matrix4().makeBasis(...sky).multiply(diskToSky))
   const inner = contents?.(uniforms)
-  if (inner) mesh.add(inner.mesh)
+  const mapUniform = { value: null as Texture | null }
+  if (structureMap) Object.assign(uniforms, { structureMap: mapUniform })
+  let requested = false, disposed = false
   return {
-    mesh, uniforms, tone, prepare: inner?.prepare,
+    mesh, uniforms, tone, contents: inner,
+    ...(structureMap && {
+      map: {
+        get loaded() { return mapUniform.value !== null },
+        load(onLoad: () => void) {
+          if (requested) return
+          requested = true
+          loadStructureMap(structureMap).then((texture) => {
+            if (disposed) return texture.dispose()
+            mapUniform.value = texture
+            onLoad()
+          }, () => { requested = false })
+        },
+        release() {
+          if (!mapUniform.value) return
+          mapUniform.value.dispose()
+          mapUniform.value = null
+          requested = false
+        },
+      },
+    }),
     setVisible(shown) { mesh.visible = !!shown[0] },
     setColorMode(next) { uniforms.vivid.value = next === 'exaggerated' ? 1 : 0 },
     setOpacity(value) { uniforms.opacity.value = value },
@@ -270,6 +320,8 @@ ${linear ? '        gl_FragColor = vec4(light, transmission.g);' : `
       wavelengthBandColor(band, 1, uniforms.longColor.value).convertLinearToSRGB()
     },
     dispose() {
+      disposed = true
+      mapUniform.value?.dispose()
       inner?.dispose()
       mesh.geometry.dispose()
       material.dispose()
@@ -288,11 +340,10 @@ export interface OffscreenGalaxy extends GalaxyComponent {
 
 // A disk that surrounds the camera covers every pixel. Its soft light needs only
 // a quarter of them, and none at all while the camera rests.
-// Larger displays magnify the glow a little more instead of taking longer.
-const MOST_PIXELS = 1.2e6
+// Larger displays magnify the glow a little more instead of taking longer (MOST_PIXELS).
 
-/** A half-resolution target redrawn only when the view, its size or what it holds changed since the last frame. */
-function halfResolutionTarget(clearAlpha: number) {
+/** A target at half resolution, or less, redrawn only when the view, its size or what it holds changed since the last frame. */
+function halfResolutionTarget(clearAlpha: number, scale = 0.5, mostPixels = MOST_PIXELS) {
   const target = new WebGLRenderTarget(1, 1, { type: clearAlpha ? HalfFloatType : UnsignedByteType, depthBuffer: false })
   const size = new Vector2(), clearColor = new Color()
   const drawnWorld = new Matrix4(), drawnProjection = new Matrix4()
@@ -303,7 +354,7 @@ function halfResolutionTarget(clearAlpha: number) {
     /** Draws the scene unless the last drawing still holds; `before` runs only when it draws. */
     draw(renderer: WebGLRenderer, camera: Camera, scene: Scene, before?: () => void): void {
       renderer.getDrawingBufferSize(size)
-      size.multiplyScalar(Math.min(0.5, Math.sqrt(MOST_PIXELS / (size.x * size.y)))).ceil()
+      size.multiplyScalar(Math.min(scale, Math.sqrt(mostPixels / (size.x * size.y)))).ceil()
       if (current && target.width === size.x && target.height === size.y
         && drawnWorld.equals(camera.matrixWorld) && drawnProjection.equals(camera.projectionMatrix)) return
       target.setSize(size.x, size.y)
@@ -335,8 +386,25 @@ const fullScreen = `
     `
 
 export function atHalfResolution(disk: ReturnType<typeof createGalaxyDisk>): OffscreenGalaxy {
-  const target = halfResolutionTarget(1)
-  const scene = new Scene().add(disk.mesh)
+  const target = halfResolutionTarget(1, 0.6, 1.5 * MOST_PIXELS)
+  // The marched light has no fine detail, so far fewer pixels carry it. The contents are drawn over it.
+  const light = halfResolutionTarget(1, 0.25, MOST_PIXELS / 4)
+  const lightScene = new Scene().add(disk.mesh)
+  const backdrop = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
+    uniforms: { image: { value: light.texture } }, blending: NoBlending, depthTest: false, depthWrite: false, toneMapped: false,
+    vertexShader: fullScreen,
+    fragmentShader: 'uniform sampler2D image; varying vec2 at; void main() { gl_FragColor = texture2D(image, at); }',
+  }))
+  backdrop.frustumCulled = false
+  const scene = new Scene().add(backdrop)
+  const { contents } = disk
+  if (contents) {
+    disk.mesh.updateMatrix()
+    contents.mesh.applyMatrix4(disk.mesh.matrix)
+    scene.add(contents.mesh)
+    scene.updateMatrixWorld()
+  }
+  const invalidate = () => { target.invalidate(); light.invalidate() }
   const uniforms = { ...disk.uniforms, glow: { value: target.texture }, opacity: { value: 1 } }
   const mesh = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
     uniforms, transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false, toneMapped: false,
@@ -347,8 +415,19 @@ export function atHalfResolution(disk: ReturnType<typeof createGalaxyDisk>): Off
       uniform bool visibleLight, farIR, radio, gamma;
       uniform vec3 weights;
       varying vec2 at;
+      // Catmull-Rom interpolation keeps the clouds' edges crisp where a linear one would soften them.
+      vec4 sharp(sampler2D image, vec2 uv) {
+        vec2 size = vec2(textureSize(image, 0)), p = uv * size, middle = floor(p - .5) + .5, f = p - middle;
+        vec2 before = f * (-.5 + f * (1. - .5 * f)), after = f * f * (-.5 + .5 * f);
+        vec2 inner = 1. - before - after, w2 = f * (.5 + f * (2. - 1.5 * f));
+        vec2 a = (middle - 1.) / size, b = (middle + w2 / inner) / size, c = (middle + 2.) / size;
+        // Leaves out the faint corners.
+        vec4 total = texture2D(image, vec2(b.x, a.y)) * inner.x * before.y + texture2D(image, vec2(a.x, b.y)) * before.x * inner.y
+          + texture2D(image, b) * inner.x * inner.y + texture2D(image, vec2(c.x, b.y)) * after.x * inner.y + texture2D(image, vec2(b.x, c.y)) * inner.x * after.y;
+        return max(total / (inner.x + inner.y - inner.x * inner.y), 0.);
+      }
       void main() {
-        vec4 drawn = texture2D(glow, at);
+        vec4 drawn = sharp(glow, at);
         vec3 light = drawn.rgb;
         ${disk.tone}
         vec3 shown = 1. - exp(-light);
@@ -366,20 +445,24 @@ export function atHalfResolution(disk: ReturnType<typeof createGalaxyDisk>): Off
   return {
     mesh,
     setVisible(shown) { mesh.visible = !!shown[0] },
-    setColorMode(mode) { disk.setColorMode(mode); target.invalidate() },
-    setBand(band, absorption) { disk.setBand(band, absorption); target.invalidate() },
+    setColorMode(mode) { disk.setColorMode(mode); invalidate() },
+    setBand(band, absorption) { disk.setBand(band, absorption); invalidate() },
     setOpacity(value) { uniforms.opacity.value = value },
-    invalidate() { target.invalidate(); lost = true },
+    invalidate() { invalidate(); lost = true },
     renderOffscreen(renderer, camera) {
       if (!mesh.visible) return
       target.draw(renderer, camera, scene, () => {
-        disk.prepare?.(renderer, lost, camera)
+        contents?.prepare(renderer, lost, camera)
         lost = false
+        light.draw(renderer, camera, lightScene)
       })
     },
     dispose() {
       disk.dispose()
       target.dispose()
+      light.dispose()
+      backdrop.geometry.dispose()
+      backdrop.material.dispose()
       mesh.geometry.dispose()
       mesh.material.dispose()
     },

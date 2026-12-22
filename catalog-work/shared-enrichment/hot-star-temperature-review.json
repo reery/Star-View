@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewed": "2026-10-11",
-  "scope": "Original 2026-10-11 set: the 13 remaining distinct, non-composite O/early-B (B0-B5) entries with catalog Teff below 10000 K flagged after the Zeta1 Sco correction. Extended 2026-10-26: 42 further O/B/A entries whose McDonald et al. 2012 broadband SED temperature lies more than 20 percent below the frozen SIMBAD mesFe_h consensus, plus Nu Hya and Wasat, whose SED fits are far hotter than every catalogued value. This is a reviewed candidate set, not a blanket temperature cut or full stellar-catalog audit. Extended 2026-10-28: 14 further O/B entries inherited through the retired bright catalog or selected from the Allende Prieto & Lambert 1999 models, whose temperature lies more than 20 percent from the frozen SIMBAD mesFe_h consensus, including the far too hot Algenib fit. Extended 2026-12-01: Alnitak (* zet Ori), whose McDonald et al. 2012 fit gave 17188 K for an O9.7 supergiant; its measurements are catalogued under * zet Ori A. Revised 2026-12-01: Alnilam (* eps Ori) adopts the self-consistent temperature, luminosity and radius of Opli\u0161tilov\u00e1 et al. 2025. Extended 2026-12-19: Peacock (* alf Pav), whose 12023 K Allende Prieto & Lambert 1999 model temperature, inherited through the retired bright catalog, lies 31 percent below its only frozen SIMBAD mesFe_h value and far below a B2IV class; its luminosity, from a McDonald et al. 2012 fit at 16637 K, is kept.",
+  "scope": "Original 2026-10-11 set: the 13 remaining distinct, non-composite O/early-B (B0-B5) entries with catalog Teff below 10000 K flagged after the Zeta1 Sco correction. Extended 2026-10-26: 42 further O/B/A entries whose McDonald et al. 2012 broadband SED temperature lies more than 20 percent below the frozen SIMBAD mesFe_h consensus, plus Nu Hya and Wasat, whose SED fits are far hotter than every catalogued value. This is a reviewed candidate set, not a blanket temperature cut or full stellar-catalog audit. Extended 2026-10-28: 14 further O/B entries inherited through the retired bright catalog or selected from the Allende Prieto & Lambert 1999 models, whose temperature lies more than 20 percent from the frozen SIMBAD mesFe_h consensus, including the far too hot Algenib fit. Extended 2026-12-01: Alnitak (* zet Ori), whose McDonald et al. 2012 fit gave 17188 K for an O9.7 supergiant; its measurements are catalogued under * zet Ori A. Revised 2026-12-01: Alnilam (* eps Ori) adopts the self-consistent temperature, luminosity and radius of Oplištilová et al. 2025. Extended 2026-12-19: Peacock (* alf Pav), whose 12023 K Allende Prieto & Lambert 1999 model temperature, inherited through the retired bright catalog, lies 31 percent below its only frozen SIMBAD mesFe_h value and far below a B2IV class; its luminosity, from a McDonald et al. 2012 fit at 16637 K, is kept. Extended 2026-12-21: Mimosa (* bet Cru), whose 24107 K McDonald et al. 2012 fit lies below all four frozen spectroscopic papers (26650-28200 K).",
   "policy": "Exact SIMBAD/HIP/HD and stable IDs only. Keep heterogeneous temperatures and component scope explicit. Reject dependent luminosity/radius when the original SED fit is unsuitable; do not infer a temperature from spectral type. Preserve membership, spectra, coordinates, motion and unrelated physical fields.",
   "objects": {
     "* bet01 Sco": {
@@ -555,14 +555,24 @@
           "caveat": "Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar."
         },
         "luminosity_solar": {
-          "value": null,
-          "status": "withheld",
-          "reason": "Rejected zero-reddening broadband-fit luminosity; no independently verified component-safe replacement adopted in this temperature review."
+          "value": 143000,
+          "status": "derived",
+          "uncertainty": null,
+          "reference": "2018ApJ...869...37G; 2022A&A...665A.150H",
+          "url": "https://arxiv.org/abs/1812.05511",
+          "method": "Stefan-Boltzmann law from the adopted radius of 9.79 solar radii and temperature of 35,900 K (solar Teff = 5772 K)",
+          "caveat": "Scales with the square of the distance, which is uncertain by about 12 percent."
         },
         "radius_solar": {
-          "value": null,
-          "status": "withheld",
-          "reason": "Radius inherited the rejected luminosity/temperature fit; no independently verified component-safe replacement adopted."
+          "value": 9.79,
+          "status": "derived",
+          "uncertainty": 0.72,
+          "reference": "2018ApJ...869...37G",
+          "url": "https://arxiv.org/abs/1812.05511",
+          "table": "Table 6 (angular diameter), Table 9 (published radius 10.1 +/- 1.3 at 433 +/- 46 pc)",
+          "sourceRecordId": "JMDC HD24912",
+          "method": "CHARA/PAVO limb-darkened angular diameter of 0.218 +/- 0.016 mas and the adopted distance of 417.69 pc; uncertainty from the diameter only",
+          "caveat": "Limited interferometric coverage; the paper's fit to the star's spectrum gives 0.245 +/- 0.010 mas, or 11.0 solar radii."
         }
       },
       "scope": "Published Teff is in kK and is not a limit; no per-object uncertainty is listed in this table. logLsp is spectroscopic luminosity T^4/g, not bolometric luminosity, and is not copied into luminosity_solar."
@@ -3682,7 +3692,7 @@
           "value": 24985,
           "status": "measured",
           "uncertainty": 1000,
-          "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "reference": "Oplištilová et al. 2025, arXiv:2507.02276",
           "url": "https://arxiv.org/html/2507.02276",
           "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
           "method": "Compromise of VLTI interferometry, spectroscopy and SED; agrees with the SED fit (24880 K) and the angular-diameter/bolometric-flux value of Code et al. 1976 (24820 +/- 920 K)",
@@ -3692,7 +3702,7 @@
           "value": 271000,
           "status": "derived",
           "uncertainty": 38000,
-          "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "reference": "Oplištilová et al. 2025, arXiv:2507.02276",
           "url": "https://arxiv.org/html/2507.02276",
           "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
           "method": "Derived in the compromise model from the observed flux (57.8 +/- 4 nW m-2) at 384 pc"
@@ -3701,7 +3711,7 @@
           "value": 27.36,
           "status": "derived",
           "uncertainty": 1.5,
-          "reference": "Opli\u0161tilov\u00e1 et al. 2025, arXiv:2507.02276",
+          "reference": "Oplištilová et al. 2025, arXiv:2507.02276",
           "url": "https://arxiv.org/html/2507.02276",
           "table": "Table 5, resulting parameters from a compromise among interferometry, spectroscopy and SED (PHOEBE2 rotating-star model), d = 384 +/- 8 pc",
           "method": "Equivalent radius of the rotating model (polar 22.29, equatorial 33.61 R_sun); equivalent angular diameter 0.667 +/- 0.035 mas"
@@ -4522,7 +4532,81 @@
           "reason": "Radius was derived by Stefan-Boltzmann scaling from the rejected temperature; no independently verified replacement adopted."
         }
       }
+    },
+    "* bet Cru": {
+      "label": "Mimosa",
+      "starIds": [
+        "hip-62434"
+      ],
+      "identity": {
+        "simbadId": "* bet Cru",
+        "hip": 62434,
+        "hd": 111123
+      },
+      "spectralType": "B1IV",
+      "previousValues": {
+        "hip-62434": {
+          "temperature_k": "24107",
+          "luminosity_solar": "24748.3",
+          "radius_solar": "9.0186"
+        }
+      },
+      "evidence": {
+        "selected": {
+          "teff": "26800",
+          "log_g": "3.63",
+          "fe_h": "",
+          "bibcode": "2024A&A...687A.228D",
+          "mespos": "1"
+        },
+        "poolTemperaturesK": {
+          "count": 4,
+          "minimum": 26650.0,
+          "median": 26915.0,
+          "maximum": 28200.0,
+          "note": "The 1994A&A...282..867K value of 28200 K is catalogued twice and counted once."
+        },
+        "rejectedModel": {
+          "reference": "2012MNRAS.427..343M",
+          "sourceRecordId": "HIP 62434",
+          "temperatureK": 24107.0,
+          "method": "Zero-reddening broadband SED fit"
+        }
+      },
+      "adoptedFields": {
+        "temperature_k": {
+          "value": 26800,
+          "status": "model-derived",
+          "uncertainty": {
+            "lower": 300,
+            "upper": 400
+          },
+          "reference": "2024A&A...687A.228D",
+          "url": "https://arxiv.org/abs/2312.00241",
+          "table": "J/A+A/687/A228/tabled1",
+          "sourceRecordId": "HD 111123",
+          "method": "FASTWIND non-LTE optical diagnostic-line fit",
+          "caveat": "Formal asymmetric uncertainties. The spectrum is the unresolved pair, but the companion is about 6 mag fainter in J and H, so this is the primary. No temperature is inferred from the spectral label."
+        },
+        "radius_solar": {
+          "value": 8.2,
+          "status": "derived",
+          "uncertainty": 0.5,
+          "reference": "Gratton et al. 2023; 2023A&A...678A..93G",
+          "url": "https://arxiv.org/abs/2308.09962",
+          "table": "Appendix A, HIP 62434",
+          "sourceRecordId": "HIP 62434",
+          "method": "Interferometric angular diameter at the original Hipparcos parallax of 9.25 mas, the adopted distance"
+        },
+        "luminosity_solar": {
+          "value": 31250.8,
+          "status": "derived",
+          "reference": "Stefan-Boltzmann from 26800 K (2024A&A...687A.228D) and 8.2 solar radii (Gratton et al. 2023)",
+          "method": "R^2 (T/5772)^4",
+          "caveat": "Replaces the McDonald et al. 2012 broadband-fit luminosity, which belongs to the rejected 24107 K. The radius uncertainty alone makes this uncertain by 12 percent."
+        }
+      }
     }
   },
-  "extended": "2026-12-19"
+  "extended": "2026-12-21"
 }
