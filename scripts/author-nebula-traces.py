@@ -100,6 +100,20 @@ ESO["noao-04086"] = {"ra": 274.745792, "dec": -13.830383, "width": 38.8, "credit
                      "fit": [[-0.397932, -88.599447, 0.500064], [88.73159, -0.270477, 0.512208]],
                      "url": "https://storage.noirlab.edu/media/archives/images/large/noao-04086.jpg", "page": "https://noirlab.edu/public/images/noao-04086/",
                      "sha256": "060c2c730e2f9e784db14db3092d2081ffc039e38d604ac4abcb78fba6f12923"}
+# Fitted to 705 stars of Gaia DR3, to 0.4 arcsec.
+ESO["noao1301a"] = {"ra": 357.3, "dec": 80.97, "width": 29.24, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                    "fit": [[-117.555665, 0.887641, 0.349766], [-0.866567, -117.569021, 0.482613]],
+                    "url": "https://storage.noirlab.edu/media/archives/images/large/noao1301a.jpg", "page": "https://noirlab.edu/public/images/noao1301a/",
+                    "sha256": "43a5c886ed93a202e7c8c5a28defd38d876a114872c86dac788b586a62a7c551"}
+# Fitted to 868 stars of Gaia DR3 to 3 arcsec, and to 947 to 3.5 arcsec, both under a pixel.
+ESO["noao-ic63bash"] = {"ra": 14.6, "dec": 61.1, "width": 130.94, "credit": "KPNO/NOIRLab/NSF/AURA/Tom Bash and John Fox/Adam Block",
+                        "fit": [[25.215812, 7.313759, 0.478205], [-7.305122, 25.222652, 0.339039]],
+                        "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic63bash.jpg", "page": "https://noirlab.edu/public/images/noao-ic63bash/",
+                        "sha256": "e8671382c1a965db1ea9d61a2b2789a553a3ec0e34ac02258ee7e6b0712a3232"}
+ESO["noao-ic405block"] = {"ra": 79.2, "dec": 34.2, "width": 151.72, "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+                          "fit": [[22.542076, -2.295824, 0.408768], [2.297925, 22.551987, 0.356852]],
+                          "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic405block.jpg", "page": "https://noirlab.edu/public/images/noao-ic405block/",
+                          "sha256": "66edf0c0993e7af973e35d10a014f2d5bab010d9315c7e327a17d2dfbe4cd563"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -167,6 +181,17 @@ NEBULAE = {
                            [85.7887, -1.6116, 1.8], [85.1545, -2.8216, 2], [85.4167, -2.8949, 2], [85.2611, -2.3052, 1.6], [85.0841, -2.4356, 1.8], [84.9857, -1.9267, 1.8], [85.2596, -2.7169, 1.8]]},
     # Without the glare of 52 Cygni.
     "veil-nebula": {"field": 236, "black": 58, "stretch": 1.8, "gain": 2.6, "stars": [[311.4156, 30.7197, 13]]},
+    # Without the blue halo of Gamma Cassiopeiae, and each without the other.
+    "ic-63": {"field": 26, "image": "noao-ic63bash", "photo_black": 72, "grain": 2.5, "gain": 1.2, "glare": [0.75, 1.1], "filaments": True,
+              "stars": [[14.8751, 61.0030, 0.55], [14.7150, 61.0177, 0.7], [14.7308, 61.0044, 0.6], [14.8303, 61.0625, 0.8], [14.9771, 60.9617, 0.6], [15.1140, 60.8071, 0.8], [14.8861, 60.7005, 0.6], [14.7529, 60.7149, 0.5], [14.7072, 60.8004, 0.5]]},
+    "ic-59": {"field": 34, "image": "noao-ic63bash", "photo_black": 62, "grain": 2.5, "gain": 3, "glare": [0.9, 1.6], "blue_lines": [0.16, 0.24], "filaments": True,
+              "stars": [[14.8145, 60.9448, 4.5], [14.8702, 61.0106, 3], [14.0581, 61.2531, 1.3], [14.2344, 61.2797, 0.8], [14.8290, 61.0634, 0.8], [14.5767, 61.1924, 0.7], [14.6977, 61.2782, 0.8]]},
+    "flaming-star-nebula": {"field": 130, "image": "noao-ic405block", "photo_black": 25, "glare": [0.95, 1.1], "filaments": True, "surroundings": True,
+                             "stars": [[80.0096, 33.9568, 4.5], [79.7526, 33.7502, 4.5], [79.8451, 33.9830, 3], [79.5766, 33.7626, 3], [79.0779, 34.3108, 1.5], [78.9734, 34.4230, 1.2]]},
+    "sh-2-174": {"field": 36, "image": "noao1301a", "photo_black": 25, "filaments": True, "stars": [[356.3863, 81.1784, 2.6], [356.2018, 81.1187, 1.2], [356.7665, 81.0131, 0.6]]},
+    # Without Sigma Scorpii and Messier 4.
+    "sh-2-9": {"field": 150, "black": 40, "tint": [1.8, 0.4, 0.58], "power": 1.5, "around_only": [[-4, -8], 48, 70],
+               "reflected": [0.9, 50, [[245.2971, -25.5928, 9], [245.8968, -26.5258, 16]]]},
     # The Cygnus Rift hides most of its visible light, so radio waves show where the gas glows. Without Sh 2-106.
     "cygnus-x": {"field": 480, "map": PLANCK, "black": 34, "power": 1.5, "gain": 1.4, "tint": [2.9, 0.78, 0.98], "warm_black": 10, "around_only": [[0, 5], 165, 225],
                  "stars": [[306.862, 37.38, 22]]},

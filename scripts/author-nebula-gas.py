@@ -292,6 +292,44 @@ NEBULAE = {
                      "rings": [[4.4, 1.1, 1.8, 28, 60, 1], [0, 3.8, 2.6, 28, 60, 0.35], [0, 5.8, 2.8, 36, 150, 0.45], [6.4, 1, 1.3, 40, -90, 0.9],
                                [10.2, 1.6, 1.6, 30, 45, 0.25], [0, 11, 3, 30, 45, 0.28]],
                      "stars": [[0, 0, None, 0.4]]},
+    # The head of a dense cloud that Gamma Cassiopeiae boils away, with two tails that stream off it. The cloud lies 2.3 pc from the star and behind it
+    # (Eiermann et al. 2024), so its tails point away from us as well (Caputo et al. 2023). Its light follows the photograph.
+    "ic-63": {"field": 26, "center": [3, 3.8], "half": 9.4, "depth": 5.2, "seed": 21, "ragged": 0.2, "threads": 0, "back": 1, "raise": 6, "detail": 100, "contrast": 1.5, "fine": 1.8,
+              "top": 99.99, "colors": [[0.5, 0.6, 1.3], [2.2, 0.55, 0.75]], "stars": [], "scattered": [[-10.7, -16.7, 3, -42]], "reach": 40, "shade": 7, "thin": 1.5,
+              "streaks": [0.54, 0.84, 0.4], "fray": [0.6, 6], "torn": 0.55, "bubbles": [],
+              "clouds": [[[0, -0.3, 0, 0.6], [0.6, 0.6, 1, 0.9], [2.2, 1.6, 3, 0.9], [4, 2.7, 5.5, 0.8], [6.2, 3, 8, 0.7], [8, 3.8, 10.5, 0.5]],
+                         [[0.2, 0.6, 1, 0.8], [0, 2.4, 3, 0.8], [-0.2, 4, 5, 1], [-0.9, 5.5, 7, 1.1], [-2, 6.8, 9, 0.6]], [[0.8, 3.4, 5, 0.9], [1.2, 5.4, 7.5, 1.2], [0.6, 8, 10.5, 0.9]],
+                         [[1.4, 1.6, 2.5, 0.8], [2.6, 4, 6, 1], [3, 7, 9.5, 1]]]},
+    # The fainter twin of IC 63 lies 4.2 pc from the same star, but before it, so its tails point toward us.
+    "ic-59": {"field": 34, "center": [3, 1], "half": 17, "depth": -6, "seed": 21, "ragged": 0.2, "threads": 0, "back": 1, "raise": 9, "detail": 90, "contrast": 1.5, "fine": 1.8,
+              "top": 99.99, "colors": [[0.5, 0.7, 1.4], [2, 0.55, 0.75]], "stars": [], "scattered": [[-22.2, -6.8, 3, 83]], "reach": 75, "shade": 4, "thin": 0.9, "streaks": [0.95, 0.3, 0.5],
+              "fray": [0.6, 6], "torn": 0.5, "bubbles": [],
+              "clouds": [[[0.3, -0.8, 0, 0.7], [2, 0.2, -4, 1.3], [4.6, 0.6, -9, 1.5], [7, -0.4, -13, 1.1]], [[1, -1.6, -2, 0.9], [1.8, -4.2, -4, 1.3], [2.8, -7, -6.5, 1.3], [5.2, -10.4, -11, 0.7]],
+                         [[3.4, -2.6, -7, 1.3], [5, -5.4, -10, 1.6], [6.4, -8.6, -13, 1]], [[3, 1.5, -5, 1.5], [6, 5, -8, 2], [6, 9.5, -8, 2.2], [2, 13, -5, 1.8]]]},
+    # Gas that the hot white dwarf GD 561 lights in passing. The oxygen glows around the star and most brightly ahead of it; the hoof behind it glows in
+    # nitrogen and hydrogen. Their shapes follow the photograph; all depths are estimated.
+    "sh-2-174": {"field": 36, "center": [-1, 4], "half": 15, "seed": 31, "ragged": 0.16, "threads": 0, "back": 1, "raise": 4, "veil": 0.3, "thin": 0.35,
+                 "steps": 72, "contrast": 0.85, "detail": 80, "round": 12, "top": 99.99, "hot": 3.4, "colors": [[0.4, 0.8, 1.9], [2.2, 0.42, 0.3], [2.3, 0.34, 0.24]],
+                 "bubbles": [[-0.5, 5, 2.4, 10, 45, 0]], "bow": [2.4, 3.2, 0.45, 5, 2.4, 0, -1],
+                 "sheets": [[[-1.5, 12.5], [-6.5, 0], 0, 1.4, 5, 1.6], [[6.5, 8], [5, 0.5], 1, 1.1, 4, 1]],
+                 "stars": [[0, 0, None, 0.35, 0]]},
+    # A runaway star lights the cloud it is crossing. The hollows are placed where the photograph is dark, and dust around the star reflects its blue
+    # light; all depths are estimated.
+    "flaming-star-nebula": {"field": 130, "center": [-13, -8], "half": 62, "seed": 21, "ragged": 0.2, "threads": 1.5, "dull": 0.8, "back": 1, "raise": 4, "veil": 0.1,
+                            "carved": True, "detail": 76, "swept": 0.85, "contrast": 1.2, "flare": [4, 6], "round": 50, "top": 99.99, "flat": 0.8, "fray": [0.8, 6], "opaque": 0.8, "torn": 0.5,
+                            "colors": [[1.6, 0.95, 1.15], [2.1, 0.55, 0.62], [2.2, 0.36, 0.36]], "reflect": [2.5, 8, [0.42, 0.68, 1.1]],
+                            "bubbles": [[-14, -8, 1, 44, 0, 4], [-14, -3, 5, 18, 50, 0], [-29, 12, 14, 36, 55, 0], [6, 0, 7, 20, 0, 4], [-24, -22, 6, 20, 50, 2]],
+                            "clouds": [[[-10, 8, 2, 2], [-8.5, 2, 5, 3], [-9, -5, 5, 3], [-11, -12, 3, 2.4]], [[-4, -16, -6, 2], [2, -18, -4, 2.2], [6, -14, 0, 1.6]]],
+                            "stars": [[-13.6, -4.4, None, 0.35, 0]]},
+    # Gas around Sigma Scorpii, whose light meets a dusty wall in the north: its lit edge and the dust before it follow the photograph and the WISE map.
+    # The hollows and all depths are estimated.
+    "sh-2-9": {"field": 150, "center": [-4, -8], "half": 70, "seed": 21, "ragged": 0.3, "threads": 0.6, "dull": 0.85, "back": 0.9, "raise": 5, "veil": 0.1, "thin": 0.6,
+               "carved": True, "steps": 72, "contrast": 1.1, "detail": 40, "round": 56, "top": 99.99, "fray": [0.8, 5], "opaque": 0.5, "torn": 0.4,
+               "colors": [[1.6, 0.8, 1.1], [2.1, 0.45, 0.62], [2.2, 0.34, 0.4]], "reflect": [2, 16, [0.42, 0.66, 1.1]],
+               "bubbles": [[-14, -14, 13, 40, 55, 0], [-30, -32, 9, 26, 50, 0]],
+               "wall": {"points": [[27, 40], [22, 22], [18, 6], [14, -8], [10, -20], [2, -34], [-10, -50]], "depth": 0, "deep": 26, "thick": 14, "reach": 9, "cloud": 2.6, "stream": 0.8},
+               "clouds": [[[26, 24, 4, 4], [22, 8, 4, 5], [18, -8, 4, 5], [10, -24, 4, 4]], [[6, 6, 8, 4], [2, -6, 10, 5], [-8, -4, 9, 4]]],
+               "stars": [[0, 0, None, 0.35, 0]]},
 }
 
 

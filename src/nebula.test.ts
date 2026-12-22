@@ -182,7 +182,7 @@ describe('modeled extent object labels', () => {
 describe('simulated nebulae', () => {
   it('holds the gas of each nebula around its opening view, inside the images it follows', () => {
     const files = import.meta.glob<{ field_arcmin: number; gas: { size: number; half: number; north: number; east: number } }>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
-    expect(Object.keys(files)).toHaveLength(29)
+    expect(Object.keys(files)).toHaveLength(34)
     for (const [path, { gas, field_arcmin }] of Object.entries(files)) {
       const id = path.split('/').at(-1)!.replace('.json', '')
       const star = byId(id)
@@ -203,8 +203,8 @@ describe('simulated nebulae', () => {
       expect(hasNebulaVolume(id), id).toBe(true)
       expect(nebulaPuffSource(star, sun).cluster!.centers.every(Number.isFinite), id).toBe(true)
     }
-    // Xi Persei lights the California Nebula from outside, the scattered stars of Orion Barnard’s Loop, and single stars the last five.
-    for (const id of ['helix-nebula', 'dumbbell-nebula', 'pleiades-nebula', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'california-nebula', 'barnards-loop', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
+    // Xi Persei lights the California Nebula from outside, the scattered stars of Orion Barnard’s Loop, and single stars the last ten.
+    for (const id of ['helix-nebula', 'dumbbell-nebula', 'pleiades-nebula', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'california-nebula', 'barnards-loop', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35', 'ic-59', 'ic-63', 'sh-2-9', 'sh-2-174', 'flaming-star-nebula']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
   })
 })
 

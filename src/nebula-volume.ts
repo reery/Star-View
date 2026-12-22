@@ -25,6 +25,8 @@ interface NebulaVolume extends VolumeFile { warm: ImageBitmap; cells: Uint8Array
 const files = import.meta.glob<VolumeFile>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
 const images = import.meta.glob<string>('./data/nebula-volumes/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const path = (id: string) => `./data/nebula-volumes/${id}`
+/** Each volume takes about 60 MB. Safari on phones closes pages that hold many, so touch devices keep only a few. */
+export const MOST_VOLUMES = globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 4 : Infinity
 const loaded = new Map<string, NebulaVolume>()
 const loading = new Map<string, Promise<void>>()
 
@@ -60,6 +62,11 @@ const frames: Record<string, readonly [number, number, number]> = {
   'messier-78': [9.5, 0, 0],
   'running-man-nebula': [9, 0, 0],
   'veil-nebula': [92, 5, 12],
+  'ic-63': [7.5, 3, 3.5],
+  'ic-59': [14, 2.5, 1.5],
+  'sh-2-174': [12, -1, 4],
+  'flaming-star-nebula': [50, -13, -8],
+  'sh-2-9': [56, -4, -8],
   'sh-2-277': [33, -21, 5],
   'eagle-nebula': [16, -1, -1],
 }
@@ -90,6 +97,10 @@ const clusterless: Record<string, string> = {
   'spica-nebula': 'Spica lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'sh-2-7': 'Delta Scorpii lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'sh-2-1': 'Pi Scorpii lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  'sh-2-9': 'Sigma Scorpii lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  'ic-63': 'Gamma Cassiopeiae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  'flaming-star-nebula': 'The runaway star AE Aurigae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  'sh-2-174': 'A single hot white dwarf lights this gas. It has no young cluster to shine in X-rays.',
   'abell-35': 'A single hot white dwarf lights this gas. It has no young cluster to shine in X-rays.',
 }
 export const hasCluster = (star: Star) => star.type === 'hii_region' && !(star.id in clusterless)
@@ -100,27 +111,30 @@ export function clusterOffset(star: Star): [number, number] | undefined {
   return north === undefined ? undefined : [north, east!]
 }
 
-async function picture(id: string, kind: 'warm' | 'gas' | 'smoke'): Promise<ImageBitmap> {
+async function download(id: string, kind: 'warm' | 'gas' | 'smoke'): Promise<Blob> {
   const response = await fetch(images[`${path(id)}.${kind}.webp`]!)
   if (!response.ok) throw new Error(`Could not load a nebula picture (${response.status}).`)
-  // Brightnesses are data, so no color profile may change them.
-  return createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  return response.blob()
 }
+
+// Brightnesses are data, so no color profile may change them.
+const decode = (picture: Blob) => createImageBitmap(picture, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
 
 let unpacking: Promise<unknown> = Promise.resolve()
 
 /** Light and, in alpha, dust of every cell, from pictures that hold the slices of the depth side by side. */
 async function gasCells(id: string, size: number): Promise<Uint8Array<ArrayBuffer>> {
-  const [light, dust] = await Promise.all([picture(id, 'gas'), picture(id, 'smoke')])
-  // One nebula after the other: unpacked together, the first would be ready only with the last.
+  const [light, dust] = await Promise.all([download(id, 'gas'), download(id, 'smoke')])
+  // One nebula after the other: unpacked together, the first would be ready only with the last, and all decoded pictures would fill the memory.
   const cells = unpacking.then(() => unpack([[light, [0, 1, 2]], [dust, [3]]], size))
   unpacking = cells.catch(() => {})
   return cells
 }
 
-async function unpack(pictures: readonly (readonly [ImageBitmap, readonly number[]])[], size: number): Promise<Uint8Array<ArrayBuffer>> {
+async function unpack(pictures: readonly (readonly [Blob, readonly number[]])[], size: number): Promise<Uint8Array<ArrayBuffer>> {
   const cells = new Uint8Array(4 * size ** 3)
-  for (const [slices, channels] of pictures) {
+  for (const [picture, channels] of pictures) {
+    const slices = await decode(picture)
     const canvas = document.createElement('canvas')
     canvas.width = slices.width
     canvas.height = size
@@ -147,7 +161,13 @@ export function loadNebulaVolume(id: string): Promise<void> {
   let request = loading.get(id)
   if (!request) {
     const file = files[`${path(id)}.json`]!
-    request = Promise.all([picture(id, 'warm'), gasCells(id, file.gas.size)]).then(([warm, cells]) => { loaded.set(id, { ...file, warm, cells }) })
+    request = Promise.all([download(id, 'warm').then(decode), gasCells(id, file.gas.size)]).then(([warm, cells]) => {
+      loaded.set(id, { ...file, warm, cells })
+      if (loaded.size <= MOST_VOLUMES) return
+      const [oldest] = loaded.keys()
+      loaded.delete(oldest!)
+      loading.delete(oldest!)
+    })
     request.catch(() => loading.delete(id))
     loading.set(id, request)
   }
