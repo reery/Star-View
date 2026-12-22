@@ -168,19 +168,19 @@
       "magnitude_v": 3.61,
       "bayer": null,
       "object": {
-        "x_pc": -39.720055689,
-        "y_pc": 20.25784053,
-        "z_pc": -24.316186414,
-        "vx_kms": -12.884225,
-        "vy_kms": -24.838221,
-        "vz_kms": -18.569467,
+        "x_pc": -39.68538892,
+        "y_pc": 20.240159943,
+        "z_pc": -24.294963795,
+        "vx_kms": -12.879164,
+        "vy_kms": -24.813389,
+        "vz_kms": -18.557046,
         "temperature_k": 11749.0,
         "mass_solar": null,
         "luminosity_solar": 94.40959577591703,
         "radius_solar": 2.345087,
         "metallicity_dex": null,
         "age_gyr": null,
-        "absolute_mag": 0.065229,
+        "absolute_mag": 0.067125,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-13209",
@@ -195,8 +195,8 @@
         "raw_astrometry": {
           "ra_deg": 42.49597183583333,
           "dec_deg": 27.26050722722222,
-          "parallax_mas": 19.69,
-          "parallax_error_mas": 0.19,
+          "parallax_mas": 19.7072,
+          "parallax_error_mas": 0.0883,
           "pm_ra_cosdec_masyr": 66.81,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -116.52,
@@ -204,7 +204,7 @@
           "radial_velocity_kms": 9.06,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 116339982466340736 (all_source_astrometry; corrected by tentative_parallax_bias -0.0590 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "stellar_observations": {
@@ -759,7 +759,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
+      "sha256": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

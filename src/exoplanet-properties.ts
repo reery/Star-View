@@ -2,6 +2,7 @@ import nearby from './data/generated/exoplanet-source.json'
 import earthDefinitions from './data/generated/planet-details.json'
 import type { PlanetSpec } from './planet-properties'
 import { significant } from './format'
+import { AU_METERS } from './luminosity-properties'
 import { scientificPlanetValue } from './planet-value'
 
 interface ArchiveMeasurement {
@@ -30,6 +31,7 @@ export interface ExtrasolarPlanet {
 }
 
 const earth = earthDefinitions.earth
+export const ARCHIVE_EARTH_RADIUS_KM = 6378.1
 // Overrides the shared title tooltip where this label means something specific.
 const define = (specs: PlanetSpec[], definition: string | undefined) => specs.map((spec) => ({ ...spec, definition }))
 
@@ -50,12 +52,22 @@ function measurementSpec(planet: ExtrasolarPlanet, field: string, id: string, la
   }]
 }
 
+/** A short AU value, with the kilometers and any rounded-off digits in its tooltip. */
+function orbitalDistance(spec: PlanetSpec, au: number): PlanetSpec {
+  const prefix = /^[<>] /.exec(spec.value)?.[0] ?? ''
+  const value = `${prefix}${significant(au, au < 0.1 ? 2 : 3)} AU`
+  const millionKm = au * AU_METERS / 1e9
+  const [amount, unit] = millionKm >= 1e6 ? [millionKm / 1e6, 'trillion'] : millionKm >= 1000 ? [millionKm / 1000, 'billion'] : [millionKm, 'million']
+  return { ...spec, value, conversions: [`${prefix}${significant(amount)} ${unit} km`, ...value === spec.value ? [] : [`Listed as ${spec.value}`]] }
+}
+
 export function extrasolarPhysicalSpecs(planet: ExtrasolarPlanet): PlanetSpec[] {
   const minimumMass = planet.massProvenance === 'Msini' || planet.massProvenance === 'M*sin(i)'
   const massLabel = minimumMass ? 'Minimum mass (m sin i)' : planet.massProvenance === 'Msin(i)/sin(i)' ? 'Inclination-corrected mass' : 'Mass'
-  const imaging = planet.discoveryMethod === 'Imaging'
+  // Only a measured temperature of an imaged planet is its own heat; the archive's calculated ones are equilibrium values.
+  const imaging = planet.discoveryMethod === 'Imaging' && !planet.metrics.pl_eqt?.estimated
   return [
-    ...measurementSpec(planet, 'pl_rade', 'radius', 'Radius', 'km', 'Archive radius in Earth radii; converted with the archive Earth equatorial radius reference of 6,378.1 km.', 6378.1, 6378.1),
+    ...measurementSpec(planet, 'pl_rade', 'radius', 'Radius', 'km', 'Archive radius in Earth radii; converted with the archive Earth equatorial radius reference of 6,378.1 km.', ARCHIVE_EARTH_RADIUS_KM, ARCHIVE_EARTH_RADIUS_KM),
     ...define(measurementSpec(planet, 'pl_bmasse', 'mass', massLabel, 'kg', `Mass provenance: ${planet.massProvenance}. ${minimumMass ? 'Radial-velocity minimum mass, not the true mass.' : ''} Converted from Earth masses with the adopted Earth reference.`, earth.massKg, earth.massKg),
       minimumMass ? 'The lowest possible mass. The star’s wobble only gives the true mass if the tilt of the orbit is known, so the real mass can be higher.' : massLabel === 'Mass' ? undefined : 'The true mass, worked out from the minimum mass once the tilt of the orbit was measured.'),
     ...measurementSpec(planet, 'pl_dens', 'mean-density', 'Mean density', 'g/cm³', 'Archive bulk density; composite parameters may come from different studies.', 1, earth.meanDensityKgM3 / 1000),
@@ -69,7 +81,8 @@ export function extrasolarOrbitalSpecs(planet: ExtrasolarPlanet): PlanetSpec[] {
   const imaging = planet.discoveryMethod === 'Imaging'
   const specs: PlanetSpec[] = [
     { id: 'host', label: 'Host', value: planet.hostName, comparison: '', detail: 'Exact reviewed catalog host identity.' },
-    ...define(measurementSpec(planet, 'pl_orbsmax', 'semi-major-axis', imaging ? 'Projected separation' : 'Orbital semi-major axis', 'AU', imaging ? 'Sky-projected separation adopted by the archive for an imaging discovery; not necessarily the orbital semi-major axis.' : 'Approximate orbital size, not an instantaneous host distance.', 1, 1.00000261),
+    ...define(measurementSpec(planet, 'pl_orbsmax', 'semi-major-axis', imaging ? 'Projected separation' : 'Orbital semi-major axis', 'AU', imaging ? 'Sky-projected separation adopted by the archive for an imaging discovery; not necessarily the orbital semi-major axis.' : 'Approximate orbital size, not an instantaneous host distance.', 1, 1.00000261)
+      .map((spec) => orbitalDistance(spec, planet.metrics.pl_orbsmax!.value)),
       imaging ? 'How far apart the planet and its star appear on the sky. The real distance can be larger because we may see the orbit at an angle.' : 'The average size of the orbit: halfway between the planet’s closest and farthest distances from its star.'),
     ...measurementSpec(planet, 'pl_orbper', 'orbital-period', 'Orbital period', 'd', 'One orbit around the host; Earth sidereal orbital period reference: 365.256 days.', 1, 365.256),
     ...measurementSpec(planet, 'pl_orbeccen', 'eccentricity', 'Eccentricity', '', 'Orbital eccentricity; zero may be an assumed circular orbit in the source.'),

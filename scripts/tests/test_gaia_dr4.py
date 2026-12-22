@@ -125,6 +125,45 @@ class GaiaDr4Tests(unittest.TestCase):
         self.assertNotIn("10pc-0061", gaia_dr4.adopted_velocities())
         self.assertEqual(catalog_row("nearest-100", "10pc-0061")["radial_velocity_kms"], "-24.0")
 
+    def bulk_row(self, wanted, needs_velocity=False):
+        """A shipped row that the bulk refresh changed, its table entry and its previous values."""
+        catalog = ROOT / "src/data/catalogs/naked-eye-stars"
+        provenance = json.loads((catalog / "provenance.json").read_text())["objects"]
+        with (catalog / "stars.csv").open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                item, entry = gaia_dr4.bulk().get(row["id"]), provenance.get(row["id"], {}).get("gaiaDr4Bulk")
+                if item and entry and wanted(item) and (row["vx_kms"] or not needs_velocity):
+                    return row, item, entry["previousValues"]
+        self.fail("no bulk row")
+
+    def test_bulk_refresh_moves_the_star_along_its_direction(self):
+        after, item, previous = self.bulk_row(lambda item: item["parallax_mas"] and item["pm_dec_masyr"], needs_velocity=True)
+        distance = math.hypot(*(float(after[key]) for key in ("x_pc", "y_pc", "z_pc")))
+        self.assertAlmostEqual(distance, 1000 / float(item["parallax_mas"]), places=3)
+        self.assertLessEqual(abs(distance / previous["distance_pc"] - 1), 0.0501)
+        # The space velocity is the one the shown astrometry gives.
+        radial, east, north = gaia_dr4.equatorial_axes(after)
+        scale = gaia_dr4.KMS_PER_MASYR_KPC * distance / 1000
+        for index, key in enumerate(("vx_kms", "vy_kms", "vz_kms")):
+            expected = (float(after["radial_velocity_kms"]) * radial[index] + scale * float(after["pm_ra_cosdec_masyr"]) * east[index]
+                        + scale * float(after["pm_dec_masyr"]) * north[index])
+            self.assertAlmostEqual(float(after[key]), expected, places=2)
+        self.assertEqual(previous["parallax_mas"], item["replaced_parallax_mas"])
+
+    def test_bulk_refresh_is_idempotent_and_rejects_drift(self):
+        after, item, _ = self.bulk_row(lambda item: item["parallax_mas"])
+        again = dict(after)
+        gaia_dr4.adopt_bulk(again)
+        self.assertEqual(again, after)
+        with self.assertRaisesRegex(ValueError, "drifted"):
+            gaia_dr4.adopt_bulk({**after, "parallax_mas": "1"})
+
+    def test_bulk_refresh_leaves_reviewed_values_alone(self):
+        selected = {identifier for identifier, item in gaia_dr4.bulk().items() if item["parallax_mas"]}
+        self.assertFalse(selected & gaia_dr4.adopted()[0].keys())
+        self.assertFalse(selected & gaia_dr4.nearby_distances().keys())
+        self.assertNotIn("cns5-5660", gaia_dr4.bulk())  # Fomalhaut B: reviewed common motion
+
 
 if __name__ == "__main__":
     unittest.main()

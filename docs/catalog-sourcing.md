@@ -1,5 +1,28 @@
 # Offline Catalog Sourcing
 
+## Gaia DR4 bulk refresh (2026-12-22)
+
+9,050 parallaxes, 8,230 proper motions and 4,599 radial velocities of 9,887 stars now come from Gaia DR4. They cover the nearest-1000, nearest-5000, naked-eye and Western catalogs;
+nearest-100 stars that appear there changed too. `gaia-dr4/bulk-refresh.py` compares every star with DR4 (report `bulk-refresh-20261222.json`), and `--adopt`
+writes `adopted-bulk-20261222.csv` with the new and the replaced values. `adopt_bulk` in `scripts/catalog_sources/gaia_dr4.py` applies it after all reviewed values.
+
+- **Adopted.** A clean DR4 solution (RUWE below 1.4 or a significant orbit solution, signal-to-noise of at least 5) that is more precise than the current value. Parallaxes
+  are corrected by `tentative_parallax_bias` and may move the shown distance by at most 5%; proper motions may change by at most 1 mas/yr. Parallax errors
+  shrink to a median third and distances move by a median 0.2%.
+- **Differences over 3 sigma** within those limits are adopted too: the formal errors of both releases are too small, and the values barely differ.
+- **What follows.** The star moves along its direction; velocity and absolute magnitude follow. Bailer-Jones distances of these stars become the inverse
+  DR4 parallax. Luminosity, radius, mass and age stay, as in the earlier adoptions below 5%.
+- **Reviewed values stay.** Held are literature bundles, group and reviewed distances, members of a reviewed common motion (Fomalhaut B and C), stars
+  an earlier DR4 review held, and the hand-authored distant stars. The reasons and star IDs are in `adopted-bulk-20261222.json`.
+- **System distances.** Bulk parallaxes rank as clean Gaia values, below reviewed distances.
+- **Radial velocities (4,599).** Stars up to 6,500 K: 4,505 replace a value they agree with within 3 sigma, and 94 fill a blank with an error of at most 2 km/s. Both criteria of
+  2026-12-05 apply: a renormalised goodness of fit below 4, when given (287 fail), and no companion within 1.8″ less than 3 mag fainter (119 fail). Hotter stars keep their values,
+  because DR4 and DR3 scatter by 2.8 km/s for them.
+- **Larger distance changes: reviewed, not adopted.** 563 parallaxes would move the shown distance by over 5%. `bulk-refresh.py --review-large-changes` writes a verdict for each to
+  `large-changes-20261222.json`: 453 recommended (150 orbit or acceleration solutions, 88 where DR3 was disturbed, 210 clean in both releases, 5 without a DR3 fit quality) and 110 held
+  (32 contradict Hipparcos and move away from it, 29 large stars whose photocentre moves, 20 yellow supergiants, 12 reviewed, 8 where two clean releases disagree, 9 held earlier or hand-authored).
+  Hipparcos is too imprecise to decide most cases: before any hold, DR4 is closer to it than the current value for 291 of 526 stars.
+
 ## Component fill uses the spectroscopy consensus (2026-12-22)
 
 The component fill took a plain median of SIMBAD's spectroscopic measurements. It now drops papers whose temperature contradicts the star's class by more than

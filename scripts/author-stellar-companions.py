@@ -270,7 +270,7 @@ def apply_system_light(definitions, pool, audit):
 def apply_system_distances(definitions, pool, catalog_ids, audit):
     """Independent parallaxes of bound stars scatter them along the line of sight: 128 Car C sat 341,000 AU behind A,
     19" away. Members are placed best first: own astrometry before shared approximations; a reviewed distance, then a
-    clean Gaia DR3 parallax (RUWE <= CLEAN_RUWE), then another measured one, then a perturbed Gaia DR3 parallax; within
+    clean Gaia parallax (DR4 bulk refresh, or DR3 with RUWE <= CLEAN_RUWE), then another measured one, then a perturbed Gaia DR3 parallax; within
     each, the most precise, in component order. Each later member is judged against the placed member nearest to it on
     the sky; if its own distance puts it more than SYSTEM_DISTANCE_PLAUSIBLE projected separations in front of or behind
     that member, it moves to that member's distance along its own direction (AT Mic C joins AT Mic B, not AU Mic 1.3
@@ -293,6 +293,12 @@ def apply_system_distances(definitions, pool, catalog_ids, audit):
         methods = set(re.findall(r"; ([^;]+) distance; absolute V", star["notes"]))
         reviewed = bool(REVIEWED_ASTROMETRY.search(raw.get("astrometry_ref") or "") or methods - DEFAULT_DISTANCES or "Parallax: reviewed" in star["notes"])
         parallax, error = raw.get("parallax_mas"), raw.get("parallax_error_mas")
+        # The bulk refresh names Gaia DR4 for clean but not individually reviewed values.
+        bulk = gaia_dr4.bulk().get(star["id"])
+        if bulk and bulk["parallax_mas"] and parallax == float(bulk["parallax_mas"]):
+            return (False, 1, error / parallax)
+        if bulk and not bulk["parallax_mas"]:
+            reviewed = bool(REVIEWED_ASTROMETRY.search(re.sub(r"proper motion Gaia DR4 \d+", "", raw["astrometry_ref"])) or methods - DEFAULT_DISTANCES or "Parallax: reviewed" in star["notes"])
         # RUWE describes the star's parallax only when that parallax is its Gaia DR3 one, possibly zero-point corrected (CNS5).
         ruwe = next((gaia[name[9:]][1] for name in star["designations"] if name.startswith("Gaia DR3 ") and name[9:] in gaia
                      and parallax and abs(parallax - gaia[name[9:]][0]) <= 0.1), None)
@@ -621,7 +627,7 @@ def build():
                         "hipparcos1997": {},
                         "gaiaDr4": {item["dr4SourceId"]: (item["parallaxMas"], item["parallaxErrorMas"]) for item in gaia_dr4.adopted()[1].values()}}
     gaia_dr4_dates = {item["dr4SourceId"]: item["decidedOn"] for item in gaia_dr4.adopted()[1].values()}
-    inputs += gaia_dr4.ADOPTED
+    inputs += (*gaia_dr4.ADOPTED, gaia_dr4.BULK)
     for row in frozen["hipparcos"]:
         kind = {"I/239": "hipparcos1997", "I/311": "hipparcos2007"}[row["catalog"]]
         if row["Plx"] and reviewed_sources[kind].setdefault(row["HIP"], (row["Plx"], row["e_Plx"])) != (row["Plx"], row["e_Plx"]):

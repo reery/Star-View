@@ -168,19 +168,19 @@
       "magnitude_v": 4.22,
       "bayer": "δ2",
       "object": {
-        "x_pc": 89.881613759,
-        "y_pc": 210.986586835,
-        "z_pc": 62.834887495,
-        "vx_kms": -9.687383,
-        "vy_kms": -24.872642,
-        "vz_kms": 0.685518,
+        "x_pc": 93.363985051,
+        "y_pc": 219.161046575,
+        "z_pc": 65.269361012,
+        "vx_kms": -9.688532,
+        "vy_kms": -24.957966,
+        "vz_kms": 0.973661,
         "temperature_k": 3472.0,
         "mass_solar": null,
         "luminosity_solar": 9874.816438056616,
         "radius_solar": 274.636166,
         "metallicity_dex": -0.04,
         "age_gyr": null,
-        "absolute_mag": -2.580933,
+        "absolute_mag": -2.663476,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-92791",
@@ -188,15 +188,15 @@
         "constellation": "Lyra",
         "spectral_type": "M4II",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 92791; Stellarium Lyr). SIMBAD identity * del02 Lyr; SIMBAD compiled Johnson V=4.3; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2024A&A...690A.226N).",
+        "notes": "Western constellation line-figure star (HIP 92791; Stellarium Lyr). SIMBAD identity * del02 Lyr; SIMBAD compiled Johnson V=4.3; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2024A&A...690A.226N).",
         "designations": [
           "HIP 92791"
         ],
         "raw_astrometry": {
           "ra_deg": 283.6261778687371,
           "dec_deg": 36.89861990961611,
-          "parallax_mas": 4.2352,
-          "parallax_error_mas": 0.2951,
+          "parallax_mas": 4.0486,
+          "parallax_error_mas": 0.0799,
           "pm_ra_cosdec_masyr": -6.598,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 1.953,
@@ -204,7 +204,7 @@
           "radial_velocity_kms": -25.55,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2093931938472201600 (all_source_astrometry; corrected by tentative_parallax_bias -0.0493 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -217,19 +217,19 @@
       "magnitude_v": 3.25,
       "bayer": "γ",
       "object": {
-        "x_pc": 88.659209259,
-        "y_pc": 176.420035314,
-        "z_pc": 44.900145403,
-        "vx_kms": -14.261307,
-        "vy_kms": -27.694401,
-        "vz_kms": -3.726362,
+        "x_pc": 84.265875593,
+        "y_pc": 167.677885605,
+        "z_pc": 42.675206538,
+        "vx_kms": -14.231562,
+        "vy_kms": -27.669092,
+        "vz_kms": -3.884539,
         "temperature_k": 8720.0,
         "mass_solar": null,
         "luminosity_solar": 1676.4895332868714,
         "radius_solar": 17.939903,
         "metallicity_dex": 0.17,
         "age_gyr": null,
-        "absolute_mag": -3.281973,
+        "absolute_mag": -3.171612,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-93194",
@@ -237,15 +237,15 @@
         "constellation": "Lyra",
         "spectral_type": "B9.5II-III",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 93194; Stellarium Lyr). SIMBAD identity * gam Lyr; SIMBAD compiled Johnson V=3.25; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P).",
+        "notes": "Western constellation line-figure star (HIP 93194; Stellarium Lyr). SIMBAD identity * gam Lyr; SIMBAD compiled Johnson V=3.25; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P).",
         "designations": [
           "HIP 93194"
         ],
         "raw_astrometry": {
           "ra_deg": 284.73592734438125,
           "dec_deg": 32.68955574065722,
-          "parallax_mas": 4.9656,
-          "parallax_error_mas": 0.2366,
+          "parallax_mas": 5.1961,
+          "parallax_error_mas": 0.0496,
           "pm_ra_cosdec_masyr": -2.98,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 1.689,
@@ -253,7 +253,7 @@
           "radial_velocity_kms": -31.2,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 2043823929421342848 (all_source_astrometry; corrected by tentative_parallax_bias -0.0494 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -808,7 +808,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
+      "sha256": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

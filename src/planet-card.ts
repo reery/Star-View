@@ -5,7 +5,8 @@ import { attachPopoverTooltip } from './popover-tooltips'
 import { isExtrasolarPlanet, isSmallBody, planetApparentMagnitudeRange, planetAtmosphereSpecs, planetPhysicalSpecs, specDefinitions, type PlanetDescription, type PlanetSpec } from './planet-properties'
 import { smallBodyMedia } from './small-body-media'
 import { magnitudeNumber, NAKED_EYE_MAGNITUDE } from './magnitude-card'
-import { extrasolarOrbitalSpecs } from './exoplanet-properties'
+import { renderExoplanetSpecs } from './exoplanet-card'
+import type { Star } from './catalog-model'
 import index from './data/generated/startup-index.json'
 import { disposePlanetGlobe, planetGlobeCreditLine, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand } from './planet-globe'
 import { renderBandButtons, type GlobeBand } from './globe-bands'
@@ -57,7 +58,8 @@ const specIcons: Readonly<Record<string, IconNode>> = {
   'phase-cycle': Sun,
 }
 
-function specTooltipLines(spec: PlanetSpec): string[] | undefined {
+function specTooltipLines(spec: PlanetSpec): readonly string[] | undefined {
+  if (spec.conversions) return spec.conversions
   if (spec.temperatureK) {
     const digits = spec.temperatureK.length > 1 ? 0 : 1
     const format = (temperature: number) => temperature.toLocaleString('en-US', { maximumFractionDigits: digits })
@@ -75,6 +77,14 @@ function specTooltipLines(spec: PlanetSpec): string[] | undefined {
   return undefined
 }
 
+function sourceLink(url: string): HTMLAnchorElement {
+  const link = document.createElement('a')
+  link.href = url
+  link.target = '_blank'
+  link.rel = 'noreferrer'
+  return link
+}
+
 function specRow(spec: PlanetSpec, showComparison = true): HTMLDivElement {
   const row = document.createElement('div')
   row.dataset.planetSpec = spec.id
@@ -84,8 +94,8 @@ function specRow(spec: PlanetSpec, showComparison = true): HTMLDivElement {
   const lines = specTooltipLines(spec)
   if (lines) {
     value.classList.add('mass-metric-copy')
-    const button = document.createElement('button')
-    button.type = 'button'
+    const button = spec.sourceUrl ? sourceLink(spec.sourceUrl) : document.createElement('button')
+    if (button instanceof HTMLButtonElement) button.type = 'button'
     button.className = 'mass-metric-help'
     button.textContent = spec.value
     button.setAttribute('aria-label', `${spec.label}: ${spec.value}. ${spec.detail}`)
@@ -102,10 +112,7 @@ function specRow(spec: PlanetSpec, showComparison = true): HTMLDivElement {
     value.append(button, tooltip)
   } else {
     if (spec.sourceUrl) {
-      const link = document.createElement('a')
-      link.href = spec.sourceUrl
-      link.target = '_blank'
-      link.rel = 'noreferrer'
+      const link = sourceLink(spec.sourceUrl)
       link.textContent = spec.value
       value.append(link)
     } else value.append(spec.value)
@@ -263,7 +270,7 @@ export function releasePlanetCardGlobes(card: HTMLElement): void {
   globe.replaceWith(fresh)
 }
 
-export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): void {
+export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription, hostStar?: Star): void {
   sections.set(card, { planet, info: false, moons: false })
   const extrasolar = isExtrasolarPlanet(planet)
   card.dataset.planetId = planet.id
@@ -323,13 +330,21 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
   const info = card.querySelector<HTMLElement>('#planet-info')!
   info.replaceChildren()
   infoToggle.disabled = extrasolar || !infoIds.has(planet.id)
+  card.querySelector<HTMLElement>('.planet-specs-pinned')!.hidden = extrasolar
+  card.querySelector<HTMLElement>('#planet-physical-section')!.hidden = extrasolar
+  const exoplanetSpecs = card.querySelector<HTMLElement>('#exoplanet-specs')!
+  exoplanetSpecs.hidden = !extrasolar
+  exoplanetSpecs.replaceChildren()
+  const atmosphereSection = card.querySelector<HTMLDetailsElement>('#planet-atmosphere-section')!
+  atmosphereSection.hidden = extrasolar || isSmallBody(planet)
+  if (extrasolar) {
+    renderExoplanetSpecs(exoplanetSpecs, planet, hostStar, specRow)
+    return
+  }
   const physical = card.querySelector<HTMLElement>('#planet-physical-specs')!
   const physicalSpecs = planetPhysicalSpecs(planet)
   const statsToggle = card.querySelector<HTMLButtonElement>('#planet-stats-toggle')!
-  statsToggle.hidden = extrasolar
-  physical.classList.toggle('planet-facts-grid', !extrasolar)
   const physicalHeading = card.querySelector<HTMLElement>('#planet-physical-heading')!
-  physicalHeading.textContent = extrasolar ? 'Physical characteristics' : 'Key facts'
   const primarySpecs = primarySpecIds.flatMap((id) => physicalSpecs.filter((spec) => spec.id === id))
   const secondarySpecs = physicalSpecs.filter((spec) => !primarySpecIds.includes(spec.id))
   const showStats = (secondary: boolean) => {
@@ -345,20 +360,11 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
     showStats(statsToggle.getAttribute('aria-pressed') !== 'true')
     card.querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
   }
-  if (extrasolar) {
-    delete physical.dataset.statsPage
-    physical.removeAttribute('aria-label')
-    physical.replaceChildren(...physicalSpecs.map((spec) => specRow(spec)))
-  } else showStats(false)
-  const orbit = card.querySelector<HTMLElement>('#planet-orbit-specs')!
-  orbit.replaceChildren(...(extrasolar ? extrasolarOrbitalSpecs(planet).map((spec) => specRow(spec)) : []))
-  card.querySelector<HTMLElement>('#planet-orbit-section')!.hidden = !extrasolar
+  showStats(false)
   const atmosphere = card.querySelector<HTMLElement>('#planet-atmosphere-specs')!
-  const atmosphereSection = card.querySelector<HTMLDetailsElement>('#planet-atmosphere-section')!
-  atmosphereSection.hidden = extrasolar || isSmallBody(planet)
   atmosphereSection.open = true
   atmosphere.replaceChildren()
-  if (extrasolar || isSmallBody(planet)) return
+  if (isSmallBody(planet)) return
   atmosphere.replaceChildren(...planetAtmosphereSpecs(planet).map((spec) => {
     const row = specRow(spec, false)
     const comparison = earthComparison(spec)

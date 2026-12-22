@@ -418,6 +418,16 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "65287458566524928",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "7.3852",
+          "parallax_error_mas": "0.0724",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 134.37145999072953
+        }
       }
     },
     "hip-17499": {
@@ -635,7 +645,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "66798496781121792",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "7.3053",
+          "parallax_error_mas": "0.0839",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 136.17565999023606
+        }
+      }
     },
     "hip-17573": {
       "group": "Pleiades",
@@ -1511,7 +1531,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "48026706558487040",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "22.3654",
+          "parallax_error_mas": "0.1721",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 44.65032599686593
+        }
+      }
     },
     "hip-20205": {
       "group": "Hyades",
@@ -1871,7 +1901,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "145674574739951872",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "20.9119",
+          "parallax_error_mas": "0.1571",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 47.76112699708412
+        }
+      }
     },
     "hip-21589": {
       "group": "Hyades",
@@ -2054,7 +2094,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "145727729255780736",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "21.7486",
+          "parallax_error_mas": "0.1673",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 45.90823699679032
+        }
+      }
     },
     "hip-61394": {
       "group": "Coma Star Cluster",
@@ -2334,7 +2384,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "4002093686540184960",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "13.0861",
+          "parallax_error_mas": "0.1164",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 76.24782999947273
+        }
+      }
     },
     "hip-62763": {
       "group": "Coma Star Cluster",
@@ -2444,7 +2504,17 @@
           "lowerGyr": 0.37,
           "upperGyr": 0.43
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "3961912034103154944",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "11.8467",
+          "parallax_error_mas": "0.0993",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 84.36413999922604
+        }
+      }
     },
     "hip-60697": {
       "group": "Coma Star Cluster",
@@ -2528,7 +2598,17 @@
           "sourceId": "4009103588563247104",
           "qualityFlags": "00"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "4009103588563247104",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "11.2826",
+          "parallax_error_mas": "0.1085",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 88.19741999975263
+        }
+      }
     },
     "hip-52419": {
       "group": "Southern Pleiades",
@@ -2738,6 +2818,16 @@
           }
         },
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields."
+      },
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "5239823134370969088",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "6.7516",
+          "parallax_error_mas": "0.0843",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 148.22095000074816
+        }
       }
     },
     "hip-52736": {
@@ -2772,7 +2862,17 @@
           "reference": "Pecaut-Mamajek 2022.04.16",
           "spectralType": "B4V"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "5239835710037143296",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "6.6468",
+          "parallax_error_mas": "0.0739",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 150.41403000031474
+        }
+      }
     },
     "hip-52701": {
       "group": "Southern Pleiades",
@@ -3368,7 +3468,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "5318543425255007872",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "6.4949",
+          "parallax_error_mas": "0.0534",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 153.50978000463869
+        }
+      }
     },
     "hip-42556": {
       "group": "Beehive Cluster",
@@ -3548,7 +3658,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "661297080936069632",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "5.4106",
+          "parallax_error_mas": "0.0293",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 183.36322000038797
+        }
+      }
     },
     "hip-42516": {
       "group": "Beehive Cluster",
@@ -3626,7 +3746,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "661324431287688448",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "5.4219",
+          "parallax_error_mas": "0.0239",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 183.12871000074742
+        }
+      }
     },
     "hip-42133": {
       "group": "Beehive Cluster",
@@ -3728,7 +3858,17 @@
           "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
           "scope": "catalogued stellar object"
         }
-      ]
+      ],
+      "gaiaDr4Bulk": {
+        "dr4SourceId": "662794169095142912",
+        "decidedOn": "2026-12-22",
+        "previousValues": {
+          "parallax_mas": "5.3538",
+          "parallax_error_mas": "0.0258",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "distance_pc": 185.517360000307
+        }
+      }
     },
     "hip-42497": {
       "group": "Beehive Cluster",

@@ -38,6 +38,8 @@ def adopt_shared_object(row, provenance=None):
         gaia_dr4.adopt_parallax(row, provenance, match[1]["values"] if match else {})
     if row.get("radial_velocity_kms"):
         gaia_dr4.adopt_radial_velocity(row, provenance)
+    if row.get("ra_deg"):
+        gaia_dr4.adopt_bulk(row, provenance)
 
 
 def adopt_review(row, provenance, key, review):

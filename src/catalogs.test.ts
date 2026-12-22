@@ -56,7 +56,7 @@ describe('catalog packages and display settings', () => {
       vx_kms: null,
       vy_kms: null,
       vz_kms: null,
-      raw_astrometry: { pm_ra_cosdec_masyr: 1012.444720371, pm_dec_masyr: -554.030838673, radial_velocity_kms: null },
+      raw_astrometry: { pm_ra_cosdec_masyr: 1012.798, pm_dec_masyr: -553.7797, radial_velocity_kms: null },
     })
     expect(catalogCoverage(large)).toMatchObject({ rawAstrometry: 100 })
   })
@@ -104,7 +104,7 @@ describe('catalog packages and display settings', () => {
     expect(provenance.reviewedAdditionIds).toHaveLength(97)
     expect(nearest1000.find((star) => star.id === 'cns5-3517')?.name).toBe('Arcturus')
     expect(nearest1000.find((star) => star.id === 'cns5-1415')).toMatchObject({
-      raw_astrometry: { radial_velocity_kms: 106.061874, radial_velocity_error_kms: 0.1704749, radial_velocity_ref: 'Gaia DR3' },
+      raw_astrometry: { radial_velocity_kms: 106.304, radial_velocity_error_kms: 0.149, radial_velocity_ref: 'Gaia DR4 3340477717172813568 (gaia_source radial_velocity)' },
     })
     expect(provenance.objects.find((object: { id: string }) => object.id === 'cns5-1415')?.radialVelocity).toMatchObject({
       status: 'gaia-dr3-fallback',
@@ -383,7 +383,7 @@ describe('catalog packages and display settings', () => {
       radial_velocity_ref: 'arXiv:1207.6212:Table 3',
     })
     expect(displayMotionForStar(primary, 'solar')?.mode).toBe('full')
-    expect(Math.hypot(primary.vx_kms!, primary.vy_kms!, primary.vz_kms!)).toBeCloseTo(35.031, 3)
+    expect(Math.hypot(primary.vx_kms!, primary.vy_kms!, primary.vz_kms!)).toBeCloseTo(35.0226, 3)
     const object = JSON.parse(nearest1000Provenance).objects.find((item: any) => item.id === primary.id)
     expect(object.radialVelocity).toMatchObject({
       status: 'reviewed-literature-override',
@@ -391,7 +391,7 @@ describe('catalog packages and display settings', () => {
     })
     expect(primary.notes).toContain('Includes component orbital motion, not a binary systemic velocity')
     expect(primary.notes).toContain('0.117 km/s is observation scatter, not a formal uncertainty')
-    expect(secondary.raw_astrometry?.radial_velocity_kms).toBe(10.446348190307617)
+    expect(secondary.raw_astrometry?.radial_velocity_kms).toBe(10.48)
   })
 
   it('keeps abundance types through payload loading and overlay supplementation', () => {

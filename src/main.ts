@@ -1886,7 +1886,10 @@ async function selectSystemPlanet(planetId: string): Promise<void> {
     closePlanetCard()
     return
   }
-  planetCard.renderPlanetCard(card, description)
+  // A host can be selected under another catalog's ID, or be another component of the selected system.
+  const hostStar = 'hostStarId' in description && description.hostStarId !== 'sun'
+    ? starById(hostId && planetHostId(hostId) === description.hostStarId ? hostId : description.hostStarId) : undefined
+  planetCard.renderPlanetCard(card, description, hostStar)
   showPlanetSection('specs')
   element('planet-specs-toggle').focus({ preventScroll: true })
 }

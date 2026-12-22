@@ -19706,20 +19706,6 @@
       ]
     },
     {
-      "id": "spectroscopic-hip-69122",
-      "name": "V883 Cen",
-      "components": [
-        {
-          "starId": "hip-69122",
-          "label": "A"
-        },
-        {
-          "starId": "hip-69122-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "spectroscopic-hip-99848",
       "name": "Omicron2 Cyg",
       "components": [
@@ -19743,6 +19729,20 @@
         },
         {
           "starId": "hip-105017-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "spectroscopic-hip-69122",
+      "name": "V883 Cen",
+      "components": [
+        {
+          "starId": "hip-69122",
+          "label": "A"
+        },
+        {
+          "starId": "hip-69122-component-b",
           "label": "B"
         }
       ]
@@ -19804,6 +19804,20 @@
       ]
     },
     {
+      "id": "spectroscopic-hip-92133",
+      "name": "HD 174237",
+      "components": [
+        {
+          "starId": "hip-92133",
+          "label": "A"
+        },
+        {
+          "starId": "hip-92133-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "spectroscopic-hip-99675",
       "name": "31 Cyg",
       "components": [
@@ -19827,20 +19841,6 @@
         },
         {
           "starId": "hip-17587-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
-      "id": "spectroscopic-hip-92133",
-      "name": "HD 174237",
-      "components": [
-        {
-          "starId": "hip-92133",
-          "label": "A"
-        },
-        {
-          "starId": "hip-92133-component-b",
           "label": "B"
         }
       ]
@@ -20252,20 +20252,6 @@
       ]
     },
     {
-      "id": "spectroscopic-hip-64094",
-      "name": "Theta Mus",
-      "components": [
-        {
-          "starId": "hip-64094",
-          "label": "A"
-        },
-        {
-          "starId": "hip-64094-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "spectroscopic-hip-52308",
       "name": "HD 92740",
       "components": [
@@ -20275,6 +20261,20 @@
         },
         {
           "starId": "hip-52308-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "spectroscopic-hip-64094",
+      "name": "Theta Mus",
+      "components": [
+        {
+          "starId": "hip-64094",
+          "label": "A"
+        },
+        {
+          "starId": "hip-64094-component-b",
           "label": "B"
         }
       ]

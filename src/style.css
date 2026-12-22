@@ -1687,6 +1687,58 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .planet-ratio-range { position: absolute; top: 3px; border-top: var(--mass-metric-divider); }
 .planet-ratio-endpoint { position: absolute; top: -1px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
 .planet-ratio-endpoint.is-high { background: var(--muted); }
+.exoplanet-metric + .exoplanet-metric { margin-top: 10px; padding-top: 7px; border-top: var(--mass-metric-divider); }
+#exoplanet-specs .is-estimated :is(dd, dd a) { color: var(--muted); }
+.exoplanet-scale { position: relative; height: var(--stat-bar-height); margin: 9px 7px 24px; background: #ffffff24; border-radius: var(--stat-bar-radius); font-size: 12px; line-height: 1.2; }
+.exoplanet-scale.is-staggered { margin-bottom: 39px; }
+.exoplanet-scale.is-light { background: linear-gradient(90deg, #e0553f, #e7a05b88 38%, #ffffff30 60%, #6f9fd088); }
+.exoplanet-scale.is-classes { background: linear-gradient(90deg, #ffffff10, #ffffff1c); }
+.exoplanet-scale > span { position: absolute; }
+.exoplanet-scale-tick { top: -2px; width: 1px; height: calc(var(--stat-bar-height) + 4px); background: var(--stat-bar-reference); }
+.exoplanet-scale-tick > span, .exoplanet-scale-class > span { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); color: var(--muted); white-space: nowrap; }
+.is-staggered > .exoplanet-scale-tick:nth-child(even of .exoplanet-scale-tick) { height: 24px; }
+.is-staggered > .exoplanet-scale-tick:nth-child(even of .exoplanet-scale-tick) > span { top: 27px; }
+.exoplanet-scale-zone { top: -4px; height: calc(var(--stat-bar-height) + 8px); background: #8cbd9b38; border: 1px solid #8cbd9b90; border-radius: 3px; }
+.exoplanet-scale-class { top: 0; height: 100%; background: #ffffff38; border-radius: inherit; }
+.exoplanet-scale-class > span { top: 11px; }
+.exoplanet-scale-minimum { top: 0; height: 100%; background: linear-gradient(90deg, var(--accent), transparent 60%); }
+.exoplanet-scale-dot { top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--accent-strong); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--accent); }
+.exoplanet-scale-dot.is-estimated { background: var(--panel); box-shadow: 0 0 0 1.5px var(--muted); }
+.exoplanet-note { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.exoplanet-note.is-zone { color: #8cbd9b; }
+.exoplanet-sizes { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: space-evenly; row-gap: 8px; container-type: inline-size; margin: 6px 0 2px; padding: 12px 0 8px; background: #000; border-radius: 8px; }
+.exoplanet-sizes > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; justify-items: center; color: var(--muted); font-size: 12px; line-height: 1.2; text-align: center; }
+.exoplanet-sizes img { display: block; height: auto; }
+.exoplanet-sizes > div > :first-child { align-self: center; }
+.exoplanet-sphere { display: block; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--planet-color) 70%, #fff), var(--planet-color) 45%, #494441 82%, #242221); }
+.exoplanet-sphere.is-estimated { outline: 1px dashed var(--muted); outline-offset: 2px; }
+.exoplanet-sizes > div:has(.exoplanet-sphere) { color: var(--ink); font-weight: 600; }
+.exoplanet-orbit-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 14px; }
+.exoplanet-orbit-layout.is-text { grid-template-columns: minmax(0, 1fr); }
+.exoplanet-orbit-layout .properties + .properties { margin-top: 8px; padding-top: 5px; border-top: var(--mass-metric-divider); }
+.exoplanet-orbit-layout .properties > div { grid-template-columns: auto minmax(0, 1fr); }
+.exoplanet-orbit-layout .properties > .exoplanet-period { display: block; }
+.exoplanet-period dd { margin-top: 4px; color: var(--accent-strong); font-size: 24px; font-weight: 700; text-align: left; }
+.exoplanet-period dd a { text-decoration-thickness: 1px; }
+.exoplanet-orbit, .exoplanet-signal { display: block; width: 100%; height: auto; }
+:is(.exoplanet-orbit, .exoplanet-signal) text { fill: var(--muted); font-size: 12px; }
+.exoplanet-orbit-path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.exoplanet-orbit-path.is-assumed { stroke-dasharray: 3 3; }
+.exoplanet-orbit-planet { fill: var(--accent-strong); stroke: var(--panel); stroke-width: 1.5; }
+.exoplanet-bracket { fill: none; stroke: var(--muted); }
+.exoplanet-signal { margin-top: 6px; }
+.exoplanet-signal-guide { fill: none; stroke: var(--line); stroke-dasharray: 4 4; }
+.exoplanet-signal-curve { fill: none; stroke: var(--accent); stroke-width: 2; }
+.exoplanet-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; gap: 8px; margin-top: 10px; }
+.exoplanet-details-grid > .exoplanet-details { margin: 0; }
+.exoplanet-details > summary > svg { margin-left: auto; }
+.exoplanet-details[open] > summary > svg { transform: rotate(180deg); }
+.exoplanet-details > div { padding: 8px 12px 10px; }
+@container (max-width: 340px) {
+  .exoplanet-orbit-layout:not(.is-text) { grid-template-columns: minmax(0, 1fr) 152px; gap: 10px; }
+  .is-light > .exoplanet-scale-tick:nth-child(1 of .exoplanet-scale-tick) { display: none; }
+  .is-light > .exoplanet-scale-tick:nth-child(3 of .exoplanet-scale-tick) > span { transform: translateX(-20%); }
+}
 .planet-magnitude-comparison { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.2; font-weight: 400; --magnitude-visible-color: var(--accent-strong); }
 .planet-magnitude-track { display: block; }
 .planet-magnitude-limit { height: 12px; transform: translateX(-50%); opacity: 0.65; }

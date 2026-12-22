@@ -7180,6 +7180,11 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hip-106474": {
+      "value_solar": 6.0,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
+    },
     "hip-106481": {
       "value_solar": 2.09,
       "source": "allende-prieto-1999"
@@ -15124,6 +15129,11 @@
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
+    "hip-42923": {
+      "value_solar": 9.1,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
+    },
     "hip-42928": {
       "value_solar": 1.94,
       "source": "allende-prieto-1999"
@@ -22815,6 +22825,11 @@
     "hip-91347": {
       "value_solar": 2.09,
       "source": "allende-prieto-1999"
+    },
+    "hip-91373": {
+      "value_solar": 2.29,
+      "source": "hohle-2010",
+      "fills_blank": true
     },
     "hip-91438": {
       "value_solar": 0.93,

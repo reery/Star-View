@@ -15,19 +15,19 @@
       "magnitude_v": 5.53,
       "bayer": "μ",
       "object": {
-        "x_pc": 26.121685339,
-        "y_pc": -113.421427155,
-        "z_pc": -84.049622368,
-        "vx_kms": -21.774446,
-        "vy_kms": -13.564195,
-        "vz_kms": -8.977298,
+        "x_pc": 26.549551279,
+        "y_pc": -115.279238584,
+        "z_pc": -85.426331804,
+        "vx_kms": -22.166899,
+        "vy_kms": -13.630957,
+        "vz_kms": -9.009175,
         "temperature_k": 12550.0,
         "mass_solar": null,
         "luminosity_solar": 196.3112652613369,
         "radius_solar": 3.0991182,
         "metallicity_dex": null,
         "age_gyr": null,
-        "absolute_mag": -0.274253,
+        "absolute_mag": -0.309533,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-21949",
@@ -35,15 +35,15 @@
         "constellation": "Mensa",
         "spectral_type": "B8II/III(pSi)",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 21949; Stellarium Men). SIMBAD identity * mu. Men; SIMBAD compiled Johnson V=5.511; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 21949; Stellarium Men). SIMBAD identity * mu. Men; SIMBAD compiled Johnson V=5.511; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar.",
         "designations": [
           "HIP 21949"
         ],
         "raw_astrometry": {
           "ra_deg": 70.76651768172,
           "dec_deg": -70.93102624174,
-          "parallax_mas": 6.9699,
-          "parallax_error_mas": 0.0631,
+          "parallax_mas": 6.8532,
+          "parallax_error_mas": 0.0146,
           "pm_ra_cosdec_masyr": 9.821,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 34.453,
@@ -51,7 +51,7 @@
           "radial_velocity_kms": 12.01,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 4654833539071572736 (all_source_astrometry; corrected by tentative_parallax_bias -0.0570 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -867,7 +867,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
+      "sha256": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

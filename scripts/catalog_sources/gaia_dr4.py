@@ -5,8 +5,11 @@ sight, the transverse velocity and absolute magnitude follow the new distance, a
 kept in provenance. SIMBAD-based catalogs take the value before their distance is chosen (landmark
 checked_parallax); every other row takes it after any shared astrometry bundle. A reviewed radial velocity changes only the
 line-of-sight part of the velocity.
+
+The bulk refresh of 2026-12-22 (step 6) applies its parallaxes, proper motions and radial velocities last, from one table.
 """
 
+import csv
 import json
 import math
 from functools import cache
@@ -23,6 +26,16 @@ ADOPTED_VELOCITIES = ROOT / "catalog-work/gaia-dr4/adopted-radial-velocities-202
 PREFIX = "Gaia DR4 "
 # Nearby stars whose shipped parallax DR4 contradicted by more than 10 percent; applied before any distance-dependent value.
 NEARBY_DISTANCES = ROOT / "catalog-work/gaia-dr4/adopted-distances-20261216.json"
+
+BULK = ROOT / "catalog-work/gaia-dr4/adopted-bulk-20261222.csv"
+GEOMETRIC = "Bailer-Jones EDR3 geometric posterior median distance"
+KMS_PER_MASYR_KPC = 4.74047
+
+
+@cache
+def bulk():
+    with BULK.open(newline="") as handle:
+        return {row["star_id"]: row for row in csv.DictReader(handle)}
 
 
 @cache
@@ -168,3 +181,71 @@ def adopt_radial_velocity(row, provenance=None):
             "replaced": item["replaces"], "previousValues": original,
             "reason": f"Reviewed Gaia DR4 radial velocity {item['radialVelocityKms']} +/- {item['radialVelocityErrorKms']} km/s, adopted {item['decidedOn']}",
             "adoptionSha256": sha256(ADOPTED_VELOCITIES)}
+
+
+def equatorial_axes(row):
+    """Galactic unit vectors toward the star, east and north."""
+    ra, dec = math.radians(float(row["ra_deg"])), math.radians(float(row["dec_deg"]))
+    axes = ((math.cos(dec) * math.cos(ra), math.cos(dec) * math.sin(ra), math.sin(dec)), (-math.sin(ra), math.cos(ra), 0),
+            (-math.sin(dec) * math.cos(ra), -math.sin(dec) * math.sin(ra), math.cos(dec)))
+    return [[sum(a * b for a, b in zip(axis, vector)) for axis in ROTATION] for vector in axes]
+
+
+def adopt_bulk(row, provenance=None):
+    """Apply the bulk refresh to a row that still has the values it was judged against. Luminosity, radius and mass stay: no distance
+    moves by more than 5 percent. A row copied from another catalog already has the new values."""
+    item = bulk().get(row["id"])
+    if item is None:
+        return
+    fields = [key.removeprefix("replaced_") for key in item if key.startswith("replaced_") and item[key.removeprefix("replaced_")]]
+    same = lambda first, second: first == second or bool(first and second) and math.isclose(float(first), float(second), rel_tol=1e-9)
+    if all(same(row[key], item[key]) for key in fields):
+        return
+    if drifted := [key for key in fields if not same(row[key], item[f"replaced_{key}"])]:
+        raise ValueError(f"Gaia DR4 bulk refresh replaces values that drifted: {row['id']} {', '.join(drifted)}")
+    changed = [*fields, *(["astrometry_ref"] if item["parallax_mas"] or item["pm_dec_masyr"] else []), *(["radial_velocity_ref"] if item["radial_velocity_kms"] else [])]
+    previous = {key: row[key] for key in changed}
+    radial, east, north = equatorial_axes(row)
+    distance = math.hypot(*(float(row[key]) for key in ("x_pc", "y_pc", "z_pc")))
+    velocity = [float(row[key]) for key in ("vx_kms", "vy_kms", "vz_kms")] if row["vx_kms"] else None
+    segments = [part for part in row["astrometry_ref"].split("; ") if part]
+    if item["parallax_mas"]:
+        geometric = GEOMETRIC in row["notes"]
+        scale = 1000 / float(item["parallax_mas"]) / distance if geometric else float(row["parallax_mas"]) / float(item["parallax_mas"])
+        if abs(scale - 1) > 0.0501 and (row["luminosity_solar"] or row["radius_solar"]):
+            raise ValueError(f"Gaia DR4 distance change needs a physical-value review: {row['id']}")
+        previous["distance_pc"] = distance
+        distance *= scale
+        row.update({key: scaled(row[key], float(row[key]) * scale) for key in ("x_pc", "y_pc", "z_pc")})
+        if velocity:
+            along = sum(v * u for v, u in zip(velocity, radial))
+            velocity = [along * u + (v - along * u) * scale for v, u in zip(velocity, radial)]
+        if row["absolute_mag"]:
+            row["absolute_mag"] = scaled(row["absolute_mag"], float(row["absolute_mag"]) - 5 * math.log10(scale))
+        if geometric:
+            row["notes"] = row["notes"].replace(GEOMETRIC, "inverse Gaia DR4 parallax distance")
+        segments = [part for part in segments if not part.startswith("parallax ")]
+        segments.append("parallax " + reference({"dr4SourceId": item["dr4_source_id"], "astrometryOrigin": item["astrometry_origin"],
+                                                 "tentativeParallaxBiasMas": float(item["parallax_bias_mas"])}))
+    if item["pm_dec_masyr"]:
+        if velocity:
+            change = [KMS_PER_MASYR_KPC * distance / 1000 * (float(item[key]) - float(row[key])) for key in ("pm_ra_cosdec_masyr", "pm_dec_masyr")]
+            velocity = [v + change[0] * e + change[1] * n for v, e, n in zip(velocity, east, north)]
+        segments = [part for part in segments if not part.startswith("proper motion ")] + [f"proper motion {PREFIX}{item['dr4_source_id']}"]
+    if item["radial_velocity_kms"]:
+        if velocity and row["radial_velocity_kms"]:
+            change = float(item["radial_velocity_kms"]) - float(row["radial_velocity_kms"])
+            velocity = [v + change * u for v, u in zip(velocity, radial)]
+        elif not velocity and row["pm_ra_cosdec_masyr"] and row["pm_dec_masyr"]:
+            motion = [KMS_PER_MASYR_KPC * distance / 1000 * float(item[key] or row[key]) for key in ("pm_ra_cosdec_masyr", "pm_dec_masyr")]
+            velocity = [float(item["radial_velocity_kms"]) * u + motion[0] * e + motion[1] * n for u, e, n in zip(radial, east, north)]
+        row["radial_velocity_ref"] = f"{PREFIX}{item['dr4_source_id']} (gaia_source radial_velocity)"
+        if not previous["radial_velocity_kms"]:
+            row["notes"] = row["notes"].replace("Transverse-only source motion; radial velocity unavailable or withheld.", "Full source space motion using the Gaia DR4 radial velocity.")
+    row.update({key: item[key] for key in fields})
+    if "astrometry_ref" in changed:
+        row["astrometry_ref"] = "; ".join(segments)
+    if velocity:
+        row.update({key: f"{value:.6f}" for key, value in zip(("vx_kms", "vy_kms", "vz_kms"), velocity)})
+    if provenance is not None:
+        provenance["gaiaDr4Bulk"] = {"dr4SourceId": item["dr4_source_id"], "decidedOn": "2026-12-22", "previousValues": previous}

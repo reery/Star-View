@@ -15,19 +15,19 @@
       "magnitude_v": 3.17,
       "bayer": "ν",
       "object": {
-        "x_pc": -33.09679366,
-        "y_pc": -101.471530686,
-        "z_pc": -39.984605834,
-        "vx_kms": -7.077824,
-        "vy_kms": -27.783054,
-        "vz_kms": -11.715283,
+        "x_pc": -32.816049851,
+        "y_pc": -100.61079764,
+        "z_pc": -39.645436105,
+        "vx_kms": -7.093898,
+        "vy_kms": -27.780736,
+        "vz_kms": -11.70786,
         "temperature_k": 10799.0,
         "mass_solar": null,
         "luminosity_solar": 768.5558456970398,
         "radius_solar": 7.919965,
         "metallicity_dex": null,
         "age_gyr": null,
-        "absolute_mag": -2.114076,
+        "absolute_mag": -2.095578,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-31685",
@@ -35,15 +35,15 @@
         "constellation": "Puppis",
         "spectral_type": "B8III",
         "metallicity_kind": null,
-        "notes": "Western constellation line-figure star (HIP 31685; Stellarium Car, Pup). SIMBAD identity * nu. Pup; SIMBAD compiled Johnson V=3.17; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
+        "notes": "Western constellation line-figure star (HIP 31685; Stellarium Car, Pup). SIMBAD identity * nu. Pup; SIMBAD compiled Johnson V=3.17; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "designations": [
           "HIP 31685"
         ],
         "raw_astrometry": {
           "ra_deg": 99.44030260969878,
           "dec_deg": -43.195935686955835,
-          "parallax_mas": 8.8194,
-          "parallax_error_mas": 0.2883,
+          "parallax_mas": 8.8488,
+          "parallax_error_mas": 0.0553,
           "pm_ra_cosdec_masyr": -0.537,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -3.859,
@@ -51,7 +51,7 @@
           "radial_velocity_kms": 30.9,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5557271829408912896 (all_source_astrometry; corrected by tentative_parallax_bias -0.0560 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -309,19 +309,19 @@
       "magnitude_v": 2.83,
       "bayer": "ρ",
       "object": {
-        "x_pc": -8.758056464,
-        "y_pc": -17.299219658,
-        "z_pc": 1.492611721,
-        "vx_kms": -27.68429,
-        "vy_kms": -37.522881,
-        "vz_kms": -0.599197,
+        "x_pc": -8.872038586,
+        "y_pc": -17.524361135,
+        "z_pc": 1.512037384,
+        "vx_kms": -27.77615,
+        "vy_kms": -37.480995,
+        "vz_kms": -0.652745,
         "temperature_k": 7000.0,
         "mass_solar": null,
         "luminosity_solar": 21.248312215626026,
         "radius_solar": 3.134143,
         "metallicity_dex": 0.39,
         "age_gyr": null,
-        "absolute_mag": 1.365712,
+        "absolute_mag": 1.337634,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-39757",
@@ -329,15 +329,15 @@
         "constellation": "Puppis",
         "spectral_type": "F5IIkF2IImF5II",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 39757; Stellarium Pup). SIMBAD identity * rho Pup; SIMBAD compiled Johnson V=2.81; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P).",
+        "notes": "Western constellation line-figure star (HIP 39757; Stellarium Pup). SIMBAD identity * rho Pup; SIMBAD compiled Johnson V=2.81; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...41P).",
         "designations": [
           "HIP 39757"
         ],
         "raw_astrometry": {
           "ra_deg": 121.88603676458334,
           "dec_deg": -24.304324429444446,
-          "parallax_mas": 51.3999,
-          "parallax_error_mas": 0.2445,
+          "parallax_mas": 50.7606,
+          "parallax_error_mas": 0.0849,
           "pm_ra_cosdec_masyr": -82.886,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 46.93,
@@ -345,7 +345,7 @@
           "radial_velocity_kms": 45.8,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5698015743046182272 (all_source_astrometry; corrected by tentative_parallax_bias -0.0582 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -1140,7 +1140,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
+      "sha256": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

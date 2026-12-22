@@ -1,9 +1,14 @@
-"""Read-only dry run of the Gaia DR4 bulk refresh (temp/gaia-dr4-plan.md, step 6). It adopts nothing.
+"""Read-only dry run of the Gaia DR4 bulk refresh (temp/gaia-dr4-plan.md, step 6), and the selection approved from it.
 
 Identity follows the approved cross-match policy (pilot.identity), and parallaxes the pilot's acceptance rules.
 
   python3 catalog-work/gaia-dr4/bulk-refresh.py --fetch   query ESA; rows go to catalog-work/downloads/gaia-dr4-refresh
   python3 catalog-work/gaia-dr4/bulk-refresh.py           write bulk-refresh-20261222.json from those rows
+  python3 catalog-work/gaia-dr4/bulk-refresh.py --review-large-changes   write large-changes-20261222.json (verdicts, nothing adopted)
+  python3 catalog-work/gaia-dr4/bulk-refresh.py --adopt   write adopted-bulk-20261222.csv, which scripts/catalog_sources/gaia_dr4.py applies
+
+The report describes the catalogs of commit BASELINE. Rebuilt after the adoption it gives other counts, so --adopt reads the
+frozen per-star results and the catalog rows of that commit.
 """
 
 import argparse
@@ -14,9 +19,12 @@ import importlib.util
 import io
 import json
 import math
+import re
 import statistics
+import subprocess
 import sys
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -39,7 +47,23 @@ DAY = "20261222"
 DOWNLOADS = ROOT / "catalog-work/downloads/gaia-dr4-refresh"
 RECORDS = ROOT / "src/data/generated/catalog-records"
 CATALOGS = ("nearest-1000", "nearest-5000", "naked-eye-stars", "western-constellation-stars", "notable-distant-stars")
+BASELINE = "7975b7f"
 BATCH, WORKERS, ATTEMPTS = 1500, 4, 8
+ADOPTED = HERE / f"adopted-bulk-{DAY}.csv"
+MOTION = ("pm_ra_cosdec_masyr", "pm_ra_error_masyr", "pm_dec_masyr", "pm_dec_error_masyr")
+VELOCITY = ("radial_velocity_kms", "radial_velocity_error_kms")
+ADOPTED_FIELDS = ("star_id", "dr3_source_id", "dr4_source_id", "astrometry_origin", "parallax_mas", "parallax_error_mas", "parallax_bias_mas",
+                  "replaced_parallax_mas", "replaced_parallax_error_mas", *MOTION, *(f"replaced_{key}" for key in MOTION), *VELOCITY, *(f"replaced_{key}" for key in VELOCITY))
+# As in nearby-systems.py, approved 2026-12-05.
+GOF_LIMIT, RVS_COMPANION_ARCSEC, RVS_COMPANION_DELTA_G = 4, 1.8, 3
+VELOCITY_QUALITY = "SELECT source_id, rv_renormalised_gof FROM gaiadr4.gaia_source WHERE source_id IN ({ids})"
+# Uploaded (stars): source_id, ra, dec and G of each star; a join on an ID list times out.
+VELOCITY_NEIGHBOURS = ("SELECT u.source_id, g.source_id AS neighbour_id, g.phot_g_mean_mag - u.g AS delta_g, DISTANCE(u.ra, u.dec, g.ra, g.dec) * 3600 AS separation_arcsec "
+                       "FROM TAP_UPLOAD.stars AS u JOIN gaiadr4.gaia_source AS g ON DISTANCE(u.ra, u.dec, g.ra, g.dec) < 0.0005 WHERE g.source_id <> u.source_id")
+SOLAR_RADII_PER_AU = 215
+LARGE_DR3 = "SELECT source_id, parallax, parallax_error, ruwe FROM gaiadr3.gaia_source WHERE source_id IN ({ids})"
+GEOMETRIC = "geometric posterior median distance"
+DEFAULT_METHODS = {"Bailer-Jones EDR3 geometric posterior median", "inverse SIMBAD compiled parallax"}
 NEIGHBOURS = ("SELECT dr3_source_id, source_id, angular_distance, magnitude_difference, probable_match FROM gaiadr4.dr3_neighbourhood "
               "WHERE probable_match = 'true' AND dr3_source_id IN ({ids})")
 POSITION = "SELECT source_id, ra, dec, pmra, pmdec, phot_g_mean_mag FROM {table}.gaia_source WHERE source_id IN ({{ids}})"
@@ -313,9 +337,248 @@ def build():
     print(json.dumps(counts, indent=1))
 
 
+def velocity_ids():
+    """DR4 sources whose velocity the dry run would adopt or fill."""
+    return {entry["dr4SourceId"] for entry in json.loads((DOWNLOADS / "objects.json").read_text()).values()
+            if entry.get("radialVelocity", {}).get("outcome") in ("adopt", "fill")}
+
+
+def fetch_velocity_quality():
+    ids = velocity_ids()
+    (found,) = query_all([(VELOCITY_QUALITY, ids)])
+    save("velocity-quality", VELOCITY_QUALITY, found)
+    stars = sorted((row["source_id"], row["ra"], row["dec"], row["phot_g_mean_mag"]) for row in rows("source") if row["source_id"] in ids)
+    parts = [stars[start:start + BATCH] for start in range(0, len(stars), BATCH)]
+    with ThreadPoolExecutor(2) as pool:
+        neighbours = [row for part in pool.map(neighbours_of, parts) for row in part]
+    save("velocity-neighbours", VELOCITY_NEIGHBOURS, neighbours)
+    print(f"{len(found)} fits, {len(neighbours)} neighbours of {len(stars)} stars")
+
+
+def neighbours_of(stars):
+    """DR4 sources within 1.8 arcsec of the uploaded stars. Like query_all, it retries and keeps finished batches."""
+    kept = DOWNLOADS / "batches" / f"neighbours-{hashlib.sha256(repr(stars).encode()).hexdigest()[:16]}.csv"
+    fields = "".join(f'<FIELD name="{name}" datatype="{kind}"/>' for name, kind in (("source_id", "long"), ("ra", "double"), ("dec", "double"), ("g", "double")))
+    table = "".join("<TR>" + "".join(f"<TD>{value}</TD>" for value in star) + "</TR>" for star in stars)
+    votable = ('<?xml version="1.0"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE><TABLE name="stars">'
+               f"{fields}<DATA><TABLEDATA>{table}</TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>")
+    parameters = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": VELOCITY_NEIGHBOURS, "UPLOAD": "stars,param:stars"}
+    boundary = "star-view-upload"
+    body = "".join(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n' for name, value in parameters.items())
+    body += f'--{boundary}\r\nContent-Disposition: form-data; name="stars"; filename="stars.vot"\r\nContent-Type: application/x-votable+xml\r\n\r\n{votable}\r\n--{boundary}--\r\n'
+    for attempt in range(ATTEMPTS if not kept.exists() else 0):
+        try:
+            request = urllib.request.Request(pilot.GAIA_TAP, body.encode(), {"Content-Type": f"multipart/form-data; boundary={boundary}"})
+            text = urllib.request.urlopen(request, timeout=600).read().decode()
+            if text.startswith("source_id"):
+                kept.write_text(text)
+                break
+            print("no table:", text[:300], flush=True)
+        except OSError as error:
+            print("retry:", error, flush=True)
+        time.sleep(5 * (attempt + 1))
+    return list(csv.DictReader(io.StringIO(kept.read_text())))
+
+
+def velocity_problems():
+    """The criteria approved on 2026-12-05 (nearby-systems.py): a clean RVS fit and no companion's light in the RVS window.
+    None until both tables are there."""
+    if not all((DOWNLOADS / f"{name}.csv").exists() for name in ("velocity-quality", "velocity-neighbours")):
+        return None
+    problems = {row["source_id"]: "RVS fit not clean" for row in rows("velocity-quality") if (number(row["rv_renormalised_gof"]) or 0) >= GOF_LIMIT}
+    checked = {row["source_id"] for row in rows("velocity-quality")}
+    problems.update({source: "RVS fit not checked" for source in velocity_ids() - checked})
+    for row in rows("velocity-neighbours"):
+        contrast = number(row["delta_g"])
+        if float(row["separation_arcsec"]) < RVS_COMPANION_ARCSEC and (contrast is None or contrast < RVS_COMPANION_DELTA_G):
+            problems[row["source_id"]] = "companion in the RVS window"
+    return problems
+
+
+def fetch_large_changes():
+    review = large_changes()
+    dr3 = catalog_gaia()
+    (found,) = query_all([(LARGE_DR3, {dr3[identifier] for identifier in review})])
+    save("large-changes-dr3", LARGE_DR3, found)
+
+
+def large_changes():
+    return {identifier: item for identifier, item in json.loads((HERE / f"bulk-refresh-{DAY}.json").read_text())["parallaxesToReview"].items()
+            if abs(item["shownDistanceChangePercent"]) > 5}
+
+
+def review_large():
+    """Verdicts for the parallaxes that move the shown distance by more than 5 percent. It adopts nothing. A clean, more precise DR4 value is
+    recommended unless one of these speaks against it, in this order: a hand-authored distant star, an earlier hold, a reviewed distance or motion,
+    a yellow supergiant (user decision on Wezen, 2026-12-21), a star larger than about 1 au whose photocentre moves, a move away from a Hipparcos 2007
+    parallax (signal-to-noise of at least 5) that DR4 contradicts by over 3 sigma, two clean Gaia releases that differ by over 5 sigma without support
+    from Hipparcos, or an absolute magnitude that no longer fits a dwarf's type."""
+    review, dr3 = large_changes(), catalog_gaia()
+    ruwe = {row["source_id"]: number(row["ruwe"]) for row in rows("large-changes-dr3")}
+    hipparcos = {row["HIP"]: row for row in pilot.rows(ROOT / "catalog-work/naked-eye-stars/hipparcos.csv")}
+    earlier = {identifier for day in ("20261203", "20261210") for item in json.loads((HERE / f"adopted-parallaxes-{day}.json").read_text())["held"]
+               for identifier in item.get("starIds", [item.get("id")])}
+    settled = {identifier for bundle in json.loads(pilot.SHARED_REVIEW.read_text())["objects"].values() if {"parallax_mas", "x_pc"} & bundle["values"].keys() for identifier in bundle["starIds"]}
+    settled |= {identifier for path in ("star-systems/reviewed-constellation-motion.json", "famous-cluster-stars/motion-review.json")
+                for system in json.loads((ROOT / "catalog-work" / path).read_text())["systems"] for identifier in system["expectedInputs"]}
+    stars = {}
+    for name in CATALOGS:
+        for star in json.loads((RECORDS / f"{name}.json").read_text())["stars"]:
+            stars.setdefault(star["id"], star)
+        objects = json.loads((ROOT / f"src/data/catalogs/{name}/provenance.json").read_text())["objects"]
+        for identifier, entry in objects.items() if isinstance(objects, dict) else ((item["id"], item) for item in objects):
+            if (entry.get("adoptedDistance") or {}).get("method") not in (None, *DEFAULT_METHODS) or "reviewedDistance" in entry or "nearbyAdmission" in entry:
+                settled.add(identifier)
+    sequence = {row[1]: row[0] for row in fill.mean_sequence()}
+    verdicts = {}
+    for identifier, item in review.items():
+        star = stars[identifier]
+        spectrum, radius = star["spectral_type"] or "", star["radius_solar"]
+        class_ = next(iter(re.findall(r"[OBAFGKM]", spectrum)), "")
+        luminosity = next(iter(re.findall(r"Ia|Ib|II(?!I)|III|IV|V", spectrum)), "")
+        supergiant = luminosity in ("Ia", "Ib") or bool(re.search(r"(?<![IV])I(?![IV])", spectrum))
+        shown, new = math.hypot(*(star[key] for key in ("x_pc", "y_pc", "z_pc"))), 1000 / item["dr4"]
+        own = next((hipparcos[name[4:]] for name in star["designations"] if name.startswith("HIP ") and name[4:] in hipparcos), None)
+        value, error = (float(own["Plx"]), float(own["e_Plx"])) if own else (None, None)
+        sigma = own and (item["dr4"] - value) / math.hypot(item["dr4Error"], error)
+        useful = bool(own) and 0 < error <= 0.2 * value
+        closer = bool(own) and abs(item["dr4"] - value) < abs(item["current"] - value)
+        quality3 = ruwe.get(dr3[identifier])
+        change = (item["dr4"] - item["current"]) / math.hypot(item["dr4Error"], item["currentError"])
+        dwarf = re.search(r"[OBAFGKM]\d", spectrum) if luminosity == "V" and star["absolute_mag"] is not None else None
+        expected = sequence.get(dwarf[0] + "V") if dwarf else None
+        offsets = expected is not None and [abs(star["absolute_mag"] - 5 * math.log10(distance / shown) - expected) for distance in (shown, new)]
+        hold = ("hand-authored distant star" if "notable-distant-stars" in item["catalogs"] else "held by an earlier review" if identifier in earlier
+                else "reviewed distance or motion" if identifier in settled else "yellow supergiant" if supergiant and class_ in ("F", "G")
+                else "large star, its photocentre moves" if radius and radius * new / shown > SOLAR_RADII_PER_AU
+                or not radius and (supergiant and class_ in ("K", "M") or luminosity != "V" and re.match(r"C|S|M[5-9]", spectrum))
+                else "contradicts Hipparcos and moves away from it" if useful and abs(sigma) >= 3 and not closer
+                else "two clean Gaia releases disagree" if quality3 and quality3 < pilot.RUWE_LIMIT and abs(change) >= 5 and not (useful and abs(sigma) < 3 and closer)
+                else "no longer fits its dwarf type" if offsets and offsets[1] > 2 and offsets[1] > offsets[0] + 0.2 else None)
+        basis = ("orbit or acceleration solution" if item["origin"].startswith("nss_") else "DR3 fit quality unknown" if quality3 is None
+                 else "DR3 disturbed, DR4 clean" if quality3 >= pilot.RUWE_LIMIT else "both clean, DR4 more precise")
+        verdicts[identifier] = {"name": item["name"], "spectralType": star["spectral_type"], "verdict": "hold" if hold else "adopt", "reason": hold or basis,
+                                **{key: item[key] for key in ("dr4SourceId", "current", "currentError", "dr4", "dr4Error", "shownDistanceChangePercent", "origin")},
+                                "dr3Ruwe": quality3 and round(quality3, 2), "hipparcos2007": own and [value, error], "dr4MinusHipparcosSigma": own and round(sigma, 1)}
+    counts = collections.Counter((item["verdict"], item["reason"]) for item in verdicts.values())
+    recommended = [identifier for identifier, item in verdicts.items() if item["verdict"] == "adopt"]
+    summary = {"adopt": len(recommended), "hold": len(verdicts) - len(recommended), "reasons": {f"{verdict}: {reason}": count for (verdict, reason), count in counts.most_common()},
+               "adoptWithLuminosityOrRadius": sum(bool(stars[key]["luminosity_solar"] or stars[key]["radius_solar"]) for key in recommended),
+               "adoptWithMassOrAge": sum(any((stars[key]["mass_solar"], stars[key]["age_gyr"], (stars[key].get("stellar_observations") or {}).get("mass_model"))) for key in recommended),
+               "adoptOver20Percent": sum(abs(verdicts[key]["shownDistanceChangePercent"]) > 20 for key in recommended)}
+    (HERE / f"large-changes-{DAY}.json").write_text(json.dumps({"schemaVersion": 1, "recordedOn": "2026-12-22", "status": "Review only. Nothing is adopted.",
+        "criteria": " ".join(review_large.__doc__.split()), "counts": summary, "objects": verdicts}, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps(summary, indent=1))
+
+
+def adopt():
+    """The selection approved on 2026-12-22: parallaxes that move the shown distance by at most 5 percent, proper motions that change by at
+    most 1 mas/yr, and radial velocities of stars up to 6,500 K (replacing one DR4 agrees with, or filling a blank with an error up to 2 km/s).
+    A velocity also needs a clean RVS fit and no companion in the RVS window. Reviewed values stay: literature bundles, reviewed or group distances, the hand-authored distant stars and velocities withheld on purpose."""
+    results = json.loads((DOWNLOADS / "objects.json").read_text())
+    show = lambda path: subprocess.run(["git", "show", f"{BASELINE}:{path}"], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+    records, provenance = {}, collections.defaultdict(list)
+    for name in ("nearest-100", *CATALOGS):
+        for row in csv.DictReader(io.StringIO(show(f"src/data/catalogs/{name}/stars.csv"))):
+            records.setdefault(row["id"], (name, row))
+        objects = json.loads(show(f"src/data/catalogs/{name}/provenance.json"))["objects"]
+        for identifier, entry in objects.items() if isinstance(objects, dict) else ((item["id"], item) for item in objects):
+            provenance[identifier].append(entry)
+    temperature = {}
+    for name in CATALOGS:
+        for star in json.loads((RECORDS / f"{name}.json").read_text())["stars"]:
+            temperature.setdefault(star["id"], star["temperature_k"])
+    bundles = {identifier: bundle["values"] for bundle in json.loads(pilot.SHARED_REVIEW.read_text())["objects"].values() for identifier in bundle["starIds"]}
+    # A reviewed common motion was calculated from the exact astrometry of its members.
+    reviewed_motion = {identifier for path in ("star-systems/reviewed-constellation-motion.json", "famous-cluster-stars/motion-review.json")
+                       for system in json.loads((ROOT / "catalog-work" / path).read_text())["systems"] for identifier in system["expectedInputs"]}
+    # Stars an earlier decision held one by one.
+    earlier = lambda name: {identifier for item in json.loads((HERE / name).read_text()).get("held", []) for identifier in item.get("starIds", [item.get("id")])}
+    held_parallax = earlier("adopted-parallaxes-20261203.json") | earlier("adopted-parallaxes-20261210.json")
+    held_velocity, unfit = earlier("adopted-radial-velocities-20261205.json"), velocity_problems()
+    source_rows = {row["source_id"]: row for row in rows("source")}
+    nss = {(row["nss_table"], row["source_id"]): row for row in rows("nss")}
+    selected, held = [], collections.defaultdict(list)
+    for identifier, entry in results.items():
+        if not entry["identity"].startswith("rule"):
+            continue
+        catalog, row = records[identifier]
+        source = source_rows[entry["dr4SourceId"]]
+        parallax, motion, velocity = entry["parallax"], entry["properMotion"], entry["radialVelocity"]
+        bundle, details = bundles.get(identifier, {}), provenance[identifier]
+        item = {"star_id": identifier, "dr3_source_id": "", "dr4_source_id": entry["dr4SourceId"]}
+        cool = 0 < (temperature[identifier] or 0) <= 6500
+        methods = {(detail.get("adoptedDistance") or {}).get("method") for detail in details} - {None}
+        if parallax["outcome"] in ("adopt", "disagrees") and abs(parallax["shownDistanceChangePercent"]) <= 5:
+            distance = math.hypot(*(float(row[key]) for key in ("x_pc", "y_pc", "z_pc")))
+            # A system member may be shown at its system's distance; its own catalog row then moves by more.
+            own = (1000 / parallax["dr4"] / distance - 1) * 100 if GEOMETRIC in row["notes"] else parallax["parallaxChangePercent"]
+            reason = ("hand-authored distant star" if catalog == "notable-distant-stars" else "held by an earlier review" if identifier in held_parallax
+                      else "reviewed literature bundle" if "parallax_mas" in bundle or "x_pc" in bundle
+                      else "reviewed or group distance" if methods - DEFAULT_METHODS or any("reviewedDistance" in detail or "nearbyAdmission" in detail for detail in details)
+                      else "position does not rest on the parallax" if GEOMETRIC not in row["notes"] and abs(distance * float(row["parallax_mas"]) / 1000 - 1) > 0.01
+                      else "its luminosity and radius rest on a distance of its own that changes by over 5 percent" if abs(own) > 5 and (row["luminosity_solar"] or row["radius_solar"]) else None)
+            if reason:
+                held[f"parallax: {reason}"].append(identifier)
+            else:
+                value, error, _ = quality(source, nss)
+                item.update(astrometry_origin=source["astrometry_origin"], parallax_mas=round(value, 4), parallax_error_mas=round(error, 4), parallax_bias_mas=round(number(source["tentative_parallax_bias"]) or 0, 4),
+                            replaced_parallax_mas=row["parallax_mas"], replaced_parallax_error_mas=row["parallax_error_mas"])
+        if motion["outcome"] in ("adopt", "disagrees") and motion["changeMasyr"] <= 1:
+            reason = "hand-authored distant star" if catalog == "notable-distant-stars" else "reviewed literature bundle" if "pm_ra_cosdec_masyr" in bundle else None
+            if reason:
+                held[f"proper motion: {reason}"].append(identifier)
+            else:
+                item.update({key: round(float(source[name]), 4) for key, name in (("pm_ra_cosdec_masyr", "pmra"), ("pm_ra_error_masyr", "pmra_error"), ("pm_dec_masyr", "pmdec"), ("pm_dec_error_masyr", "pmdec_error"))})
+                item.update({f"replaced_{key}": row[key] for key in MOTION})
+        if cool and (velocity["outcome"] == "adopt" or velocity["outcome"] == "fill" and velocity["dr4Error"] <= 2):
+            statuses = {detail["radialVelocity"].get("status") for detail in details if isinstance(detail.get("radialVelocity"), dict)}
+            reason = ("hand-authored distant star" if catalog == "notable-distant-stars" else "reviewed literature bundle" if "radial_velocity_kms" in bundle or "vx_kms" in bundle
+                      else "reviewed or withheld velocity" if any("reviewed" in (status or "") or "withheld" in (status or "") for status in statuses)
+                      or velocity["outcome"] == "fill" and row["radial_velocity_kms"]
+                      else "held by an earlier review" if identifier in held_velocity else "quality not checked yet" if unfit is None else unfit.get(entry["dr4SourceId"]))
+            if reason:
+                held[f"radial velocity: {reason}"].append(identifier)
+            else:
+                item.update(radial_velocity_kms=round(float(source["radial_velocity"]), 3), radial_velocity_error_kms=round(float(source["radial_velocity_error"]), 3),
+                            replaced_radial_velocity_kms=row["radial_velocity_kms"], replaced_radial_velocity_error_kms=row["radial_velocity_error_kms"])
+        if len(item) > 3 and identifier in reviewed_motion:
+            held["all values: member of a reviewed common motion"].append(identifier)
+        elif len(item) > 3:
+            selected.append(item)
+    dr3 = catalog_gaia()
+    for item in selected:
+        item["dr3_source_id"] = dr3[item["star_id"]]
+    with ADOPTED.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, ADOPTED_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(sorted(selected, key=lambda item: item["star_id"]))
+    counts = {"stars": len(selected), "parallaxes": sum("parallax_mas" in item for item in selected), "properMotions": sum("pm_dec_masyr" in item for item in selected),
+              "radialVelocitiesReplaced": sum(bool(item.get("replaced_radial_velocity_kms")) for item in selected),
+              "radialVelocitiesFilled": sum("radial_velocity_kms" in item and not item["replaced_radial_velocity_kms"] for item in selected)}
+    ADOPTED.with_suffix(".json").write_text(json.dumps({
+        "schemaVersion": 1, "decidedOn": "2026-12-22", "report": f"bulk-refresh-{DAY}.json", "baselineCommit": BASELINE, "decision": " ".join(adopt.__doc__.split()),
+        "counts": counts, "held": {reason: sorted(ids) for reason, ids in sorted(held.items())}}, indent=1) + "\n")
+    print(json.dumps({**counts, "held": {reason: len(ids) for reason, ids in held.items()}}, indent=1))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
-    if parser.parse_args().fetch:
+    parser.add_argument("--fetch-velocity-quality", action="store_true")
+    parser.add_argument("--fetch-large-changes", action="store_true")
+    parser.add_argument("--review-large-changes", action="store_true")
+    parser.add_argument("--adopt", action="store_true")
+    arguments = parser.parse_args()
+    if arguments.fetch:
         fetch()
-    build()
+    if arguments.fetch_velocity_quality:
+        fetch_velocity_quality()
+    elif arguments.fetch_large_changes:
+        fetch_large_changes()
+    elif arguments.review_large_changes:
+        review_large()
+    elif arguments.adopt:
+        adopt()
+    else:
+        build()

@@ -70,19 +70,19 @@
       "magnitude_v": 3.97,
       "bayer": "δ",
       "object": {
-        "x_pc": 30.834157274,
-        "y_pc": -192.813386712,
-        "z_pc": -81.634521877,
-        "vx_kms": -5.898686,
-        "vy_kms": -22.581042,
-        "vz_kms": -10.777623,
+        "x_pc": 30.558520478,
+        "y_pc": -191.089763665,
+        "z_pc": -80.904763712,
+        "vx_kms": -5.814868,
+        "vy_kms": -22.573582,
+        "vz_kms": -10.763584,
         "temperature_k": 5699.0,
         "mass_solar": null,
         "luminosity_solar": 1008.2719278605919,
         "radius_solar": 32.571981,
         "metallicity_dex": 0.11,
         "age_gyr": null,
-        "absolute_mag": -2.638,
+        "absolute_mag": -2.618501,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-35228",
@@ -90,15 +90,15 @@
         "constellation": "Volans",
         "spectral_type": "F8Ib/II",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 35228; Stellarium Vol). SIMBAD identity * del Vol; SIMBAD compiled Johnson V=3.99; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S).",
+        "notes": "Western constellation line-figure star (HIP 35228; Stellarium Vol). SIMBAD identity * del Vol; SIMBAD compiled Johnson V=3.99; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S).",
         "designations": [
           "HIP 35228"
         ],
         "raw_astrometry": {
           "ra_deg": 109.20759145422502,
           "dec_deg": -67.95715267864945,
-          "parallax_mas": 4.7522,
-          "parallax_error_mas": 0.2083,
+          "parallax_mas": 4.7676,
+          "parallax_error_mas": 0.0337,
           "pm_ra_cosdec_masyr": -4.288,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": 8.491,
@@ -106,7 +106,7 @@
           "radial_velocity_kms": 23.87,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5269012591076800256 (all_source_astrometry; corrected by tentative_parallax_bias -0.0587 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         }
       }
@@ -223,19 +223,19 @@
       "magnitude_v": 3.77,
       "bayer": "β",
       "object": {
-        "x_pc": 5.674228369,
-        "y_pc": -31.34307437,
-        "z_pc": -9.03929058,
-        "vx_kms": 20.888305,
-        "vy_kms": -18.203214,
-        "vz_kms": -24.1339,
+        "x_pc": 5.692445739,
+        "y_pc": -31.443702746,
+        "z_pc": -9.068311637,
+        "vx_kms": 20.940292,
+        "vy_kms": -18.178383,
+        "vz_kms": -24.187367,
         "temperature_k": 4571.0,
         "mass_solar": null,
         "luminosity_solar": 57.708126839146566,
         "radius_solar": 10.715193052376065,
         "metallicity_dex": -0.01,
         "age_gyr": null,
-        "absolute_mag": 1.159182,
+        "absolute_mag": 1.152222,
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-41312",
@@ -243,15 +243,15 @@
         "constellation": "Volans",
         "spectral_type": "K2III",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 41312; Stellarium Vol). SIMBAD identity * bet Vol; SIMBAD compiled Johnson V=3.759; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S).",
+        "notes": "Western constellation line-figure star (HIP 41312; Stellarium Vol). SIMBAD identity * bet Vol; SIMBAD compiled Johnson V=3.759; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (metallicity_dex: 2022A&A...663A...4S).",
         "designations": [
           "HIP 41312"
         ],
         "raw_astrometry": {
           "ra_deg": 126.43414610922872,
           "dec_deg": -66.13688790317111,
-          "parallax_mas": 30.2128,
-          "parallax_error_mas": 0.1059,
+          "parallax_mas": 30.1054,
+          "parallax_error_mas": 0.0389,
           "pm_ra_cosdec_masyr": -35.049,
           "pm_ra_error_masyr": null,
           "pm_dec_masyr": -151.988,
@@ -259,7 +259,7 @@
           "radial_velocity_kms": 27.4,
           "radial_velocity_error_kms": null,
           "epoch": 2000.0,
-          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01",
+          "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 5273030069128572928 (all_source_astrometry; corrected by tentative_parallax_bias -0.0594 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
         },
         "stellar_observations": {
@@ -821,7 +821,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
+      "sha256": "e3d8b58ea3991b7c86fe710c34b2ce2261614ed703c5b3ae5a862f6da67ef7c6"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

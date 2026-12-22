@@ -44,6 +44,8 @@ export interface PlanetSpec {
   readonly definition?: string
   readonly sourceUrl?: string
   readonly temperatureK?: readonly number[]
+  /** The value in other units, shown in its tooltip. */
+  readonly conversions?: readonly string[]
   readonly pressurePa?: number
   readonly pressureUpperLimit?: boolean
   readonly pressureSignificantDigits?: number
@@ -86,7 +88,7 @@ export const specDefinitions: Readonly<Record<string, string>> = {
   aphelion: 'The farthest the object gets from the Sun.',
   insolation: 'How much starlight reaches the planet compared with the sunlight reaching Earth. 1 means the same as Earth.',
   host: 'The star this planet orbits.',
-  'rv-amplitude': 'How fast the planet’s pull makes its star wobble toward and away from us. Heavier, closer planets cause larger wobbles.',
+  'rv-amplitude': 'How fast the planet’s pull makes its star wobble toward and away from us. Heavier, closer planets cause larger wobbles. Walking pace is about 1.4 m/s.',
   'transit-depth': 'How much the star dims when the planet passes in front of it. Larger planets block more light.',
   'transit-duration': 'How long the planet takes to cross the face of its star.',
   'impact-parameter': 'How close to the middle of the star’s disk the planet crosses. 0 is straight through the center; values near 1 graze the edge.',
