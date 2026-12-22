@@ -6825,8 +6825,8 @@
       },
       {
        "name": "IC 63",
-       "value": 0.4897,
-       "distance_pc": 168.3,
+       "value": 0.4958,
+       "distance_pc": 170.4,
        "constellation": "Cassiopeia",
        "object": {
         "catalog": "nebulae",
@@ -6847,8 +6847,8 @@
       },
       {
        "name": "Sh 2-174",
-       "value": 0.8441,
-       "distance_pc": 290.2,
+       "value": 0.8425,
+       "distance_pc": 289.6,
        "constellation": "Cepheus",
        "object": {
         "catalog": "nebulae",
@@ -6868,6 +6868,17 @@
        }
       },
       {
+       "name": "Flaming Star Nebula",
+       "value": 7.27,
+       "distance_pc": 384.5,
+       "constellation": "Auriga",
+       "object": {
+        "catalog": "nebulae",
+        "id": "flaming-star-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Orion Nebula",
        "value": 7.336,
        "distance_pc": 388.0,
@@ -6875,17 +6886,6 @@
        "object": {
         "catalog": "nebulae",
         "id": "orion-nebula",
-        "designation": null
-       }
-      },
-      {
-       "name": "Flaming Star Nebula",
-       "value": 7.346,
-       "distance_pc": 388.5,
-       "constellation": "Auriga",
-       "object": {
-        "catalog": "nebulae",
-        "id": "flaming-star-nebula",
         "designation": null
        }
       },
@@ -7416,8 +7416,8 @@
       },
       {
        "name": "IC 59",
-       "value": 0.4897,
-       "distance_pc": 168.4,
+       "value": 0.4781,
+       "distance_pc": 164.4,
        "constellation": "Cassiopeia",
        "object": {
         "catalog": "nebulae",
