@@ -277,6 +277,11 @@ test.describe('Parallax under the production security policy', () => {
     const start = await x()
     await card.getByRole('button', { name: 'Half a year later' }).click()
     await expect.poll(async () => start - await x()).toBeGreaterThan(100)
+    // The slider reaches the end of the year and stays there.
+    const months = card.getByRole('slider', { name: 'Earth’s trip around the Sun' })
+    await months.press('End')
+    await expect(months).toHaveValue('12')
+    await expect(months).toHaveAttribute('aria-valuetext', '12 months')
 
     // The frame can be moved off whatever it covers.
     const frame = page.getByRole('button', { name: 'Move the telescope frame' })
@@ -305,11 +310,19 @@ test.describe('Parallax under the production security policy', () => {
     await card.getByRole('button', { name: 'Take new photos' }).click()
     await expect(first).toBeVisible()
     await expect(page.locator('.parallax-frame')).toBeVisible()
+    await first.press('Shift+ArrowRight')
+    const placed = await first.getAttribute('aria-valuenow')
 
     await card.getByRole('button', { name: 'What is a mas?' }).click()
     await expect(card).toContainText('1 mas is a person on the Moon')
     await expect(card).toContainText('the Golden Gate Bridge')
     await expect(page.locator('.parallax-sky')).toBeHidden()
+    // Reading on does not lose the measurement.
+    await card.getByRole('button', { name: 'Measure', exact: true }).click()
+    await expect(first).toBeVisible()
+    await expect(first).toHaveAttribute('aria-valuenow', placed!)
+    await expect(card).toContainText('Now measure the jump')
+    await card.getByRole('button', { name: 'What is a mas?' }).click()
     expect(await card.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
     await card.getByRole('button', { name: 'How can anyone measure that?' }).click()
     await expect(card).toContainText('a coin on the Moon')

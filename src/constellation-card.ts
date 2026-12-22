@@ -106,11 +106,9 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
   const selectedPoint = object && position && projectConstellationPosition(position, chart.center)
   const magnified = Boolean(options.magnified && (!object || selectedPoint))
   const magnifyButton = part<HTMLButtonElement>(root, 'magnify')
-  if (magnifyButton) {
-    magnifyButton.disabled = Boolean(object && !selectedPoint)
-    magnifyButton.setAttribute('aria-pressed', String(magnified))
-    magnifyButton.title = magnified ? 'Reset constellation view' : object ? 'Magnify selected star' : 'Magnify constellation'
-  }
+  magnifyButton.disabled = Boolean(object && !selectedPoint)
+  magnifyButton.setAttribute('aria-pressed', String(magnified))
+  magnifyButton.title = magnified ? 'Reset constellation view' : object ? 'Magnify selected star' : 'Magnify constellation'
   const gridButton = part<HTMLButtonElement>(root, 'grid')
   gridButton.setAttribute('aria-pressed', String(options.equatorialGrid))
   gridButton.title = options.equatorialGrid ? 'Hide equatorial grid' : 'Show equatorial grid'
@@ -145,10 +143,10 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
   diagram.append(definitions, lines)
   if (options.equatorialGrid) {
     const grid = constellationGrid({ center: chart.center, centerX, centerY, scale, width, height })
-    const layer = svg('g', { class: 'constellation-grid', 'data-ra-step': grid.raStep, 'data-dec-step': grid.decStep, 'aria-hidden': 'true' })
+    const layer = svg('g', { class: 'constellation-grid', 'data-dec-step': grid.decStep, 'aria-hidden': 'true' })
     const labels: Box[] = []
     for (const line of grid.lines) {
-      layer.append(svg('path', { d: line.path, class: 'constellation-grid-line', 'data-axis': line.axis, 'data-coordinate': line.value }))
+      layer.append(svg('path', { d: line.path, class: 'constellation-grid-line' }))
       if (!line.edge) continue
       const x = Math.max(6, Math.min(width - 6, line.edge.x))
       const y = Math.max(13, Math.min(height - 6, line.edge.y))
@@ -167,7 +165,7 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
   const neighborEdges = new Map<string, typeof borders[number]>()
   for (const boundary of borders) {
     const path = boundary.projected.map((point, i) => { const p = screen(point); return `${i ? 'L' : 'M'}${p.x},${p.y}` }).join(' ')
-    lines.append(svg('path', { d: path, class: 'constellation-boundary', 'data-neighbor': boundary.neighbor }))
+    lines.append(svg('path', { d: path, class: 'constellation-boundary' }))
     const previous = neighborEdges.get(boundary.neighbor)
     if (!previous || boundary.projected.length > previous.projected.length) neighborEdges.set(boundary.neighbor, boundary)
   }

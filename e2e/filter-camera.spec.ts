@@ -21,7 +21,7 @@ function expectCamera(actual: ViewerViewState, expected: ViewerViewState) {
     actual[key].forEach((value, axis) => expect(value, `${key}[${axis}]`).toBeCloseTo(expected[key][axis]!, 8))
   }
   expect(actual.observerRollRadians).toBeCloseTo(expected.observerRollRadians, 8)
-  expect(actual.observerTelescope).toBe(expected.observerTelescope)
+  expect(actual.observerZoom).toBe(expected.observerZoom)
 }
 
 for (const name of ['paint', 'preferences', 'filter'] as const) {
@@ -63,7 +63,7 @@ for (const mode of ['overview', 'manual', 'observer'] as const) {
     } else if (mode === 'observer') {
       await page.locator('#observer-view').click()
       await page.locator('#observer-roll-counterclockwise').click()
-      await page.locator('#observer-telescope').click()
+      await zoomViewer(page, 'in')
     }
     const initial = await cameraState(page)
     expect(initial.home).toBe(mode === 'overview')

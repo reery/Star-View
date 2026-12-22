@@ -34,3 +34,15 @@ The dwarf galaxy images were resized and encoded with macOS `sips`, quality step
 The image entries in `src/data/galaxy-info.json` carry the full credits, source URLs and dimensions. Eleven ESO and ESA/Hubble screen renditions (CC BY 4.0) and three 800 px DESI Legacy Imaging Surveys DR10 fields were resized to 600 px wide with sips, encoded as AVIF at or below 45 KB each. NGC 1569 is a 720 × 600 crop around the galaxy from a 1500 × 1342 [Wikimedia Commons image](https://commons.wikimedia.org/wiki/File:Starburst_(Dwarf)_Galaxy_NGC_1569.jpg) by Adam Block/Josep Drudis/Mount Lemmon SkyCenter/University of Arizona (CC BY-SA 4.0), resized to 600 × 500 (19,576 bytes). The survey fields show the sky around the galaxies, including foreground and background objects.
 
 The fields for Leo T, Segue 1 and Reticulum II use the [Legacy Surveys viewer](https://www.legacysurvey.org/viewer/) by Dustin Lang. See the [Legacy Surveys acknowledgments](https://www.legacysurvey.org/acknowledgment/). The image source URLs include the center, scale and data release.
+
+## Showpiece galaxies added on 2026-12-22
+
+The image entries in `src/data/galaxy-info.json` carry the full credits, source URLs and dimensions. All ten are CC BY 4.0, resized to 600 px wide with sips and encoded as AVIF at or below 46 KB each. ESA/Hubble: M51 (heic0506a), NGC 5195 (a crop of heic0506a), M101 (heic0602a), M106 (heic1302a), M94 (potw1541a), M64 (opo0404a). ESO: M83 (eso0825a). NOIRLab: IC 342 (noao0703a), NGC 2403 (iotw2221a), NGC 4631 (noao-n4631vickery).
+
+Ten more were added on the same day (286,945 bytes), prepared the same way. ESA/Hubble: NGC 6946 (potw2101a), M63 (potw1536a), Sombrero Galaxy (opo0328a), M74 (heic0719a), M66 (heic1006a). ESO: NGC 6744 (eso1118a), NGC 4565 (eso0525a). NOIRLab, via Wikimedia Commons: NGC 891 (iotw2023a), M65 (noao-m65greiner), NGC 3628 (noao-ngc3628).
+
+Thirty-three more were added on the same day (562,243 bytes), 600 px wide, Lanczos-3 resize, encoded with sips at or below 46 KB each; small galaxies were cropped first. All are CC BY 4.0 except the Legacy Surveys field.
+
+- NOIRLab: M49 (noao-m49), M58 (noao-m58), M59 (noao-m59), M60 (noao-m60), M61 (noao-m61block), M85 (noao-m85), M88 (noao-m88quinn), M89 (noao-m89), M90 (noao-m90koblas), M91 (noao-m91haynes), M95 (noao-m95mcguiggan), M96 (noao-m96block), M99 (noao-m99block), M105 (noao-m105), M108 (noao-m108), M109 (noao-m109hatfield), NGC 3109 (iotw2508a), NGC 4214 (noao-ngc4214), NGC 4449 (noirlab2416a), NGC 7793 (iotw2136a), Pegasus Dwarf (noao-peg), Sextans A (iotw2126a), Sextans B (noirlab2115a), and the constellation Antlia for Antlia II, which no photograph shows (antlia).
+- ESO: M98 (potw1636a), NGC 247 (eso1107a), NGC 1313 (eso0643a), NGC 4945 (eso0931a), Circinus Galaxy (eso0832b), Phoenix Dwarf (ann11075a, ESA/Hubble and NASA).
+- [SDSS](https://www.sdss.org) DR18: NGC 4244. Wikimedia Commons: NGC 4236 (Matt Smith). [Legacy Surveys](https://www.legacysurvey.org/acknowledgment/) DR10: the field of Crater II.

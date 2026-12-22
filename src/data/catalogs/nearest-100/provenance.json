@@ -5,10 +5,10 @@
   "policyRevision": "confirmed-membership-v2",
   "inputSha256": "ab8a3ab6e0b0edb1372f7c58cdf4f121fe1d5d204a9a0541e6d302a5ac18c84a",
   "supplementManifestSha256": "92cb2daae1b7319401890f4e1de7f904d1d1b0375b3ac2dc93c8c41c5ecd0073",
-  "gaiaSourceManifestSha256": "61fbe62f6f4254e5e0b4a1ce1d57036874c47a0b6c8d8adb9b266a535423483d",
+  "gaiaSourceManifestSha256": "9f3a229cce6a3aa3031c81107c389cffc22e0d6fab3d2d33b13b469847bb4fcc",
   "physicalOverridesSha256": "447961791cea7492a7d7503890c4cd19bd9cb61645755f06570961710cdf7f5a",
   "physicalPolicyRevision": "nearest100-reviewed-gaia-shared-v2",
-  "sharedEnrichmentManifestSha256": "b2aab85aad58665288d5c5edf1468a7fedb344468433ad2cdeb47fc6cd2598ca",
+  "sharedEnrichmentManifestSha256": "97c32eefd3475215a62a9472ecc626bd343f7b9a43ea7b1ebba1fe94021725cf",
   "sources": [
     {
       "name": "10pc census, Reyle et al., tablea1 update 2023-08-25",
@@ -663,7 +663,7 @@
     "mass_solar": 85,
     "luminosity_solar": 88,
     "radius_solar": 85,
-    "metallicity_dex": 66,
+    "metallicity_dex": 65,
     "age_gyr": 17,
     "absolute_mag": 75,
     "fullVelocity": 82,
@@ -5733,11 +5733,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0057; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:5853498713190525696"
+            "2024A&A...691A..53S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.0020000000000000018; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"NAME Proxima Centauri\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...691A..53S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"NAME Proxima Centauri:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.18}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -5778,6 +5778,20 @@
           "reasons": [
             "2MASS Ks quality, blend or contamination flag not clean (requires Q=A/B, B=1, C=0)"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.18,
+          "status": "measured",
+          "reference": "2024A&A...691A..53S",
+          "uncertainty": null,
+          "identity": "NAME Proxima Centauri",
+          "sourceRecordId": "NAME Proxima Centauri:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -5828,14 +5842,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:5853498713190525696"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -6579,7 +6592,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf Cen A",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component alpha-centauri-a; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -7027,11 +7040,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0065; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:4472832130942575872"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.04069999999999996; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"NAME Barnard's star\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"NAME Barnard's star:mesFe_h:3\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.34}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -7079,6 +7092,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.34,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "NAME Barnard's star",
+          "sourceRecordId": "NAME Barnard's star:mesFe_h:3",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -7129,14 +7156,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:4472832130942575872"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -8750,11 +8776,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0167; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:762815470562110464"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.003999999999999976; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 95735\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 95735:mesFe_h:5\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.27}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -8794,6 +8820,20 @@
           "reasons": [
             "No unique 2MASS identifier"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.27,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "HD 95735",
+          "sourceRecordId": "HD 95735:mesFe_h:5",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -8844,14 +8884,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:762815470562110464"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -9231,7 +9270,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf CMa",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component sirius-a; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -9449,7 +9488,7 @@
           "bibcode": "2007A&A...474..653V"
         },
         "reason": "Reviewed Gaia DR4 parallax 380.6693 +/- 0.0284 mas (Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-05 (nearest_stars_dynamics Sirius; agrees with Hipparcos 2007 within 0.92 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.995352133728672,
         "previousValues": {
           "parallax_mas": "379.21",
@@ -9807,7 +9846,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 380.6693 +/- 0.0284 mas (Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)), adopted 2026-12-05 (nearest_stars_dynamics Sirius; agrees with Hipparcos 2007 within 0.92 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.995352133728672,
         "previousValues": {
           "parallax_mas": "374.4896",
@@ -10192,7 +10231,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:luyten-726-8-a",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact Luyten 726-8 A component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -10282,7 +10321,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 370.7326 +/- 0.0329 mas (Gaia DR4 5140693571158739840 (nss_resolved_pair DiverseJerk with 5140693571158946048; corrected by tentative_parallax_bias -0.0637 mas)), adopted 2026-12-05 (resolved pair Luyten 726-8)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 1.0032028475510382,
         "previousValues": {
           "parallax_mas": "367.7119",
@@ -10661,7 +10700,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:luyten-726-8-b",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact Luyten 726-8 B component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -10751,7 +10790,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 370.7326 +/- 0.0329 mas (Gaia DR4 5140693571158946048 (nss_resolved_pair DiverseJerk with 5140693571158739840; corrected by tentative_parallax_bias -0.0637 mas)), adopted 2026-12-05 (resolved pair Luyten 726-8)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 1.0032028475510382,
         "previousValues": {
           "parallax_mas": "373.8443",
@@ -11000,11 +11039,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0066; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:4075141768785646848"
+            "2024A&A...683A.125P"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.14889999999999992; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"CD-23 14742\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...683A.125P\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"CD-23 14742:mesFe_h:2\", \"status\": \"measured\", \"uncertainty\": null, \"value\": 0.0}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -11052,6 +11091,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": 0.0,
+          "status": "measured",
+          "reference": "2024A&A...683A.125P",
+          "uncertainty": null,
+          "identity": "CD-23 14742",
+          "sourceRecordId": "CD-23 14742:mesFe_h:2",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -11102,14 +11155,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:4075141768785646848"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -11895,7 +11947,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* eps Eri",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component epsilon-eridani; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -12415,11 +12467,11 @@
           "detail": "Gaia DR3 exact-ID model value; uncertainty 0.03846136999999994; quality flags 20"
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:6553614253923452800"
+            "2024A&A...691A..53S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.04600000000000004; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 217987\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...691A..53S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 217987:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.23}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -12450,6 +12502,20 @@
           "reasons": [
             "2MASS Ks quality, blend or contamination flag not clean (requires Q=A/B, B=1, C=0)"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.23,
+          "status": "measured",
+          "reference": "2024A&A...691A..53S",
+          "uncertainty": null,
+          "identity": "HD 217987",
+          "sourceRecordId": "HD 217987:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -12501,12 +12567,12 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:6553614253923452800",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:6553614253923452800",
           "radius_solar": "Gaia DR3 astrophysical_parameters:6553614253923452800"
         },
         "supersededByHigherPriority": [],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -12766,11 +12832,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0072; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:3796072592206250624"
+            "2025A&A...696A..62O"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.0013999999999999846; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"Ross 128\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025A&A...696A..62O\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"Ross 128:mesFe_h:2\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.13}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -12818,6 +12884,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.13,
+          "status": "measured",
+          "reference": "2025A&A...696A..62O",
+          "uncertainty": null,
+          "identity": "Ross 128",
+          "sourceRecordId": "Ross 128:mesFe_h:2",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -12868,14 +12948,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:3796072592206250624"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -13166,7 +13245,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 866 A",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "EZ Aquarii A retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "fields": [
           "vx_kms",
@@ -13614,7 +13693,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 866 B",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "EZ Aquarii B retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "fields": [
           "vx_kms",
@@ -14070,7 +14149,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 866 C",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "EZ Aquarii C retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "fields": [
           "vx_kms",
@@ -14605,7 +14684,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 286.141 +/- 0.0133 mas (Gaia DR4 1872046574983497216 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0521 mas)), adopted 2026-12-05 (nearest_stars_dynamics 61 Cyg; agrees with Hipparcos 2007 within 0.48 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9995261077580633,
         "previousValues": {
           "parallax_mas": "286.0054",
@@ -14978,7 +15057,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 286.141 +/- 0.0133 mas (Gaia DR4 1872046574983497216 (nearest_stars_dynamics acc model of 61 Cyg B; corrected by tentative_parallax_bias -0.0521 mas)), adopted 2026-12-05 (nearest_stars_dynamics 61 Cyg; agrees with Hipparcos 2007 within 0.48 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.999489412562338,
         "previousValues": {
           "parallax_mas": "285.9949",
@@ -15676,7 +15755,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf CMi",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component 10pc-0031; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -16203,11 +16282,11 @@
           "detail": "Gaia DR3 exact-ID model value; uncertainty 0.09014918; quality flags 20"
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:2154880616774131712"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.0946999999999999; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 173740\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 173740:mesFe_h:5\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.16}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -16244,6 +16323,20 @@
           "reasons": [
             "Cifuentes flags multiple; single main-sequence relation not applied"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.16,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "HD 173740",
+          "sourceRecordId": "HD 173740:mesFe_h:5",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "reviewedPhysical": {
@@ -16300,12 +16393,12 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:2154880616774131712",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:2154880616774131712",
           "radius_solar": "Gaia DR3 astrophysical_parameters:2154880616774131712"
         },
         "supersededByHigherPriority": [],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -16573,11 +16666,11 @@
           "detail": "Gaia DR3 exact-ID model value; uncertainty 0.05900778000000001; quality flags 20"
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:2154880616774131840"
+            "2025A&A...698A.289O"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.021000000000000005; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 173739\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025A&A...698A.289O\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 173739:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.477}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -16614,6 +16707,20 @@
           "reasons": [
             "Cifuentes flags multiple; single main-sequence relation not applied"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.477,
+          "status": "measured",
+          "reference": "2025A&A...698A.289O",
+          "uncertainty": null,
+          "identity": "HD 173739",
+          "sourceRecordId": "HD 173739:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "reviewedPhysical": {
@@ -16670,12 +16777,12 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:2154880616774131840",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:2154880616774131840",
           "radius_solar": "Gaia DR3 astrophysical_parameters:2154880616774131840"
         },
         "supersededByHigherPriority": [],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -16945,11 +17052,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0145; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:385334230892516480"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.008299999999999974; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 1326\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 1326:mesFe_h:5\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.39}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -16989,6 +17096,20 @@
           "reasons": [
             "2MASS Ks quality, blend or contamination flag not clean (requires Q=A/B, B=1, C=0)"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.39,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "HD 1326",
+          "sourceRecordId": "HD 1326:mesFe_h:5",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "reviewedPhysical": {
@@ -17044,14 +17165,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:385334230892516480"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -17321,11 +17441,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0061; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:385334196532776576"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.041000000000000036; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 1326B\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 1326B:mesFe_h:3\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.44}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -17371,6 +17491,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.44,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "HD 1326B",
+          "sourceRecordId": "HD 1326B:mesFe_h:3",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "reviewedPhysical": {
@@ -17426,14 +17560,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:385334196532776576"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -18532,7 +18665,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* tau Cet",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component 10pc-0044; aliases only, distinct companions remain separate.",
         "fields": [
           "absolute_mag",
@@ -19439,7 +19572,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 274.9082 +/- 0.3034 mas (Gaia DR4 6412596012147286784 (nss_resolved_pair DiverseJerk with 6412596012148550528; corrected by tentative_parallax_bias -0.0486 mas)), adopted 2026-12-05 (resolved pair eps Ind B)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.984539566298859,
         "previousValues": {
           "parallax_mas": "270.658",
@@ -19785,7 +19918,7 @@
           "bibcode": "FROM:epsIndB; FROM:GJ845B"
         },
         "reason": "Reviewed Gaia DR4 parallax 274.9082 +/- 0.3034 mas (Gaia DR4 6412596012148550528 (nss_resolved_pair DiverseJerk with 6412596012147286784; corrected by tentative_parallax_bias -0.0486 mas)), adopted 2026-12-05 (resolved pair eps Ind B)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.984539566298859,
         "previousValues": {
           "parallax_mas": "270.658",
@@ -20376,11 +20509,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0112; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:3139847906307949696"
+            "2024A&A...691A..53S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.0028000000000000247; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"BD+05 1668\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...691A..53S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"BD+05 1668:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.12}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -20426,6 +20559,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.12,
+          "status": "measured",
+          "reference": "2024A&A...691A..53S",
+          "uncertainty": null,
+          "identity": "BD+05 1668",
+          "sourceRecordId": "BD+05 1668:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -20476,14 +20623,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:3139847906307949696"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -21090,11 +21236,8 @@
           "detail": "Gaia DR3 exact-ID model value; uncertainty 0.06295821000000001; quality flags 20"
         },
         "metallicity_dex": {
-          "status": "model-derived",
-          "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:4810594479418041856"
-          ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.02410000000000001; quality flags none"
+          "status": "unknown",
+          "sourceRefs": []
         },
         "age_gyr": {
           "status": "unknown",
@@ -21166,12 +21309,13 @@
         ],
         "adopted": {
           "temperature_k": "Gaia DR3 astrophysical_parameters:4810594479418041856",
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:4810594479418041856",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:4810594479418041856",
           "radius_solar": "Gaia DR3 astrophysical_parameters:4810594479418041856"
         },
         "supersededByHigherPriority": [],
-        "retainedExistingFields": []
+        "retainedExistingFields": [
+          "metallicity_dex"
+        ]
       },
       "gaiaDr4Parallax": {
         "replaced": {
@@ -21486,7 +21630,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 825 / AX Mic / HIP 105090 / Lacaille 8760",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 825 / AX Mic / HIP 105090 / Lacaille 8760, Gaia DR3 6583272171336048640; no companion or integrated-system quantities.",
         "fields": [
           "mass_solar",
@@ -21956,7 +22100,7 @@
           "bibcode": "2018yCat.1345....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 247.1034 +/- 0.0744 mas (Gaia DR4 2007876324472098432 (nss_resolved_pair ResolvedPairJerk with 2007876324466455040; corrected by tentative_parallax_bias -0.0568 mas)), adopted 2026-12-05 (resolved pair Kruger 60; agrees with Hipparcos 2007 within 1.52 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 1.011587861599638,
         "previousValues": {
           "parallax_mas": "249.9668",
@@ -22234,7 +22378,7 @@
           "bibcode": "FROM:SCRJ1845-6357A; FROM:SCRJ1845-6357"
         },
         "reason": "Reviewed Gaia DR4 parallax 249.7118 +/- 0.0331 mas (Gaia DR4 6439125097428575360 (nss_resolved_pair DiverseJerk with 6439125097427143808; corrected by tentative_parallax_bias -0.0570 mas)), adopted 2026-12-05 (resolved pair SCR J1845-6357)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9998129844084259,
         "previousValues": {
           "parallax_mas": "249.6651",
@@ -22554,7 +22698,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 249.7118 +/- 0.0331 mas (Gaia DR4 6439125097427143808 (nss_resolved_pair DiverseJerk with 6439125097428575360; corrected by tentative_parallax_bias -0.0570 mas)), adopted 2026-12-05 (resolved pair SCR J1845-6357)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9998129844084259,
         "previousValues": {
           "parallax_mas": "249.6651",
@@ -22939,7 +23083,7 @@
           "bibcode": "2018yCat.1345....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 247.1034 +/- 0.0744 mas (Gaia DR4 2007876324466455040 (nss_resolved_pair ResolvedPairJerk with 2007876324472098432; corrected by tentative_parallax_bias -0.0568 mas)), adopted 2026-12-05 (resolved pair Kruger 60; agrees with Hipparcos 2007 within 1.52 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 1.0092641380086231,
         "previousValues": {
           "parallax_mas": "249.3926",
@@ -23579,7 +23723,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0066",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact V577 Mon A component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -23729,7 +23873,7 @@
           "bibcode": "2018yCat.1345....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 245.6879 +/- 0.4156 mas (Gaia DR4 3117120863523946368 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0698 mas)), adopted 2026-12-05 (nearest_stars_dynamics Ross 614; agrees with Hipparcos 2007 within 1.07 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9889209033086285,
         "previousValues": {
           "parallax_mas": "242.9659",
@@ -24008,7 +24152,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0067",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact V577 Mon B component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -24158,7 +24302,7 @@
           "bibcode": "FROM:Ross614A"
         },
         "reason": "Reviewed Gaia DR4 parallax 245.6879 +/- 0.4156 mas (Gaia DR4 3117120863523946368 (nearest_stars_dynamics jrk model of V577 Mon A; corrected by tentative_parallax_bias -0.0698 mas)), adopted 2026-12-05 (nearest_stars_dynamics Ross 614; agrees with Hipparcos 2007 within 1.07 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9889209033086285,
         "previousValues": {
           "parallax_mas": "242.9659",
@@ -25480,7 +25624,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0074",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact FL Vir A component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -25639,7 +25783,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 228.9139 +/- 0.0453 mas (Gaia DR4 3902874650602495232 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0642 mas)), adopted 2026-12-05 (nearest_stars_dynamics Wolf 424)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 1.0096306952089846,
         "previousValues": {
           "parallax_mas": "231.1185",
@@ -25896,11 +26040,11 @@
           "detail": "Gaia DR3 exact-ID model value; uncertainty 0.049230790000000024; quality flags 20"
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:2306965202564744064"
+            "2024A&A...690A..58A"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.0018000000000000238; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 225213\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...690A..58A\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 225213:mesFe_h:2\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.42}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -25929,6 +26073,20 @@
           "reasons": [
             "2MASS Ks quality, blend or contamination flag not clean (requires Q=A/B, B=1, C=0)"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.42,
+          "status": "measured",
+          "reference": "2024A&A...690A..58A",
+          "uncertainty": null,
+          "identity": "HD 225213",
+          "sourceRecordId": "HD 225213:mesFe_h:2",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -25980,12 +26138,12 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:2306965202564744064",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:2306965202564744064",
           "radius_solar": "Gaia DR3 astrophysical_parameters:2306965202564744064"
         },
         "supersededByHigherPriority": [],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -26609,7 +26767,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0075",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact FL Vir B component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -26768,7 +26926,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 228.9139 +/- 0.0453 mas (Gaia DR4 3902874650602495232 (nearest_stars_dynamics jrk model of FL Vir A; corrected by tentative_parallax_bias -0.0642 mas)), adopted 2026-12-05 (nearest_stars_dynamics Wolf 424)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9762513329247371,
         "previousValues": {
           "parallax_mas": "223.4775",
@@ -27025,11 +27183,11 @@
           "detail": "Gaia DR3 exact-ID model value; uncertainty 0.05663657999999999; quality flags 20"
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:1637645127018395776"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.0032999999999998586; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"BD+68 946\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"BD+68 946:mesFe_h:4\", \"status\": \"measured\", \"uncertainty\": null, \"value\": 0.08}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -27066,6 +27224,20 @@
           "reasons": [
             "Cifuentes flags multiple; single main-sequence relation not applied"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": 0.08,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "BD+68 946",
+          "sourceRecordId": "BD+68 946:mesFe_h:4",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -27117,18 +27289,18 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:1637645127018395776",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:1637645127018395776",
           "radius_solar": "Gaia DR3 astrophysical_parameters:1637645127018395776"
         },
         "supersededByHigherPriority": [],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 687 / HIP 86162",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 687 / HIP 86162, Gaia DR3 1637645127018395776; no companion or integrated-system quantities.",
         "fields": [
           "absolute_mag",
@@ -27451,11 +27623,11 @@
           "detail": "mann-2015; uncertainty 0.0108; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:5951824121022278144"
+            "2024A&A...691A..53S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.2689; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"CD-46 11540\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...691A..53S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"CD-46 11540:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.26}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -27490,6 +27662,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.26,
+          "status": "measured",
+          "reference": "2024A&A...691A..53S",
+          "uncertainty": null,
+          "identity": "CD-46 11540",
+          "sourceRecordId": "CD-46 11540:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -27541,13 +27727,13 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:5951824121022278144",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:5951824121022278144"
         },
         "supersededByHigherPriority": [
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -28875,7 +29061,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0089",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact GJ 1245 B component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -29049,7 +29235,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 214.7098 +/- 0.0072 mas (Gaia DR4 2079073928612821760 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0537 mas)), adopted 2026-12-05 (nearest_stars_dynamics GJ 1245)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9993698471145704,
         "previousValues": {
           "parallax_mas": "214.5745",
@@ -29567,11 +29753,11 @@
           "detail": "cifuentes-2020; uncertainty 0.012; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:2603090003484152064"
+            "2025ApJS..276...47G"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.0101; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"BD-15 6290\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJS..276...47G\", \"scope\": \"SIMBAD object as catalogued; unresolved spectra may be primary-dominated\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"BD-15 6290:mesFe_h:5\", \"status\": \"measured\", \"uncertainty\": null, \"value\": 0.26}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -29617,6 +29803,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": 0.26,
+          "status": "measured",
+          "reference": "2025ApJS..276...47G",
+          "uncertainty": null,
+          "identity": "BD-15 6290",
+          "sourceRecordId": "BD-15 6290:mesFe_h:5",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "SIMBAD object as catalogued; unresolved spectra may be primary-dominated"
         }
       },
       "gaiaPhysical": {
@@ -29667,14 +29867,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:2603090003484152064"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -29975,7 +30174,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0087",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact GJ 1245 A component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -30174,7 +30373,7 @@
           "bibcode": "2018yCat.1345....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 214.7098 +/- 0.0072 mas (Gaia DR4 2079073928612821760 (nearest_stars_dynamics acc model of GJ 1245 B; corrected by tentative_parallax_bias -0.0537 mas)), adopted 2026-12-05 (nearest_stars_dynamics GJ 1245)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9926556682554779,
         "previousValues": {
           "parallax_mas": "213.1329",
@@ -30455,7 +30654,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "compact-system:10pc-0088",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact GJ 1245 C component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "fields": [
           "vx_kms",
@@ -30654,7 +30853,7 @@
           "bibcode": "FROM:GJ1245A"
         },
         "reason": "Reviewed Gaia DR4 parallax 214.7098 +/- 0.0072 mas (Gaia DR4 2079073928612821760 (nearest_stars_dynamics acc model of GJ 1245 B; corrected by tentative_parallax_bias -0.0537 mas)), adopted 2026-12-05 (nearest_stars_dynamics GJ 1245)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9926556682554779,
         "previousValues": {
           "parallax_mas": "213.1329",
@@ -32210,11 +32409,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0126; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:778947814402602752"
+            "2025A&A...698A.289O"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.025499999999999856; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"BD+44 2051\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025A&A...698A.289O\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"BD+44 2051:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.451}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -32260,6 +32459,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.451,
+          "status": "measured",
+          "reference": "2025A&A...698A.289O",
+          "uncertainty": null,
+          "identity": "BD+44 2051",
+          "sourceRecordId": "BD+44 2051:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -32310,20 +32523,19 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:778947814402602752"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 412 A / BD+44 2051 A",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 412 A / BD+44 2051 A, Gaia DR3 778947814402602752; no companion or integrated-system quantities.",
         "fields": [
           "absolute_mag"
@@ -32697,7 +32909,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "GJ 412 B / WX UMa",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 412 B / WX UMa, Gaia DR3 778947608243864320; no companion or integrated-system quantities.",
         "fields": [
           "absolute_mag"
@@ -33004,11 +33216,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0146; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:625453654702751872"
+            "2022AJ....163..152S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.09549999999999992; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"V* AD Leo\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2022AJ....163..152S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"V* AD Leo:mesFe_h:2\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.011}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -33053,6 +33265,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.011,
+          "status": "measured",
+          "reference": "2022AJ....163..152S",
+          "uncertainty": null,
+          "identity": "V* AD Leo",
+          "sourceRecordId": "V* AD Leo:mesFe_h:2",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -33103,14 +33329,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:625453654702751872"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -33378,11 +33603,11 @@
           "detail": "Gaia DR3 exact-ID model value; uncertainty 0.045307429999999926; quality flags 20"
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:6562924609150908416"
+            "2024A&A...691A..53S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.01079999999999992; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 204961\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...691A..53S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 204961:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.18}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -33411,6 +33636,20 @@
           "reasons": [
             "2MASS Ks quality, blend or contamination flag not clean (requires Q=A/B, B=1, C=0)"
           ]
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.18,
+          "status": "measured",
+          "reference": "2024A&A...691A..53S",
+          "uncertainty": null,
+          "identity": "HD 204961",
+          "sourceRecordId": "HD 204961:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -33462,12 +33701,12 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:6562924609150908416",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:6562924609150908416",
           "radius_solar": "Gaia DR3 astrophysical_parameters:6562924609150908416"
         },
         "supersededByHigherPriority": [],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -34017,11 +34256,11 @@
           "detail": "mann-2015; uncertainty 0.0089; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:5955305209191546112"
+            "2024A&A...691A..53S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.007199999999999998; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"CD-44 11909\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...691A..53S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"CD-44 11909:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.02}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -34056,6 +34295,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.02,
+          "status": "measured",
+          "reference": "2024A&A...691A..53S",
+          "uncertainty": null,
+          "identity": "CD-44 11909",
+          "sourceRecordId": "CD-44 11909:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -34107,13 +34360,13 @@
           }
         ],
         "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:5955305209191546112",
           "luminosity_solar": "Gaia DR3 astrophysical_parameters:5955305209191546112"
         },
         "supersededByHigherPriority": [
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -34784,7 +35037,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 199.6258 +/- 0.0132 mas (Gaia DR4 3195919254111314816 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0673 mas)), adopted 2026-12-05 (nearest_stars_dynamics DY Eri)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9991273673042262,
         "previousValues": {
           "parallax_mas": "199.4516",
@@ -35485,7 +35738,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 194.973 +/- 0.0192 mas (Gaia DR4 660597997697274752 (nss_resolved_pair ResolvedPairJerk with 660597997696173440; corrected by tentative_parallax_bias -0.0716 mas)), adopted 2026-12-05 (resolved pair EI Cnc)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 1.0066106589117467,
         "previousValues": {
           "parallax_mas": "196.2619",
@@ -35867,7 +36120,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 195.6772 +/- 0.0178 mas (Gaia DR4 4468557611977674496 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0473 mas)), adopted 2026-12-05 (nearest_stars_dynamics 70 Oph; agrees with Hipparcos 2007 within 1.26 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 1.0009152829251442,
         "previousValues": {
           "parallax_mas": "195.8563",
@@ -36307,7 +36560,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 195.6772 +/- 0.0178 mas (Gaia DR4 4468557611977674496 (nearest_stars_dynamics acc model of 70 Oph B; corrected by tentative_parallax_bias -0.0473 mas)), adopted 2026-12-05 (nearest_stars_dynamics 70 Oph; agrees with Hipparcos 2007 within 1.26 sigma)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9994388717745347,
         "previousValues": {
           "parallax_mas": "195.5674",
@@ -36623,7 +36876,7 @@
       },
       "sharedObjectAdoption": {
         "recordId": "* alf Aql",
-        "reviewSha256": "f57ffd7425c6a5d2042277debb232ff28b027c88460397b4c4a7c8775e2a7354",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component 10pc-0117; aliases only, distinct companions remain separate.",
         "fields": [
           "radial_velocity_error_kms",
@@ -37237,7 +37490,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 194.973 +/- 0.0192 mas (Gaia DR4 660597997696173440 (nss_resolved_pair ResolvedPairJerk with 660597997697274752; corrected by tentative_parallax_bias -0.0716 mas)), adopted 2026-12-05 (resolved pair EI Cnc)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9957496679027351,
         "previousValues": {
           "parallax_mas": "194.1443",
@@ -37795,11 +38048,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0083; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:3316364602541746048"
+            "2021A&A...656A.162M"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.4888; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"G 99-49\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2021A&A...656A.162M\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"G 99-49:mesFe_h:7\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.29}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -37845,6 +38098,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.29,
+          "status": "measured",
+          "reference": "2021A&A...656A.162M",
+          "uncertainty": null,
+          "identity": "G 99-49",
+          "sourceRecordId": "G 99-49:mesFe_h:7",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -37895,14 +38162,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:3316364602541746048"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -38564,11 +38830,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0086; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:1129149723913123456"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.005599999999999938; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"G 254-29\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"G 254-29:mesFe_h:2\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.08}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -38614,6 +38880,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.08,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "G 254-29",
+          "sourceRecordId": "G 254-29:mesFe_h:2",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -38664,14 +38944,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:1129149723913123456"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -39848,11 +40127,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0162; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:3741297293732404352"
+            "2025A&A...703A.245S"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.025000000000000022; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 119850\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025A&A...703A.245S\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 119850:mesFe_h:1\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.33}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -39898,6 +40177,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.33,
+          "status": "measured",
+          "reference": "2025A&A...703A.245S",
+          "uncertainty": null,
+          "identity": "HD 119850",
+          "sourceRecordId": "HD 119850:mesFe_h:1",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -39948,14 +40241,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:3741297293732404352"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -40313,7 +40605,7 @@
           "bibcode": "2020yCat.1350....0G"
         },
         "reason": "Reviewed Gaia DR4 parallax 181.286 +/- 0.0086 mas (Gaia DR4 470826482637310848 (nearest_stars_dynamics acc model; corrected by tentative_parallax_bias -0.0516 mas)), adopted 2026-12-05 (nearest_stars_dynamics Stein 2051 B)",
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.9999282901051377,
         "previousValues": {
           "parallax_mas": "181.273",
@@ -41264,11 +41556,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0114; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:939072613334579328"
+            "2025ApJ...978..154J"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.003599999999999999; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"HD 265866\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2025ApJ...978..154J\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"HD 265866:mesFe_h:5\", \"status\": \"measured\", \"uncertainty\": null, \"value\": 0.04}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -41314,6 +41606,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": 0.04,
+          "status": "measured",
+          "reference": "2025ApJ...978..154J",
+          "uncertainty": null,
+          "identity": "HD 265866",
+          "sourceRecordId": "HD 265866:mesFe_h:5",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -41364,14 +41670,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:939072613334579328"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },
@@ -41641,11 +41946,11 @@
           "detail": "cifuentes-2020; uncertainty 0.0093; fills a blank field only."
         },
         "metallicity_dex": {
-          "status": "model-derived",
+          "status": "measured",
           "sourceRefs": [
-            "Gaia DR3 astrophysical_parameters:6882963066420161664"
+            "2024A&A...690A..58A"
           ],
-          "detail": "Gaia DR3 exact-ID model value; uncertainty 0.010000000000000009; quality flags none"
+          "detail": "{\"field\": \"metallicity_dex\", \"identity\": \"LP 816-60\", \"quantity\": \"photospheric [Fe/H]\", \"reference\": \"2024A&A...690A..58A\", \"scope\": \"catalogued stellar object\", \"selection\": \"Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations\", \"sourceRecordId\": \"LP 816-60:mesFe_h:4\", \"status\": \"measured\", \"uncertainty\": null, \"value\": -0.11}"
         },
         "age_gyr": {
           "status": "unknown",
@@ -41691,6 +41996,20 @@
           ],
           "reasons": [],
           "status": "adopted"
+        }
+      },
+      "sharedPhysicalEnrichment": {
+        "metallicity_dex": {
+          "field": "metallicity_dex",
+          "value": -0.11,
+          "status": "measured",
+          "reference": "2024A&A...690A..58A",
+          "uncertainty": null,
+          "identity": "LP 816-60",
+          "sourceRecordId": "LP 816-60:mesFe_h:4",
+          "quantity": "photospheric [Fe/H]",
+          "selection": "Newest within 0.3 dex / 10 percent of the median; strict majority required for multiple observations",
+          "scope": "catalogued stellar object"
         }
       },
       "gaiaPhysical": {
@@ -41741,14 +42060,13 @@
             ]
           }
         ],
-        "adopted": {
-          "metallicity_dex": "Gaia DR3 astrophysical_parameters:6882963066420161664"
-        },
+        "adopted": {},
         "supersededByHigherPriority": [
           "luminosity_solar",
           "radius_solar"
         ],
         "retainedExistingFields": [
+          "metallicity_dex",
           "temperature_k"
         ]
       },

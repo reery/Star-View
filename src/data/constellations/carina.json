@@ -337,7 +337,7 @@
         "mass_solar": null,
         "luminosity_solar": null,
         "radius_solar": null,
-        "metallicity_dex": -1.1492,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.07382,
         "epoch": 2000.0,
@@ -346,7 +346,7 @@
         "name": "Omega Car",
         "constellation": "Carina",
         "spectral_type": "B7III",
-        "metallicity_kind": "[M/H]",
+        "metallicity_kind": null,
         "notes": "Western constellation line-figure star (HIP 50099; Stellarium Car). SIMBAD identity * ome Car; SIMBAD compiled Johnson V=3.33; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for metallicity_dex. Reviewed hot-star temperature: 2018MNRAS.474.5287A, * ome Car mesFe_h record 1, 11600 K. Rapidly rotating Be star: the temperature describes the star, not its much cooler disk or separately resolved polar/equatorial surfaces. SIMBAD mesFe_h records no uncertainty for this value; none is invented. No temperature is inferred from the spectral label. The old broadband SED luminosity and dependent radius are withheld; no component-safe replacement is adopted in this review.",
         "designations": [
           "HIP 50099"
@@ -1814,7 +1814,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

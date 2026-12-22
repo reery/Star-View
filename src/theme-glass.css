@@ -4,6 +4,7 @@
   --line: #ffffff24;
   --surface-raised: #ffffff08;
   --surface-control: #0b0c0fcc;
+  --telescope-view-background: #0f1013;
   /* Title bars keep Classic's faint warm sweep from the top right, translucent so the glass shows through. */
   --card-header-gradient: linear-gradient(305deg, #e7a05b24 0%, #8a90b00f 55%, #ffffff05 100%);
   --glass-glow: 0 0 8px #e7a05b29;
@@ -138,7 +139,7 @@
 
 /* Section headings are slim, translucent glass bands across the card, lit amber where they meet the card's left border.
    The card's blurred sky shows through them. A planet's Key facts row, a heading beside its buttons, is one such band. */
-:root[data-theme="glass"] :is(.card-subgroup-heading:not(.paint-setting-heading, .planet-physical-header *), .planet-physical-header) {
+:root[data-theme="glass"] :is(.card-subgroup-heading:not(.paint-setting-heading, .planet-physical-header *), .planet-card:not(.is-globe-enlarged) .planet-physical-header) {
   background: linear-gradient(#f0b878b3, #f0b878b3) left / 1px 100% no-repeat, linear-gradient(90deg, #e7a05b1f, #e7a05b00 65%);
   border-block: 1px solid #ffffff12;
   box-shadow: none;

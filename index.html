@@ -130,7 +130,7 @@
                             <div id="radius-row" class="stellar-property radius-row"><dt>Radius</dt><dd><button id="radius-toggle" class="object-type-toggle" type="button" aria-controls="radius-card" aria-expanded="false" aria-describedby="radius"><span id="radius"></span></button><span id="radius-source-tooltip" class="tooltip mass-metric-tooltip" role="tooltip" hidden></span></dd></div>
                             <div id="metallicity-row" class="stellar-property metallicity-row"><dt id="metallicity-label">Metallicity</dt><dd><button id="metallicity-toggle" class="object-type-toggle" type="button" aria-controls="metallicity-card" aria-expanded="false" aria-describedby="metallicity"><span id="metallicity"></span></button><span id="metallicity-source-tooltip" class="tooltip mass-metric-tooltip" role="tooltip" hidden></span></dd></div>
                             <div class="stellar-property"><dt><button type="button" class="mass-metric-help" data-glossary-term="age">Age</button></dt><dd id="age"></dd></div>
-                            <div id="magnitude-row" class="stellar-property magnitude-row"><dt><span>Absolute mag. (V)</span><span id="apparent-mag-label">Apparent mag. (V)</span></dt><dd><button id="magnitude-toggle" class="object-type-toggle" type="button" aria-controls="magnitude-card" aria-expanded="false" aria-describedby="absolute-mag apparent-mag"><span id="absolute-mag"></span><span id="apparent-mag" title="Earth-view catalog V magnitude; a snapshot, not current variable-star photometry."></span></button></dd></div>
+                            <div id="magnitude-row" class="stellar-property magnitude-row"><dt><span>Absolute mag. (V)</span><span id="apparent-mag-label">Apparent mag. (V)</span></dt><dd><button id="magnitude-toggle" class="object-type-toggle" type="button" aria-controls="magnitude-card" aria-expanded="false" aria-describedby="absolute-mag apparent-mag"><span id="absolute-mag"></span><span id="apparent-mag"></span></button></dd></div>
                             <div class="system-magnitudes" hidden><dt>System · U / B</dt><dd><button id="system-mag-UB-toggle" class="object-type-toggle magnitude-band-toggle" type="button" data-magnitude-band="U" aria-controls="magnitude-card" aria-expanded="false" aria-label="Explore U and B magnitudes"><span id="system-mag-UB"></span></button></dd></div>
                             <div class="system-magnitudes" hidden><dt>System · R / I</dt><dd><button id="system-mag-RI-toggle" class="object-type-toggle magnitude-band-toggle" type="button" data-magnitude-band="R" aria-controls="magnitude-card" aria-expanded="false" aria-label="Explore R and I magnitudes"><span id="system-mag-RI"></span></button></dd></div>
                             <div class="system-magnitudes" hidden><dt>System · J / H / K</dt><dd><button id="system-mag-JHK-toggle" class="object-type-toggle magnitude-band-toggle" type="button" data-magnitude-band="J" aria-controls="magnitude-card" aria-expanded="false" aria-label="Explore J, H and K magnitudes"><span id="system-mag-JHK"></span></button></dd></div>
@@ -800,7 +800,7 @@
                 <div class="planet-physical-header">
                   <h3 id="planet-physical-heading" class="card-subgroup-heading">Key facts</h3>
                   <button id="planet-add-earth" class="panel-lock planet-earth-button" type="button" aria-label="Add Earth" title="Add Earth for size comparison" aria-pressed="false" aria-controls="planet-globe">
-                    <span class="planet-earth-symbol" aria-hidden="true"><span id="planet-earth-icon"></span><span id="planet-earth-plus-icon" class="planet-earth-mark"></span><span id="planet-earth-minus-icon" class="planet-earth-mark"></span></span>
+                    <span class="planet-earth-symbol" aria-hidden="true"><span id="planet-earth-icon" class="planet-earth-globe"></span><span id="planet-earth-plus-icon" class="planet-earth-mark is-plus"></span><span id="planet-earth-minus-icon" class="planet-earth-mark is-minus"></span></span>
                   </button>
                   <button id="planet-stats-toggle" class="panel-lock planet-stats-button" type="button" aria-label="Show more stats" title="Show more stats (page 2 of 2)" aria-pressed="false" aria-controls="planet-physical-specs"><span id="planet-stats-icon"></span></button>
                 </div>
@@ -991,7 +991,7 @@
                     <button id="observer-cone" class="object-section-button distance-reference-button time-button" type="button" aria-label="Show visibility cone" aria-pressed="false" title="Show visibility cone" disabled><span id="observer-cone-icon"></span></button>
                     <button id="observer-cone-time" class="object-section-button distance-reference-button" type="button" aria-label="Visibility cone time: Now" aria-expanded="false" popovertarget="observer-cone-time-popup" title="Visibility cone time" disabled>Now</button>
                     <button id="observer-naked-eye" class="object-section-button distance-reference-button time-button" type="button" aria-label="Naked-eye visibility" aria-pressed="false" aria-controls="scene" title="Visibility as seen with the human eye under dark skies" disabled><span id="observer-naked-eye-icon"></span></button>
-                    <button id="observer-zoom" class="object-section-button distance-reference-button time-button" type="button" aria-label="Zoom: Naked eye" aria-pressed="false" aria-expanded="false" popovertarget="observer-zoom-popup" title="Zoom" disabled><span id="observer-zoom-icon"></span></button>
+                    <button id="observer-zoom-reset" class="object-section-button distance-reference-button time-button" type="button" aria-label="Reset zoom" title="Reset zoom" disabled><span id="observer-zoom-reset-icon"></span></button>
                   </div>
                   <div class="rotation-transport observer-roll" role="group" aria-label="Observer roll">
                     <button id="observer-roll-counterclockwise" class="object-section-button distance-reference-button time-button" type="button" aria-label="Roll view counterclockwise" title="Roll counterclockwise" disabled><span id="observer-roll-counterclockwise-icon"></span></button>
@@ -1005,14 +1005,6 @@
                 <div id="observer-latitude-popup" class="object-column-filter observer-popover" popover="auto">
                   <div class="range-heading"><span id="observer-latitude-heading">Latitude on Earth</span><output id="observer-latitude-value">40° N</output></div>
                   <div id="observer-latitude-map" class="constellation-visibility-map observer-latitude-map" role="slider" tabindex="0" aria-labelledby="observer-latitude-heading" aria-orientation="vertical" aria-valuemin="-80" aria-valuemax="80" aria-valuenow="40" aria-valuetext="40° N"></div>
-                </div>
-                <div id="observer-zoom-popup" class="object-column-filter observer-popover observer-zoom-popover" popover="auto">
-                  <div class="range-heading"><label for="observer-zoom-slider">Zoom</label><output id="observer-zoom-value" for="observer-zoom-slider"></output></div>
-                  <div class="observer-zoom-row">
-                    <div id="observer-zoom-levels" class="observer-zoom-levels"></div>
-                    <span class="observer-zoom-bar"><input id="observer-zoom-slider" type="range" min="0" max="3" step="1" value="0" aria-orientation="vertical"></span>
-                    <button id="observer-zoom-reset" type="button">Reset</button>
-                  </div>
                 </div>
                 <div id="observer-cone-time-popup" class="object-column-filter observer-popover" popover="auto">
                   <div class="range-heading"><label for="observer-cone-time-slider">Visibility cone time</label><output id="observer-cone-time-value" for="observer-cone-time-slider">Now</output></div>
@@ -1202,12 +1194,7 @@
                   <article id="top-lists-detail" class="constellations-detail" aria-labelledby="top-lists-title">
                     <div class="panel-heading constellations-detail-heading top-lists-detail-heading"><button id="top-lists-sidebar" class="panel-lock sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="top-lists-terms" title="Collapse sidebar"><span id="top-lists-sidebar-icon"></span></button><h3 id="top-lists-title"></h3><button id="top-lists-highlight" class="panel-lock" type="button" aria-label="Circle this list’s objects on the map" aria-pressed="false" title="Circle this list’s objects on the map"><span id="top-lists-highlight-icon"></span></button><button id="top-lists-filter" class="panel-lock" type="button" aria-label="Show only this list’s objects on the map" aria-pressed="false" title="Show only this list’s objects on the map"><span id="top-lists-filter-icon"></span></button></div>
                     <div class="card-scroll-content">
-                      <table class="top-list">
-                        <colgroup id="top-lists-cols"></colgroup>
-                        <thead><tr id="top-lists-head"></tr></thead>
-                        <tbody id="top-lists-rows"></tbody>
-                      </table>
-                      <div id="top-lists-groups" class="top-list-groups" hidden></div>
+                      <div id="top-lists-tables"></div>
                       <p id="top-lists-glossary" class="glossary-description top-list-glossary" hidden></p>
                       <p class="glossary-attribution top-list-source"><span id="top-lists-notes" class="top-list-notes" hidden></span><span id="top-lists-method"></span><span id="top-lists-missing">Dimmed stars are not in Star View’s catalogs. </span><span id="top-lists-attribution">Source: <a id="top-lists-source" target="_blank" rel="noreferrer"></a></span></p>
                     </div>

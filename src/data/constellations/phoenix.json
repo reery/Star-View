@@ -233,7 +233,7 @@
         "mass_solar": null,
         "luminosity_solar": 325.4494082137407,
         "radius_solar": 3.792381,
-        "metallicity_dex": 0.7945,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -0.727518,
         "epoch": 2000.0,
@@ -242,8 +242,8 @@
         "name": "Wurren",
         "constellation": "Phoenix",
         "spectral_type": "B6V+B9V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 5348; Stellarium Phe). SIMBAD identity * zet Phe; SIMBAD compiled Johnson V=4.014; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 5348; Stellarium Phe). SIMBAD identity * zet Phe; SIMBAD compiled Johnson V=4.014; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "designations": [
           "HIP 5348"
         ],
@@ -1123,7 +1123,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

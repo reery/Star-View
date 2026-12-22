@@ -114,6 +114,23 @@ The six inner Neptune additions were reviewed October 14, 2026. Orbital sizes an
 
 The globes use 1-bar oblate shapes, soft visible-color tints and documented illustrative JPL textures; faint rings are omitted. Uranus starts with its rotation axis tipped sideways. Info instead displays unchanged, full-frame Voyager images; Neptune's published color processing is explicitly described. Scientific background and historical context link to NASA facts, exploration and Voyager records, with Oxford's 2024 visible-color reconstruction supporting the color explanation. Full file provenance, sizes, credits and rendering limitations are in [the imagery README](../src/assets/planets/README.md).
 
+## Globes in other wavelengths
+
+Buttons in the top-right corner of a globe switch it to a map in another wavelength, one button per map, with the icons of the wavelength card. Clicking the active button returns to visible light.
+
+| Icon | Globes |
+| --- | --- |
+| Ultraviolet | Venus, Jupiter, Saturn |
+| Near infrared | Jupiter, Saturn, Uranus, Neptune, Titan |
+| Far infrared, for heat given off by the surface or clouds | Earth, Moon, Mars |
+| Rainbow, for infrared, green and ultraviolet combined | Mimas, Enceladus, Tethys, Dione, Rhea, Iapetus |
+
+The credit line below the globe names the band and marks it as false color. The view keeps its rotation and zoom. The haze, tint and exposure of the visible globes are switched off, so the map shows unchanged. Saturn swaps its cube-atlas mesh for an ellipsoid of the same shape while a band is shown. Uranus starts with its sunlit north pole toward the viewer, the side its map covers. Each map downloads when first selected; if it fails, the globe stays as it was. The list of bands is in `src/globe-bands.ts`, and sources and processing are in the [planet](../src/assets/planets/README.md) and [moon](../src/assets/moons/README.md) imagery READMEs.
+
+## Larger globe view
+
+The magnifier in the top-left corner of a planet or moon globe hides the rest of the card and shows the globe alone, up to 640 × 520 px or as large as the screen allows; on a phone, it is about square and fills the card's width. The minus magnifier, Escape or any section button returns to the card. The Earth button sits in the bottom-right corner of the larger view. Moons can be compared with Earth only there, sized by their mean radius, and return without Earth. The button is disabled for Phobos and Deimos, which would be smaller than a pixel. Spacecraft photographs have no magnifier, because they are stored at about the size they are shown. The code is in `src/globe-controls.ts`.
+
 ## Habitable-zone overlay
 
 The leaf button in the known-planets header starts off. It shows a subtle green annulus behind the existing orbits, using their logarithmic distance scale. The scale includes both zone edges while enabled, including systems whose known planets all lie outside the zone. Selecting another host resets the toggle.

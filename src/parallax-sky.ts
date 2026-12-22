@@ -110,6 +110,8 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
   let phase = Math.PI, frame = 0, request = 0
   /** From Earth the first photo lies over the live sky; from outside both lie in a frame. */
   let shots: SkyPhoto[] = []
+  /** The lines as shares of half the jump, while photos taken before wait to be taken again. */
+  let kept: [number, number] | null = null
   /** Where the measuring lines stand, as tangents from the middle of the view. */
   let lines: [number, number] = [-0.1, 0.1]
   let savedView: ReturnType<StarViewer['getViewState']> | undefined, savedStar = ''
@@ -177,9 +179,24 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
   function drawMeasure(reach: number): SVGElement[] {
     const { x, y, scale } = surface, half = halfJump() * scale, nodes: SVGElement[] = []
     const size = state!.disc * half, fuzz = Math.min(2000, state!.fuzz * half), narrow = half < 90
+    const { left, top, width, height } = album.box, [edge, bottom] = state!.from === 'earth' ? [0, area.height] : [left, top + height]
+    // Below its circle, or at the circle's left edge when the view ends before.
+    const nameCircle = (text: string, center: number, r: number, shift: number) => y + r + 28 < bottom ? name(text, center, y + r + 18)
+      : name(text, Math.max(edge + 8, center - r + 6), y + shift, 'is-left')
+    if (size > 10) nameCircle('Star’s disc', x + half, size, 0)
+    if (fuzz > 5) nameCircle('Telescope’s error', x - half, fuzz, 26)
+    const circles = svgNode('g', {})
+    nodes.push(circles)
+    if (state!.from === 'outside') {
+      // The circles end with the photos.
+      const clip = svgNode('clipPath', { id: 'parallax-photos' })
+      clip.append(svgNode('rect', { x: left, y: top, width, height, rx: 8 }))
+      nodes.push(clip)
+      circles.setAttribute('clip-path', 'url(#parallax-photos)')
+    }
     for (const [side, month] of [[-1, 1], [1, 0]] as const) {
-      if (size > 10) nodes.push(disc(x + side * half, y, size, { fill: state!.color, 'fill-opacity': 0.06, stroke: state!.color, 'stroke-opacity': 0.6 }))
-      if (fuzz > 5) nodes.push(disc(x + side * half, y, fuzz, { fill: state!.color, 'fill-opacity': 0.22 }))
+      if (size > 10) circles.append(disc(x + side * half, y, size, { fill: state!.color, 'fill-opacity': 0.06, stroke: state!.color, 'stroke-opacity': 0.6 }))
+      if (fuzz > 5) circles.append(disc(x + side * half, y, fuzz, { fill: state!.color, 'fill-opacity': 0.22 }))
       name(narrow ? state!.months[month] : `${state!.name} in ${state!.months[month]}`, x + side * half, y - reach * 0.36)
     }
     const [first, second] = lines.map((tangent) => x + tangent * scale) as [number, number]
@@ -201,7 +218,9 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
     const now = at(phase), blur = GAIA_BLUR / 2 * scale, pixel = GAIA_PIXEL * scale
     const clip = svgNode('clipPath', { id: 'parallax-scope' }), view = svgNode('g', { 'clip-path': 'url(#parallax-scope)' })
     clip.append(disc(x, y, r, {}))
-    for (let step = -Math.ceil(r / pixel); pixel > 5 && step <= r / pixel; step++) view.append(...line({ x: x + (step + 0.5) * pixel, y: y - r }, { x: x + (step + 0.5) * pixel, y: y + r }, '#ffffff22', '', 1), ...line({ x: x - r, y: y + (step + 0.5) * pixel }, { x: x + r, y: y + (step + 0.5) * pixel }, '#ffffff22', '', 1))
+    let grid = ''
+    for (let at = (0.5 - Math.ceil(r / pixel)) * pixel; pixel > 5 && at < r; at += pixel) grid += `M${x + at} ${y - r}v${2 * r}M${x - r} ${y + at}h${2 * r}`
+    view.append(svgNode('path', { d: grid, stroke: '#ffffff22' }))
     for (const [size, opacity] of [[1.5, 0.1], [1, 0.25], [0.6, 0.45], [0.25, 0.7]] as const) view.append(disc(now.x, now.y, Math.max(1.5, blur * size), { fill: state!.color, 'fill-opacity': opacity }))
     view.append(...trail(turns.map(at), AMBER), ...line({ x: now.x - 7, y: now.y }, { x: now.x + 7, y: now.y }, '#06121c'), ...line({ x: now.x, y: now.y - 7 }, { x: now.x, y: now.y + 7 }, '#06121c'))
     // Compared with the unmagnified sky.
@@ -301,6 +320,7 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
     handles.forEach((handle) => { handle.hidden = !measuring || !!state!.measured?.checked })
     if (shots[0]) shots[0].image.hidden = state.from !== 'earth' || !state.measuring
     frameCanvas.hidden = album.grip.hidden = state.from !== 'outside' || !state.measuring
+    layer.classList.toggle('is-naming', measuring && state.from === 'earth')
     // Set once per frame: hiding a frame, however briefly, would drop its focus.
     scope.grip.hidden = state.measuring
   }
@@ -371,6 +391,33 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
     frameCanvas.dataset.key = ''
   }
 
+  /** Drops both photos, but remembers the measurement for when they are taken again. */
+  function keepMeasurement(): void {
+    if (shots.length === 2) kept = [lines[0] / halfJump(), lines[1] / halfJump()]
+    clearPhotos()
+  }
+
+  function develop(photos: SkyPhoto[]): void {
+    shots = photos
+    photos[0]!.image.hidden = true
+    layer.prepend(photos[0]!.image)
+  }
+
+  /** Takes both photos again without the trip, with the lines where they stood on them. */
+  function retakePhotos([first, second]: [number, number]): void {
+    stop()
+    const current = request
+    lines = [first * halfJump(), second * halfJump()]
+    // The live sky is the second photo.
+    step(0)
+    void Promise.all([photograph(Math.PI), photograph(0)]).then((photos) => {
+      if (current !== request || signal.aborted) return
+      kept = null
+      develop(photos)
+      onChange()
+    })
+  }
+
   const photograph = (angle: number) => viewer!.photograph({ offset: earthAt(angle, radius), direction: direction.clone(), up: up.clone(), magnification })
 
   /** One photo from each side of the Sun, with the trip between them. It works from both viewpoints. */
@@ -379,13 +426,12 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
     stop()
     const current = request
     clearPhotos()
+    kept = null
     step(Math.PI)
     onChange()
     const first = await photograph(Math.PI)
     if (current !== request || signal.aborted) return
-    shots = [first]
-    first.image.hidden = true
-    layer.prepend(first.image)
+    develop([first])
     const width = halfJump()
     lines = [-width * 1.5, width * 1.5]
     swing(Math.PI, 2200, () => {
@@ -402,7 +448,7 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
   // Dragging the sky swings Earth instead of turning the view, so the star follows the pointer.
   let drag: { id: number; x: number; phase: number } | null = null
   scene.addEventListener('pointerdown', (event) => {
-    if (state?.from !== 'earth' || state.measuring && shots.length || event.button || !event.isPrimary) return
+    if (state?.from !== 'earth' || state.measuring && (kept || shots.length) || event.button || !event.isPrimary) return
     stop()
     onTurn()
     drag = { id: event.pointerId, x: event.clientX, phase }
@@ -416,8 +462,9 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
     size = next
     if (!state) return
     stop()
-    clearPhotos()
+    keepMeasurement()
     place()
+    if (state.measuring && kept) retakePhotos(kept)
     onChange()
   })
   resize.observe(scene)
@@ -426,7 +473,7 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
   return {
     /** Shows a star from this viewer, or only updates what is drawn. */
     show(next: StarViewer, id: string, nextState: SkyState): void {
-      const entering = viewer !== next, moved = entering || starId !== id || state?.from !== nextState.from
+      const entering = viewer !== next, opening = nextState.measuring && (entering || !state?.measuring), moved = entering || starId !== id || state?.from !== nextState.from
       if (entering) {
         viewer = next
         savedView = next.getViewState()
@@ -434,7 +481,6 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
       }
       if (entering || starId !== id) {
         stop()
-        clearPhotos()
         starId = id
         position.copy(next.objectPosition(id)!)
         distance = position.length()
@@ -446,11 +492,21 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
         forward.crossVectors(pole, right).normalize()
         phase = Math.PI
       }
-      if (!nextState.measuring && state?.measuring) clearPhotos()
+      if (!nextState.measuring && state?.measuring) {
+        stop()
+        keepMeasurement()
+      }
       state = nextState
       layer.hidden = false
       if (moved) place()
+      if (opening && kept) retakePhotos(kept)
       next.setOverlay(draw)
+    },
+    /** Forgets the measurement, before another star is shown. */
+    forget(): void {
+      stop()
+      clearPhotos()
+      kept = null
     },
     /** Gives the map back as it was, centered on the star if asked or if another one is selected now. */
     end(center: boolean): void {
@@ -458,10 +514,9 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
       const leaving = viewer, id = starId
       viewer = undefined
       state = undefined
-      starId = ''
       drag = null
       stop()
-      clearPhotos()
+      keepMeasurement()
       layer.hidden = true
       leaving.setOverlay(null)
       leaving.setControlsEnabled(true)
@@ -475,9 +530,13 @@ export function createParallaxSky(scene: HTMLElement, signal: AbortSignal, card:
     /** Goes around the Sun until pressed again. */
     toggleOrbit: () => { if (frame) { stop(); onTurn() } else swing(2 * Math.PI, 9000) },
     setMonth: (months: number) => { stop(); step(Math.PI + months / 6 * Math.PI) },
-    get month() { return ((phase / Math.PI - 1) * 6 % 12 + 12) % 12 },
+    /** Months since the start, up to and including a whole year. */
+    get month() {
+      const months = (phase / Math.PI - 1) * 6, rest = (months % 12 + 12) % 12
+      return months > 1 && rest < 1e-6 ? 12 : rest
+    },
     get moving() { return frame !== 0 },
-    get photos() { return shots.length },
+    get photos() { return kept ? 2 : shots.length },
     /** The gap between the lines as a share of the star's whole jump. */
     get gap() { return Math.max(1e-4, Math.abs(lines[1] - lines[0])) / (2 * halfJump()) },
   }

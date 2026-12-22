@@ -123,7 +123,7 @@
         "mass_solar": null,
         "luminosity_solar": 91.04634070485486,
         "radius_solar": 3.0400357,
-        "metallicity_dex": -0.8114,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 0.151519,
         "epoch": 2000.0,
@@ -132,8 +132,8 @@
         "name": "Sigma Psc",
         "constellation": "Pisces",
         "spectral_type": "B9.5V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 4889; Stellarium Psc). SIMBAD identity * sig Psc; SIMBAD compiled Johnson V=5.5; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 4889; Stellarium Psc). SIMBAD identity * sig Psc; SIMBAD compiled Johnson V=5.5; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar.",
         "designations": [
           "HIP 4889"
         ],
@@ -692,7 +692,7 @@
         "mass_solar": null,
         "luminosity_solar": 22.449623,
         "radius_solar": 1.9054607179632472,
-        "metallicity_dex": 0.2853,
+        "metallicity_dex": null,
         "age_gyr": 0.38903773,
         "absolute_mag": 1.485475,
         "epoch": 2000.0,
@@ -701,8 +701,8 @@
         "name": "Kappa Psc",
         "constellation": "Pisces",
         "spectral_type": "A2VpSrCrSi",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 115738; Stellarium Psc). SIMBAD identity * kap Psc; SIMBAD compiled Johnson V=4.94; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for metallicity_dex, luminosity_solar. Shared exact-identity physical supplements (age_gyr: Gaia DR3 astrophysical_parameters).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 115738; Stellarium Psc). SIMBAD identity * kap Psc; SIMBAD compiled Johnson V=4.94; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for luminosity_solar. Shared exact-identity physical supplements (age_gyr: Gaia DR3 astrophysical_parameters).",
         "designations": [
           "HIP 115738"
         ],
@@ -2055,7 +2055,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

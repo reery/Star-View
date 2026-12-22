@@ -14,7 +14,7 @@ from functools import cache
 from pathlib import Path
 from statistics import median
 
-from .adapters import eligible_gaia_physical, read_gaia_tap
+from .adapters import eligible_gaia_physical, gsp_phot_metallicity_rejected, read_gaia_tap
 from .gaia_dr4 import nearby_distances
 from .metallicity import metallicity_kind
 from .snapshots import sha256, verify_sha256
@@ -670,7 +670,7 @@ def enrich_from_frozen(row, main_id=None, aliases=(), derive=True, reviewed_only
                                      number(row.get("metallicity_dex")) if row.get("metallicity_kind") == "[Fe/H]" else None,
                                      physical["metallicity_dex"].value if "metallicity_dex" in physical else None)
             for field, observation in physical.items():
-                if field not in gaia_fields:
+                if field not in gaia_fields or field == "metallicity_dex" and gsp_phot_metallicity_rejected(row.get("spectral_type")):
                     continue
                 if field in invalid:
                     if withheld is not None:

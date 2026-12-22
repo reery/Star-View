@@ -174,10 +174,10 @@
         "vx_kms": -12.701121,
         "vy_kms": -20.834395,
         "vz_kms": -8.02488,
-        "temperature_k": 24107.0,
+        "temperature_k": 26800.0,
         "mass_solar": 14.5,
-        "luminosity_solar": 24748.3,
-        "radius_solar": 9.0186,
+        "luminosity_solar": 31250.8,
+        "radius_solar": 8.2,
         "metallicity_dex": -0.08,
         "age_gyr": null,
         "absolute_mag": -3.919289,
@@ -188,7 +188,7 @@
         "constellation": "Crux",
         "spectral_type": "B1IV",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex.",
+        "notes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex. Reviewed hot-star temperature: 2024A&A...687A.228D, 26800 K (+400/-300). Radius from the interferometric angular diameter (Gratton et al. 2023) at the adopted distance; luminosity follows from both.",
         "designations": [
           "HIP 62434"
         ],
@@ -465,7 +465,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -538,7 +538,8 @@ test('pins the globe and header and compares planets with Earth at one scale', {
   await page.locator('#planet-card').screenshot({ path: testInfo.outputPath('mars-earth-scrolled.png') })
 
   // Measure the rendered globe silhouettes, independent of the scale calculation.
-  const image = PNG.sync.read(await canvas.screenshot())
+  // The magnifier and wavelength buttons overlap the canvas corners, so they are hidden for the measurement.
+  const image = PNG.sync.read(await canvas.screenshot({ style: ':is(.globe-band-buttons, .globe-magnify) { visibility: hidden }' }))
   const diameters = [0, 1].map((half) => {
     let first = image.height
     let last = -1
@@ -780,4 +781,85 @@ test('planet and moon globes support touch pinch and pan without rotating or coa
   expect((await planet.screenshot()).equals(comparison)).toBe(true)
   expect(errors).toEqual([])
   await session.detach()
+})
+
+test('wavelength buttons switch Jupiter, Saturn and moons to their false-color maps', async ({ page }) => {
+  const maps: string[] = []
+  page.on('request', (request) => { if (/(ultraviolet|methane|near-infrared|thermal)-map/.test(request.url())) maps.push(request.url()) })
+  await openPlanet(page, 'jupiter')
+  const buttons = page.locator('.planet-specs-pinned .globe-band-buttons button')
+  const ultraviolet = buttons.and(page.getByLabel('Ultraviolet', { exact: true }))
+  const infrared = buttons.and(page.getByLabel('Near infrared', { exact: true }))
+  const credit = page.locator('#planet-media-credit')
+  await expect(buttons).toHaveCount(2)
+  await expect(ultraviolet).toHaveAttribute('aria-pressed', 'false')
+  expect(maps).toHaveLength(0)
+  const height = (await credit.boundingBox())!.height
+  await ultraviolet.click()
+  await expect(credit).toHaveText(/^Ultraviolet, false color/)
+  expect((await credit.boundingBox())!.height).toBe(height)
+  await expect(ultraviolet).toHaveAttribute('aria-pressed', 'true')
+  await infrared.click()
+  await expect(credit).toHaveText(/^Near infrared, false color/)
+  await expect(ultraviolet).toHaveAttribute('aria-pressed', 'false')
+  await infrared.click()
+  await expect(credit).toHaveText(/^NASA/)
+  await expect(infrared).toHaveAttribute('aria-pressed', 'false')
+  expect(maps).toHaveLength(2)
+  await openPlanet(page, 'mercury')
+  await expect(buttons).toHaveCount(0)
+  await openPlanet(page, 'saturn')
+  await expect(buttons).toHaveCount(2)
+  await page.locator('#planet-moons-toggle').click()
+  await page.locator('.moon-row[data-moon-id="titan"]').click()
+  const moonButton = page.locator('.moon-globe-frame .globe-band-buttons button')
+  await page.route(/titan-near-infrared-map/, (route) => route.abort(), { times: 1 })
+  const failed = page.waitForEvent('requestfailed', (request) => /titan-near-infrared-map/.test(request.url()))
+  await moonButton.click()
+  await failed
+  await expect(moonButton).toHaveAttribute('aria-pressed', 'false')
+  await moonButton.click()
+  await expect(moonButton).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('.moon-row[data-moon-id="rhea"]').click()
+  await expect(moonButton).toHaveAttribute('aria-label', 'Infrared, green and ultraviolet')
+  await expect(moonButton).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('the magnifier opens a larger globe with an Earth button and returns to the card', { tag: '@mobile' }, async ({ page }) => {
+  await openPlanet(page, 'saturn')
+  const card = page.locator('#planet-card')
+  const globe = page.locator('#planet-globe')
+  const facts = page.locator('#planet-physical-specs')
+  const small = (await globe.boundingBox())!
+  await page.locator('.planet-specs-pinned').getByLabel('Larger view').click()
+  await expect(facts).toBeHidden()
+  const large = (await globe.boundingBox())!
+  expect(large.height).toBeGreaterThan(small.height * 1.4)
+  const earth = page.locator('#planet-add-earth')
+  const button = (await earth.boundingBox())!
+  expect(Math.abs(button.x + button.width - large.x - large.width)).toBeLessThan(8)
+  expect(Math.abs(button.y + button.height - large.y - large.height)).toBeLessThan(8)
+  await earth.click()
+  await expect(globe).toHaveAttribute('data-comparing-earth', 'true')
+  await page.locator('.planet-specs-pinned').getByLabel('Smaller view').click()
+  await expect(facts).toBeVisible()
+  expect((await globe.boundingBox())!.height).toBe(small.height)
+  await expect(earth).toHaveAttribute('aria-pressed', 'true')
+
+  await page.locator('#planet-moons-toggle').click()
+  await page.locator('.moon-row[data-moon-id="titan"]').click()
+  const moon = page.locator('#planet-moon-globe')
+  const frame = page.locator('.moon-globe-frame')
+  const moonEarth = frame.locator('.planet-earth-button')
+  await expect(moonEarth).toBeHidden()
+  await frame.getByLabel('Larger view').click()
+  await expect(page.locator('.moon-list')).toBeHidden()
+  expect((await moon.boundingBox())!.width).toBeCloseTo((await card.boundingBox())!.width - 2, 0)
+  await moonEarth.click()
+  await expect(moon).toHaveAttribute('data-comparing-earth', 'true')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.moon-list')).toBeVisible()
+  await expect(moon).toHaveAttribute('data-comparing-earth', 'false')
+  await page.keyboard.press('Escape')
+  await expect(card).toBeHidden()
 })

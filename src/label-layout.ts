@@ -82,6 +82,15 @@ export function chooseOrdinaryLabelPlacement(
   return null
 }
 
+/** Whether a path on screen reaches well past both sides of the label at its middle; one already shown stays a little longer. */
+export function pathClearsLabel(dx: number, dy: number, width: number, height: number, shown: boolean): boolean {
+  const length = Math.hypot(dx, dy)
+  if (length === 0) return false
+  // How much of the path the label covers.
+  const covered = length * Math.min(width / Math.abs(dx), height / Math.abs(dy))
+  return length >= covered + 2 * (shown ? 18 : 24)
+}
+
 export function centeredForegroundLabelBounds(
   anchor: { x: number; y: number },
   width: number,

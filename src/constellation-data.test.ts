@@ -37,7 +37,7 @@ describe('constellation data and common system motion', () => {
         expect(spaceMotionForStar(star).title, id).toContain(review.radialVelocity.status.includes('proxy') && !review.primaryStarId.startsWith('hip-17847') ? 'as a proxy' : 'center-of-mass')
       }
     }
-    expect(members).toBe(524)
+    expect(members).toBe(523)
   })
 
   it('preserves every native component motion bundle and its uncertainties as source data', () => {

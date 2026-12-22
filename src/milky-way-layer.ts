@@ -30,7 +30,7 @@ export interface MilkyWayLayer {
   update(camera: Camera): void
   /** Draws the Milky Way's glow ahead of the frame. */
   renderOffscreen(renderer: WebGLRenderer, camera: Camera): void
-  setViewportHeight(pixels: number): void
+  setViewportHeight(pixels: number, pixelRatio: number): void
   /** Fades the sky under telescope magnification, to 63% at 1.6×, 25% at 4× and 4% at 10×, so its own stars do not swell into blobs. */
   setMagnification(zoom: number): void
   /** Dims the sky like the stars while the eye adapts to a bright star. */
@@ -284,7 +284,7 @@ export function createMilkyWayLayer(
   let fadeStarted: number | null = null
   let fading = false
   let colorMode = mode
-  let viewportHeight = 1
+  let viewportHeight = 1, pixelRatio = 1
   let sunDistance = 0
   let gain = 1
   let panoramaFailed = false
@@ -339,8 +339,8 @@ export function createMilkyWayLayer(
           updateGalaxy()
           return
         }
-        galaxy = createGalaxyLayer(colorMode, galaxies, createMilkyWay(colorMode, galaxies))
-        galaxy.setViewportHeight(viewportHeight)
+        galaxy = createGalaxyLayer(colorMode, galaxies, createMilkyWay(colorMode, galaxies), onGalaxyLoad)
+        galaxy.setViewportHeight(viewportHeight, pixelRatio)
         galaxy.setBand(band)
         group.add(galaxy.group)
         updateGalaxy()
@@ -464,9 +464,10 @@ export function createMilkyWayLayer(
     renderOffscreen(renderer, camera) {
       galaxy?.renderOffscreen(renderer, camera)
     },
-    setViewportHeight(pixels) {
+    setViewportHeight(pixels, ratio) {
       viewportHeight = pixels
-      galaxy?.setViewportHeight(pixels)
+      pixelRatio = ratio
+      galaxy?.setViewportHeight(pixels, ratio)
     },
     setMagnification(zoom) {
       magnification = zoom

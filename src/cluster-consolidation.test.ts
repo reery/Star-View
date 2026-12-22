@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { parseStarCatalog } from './catalog'
 import { parseObjectIdentities, supplementObjectIdentities } from './designations'
 import { parseObjectStats, supplementObjectStats } from './object-stats'
-import { supplementStellarObservations } from './stellar-observations'
+import { supplementMasses, supplementStellarObservations } from './stellar-observations'
 import { completeCatalogCompanions } from './stellar-companions'
 import { withReadableSources } from '../scripts/source-text'
 import type { Star } from './catalog-model'
@@ -37,13 +37,15 @@ describe('cluster catalog consolidation', () => {
     const identities = parseObjectIdentities(JSON.parse(read('./data/object-designations.json')))
     const stats = parseObjectStats(JSON.parse(read('./data/object-stats.json')))
     const original = supplementStellarObservations(supplementObjectStats(supplementObjectIdentities(cluster, identities), stats))
-    const expected = supplementObjectIdentities(completeCatalogCompanions(original), identities, { preserveAuthoredNames: true }).map(withReadableSources)
+    const expected = supplementObjectIdentities(completeCatalogCompanions(original), identities, { preserveAuthoredNames: true })
+    // Generation shows model masses (Electra) apart from measured ones.
+    const shown = supplementMasses(expected).map(withReadableSources)
     const payload = JSON.parse(read('./data/generated/catalogs/western-constellation-stars.json'))
     const shipped = new Map<string, Star>(payload.stars.map((star: Star) => [star.id, {
       ...star, ...JSON.parse(read(`./data/generated/catalog-details/catalog-detail-${star.catalog_detail_key}.json`)),
     }]))
     expect(expected.filter((star) => star.id !== 'sun')).toHaveLength(62)
-    for (const star of expected) {
+    for (const star of shown) {
       const { notes, catalog_sources, ...measurements } = star
       const adopted = shipped.get(star.id)!
       expect(adopted, star.id).toMatchObject(measurements)

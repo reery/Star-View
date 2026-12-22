@@ -226,9 +226,9 @@
         "x_pc": -1.76241,
         "y_pc": -1.905247,
         "z_pc": -0.405979,
-        "vx_kms": 14.924,
-        "vy_kms": 0.28,
-        "vz_kms": -11.295,
+        "vx_kms": 14.917,
+        "vy_kms": 0.284,
+        "vz_kms": -11.285,
         "temperature_k": 9845.0,
         "mass_solar": 2.063,
         "luminosity_solar": 24.74,
@@ -1262,7 +1262,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

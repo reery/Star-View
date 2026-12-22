@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.catalog_sources.adapters import _text, read_cifuentes, read_gaia_tap, read_simbad_tap, read_twomass_psc
+from scripts.catalog_sources.adapters import _text, gsp_phot_metallicity_rejected, read_cifuentes, read_gaia_tap, read_simbad_tap, read_twomass_psc
 from scripts.catalog_sources.acquisition import _download, _tap_query, gaia_query, simbad_query, twomass_query
 from scripts.catalog_sources.filesystem import atomic_write_text, safe_output_directory, write_managed_files
 from scripts.catalog_sources.identity import positional_candidate, resolve_identity
@@ -287,6 +287,20 @@ class CatalogSourceTests(unittest.TestCase):
 
     def test_frozen_crossmatch_regenerates_from_frozen_identities(self):
         self.assertEqual(build_crossmatch(ROOT), (ROOT / "catalog-work/physical-supplements/crossmatch.csv").read_text())
+
+
+    def test_gsp_phot_metallicity_ships_only_for_k_stars(self):
+        for spectral_type in ("B8V", "A0Va", "kA5hF0VpSr", "M4.0Ve", "dM5.5", "sdM1", "F5V", "G2V", "DA3", "", None):
+            self.assertTrue(gsp_phot_metallicity_rejected(spectral_type), spectral_type)
+        for spectral_type in ("K0III", "K7V", "dK5", "sdK7"):
+            self.assertFalse(gsp_phot_metallicity_rejected(spectral_type), spectral_type)
+        # Barnard's Star, Nu Gem and Capella H carried -0.9072, -1.4197 and -0.1129; 10 And keeps its RVS (GSP-Spec) value.
+        for catalog, identifier, value in (("nearest-1000", "barnards-star", "-0.34"), ("western-constellation-stars", "hip-30883", ""),
+                                           ("western-constellation-stars", "cns5-1323", "")):
+            with (ROOT / f"src/data/catalogs/{catalog}/stars.csv").open() as handle:
+                self.assertEqual(next(row for row in csv.DictReader(handle) if row["id"] == identifier)["metallicity_dex"], value)
+        with (ROOT / "src/data/catalogs/naked-eye-stars/stars.csv").open() as handle:
+            self.assertEqual(next(row for row in csv.DictReader(handle) if row["name"] == "10 And")["metallicity_kind"], "[M/H]")
 
 
 if __name__ == "__main__":

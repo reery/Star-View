@@ -91,20 +91,14 @@ function cell(content: string | Node, className?: string): HTMLTableCellElement 
   return td
 }
 
-function tableParts() {
-  const table = document.createElement('table')
-  table.className = 'top-list'
-  const cols = table.appendChild(document.createElement('colgroup'))
-  return { table, cols, head: table.createTHead().insertRow(), body: table.createTBody() }
+function listEntries(list: TopList): readonly TopListEntry[] {
+  return list.groups?.flatMap((group) => group.entries) ?? list.entries!
 }
 
-export function initializeTopLists(signal: AbortSignal, options: () => TopListOptions, initialId?: string) {
+export function initializeTopLists(signal: AbortSignal, options: () => TopListOptions) {
   const terms = document.getElementById('top-lists-terms')!
   const heading = document.getElementById('top-lists-title')!
-  const cols = document.getElementById('top-lists-cols')!
-  const head = document.getElementById('top-lists-head')!
-  const body = document.getElementById('top-lists-rows')!
-  const groups = document.getElementById('top-lists-groups')!
+  const tables = document.getElementById('top-lists-tables')!
   const glossary = document.getElementById('top-lists-glossary')!
   const source = document.getElementById('top-lists-source') as HTMLAnchorElement
   const attribution = document.getElementById('top-lists-attribution')!
@@ -114,7 +108,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   const scroll = document.getElementById('top-lists-detail')!.querySelector<HTMLElement>('.card-scroll-content')!
   const filter = document.getElementById('top-lists-filter')!
   const highlight = document.getElementById('top-lists-highlight')!
-  let selected = lists.find((list) => list.id === initialId) ?? lists[0]!
+  let selected = lists[0]!
   // The list the map follows, hiding the other objects, circling its own or both; it follows the shown list.
   let filtered: TopList | null = null
   let hide = false, ring = false
@@ -125,7 +119,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     filter.setAttribute('aria-pressed', String(hide))
     highlight.setAttribute('aria-pressed', String(ring))
     options().onFilter(filtered && { hide, ring,
-      objects: (filtered.groups?.flatMap((group) => group.entries) ?? filtered.entries!).flatMap((entry) => entry.object ? [entry.object] : []) })
+      objects: listEntries(filtered).flatMap((entry) => entry.object ? [entry.object] : []) })
   }
 
   const button = (list: TopList) => {
@@ -152,23 +146,27 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     return details
   }))
 
-  /** Fills one table; `group` tags rows of a grouped list so a click finds its entry. */
-  const fillTable = (parts: { cols: HTMLElement; head: HTMLElement; body: HTMLElement }, spec: TableSpec, entries: readonly TopListEntry[], group?: number) => {
+  /** Builds one table; `group` tags rows of a grouped list so a click finds its entry. */
+  const buildTable = (spec: TableSpec, entries: readonly TopListEntry[], group?: number): HTMLTableElement => {
+    const table = document.createElement('table')
+    table.className = 'top-list'
+    const cols = table.appendChild(document.createElement('colgroup'))
+    const head = table.createTHead().insertRow()
     const { distanceUnit } = options()
     const distanceScale = distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
     // Literature distances carry about three significant figures.
     const distanceText = (pc: number) => (pc * distanceScale).toLocaleString('en-US', { maximumSignificantDigits: 3 })
     const { metric, columns } = spec
     const unit = spec.unit === 'distance' ? distanceUnit : spec.unit
-    parts.cols.parentElement!.classList.toggle('top-list-fields', !!columns && !metric)
-    parts.cols.parentElement!.dataset.list = selected.id
+    table.classList.toggle('top-list-fields', !!columns && !metric)
+    table.dataset.list = selected.id
     const valueCols = [...metric ? ['top-list-number'] : [], ...columns?.map((_, i) => `top-list-field-${i}`) ?? []]
-    parts.cols.replaceChildren(...['top-list-rank', '', 'top-list-number', ...valueCols, 'top-list-constellation'].map((className) => {
+    cols.append(...['top-list-rank', '', 'top-list-number', ...valueCols, 'top-list-constellation'].map((className) => {
       const col = document.createElement('col')
       if (className) col.className = className
       return col
     }))
-    parts.head.replaceChildren(...['#', 'Name', `Distance (${distanceUnit})`, ...metric ? [unit ? `${metric} (${unit})` : metric] : [], ...columns ?? [], 'Constellation'].map((label) => {
+    head.append(...['#', 'Name', `Distance (${distanceUnit})`, ...metric ? [unit ? `${metric} (${unit})` : metric] : [], ...columns ?? [], 'Constellation'].map((label) => {
       const th = document.createElement('th')
       th.scope = 'col'
       th.textContent = label
@@ -179,7 +177,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       const row = document.createElement('tr')
       row.className = 'top-list-marker'
       const td = cell(`Orbit of ${orbit.name} · ${formatNumber(orbit.radius, 0)} ${unit}`)
-      td.colSpan = parts.head.childElementCount
+      td.colSpan = head.childElementCount
       row.append(td)
       return row
     }
@@ -220,7 +218,8 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       rows.push(row)
     })
     rows.push(...markers.reverse().map(marker))
-    parts.body.replaceChildren(...rows)
+    table.createTBody().append(...rows)
+    return table
   }
 
   const render = () => {
@@ -231,24 +230,17 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     groupOf.get(selected.id)!.open = true
     if (filtered && filtered !== selected) setFilter(hide, ring)
     heading.textContent = selected.title
-    cols.parentElement!.hidden = !!selected.groups
-    groups.hidden = !selected.groups
+    tables.classList.toggle('top-list-groups', !!selected.groups)
     // Tables with a value column need the full card width and wrap below each other.
-    groups.classList.toggle('has-metrics', !!selected.groups?.some((group) => group.metric))
-    if (selected.groups) {
-      groups.replaceChildren(...selected.groups.map((group, index) => {
-        const section = document.createElement('section')
-        section.className = 'top-list-group'
-        const parts = tableParts()
-        fillTable(parts, group, group.entries, index)
-        const title = Object.assign(document.createElement('h4'), { className: 'card-subgroup-heading top-list-group-heading' })
-        title.append(...group.kind ? [kindMark(group.kind)] : [], group.title)
-        section.append(title, parts.table)
-        return section
-      }))
-    } else {
-      fillTable({ cols, head, body }, selected, selected.entries!)
-    }
+    tables.classList.toggle('has-metrics', !!selected.groups?.some((group) => group.metric))
+    tables.replaceChildren(...selected.groups?.map((group, index) => {
+      const section = document.createElement('section')
+      section.className = 'top-list-group'
+      const title = Object.assign(document.createElement('h4'), { className: 'card-subgroup-heading top-list-group-heading' })
+      title.append(...group.kind ? [kindMark(group.kind)] : [], group.title)
+      section.append(title, buildTable(group, group.entries, index))
+      return section
+    }) ?? [buildTable(selected, selected.entries!)])
     const term = listTerms[selected.id]
     glossary.hidden = !term
     if (term) {
@@ -256,7 +248,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       link.dataset.glossaryTerm = term.id
       glossary.replaceChildren(term.question, link, ' in the Glossary.')
     }
-    const entries = selected.groups?.flatMap((group) => group.entries) ?? selected.entries!
+    const entries = listEntries(selected)
     const noted = entries.filter((entry) => entry.note)
     notes.hidden = !noted.length
     notes.textContent = noted.map((entry) => `* ${entry.name}: ${entry.note}`).join('\n')
@@ -271,11 +263,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
 
   terms.addEventListener('click', (event) => {
     const id = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button')?.dataset.list : undefined
-    const list = lists.find((candidate) => candidate.id === id)
-    if (!list || list === selected) return
-    selected = list
-    render()
-    scroll.scrollTop = 0
+    if (id && id !== selected.id) open(id)
   }, { signal })
   filter.addEventListener('click', () => setFilter(!hide, ring), { signal })
   highlight.addEventListener('click', () => setFilter(hide, !ring), { signal })

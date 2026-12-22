@@ -1,7 +1,7 @@
 import { ChartScatter, Sun } from 'lucide'
 import type { Star } from './catalog-model'
 import { stellarDuration } from './format'
-import { choices, drawing, note, number, readouts, slider, svgNode, text } from './glossary-widget'
+import { choices, drawing, glossaryLabel, note, number, readouts, slider, svgNode, text } from './glossary-widget'
 import { stellarFate } from './glossary-widget-fate'
 import { luminosityCardAvailable, positiveMeasurement } from './luminosity-properties'
 import { temperatureColor } from './spectral-chart'
@@ -18,7 +18,7 @@ function diagram(host: HTMLElement, signal: AbortSignal, setMass: (mass: number)
   const grid = svgNode('g')
   const stars = svgNode('g', { 'stroke-linecap': 'round', 'stroke-width': 2.2, opacity: 0.48 })
   const curve = svgNode('polyline', { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-opacity': 0.8 })
-  const comparison = svgNode('rect', { width: 9, height: 9, fill: '#14161b', stroke: 'var(--ink)', 'stroke-width': 1.5 })
+  const comparison = svgNode('circle', { r: 4.5, stroke: 'var(--ink)', 'stroke-width': 1.5 })
   const marker = svgNode('circle', { r: 5, stroke: '#14161b', 'stroke-width': 1.5 })
   const ring = svgNode('circle', { r: 10, fill: 'none', stroke: 'var(--accent-vibrant)', 'stroke-width': 2 })
   svg.append(grid, stars, curve, comparison, ring, marker)
@@ -84,8 +84,9 @@ function diagram(host: HTMLElement, signal: AbortSignal, setMass: (mass: number)
       plot(list, other)
       comparison.style.display = other ? '' : 'none'
       if (other) {
-        comparison.setAttribute('x', String(x(other.temperature) - 4.5))
-        comparison.setAttribute('y', String(y(other.luminosity) - 4.5))
+        comparison.setAttribute('fill', temperatureColor(other.temperature))
+        comparison.setAttribute('cx', String(x(other.temperature)))
+        comparison.setAttribute('cy', String(y(other.luminosity)))
       }
       sequence = undefined
     }
@@ -107,11 +108,11 @@ function diagram(host: HTMLElement, signal: AbortSignal, setMass: (mass: number)
   }
 }
 
-function termButton(textContent: string, term: string): HTMLButtonElement {
-  const button = Object.assign(document.createElement('button'), { type: 'button', textContent, className: 'mass-metric-help' })
-  button.dataset.glossaryTerm = term
-  return button
-}
+const termButton = (textContent: string, term: string) =>
+  glossaryLabel(Object.assign(document.createElement('button'), { type: 'button', textContent }), term)
+
+/** Three digits with their trailing zeros, so a value keeps its width while a slider moves. */
+const steady = (value: number) => value.toLocaleString('en-US', { minimumSignificantDigits: 3, maximumSignificantDigits: 3 })
 
 interface BuilderHost {
   selected(): Star | undefined
@@ -124,7 +125,18 @@ export function initializeStarBuilder(container: HTMLElement, signal: AbortSigna
   const scene = tile(grid, 'builder-scene')
   const preview = starPreview(scene)
   const captions = Object.assign(document.createElement('div'), { className: 'builder-captions' })
+  // A name after a dot in its star's color, as in the app's lists.
+  const starLabel = (host: HTMLElement) => {
+    const swatch = Object.assign(document.createElement('span'), { className: 'star-swatch' }), name = document.createElement('span')
+    host.replaceChildren(swatch, name)
+    return (content: string, temperature?: number) => {
+      name.textContent = content
+      swatch.hidden = temperature === undefined
+      if (temperature !== undefined) swatch.style.background = temperatureColor(temperature)
+    }
+  }
   const mine = document.createElement('span'), theirs = document.createElement('span')
+  const labelMine = starLabel(mine), labelTheirs = starLabel(theirs)
   captions.append(mine, theirs)
   scene.append(captions)
 
@@ -143,9 +155,10 @@ export function initializeStarBuilder(container: HTMLElement, signal: AbortSigna
   let selected: (typeof sun & { scope?: string }) | undefined
   type Mode = 'solo' | 'sun' | 'selected'
   let mode: Mode = 'sun'
-  const setMode = choices(controls, 'Size comparison', [['solo', 'Solo'], ['sun', 'With Sun'], ['selected', 'Use selected star']] as const, mode, signal,
+  const setMode = choices(controls, 'Size comparison', [['solo', 'Solo'], ['sun', 'With Sun'], ['selected', 'Selected star']] as const, mode, signal,
     (next: Mode) => { mode = next; render() })
   const useSelected = controls.querySelector<HTMLButtonElement>('[data-value="selected"]')!
+  const labelSelected = starLabel(useSelected)
 
   const chart = tile(grid, 'builder-chart')
   const heading = tileHeading(chart, ChartScatter, termButton('HR diagram', 'hr-diagram'))
@@ -164,7 +177,7 @@ export function initializeStarBuilder(container: HTMLElement, signal: AbortSigna
   const about = document.createElement('details')
   about.append(Object.assign(document.createElement('summary'), { textContent: 'About the model' }))
   note(about, 'The model starts when the star settles into steady hydrogen fusion. Metallicity (Z) is the share of its mass in elements heavier than helium. Here 1× solar means 2% by mass, the value Tout and colleagues used for the young Sun. The catalog’s [Fe/H] compares iron to hydrogen, so it can give a different ratio.')
-  note(about, 'The disks share a size scale. Their brightness is adjusted so you can see both surfaces. Texture and glow are illustrative. The remnant is a rough guide based on birth mass alone. Composition, mass loss and companions can change the outcome.')
+  note(about, 'The disks share a size scale. Their brightness is adjusted so you can see both surfaces. The darker edge follows real stars, more strongly for cool ones. The glow is illustrative. The remnant is a rough guide based on birth mass alone. Composition, mass loss and companions can change the outcome.')
   const sources = note(about, '')
   const link = (textContent: string, href: string) => Object.assign(document.createElement('a'), { textContent, href, target: '_blank', rel: 'noreferrer' })
   sources.append('Up to 3%, radius and luminosity come from ', link('Tout et al. (1996)', 'https://doi.org/10.1093/mnras/281.1.257'),
@@ -189,17 +202,17 @@ export function initializeStarBuilder(container: HTMLElement, signal: AbortSigna
     const star = model.star(m)
     const other = mode === 'selected' ? selected : mode === 'sun' ? sun : undefined
     preview(star, other)
-    mine.textContent = `Your star · ${number(star.radius)} R☉`
+    labelMine(`Your star · ${steady(star.radius)} R☉`, star.temperature)
     theirs.hidden = !other
     if (other) {
-      theirs.textContent = `${other.name} · ${number(other.radius)} R☉`
+      labelTheirs(`${other.name} · ${number(other.radius)} R☉`, other.temperature)
       theirs.title = mode === 'selected' ? selected!.scope ?? 'Catalog radius' : 'Today’s Sun'
     }
     updateChart(host.catalog(), model, star, other)
     temperature!(`${number(Math.round(star.temperature), 5)} K`)
     color!(temperatureAppearance(star.temperature).replace(' appearance', ''))
-    radius!(`${number(star.radius)} R☉`)
-    luminosity!(`${number(star.luminosity)} L☉`)
+    radius!(`${steady(star.radius)} R☉`)
+    luminosity!(`${steady(star.luminosity)} L☉`)
     const myr = model.lifetimeMyr(m)
     lifetime!(myr === null ? '>25 billion years' : stellarDuration(myr / 1000, 3).join(' '))
     fate!(stellarFate(m).steps.at(-1)![0])
@@ -211,6 +224,7 @@ export function initializeStarBuilder(container: HTMLElement, signal: AbortSigna
       ? { name: star.name, temperature: star.temperature_k, radius: star.radius_solar, luminosity: star.luminosity_solar!,
         scope: star.stellar_observations?.radius_note?.scope ?? star.stellar_observations?.modelled_values?.radius_solar?.scope } : undefined
     useSelected.disabled = !selected
+    labelSelected(selected?.name ?? 'Selected star', selected?.temperature)
     useSelected.title = selected ? `Compare with ${selected.name}` : 'Select a star with a known radius, temperature and luminosity on the map.'
     if (!selected && mode === 'selected') mode = 'sun'
     setMode(mode)

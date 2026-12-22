@@ -846,7 +846,7 @@
         "mass_solar": null,
         "luminosity_solar": 824.360123626448,
         "radius_solar": 6.991567,
-        "metallicity_dex": -0.9391,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.010957,
         "epoch": 2000.0,
@@ -855,8 +855,8 @@
         "name": "64 Ori",
         "constellation": "Orion",
         "spectral_type": "B8V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 28691; Stellarium Ori). SIMBAD identity *  64 Ori; SIMBAD compiled Johnson V=5.13; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 28691; Stellarium Ori). SIMBAD identity *  64 Ori; SIMBAD compiled Johnson V=5.13; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar.",
         "designations": [
           "HIP 28691"
         ],
@@ -1899,7 +1899,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

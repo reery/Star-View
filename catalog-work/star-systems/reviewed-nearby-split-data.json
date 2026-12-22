@@ -52,10 +52,10 @@
      "uncertainty": 0.014,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Winters et al. 2019; 2019AJ....158..152W",
+     "sourceUrl": "https://arxiv.org/abs/1906.10147",
+     "section": "Table 1, mass of B and C; section 2.1",
+     "scope": "Estimated from the star's K-band brightness with a mass-luminosity relation, not from its orbit."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -70,10 +70,10 @@
      "uncertainty": 0.014,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Winters et al. 2019; 2019AJ....158..152W",
+     "sourceUrl": "https://arxiv.org/abs/1906.10147",
+     "section": "Table 1, mass of B and C; section 2.1",
+     "scope": "Estimated from the star's K-band brightness with a mass-luminosity relation, not from its orbit."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -678,10 +678,10 @@
      "uncertainty": 0.034,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+     "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+     "section": "Section 3.3 and Table 2",
+     "scope": "Combines the 4.2-year orbit with masses estimated from brightness, so it is not measured from the orbit alone."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -696,10 +696,10 @@
      "uncertainty": 0.021,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+     "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+     "section": "Section 3.3 and Table 2",
+     "scope": "Combines the 4.2-year orbit with masses estimated from brightness, so it is not measured from the orbit alone."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -1117,10 +1117,10 @@
      "uncertainty": 0.06,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+     "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+     "section": "Section 3.3 and Table 7",
+     "scope": "Estimated from the star's brightness with mass-luminosity relations. Its orbit is too poorly covered to measure the mass."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -1135,10 +1135,10 @@
      "uncertainty": 0.02,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+     "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+     "section": "Section 3.3 and Table 7",
+     "scope": "Estimated from the star's brightness with mass-luminosity relations. Its orbit is too poorly covered to measure the mass."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -1153,10 +1153,10 @@
      "uncertainty": 0.02,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, M1; equation 2",
+     "scope": "Estimated from the star's temperature, not from its orbit."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -1167,14 +1167,14 @@
    "component": "Ab",
    "fields": {
     "mass_solar": {
-     "value": 0.342,
-     "uncertainty": 0.003,
+     "value": 0.58,
+     "uncertainty": null,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K + ORB6 CAT 1Aa,Ab (Tok2018e)",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, mass function f(m) = 0.02187 and M1 = 1.01; i = 41.3 deg from ORB6 grade 5, which states no uncertainty. Kepler check with the ORB6 axis and period and the Gaia DR3 parallax: total 1.57 against 1.59",
+     "scope": "Calculated from the orbit of Aa, its 41.3° tilt and the modelled mass of Aa. Without the tilt, the orbit gives only a minimum of 0.342 (Katoh et al. 2013)."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2443,10 +2443,10 @@
      "uncertainty": 0.02,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, M1; equation 2",
+     "scope": "Estimated from the star's temperature, not from its orbit."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2461,10 +2461,10 @@
      "uncertainty": 0.008,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, M2,min; equation 3",
+     "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2656,13 +2656,12 @@
    "fields": {
     "mass_solar": {
      "value": 0.231,
-     "uncertainty": 0.001,
-     "status": "model-derived",
-     "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "uncertainty": 0.0009,
+     "status": "dynamical",
+     "reference": "Morales et al. 2009; 2009ApJ...691.1400M",
+     "sourceUrl": "https://arxiv.org/abs/0810.1541",
+     "section": "Table 9, mass M",
+     "scope": "From the 1.27-day orbit of Aa and Ab: eclipses and radial velocities of both stars. The 20 pc census (Kirkpatrick et al. 2024) lists the same value, rounded."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2673,14 +2672,13 @@
    "component": "Ab",
    "fields": {
     "mass_solar": {
-     "value": 0.214,
+     "value": 0.2141,
      "uncertainty": 0.001,
-     "status": "model-derived",
-     "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "status": "dynamical",
+     "reference": "Morales et al. 2009; 2009ApJ...691.1400M",
+     "sourceUrl": "https://arxiv.org/abs/0810.1541",
+     "section": "Table 9, mass M",
+     "scope": "From the 1.27-day orbit of Aa and Ab: eclipses and radial velocities of both stars. The 20 pc census (Kirkpatrick et al. 2024) lists the same value, rounded."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2695,10 +2693,10 @@
      "uncertainty": 0.02,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, M1; equation 2",
+     "scope": "Estimated from the star's temperature, not from its orbit."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2713,10 +2711,10 @@
      "uncertainty": 0.003,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, M2,min; equation 3",
+     "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2846,10 +2844,10 @@
      "uncertainty": 0.02,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, M1; equation 2",
+     "scope": "Estimated from the star's temperature, not from its orbit."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2864,10 +2862,10 @@
      "uncertainty": 0.001,
      "status": "model-derived",
      "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+     "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+     "section": "Table 4, M2,min; equation 3",
+     "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2970,12 +2968,11 @@
     "mass_solar": {
      "value": 0.792,
      "uncertainty": 0.026,
-     "status": "model-derived",
-     "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "status": "dynamical",
+     "reference": "Hełminiak et al. 2012; 2012MNRAS.419.1285H",
+     "sourceUrl": "https://arxiv.org/abs/1109.5059",
+     "section": "Table 4, mass M",
+     "scope": "From the 5.98-day orbit of Aa and Ab: radial velocities of both stars and interferometry. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
     }
    },
    "note": "Component values of the nearby-companion review."
@@ -2995,12 +2992,11 @@
     "mass_solar": {
      "value": 0.697,
      "uncertainty": 0.023,
-     "status": "model-derived",
-     "modelled": true,
-     "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-     "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-     "section": "Table 4, adopted mass of the component",
-     "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+     "status": "dynamical",
+     "reference": "Hełminiak et al. 2012; 2012MNRAS.419.1285H",
+     "sourceUrl": "https://arxiv.org/abs/1109.5059",
+     "section": "Table 4, mass M",
+     "scope": "From the 5.98-day orbit of Aa and Ab: radial velocities of both stars and interferometry. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
     }
    },
    "note": "Component values of the nearby-companion review."

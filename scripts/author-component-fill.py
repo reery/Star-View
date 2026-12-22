@@ -21,7 +21,7 @@ from statistics import median
 import numpy as np
 
 from catalog_sources.classification import spectral_labels
-from catalog_sources.enrichment import G_MINUS_V, GAIA_REPUBLICATIONS, contradicts_class, stellar_visual_magnitude
+from catalog_sources.enrichment import G_MINUS_V, GAIA_REPUBLICATIONS, consistent_spectroscopy, contradicts_class, stellar_visual_magnitude
 from catalog_sources.mdwarf import DWARF_SEQUENCE, MAX_RUWE, SEQUENCE_OFFSET_RANGE, dwarf_subclass, mann2015_radius, mann2019_mass
 from catalog_sources.snapshots import sha256, verify_sha256
 from catalog_sources.spectroscopic_binaries import best_orbit, rows as sb9_rows, sb9_systems
@@ -337,7 +337,9 @@ class Fill:
                 self.fill(identifier, "spectral_type", "SIMBAD component", spectrum, reason or unusable, status="compiled", reference=row["sp_bibcode"],
                           sourceUrl=url, section=f"SIMBAD {row['main_id']}, spectral type quality {row['sp_qual'] or 'unstated'}")
             for field, column in (("temperature_k", "teff"), ("metallicity_dex", "fe_h")):
-                rows = [item for item in atmospheres[row["oid"]] if number(item[column]) is not None and (field != "temperature_k" or number(item[column]) > 0)]
+                # A paper that contradicts the spectral type measured another star (Izar B's 4,826 K) or failed (TX PsA's 4,266 K).
+                known = star["spectral_type"] or spectrum
+                rows = consistent_spectroscopy([item for item in atmospheres[row["oid"]] if not contradicts_class(number(item["teff"]), known, .2)], column, known)
                 if rows:
                     value = median(number(item[column]) for item in rows)
                     self.fill(identifier, field, "SIMBAD component", float(round(value)) if field == "temperature_k" else round(value, 3), reason,

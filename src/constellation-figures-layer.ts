@@ -1,9 +1,9 @@
 import { BufferGeometry, Color, Float32BufferAttribute, LineSegments, ShaderMaterial, Vector3, Vector4, type PerspectiveCamera } from 'three'
-import { displayMotionForStar, galacticToWorld } from './astronomy'
+import { galacticToWorld } from './astronomy'
 import type { RawAstrometry, Star } from './catalog-model'
 import { overlaps, type LabelRect, type LayoutViewport } from './label-layout'
 import { createSkyLabel, layoutSkyLabels, skyGridDirection, skyLabelBounds, type SkyLabel } from './sky-grid'
-import { motionTravelDistancePc } from './viewer-primitives'
+import { yearlyMotionPc } from './viewer-primitives'
 
 type FigureStar = Pick<Star, 'x_pc' | 'y_pc' | 'z_pc' | 'vx_kms' | 'vy_kms' | 'vz_kms'> & {
   raw_astrometry?: Pick<RawAstrometry, 'ra_deg' | 'dec_deg' | 'parallax_mas' | 'pm_ra_cosdec_masyr' | 'pm_dec_masyr' | 'radial_velocity_kms'> | null
@@ -70,6 +70,7 @@ export function createConstellationFiguresLayer(container: HTMLElement, opacity:
   // The names placed in the latest layout, in client coordinates, for picking.
   let placed: Array<{ name: string; bounds: LabelRect }> = []
   let years = 0
+  let placedYears = 0
   let layoutDirty = true
   const direction = new Vector3(), drift = new Vector3(), now = new Vector3()
   const clip = new Vector4()
@@ -83,6 +84,7 @@ export function createConstellationFiguresLayer(container: HTMLElement, opacity:
 
   /** Moves the figure lines and names to the stars' places in `years`. */
   function place(): void {
+    placedYears = years
     if (!figures.length) return
     const position = lines.geometry.getAttribute('position') as Float32BufferAttribute
     figureEnds.forEach((star, vertex) => {
@@ -98,7 +100,6 @@ export function createConstellationFiguresLayer(container: HTMLElement, opacity:
       }
       label.direction.copy(center).addScaledVector(drift, 1 / Math.max(1, count)).normalize()
     }
-    layoutDirty = true
   }
 
   return {
@@ -114,12 +115,11 @@ export function createConstellationFiguresLayer(container: HTMLElement, opacity:
       figures = []
       labels = []
       if (!data) return
-      const kmsYear = motionTravelDistancePc(1, 1)
       for (const { name, center, stars, lines: pairs } of data.constellations) {
         const first = starPositions.length
         for (const star of stars) {
           starPositions.push(galacticToWorld(star))
-          starMotions.push(displayMotionForStar({ id: '', ...star, raw_astrometry: (star.raw_astrometry ?? null) as RawAstrometry | null }, 'solar')?.velocity.multiplyScalar(kmsYear) ?? null)
+          starMotions.push(yearlyMotionPc({ id: '', ...star, raw_astrometry: (star.raw_astrometry ?? null) as RawAstrometry | null }, 'solar'))
         }
         for (const index of pairs) figureEnds.push(first + index)
         const direction = skyGridDirection('equatorial', center[0], center[1])
@@ -138,16 +138,22 @@ export function createConstellationFiguresLayer(container: HTMLElement, opacity:
       lines.geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
       lines.geometry.setAttribute('border', new Float32BufferAttribute(border, 1))
       place()
+      layoutDirty = true
     },
     setVisible(visible: boolean) {
       layer.hidden = !visible
-      lines.visible = visible && figures.length > 0
+      const shown = visible && figures.length > 0
+      if (shown === lines.visible) return
+      lines.visible = shown
+      if (!shown) return
+      if (placedYears !== years) place()
       layoutDirty = true
     },
+    /** Hidden figures move once shown again. Moving names keep the map's own label layout pace. */
     setYears(next: number) {
       if (next === years) return
       years = next
-      place()
+      if (lines.visible) place()
     },
     /** Returns the names' bounds, which later sky labels keep clear of. */
     updateLabels(camera: PerspectiveCamera, viewport: LayoutViewport, isBlocked: (bounds: LabelRect) => boolean, relayout = true): LabelRect[] {

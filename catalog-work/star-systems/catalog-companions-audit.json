@@ -9373,7 +9373,6 @@
         "temperature_k": 10261.0,
         "luminosity_solar": 91.04634070485486,
         "radius_solar": 3.0400357,
-        "metallicity_dex": -0.8114,
         "absolute_mag": 0.151519
       },
       "unresolvedPhotometry": {
@@ -9385,7 +9384,7 @@
         "sourceStarId": "hip-4889",
         "sourceAbsoluteMagnitude": 0.151519,
         "sourceDistancePc": 117.407584996,
-        "sourceNotes": "Western constellation line-figure star (HIP 4889; Stellarium Psc). SIMBAD identity * sig Psc; SIMBAD compiled Johnson V=5.5; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 4889; Stellarium Psc). SIMBAD identity * sig Psc; SIMBAD compiled Johnson V=5.5; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -9406,16 +9405,6 @@
         "mainId": "* sig Psc",
         "oid": "1513426",
         "spectralBibcode": ""
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "314142055583243904",
-        "field": "metallicity_dex",
-        "value": -0.8114,
-        "uncertainty": 0.4177,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -10168,7 +10157,6 @@
         "temperature_k": 12589.0,
         "luminosity_solar": 325.4494082137407,
         "radius_solar": 3.792381,
-        "metallicity_dex": 0.7945,
         "absolute_mag": -0.727518
       },
       "unresolvedPhotometry": {
@@ -10180,7 +10168,7 @@
         "sourceStarId": "hip-5348",
         "sourceAbsoluteMagnitude": -0.727518,
         "sourceDistancePc": 88.77764,
-        "sourceNotes": "Western constellation line-figure star (HIP 5348; Stellarium Phe). SIMBAD identity * zet Phe; SIMBAD compiled Johnson V=4.014; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 5348; Stellarium Phe). SIMBAD identity * zet Phe; SIMBAD compiled Johnson V=4.014; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -10726,16 +10714,6 @@
         "field": "temperature_k",
         "value": 6367.646,
         "uncertainty": 6.292000000000371,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "4913847589156809088",
-        "field": "metallicity_dex",
-        "value": -0.9989,
-        "uncertainty": 0.031200000000000006,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -17755,16 +17733,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "576402619921510144",
-        "field": "metallicity_dex",
-        "value": -0.2668,
-        "uncertainty": 0.014800000000000035,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "mass_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "576402619921510144",
@@ -19038,16 +19006,6 @@
         "field": "temperature_k",
         "value": 6076.9404,
         "uncertainty": 3.9875999999994747,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "18118955194078976",
-        "field": "metallicity_dex",
-        "value": -0.5749,
-        "uncertainty": 0.01200000000000001,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -27335,16 +27293,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "4856719713756946176",
-        "field": "metallicity_dex",
-        "value": -1.4744,
-        "uncertainty": 0.2299,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "4856719713756946176",
@@ -29408,16 +29356,6 @@
         "oid": "688057",
         "spectralBibcode": "1968ApJS...17..371L"
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "229898024422755840",
-        "field": "metallicity_dex",
-        "value": -0.503,
-        "uncertainty": 0.014000000000000012,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "absolute_mag": {
         "method": "individual SIMBAD Johnson V and adopted component distance; no extinction correction",
         "V": 2.89
@@ -29741,16 +29679,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "229898024422024192",
-        "field": "metallicity_dex",
-        "value": -1.0949,
-        "uncertainty": 0.1462,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "229898024422024192",
@@ -29900,16 +29828,6 @@
         "mainId": "* lam Tau",
         "oid": "691373",
         "spectralBibcode": "2009A&A...501..297Z"
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "3305012316783533056",
-        "field": "metallicity_dex",
-        "value": -0.8,
-        "uncertainty": 0.35339999999999994,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -30710,7 +30628,6 @@
         "temperature_k": 12023.0,
         "luminosity_solar": 128.88129366537544,
         "radius_solar": 2.616507,
-        "metallicity_dex": 0.7845,
         "age_gyr": 0.148,
         "absolute_mag": -0.117999
       },
@@ -30723,7 +30640,7 @@
         "sourceStarId": "hip-20042",
         "sourceAbsoluteMagnitude": -0.117999,
         "sourceDistancePc": 54.400112,
-        "sourceNotes": "Western constellation line-figure star (HIP 20042; Stellarium Eri). SIMBAD identity * ups04 Eri; SIMBAD compiled Johnson V=3.56; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "sourceNotes": "Western constellation line-figure star (HIP 20042; Stellarium Eri). SIMBAD identity * ups04 Eri; SIMBAD compiled Johnson V=3.56; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -35470,16 +35387,6 @@
         "oid": "732646",
         "spectralBibcode": "1968ApJS...17..371L"
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "146483849657244928",
-        "field": "metallicity_dex",
-        "value": 0.4366,
-        "uncertainty": 0.3616,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "146483849657244928",
@@ -38503,7 +38410,6 @@
         "temperature_k": 11749.0,
         "luminosity_solar": 87.32466346923493,
         "radius_solar": 2.255378,
-        "metallicity_dex": -0.7264,
         "age_gyr": 0.114,
         "absolute_mag": 0.199563
       },
@@ -38516,7 +38422,7 @@
         "sourceStarId": "hip-24244",
         "sourceAbsoluteMagnitude": 0.199563,
         "sourceDistancePc": 70.808839999,
-        "sourceNotes": "Western constellation line-figure star (HIP 24244; Stellarium Lep). SIMBAD identity * iot Lep; SIMBAD compiled Johnson V=4.45; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "sourceNotes": "Western constellation line-figure star (HIP 24244; Stellarium Lep). SIMBAD identity * iot Lep; SIMBAD compiled Johnson V=4.45; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -38559,16 +38465,6 @@
             "bibcode": "2009A&A...501..297Z"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "2989514155341556224",
-        "field": "metallicity_dex",
-        "value": -0.7264,
-        "uncertainty": 0.25220000000000004,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -38792,16 +38688,6 @@
         "field": "temperature_k",
         "value": 5612.868,
         "uncertainty": 11.267699999999422,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "2989514224061032832",
-        "field": "metallicity_dex",
-        "value": -0.3213,
-        "uncertainty": 0.01319999999999999,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -46746,7 +46632,6 @@
         "temperature_k": 11655.0,
         "luminosity_solar": 824.360123626448,
         "radius_solar": 6.991567,
-        "metallicity_dex": -0.9391,
         "absolute_mag": -2.010957
       },
       "unresolvedPhotometry": {
@@ -46758,7 +46643,7 @@
         "sourceStarId": "hip-28691",
         "sourceAbsoluteMagnitude": -2.010957,
         "sourceDistancePc": 268.034879988,
-        "sourceNotes": "Western constellation line-figure star (HIP 28691; Stellarium Ori). SIMBAD identity *  64 Ori; SIMBAD compiled Johnson V=5.13; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 28691; Stellarium Ori). SIMBAD identity *  64 Ori; SIMBAD compiled Johnson V=5.13; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -46801,16 +46686,6 @@
             "bibcode": "2010ApJ...722..605H"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "3374718330328109440",
-        "field": "metallicity_dex",
-        "value": -0.9391,
-        "uncertainty": 0.0027000000000000357,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -49546,7 +49421,6 @@
         "temperature_k": 12485.0,
         "luminosity_solar": 2030.6426,
         "radius_solar": 9.641543,
-        "metallicity_dex": -1.4197,
         "absolute_mag": -2.613876
       },
       "unresolvedPhotometry": {
@@ -49558,7 +49432,7 @@
         "sourceStarId": "hip-30883",
         "sourceAbsoluteMagnitude": -2.613876,
         "sourceDistancePc": 224.272059992,
-        "sourceNotes": "Western constellation line-figure star (HIP 30883; Stellarium Gem). SIMBAD identity * nu. Gem; SIMBAD compiled Johnson V=4.14; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for temperature_k, metallicity_dex, luminosity_solar, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 30883; Stellarium Gem). SIMBAD identity * nu. Gem; SIMBAD compiled Johnson V=4.14; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: Gaia DR3 model values for temperature_k, luminosity_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -49577,16 +49451,6 @@
         "field": "temperature_k",
         "value": 12484.597,
         "uncertainty": 27.170000000000073,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "3372552842178783616",
-        "field": "metallicity_dex",
-        "value": -1.4197,
-        "uncertainty": 0.0016000000000000458,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -49880,16 +49744,7 @@
           "metallicity_dex": {
             "expectedPrevious": -1.4197,
             "reason": "Gaia DR3 3372552842178783616 is the unresolved source already identified in the component audit. Its single-star atmosphere metallicity is not a resolved Aa1 abundance; retained with its original error and provenance as source evidence.",
-            "sourceEvidence": {
-              "source_id": "gaia-dr3",
-              "source_record_id": "3372552842178783616",
-              "field": "metallicity_dex",
-              "value": -1.4197,
-              "uncertainty": 0.0016000000000000458,
-              "status": "model-derived",
-              "reference": "Gaia DR3 astrophysical_parameters",
-              "quality_flags": []
-            }
+            "sourceEvidence": null
           }
         }
       },
@@ -53480,16 +53335,6 @@
           }
         ]
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5267405964069463680",
-        "field": "metallicity_dex",
-        "value": -0.2908,
-        "uncertainty": 0.01369999999999999,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "5267405964069463680",
@@ -54365,6 +54210,16 @@
         "systemId": "msc-07135-4438",
         "component": "A",
         "fields": {
+          "spectral_type": {
+            "value": "M5IIIe",
+            "status": "spectroscopic",
+            "reference": "1985ApJS...59..197B",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1985ApJS...59..197B",
+            "section": "SIMBAD's adopted classification, frozen 2026-11-03 (naked-eye-stars/simbad.csv)",
+            "replaces": {
+              "value": "M2III"
+            }
+          },
           "radius_solar": {
             "value": 110.67,
             "uncertainty": 9.89,
@@ -54382,6 +54237,16 @@
         },
         "note": "Upper limit: the authors take the minor axis of the K-band emission, which the edge-on dust disc may still enlarge, and consider it probably close to the star's size. Their 123 +/- 14 solar radii uses a larger distance.",
         "adopted": {
+          "spectral_type": {
+            "value": "M5IIIe",
+            "status": "spectroscopic",
+            "reference": "1985ApJS...59..197B",
+            "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1985ApJS...59..197B",
+            "section": "SIMBAD's adopted classification, frozen 2026-11-03 (naked-eye-stars/simbad.csv)",
+            "replaces": {
+              "value": "M2III"
+            }
+          },
           "radius_solar": {
             "value": 110.67,
             "uncertainty": 9.89,
@@ -54397,7 +54262,13 @@
             }
           }
         },
-        "retained": {}
+        "retained": {},
+        "replaced": {
+          "spectral_type": {
+            "value": "M2III",
+            "sourceEvidence": null
+          }
+        }
       },
       "luminosity_solar": {
         "field": "luminosity_solar",
@@ -54410,7 +54281,7 @@
         }
       },
       "spectralSubtypes": {
-        "spectralType": "M2III",
+        "spectralType": "M5IIIe",
         "labels": [
           "Giant"
         ],
@@ -55859,16 +55730,6 @@
         "field": "temperature_k",
         "value": 5792.4995,
         "uncertainty": 30.649499999999534,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5512071009471894912",
-        "field": "metallicity_dex",
-        "value": 0.0172,
-        "uncertainty": 0.027999999999999997,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -60673,7 +60534,6 @@
         "mass_solar": 5.089538,
         "luminosity_solar": 1376.4882609523997,
         "radius_solar": 6.9044595,
-        "metallicity_dex": 0.0009,
         "absolute_mag": -2.102902
       },
       "unresolvedPhotometry": {
@@ -60685,7 +60545,7 @@
         "sourceStarId": "hip-39794",
         "sourceAbsoluteMagnitude": -2.102902,
         "sourceDistancePc": 199.609130003,
-        "sourceNotes": "Western constellation line-figure star (HIP 39794; Stellarium Vol). SIMBAD identity * eps Vol; SIMBAD compiled Johnson V=4.398; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, mass_solar, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 39794; Stellarium Vol). SIMBAD identity * eps Vol; SIMBAD compiled Johnson V=4.398; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for mass_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -60718,16 +60578,6 @@
             "bibcode": "2009A&A...501..297Z"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5270986008289935232",
-        "field": "metallicity_dex",
-        "value": 0.0009,
-        "uncertainty": 0.4596,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -60965,16 +60815,6 @@
         "field": "temperature_k",
         "value": 10443.97,
         "uncertainty": 74.05499999999847,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5270986008289935488",
-        "field": "metallicity_dex",
-        "value": -1.3677,
-        "uncertainty": 0.04289999999999994,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -62287,16 +62127,6 @@
         "field": "temperature_k",
         "value": 14395.302,
         "uncertainty": 103.6880000000001,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5519219999721187968",
-        "field": "metallicity_dex",
-        "value": -0.7088,
-        "uncertainty": 0.06969999999999998,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -65783,16 +65613,6 @@
         "field": "temperature_k",
         "value": 7271.432,
         "uncertainty": 1.6846999999997934,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5318541982138813824",
-        "field": "metallicity_dex",
-        "value": -0.4203,
-        "uncertainty": 0.009500000000000008,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -69688,16 +69508,6 @@
           }
         ]
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5300534077635861888",
-        "field": "metallicity_dex",
-        "value": 0.7895,
-        "uncertainty": 0.017100000000000004,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "5300534077635861888",
@@ -70990,16 +70800,6 @@
         "field": "temperature_k",
         "value": 3001.4817,
         "uncertainty": 0.570100000000366,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "810953670175637632",
-        "field": "metallicity_dex",
-        "value": -0.7668,
-        "uncertainty": 0.0030999999999999917,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -75909,7 +75709,6 @@
         "temperature_k": 7413.0,
         "luminosity_solar": 15.845802,
         "radius_solar": 2.5847187,
-        "metallicity_dex": -1.5248,
         "absolute_mag": 1.704639
       },
       "unresolvedPhotometry": {
@@ -75921,7 +75720,7 @@
         "sourceStarId": "hip-51986",
         "sourceAbsoluteMagnitude": 1.704639,
         "sourceDistancePc": 26.734514,
-        "sourceNotes": "Western constellation line-figure star (HIP 51986; Stellarium Vel). SIMBAD identity * p Vel; SIMBAD compiled Johnson V=3.84; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for metallicity_dex, luminosity_solar, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 51986; Stellarium Vel). SIMBAD identity * p Vel; SIMBAD compiled Johnson V=3.84; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for luminosity_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -75948,16 +75747,6 @@
             "bibcode": "2003AJ....125.1598L"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5364580148905328256",
-        "field": "metallicity_dex",
-        "value": -1.5248,
-        "uncertainty": 0.03320000000000012,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -80164,16 +79953,6 @@
         "oid": "3269938",
         "spectralBibcode": "2006AJ....132..161G"
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5236306071562633344",
-        "field": "metallicity_dex",
-        "value": -2.2295,
-        "uncertainty": 0.05790000000000006,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "5236306071562633344",
@@ -80380,16 +80159,7 @@
           "metallicity_dex": {
             "expectedPrevious": -2.2295,
             "reason": "Gaia DR3 GSP-Phot [M/H] of an astrometric binary with RUWE 3.7; Gaia DR4 GSP-Phot gives +0.74 for the same star. Neither describes the star.",
-            "sourceEvidence": {
-              "source_id": "gaia-dr3",
-              "source_record_id": "5236306071562633344",
-              "field": "metallicity_dex",
-              "value": -2.2295,
-              "uncertainty": 0.05790000000000006,
-              "status": "model-derived",
-              "reference": "Gaia DR3 astrophysical_parameters",
-              "quality_flags": []
-            }
+            "sourceEvidence": null
           }
         }
       },
@@ -81840,16 +81610,6 @@
             "bibcode": "2018MNRAS.474.5287A"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6126517517699891712",
-        "field": "metallicity_dex",
-        "value": 0.7951,
-        "uncertainty": 0.008199999999999985,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -84281,7 +84041,6 @@
         "deltaV": 1.9400000000000004,
         "withheld": {
           "luminosity_solar": 102.65803611486659,
-          "metallicity_dex": -0.7596,
           "radius_solar": 4.3829007,
           "temperature_k": 8204.0
         }
@@ -96901,16 +96660,6 @@
           }
         ]
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6109087784495371648",
-        "field": "metallicity_dex",
-        "value": 0.79,
-        "uncertainty": 0.016700000000000048,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "constellationSystemMotion": {
         "systemId": "msc-13496-4228",
         "primaryStarId": "hip-67472",
@@ -102236,35 +101985,6 @@
           "designation": "2MASS J14454000+2615167",
           "status": "Published much wider CPM candidate; documented separately, not added as a confirmed physical member or used as a distance donor. DR3 RUWE=3.089 flags its very precise formal parallax; no invented WDS label or orbit."
         }
-      },
-      "reviewedLiterature": {
-        "expectedName": "Izar B",
-        "systemId": "msc-14450+2704",
-        "component": "B",
-        "fields": {
-          "metallicity_dex": {
-            "value": 0.05,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2020A&A...633A..34C",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402285300",
-            "section": "SIMBAD * eps Boo B: median of 1 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "note": "Blank fields filled from SIMBAD component (2026-12-10).",
-        "adopted": {
-          "metallicity_dex": {
-            "value": 0.05,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2020A&A...633A..34C",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402285300",
-            "section": "SIMBAD * eps Boo B: median of 1 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "retained": {}
       },
       "spectralSubtypes": {
         "spectralType": "A0V",
@@ -110977,16 +110697,6 @@
         "oid": "2312565",
         "spectralBibcode": ""
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5998019895874780928",
-        "field": "metallicity_dex",
-        "value": 0.2943,
-        "uncertainty": 0.008000000000000007,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "absolute_mag": {
         "method": "individual SIMBAD Johnson V and adopted component distance; no extinction correction",
         "V": 3.41
@@ -111093,16 +110803,6 @@
         "field": "temperature_k",
         "value": 8144.874,
         "uncertainty": 29.475000000000364,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5998066831276471424",
-        "field": "metallicity_dex",
-        "value": -0.5494,
-        "uncertainty": 0.13079999999999997,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -112452,16 +112152,6 @@
         "field": "temperature_k",
         "value": 16294.352,
         "uncertainty": 145.16199999999844,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6247207266944651648",
-        "field": "metallicity_dex",
-        "value": 0.2121,
-        "uncertainty": 0.037099999999999994,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -114862,16 +114552,6 @@
         "field": "temperature_k",
         "value": 11103.618,
         "uncertainty": 92.35300000000097,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "5942012251017996928",
-        "field": "metallicity_dex",
-        "value": -1.3618,
-        "uncertainty": 0.4848999999999999,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -120850,7 +120530,6 @@
         "temperature_k": 7413.0,
         "luminosity_solar": 8.210854,
         "radius_solar": 1.8290707,
-        "metallicity_dex": -0.5683,
         "absolute_mag": 2.483251
       },
       "unresolvedPhotometry": {
@@ -120862,7 +120541,7 @@
         "sourceStarId": "hip-85829",
         "sourceAbsoluteMagnitude": 2.483251,
         "sourceDistancePc": 29.87788,
-        "sourceNotes": "Western constellation line-figure star (HIP 85829; Stellarium Dra). SIMBAD identity * nu.02 Dra; Hipparcos Johnson V=4.86 (SIMBAD V unavailable); Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for metallicity_dex, luminosity_solar, radius_solar.",
+        "sourceNotes": "Western constellation line-figure star (HIP 85829; Stellarium Dra). SIMBAD identity * nu.02 Dra; Hipparcos Johnson V=4.86 (SIMBAD V unavailable); Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for luminosity_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -120887,16 +120566,6 @@
             "bibcode": "2006A&A...450..735M"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "1420972548150735744",
-        "field": "metallicity_dex",
-        "value": -0.5683,
-        "uncertainty": 0.022600000000000064,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -122628,16 +122297,6 @@
         "field": "temperature_k",
         "value": 3206.7415,
         "uncertainty": 5.477699999999913,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "4125171197128705280",
-        "field": "metallicity_dex",
-        "value": -1.1623,
-        "uncertainty": 0.0033000000000000806,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -127583,16 +127242,6 @@
           }
         ]
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "2096869455581362560",
-        "field": "metallicity_dex",
-        "value": -0.3612,
-        "uncertainty": 0.44149999999999995,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "2096869455581362560",
@@ -131283,16 +130932,6 @@
             "bibcode": "2006MNRAS.371..252L"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "2026113339752723456",
-        "field": "metallicity_dex",
-        "value": -0.6417,
-        "uncertainty": 0.00010000000000010001,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
@@ -143445,16 +143084,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "2272185755698491264",
-        "field": "metallicity_dex",
-        "value": 0.5791,
-        "uncertainty": 0.02839999999999998,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "2272185755698491264",
@@ -149037,16 +148666,6 @@
         "mainId": "* tet Gru A",
         "oid": "9056705",
         "spectralBibcode": ""
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "6541802406664428672",
-        "field": "metallicity_dex",
-        "value": -0.0622,
-        "uncertainty": 0.028899999999999995,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "mass_solar": {
         "source_id": "gaia-dr3",
@@ -155226,10 +154845,10 @@
             "uncertainty": 0.014,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Winters et al. 2019; 2019AJ....158..152W",
+            "sourceUrl": "https://arxiv.org/abs/1906.10147",
+            "section": "Table 1, mass of B and C; section 2.1",
+            "scope": "Estimated from the star's K-band brightness with a mass-luminosity relation, not from its orbit."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -155239,10 +154858,10 @@
             "uncertainty": 0.014,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Winters et al. 2019; 2019AJ....158..152W",
+            "sourceUrl": "https://arxiv.org/abs/1906.10147",
+            "section": "Table 1, mass of B and C; section 2.1",
+            "scope": "Estimated from the star's K-band brightness with a mass-luminosity relation, not from its orbit."
           }
         },
         "retained": {}
@@ -165763,7 +165382,6 @@
         "temperature_k": 3300.0,
         "luminosity_solar": 0.020819973,
         "radius_solar": 0.4414330505,
-        "metallicity_dex": -0.8195,
         "absolute_mag": 11.426863
       },
       "unresolvedPhotometry": {
@@ -165798,7 +165416,6 @@
         "temperature_k": 3300.0,
         "luminosity_solar": 0.020819973,
         "radius_solar": 0.4414330505,
-        "metallicity_dex": -0.8195,
         "absolute_mag": 11.426863
       },
       "sourceSubtypes": [
@@ -169351,16 +168968,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "3006953161378468864",
-        "field": "metallicity_dex",
-        "value": 0.0032,
-        "uncertainty": 0.0060999999999999995,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "mass_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "3006953161378468864",
@@ -170155,16 +169762,6 @@
             "bibcode": "2023MNRAS.524.6285E"
           }
         ]
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "3337991583942616704",
-        "field": "metallicity_dex",
-        "value": -0.5005,
-        "uncertainty": 0.03279999999999994,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
       },
       "constellationSystemMotion": {
         "systemId": "spectroscopic-hip-26207",
@@ -173844,16 +173441,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "105599987245304192",
-        "field": "metallicity_dex",
-        "value": -0.7271,
-        "uncertainty": 0.008099999999999996,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "105599987245304192",
@@ -176084,16 +175671,6 @@
           }
         ]
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "4676067719930656640",
-        "field": "metallicity_dex",
-        "value": -1.4158,
-        "uncertainty": 0.16100000000000003,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "4676067719930656640",
@@ -176944,16 +176521,6 @@
         "field": "temperature_k",
         "value": 7089.5527,
         "uncertainty": 4.147399999999834,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "3312536927686011520",
-        "field": "metallicity_dex",
-        "value": -0.6502,
-        "uncertainty": 0.07279999999999998,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -177893,16 +177460,6 @@
         "field": "temperature_k",
         "value": 17682.215,
         "uncertainty": 219.71500000000015,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "3237714611660197632",
-        "field": "metallicity_dex",
-        "value": 0.2088,
-        "uncertainty": 0.10890000000000001,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -181216,16 +180773,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "1001751471970061184",
-        "field": "metallicity_dex",
-        "value": -2.0967,
-        "uncertainty": 0.10399999999999987,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "1001751471970061184",
@@ -182480,7 +182027,7 @@
         "mass_solar": 2.2313535,
         "luminosity_solar": 27.149133272221867,
         "radius_solar": 5.6660047,
-        "metallicity_dex": 0.0769,
+        "metallicity_dex": 0.1236902592,
         "age_gyr": 0.83532304,
         "absolute_mag": 1.36343,
         "vx_kms": -11.657188,
@@ -182496,7 +182043,7 @@
         "sourceStarId": "hip-38146",
         "sourceAbsoluteMagnitude": 1.36343,
         "sourceDistancePc": 61.647285002,
-        "sourceNotes": "Western constellation line-figure star (HIP 38146; Stellarium Pup). SIMBAD identity * 188 Pup; SIMBAD compiled Johnson V=5.313; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, mass_solar, radius_solar, age_gyr.",
+        "sourceNotes": "Western constellation line-figure star (HIP 38146; Stellarium Pup). SIMBAD identity * 188 Pup; SIMBAD compiled Johnson V=5.313; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for mass_solar, radius_solar, age_gyr. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "constellationSystemMotion": {
@@ -183693,16 +183240,6 @@
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
       },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "705832627619469056",
-        "field": "metallicity_dex",
-        "value": -0.5847,
-        "uncertainty": 0.00770000000000004,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
       "luminosity_solar": {
         "source_id": "gaia-dr3",
         "source_record_id": "705832627619469056",
@@ -183784,16 +183321,6 @@
         "field": "temperature_k",
         "value": 5407.33,
         "uncertainty": 39.36530000000039,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "705832623326195456",
-        "field": "metallicity_dex",
-        "value": -0.1296,
-        "uncertainty": 0.0007999999999999952,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -184120,7 +183647,6 @@
         "mass_solar": 2.0993698,
         "luminosity_solar": 29.033972,
         "radius_solar": 2.7775955,
-        "metallicity_dex": -0.2474,
         "age_gyr": 0.78015286,
         "absolute_mag": 1.067069,
         "vx_kms": 13.887621,
@@ -184136,7 +183662,7 @@
         "sourceStarId": "hip-44382",
         "sourceAbsoluteMagnitude": 1.067069,
         "sourceDistancePc": 38.422543,
-        "sourceNotes": "Western constellation line-figure star (HIP 44382; Stellarium Vol). SIMBAD identity * alf Vol; SIMBAD compiled Johnson V=3.99; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for metallicity_dex, mass_solar, luminosity_solar, radius_solar, age_gyr.",
+        "sourceNotes": "Western constellation line-figure star (HIP 44382; Stellarium Vol). SIMBAD identity * alf Vol; SIMBAD compiled Johnson V=3.99; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for mass_solar, luminosity_solar, radius_solar, age_gyr.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "constellationSystemMotion": {
@@ -188119,20 +187645,20 @@
             "section": "SIMBAD * gam Vir, spectral type quality C"
           },
           "temperature_k": {
-            "value": 6941.0,
+            "value": 6922.0,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+            "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-            "section": "SIMBAD * gam Vir: median of 18 published spectroscopic measurements"
+            "section": "SIMBAD * gam Vir: median of 17 published spectroscopic measurements"
           },
           "metallicity_dex": {
-            "value": -0.08,
+            "value": -0.07,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+            "reference": "1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-            "section": "SIMBAD * gam Vir: median of 15 published spectroscopic measurements",
+            "section": "SIMBAD * gam Vir: median of 11 published spectroscopic measurements",
             "quantity": "[Fe/H]"
           },
           "apparent_mag": {
@@ -188156,20 +187682,20 @@
             "section": "SIMBAD * gam Vir, spectral type quality C"
           },
           "temperature_k": {
-            "value": 6941.0,
+            "value": 6922.0,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+            "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-            "section": "SIMBAD * gam Vir: median of 18 published spectroscopic measurements"
+            "section": "SIMBAD * gam Vir: median of 17 published spectroscopic measurements"
           },
           "metallicity_dex": {
-            "value": -0.08,
+            "value": -0.07,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+            "reference": "1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-            "section": "SIMBAD * gam Vir: median of 15 published spectroscopic measurements",
+            "section": "SIMBAD * gam Vir: median of 11 published spectroscopic measurements",
             "quantity": "[Fe/H]"
           },
           "apparent_mag": {
@@ -191012,17 +190538,17 @@
             "value": 4830.0,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+            "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-            "section": "SIMBAD * del Boo: median of 32 published spectroscopic measurements"
+            "section": "SIMBAD * del Boo: median of 31 published spectroscopic measurements"
           },
           "metallicity_dex": {
-            "value": -0.39,
+            "value": -0.385,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+            "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-            "section": "SIMBAD * del Boo: median of 27 published spectroscopic measurements",
+            "section": "SIMBAD * del Boo: median of 26 published spectroscopic measurements",
             "quantity": "[Fe/H]"
           },
           "apparent_mag": {
@@ -191049,17 +190575,17 @@
             "value": 4830.0,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+            "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-            "section": "SIMBAD * del Boo: median of 32 published spectroscopic measurements"
+            "section": "SIMBAD * del Boo: median of 31 published spectroscopic measurements"
           },
           "metallicity_dex": {
-            "value": -0.39,
+            "value": -0.385,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+            "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-            "section": "SIMBAD * del Boo: median of 27 published spectroscopic measurements",
+            "section": "SIMBAD * del Boo: median of 26 published spectroscopic measurements",
             "quantity": "[Fe/H]"
           },
           "apparent_mag": {
@@ -193751,7 +193277,6 @@
         "temperature_k": 9333.0,
         "luminosity_solar": 137.9414404649447,
         "radius_solar": 4.9334946,
-        "metallicity_dex": -0.6094,
         "age_gyr": 0.41,
         "absolute_mag": -0.628675,
         "vx_kms": -22.737075,
@@ -193767,7 +193292,7 @@
         "sourceStarId": "hip-81126",
         "sourceAbsoluteMagnitude": -0.628675,
         "sourceDistancePc": 92.243324001,
-        "sourceNotes": "Western constellation line-figure star (HIP 81126; Stellarium Her). SIMBAD identity * sig Her; SIMBAD compiled Johnson V=4.196; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "sourceNotes": "Western constellation line-figure star (HIP 81126; Stellarium Her). SIMBAD identity * sig Her; SIMBAD compiled Johnson V=4.196; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "constellationSystemMotion": {
@@ -196074,16 +195599,6 @@
         "field": "temperature_k",
         "value": 8790.071,
         "uncertainty": 4.706000000000131,
-        "status": "model-derived",
-        "reference": "Gaia DR3 astrophysical_parameters",
-        "quality_flags": []
-      },
-      "metallicity_dex": {
-        "source_id": "gaia-dr3",
-        "source_record_id": "2157548616097840000",
-        "field": "metallicity_dex",
-        "value": -1.0425,
-        "uncertainty": 0.04359999999999997,
         "status": "model-derived",
         "reference": "Gaia DR3 astrophysical_parameters",
         "quality_flags": []
@@ -198696,35 +198211,6 @@
           "vz_kms": null
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
-      },
-      "reviewedLiterature": {
-        "expectedName": "Tyl B",
-        "systemId": "orb6-19482+7016-a-b",
-        "component": "B",
-        "fields": {
-          "metallicity_dex": {
-            "value": -0.32,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2020ApJS..248...19T",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407026178",
-            "section": "SIMBAD * eps Dra B: median of 1 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "note": "Blank fields filled from SIMBAD component (2026-12-10).",
-        "adopted": {
-          "metallicity_dex": {
-            "value": -0.32,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2020ApJS..248...19T",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407026178",
-            "section": "SIMBAD * eps Dra B: median of 1 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "retained": {}
       },
       "spectralSubtypes": {
         "spectralType": "F5III",
@@ -205126,7 +204612,6 @@
         "temperature_k": 6607.0,
         "luminosity_solar": 15.577112561889352,
         "radius_solar": 3.012226,
-        "metallicity_dex": -0.3184,
         "age_gyr": 1.35,
         "absolute_mag": 1.740502,
         "vx_kms": -6.045926,
@@ -205142,7 +204627,7 @@
         "sourceStarId": "hip-12484",
         "sourceAbsoluteMagnitude": 1.740502,
         "sourceDistancePc": 49.419640001,
-        "sourceNotes": "Western constellation line-figure star (HIP 12484; Stellarium Hor). SIMBAD identity * zet Hor; SIMBAD compiled Johnson V=5.21; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2011A&A...530A.138C).",
+        "sourceNotes": "Western constellation line-figure star (HIP 12484; Stellarium Hor). SIMBAD identity * zet Hor; SIMBAD compiled Johnson V=5.21; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2011A&A...530A.138C).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -205462,7 +204947,6 @@
         "temperature_k": 11749.0,
         "luminosity_solar": 221.80335121553773,
         "radius_solar": 3.8944376,
-        "metallicity_dex": 0.7959,
         "age_gyr": 0.157,
         "absolute_mag": -0.697548,
         "vx_kms": -7.690464,
@@ -205478,7 +204962,7 @@
         "sourceStarId": "hip-16611",
         "sourceAbsoluteMagnitude": -0.697548,
         "sourceDistancePc": 97.613439998,
-        "sourceNotes": "Western constellation line-figure star (HIP 16611; Stellarium Eri). SIMBAD identity * tau05 Eri; SIMBAD compiled Johnson V=4.25; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "sourceNotes": "Western constellation line-figure star (HIP 16611; Stellarium Eri). SIMBAD identity * tau05 Eri; SIMBAD compiled Johnson V=4.25; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -220361,7 +219845,6 @@
         "mass_solar": 1.5931621,
         "luminosity_solar": 10.326506945601956,
         "radius_solar": 2.0997708,
-        "metallicity_dex": -0.1207,
         "age_gyr": 1.5645349,
         "absolute_mag": 2.364252,
         "vx_kms": 58.947911,
@@ -220377,7 +219860,7 @@
         "sourceStarId": "hip-93174",
         "sourceAbsoluteMagnitude": 2.364252,
         "sourceDistancePc": 31.415899998,
-        "sourceNotes": "Western constellation line-figure star (HIP 93174; Stellarium CrA). SIMBAD identity * eps CrA; SIMBAD compiled Johnson V=4.85; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, mass_solar, radius_solar, age_gyr.",
+        "sourceNotes": "Western constellation line-figure star (HIP 93174; Stellarium CrA). SIMBAD identity * eps CrA; SIMBAD compiled Johnson V=4.85; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for mass_solar, radius_solar, age_gyr.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -222964,7 +222447,6 @@
         "mass_solar": 4.7002573,
         "luminosity_solar": 578.7676890871973,
         "radius_solar": 30.032811,
-        "metallicity_dex": -0.0361,
         "absolute_mag": -1.912775,
         "vx_kms": -0.766727,
         "vy_kms": 15.114769,
@@ -222979,7 +222461,7 @@
         "sourceStarId": "hip-105881",
         "sourceAbsoluteMagnitude": -1.912775,
         "sourceDistancePc": 135.068800001,
-        "sourceNotes": "Western constellation line-figure star (HIP 105881; Stellarium Cap). SIMBAD identity * zet Cap; SIMBAD compiled Johnson V=3.74; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (mass_solar: Gaia DR3 astrophysical_parameters).",
+        "sourceNotes": "Western constellation line-figure star (HIP 105881; Stellarium Cap). SIMBAD identity * zet Cap; SIMBAD compiled Johnson V=3.74; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (mass_solar: Gaia DR3 astrophysical_parameters).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -226717,10 +226199,10 @@
         "uniqueIdentity": true
       },
       "withheldIntegratedFields": {
-        "temperature_k": 24107.0,
+        "temperature_k": 26800.0,
         "mass_solar": 14.5,
-        "luminosity_solar": 24748.3,
-        "radius_solar": 9.0186,
+        "luminosity_solar": 31250.8,
+        "radius_solar": 8.2,
         "metallicity_dex": -0.08,
         "absolute_mag": -3.919289,
         "vx_kms": -12.701121,
@@ -226736,12 +226218,85 @@
         "sourceStarId": "hip-62434",
         "sourceAbsoluteMagnitude": -3.919289,
         "sourceDistancePc": 108.108108106,
-        "sourceNotes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex.",
+        "sourceNotes": "Western constellation line-figure star (HIP 62434; Stellarium Cru). SIMBAD identity * bet Cru; SIMBAD compiled Johnson V=1.25; Hipparcos 1997 acceleration-solution parallax (9.25 +/- 0.61 mas), not the Hipparcos 2007 stochastic solution (11.71 +/- 0.98 mas); absolute V uses no extinction correction. Physical parameters: reviewed Star View values for temperature_k, luminosity_solar, radius_solar, metallicity_dex. Reviewed hot-star temperature: 2024A&A...687A.228D, 26800 K (+400/-300). Radius from the interferometric angular diameter (Gratton et al. 2023) at the adopted distance; luminosity follows from both.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
         "method": "SB9 component spectral type",
         "parentSpectralType": "B1IV"
+      },
+      "reviewedLiterature": {
+        "expectedName": "Mimosa Aa",
+        "systemId": "sb9-2446",
+        "component": "Aa",
+        "fields": {
+          "temperature_k": {
+            "value": 26800,
+            "uncertaintyMinus": 300,
+            "uncertaintyPlus": 400,
+            "status": "spectroscopic",
+            "reference": "de Burgos et al. 2024; 2024A&A...687A.228D",
+            "sourceUrl": "https://arxiv.org/abs/2312.00241",
+            "section": "VizieR J/A+A/687/A228/tabled1, HD 111123, FASTWIND line fit"
+          },
+          "mass_solar": {
+            "value": 14.5,
+            "uncertainty": 0.5,
+            "status": "asteroseismic",
+            "reference": "Cotton et al. 2022; 2022NatAs...6..154C",
+            "sourceUrl": "https://arxiv.org/abs/2205.11679",
+            "section": "Abstract; asteroseismic modelling of the primary"
+          },
+          "radius_solar": {
+            "value": 8.2,
+            "uncertainty": 0.5,
+            "status": "derived",
+            "reference": "Gratton et al. 2023; 2023A&A...678A..93G",
+            "sourceUrl": "https://arxiv.org/abs/2308.09962",
+            "section": "Appendix A, HIP 62434",
+            "method": "Interferometric angular diameter at the original Hipparcos parallax of 9.25 mas, the adopted distance"
+          }
+        },
+        "note": "The companion Ab is about 6 magnitudes fainter in the near-infrared, so the spectrum and the angular diameter describe Aa.",
+        "adopted": {
+          "temperature_k": {
+            "value": 26800,
+            "uncertaintyMinus": 300,
+            "uncertaintyPlus": 400,
+            "status": "spectroscopic",
+            "reference": "de Burgos et al. 2024; 2024A&A...687A.228D",
+            "sourceUrl": "https://arxiv.org/abs/2312.00241",
+            "section": "VizieR J/A+A/687/A228/tabled1, HD 111123, FASTWIND line fit"
+          },
+          "mass_solar": {
+            "value": 14.5,
+            "uncertainty": 0.5,
+            "status": "asteroseismic",
+            "reference": "Cotton et al. 2022; 2022NatAs...6..154C",
+            "sourceUrl": "https://arxiv.org/abs/2205.11679",
+            "section": "Abstract; asteroseismic modelling of the primary"
+          },
+          "radius_solar": {
+            "value": 8.2,
+            "uncertainty": 0.5,
+            "status": "derived",
+            "reference": "Gratton et al. 2023; 2023A&A...678A..93G",
+            "sourceUrl": "https://arxiv.org/abs/2308.09962",
+            "section": "Appendix A, HIP 62434",
+            "method": "Interferometric angular diameter at the original Hipparcos parallax of 9.25 mas, the adopted distance"
+          }
+        },
+        "retained": {}
+      },
+      "luminosity_solar": {
+        "field": "luminosity_solar",
+        "value": 31250.8325,
+        "status": "derived",
+        "reference": "Stefan-Boltzmann scaling",
+        "inputs": {
+          "temperature_k": 26800.0,
+          "radius_solar": 8.2
+        }
       },
       "spectralSubtypes": {
         "spectralType": "B0.5IV",
@@ -231366,7 +230921,6 @@
         "mass_solar": 0.5501,
         "luminosity_solar": 0.049780175,
         "radius_solar": 0.5555,
-        "metallicity_dex": -0.5668,
         "absolute_mag": 10.376231
       },
       "unresolvedPhotometry": {
@@ -249204,10 +248758,10 @@
             "uncertainty": 0.034,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 2",
+            "scope": "Combines the 4.2-year orbit with masses estimated from brightness, so it is not measured from the orbit alone."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -249217,10 +248771,10 @@
             "uncertainty": 0.034,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 2",
+            "scope": "Combines the 4.2-year orbit with masses estimated from brightness, so it is not measured from the orbit alone."
           }
         },
         "retained": {}
@@ -250166,7 +249720,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.028124299,
           "radius_solar": 0.5155536252,
-          "metallicity_dex": -0.785,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.966698,
           "epoch": 2000.0,
@@ -250181,7 +249735,7 @@
           "name": "Ross 42",
           "spectral_type": "M4Ve",
           "constellation": "Orion",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "GJ 206",
             "HIP 25953",
@@ -254023,7 +253577,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.0103549315,
           "radius_solar": 0.31092277,
-          "metallicity_dex": -0.4289,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 11.795932,
           "epoch": 2000.0,
@@ -254038,7 +253592,7 @@
           "name": "SCR J1210-2213A",
           "spectral_type": null,
           "constellation": "Corvus",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "2MASS J12104215-2213094",
             "CNS5 2994",
@@ -255298,10 +254852,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -255311,10 +254865,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "retained": {}
@@ -256323,10 +255877,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -256336,10 +255890,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "retained": {}
@@ -256987,10 +256541,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -257000,10 +256554,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "retained": {}
@@ -264201,7 +263755,7 @@
           "mass_solar": 0.5522,
           "luminosity_solar": 0.05826027,
           "radius_solar": 0.5579,
-          "metallicity_dex": -0.0906,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 9.336544,
           "epoch": 2000.0,
@@ -264216,7 +263770,7 @@
           "name": "CD-35 2722",
           "spectral_type": "M1Ve",
           "constellation": "Columba",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "1RXS J060919.3-354926",
             "1SWASP J060919.21-354931.1",
@@ -265333,7 +264887,7 @@
             "WSI 135",
             "GJ 4104"
           ],
-          "notes": "Corrected CNS5 4771; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex.",
+          "notes": "Corrected CNS5 4771; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar.",
           "raw_astrometry": {
             "ra_deg": 288.2857346527281,
             "dec_deg": -39.03273448995158,
@@ -272168,10 +271722,10 @@
             "uncertainty": 0.014,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Winters et al. 2019; 2019AJ....158..152W",
+            "sourceUrl": "https://arxiv.org/abs/1906.10147",
+            "section": "Table 1, mass of B and C; section 2.1",
+            "scope": "Estimated from the star's K-band brightness with a mass-luminosity relation, not from its orbit."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -272181,10 +271735,10 @@
             "uncertainty": 0.014,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Winters et al. 2019; 2019AJ....158..152W",
+            "sourceUrl": "https://arxiv.org/abs/1906.10147",
+            "section": "Table 1, mass of B and C; section 2.1",
+            "scope": "Estimated from the star's K-band brightness with a mass-luminosity relation, not from its orbit."
           }
         },
         "retained": {}
@@ -275942,10 +275496,10 @@
             "uncertainty": 0.021,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 2",
+            "scope": "Combines the 4.2-year orbit with masses estimated from brightness, so it is not measured from the orbit alone."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -275955,10 +275509,10 @@
             "uncertainty": 0.021,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 2",
+            "scope": "Combines the 4.2-year orbit with masses estimated from brightness, so it is not measured from the orbit alone."
           }
         },
         "retained": {}
@@ -276751,7 +276305,7 @@
           "mass_solar": 0.4645,
           "luminosity_solar": 0.032716632,
           "radius_solar": 0.467,
-          "metallicity_dex": -0.8069,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.727498,
           "epoch": 2000.0,
@@ -276766,7 +276320,7 @@
           "name": "CD-28 1745B",
           "spectral_type": "M2Ve",
           "constellation": "Caelum",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "2MASS J04472312-2750358",
             "CNS5 1197",
@@ -276904,7 +276458,7 @@
           "mass_solar": 0.4645,
           "luminosity_solar": 0.032716632,
           "radius_solar": 0.467,
-          "metallicity_dex": -0.8069,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.727498,
           "epoch": 2000.0,
@@ -276919,7 +276473,7 @@
           "name": "CD-28 1745B",
           "spectral_type": "M2Ve",
           "constellation": "Caelum",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "2MASS J04472312-2750358",
             "CNS5 1197",
@@ -277331,7 +276885,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.028124299,
           "radius_solar": 0.5155536252,
-          "metallicity_dex": -0.785,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.966698,
           "epoch": 2000.0,
@@ -277346,7 +276900,7 @@
           "name": "Ross 42",
           "spectral_type": "M4Ve",
           "constellation": "Orion",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "GJ 206",
             "HIP 25953",
@@ -278516,10 +278070,10 @@
             "uncertainty": 0.06,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 7",
+            "scope": "Estimated from the star's brightness with mass-luminosity relations. Its orbit is too poorly covered to measure the mass."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -278529,10 +278083,10 @@
             "uncertainty": 0.06,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 7",
+            "scope": "Estimated from the star's brightness with mass-luminosity relations. Its orbit is too poorly covered to measure the mass."
           }
         },
         "retained": {}
@@ -278672,10 +278226,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 7",
+            "scope": "Estimated from the star's brightness with mass-luminosity relations. Its orbit is too poorly covered to measure the mass."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -278685,10 +278239,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Pravdo et al. 2006; 2006ApJ...649..389P",
+            "sourceUrl": "https://arxiv.org/abs/astro-ph/0605306",
+            "section": "Section 3.3 and Table 7",
+            "scope": "Estimated from the star's brightness with mass-luminosity relations. Its orbit is too poorly covered to measure the mass."
           }
         },
         "retained": {}
@@ -278852,10 +278406,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -278865,10 +278419,10 @@
             "uncertainty": 0.02,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M1; equation 2",
+            "scope": "Estimated from the star's temperature, not from its orbit."
           }
         },
         "retained": {}
@@ -279043,27 +278597,27 @@
         "component": "Ab",
         "fields": {
           "mass_solar": {
-            "value": 0.342,
-            "uncertainty": 0.003,
+            "value": 0.58,
+            "uncertainty": null,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K + ORB6 CAT 1Aa,Ab (Tok2018e)",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, mass function f(m) = 0.02187 and M1 = 1.01; i = 41.3 deg from ORB6 grade 5, which states no uncertainty. Kepler check with the ORB6 axis and period and the Gaia DR3 parallax: total 1.57 against 1.59",
+            "scope": "Calculated from the orbit of Aa, its 41.3\u00b0 tilt and the modelled mass of Aa. Without the tilt, the orbit gives only a minimum of 0.342 (Katoh et al. 2013)."
           }
         },
         "note": "Component values of the nearby-companion review.",
         "adopted": {
           "mass_solar": {
-            "value": 0.342,
-            "uncertainty": 0.003,
+            "value": 0.58,
+            "uncertainty": null,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K + ORB6 CAT 1Aa,Ab (Tok2018e)",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, mass function f(m) = 0.02187 and M1 = 1.01; i = 41.3 deg from ORB6 grade 5, which states no uncertainty. Kepler check with the ORB6 axis and period and the Gaia DR3 parallax: total 1.57 against 1.59",
+            "scope": "Calculated from the orbit of Aa, its 41.3\u00b0 tilt and the modelled mass of Aa. Without the tilt, the orbit gives only a minimum of 0.342 (Katoh et al. 2013)."
           }
         },
         "retained": {}
@@ -282060,7 +281614,7 @@
           "mass_solar": 0.2567,
           "luminosity_solar": 0.0069863214,
           "radius_solar": 0.2823,
-          "metallicity_dex": 0.004,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": null,
           "epoch": 2000.0,
@@ -282075,7 +281629,7 @@
           "name": "L 186-67",
           "spectral_type": "M4.5",
           "constellation": "Carina",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "1RXS J082248.5-572655",
             "2MASS J08224744-5726530",
@@ -282204,7 +281758,7 @@
           "mass_solar": 0.2567,
           "luminosity_solar": 0.0069863214,
           "radius_solar": 0.2823,
-          "metallicity_dex": 0.004,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": null,
           "epoch": 2000.0,
@@ -282219,7 +281773,7 @@
           "name": "L 186-67",
           "spectral_type": "M4.5",
           "constellation": "Carina",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "1RXS J082248.5-572655",
             "2MASS J08224744-5726530",
@@ -284720,7 +284274,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.030715697,
           "radius_solar": 0.64871526,
-          "metallicity_dex": -0.6812,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 11.032989,
           "epoch": 2000.0,
@@ -284735,7 +284289,7 @@
           "name": "RX J1206.9+7007A",
           "spectral_type": "M2.5Ve",
           "constellation": "Draco",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "[BTR99] J120655.2+700749",
             "CNS5 2971",
@@ -284864,7 +284418,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.030715697,
           "radius_solar": 0.64871526,
-          "metallicity_dex": -0.6812,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 11.032989,
           "epoch": 2000.0,
@@ -284879,7 +284433,7 @@
           "name": "RX J1206.9+7007A",
           "spectral_type": "M2.5Ve",
           "constellation": "Draco",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "[BTR99] J120655.2+700749",
             "CNS5 2971",
@@ -285000,7 +284554,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.0103549315,
           "radius_solar": 0.31092277,
-          "metallicity_dex": -0.4289,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 11.795932,
           "epoch": 2000.0,
@@ -285015,7 +284569,7 @@
           "name": "SCR J1210-2213A",
           "spectral_type": null,
           "constellation": "Corvus",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "2MASS J12104215-2213094",
             "CNS5 2994",
@@ -286588,10 +286142,10 @@
             "uncertainty": 0.008,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M2,min; equation 3",
+            "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -286601,10 +286155,10 @@
             "uncertainty": 0.008,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M2,min; equation 3",
+            "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
           }
         },
         "retained": {}
@@ -287536,26 +287090,24 @@
         "fields": {
           "mass_solar": {
             "value": 0.231,
-            "uncertainty": 0.001,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "uncertainty": 0.0009,
+            "status": "dynamical",
+            "reference": "Morales et al. 2009; 2009ApJ...691.1400M",
+            "sourceUrl": "https://arxiv.org/abs/0810.1541",
+            "section": "Table 9, mass M",
+            "scope": "From the 1.27-day orbit of Aa and Ab: eclipses and radial velocities of both stars. The 20 pc census (Kirkpatrick et al. 2024) lists the same value, rounded."
           }
         },
         "note": "Component values of the nearby-companion review.",
         "adopted": {
           "mass_solar": {
             "value": 0.231,
-            "uncertainty": 0.001,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "uncertainty": 0.0009,
+            "status": "dynamical",
+            "reference": "Morales et al. 2009; 2009ApJ...691.1400M",
+            "sourceUrl": "https://arxiv.org/abs/0810.1541",
+            "section": "Table 9, mass M",
+            "scope": "From the 1.27-day orbit of Aa and Ab: eclipses and radial velocities of both stars. The 20 pc census (Kirkpatrick et al. 2024) lists the same value, rounded."
           }
         },
         "retained": {}
@@ -287723,27 +287275,25 @@
         "component": "Ab",
         "fields": {
           "mass_solar": {
-            "value": 0.214,
+            "value": 0.2141,
             "uncertainty": 0.001,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "Morales et al. 2009; 2009ApJ...691.1400M",
+            "sourceUrl": "https://arxiv.org/abs/0810.1541",
+            "section": "Table 9, mass M",
+            "scope": "From the 1.27-day orbit of Aa and Ab: eclipses and radial velocities of both stars. The 20 pc census (Kirkpatrick et al. 2024) lists the same value, rounded."
           }
         },
         "note": "Component values of the nearby-companion review.",
         "adopted": {
           "mass_solar": {
-            "value": 0.214,
+            "value": 0.2141,
             "uncertainty": 0.001,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "Morales et al. 2009; 2009ApJ...691.1400M",
+            "sourceUrl": "https://arxiv.org/abs/0810.1541",
+            "section": "Table 9, mass M",
+            "scope": "From the 1.27-day orbit of Aa and Ab: eclipses and radial velocities of both stars. The 20 pc census (Kirkpatrick et al. 2024) lists the same value, rounded."
           }
         },
         "retained": {}
@@ -287940,10 +287490,10 @@
             "uncertainty": 0.003,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M2,min; equation 3",
+            "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -287953,10 +287503,10 @@
             "uncertainty": 0.003,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M2,min; equation 3",
+            "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
           }
         },
         "retained": {}
@@ -288746,10 +288296,10 @@
             "uncertainty": 0.001,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M2,min; equation 3",
+            "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -288759,10 +288309,10 @@
             "uncertainty": 0.001,
             "status": "model-derived",
             "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "reference": "Katoh et al. 2013; 2013AJ....145...41K",
+            "sourceUrl": "https://doi.org/10.1088/0004-6256/145/2/41",
+            "section": "Table 4, M2,min; equation 3",
+            "scope": "Minimum mass, from the orbit of A and the modelled mass of A. The orbit's tilt was not known, so the true mass is higher unless the orbit is seen edge-on."
           }
         },
         "retained": {}
@@ -289405,12 +288955,11 @@
           "mass_solar": {
             "value": 0.792,
             "uncertainty": 0.026,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "He\u0142miniak et al. 2012; 2012MNRAS.419.1285H",
+            "sourceUrl": "https://arxiv.org/abs/1109.5059",
+            "section": "Table 4, mass M",
+            "scope": "From the 5.98-day orbit of Aa and Ab: radial velocities of both stars and interferometry. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -289418,12 +288967,11 @@
           "mass_solar": {
             "value": 0.792,
             "uncertainty": 0.026,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "He\u0142miniak et al. 2012; 2012MNRAS.419.1285H",
+            "sourceUrl": "https://arxiv.org/abs/1109.5059",
+            "section": "Table 4, mass M",
+            "scope": "From the 5.98-day orbit of Aa and Ab: radial velocities of both stars and interferometry. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "retained": {}
@@ -289605,12 +289153,11 @@
           "mass_solar": {
             "value": 0.697,
             "uncertainty": 0.023,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "He\u0142miniak et al. 2012; 2012MNRAS.419.1285H",
+            "sourceUrl": "https://arxiv.org/abs/1109.5059",
+            "section": "Table 4, mass M",
+            "scope": "From the 5.98-day orbit of Aa and Ab: radial velocities of both stars and interferometry. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "note": "Component values of the nearby-companion review.",
@@ -289625,12 +289172,11 @@
           "mass_solar": {
             "value": 0.697,
             "uncertainty": 0.023,
-            "status": "model-derived",
-            "modelled": true,
-            "reference": "Kirkpatrick et al. 2024; 2024ApJS..271...55K",
-            "sourceUrl": "https://doi.org/10.3847/1538-4365/ad24e2",
-            "section": "Table 4, adopted mass of the component",
-            "scope": "Estimated from the component's brightness or spectral type, not from its orbit."
+            "status": "dynamical",
+            "reference": "He\u0142miniak et al. 2012; 2012MNRAS.419.1285H",
+            "sourceUrl": "https://arxiv.org/abs/1109.5059",
+            "section": "Table 4, mass M",
+            "scope": "From the 5.98-day orbit of Aa and Ab: radial velocities of both stars and interferometry. The 20 pc census (Kirkpatrick et al. 2024) lists the same value."
           }
         },
         "retained": {}
@@ -291026,7 +290572,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.024011232,
           "radius_solar": 0.54706675,
-          "metallicity_dex": -0.9262,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.729617,
           "epoch": 2000.0,
@@ -291041,7 +290587,7 @@
           "name": "Beta Aql B",
           "spectral_type": "M3",
           "constellation": "Aquila",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "Beta Aquilae B",
             "GJ 771 B",
@@ -291218,7 +290764,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.024011232,
           "radius_solar": 0.54706675,
-          "metallicity_dex": -0.9262,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.729617,
           "epoch": 2000.0,
@@ -291233,7 +290779,7 @@
           "name": "Beta Aql B",
           "spectral_type": "M3",
           "constellation": "Aquila",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "Beta Aquilae B",
             "GJ 771 B",
@@ -300226,7 +299772,7 @@
           "mass_solar": 0.5522,
           "luminosity_solar": 0.05826027,
           "radius_solar": 0.5579,
-          "metallicity_dex": -0.0906,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 9.336544,
           "epoch": 2000.0,
@@ -300241,7 +299787,7 @@
           "name": "CD-35 2722",
           "spectral_type": "M1Ve",
           "constellation": "Columba",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "1RXS J060919.3-354926",
             "1SWASP J060919.21-354931.1",
@@ -301306,7 +300852,7 @@
             "WSI 135",
             "GJ 4104"
           ],
-          "notes": "Corrected CNS5 4771; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar, metallicity_dex.",
+          "notes": "Corrected CNS5 4771; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Transverse-only source motion; radial velocity unavailable or withheld. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2014MNRAS.443.2561G). Measured on the combined light of an unresolved pair and withheld: temperature_k, mass_solar, luminosity_solar, radius_solar.",
           "raw_astrometry": {
             "ra_deg": 288.2857346527281,
             "dec_deg": -39.03273448995158,
@@ -307141,7 +306687,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.072309926,
           "radius_solar": 0.83412224,
-          "metallicity_dex": -0.0145,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.060955,
           "epoch": 2000.0,
@@ -307156,7 +306702,7 @@
           "name": "LP 476-207 A",
           "spectral_type": null,
           "constellation": "Orion",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "CCDM J05020+0959A",
             "CNS5 1258",
@@ -307234,7 +306780,7 @@
           "mass_solar": null,
           "luminosity_solar": 0.072309926,
           "radius_solar": 0.83412224,
-          "metallicity_dex": -0.0145,
+          "metallicity_dex": null,
           "age_gyr": null,
           "absolute_mag": 10.060955,
           "epoch": 2000.0,
@@ -307249,7 +306795,7 @@
           "name": "LP 476-207 A",
           "spectral_type": null,
           "constellation": "Orion",
-          "metallicity_kind": "[M/H]",
+          "metallicity_kind": null,
           "designations": [
             "CCDM J05020+0959A",
             "CNS5 1258",
@@ -313033,9 +312579,9 @@
             "astrometry_ref": "2007A&A...474..653V; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model of Sirius B; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "2006AstL...32..759G"
           },
-          "vx_kms": 14.924,
-          "vy_kms": 0.28,
-          "vz_kms": -11.295
+          "vx_kms": 14.917,
+          "vy_kms": 0.284,
+          "vz_kms": -11.285
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
       }
@@ -313300,9 +312846,9 @@
             "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": null
           },
-          "vx_kms": 14.924,
-          "vy_kms": 0.28,
-          "vz_kms": -11.295,
+          "vx_kms": 14.917,
+          "vy_kms": 0.284,
+          "vz_kms": -11.285,
           "notes": "Sirius system position and white-dwarf properties use Bond et al. (2017). The component offset is below this catalog's spatial precision. Motion: inherited Sirius system motion as for A; Hipparcos proper motion (2007A&A...474..653V) and true systemic RV -8.47 km/s from Bond et al. (2017) section V.1. Not the white dwarf's gravitationally redshifted RV; no binary orbital motion. Sirius B reviewed physical parameters from Bond et al. (2017). The mass is dynamical; temperature, radius, and luminosity come from HST/STIS atmosphere and absolute-flux fitting. The displayed age is the total evolutionary age, not merely the 126 Myr white-dwarf cooling time. Photospheric metallicity remains intentionally blank for this pure-hydrogen white dwarf. Parallax: reviewed Gaia DR4 value, replacing 374.4896 mas. It supersedes the reviewed 378.9 mas system parallax for the position, motion and absolute magnitude; the physical values keep their published parallax."
         },
         "filledBulkVector": false,
@@ -313357,9 +312903,9 @@
             "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 2947050466531873024 (nearest_stars_dynamics jrk model; corrected by tentative_parallax_bias -0.0538 mas)",
             "radial_velocity_ref": "Bond et al. 2017 Section V.1; arXiv:1703.10625; published-systemic; shared systemic velocity approximation"
           },
-          "vx_kms": 14.924,
-          "vy_kms": 0.28,
-          "vz_kms": -11.295
+          "vx_kms": 14.917,
+          "vy_kms": 0.284,
+          "vz_kms": -11.285
         },
         "scope": "Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
       }
@@ -314731,42 +314277,7 @@
     "cns5-1897": {},
     "cns5-1898": {},
     "cns5-1914": {},
-    "cns5-1935": {
-      "reviewedLiterature": {
-        "expectedName": "212 Pup",
-        "systemId": "cns5-gj-292",
-        "component": "A",
-        "gaiaDr3Id": "5593584059914156800",
-        "fields": {
-          "mass_solar": {
-            "value": 1.21,
-            "source": "Gaia DR4 model mass",
-            "uncertainty": 0.047,
-            "modelled": true,
-            "status": "model-derived",
-            "reference": "Gaia DR4 FLAME with GSP-Phot inputs",
-            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_flame.html",
-            "scope": "Read from stellar-evolution models that match Gaia's colors and luminosity.",
-            "section": "Gaia DR4 5593584059914156800, mass_flame"
-          }
-        },
-        "note": "Blank fields filled from Gaia DR4 model mass (2026-12-10).",
-        "adopted": {
-          "mass_solar": {
-            "value": 1.21,
-            "source": "Gaia DR4 model mass",
-            "uncertainty": 0.047,
-            "modelled": true,
-            "status": "model-derived",
-            "reference": "Gaia DR4 FLAME with GSP-Phot inputs",
-            "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_flame.html",
-            "scope": "Read from stellar-evolution models that match Gaia's colors and luminosity.",
-            "section": "Gaia DR4 5593584059914156800, mass_flame"
-          }
-        },
-        "retained": {}
-      }
-    },
+    "cns5-1935": {},
     "cns5-1934": {
       "reviewedLiterature": {
         "expectedName": "212 Pup B",
@@ -319193,37 +318704,7 @@
     "hip-82396": {},
     "cns5-4122": {},
     "cns5-4151": {},
-    "cns5-4152": {
-      "reviewedLiterature": {
-        "expectedName": "HD 153557B",
-        "systemId": "cns5-gj-649.1",
-        "component": "B",
-        "fields": {
-          "metallicity_dex": {
-            "value": 0.379,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2018A&A...615A...6P; 2018MNRAS.475.1960F",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%40385642",
-            "section": "SIMBAD HD 153557B: median of 2 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "note": "Blank fields filled from SIMBAD component (2026-12-10).",
-        "adopted": {
-          "metallicity_dex": {
-            "value": 0.379,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2018A&A...615A...6P; 2018MNRAS.475.1960F",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%40385642",
-            "section": "SIMBAD HD 153557B: median of 2 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "retained": {}
-      }
-    },
+    "cns5-4152": {},
     "cns5-4150": {},
     "cns5-4195": {},
     "cns5-4194": {},
@@ -319568,23 +319049,23 @@
         "component": "B",
         "fields": {
           "temperature_k": {
-            "value": 3648.0,
+            "value": 3030.0,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "2013AJ....146..134K; 2014ApJ...792...37M; 2018MNRAS.475.1960F; 2020AJ....160...83S",
+            "reference": "2014ApJ...792...37M; 2018MNRAS.475.1960F",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401206547",
-            "section": "SIMBAD V* TX PsA: median of 4 published spectroscopic measurements"
+            "section": "SIMBAD V* TX PsA: median of 2 published spectroscopic measurements"
           }
         },
         "note": "Blank fields filled from SIMBAD component (2026-12-10).",
         "adopted": {
           "temperature_k": {
-            "value": 3648.0,
+            "value": 3030.0,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "2013AJ....146..134K; 2014ApJ...792...37M; 2018MNRAS.475.1960F; 2020AJ....160...83S",
+            "reference": "2014ApJ...792...37M; 2018MNRAS.475.1960F",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401206547",
-            "section": "SIMBAD V* TX PsA: median of 4 published spectroscopic measurements"
+            "section": "SIMBAD V* TX PsA: median of 2 published spectroscopic measurements"
           }
         },
         "retained": {}
@@ -319778,37 +319259,7 @@
     },
     "cns5-3588": {},
     "cns5-3585": {},
-    "cns5-4772": {
-      "reviewedLiterature": {
-        "expectedName": "Ross 733",
-        "systemId": "cns5-gj-9652",
-        "component": "A",
-        "fields": {
-          "metallicity_dex": {
-            "value": -0.031,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2014MNRAS.443.2561G; 2018AJ....155...38G; 2020AJ....160..120J; 2022AJ....163..152S",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402770016",
-            "section": "SIMBAD Ross  733: median of 4 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "note": "Blank fields filled from SIMBAD component (2026-12-10).",
-        "adopted": {
-          "metallicity_dex": {
-            "value": -0.031,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2014MNRAS.443.2561G; 2018AJ....155...38G; 2020AJ....160..120J; 2022AJ....163..152S",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402770016",
-            "section": "SIMBAD Ross  733: median of 4 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "retained": {}
-      }
-    },
+    "cns5-4772": {},
     "cns5-4773": {},
     "cns5-4957": {},
     "cns5-4958": {},
@@ -321115,12 +320566,12 @@
         "component": "A",
         "fields": {
           "metallicity_dex": {
-            "value": -0.128,
+            "value": 0.012,
             "source": "SIMBAD component",
             "status": "compiled",
-            "reference": "2020AJ....160...83S; 2021MNRAS.506..150B; 2022AJ....163..152S; 2022ApJS..259...35A",
+            "reference": "2021MNRAS.506..150B; 2022ApJS..259...35A",
             "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407596666",
-            "section": "SIMBAD PM J06353-5737: median of 4 published spectroscopic measurements",
+            "section": "SIMBAD PM J06353-5737: median of 2 published spectroscopic measurements",
             "quantity": "[Fe/H]"
           }
         },
@@ -321130,12 +320581,12 @@
           "metallicity_dex": {
             "value": -0.1478,
             "unusedLiterature": {
-              "value": -0.128,
+              "value": 0.012,
               "source": "SIMBAD component",
               "status": "compiled",
-              "reference": "2020AJ....160...83S; 2021MNRAS.506..150B; 2022AJ....163..152S; 2022ApJS..259...35A",
+              "reference": "2021MNRAS.506..150B; 2022ApJS..259...35A",
               "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407596666",
-              "section": "SIMBAD PM J06353-5737: median of 4 published spectroscopic measurements",
+              "section": "SIMBAD PM J06353-5737: median of 2 published spectroscopic measurements",
               "quantity": "[Fe/H]"
             }
           }
@@ -323443,37 +322894,7 @@
         "retained": {}
       }
     },
-    "cns5-4641": {
-      "reviewedLiterature": {
-        "expectedName": "CD-33 13497",
-        "systemId": "cns5-gj-12716",
-        "component": "A",
-        "fields": {
-          "metallicity_dex": {
-            "value": 0.1,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2014MNRAS.443.2561G; 2021MNRAS.508.5148C",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402372174",
-            "section": "SIMBAD CD-33 13497: median of 2 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "note": "Blank fields filled from SIMBAD component (2026-12-10).",
-        "adopted": {
-          "metallicity_dex": {
-            "value": 0.1,
-            "source": "SIMBAD component",
-            "status": "compiled",
-            "reference": "2014MNRAS.443.2561G; 2021MNRAS.508.5148C",
-            "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402372174",
-            "section": "SIMBAD CD-33 13497: median of 2 published spectroscopic measurements",
-            "quantity": "[Fe/H]"
-          }
-        },
-        "retained": {}
-      }
-    },
+    "cns5-4641": {},
     "cns5-4639": {},
     "cns5-4648": {},
     "cns5-4649": {},
@@ -400833,7 +400254,7 @@
     }
   ],
   "systemDistances": {
-    "policy": "Independent parallaxes of bound stars scatter them along the line of sight: 128 Car C sat 341,000 AU behind A, 19\" away. Members are placed best first: own astrometry before shared approximations; a reviewed distance, then a clean Gaia DR3 parallax (RUWE <= CLEAN_RUWE), then another measured one, then a perturbed Gaia DR3 parallax; within each, the most precise, in component order. Each later member is judged against the placed member nearest to it on the sky; if its own distance puts it more than SYSTEM_DISTANCE_PLAUSIBLE projected separations in front of or behind that member, it moves to that member's distance along its own direction (AT Mic C joins AT Mic B, not AU Mic 1.3 degrees away; Proxima Cen keeps its resolved offset). Its own parallax stays in raw_astrometry; the transverse velocity and absolute magnitude follow the position, and a catalog row keeps its own-parallax record as a retained source. Corrections above SYSTEM_DISTANCE_AUTOMATIC mean the parallaxes disagree; those members keep their own distance and are held for review, unless SYSTEM_DISTANCE_DR4 settles the system: its anchor star moves first to the clean Gaia DR4 distance, and no correction in that system is held. A star moved by more than that limit takes the physical values of the 2026-12-16 distance review: luminosity scales with the distance squared and radius with the distance, while masses and ages that rest on its own distance are withheld; main-sequence and Mann estimates follow the new absolute magnitude in the next component fill (scripts/author-component-fill.py).",
+    "policy": "Independent parallaxes of bound stars scatter them along the line of sight: 128 Car C sat 341,000 AU behind A, 19\" away. Members are placed best first: own astrometry before shared approximations; a reviewed distance, then a clean Gaia DR3 parallax (RUWE <= CLEAN_RUWE), then another measured one, then a perturbed Gaia DR3 parallax; within each, the most precise, in component order. Each later member is judged against the placed member nearest to it on the sky; if its own distance puts it more than SYSTEM_DISTANCE_PLAUSIBLE projected separations in front of or behind that member, it moves to that member's distance along its own direction (AT Mic C joins AT Mic B, not AU Mic 1.3 degrees away; Proxima Cen keeps its resolved offset). Its own parallax stays in raw_astrometry; the transverse velocity and absolute magnitude follow the position, members that shared one motion keep sharing the vector of the star it came from, and a catalog row keeps its own-parallax record as a retained source. Corrections above SYSTEM_DISTANCE_AUTOMATIC mean the parallaxes disagree; those members keep their own distance and are held for review, unless SYSTEM_DISTANCE_DR4 settles the system: its anchor star moves first to the clean Gaia DR4 distance, and no correction in that system is held. A star moved by more than that limit takes the physical values of the 2026-12-16 distance review: luminosity scales with the distance squared and radius with the distance, while masses and ages that rest on its own distance are withheld; main-sequence and Mann estimates follow the new absolute magnitude in the next component fill (scripts/author-component-fill.py).",
     "moved": {
       "10pc-0111": {
         "systemId": "keid",
@@ -434360,11 +433781,11 @@
     ],
     "available": {
       "spectral_type": 2740,
-      "temperature_k": 2537,
-      "mass_solar": 974,
-      "luminosity_solar": 1070,
-      "radius_solar": 1373,
-      "metallicity_dex": 947,
+      "temperature_k": 2538,
+      "mass_solar": 981,
+      "luminosity_solar": 1071,
+      "radius_solar": 1374,
+      "metallicity_dex": 718,
       "age_gyr": 124,
       "absolute_mag": 2268
     },
@@ -434386,7 +433807,6 @@
       "cns5-2284",
       "cns5-3028",
       "cns5-3129",
-      "cns5-4590",
       "cns5-5321",
       "cns5-0603",
       "cns5-1360",
@@ -435173,7 +434593,6 @@
       "cns5-3824-b",
       "cns5-3896-b",
       "cns5-4026-b",
-      "cns5-4066-ab",
       "cns5-4139-b",
       "cns5-4198-b",
       "cns5-4254-bb",
@@ -435422,10 +434841,12 @@
       ],
       "cns5-1724": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1723": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1264": [
@@ -435533,6 +434954,7 @@
         "age_gyr"
       ],
       "cns5-2880": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2835": [
@@ -435549,6 +434971,7 @@
       ],
       "cns5-4335": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0289": [
@@ -435581,9 +435004,11 @@
         "age_gyr"
       ],
       "cns5-4898": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4899": [
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -435625,9 +435050,11 @@
         "age_gyr"
       ],
       "cns5-1223": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1222": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0192": [
@@ -435649,9 +435076,11 @@
         "age_gyr"
       ],
       "cns5-3474": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3475": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2372": [
@@ -435668,6 +435097,7 @@
       "cns5-4916": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -435726,6 +435156,7 @@
         "age_gyr"
       ],
       "cns5-3710": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3711": [
@@ -435835,6 +435266,7 @@
         "age_gyr"
       ],
       "cns5-4968": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4967": [
@@ -435910,6 +435342,7 @@
         "age_gyr"
       ],
       "cns5-1490": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1491": [
@@ -435934,9 +435367,11 @@
         "age_gyr"
       ],
       "cns5-0820": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0822": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4929": [
@@ -435954,6 +435389,7 @@
       "cns5-4235": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -435972,9 +435408,11 @@
       ],
       "cns5-4901": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4902": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3700": [
@@ -436096,10 +435534,12 @@
       ],
       "cns5-2197": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2198": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5173": [
@@ -436165,6 +435605,7 @@
       "cns5-1866": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -436371,6 +435812,7 @@
         "absolute_mag"
       ],
       "cns5-1323": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1324": [
@@ -436720,6 +436162,7 @@
         "age_gyr"
       ],
       "cns5-0868": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0961": [
@@ -436836,12 +436279,14 @@
       ],
       "cns5-1730": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1738": [
         "age_gyr"
       ],
       "cns5-1736": [
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -436878,7 +436323,7 @@
         "age_gyr"
       ],
       "cns5-1935": [
-        "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1934": [
@@ -436955,11 +436400,13 @@
       "cns5-2175": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2174": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2188": [
@@ -437020,6 +436467,7 @@
       "cns5-2500": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2507": [
@@ -437038,9 +436486,11 @@
         "age_gyr"
       ],
       "cns5-2521": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2540": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2541": [
@@ -437071,6 +436521,7 @@
         "age_gyr"
       ],
       "cns5-2639": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2638": [
@@ -437102,6 +436553,7 @@
         "age_gyr"
       ],
       "cns5-2751": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2812": [
@@ -437138,9 +436590,11 @@
         "absolute_mag"
       ],
       "cns5-3062": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3063": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3129": [
@@ -437162,6 +436616,7 @@
       "cns5-3227": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3226": [
@@ -437186,7 +436641,8 @@
         "age_gyr"
       ],
       "cns5-3257": [
-        "spectral_type"
+        "spectral_type",
+        "metallicity_dex"
       ],
       "cns5-3295": [
         "mass_solar",
@@ -437213,6 +436669,7 @@
       ],
       "cns5-3335": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3364": [
@@ -437230,6 +436687,7 @@
         "age_gyr"
       ],
       "cns5-3361": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3431": [
@@ -437290,7 +436748,7 @@
         "age_gyr"
       ],
       "cns5-0348": [
-        "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0347": [
@@ -437345,6 +436803,7 @@
         "age_gyr"
       ],
       "cns5-3810": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3844": [
@@ -437413,6 +436872,7 @@
       ],
       "cns5-4159": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4222": [
@@ -437441,6 +436901,7 @@
         "age_gyr"
       ],
       "cns5-4302": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4332": [
@@ -437470,7 +436931,6 @@
       "cns5-4590": [
         "spectral_type",
         "temperature_k",
-        "mass_solar",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -437480,6 +436940,7 @@
       "cns5-4592": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -437517,6 +436978,7 @@
         "absolute_mag"
       ],
       "cns5-4925": [
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -437555,6 +437017,7 @@
       "cns5-0485": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5179": [
@@ -437686,6 +437149,7 @@
         "age_gyr"
       ],
       "cns5-0114": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0116": [
@@ -437732,6 +437196,7 @@
       ],
       "cns5-0294": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0295": [
@@ -437798,6 +437263,7 @@
         "absolute_mag"
       ],
       "cns5-0778": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0891": [
@@ -437988,6 +437454,7 @@
       "cns5-4537": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438028,6 +437495,7 @@
       "cns5-0005": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0860": [
@@ -438204,6 +437672,7 @@
       ],
       "cns5-4637": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438276,6 +437745,7 @@
       "cns5-1966": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1968": [
@@ -438375,6 +437845,7 @@
       ],
       "cns5-0663": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438403,6 +437874,7 @@
         "absolute_mag"
       ],
       "cns5-2149": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0768": [
@@ -438412,6 +437884,7 @@
         "age_gyr"
       ],
       "cns5-0765": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0764": [
@@ -438422,6 +437895,7 @@
         "age_gyr"
       ],
       "cns5-0815": [
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438443,17 +437917,20 @@
         "age_gyr"
       ],
       "cns5-0888": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0926": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
       "cns5-0925": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438470,6 +437947,7 @@
       "cns5-0976": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0977": [
@@ -438489,6 +437967,7 @@
       "cns5-0985": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1020": [
@@ -438532,6 +438011,7 @@
       ],
       "cns5-1288": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1286": [
@@ -438561,11 +438041,13 @@
       "cns5-1298": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1299": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438638,6 +438120,7 @@
       "cns5-1670": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438656,6 +438139,7 @@
       ],
       "cns5-1985": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2010": [
@@ -438772,6 +438256,7 @@
         "absolute_mag"
       ],
       "cns5-2558": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2559": [
@@ -438781,6 +438266,7 @@
       "cns5-2564": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438837,9 +438323,11 @@
       ],
       "cns5-3074": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3075": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3298": [
@@ -438868,6 +438356,7 @@
         "age_gyr"
       ],
       "cns5-3424": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3695": [
@@ -438883,6 +438372,7 @@
         "age_gyr"
       ],
       "cns5-3892": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2574": [
@@ -438891,6 +438381,7 @@
       ],
       "cns5-2576": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3909": [
@@ -438953,6 +438444,7 @@
       "cns5-4546": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -438971,14 +438463,17 @@
         "age_gyr"
       ],
       "cns5-4951": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2726": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2727": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5110": [
@@ -439021,6 +438516,7 @@
         "absolute_mag"
       ],
       "cns5-5311": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5312": [
@@ -439030,6 +438526,7 @@
       "cns5-5329": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5328": [
@@ -439055,6 +438552,7 @@
       ],
       "cns5-5382": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439071,6 +438569,7 @@
         "age_gyr"
       ],
       "cns5-5458": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2793": [
@@ -439144,6 +438643,7 @@
       ],
       "cns5-5788": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5787": [
@@ -439217,6 +438717,7 @@
       ],
       "cns5-3508": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3527": [
@@ -439248,7 +438749,6 @@
         "age_gyr"
       ],
       "cns5-4066": [
-        "mass_solar",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -439269,6 +438769,7 @@
       "cns5-4122": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439280,6 +438781,7 @@
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4150": [
@@ -439295,6 +438797,7 @@
       "cns5-4194": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439318,6 +438821,7 @@
       ],
       "cns5-4354": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4384": [
@@ -439325,6 +438829,7 @@
         "age_gyr"
       ],
       "cns5-4383": [
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439340,6 +438845,7 @@
         "age_gyr"
       ],
       "cns5-4480": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4476": [
@@ -439348,6 +438854,7 @@
       ],
       "cns5-4477": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4849": [
@@ -439388,6 +438895,7 @@
         "age_gyr"
       ],
       "cns5-4913": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4987": [
@@ -439438,6 +438946,7 @@
       "cns5-5226": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5282": [
@@ -439472,6 +438981,7 @@
         "age_gyr"
       ],
       "cns5-5385": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5496": [
@@ -439548,12 +439058,14 @@
       "cns5-1166": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
       "cns5-1167": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439597,6 +439109,7 @@
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4773": [
@@ -439677,6 +439190,7 @@
       ],
       "cns5-0296": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0409": [
@@ -439689,10 +439203,12 @@
       "cns5-0412": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0410": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439707,6 +439223,7 @@
         "absolute_mag"
       ],
       "cns5-0421": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0422": [
@@ -439722,6 +439239,7 @@
       ],
       "cns5-0494": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439730,6 +439248,7 @@
       ],
       "cns5-0524": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0546": [
@@ -439741,6 +439260,7 @@
       "cns5-0547": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0548": [
@@ -439773,7 +439293,8 @@
         "age_gyr"
       ],
       "cns5-0675": [
-        "spectral_type"
+        "spectral_type",
+        "metallicity_dex"
       ],
       "cns5-0674": [
         "spectral_type",
@@ -439803,6 +439324,7 @@
         "absolute_mag"
       ],
       "cns5-0803": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-0802": [
@@ -439854,6 +439376,7 @@
       ],
       "cns5-1014": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1013": [
@@ -439881,6 +439404,7 @@
       ],
       "cns5-1016": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439895,6 +439419,7 @@
       "cns5-1030": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -439962,13 +439487,16 @@
       "cns5-1107": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
       "cns5-1128": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1129": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1147": [
@@ -439979,6 +439507,7 @@
       ],
       "cns5-1182": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1183": [
@@ -439991,6 +439520,7 @@
       ],
       "cns5-1194": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440035,11 +439565,13 @@
       "cns5-1353": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1352": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1451": [
@@ -440079,15 +439611,18 @@
       ],
       "cns5-1500": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1501": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1548": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440103,11 +439638,13 @@
         "age_gyr"
       ],
       "cns5-1575": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1606": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440174,16 +439711,19 @@
       "cns5-1720": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1721": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1732": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440199,6 +439739,7 @@
       ],
       "cns5-1768": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440231,6 +439772,7 @@
       "cns5-1924": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440263,16 +439805,19 @@
       ],
       "cns5-2014": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2042": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2041": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440343,6 +439888,7 @@
         "absolute_mag"
       ],
       "cns5-2387": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2386": [
@@ -440356,13 +439902,16 @@
         "absolute_mag"
       ],
       "cns5-2409": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2408": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2432": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2431": [
@@ -440423,6 +439972,7 @@
       "cns5-2485": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440471,6 +440021,7 @@
       ],
       "cns5-2815": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2866": [
@@ -440514,6 +440065,7 @@
       "cns5-2942": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2941": [
@@ -440535,6 +440087,7 @@
       ],
       "cns5-2972": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440544,6 +440097,7 @@
         "absolute_mag"
       ],
       "cns5-2981": [
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440582,6 +440136,7 @@
       "cns5-3359": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440614,6 +440169,7 @@
         "age_gyr"
       ],
       "cns5-3414": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3413": [
@@ -440667,6 +440223,7 @@
       ],
       "cns5-3622": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3635": [
@@ -440696,10 +440253,12 @@
       ],
       "cns5-3693": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3692": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3756": [
@@ -440847,6 +440406,7 @@
       "cns5-4074": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440856,14 +440416,17 @@
       ],
       "cns5-4145": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4144": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4160": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440934,6 +440497,7 @@
       "cns5-4207": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440947,6 +440511,7 @@
         "absolute_mag"
       ],
       "cns5-4214": [
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -440979,10 +440544,12 @@
       ],
       "cns5-4318": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4317": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -441022,6 +440589,7 @@
       ],
       "cns5-4410": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4491": [
@@ -441035,6 +440603,7 @@
       "cns5-4492": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4535": [
@@ -441051,6 +440620,7 @@
       "cns5-4568": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4567": [
@@ -441083,6 +440653,7 @@
         "age_gyr"
       ],
       "cns5-4641": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4639": [
@@ -441096,6 +440667,7 @@
       ],
       "cns5-4648": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -441107,6 +440679,7 @@
         "absolute_mag"
       ],
       "cns5-4656": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4657": [
@@ -441121,6 +440694,7 @@
       "cns5-4671": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4672": [
@@ -441134,22 +440708,26 @@
       "cns5-4692": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4693": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4712": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
       "cns5-4713": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-4711": [
@@ -441226,6 +440804,7 @@
       ],
       "cns5-4858": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5000": [
@@ -441278,10 +440857,12 @@
       ],
       "cns5-5084": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5083": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -441337,6 +440918,7 @@
       "cns5-5215": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -441360,6 +440942,7 @@
       "cns5-5248": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -441386,6 +440969,7 @@
       "cns5-5391": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -441410,6 +440994,7 @@
       "cns5-5419": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -441483,9 +441068,11 @@
         "absolute_mag"
       ],
       "cns5-5611": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5610": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5667": [
@@ -441544,9 +441131,11 @@
         "age_gyr"
       ],
       "cns5-5747": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5759": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5898": [
@@ -441565,6 +441154,7 @@
         "age_gyr"
       ],
       "cns5-5896": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "bright-adhara": [
@@ -441814,6 +441404,7 @@
       ],
       "hip-2484": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-00315-6257-b": [
@@ -442113,6 +441704,7 @@
       ],
       "hip-4889": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-01028+3148-ab": [
@@ -442201,6 +441793,7 @@
       ],
       "msc-01084-5515-c": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-01084-5515-d": [
@@ -442724,6 +442317,9 @@
         "metallicity_dex",
         "age_gyr"
       ],
+      "msc-02318+8916-b": [
+        "metallicity_dex"
+      ],
       "hip-11783": [
         "mass_solar",
         "age_gyr"
@@ -442758,6 +442354,7 @@
       "msc-02359+0536-b": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-12189": [
@@ -443415,6 +443012,7 @@
       ],
       "msc-03486-3737-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-03486-3737-c": [
@@ -443447,6 +443045,7 @@
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-03579+4001-ab": [
@@ -443471,9 +443070,11 @@
       ],
       "msc-03579+4001-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-18724": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-04007+1229-ab": [
@@ -443975,6 +443576,7 @@
         "age_gyr"
       ],
       "hip-21770": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-04406-4152-ba": [
@@ -443993,6 +443595,7 @@
       ],
       "hip-21881": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-04422+2257-ab": [
@@ -444337,6 +443940,7 @@
       ],
       "hip-24244": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-05123-1152-ab": [
@@ -444350,6 +443954,7 @@
       ],
       "msc-05123-1152-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-24331": [
@@ -445140,6 +444745,7 @@
       ],
       "hip-28691": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-06035+1941-ab": [
@@ -445733,6 +445339,7 @@
       ],
       "msc-07087-7030-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-34617": [
@@ -445940,6 +445547,9 @@
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
+      ],
+      "msc-07292-4318-b": [
+        "metallicity_dex"
       ],
       "bright-castor": [
         "metallicity_dex",
@@ -446287,6 +445897,7 @@
       ],
       "hip-39794": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-08079-6837-ab": [
@@ -446301,6 +445912,7 @@
       "msc-08079-6837-b": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2016": [
@@ -446356,6 +445968,7 @@
       ],
       "msc-08095-4720-c": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-40107": [
@@ -446722,6 +446335,7 @@
       ],
       "msc-08400-5303-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-42712": [
@@ -447018,6 +446632,7 @@
       ],
       "hip-45080": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-09110-5858-aa2": [
@@ -447142,6 +446757,7 @@
       ],
       "msc-09188+3648-e": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-45811": [
@@ -447574,6 +447190,7 @@
       ],
       "hip-51986": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-10373-4814-ab": [
@@ -448088,6 +447705,7 @@
       ],
       "msc-12084-5043-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-59856": [
@@ -449006,6 +448624,7 @@
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-13496-4228-ab": [
@@ -449437,6 +449056,7 @@
         "age_gyr"
       ],
       "msc-14450+2704-b": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-14450+2704-d": [
@@ -450246,10 +449866,12 @@
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-16001-3824-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-78662": [
@@ -450318,6 +449940,7 @@
         "age_gyr"
       ],
       "msc-16054-1948-c": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-16054-1948-ea": [
@@ -450341,6 +449964,7 @@
       ],
       "hip-78970": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-16073-3645-b": [
@@ -450464,6 +450088,7 @@
       ],
       "msc-16272-4733-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hd-150117": [
@@ -450993,6 +450618,7 @@
       ],
       "hip-85829": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
@@ -451071,6 +450697,7 @@
       ],
       "msc-17376-1524-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-86373": [
@@ -451660,6 +451287,7 @@
       ],
       "msc-18448+3736-d": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-92024": [
@@ -452071,6 +451699,7 @@
       ],
       "msc-19307+2758-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-96807": [
@@ -452766,6 +452395,7 @@
         "age_gyr"
       ],
       "cns5-5104": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "bright-aljanah": [
@@ -453221,6 +452851,7 @@
       ],
       "msc-21287+7034-b": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-106393": [
@@ -453732,6 +453363,7 @@
       ],
       "hip-111954": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "msc-22407-2703-b": [
@@ -453837,6 +453469,9 @@
         "radius_solar",
         "metallicity_dex",
         "age_gyr"
+      ],
+      "hip-114131": [
+        "metallicity_dex"
       ],
       "msc-23069-4331-b": [
         "spectral_type",
@@ -456564,6 +456199,7 @@
         "age_gyr"
       ],
       "hip-30867-component-c": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-23453": [
@@ -456624,6 +456260,7 @@
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hip-111022": [
@@ -457121,6 +456758,7 @@
       ],
       "hd-12558a": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "orb6-02037+2556-a-b-b": [
@@ -457437,6 +457075,7 @@
       ],
       "hd-27657a": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "orb6-04177-6315-a-b-b": [
@@ -457558,6 +457197,7 @@
       "80-tau-a": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "orb6-04301+1538-a-b-b": [
@@ -457762,6 +457402,7 @@
         "absolute_mag"
       ],
       "32-ori-a": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "32-ori-b": [
@@ -457998,6 +457639,7 @@
       ],
       "hd-48250a": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hd-48250b": [
@@ -458413,11 +458055,13 @@
       "hd-75959a": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hd-75959b": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-2206": [
@@ -460028,6 +459672,7 @@
       ],
       "hd-170073a": [
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "orb6-18239+5848-a-b-b": [
@@ -460358,6 +460003,7 @@
         "mass_solar",
         "luminosity_solar",
         "radius_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "hd-190004a": [
@@ -463255,10 +462901,6 @@
         "absolute_mag"
       ],
       "hip-62434": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
@@ -464814,6 +464456,7 @@
       ],
       "cns5-1588": [
         "spectral_type",
+        "metallicity_dex",
         "age_gyr"
       ],
       "tyc-6514-1745-1": [
@@ -464960,6 +464603,7 @@
         "absolute_mag"
       ],
       "cns5-1003": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-5193": [
@@ -465355,6 +464999,7 @@
       "cns5-2994": [
         "spectral_type",
         "mass_solar",
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-3076": [
@@ -465875,6 +465520,7 @@
         "absolute_mag"
       ],
       "cns5-1524": [
+        "metallicity_dex",
         "age_gyr"
       ],
       "cns5-1672": [
@@ -467172,7 +466818,6 @@
       "cns5-4066-ab": [
         "spectral_type",
         "temperature_k",
-        "mass_solar",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -467267,7 +466912,6 @@
         "absolute_mag"
       ],
       "cns5-4590-ab": [
-        "mass_solar",
         "luminosity_solar",
         "radius_solar",
         "metallicity_dex",
@@ -468512,14 +468156,14 @@
     }
   },
   "sourcePreservation": {
-    "componentRecordsWithSources": 2633,
-    "sourceRecords": 3776,
+    "componentRecordsWithSources": 2741,
+    "sourceRecords": 3892,
     "missingIndividualFieldsWithSourceValues": {
-      "temperature_k": 441,
-      "mass_solar": 242,
-      "luminosity_solar": 667,
-      "radius_solar": 681,
-      "metallicity_dex": 489,
+      "temperature_k": 440,
+      "mass_solar": 239,
+      "luminosity_solar": 666,
+      "radius_solar": 680,
+      "metallicity_dex": 522,
       "age_gyr": 225,
       "absolute_mag": 946,
       "apparent_mag": 946,
@@ -468530,26 +468174,26 @@
     }
   },
   "coverage": {
-    "temperature_k": 2537,
-    "mass_solar": 974,
-    "luminosity_solar": 1070,
-    "radius_solar": 1373,
-    "metallicity_dex": 947,
+    "temperature_k": 2538,
+    "mass_solar": 981,
+    "luminosity_solar": 1071,
+    "radius_solar": 1374,
+    "metallicity_dex": 718,
     "age_gyr": 124
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "c6fe33a210181df17ba50ce599ae3f8c03931f1d650b2bd0d16accc7b4738628",
-    "src/data/object-stats.json": "bce549f1f5f3e5392c82c194c48fba03997d5c6ea5298a6b669d69e70d0e49b8",
+    "src/data/object-designations.json": "02508d0b71738bb7f6b9cbd9267d3ac2c9832302ce7a7b45e0e307a7f89a0b8d",
+    "src/data/object-stats.json": "f4b23b333cefea817c5d4a83c8c443e03fa88bf064ef5e524c7621d6c0ca2613",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
-    "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "e269664dd4e7680918d66376a5038433d7dea52b1c4907498403dae70397cf78",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "e585939bcde19e960adc919c598a332a6a33110acdf960f3bb1b28538ba22aa8",
-    "src/data/catalogs/nearest-100/stars.csv": "7f6a8430dcbb05b4f831ca7cfe659574782681add3b86d1c259fb1578b606460",
-    "src/data/catalogs/nearest-1000/stars.csv": "e2be54366e9dc93565d1d87ddb9b905b21d2883bd6135fb586dd696e3fa6eb04",
-    "src/data/catalogs/nearest-5000/stars.csv": "83b7e078a9b460a57a99c7d99f50aba191f0ba82bf77b9edd56fbec24aba8ec8",
+    "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "ee24d706da1398badd9c0f5b71c94d4d2a957a86125e43f1373f7b12db7940e8",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "8415534677f88e5c8601a17a44f3cab70655596f941db1152bb761c2260288a7",
+    "src/data/catalogs/nearest-100/stars.csv": "987c0f813b0b621c09184cde6cebfb516e04c0edf4e7f73edef17e1ab4e0af74",
+    "src/data/catalogs/nearest-1000/stars.csv": "fb6c92650eae55418576ee28f4369444e6967373308315301fcec1869bbc52d0",
+    "src/data/catalogs/nearest-5000/stars.csv": "e2afa6d4509c166debf956bc5c0947d3f8d76c4d18eafd7966b7593fae1e4a49",
     "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1",
-    "src/data/stars.csv": "4f9b37d838ca2d79407e4ba52e4a05383a62b0479c5877f5981e1826db9e8ce2",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3",
+    "src/data/stars.csv": "2f4290baa4b0bfc0a4e59f735ac1ee1230e8af53e0f656270b2f99e54bcfd920",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
     "catalog-work/star-systems/catalog-companions-simbad.csv": "9cd56e663e725c3aa715acfd18918c91e6851c307e9b2efbeeb37d8f4d969042",
@@ -468577,7 +468221,7 @@
     "catalog-work/naked-eye-stars/hipparcos.csv": "1821373245d717dd2602726ab88473a7500dbda2f77aa8b867a657ccf4f50dca",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261203.json": "3fa5391d61038820cb4d4985a976d3d2f0078f8505a42a166566ecbd17e67d15",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261204.json": "840c3bc40b1406f44d3299e251bf9d8bbffad0b8c35107513118d176d6c728ae",
-    "catalog-work/gaia-dr4/adopted-parallaxes-20261205.json": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+    "catalog-work/gaia-dr4/adopted-parallaxes-20261205.json": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
     "catalog-work/gaia-dr4/adopted-parallaxes-20261210.json": "f8d31f556fcfd594c237d731e49c89c002f8b9c9d135500f1918a70904d5b9f8",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
@@ -468604,7 +468248,7 @@
     "catalog-work/nearby-admissions/admissions.json": "44e5350d0d3fc59306a4e414ac042155779c916fb16a9ba9d4d008c10e7ba963",
     "catalog-work/nearby-admissions/census-components.csv": "a83f437148487b1605a7cf07e93bac0818053f14110df89bdb9ebc4de22f9f8c",
     "catalog-work/nearby-admissions/imaged-pairs.csv": "a8e000e3358877b5dcd6542caad9cd6607e3765f3e23c57c7b2d6643df3e68c3",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "6bc4579eb12d1c127b6737e3bbb2dc4e1a0b78e76acf661f7a59e3f8a90f2a67",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "aec6c7bfe343f6607afb144b9d47e39438cceeed69cf50de759b4141cf8142e5",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",
@@ -468644,7 +468288,7 @@
     "catalog-work/nearest-5000/gaia.csv": "cce37753723808c2155fba1807ac178e22ca12126cabccd418b12165404a3bf5",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/nearest-5000/spectroscopy.csv": "b17853360e0a1b703065139a2a991536a987c44148f69fced4339a1abf552f90",
-    "catalog-work/star-systems/reviewed-nearby-split-data.json": "4c473fb6dcbd4f83a73741f955b8b880020ad61a7b2e1224d82bfe21ae868d3d",
+    "catalog-work/star-systems/reviewed-nearby-split-data.json": "fd167bc96c6242ebe371387cd124021585e0fae5f9965d5040b54ea7041f6f2f",
     "catalog-work/star-systems/reviewed-white-dwarf-components.json": "3d6adbe4120a1a438b99c5229bc75713a5da5946cf3302357f4d36a9457a4066",
     "catalog-work/shared-enrichment/white-dwarfs/literature.json": "926b7af5fbc6d4c8dc64a5d07d5969daced3f539e1f86cacb16a0dd66df93712",
     "catalog-work/shared-enrichment/white-dwarfs/obrien2024-ReadMe.txt": "51f8a0a2fcd9b8b396e5d3b973619ccb2c710132b91786826597832b62e99d0a",
@@ -468673,7 +468317,7 @@
     "catalog-work/famous-cluster-stars/literature/david-2015-table5.json": "5ec5e756cf350042c57fa8d9f36efadaf2b661a830acf7114ae947940ec64948",
     "catalog-work/famous-cluster-stars/literature/reviewed-selected-tables.json": "db4c9ecfc59a78adc4ca0405e4aa4fd613fa5634fe1c1bb0588c493d5adfa929",
     "catalog-work/bright-stars/gap-motion-review.json": "2a5352086374dccb1398c02919fb6c96d3268a30786b44c64d4cc37b6a8c1a96",
-    "catalog-work/star-systems/reviewed-constellation-motion.json": "85a2be5d0503c9d79e0471c5d5c62e26456035aa7d79a34822cf07fbb42f7c8f",
+    "catalog-work/star-systems/reviewed-constellation-motion.json": "7ce95346bfecead3d87708c11aaa8fdc72eb5fde94c083366faf684666ec18a4",
     "catalog-work/star-systems/literature-components/constellation-20261019-intermediate-adoptions.json": "c5adccca31712f1e7fcbf19a3093109bbf814383529eb2f4dccae4b5b871bbbb",
     "catalog-work/gaia-dr4/system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062",
     "catalog-work/famous-cluster-stars/motion-review.json": "34964f9e053f935226add5d1046a643d88f89c3a464103abdf8da025021584b4",
@@ -468682,11 +468326,11 @@
     "src/data/long-baseline-motion.json": "f65bd4ebd4a83b1cbd04d1060400c613641da2871701bd7f5c03bf15d95f60fa",
     "catalog-work/star-systems/duplicate-component-merges.json": "3d84bb94e130f8179d4c8443c3c8a0487af24153e473d0eb0658a1c323ff6cb9",
     "catalog-work/nearest-100/physical-overrides.json": "447961791cea7492a7d7503890c4cd19bd9cb61645755f06570961710cdf7f5a",
-    "catalog-work/shared-enrichment/source-manifest.json": "dff4f57ed555d81fd9dec55fac5173b4429182e84ee380fd62dfde0037322590",
+    "catalog-work/shared-enrichment/source-manifest.json": "97c32eefd3475215a62a9472ecc626bd343f7b9a43ea7b1ebba1fe94021725cf",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
     "catalog-work/star-systems/reviewed-published-masses.json": "ce8599a71e753d2db5ba40158555e6f491443ef5b0c670f5e4fee589085bd50c",
-    "catalog-work/star-systems/reviewed-component-fill.json": "9689850c7db2d6e7cb39f46e0afd89294e7a8e1f1c95c13a6fef0e80ef07d5ed",
+    "catalog-work/star-systems/reviewed-component-fill.json": "a0befb18e178013bb097a041b9d72744835e84d6817502a03b7c36a8b3af1bdd",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -468744,7 +468388,7 @@
     "catalog-work/bright-western-enrichment-20261021/target-identities.json": "09dda103a0b7c344098464e3e979cecf5c08b97ef7ec1105860d9a55fb5d3cfd",
     "catalog-work/bright-western-enrichment-20261021/source-crossmatches.json": "d07ff0547ad9d2f8156ce5c6ab3ae8493c0936788189f8fa3254f8a2499b8429",
     "catalog-work/bright-western-enrichment-20261021/baseline-scope.json": "51609482ec225d696925c18c702d3b1f070b3b60615ce80e95585509f75cc36a",
-    "catalog-work/shared-enrichment/reviewed-objects.json": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+    "catalog-work/shared-enrichment/reviewed-objects.json": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
     "catalog-work/star-systems/retained-gsp-phot-adoptions.json": "93c7a568164e1417a2c7374d061153cd5055c7582c4330eb2b89ad508e31852c",
     "catalog-work/star-systems/retained-flame-metallicity-adoptions.json": "72edbc2c4820b1ce19304e8f520d1c9b4abb27994413a5d092b6bd4ae32b3f9c",
     "catalog-work/star-systems/retained-component-fill-adoptions.json": "c36e3fda955af36648ccf5a0fe5f6b6b9f5f27cce5c0e39c57aef0151f061a40",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { centeredForegroundLabelBounds, LEADER_REACH_PX, ordinaryLabelCandidates } from './label-layout'
+import { centeredForegroundLabelBounds, LEADER_REACH_PX, ordinaryLabelCandidates, pathClearsLabel } from './label-layout'
 
 const viewport = { left: 0, top: 0, width: 500, height: 320 }
 
@@ -7,6 +7,17 @@ describe('distance label placement', () => {
   it('centers the label on the projected line midpoint', () => {
     expect(centeredForegroundLabelBounds({ x: 250, y: 160 }, 80, 20, viewport))
       .toEqual({ left: 210, top: 150, right: 290, bottom: 170 })
+  })
+
+  it('shows only on a path that reaches well past both sides of it', () => {
+    expect(pathClearsLabel(0, 0, 80, 20, false)).toBe(false)
+    expect(pathClearsLabel(100, 0, 80, 20, false)).toBe(false)
+    expect(pathClearsLabel(-140, 0, 80, 20, false)).toBe(true)
+    // A steep path passes the label's short side.
+    expect(pathClearsLabel(0, 70, 80, 20, false)).toBe(true)
+    // Once shown, it stays through small changes.
+    expect(pathClearsLabel(120, 0, 80, 20, false)).toBe(false)
+    expect(pathClearsLabel(120, 0, 80, 20, true)).toBe(true)
   })
 
   it('clamps only at the viewport inset', () => {

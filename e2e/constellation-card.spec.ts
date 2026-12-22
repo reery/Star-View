@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import type { ConstellationChart } from '../src/constellations'
 import { openFilter, openSpecs, openViewer, selectObject } from './support'
 
-test('magnifies the selected star and restores the constellation overview', { tag: '@mobile' }, async ({ page, isMobile }, testInfo) => {
+test('magnifies the selected star and restores the constellation overview', { tag: '@mobile' }, async ({ page }, testInfo) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await openViewer(page)
@@ -27,13 +27,11 @@ test('magnifies the selected star and restores the constellation overview', { ta
   })
   await expect(magnifier).toHaveAttribute('aria-pressed', 'false')
   const magnifierBox = (await magnifier.boundingBox())!
-  const lockBox = (await card.locator('#constellation-lock').boundingBox())!
-  const headingBox = (await card.locator('h2').boundingBox())!
-  expect(magnifierBox.width).toBe(44)
-  // Narrow cards move the Info and chart controls to a second header row below the name.
-  if (isMobile) expect(magnifierBox.y).toBeGreaterThanOrEqual(lockBox.y + lockBox.height - 1)
-  else expect(magnifierBox.x + magnifierBox.width).toBeCloseTo(lockBox.x)
-  expect(headingBox.x + headingBox.width <= magnifierBox.x || headingBox.y + headingBox.height <= magnifierBox.y).toBe(true)
+  const chartBox = (await card.locator('#constellation-chart').boundingBox())!
+  // The magnifier sits in the chart's top-right corner.
+  expect(magnifierBox.width).toBe(36)
+  expect(chartBox.x + chartBox.width - magnifierBox.x - magnifierBox.width).toBeCloseTo(4)
+  expect(magnifierBox.y - chartBox.y).toBeCloseTo(4)
   const overview = await snapshot()
   await magnifier.click()
   await expect(magnifier).toHaveAttribute('aria-pressed', 'true')
@@ -63,6 +61,8 @@ test('magnifies the selected star and restores the constellation overview', { ta
 })
 
 test('keeps Furud components and scoped cards identical from a clean chart and the loaded catalog', async ({ page }, testInfo) => {
+  // Each object type switched on redraws the whole map, which is slow in a headless browser.
+  test.setTimeout(90_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   const checkFurud = async () => {
@@ -298,11 +298,17 @@ test('shows a labelled Canis Major chart with orange selection, lock, and close 
     const ys = [...diagram.querySelectorAll<SVGGElement>('.constellation-star')].map((star) => Number(star.dataset.y))
     const viewHeight = (diagram as SVGSVGElement).viewBox.baseVal.height
     const neighbors = [...diagram.querySelectorAll('.constellation-neighbor')].map((label) => label.getBoundingClientRect())
+    const magnifier = document.getElementById('constellation-magnify')!.getBoundingClientRect()
     const borders = [...diagram.querySelectorAll('.constellation-boundary')].map((border) => border.getBoundingClientRect())
     return { figureFraction: (Math.max(...ys) - Math.min(...ys)) / viewHeight,
       bordersVisible: borders.every((border) => border.left >= chart.left && border.right <= chart.right && border.top >= chart.top && border.bottom <= chart.bottom),
-      neighborsAtCorners: neighbors.every((label) => (label.left < chart.left + chart.width / 4 || label.right > chart.right - chart.width / 4)
-        && (label.top < chart.top + chart.height / 8 || label.bottom > chart.bottom - chart.height / 8)) }
+      neighborsAtCorners: neighbors.every((label) => {
+        const right = label.right > chart.right - chart.width / 4
+        // The right column starts below the magnifier.
+        const top = right ? magnifier.bottom : chart.top
+        return (right || label.left < chart.left + chart.width / 4) && label.top >= top
+          && (label.top < top + chart.height / 8 || label.bottom > chart.bottom - chart.height / 8)
+      }) }
   })
   expect(framing.figureFraction).toBeGreaterThan(0.7)
   expect(framing.bordersVisible).toBe(true)

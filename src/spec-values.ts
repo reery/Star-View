@@ -110,7 +110,7 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
   const modelledMass = massModel(star)
   if (massRange) set('mass', 'min_solar' in massRange ? modelRange(massRange.min_solar, massRange.max_solar, 'M☉')
     : modelRange(massRange.min_jupiter, massRange.max_jupiter, 'M♃'), `${massRange.reference}. ${massRange.scope}`, 'Mass (model)')
-  else if (modelledMass) values.mass = { text: quantity(modelledMass.value_solar, 'M☉', 2), unresolved: true, label: 'Mass (model)' }
+  else if (modelledMass) values.mass = { text: quantity(modelledMass.value_solar, 'M☉', 2), title: `Modelled, not measured. ${modelledMass.scope}`, unresolved: true, label: 'Mass (model)' }
   else source('mass', 'mass_solar', (value) => compact ? measurement(value, compact.mass_error_solar, 'M☉', compactMassDigits(compact.mass_error_solar)) : quantity(value, 'M☉', 1), 'Mass')
   const radiusRange = star.radius_solar === null ? observations?.radius_range : undefined
   if (radiusRange) {

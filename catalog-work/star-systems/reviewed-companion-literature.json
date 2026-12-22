@@ -4052,6 +4052,16 @@
       "systemId": "msc-07135-4438",
       "component": "A",
       "fields": {
+        "spectral_type": {
+          "value": "M5IIIe",
+          "status": "spectroscopic",
+          "reference": "1985ApJS...59..197B",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1985ApJS...59..197B",
+          "section": "SIMBAD's adopted classification, frozen 2026-11-03 (naked-eye-stars/simbad.csv)",
+          "replaces": {
+            "value": "M2III"
+          }
+        },
         "radius_solar": {
           "value": 110.67,
           "uncertainty": 9.89,
@@ -4396,6 +4406,40 @@
         }
       },
       "note": "C is an M4 dwarf imaged 0.15 arcsec from Lambda Muscae A, 8.4 magnitudes fainter in the H band. The star 32 arcsec away that WDS lists as B is a background star."
+    },
+    "hip-62434": {
+      "expectedName": "Mimosa Aa",
+      "systemId": "sb9-2446",
+      "component": "Aa",
+      "fields": {
+        "temperature_k": {
+          "value": 26800,
+          "uncertaintyMinus": 300,
+          "uncertaintyPlus": 400,
+          "status": "spectroscopic",
+          "reference": "de Burgos et al. 2024; 2024A&A...687A.228D",
+          "sourceUrl": "https://arxiv.org/abs/2312.00241",
+          "section": "VizieR J/A+A/687/A228/tabled1, HD 111123, FASTWIND line fit"
+        },
+        "mass_solar": {
+          "value": 14.5,
+          "uncertainty": 0.5,
+          "status": "asteroseismic",
+          "reference": "Cotton et al. 2022; 2022NatAs...6..154C",
+          "sourceUrl": "https://arxiv.org/abs/2205.11679",
+          "section": "Abstract; asteroseismic modelling of the primary"
+        },
+        "radius_solar": {
+          "value": 8.2,
+          "uncertainty": 0.5,
+          "status": "derived",
+          "reference": "Gratton et al. 2023; 2023A&A...678A..93G",
+          "sourceUrl": "https://arxiv.org/abs/2308.09962",
+          "section": "Appendix A, HIP 62434",
+          "method": "Interferometric angular diameter at the original Hipparcos parallax of 9.25 mas, the adopted distance"
+        }
+      },
+      "note": "The companion Ab is about 6 magnitudes fainter in the near-infrared, so the spectrum and the angular diameter describe Aa."
     }
   },
   "sourceReviews": {

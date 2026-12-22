@@ -4271,6 +4271,10 @@
       "value_solar": 0.82759243,
       "source": "gaia-dr3-flame"
     },
+    "cns5-0348": {
+      "value_solar": 1.56,
+      "source": "allende-prieto-1999"
+    },
     "cns5-0349": {
       "value_solar": 0.89,
       "source": "allende-prieto-1999"
@@ -4739,6 +4743,10 @@
       "value_solar": 0.98750716,
       "source": "gaia-dr3-flame"
     },
+    "cns5-1935": {
+      "value_solar": 1.28,
+      "source": "allende-prieto-1999"
+    },
     "cns5-1937": {
       "value_solar": 0.768,
       "source": "gaia-dr4-photometric",
@@ -4913,9 +4921,8 @@
       "fills_blank": true
     },
     "cns5-2551": {
-      "value_solar": 1.47,
-      "source": "casagrande-2011",
-      "fills_blank": true
+      "value_solar": 1.4,
+      "source": "allende-prieto-1999"
     },
     "cns5-2563": {
       "value_solar": 0.7119836,
@@ -5610,9 +5617,8 @@
       "fills_blank": true
     },
     "cns5-4985": {
-      "value_solar": 1.09,
-      "source": "casagrande-2011",
-      "fills_blank": true
+      "value_solar": 0.99,
+      "source": "allende-prieto-1999"
     },
     "cns5-4994": {
       "value_solar": 1.07,

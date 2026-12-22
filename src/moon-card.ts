@@ -1,6 +1,8 @@
 import type { PlanetMoon, PlanetSpec } from './planet-properties'
 import { planetMoonSpecs, planetMoonsForId } from './moon-properties'
-import { disposePlanetGlobe, planetGlobeCreditLine, renderPlanetGlobe, resetPlanetGlobe } from './planet-globe'
+import { disposePlanetGlobe, planetGlobeCreditLine, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand } from './planet-globe'
+import { renderBandButtons, type GlobeBand } from './globe-bands'
+import { bindEarthButton, createEarthButton, renderMagnifyButton } from './globe-controls'
 import { moonGlobeAppearances } from './moon-globe-appearances'
 import { moonPhotographs } from './moon-photographs'
 import { svgNode } from './spectral-chart'
@@ -71,12 +73,10 @@ function moonOrbits(planet: MoonHost, moons: readonly PlanetMoon[]): SVGSVGEleme
 }
 
 export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
-  renderSpec: (spec: PlanetSpec) => HTMLElement): boolean {
-  const previousGlobe = container.querySelector<HTMLCanvasElement>('canvas')
-  if (previousGlobe) disposePlanetGlobe(previousGlobe)
+  renderSpec: (spec: PlanetSpec) => HTMLElement): void {
   container.replaceChildren()
-  const moons = [...planetMoonsForId(planet.id)].sort((a, b) => (a.semiMajorAxisKm ?? Infinity) - (b.semiMajorAxisKm ?? Infinity))
-  if (!moons.length) return false
+  const moons = planetMoonsForId(planet.id)
+  if (!moons.length) return
   container.setAttribute('aria-label', `${planet.name} moons`)
   const figure = document.createElement('figure')
   figure.className = 'planet-system-figure moon-system-figure'
@@ -107,7 +107,9 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
   photograph.decoding = 'async'
   const mediaCredit = document.createElement('p')
   mediaCredit.className = 'media-credit'
-  frame.append(globe, photograph, mediaCredit)
+  const addEarth = createEarthButton()
+  addEarth.setAttribute('aria-controls', globe.id)
+  frame.append(globe, photograph, addEarth, mediaCredit)
   const unavailable = document.createElement('p')
   unavailable.className = 'system-empty moon-globe-unavailable'
   unavailable.textContent = '3D view unavailable'
@@ -119,6 +121,7 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
   container.append(figure, body)
 
   function selectMoon(moon: PlanetMoon): void {
+    if (container.dataset.selectedMoonId === moon.id && properties.childElementCount) return resetPlanetGlobe(globe)
     container.dataset.selectedMoonId = moon.id
     for (const button of list.querySelectorAll<HTMLButtonElement>('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.moonId === moon.id))
@@ -139,14 +142,36 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
       photograph.alt = photo.description
       photograph.title = photo.credit
     } else photograph.removeAttribute('src')
-    const available = Boolean(photo) || renderPlanetGlobe(globe, moon.id, false, moonGlobeAppearances[moon.id])
+    const appearance = moonGlobeAppearances[moon.id]
+    const showGlobe = (comparing: boolean) => renderPlanetGlobe(globe, moon.id, comparing, appearance && { ...appearance, meanRadiusKm: moon.meanRadiusKm ?? undefined })
+    const available = Boolean(photo) || showGlobe(false)
     if (!photo && available) resetPlanetGlobe(globe)
     globe.hidden = Boolean(photo) || !available
     frame.dataset.mediaType = photo ? 'photograph' : 'globe'
     frame.hidden = !available
     unavailable.hidden = available
     if (!available) disposePlanetGlobe(globe)
-    mediaCredit.textContent = photo ? photo.credit.split(' · ')[0]! : planetGlobeCreditLine(moon.id)
+    let band: GlobeBand | undefined
+    const updateCredit = () => {
+      mediaCredit.textContent = photo ? photo.credit.split(' · ')[0]!
+        : `${planetGlobeCreditLine(moon.id, band)}${addEarth.getAttribute('aria-pressed') === 'true' ? ` · Earth: ${planetGlobeCreditLine('earth')}` : ''}`
+    }
+    bindEarthButton(addEarth, (comparing) => {
+      showGlobe(comparing)
+      updateCredit()
+    })
+    // Phobos and Deimos would be smaller than a pixel beside Earth.
+    addEarth.disabled = (moon.meanRadiusKm ?? 0) < 50
+    if (addEarth.disabled) addEarth.title = 'Too small to show beside Earth'
+    updateCredit()
+    const hasGlobe = !photo && available
+    renderMagnifyButton(frame, hasGlobe ? moon.name : undefined)
+    renderBandButtons(frame, hasGlobe ? moon.id : undefined, async (next) => {
+      if (!await setPlanetGlobeBand(globe, next)) return false
+      band = next
+      updateCredit()
+      return true
+    })
   }
   for (const moon of moons) {
     const row = document.createElement('div')
@@ -173,5 +198,4 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
   }
   // A link to one moon names it before the section renders.
   selectMoon(moons.find(({ id }) => id === container.dataset.selectedMoonId) ?? moons[0]!)
-  return true
 }

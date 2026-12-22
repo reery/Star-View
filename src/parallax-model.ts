@@ -31,7 +31,7 @@ export const PROXIMA = { name: 'Proxima Centauri', parallaxMas: 768.0851, color:
 export function parallaxSubject(star: Star): ParallaxStar | string {
   const parsecs = Math.hypot(star.x_pc, star.y_pc, star.z_pc)
   if (!parsecs) return 'The Sun is home: Earth circles it, so it has no yearly jump to measure.'
-  if (star.type === 'galaxy') return `${star.name} is a galaxy. Its jump is far too small to see in two photos. Limits shows how galaxies are measured.`
+  if (star.type === 'galaxy') return `${star.name} is a galaxy. Its jump is far too small to see in two photos. Other ways, under More, shows how galaxies are measured.`
   if (star.type.endsWith('cluster')) return `${star.name} is a star cluster. Astronomers measure its stars one by one and take the average.`
   if (star.type === 'black_hole' || star.type === 'neutron_star') return `${star.name} gives off hardly any visible light. Astronomers measure a companion star or its radio light instead.`
   if (star.type !== 'pulsar' && !STELLAR_OBJECT_TYPES.some((type) => type === star.type)) return `${star.name} is a cloud, with no sharp point to measure. Astronomers measure stars inside or around it.`

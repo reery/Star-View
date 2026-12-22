@@ -1,5 +1,44 @@
 # Offline Catalog Sourcing
 
+## Component fill uses the spectroscopy consensus (2026-12-22)
+
+The component fill took a plain median of SIMBAD's spectroscopic measurements. It now drops papers whose temperature contradicts the star's class by more than
+20 percent and applies `consistent_spectroscopy`, as the catalogs do.
+
+- **Wrong star:** Izar B (A0V) had [Fe/H] +0.05 from a 4,826 K fit, and Tyl B (F5III) −0.32 from a 4,966 K fit. Both are withdrawn.
+- **Failed fits:** TX PsA (M5IVe) changes from 3,648 to 3,030 K without two RAVE solutions of 4,266 K.
+- **Contradictory papers:** BD-18 3019, HD 153557B, Ross 733 and CD-33 13497 lose their averaged [Fe/H].
+- **Small changes:** PM J06353-5737 [Fe/H] −0.13 → +0.01, Porrima A 6,941 → 6,922 K and −0.08 → −0.07, Delta Boo A −0.39 → −0.385.
+
+## Gaia GSP-Phot metallicities withdrawn (2026-12-21)
+
+Gaia DR3 GSP-Phot [M/H] is now used only for K stars, in every catalog (`gsp_phot_metallicity_rejected` in `scripts/catalog_sources/adapters.py`). O and B0–B4 stars of the bright catalogs had already lost it on 2026-12-19.
+
+- **Evidence.** GSP-Phot minus spectroscopy of the same catalog stars, median ± robust scatter in dex:
+
+  | Class | Difference | Stars |
+  |---|---|---|
+  | M | −0.61 ± 0.36 | 646 |
+  | A | −0.59 ± 0.72 | 23 |
+  | B5–B9 | −0.18 ± 1.21 | 12 |
+  | F | −0.41 ± 0.19 | 64 |
+  | G | −0.32 ± 0.19 | 132 |
+  | K (kept) | −0.07 ± 0.28 | 326 |
+
+  F and G were compared in the nearest-5000 catalog only.
+- **Stars without a spectral class.** Of 308 nearby ones, 289 have the BP−RP of an M dwarf (1.84 or redder), 14 more its temperature
+  (2,809–3,671 K), 4 are late K and 84 Cet A is an F star. In the same colour ranges GSP-Phot misses spectroscopy by more than 0.3 dex for
+  35 to 92 percent of the stars, so a missing class rejects the value too.
+
+- **Effect of the B, A and M rule.** 510 catalog stars and 23 companions that exist only in the companion pool lose the value. A literature [Fe/H] takes over for 24 of the nearest stars, which the Gaia value had been blocking: Barnard's Star −0.91 → −0.34, GX And −1.44 → −0.39.
+- **Effect of the wider rule.** 324 catalog stars change: the 308 without a class and 16 F and G stars, such as 212 Pup (−0.83) and HD 144415 (−1.12).
+  Only 188 Pup has a replacement, Gaia's spectroscopic +0.12. In the companion pool 99 components change, among them Epsilon Vol B (−1.37 at 10,444 K).
+  UPM J0901-6526 has its own ledger entry, because its wrong K5 class is withheld after the rule runs.
+- **Masses that became available.** The rejected values had blocked published masses that assume near-solar metallicity (1999A&A...352..555A):
+  I Car 1.40, 212 Pup 1.28, Kappa Tuc 1.56 and HD 190422 0.99 M☉.
+- **Kept.** GSP-Spec [M/H] from Gaia's own spectra, and GSP-Phot values of K stars.
+- **FLAME unchanged.** The raw GSP-Phot value still decides whether a FLAME mass or age is usable, so no FLAME mass, age, radius or luminosity changed.
+
 ## Plausibility audit fixes (2026-12-19)
 
 `npm run catalog:plausibility` flagged 550 objects. The largest errors came from three sources:
@@ -1252,9 +1291,9 @@ DR4. Both now use the adopted distance.
 
   - **Superseded:** 61 Cyg A's single-star DR4 value of 2026-12-03 (`supersedes`).
   - **Sirius.** Sirius A is too bright for Gaia, so it takes Sirius B's value.
-    - The position rested on Bond et al.'s 378.9 mas (`positionParallaxMas`). The shared velocity rests on
-      Sirius A's Hipparcos 379.21 mas (`velocityParallaxMas`), so each scales from its own basis. A and B keep one
-      vector.
+    - The position and the shared velocity both rested on Bond et al.'s 378.9 mas (`positionParallaxMas`) and scale
+      from it. A and B keep one vector. Until 2026-12-21 the velocity was scaled from Hipparcos' 379.21 mas by mistake,
+      which left it 0.01 km/s off.
     - The Sirius pin in `star-systems/reviewed-constellation-motion.json` was refreshed: parallax, error, reference
       and the resulting velocity.
     - Bond et al.'s dynamical masses keep their scope at 378.9 mas.
@@ -1394,6 +1433,8 @@ at one distance. Its policy and every move are in `star-systems/catalog-companio
 - **Limit.** Moves above 5% mean the parallaxes disagree. Those systems were matched to Gaia DR4 (`gaia-dr4/system-distances.py`, pilot rules):
   88 of 125 take their best clean DR4 parallax (`gaia-dr4/adopted-system-distances-20261218.json`), for example Regor at 340 pc and Albireo at 123 pc.
   37 stay held: 31 without a clean DR4 match (Eta Ori, Almach, Porrima) and 6 whose members contradict each other (14 Ari, Delta Ser, HD 142165).
+- **Shared motion** (corrected 2026-12-21). Members that share one system velocity keep one vector, that of the star it came from, at that star's shown
+  distance. Before the correction each moved member was rescaled on its own, which split the shared vectors of 582 moved stars (Ross 614, Capella, Beta1 Tuc).
 - **Physical values** of a star moved by more than 5% follow the 2026-12-16 review: luminosity scales with the distance squared and radius with the
   distance; masses and ages that rest on its own distance are withheld, except masses from velocity amplitudes and an inclination. Main-sequence and
   Mann estimates follow the new absolute magnitude, because `regenerate-companions.py` now reruns `author-component-fill.py` until both settle.

@@ -197,10 +197,10 @@
     "mass_solar": 17,
     "luminosity_solar": 31,
     "radius_solar": 31,
-    "metallicity_dex": 32,
+    "metallicity_dex": 28,
     "age_gyr": 7
   },
-  "sharedEnrichmentManifestSha256": "dff4f57ed555d81fd9dec55fac5173b4429182e84ee380fd62dfde0037322590",
+  "sharedEnrichmentManifestSha256": "97c32eefd3475215a62a9472ecc626bd343f7b9a43ea7b1ebba1fe94021725cf",
   "objects": {
     "sun": {
       "id": "sun",
@@ -291,7 +291,6 @@
       },
       "gaiaDr3Id": "65287458566524928",
       "adoptedPhysicalFields": {
-        "metallicity_dex": "gaia-dr3:65287458566524928",
         "luminosity_solar": "gaia-dr3:65287458566524928",
         "temperature_k": "shared:2012A&A...537A.120Z",
         "radius_solar": "shared:Stefan-Boltzmann scaling"
@@ -337,7 +336,7 @@
           "field": "metallicity_dex",
           "value": 0.7671,
           "uncertainty": 0.03310000000000002,
-          "status": "model-derived",
+          "status": "rejected-gsp-phot-metallicity",
           "source": "Gaia DR3 astrophysical_parameters",
           "sourceId": "65287458566524928",
           "qualityFlags": "00"
@@ -376,7 +375,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 16 Tau",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object * 16 Tau / HIP 17489 / HD 23288; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -501,7 +500,6 @@
       "adoptedPhysicalFields": {
         "temperature_k": "published:2012MNRAS.427..343M:HIP-17531",
         "luminosity_solar": "published:2012MNRAS.427..343M:HIP-17531",
-        "metallicity_dex": "gaia-dr3:65296907494549120",
         "radius_solar": "derived:stefan-boltzmann"
       },
       "physicalObservations": [
@@ -545,7 +543,7 @@
           "field": "metallicity_dex",
           "value": -0.3703,
           "uncertainty": 0.0006999999999999784,
-          "status": "model-derived",
+          "status": "rejected-gsp-phot-metallicity",
           "source": "Gaia DR3 astrophysical_parameters",
           "sourceId": "65296907494549120",
           "qualityFlags": "00"
@@ -708,7 +706,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* 20 Tau",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object * 20 Tau / HIP 17573 / HD 23408; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -864,7 +862,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* eta Tau",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object * eta Tau / HIP 17702 / HD 23630; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2082,7 +2080,6 @@
       "adoptedPhysicalFields": {
         "temperature_k": "published:2012MNRAS.427..343M:HIP-61394",
         "luminosity_solar": "published:2012MNRAS.427..343M:HIP-61394",
-        "metallicity_dex": "gaia-dr3:3958719258494268288",
         "radius_solar": "gaia-dr3:3958719258494268288"
       },
       "physicalObservations": [
@@ -2126,7 +2123,7 @@
           "field": "metallicity_dex",
           "value": -0.7596,
           "uncertainty": 0.007199999999999984,
-          "status": "model-derived",
+          "status": "rejected-gsp-phot-metallicity",
           "source": "Gaia DR3 astrophysical_parameters",
           "sourceId": "3958719258494268288",
           "qualityFlags": "00"
@@ -2474,8 +2471,7 @@
         "temperature_k": "published:1999A&A...352..555A:HIP-60697",
         "mass_solar": "published:1999A&A...352..555A:HIP-60697",
         "radius_solar": "published:1999A&A...352..555A:HIP-60697",
-        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-60697",
-        "metallicity_dex": "gaia-dr3:4009103588563247104"
+        "luminosity_solar": "published:2012MNRAS.427..343M:HIP-60697"
       },
       "physicalObservations": [
         {
@@ -2527,7 +2523,7 @@
           "field": "metallicity_dex",
           "value": -0.7082,
           "uncertainty": 0.000500000000000056,
-          "status": "model-derived",
+          "status": "rejected-gsp-phot-metallicity",
           "source": "Gaia DR3 astrophysical_parameters",
           "sourceId": "4009103588563247104",
           "qualityFlags": "00"
@@ -2590,7 +2586,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "* tet Car",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object * tet Car / HIP 52419 / HD 93030; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2699,7 +2695,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 92938",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object HD 92938 / HIP 52370 / HD 92938; distinct companions are excluded.",
         "fields": [
           "temperature_k",
@@ -2831,7 +2827,7 @@
       ],
       "sharedObjectAdoption": {
         "recordId": "HD 93549",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object HD 93549 / HIP 52701 / HD 93549; distinct companions are excluded.",
         "fields": [
           "temperature_k",

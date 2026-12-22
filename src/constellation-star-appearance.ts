@@ -38,7 +38,7 @@ let points: ReturnType<typeof createRenderer> | undefined
 export function renderConstellationStars(canvas: HTMLCanvasElement, marks: readonly ConstellationMarker[], width: number, height: number, colorMode: StarColorMode, transparentBackground = false, look = ICON_LOOK): void {
   const state = points ??= createRenderer()
   const ratio = Math.min(3, window.devicePixelRatio || 1)
-  state.renderer.setPixelRatio(ratio)
+  if (state.renderer.getPixelRatio() !== ratio) state.renderer.setPixelRatio(ratio)
   state.renderer.setSize(width, height, false)
   state.camera.right = width
   state.camera.bottom = -height

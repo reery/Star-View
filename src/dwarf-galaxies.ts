@@ -47,6 +47,9 @@ const SERSIC_1_4 = [[0.21, 2.294], [0.852, 0.899], [1.127, 0.979]] as const // N
 const SERSIC_1_8 = [[0.12, 3.682], [0.487, 2.694], [1.491, 0.602]] as const // NGC 185 (Crnojević et al. 2014)
 const DE_VAUCOULEURS = [[0.048, 25.485], [0.161, 8.652], [0.48, 2.325], [1.364, 0.387], [3.861, 0.03]] as const // M32 (Gil de Paz et al. 2005)
 
+// Giant ellipticals, with their contrast compressed as in photographs that show their faint outskirts.
+const GIANT = [[0.1, 7], [0.35, 3.4], [1, 1.5], [2.4, 0.4]] as const
+
 const DWARFS: Record<string, DwarfDetails> = {
   'segue-1': { blue: .16 },
   'reticulum-ii': { blue: .32 },
@@ -118,6 +121,17 @@ const DWARFS: Record<string, DwarfDetails> = {
     points: [{ at: [21, 16, 0], radius: 5, visible: 0.4 }],
     clusters: [[126, -658], [70, -354], [120, 362], [-1748, 212], [-814, 372]],
   },
+  // Young stars crowd into an east–west band across the old body, turned from its long axis (Martínez-Delgado et al. 1999).
+  'phoenix-dwarf': { blue: .3, bodies: [{ kind: 'young', at: [-20, 10], size: 110, ellipticity: .4, angle: 95, light: .9 }] },
+  'antlia-ii': { blue: .3 },
+  'crater-ii': { blue: .3 },
+  // Old stars alone. The most massive hold halos of hot gas that shine in X-rays.
+  'messier-49': { profile: GIANT, blue: .04, xray: .1 },
+  'messier-59': { profile: GIANT, blue: .04, xray: .01 },
+  'messier-60': { profile: GIANT, blue: .04, xray: .1 },
+  'messier-85': { profile: GIANT, blue: .06, xray: .02 },
+  'messier-89': { profile: GIANT, blue: .04, xray: .05, points: [{ at: [0, 0, 0], radius: 20, radio: .5, xray: .5 }] },
+  'messier-105': { profile: GIANT, blue: .04, xray: .01 },
 }
 
 // Display weights, not fluxes: core and old body, young stars, then blue and red resolved stars. Hot horizontal-branch
@@ -163,8 +177,8 @@ function dwarfBodies({ id, galaxy }: DwarfSource): DwarfBody[] {
 }
 
 // Lower surface brightness dims a model by 0.13 dex per magnitude instead of 0.4, so the 11 magnitudes
-// from Messier 32 to the Sextans Dwarf all stay visible.
-const dwarfGain = ({ galaxy }: DwarfSource) => 0.42 * 10 ** (-0.13 * (galaxy.spheroid!.surface_brightness_v - 21))
+// from Messier 32 to the Sextans Dwarf all stay visible. Antlia II and Crater II, fainter still, show no dimmer than Segue 1.
+const dwarfGain = ({ galaxy }: DwarfSource) => 0.42 * 10 ** (-0.13 * (Math.min(28.8, galaxy.spheroid!.surface_brightness_v) - 21))
 
 /** The stars a dwarf's puffs are drawn from: its bodies by the light each holds, then its globular clusters. */
 export function dwarfStars(source: DwarfSource) {

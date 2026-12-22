@@ -4,7 +4,7 @@ import land from './data/world-land.json'
 import { MISSING_VALUE } from './format'
 import { svgNode as svg } from './spectral-chart'
 
-const states = new WeakMap<HTMLElement, { position: SkyPosition | null; name: string }>()
+const states = new WeakMap<HTMLElement, { position: SkyPosition | null; name: string; width: number }>()
 const explanation = 'Approximate season at 10 pm local solar time on the 15th of each month. The object is above a level horizon and the Sun is at least 18° below it. Civil clock time, terrain, weather, and brightness limits are not included.'
 
 /**
@@ -35,7 +35,7 @@ export function drawLatitudeMap(map: HTMLElement, latitude: number, label: strin
     diagram.append(visibleLand)
   }
   for (let lat = -80; lat <= 80; lat += 20) {
-    const line = svg('line', { x1: left, x2: left + mapWidth, y1: y(lat), y2: y(lat), class: 'constellation-map-latitude', 'data-latitude': lat })
+    const line = svg('line', { x1: left, x2: left + mapWidth, y1: y(lat), y2: y(lat), class: 'constellation-map-latitude' })
     line.append(svg('title', {}, latitudeLabel(lat)))
     diagram.append(line)
   }
@@ -84,7 +84,12 @@ function drawVisibility(root: HTMLElement): void {
 }
 
 export function renderConstellationVisibility(root: HTMLElement, position: SkyPosition | null, name: string): void {
-  if (!states.has(root)) {
+  const width = root.querySelector<HTMLElement>('[data-constellation-part="constellation-visibility-map"]')!.clientWidth
+  const previous = states.get(root)
+  // Grid, magnifier and look changes redraw the chart without affecting visibility.
+  if (previous && previous.name === name && previous.width === width
+    && previous.position?.ra_deg === position?.ra_deg && previous.position?.dec_deg === position?.dec_deg) return
+  if (!previous) {
     const latitude = root.querySelector<HTMLSelectElement>('[data-constellation-part="constellation-latitude"]')!
     try {
       const stored = localStorage.getItem(LATITUDE_STORAGE_KEY)
@@ -96,7 +101,7 @@ export function renderConstellationVisibility(root: HTMLElement, position: SkyPo
     })
     root.querySelector<HTMLElement>('[data-constellation-part="constellation-visibility-time"]')!.title = explanation
   }
-  states.set(root, { position, name })
+  states.set(root, { position, name, width })
   root.querySelector<HTMLSelectElement>('[data-constellation-part="constellation-latitude"]')!.disabled = !position
   drawVisibility(root)
 }

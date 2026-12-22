@@ -13,7 +13,7 @@ import { SOLAR_TEMPERATURE_K } from './temperature-properties'
 /** Overrides for one object's 3D-view appearance; magnitude drives core size and halo like an apparent magnitude. */
 export interface StarPaint {
   color?: Color
-  magnitude?: number | null
+  magnitude?: number
 }
 
 export type StarPainter = (star: Star) => StarPaint
@@ -37,6 +37,9 @@ export interface PaintLegend {
 
 /** Values between 0 and 1 of the extra sliders a setting offers below its legend, and whether a reversible setting brightens its low end. */
 export type PaintControls = Readonly<Record<'dimness' | 'width', number> & { reversed?: boolean }>
+
+/** What a saved view keeps of a setting beyond its level and channels, each left out at its default. */
+export type PaintOptions = Partial<PaintControls> & { readonly linear?: boolean }
 
 interface PaintControl {
   name: 'dimness' | 'width'
@@ -75,7 +78,7 @@ interface PaintSetting {
   /** The slider's starting value and label; the midpoint unless given. */
   level?: { initial: number; label: string }
   /** Bounds shown until the setting is fitted to visible objects; missing completes "objects without …". */
-  legend: { bounds: PaintBounds; missing: string; note?: string; wheel?: PaintWheel }
+  legend: { bounds: PaintBounds; missing: string; note: string; wheel?: PaintWheel }
   /** CSS gradient for the legend bar at a level between 0 and 1. */
   gradient(level: number, controls: PaintControls, colorBlindPalette?: boolean): string
   controls?: readonly PaintControl[]
@@ -89,6 +92,7 @@ interface PaintSetting {
 
 export const DEFAULT_PAINT_LEVEL = 0.5
 export const PAINT_LEVEL_RANGE = [0, 1] as const
+/** Saved views and links leave these values out, so they never change. */
 export const DEFAULT_PAINT_CONTROLS: PaintControls = { dimness: 0, width: 0.5 }
 /** Magnitudes full dimness takes off the weakest painted objects; the strongest keep their paint. */
 const PAINT_DIMNESS_MAGNITUDES = 5
@@ -207,12 +211,9 @@ function signed(value: number, digits: number): string {
 }
 
 /** The mean rank of a value among ascending values; equal values share it and values outside reach below 0 or past the last index. */
-function meanRank(sorted: readonly number[], value: number | null): number {
-  const below = value === null ? 0 : countBelow(sorted, value, false)
-  const above = value === null ? sorted.length : sorted.length - countBelow(sorted, value, true)
-  return below + (sorted.length - below - above - 1) / 2
+function meanRank(sorted: readonly number[], value: number): number {
+  return (countBelow(sorted, value, false) + countBelow(sorted, value, true) - 1) / 2
 }
-
 
 const logPositive = (value: number | null) => value !== null && value > 0 && Number.isFinite(value) ? Math.log10(value) : null
 const decimal = (power: number) => (10 ** power).toLocaleString('en-US', { maximumSignificantDigits: 3 })
@@ -225,22 +226,24 @@ const dimnessControl: PaintControl = {
 /** The sRGB channels of a color. */
 const channels = (color: Color) => { const { r, g, b } = color.getRGB({ r: 0, g: 0, b: 0 }, SRGBColorSpace); return [r, g, b] }
 
-function gradient(level: number, reversed = false): string {
-  const stops = Array.from({ length: 21 }, (_, index) => {
-    const value = Math.round(gray(curved(index / 20, level)) * 255)
-    return `rgb(${value} ${value} ${value}) ${index * 5}%`
-  })
-  return `linear-gradient(${reversed ? 270 : 90}deg, ${stops.join(', ')})`
+const rgb = (channels: readonly number[]) => `rgb(${channels.map((channel) => Math.round(channel * 255)).join(' ')})`
+
+/** Evenly spaced CSS color stops for a progress between 0 and 1, up to a percentage of the bar. */
+const colorStops = (color: (progress: number) => readonly number[], reach = 100) =>
+  Array.from({ length: 21 }, (_, index) => `${rgb(color(index / 20))} ${Number((index / 20 * reach).toFixed(2))}%`).join(', ')
+
+function keyedGradient(level: number, { dimness, reversed }: PaintControls): string {
+  return `linear-gradient(${reversed ? 270 : 90}deg, ${colorStops((progress) => {
+    const value = brightness(curved(progress, level), dimness)
+    return [value, value, value]
+  })})`
 }
 
 export function radialGradient(level: number, { dimness }: PaintControls): string {
-  const stops = Array.from({ length: 21 }, (_, index) => {
-    const progress = index / 10 - 1
-    const value = brightness(radialStrength(progress, level), dimness)
-    const [red, green, blue] = radialTint(progress).map((channel) => Math.round(value * channel * 255))
-    return `rgb(${red} ${green} ${blue}) ${index * 5}%`
-  })
-  return `linear-gradient(90deg, ${stops.join(', ')})`
+  return `linear-gradient(90deg, ${colorStops((progress) => {
+    const signed = 2 * progress - 1, value = brightness(radialStrength(signed, level), dimness)
+    return radialTint(signed).map((channel) => value * channel)
+  })})`
 }
 
 /** Paints from darkest to brightest by a key that grows toward the bright end, in white unless tinted; objects without a key are painted darkest.
@@ -251,7 +254,7 @@ function keyedSetting<const Id extends string>(
 ) {
   const bounds: PaintBounds = [format(range[0]), format(range[1])]
   return {
-    id, label, gradient: (level: number, { reversed }: PaintControls) => gradient(level, reversed), legend: { bounds, missing, note },
+    id, label, gradient: keyedGradient, legend: { bounds, missing, note },
     fit(stars: readonly Star[], linear: boolean, context: PaintContext): PaintScale {
       const visible = visibleKeys(stars, (star) => value(star, context))
       // Ranking spreads even closely spaced values of the visible objects over the whole scale.
@@ -262,11 +265,11 @@ function keyedSetting<const Id extends string>(
         paint(star, level, { dimness, reversed }) {
           if (extended(star)) return {}
           const entry = value(star, context)
+          if (entry === null) return painted(0, WHITE, dimness)
           // Objects outside the fitted set clamp to its ends.
-          const progress = linear ? clamp(((entry ?? range[0]) - range[0]) / (range[1] - range[0]), 0, 1)
-            : sorted.length < 2 ? Number(entry !== null) : clamp(meanRank(sorted, entry) / (sorted.length - 1), 0, 1)
-          // Reversed, the low end brightens; objects without a key stay darkest.
-          const strength = curved(reversed && entry !== null ? 1 - progress : progress, level)
+          const progress = linear ? clamp((entry - range[0]) / (range[1] - range[0]), 0, 1)
+            : sorted.length < 2 ? 1 : clamp(meanRank(sorted, entry) / (sorted.length - 1), 0, 1)
+          const strength = curved(reversed ? 1 - progress : progress, level)
           return painted(strength, tint?.(star, strength, context), dimness)
         },
       }
@@ -339,11 +342,12 @@ function velocityDifference(star: Star, { selected }: PaintContext): number | nu
   return own && reference ? Math.max(CO_MOVING_FLOOR_KMS, own.distanceTo(reference)) : null
 }
 
-/** The disc's angular diameter seen from the origin, in mas. */
-function angularDiameter(star: Star, { origin }: PaintContext): number | null {
-  const distance = Math.hypot(star.x_pc - origin.x_pc, star.y_pc - origin.y_pc, star.z_pc - origin.z_pc)
-  return star.radius_solar !== null && star.radius_solar > 0 && distance > 0 ? SOLAR_DIAMETER_MAS_AT_PC * star.radius_solar / distance : null
-}
+/** The distance from the origin in parsecs. */
+const originDistance = (star: Star, origin: PaintContext['origin']) => Math.hypot(star.x_pc - origin.x_pc, star.y_pc - origin.y_pc, star.z_pc - origin.z_pc)
+
+/** The disc's angular diameter seen from the origin, in mas; not finite at the origin itself. */
+const angularDiameter = (star: Star, { origin }: PaintContext) =>
+  star.radius_solar === null ? null : SOLAR_DIAMETER_MAS_AT_PC * star.radius_solar / originDistance(star, origin)
 
 /** Mamajek's dwarf sequence as log temperature and log luminosity, coolest first; temperatures follow from luminosity and radius, as on the HR diagram. */
 const MAIN_SEQUENCE = dwarfSequence.rows.map(([, , radius, logLuminosity]) =>
@@ -383,10 +387,8 @@ function directionWheel(level: number, { dimness }: PaintControls, colorBlindPal
     radial((strength) => `rgb(0 0 0 / ${(1 - brightness(strength, dimness)).toFixed(3)})`),
     radial((strength) => `rgb(255 255 255 / ${(1 - strength).toFixed(3)})`),
     // Conic angles run clockwise from the top, where Galactic directions point 90° counterclockwise from the right.
-    `conic-gradient(${Array.from({ length: 13 }, (_, index) => {
-      const [red, green, blue] = directionTint((90 - index * 30) * Math.PI / 180, colorBlindPalette).map((channel) => Math.round(channel * 255))
-      return `rgb(${red} ${green} ${blue}) ${index * 30}deg`
-    }).join(', ')})`,
+    `conic-gradient(${Array.from({ length: 13 }, (_, index) =>
+      `${rgb(directionTint((90 - index * 30) * Math.PI / 180, colorBlindPalette))} ${index * 30}deg`).join(', ')})`,
   ].join(', ')
 }
 
@@ -408,13 +410,10 @@ const bandHalfWidth = (width: number) => 0.01 * 100 ** width
 const bandStrength = (power: number, level: number, width: number) => clamp(2 - Math.abs(power - bandCenter(level)) / bandHalfWidth(width), 0, 1)
 
 function temperatureGradient(level: number, { width, dimness }: PaintControls): string {
-  const stops = Array.from({ length: 21 }, (_, index) => {
-    const power = TEMPERATURE_POWERS[0] + index / 20 * (TEMPERATURE_POWERS[1] - TEMPERATURE_POWERS[0])
-    const value = brightness(bandStrength(power, level, width), dimness)
-    const [red, green, blue] = channels(temperatureSpectrumColor(10 ** power)).map((channel) => Math.round(value * channel * 255))
-    return `rgb(${red} ${green} ${blue}) ${index * 5}%`
-  })
-  return `linear-gradient(90deg, ${stops.join(', ')})`
+  return `linear-gradient(90deg, ${colorStops((progress) => {
+    const power = bandCenter(progress), value = brightness(bandStrength(power, level, width), dimness)
+    return channels(temperatureSpectrumColor(10 ** power)).map((channel) => value * channel)
+  })})`
 }
 
 /** Paints objects in their temperature's color, brightest within a band on the fixed logarithmic scale; objects without a temperature are painted darkest. */
@@ -428,7 +427,7 @@ const temperatureSetting = {
   controls: [{
     name: 'width', label: 'Width',
     text: (width, level) => {
-      const [low, high] = [-1, 1].map((side) => Math.max(TEMPERATURE_POWERS[0], Math.min(TEMPERATURE_POWERS[1], bandCenter(level) + side * bandHalfWidth(width))))
+      const [low, high] = [-1, 1].map((side) => clamp(bandCenter(level) + side * bandHalfWidth(width), ...TEMPERATURE_POWERS))
       return `${decimal(low!)}–${solar('K')(high!)}`
     },
   }, dimnessControl],
@@ -468,9 +467,7 @@ const distanceReach = (level: number) => Math.max(MIN_DISTANCE_REACH, level)
 /** The spectrum up to the reach, darkest beyond it. */
 function distanceGradient(level: number, _controls: PaintControls, colorBlindPalette = false): string {
   const reach = distanceReach(level) * 100
-  const stops = Array.from({ length: 21 }, (_, index) => `rgb(${distanceTint(index / 20, colorBlindPalette).map((channel) => Math.round(channel * 255)).join(' ')}) ${(index / 20 * reach).toFixed(2)}%`)
-  const dark = Math.round(gray(0) * 255)
-  return `linear-gradient(90deg, ${stops.join(', ')}, rgb(${dark} ${dark} ${dark}) ${reach.toFixed(2)}%)`
+  return `linear-gradient(90deg, ${colorStops((progress) => distanceTint(progress, colorBlindPalette), reach)}, ${rgb([gray(0), gray(0), gray(0)])} ${reach.toFixed(2)}%)`
 }
 
 const distanceText = (unit: DistanceUnit) => (distancePc: number) =>
@@ -487,7 +484,7 @@ const distanceSetting = {
     note: 'Distance from the origin; nearer objects are larger. The slider sets the reach: objects beyond it are painted darkest, so a shorter reach tells nearby distances apart more finely. Log spreads nearby objects wider; Linear keeps equal distance steps.',
   },
   fit(stars: readonly Star[], linear: boolean, { origin, unit, colorBlindPalette }: PaintContext): PaintScale {
-    const distance = (star: Star) => Math.hypot(star.x_pc - origin.x_pc, star.y_pc - origin.y_pc, star.z_pc - origin.z_pc)
+    const distance = (star: Star) => originDistance(star, origin)
     const distances = stars.filter((star) => !extended(star)).map(distance)
     const farthest = distances.reduce((max, entry) => Math.max(max, entry), 0)
     const nearest = Math.min(farthest, distances.reduce((min, entry) => entry >= LOG_DISTANCE_FLOOR_PC ? Math.min(min, entry) : min, Infinity))
@@ -588,8 +585,18 @@ export interface FittedPaint {
   legends: ReadonlyMap<PaintSettingId, PaintLegend>
 }
 
+/** The latest scale of each setting by the visible objects it was fitted to, so changing levels, controls or channels does not refit. */
+const fittedScales = new WeakMap<readonly Star[], Map<PaintSettingId, { linear: boolean; context: PaintContext; scale: PaintScale }>>()
+
 function fit(setting: typeof PAINT_SETTINGS[number], visible: readonly Star[], linear: boolean, context: PaintContext): PaintScale {
-  return setting.fit(visible, 'fixed' in setting || linear, context)
+  let scales = fittedScales.get(visible)
+  if (!scales) fittedScales.set(visible, scales = new Map())
+  const last = scales.get(setting.id)
+  if (last?.linear === linear && last.context.origin === context.origin && last.context.selected === context.selected
+    && last.context.unit === context.unit && last.context.colorBlindPalette === context.colorBlindPalette) return last.scale
+  const scale = setting.fit(visible, 'fixed' in setting || linear, context)
+  scales.set(setting.id, { linear, context, scale })
+  return scale
 }
 
 /** Fits a setting's legend to the visible objects as painting would, for a setting shown without painting. */

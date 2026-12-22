@@ -13,3 +13,23 @@ To add galaxies, append their rows from a newer release and their curated fields
 `lvdb-v1.1.2-nearby.csv` is a second projection of the same [v1.1.2 release CSV](https://github.com/apace7/local_volume_database/releases/download/v1.1.2/comb_all.csv), retrieved 2026-12-18. It preserves the original reference keys and asymmetric uncertainties. The additions include integrated absolute V magnitude, log₁₀ neutral hydrogen mass in solar units, and spectroscopic stellar [Fe/H]. Missing uncertainties stay blank. The UI uses the mean of the two error bars for symmetric displays. A dispersion mass within the half-light radius is used only for Leo T, Segue 1 and Reticulum II among these additions.
 
 For ten optical ellipses the major and minor axes in arcminutes come from [OpenNGC](https://github.com/mattiaverga/OpenNGC/blob/master/database_files/NGC.csv) by Mattia Verga ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), retrieved 2026-12-18. The generator converts these axes to degrees. WLM, Leo A, Leo T, Segue 1 and Reticulum II use the LVDB half-light ellipse. The disk parameters describe approximate model geometry. They do not determine the physical diameters. Centaurus A’s disk represents its dust lane.
+
+## Showpiece galaxies
+
+Ten more rows of the same release were appended to `lvdb-v1.1.2-nearby.csv` on 2026-12-22: IC 342, NGC 2403, M64, M94, M83, M101, NGC 4631, M51, NGC 5195 and M106. `scripts/author-galaxies.py` replaces two kinds of values. IC 342 takes 3.45 ± 0.13 Mpc from red giants in the near infrared (Wu et al. 2014) instead of 2.29 Mpc. Total V magnitudes come from RC3 (de Vaucouleurs et al. 1991), read through NED, because the database's M_V for M94 is about 1.6 mag off. RC3 has no V total for IC 342, so its database M_V is moved to the adopted distance and has no uncertainty.
+
+The next ten were appended the same day: NGC 6946, M63, NGC 6744, M104, M74, NGC 891, M66, M65, NGC 3628 and NGC 4565. M65 and NGC 3628 take the distance of M66, 11.12 ± 0.51 Mpc from its red giants ([Hoyt et al. 2019](https://ui.adsabs.harvard.edu/abs/2019ApJ...882..150H/abstract)), as members of the Leo Triplet. Their V magnitudes come from RC3, as B minus B−V. RC3 has none for NGC 6744, so it keeps the database's M_V.
+
+## Messier galaxies and neighbors
+
+Nineteen more rows were appended the same day: M95, M96, M108, NGC 247, NGC 1313, NGC 3109, NGC 4214, NGC 4236, NGC 4244, NGC 4449, NGC 4945, NGC 7793, the Circinus Galaxy, Sextans A and B, and the Pegasus, Phoenix, Antlia II and Crater II dwarfs. Three take another distance: M96 11.43 ± 0.33 Mpc from its red giants (Hoyt et al. 2019), the Circinus Galaxy 4.21 ± 0.78 Mpc and M108 9.18 ± 1.70 Mpc from their rotation. NGC 3109 has no V magnitude, because the published ones contradict each other. Phoenix, Antlia II and Crater II get no dispersion mass: tides or gas disturb the motions of their stars.
+
+M49, M58, M59, M60, M61, M85, M88, M89, M90, M91, M98, M99, M105 and M109 are not taken from this database. Their distances, each with its source, are in `scripts/author-galaxies.py`:
+
+- Surface brightness fluctuations: M49, M59, M60, M85 and M89 ([Blakeslee et al. 2009](https://doi.org/10.1088/0004-637X/694/1/556)), M58 ([Cosmicflows-4](https://doi.org/10.3847/1538-4357/ac94d8)).
+- Cepheids: M91 ([Freedman et al. 2001](https://doi.org/10.1086/320638)). Red giants: M105 (Cosmicflows-4).
+- Distances of their groups or supernovae, as adopted by PHANGS: M61, M90 and M99 ([Anand et al. 2021](https://doi.org/10.1093/mnras/staa3668)).
+- Rotation (Tully–Fisher): M98 (Kourkchi et al. 2020) and M109 (Cosmicflows-4).
+- M88 takes the distance of the Virgo Cluster, 16.5 ± 1.6 Mpc ([Mei et al. 2007](https://doi.org/10.1086/509598)), because its rotation distances disagree (14 and 19 Mpc).
+
+M102 is left out: astronomers disagree about which galaxy Messier meant.

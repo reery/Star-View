@@ -39,16 +39,16 @@ describe('Sun-centered Galactic coordinates', () => {
     const axisY = galacticToWorld({ x_pc: 0, y_pc: 1, z_pc: 0 })
     const axisZ = galacticToWorld({ x_pc: 0, y_pc: 0, z_pc: 1 })
     expect(axisX.clone().cross(axisY).equals(axisZ)).toBe(true)
-    expect(galacticToWorld(sirius!).length()).toBeCloseTo(2.64, 2)
-    expect(galacticToWorld(sirius!).y).toBeCloseTo(-0.408, 3)
-    expect(galacticToWorld(sirius!).z).toBeCloseTo(1.914, 3)
+    expect(galacticToWorld(sirius!).length()).toBeCloseTo(2.627, 2)
+    expect(galacticToWorld(sirius!).y).toBeCloseTo(-0.406, 3)
+    expect(galacticToWorld(sirius!).z).toBeCloseTo(1.905, 3)
   })
 
   it('reports Sirius below the plane, with distance in pc and light-years', () => {
     const metrics = sunRelativeMetrics(sirius!, sun!)
-    expect(metrics.distancePc).toBeCloseTo(2.64, 2)
-    expect(metrics.distanceLy).toBeCloseTo(8.6088, 2)
-    expect(metrics.heightPc).toBeCloseTo(-0.408, 3)
+    expect(metrics.distancePc).toBeCloseTo(2.627, 2)
+    expect(metrics.distanceLy).toBeCloseTo(8.568, 2)
+    expect(metrics.heightPc).toBeCloseTo(-0.406, 3)
     expect(metrics.side).toBe('below')
     expect(Math.hypot(metrics.planeDistancePc, metrics.heightPc)).toBeCloseTo(metrics.distancePc)
   })
@@ -92,11 +92,11 @@ describe('Galactic rest-frame motion', () => {
 
   it('adds the same solar vector to stellar velocities and preserves their relative motion', () => {
     const converted = galactocentricVelocityToWorld(sirius)!
-    expect(converted.x).toBeCloseTo(27.86)
-    expect(converted.y).toBeCloseTo(-3.564)
-    expect(converted.z).toBeCloseTo(-245.857)
+    expect(converted.x).toBeCloseTo(27.817)
+    expect(converted.y).toBeCloseTo(-3.505)
+    expect(converted.z).toBeCloseTo(-245.884)
     expect(converted.sub(galactocentricVelocityToWorld(sun)!).distanceTo(galacticVelocityToWorld(sirius)!)).toBeLessThan(1e-12)
-    expect(sirius).toMatchObject({ vx_kms: 14.96, vy_kms: 0.257, vz_kms: -11.344 })
+    expect(sirius).toMatchObject({ vx_kms: 14.917, vy_kms: 0.284, vz_kms: -11.285 })
     expect(galactocentricVelocityToWorld({ id: 'comoving', vx_kms: 0, vy_kms: 0, vz_kms: 0 })?.toArray()).toEqual([12.9, 7.78, -245.6])
   })
 

@@ -12,9 +12,9 @@ test('equatorial grids adapt to zoom independently in both constellation cards @
   await expect(page.locator('#constellation-grid')).toHaveAttribute('aria-pressed', 'false')
   await expect(card.locator('.constellation-grid')).toHaveCount(0)
   const gridBox = (await grid.boundingBox())!
-  const magnifyBox = (await page.locator('#constellation-magnify').boundingBox())!
+  const skyBox = (await page.locator('#constellation-sky').boundingBox())!
   expect(gridBox.width).toBe(44)
-  expect(gridBox.x + gridBox.width).toBeCloseTo(magnifyBox.x)
+  expect(skyBox.x + skyBox.width).toBeCloseTo(gridBox.x)
   const headingBox = (await card.locator('h2').boundingBox())!
   expect(headingBox.x + headingBox.width <= gridBox.x || headingBox.y + headingBox.height <= gridBox.y).toBe(true)
   await grid.click()

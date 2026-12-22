@@ -25,7 +25,7 @@
         "mass_solar": null,
         "luminosity_solar": 15.577112561889352,
         "radius_solar": 3.012226,
-        "metallicity_dex": -0.3184,
+        "metallicity_dex": null,
         "age_gyr": 1.35,
         "absolute_mag": 1.740502,
         "epoch": 2000.0,
@@ -34,8 +34,8 @@
         "name": "Zeta Hor",
         "constellation": "Horologium",
         "spectral_type": "F6V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 12484; Stellarium Hor). SIMBAD identity * zet Hor; SIMBAD compiled Johnson V=5.21; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2011A&A...530A.138C).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 12484; Stellarium Hor). SIMBAD identity * zet Hor; SIMBAD compiled Johnson V=5.21; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2011A&A...530A.138C).",
         "designations": [
           "HIP 12484"
         ],
@@ -912,7 +912,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

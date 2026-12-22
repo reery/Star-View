@@ -18,6 +18,13 @@ export function drawing(host: HTMLElement, height: number, label: string, width 
 export const text = (content: string, x: number, y: number, anchor: 'start' | 'middle' | 'end' = 'start', className = 'gw-text') =>
   svgNode('text', { x, y, 'text-anchor': anchor, class: className }, content)
 
+/** Makes a label open its glossary term, with the app's dotted underline for explained words. */
+export function glossaryLabel<T extends HTMLElement>(label: T, term: string): T {
+  label.classList.add('mass-metric-help')
+  label.dataset.glossaryTerm = term
+  return label
+}
+
 interface SliderOptions {
   label: string
   min: number
@@ -43,7 +50,7 @@ export function slider(host: HTMLElement, options: SliderOptions): { value(): nu
   const row = Object.assign(document.createElement(unit === undefined ? 'label' : 'div'), { className: 'range-filter' })
   const heading = Object.assign(document.createElement('span'), { className: 'range-heading' })
   const label = Object.assign(document.createElement('span'), { textContent: options.label })
-  if (options.term) Object.assign(label, { className: 'mass-metric-help' }).dataset.glossaryTerm = options.term
+  if (options.term) glossaryLabel(label, options.term)
   const output = document.createElement('output')
   // A text field keeps the app's number format; a number field would follow the browser's locale.
   const field = Object.assign(document.createElement('input'), { type: 'text', inputMode: 'decimal', autocomplete: 'off' })

@@ -111,7 +111,7 @@ def adopt_parallax(row, provenance=None, bundle=()):
             row["absolute_mag"] = scaled(row["absolute_mag"], float(row["absolute_mag"]) - 5 * math.log10(item["replaces"]["parallaxMas"] / previous))
         # A bundle velocity was likewise computed at the replaced distance (Luyten 726-8 in catalogs that reuse the row).
         if "vx_kms" in bundle and "parallax_mas" not in bundle and row["vx_kms"] and not item.get("keepVelocity"):
-            base = item.get("velocityParallaxMas", item.get("positionParallaxMas", item["replaces"]["parallaxMas"]))
+            base = item.get("positionParallaxMas", item["replaces"]["parallaxMas"])
             scale_transverse_velocity(row, base / previous, item)
         if note not in row["notes"]:
             row["notes"] += note
@@ -132,8 +132,7 @@ def adopt_parallax(row, provenance=None, bundle=()):
     row.update({key: scaled(row[key], float(row[key]) * scale) for key in ("x_pc", "y_pc", "z_pc")})
     # A reviewed compact-system velocity shared by all members is an approximation that stays as reviewed.
     if row["vx_kms"] and not item.get("keepVelocity"):
-        # A shared system velocity may rest on another parallax than the position (Sirius: Hipparcos A, Bond et al. position).
-        scale_transverse_velocity(row, item.get("velocityParallaxMas", scale * item["parallaxMas"]) / item["parallaxMas"], item)
+        scale_transverse_velocity(row, scale, item)
     if row["absolute_mag"]:
         row["absolute_mag"] = scaled(row["absolute_mag"], float(row["absolute_mag"]) - 5 * math.log10(scale))
     row.update(parallax_mas=str(item["parallaxMas"]), parallax_error_mas=str(item["parallaxErrorMas"]),

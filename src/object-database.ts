@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowLeftRight, ArrowUp, ArrowUpDown, Filter, createElement, type IconNode } from 'lucide'
 import { OBJECT_TYPES, objectTypeLabel, type Star } from './catalog-model'
-import { formatDistance, type DistanceUnit } from './astronomy'
+import { formatDistance, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
 import { companionIcon } from './companion-icon'
 import { OriginIcon } from './origin-icon'
 import { spaceMotionForStar } from './space-motion'
@@ -32,7 +32,6 @@ export interface ObjectDatabaseItem {
   star: Star
   distancePc: number
   sunDistancePc: number
-  color: string
 }
 export interface ObjectDatabaseState {
   sort: ObjectDatabaseColumn
@@ -45,7 +44,6 @@ export interface ObjectDatabaseState {
 export const ROW_HEIGHT = 36
 export const VIRTUAL_THRESHOLD = 200
 const OVERSCAN = 4
-const HEADER_HEIGHT = 50
 const nameOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
 const numberFormat = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 5 })
 
@@ -56,24 +54,15 @@ export function virtualRange(scrollTop: number, viewportHeight: number, count: n
   return { start, end }
 }
 
-/** Centers a row that lies outside the visible height of a virtualized list. */
-export function revealRow(container: HTMLElement, index: number, height = container.clientHeight): void {
-  const top = index * ROW_HEIGHT
-  if (top < container.scrollTop || top + ROW_HEIGHT > container.scrollTop + height) {
-    container.scrollTop = Math.max(0, top - height / 2 + ROW_HEIGHT / 2)
-  }
-}
-
 /** Gives a row's select button its state and returns the parts both lists show: swatch, name, companion icon and origin marker. */
-export function objectRowParts(button: HTMLButtonElement, item: ObjectDatabaseItem, selectedId: string | null, referenceId: string) {
-  const { star } = item
+export function objectRowParts(button: HTMLButtonElement, star: Star, selectedId: string | null, referenceId: string, colorMode: StarColorMode) {
   button.type = 'button'
   button.dataset.star = star.id
   button.setAttribute('aria-label', `Select ${star.name}`)
   button.setAttribute('aria-pressed', String(star.id === selectedId))
   const swatch = document.createElement('span')
   swatch.className = 'star-swatch'
-  swatch.style.background = item.color
+  swatch.style.background = starDisplayColor(star, colorMode).getStyle()
   if (star.type === 'black_hole') swatch.dataset.remnant = 'black_hole'
   swatch.setAttribute('aria-hidden', 'true')
   const name = document.createElement('span')
@@ -122,16 +111,20 @@ function missing(value: string | number | null): boolean {
   return value === null || value === '' || typeof value === 'number' && !Number.isFinite(value)
 }
 
-export function filterAndSortObjectDatabaseItems<T extends ObjectDatabaseItem>(items: readonly T[], state: ObjectDatabaseState): T[] {
-  const { type, subtype, spectral, motion, info } = state.filters
-  // Each sort value is computed once, not once per comparison.
+export function filterObjectDatabaseItems<T extends ObjectDatabaseItem>(items: readonly T[], filters: ObjectDatabaseState['filters']): T[] {
+  const { type, subtype, spectral, motion, info } = filters
   return items.filter(({ star }) =>
     (!type || type.has(star.type)) &&
     (!subtype || (star.subtypes?.length ? star.subtypes : ['unavailable']).some((label) => subtype.has(label))) &&
     (!spectral || spectral.has(objectSpectralClass(star))) &&
     (!motion || motion.has(spaceMotionForStar(star).label ?? 'unavailable')) &&
     (!info || info.has(starInfoAvailable(star.id) ? 'available' : 'unavailable')),
-  ).map((item) => {
+  )
+}
+
+export function sortObjectDatabaseItems<T extends ObjectDatabaseItem>(items: readonly T[], state: Omit<ObjectDatabaseState, 'filters'>): T[] {
+  // Each sort value is computed once, not once per comparison.
+  return items.map((item) => {
     const value = objectDatabaseValue(item, state.sort, state.distance)
     return { item, value, missing: missing(value) }
   }).sort((first, second) => {
@@ -163,10 +156,13 @@ export class ObjectDatabase {
   private readonly popup: HTMLDivElement
   private stars: readonly Star[] = []
   private items: readonly ObjectDatabaseItem[] = []
+  /** The items in display order, or null until the table is next visible. */
+  private sorted: readonly ObjectDatabaseItem[] | null = null
   private selectedId: string | null = null
   private referenceId = 'sun'
   private referenceName = 'Sun'
   private unit: DistanceUnit = 'ly'
+  private colorMode: StarColorMode = 'real'
   private frame: number | null = null
   private start = -1
   private end = -1
@@ -180,6 +176,11 @@ export class ObjectDatabase {
   constructor(container: HTMLElement, onChange: () => void, onSelect: (id: string) => void) {
     this.container = container
     this.onChange = onChange
+    this.popup = document.createElement('div')
+    this.popup.id = 'object-column-filter'
+    this.popup.className = 'object-column-filter'
+    this.popup.setAttribute('popover', 'auto')
+    document.body.append(this.popup)
     const table = document.createElement('table')
     table.className = 'object-database-table'
     table.setAttribute('aria-label', 'Objects database')
@@ -218,9 +219,13 @@ export class ObjectDatabase {
         filter.setAttribute('aria-label', `Filter ${column.label.toLowerCase()}`)
         filter.setAttribute('aria-expanded', 'false')
         filter.setAttribute('aria-controls', 'object-column-filter')
-        filter.title = `Filter ${column.label.toLowerCase()}`
+        // As the popup's invoker, the button keeps its own press from dismissing the popup before the click.
+        filter.popoverTargetElement = this.popup
         filter.append(smallIcon(Filter))
-        filter.addEventListener('click', () => this.openFilter(column.filter, filter))
+        filter.addEventListener('click', (event) => {
+          event.preventDefault()
+          this.openFilter(column.filter, filter)
+        })
         controls.append(filter)
       }
       if (column.key === 'distance') {
@@ -245,11 +250,6 @@ export class ObjectDatabase {
     table.prepend(columns)
     this.body = table.createTBody()
     container.append(table)
-    this.popup = document.createElement('div')
-    this.popup.id = 'object-column-filter'
-    this.popup.className = 'object-column-filter'
-    this.popup.setAttribute('popover', 'auto')
-    document.body.append(this.popup)
     this.popup.addEventListener('toggle', () => {
       if (!this.popup.matches(':popover-open')) {
         this.filterButton?.setAttribute('aria-expanded', 'false')
@@ -280,7 +280,7 @@ export class ObjectDatabase {
     }, { passive: true })
     new ResizeObserver(() => {
       this.closeFilter()
-      if (!container.hidden) this.renderRows(true)
+      this.renderRows()
     }).observe(container)
     this.updateHeaders()
   }
@@ -296,24 +296,21 @@ export class ObjectDatabase {
     this.updateHeaders()
   }
 
-  filterAndSort<T extends ObjectDatabaseItem>(items: readonly T[]): T[] {
-    return filterAndSortObjectDatabaseItems(items, this.state)
+  filter<T extends ObjectDatabaseItem>(items: readonly T[]): T[] {
+    return filterObjectDatabaseItems(items, this.state.filters)
   }
 
-  render(items: readonly ObjectDatabaseItem[], selectedId: string | null, unit: DistanceUnit, force = false): void {
-    const changed = this.items !== items || this.selectedId !== selectedId || this.unit !== unit
+  render(items: readonly ObjectDatabaseItem[], selectedId: string | null, unit: DistanceUnit, colorMode: StarColorMode): void {
+    if (this.items !== items) this.sorted = null
     this.items = items
     this.selectedId = selectedId
+    this.colorMode = colorMode
     if (this.unit !== unit) {
       this.unit = unit
       this.updateHeaders()
     }
-    this.renderRows(force || changed)
-  }
-
-  reveal(id: string): void {
-    const index = this.items.findIndex((item) => item.star.id === id)
-    if (index >= 0) revealRow(this.container, index, this.container.clientHeight - HEADER_HEIGHT)
+    this.start = -1
+    this.renderRows()
   }
 
   setVisible(visible: boolean): void {
@@ -447,14 +444,13 @@ export class ObjectDatabase {
     const row = document.createElement('tr')
     row.dataset.star = item.star.id
     row.classList.toggle('is-selected', item.star.id === this.selectedId)
-    row.classList.toggle('is-reference', item.star.id === this.referenceId)
     for (const { key } of OBJECT_DATABASE_COLUMNS) {
       const cell = row.insertCell()
       cell.dataset.column = key
       if (key === 'name') {
         const button = document.createElement('button')
         button.className = 'object-database-select'
-        const { swatch, name, companion, origin } = objectRowParts(button, item, this.selectedId, this.referenceId)
+        const { swatch, name, companion, origin } = objectRowParts(button, item.star, this.selectedId, this.referenceId, this.colorMode)
         button.append(swatch, ...companion ? [companion] : [], name, ...origin ? [origin] : [])
         button.title = item.star.name
         cell.append(button)
@@ -488,14 +484,18 @@ export class ObjectDatabase {
     return row
   }
 
-  private renderRows(force = false): void {
+  /** A closed card neither sorts nor draws; the resize observer draws the rows when it opens. */
+  private renderRows(): void {
+    const height = this.container.clientHeight
+    if (!height) return
     const count = this.items.length
     const virtual = count > VIRTUAL_THRESHOLD
-    const { start, end } = virtual ? virtualRange(this.container.scrollTop, this.container.clientHeight || 340, count) : { start: 0, end: count }
-    if (!force && start === this.start && end === this.end) return
+    const { start, end } = virtual ? virtualRange(this.container.scrollTop, height, count) : { start: 0, end: count }
+    if (start === this.start && end === this.end) return
+    const sorted = this.sorted ??= sortObjectDatabaseItems(this.items, this.state)
     const rows: HTMLTableRowElement[] = []
     if (start > 0) rows.push(this.spacer(start * ROW_HEIGHT))
-    rows.push(...this.items.slice(start, end).map((item) => this.row(item)))
+    rows.push(...sorted.slice(start, end).map((item) => this.row(item)))
     if (end < count) rows.push(this.spacer((count - end) * ROW_HEIGHT))
     if (!count) {
       const row = document.createElement('tr')

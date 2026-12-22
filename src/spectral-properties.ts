@@ -5,6 +5,6 @@ export function hrCardAvailable(star: Pick<Star, 'type'>): boolean {
 }
 
 export function spectralReference(origin: Star, sun: Star): Star {
-  return STELLAR_OBJECT_TYPES.some((type) => type === origin.type) ? origin : sun
+  return hrCardAvailable(origin) ? origin : sun
 }
 

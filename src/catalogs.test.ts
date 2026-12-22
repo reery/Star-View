@@ -571,8 +571,9 @@ describe('catalog packages and display settings', () => {
   it('keeps famous cluster stars curated, recognizable and separate from bright-star membership', () => {
     const provenance = JSON.parse(clusterProvenance)
     expect(cluster).toHaveLength(43)
+    // HD 93194's broadband-fit temperature is retired, and no measured one replaces it.
     expect(catalogCoverage(cluster)).toMatchObject({
-      objects: 42, constellations: 42, magnitudes: 42, rawAstrometry: 42, temperatures: 42,
+      objects: 42, constellations: 42, magnitudes: 42, rawAstrometry: 42, temperatures: 41,
     })
     expect(provenance.groups.map((group: { name: string }) => group.name)).toEqual([
       'Pleiades', 'Trapezium Cluster', 'Hyades', 'Coma Star Cluster', 'Southern Pleiades', 'Omicron Velorum Cluster', 'Beehive Cluster',
@@ -636,7 +637,7 @@ describe('catalog packages and display settings', () => {
 
   it('rebuilds landmark catalogs exactly from frozen sources', () => {
     execFileSync('python3', ['scripts/author-landmark-stars.py'], { cwd: fileURLToPath(new URL('../', import.meta.url)) })
-  })
+  }, 30_000)
 
   it('moves the hypervelocity stars with their Gaia proper motions and measured radial velocities', () => {
     const notable = parseStarCatalog(notableCsv)
@@ -649,10 +650,10 @@ describe('catalog packages and display settings', () => {
   it('validates the source-defined compact-remnant overlay and its nullable measurements', () => {
     const compactManifest = parseCompactOverlayManifest(compactManifestRaw)
     const compact = parseCompactOverlayPayload(JSON.parse(compactPayloadRaw), compactManifest)
-    expect(compact).toHaveLength(481)
-    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 18, black_hole: 38 })
-    // Only reviewed landmarks lie beyond the radius: the fastest-spinning pulsar, neutron stars of historical remnants, microquasars, magnetars and Sagittarius A*.
-    expect(compact.filter((object) => Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j1748m2446ad', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
+    expect(compact).toHaveLength(484)
+    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 20, black_hole: 39 })
+    // Only reviewed landmarks lie beyond the radius: the fastest-spinning pulsar, neutron stars of historical remnants, microquasars, gamma-ray binaries, magnetars and Sagittarius A*.
+    expect(compact.filter((object) => Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j1748m2446ad', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', '1fgl-j1018m5856', 'cygnus-x-3', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
     // The landmark pulsar renders from its verbatim ATNF record like the pulsars inside the radius.
     expect(compact.find((object) => object.id === 'psr-j1748m2446ad')?.compact).toMatchObject({
       rotation_period_s: 0.00139595482, orbital_period_days: 1.09443034, companion: 'Main-sequence star', companion_min_mass_solar: 0.1386,

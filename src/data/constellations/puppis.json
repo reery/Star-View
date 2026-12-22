@@ -221,7 +221,7 @@
         "mass_solar": 2.2313535,
         "luminosity_solar": 27.149133272221867,
         "radius_solar": 5.6660047,
-        "metallicity_dex": 0.0769,
+        "metallicity_dex": 0.1236902592,
         "age_gyr": 0.83532304,
         "absolute_mag": 1.36343,
         "epoch": 2000.0,
@@ -231,7 +231,7 @@
         "constellation": "Puppis",
         "spectral_type": "G1.5IIIFe-0.5",
         "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 38146; Stellarium Pup). SIMBAD identity * 188 Pup; SIMBAD compiled Johnson V=5.313; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, mass_solar, radius_solar, age_gyr.",
+        "notes": "Western constellation line-figure star (HIP 38146; Stellarium Pup). SIMBAD identity * 188 Pup; SIMBAD compiled Johnson V=5.313; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for mass_solar, radius_solar, age_gyr. Shared exact-identity physical supplements (metallicity_dex: 2023A&A...674A..29R).",
         "designations": [
           "HIP 38146"
         ],
@@ -1140,7 +1140,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

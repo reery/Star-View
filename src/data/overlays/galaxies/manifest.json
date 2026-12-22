@@ -2,16 +2,24 @@
   "schemaVersion": 1,
   "id": "galaxies",
   "label": "Galaxies",
-  "description": "The Milky Way, Local Group satellites and field galaxies, and nearby spirals, starbursts and an active galaxy.",
+  "description": "The Milky Way, Local Group satellites and field galaxies, and nearby spirals, starbursts and active galaxies.",
   "epoch": 2000,
-  "objectCount": 33,
+  "objectCount": 86,
   "counts": {
-    "galaxy": 33
+    "galaxy": 86
   },
   "sources": [
     {
       "name": "OpenNGC (M. Verga, CC BY-SA 4.0), apparent axes",
       "url": "https://github.com/mattiaverga/OpenNGC"
+    },
+    {
+      "name": "de Vaucouleurs et al. (1991), RC3; sizes and V magnitudes of the showpiece spirals and the Messier galaxies",
+      "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+    },
+    {
+      "name": "WISE, GALEX and Spitzer images through CDS hips2fits; disk structure of the mapped galaxies",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits"
     },
     {
       "name": "GRAVITY Collaboration (2022); geometric distance to Sagittarius A*",
@@ -50,6 +58,6 @@
       "url": "https://arxiv.org/abs/astro-ph/0406350"
     }
   ],
-  "cutoffPolicy": "Selected galaxies within 13 million light-years, including the Local Group and neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus.",
-  "snapshot": "J2000 Galactic frame; values reviewed 2026-12-18."
+  "cutoffPolicy": "Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.",
+  "snapshot": "J2000 Galactic frame; values reviewed 2026-12-22."
 }

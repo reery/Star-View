@@ -1,102 +1,98 @@
 import { expect, test } from '@playwright/test'
-import { openViewer } from './support'
+import { openViewer, zoomViewer } from './support'
 import { solarSystemSky } from '../src/solar-system-sky'
 
-test('telescope gently animates the current observer center and reverses cleanly', async ({ page }, testInfo) => {
+test('scrolling zooms the observer view in and out, and the button eases back to 1×', async ({ page }, testInfo) => {
   await openViewer(page)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.locator('#observer-view').click()
   await page.locator('#observer-roll-counterclockwise').click()
   const scene = page.locator('#scene')
-  const telescope = page.getByRole('button', { name: 'Telescope zoom', exact: true })
+  const reset = page.locator('#observer-zoom-reset')
+  const zoom = async () => Number(await scene.getAttribute('data-observer-zoom'))
   const frame = () => scene.evaluate((node: HTMLElement) => ({
     direction: node.dataset.observerViewDirection,
     up: node.dataset.observerScreenUp,
     roll: node.dataset.observerRollDegrees,
   }))
+  await expect(reset).toBeDisabled()
   const before = await frame()
-  const beforeImage = await page.locator('#scene canvas').screenshot()
-  await telescope.evaluate((button: HTMLButtonElement) => {
-    const samples: number[] = []
-    Object.assign(window, { telescopeZoomSamples: samples })
+  await zoomViewer(page, 'in')
+  expect(await zoom()).toBeCloseTo(Math.exp(0.512), 5)
+  expect(await frame()).toEqual(before)
+  // Scrolling leaves the card open, so its button is at hand.
+  await expect(reset).toHaveAccessibleName('Reset zoom (1.7×)')
+  await page.locator('#observer-panel').screenshot({ path: testInfo.outputPath('observer-zoom.png') })
+  const samples = await reset.evaluate((button: HTMLButtonElement) => new Promise<number[]>((resolve) => {
+    const zooms: number[] = []
     button.click()
     const started = performance.now()
-    function sample() {
-      samples.push(Number(document.getElementById('scene')!.dataset.observerZoom ?? 1))
+    requestAnimationFrame(function sample() {
+      zooms.push(Number(document.getElementById('scene')!.dataset.observerZoom))
       if (performance.now() - started < 500) requestAnimationFrame(sample)
-    }
-    requestAnimationFrame(sample)
-  })
-  await expect(telescope).toHaveAttribute('aria-pressed', 'true')
-  await expect(scene).toHaveAttribute('data-observer-zoom', '1.6')
-  const samples = await page.evaluate(() => (window as unknown as { telescopeZoomSamples: number[] }).telescopeZoomSamples)
-  expect(samples.some((zoom) => zoom > 1 && zoom < 1.6)).toBe(true)
-  expect(await frame()).toEqual(before)
-  expect(await page.locator('#scene canvas').screenshot()).not.toEqual(beforeImage)
-  await page.locator('#observer-panel').screenshot({ path: testInfo.outputPath('observer-telescope.png') })
-
-  // Reversing midway starts from the current zoom instead of jumping.
-  await telescope.click()
-  await expect.poll(async () => Number(await scene.getAttribute('data-observer-zoom'))).toBeLessThan(1.6)
-  await telescope.click()
-  await expect(scene).toHaveAttribute('data-observer-zoom', '1.6')
-  await telescope.click()
+      else resolve(zooms)
+    })
+  }))
+  expect(samples.some((value) => value > 1 && value < 1.6)).toBe(true)
   await expect(scene).toHaveAttribute('data-observer-zoom', '1')
+  await expect(reset).toBeDisabled()
   expect(await frame()).toEqual(before)
 
-  await telescope.click()
-  await page.locator('#observer-view').click()
+  await zoomViewer(page, 'out', 9)
+  await expect(scene).toHaveAttribute('data-observer-zoom', '0.5')
+  await expect(reset).toBeEnabled()
+  await zoomViewer(page, 'in', 9)
+  await expect(scene).toHaveAttribute('data-observer-zoom', '10')
+  // Leaving observer view returns to 1×.
+  await page.locator('#observer-exit').click()
   await expect(scene).toHaveAttribute('data-observer-zoom', '1')
-  await expect(page.locator('#observer-panel')).toBeHidden()
   await page.locator('#observer-view').click()
-  await expect(telescope).toHaveAttribute('aria-pressed', 'false')
-  await expect(scene).toHaveAttribute('data-observer-zoom', '1')
+  await expect(reset).toBeDisabled()
 })
 
-test('telescope respects reduced motion and every observer control fits on screen', { tag: '@mobile' }, async ({ page }) => {
+test('zooming with two fingers keeps the observer card and its reset button on screen', { tag: '@mobile' }, async ({ page }) => {
   await openViewer(page)
   await page.locator('#observer-view').click()
-  const telescope = page.locator('#observer-telescope')
-  const leftRoll = page.locator('#observer-roll-counterclockwise')
-  for (const control of await page.locator('#observer-panel').locator('button:visible, select:visible').all()) {
+  const scene = page.locator('#scene')
+  const reset = page.locator('#observer-zoom-reset')
+  for (const control of await page.locator('#observer-panel').locator('button:visible').all()) {
     const bounds = (await control.boundingBox())!
     expect(bounds.x).toBeGreaterThanOrEqual(0)
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(page.viewportSize()!.width)
   }
-
-  const immediateZoom = await telescope.evaluate((button: HTMLButtonElement) => {
+  await zoomViewer(page, 'in')
+  expect(Number(await scene.getAttribute('data-observer-zoom'))).toBeGreaterThan(1.2)
+  await expect(reset).toBeVisible()
+  await page.locator('#observer-roll-counterclockwise').click()
+  await expect(scene).toHaveAttribute('data-observer-roll-degrees', '15')
+  expect(Number(await scene.getAttribute('data-observer-zoom'))).toBeGreaterThan(1.2)
+  // Reduced motion resets at once.
+  expect(await reset.evaluate((button: HTMLButtonElement) => {
     button.click()
     return document.getElementById('scene')!.dataset.observerZoom
-  })
-  expect(immediateZoom).toBe('1.6')
-  await expect(page.locator('#scene')).toHaveAttribute('data-observer-zoom', '1.6')
-  await expect(telescope).toHaveAttribute('aria-pressed', 'true')
-  await leftRoll.click()
-  await expect(page.locator('#scene')).toHaveAttribute('data-observer-roll-degrees', '15')
-  await expect(page.locator('#scene')).toHaveAttribute('data-observer-zoom', '1.6')
-  await page.locator('#observer-object').click()
-  await expect(telescope).toHaveAttribute('aria-pressed', 'true')
-  await telescope.click()
-  await expect(page.locator('#scene')).toHaveAttribute('data-observer-zoom', '1')
+  })).toBe('1')
+  await zoomViewer(page, 'out')
+  expect(Number(await scene.getAttribute('data-observer-zoom'))).toBeLessThan(0.9)
 })
 
-test('saved observer views restore telescope zoom', async ({ page }) => {
+test('saved observer views restore the zoom', async ({ page }) => {
   await openViewer(page)
   await page.locator('#observer-view').click()
-  await page.locator('#observer-telescope').click()
+  await zoomViewer(page, 'in')
+  const zoom = (await page.locator('#scene').getAttribute('data-observer-zoom'))!
   await page.getByRole('button', { name: 'Saved views', exact: true }).click()
-  await page.getByRole('searchbox', { name: 'View name' }).fill('Telescope view')
+  await page.getByRole('searchbox', { name: 'View name' }).fill('Zoomed view')
   await page.getByRole('button', { name: 'Save current view', exact: true }).click()
-  await expect(page.locator('#saved-views-status')).toHaveText('Saved “Telescope view”')
+  await expect(page.locator('#saved-views-status')).toHaveText('Saved “Zoomed view”')
   await page.reload()
   await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
   await expect(page.locator('#scene-status')).toBeHidden()
   await page.getByRole('button', { name: 'Saved views', exact: true }).click()
-  await page.getByRole('row', { name: 'Saved view Telescope view' }).click()
-  await page.getByRole('menuitem', { name: "Load 'Telescope view'" }).click()
-  await expect(page.locator('#saved-views-status')).toHaveText('Loaded “Telescope view”')
-  await expect(page.locator('#observer-telescope')).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('#scene')).toHaveAttribute('data-observer-zoom', '1.6')
+  await page.getByRole('row', { name: 'Saved view Zoomed view' }).click()
+  await page.getByRole('menuitem', { name: "Load 'Zoomed view'" }).click()
+  await expect(page.locator('#saved-views-status')).toHaveText('Loaded “Zoomed view”')
+  await expect(page.locator('#observer-zoom-reset')).toBeEnabled()
+  await expect(page.locator('#scene')).toHaveAttribute('data-observer-zoom', zoom)
 })
 
 test('the observer card closes to an indicator and exits observer view', async ({ page }) => {
@@ -123,20 +119,6 @@ test('the observer card closes to an indicator and exits observer view', async (
   await expect(page.locator('#scene')).toHaveAttribute('data-observer-view', 'false')
   await expect(card).toBeHidden()
   await expect(indicator).toBeHidden()
-})
-
-test('observatory zooms deeper than the telescope, and only one zoom applies', async ({ page }) => {
-  await openViewer(page)
-  await page.locator('#observer-view').click()
-  const scene = page.locator('#scene')
-  await page.locator('#observer-telescope').click()
-  await expect(scene).toHaveAttribute('data-observer-zoom', '1.6')
-  await page.locator('#observer-observatory').click()
-  await expect(scene).toHaveAttribute('data-observer-zoom', '4')
-  await expect(page.locator('#observer-telescope')).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.locator('#observer-observatory')).toHaveAttribute('aria-pressed', 'true')
-  await page.locator('#observer-observatory').click()
-  await expect(scene).toHaveAttribute('data-observer-zoom', '1')
 })
 
 test('standing on Earth turns the view around the zenith, so the cone rim stays level', async ({ page }) => {
@@ -284,11 +266,12 @@ test('naked-eye view applies a dark-sky filter, follows the zoom and restores th
   await page.mouse.move(700, 450)
   await page.locator('#observer-active').click()
 
-  await page.locator('#observer-telescope').click()
+  // Binoculars take over at 1.6×, a telescope at 4×.
+  await zoomViewer(page, 'in')
+  await expect(magnitude).toHaveValue('10')
+  await zoomViewer(page, 'in', 2)
   await expect(magnitude).toHaveValue('13')
-  await page.locator('#observer-observatory').click()
-  await expect(magnitude).toHaveValue('27')
-  await page.locator('#observer-observatory').click()
+  await page.locator('#observer-zoom-reset').click()
   await expect(magnitude).toHaveValue('6')
 
   await eye.click()
@@ -296,9 +279,9 @@ test('naked-eye view applies a dark-sky filter, follows the zoom and restores th
   await expect(magnitude).toHaveValue(before.magnitude)
   await expect(distance).toHaveText(before.distance!)
   // Without the naked-eye view, zoom leaves the filter alone.
-  await page.locator('#observer-telescope').click()
+  await zoomViewer(page, 'in')
   await expect(magnitude).toHaveValue(before.magnitude)
-  await page.locator('#observer-telescope').click()
+  await page.locator('#observer-zoom-reset').click()
 
   // Leaving the observer view ends the naked-eye view too.
   await eye.click()

@@ -1,4 +1,4 @@
-import { BackSide, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type Camera, type Object3D, type WebGLRenderer } from 'three'
+import { BackSide, ClampToEdgeWrapping, LinearFilter, LinearMipmapLinearFilter, Texture, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, RedFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type Camera, type Object3D, type WebGLRenderer } from 'three'
 import type { StarColorMode } from './astronomy'
 import { nebulaVolumeNoise, nebulaVolumeTextures, noiseTexture } from './nebula-layer'
 import type { GalaxyComponent } from './galaxy-layer'
@@ -33,6 +33,34 @@ export interface DiskAppearance {
   volume?: boolean
   /** A disk’s extent in shader units. Its functions supply gasAt and starsAt, whose sums along the ray the shader receives. */
   layers?: { radius: number; gas: number; stars: number; step: number }
+  /** Image of the disk's measured structure, bound to structureMap once the galaxy is first shown; a missing one is black. */
+  structureMap?: string
+}
+
+async function loadStructureMap(url: string): Promise<Texture> {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Could not load a galaxy map (${response.status}).`)
+  // Brightnesses are data, so no color profile may change them.
+  const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  // One channel takes a quarter of the memory.
+  const texture = new Texture(image)
+  texture.format = RedFormat
+  texture.flipY = false
+  texture.wrapS = texture.wrapT = ClampToEdgeWrapping
+  texture.magFilter = LinearFilter
+  texture.minFilter = LinearMipmapLinearFilter
+  // The decoded copy is as large as the texture.
+  texture.onUpdate = () => image.close()
+  texture.needsUpdate = true
+  return texture
+}
+
+/** A disk's structure map, held only while the galaxy is wide enough on screen to show it. */
+interface StructureMap {
+  readonly loaded: boolean
+  load(onLoad: () => void): void
+  /** Frees its graphics memory; it loads again when needed, usually from the browser's cache. */
+  release(): void
 }
 
 /** GLSL for the part of a ray inside a disk of this radius (kpc). */
@@ -180,8 +208,8 @@ export function acquireGalaxyNoise() {
 // starlight and emits in FIR.
 export function createGalaxyDisk(
   sky: [Vector3, Vector3, Vector3], diskToSky: Matrix4, mode: StarColorMode,
-  { sizePc, unitPc = 1000, profiles, shader, functions = '', uniforms: extra, volume = false, contents, linear = false, tone = '', layers }: DiskAppearance,
-): GalaxyComponent & { uniforms: Record<string, { value: unknown }>; tone: string; prepare?: ReturnType<NonNullable<DiskAppearance['contents']>>['prepare'] } {
+  { sizePc, unitPc = 1000, profiles, shader, functions = '', uniforms: extra, volume = false, contents, linear = false, tone = '', layers, structureMap }: DiskAppearance,
+): GalaxyComponent & { map?: StructureMap; uniforms: Record<string, { value: unknown }>; tone: string; prepare?: ReturnType<NonNullable<DiskAppearance['contents']>>['prepare'] } {
   const volumes = volume ? acquireGalaxyNoise() : undefined
   const uniforms = {
     ...extra,
@@ -251,9 +279,32 @@ ${linear ? '        gl_FragColor = vec4(light, transmission.g);' : `
   const mesh = new Mesh(new BoxGeometry(...sizePc), material)
   mesh.setRotationFromMatrix(new Matrix4().makeBasis(...sky).multiply(diskToSky))
   const inner = contents?.(uniforms)
+  const mapUniform = { value: null as Texture | null }
+  if (structureMap) Object.assign(uniforms, { structureMap: mapUniform })
+  let requested = false, disposed = false
   if (inner) mesh.add(inner.mesh)
   return {
     mesh, uniforms, tone, prepare: inner?.prepare,
+    ...(structureMap && {
+      map: {
+        get loaded() { return mapUniform.value !== null },
+        load(onLoad: () => void) {
+          if (requested) return
+          requested = true
+          loadStructureMap(structureMap).then((texture) => {
+            if (disposed) return texture.dispose()
+            mapUniform.value = texture
+            onLoad()
+          }, () => { requested = false })
+        },
+        release() {
+          if (!mapUniform.value) return
+          mapUniform.value.dispose()
+          mapUniform.value = null
+          requested = false
+        },
+      },
+    }),
     setVisible(shown) { mesh.visible = !!shown[0] },
     setColorMode(next) { uniforms.vivid.value = next === 'exaggerated' ? 1 : 0 },
     setOpacity(value) { uniforms.opacity.value = value },
@@ -270,6 +321,8 @@ ${linear ? '        gl_FragColor = vec4(light, transmission.g);' : `
       wavelengthBandColor(band, 1, uniforms.longColor.value).convertLinearToSRGB()
     },
     dispose() {
+      disposed = true
+      mapUniform.value?.dispose()
       inner?.dispose()
       mesh.geometry.dispose()
       material.dispose()

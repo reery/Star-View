@@ -34,7 +34,7 @@ describe('reviewed Regor component and orbital coverage', () => {
     expect(missingCatalogMeasurements(parent, wr)).toEqual([])
     const o = stars.find((star) => star.id === 'msc-08095-4720-ab')!
     expect(o).toMatchObject({ name: 'Regor Ab', spectral_type: 'O7.5III-V', mass_solar: 26.4, radius_solar: 13.5,
-      temperature_k: 35000, luminosity_solar: 250000, age_gyr: .0069, subtypes: [], apparent_mag: null, absolute_mag: null })
+      temperature_k: 35000, luminosity_solar: 250000, age_gyr: .0069, subtypes: ['Spectroscopic binary'], apparent_mag: null, absolute_mag: null })
     expect(temperatureCardAvailable(o)).toBe(true)
     expect(o.stellar_observations?.atmosphere_temperature).toBeUndefined()
     expect(stars.find((star) => star.name === 'Regor C')).toMatchObject({ spectral_type: 'B6V', apparent_mag: 7.29 })

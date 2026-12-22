@@ -69,11 +69,11 @@ def unretained(fields, previous, withheld):
 
 
 def field_value(record, field):
-    """A record field, a nested "<field>.<name>" value, or a "catalog_sources.<catalog>.<field>" value of that retained source record."""
+    """A record field, a nested "<field>.<name>" value, or a "catalog_sources.<catalog>.<field>" value, nested or not, of that retained source record."""
     if field.startswith("catalog_sources."):
         _, catalog, name = field.split(".", 2)
         sources = [source["record"] for source in record.get("catalog_sources", []) if source["catalog_id"] == catalog]
-        return sources[0].get(name) if sources else None
+        return field_value(sources[0], name) if sources else None
     for name in field.split("."):
         record = record.get(name) if isinstance(record, dict) else None
     return record

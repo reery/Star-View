@@ -74,7 +74,7 @@ describe('object catalog', () => {
       'epsilon-eridani', 'lacaille-9352', 'ross-128', 'ez-aquarii-a', 'ez-aquarii-b', 'ez-aquarii-c',
     ])
     expect(stars[0]).toMatchObject({ x_pc: 0, y_pc: 0, z_pc: 0, vx_kms: 0, epoch: 2000 })
-    expect(stars.find((star) => star.id === 'sirius-a')).toMatchObject({ temperature_k: 9845, mass_solar: 2.063, vx_kms: 14.960, vy_kms: 0.257, vz_kms: -11.344 })
+    expect(stars.find((star) => star.id === 'sirius-a')).toMatchObject({ temperature_k: 9845, mass_solar: 2.063, vx_kms: 14.917, vy_kms: 0.284, vz_kms: -11.285 })
     expect(stars.find((star) => star.id === 'wise-0855-0714')).toMatchObject({ vx_kms: null, vy_kms: null, vz_kms: null })
     expect(stars.filter((star) => star.type === 'star')).toHaveLength(18)
     expect(stars.filter((star) => star.type === 'white_dwarf')).toHaveLength(1)

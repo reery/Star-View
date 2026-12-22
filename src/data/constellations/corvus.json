@@ -245,7 +245,7 @@
         "mass_solar": null,
         "luminosity_solar": 5.1733646,
         "radius_solar": 1.5488166189124815,
-        "metallicity_dex": -0.5383,
+        "metallicity_dex": null,
         "age_gyr": 1.22,
         "absolute_mag": 2.9883,
         "epoch": 2000.0,
@@ -254,8 +254,8 @@
         "name": "Eta Crv",
         "constellation": "Corvus",
         "spectral_type": "F2V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 61174; Stellarium Crv). SIMBAD identity * eta Crv; SIMBAD compiled Johnson V=4.294; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for metallicity_dex, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2011A&A...530A.138C).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 61174; Stellarium Crv). SIMBAD identity * eta Crv; SIMBAD compiled Johnson V=4.294; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2011A&A...530A.138C).",
         "designations": [
           "HIP 61174"
         ],
@@ -673,7 +673,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

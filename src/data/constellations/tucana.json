@@ -80,7 +80,7 @@
         "mass_solar": null,
         "luminosity_solar": 50.21200367903142,
         "radius_solar": 1.963537,
-        "metallicity_dex": -0.1543,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 1.084969,
         "epoch": 2000.0,
@@ -89,8 +89,8 @@
         "name": "Beta1 Tuc",
         "constellation": "Tucana",
         "spectral_type": "B9.5Va",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 2484; Stellarium Tuc). SIMBAD identity * bet01 Tuc; SIMBAD compiled Johnson V=4.289; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 2484; Stellarium Tuc). SIMBAD identity * bet01 Tuc; SIMBAD compiled Johnson V=4.289; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "designations": [
           "HIP 2484"
         ],
@@ -917,7 +917,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

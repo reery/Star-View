@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+import re
 from pathlib import Path
 from typing import Iterator
 
@@ -132,6 +133,16 @@ FLAME_AGE_LIMIT_GYR = 13.5
 
 def flame_age_truncated(upper) -> bool:
     return upper is not None and upper >= FLAME_AGE_LIMIT_GYR
+
+
+def gsp_phot_metallicity_rejected(spectral_type) -> bool:
+    """GSP-Phot [M/H] is accurate enough to adopt only for K stars.
+
+    Against spectroscopy of the same catalog stars (2026-12-21) it runs a median 0.6 dex low for M and A stars, 0.4 for F
+    and 0.3 for G, and scatters by 1.2 dex for late B stars. Stars without a spectral class are nearly all M dwarfs by
+    colour. Callers still pass it to `flame_withheld`, which judges the FLAME fit by it.
+    """
+    return not re.match(r"(?:e?sd|[dkg])?K", (spectral_type or "").strip())
 
 
 def eligible_gaia_physical(record: NormalizedSourceRecord | None) -> dict[str, PhysicalObservation]:

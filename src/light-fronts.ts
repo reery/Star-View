@@ -1,13 +1,13 @@
-import { Clock, Crosshair, Focus, MousePointer2, Orbit, Sparkles, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
+import { Crosshair, Focus, MousePointer2, Orbit, Sparkles, ZoomOut } from 'lucide'
 import { Vector3 } from 'three'
-import { displayMotionForStar, formatDistance, galacticToWorld, LIGHT_YEARS_PER_PARSEC, type DistanceUnit } from './astronomy'
+import { formatDistance, galacticToWorld, LIGHT_YEARS_PER_PARSEC, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
 import { parallaxDistance } from './distance-comparison'
 import { note, player, readouts, slider } from './glossary-widget'
 import { loadStarDetails, starDetailsLoaded } from './selected-star-details'
-import { TILE_ICON_SIZE, tile, tileGrid, tileHeading } from './tool-tiles'
+import { tile, tileGrid, tileHeading, wordButton } from './tool-tiles'
 import type { StarViewer } from './viewer'
-import { motionTravelDistancePc } from './viewer-primitives'
+import { yearlyMotionPc } from './viewer-primitives'
 
 /** Supernovae whose light people saw arrive; their remnants in the nebula overlay give position and distance. */
 export const LIGHT_EVENTS = [
@@ -65,8 +65,8 @@ export function lightArrivalError(source: Place, sourceError: number, place: Pla
 
 const STILL_SUN = { id: 'sun', vx_kms: 0, vy_kms: 0, vz_kms: 0, raw_astrometry: null }
 /** Motion through the Galaxy in parsecs per year, as the map moves the object; objects of unknown motion rest. */
-function yearlyMotion(star: Parameters<typeof displayMotionForStar>[0]): Place {
-  const motion = displayMotionForStar(star, 'galactic')?.velocity.multiplyScalar(motionTravelDistancePc(1, 1))
+function yearlyMotion(star: Parameters<typeof yearlyMotionPc>[0]): Place {
+  const motion = yearlyMotionPc(star, 'galactic')
   // From world axes back to galactic ones.
   return motion ? { x_pc: motion.x, y_pc: -motion.z, z_pc: motion.y } : ORIGIN
 }
@@ -127,40 +127,29 @@ export function initializeLightFronts(container: HTMLElement, signal: AbortSigna
   for (const event of LIGHT_EVENTS) select.add(new Option(event.name, event.id))
   select.add(new Option('Light leaving Earth', EARTH))
   const imaginedOption = new Option('', SELECTION)
-  const iconButton = (symbol: IconNode, label: string, onClick: () => void) => {
-    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button', title: label })
-    button.setAttribute('aria-label', label)
-    button.append(createElement(symbol, TILE_ICON_SIZE))
-    button.addEventListener('click', onClick, { signal })
-    return button
-  }
-  // The tile's corner holds its buttons.
-  const corner = (heading: HTMLElement, ...buttons: HTMLElement[]) => {
-    const group = heading.appendChild(Object.assign(document.createElement('div'), { className: 'light-front-buttons' }))
-    group.append(...buttons)
-  }
-  const remnantButton = iconButton(MousePointer2, '', () => { if (remnant) host.select(remnant) })
-  const selectionButton = iconButton(Crosshair, 'Use current selection', () => {
+  const buttonRow = (host: HTMLElement, ...buttons: HTMLElement[]) =>
+    host.appendChild(Object.assign(document.createElement('div'), { className: 'tool-buttons' })).append(...buttons)
+  const remnantButton = wordButton(MousePointer2, 'Source', 'Select the remnant, or the star of an imagined supernova', signal, () => { if (remnant) host.select(remnant) })
+  const selectionButton = wordButton(Crosshair, 'Use selection', 'Imagine a supernova at the selected object', signal, () => {
     if (!selected || selected.id === 'sun') return
     imagined = selected
     imaginedOption.text = selected.name
     if (!imaginedOption.parentElement) select.add(imaginedOption)
     chooseEvent(SELECTION)
   })
-  corner(tileHeading(eventTile, Sparkles, Object.assign(document.createElement('label'), { htmlFor: select.id, textContent: 'Light from' })),
-    selectionButton, remnantButton, iconButton(Focus, 'Show the front on the map', frame))
-  eventTile.append(select)
+  tileHeading(eventTile, Sparkles, Object.assign(document.createElement('label'), { htmlFor: select.id, textContent: 'Light from' })).append(select)
+  buttonRow(eventTile, selectionButton, remnantButton, wordButton(Focus, 'Show front', 'Show the front on the map', signal, frame))
   const seen = note(eventTile, '')
   const leftEarthSlider = slider(eventTile, { label: 'Left Earth in', min: FIRST_EARTH_YEAR, max: Math.floor(today), step: 1, value: leftEarth,
     format: (value) => String(Math.round(value)), signal, onInput: (value) => { leftEarth = Math.round(value); applyEvent() } })
 
   const frontTile = tile(grid, 'orbit-tool-group')
-  const motionButton = iconButton(Orbit, 'Move the stars with the year', () => {
+  const motionButton = wordButton(Orbit, 'Stars move', 'Move the stars with the year', signal, () => {
     starsMove = !starsMove
     if (!starsMove) host.moveStars(null, false)
     applyEvent()
   })
-  const rangeButton = iconButton(ZoomOut, '', () => {
+  const rangeButton = wordButton(ZoomOut, '50,000 years', '', signal, () => {
     longRange = !longRange
     applyEvent()
     frame()
@@ -170,10 +159,9 @@ export function initializeLightFronts(container: HTMLElement, signal: AbortSigna
     rangeButton.title = eventId === SELECTION
       ? longRange ? 'Show the next 10,000 years' : 'Show the next 50,000 years'
       : longRange ? 'Show only the years around today' : 'Show the years from the start to 50,000 years ahead'
-    rangeButton.setAttribute('aria-label', rangeButton.title)
-    rangeButton.replaceChildren(createElement(longRange ? ZoomIn : ZoomOut, TILE_ICON_SIZE))
+    rangeButton.setAttribute('aria-pressed', String(longRange))
   }
-  corner(tileHeading(frontTile, Clock, Object.assign(document.createElement('h3'), { textContent: 'Light front' })), motionButton, rangeButton)
+  buttonRow(frontTile, motionButton, rangeButton)
   const timeline = frontTile.appendChild(Object.assign(document.createElement('div'), { className: 'orbit-tool-timeline' }))
   // The slider runs over a fraction of the event's span of years, which changes with the event.
   let first = 0
@@ -224,8 +212,6 @@ export function initializeLightFronts(container: HTMLElement, signal: AbortSigna
     direction = remnant ? galacticToWorld(sunThen).sub(galacticToWorld(remnant)).normalize() : new Vector3(0, 1, 0)
     seen.hidden = !event && !star
     remnantButton.hidden = !remnant
-    remnantButton.title = star ? 'Select the star' : 'Select the remnant'
-    remnantButton.setAttribute('aria-label', remnantButton.title)
     seen.textContent = event ? `Seen on Earth from ${event.seen}.` : star ? `Going off today, it would be seen on Earth in ${yearText(sunYear)}.` : ''
     leftEarthSlider.row.hidden = Boolean(event || star)
     select.value = eventId

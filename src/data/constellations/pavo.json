@@ -331,7 +331,7 @@
         "mass_solar": null,
         "luminosity_solar": 22.411901838695936,
         "radius_solar": 1.7378008287493754,
-        "metallicity_dex": -0.3366,
+        "metallicity_dex": null,
         "age_gyr": 0.292,
         "absolute_mag": 1.414674,
         "epoch": 2000.0,
@@ -340,8 +340,8 @@
         "name": "Epsilon Pav",
         "constellation": "Pavo",
         "spectral_type": "A0Va",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 98495; Stellarium Pav). SIMBAD identity * eps Pav; SIMBAD compiled Johnson V=3.94; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 98495; Stellarium Pav). SIMBAD identity * eps Pav; SIMBAD compiled Johnson V=3.94; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 98495"
         ],
@@ -1346,7 +1346,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

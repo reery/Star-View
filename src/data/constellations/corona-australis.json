@@ -245,7 +245,7 @@
         "mass_solar": 1.5931621,
         "luminosity_solar": 10.326506945601956,
         "radius_solar": 2.0997708,
-        "metallicity_dex": -0.1207,
+        "metallicity_dex": null,
         "age_gyr": 1.5645349,
         "absolute_mag": 2.364252,
         "epoch": 2000.0,
@@ -254,8 +254,8 @@
         "name": "Epsilon CrA",
         "constellation": "Corona Australis",
         "spectral_type": "F4VFe-0.8+",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 93174; Stellarium CrA). SIMBAD identity * eps CrA; SIMBAD compiled Johnson V=4.85; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, mass_solar, radius_solar, age_gyr.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 93174; Stellarium CrA). SIMBAD identity * eps CrA; SIMBAD compiled Johnson V=4.85; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for mass_solar, radius_solar, age_gyr.",
         "designations": [
           "HIP 93174"
         ],
@@ -877,7 +877,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

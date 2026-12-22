@@ -184,7 +184,7 @@
         "mass_solar": 5.089538,
         "luminosity_solar": 1376.4882609523997,
         "radius_solar": 6.9044595,
-        "metallicity_dex": 0.0009,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.102902,
         "epoch": 2000.0,
@@ -193,8 +193,8 @@
         "name": "Epsilon Vol",
         "constellation": "Volans",
         "spectral_type": "B5III",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 39794; Stellarium Vol). SIMBAD identity * eps Vol; SIMBAD compiled Johnson V=4.398; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, mass_solar, radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 39794; Stellarium Vol). SIMBAD identity * eps Vol; SIMBAD compiled Johnson V=4.398; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for mass_solar, radius_solar.",
         "designations": [
           "HIP 39794"
         ],
@@ -288,7 +288,7 @@
         "mass_solar": 2.0993698,
         "luminosity_solar": 29.033972,
         "radius_solar": 2.7775955,
-        "metallicity_dex": -0.2474,
+        "metallicity_dex": null,
         "age_gyr": 0.78015286,
         "absolute_mag": 1.067069,
         "epoch": 2000.0,
@@ -297,8 +297,8 @@
         "name": "Alpha Vol",
         "constellation": "Volans",
         "spectral_type": "kA3hA5mA5V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 44382; Stellarium Vol). SIMBAD identity * alf Vol; SIMBAD compiled Johnson V=3.99; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for metallicity_dex, mass_solar, luminosity_solar, radius_solar, age_gyr.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 44382; Stellarium Vol). SIMBAD identity * alf Vol; SIMBAD compiled Johnson V=3.99; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k; Gaia DR3 model values for mass_solar, luminosity_solar, radius_solar, age_gyr.",
         "designations": [
           "HIP 44382"
         ],
@@ -821,7 +821,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

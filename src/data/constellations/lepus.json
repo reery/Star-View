@@ -74,7 +74,7 @@
         "mass_solar": null,
         "luminosity_solar": 87.32466346923493,
         "radius_solar": 2.255378,
-        "metallicity_dex": -0.7264,
+        "metallicity_dex": null,
         "age_gyr": 0.114,
         "absolute_mag": 0.199563,
         "epoch": 2000.0,
@@ -83,8 +83,8 @@
         "name": "Iota Lep",
         "constellation": "Lepus",
         "spectral_type": "B7.5Vn",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 24244; Stellarium Lep). SIMBAD identity * iot Lep; SIMBAD compiled Johnson V=4.45; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 24244; Stellarium Lep). SIMBAD identity * iot Lep; SIMBAD compiled Johnson V=4.45; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 24244"
         ],
@@ -496,7 +496,7 @@
         "mass_solar": null,
         "luminosity_solar": 14.713080771328391,
         "radius_solar": 1.6595869074375607,
-        "metallicity_dex": -0.7842,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 1.78059,
         "epoch": 2000.0,
@@ -505,8 +505,8 @@
         "name": "Zeta Lep",
         "constellation": "Lepus",
         "spectral_type": "A2IV-V(n)",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 27288; Stellarium Lep). SIMBAD identity * zet Lep; SIMBAD compiled Johnson V=3.525; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex. Parallax: reviewed Gaia DR4 value, replacing 44.794 mas; distance-dependent values scaled with it.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 27288; Stellarium Lep). SIMBAD identity * zet Lep; SIMBAD compiled Johnson V=3.525; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Parallax: reviewed Gaia DR4 value, replacing 44.794 mas; distance-dependent values scaled with it.",
         "designations": [
           "HIP 27288"
         ],
@@ -1158,7 +1158,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

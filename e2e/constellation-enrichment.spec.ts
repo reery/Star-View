@@ -29,7 +29,7 @@ test('reviewed constellation components expose updated masses and primary-source
     await expect(page.locator('#mass')).toHaveText(companionMass)
     await page.locator('#object-info-toggle').click()
     await expect(page.locator('#object-info')).toContainText(text)
-    await expect(page.locator('#object-info > p strong a')).toHaveAttribute('href', new RegExp(source))
+    await expect(page.locator('#object-info > p > .planet-info-source')).toHaveAttribute('href', new RegExp(source))
   }
   expect(errors).toEqual([])
 })

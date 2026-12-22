@@ -129,7 +129,7 @@
         "mass_solar": null,
         "luminosity_solar": 58.11151035390524,
         "radius_solar": 2.2387211385683394,
-        "metallicity_dex": 0.7472,
+        "metallicity_dex": null,
         "age_gyr": 0.195,
         "absolute_mag": 0.477488,
         "epoch": 2000.0,
@@ -138,8 +138,8 @@
         "name": "Lambda Aql",
         "constellation": "Aquila",
         "spectral_type": "B8.5V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 93805; Stellarium Aql). SIMBAD identity * lam Aql; SIMBAD compiled Johnson V=3.43; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 93805; Stellarium Aql). SIMBAD identity * lam Aql; SIMBAD compiled Johnson V=3.43; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 93805"
         ],
@@ -1308,7 +1308,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

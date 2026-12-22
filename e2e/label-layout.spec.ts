@@ -312,7 +312,7 @@ test('centers the distance label on the midpoint of the Sun line', async ({ page
   expect(await labelOffset(), 'distance label center to line midpoint').toBeLessThan(1)
 })
 
-test('depth-tests the midpoint distance label against either endpoint star', { tag: '@mobile' }, async ({ page }, testInfo) => {
+test('leaves out the distance label where it would cover the path’s ends', { tag: '@mobile' }, async ({ page }, testInfo) => {
   // Halos are drawn only by Exaggerated stars; the default Realistic style has none.
   await page.addInitScript(() => localStorage.setItem('star-view-star-style', 'exaggerated'))
   await openViewer(page)
@@ -327,7 +327,7 @@ test('depth-tests the midpoint distance label against either endpoint star', { t
   const side = new Vector3().crossVectors(new Vector3(0, 1, 0), direction).normalize()
   const viewport = (await page.locator('#scene canvas').boundingBox())!
   const focalLength = viewport.height / (2 * Math.tan(22 * Math.PI / 180))
-  // Keep both cores inside the label, but separated enough to sample independently.
+  // Seen almost end on, both cores would lie under the label, but far enough apart to sample independently.
   const sideOffset = 24 * 36 / (focalLength * sun.distanceTo(sirius))
   const views = [-1, 1].map((sign) => ({
     name: sign < 0 ? 'Sun foreground' : 'Sirius foreground',
@@ -359,14 +359,10 @@ test('depth-tests the midpoint distance label against either endpoint star', { t
       const point = document.querySelector<HTMLElement>(`[data-star-id="${id}"]`)!.getBoundingClientRect()
       return [id, { x: point.left, y: point.top }]
     })))
-    const label = (await page.locator('.distance-label').boundingBox())!
+    await expect(page.locator('.distance-label')).toBeHidden()
     const png = PNG.sync.read(await page.screenshot({ scale: 'css', path: testInfo.outputPath(`${view.name}.png`) }))
     const blueAtCore = (id: string) => {
       const point = positions[id]!
-      expect(point.x).toBeGreaterThan(label.x)
-      expect(point.x).toBeLessThan(label.x + label.width)
-      expect(point.y).toBeGreaterThan(label.y)
-      expect(point.y).toBeLessThan(label.y + label.height)
       let blue = 0
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const offset = ((Math.round(point.y) + dy) * png.width + Math.round(point.x) + dx) * 4
@@ -374,9 +370,6 @@ test('depth-tests the midpoint distance label against either endpoint star', { t
       }
       return blue
     }
-    const near = view.name === 'Sun foreground' ? 'sun' : 'sirius-a'
-    const far = near === 'sun' ? 'sirius-a' : 'sun'
-    expect(blueAtCore(near), `${near} shines in front of the label`).toBeGreaterThan(230)
-    expect(blueAtCore(far), `${far} is covered by the label`).toBeLessThan(210)
+    for (const id of ['sun', 'sirius-a']) expect(blueAtCore(id), `${id} is not covered`).toBeGreaterThan(210)
   }
 })

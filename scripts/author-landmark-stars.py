@@ -12,7 +12,7 @@ from astropy import units
 from astropy.coordinates import SkyCoord
 from catalog_sources import gaia_dr4
 from catalog_sources.classification import contradicted_dwarf_class
-from catalog_sources.adapters import flame_age_truncated
+from catalog_sources.adapters import flame_age_truncated, gsp_phot_metallicity_rejected
 from catalog_sources.enrichment import contradicts_class, enrich_from_frozen, enrichment_sources, flame_withheld, manifest_sha256, normalized_id, retired_gaia_values, reviewed_physical, select_spectroscopy, spectroscopy_index
 from catalog_sources.shared_objects import adopt_shared_objects, reviewed_objects
 from catalog_sources.overlay_companions import expand_overlay
@@ -610,6 +610,9 @@ def enrich_physical(row, source, distance):
             del gaia_values[field]
             status = "superseded-by-spectroscopy" if field in superseded else "withheld-gaia-metallicity"
             observations.extend({**observation, "status": status} for observation in gaia_observations if observation["field"] == field)
+    if "metallicity_dex" in gaia_values and gsp_phot_metallicity_rejected(source["sp_type"]):
+        del gaia_values["metallicity_dex"]
+        observations.extend({**observation, "status": "rejected-gsp-phot-metallicity"} for observation in gaia_observations if observation["field"] == "metallicity_dex")
     # A reviewed retirement removes a wrong Gaia value (Lambda Mus's GSP-Phot [M/H] of -2.23).
     for field in [field for field, value in gaia_values.items() if (row["id"], field, float(value)) in retired_gaia_values()]:
         del gaia_values[field]
@@ -846,6 +849,10 @@ def western_catalog():
     bright_added, bright_filled = [], {}
     with (BRIGHT_ARCHIVE / "stars.csv").open(newline="") as handle:
         bright_rows = list(csv.DictReader(handle))
+    # Nor may the frozen archive bring back a rejected GSP-Phot [M/H] (Capella H).
+    for source in bright_rows:
+        if source["metallicity_kind"] == "[M/H]" and gsp_phot_metallicity_rejected(source["spectral_type"]):
+            source["metallicity_dex"] = source["metallicity_kind"] = ""
     provenance["sun"]["brightStar"] = bright_provenance["objects"]["sun"]
     for source in bright_rows:
         if source["id"] == "sun":

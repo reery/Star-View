@@ -172,7 +172,7 @@
         "mass_solar": null,
         "luminosity_solar": 179.85934797184208,
         "radius_solar": 6.124758,
-        "metallicity_dex": 0.1306,
+        "metallicity_dex": null,
         "age_gyr": 0.25093675,
         "absolute_mag": -0.932033,
         "epoch": 2000.0,
@@ -181,8 +181,8 @@
         "name": "Zeta UMi",
         "constellation": "Ursa Minor",
         "spectral_type": "A3Vn",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 77055; Stellarium UMi). SIMBAD identity * zet UMi; SIMBAD compiled Johnson V=4.274; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, mass_solar, radius_solar, age_gyr.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 77055; Stellarium UMi). SIMBAD identity * zet UMi; SIMBAD compiled Johnson V=4.274; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for mass_solar, radius_solar, age_gyr.",
         "designations": [
           "HIP 77055"
         ],
@@ -331,7 +331,7 @@
         "mass_solar": null,
         "luminosity_solar": 46.02110303559918,
         "radius_solar": 2.6915348039269156,
-        "metallicity_dex": -0.6718,
+        "metallicity_dex": null,
         "age_gyr": 0.366,
         "absolute_mag": 0.599161,
         "epoch": 2000.0,
@@ -340,8 +340,8 @@
         "name": "Yildun",
         "constellation": "Ursa Minor",
         "spectral_type": "A1Van",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 85822; Stellarium UMi). SIMBAD identity * del UMi; SIMBAD compiled Johnson V=4.336; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 85822; Stellarium UMi). SIMBAD identity * del UMi; SIMBAD compiled Johnson V=4.336; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 85822"
         ],
@@ -2436,7 +2436,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

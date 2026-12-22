@@ -1,0 +1,4 @@
+-- Retrieved 2026-12-22 from https://gea.esac.esa.int/tap-server/tap/sync, CSV, in batches of 1500 IDs. Rows: catalog-work/downloads/gaia-dr4-refresh/nss.csv
+SELECT 'nss_acceleration_astro' AS nss_table, source_id, solution_type, parallax, parallax_error, significance, flags FROM gaiadr4.nss_acceleration_astro WHERE source_id IN ({ids});
+SELECT 'nss_multiple_orbits' AS nss_table, source_id, solution_type, parallax, parallax_error, significance, flags FROM gaiadr4.nss_multiple_orbits WHERE source_id IN ({ids});
+SELECT 'nss_two_body_orbit' AS nss_table, source_id, solution_type, parallax, parallax_error, significance, flags FROM gaiadr4.nss_two_body_orbit WHERE source_id IN ({ids})

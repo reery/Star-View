@@ -25,7 +25,7 @@
         "mass_solar": null,
         "luminosity_solar": 12.607663,
         "radius_solar": 1.9498445997580451,
-        "metallicity_dex": -0.0278,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 1.937209,
         "epoch": 2000.0,
@@ -34,8 +34,8 @@
         "name": "Gamma Equ",
         "constellation": "Equuleus",
         "spectral_type": "A9VpSrCrEu",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 104521; Stellarium Equ). SIMBAD identity * gam Equ; SIMBAD compiled Johnson V=4.68; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for metallicity_dex, luminosity_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 104521; Stellarium Equ). SIMBAD identity * gam Equ; SIMBAD compiled Johnson V=4.68; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for luminosity_solar.",
         "designations": [
           "HIP 104521"
         ],
@@ -178,7 +178,7 @@
         "mass_solar": null,
         "luminosity_solar": 60.74644819151635,
         "radius_solar": 3.917938,
-        "metallicity_dex": -0.225,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 0.193366,
         "epoch": 2000.0,
@@ -187,8 +187,8 @@
         "name": "Beta Equ",
         "constellation": "Equuleus",
         "spectral_type": "A3V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 105570; Stellarium Equ). SIMBAD identity * bet Equ; SIMBAD compiled Johnson V=5.148; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 105570; Stellarium Equ). SIMBAD identity * bet Equ; SIMBAD compiled Johnson V=5.148; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "designations": [
           "HIP 105570"
         ],
@@ -493,7 +493,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -2,7 +2,7 @@ import {
   Box3, BufferGeometry, CanvasTexture, Color, DynamicDrawUsage, Float32BufferAttribute,
   Group, Line, LineBasicMaterial, LineDashedMaterial,
   LineSegments, Matrix4, Object3D, PerspectiveCamera, Points, PointsMaterial, Scene,
-  Quaternion, Ray, Sphere, SRGBColorSpace, Vector3, Vector4, WebGLRenderer,
+  Quaternion, Ray, Sphere, SRGBColorSpace, TOUCH, Vector3, Vector4, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { clusterExtentPc, clusterHasCatalogMembers, dustGeometry, isCompactObject, type Star } from './catalog-model'
@@ -27,7 +27,7 @@ import type { SkyHours } from './constellation-visibility'
 import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, isDimStar, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode, type VisibilityTier } from './astronomy'
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
-import { centeredForegroundLabelBounds, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
+import { centeredForegroundLabelBounds, pathClearsLabel, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
 import { ORION_ID } from './orion-nebula'
 import { FLAME_ID, flameCenter } from './flame-nebula'
 import { createNebulaLayer, nebulaBasis, nebulaMaskHitTest } from './nebula-layer'
@@ -45,7 +45,7 @@ import { shownInBand, wavelengthAbsoluteMagnitude, wavelengthStarColor, type Wav
 import {
   GUIDE_DASH_PX, GUIDE_GAP_PX,
   MOTION_ARROW_TAIL_OFFSET_PX,
-  CONTEXT_MENU_HOLD_MS, GALAXY_RING_PX, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
+  CONTEXT_MENU_HOLD_MS, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
   focusProgress, mapLabelRankComparator,
   guideDashScale, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
   projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto,
@@ -78,9 +78,8 @@ export interface StarViewer {
   setObserverView(enabled: boolean, anchorId?: string, rollRadians?: number, animate?: boolean): boolean
   /** Tilts the axis that drags turn the sky around, in steps around the view direction; center restores galactic north or the zenith. */
   rollObserverView(direction: 'counterclockwise' | 'center' | 'clockwise'): void
-  setObserverZoom(zoom: ObserverZoom | null, animate?: boolean): void
-  /** Turns observer view to a world direction with this direction up, magnified by any factor. */
-  /** Turns the observer view to a direction; a null `up` keeps the current one, such as Earth's level horizon. */
+  setObserverZoom(zoom: number, animate?: boolean): void
+  /** Turns the observer view to a direction, magnified by any factor; a null `up` keeps the current one, such as Earth's level horizon. */
   faceObserver(direction: Vector3, up: Vector3 | null, magnification: number): void
   /** Moves the observer this far from the observed-from object, keeping the direction of view: near stars shift against far ones. */
   stepObserver(offset: Vector3): void
@@ -209,8 +208,8 @@ export interface ViewerViewState {
   target: readonly [number, number, number]
   home: boolean
   observerRollRadians: number
-  /** Observer view magnification; null or absent is the eye's own. */
-  observerZoom?: ObserverZoom | null
+  /** Observer view magnification, 1 being the eye's own. Views saved before free zoom name a step, or null for the eye. */
+  observerZoom?: number | ObserverZoom | null
   /** Views saved before the binoculars step mark its 1.6× and the telescope's 4× with these. */
   observerTelescope?: boolean
   observerObservatory?: boolean
@@ -218,12 +217,16 @@ export interface ViewerViewState {
 
 /** The camera's vertical field of view at 1×. */
 export const CAMERA_FOV_DEG = 44
-/** Observer view magnifications beyond the eye's 1×. */
+/** Observer view magnifications from which binoculars, a telescope and an observatory take over from the eye. */
 export const OBSERVER_ZOOMS = { binoculars: 1.6, telescope: 4, observatory: 10 } as const
 export type ObserverZoom = keyof typeof OBSERVER_ZOOMS
-/** A view's zoom, including the flags of views saved before the binoculars step. */
-export const observerZoomOf = (state?: ViewerViewState | null): ObserverZoom | null =>
-  state?.observerZoom ?? (state?.observerObservatory ? 'telescope' : state?.observerTelescope ? 'binoculars' : null)
+/** How far observer view zooms out and in. */
+export const OBSERVER_ZOOM_RANGE = { min: 0.5, max: OBSERVER_ZOOMS.observatory } as const
+/** A view's magnification, including the steps and flags of views saved before free zoom. */
+export function observerZoomOf(state?: Pick<ViewerViewState, 'observerZoom' | 'observerTelescope' | 'observerObservatory'> | null): number {
+  const zoom = state?.observerZoom ?? (state?.observerObservatory ? 'telescope' : state?.observerTelescope ? 'binoculars' : 1)
+  return typeof zoom === 'string' ? OBSERVER_ZOOMS[zoom] : zoom
+}
 export const LABEL_STYLES = ['basic', 'futuristic'] as const
 export type LabelStyle = typeof LABEL_STYLES[number]
 /** Galactic north up (null), or the zenith of a latitude across its local solar hours. */
@@ -236,6 +239,8 @@ interface ViewerOptions {
   onSolarSystemBody?(id: string): void
   /** A constellation's name was clicked in the sky. */
   onConstellation?(name: string): void
+  /** Scrolling or a two-finger pinch zoomed the observer view. */
+  onObserverZoom?(pinched: boolean): void
   onHover?(id: string | null): void
   /** A right-click or touch hold on an object; held is the pointer still pressed, which stops orbiting the view when this returns true. */
   onContextMenu?(id: string, x: number, y: number, held: PointerEvent | null): boolean
@@ -278,7 +283,6 @@ export interface MotionArrowSnapshot {
   tailY: number
   tipX: number
   tipY: number
-  bounds: LabelRect
 }
 
 interface MapLabel {
@@ -500,8 +504,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const isGalaxy = Uint8Array.from(stars, (star) => star.galaxy ? 1 : 0)
   const galaxyIndices = stars.flatMap((star, index) => star.galaxy ? [index] : [])
   const galaxyPickRadii = galaxyIndices.map((index) => stars[index]!.galaxy!.model_radius_pc)
-  const milkyWayIndex = stars.findIndex((star) => star.id === 'milky-way')
-  const galaxyRadius = (index: number) => stars[index]!.galaxy!.model_radius_pc
   const starBounds = new Box3().setFromPoints(pickable.filter((_, index) => !isGalaxy[index]).map((star) => star.position))
   stars.forEach((star) => expandBoxByExtent(starBounds, star))
   const catalogSphere = starBounds.getBoundingSphere(new Sphere())
@@ -685,7 +687,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }))
   rings.frustumCulled = false
   rings.renderOrder = 4
-  rings.visible = galaxyIndices.length > 0
+  rings.visible = false
   scene.add(rings)
 
   const nebulaIndices = stars.flatMap((star, index) => star.nebula ? [index] : [])
@@ -922,6 +924,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const guides = new Group()
   mapGuides.add(guides)
   const distanceLabel = createDepthLabel()
+  let measurementClear = false
   mapGuides.add(distanceLabel.mesh)
   const guideDashStart = new Vector3()
   const guideDashEnd = new Vector3()
@@ -1003,7 +1006,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const OBSERVER_ROLL_STEP = Math.PI / 12
   const OBSERVER_POLE_MARGIN = 0.05
   const OBSERVER_ZOOM_DURATION_MS = 360
-  let observerZoom: ObserverZoom | null = null
+  /** A 100 px wheel notch zooms by about 10%. */
+  const OBSERVER_ZOOM_PER_PIXEL = 0.001
+  /** The magnification observer view holds or is easing to. */
+  let observerZoom = 1
   /** How far the observer has stepped away from the observed-from object. */
   const observerStep = new Vector3()
   const observerPosition = new Vector3()
@@ -1119,13 +1125,17 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const otherStarLabels: MapLabel[] = []
   const orderedLabels: MapLabel[] = []
   const selectedLabelObstacles: LabelRect[] = []
-  let yearlyMotionDistances = motions.map((motion) => motion ? motionTravelDistancePc(motion.velocity.length(), 1) : 0)
   const parsecsPerKmsYear = motionTravelDistancePc(1, 1)
-  let yearlyMotionVectors = motions.map((motion) => motion ? motion.velocity.clone().multiplyScalar(parsecsPerKmsYear) : null)
+  let yearlyMotionVectors: Array<Vector3 | null>
+  let yearlyMotionDistances: number[]
+  function updateYearlyMotions(): void {
+    yearlyMotionVectors = motions.map((motion) => motion ? motion.velocity.clone().multiplyScalar(parsecsPerKmsYear) : null)
+    yearlyMotionDistances = yearlyMotionVectors.map((motion) => motion?.length() ?? 0)
+  }
+  updateYearlyMotions()
   const arrowScratch: MotionArrowGeometry = { tailX: 0, tailY: 0, tipX: 0, tipY: 0, left: 0, top: 0, right: 0, bottom: 0 }
   const arrowObstacleScratch: MotionArrowGeometry = { ...arrowScratch }
   const arrowStarIndices = new Int32Array(arrowCapacity)
-  const arrowBounds = Array.from({ length: arrowCapacity }, () => ({ left: 0, top: 0, right: 0, bottom: 0 }))
   // Motion arrows block every name, however bright.
   const arrowObstacles = Array.from({ length: arrowCapacity }, () => ({ depth: 0, magnitude: -Infinity, bounds: { left: 0, top: 0, right: 0, bottom: 0 } }))
   let arrowCount = 0
@@ -1254,6 +1264,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
       controls.enablePan = false
       controls.enableZoom = false
+      // Two fingers turn the sky by their midpoint while their spread zooms it.
+      controls.touches.TWO = TOUCH.DOLLY_ROTATE
       // A tolerance band: rounding keeps the computed radius off an exact clamp, which OrbitControls
       // would report as a zoom on every update, so the view never idles.
       controls.minDistance = OBSERVER_ORBIT_RADIUS_PC * 0.5
@@ -1266,6 +1278,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (!savedOrbitSettings) return
     controls.enablePan = savedOrbitSettings.enablePan
     controls.enableZoom = savedOrbitSettings.enableZoom
+    controls.touches.TWO = TOUCH.DOLLY_PAN
     controls.minDistance = savedOrbitSettings.minDistance
     controls.maxDistance = savedOrbitSettings.maxDistance
     controls.minPolarAngle = savedOrbitSettings.minPolarAngle
@@ -2045,24 +2058,18 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   function updateRingsShown(): void {
-    // Galaxies too narrow to see are ringed from outside the Milky Way.
-    rings.visible = galaxyIndices.length > 0 || faintHighlight || (objectHighlight && objectPredicate !== null) || ringPredicate !== null
+    rings.visible = faintHighlight || (objectHighlight && objectPredicate !== null) || ringPredicate !== null
   }
 
-  /** Rings the drawn objects the predicate keeps, the faint ones, a top list's, galaxies narrower than their full model or any of these, skipping the selection's own ring and every shown futuristic name. */
+  /** Rings the drawn objects the predicate keeps, the faint ones, a top list's or any of these, skipping the selection's own ring and every shown futuristic name. */
   function updateRings(): void {
     const observerIndex = hiddenObserverIndex()
     const predicateRings = objectHighlight && objectPredicate !== null
-    const devicePixelsPerRadian = pixelsPerUnitAtUnitDepth(renderHeight) * renderer.getPixelRatio()
-    // Galaxies are ringed only from outside the Milky Way; within it they would crowd the night sky.
-    const ringGalaxies = milkyWayIndex < 0 || camera.position.distanceTo(pickable[milkyWayIndex]!.position) > galaxyRadius(milkyWayIndex)
     for (let index = 0; index < stars.length; index++) {
       // The origin stays drawn even where the predicate rejects it.
       const ringed = predicateRings && (index !== referenceIndex || objectPredicate!(stars[index]!, 0))
         || faintHighlight && isFaintPoint[index] === 1 && coreEnabled[index] === 1
         || ringPredicate !== null && ringPredicate(stars[index]!)
-        || ringGalaxies && isGalaxy[index] === 1 && 2 * galaxyRadius(index) * devicePixelsPerRadian
-          < GALAXY_RING_PX * camera.position.distanceTo(pickable[index]!.position)
       nextRingEnabled[index] = ringed && componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex && index !== selectedIndex ? 1 : 0
     }
     if (futuristicLabels) {
@@ -2176,11 +2183,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       colors[slot * 4 + 2] = color.b
       colors[slot * 4 + 3] = index === selectedIndex ? 1 : 0.5
       arrowStarIndices[slot] = index
-      const renderedBounds = arrowBounds[slot]!
-      renderedBounds.left = arrow.left
-      renderedBounds.top = arrow.top
-      renderedBounds.right = arrow.right
-      renderedBounds.bottom = arrow.bottom
       // Long physical vectors may cross most of the map. Preserve the former
       // speed-scaled and foreshortened label-clearance reach so their bounding
       // boxes do not hide names far from the star or flood the spatial grid.
@@ -2237,7 +2239,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
           tailY,
           tipX: tailX + directionX * length,
           tipY: tailY + directionY * length,
-          bounds: { ...arrowBounds[slot]! },
         }
       })
     },
@@ -2373,7 +2374,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const measurementDepth = measurementVisible
       ? 2 / (1 / measurementStart.depth + 1 / measurementEnd!.depth) : 0
     distanceLabel.mesh.visible = false
-    const measurementPlacement = measurementVisible && selectionDistanceLabel ? centeredForegroundLabelBounds(
+    measurementClear = measurementVisible && !!selectionDistanceLabel && pathClearsLabel(
+      measurementEnd!.x - measurementStart.x, measurementEnd!.y - measurementStart.y, selectionDistanceLabel.width, selectionDistanceLabel.height, measurementClear,
+    )
+    const measurementPlacement = measurementClear && selectionDistanceLabel ? centeredForegroundLabelBounds(
       { x: measurementCenterX, y: measurementCenterY }, selectionDistanceLabel.width, selectionDistanceLabel.height, viewport,
     ) : null
     selectedLabelObstacles.length = 0
@@ -2703,7 +2707,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     observerViewEnabled = enabled
     observerStep.set(0, 0, 0)
     if (!enabled) {
-      observerZoom = null
+      observerZoom = 1
       observerZoomTransition = null
       applyObserverZoom(1)
       updateNebulaExposure()
@@ -2777,8 +2781,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     camera.updateProjectionMatrix()
     // Drags turn by a fixed angle per pixel; magnifying would sweep the sky past faster by the same factor.
     controls.rotateSpeed = ROTATE_SPEED / zoom
-    starZoomGain.value = zoom * zoom
-    milkyWay.setMagnification(zoom)
+    // Magnifying gathers more light, but a wider view leaves the eye its own.
+    const gathered = Math.max(1, zoom)
+    starZoomGain.value = gathered * gathered
+    milkyWay.setMagnification(gathered)
     setData(container, 'observerZoom', String(zoom))
     invalidateProjection()
     ordinaryLayoutDirty = true
@@ -2839,9 +2845,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
 
-  /** High brightness lifts nebulae two exposure steps, a telescope or observatory one more; the band boost sets a minimum. */
+  /** High brightness lifts nebulae two exposure steps, magnifying from binoculars up one more; the band boost sets a minimum. */
   function updateNebulaExposure(): void {
-    nebulaLayer?.setExposureLift((starBrightness === 'high' ? 2 : 0) + (observerZoom ? 1 : 0))
+    nebulaLayer?.setExposureLift((starBrightness === 'high' ? 2 : 0) + (observerZoom >= OBSERVER_ZOOMS.binoculars ? 1 : 0))
     nebulaLayer?.setMinimumExposure(wavelengthBoost && wavelengthBand !== 'visible' ? BAND_BOOST_NEBULA_EXPOSURE : 0)
   }
 
@@ -2876,7 +2882,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     starZoomGain.value = gain
     starViewDistance.value = viewDistance
     starFade.value = fade
-    milkyWay.setMagnification(zoom)
+    milkyWay.setMagnification(Math.max(1, zoom))
     milkyWay.setSunDistance(position.distanceTo(pickable[sunIndex]!.position))
     milkyWay.update(camera)
     return { image, middle, focal }
@@ -2908,14 +2914,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return { x: (1 + overlayPoint.x) * renderWidth / 2, y: (1 - overlayPoint.y) * renderHeight / 2 }
   }
 
-  function setObserverZoom(zoom: ObserverZoom | null, animate = true): void {
-    observerZoom = observerViewEnabled ? zoom : null
+  function setObserverZoom(zoom: number, animate = true): void {
+    observerZoom = observerViewEnabled ? clamp(zoom, OBSERVER_ZOOM_RANGE.min, OBSERVER_ZOOM_RANGE.max) : 1
     updateNebulaExposure()
-    const to = observerZoom ? OBSERVER_ZOOMS[observerZoom] : 1
     observerZoomTransition = null
-    if (animate && !reducedMotion.matches && camera.zoom !== to) {
-      observerZoomTransition = { from: camera.zoom, to, started: performance.now() }
-    } else applyObserverZoom(to)
+    if (animate && !reducedMotion.matches && camera.zoom !== observerZoom) {
+      observerZoomTransition = { from: camera.zoom, to: observerZoom, started: performance.now() }
+    } else applyObserverZoom(observerZoom)
     requestRender()
   }
 
@@ -2976,7 +2981,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     renderer.setSize(width, height)
     nebulaLayer?.setViewportHeight(height * pixelRatio)
     clusterLayer?.setViewportHeight(height * pixelRatio)
-    milkyWay.setViewportHeight(height * pixelRatio)
+    milkyWay.setViewportHeight(height * pixelRatio, pixelRatio)
     molecularCloudLayer?.setViewportHeight(height * pixelRatio)
     faintClouds.setViewportHeight(height * pixelRatio)
     gridOpacity.value = gridOpacityForDisplay(displayPixelRatio)
@@ -3115,6 +3120,32 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (picked || !bubbleLayer) return picked
     return bubbleLayer.pick(bubblePickRay.set(camera.position, aim()), bubbleIndices.map((index) => shownOnMap(index, observerIndex)))
   }
+  /** Scales the observer view's zoom by scrolling or pinching, from wherever an easing zoom has got to. */
+  function scaleObserverZoom(factor: number, pinched: boolean): void {
+    setObserverZoom(camera.zoom * factor, false)
+    options.onObserverZoom?.(pinched)
+  }
+  canvas.addEventListener('wheel', (event) => {
+    if (!observerViewEnabled || !controls.enabled) return
+    event.preventDefault()
+    // Lines and pages count as pixels like in OrbitControls; a trackpad pinch arrives as small steps with ctrlKey.
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1) * (event.ctrlKey ? 10 : 1)
+    if (pixels) scaleObserverZoom(Math.exp(-pixels * OBSERVER_ZOOM_PER_PIXEL), false)
+  }, { passive: false, signal: events.signal })
+  const touches = new Map<number, PointerEvent>()
+  const touchSpread = () => {
+    const [first, second] = [...touches.values()]
+    return Math.hypot(first!.clientX - second!.clientX, first!.clientY - second!.clientY)
+  }
+  /** Follows the fingers on the canvas; the spread of exactly two zooms the observer view. */
+  function trackPinch(event: PointerEvent): void {
+    if (!touches.has(event.pointerId)) return
+    const before = touches.size === 2 ? touchSpread() : 0
+    touches.set(event.pointerId, event)
+    if (!before || !observerViewEnabled || !controls.enabled) return
+    const spread = touchSpread()
+    if (spread > 0 && spread !== before) scaleObserverZoom(spread / before, true)
+  }
   let hoverFrame: number | null = null
   let hoverEvent: PointerEvent | null = null
   let pressEvent: PointerEvent | null = null
@@ -3126,8 +3157,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     canvas.dispatchEvent(new PointerEvent('pointercancel', { pointerId: held.pointerId }))
   }
   canvas.addEventListener('pointerdown', (event) => {
-    options.onInteraction()
+    if (touches.size === 0) options.onInteraction()
     gesture.begin(event)
+    if (event.pointerType === 'touch') touches.set(event.pointerId, event)
     pressEvent = event
     clearTimeout(holdTimer)
     if (event.pointerType === 'touch') holdTimer = window.setTimeout(() => {
@@ -3142,6 +3174,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }, { signal: events.signal })
   canvas.addEventListener('pointermove', (event) => {
     gesture.move(event)
+    trackPinch(event)
     if (event.buttons !== 0 || event.pointerType === 'touch') return
     hoverEvent = event
     if (hoverFrame !== null) return
@@ -3161,6 +3194,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     options.onHover?.(null)
   }, { signal: events.signal })
   canvas.addEventListener('pointerup', (event) => {
+    touches.delete(event.pointerId)
     if (!gesture.end(event)) return
     const bounds = canvas.getBoundingClientRect()
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) return
@@ -3172,10 +3206,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     else if (constellation) options.onConstellation?.(constellation)
     else options.onSelect(pick(event, true))
   }, { signal: events.signal })
-  canvas.addEventListener('pointercancel', (event) => gesture.cancel(event.pointerId), { signal: events.signal })
-  canvas.addEventListener('lostpointercapture', (event) => gesture.cancel(event.pointerId), { signal: events.signal })
+  for (const type of ['pointercancel', 'lostpointercapture'] as const) canvas.addEventListener(type, (event) => {
+    touches.delete(event.pointerId)
+    gesture.cancel(event.pointerId)
+  }, { signal: events.signal })
   function onControlsStart(): void {
-    options.onInteraction()
+    // Fingers added to or lifted from a gesture restart the controls, but it stays one interaction.
+    if (touches.size === 0) options.onInteraction()
     focusTransition = null
     home = false
     controlsInteracting = true
@@ -3781,8 +3818,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if ((frame !== 'galactic' && frame !== 'solar') || frame === motionFrame) return
       motionFrame = frame
       motions = stars.map((star) => displayMotionForStar(star, frame))
-      yearlyMotionDistances = motions.map((motion) => motion ? motionTravelDistancePc(motion.velocity.length(), 1) : 0)
-      yearlyMotionVectors = motions.map((motion) => motion ? motion.velocity.clone().multiplyScalar(parsecsPerKmsYear) : null)
+      updateYearlyMotions()
       applySimulationYears()
       ordinaryLayoutDirty = true
     },
@@ -4047,8 +4083,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         }
         neighborhoodSphere.position.copy(pickable[center!.index]!.position)
         neighborhoodSphere.scale.setScalar(next!.spherePc)
-        container.dataset.neighborhoodRadiusPc = String(next!.spherePc)
-      } else delete container.dataset.neighborhoodRadiusPc
+      }
       requestRender()
     },
     setViewState(state) {
@@ -4130,7 +4165,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       delete container.dataset.milkyWayVisible
       delete container.dataset.simulationYears
       delete container.dataset.followTarget
-      delete container.dataset.neighborhoodRadiusPc
       delete container.dataset.spaceship
       delete labelLayer.dataset.bubbleTriangleCount
       delete labelLayer.dataset.molecularCloudPuffCount

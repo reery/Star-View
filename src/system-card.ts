@@ -14,8 +14,7 @@ const renderedSystems = new WeakMap<HTMLElement, string>()
 const habitableZoneVisibility = new WeakMap<HTMLElement, Set<string>>()
 const diagramUpdates = new WeakMap<HTMLElement, (selectedId: string | null) => void>()
 
-function orbitalDiagram(system: PlanetarySystem, hostColor: string, zone: HabitableZone | null = null, selectedId: string | null = null): SVGSVGElement {
-  const selectedBody = system.hostStarId === 'sun' ? smallBodies.find((body) => body.id === selectedId) : undefined
+function orbitalDiagram(system: PlanetarySystem, hostColor: string, zone: HabitableZone | null = null, selectedBody?: KnownPlanet): SVGSVGElement {
   const displayed = selectedBody ? [...system.planets, selectedBody] : system.planets
   const positioned = displayed.filter((planet) => planet.semiMajorAxisAu !== null && planet.semiMajorAxisAu > 0 && !('distanceLimit' in planet && planet.distanceLimit))
   const svg = svgElement('svg', { viewBox: '0 0 260 94', class: 'planet-orbit-diagram', role: 'img',
@@ -78,12 +77,13 @@ function orbitalDiagram(system: PlanetarySystem, hostColor: string, zone: Habita
   return svg
 }
 
-export function highlightSystemPlanet(container: HTMLElement, selectedId: string | null, openId: string | null = null): void {
+export function highlightSystemPlanet(container: HTMLElement, selectedId: string | null): void {
   diagramUpdates.get(container)?.(selectedId)
   for (const row of container.querySelectorAll<HTMLElement>('.planet-row')) {
     const button = row.querySelector<HTMLButtonElement>('button')!
-    button.setAttribute('aria-pressed', String(row.dataset.planetId === selectedId))
-    if (button.hasAttribute('aria-controls')) button.setAttribute('aria-expanded', String(row.dataset.planetId === openId))
+    const selected = String(row.dataset.planetId === selectedId)
+    button.setAttribute('aria-pressed', selected)
+    button.setAttribute('aria-expanded', selected)
   }
   for (const node of container.querySelectorAll<SVGElement>('[data-orbit-id], .planet-body')) {
     node.classList.toggle('is-highlighted', (node.dataset.planetId ?? node.dataset.orbitId) === selectedId)
@@ -172,15 +172,21 @@ export function renderSystemCard(container: HTMLElement, planetSystems: readonly
           ? 'Habitable zone unavailable · Requires orbital distances, host luminosity and temperature within 2600–7200 K'
           : `${zoneVisible ? 'Hide' : 'Show'} habitable zone · ${zone!.innerAu.toPrecision(3)}–${zone!.outerAu.toPrecision(3)} AU · Kopparapu (2014), conservative, 1 Earth mass, host star only`
       }
+      let drawn: string | undefined
       updates.push((selectedPlanet) => {
-        figure.replaceChildren(orbitalDiagram(planets, hostColor, zone && zonesVisible.has(planets.hostStarId) ? zone : null, selectedPlanet))
+        const zoneVisible = zonesVisible.has(planets.hostStarId)
+        const selectedBody = planets.hostStarId === 'sun' ? smallBodies.find((body) => body.id === selectedPlanet) : undefined
+        // Only a small body or the habitable zone changes the diagram; other selections just highlight it.
+        const diagram = `${selectedBody?.id}:${zoneVisible}`
+        if (diagram === drawn) return
+        drawn = diagram
+        figure.replaceChildren(orbitalDiagram(planets, hostColor, zoneVisible ? zone : null, selectedBody))
       })
       zoneToggle.addEventListener('click', () => {
         if (!zonesVisible.delete(planets.hostStarId)) zonesVisible.add(planets.hostStarId)
         updateZoneToggle()
         const selectedPlanet = container.querySelector<HTMLElement>('.planet-row:has(button[aria-pressed="true"])')?.dataset.planetId ?? null
-        const openPlanet = container.querySelector<HTMLElement>('.planet-row:has(button[aria-expanded="true"])')?.dataset.planetId ?? null
-        highlightSystemPlanet(container, selectedPlanet, openPlanet)
+        highlightSystemPlanet(container, selectedPlanet)
       })
       updateZoneToggle()
       if (stellarCount > 1) {
@@ -224,6 +230,5 @@ export function renderSystemCard(container: HTMLElement, planetSystems: readonly
   }
   if (system) content.push(renderStellarSystem(system, selectedId, colorMode, onOrbitTool))
   container.replaceChildren(...content)
-  highlightSystemPlanet(container, null)
   renderedSystems.set(container, key)
 }

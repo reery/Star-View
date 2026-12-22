@@ -148,7 +148,7 @@ All assets are observational. No generated terrain, invented surface color or st
 
 ## Pluto globe
 
-`pluto-map.jpg` (2048 × 1024): NASA/VTAD Pluto model texture, extracted from `Pluto_1_2374.glb`. Approximate visible color from New Horizons observations; non-encounter hemisphere is much less resolved. The unobserved southern cap is masked to plain gray in the renderer rather than presenting the model’s interpolation as measured terrain. Lighting and orientation are illustrative. Model: https://science.nasa.gov/resource/pluto-3d-model/ . NASA image use: https://www.nasa.gov/nasa-brand-center/images-and-media/ .
+`pluto-map.jpg` (2048 × 1024): NASA/VTAD Pluto model texture, extracted from `Pluto_1_2374.glb`. Approximate visible color from New Horizons observations; non-encounter hemisphere is much less resolved. The model’s own fill of the unobserved south is removed rather than presented as measured terrain. `catalog-work/solar-small-bodies/prepare-pluto-map.py` progressively blurs the last 12° of imagery and fades it into the area-weighted average color of the observed surface (sRGB 139, 127, 123); imagery farther north keeps its original detail. Lighting and orientation are illustrative. Model: https://science.nasa.gov/resource/pluto-3d-model/ . NASA image use: https://www.nasa.gov/nasa-brand-center/images-and-media/ .
 
 ## Pluto moons
 

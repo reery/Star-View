@@ -741,7 +741,7 @@
         "mass_solar": null,
         "luminosity_solar": 32.00219308639512,
         "radius_solar": 3.0902954325135905,
-        "metallicity_dex": -0.5796,
+        "metallicity_dex": null,
         "age_gyr": 0.906,
         "absolute_mag": 0.924953,
         "epoch": 2000.0,
@@ -750,8 +750,8 @@
         "name": "Rho1 Sgr",
         "constellation": "Sagittarius",
         "spectral_type": "A9IV",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 95168; Stellarium Sgr). SIMBAD identity * rho01 Sgr; SIMBAD compiled Johnson V=3.93; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 95168; Stellarium Sgr). SIMBAD identity * rho01 Sgr; SIMBAD compiled Johnson V=3.93; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 95168"
         ],
@@ -851,7 +851,7 @@
         "mass_solar": null,
         "luminosity_solar": 92.08215928787241,
         "radius_solar": 2.290867652767773,
-        "metallicity_dex": 0.4463,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 0.232234,
         "epoch": 2000.0,
@@ -860,8 +860,8 @@
         "name": "Rukbat",
         "constellation": "Sagittarius",
         "spectral_type": "B8V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 95347; Stellarium Sgr). SIMBAD identity * alf Sgr; SIMBAD compiled Johnson V=3.943; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 95347; Stellarium Sgr). SIMBAD identity * alf Sgr; SIMBAD compiled Johnson V=3.943; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar.",
         "designations": [
           "HIP 95347"
         ],
@@ -906,7 +906,7 @@
         "mass_solar": null,
         "luminosity_solar": 27.06291615937453,
         "radius_solar": 3.1622776601683795,
-        "metallicity_dex": -0.3981,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 1.100902,
         "epoch": 2000.0,
@@ -915,8 +915,8 @@
         "name": "h01 Sgr",
         "constellation": "Sagittarius",
         "spectral_type": "A1mA2-F0",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 96406; Stellarium Sgr). SIMBAD identity * h01 Sgr; SIMBAD compiled Johnson V=5.64; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for metallicity_dex.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 96406; Stellarium Sgr). SIMBAD identity * h01 Sgr; SIMBAD compiled Johnson V=5.64; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar.",
         "designations": [
           "HIP 96406"
         ],
@@ -1946,7 +1946,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

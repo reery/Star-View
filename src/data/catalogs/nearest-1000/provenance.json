@@ -11383,7 +11383,7 @@
     "constellation": 1096,
     "luminosity_solar": 731,
     "mass_solar": 685,
-    "metallicity_dex": 627,
+    "metallicity_dex": 553,
     "radial_velocity_kms": 736,
     "radius_solar": 750,
     "spectral_type": 1034,
@@ -11507,7 +11507,7 @@
           "constellation"
         ],
         "recordId": "* alf Cen A",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component alpha-centauri-a; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11575,7 +11575,7 @@
     },
     {
       "gaiaDr4Parallax": {
-        "adoptionSha256": "75e79e5e88c19924d01892b9ffbe41518add43a53fb0a0e196ac28cfe8f19433",
+        "adoptionSha256": "0f9924d2909fe29f53303c0f39e527e47feac7405f2c53635696ff8968d5dc22",
         "distanceScale": 0.995352133728672,
         "previousValues": {
           "absolute_mag": "1.42",
@@ -11624,7 +11624,7 @@
           "radial_velocity_kms"
         ],
         "recordId": "* alf CMa",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component sirius-a; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11688,7 +11688,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "compact-system:luyten-726-8-a",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact Luyten 726-8 A component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11739,7 +11739,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "compact-system:luyten-726-8-b",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact Luyten 726-8 B component. Shared gj65 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11843,7 +11843,7 @@
           "age_gyr"
         ],
         "recordId": "* eps Eri",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component epsilon-eridani; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -11924,7 +11924,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 A",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "EZ Aquarii A retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12050,7 +12050,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 B",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "EZ Aquarii B retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12184,7 +12184,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 866 C",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "EZ Aquarii C retains its exact component identity. Motion uses the shared EZ Aquarii ABC center-of-mass radial velocity; individual orbital velocities are not modeled.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12340,7 +12340,7 @@
           "age_gyr"
         ],
         "recordId": "* alf CMi",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component 10pc-0031; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12484,7 +12484,7 @@
           "radial_velocity_kms"
         ],
         "recordId": "* tau Cet",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component 10pc-0044; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12562,7 +12562,7 @@
           "luminosity_solar"
         ],
         "recordId": "GJ 825 / AX Mic / HIP 105090 / Lacaille 8760",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 825 / AX Mic / HIP 105090 / Lacaille 8760, Gaia DR3 6583272171336048640; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12654,7 +12654,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0066",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact V577 Mon A component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12750,7 +12750,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0067",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact V577 Mon B component. Shared ross614 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12862,7 +12862,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0074",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact FL Vir A component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -12967,7 +12967,7 @@
           "mass_solar"
         ],
         "recordId": "compact-system:10pc-0075",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact FL Vir B component. Shared wolf424 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13070,7 +13070,7 @@
           "mass_solar"
         ],
         "recordId": "GJ 687 / HIP 86162",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 687 / HIP 86162, Gaia DR3 1637645127018395776; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13144,7 +13144,7 @@
           "absolute_mag"
         ],
         "recordId": "compact-system:10pc-0089",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact GJ 1245 B component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13248,7 +13248,7 @@
           "luminosity_solar"
         ],
         "recordId": "compact-system:10pc-0087",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact GJ 1245 A component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13377,7 +13377,7 @@
           "luminosity_solar"
         ],
         "recordId": "compact-system:10pc-0088",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact GJ 1245 C component. Shared gj1245 bulk vector is an approximation; original positions and component proper-motion measurements are retained.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13520,7 +13520,7 @@
           "absolute_mag"
         ],
         "recordId": "GJ 412 A / BD+44 2051 A",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 412 A / BD+44 2051 A, Gaia DR3 778947814402602752; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13558,7 +13558,7 @@
           "absolute_mag"
         ],
         "recordId": "GJ 412 B / WX UMa",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact individual GJ 412 B / WX UMa, Gaia DR3 778947608243864320; no companion or integrated-system quantities.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -13803,7 +13803,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Aql",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component 10pc-0117; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -18642,7 +18642,7 @@
           "constellation"
         ],
         "recordId": "* e Eri",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-0843; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -19141,7 +19141,7 @@
           "metallicity_kind"
         ],
         "recordId": "* del Pav",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-4994; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -23109,7 +23109,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -29215,7 +29215,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet Hyi",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-0125; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -31910,7 +31910,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Lyr",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-4607; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -32118,7 +32118,7 @@
           "age_gyr"
         ],
         "recordId": "* alf PsA",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-5665; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -34105,7 +34105,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -34294,7 +34294,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -34398,7 +34398,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -35356,7 +35356,7 @@
           "radial_velocity_ref"
         ],
         "recordId": "* pi.03 Ori",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-1208; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -41689,7 +41689,7 @@
           "constellation"
         ],
         "recordId": "* zet Tuc",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-0102; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -42666,7 +42666,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -44418,7 +44418,7 @@
           "radius_solar"
         ],
         "recordId": "* 41 Ara",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object * 41 Ara / HIP 84720 / HD 156274; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -47902,7 +47902,7 @@
           "constellation"
         ],
         "recordId": "* gam Lep",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-1427; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -48538,7 +48538,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* del Eri",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-0938; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -49899,7 +49899,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Com",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-3247; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -51806,7 +51806,7 @@
           "constellation"
         ],
         "recordId": "* gam Pav",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-5277; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -52418,7 +52418,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -54591,7 +54591,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -57078,7 +57078,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -58021,7 +58021,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -59677,7 +59677,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -61051,7 +61051,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -65220,7 +65220,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -65855,7 +65855,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -69687,7 +69687,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Gem",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-1912; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -76669,7 +76669,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -77020,7 +77020,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "estimated",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -77388,7 +77388,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "estimated",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -82559,7 +82559,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -86180,7 +86180,7 @@
           "age_gyr"
         ],
         "recordId": "* bet Leo",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-2899; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -87411,7 +87411,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -87600,7 +87600,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -89588,7 +89588,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "estimated",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "model-derived",
         "temperature_k": "measured"
@@ -89775,7 +89775,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "estimated",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "measured"
@@ -90347,7 +90347,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -92681,7 +92681,7 @@
           "constellation"
         ],
         "recordId": "* gam Ser",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-3922; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -92833,7 +92833,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -93136,7 +93136,7 @@
           "age_gyr"
         ],
         "recordId": "* alf Boo",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-3517; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -94374,7 +94374,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -95429,7 +95429,7 @@
           "age_gyr"
         ],
         "recordId": "* eta Boo",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-3442; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -97044,7 +97044,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -97272,7 +97272,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -99093,7 +99093,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -100137,7 +100137,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -100463,7 +100463,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -100596,7 +100596,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -102757,7 +102757,7 @@
           "age_gyr"
         ],
         "recordId": "* zet Dor",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object * zet Dor / HIP 23693 / HD 33262; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -103404,7 +103404,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "estimated",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "measured"
@@ -104649,7 +104649,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -107630,7 +107630,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* del Cap",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-5370; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -108018,7 +108018,7 @@
           "metallicity_kind"
         ],
         "recordId": "HD 97101",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object HD 97101 / HIP 54646 / HD 97101; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -111666,7 +111666,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -112707,7 +112707,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -113110,7 +113110,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* gam Vir",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-3135; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -113954,7 +113954,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -116461,7 +116461,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -118114,7 +118114,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -119215,7 +119215,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -119887,7 +119887,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -121321,7 +121321,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -121591,7 +121591,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet TrA",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-3915; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -123126,7 +123126,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -123274,7 +123274,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -124667,7 +124667,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -124991,7 +124991,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -125280,7 +125280,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -126911,7 +126911,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -129205,7 +129205,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -130252,7 +130252,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -133565,7 +133565,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -134305,7 +134305,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -135786,7 +135786,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -136395,7 +136395,7 @@
           "temperature_k"
         ],
         "recordId": "HD 36003",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object HD 36003 / HIP 25623 / HD 36003; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -136475,7 +136475,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -137008,7 +137008,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "derived",
         "temperature_k": "measured"
@@ -138446,7 +138446,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -139697,7 +139697,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -143049,7 +143049,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -148452,7 +148452,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "measured"
@@ -150046,7 +150046,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -151224,7 +151224,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -153498,7 +153498,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* tet UMa",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-2366; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -154064,7 +154064,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "measured",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "model-derived"
@@ -154378,7 +154378,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -157167,7 +157167,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "model-derived",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "measured"
@@ -157377,7 +157377,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "model-derived",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "derived",
         "temperature_k": "measured"
@@ -158226,7 +158226,7 @@
           "radial_velocity_error_kms"
         ],
         "recordId": "* bet Aql",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-4929; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -158705,7 +158705,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -159065,7 +159065,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -159752,7 +159752,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -160597,7 +160597,7 @@
           "constellation"
         ],
         "recordId": "* iot Psc",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Reviewed catalog object/component cns5-5836; aliases only, distinct companions remain separate.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -160882,7 +160882,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -162475,7 +162475,7 @@
           "age_gyr"
         ],
         "recordId": "HD 166",
-        "reviewSha256": "2da727669f93bcdddf4f86da1576b1894dbdb298002d6f3c91471079b1fe4254",
+        "reviewSha256": "3e233b5b2681ef1399e854330b75354d0206ed056d9f0cbf194a2cf35d23c6b2",
         "scope": "Exact named catalog object HD 166 / HIP 544 / HD 166; distinct companions are excluded.",
         "sourceEvidence": "Original measurements and catalog-specific provenance are retained; the shared adopted record supersedes them for these fields.",
         "sourceSelections": {
@@ -164048,7 +164048,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -165811,7 +165811,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "model-derived"
@@ -165964,7 +165964,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "unknown",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -166547,7 +166547,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "unknown",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "compiled-cns5",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -166697,7 +166697,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "empirical-relation",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "empirical-relation",
         "temperature_k": "measured"
@@ -166886,7 +166886,7 @@
         "age_gyr": "unknown",
         "luminosity_solar": "model-derived",
         "mass_solar": "estimated",
-        "metallicity_dex": "model-derived",
+        "metallicity_dex": "unknown",
         "radial_velocity_kms": "gaia-dr3-fallback",
         "radius_solar": "model-derived",
         "temperature_k": "model-derived"
@@ -167254,7 +167254,7 @@
   "reviewedComponentPropertiesSha256": "31eecf2eca90f0d17c11254a4e37fb3d70e5a1e2a57ec5db12731e069d48a261",
   "reviewedMembershipExclusionsSha256": "bf4583b1c92b22aa3086824ab69ffb6a7d75b86d72b65d45c648c18cffe3336f",
   "schemaVersion": 1,
-  "sharedEnrichmentManifestSha256": "dff4f57ed555d81fd9dec55fac5173b4429182e84ee380fd62dfde0037322590",
+  "sharedEnrichmentManifestSha256": "97c32eefd3475215a62a9472ecc626bd343f7b9a43ea7b1ebba1fe94021725cf",
   "sourceManifestSha256": "9f3a229cce6a3aa3031c81107c389cffc22e0d6fab3d2d33b13b469847bb4fcc",
   "sources": [
     {

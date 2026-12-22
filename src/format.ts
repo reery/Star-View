@@ -2,8 +2,18 @@ import { scientificPlanetValue } from './planet-value.ts'
 
 export const MISSING_VALUE = '—'
 
+const formatters = new Map<string, Intl.NumberFormat>()
+
+/** Reuses formatters: building one costs far more than formatting with it. */
+function formatDigits(value: number, option: 'maximumFractionDigits' | 'maximumSignificantDigits', digits: number): string {
+  const key = `${option}${digits}`
+  let formatter = formatters.get(key)
+  if (!formatter) formatters.set(key, formatter = new Intl.NumberFormat('en-US', { [option]: digits }))
+  return formatter.format(value)
+}
+
 export function significant(value: number, digits = 3): string {
-  return value.toLocaleString('en-US', { maximumSignificantDigits: digits })
+  return formatDigits(value, 'maximumSignificantDigits', digits)
 }
 
 export const stellarDuration = (gyr: number, digits = 2): [string, string] => gyr >= 1000 ? [significant(gyr / 1000, digits), 'trillion years']
@@ -11,7 +21,7 @@ export const stellarDuration = (gyr: number, digits = 2): [string, string] => gy
 
 /** Fixed decimals, falling back to significant digits so tiny nonzero values never display as 0. */
 export function formatNumber(value: number, maximumFractionDigits = 3): string {
-  const rounded = value.toLocaleString('en-US', { maximumFractionDigits })
+  const rounded = formatDigits(value, 'maximumFractionDigits', maximumFractionDigits)
   return value !== 0 && Number(rounded.replace(/,/g, '')) === 0
     ? significant(value)
     : rounded

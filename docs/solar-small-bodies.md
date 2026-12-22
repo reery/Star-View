@@ -34,7 +34,7 @@ The four outer Pluto moon orbits use the Pluto–Charon barycenter; Charon’s
 distance is relative to Pluto. This scope is stated in the metric tooltips.
 
 Pluto has a rotatable NASA model texture in approximate visible color, with
-the unobserved southern cap masked to plain gray. Its Info photograph uses
+the unobserved southern cap faded smoothly into its average color. Its Info photograph uses
 the refined 2018 natural-color processing. Ceres and Vesta use natural-color
 Dawn photographs because the reviewed global model textures do not provide
 calibrated true-color coverage. Other portraits use genuine observations,

@@ -1,7 +1,7 @@
 import type { Star } from './catalog-model'
 import { searchableDesignations } from './catalog-designations'
-import { formatDistance, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
-import { ObjectDatabase, objectRowParts, revealRow, ROW_HEIGHT, VIRTUAL_THRESHOLD, virtualRange, type ObjectDatabaseItem } from './object-database'
+import { formatDistance, type DistanceUnit, type StarColorMode } from './astronomy'
+import { ObjectDatabase, objectRowParts, ROW_HEIGHT, VIRTUAL_THRESHOLD, virtualRange, type ObjectDatabaseItem } from './object-database'
 
 const GREEK_SEARCH_NAMES: Record<string, string> = Object.fromEntries(
   [...'αβγδεζηθικλμνξοπρστυφχψω'].map((letter, index) => [letter,
@@ -23,8 +23,8 @@ export function objectSearchText(star: Star): string {
 const distanceBetween = (first: Star, second: Star) => Math.hypot(first.x_pc - second.x_pc, first.y_pc - second.y_pc, first.z_pc - second.z_pc)
 
 interface ObjectListItem extends ObjectDatabaseItem {
-  /** Built on the first search: normalizing every designation is the list's largest startup cost. */
-  search?: { text: string; compact: string }
+  /** Search text without spaces, built on the first search: normalizing every designation is the list's largest startup cost. */
+  search?: string
 }
 
 export function sortObjectListItemsByDistance<T extends { distancePc: number }>(items: readonly T[]): T[] {
@@ -39,8 +39,8 @@ export class ObjectList {
   private readonly onChange: (shown: readonly { star: Star }[], total: number) => void
   private items: ObjectListItem[] = []
   private filtered: ObjectListItem[] = []
+  /** Without spaces, so "tau cet" and "taucet" match alike. */
   private query = ''
-  private compactQuery = ''
   private filter: ObjectListFilter = () => true
   private countedTotal = -1
   private selectedId: string | null = null
@@ -48,9 +48,8 @@ export class ObjectList {
   private unit: DistanceUnit = 'ly'
   private colorMode: StarColorMode = 'real'
   private scrollFrame: number | null = null
-  private renderedVirtualItems: ObjectListItem[] | null = null
-  private renderedVirtualStart = -1
-  private renderedVirtualEnd = -1
+  private renderedStart = -1
+  private renderedEnd = -1
   private readonly database: ObjectDatabase | null
   private expanded = false
 
@@ -75,11 +74,9 @@ export class ObjectList {
         star,
         distancePc: reference === sun ? sunDistancePc : distanceBetween(star, reference),
         sunDistancePc,
-        color: starDisplayColor(star, this.colorMode).getStyle(),
       }
     }))
     this.query = ''
-    this.compactQuery = ''
     this.unit = unit
     this.selectedId = selectedId
     this.referenceId = reference.id
@@ -107,8 +104,7 @@ export class ObjectList {
   }
 
   setQuery(query: string): void {
-    this.query = normalizeObjectSearch(query).replace(/\bchameleon\b/g, 'chamaeleon')
-    this.compactQuery = this.query.replace(/ /g, '')
+    this.query = normalizeObjectSearch(query).replace(/\bchameleon\b/g, 'chamaeleon').replace(/ /g, '')
     this.refresh()
   }
 
@@ -140,16 +136,13 @@ export class ObjectList {
   }
 
   private matchesQuery(item: ObjectListItem): boolean {
-    if (!item.search) {
-      const text = objectSearchText(item.star)
-      item.search = { text, compact: text.replace(/ /g, '') }
-    }
-    return item.search.text.includes(this.query) || item.search.compact.includes(this.compactQuery)
+    item.search ??= objectSearchText(item.star).replace(/ /g, '')
+    return item.search.includes(this.query)
   }
 
   private refresh(force = false): void {
     const matching = this.items.filter((item) => this.filter(item.star, item.distancePc) && (!this.query || this.matchesQuery(item)))
-    const filtered = this.expanded ? this.database!.filterAndSort(matching) : matching
+    const filtered = this.expanded ? this.database!.filter(matching) : matching
     const unchanged = filtered.length === this.filtered.length && filtered.every((item, index) => item === this.filtered[index])
     if (!unchanged || this.items.length !== this.countedTotal) {
       this.countedTotal = this.items.length
@@ -171,18 +164,12 @@ export class ObjectList {
   setColorMode(mode: StarColorMode): void {
     if (mode === this.colorMode) return
     this.colorMode = mode
-    for (const item of this.items) item.color = starDisplayColor(item.star, mode).getStyle()
     this.render(true)
   }
 
-  setSelected(id: string | null, reveal = false): void {
-    if (id === this.selectedId && !reveal) return
+  setSelected(id: string | null): void {
+    if (id === this.selectedId) return
     this.selectedId = id
-    if (this.expanded && reveal && id) this.database!.reveal(id)
-    if (reveal && id) {
-      const index = this.filtered.findIndex((item) => item.star.id === id)
-      if (index >= 0 && this.filtered.length > VIRTUAL_THRESHOLD) revealRow(this.container, index)
-    }
     this.render(true)
   }
 
@@ -190,12 +177,11 @@ export class ObjectList {
     const button = document.createElement('button')
     button.className = 'catalog-entry'
     button.classList.toggle('is-selected', item.star.id === this.selectedId)
-    button.classList.toggle('is-reference', item.star.id === this.referenceId)
     if (virtual) {
       button.style.position = 'absolute'
       button.style.transform = `translateY(${index * ROW_HEIGHT}px)`
     }
-    const { swatch, name, companion, origin } = objectRowParts(button, item, this.selectedId, this.referenceId)
+    const { swatch, name, companion, origin } = objectRowParts(button, item.star, this.selectedId, this.referenceId, this.colorMode)
     const marker = document.createElement('span')
     marker.className = 'catalog-marker'
     marker.append(swatch, ...origin ? [origin] : [])
@@ -223,27 +209,25 @@ export class ObjectList {
     }
     this.database?.setVisible(this.expanded)
     if (this.expanded) {
-      this.database!.render(this.filtered, this.selectedId, this.unit, force)
+      this.database!.render(this.filtered, this.selectedId, this.unit, this.colorMode)
       return
     }
-    const virtual = this.filtered.length > VIRTUAL_THRESHOLD
+    const count = this.filtered.length
+    const virtual = count > VIRTUAL_THRESHOLD
+    const { start, end } = virtual ? virtualRange(this.container.scrollTop, this.container.clientHeight || 320, count) : { start: 0, end: count }
+    if (!force && this.renderedStart === start && this.renderedEnd === end) return
+    this.renderedStart = start
+    this.renderedEnd = end
     this.container.classList.toggle('is-virtualized', virtual)
+    const rows: HTMLElement[] = this.filtered.slice(start, end).map((item, offset) => this.button(item, start + offset, virtual))
     if (!virtual) {
-      this.renderedVirtualItems = null
-      this.renderedVirtualStart = -1
-      this.renderedVirtualEnd = -1
-      this.replaceRows(this.filtered.map((item, index) => this.button(item, index, false)))
+      this.replaceRows(rows)
       return
     }
-    const { start, end } = virtualRange(this.container.scrollTop, this.container.clientHeight || 320, this.filtered.length)
-    if (!force && this.renderedVirtualItems === this.filtered && this.renderedVirtualStart === start && this.renderedVirtualEnd === end) return
     const spacer = document.createElement('div')
     spacer.className = 'catalog-virtual-spacer'
-    spacer.style.height = `${this.filtered.length * ROW_HEIGHT}px`
-    this.replaceRows([spacer, ...this.filtered.slice(start, end).map((item, offset) => this.button(item, start + offset, true))])
-    this.renderedVirtualItems = this.filtered
-    this.renderedVirtualStart = start
-    this.renderedVirtualEnd = end
+    spacer.style.height = `${count * ROW_HEIGHT}px`
+    this.replaceRows([spacer, ...rows])
   }
 
   // Rows are rebuilt on selection; keep keyboard focus on the same object.

@@ -7,7 +7,10 @@ import { smallBodyMedia } from './small-body-media'
 import { magnitudeNumber, NAKED_EYE_MAGNITUDE } from './magnitude-card'
 import { extrasolarOrbitalSpecs } from './exoplanet-properties'
 import index from './data/generated/startup-index.json'
-import { disposePlanetGlobe, planetGlobeCreditLine, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe } from './planet-globe'
+import { disposePlanetGlobe, planetGlobeCreditLine, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand } from './planet-globe'
+import { renderBandButtons, type GlobeBand } from './globe-bands'
+import { bindEarthButton, renderMagnifyButton } from './globe-controls'
+export { setGlobeEnlarged } from './globe-controls'
 import { ArrowDownToLine, ArrowUpRight, Atom, Box, Diameter, Earth, Eye, Orbit, Radius, ScanLine, Sun, Thermometer, Weight, createElement, type IconNode } from 'lucide'
 
 const primarySpecIds = ['mean-diameter', 'mean-radius', 'mass', 'volume', 'mean-density', 'surface-gravity',
@@ -26,7 +29,7 @@ export async function renderPlanetSection(card: HTMLElement, section: 'specs' | 
       if (section === 'moons') {
         const { renderPlanetMoons } = await import('./moon-card')
         if (!current()) return
-        renderPlanetMoons(container, state.planet, (spec) => factTile(spec, true))
+        renderPlanetMoons(container, state.planet, factTile)
         state.moons = true
       } else {
         const { renderPlanetInfo } = await import('./planet-info')
@@ -48,10 +51,10 @@ export async function renderPlanetSection(card: HTMLElement, section: 'specs' | 
 const specIcons: Readonly<Record<string, IconNode>> = {
   'mean-diameter': Diameter, 'mean-radius': Radius, mass: Weight, volume: Box,
   'mean-density': Atom, 'surface-gravity': ArrowDownToLine, 'escape-velocity': ArrowUpRight,
-  'synodic-rotation-period': Orbit, 'surface-temperature': Thermometer, albedo: Sun,
-  flattening: Orbit, 'surface-area': ScanLine, temperature: Thermometer,
+  'surface-temperature': Thermometer, albedo: Sun,
+  'surface-area': ScanLine, temperature: Thermometer,
   'absolute-magnitude': Sun, 'apparent-magnitude': Eye,
-  'semi-major-axis': Orbit, 'sidereal-orbit': Orbit, 'phase-cycle': Sun,
+  'phase-cycle': Sun,
 }
 
 function specTooltipLines(spec: PlanetSpec): string[] | undefined {
@@ -72,7 +75,7 @@ function specTooltipLines(spec: PlanetSpec): string[] | undefined {
   return undefined
 }
 
-function specRow(spec: PlanetSpec, showDetailTooltip = true, showComparison = true): HTMLDivElement {
+function specRow(spec: PlanetSpec, showComparison = true): HTMLDivElement {
   const row = document.createElement('div')
   row.dataset.planetSpec = spec.id
   const label = document.createElement('dt')
@@ -97,7 +100,6 @@ function specRow(spec: PlanetSpec, showDetailTooltip = true, showComparison = tr
     }
     attachPopoverTooltip(button, tooltip)
     value.append(button, tooltip)
-    label.title = spec.detail
   } else {
     if (spec.sourceUrl) {
       const link = document.createElement('a')
@@ -107,7 +109,8 @@ function specRow(spec: PlanetSpec, showDetailTooltip = true, showComparison = tr
       link.textContent = spec.value
       value.append(link)
     } else value.append(spec.value)
-    row.title = spec.detail
+    // Provenance and caveats stay available on the value.
+    value.title = spec.detail
   }
   if (showComparison && spec.comparison) {
     const comparison = document.createElement('span')
@@ -115,24 +118,18 @@ function specRow(spec: PlanetSpec, showDetailTooltip = true, showComparison = tr
     comparison.textContent = ` (${spec.comparison})`
     value.append(comparison)
   }
-  if (showDetailTooltip) {
-    row.removeAttribute('title')
-    label.removeAttribute('title')
-    label.classList.add('mass-metric-copy')
-    const help = document.createElement('button')
-    help.type = 'button'
-    help.className = 'mass-metric-help'
-    help.textContent = spec.label
-    const tooltip = document.createElement('span')
-    tooltip.id = `planet-${spec.id}-detail-tooltip`
-    tooltip.className = 'tooltip mass-metric-tooltip planet-metric-tooltip'
-    tooltip.setAttribute('role', 'tooltip')
-    tooltip.textContent = spec.definition ?? specDefinitions[spec.id] ?? spec.detail
-    attachPopoverTooltip(help, tooltip)
-    label.replaceChildren(help, tooltip)
-    // Provenance and caveats stay available on the value.
-    if (!lines) value.title = spec.detail
-  }
+  label.classList.add('mass-metric-copy')
+  const help = document.createElement('button')
+  help.type = 'button'
+  help.className = 'mass-metric-help'
+  help.textContent = spec.label
+  const detailTooltip = document.createElement('span')
+  detailTooltip.id = `planet-${spec.id}-detail-tooltip`
+  detailTooltip.className = 'tooltip mass-metric-tooltip planet-metric-tooltip'
+  detailTooltip.setAttribute('role', 'tooltip')
+  detailTooltip.textContent = spec.definition ?? specDefinitions[spec.id] ?? spec.detail
+  attachPopoverTooltip(help, detailTooltip)
+  label.replaceChildren(help, detailTooltip)
   row.append(label, value)
   return row
 }
@@ -223,11 +220,11 @@ function apparentMagnitudeComparison(spec: PlanetSpec): HTMLSpanElement | undefi
   return comparison
 }
 
-function factTile(spec: PlanetSpec, showDetailTooltip = true): HTMLDivElement {
-  const row = specRow(spec, showDetailTooltip, false)
+function factTile(spec: PlanetSpec): HTMLDivElement {
+  const row = specRow(spec, false)
   row.className = 'planet-fact-tile'
   const label = row.querySelector('dt')!
-  if (!spec.id.startsWith('moon-') && showDetailTooltip) {
+  if (!spec.id.startsWith('moon-')) {
     // Keep the icon positioned against the tile while the label owns its tooltip.
     const copy = document.createElement('span')
     copy.className = 'mass-metric-copy planet-fact-label'
@@ -235,8 +232,7 @@ function factTile(spec: PlanetSpec, showDetailTooltip = true): HTMLDivElement {
     label.classList.remove('mass-metric-copy')
     label.append(copy)
   }
-  const iconId = spec.id.replace(/^moon-[^-]+-/, '')
-  const icon = createElement(specIcons[iconId] ?? Orbit, { width: 24, height: 24, 'stroke-width': 1.5, 'aria-hidden': 'true' })
+  const icon = createElement(specIcons[spec.iconId ?? spec.id] ?? Orbit, { width: 24, height: 24, 'stroke-width': 1.5, 'aria-hidden': 'true' })
   icon.classList.add('planet-fact-icon')
   row.querySelector('dt')!.prepend(icon)
   const value = row.querySelector('dd')!
@@ -293,22 +289,28 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
   const addEarth = card.querySelector<HTMLButtonElement>('#planet-add-earth')!
   const globeAvailable = !photo && renderPlanetGlobe(globe, planet.id)
   if (photo) resetPlanetGlobe(globe)
-  mediaCredit.textContent = photo ? photo.caption.split(' · ')[0]! : planetGlobeCreditLine(planet.id)
+  let band: GlobeBand | undefined
+  const updateCredit = () => {
+    mediaCredit.textContent = photo ? photo.caption.split(' · ')[0]!
+      : `${planetGlobeCreditLine(planet.id, band)}${addEarth.getAttribute('aria-pressed') === 'true' ? ` · Earth: ${planetGlobeCreditLine('earth')}` : ''}`
+  }
   globe.parentElement!.hidden = !photo && !globeAvailable
   globe.parentElement!.dataset.mediaType = photo ? 'photograph' : 'globe'
   addEarth.hidden = extrasolar || !globeAvailable
   addEarth.disabled = planet.id === 'earth' || !globeAvailable
-  addEarth.title = planet.id === 'earth' ? 'Earth is already selected' : 'Add Earth for size comparison'
-  addEarth.setAttribute('aria-label', 'Add Earth')
-  addEarth.setAttribute('aria-pressed', 'false')
-  addEarth.onclick = () => {
-    const comparing = addEarth.getAttribute('aria-pressed') !== 'true'
+  bindEarthButton(addEarth, (comparing) => {
     renderPlanetGlobe(globe, planet.id, comparing)
-    mediaCredit.textContent = `${planetGlobeCreditLine(planet.id)}${comparing ? ` · Earth: ${planetGlobeCreditLine('earth')}` : ''}`
-    addEarth.setAttribute('aria-label', comparing ? 'Remove Earth' : 'Add Earth')
-    addEarth.title = comparing ? 'Remove Earth from size comparison' : 'Add Earth for size comparison'
-    addEarth.setAttribute('aria-pressed', String(comparing))
-  }
+    updateCredit()
+  })
+  if (planet.id === 'earth') addEarth.title = 'Earth is already selected'
+  updateCredit()
+  renderMagnifyButton(globe.parentElement!, globeAvailable ? planet.name : undefined)
+  renderBandButtons(globe.parentElement!, globeAvailable ? planet.id : undefined, async (next) => {
+    if (!await setPlanetGlobeBand(globe, next)) return false
+    band = next
+    updateCredit()
+    return true
+  })
   card.querySelector<HTMLElement>('#planet-moons-toggle')!.hidden = extrasolar || planet.moonCount === 0
   const moons = card.querySelector<HTMLElement>('#planet-moons')!
   const previousMoonGlobe = moons.querySelector<HTMLCanvasElement>('canvas')
@@ -334,7 +336,7 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
     physicalHeading.textContent = secondary ? 'More facts' : 'Key facts'
     physical.dataset.statsPage = secondary ? '2' : '1'
     physical.setAttribute('aria-label', secondary ? 'More facts, page 2 of 2' : 'Key facts, page 1 of 2')
-    physical.replaceChildren(...(secondary ? secondarySpecs : primarySpecs).map((spec) => factTile(spec)))
+    physical.replaceChildren(...(secondary ? secondarySpecs : primarySpecs).map(factTile))
     statsToggle.setAttribute('aria-pressed', String(secondary))
     statsToggle.setAttribute('aria-label', secondary ? 'Show key facts' : 'Show more stats')
     statsToggle.title = secondary ? 'Show key facts (page 1 of 2)' : 'Show more stats (page 2 of 2)'
@@ -358,13 +360,13 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription): 
   atmosphere.replaceChildren()
   if (extrasolar || isSmallBody(planet)) return
   atmosphere.replaceChildren(...planetAtmosphereSpecs(planet).map((spec) => {
-    const row = specRow(spec, true, false)
+    const row = specRow(spec, false)
     const comparison = earthComparison(spec)
     if (comparison) row.querySelector('dd')!.append(comparison)
     return row
   }))
   const composition = specRow({ id: 'composition', label: 'Composition', value: '', comparison: '',
-    detail: `The main gases or atoms in the atmosphere or exosphere. ${planet.notes.atmosphere}` }, true, false)
+    detail: `The main gases or atoms in the atmosphere or exosphere. ${planet.notes.atmosphere}` }, false)
   composition.className = 'planet-composition-row'
   const value = composition.querySelector('dd')!
   const list = document.createElement('ul')

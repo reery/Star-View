@@ -1465,12 +1465,12 @@
    "component": "A",
    "fields": {
     "metallicity_dex": {
-     "value": -0.128,
+     "value": 0.012,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "2020AJ....160...83S; 2021MNRAS.506..150B; 2022AJ....163..152S; 2022ApJS..259...35A",
+     "reference": "2021MNRAS.506..150B; 2022ApJS..259...35A",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407596666",
-     "section": "SIMBAD PM J06353-5737: median of 4 published spectroscopic measurements",
+     "section": "SIMBAD PM J06353-5737: median of 2 published spectroscopic measurements",
      "quantity": "[Fe/H]"
     }
    },
@@ -1752,26 +1752,6 @@
     }
    },
    "note": "Blank fields filled from Gaia DR4, Gaia DR4 model mass (2026-12-10)."
-  },
-  "cns5-1935": {
-   "expectedName": "212 Pup",
-   "systemId": "cns5-gj-292",
-   "component": "A",
-   "gaiaDr3Id": "5593584059914156800",
-   "fields": {
-    "mass_solar": {
-     "value": 1.21,
-     "source": "Gaia DR4 model mass",
-     "uncertainty": 0.047,
-     "modelled": true,
-     "status": "model-derived",
-     "reference": "Gaia DR4 FLAME with GSP-Phot inputs",
-     "sourceUrl": "https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/sec_cu8par_apsis/ssec_cu8par_apsis_flame.html",
-     "scope": "Read from stellar-evolution models that match Gaia's colors and luminosity.",
-     "section": "Gaia DR4 5593584059914156800, mass_flame"
-    }
-   },
-   "note": "Blank fields filled from Gaia DR4 model mass (2026-12-10)."
   },
   "cns5-1951": {
    "expectedName": "L 601-78 A",
@@ -2928,20 +2908,20 @@
      "section": "SIMBAD * gam Vir, spectral type quality C"
     },
     "temperature_k": {
-     "value": 6941.0,
+     "value": 6922.0,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+     "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...530A.138C; 2011A&A...531A.165P; 2012A&A...537A.120Z; 2016A&A...587A...2B; 2016MNRAS.458.2307K; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-     "section": "SIMBAD * gam Vir: median of 18 published spectroscopic measurements"
+     "section": "SIMBAD * gam Vir: median of 17 published spectroscopic measurements"
     },
     "metallicity_dex": {
-     "value": -0.08,
+     "value": -0.07,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1971A&A....11..325S; 1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2004A&A...420..183A; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A; 2021MNRAS.505.4496G",
+     "reference": "1986ApJ...303..724B; 2002A&A...396..641A; 2003A&A...398.1121E; 2005AJ....129.1063L; 2007MNRAS.374..664C; 2011A&A...531A.165P; 2016A&A...587A...2B; 2017AJ....153...21L; 2018A&A...614A..55A",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401965990",
-     "section": "SIMBAD * gam Vir: median of 15 published spectroscopic measurements",
+     "section": "SIMBAD * gam Vir: median of 11 published spectroscopic measurements",
      "quantity": "[Fe/H]"
     },
     "apparent_mag": {
@@ -4059,23 +4039,6 @@
    },
    "note": "Blank fields filled from Main-sequence estimate (2026-12-10)."
   },
-  "cns5-4152": {
-   "expectedName": "HD 153557B",
-   "systemId": "cns5-gj-649.1",
-   "component": "B",
-   "fields": {
-    "metallicity_dex": {
-     "value": 0.379,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2018A&A...615A...6P; 2018MNRAS.475.1960F",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%40385642",
-     "section": "SIMBAD HD 153557B: median of 2 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "cns5-4158": {
    "expectedName": "HD 153026A",
    "systemId": "cns5-gj-646",
@@ -4787,23 +4750,6 @@
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
   },
-  "cns5-4641": {
-   "expectedName": "CD-33 13497",
-   "systemId": "cns5-gj-12716",
-   "component": "A",
-   "fields": {
-    "metallicity_dex": {
-     "value": 0.1,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2014MNRAS.443.2561G; 2021MNRAS.508.5148C",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402372174",
-     "section": "SIMBAD CD-33 13497: median of 2 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "cns5-4656": {
    "expectedName": "PM J18453-3253",
    "systemId": "cns5-gj-12729",
@@ -4942,23 +4888,6 @@
     }
    },
    "note": "Blank fields filled from Gaia DR4 V, SIMBAD component (2026-12-10)."
-  },
-  "cns5-4772": {
-   "expectedName": "Ross 733",
-   "systemId": "cns5-gj-9652",
-   "component": "A",
-   "fields": {
-    "metallicity_dex": {
-     "value": -0.031,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2014MNRAS.443.2561G; 2018AJ....155...38G; 2020AJ....160..120J; 2022AJ....163..152S",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402770016",
-     "section": "SIMBAD Ross  733: median of 4 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
   },
   "cns5-4814": {
    "expectedName": "HD 182488 A",
@@ -5570,12 +5499,12 @@
    "component": "B",
    "fields": {
     "temperature_k": {
-     "value": 3648.0,
+     "value": 3030.0,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "2013AJ....146..134K; 2014ApJ...792...37M; 2018MNRAS.475.1960F; 2020AJ....160...83S",
+     "reference": "2014ApJ...792...37M; 2018MNRAS.475.1960F",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%401206547",
-     "section": "SIMBAD V* TX PsA: median of 4 published spectroscopic measurements"
+     "section": "SIMBAD V* TX PsA: median of 2 published spectroscopic measurements"
     }
    },
    "note": "Blank fields filled from SIMBAD component (2026-12-10)."
@@ -7015,17 +6944,17 @@
      "value": 4830.0,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+     "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 1998A&AS..129..505B; 1999A&AS..139..335A; 2003AJ....126.2048G; 2005ApJ...626..446R; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...497..497G; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-     "section": "SIMBAD * del Boo: median of 32 published spectroscopic measurements"
+     "section": "SIMBAD * del Boo: median of 31 published spectroscopic measurements"
     },
     "metallicity_dex": {
-     "value": -0.39,
+     "value": -0.385,
      "source": "SIMBAD component",
      "status": "compiled",
-     "reference": "1968ApJS...16....1H; 1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
+     "reference": "1971A&A....12..177S; 1986A&A...161..314C; 1990ApJS...74.1075M; 1991ApJS...75..579L; 2007A&A...475.1003H; 2007AJ....133.2464L; 2007MNRAS.374..664C; 2008A&A...480...91S; 2008AJ....135..209M; 2009A&A...508.1313F; 2011A&A...531A.165P; 2015A&A...580A..24D; 2016A&A...587A...2B; 2017A&A...598A.100J; 2019A&A...625A.141L; 2021MNRAS.505.4496G; 2022A&A...663A...4S; 2022A&A...666A.125F; 2024A&A...682A.145S",
      "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402909772",
-     "section": "SIMBAD * del Boo: median of 27 published spectroscopic measurements",
+     "section": "SIMBAD * del Boo: median of 26 published spectroscopic measurements",
      "quantity": "[Fe/H]"
     },
     "apparent_mag": {
@@ -13143,23 +13072,6 @@
    },
    "note": "Blank fields filled from Mann relation (2026-12-10)."
   },
-  "msc-14450+2704-b": {
-   "expectedName": "Izar B",
-   "systemId": "msc-14450+2704",
-   "component": "B",
-   "fields": {
-    "metallicity_dex": {
-     "value": 0.05,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2020A&A...633A..34C",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402285300",
-     "section": "SIMBAD * eps Boo B: median of 1 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "msc-14462-2111-b": {
    "expectedName": "HD 129980 B",
    "systemId": "msc-14462-2111",
@@ -17335,23 +17247,6 @@
    },
    "note": "Blank fields filled from Gaia DR4, Gaia DR4 model mass (2026-12-10)."
   },
-  "orb6-19482+7016-a-b-b": {
-   "expectedName": "Tyl B",
-   "systemId": "orb6-19482+7016-a-b",
-   "component": "B",
-   "fields": {
-    "metallicity_dex": {
-     "value": -0.32,
-     "source": "SIMBAD component",
-     "status": "compiled",
-     "reference": "2020ApJS..248...19T",
-     "sourceUrl": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%407026178",
-     "section": "SIMBAD * eps Dra B: median of 1 published spectroscopic measurements",
-     "quantity": "[Fe/H]"
-    }
-   },
-   "note": "Blank fields filled from SIMBAD component (2026-12-10)."
-  },
   "orb6-19598-0957-a-b-b": {
    "expectedName": "HD 189340 B",
    "systemId": "msc-19598-0957",
@@ -17717,7 +17612,7 @@
   {
    "source": "Gaia DR4 model mass",
    "field": "mass_solar",
-   "components": 79
+   "components": 78
   },
   {
    "source": "Gaia DR4 nss_masses",
@@ -17762,7 +17657,7 @@
   {
    "source": "SIMBAD component",
    "field": "metallicity_dex",
-   "components": 22
+   "components": 17
   },
   {
    "source": "SIMBAD component",
@@ -17822,7 +17717,7 @@
    "source": "Gaia DR4",
    "field": "metallicity_dex",
    "reason": "DR4 spectrum flags set",
-   "components": 24
+   "components": 31
   },
   {
    "source": "Gaia DR4",
@@ -17834,7 +17729,7 @@
    "source": "Gaia DR4",
    "field": "metallicity_dex",
    "reason": "bright neighbour in the spectrum window",
-   "components": 99
+   "components": 135
   },
   {
    "source": "Gaia DR4",
@@ -17846,7 +17741,7 @@
    "source": "Gaia DR4",
    "field": "metallicity_dex",
    "reason": "outside 4,000-7,000 K",
-   "components": 70
+   "components": 141
   },
   {
    "source": "Gaia DR4",
@@ -17960,7 +17855,7 @@
    "source": "Gaia DR4 model mass",
    "field": "mass_solar",
    "reason": "DR4 RUWE above 1.4",
-   "components": 65
+   "components": 64
   },
   {
    "source": "Gaia DR4 model mass",
@@ -18248,19 +18143,13 @@
    "source": "SIMBAD component",
    "field": "metallicity_dex",
    "reason": "SIMBAD object may be the whole system",
-   "components": 38
+   "components": 34
   },
   {
    "source": "SIMBAD component",
    "field": "metallicity_dex",
    "reason": "light shared with a companion",
    "components": 7
-  },
-  {
-   "source": "SIMBAD component",
-   "field": "metallicity_dex",
-   "reason": "retired by an earlier review",
-   "components": 4
   },
   {
    "source": "SIMBAD component",
@@ -18290,19 +18179,13 @@
    "source": "SIMBAD component",
    "field": "temperature_k",
    "reason": "SIMBAD object may be the whole system",
-   "components": 31
+   "components": 28
   },
   {
    "source": "SIMBAD component",
    "field": "temperature_k",
    "reason": "light shared with a companion",
    "components": 6
-  },
-  {
-   "source": "SIMBAD component",
-   "field": "temperature_k",
-   "reason": "retired by an earlier review",
-   "components": 4
   }
  ],
  "withheldPairs": [

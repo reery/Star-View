@@ -3,8 +3,8 @@ import type { SkyPosition } from './constellations'
 
 const RAD = Math.PI / 180
 export const VISIBILITY_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const
-export const EVENING_SOLAR_HOUR = 22
-export const NIGHT_SUN_ALTITUDE_DEG = -18
+const EVENING_SOLAR_HOUR = 22
+const NIGHT_SUN_ALTITUDE_DEG = -18
 export const LATITUDE_STORAGE_KEY = 'star-view-constellation-latitude'
 
 /** The constellation card's latitude for a stored value; its options are the tens from 80° S to 80° N. */

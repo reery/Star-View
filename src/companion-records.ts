@@ -36,9 +36,10 @@ export function completeCompanionRecords(stars: readonly Star[], records: Readon
   for (const star of stars) {
     const system = systems.get(star.id)
     if (!system) continue
-    for (const { starId } of system.components) {
+    for (const { starId, alternateStarIds = [] } of system.components) {
       if (present.has(starId)) continue
-      const companion = records.get(starId)
+      // A catalog may carry the component under another of its IDs.
+      const companion = [starId, ...alternateStarIds].map((id) => records.get(id)).find((record) => record)
       if (!companion) throw new Error(`Missing reviewed stellar component: ${starId}`)
       result.push(companion.designations === undefined && companion.catalog_detail_key ? companion
         : { ...companion, designations: uniqueDesignations(companion.designations ?? [], companion.name) })

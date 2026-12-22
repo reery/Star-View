@@ -101,6 +101,24 @@ test('a held right button moves into the menu instead of panning the view', asyn
   expect(await starPoint(page, 'sun')).toEqual(point)
 })
 
+test('a right-click that drifts onto a menu item leaves the menu open', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile')
+  const point = await starPoint(page, 'sun')
+  await page.mouse.move(point.x, point.y)
+  await page.mouse.down({ button: 'right' })
+  const menu = page.locator('#scene-context-menu')
+  await expect(menu).toBeVisible()
+  const item = (await page.locator('#scene-context-compare').boundingBox())!
+  const drifted = { x: item.x + 2, y: item.y + 2 }
+  expect(Math.hypot(drifted.x - point.x, drifted.y - point.y)).toBeLessThan(16)
+  await page.mouse.move(drifted.x, drifted.y)
+  await page.mouse.up({ button: 'right' })
+  await expect(menu).toBeVisible()
+  await expect(page.locator('#scene-context-compare')).not.toHaveAttribute('data-highlighted', '')
+  await page.locator('#scene-context-compare').click()
+  await expect(page.locator('#comparison-other-name')).toHaveText('Sun')
+})
+
 test('holding a finger on an Objects card row opens the menu without selecting or scrolling @mobile', async ({ page, isMobile }) => {
   test.skip(!isMobile)
   await page.locator('#objects-toggle').tap()

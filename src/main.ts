@@ -2,7 +2,7 @@ import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Dome, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -19,7 +19,7 @@ import { completeCompanionRecords } from './companion-records'
 import { bubbleOverlayManifest, compactOverlayManifest, galaxyOverlayManifest, loadBubbles, loadCompactRemnants, loadGalaxies, loadMolecularClouds, loadNebulae, loadStarClusters, molecularCloudOverlayManifest, nebulaOverlayManifest, starClusterOverlayManifest } from './overlays'
 import { catalogs, catalogErrors } from './registry'
 import legacyStarIds from './data/legacy-star-ids.json'
-import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor, sunRelativeMetrics, type DistanceUnit, type GridScale, type MotionFrame, type StarColorMode } from './astronomy'
+import { apparentVisualMagnitude, formatDistance, galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor, sunRelativeMetrics, type DistanceUnit, type GridScale, type MotionFrame, type StarColorMode } from './astronomy'
 import { EARTH_ORBIT_MODES, earthOrbitDateForMode, earthOrbitModeLabel, isEarthOrbitMode, type EarthOrbitMode } from './earth-orbit'
 import { isVisibilityConeMode, LATITUDE_STORAGE_KEY, latitudeLabel, observerLatitude, VISIBILITY_CONE_MODES, visibilityConeHours, visibilityConeModeLabel, type VisibilityConeMode } from './constellation-visibility'
 import type { RenderSetup, RenderStats } from './render-stats'
@@ -27,7 +27,7 @@ import { CAMERA_FOV_DEG, LABEL_STYLES, MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, obse
 import { PRECESSION_YEAR_LIMIT } from './precession'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
 import type { MilkyWayStyle } from './milky-way-layer'
-import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, motionTravelDistancePc } from './viewer-primitives'
+import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, yearlyMotionPc } from './viewer-primitives'
 import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
 import { COMPARISON_DETAIL_TOGGLES, initializeStarComparison } from './star-comparison'
@@ -70,6 +70,7 @@ import type { createDemoTour } from './demo-mode'
 import { initializeTips, noteTipFeature } from './tips'
 import { FOLD_CLOSE, FOLD_OPEN, initializeCardSwipes } from './card-swipe'
 import { initializeTouchTooltips } from './touch-tooltips'
+import { choiceButtons } from './choice-buttons'
 import { attachPopoverTooltip } from './popover-tooltips'
 import startupIndex from './data/generated/startup-index.json'
 import { objectSubtypeDescription } from './object-subtype-info'
@@ -82,7 +83,7 @@ import { browserDataSize, deleteBrowserData, exportBrowserData, importBrowserDat
 import { readSavedFilter, SAVED_FILTER_STORAGE_KEY, type SavedFilter } from './saved-filter'
 import { DEFAULT_WAVELENGTH_BAND, isCircumstellarNebula, mapVisualMagnitude, nebulaReferenceInBand, remnantBandShape, setTelescopeColors, TELESCOPE_COLORS, telescopeColorsEnabled, WAVELENGTH_BANDS, wavelengthBand, wavelengthBandGradient, WavelengthVisionIcon, type WavelengthBandId } from './wavelength-vision'
 import { loadWavelengthBandData } from './wavelength-data'
-import { DEFAULT_PAINT_CONTROLS, DEFAULT_PAINT_LEVEL, isPaintSettingId, PAINT_CHANNELS, PAINT_HISTOGRAM_BINS, PAINT_LEVEL_RANGE, PAINT_SETTINGS, paintLegend, starPainter, type PaintChannel, type PaintContext, type PaintControls, type PaintSettingId } from './star-paint'
+import { DEFAULT_PAINT_CONTROLS, DEFAULT_PAINT_LEVEL, isPaintSettingId, PAINT_CHANNELS, PAINT_HISTOGRAM_BINS, PAINT_LEVEL_RANGE, PAINT_SETTINGS, paintLegend, starPainter, type FittedPaint, type PaintChannel, type PaintContext, type PaintControls, type PaintOptions, type PaintSettingId } from './star-paint'
 
 function element<ElementType extends HTMLElement = HTMLElement>(id: string): ElementType {
   const found = document.getElementById(id)
@@ -139,35 +140,21 @@ function showSpec(id: string, value: SpecValue): void {
   if (value.label !== undefined) target.closest('.properties > div')!.querySelector('dt')!.textContent = value.label
 }
 
-const SOURCE_FIELDS = { luminosity: 'luminosity_solar', mass: 'mass_solar', metallicity: 'metallicity_dex', radius: 'radius_solar', temperature: 'temperature_k' } as const
+const TOOLTIP_METRICS = ['luminosity', 'mass', 'metallicity', 'radius', 'temperature'] as const
 
-/** Greyed retained values say why; the mass and metallicity cards still open with the system value. */
-function sourceCardTooltip(metric: keyof typeof SOURCE_FIELDS, star: Star, propertiesHidden: boolean, cardDisabled = true): void {
-  const source = catalogSourceFor(star, SOURCE_FIELDS[metric])
-  const model = metric === 'luminosity' && star.luminosity_solar === null ? star.stellar_observations?.luminosity_model
-    : metric === 'mass' && star.mass_solar === null ? star.stellar_observations?.mass_range : undefined
-  const visible = Boolean(model || source) && !propertiesHidden
+/** Values with a source scope, a model or a range explain themselves in a row tooltip instead of a native title. */
+function specTooltip(metric: typeof TOOLTIP_METRICS[number], value: SpecValue, propertiesHidden = false, summary = value.title): void {
+  const visible = Boolean(summary) && !propertiesHidden
+  const id = `${metric}-source-tooltip`
   const row = element(`${metric}-row`)
-  element(`${metric}-source-tooltip`).hidden = !visible
-  // The same scope Specs shows says why the value is not this object's own.
-  text(`${metric}-source-tooltip`, visible
-    ? model?.scope ?? `${source?.scope}${cardDisabled ? ' The card is disabled.' : ''}` : '')
+  const cardDisabled = value.unresolved && element<HTMLButtonElement>(`${metric}-toggle`).disabled
+  element(id).hidden = !visible
+  text(id, visible ? `${summary}${cardDisabled ? ' The card is disabled.' : ''}` : '')
   row.tabIndex = visible ? 0 : -1
   if (visible) {
-    row.setAttribute('aria-describedby', `${metric}-source-tooltip`)
+    row.setAttribute('aria-describedby', id)
     element(metric).removeAttribute('title')
   } else row.removeAttribute('aria-describedby')
-}
-
-function modelledValueTooltip(metric: 'radius' | 'temperature', star: Star, propertiesHidden: boolean): void {
-  const field = metric === 'temperature' ? 'temperature_k' : 'radius_solar'
-  const modelled = star[field] === null ? undefined : star.stellar_observations?.modelled_values?.[field]
-  if (!modelled || propertiesHidden) return
-  element(metric).removeAttribute('title')
-  element(`${metric}-source-tooltip`).hidden = false
-  text(`${metric}-source-tooltip`, `Modelled, not measured. ${modelled.scope}`)
-  element(`${metric}-row`).tabIndex = 0
-  element(`${metric}-row`).setAttribute('aria-describedby', `${metric}-source-tooltip`)
 }
 
 function icon(id: string, shape: IconNode): void {
@@ -270,7 +257,11 @@ icon('observer-planets-icon', Orbit)
 icon('observer-constellations-icon', ConstellationIcon)
 icon('observer-cone-icon', Cone)
 icon('observer-naked-eye-icon', Eye)
-icon('observer-zoom-icon', Telescope)
+// A magnifier at 1×.
+icon('observer-zoom-reset-icon', [
+  ['circle', { cx: '11', cy: '11', r: '8' }],
+  ['path', { d: 'm21 21-4.35-4.35M9.25 8.75 11.5 7.25v7.5' }],
+])
 icon('observer-exit-icon', LogOut)
 icon('observer-active-icon', Eye)
 icon('observer-roll-counterclockwise-icon', RotateCcw)
@@ -355,7 +346,7 @@ initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden'
   syncObjectTypeLayout()
 }, events.signal)
 for (const help of document.querySelectorAll<HTMLButtonElement>('#object-specs .mass-metric-copy > .mass-metric-help')) attachPopoverTooltip(help, help.nextElementSibling as HTMLElement)
-for (const metric of Object.keys(SOURCE_FIELDS)) {
+for (const metric of TOOLTIP_METRICS) {
   const row = element(`${metric}-row`)
   attachPopoverTooltip(row, element(`${metric}-source-tooltip`), undefined, row, element(`${metric}-toggle`))
 }
@@ -449,9 +440,19 @@ const paintControls = new Map<PaintSettingId, PaintControls>()
 /** Channels each paint setting claims when enabled, both when absent. */
 const paintChannels = new Map<PaintSettingId, readonly PaintChannel[]>()
 const paintChannelsOf = (id: PaintSettingId) => paintChannels.get(id) ?? PAINT_CHANNELS
+/** A setting's scale and slider controls where they differ from the defaults. */
+function paintOptionsOf(id: PaintSettingId): PaintOptions {
+  const { dimness, width, reversed } = paintControls.get(id) ?? DEFAULT_PAINT_CONTROLS
+  return {
+    ...linearPaintSettings.has(id) && { linear: true }, ...reversed && { reversed },
+    ...dimness !== DEFAULT_PAINT_CONTROLS.dimness && { dimness }, ...width !== DEFAULT_PAINT_CONTROLS.width && { width },
+  }
+}
 let paintZoomShrink = true
 /** The part of the spectrum the map shows. */
 let wavelengthBandId: WavelengthBandId = DEFAULT_WAVELENGTH_BAND
+/** Whether the map shows the band with its measured values; false while they load or after a failed request. */
+let wavelengthBandReady = true
 /** Outside visible light, every source in the band shows regardless of the visibility filter. */
 let wavelengthBoost = false
 let viewer: StarViewer | undefined
@@ -646,6 +647,9 @@ let savedViewTouch = false
 let sceneMenuTargetId: string | null = null
 /** The pointer that opened the scene menu while still pressed; releasing it over an item chooses that item. */
 let sceneMenuPointerId: number | null = null
+/** Where that pointer opened the menu, until it slides far enough to choose an item. A plain click's drift must not choose one. */
+let sceneMenuPress: { x: number; y: number } | null = null
+const SCENE_MENU_SLIDE_PX = 16
 /** When a touch that opened the menu was released; a click it may still produce must not reach the page. */
 let sceneMenuReleaseTime: number | undefined
 let objectPress: PointerEvent | null = null
@@ -718,7 +722,7 @@ text('label-limit-value', labelLimit === 0 ? 'Off' : String(labelLimit))
 const cameraViews = ['top', 'side', 'front'] as const
 const cameraViewButtonIds = ['reset-view', ...cameraViews.map((view) => `${view}-view`)]
 const viewButtons = [...cameraViewButtonIds, 'toggle-grid', 'toggle-equatorial-grid', 'toggle-galactic-grid', 'views-toggle', 'copy-view-link'].map((id) => element<HTMLButtonElement>(id))
-const timelineButtons = ['time-play', 'time-now', 'time-follow'].map((id) => element<HTMLButtonElement>(id))
+const timelineButtons = ['time-play', 'time-now'].map((id) => element<HTMLButtonElement>(id))
 const timeSlider = element<HTMLInputElement>('time-slider')
 // The distance card has its own timeline, which moves only its two views.
 const distanceTimeSlider = element<HTMLInputElement>('distance-time-slider')
@@ -838,12 +842,8 @@ function updateObserverControl(): void {
     element('observer-object-swatch').style.background = color
     element('observer-panel').style.setProperty('--observer-star-color', color)
   }
-  const viewState = viewer?.getViewState()
   element('observer-naked-eye').setAttribute('aria-pressed', String(nakedEyeRestoreFilter !== null))
-  const zoomButton = element<HTMLButtonElement>('observer-zoom')
-  const zoom = observerView ? observerZoomOf(viewState) : null
-  zoomButton.setAttribute('aria-pressed', String(zoom !== null))
-  zoomButton.setAttribute('aria-label', `Zoom: ${observerZoomLabel(zoom)}`)
+  renderObserverZoom()
   element('observer-cone').setAttribute('aria-pressed', String(observerConeVisible))
   element('observer-planets').setAttribute('aria-pressed', String(observerPlanetsVisible))
   element('observer-constellations').setAttribute('aria-pressed', String(observerConstellationsVisible))
@@ -854,13 +854,13 @@ function updateObserverControl(): void {
   coneTime.textContent = observerConeHourLabel(observerConeHour)
   coneTime.setAttribute('aria-label', `Visibility cone time: ${coneTime.textContent}`)
   const observerControlsDisabled = sceneBusy || !observerView
-  for (const id of ['observer-latitude', 'observer-cone', 'observer-zoom', 'observer-roll-counterclockwise', 'observer-roll-reset', 'observer-roll-clockwise']) {
+  for (const id of ['observer-latitude', 'observer-cone', 'observer-roll-counterclockwise', 'observer-roll-reset', 'observer-roll-clockwise']) {
     element<HTMLButtonElement>(id).disabled = observerControlsDisabled
   }
   // An active naked-eye view stays switchable, so its filter can always be restored.
   element<HTMLButtonElement>('observer-naked-eye').disabled = observerControlsDisabled && (sceneBusy || nakedEyeRestoreFilter === null)
   coneTime.disabled = observerControlsDisabled || !observerConeVisible
-  for (const [button, popup] of [[latitudeButton, 'observer-latitude-popup'], [coneTime, 'observer-cone-time-popup'], [zoomButton, 'observer-zoom-popup']] as const) {
+  for (const [button, popup] of [[latitudeButton, 'observer-latitude-popup'], [coneTime, 'observer-cone-time-popup']] as const) {
     if (button.disabled && element(popup).matches(':popover-open')) element(popup).hidePopover()
   }
   // The planets and the Moon are placed as seen from Earth, so only the Sun's sky shows them.
@@ -962,6 +962,19 @@ function setPanelOpen(name: typeof panelNames[number], open: boolean): void {
   }
 }
 
+const toolBodies = { orbit: 'tools-body', telescope: 'tools-telescope-body', builder: 'tools-builder-body', light: 'tools-light-body' } as const
+
+/** Loads a tool's code into its part of the Tools card; undefined if it failed or another tool took its place. */
+async function loadTool<T>(tool: typeof activeTool, label: string, load: () => Promise<T>, retry: () => Promise<void>): Promise<T | undefined> {
+  const body = element(toolBodies[tool])
+  const result = await streamWhenLoaded(body, loadWithRecovery(body, load, {
+    label, silent: true, retry: () => { void retry() },
+    isCurrent: () => !events.signal.aborted && panelIsOpen('tools') && activeTool === tool,
+    focusTarget: element('tools-close'), onChange: syncPanelLayout,
+  }))
+  return result?.value
+}
+
 /** Shows one tool in the Tools card, which all of them share. */
 function showTool(tool: typeof activeTool): void {
   activeTool = tool
@@ -970,10 +983,7 @@ function showTool(tool: typeof activeTool): void {
   element('tools-panel').dataset.tool = tool
   element('tools-heading').textContent = titles[tool]
   element('tools-reset').setAttribute('aria-label', resets[tool])
-  element('tools-body').hidden = tool !== 'orbit'
-  element('tools-telescope-body').hidden = tool !== 'telescope'
-  element('tools-builder-body').hidden = tool !== 'builder'
-  element('tools-light-body').hidden = tool !== 'light'
+  for (const [name, id] of Object.entries(toolBodies)) element(id).hidden = name !== tool
   // Light fronts stay open over the map anyway, so they offer to minimize the card instead of locking it.
   element('tools-lock').hidden = tool === 'light'
   element('tools-minimize').hidden = tool !== 'light'
@@ -996,8 +1006,12 @@ function syncLightFronts(): void {
 }
 
 /** The front stays in place while the Sun and the stars move through the Galaxy. */
+function mapMotionFrame(): MotionFrame {
+  return lightMovesStars ? 'galactic' : motionFrame
+}
+
 function applyMotionFrame(): void {
-  viewer?.setMotionFrame(lightMovesStars ? 'galactic' : motionFrame)
+  viewer?.setMotionFrame(mapMotionFrame())
 }
 
 function moveStarsWithLight(years: number | null, playing: boolean): void {
@@ -1007,8 +1021,8 @@ function moveStarsWithLight(years: number | null, playing: boolean): void {
   const paused = lightPlaying && !playing
   lightPlaying = playing
   if (simulationYears !== (years ?? 0)) {
-    setSimulationPlaying(false)
     setSimulationYears(years ?? 0)
+    setSimulationPlaying(false)
   } else if (paused && neighborhoodCenter) applyNeighborhood()
   viewer?.setSimulationPlaying(simulationPlaying || playing)
 }
@@ -1016,19 +1030,14 @@ function moveStarsWithLight(years: number | null, playing: boolean): void {
 async function openLightFronts(): Promise<void> {
   // The front sets the stars' year, or passes them where they are today.
   if (!lightMovesStars) {
-    setSimulationPlaying(false)
     if (simulationYears !== 0) setSimulationYears(0)
+    setSimulationPlaying(false)
   }
   if (lightFronts) return syncLightFronts()
-  const body = element('tools-light-body')
-  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => Promise.all([import('./light-fronts'), loadNebulae()]), {
-    label: 'Light fronts', silent: true, retry: () => { void openLightFronts() },
-    isCurrent: () => !events.signal.aborted && (lightFrontsOpen() || lightMinimized),
-    focusTarget: element('tools-close'), onChange: syncPanelLayout,
-  }))
-  if (!result || lightFronts) return
-  const [module, remnants] = result.value
-  lightFronts = module.initializeLightFronts(body, events.signal, {
+  const loaded = await loadTool('light', 'Light fronts', () => Promise.all([import('./light-fronts'), loadNebulae()]), openLightFronts)
+  if (!loaded || lightFronts) return
+  const [module, remnants] = loaded
+  lightFronts = module.initializeLightFronts(element(toolBodies.light), events.signal, {
     remnants, stars: () => stars, unit: () => distanceUnit, moveStars: moveStarsWithLight,
     // Stars come from the map; only a remnant may need loading.
     select: ({ id }) => { void selectTopListObject({ catalog: nebulaOverlayManifest.id, id, designation: null }) },
@@ -1044,14 +1053,9 @@ async function openLightFronts(): Promise<void> {
 
 async function openStarBuilder(): Promise<void> {
   if (starBuilder) return starBuilder.open()
-  const body = element('tools-builder-body')
-  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => import('./star-builder'), {
-    label: 'Star builder', silent: true, retry: () => { void openStarBuilder() },
-    isCurrent: () => !events.signal.aborted && panelIsOpen('tools') && activeTool === 'builder',
-    focusTarget: element('tools-close'), onChange: syncPanelLayout,
-  }))
-  if (!result || starBuilder) return
-  starBuilder = result.value.initializeStarBuilder(body, events.signal, {
+  const module = await loadTool('builder', 'Star builder', () => import('./star-builder'), openStarBuilder)
+  if (!module || starBuilder) return
+  starBuilder = module.initializeStarBuilder(element(toolBodies.builder), events.signal, {
     selected: () => selectedId === null ? undefined : starById(selectedId),
     catalog: () => stars,
     openGraph: () => openGlossaryTool('graph:hr-diagram'),
@@ -1072,14 +1076,9 @@ function openTelescope(): void {
 }
 
 async function loadTelescopeTool(): Promise<void> {
-  const body = element('tools-telescope-body')
-  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => import('./telescope-tool'), {
-    label: 'the telescope tool', silent: true, retry: () => { void loadTelescopeTool() },
-    isCurrent: () => !events.signal.aborted && panelIsOpen('tools') && activeTool === 'telescope',
-    focusTarget: element('tools-close'), onChange: syncPanelLayout,
-  }))
-  if (!result || telescopeTool) return
-  telescopeTool = result.value.initializeTelescopeTool(body, events.signal, {
+  const module = await loadTool('telescope', 'the telescope tool', () => import('./telescope-tool'), loadTelescopeTool)
+  if (!module || telescopeTool) return
+  telescopeTool = module.initializeTelescopeTool(element(toolBodies.telescope), events.signal, {
     selectedObject: () => selectedId === null ? undefined : starById(selectedId),
     // The landmark catalogs cover the whole sky; the map's own stars add the neighborhood it shows.
     skyStars: () => telescopeStars ??= Promise.all(catalogs.filter(({ manifest }) => ADDITIVE_CATALOG_IDS.includes(manifest.id)).map((catalog) => catalog.load()))
@@ -1105,22 +1104,18 @@ function openOrbitTool(pair?: BinaryPair): void {
 }
 
 async function loadOrbitTool(): Promise<void> {
-  const body = element('tools-body')
-  const result = await streamWhenLoaded(body, loadWithRecovery(body, () => import('./orbit-tool'), {
-    label: 'the orbit tool', silent: true, retry: () => { void loadOrbitTool() },
-    isCurrent: () => !events.signal.aborted && panelIsOpen('tools'),
-    focusTarget: element('tools-close'), onChange: syncPanelLayout,
-  }))
-  if (!result || orbitTool) return
+  const module = await loadTool('orbit', 'the orbit tool', () => import('./orbit-tool'), loadOrbitTool)
+  if (!module || orbitTool) return
   const findSystem = (systems: ReadonlyMap<string, StarSystem>, id: string) => {
     for (const system of systems.values()) if (system.id === id) return system
   }
-  orbitTool = result.value.initializeOrbitTool(body, events.signal, {
+  orbitTool = module.initializeOrbitTool(element(toolBodies.orbit), events.signal, {
     systemById: (id) => findSystem(starSystems, id),
     // Every notable pair of the tool is in the nearest-1000 catalog, which loads only when the map lacks one.
     catalogSystemById: async (id) => findSystem(await (orbitToolSystems ??= catalogs.find((catalog) => catalog.manifest.id === 'nearest-1000')!.load()
       .then(indexStarSystems, (error: unknown) => { orbitToolSystems = undefined; throw error })), id),
     colorMode: () => starColorMode,
+    selected: () => selectedId === null ? {} : { star: starById(selectedId), system: starSystems.get(selectedId) },
   })
   orbitTool.open(pendingOrbitPair)
   pendingOrbitPair = undefined
@@ -1260,10 +1255,10 @@ async function showConstellationFromEarth(name: string, beside: boolean): Promis
   if (!observerView) return
   const center = skyGridDirection('equatorial', chart.center.ra_deg, chart.center.dec_deg)
   const radius = Math.max(...chart.boundaries.flatMap(({ points }) => points.map(({ ra_deg, dec_deg }) => center.angleTo(skyGridDirection('equatorial', ra_deg, dec_deg)))))
-  const fits = (zoom: ObserverZoom | null) => 2.3 * radius <= 2 * Math.atan(Math.tan(CAMERA_FOV_DEG * Math.PI / 360) / (zoom ? OBSERVER_ZOOMS[zoom] : 1))
+  const fits = (zoom: number) => 2.3 * radius <= 2 * Math.atan(Math.tan(CAMERA_FOV_DEG * Math.PI / 360) / zoom)
   // Standing on Earth keeps the level horizon.
   viewer.faceObserver(center, null, 1)
-  setObserverZoom(OBSERVER_ZOOM_STEPS.findLast(fits) ?? null)
+  setObserverZoom(Object.values(OBSERVER_ZOOMS).findLast(fits) ?? 1)
 }
 element('discover-constellation-sky').addEventListener('click', () => { if (shownConstellation) void showConstellationFromEarth(shownConstellation, true) }, { signal: events.signal })
 // The small card stays open beside the sky it shows.
@@ -1318,8 +1313,8 @@ async function loadTopListsPanel(): Promise<void> {
   if (!result || topLists) return
   topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit, onSelect: (object) => { void selectTopListObject(object) },
     onFilter: (objects) => { void setTopListFilter(objects) },
-    onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }), routedExplorePage?.kind === 'lists' ? routedExplorePage.id : undefined)
-  topLists.open(pendingTopList)
+    onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }))
+  topLists.open(pendingTopList ?? (routedExplorePage?.kind === 'lists' ? routedExplorePage.id : undefined))
   pendingTopList = undefined
 }
 
@@ -1375,7 +1370,6 @@ function loadObjectCatalog(id: string): Promise<Star[]> {
   return overlayLoaders.get(id)?.() ?? catalogs.find(({ manifest }) => manifest.id === id)!.load()
 }
 
-/** Prefer the loaded record of a merged identity; otherwise add the listed catalog record. */
 // Boltzmann constant: 1 keV of thermal energy corresponds to 11.6 million kelvin.
 const KELVIN_PER_KEV = 1.160452e7
 
@@ -1432,6 +1426,7 @@ function syncTopListsIndicator(): void {
   setActiveIndicator('top-lists-active', topListsMinimized || topListFilter !== null || topListRings !== null)
 }
 
+/** Prefer the loaded record of a merged identity; otherwise add the listed catalog record. */
 async function selectTopListObject(object: import('./top-lists').TopListObject): Promise<void> {
   const loaded = loadedTopListStar(object)
   if (loaded) await selectConstellationStar(loaded)
@@ -1808,35 +1803,31 @@ const planetSections = ['specs', 'info', 'moons'] as const
 
 // Planet details, imagery and the globe renderer load only when a planet is opened.
 type PlanetModules = {
-  renderPlanetCard: typeof import('./planet-card').renderPlanetCard
-  planetDescriptionForId: typeof import('./planet-properties').planetDescriptionForId
-  disposePlanetGlobe: typeof import('./planet-globe').disposePlanetGlobe
-  resetPlanetGlobe: typeof import('./planet-globe').resetPlanetGlobe
-  renderPlanetSection: typeof import('./planet-card').renderPlanetSection
-  releasePlanetCardGlobes: typeof import('./planet-card').releasePlanetCardGlobes
+  card: typeof import('./planet-card')
+  properties: typeof import('./planet-properties')
+  globe: typeof import('./planet-globe')
 }
 let planetModules: PlanetModules | undefined
 async function loadPlanetModules(): Promise<PlanetModules> {
   if (planetModules) return planetModules
   const [card, properties, globe] = await Promise.all([import('./planet-card'), import('./planet-properties'), import('./planet-globe')])
-  return planetModules = {
-    renderPlanetCard: card.renderPlanetCard,
-    planetDescriptionForId: properties.planetDescriptionForId,
-    disposePlanetGlobe: globe.disposePlanetGlobe,
-    resetPlanetGlobe: globe.resetPlanetGlobe,
-    renderPlanetSection: card.renderPlanetSection,
-    releasePlanetCardGlobes: card.releasePlanetCardGlobes,
-  }
+  return planetModules = { card, properties, globe }
+}
+
+function enlargePlanetGlobe(enlarged: boolean): void {
+  planetModules?.card.setGlobeEnlarged(element('planet-card'), enlarged)
+  syncObjectTypeLayout()
 }
 
 function showPlanetSection(section: typeof planetSections[number]): void {
+  planetModules?.card.setGlobeEnlarged(element('planet-card'), false)
   for (const candidate of planetSections) {
     element(`planet-${candidate}`).hidden = candidate !== section
     element(`planet-${candidate}-toggle`).setAttribute('aria-expanded', String(candidate === section))
   }
-  void planetModules?.renderPlanetSection(element('planet-card'), section, infoLinks(null)).then(syncObjectTypeLayout)
+  void planetModules?.card.renderPlanetSection(element('planet-card'), section, infoLinks(null)).then(syncObjectTypeLayout)
   const globe = element('planet-card').querySelector<HTMLCanvasElement>(section === 'specs' ? '#planet-globe' : `#planet-${section} canvas`)
-  if (globe) planetModules?.resetPlanetGlobe(globe)
+  if (globe) planetModules?.globe.resetPlanetGlobe(globe)
   element('planet-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
   syncObjectTypeLayout()
 }
@@ -1846,11 +1837,10 @@ function closePlanetCard(restoreFocus = false): void {
   const card = element('planet-card')
   if (card.hidden) return
   card.hidden = true
-  planetModules?.releasePlanetCardGlobes(card)
+  planetModules?.card.setGlobeEnlarged(card, false)
+  planetModules?.card.releasePlanetCardGlobes(card)
   const system = element('object-system')
-  const selectedRow = system.querySelector<HTMLElement>('.planet-row:has([aria-pressed="true"])')
-  const selectedPlanet = selectedRow?.dataset.planetId ?? null
-  highlightSystemPlanet(system, selectedPlanet === activePlanetId ? null : selectedPlanet)
+  highlightSystemPlanet(system, null)
   if (restoreFocus) {
     const button = system.querySelector<HTMLButtonElement>(`.planet-row[data-planet-id="${activePlanetId}"] button`)
     if (button && !system.hidden) button.focus({ preventScroll: true })
@@ -1868,7 +1858,6 @@ async function selectSystemPlanet(planetId: string): Promise<void> {
   const system = element('object-system')
   const hostId = selectedId
   const row = system.querySelector<HTMLElement>(`.planet-row[data-planet-id="${planetId}"]`)
-  const selected = row?.querySelector('button')?.getAttribute('aria-pressed') === 'true'
   closeOtherDetailCards('planet')
   activePlanetId = planetId
   // The card opens at once under the row's name; its content streams in once the planet modules load.
@@ -1877,7 +1866,7 @@ async function selectSystemPlanet(planetId: string): Promise<void> {
     element('planet-icon').style.setProperty('--planet-color', row?.querySelector<HTMLElement>('.star-swatch')?.style.backgroundColor ?? '')
   }
   card.hidden = false
-  highlightSystemPlanet(system, planetId, planetId)
+  highlightSystemPlanet(system, planetId)
   syncObjectTypeLayout()
   const body = card.querySelector<HTMLElement>('.card-scroll-content')!
   const loading = loadWithRecovery(body, loadPlanetModules, {
@@ -1891,14 +1880,13 @@ async function selectSystemPlanet(planetId: string): Promise<void> {
   void streamWhenLoaded(card.querySelector<HTMLElement>('.planet-specs-pinned')!, loading)
   const result = await streamWhenLoaded(body, loading)
   if (!result) return
-  const { planetDescriptionForId, renderPlanetCard } = result.value
-  const description = planetDescriptionForId(planetId)
+  const { card: planetCard, properties } = result.value
+  const description = properties.planetDescriptionForId(planetId)
   if (!description) {
     closePlanetCard()
-    highlightSystemPlanet(system, selected ? null : planetId)
     return
   }
-  renderPlanetCard(card, description)
+  planetCard.renderPlanetCard(card, description)
   showPlanetSection('specs')
   element('planet-specs-toggle').focus({ preventScroll: true })
 }
@@ -2545,9 +2533,14 @@ function togglePanel(name: typeof panelNames[number]): void {
   if (name !== 'motion' && name !== 'info' && !selectedCard.hidden && objectDetails.open && !cardsHaveClearance(selectedCard, element(`${name}-panel`))) objectDetails.open = false
 }
 
+/** Whether the current press on the sky closed the observer card. */
+let pressClosedObserver = false
+document.addEventListener('pointerdown', (event) => { if (event.isPrimary) pressClosedObserver = false }, { capture: true, passive: true, signal: events.signal })
 function onSceneInteraction(): void {
   holdDemo()
+  const observerOpen = panelIsOpen('observer')
   dismissOpenPanel()
+  if (observerOpen && !panelIsOpen('observer')) pressClosedObserver = true
   if (touchFirstInput.matches) element<HTMLDetailsElement>('object-card-details').open = false
 }
 
@@ -2631,12 +2624,16 @@ function setDistanceYears(years: number): void {
 // The planets and the Moon show only at now.
 const earthAxisButtons = ['observer-latitude', 'observer-cone'].map((id) => ({ button: element(id), title: element(id).title }))
 const observerPlanetsButton = element('observer-planets'), observerPlanetsTitle = observerPlanetsButton.title
+/** Playback renders the time every step, but these titles rarely change. */
+function setTitle(target: HTMLElement, title: string): void {
+  if (target.title !== title) target.title = title
+}
 function renderSimulationTime(): void {
   text('time-value', renderTimeSlider(timeSlider, simulationYears))
   setActiveIndicator('motion-active', simulationYears !== 0 || simulationPlaying)
   const note = Math.abs(simulationYears) <= PRECESSION_YEAR_LIMIT ? '' : '. Earth’s axis is modeled only within 200,000 years of now'
-  for (const { button, title } of earthAxisButtons) button.title = title + note
-  observerPlanetsButton.title = simulationYears === 0 ? observerPlanetsTitle : `${observerPlanetsTitle}. Hidden while the timeline is away from now`
+  for (const { button, title } of earthAxisButtons) setTitle(button, title + note)
+  setTitle(observerPlanetsButton, simulationYears === 0 ? observerPlanetsTitle : `${observerPlanetsTitle}. Hidden while the timeline is away from now`)
 }
 
 function renderPlaybackState(): void {
@@ -2778,12 +2775,25 @@ function renderFollowState(): void {
   follow.disabled = sceneBusy || selectedId === null || observerView
 }
 
+// Refiltering the lists, Graphs and Paint is slow, so they wait until a dragged timeline rests.
+const NEIGHBORHOOD_SETTLE_MS = 150
+let neighborhoodTimer = 0
+events.signal.addEventListener('abort', () => clearTimeout(neighborhoodTimer), { once: true })
+
+function applyNeighborhoodWhenSettled(): void {
+  clearTimeout(neighborhoodTimer)
+  if (!neighborhoodCenter || simulationPlaying || lightPlaying) return
+  neighborhoodTimer = window.setTimeout(() => {
+    if (neighborhoodCenter && !simulationPlaying && !lightPlaying) applyNeighborhood()
+  }, NEIGHBORHOOD_SETTLE_MS)
+}
+
 function setSimulationYears(years: number): void {
   const clamped = Math.max(-SIMULATION_YEAR_LIMIT, Math.min(SIMULATION_YEAR_LIMIT, years))
   simulationYears = Math.abs(clamped) < 1e-9 ? 0 : clamped
   renderSimulationTime()
   viewer?.setSimulationYears(simulationYears)
-  if (neighborhoodCenter && !simulationPlaying && !lightPlaying) applyNeighborhood()
+  applyNeighborhoodWhenSettled()
 }
 
 function playbackFrame(time: number): void {
@@ -2859,7 +2869,7 @@ function highlightSystemPlanet(...args: Parameters<typeof import('./system-card'
 async function renderActiveObjectSection(): Promise<void> {
   const request = ++objectSectionRequest
   const section = activeObjectSection
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !element<HTMLDetailsElement>('object-card-details').open) return
   const container = element(`object-${section}`)
   let seeAlso: HTMLElement | undefined
@@ -2905,7 +2915,7 @@ async function renderActiveObjectSection(): Promise<void> {
       infoContentStarId = star.id
     } else {
       systemCardModule!.renderSystemCard(container, systemPlanetHosts(star).flatMap((id) => planetarySystemForStar(id) ?? []), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool, selectStar)
-      if (activePlanetId && !element('planet-card').hidden) highlightSystemPlanet(container, activePlanetId, activePlanetId)
+      highlightSystemPlanet(container, element('planet-card').hidden ? null : activePlanetId)
     }
     syncSelectedObjectLayout()
     syncObjectTypeLayout()
@@ -3082,7 +3092,7 @@ function renderSelection(): void {
   starComparison.clearColumns()
   const sun = starById('sun')!
   const reference = starById(referenceId) ?? sun
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (star) orientationGlobe.setObject(starDisplayColor(star, starColorMode).getStyle(), star.type === 'black_hole')
   const magnitudeCard = element('magnitude-card')
   if (magnitudeCard.dataset.objectId !== (star?.id ?? '')) {
@@ -3140,11 +3150,11 @@ function renderSelection(): void {
     element('object-system').replaceChildren()
     element('object-system').dataset.starId = star.id
   }
-  const openPlanet = activePlanetId ? planetModules?.planetDescriptionForId(activePlanetId) : undefined
+  const openPlanet = activePlanetId ? planetModules?.properties.planetDescriptionForId(activePlanetId) : undefined
   const planetHosts = systemPlanetHosts(star)
   const ownsOpenPlanet = planetHosts.some((id) => openPlanet?.hostStarId === planetHostId(id))
   if (!lockedDetailCards.has('planet') && !ownsOpenPlanet) closePlanetCard()
-  if (!element('planet-card').hidden && ownsOpenPlanet) highlightSystemPlanet(element('object-system'), activePlanetId, activePlanetId)
+  if (!element('planet-card').hidden && ownsOpenPlanet) highlightSystemPlanet(element('object-system'), activePlanetId)
   const systemToggle = element<HTMLButtonElement>('object-system-toggle')
   const systemPlanetCount = planetHosts.reduce((count, id) => count + planetCountForStar(id)!, 0)
   const systemAvailable = Boolean(systemPlanetCount || system)
@@ -3236,58 +3246,31 @@ function renderSelection(): void {
   element('spectral-toggle').setAttribute('aria-label', `Explore spectral type of ${star.name}`)
   if (element<HTMLButtonElement>('spectral-toggle').disabled) closeSpectralCard()
   else if (!element('spectral-card').hidden) renderSpectralCard(star)
-  sourceCardTooltip('temperature', star, stellarPropertiesHidden)
-  modelledValueTooltip('temperature', star, stellarPropertiesHidden)
-  const temperatureRange = star.temperature_k === null ? star.stellar_observations?.temperature_range : undefined
-  const atmosphereTemperature = star.temperature_k === null ? star.stellar_observations?.atmosphere_temperature : undefined
-  if ((temperatureRange || atmosphereTemperature) && !stellarPropertiesHidden) {
-    // The row tooltip carries the model or atmosphere scope instead of a native title.
-    element('temperature').removeAttribute('title')
-    element('temperature-source-tooltip').hidden = false
-    text('temperature-source-tooltip', temperatureRange?.summary ?? atmosphereTemperature!.scope)
-    element('temperature-row').tabIndex = 0
-    element('temperature-row').setAttribute('aria-describedby', 'temperature-source-tooltip')
-  }
-  element<HTMLButtonElement>('temperature-toggle').disabled = !temperatureCardAvailable(star) || stellarPropertiesHidden
+  element<HTMLButtonElement>('temperature-toggle').disabled = !temperatureCardAvailable(star)
+  specTooltip('temperature', specs.temperature!, stellarPropertiesHidden)
   element('temperature-toggle').setAttribute('aria-label', `Explore temperature of ${star.name}`)
   if (element<HTMLButtonElement>('temperature-toggle').disabled) closeTemperatureCard()
   else if (!element('temperature-card').hidden) renderTemperatureCard(star)
-  sourceCardTooltip('luminosity', star, stellarPropertiesHidden)
-  element<HTMLButtonElement>('luminosity-toggle').disabled = !luminosityCardAvailable(star) || stellarPropertiesHidden
+  element<HTMLButtonElement>('luminosity-toggle').disabled = !luminosityCardAvailable(star)
+  specTooltip('luminosity', specs.luminosity!, stellarPropertiesHidden)
   element('luminosity-toggle').setAttribute('aria-label', `Explore bolometric luminosity of ${star.name}`)
   if (element<HTMLButtonElement>('luminosity-toggle').disabled) closeLuminosityCard()
   else if (!element('luminosity-card').hidden) renderLuminosityCard(star)
   const massRange = star.mass_solar === null ? star.stellar_observations?.mass_range : undefined
   if (massRange && 'min_jupiter' in massRange) element('mass').setAttribute('aria-label', `Model mass: ${massRange.min_jupiter} to ${massRange.max_jupiter} Jupiter masses, assuming an age of ${massRange.assumed_age_min_gyr} to ${massRange.assumed_age_max_gyr} billion years.`)
   else element('mass').removeAttribute('aria-label')
-  sourceCardTooltip('mass', star, false, false)
-  const modelledMass = massModel(star)
-  if (modelledMass) {
-    element('mass-source-tooltip').hidden = false
-    text('mass-source-tooltip', `Modelled, not measured. ${modelledMass.scope}`)
-    element('mass-row').tabIndex = 0
-    element('mass-row').setAttribute('aria-describedby', 'mass-source-tooltip')
-  }
-  element<HTMLButtonElement>('mass-toggle').disabled = (!modelledMass && catalogMeasurement(star, 'mass_solar') === null) || !massCardAvailable(star)
+  element<HTMLButtonElement>('mass-toggle').disabled = (!massModel(star) && catalogMeasurement(star, 'mass_solar') === null) || !massCardAvailable(star)
+  specTooltip('mass', specs.mass!, false, massRange?.scope ?? specs.mass!.title)
   element('mass-toggle').setAttribute('aria-label', `Explore mass of ${star.name}`)
   if (element<HTMLButtonElement>('mass-toggle').disabled) closeMassCard()
   else if (!element('mass-card').hidden) renderMassCard(star)
-  sourceCardTooltip('radius', star, stellarPropertiesHidden)
-  modelledValueTooltip('radius', star, stellarPropertiesHidden)
-  const radiusTooltip = star.radius_solar === null ? star.stellar_observations?.radius_range?.summary : star.stellar_observations?.radius_note?.scope
-  if (radiusTooltip && !stellarPropertiesHidden) {
-    element('radius').removeAttribute('title')
-    element('radius-source-tooltip').hidden = false
-    text('radius-source-tooltip', radiusTooltip)
-    element('radius-row').tabIndex = 0
-    element('radius-row').setAttribute('aria-describedby', 'radius-source-tooltip')
-  }
   element<HTMLButtonElement>('radius-toggle').disabled = star.radius_solar === null || stellarPropertiesHidden
+  specTooltip('radius', specs.radius!, stellarPropertiesHidden)
   element('radius-toggle').setAttribute('aria-label', `Compare radius of ${star.name} with origin`)
   if (element<HTMLButtonElement>('radius-toggle').disabled) closeRadiusCard()
   else if (!element('radius-card').hidden) renderRadiusCard(star)
-  sourceCardTooltip('metallicity', star, stellarPropertiesHidden, false)
   element<HTMLButtonElement>('metallicity-toggle').disabled = catalogMeasurement(star, 'metallicity_dex') === null || stellarPropertiesHidden
+  specTooltip('metallicity', specs.metallicity!, stellarPropertiesHidden)
   element('metallicity-toggle').setAttribute('aria-label', `Explain metallicity of ${star.name}`)
   if (element<HTMLButtonElement>('metallicity-toggle').disabled) closeMetallicityCard()
   else if (!element('metallicity-card').hidden) renderMetallicityCard(star)
@@ -3702,9 +3685,10 @@ function viewerNeighborhood(): Parameters<StarViewer['setNeighborhood']>[0] {
 function simulatedPosition(star: Star): ReturnType<typeof galacticToWorld> {
   const position = galacticToWorld(star)
   if (simulationYears === 0) return position
-  const motions = neighborhoodMotions[motionFrame]
+  const frame = mapMotionFrame()
+  const motions = neighborhoodMotions[frame]
   let motion = motions.get(star)
-  if (motion === undefined) motions.set(star, motion = displayMotionForStar(star, motionFrame)?.velocity.multiplyScalar(motionTravelDistancePc(1, 1)) ?? null)
+  if (motion === undefined) motions.set(star, motion = yearlyMotionPc(star, frame))
   return motion ? position.addScaledVector(motion, simulationYears) : position
 }
 
@@ -4140,15 +4124,19 @@ function renderDistances(): void {
   renderSelection()
 }
 
+/** The objects whose designations are loading for search. */
+let searchPreparingFor: typeof stars | null = null
 /** Names search at once; designations join it when this finishes, starting from the first focus on the search box. */
 async function prepareObjectSearch(): Promise<void> {
   const loadedStars = stars
-  if (loadedStars.every(designationsAvailable)) return
+  // Every keystroke asks; one load and index rebuild serves them all.
+  if (searchPreparingFor === loadedStars || loadedStars.every(designationsAvailable)) return
   const layers = [activeCatalogId, ...additiveCatalogIds(activeCatalogId)]
   const catalogIds = layers.flatMap((id) => {
     const base = catalogs.find((catalog) => catalog.manifest.id === id)?.manifest.extends
     return base ? [base, id] : [id]
   })
+  searchPreparingFor = loadedStars
   try {
     await Promise.all(catalogIds.map(loadCatalogDesignations))
     // Rows added from other catalogs, such as a selected constellation star's system, bring their own.
@@ -4156,6 +4144,8 @@ async function prepareObjectSearch(): Promise<void> {
     if (loadedStars === stars) objectList.refreshSearch()
   } catch (error) {
     console.error('Could not load object designations for search.', error)
+  } finally {
+    if (searchPreparingFor === loadedStars) searchPreparingFor = null
   }
 }
 
@@ -4227,8 +4217,13 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
   text('catalog-epoch', `J${definition.manifest.epoch.toFixed(1)}`)
   renderCatalogRange(id)
   element<HTMLInputElement>('object-search').value = ''
+  // A catalog without the center turns the neighborhood off, before the new objects are filtered.
+  if (neighborhoodCenter && !starIndex.has(neighborhoodCenter.id)) {
+    neighborhoodCenter = null
+    neighborhoodFilter = null
+    setActiveIndicator('neighborhood-active', false)
+  }
   objectList.setStars(stars, distanceUnit, selectedId, referenceId, objectListFilter())
-  graphs?.refresh()
   renderDistances()
   try {
     viewer = createStarViewer(element('scene'), stars, {
@@ -4236,6 +4231,15 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
       onSelect: selectStar,
       onSolarSystemBody: (id) => void openSkyBody(id),
       onConstellation: showConstellationBesideObserver,
+      onObserverZoom(pinched) {
+        // A pinch's first finger closed the card like any touch on the sky; its reset button has to stay in reach.
+        if (pinched && pressClosedObserver) {
+          pressClosedObserver = false
+          setPanelOpen('observer', true)
+          syncPanelLayout()
+        }
+        observerZoomChanged()
+      },
       onHover: (id) => starComparison.hover(id),
       onContextMenu: openSceneContextMenu,
       onSelectedDistance(distancePc) {
@@ -4510,7 +4514,7 @@ function renderCatalogRange(id: string): void {
 const objectList = new ObjectList(element('star-list'), selectStar, (shown, total) => {
   text('catalog-count', `${shown.length}/${total}`)
   listedObjects = shown
-  // Sorting reorders the list without changing which objects the map shows.
+  // A new reference distance reorders the list without changing which objects the map shows.
   const ids = listedObjectIds
   if (ids && (shown.length !== ids.size || !shown.every(({ star }) => ids.has(star.id)))) setListedObjectsFilter(true)
 }, element('object-database'))
@@ -4621,6 +4625,7 @@ function openSceneContextMenu(id: string, x: number, y: number, held: PointerEve
   if (distancePc !== null) text('scene-context-distance-value', formatDistance(distancePc, distanceUnit))
   sceneMenuTargetId = id
   sceneMenuPointerId = held?.pointerId ?? null
+  sceneMenuPress = { x, y }
   menu.style.left = '0px'
   menu.style.top = '0px'
   menu.hidden = false
@@ -4724,7 +4729,11 @@ function currentSavedViewSettings(): SavedViewSettings | null {
     objectSearch: element<HTMLInputElement>('object-search').value,
     viewState: viewer.getViewState(),
     graphFilter: graphs?.save() ?? [],
-    paint: [...paintSettings].map(([id, level]) => [id, level, [...paintChannelsOf(id)]]),
+    paint: [...paintSettings].map(([id, level]) => {
+      const options = paintOptionsOf(id), channels = [...paintChannelsOf(id)]
+      return Object.keys(options).length ? [id, level, channels, options] : [id, level, channels]
+    }),
+    ...!paintZoomShrink && { paintKeepSize: true },
     ...neighborhoodCenter && { neighborhood: { centerId: neighborhoodCenter.id, radiusLy: neighborhoodRadiusLy } },
     wavelengthBand: wavelengthBandId,
   }
@@ -4835,9 +4844,10 @@ function currentFilterSettings(): SavedFilter {
   }
 }
 
-/** The naked-eye view's V limit follows the observer zoom; the observatory takes the slider's faintest. */
+/** The naked-eye view's V limit follows the instrument the observer zoom has reached; the observatory takes the slider's faintest. */
 function nakedEyeMagnitudeLimit(): number {
-  const guideId = observerZoomOf(viewer?.getViewState()) ?? 'eye'
+  const zoom = observerZoomOf(viewer?.getViewState())
+  const guideId = (Object.keys(OBSERVER_ZOOMS) as ObserverZoom[]).findLast((id) => zoom >= OBSERVER_ZOOMS[id]) ?? 'eye'
   return Math.min(MAGNITUDE_VISIBILITY_GUIDES.find(({ id }) => id === guideId)!.limit, Number(magnitudeLimitInput.max))
 }
 
@@ -4967,19 +4977,17 @@ async function loadSavedView(savedView: SavedView, linked = false): Promise<void
   syncObjectRoute()
   lastSelectedId = selectedId ?? observerId
   objectList.setReference(referenceId, objectListFilter())
-  applyPaint(settings.paint ?? [])
+  applyPaint(settings.paint ?? [], settings.paintKeepSize)
   const graphFilter = settings.graphFilter ?? []
   // The graphs module loads only when the view holds a graph filter; failing that, the view opens without it.
   if (graphFilter.length && !graphs) await loadGraphs().then(initializeGraphs, () => undefined)
   graphs?.restore(graphFilter)
-  graphs?.refresh()
   // A view restores its neighborhood sphere; the birth-year shell is never part of it.
   neighborhoodBirthYear = null
   neighborhoodRadiusLy = settings.neighborhood?.radiusLy ?? neighborhoodRadiusLy
   setNeighborhoodCenter(settings.neighborhood ? starById(legacyStarId(settings.neighborhood.centerId)) ?? null : null)
   setWavelengthBand(settings.wavelengthBand ?? DEFAULT_WAVELENGTH_BAND)
   renderDistances()
-  renderSelection()
   syncSavedSettingsInputs()
   updateSelectionHistoryControls()
   updateReferenceControl()
@@ -5478,8 +5486,8 @@ const birthYears = element<HTMLSelectElement>('neighborhood-birth-year')
 for (let year = new Date().getFullYear(); year >= FIRST_BIRTH_YEAR; year--) birthYears.add(new Option(String(year)))
 element('neighborhood-radius').addEventListener('input', () => {
   neighborhoodRadiusLy = element<HTMLInputElement>('neighborhood-radius').valueAsNumber
-  neighborhoodCenter ??= defaultNeighborhoodCenter()
-  applyNeighborhood()
+  if (neighborhoodCenter) applyNeighborhood()
+  else setNeighborhoodCenter(defaultNeighborhoodCenter())
 }, { signal: events.signal })
 // Choosing a year turns the shell on; the toggle switches it off and back on, or opens the list before a year is chosen.
 element('neighborhood-birth-toggle').addEventListener('click', () => {
@@ -5587,11 +5595,15 @@ element('filter-reset').addEventListener('click', resetAllFilters, { signal: eve
 const paintIcon = (shape: IconNode) => createElement(shape, { width: 20, height: 20, 'stroke-width': 1.7, 'aria-hidden': 'true' })
 // Wavelength vision: a spectrum bar on a logarithmic wavelength scale, with each band's icon below in an even row.
 function setWavelengthBand(id: WavelengthBandId): void {
+  // The band shown needs no work, unless its values are still missing: choosing it again retries them.
+  if (id === wavelengthBandId && wavelengthBandReady) return
   wavelengthBandId = id
+  wavelengthBandReady = false
   renderWavelengthBand()
   // The band's measured values load first; without them (offline) the map shows the band's model.
-  void loadWavelengthBandData(id).catch(() => undefined).then(() => {
+  void loadWavelengthBandData(id).then(() => true, () => false).then((loaded) => {
     if (wavelengthBandId !== id) return
+    wavelengthBandReady = loaded
     viewer?.setWavelengthBand(id)
     // An open magnitude card follows the map to its band's magnitudes.
     const magnitudeBandId = WAVELENGTH_MAGNITUDE_BANDS[id]
@@ -5751,18 +5763,8 @@ element('paint-settings').append(...PAINT_SETTINGS.map((paintSetting) => {
   title.className = 'paint-setting-title'
   title.append(expand)
   if (!('fixed' in paintSetting)) {
-    const scale = document.createElement('span')
-    scale.className = 'unit-options graph-scale'
-    scale.setAttribute('role', 'group')
-    scale.setAttribute('aria-label', `${label} scale`)
     const scales: readonly (readonly [string, string])[] = 'scales' in paintSetting ? paintSetting.scales : [['Rank', 'Rank the visible objects'], ['Linear', 'Fixed linear scale']]
-    scale.append(...scales.map(([name, scaleTitle], index) => {
-      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: name, title: scaleTitle })
-      button.dataset.paintScale = name
-      button.setAttribute('aria-pressed', String(index === 0))
-      return button
-    }))
-    title.append(scale)
+    title.append(choiceButtons('paintScale', `${label} scale`, scales[0]![0], scales.map(([name, scaleTitle]) => [name, name, scaleTitle])))
   }
   heading.append(toggle, title, tooltip, chevron)
   const bar = document.createElement('div')
@@ -5797,31 +5799,13 @@ element('paint-settings').append(...PAINT_SETTINGS.map((paintSetting) => {
   }
   const channels = document.createElement('div')
   channels.className = 'range-heading paint-control'
-  const channelGroup = document.createElement('span')
-  channelGroup.className = 'unit-options graph-scale'
-  channelGroup.setAttribute('role', 'group')
-  channelGroup.setAttribute('aria-label', `${label} paints`)
-  channelGroup.append(...PAINT_CHANNELS.map((channel) => {
-    const button = Object.assign(document.createElement('button'), { type: 'button', textContent: channel === 'color' ? 'Color' : 'Size' })
-    button.dataset.paintChannel = channel
-    button.setAttribute('aria-pressed', 'true')
-    return button
-  }))
+  const channelGroup = choiceButtons('paintChannel', `${label} paints`, null, PAINT_CHANNELS.map((channel) => [channel, channel === 'color' ? 'Color' : 'Size']))
   channels.append(Object.assign(document.createElement('span'), { textContent: 'Paints' }), channelGroup)
   body.append(channels)
   if ('ends' in paintSetting) {
     const ends = document.createElement('div')
     ends.className = 'range-heading paint-control'
-    const endGroup = document.createElement('span')
-    endGroup.className = 'unit-options graph-scale'
-    endGroup.setAttribute('role', 'group')
-    endGroup.setAttribute('aria-label', `${label} highlight`)
-    endGroup.append(...paintSetting.ends.map((end, index) => {
-      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: end })
-      button.dataset.paintEnd = index ? 'high' : 'low'
-      button.setAttribute('aria-pressed', String(index === 1))
-      return button
-    }))
+    const endGroup = choiceButtons('paintEnd', `${label} highlight`, 'high', paintSetting.ends.map((end, index) => [index ? 'high' : 'low', end]))
     ends.append(Object.assign(document.createElement('span'), { textContent: 'Highlight' }), endGroup)
     body.append(ends)
   }
@@ -5837,16 +5821,15 @@ element('paint-settings').append(...PAINT_SETTINGS.map((paintSetting) => {
     control.append(controlHeading, input)
     return control
   }))
-  if (legend.note) body.append(Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: legend.note }))
+  body.append(Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: legend.note }))
   setting.append(heading, body)
   return setting
 }))
-function paintSettingParts(setting: HTMLElement) {
-  const id = setting.dataset.paintSetting
-  if (!isPaintSettingId(id)) return null
-  const definition = PAINT_SETTINGS.find((candidate) => candidate.id === id)!
-  return {
-    id, gradient: definition.gradient, legend: definition.legend, initialLevel: 'level' in definition ? definition.level.initial : DEFAULT_PAINT_LEVEL,
+/** The elements and definition of each paint setting, in display order. */
+const paintSettingParts = new Map(PAINT_SETTINGS.map((definition) => {
+  const setting = element('paint-settings').querySelector<HTMLElement>(`[data-paint-setting="${definition.id}"]`)!
+  return [definition.id, {
+    id: definition.id, gradient: definition.gradient, legend: definition.legend, initialLevel: 'level' in definition ? definition.level.initial : DEFAULT_PAINT_LEVEL,
     toggle: setting.querySelector<HTMLButtonElement>('.paint-setting-toggle')!,
     level: setting.querySelector<HTMLInputElement>('.paint-legend input')!,
     controls: ('controls' in definition ? definition.controls : []).map((control) => ({ control, input: setting.querySelector<HTMLInputElement>(`[data-paint-control="${control.name}"]`)! })),
@@ -5858,29 +5841,33 @@ function paintSettingParts(setting: HTMLElement) {
     scales: setting.querySelectorAll<HTMLButtonElement>('[data-paint-scale]'),
     channels: setting.querySelectorAll<HTMLButtonElement>('[data-paint-channel]'),
     ends: setting.querySelectorAll<HTMLButtonElement>('[data-paint-end]'),
-  }
+  }] as const
+}))
+const paintSettingPartsAt = (target: Element) => {
+  const id = target.closest<HTMLElement>('[data-paint-setting]')?.dataset.paintSetting
+  return isPaintSettingId(id) ? paintSettingParts.get(id)! : null
 }
 element('paint-settings').addEventListener('click', (event) => resizeCard(element('paint-panel'), () => {
   // The chevron sits right of the scale buttons, outside the expand button, and expands like it.
   const chevron = event.target instanceof Element ? event.target.closest('.paint-setting-chevron') : null
-  const button = event.target instanceof Element ? chevron?.parentElement!.querySelector('.paint-setting-expand') ?? event.target.closest('button') : null
-  const parts = button ? paintSettingParts(button.closest<HTMLElement>('[data-paint-setting]')!) : null
+  const button = event.target instanceof Element ? chevron?.parentElement!.querySelector<HTMLButtonElement>('.paint-setting-expand') ?? event.target.closest('button') : null
+  const parts = button && paintSettingPartsAt(button)
   if (!button || !parts) return
-  if (button instanceof HTMLElement && button.dataset.paintScale) {
+  if (button.dataset.paintScale) {
     if (button.dataset.paintScale === 'Linear') linearPaintSettings.add(parts.id)
     else linearPaintSettings.delete(parts.id)
     parts.scales.forEach((scale) => scale.setAttribute('aria-pressed', String(scale === button)))
     paintVisible()
     return
   }
-  if (button instanceof HTMLElement && button.dataset.paintEnd) {
+  if (button.dataset.paintEnd) {
     paintControls.set(parts.id, { ...paintControls.get(parts.id) ?? DEFAULT_PAINT_CONTROLS, reversed: button.dataset.paintEnd === 'low' })
     parts.ends.forEach((end) => end.setAttribute('aria-pressed', String(end === button)))
     showPaintLevel(parts, parts.level.valueAsNumber)
     paintVisible()
     return
   }
-  if (button instanceof HTMLElement && button.dataset.paintChannel) {
+  if (button.dataset.paintChannel) {
     const channel = button.dataset.paintChannel as PaintChannel
     const current = paintChannelsOf(parts.id)
     const next = PAINT_CHANNELS.filter((candidate) => candidate === channel ? !current.includes(channel) : current.includes(candidate))
@@ -5896,7 +5883,7 @@ element('paint-settings').addEventListener('click', (event) => resizeCard(elemen
     const expanded = button.getAttribute('aria-expanded') !== 'true'
     button.setAttribute('aria-expanded', String(expanded))
     element(button.getAttribute('aria-controls')!).hidden = !expanded
-    if (expanded) paintVisible()
+    if (expanded) showPaintLegends()
     return
   }
   const wasPainting = paintSettings.size > 0
@@ -5913,7 +5900,7 @@ element('paint-settings').addEventListener('click', (event) => resizeCard(elemen
 }), { signal: events.signal })
 element('paint-settings').addEventListener('input', (event) => {
   const input = event.target
-  const parts = input instanceof HTMLInputElement ? paintSettingParts(input.closest<HTMLElement>('[data-paint-setting]')!) : null
+  const parts = input instanceof HTMLInputElement ? paintSettingPartsAt(input) : null
   if (!parts || !Number.isFinite(parts.level.valueAsNumber)) return
   const changed = parts.controls.find((control) => control.input === input)
   if (changed) paintControls.set(parts.id, { ...paintControls.get(parts.id) ?? DEFAULT_PAINT_CONTROLS, [changed.control.name]: changed.input.valueAsNumber })
@@ -5923,7 +5910,7 @@ element('paint-settings').addEventListener('input', (event) => {
   paintVisible()
 }, { signal: events.signal })
 /** Shows a setting's legend and slider readouts at its level and controls. */
-function showPaintLevel(parts: NonNullable<ReturnType<typeof paintSettingParts>>, level: number): void {
+function showPaintLevel(parts: NonNullable<ReturnType<typeof paintSettingPartsAt>>, level: number): void {
   const controls = paintControls.get(parts.id) ?? DEFAULT_PAINT_CONTROLS
   parts.level.parentElement!.style.setProperty('--paint-legend', parts.gradient(level, controls, colorBlindPalette))
   if (parts.wheel && 'wheel' in parts.legend) parts.wheel.style.setProperty('--paint-legend', parts.legend.wheel.gradient(level, controls, colorBlindPalette))
@@ -5941,33 +5928,35 @@ function claimPaintChannels(id: PaintSettingId): void {
 }
 /** Shows which settings paint and the channels each one claims. */
 function showPaintState(): void {
-  element('paint-settings').querySelectorAll<HTMLElement>('[data-paint-setting]').forEach((setting) => {
-    const parts = paintSettingParts(setting)!
+  paintSettingParts.forEach((parts) => {
     const channels = paintChannelsOf(parts.id)
     parts.toggle.setAttribute('aria-pressed', String(paintSettings.has(parts.id)))
     parts.channels.forEach((button) => button.setAttribute('aria-pressed', String(channels.includes(button.dataset.paintChannel as PaintChannel))))
   })
   setActiveIndicator('paint-active', paintSettings.size > 0)
 }
-/** Paints by the given settings and channels; settings left out are off at their default level. */
-function applyPaint(entries: readonly (readonly [PaintSettingId, number, (readonly PaintChannel[])?])[]): void {
+/** Paints by the given settings, channels and options; settings left out are off at their defaults. */
+function applyPaint(entries: NonNullable<SavedViewSettings['paint']>, keepSize = false): void {
   const wasPainting = paintSettings.size > 0
   paintSettings.clear()
   linearPaintSettings.clear()
   paintControls.clear()
   paintChannels.clear()
-  setPaintZoomShrink(true)
-  entries.forEach(([id, level, channels]) => {
+  setPaintZoomShrink(!keepSize)
+  entries.forEach(([id, level, channels, options]) => {
     paintSettings.set(id, level)
     if (channels) paintChannels.set(id, channels)
+    if (!options) return
+    const { linear, ...controls } = options
+    if (linear) linearPaintSettings.add(id)
+    paintControls.set(id, { ...DEFAULT_PAINT_CONTROLS, ...controls })
   })
-  element('paint-settings').querySelectorAll<HTMLElement>('[data-paint-setting]').forEach((setting) => {
-    const parts = paintSettingParts(setting)!
-    const level = paintSettings.get(parts.id) ?? parts.initialLevel
-    parts.scales.forEach((scale, index) => scale.setAttribute('aria-pressed', String(index === 0)))
-    parts.ends.forEach((end, index) => end.setAttribute('aria-pressed', String(index === 1)))
+  paintSettingParts.forEach((parts) => {
+    const level = paintSettings.get(parts.id) ?? parts.initialLevel, controls = paintControls.get(parts.id) ?? DEFAULT_PAINT_CONTROLS
+    parts.scales.forEach((scale, index) => scale.setAttribute('aria-pressed', String(index === Number(linearPaintSettings.has(parts.id)))))
+    parts.ends.forEach((end, index) => end.setAttribute('aria-pressed', String(index === Number(!controls.reversed))))
     parts.level.value = String(level)
-    parts.controls.forEach(({ control, input }) => { input.value = String(DEFAULT_PAINT_CONTROLS[control.name]) })
+    parts.controls.forEach(({ control, input }) => { input.value = String(controls[control.name]) })
     showPaintLevel(parts, level)
   })
   showPaintState()
@@ -6008,9 +5997,9 @@ function resizeCard(card: HTMLElement, change: () => void): void {
 function paintableStars(): Star[] {
   return objectList.mapItems(objectListFilter(baseMapFilter(null))).map(({ star }) => star)
 }
-/** Paints by the enabled settings and shows the legends of painting or open settings, fitted to the visible objects; refitting gathers them again. */
-function paintVisible(refit = false): void {
-  const settings = [...element('paint-settings').querySelectorAll<HTMLElement>('[data-paint-setting]')].map((setting) => paintSettingParts(setting)!)
+/** Shows the legends of painting or open settings, fitted to the visible objects, and returns the fitted paint; refitting gathers the objects again. */
+function showPaintLegends(refit = false): FittedPaint | null {
+  const settings = [...paintSettingParts.values()]
   const shown = settings.filter((parts) => paintSettings.has(parts.id) || !parts.body.hidden)
   if (!shown.length) paintStars = null
   else if (refit || !paintStars) paintStars = paintableStars()
@@ -6030,7 +6019,11 @@ function paintVisible(refit = false): void {
     legend.histogram.forEach((count, index) => { (parts.histogram.children[index] as HTMLElement).style.height = count ? `max(1px, ${count / peak * 100}%)` : '0' })
     parts.missing.textContent = `${legend.missing.toLocaleString('en-US')} ${legend.missing === 1 ? 'object' : 'objects'} without ${parts.legend.missing}.`
   })
-  viewer?.setStarPaint(fitted?.painter ?? null)
+  return fitted
+}
+/** Paints by the enabled settings and shows their legends. */
+function paintVisible(refit = false): void {
+  viewer?.setStarPaint(showPaintLegends(refit)?.painter ?? null)
 }
 /** Refits the paint and shown legends when filtering changes which objects are visible. */
 function refitPaint(): void {
@@ -6073,6 +6066,7 @@ element('distance-units').addEventListener('change', () => {
   viewer?.setDistanceUnit(distanceUnit)
   renderDistances()
   renderSpaceship()
+  constellationBrowser?.refresh()
   if (paintStars) paintVisible()
 }, { signal: events.signal })
 element('star-colors').addEventListener('change', () => {
@@ -6083,6 +6077,7 @@ element('star-colors').addEventListener('change', () => {
   updateSelectionHistoryControls()
   viewer?.setStarColorMode(starColorMode)
   graphs?.refresh()
+  constellationBrowser?.refresh()
 }, { signal: events.signal })
 element('star-style').addEventListener('change', () => {
   starStyle = element<HTMLInputElement>('star-style-realistic').checked ? 'realistic' : 'exaggerated'
@@ -6140,10 +6135,7 @@ function syncFaintStarsAvailability(): void {
 element('color-blind-palette').addEventListener('change', () => {
   colorBlindPalette = element<HTMLInputElement>('color-blind-palette').checked
   try { localStorage.setItem('star-view-color-blind-palette', String(colorBlindPalette)) } catch {}
-  for (const setting of element('paint-settings').querySelectorAll<HTMLElement>('[data-paint-setting]')) {
-    const parts = paintSettingParts(setting)!
-    showPaintLevel(parts, parts.level.valueAsNumber)
-  }
+  paintSettingParts.forEach((parts) => showPaintLevel(parts, parts.level.valueAsNumber))
   if (paintStars) paintVisible()
 }, { signal: events.signal })
 const magnitudeLimitInput = element<HTMLInputElement>('magnitude-limit')
@@ -6177,9 +6169,12 @@ element('object-distance-limit').addEventListener('input', () => {
   if (!input.validity.valid || !Number.isFinite(input.valueAsNumber)) return
   objectDistanceLimitLy = OBJECT_DISTANCE_STEPS_LY[input.valueAsNumber] ?? objectDistanceLimitLy
   renderObjectDistanceLimit()
-  updateObjectListFilter()
+  objectList.setFilter(objectListFilter())
+  refitPaint()
   viewer?.setObjectDistanceLimit(objectDistanceLimitLy)
 }, { signal: events.signal })
+// Graphs follow once the slider settles.
+element('object-distance-limit').addEventListener('change', () => graphs?.refresh(), { signal: events.signal })
 element('power-saving-mode').addEventListener('change', () => {
   powerSavingMode = element<HTMLInputElement>('power-saving-mode').checked
   // The Glass theme blurs the toolbar as a whole instead of each button while power saving.
@@ -6308,9 +6303,9 @@ for (const [id, step] of [['rotation-faster', 1], ['rotation-slower', -1]] as co
   }, { signal: events.signal })
 }
 element('time-now').addEventListener('click', () => {
-  setSimulationPlaying(false)
   simulationDirection = 1
   setSimulationYears(0)
+  setSimulationPlaying(false)
 }, { signal: events.signal })
 element('distance-3d').addEventListener('click', () => {
   distance3d = !distance3d
@@ -6336,8 +6331,8 @@ element('time-follow').addEventListener('click', () => {
 }, { signal: events.signal })
 timeSlider.addEventListener('input', () => {
   if (!timeSlider.validity.valid || !Number.isFinite(timeSlider.valueAsNumber)) return
-  setSimulationPlaying(false)
   setSimulationYears(timeSlider.valueAsNumber)
+  setSimulationPlaying(false)
 }, { signal: events.signal })
 distanceTimeSlider.addEventListener('input', () => {
   if (distanceTimeSlider.validity.valid && Number.isFinite(distanceTimeSlider.valueAsNumber)) setDistanceYears(distanceTimeSlider.valueAsNumber)
@@ -6656,7 +6651,9 @@ element('objects-panel').addEventListener('pointerdown', (event) => {
 }, { passive: true, signal: events.signal })
 document.addEventListener('pointermove', (event) => {
   if (objectHold?.pointerId === event.pointerId && Math.hypot(event.clientX - objectHold.x, event.clientY - objectHold.y) > 6) cancelObjectHold()
-  if (event.pointerId === sceneMenuPointerId) highlightSceneMenuItem(sceneMenuItemAt(event))
+  if (event.pointerId !== sceneMenuPointerId) return
+  if (sceneMenuPress && Math.hypot(event.clientX - sceneMenuPress.x, event.clientY - sceneMenuPress.y) > SCENE_MENU_SLIDE_PX) sceneMenuPress = null
+  if (!sceneMenuPress) highlightSceneMenuItem(sceneMenuItemAt(event))
 }, { passive: true, signal: events.signal })
 // A finger sliding into the menu must not scroll the list beneath it.
 document.addEventListener('touchmove', (event) => {
@@ -6665,7 +6662,7 @@ document.addEventListener('touchmove', (event) => {
 document.addEventListener('pointerup', (event) => {
   if (objectHold?.pointerId === event.pointerId) cancelObjectHold()
   if (event.pointerId !== sceneMenuPointerId) return
-  const item = sceneMenuItemAt(event)
+  const item = sceneMenuPress ? null : sceneMenuItemAt(event)
   sceneMenuPointerId = null
   highlightSceneMenuItem(null)
   item?.click()
@@ -6732,7 +6729,8 @@ document.addEventListener('keydown', (event) => {
     return
   }
   if (!element('planet-card').hidden) {
-    closePlanetCard(true)
+    if (element('planet-card').classList.contains('is-globe-enlarged')) enlargePlanetGlobe(false)
+    else closePlanetCard(true)
     return
   }
   if (!element('mass-card').hidden) {
@@ -6812,6 +6810,9 @@ element('constellation-grid').addEventListener('click', () => {
   if (!star) return
   constellationEquatorialGrid = !constellationEquatorialGrid
   renderConstellationCard(star)
+}, { signal: events.signal })
+element('planet-card').addEventListener('click', ({ target }) => {
+  if ((target as Element).closest('.globe-magnify > button')) enlargePlanetGlobe(!element('planet-card').classList.contains('is-globe-enlarged'))
 }, { signal: events.signal })
 for (const section of planetSections) {
   element(`planet-${section}-toggle`).addEventListener('click', () => showPlanetSection(section), { signal: events.signal })
@@ -7041,61 +7042,31 @@ observerLatitudeMap.addEventListener('keydown', (event) => {
   event.preventDefault()
   setObserverLatitude(next)
 }, { signal: events.signal })
-// The zoom bar rises from the eye's own view through binoculars and a telescope to an observatory, each step
-// applied at once. Releasing it closes the popover, as does Reset; keys step and keep it open.
-const OBSERVER_ZOOM_STEPS: readonly (ObserverZoom | null)[] = [null, ...Object.keys(OBSERVER_ZOOMS) as ObserverZoom[]]
-const observerZoomPopup = element('observer-zoom-popup')
-const observerZoomSlider = element<HTMLInputElement>('observer-zoom-slider')
-function observerZoomGuide(zoom: ObserverZoom | null) {
-  return MAGNITUDE_VISIBILITY_GUIDES.find(({ id }) => id === (zoom ?? 'eye'))!
-}
-function observerZoomLabel(zoom: ObserverZoom | null): string {
-  return `${observerZoomGuide(zoom).name} ${zoom ? OBSERVER_ZOOMS[zoom] : 1}×`
-}
-// Top to bottom, beside the bar's stops; each also picks its step.
-element('observer-zoom-levels').append(...OBSERVER_ZOOM_STEPS.toReversed().map((zoom) => {
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.tabIndex = -1
-  button.dataset.zoom = zoom ?? ''
-  button.title = observerZoomLabel(zoom)
-  button.setAttribute('aria-label', button.title)
-  // The observatory keeps the dome it had as its own button.
-  button.append(createElement(zoom === 'observatory' ? Dome : observerZoomGuide(zoom).icon, { width: 18, height: 18, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
-  button.addEventListener('click', () => {
-    setObserverZoom(zoom)
-    observerZoomPopup.hidePopover()
-  }, { signal: events.signal })
-  return button
-}))
-function renderObserverZoom(): void {
-  const zoom = observerZoomOf(viewer?.getViewState())
-  const label = observerZoomLabel(zoom)
-  observerZoomSlider.value = String(OBSERVER_ZOOM_STEPS.indexOf(zoom))
-  observerZoomSlider.setAttribute('aria-valuetext', label)
-  text('observer-zoom-value', label)
-  element<HTMLButtonElement>('observer-zoom-reset').disabled = zoom === null
-  for (const button of element('observer-zoom-levels').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.zoom === (zoom ?? '')))
-}
-function setObserverZoom(zoom: ObserverZoom | null): void {
-  if (!viewer || sceneBusy || !observerView) return
-  viewer.setObserverZoom(zoom)
-  if (nakedEyeRestoreFilter) {
-    magnitudeLimit = nakedEyeMagnitudeLimit()
+/** Fits the reset button and the naked-eye view's limit to a new zoom. */
+function observerZoomChanged(): void {
+  const limit = nakedEyeMagnitudeLimit()
+  if (nakedEyeRestoreFilter && magnitudeLimit !== limit) {
+    magnitudeLimit = limit
     syncFilterInputs()
-    viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
+    viewer?.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
     refreshMapObjects()
   }
   renderObserverZoom()
-  updateObserverControl()
 }
-attachObserverPopover('observer-zoom', observerZoomPopup, renderObserverZoom)
-observerZoomSlider.addEventListener('input', () => setObserverZoom(OBSERVER_ZOOM_STEPS[Number(observerZoomSlider.value)]!), { signal: events.signal })
-observerZoomSlider.addEventListener('pointerup', () => observerZoomPopup.hidePopover(), { signal: events.signal })
-element('observer-zoom-reset').addEventListener('click', () => {
-  setObserverZoom(null)
-  observerZoomPopup.hidePopover()
-}, { signal: events.signal })
+/** The reset button works while the observer view is zoomed in or out, and names the magnification. */
+function renderObserverZoom(): void {
+  const zoom = observerView ? observerZoomOf(viewer?.getViewState()) : 1
+  const button = element<HTMLButtonElement>('observer-zoom-reset')
+  button.disabled = sceneBusy || zoom === 1
+  button.title = zoom === 1 ? 'Reset zoom' : `Reset zoom (${Number(zoom.toFixed(1))}×)`
+  button.setAttribute('aria-label', button.title)
+}
+function setObserverZoom(zoom: number): void {
+  if (!viewer || sceneBusy || !observerView) return
+  viewer.setObserverZoom(zoom)
+  observerZoomChanged()
+}
+element('observer-zoom-reset').addEventListener('click', () => setObserverZoom(1), { signal: events.signal })
 // The cone time bar runs through the next 23 full hours beside a Now button. Dragging moves the cone and camera
 // through every minute; releasing snaps to the nearest hour, saves it and closes the popover.
 const observerConeTimePopup = element('observer-cone-time-popup')
@@ -7183,5 +7154,5 @@ import.meta.hot?.dispose(() => {
   nebulaCard?.dispose()
   luminosityCardModule?.disposeLuminosityCard()
   constellationCardModule?.disposeConstellationCard()
-  planetModules?.disposePlanetGlobe()
+  planetModules?.globe.disposePlanetGlobe()
 })

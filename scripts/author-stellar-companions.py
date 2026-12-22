@@ -19,7 +19,7 @@ from statistics import median
 from urllib.parse import urlencode
 
 from catalog_sources import gaia_dr4
-from catalog_sources.adapters import eligible_gaia_physical, read_gaia_tap
+from catalog_sources.adapters import eligible_gaia_physical, gsp_phot_metallicity_rejected, read_gaia_tap
 from catalog_sources.enrichment import GAIA_REPUBLICATIONS, contradicts_class, estimate_temperature, derive_physical, flame_withheld
 from catalog_sources.ordinary_binaries import orbit_pairs, matching_members
 from catalog_sources.spectroscopic_binaries import FILES as SB9_FILES, best_orbit, sb9_systems
@@ -28,7 +28,7 @@ from catalog_sources.classification import ULTRACOOL_TYPES, contradicted, gcvs_l
 from catalog_sources.preservation import catalog_withheld, pool_losses, retain_frozen_source, reviewed_record_removal
 from catalog_sources.shared_objects import REVIEW as SHARED_OBJECT_REVIEW, reviewed_objects
 from catalog_sources.bright_system_motion import apply_bright_system_motion, placed_vector
-from catalog_sources.constellation_motion import apply_constellation_motion
+from catalog_sources.constellation_motion import VELOCITY, apply_constellation_motion
 from catalog_sources.hierarchy_splits import apply_hierarchy_splits
 from catalog_sources.cluster_astrometry import apply_cluster_astrometry, apply_related_astrometry
 from catalog_sources.precision import calculated_float
@@ -275,8 +275,8 @@ def apply_system_distances(definitions, pool, catalog_ids, audit):
     the sky; if its own distance puts it more than SYSTEM_DISTANCE_PLAUSIBLE projected separations in front of or behind
     that member, it moves to that member's distance along its own direction (AT Mic C joins AT Mic B, not AU Mic 1.3
     degrees away; Proxima Cen keeps its resolved offset). Its own parallax stays in raw_astrometry; the transverse
-    velocity and absolute magnitude follow the position, and a catalog row keeps its own-parallax record as a retained
-    source. Corrections above SYSTEM_DISTANCE_AUTOMATIC mean the parallaxes disagree; those members keep their own
+    velocity and absolute magnitude follow the position, members that shared one motion keep sharing the vector of the star it
+    came from, and a catalog row keeps its own-parallax record as a retained source. Corrections above SYSTEM_DISTANCE_AUTOMATIC mean the parallaxes disagree; those members keep their own
     distance and are held for review, unless SYSTEM_DISTANCE_DR4 settles the system: its anchor star moves first to the
     clean Gaia DR4 distance, and no correction in that system is held. A star moved by more than that limit takes the
     physical values of the 2026-12-16 distance review: luminosity scales with the distance squared and radius with the
@@ -362,6 +362,10 @@ def apply_system_distances(definitions, pool, catalog_ids, audit):
     for system in definitions:
         members = [pool[c["starId"]] for c in system["components"] if c["starId"] in pool and c["starId"] not in done and pool[c["starId"]]["x_pc"] is not None]
         done |= {star["id"] for star in members}
+        sharing = collections.defaultdict(list)
+        for star in members:
+            if star["vx_kms"] is not None:
+                sharing[tuple(star[key] for key in VELOCITY)].append(star)
         order, limit = sorted(members, key=rank), SYSTEM_DISTANCE_AUTOMATIC
         if adoption := adopted.get(system["id"]):
             anchor = pool.get(adoption["anchorStarId"])
@@ -388,6 +392,16 @@ def apply_system_distances(definitions, pool, catalog_ids, audit):
                 held.append({"id": star["id"], "name": star["name"], **entry})
                 continue
             move(star, current, target, f"of {nearest['name']}", entry)
+        # A shared motion is one vector for the whole system; rescaling it per star would pull bound members apart.
+        for sharers in sharing.values():
+            source = audit["componentRecords"].get(sharers[0]["id"], {}).get("constellationSystemMotion", {}).get("motionSourceStarId")
+            donor = next((star for star in sharers if star["id"] == source), sharers[0])
+            for star in sharers:
+                if star["id"] in catalog_ids and star["id"] not in moved and any(star[key] != donor[key] for key in VELOCITY):
+                    retain_frozen_source(star.setdefault("catalog_sources", []), {"catalog_id": "system-distance-before-20261218",
+                        "record": {key: copy.deepcopy(value) for key, value in star.items() if key not in {"catalog_sources", "unresolved_photometry"}},
+                        "scope": "This star before its shared system motion followed the shown distance of the star it came from. Retained source values, not the shown motion."})
+                star.update({key: donor[key] for key in VELOCITY})
     audit["systemDistances"] = {"policy": " ".join(apply_system_distances.__doc__.split()), "moved": moved, "held": held}
 
 
@@ -496,6 +510,8 @@ def build():
                 invalid = flame_withheld(gaia_temperature, star["temperature_k"],
                                          star["metallicity_dex"] if star["metallicity_kind"] == "[Fe/H]" else None,
                                          physical["metallicity_dex"].value if "metallicity_dex" in physical else None)
+                if gsp_phot_metallicity_rejected(star["spectral_type"]):
+                    invalid = invalid | {"metallicity_dex"}
                 for field, observation in physical.items():
                     if star[field] is None and field not in withheld | invalid and star["type"] == "star":
                         star[field] = observation.value

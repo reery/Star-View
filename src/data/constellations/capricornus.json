@@ -343,7 +343,7 @@
         "mass_solar": 4.7002573,
         "luminosity_solar": 578.7676890871973,
         "radius_solar": 30.032811,
-        "metallicity_dex": -0.0361,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -1.912775,
         "epoch": 2000.0,
@@ -352,8 +352,8 @@
         "name": "Zeta Cap",
         "constellation": "Capricornus",
         "spectral_type": "G4Ib:Ba2",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 105881; Stellarium Cap). SIMBAD identity * zet Cap; SIMBAD compiled Johnson V=3.74; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (mass_solar: Gaia DR3 astrophysical_parameters).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 105881; Stellarium Cap). SIMBAD identity * zet Cap; SIMBAD compiled Johnson V=3.74; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (mass_solar: Gaia DR3 astrophysical_parameters).",
         "designations": [
           "HIP 105881"
         ],
@@ -1082,7 +1082,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

@@ -123,7 +123,7 @@
         "mass_solar": null,
         "luminosity_solar": 119.68707,
         "radius_solar": 2.3988329190194904,
-        "metallicity_dex": -0.2009,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": 0.251194,
         "epoch": 2000.0,
@@ -132,8 +132,8 @@
         "name": "Phi Eri",
         "constellation": "Eridanus",
         "spectral_type": "B8IV",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 10602; Stellarium Eri). SIMBAD identity * phi Eri; SIMBAD compiled Johnson V=3.57; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for metallicity_dex, luminosity_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 10602; Stellarium Eri). SIMBAD identity * phi Eri; SIMBAD compiled Johnson V=3.57; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar; Gaia DR3 model values for luminosity_solar.",
         "designations": [
           "HIP 10602"
         ],
@@ -178,7 +178,7 @@
         "mass_solar": null,
         "luminosity_solar": 1357.6831128325957,
         "radius_solar": 4.769586,
-        "metallicity_dex": -1.3297,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -1.788723,
         "epoch": 2000.0,
@@ -187,8 +187,8 @@
         "name": "Kappa Eri",
         "constellation": "Eridanus",
         "spectral_type": "B7IV",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 11407; Stellarium Eri). SIMBAD identity * kap Eri; SIMBAD compiled Johnson V=4.25; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar.",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 11407; Stellarium Eri). SIMBAD identity * kap Eri; SIMBAD compiled Johnson V=4.25; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar.",
         "designations": [
           "HIP 11407"
         ],
@@ -753,7 +753,7 @@
         "mass_solar": null,
         "luminosity_solar": 221.80335121553773,
         "radius_solar": 3.8944376,
-        "metallicity_dex": 0.7959,
+        "metallicity_dex": null,
         "age_gyr": 0.157,
         "absolute_mag": -0.697548,
         "epoch": 2000.0,
@@ -762,8 +762,8 @@
         "name": "Tau5 Eri",
         "constellation": "Eridanus",
         "spectral_type": "B9V",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 16611; Stellarium Eri). SIMBAD identity * tau05 Eri; SIMBAD compiled Johnson V=4.25; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex, radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 16611; Stellarium Eri). SIMBAD identity * tau05 Eri; SIMBAD compiled Johnson V=4.25; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 16611"
         ],
@@ -1016,7 +1016,7 @@
         "mass_solar": null,
         "luminosity_solar": 128.88129366537544,
         "radius_solar": 2.616507,
-        "metallicity_dex": 0.7845,
+        "metallicity_dex": null,
         "age_gyr": 0.148,
         "absolute_mag": -0.117999,
         "epoch": 2000.0,
@@ -1025,8 +1025,8 @@
         "name": "Upsilon4 Eri",
         "constellation": "Eridanus",
         "spectral_type": "B8V+B9.5V?",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 20042; Stellarium Eri). SIMBAD identity * ups04 Eri; SIMBAD compiled Johnson V=3.56; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 20042; Stellarium Eri). SIMBAD identity * ups04 Eri; SIMBAD compiled Johnson V=3.56; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (age_gyr: 2015ApJ...804..146D).",
         "designations": [
           "HIP 20042"
         ],
@@ -1273,7 +1273,7 @@
         "mass_solar": null,
         "luminosity_solar": 1294.248839144951,
         "radius_solar": 6.577462,
-        "metallicity_dex": -0.2437,
+        "metallicity_dex": null,
         "age_gyr": null,
         "absolute_mag": -2.194373,
         "epoch": 2000.0,
@@ -1282,8 +1282,8 @@
         "name": "Mu Eri",
         "constellation": "Eridanus",
         "spectral_type": "B5IV",
-        "metallicity_kind": "[M/H]",
-        "notes": "Western constellation line-figure star (HIP 22109; Stellarium Eri). SIMBAD identity * mu. Eri; SIMBAD compiled Johnson V=4.0; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Gaia DR3 model values for metallicity_dex; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (mass_solar: Gaia DR3 astrophysical_parameters).",
+        "metallicity_kind": null,
+        "notes": "Western constellation line-figure star (HIP 22109; Stellarium Eri). SIMBAD identity * mu. Eri; SIMBAD compiled Johnson V=4.0; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (mass_solar: Gaia DR3 astrophysical_parameters).",
         "designations": [
           "HIP 22109"
         ],
@@ -3157,7 +3157,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "746039a92ab3dc3ca92c6c126bc57e20518e9787e493ccb84b2b58bee2fd2bc1"
+      "sha256": "0e5164898c475ba63686e98b66e6a245b1d78511d77ac23a2f99f9a16097a8e3"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",
