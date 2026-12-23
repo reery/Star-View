@@ -274,6 +274,11 @@ ESO["noao-ic426"] = {"ra": 84.10083, "dec": -0.36169, "width": 35.882, "credit":
                    "fit": [[-95.838246, -0.377444, 0.587632], [-0.07818, -95.434333, 0.234498]],
                    "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic426.jpg", "page": "https://noirlab.edu/public/images/noao-ic426/",
                    "sha256": "3406e9b1e63dec5d76499d997732ee7993f3840fbb2adf182e719870f40ed47d"}
+# Fitted to 60 stars of Gaia DR3, to 0.5 arcsec.
+ESO["noao-vdb24"] = {"ra": 57.265, "dec": 38.886, "width": 17.66, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                     "fit": [[194.630529, 0.793985, 0.179353], [-0.72014, 194.648108, 0.051319]],
+                     "url": "https://storage.noirlab.edu/media/archives/images/large/noao-vdb24.jpg", "page": "https://noirlab.edu/public/images/noao-vdb24/",
+                     "sha256": "4ecd5652c2855ec7e7085df33ac4e1cd0a73afdc1b03fa818f0362ec15215c86"}
 ESO["noao-mwp1"] = {"ra": 319.32438, "dec": 34.15754, "width": 16.5346, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
                   "fit": [[-207.900142, 0.326976, 0.410744], [-0.39543, -207.902708, 0.541524]],
                   "url": "https://storage.noirlab.edu/media/archives/images/large/noao-mwp1.jpg", "page": "https://noirlab.edu/public/images/noao-mwp1/",
@@ -466,6 +471,17 @@ NEBULAE = {
     "ic-435": {"field": 20, "black": 60, "scattered": True, "stretch": 1.6, "around_only": [[0, 0], 3, 6], "stars": [[85.75208, -2.3125, 0.6]]},
     "ic-426": {"field": 24, "image": "noao-ic426", "pixels": 512, "photo_black": 45, "filaments": True, "gain": 1.3, "around_only": [[0.5, 0.5], 4, 8], 
                "stars": [[84.16074, -0.4176, 0.25], [84.16039, -0.41766, 0.34], [84.06356, -0.41283, 0.58], [84.06463, -0.39654, 0.45], [84.07042, -0.35994, 0.42], [84.02447, -0.32821, 0.76], [84.18761, -0.39449, 0.67], [84.15082, -0.36659, 0.32], [84.16728, -0.35934, 0.25], [84.2337, -0.32428, 0.25], [84.14158, -0.33478, 0.45], [84.12698, -0.32965, 0.25], [84.18497, -0.30202, 0.48], [84.12785, -0.31222, 0.25], [84.07817, -0.30366, 0.81], [84.08801, -0.28756, 0.56], [84.2302, -0.18358, 0.25], [83.99016, -0.31567, 0.52], [83.9968, -0.31212, 0.42], [84.09847, -0.19863, 0.25]]},
+    # WISE is spoiled by bright young stars beside vdB 1, by the saturated images of AB Aurigae, XY Persei and vdB 37's giant, and shows nothing at vdB 16.
+    "vdb-1": {"field": 16, "plates": [0.3, 1.1], "warm": "light", "power": 1.7, "around_only": [[-0.6, -0.4], 2.4, 4.8], "stars": [[2.69325, 58.76951, 0.4], [2.6553, 58.74824, 0.4], [2.67588, 58.74627, 0.4], [2.63519, 58.83949, 0.3]]},
+    "vdb-16": {"field": 28, "plates": [0.6, 1], "warm": "light", "power": 1.4, "around_only": [[-0.8, -1.2], 5.5, 8.5], "stars": [[52.08711, 29.79922, 0.9], [52.0725, 29.86859, 0.8], [51.99174, 29.70214, 0.5]]},
+    "vdb-24": {"field": 18, "image": "noao-vdb24", "pixels": 512, "photo_black": 60, "filaments": True, "gain": 1.3, "warm": "light", "around_only": [[-1, -0.4], 3.6, 5.6], "stars": [[57.40145, 38.98206, 0.4]]},
+    "vdb-31": {"field": 24, "plates": [0.3, 1.1], "warm": "light", "power": 1.3, "around_only": [[0.3, 0.2], 3.4, 7], "stars": [[73.94105, 30.55109, 0.62], [73.99747, 30.56698, 0.6], [73.89762, 30.57776, 0.3]]},
+    "vdb-37": {"field": 36, "plates": [1.1, 0.7], "warm": "light", "power": 1.4, "around_only": [[0.8, -0.8], 6, 10.5], "stars": [[79.51695, 13.41768, 0.9]]},
+    "vdb-149": {"field": 20, "plates": [0.2, 1.2], "warm_black": 94, "power": 1.4, "around_only": [[0, -0.2], 2.6, 5.5], "stars": [[332.28544, 72.88473, 0.5], [332.36756, 72.90092, 0.3]]},
+    # The red plates show an edge here.
+    "vdb-150": {"field": 40, "plates": [0, 1.4], "warm_black": 93, "power": 1.6, "around_only": [[-1.6, -0.4], 6, 11], "stars": [[332.41727, 73.3909, 0.8], [332.32386, 73.41544, 0.6], [332.71316, 73.33665, 0.5]]},
+    # The glare of 6 Cephei covers the plates.
+    "lbn-472": {"field": 80, "dusty": [0.55, 0.85, 1.35], "warm_black": 50, "around_only": [[8, -3], 7, 18]},
     "pleiades-nebula": {"field": 110, "black": 35, "scattered": True, "stretch": 1.1,
                         # The cluster's brightest stars burn out the plates.
                         "stars": [[57.2906, 24.0534, 8], [57.2967, 24.1367, 4], [56.871, 24.105, 8.5], [56.4567, 24.3678, 4.5], [56.2189, 24.1133, 6.5], [56.302, 24.4673, 5],

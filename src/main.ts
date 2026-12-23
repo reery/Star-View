@@ -1923,13 +1923,17 @@ async function openSolarSystemLink(planetId: string, moonId?: string): Promise<v
 /** Opens a planet card of the selected host; false when the selection moved on meanwhile. */
 async function openHostPlanet(hostId: string, planetId: string): Promise<boolean> {
   // Until the planet modules and the host's planets load, its card cannot tell that it owns the open planet card, and closes it.
-  await Promise.all([loadPlanetModules(), loadPlanetarySystem(hostId)]).catch(() => undefined)
+  const host = starById(hostId)
+  await Promise.all([loadPlanetModules(), host && loadSystemSection(host)]).catch(() => undefined)
   if (selectedId !== hostId) return false
   if (!observerView) {
     // The planet's row lives in the System section, which owns the open planet card.
     activeObjectSection = 'system'
     element<HTMLDetailsElement>('object-card-details').open = true
     syncObjectSections()
+  } else if (host && systemCardModule) {
+    // Swipes on the planet card step through these rows, also while the section stays closed.
+    renderSystemSection(host)
   }
   if (element('planet-card').hidden || activePlanetId !== planetId) await selectSystemPlanet(planetId)
   return true
@@ -2870,6 +2874,20 @@ let starInfoModule: typeof import('./star-info') | undefined
 let infoContentStarId: string | null = null
 let specsContentStar: Star | undefined
 
+async function loadSystemSection(star: Star): Promise<void> {
+  systemLoad ??= import('./system-card')
+    .then((module) => { systemCardModule = module })
+    .catch((error: unknown) => { systemLoad = undefined; throw error })
+  const system = starSystems.get(star.id)
+  await Promise.all([systemLoad, ...systemPlanetHosts(star).map(loadPlanetarySystem), system ? loadStellarOrbits(system.id) : undefined])
+}
+
+function renderSystemSection(star: Star): void {
+  const container = element('object-system')
+  systemCardModule!.renderSystemCard(container, systemPlanetHosts(star).flatMap((id) => planetarySystemForStar(id) ?? []), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool, selectStar)
+  highlightSystemPlanet(container, element('planet-card').hidden ? null : activePlanetId)
+}
+
 function highlightSystemPlanet(...args: Parameters<typeof import('./system-card').highlightSystemPlanet>): void {
   systemCardModule?.highlightSystemPlanet(...args)
 }
@@ -2908,11 +2926,7 @@ async function renderActiveObjectSection(): Promise<void> {
       })())
     } else {
       container.setAttribute('aria-busy', 'true')
-      systemLoad ??= import('./system-card')
-        .then((module) => { systemCardModule = module })
-        .catch((error: unknown) => { systemLoad = undefined; throw error })
-      const system = starSystems.get(star.id)
-      await streamWhenLoaded(container, Promise.all([systemLoad, ...systemPlanetHosts(star).map(loadPlanetarySystem), system ? loadStellarOrbits(system.id) : Promise.resolve()]))
+      await streamWhenLoaded(container, loadSystemSection(star))
     }
     if (request !== objectSectionRequest || selectedId !== star.id || container.hidden || !element<HTMLDetailsElement>('object-card-details').open) return
     container.removeAttribute('aria-busy')
@@ -2922,8 +2936,7 @@ async function renderActiveObjectSection(): Promise<void> {
       if (starInfoModule!.renderStarInfo(container, star.id, infoLinks(star.id)) && seeAlso?.querySelector('a')) container.append(seeAlso)
       infoContentStarId = star.id
     } else {
-      systemCardModule!.renderSystemCard(container, systemPlanetHosts(star).flatMap((id) => planetarySystemForStar(id) ?? []), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool, selectStar)
-      highlightSystemPlanet(container, element('planet-card').hidden ? null : activePlanetId)
+      renderSystemSection(star)
     }
     syncSelectedObjectLayout()
     syncObjectTypeLayout()

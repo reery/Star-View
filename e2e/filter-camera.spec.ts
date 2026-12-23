@@ -54,6 +54,18 @@ for (const name of ['paint', 'preferences', 'filter', 'top-lists'] as const) {
   })
 }
 
+test('text along the bottom hides while a card covers it @mobile', async ({ page }) => {
+  await openViewer(page)
+  const caption = page.locator('.visibility-observer')
+  await expect(caption).toBeVisible()
+  for (const name of ['filter', 'objects', 'preferences', 'info']) {
+    await page.locator(`#${name}-toggle`).click()
+    await expect(caption, name).toBeHidden()
+    await page.locator(`#${name}-close`).click()
+    await expect(caption, name).toBeVisible()
+  }
+})
+
 test('selecting an object in Top lists locks the card', async ({ page }) => {
   await openViewer(page)
   await page.locator('#discover-toggle').click()

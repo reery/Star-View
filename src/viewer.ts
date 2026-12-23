@@ -1172,7 +1172,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let ordinaryLayoutPasses = 0
   let drawCalls = -1
   const sceneObstacleElements = [...container.parentElement!.querySelectorAll<HTMLElement>('[data-scene-obstacle]')]
-  let obstacleBounds: Array<{ bounds: DOMRect; blocksSelected: boolean }> = []
+  let obstacleBounds: Array<{ element: HTMLElement; bounds: DOMRect; blocksSelected: boolean }> = []
   let obstacleBoundsDirty = true
   interface CachedProjection extends ProjectedPickable {
     index: number
@@ -2344,10 +2344,16 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       obstacleBounds = sceneObstacleElements
         .filter((element) => !element.hidden)
         .map((element) => ({
+          element,
           // While the selected object card folds, only its header is sure to stay.
           bounds: ((element.matches('.is-folding') && element.querySelector('#object-card-header')) || element).getBoundingClientRect(),
           blocksSelected: element.matches('.selected-object, .scene-toolbar, .time-controls, .spaceship-card, .spaceship-hud, .control-dock, .scene-legend, .visibility-observer'),
         }))
+      // Cards are translucent, so the text along the bottom hides while one covers it.
+      const cards = obstacleBounds.filter(({ element }) => element.matches('.selected-object, .dock-card, .tip-tile, .spaceship-hud'))
+      for (const { element, bounds } of obstacleBounds) {
+        if (element.matches('.scene-legend, .visibility-observer')) element.classList.toggle('is-covered', cards.some((card) => overlaps(bounds, card.bounds)))
+      }
       obstacleBoundsDirty = false
     }
     const obstacles = obstacleBounds

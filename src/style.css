@@ -708,6 +708,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .scene-legend, .visibility-observer { position: absolute; z-index: 2; bottom: calc(22px + var(--safe-bottom)); color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 9px; pointer-events: none; }
 .scene-wrap:has(.control-dock[data-motion-open]) .scene-legend,
 .visibility-observer.is-avoiding-motion { bottom: var(--motion-panel-clearance, 150px); }
+:is(.scene-legend, .visibility-observer).is-covered { visibility: hidden; }
 .scene-legend { left: calc(28px + var(--safe-left)); font-variant-numeric: tabular-nums; }
 .grid-legend { display: inline-flex; align-items: center; gap: 9px; }
 /* Sits above the grid legend wherever that moves; fixed columns keep its size, so updates do not re-layout labels. */
@@ -2589,6 +2590,7 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 .is-step-peek > :not(.panel-heading) { display: none !important; }
 .dock-card.is-step-peek > .panel-heading { background: none; border-bottom-color: transparent; }
 .dock-card.is-step-peek > .panel-heading::after { content: none !important; }
+.planet-heading > .planet-step-title { position: absolute; white-space: nowrap; pointer-events: none; }
 
 /* The tutorial's arrow, shared with the swipe hints; it nudges back and forth along the way it points. */
 :is(.tutorial-arrow, .swipe-hint-arrow) > i { display: block; height: 100%; background: var(--tutorial-yellow); clip-path: polygon(0 34%, calc(100% - var(--tutorial-head)) 34%, calc(100% - var(--tutorial-head)) 0, 100% 50%, calc(100% - var(--tutorial-head)) 100%, calc(100% - var(--tutorial-head)) 66%, 0 66%); animation: tutorial-nudge 1.3s ease-in-out infinite; }

@@ -145,6 +145,14 @@ const frames: Record<string, readonly [number, number, number]> = {
   'ic-432': [7, -0.8, 1.6],
   'ic-435': [5, -0.3, 0],
   'ic-426': [5.4, 0.3, 1.6],
+  'vdb-1': [3.9, -0.5, -0.3],
+  'vdb-16': [7.2, -0.8, -1.6],
+  'vdb-24': [4.4, -1, -0.4],
+  'vdb-31': [5.6, 0.3, 0.2],
+  'vdb-37': [9.4, 1, -0.7],
+  'vdb-149': [4.6, 0, 0.2],
+  'vdb-150': [9.6, -1.6, -0.3],
+  'lbn-472': [17, 7, -3.5],
 }
 
 export const LOOP_ID = 'barnards-loop'
@@ -546,7 +554,10 @@ const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID]
 const dustLikeLight = ['southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
   'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
   'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
-  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68']
+  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37']
+
+/** Their images only set the broad light, not the colors. */
+const ownColors = ['ngc-1360', 'sh-2-216', 'vdb-152', 'vdb-1', 'vdb-16', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150']
 
 /** What the card says about a band of a simulated nebula. */
 export function volumeNote(star: Star, band: WavelengthBandId): string | undefined {
@@ -561,7 +572,8 @@ export function volumeNote(star: Star, band: WavelengthBandId): string | undefin
   if (star.id === 'wr-104-pinwheel' && band === 'visible') return 'Simulated dust in the spiral measured in infrared images. Its tilt, phase and clumps are illustrative.'
   if (star.id === 'v838-monocerotis-light-echo' && band === 'visible') return 'The dust that the flash of 2002 had reached by early 2004. Its broad light and colors follow a Hubble image. Its folds are simulated.'
   if (star.id === 'vdb-127' && band === 'visible') return 'Simulated dust in the orange light of Delta Sagittae. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
-  if ((star.id === 'ngc-1360' || star.id === 'sh-2-216' || star.id === 'vdb-152') && band === 'visible') return `Simulated ${star.id === 'vdb-152' ? 'dust' : 'gas'} whose broad light follows real images. Colors, threads and depth are illustrative.`
+  if (star.id === 'lbn-472' && band === 'visible') return 'Simulated dust in the blue light of 6 Cephei. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
+  if (ownColors.includes(star.id) && band === 'visible') return `Simulated ${star.type === 'reflection_nebula' ? 'dust' : 'gas'} whose broad light follows real images. Colors, threads and depth are illustrative.`
   if (band === 'visible') return `Simulated ${star.type === 'reflection_nebula' ? 'dust' : 'gas'} whose broad light and colors follow real images. Threads and depth are illustrative.`
   if (band === 'radio' && nebulaReferenceInBand(star, band)) return 'Reference shape only. No emission is modeled in this band.'
   if (star.type === 'reflection_nebula' && (band === 'radio' || band === 'x-ray')) return `This cool dust only reflects starlight. It hardly shines in ${band === 'radio' ? 'radio waves' : 'X-rays'}.`

@@ -147,9 +147,9 @@ function onceLoaded(card: HTMLElement, then: () => void): () => void {
 }
 
 /**
- * Touch swipes on the object cards: sideways steps through the detail cards or the selected object card's
- * sections, down closes a detail card, and up retracts the selected object card. A step keeps the card's
- * frame and heading row in place, exchanges what the row holds and moves the content out under it. Everything follows the finger by transform and
+ * Touch swipes on the object cards: sideways steps through the detail cards, the selected object card's
+ * sections or the planet card's planets, down closes a detail card, and up retracts the selected object card.
+ * A step keeps the card's frame and heading row in place, exchanges what the row holds and moves the content out under it. Everything follows the finger by transform and
  * opacity alone and nothing renders until a swipe commits, so a cancelled swipe costs no work and an idle
  * card holds no extra layer. `onFold` runs as the selected object card starts and stops folding.
  */
@@ -158,6 +158,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
   const objectHeader = inspector.querySelector<HTMLElement>('#object-card-header')!
   const objectBody = objectDetails.querySelector<HTMLElement>('.object-card-body')!
   const selectedCard = objectDetails.closest<HTMLElement>('.selected-object')!
+  const planetCard = inspector.querySelector<HTMLElement>('#planet-card')!
   const shownSection = () => [...objectBody.children].filter((child) => !(child as HTMLElement).hidden) as HTMLElement[]
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   let swipe: Swipe | undefined
@@ -252,10 +253,28 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
     active.incomingHeading = []
     if (active.incoming) release(active.incoming)
     active.incoming = undefined
+    planetCard.querySelector('.planet-step-title')?.remove()
   }
   /** Leaves `hidden` set, so that to the app the neighbouring card stays closed until a step commits. */
   const showIncoming = (active: Swipe, toggle: HTMLButtonElement) => {
     const card = toggledCard(toggle)
+    // Planets share one card, so only its title is exchanged: a copy named after the planet's row lies over it.
+    if (card === active.card) {
+      const title = active.outgoingHeading[0]!
+      const row = toggle.closest('.planet-row')!
+      const copy = title.cloneNode(true) as HTMLElement
+      const [icon, name] = copy.children as unknown as [HTMLElement, HTMLElement]
+      icon.style.setProperty('--planet-color', row.querySelector<HTMLElement>('.star-swatch')!.style.backgroundColor)
+      name.textContent = row.querySelector('dt')!.textContent
+      for (const part of [copy, icon, name]) part.removeAttribute('id')
+      copy.classList.add('planet-step-title', 'is-step-part')
+      copy.setAttribute('aria-hidden', 'true')
+      copy.style.left = `${title.offsetLeft}px`
+      copy.style.top = `${title.offsetTop}px`
+      title.after(copy)
+      active.incomingHeading = [copy]
+      return
+    }
     if (titleInRow.has(toggle.id)) card.querySelector('h2')!.textContent = toggle.textContent!.trim()
     card.classList.add('is-step-peek')
     // Cards differ slightly in width; the heading stays inside the frame it is drawn over.
@@ -279,6 +298,8 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
 
   const steppableToggles = () => [...document.querySelectorAll<HTMLButtonElement>('#object-specs .object-type-toggle[aria-controls$="-card"]')]
     .filter((toggle) => !toggle.disabled && !toggle.closest('[hidden]'))
+  /** Every body the System section lists, in its order: the planets of each host, then the Sun's smaller bodies. */
+  const planetToggles = () => [...document.querySelectorAll<HTMLButtonElement>('#object-system .planet-row button')]
   // Compare has no section of its own, so it is not among them.
   const sectionToggles = () => [...objectHeader.querySelectorAll<HTMLButtonElement>('.object-section-button[aria-controls]')]
     .filter((toggle) => !toggle.disabled)
@@ -316,8 +337,9 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
       active.commitAt = Math.min(COMMIT_DISTANCE_PX, active.card.offsetHeight / 2)
     } else {
       const sections = active.card === selectedCard
-      const toggles = sections ? sectionToggles() : steppableToggles()
-      const index = toggles.findIndex((toggle) => sections
+      const planets = active.card === planetCard
+      const toggles = sections ? sectionToggles() : planets ? planetToggles() : steppableToggles()
+      const index = toggles.findIndex((toggle) => sections || planets
         ? toggle.getAttribute('aria-expanded') === 'true'
         : toggle.getAttribute('aria-controls') === active.card.id)
       if (index >= 0) {
@@ -331,7 +353,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
         objectBody.classList.add('is-step-part')
         return
       }
-      active.outgoingHeading = headingParts(active.card)
+      active.outgoingHeading = planets ? [planetCard.querySelector<HTMLElement>('.planet-heading > h2')!] : headingParts(active.card)
       active.outgoingBody = bodyParts(active.card)
       active.card.classList.add('is-stepping')
       for (const part of [...active.outgoingHeading, ...active.outgoingBody]) part.classList.add('is-step-part')
@@ -394,20 +416,21 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
 
   async function commitStep(active: Swipe): Promise<void> {
     const toggle = active.peeked!
-    const opened = active.incoming!
     const { card, incomingWidth } = active
+    const opened = active.incoming ?? card
     const direction = Math.sign(active.position)
     // With only its heading laid out, this is the height the new card draws from.
-    const headingHeight = opened.offsetHeight
+    const headingHeight = opened === card ? card.querySelector<HTMLElement>('.panel-heading')!.offsetHeight : opened.offsetHeight
     const { offsetWidth: oldWidth, offsetHeight: oldHeight } = card
     const radius = getComputedStyle(card).borderTopLeftRadius
-    if (incomingWidth !== oldWidth) settle(opened, { width: `${incomingWidth}px` })
+    if (opened !== card && incomingWidth !== oldWidth) settle(opened, { width: `${incomingWidth}px` })
     active.incomingHeading.forEach((part) => settle(part, { transform: 'none', opacity: 1 }))
     active.outgoingHeading.forEach((part) => settle(part, { transform: shift(direction * HEADING_SHIFT_PX), opacity: 0 }))
     // Rendering waits until the old content is gone, so even a heavy card cannot stutter its way out.
     await Promise.all(active.outgoingBody.map((part) => settle(part, { transform: shift(direction * oldWidth), opacity: 0 }).finished))
     // A card whose module is loaded renders during the click, and its charts measure themselves: the peek must be over.
-    dropIncoming(active)
+    if (opened === card) endStep(active)
+    else dropIncoming(active)
     if (!card.hidden) toggle.click()
     // The lower edge crosses the card as it draws in, so only the top is rounded; the card rounds its own lower corners.
     const corners = `round ${radius} ${radius} 0 0`

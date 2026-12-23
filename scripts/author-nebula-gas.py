@@ -699,6 +699,38 @@ NEBULAE = {
     "ic-426": {"field": 24, "center": [0.3, 1.6], "half": 7.5, "seed": 21, "ragged": 0.2, "bare": 0.2, "threads": 0, "back": 1, "raise": 7, "detail": 100, "contrast": 1.5, "fine": 1.6, "flat": 0.85, "veil": 0.12, "round": 6, "top": 99.99,
                "colors": [[0.45, 0.62, 1.2], [1.0, 1.05, 1.25]], "stars": [], "scattered": [[0, 0, 2.7, -0.6]], "reach": 1.8, "shade": 3, "thin": 1.1, "fray": [0.6, 7], "opaque": 0.9, "torn": 0.5,
                "bubbles": [[0.7, 0.7, 0.3, 2.7, 0, 0.9]], "clouds": [[[-1.9, 0.3, 0.4, 0.5], [-0.8, 0.5, 0.6, 1.2], [0.8, 0.8, 0.8, 1.7], [2.2, 1.2, 0.8, 1]], [[1.4, 2.4, 0.8, 0.7], [1.2, 4, 1, 0.7], [0, 5.4, 1.2, 0.45], [-0.8, 6, 1.2, 0.25]]]},
+    # Dust around three hot stars, HD 627 and two neighbors as far away. It follows the plates; all depths are estimated.
+    "vdb-1": {"field": 16, "center": [-0.5, -0.3], "half": 4.9, "seed": 14, "ragged": 0.34, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 100, "contrast": 1.8, "fine": 2, "plain": True, "flat": 0.85, "veil": 0.12, "round": 4.1, "top": 99.99,
+              "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 1.2, 0], [-1.07, -1.37, 1, -0.4], [-1.29, -0.75, 0.7, 0.4]], "reach": 1.3, "shade": 2, "thin": 0.55, "streaks": [0.15, 0.98, 0.7],
+              "bubbles": [[-0.5, -0.5, 0.3, 3.7, 0, 0.8], [0, 0, 0.45, 1.7, 55, 0], [-1.2, -1.1, 0.5, 1.7, 55, 0]]},
+    # Curled wisps beside BD+29 565, which stands outside the cloud (van den Bergh 1966). They follow the plates; all depths are estimated.
+    "vdb-16": {"field": 28, "center": [-0.8, -2], "half": 10, "seed": 21, "ragged": 0.2, "bare": 0.1, "threads": 0, "back": 1, "raise": 12, "detail": 120, "contrast": 1.6, "fine": 2, "plain": True, "flat": 0.85, "veil": 0.12, "round": 8.2, "top": 99.99,
+               "colors": [[0.42, 0.68, 1.3], [0.82, 1.05, 1.4]], "stars": [], "scattered": [[0, 0, 2.2, -1]], "reach": 7, "shade": 2.5, "thin": 1, "fray": [0.7, 6], "opaque": 1.1, "torn": 0.6, "bubbles": [[0.4, 0.4, 0.3, 2.2, 0, 0.4]],
+               "clouds": [[[0.6, 0.9, 0.4, 0.8], [2.6, 0.6, 0.8, 1], [4.6, -0.4, 1, 0.6]], [[-2.8, 0.4, 0, 0.5], [-2, -1.6, 0.1, 0.9], [-2.2, -3.4, 0.3, 1.5], [-3.8, -3.6, 0.5, 1.2]], [[-2.4, -0.6, 0.2, 0.4], [-4.2, -0.2, 0.3, 0.4], [-5.9, -1.4, 0.5, 0.3]], [[-1.6, -4.4, 1.2, 0.5], [0.4, -5.8, 1.4, 0.4], [3, -6, 1.6, 0.25]]]},
+    # Three patches at the edge of the dark cloud LDN 1442: one that XY Persei lights beside it, and two farther ones across dark gaps. They follow the photograph; all depths are estimated.
+    "vdb-24": {"field": 18, "center": [-1, -0.2], "half": 5.6, "seed": 21, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 2, "fine": 1.7, "flat": 0.85, "veil": 0.12, "round": 4.6, "top": 99.99,
+               "colors": [[0.7, 0.72, 1.1], [1.1, 1.05, 1.15]], "stars": [], "scattered": [[0, 0, 2.6, -0.5]], "reach": 1.8, "shade": 2.5, "thin": 1.1, "fray": [0.8, 8], "opaque": 0.9, "torn": 0.8, "bubbles": [[-0.3, 0.7, 0.2, 1.2, 0, 0.2]],
+               "clouds": [[[1.1, -1.3, 0.3, 0.6], [0, -1.9, 0.5, 0.95], [-0.9, -2.3, 0.6, 0.7]], [[-3.1, 2.6, 0.5, 0.4], [-3.3, 1.3, 0.6, 0.8], [-3, 0.1, 0.6, 0.45]], [[1.2, -0.6, -0.4, 0.2], [0, -0.85, -0.4, 0.25], [-1.2, -1, -0.3, 0.25]]]},
+    # Streaks of dust through AB Aurigae and past SU Aurigae, two young stars at the same distance. They follow the plates; all depths are estimated.
+    "vdb-31": {"field": 24, "center": [0.3, 0.2], "half": 7.4, "seed": 33, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 10, "detail": 120, "contrast": 1.8, "fine": 2.4, "plain": True, "flat": 0.8, "veil": 0.12, "round": 6.2, "top": 99.99,
+               "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, 0], [2.88, 1.05, 0.8, 0.3]], "reach": 2, "shade": 2, "thin": 1, "streaks": [0.8, 0.6, 0.35], "fray": [0.7, 6], "opaque": 0.7, "torn": 0.6,
+               "bubbles": [[0.3, 0, 0.3, 4.6, 0, 1.2]], "clouds": [[[3.2, 3.2, 0.3, 0.3], [1.5, 1.5, 0.3, 0.6], [-1.4, -0.7, 0.3, 0.6], [-3.1, -1.8, 0.2, 0.25]]]},
+    # Dust in the orange light of the red giant V1057 Orionis: a ridge beside the star and threads above it. It follows the plates; all depths are estimated.
+    "vdb-37": {"field": 36, "center": [1, -0.7], "half": 13, "seed": 21, "ragged": 0.28, "bare": 0.1, "threads": 0, "back": 1, "raise": 12, "detail": 120, "contrast": 1.8, "fine": 2, "plain": True, "flat": 0.8, "veil": 0.12, "round": 10.6, "top": 99.99,
+               "colors": [[1.7, 0.85, 0.36], [1.9, 1.3, 0.7]], "stars": [], "scattered": [[0, 0, 2.7, 0]], "reach": 5.5, "shade": 2.5, "thin": 1, "streaks": [0.97, 0.2, 0.45], "fray": [0.7, 6], "opaque": 1.1, "torn": 0.6,
+               "bubbles": [[0.5, 0.5, 0.3, 4.4, 0, 1], [0, 0, 0.5, 2.2, 0, 0]], "clouds": [[[2.8, -1, 0, 0.9], [-0.4, -2.2, 0, 1.4], [-3.8, -2.9, 0.2, 0.8], [-5.4, -3, 0.3, 0.4]], [[2.8, -0.8, 0.6, 0.8], [5, 0, 1, 1], [7.4, 2, 1.2, 0.6]], [[4.4, -1.4, 0.8, 0.8], [7.4, -3, 1, 0.8]]]},
+    # Dust around BD+72 1018 that ends at a dark cloud. It follows the plates and the WISE map; all depths are estimated.
+    "vdb-149": {"field": 20, "center": [0, 0.2], "half": 6, "seed": 14, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 9, "detail": 100, "contrast": 2.1, "fine": 2.2, "plain": True, "flat": 0.8, "veil": 0.12, "round": 5.4, "top": 99.99,
+                "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, 0]], "reach": 1.4, "shade": 1.6, "thin": 1, "streaks": [0.9, 0.4, 0.6], "fray": [0.8, 6], "opaque": 1.4, "torn": 0.5,
+                "bubbles": [[0.1, -0.2, 0.3, 4, 0, 1], [0, 0, 0.2, 1.8, 0, 0.2]], "clouds": [[[1.2, 4.4, -0.6, 0.5], [0, 3.2, -0.8, 0.8], [-1.8, 2, -0.8, 0.6], [-3, 0, -0.6, 0.35]]]},
+    # Dust combed into long parallel streaks below HD 210806. It follows the blue plates and the WISE map; all depths are estimated.
+    "vdb-150": {"field": 40, "center": [-1.6, -0.3], "half": 13.6, "seed": 21, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 10, "detail": 110, "contrast": 1.9, "fine": 2.4, "plain": True, "flat": 0.75, "veil": 0.12, "round": 11, "top": 99.99,
+                "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, -0.8]], "reach": 3.6, "shade": 2, "thin": 1, "streaks": [0.34, -0.94, 0.35],
+                "bubbles": [[-2, -0.3, 0.3, 7.6, 0, 1.6], [-0.6, 0, 0.3, 2.6, 0, 0]]},
+    # Dust combed upward into streaks from 6 Cephei. It follows the WISE map; all depths are estimated.
+    "lbn-472": {"field": 80, "center": [7, -3.5], "half": 24, "seed": 21, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 9, "detail": 120, "contrast": 2.4, "fine": 2.6, "plain": True, "flat": 0.8, "veil": 0.12, "round": 19.5, "top": 99.99,
+                "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, -1.5]], "reach": 7.5, "shade": 2.5, "thin": 1, "streaks": [0.97, -0.24, 0.28], "fray": [0.7, 6], "opaque": 0.7, "torn": 0.9,
+                "bubbles": [[1, -2, 0.3, 9, 0, 1.5]], "clouds": [[[-1.5, 1.5, 0.5, 2.4], [5, -0.5, 1, 3.2], [11, -1.5, 1.5, 3], [17, -2, 2, 1.8]], [[0, -5.5, 1, 0.9], [6, -8.5, 1.5, 1.4], [13, -12, 2, 1]]]},
     # Gas around Sigma Scorpii, whose light meets a dusty wall in the north: its lit edge and the dust before it follow the photograph and the WISE map.
     # The hollows and all depths are estimated.
     "sh-2-9": {"field": 150, "center": [-4, -8], "half": 70, "seed": 21, "ragged": 0.3, "threads": 0.6, "dull": 0.85, "back": 0.9, "raise": 5, "veil": 0.1, "thin": 0.6,
