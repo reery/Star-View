@@ -1,6 +1,6 @@
 import { BackSide, ClampToEdgeWrapping, LinearFilter, LinearMipmapLinearFilter, Texture, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, RedFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type Camera, type Object3D, type WebGLRenderer } from 'three'
 import type { StarColorMode } from './astronomy'
-import { MOST_PIXELS, nebulaVolumeNoise, nebulaVolumeTextures, noiseTexture } from './nebula-layer'
+import { acquireVolumeNoise, MOST_PIXELS, nebulaVolumeNoise, noiseTexture } from './nebula-layer'
 import type { GalaxyComponent } from './galaxy-layer'
 import { GALAXY_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
@@ -184,25 +184,6 @@ ${diskRay(radius)}
       }
 `
 
-// Each galaxy uses the same seeded noise. Keep a single pair of volumes
-// until the last disk is disposed, including across overlapping viewer rebuilds.
-let sharedVolumes: ReturnType<typeof nebulaVolumeTextures> | undefined
-let volumeUsers = 0
-
-export function acquireGalaxyNoise() {
-  const volumes = sharedVolumes ??= nebulaVolumeTextures()
-  volumeUsers++
-  return {
-    ...volumes,
-    release() {
-      if (--volumeUsers !== 0) return
-      volumes.volumeMap.dispose()
-      volumes.packedMap.dispose()
-      sharedVolumes = undefined
-    },
-  }
-}
-
 // The back faces bound the rays, including when flying inside the galaxy. Only
 // the small bright regions need individual puffs. The same dust field absorbs
 // starlight and emits in FIR.
@@ -210,7 +191,7 @@ export function createGalaxyDisk(
   sky: [Vector3, Vector3, Vector3], diskToSky: Matrix4, mode: StarColorMode,
   { sizePc, unitPc = 1000, profiles, shader, functions = '', uniforms: extra, volume = false, contents, linear = false, tone = '', layers, structureMap }: DiskAppearance,
 ): GalaxyComponent & { map?: StructureMap; uniforms: Record<string, { value: unknown }>; tone: string; contents?: ReturnType<NonNullable<DiskAppearance['contents']>> } {
-  const volumes = volume ? acquireGalaxyNoise() : undefined
+  const volumes = volume ? acquireVolumeNoise() : undefined
   const uniforms = {
     ...extra,
     unitsPerPc: { value: 1 / unitPc },

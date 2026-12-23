@@ -34,6 +34,7 @@ import { COMPARISON_DETAIL_TOGGLES, initializeStarComparison } from './star-comp
 import { radialVelocitySource, specValues, type SpecValue } from './spec-values'
 import { GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center-layer'
 import { starInfoAvailable } from './star-info-availability'
+import { hdTrialFailed } from './hd-guard'
 import type { HrMagnitudeMode } from './hr-diagram'
 import type { GlossaryTool } from './glossary'
 import { parseInfoLinks } from './info-links'
@@ -591,6 +592,10 @@ let starStyle: StarStyle = 'realistic'
 let starBrightness: StarBrightness = 'high'
 let faintStars: FaintStars = 'lifted'
 let highlightFaintObjects = false
+let hdNebulae = false
+/** They wait for the first touch of the map, so that the app always starts without them, even after they crashed it. */
+let hdNebulaeAwake = false
+let hdNebulaeCrashed = false
 let milkyWayStyle: MilkyWayStyle = 'detailed'
 let shader: Shader = 'none'
 let labelStyle: LabelStyle = 'basic'
@@ -662,6 +667,9 @@ try {
   if (localStorage.getItem('star-view-star-brightness') === 'normal') starBrightness = 'normal'
   if (localStorage.getItem('star-view-faint-stars') === 'natural') faintStars = 'natural'
   highlightFaintObjects = localStorage.getItem('star-view-highlight-faint-objects') === 'true'
+  hdNebulaeCrashed = hdTrialFailed()
+  if (hdNebulaeCrashed) localStorage.setItem('star-view-hd-nebulae', 'false')
+  hdNebulae = !touchFirstInput.matches && localStorage.getItem('star-view-hd-nebulae') === 'true'
   if (localStorage.getItem('star-view-milky-way-style') === 'basic') milkyWayStyle = 'basic'
   const storedShader = localStorage.getItem('star-view-shader')
   if (SHADERS.includes(storedShader as Shader)) shader = storedShader as Shader
@@ -699,6 +707,8 @@ element<HTMLInputElement>(`star-style-${starStyle}`).checked = true
 element<HTMLInputElement>(`star-brightness-${starBrightness}`).checked = true
 element<HTMLInputElement>(`faint-stars-${faintStars}`).checked = true
 element<HTMLInputElement>('highlight-faint-objects').checked = highlightFaintObjects
+element<HTMLInputElement>('hd-nebulae').checked = hdNebulae
+element<HTMLInputElement>('hd-nebulae').disabled = touchFirstInput.matches
 element<HTMLInputElement>(`milky-way-style-${milkyWayStyle}`).checked = true
 element<HTMLInputElement>(`label-style-${labelStyle}`).checked = true
 syncFaintStarsAvailability()
@@ -1522,6 +1532,7 @@ async function toggleNebulaCard(): Promise<void> {
   if (!result || card.hidden || !star || nebulaCard) return
   nebulaCard = result.value[0].createNebulaCard(card, () => stars, loadObjectCatalog)
   nebulaCard.setPowerSaving(powerSavingMode)
+  nebulaCard.setColorMode(starColorMode)
   nebulaCard.show(star, distanceUnit, selectedCloudModel?.star === star ? selectedCloudModel.model : cloudExtent(star, starById))
   card.querySelector('.card-scroll-content')!.scrollTop = 0
   element('nebula-close').focus({ preventScroll: true })
@@ -4189,12 +4200,12 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
   if (!definition) return
   const request = ++catalogRequest
   sceneStatus('Loading…', true)
-  let nextStars: Star[], reachLy: number
+  let nextStars: Star[], reachLy: number, nebulaMap: typeof import('./nebula-map') | undefined
   try {
     const additive = additiveCatalogIds(id)
     const loadAdditive = (catalogId: string) => additive.includes(catalogId)
       ? catalogs.find((catalog) => catalog.manifest.id === catalogId)!.load() : Promise.resolve([])
-    const [selectedCatalog, westernConstellationCatalog, nakedEyeCatalog, notableDistantCatalog, overlays, galaxies] = await Promise.all([
+    const [selectedCatalog, westernConstellationCatalog, nakedEyeCatalog, notableDistantCatalog, overlays, galaxies, loadedNebulaMap] = await Promise.all([
       definition.load(),
       loadAdditive(WESTERN_CONSTELLATION_CATALOG_ID),
       loadAdditive(NAKED_EYE_CATALOG_ID),
@@ -4202,11 +4213,14 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
       Promise.all(objectOverlays.map(({ types, load }) => types.some((type) => visibleKeys.has(type)) ? load() : [])),
       // A few records, always loaded: the Galaxies filter shows and hides them without a reload.
       loadGalaxies(),
+      NEBULA_OBJECT_TYPES.some((type) => visibleKeys.has(type)) ? import('./nebula-map') : undefined,
     ])
     reachLy = selectedCatalog.reduce((farthest, star) => Math.max(farthest, Math.hypot(star.x_pc, star.y_pc, star.z_pc)), 0) * LIGHT_YEARS_PER_PARSEC
     const withConstellationStars = mergedCatalogLayers(id, selectedCatalog, westernConstellationCatalog, nakedEyeCatalog, notableDistantCatalog)
     nextStars = [...withConstellationStars, ...overlays.flat(), ...galaxies]
     nextStars = mergeCatalogStars(nextStars, [...constellationSelectedSystems.values(), ...topListSystems.values()].flat())
+    // A nebula picked from a list shows even while its type is off.
+    nebulaMap = loadedNebulaMap ?? (nextStars.some(({ nebula }) => nebula) ? await import('./nebula-map') : undefined)
   } catch (error) {
     if (request !== catalogRequest) return
     catalogError(error)
@@ -4279,6 +4293,10 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
         renderSpaceshipTelemetry()
       },
       onStatus: sceneStatus,
+      onHdNebulaeFailed: () => {
+        setHdNebulae(false)
+        showNotice('High definition nebulae were too much for the graphics card and are now off.', true)
+      },
       colorMode: starColorMode,
       starStyle,
       starBrightness,
@@ -4291,6 +4309,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
       milkyWayStyle,
       oortCloudVisible,
       visibilityCone: visibilityConeView(),
+      nebulaMap,
     })
   } catch (error) {
     console.error('Could not create the 3D viewer.', error)
@@ -4323,6 +4342,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setSimulationYears(simulationYears)
     created.setSimulationPlaying(simulationPlaying)
     created.setPowerSavingMode(powerSavingMode)
+    created.setHdNebulae(hdNebulae && hdNebulaeAwake)
     created.setRenderStatsListener(renderStatsVisible ? showRenderStats : null)
     created.setSolarSystemSkyVisible(observerPlanetsVisible)
     applyObserverConstellations()
@@ -4343,6 +4363,8 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
   if (!observerView) observerViewAnchorId = null
   if (spaceship) applySpaceship()
   sceneStatus(null)
+  if (hdNebulaeCrashed) showNotice('Star View closed unexpectedly while loading a high definition nebula, so they are now off.', true)
+  hdNebulaeCrashed = false
 }
 
 function catalogError(error: unknown): void {
@@ -5036,22 +5058,24 @@ async function openLinkedView(): Promise<void> {
   element<HTMLInputElement>('save-view-name').value = savedView.name
 }
 
+/** A short message that fades out. */
+function showNotice(message: string, failed = false): void {
+  const notice = element('view-link-notice')
+  notice.textContent = message
+  notice.toggleAttribute('data-failed', failed)
+  notice.hidden = false
+  // A repeated message restarts the fade.
+  for (const animation of notice.getAnimations()) {
+    animation.cancel()
+    animation.play()
+  }
+}
+
 /** Copies a link that opens the view and confirms it in a notice that fades out; the clipboard is missing outside secure contexts. */
 function copyViewLink(view: Pick<SavedView, 'name' | 'settings'>, description: string): void {
   const link = `${location.origin}${import.meta.env.BASE_URL}#${encodeSavedViewLink(view)}`
-  const notice = element('view-link-notice')
-  const show = (message: string, failed = false) => {
-    notice.textContent = message
-    notice.toggleAttribute('data-failed', failed)
-    notice.hidden = false
-    // A repeated copy restarts the fade.
-    for (const animation of notice.getAnimations()) {
-      animation.cancel()
-      animation.play()
-    }
-  }
   Promise.resolve().then(() => navigator.clipboard.writeText(link))
-    .then(() => show(`Link to ${description} copied to the clipboard.`), () => show('Could not copy the link.', true))
+    .then(() => showNotice(`Link to ${description} copied to the clipboard.`), () => showNotice('Could not copy the link.', true))
 }
 
 function overwriteSavedView(id: string): void {
@@ -6097,6 +6121,7 @@ element('star-colors').addEventListener('change', () => {
   renderSelection()
   updateSelectionHistoryControls()
   viewer?.setStarColorMode(starColorMode)
+  nebulaCard?.setColorMode(starColorMode)
   graphs?.refresh()
   constellationBrowser?.refresh()
 }, { signal: events.signal })
@@ -6125,6 +6150,21 @@ element('faint-stars').addEventListener('change', () => {
   try { localStorage.setItem('star-view-faint-stars', faintStars) } catch {}
   viewer?.setFaintStars(faintStars)
 }, { signal: events.signal })
+function setHdNebulae(enabled: boolean): void {
+  hdNebulae = enabled
+  element<HTMLInputElement>('hd-nebulae').checked = enabled
+  try { localStorage.setItem('star-view-hd-nebulae', String(enabled)) } catch {}
+  viewer?.setHdNebulae(hdNebulae && hdNebulaeAwake)
+}
+element('hd-nebulae').addEventListener('change', () => {
+  hdNebulaeAwake = true
+  setHdNebulae(element<HTMLInputElement>('hd-nebulae').checked)
+}, { signal: events.signal })
+for (const type of ['pointerdown', 'wheel', 'keydown']) element('scene').addEventListener(type, () => {
+  if (hdNebulaeAwake) return
+  hdNebulaeAwake = true
+  viewer?.setHdNebulae(hdNebulae)
+}, { signal: events.signal, capture: true, passive: true })
 element('highlight-faint-objects').addEventListener('change', () => {
   highlightFaintObjects = element<HTMLInputElement>('highlight-faint-objects').checked
   try { localStorage.setItem('star-view-highlight-faint-objects', String(highlightFaintObjects)) } catch {}

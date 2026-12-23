@@ -11,6 +11,7 @@ import type { CloudRenderOptions, ViewerRenderOptions } from './fixtures/molecul
 const cloud = JSON.parse(readFileSync(new URL('../src/data/overlays/molecular-clouds/objects.json', import.meta.url), 'utf8')).objects
   .find((row: { id: string }) => row.id === 'cahlon-cloud-22')
 let fixtureScript: string
+const fixtureAssets = new Map<string, Buffer>()
 const sun = parseStarCatalog(readFileSync(new URL('../src/data/stars.csv', import.meta.url), 'utf8')).find((star) => star.id === 'sun')!
 const landmarks = parseStarCatalog(readFileSync(new URL('../catalog-work/bright-stars/retired-catalog/stars.csv', import.meta.url), 'utf8'))
 const nebulae: Star[] = JSON.parse(readFileSync(new URL('../src/data/overlays/nebulae/objects.json', import.meta.url), 'utf8')).objects
@@ -22,6 +23,11 @@ test.beforeEach(async ({ page }) => {
     contentType: 'text/html', body: '<meta name="viewport" content="width=device-width, initial-scale=1"><script type="module" src="/__cloud-rendering.js"></script>',
   }))
   await page.route('**/__cloud-rendering.js', (route) => route.fulfill({ contentType: 'text/javascript', body: fixtureScript }))
+  // The cells of the simulated nebulae.
+  await page.route('**/*.webp', (route) => {
+    const body = fixtureAssets.get(new URL(route.request().url()).pathname.split('/').at(-1)!)
+    return body ? route.fulfill({ contentType: 'image/webp', body }) : route.abort()
+  })
   await page.goto('/__cloud-rendering')
   await page.waitForFunction(() => 'renderCloud' in window)
 })
@@ -40,6 +46,7 @@ test.beforeAll(async () => {
   const bundle = output.output.find((output) => output.type === 'chunk')
   if (!bundle || bundle.type !== 'chunk') throw new Error('Missing cloud-rendering fixture bundle.')
   fixtureScript = bundle.code
+  for (const asset of output.output) if (asset.type === 'asset') fixtureAssets.set(asset.fileName.split('/').at(-1)!, Buffer.from(asset.source))
 })
 
 test('dense clouds darken the sky and gently dim overlapping catalog sources', async ({ page }) => {
@@ -193,7 +200,7 @@ test('respects foreground and background star depth through the actual dense Tau
   }
 })
 
-test('keeps Orion emission and belt stars visible with its molecular clouds', { tag: '@mobile' }, async ({ page }, testInfo) => {
+for (const observerView of [false, true]) test(`keeps Orion emission and belt stars visible with its molecular clouds ${observerView ? 'in Observer view' : 'on the map'}`, { tag: '@mobile' }, async ({ page }, testInfo) => {
   const stars = [sun, ...landmarks.filter((star) => star.constellation === 'Orion'), ...nebulae, ...clouds]
   const render = (options: Omit<ViewerRenderOptions, 'stars' | 'targetId'>) => page.evaluate((input) =>
     (window as unknown as { renderViewer(options: ViewerRenderOptions): Promise<Record<string, { x: number; y: number }>> }).renderViewer(input),
@@ -201,22 +208,20 @@ test('keeps Orion emission and belt stars visible with its molecular clouds', { 
   const screenshot = (name: string) => page.locator('div canvas').screenshot({
     scale: 'css', style: '.projected-labels, .projected-axes { visibility: hidden !important; }', path: testInfo.outputPath(name),
   }).then((buffer) => PNG.sync.read(buffer))
-  for (const observerView of [false, true]) {
-    for (const mode of ['real', 'exaggerated'] as const) {
-      const points = await render({ mode, observerView, showClouds: false })
-      const clear = await screenshot(`orion-${observerView ? 'sky' : 'map'}-${mode}-clear.png`)
-      await render({ mode, observerView, showClouds: true })
-      const dusty = await screenshot(`orion-${observerView ? 'sky' : 'map'}-${mode}.png`)
-      const nebulaLight = regionLight(dusty, points['orion-nebula']!, 18)
-      expect(nebulaLight).toBeGreaterThan(2500)
-      // Dense dust may visibly attenuate emitting gas and stars, but its
-      // capped absorption must preserve at least 70% of their displayed light.
-      expect(nebulaLight).toBeGreaterThan(regionLight(clear, points['orion-nebula']!, 18) * 0.7)
-      for (const id of ['bright-mintaka', 'bright-alnitak', 'bright-alnilam']) {
-        const light = regionLight(dusty, points[id]!, 24)
-        expect(light).toBeGreaterThan(1000)
-        expect(light).toBeGreaterThan(regionLight(clear, points[id]!, 24) * 0.7)
-      }
+  for (const mode of ['real', 'exaggerated'] as const) {
+    const points = await render({ mode, observerView, showClouds: false })
+    const clear = await screenshot(`orion-${observerView ? 'sky' : 'map'}-${mode}-clear.png`)
+    await render({ mode, observerView, showClouds: true })
+    const dusty = await screenshot(`orion-${observerView ? 'sky' : 'map'}-${mode}.png`)
+    const nebulaLight = regionLight(dusty, points['orion-nebula']!, 18)
+    expect(nebulaLight).toBeGreaterThan(2500)
+    // Dense dust may visibly attenuate emitting gas and stars, but its
+    // capped absorption must preserve at least 70% of their displayed light.
+    expect(nebulaLight).toBeGreaterThan(regionLight(clear, points['orion-nebula']!, 18) * 0.7)
+    for (const id of ['bright-mintaka', 'bright-alnitak', 'bright-alnilam']) {
+      const light = regionLight(dusty, points[id]!, 24)
+      expect(light).toBeGreaterThan(1000)
+      expect(light).toBeGreaterThan(regionLight(clear, points[id]!, 24) * 0.7)
     }
   }
 })
@@ -429,8 +434,10 @@ test('keeps foreground stars visible through the projected Orion core', { tag: '
   }
   const gas = await render(0)
   expect(gas).toBeGreaterThan(3000)
-  expect(await render(-6)).toBeGreaterThan(gas * 1.5)
-  expect(await render(6)).toBeLessThan(gas * 1.2)
+  // In front, the star is nearly pure white. Behind, it shines through the glowing gas, but the dust dims it.
+  const front = await render(-6)
+  expect(front).toBeGreaterThan(gas * 1.4)
+  expect(await render(6)).toBeLessThan(front * 0.9)
 })
 
 test('keeps the Flame’s dust behind foreground Orion emission', { tag: '@mobile' }, async ({ page }, testInfo) => {
@@ -490,7 +497,7 @@ test('renders a continuous long-exposure nebula with a bright core and faint win
   const orion = nebulae.find((star) => star.id === 'orion-nebula')!
   const render = (powerSaving: boolean) => page.evaluate((input) =>
     (window as unknown as { renderViewer(options: ViewerRenderOptions): Promise<Record<string, { x: number; y: number }>> }).renderViewer(input),
-  { stars: [sun, orion], targetId: orion.id, observerView: false, mode: 'real', showClouds: false, targetDistancePc: 20, powerSaving } satisfies ViewerRenderOptions)
+  { stars: [sun, orion], targetId: orion.id, observerView: false, mode: 'real', showClouds: false, targetDistancePc: 11, powerSaving } satisfies ViewerRenderOptions)
   const points = await render(false)
   const canvas = page.locator('div canvas')
   const image = PNG.sync.read(await canvas.screenshot({

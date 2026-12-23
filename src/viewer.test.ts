@@ -6,7 +6,7 @@ import {
   GUIDE_DASH_PX, GUIDE_GAP_PX, MOTION_ARROW_HEAD_PX, MOTION_ARROW_STROKE_PX, MOTION_ARROW_TAIL_OFFSET_PX,
   ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices, mapLabelRankComparator, focusProgress, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc,
   guideDashScale, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
-  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto,
+  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, resortChanged,
   shouldRunOrdinaryLabelLayout, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   starHaloStrength, type MotionArrowGeometry,
   type PointerPosition, type ProjectedPickable, type Viewport,
@@ -28,6 +28,18 @@ function projectMotionDirection(position: Vector3, velocity: Vector3, camera: Ca
 }
 
 const viewport = { left: 110, top: 90, width: 400, height: 300 }
+
+it('puts changed objects back in order like a full sort', () => {
+  const magnitudes = Float64Array.from({ length: 500 }, (_, index) => index * 7919 % 101)
+  const compare = mapLabelRankComparator(new Float32Array(500), magnitudes)
+  const order = Int32Array.from(magnitudes, (_, index) => index).sort(compare)
+  for (const share of [0, 3, 1]) {
+    const changed = Uint8Array.from(magnitudes, (_, index) => share && index % share === 0 ? 1 : 0)
+    for (let index = 0; index < 500; index++) if (changed[index]) magnitudes[index] = index % 7 ? magnitudes[index]! - index % 5 : Infinity
+    resortChanged(order, changed, compare)
+    expect(order).toEqual(order.slice().sort(compare))
+  }
+})
 
 describe('selected guide dashes', () => {
   it('keeps the same screen-space cadence for nearby and distant guides', () => {

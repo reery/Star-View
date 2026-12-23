@@ -2,6 +2,7 @@
 """Simulate the gas of a round nebula as one fixed volume that src/nebula-volume.ts looks into from any side.
 
     python3 scripts/author-nebula-gas.py <image directory> [--only id,id]
+    python3 scripts/author-nebula-gas.py <image directory> --hd full|touch [--only id,id]
     python3 scripts/author-nebula-gas.py --pack
 
 Turbulent gas fills the nebula's measured shell. Light from the central stars is used up along every direction by the gas it keeps
@@ -21,6 +22,7 @@ from PIL import Image
 
 OUTPUT = Path(__file__).resolve().parent.parent / "src/data/nebula-volumes"
 FAR = OUTPUT.parent / "nebula-far"
+FINE = OUTPUT.parent / "nebula-hd"
 SIZE = 192
 # Cells along each nebula in the distant view, and nebulae side by side there.
 FAR_CELLS = 48
@@ -831,6 +833,17 @@ NEBULAE = {
 }
 
 
+# The same nebulae in finer cells for the card's HD button, from the same settings. waves: cells along each side of the usual
+# volume, whose random structure stays, so that it is the same cloud; finer waves join it. wisps: strength of small clumps that
+# only these cells can hold.
+HD = {
+    "orion-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
+    "carina-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.6},
+}
+# What touch devices take instead, within the 64 MB that src/nebula-volume.ts allows them.
+TOUCH = {"size": 240, "steps": 160}
+
+
 def smoothstep(low, high, value):
     t = np.clip((value - low) / (high - low), 0, 1)
     return t * t * (3 - 2 * t)
@@ -889,6 +902,7 @@ def simulate(settings):
     """Emission in red, green and blue, and dust, by depth, north and west; optical depths are per half width."""
     n, half = settings.get("size", SIZE), settings["half"]
     random = np.random.default_rng(settings["seed"])
+    finer = np.random.default_rng(settings["seed"] + 1)
     k = np.fft.fftfreq(n, 1 / n).astype(np.float32)
     last = np.fft.rfftfreq(n, 1 / n).astype(np.float32)
     wave = np.sqrt(k[:, None, None] ** 2 + k[None, :, None] ** 2 + last[None, None, :] ** 2)
@@ -896,12 +910,37 @@ def simulate(settings):
 
     def field(slope, low=1.5, high=1e9):
         """Random structure with less and less power on smaller scales."""
-        spectrum = np.fft.rfftn(random.normal(size=(n, n, n)).astype(np.float32)) * (wave ** (-slope / 2) * (wave >= low) * np.exp(-(wave / high) ** 2))
-        grid = np.fft.irfftn(spectrum, s=(n, n, n), axes=(0, 1, 2)).astype(np.float32)
-        return grid / grid.std()
+        shape = wave ** (-slope / 2) * (wave >= low) * np.exp(-(wave / high) ** 2)
+        usual = settings.get("waves", n)
+        spectrum = np.fft.rfftn(random.normal(size=(usual,) * 3).astype(np.float32))
+        if usual == n:
+            grid = np.fft.irfftn(spectrum * shape, s=(n, n, n), axes=(0, 1, 2)).astype(np.float32)
+            return grid / grid.std()
+        # The usual volume's waves, and new ones where its cells were too wide for them.
+        kept = np.r_[:usual // 2, 1 - usual // 2:0]
+        if high > usual / 4:
+            grown = np.fft.rfftn(finer.standard_normal((n, n, n), np.float32)) * (n / usual) ** 1.5
+        else:
+            grown = np.zeros(wave.shape, spectrum.dtype)
+        inside = np.ix_(kept, kept, kept[:usual // 2])
+        grown[inside] = spectrum[inside] * (n / usual) ** 3
+        # As strong as in the usual volume, by the power of its waves. All but the first column stand for two.
+        power = np.abs(grown[inside] * shape[inside]) ** 2
+        return (np.fft.irfftn(grown * shape, s=(n, n, n), axes=(0, 1, 2)) * n ** 3 / np.sqrt(2 * power.sum() - power[..., 0].sum())).astype(np.float32)
 
     def sample(grid, *at):
         """The grid between its cells. It repeats at its edges."""
+        shape = np.broadcast_shapes(*(np.shape(c) for c in at))
+        if shape[0] > 32:
+            # A few slices at a time, side by side, as the steps between take many times the memory of the result.
+            result = np.empty(shape, np.float32)
+
+            def fill(first):
+                part = slice(first, first + 16)
+                result[part] = sample(grid, *(c if len(c) == 1 else c[part] for c in at))
+            with ThreadPoolExecutor(4) as pool:
+                list(pool.map(fill, range(0, shape[0], 16)))
+            return result
         cells = [np.floor(c).astype(np.int32) for c in at]
         parts = [c - cell for c, cell in zip(at, cells)]
         total = 0
@@ -940,6 +979,11 @@ def simulate(settings):
 
     fine = settings.get("fine", 1)
     turbulence = stirred(field(3.55, 2.5 * fine))
+    if "wisps" in settings:
+        # Random numbers of their own leave the rest of the cloud as it is.
+        usual, random = random, np.random.default_rng(settings["seed"] + 2)
+        turbulence = turbulence + settings["wisps"] * stirred(field(2.7, 18))
+        random = usual
     broad = placed(field(3.6, fine, 4 * fine))
 
     def local(north, east, depth=0):
@@ -1337,6 +1381,20 @@ def halve(path, cells):
         Image.fromarray(slices(coarsened(volume, 2))).save(path.with_suffix(f".half-{kind}.webp"), quality=QUALITY[kind], method=6)
 
 
+def filled(cells, gas):
+    """First and last cells that hold gas or dust, along depth, north and west."""
+    size = gas["size"]
+    seen = np.zeros((size,) * 3, bool)
+    for kind, top, faintest in zip(("gas", "smoke"), (gas["light"], gas["dust"]), FAINTEST):
+        seen |= top * (cells[kind].max(axis=-1) / 255) ** 2 * 2 / size > faintest
+    box = []
+    for axis in range(3):
+        along = np.flatnonzero(seen.any(axis=tuple({0, 1, 2} - {axis})))
+        # Two clear cells around it, on whole cells of the coarser levels.
+        box.append([max(0, int(along[0]) - 2) // 4 * 4, min(size, -(-(int(along[-1]) + 3) // 4) * 4)])
+    return box
+
+
 def pack():
     """Notes the box that holds each nebula's gas, halves its cells, and gathers all nebulae in one coarse volume."""
     paths = sorted(OUTPUT.glob("*.json"))
@@ -1349,14 +1407,7 @@ def pack():
         gas = file["gas"]
         size, coarser = gas["size"], gas["size"] // FAR_CELLS
         cells = {kind: unpacked(path.with_suffix(f".{kind}.webp"), size) for kind in far}
-        seen = np.zeros((size,) * 3, bool)
-        for kind, top, faintest in zip(cells, (gas["light"], gas["dust"]), FAINTEST):
-            seen |= top * (cells[kind].max(axis=-1) / 255) ** 2 * 2 / size > faintest
-        gas["box"] = []
-        for axis in range(3):
-            along = np.flatnonzero(seen.any(axis=tuple({0, 1, 2} - {axis})))
-            # Two clear cells around it, on whole cells of the coarser levels.
-            gas["box"].append([max(0, int(along[0]) - 2) // 4 * 4, min(size, -(-(int(along[-1]) + 3) // 4) * 4)])
+        gas["box"] = filled(cells, gas)
         path.write_text(json.dumps(file, ensure_ascii=False) + "\n")
         halve(path, cells)
         row, column = (FAR_CELLS * place for place in divmod(index, FAR_COLUMNS))
@@ -1381,27 +1432,38 @@ def main():
     parser.add_argument("directory", type=Path, nargs="?")
     parser.add_argument("--pack", action="store_true", help="Only pack the volumes that exist")
     parser.add_argument("--only", help="Comma-separated nebula ids")
+    parser.add_argument("--hd", choices=("full", "touch"), help="Only write the finer volumes for the card's HD button, or their smaller version for touch devices")
     args = parser.parse_args()
     if not args.pack and not args.directory:
         parser.error("needs the image directory")
-    for name in [] if args.pack else args.only.split(",") if args.only else NEBULAE:
-        settings = NEBULAE[name]
+    for name in [] if args.pack else args.only.split(",") if args.only else HD if args.hd else NEBULAE:
+        if args.hd:
+            NEBULAE[name] = {**NEBULAE[name], **HD[name], **(TOUCH if args.hd == "touch" else {})}
+        settings, output = NEBULAE[name], FINE if args.hd else OUTPUT
+        output.mkdir(exist_ok=True)
+        file = f"{name}-touch" if args.hd == "touch" else name
         light, dust = steered(args.directory, name)
         tops = [float(np.percentile(light.max(axis=-1), settings.get("top", 99.95))), float(np.percentile(dust, settings.get("densest", 99.95)))]
         # Square roots spend the pictures' levels on the faint gas.
         encode = lambda volume, top: np.round(255 * np.sqrt(np.clip(volume / top, 0, 1))).astype(np.uint8)
-        Image.fromarray(slices(encode(light, tops[0]))).save(OUTPUT / f"{name}.gas.webp", quality=QUALITY["gas"], method=6)
-        Image.fromarray(slices(encode(dust, tops[1]))[..., 0]).convert("RGB").save(OUTPUT / f"{name}.smoke.webp", quality=QUALITY["smoke"], method=6)
+        Image.fromarray(slices(encode(light, tops[0]))).save(output / f"{file}.gas.webp", quality=QUALITY["gas"], method=6)
+        Image.fromarray(slices(encode(dust, tops[1]))[..., 0]).convert("RGB").save(output / f"{file}.smoke.webp", quality=QUALITY["smoke"], method=6)
+        north, east = settings["center"]
+        gas = {"size": len(light), "half": settings["half"], "north": north, "east": east, **{key: settings[key] for key in ("depth", "steps", "focus") if key in settings}, "light": round(tops[0], 3), "dust": round(tops[1], 3)}
+        if args.hd:
+            # The app takes the picture of the warm dust from the usual volume.
+            gas["box"] = filled({kind: unpacked(output / f"{file}.{kind}.webp", len(light)) for kind in ("gas", "smoke")}, gas)
+            (output / f"{file}.json").write_text(json.dumps(gas) + "\n")
+            continue
         # What scales the dust's glow to the measured warm dust, line of sight by line of sight.
         # Without a map the dust glows evenly.
         warm = np.full((len(light), len(light), 1), 0.25, np.float32) if settings.get("measured") else crop(args.directory / f"{name}.warm.png", settings)[..., :1] ** 2
         steer = np.clip(blur(warm, 1) / (blur(even((dust * widths(settings)).sum(axis=0)[..., None], settings), 1) + 0.05), 0, 4) / 4
         Image.fromarray(np.repeat(np.round(255 * np.sqrt(steer)).astype(np.uint8)[::-1], 3, axis=2)).save(OUTPUT / f"{name}.warm.webp", quality=85, method=6)
         path = OUTPUT / f"{name}.json"
-        north, east = settings["center"]
-        gas = {"size": len(light), "half": settings["half"], "north": north, "east": east, **{key: settings[key] for key in ("depth", "steps", "focus") if key in settings}, "light": round(tops[0], 3), "dust": round(tops[1], 3)}
         path.write_text(json.dumps({**json.loads(path.read_text()), "gas": gas}, ensure_ascii=False) + "\n")
-    pack()
+    if not args.hd:
+        pack()
 
 
 if __name__ == "__main__":

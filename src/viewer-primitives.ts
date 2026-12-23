@@ -37,6 +37,15 @@ export function mapLabelRankComparator(
   return (first, second) => priorities[first]! - priorities[second]! || magnitudes[first]! - magnitudes[second]! || first - second
 }
 
+/** Puts sorted object indices back in order after some objects changed. The others keep their order, so only the changed ones are sorted, then merged in. */
+export function resortChanged(order: Int32Array, changed: ArrayLike<number>, compare: (first: number, second: number) => number): void {
+  const moved = order.filter((index) => changed[index]).sort(compare)
+  const kept = order.filter((index) => !changed[index])
+  for (let at = 0, k = 0, m = 0; at < order.length; at++) {
+    order[at] = m === moved.length || (k < kept.length && compare(kept[k]!, moved[m]!) < 0) ? kept[k++]! : moved[m++]!
+  }
+}
+
 const ORDINARY_LABEL_LAYOUT_INTERVAL_MS = 1000 / 30
 
 export function shouldRunOrdinaryLabelLayout(
