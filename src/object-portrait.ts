@@ -1,8 +1,9 @@
-import { PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
+import { OrthographicCamera, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
 import { galacticToWorld } from './astronomy'
 import type { Star, StarClusterObjectType } from './catalog-model'
 import { createLocalGalaxyLayers, skyFrame, type GalaxyComponent } from './galaxy-layer'
-import { createNebulaLayer, createPuffLayer, puffSource, seededRandom } from './nebula-layer'
+import { createNebulaLayer, createPuffLayer, nebulaBasis, puffSource, seededRandom } from './nebula-layer'
+import { createCardVolume, hasNebulaVolume, loadGas, nebulaFrame, VIEW_DISTANCE } from './nebula-volume'
 import { clusterStarPuffs, starClusterGlowPuffs } from './star-cluster-layer'
 import { GIANT_TIP, asGlow, horizontalBranch, type FieldStar } from './telescope-targets'
 
@@ -17,8 +18,58 @@ export interface ObjectPortrait {
   width: number
 }
 
+function closeRenderer(renderer: WebGLRenderer): void {
+  renderer.dispose()
+  // Browsers allow only a few WebGL contexts at a time; this one is done.
+  renderer.forceContextLoss()
+}
+
+let photographing: Promise<unknown> = Promise.resolve()
+
 /** The map's own model of a nebula, a galaxy or a dense star cluster's glow, photographed once from Earth; null without a model. */
-export function portraitFromEarth(object: Star): ObjectPortrait | null {
+export async function portraitFromEarth(object: Star): Promise<ObjectPortrait | null> {
+  if (!object.nebula || !hasNebulaVolume(object.id)) return modelPortrait(object)
+  // One after the other, as each holds a WebGL context while its gas loads.
+  const portrait = photographing.then(() => gasPortrait(object))
+  photographing = portrait.catch(() => {})
+  return portrait
+}
+
+/** Simulated gas, seen as it was simulated: from the Sun's side, a few radii away. */
+async function gasPortrait(object: Star): Promise<ObjectPortrait> {
+  const { radius, center } = nebulaFrame(object)
+  const reach = Math.hypot(center.y, center.z) + 1.3 * radius
+  const { lineOfSight, major } = nebulaBasis(galacticToWorld(object), new Vector3(), 0)
+  const north = skyFrame(object.nebula!)[1]
+  // The volume's axes are depth, Galactic north and west.
+  const up = new Vector3(0, north.dot(major), north.dot(lineOfSight.cross(major))).normalize()
+  const camera = new OrthographicCamera(-reach, reach, reach, -reach, 0.01 * radius, 2 * VIEW_DISTANCE * radius)
+  camera.position.set(-VIEW_DISTANCE * radius, 0, 0)
+  camera.up.copy(up)
+  camera.lookAt(0, 0, 0)
+  camera.updateMatrixWorld()
+  const renderer = new WebGLRenderer({ powerPreference: 'low-power' })
+  const volume = createCardVolume(object)
+  try {
+    renderer.setSize(SIZE, SIZE, false)
+    const gas = await loadGas(renderer, object.id, 1, new AbortController().signal)
+    volume.setGas(gas)
+    volume.setBand('visible')
+    volume.setPixels(SIZE * volume.half / reach, 1)
+    volume.mesh.position.copy(center).negate()
+    renderer.render(new Scene().add(volume.mesh), camera)
+    // The camera faces the middle of the gas; the picture is centered on the nebula's catalogued place.
+    const aside = center.clone().applyQuaternion(camera.quaternion.clone().invert()).multiplyScalar(SIZE / 2 / reach)
+    const href = develop(renderer.domElement, aside.x, -aside.y)
+    gas.dispose()
+    return { href, width: 2 * reach / object.nebula!.distance_pc * 180 * 60 / Math.PI }
+  } finally {
+    volume.dispose()
+    closeRenderer(renderer)
+  }
+}
+
+function modelPortrait(object: Star): ObjectPortrait | null {
   const details = object.nebula ?? object.galaxy ?? object.cluster
   if (!details) return null
   const center = galacticToWorld(object)
@@ -60,17 +111,15 @@ export function portraitFromEarth(object: Star): ObjectPortrait | null {
     return { href: develop(renderer.domElement), width: 2 * half * 180 * 60 / Math.PI }
   } finally {
     for (const layer of layers) layer.dispose()
-    renderer.dispose()
-    // Browsers allow only a few WebGL contexts at a time; this one is done.
-    renderer.forceContextLoss()
+    closeRenderer(renderer)
   }
 }
 
-/** The picture as a glow, its brightest parts at the same strength for every object, fading out toward the frame. */
-function develop(source: HTMLCanvasElement): string {
+/** The picture, moved by some pixels, as a glow, its brightest parts at the same strength for every object, fading out toward the frame. */
+function develop(source: HTMLCanvasElement, right = 0, down = 0): string {
   const canvas = Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE })
   const context = canvas.getContext('2d')!
-  context.drawImage(source, 0, 0)
+  context.drawImage(source, right, down)
   const pixels = context.getImageData(0, 0, SIZE, SIZE)
   const { data } = pixels
   const histogram = new Uint32Array(256)

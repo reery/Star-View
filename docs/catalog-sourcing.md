@@ -38,7 +38,8 @@ writes `adopted-bulk-20261222.csv` with the new and the replaced values. `adopt_
     `nebulae/additions.json` (vdB 26, IC 4605) were rescaled in `overlays/nebulae/objects.json`, position and size alike.
     A second pass moved IC 4604 (Rho Oph A, 139.6 pc), vdB 101 (HD 146834, 127.9), vdB 109 (24 Sco, 120.7), IC 1287 (HD 170740, 231.0) and IC 4591 (c2 Sco, 145.7) to the DR4 parallax of the star,
     and vdB 7 (RZ Cas, 65.18), vdB 9 (SU Cas, 453.54) and vdB 127 (Delta Sge, 169.27) from the inverse EDR3 parallax to its Bailer-Jones distance. The dust towards vdB 101 and vdB 109 lies
-    at 140–160 pc (Edenhofer et al. 2024), behind both stars, so these two may be chance alignments.
+    at 140–160 pc (Edenhofer et al. 2024), behind both stars, so these two may be chance alignments. On 2026-12-23
+    the Blue Horsehead Nebula (IC 4592) followed Nu Sco A from its Hipparcos distance (145.35 ± 16.06 pc) to the DR4 one (144.03 ± 2.26 pc).
 
 ## Blank physical fields from Gaia DR4 (2026-12-22)
 

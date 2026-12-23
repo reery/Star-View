@@ -1,1 +1,1 @@
-{"field_arcmin": 900, "sources": ["Finkbeiner (2003), full-sky H-alpha map", "WISE 12 µm, Meisner & Finkbeiner (2014)"], "gas": {"size": 192, "half": 400, "north": 5, "east": 5, "steps": 64, "light": 30.518, "dust": 19.077}}
+{"field_arcmin": 900, "sources": ["Finkbeiner (2003), full-sky H-alpha map", "WISE 12 µm, Meisner & Finkbeiner (2014)"], "gas": {"size": 192, "half": 400, "north": 5, "east": 5, "steps": 64, "light": 30.518, "dust": 19.077, "box": [[20, 192], [0, 192], [4, 192]]}}

@@ -750,7 +750,7 @@ try {
 } catch {}
 // While locked, these cards move the 3D view center so the scene stays visible: left of them on desktop,
 // above them on phones, where they shrink to the lower part of the screen.
-const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter', 'tools', 'constellations']
+const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter', 'tools', 'constellations', 'top-lists']
 
 function selectedStarAvailable(id: string): boolean {
   return starIndex.has(id)
@@ -1311,7 +1311,12 @@ async function loadTopListsPanel(): Promise<void> {
       focusTarget: element('top-lists-close'), onChange: syncPanelLayout,
     })
   if (!result || topLists) return
-  topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit, onSelect: (object) => { void selectTopListObject(object) },
+  topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit,
+    // The card stays open beside the object picked from it.
+    onSelect: (object) => {
+      if (!lockedPanels.has('top-lists')) togglePanelLock('top-lists')
+      void selectTopListObject(object)
+    },
     onFilter: (objects) => { void setTopListFilter(objects) },
     onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }))
   topLists.open(pendingTopList ?? (routedExplorePage?.kind === 'lists' ? routedExplorePage.id : undefined))
@@ -6745,7 +6750,8 @@ document.addEventListener('keydown', (event) => {
     return
   }
   if (!element('nebula-card').hidden) {
-    closeNebulaCard(true)
+    if (element('nebula-card').classList.contains('is-globe-enlarged')) element('nebula-card').querySelector<HTMLElement>('.globe-magnify > button')!.click()
+    else closeNebulaCard(true)
     return
   }
   if (!element('luminosity-card').hidden) {

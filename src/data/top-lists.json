@@ -7327,6 +7327,17 @@
        }
       },
       {
+       "name": "Blue Horsehead Nebula",
+       "value": 2.514,
+       "distance_pc": 144.0,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ic-4592",
+        "designation": null
+       }
+      },
+      {
        "name": "Hind's Variable Nebula",
        "value": 0.5235,
        "distance_pc": 145.1,
@@ -7334,17 +7345,6 @@
        "object": {
         "catalog": "nebulae",
         "id": "hinds-variable-nebula",
-        "designation": null
-       }
-      },
-      {
-       "name": "Blue Horsehead Nebula",
-       "value": 2.537,
-       "distance_pc": 145.3,
-       "constellation": "Scorpius",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ic-4592",
         "designation": null
        }
       },

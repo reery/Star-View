@@ -313,7 +313,8 @@ const NEBULA_BAND_OFFSETS: Record<NebulaObjectType, Partial<Record<WavelengthBan
 // (mag/arcsec² equivalents) ranked by their observed brightness — the Crab and the young Tycho and Kepler remnants
 // are the brightest X-ray remnants. Measured radio (Green's catalog) and gamma-ray (4FGL) fluxes take precedence.
 // The Cygnus Loop is one of the brightest soft X-ray sources in the sky (ROSAT, Levenson et al. 1997) and glows
-// across its whole shell in GALEX far-ultraviolet images. Hot gas from the winds of massive stars fills the H II
+// across its whole shell in GALEX far-ultraviolet images. Hot gas fills IC 443 (Troja et al. 2006) and shines very faintly
+// in Simeis 147 (eROSITA, Michailidis et al. 2024). Hot gas from the winds of massive stars fills the H II
 // regions of the most massive clusters: 30 Doradus (Townsley et al. 2006), M17 and the Rosette (Townsley et al.
 // 2003) and the Carina Nebula (Townsley et al. 2011). Dust hides W49A and W51 in visible light, but they are among the
 // strongest thermal radio sources and the most luminous far-infrared regions of the Milky Way (Westerhout 1958; Harvey et
@@ -341,6 +342,13 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   'pa-30': { 'x-ray': 26 },
   'sn-1987a': { 'x-ray': 22, radio: 22 },
   'veil-nebula': { 'x-ray': 22.5, ultraviolet: 23 },
+  'ic-443': { 'x-ray': 24 },
+  'simeis-147': { 'x-ray': 26 },
+  // ROSAT and eROSITA show all of Puppis A, hot gas fills W44, jets heat W50, and a pulsar's wind shines in 3C 58. Display estimates only.
+  'puppis-a': { 'x-ray': 22.5 },
+  w44: { 'x-ray': 24 },
+  w50: { 'x-ray': 26 },
+  '3c-58': { 'x-ray': 24 },
   'tarantula-nebula': { 'x-ray': 21.5 },
   'omega-nebula': { 'x-ray': 22.5 },
   'carina-nebula': { 'x-ray': 23 },
@@ -390,8 +398,8 @@ export function nebulaBandSurfaceBrightness(star: Star, band: WavelengthBandId):
 export interface RemnantBandShape { kind: 'ellipsoid' | 'shell'; scale: number; drawnAs: string }
 
 // The Crab's X-rays and gamma rays come from the pulsar wind nebula's core, about a third of the optical nebula across,
-// while its synchrotron radio and warm dust fill the whole nebula. ROSAT shows Vela and the Monogem Ring as filled
-// glows of hot gas, and RCW 86 and the Cygnus Loop as complete shells. In the H II regions above, the hot gas fills
+// while its synchrotron radio and warm dust fill the whole nebula. ROSAT shows the Monogem Ring as a filled
+// glow of hot gas, and Vela, RCW 86 and the Cygnus Loop as complete shells. In the H II regions above, the hot gas fills
 // the cavity the cluster has cleared, inside the glowing hydrogen.
 const CRAB_CORE: RemnantBandShape = { kind: 'ellipsoid', scale: 0.4, drawnAs: 'Pulsar wind nebula core in false color' }
 const CRAB_FILLED: RemnantBandShape = { kind: 'ellipsoid', scale: 1, drawnAs: 'Synchrotron nebula in false color' }
@@ -401,7 +409,7 @@ const NEBULA_BAND_SHAPES: Record<string, Partial<Record<WavelengthBandId, Remnan
   'crescent-nebula': { 'x-ray': HOT_GAS },
   'thors-helmet': { 'x-ray': HOT_GAS },
   'crab-nebula': { gamma: CRAB_CORE, 'x-ray': CRAB_CORE, 'far-infrared': { ...CRAB_FILLED, drawnAs: 'Synchrotron nebula and warm dust in false color' }, radio: CRAB_FILLED },
-  'vela-supernova-remnant': { 'x-ray': HOT_GAS },
+  'vela-supernova-remnant': { 'x-ray': SHOCK_SHELL },
   'monogem-ring': { 'x-ray': HOT_GAS },
   'rcw-86': { gamma: SHOCK_SHELL, 'x-ray': SHOCK_SHELL },
   // The traced field spans 1.25 times the Cygnus Loop's catalogued size; its shell is drawn at that size.

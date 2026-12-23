@@ -6,18 +6,22 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { LIGHT_YEARS_PER_PARSEC, type DistanceUnit } from './astronomy'
 import { cloudContrast, EOS_ID, type CloudExtent } from './cloud-extent'
 import type { Star } from './catalog-model'
-import { FLAME_ID, flameNotes, flameRoll } from './flame-nebula'
-import { HOMUNCULUS_ID, homunculusComposite, homunculusNotes } from './homunculus-nebula'
-import { orionComposite, ORION_ID, orionNotes, orionRoll } from './orion-nebula'
+import { FLAME_ID, flameRoll } from './flame-nebula'
+import { renderMagnifyButton, setGlobeEnlarged } from './globe-controls'
+import { HOMUNCULUS_ID, homunculusRoll } from './homunculus-nebula'
+import { ORION_ID, orionNotes, orionRoll } from './orion-nebula'
 import { nebulaObjects, objectLabels } from './nebula-objects'
-import { createCardVolume, hasNebulaVolume, loadNebulaVolume, nebulaFrame, nebulaVolume, VIEW_DISTANCE, volumeNote, type VolumeMesh } from './nebula-volume'
-import { CLUSTER_BANDS, FILAMENT_EXTENT, FILAMENT_PREVIEW_COUNT, filamentSpread, filamentProfile, nebulaPuffSource, nebulaPuffVariant, nebulaVolumeShader, nebulaVolumeTextures, puffInstances, SPICA_ID, type PuffInstances } from './nebula-layer'
+import { createCardVolume, hasNebulaVolume, loadGas, nebulaFrame, VIEW_DISTANCE, volumeNote, type Gas, type VolumeMesh } from './nebula-volume'
+import { CLUSTER_BANDS, FILAMENT_EXTENT, nebulaPuffSource, nebulaPuffVariant, nebulaVolumeShader, nebulaVolumeTextures, puffInstances, type PuffInstances } from './nebula-layer'
 import {
   isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaReferenceInBand, remnantBandShape, WAVELENGTH_BANDS, wavelengthBand,
   wavelengthBandColor, type WavelengthBandId,
 } from './wavelength-vision'
 
 type View = WavelengthBandId | 'composite'
+
+/** Young stars in X-rays among the composite's colors. */
+const CLUSTER_COLOR = 0x9a85ff
 
 // Reuse the volume shader and one set of instances for every cloud band.
 // The three tint channels carry survey weights instead of RGB.
@@ -34,7 +38,7 @@ function cloudPuffs(model: CloudExtent): PuffInstances {
   return { count, centers, shapes, vividColors, realColors: vividColors }
 }
 
-function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof nebulaVolumeTextures>, profile: number, dust = false) {
+function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof nebulaVolumeTextures>, profile: number) {
   const instances = puffInstances(puffs)
   // The card always draws vivid colors, so leave the others off the GPU.
   instances.geometry.deleteAttribute('puffRealColor')
@@ -43,7 +47,7 @@ function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof ne
   const cool = new Color(0)
   const visible = { value: 0 }
   const material = new ShaderMaterial({
-    defines: { PROFILE: profile.toFixed(1), EXTENT: (profile < 0 ? FILAMENT_EXTENT : 1).toFixed(1), ...(dust && { DUST: '' }) },
+    defines: { PROFILE: profile.toFixed(1), EXTENT: (profile < 0 ? FILAMENT_EXTENT : 1).toFixed(1) },
     uniforms: {
       volumeMap: { value: noise.volumeMap }, packedMap: { value: noise.packedMap }, radius: { value: radius },
       thinning: { value: 1 }, kernel: { value: 1 },
@@ -82,9 +86,6 @@ function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof ne
           reflection = puffShape.z;
         #endif
         opacity = puffShape.y * thinning / (spread * spread);
-        #ifdef DUST
-          if (PROFILE < 0.) opacity *= smoothstep(-.35, .35, -modelViewMatrix[0].z);
-        #endif
         seed = puffShape.w;
         puffWidth = puffShape.x * spread / radius;
       }
@@ -131,12 +132,11 @@ function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof ne
       }
     `,
     transparent: true, depthTest: false, depthWrite: false,
-    blending: CustomBlending, blendSrc: dust ? ZeroFactor : OneFactor, blendDst: OneMinusSrcColorFactor,
+    blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcColorFactor,
     blendSrcAlpha: ZeroFactor, blendDstAlpha: OneFactor,
   })
   const mesh = new Mesh(instances.geometry, material)
   mesh.frustumCulled = false
-  mesh.renderOrder = dust ? 1 : 0
   return { mesh, hot, cool, visible, count: puffs.count }
 }
 
@@ -161,8 +161,8 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   type Layer = ReturnType<typeof layer>
   const layers: Layer[] = []
   const bands = new Map<WavelengthBandId, { gas: Layer; gain: number }>()
-  let dust: Layer | undefined
   let volume: VolumeMesh | undefined
+  let gas: Gas | undefined
   /** Nothing is drawn until the simulated gas has loaded. */
   let pending = false
   let current: Star
@@ -201,7 +201,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
         resolveObjects = null
         return showObjects(false)
       }
-      if (filamentProfile(current)) {
+      if (scene.rotation.x) {
         for (const object of objects) object.position.applyMatrix4(scene.matrix)
       }
       const render = objectLabels(labels, objects)
@@ -230,42 +230,25 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
 
   let frame = 0
   let drawnWidth = 0
-  let probe = 0
-  let slowFrames = 0
 
-  function draw(moving = false): void {
+  function draw(): void {
     if (!layers.length && !volume && !pending) return
-    const detailed = filamentProfile(current) !== 0
-    const composite = detailed && selected === 'composite'
-    const constrained = composite && slowFrames >= 2
-    // Survey-sampled clouds and the diffuse Spica layer thin their preview like filaments.
-    const survey = cloudShown || current.id === SPICA_ID
-    if (detailed || survey) {
-      // Only draw a prefix in the preview. Reuse the buffers across zoom
-      // changes to avoid reallocating all six bands during a pinch.
-      const preview = saving || camera.zoom < 0.8 || constrained
-      const full = current.nebula?.puff_count ?? layers[0]!.count
-      const thinning = preview ? Math.max(1, full / (survey ? 512 : FILAMENT_PREVIEW_COUNT)) : 1
-      const kernel = filamentSpread(thinning)
+    if (cloudShown) {
+      // Only draw a prefix in the preview, whose wider puffs keep it continuous. Reuse the buffers across zoom changes.
+      const thinning = saving || camera.zoom < 0.8 ? Math.max(1, layers[0]!.count / 512) : 1
       for (const { mesh, count } of layers) {
         mesh.geometry.instanceCount = Math.ceil(count / thinning)
         mesh.material.uniforms.thinning!.value = thinning
-        mesh.material.uniforms.kernel!.value = kernel
+        mesh.material.uniforms.kernel!.value = thinning ** 0.32
       }
     }
     // Keep the same samples and pixel grid through rotation and at rest.
     // The final gesture frame remains on screen until the view changes.
     drawnWidth = canvas.clientWidth
-    const limit = constrained ? 288 : saving && (detailed || survey || !current.nebula) ? 384 : composite ? 448 : 768
+    const limit = saving && (cloudShown || !current.nebula) ? 384 : drawnWidth > 384 ? 1024 : 768
     const size = Math.min(limit, Math.round(drawnWidth * devicePixelRatio))
-    if (moving && composite && !constrained) {
-      // After two slow frames, keep a lighter composite for this card.
-      const start = performance.now()
-      probe = requestAnimationFrame(() => {
-        slowFrames = performance.now() - start > 50 ? slowFrames + 1 : 0
-      })
-    }
     if (size && (canvas.width !== size || canvas.height !== size)) renderer.setSize(size, size, false)
+    volume?.setPixels(size * volume.half * camera.zoom / camera.right, saving ? 0.6 : 1)
     renderer.render(scene, camera)
     drawLabels?.()
     const span = 2 * camera.right / camera.zoom * (unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)
@@ -278,8 +261,6 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
 
   function clear() {
     cancelAnimationFrame(frame)
-    cancelAnimationFrame(probe)
-    slowFrames = 0
     frame = 0
     scene.clear()
     for (const { mesh } of layers) {
@@ -288,15 +269,17 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     }
     layers.length = 0
     bands.clear()
-    dust = undefined
     volume?.dispose()
     volume = undefined
+    gas?.dispose()
+    gas = undefined
     pending = false
   }
 
   function buildLayers(radius: number) {
-    if (nebulaVolume(current.id)) {
+    if (gas) {
       volume = createCardVolume(current)
+      volume.setGas(gas)
       scene.add(volume.mesh)
       const { cluster } = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
       if (cluster) {
@@ -310,40 +293,34 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     const source = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
     // Bands sharing a shape also share the GPU buffers and one draw in the composite.
     const groups = new Map<string, Layer>()
-    const profile = filamentProfile(current)
     for (const { id } of WAVELENGTH_BANDS) {
       const exposure = source.exposure!(1, id)
       if (!exposure || nebulaReferenceInBand(current, id)) continue
       const variant = nebulaPuffVariant(current, id)
-      const gas = groups.get(variant) ?? layer(source.instances(source.count, id), radius, noise, profile)
-      // In the composite only the shorter wavelengths go behind the dust screen.
-      if (profile && (id === 'far-infrared' || id === 'radio')) gas.mesh.renderOrder = 2
+      const gas = groups.get(variant) ?? layer(source.instances(source.count, id), radius, noise, 0)
       groups.set(variant, gas)
-      // Lift diffuse outskirts of peak-normalized masks, leaving alternate shapes alone.
-      const masked = current.nebula!.shape.mask && !remnantBandShape(current.id, id)
-      const lift = current.id === SPICA_ID ? 1.15 : current.id === ORION_ID ? 1.35 : current.id === FLAME_ID ? 1.85 : masked ? 2.4 : 1
-      bands.set(id, { gas, gain: lift * exposure ** 0.25 })
+      bands.set(id, { gas, gain: exposure ** 0.25 })
     }
     layers.push(...groups.values())
-    if (source.dust) {
-      dust = layer(source.dust.instances(source.dust.count), radius, noise, profile, true)
-      layers.push(dust)
-    }
     for (const { mesh } of layers) scene.add(mesh)
   }
 
-  /** Loads simulated gas, then draws it. Power saving and a failed download draw the light model instead. Whether it loads. */
-  function refine(): boolean {
+  /** Loads simulated gas, then draws it. Power saving takes coarser cells. */
+  async function loadVolume(): Promise<void> {
     const star = current
-    if (saving || !star.nebula || !hasNebulaVolume(star.id) || nebulaVolume(star.id)) return false
-    const rebuild = () => {
-      if (star !== current || events.signal.aborted) return
+    try {
+      const loaded = await loadGas(renderer, star.id, saving ? 2 : 1, events.signal)
+      if (star !== current || events.signal.aborted) return loaded.dispose()
       clear()
+      gas = loaded
       buildLayers(Math.max(...star.nebula!.shape.semi_axes_pc))
       select(selected)
+    } catch {
+      if (star !== current || events.signal.aborted) return
+      const note = card.querySelector<HTMLElement>('#nebula-band-note')!
+      note.hidden = false
+      note.textContent = 'The gas could not be loaded. Close the card and open it again to retry.'
     }
-    loadNebulaVolume(star.id).then(rebuild, rebuild)
-    return true
   }
 
   function selectCloud(view: View) {
@@ -388,16 +365,12 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       volume?.setExposure(exposure)
       for (const { mesh, hot, cool } of layers) {
         mesh.visible = composite || CLUSTER_BANDS.includes(view)
-        if (composite) hot.setHex(orionComposite['x-ray']!)
+        if (composite) hot.setHex(CLUSTER_COLOR)
         else wavelengthBandColor(view, 0, hot, false)
         cool.copy(hot.multiplyScalar(composite ? 1.5 : 4))
       }
       return composite ? '' : (current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)) ?? 'Modeled emission in false color.'
     }
-    const orion = current.id === ORION_ID
-    const homunculus = current.id === HOMUNCULUS_ID
-    const palette = orion ? orionComposite : homunculus ? homunculusComposite : null
-    const notes = orion ? orionNotes : homunculus ? homunculusNotes : current.id === FLAME_ID ? flameNotes : null
     for (const { mesh, hot, cool, visible } of layers) {
       mesh.visible = false
       hot.set(0)
@@ -408,12 +381,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       if (!composite && id !== view) continue
       gas.mesh.visible = true
       const strength = gain * (composite ? 2.1 : 7)
-      if (composite && palette) {
-        // Keep the bright walls distinct from cooler colors in the composite.
-        const weight = orion ? (id === 'far-infrared' ? 0.87 : 1.36) : (id === 'ultraviolet' ? 2 : 1.2)
-        gas.hot.setHex(palette[id]!).multiplyScalar(strength * weight)
-        gas.cool.copy(gas.hot)
-      } else if (id === 'visible') gas.visible.value = composite ? strength * 0.65 : strength
+      if (id === 'visible') gas.visible.value = composite ? strength * 0.65 : strength
       else {
         // Emphasize shorter wavelengths in the bright interior and longer ones at the rim.
         const short = id === 'gamma' || id === 'x-ray' || id === 'ultraviolet'
@@ -422,7 +390,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
         gas.cool.add(wavelengthBandColor(id, 1, new Color(), false).multiplyScalar(strength * (composite && short ? 0.12 : 1)))
       }
     }
-    if (composite && !palette) {
+    if (composite) {
       // Separate blue and gold in the overlapping bands before the highlights roll off.
       for (const { hot, cool } of layers) {
         hot.r *= 0.36
@@ -438,13 +406,9 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       gas.hot.setRGB(0.8, 0.8, 0.8)
       gas.cool.setRGB(0.6, 0.6, 0.6)
     }
-    if (dust && !reference) {
-      dust.visible.value = 3 * MOLECULAR_CLOUD_BANDS[composite ? 'visible' : view].absorption
-      dust.mesh.visible = dust.visible.value > 0
-    }
     if (composite) return ''
     if (reference) return 'Reference shape only. No emission is modeled in this band.'
-    return notes?.[view] ?? remnantBandShape(current.id, view)?.drawnAs
+    return remnantBandShape(current.id, view)?.drawnAs
       ?? (view === 'visible' ? 'Visible light with enhanced brightness.' : 'Modeled emission in false color.')
   }
 
@@ -470,6 +434,10 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     const id = control.dataset.band
     if (id !== selected && (id === 'composite' || isWavelengthBandId(id))) select(id)
   }, { signal: events.signal })
+  const frameElement = card.querySelector<HTMLElement>('.planet-globe-frame')!
+  frameElement.addEventListener('click', ({ target }) => {
+    if ((target as Element).closest('.globe-magnify > button')) setGlobeEnlarged(card, !card.classList.contains('is-globe-enlarged'))
+  }, { signal: events.signal })
   card.querySelector('#nebula-reset')!.addEventListener('click', () => controls.reset(), { signal: events.signal })
   canvas.addEventListener('keydown', (event) => {
     const step = Math.PI / 12
@@ -481,12 +449,13 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     event.preventDefault()
     event.stopPropagation()
   }, { signal: events.signal })
+  canvas.addEventListener('webglcontextrestored', () => { if (gas) void loadVolume() }, { signal: events.signal })
   // Trackpads send several wheel and pointer events per frame. Render once per frame.
   controls.addEventListener('change', () => {
     if (!layers.length && !volume) return // show() resets the controls before drawing the new layers.
     frame ||= requestAnimationFrame(() => {
       frame = 0
-      draw(true)
+      draw()
     })
   })
   const resize = new ResizeObserver(() => {
@@ -497,8 +466,10 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   return {
     setPowerSaving(enabled: boolean) {
       saving = enabled
-      if (current) refine()
-      if (current) draw()
+      if (!current) return
+      // Sharper cells once power saving ends.
+      if (!saving && gas) void loadVolume()
+      draw()
     },
     show(star: Star, distanceUnit: DistanceUnit, cloud?: CloudExtent) {
       if (current === star && unit === distanceUnit) return
@@ -506,6 +477,9 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       if (current === star) return draw()
       clear()
       current = star
+      // The larger view stays open from one nebula to the next.
+      renderMagnifyButton(frameElement, star.name)
+      setGlobeEnlarged(card, card.classList.contains('is-globe-enlarged'))
       cloudShown = !!cloud
       scene.background = null
       resolveObjects = cloud ? (cloud.labels.length ? async () => cloud.labels : null) : nebulaObjects(star, active(), load)
@@ -515,15 +489,12 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       const radius = cloud ? Math.max(...cloud.dimensions) / 2 : Math.max(...star.nebula!.shape.semi_axes_pc)
       // Center the asymmetric fields and rotate the gas and labels together.
       const orion = star.id === ORION_ID
-      const homunculus = star.id === HOMUNCULUS_ID
-      // Face the system with equatorial north up (polar axis PA 132°).
-      scene.rotation.x = star.id === FLAME_ID ? flameRoll : orion ? orionRoll
-        : homunculus ? (star.nebula!.shape.position_angle_deg - 132) * Math.PI / 180 : 0
+      scene.rotation.x = star.id === FLAME_ID ? flameRoll : orion ? orionRoll : star.id === HOMUNCULUS_ID ? homunculusRoll : 0
       scene.position.set(0, 0, 0)
       const frameView = hasNebulaVolume(star.id) ? nebulaFrame(star) : null
       if (frameView) scene.position.copy(frameView.center).applyQuaternion(scene.quaternion).negate()
       scene.updateMatrix()
-      controls.zoomToCursor = !!filamentProfile(star) || hasNebulaVolume(star.id)
+      controls.zoomToCursor = hasNebulaVolume(star.id)
       camera.right = camera.top = frameView ? 1.18 * frameView.radius : 1.32 * radius
       camera.left = camera.bottom = -camera.right
       controls.position0.set(frameView ? -VIEW_DISTANCE * frameView.radius : -4 * radius, 0, 0)
@@ -537,12 +508,14 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
         layers.push(volume)
         scene.add(volume.mesh)
       } else {
-        pending = refine()
-        if (!pending) buildLayers(radius)
+        pending = hasNebulaVolume(star.id)
+        if (pending) void loadVolume()
+        else buildLayers(radius)
       }
       select(selected)
     },
     dispose() {
+      setGlobeEnlarged(card, false)
       resolveObjects = null
       controls.zoom0 = 1
       void showObjects(false)

@@ -1778,6 +1778,12 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 #nebula-labels path { fill: none; stroke: #fffd; stroke-linejoin: round; filter: drop-shadow(0 1px 1px black); }
 #nebula-labels circle { fill: white; stroke: currentColor; stroke-width: 1.5; filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 1px black); }
 #nebula-reset { position: absolute; right: 4px; bottom: 4px; }
+/* The larger view: square, so a low window narrows it, though never below the card's usual width. The wavelengths stay. */
+#nebula-card.is-globe-enlarged { width: min(var(--globe-view-room, calc(var(--ui-width) - 402px)), max(380px, min(640px, calc(var(--ui-height) - var(--object-detail-top, 20px) - 200px)))); }
+#nebula-card.is-globe-enlarged .nebula-dimensions { display: none; }
+#nebula-card.is-globe-enlarged #nebula-bands { margin-top: 10px; }
+/* No magnifier where the view already fills the widest card there is room for, as on a phone. */
+@media (max-width: 480px), (min-width: 721px) and (max-width: 800px), (max-height: 500px) { #nebula-card .globe-magnify { display: none; } }
 #nebula-scale { position: absolute; bottom: 14px; left: 16px; text-align: center; white-space: nowrap; font-size: 12px; color: #fff; text-shadow: 0 1px 3px #000; pointer-events: none; }
 #nebula-scale::after { content: ''; display: block; height: 5px; border: 1px solid; border-top: 0; }
 .nebula-dimensions { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 10px; padding: 12px 0; text-align: center; border-bottom: var(--mass-metric-divider); }
@@ -2162,10 +2168,10 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .spaceship-throttle { right: calc(66px + var(--safe-right)); bottom: calc(68px + var(--safe-bottom)); }
   .dock-card { max-height: calc(var(--ui-height) - 24px); }
   .dock-card.catalog.is-expanded { max-height: calc(var(--ui-height) - 36px); }
-  /* Locked, Filter, Preferences, Paint, Graphs and the orbit tool, and always the Parallax lesson and Light fronts, leave the upper 60% to the 3D view, which centers above them. */
+  /* Locked, Filter, Preferences, Paint, Graphs, Top lists and the orbit tool, and always the Parallax lesson and Light fronts, leave the upper 60% to the 3D view, which centers above them. */
   #filter-panel:has(#filter-lock[aria-pressed="true"]), #preferences-panel:has(#preferences-lock[aria-pressed="true"]),
   #paint-panel:has(#paint-lock[aria-pressed="true"]), #graphs-panel:has(#graphs-lock[aria-pressed="true"]),
-  #tools-panel:is(:has(#tools-lock[aria-pressed="true"]), [data-tool="light"]), #insights-panel:has([data-page="move"], [data-page="measure"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
+  #top-lists-panel:has(#top-lists-lock[aria-pressed="true"]), #tools-panel:is(:has(#tools-lock[aria-pressed="true"]), [data-tool="light"]), #insights-panel:has([data-page="move"], [data-page="measure"]) { max-height: calc(var(--ui-height) * 0.4 - 12px); }
   /* While painting, the Paint card shows only the painting settings, leaving the map in view. */
   #paint-panel.is-compact .paint-setting:not(:has(.paint-setting-toggle[aria-pressed="true"])) { display: none; }
   .panel-heading #paint-expand { display: grid; }
@@ -2221,6 +2227,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .panel-heading #discover-constellation-magnify { left: 131px; }
   .moon-browser { --moon-media-height: 156px; }
   .planet-card { --globe-view-room: calc(var(--ui-width) - 78px); --globe-view-chrome: 158px; }
+  #nebula-card { --globe-view-room: calc(var(--ui-width) - 78px); }
   .planet-heading h2 { gap: 5px; }
   .object-type-hero { height: 180px; }
 }

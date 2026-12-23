@@ -49,10 +49,29 @@ const PSF = {
   farFlux: 10 ** 0.984, farCapRate: 4,
   // Lifted faint stars: magnitudes fainter than 4 compress to a fifth of their distance from it (11 mag shows as 5.4).
   faintKneeFlux: 10 ** -1.6, faintSqueeze: 0.2,
+  // Zoomed out from a base inside a cluster, its rated light keeps a quarter of its magnitudes above 1 mag, so the
+  // cluster, dazzling from inside, does not pile up into a white blob.
+  heldKneeFlux: 10 ** -0.4, heldSqueeze: 0.25,
   // Overlapping stars converge to 1 / crowdOpacity of full brightness, a glow rather than white.
   crowdOpacity: 1.35,
   spikeWeight: 0.0009, spikeWidth: 0.45, spikeLength: 7, cutoff: 0.004, maxRadius: 64,
 }
+/** Bright stars within this distance of the visibility base can crowd it. */
+const CLUSTER_RADIUS_PC = 10
+/** A star's part in a crowd is bounded, so a single dazzling companion is none. */
+const CLUSTER_STAR_FLUX = 10 ** 1.2
+
+/** What a star, by its flux at the visibility base, adds to the crowd around it. */
+export function starClusterLight(flux: number, baseDistancePc: number): number {
+  return baseDistancePc > 0 && baseDistancePc <= CLUSTER_RADIUS_PC ? Math.min(flux, CLUSTER_STAR_FLUX) : 0
+}
+
+/** How much of a crowd that light makes: 0 around the Sun with its bright neighbors, 1 inside the Hyades or Pleiades. */
+export function starClusterCrowd(light: number): number {
+  const progress = Math.min(1, Math.max(0, (light - 100) / 100))
+  return progress * progress * (3 - 2 * progress)
+}
+
 /** Sprite radius in CSS pixels for uncapped stars, whose scattered light reaches much further. */
 export const STAR_GLARE_MAX_RADIUS_PX = 320
 /** The eye stays dark-adapted up to a −4 mag star (display magnitude), about Venus at its brightest. */
@@ -110,6 +129,8 @@ export function createStarAppearance(starViewDistance: { value: number }, select
   const gasEnabled = { value: false }
   const realism = {
     starRealism: { value: 0 }, starCrowdCoverage: { value: 1 }, starPixelRatio: { value: 1 }, starZoomGain: { value: 1 }, starFaintLift: { value: 0 },
+    // 1 when the visibility base sits in a cluster of bright stars, whose held light then dims as the map zooms out.
+    starClusterCrowd: { value: 0 },
     starBrightCap: { value: 1 }, starExposure: { value: 1 }, starMaxRadius: { value: PSF.maxRadius },
     // Far beyond the Galaxy every star but the selected one shrinks and dims away into the Galaxy model.
     starFade: { value: 1 },
@@ -139,7 +160,7 @@ export function createStarAppearance(starViewDistance: { value: number }, select
   starMaterial.onBeforeCompile = (shader) => {
     shader.uniforms.starViewDistance = starViewDistance
     Object.assign(shader.uniforms, realism, { lightFront })
-    const psfVaryings = 'uniform float starRealism;\nuniform float starCrowdCoverage;\nuniform float starPixelRatio;\nuniform float starZoomGain;\nuniform float starFaintLift;\nuniform float starBrightCap;\nuniform float starExposure;\nuniform float starMaxRadius;\nuniform float starFade;\nvarying float vPsfPeak;\nvarying float vPsfSpike;\nvarying float vPsfRadius;\nvarying float vGlareClipped;'
+    const psfVaryings = 'uniform float starRealism;\nuniform float starCrowdCoverage;\nuniform float starPixelRatio;\nuniform float starZoomGain;\nuniform float starFaintLift;\nuniform float starClusterCrowd;\nuniform float starBrightCap;\nuniform float starExposure;\nuniform float starMaxRadius;\nuniform float starFade;\nvarying float vPsfPeak;\nvarying float vPsfSpike;\nvarying float vPsfRadius;\nvarying float vGlareClipped;'
     shader.vertexShader = `${selectionAttribute}\n${ratedDistanceAttribute}\n${psfVaryings}\nuniform float starViewDistance;\nuniform vec4 lightFront;\nattribute float starFlux;\nattribute float coreDiameter;\nattribute float coreEmphasis;\nattribute float coreWhiteStrength;\nattribute float coreShape;\nvarying float vCoreDiameter;\nvarying float vCoreEmphasis;\nvarying float vCoreWhiteStrength;\nvarying float vCoreShape;\n${shader.vertexShader}`
       .replaceAll('gl_PointSize = size;', `float coreOverviewRatio = pow(min(1.0, ${glsl(STAR_CORE_FULL_STRENGTH_DISTANCE_PC)} / max(starViewDistance, ${glsl(STAR_CORE_FULL_STRENGTH_DISTANCE_PC)})), ${glsl(STAR_CORE_VIEW_DISTANCE_FALLOFF_POWER)});
       float coreViewScale = max(${glsl(STAR_CORE_MIN_VIEW_SCALE)}, sqrt(coreOverviewRatio));
@@ -162,9 +183,11 @@ export function createStarAppearance(starViewDistance: { value: number }, select
         float litFlux = starFlux * max(1.0, distanceGain);
         // Zooming the map out dims stars the way the illustrative cores shrink, but never more than the distance itself
         // would, so stars about as far from the camera as from the base keep their brightness at any zoom.
+        float heldFlux = ${ratedDistance} > 0.0 && litFlux > ${glsl(PSF.heldKneeFlux)}
+          ? ${glsl(PSF.heldKneeFlux)} * pow(litFlux / ${glsl(PSF.heldKneeFlux)}, mix(1.0, ${glsl(PSF.heldSqueeze)}, starClusterCrowd)) : litFlux;
         float farCap = min(1.0, ${glsl(PSF.farCapRate)} * (1.0 - starFade));
-        float psfFlux = litFlux * pow(min(1.0, ${glsl(PSF.farFlux)} / max(litFlux, 1e-30)), farCap)
-          * max(coreViewScale * coreViewScale, min(1.0, distanceGain)) * starZoomGain * starExposure;
+        float psfFlux = max(heldFlux * coreViewScale * coreViewScale, litFlux * min(1.0, distanceGain))
+          * pow(min(1.0, ${glsl(PSF.farFlux)} / max(litFlux, 1e-30)), farCap) * starZoomGain * starExposure;
         // A partial cap, while approaching a star, eases between both in magnitudes.
         if (starBrightCap > 0.0 && psfFlux > ${glsl(PSF.brightFlux)}) {
           float excessMagnitudes = 1.0857362 * log(psfFlux / ${glsl(PSF.brightFlux)});
@@ -319,5 +342,5 @@ export function createStarAppearance(starViewDistance: { value: number }, select
     laneMap.value = textures?.[2] ?? null
     gasEnabled.value = !!textures
   }
-  return { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle, pixelRatio: realism.starPixelRatio, crowdCoverage: realism.starCrowdCoverage, zoomGain: realism.starZoomGain, faintLift: realism.starFaintLift, brightCap: realism.starBrightCap, exposure: realism.starExposure, maxRadius: realism.starMaxRadius, fade: realism.starFade, lightFront: lightFront.value }
+  return { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle, pixelRatio: realism.starPixelRatio, crowdCoverage: realism.starCrowdCoverage, zoomGain: realism.starZoomGain, faintLift: realism.starFaintLift, clusterCrowd: realism.starClusterCrowd, brightCap: realism.starBrightCap, exposure: realism.starExposure, maxRadius: realism.starMaxRadius, fade: realism.starFade, lightFront: lightFront.value }
 }

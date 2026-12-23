@@ -30,6 +30,7 @@ FIELD_PIXELS = 1024
 FINE = 256
 HIPS = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits"
 DSS = {"id": "CDS/P/DSS2/color", "label": "Digitized Sky Survey 2 (STScI/NASA), colored by CDS"}
+PLATES = {**DSS, "label": "Digitized Sky Survey 2, red and blue plates (STScI/NASA), served by CDS"}
 WISE = {"id": "CDS/P/WISE/WSSA/12um", "label": "WISE 12 µm, Meisner & Finkbeiner (2014)"}
 # Field width (arcmin) and position angle of up (east of north) are the publisher's. The centres (ICRS degrees) are measured:
 # cross-correlating each star field with DSS2 locks at 50 to 130 sigma, up to 22 arcmin from the published ones.
@@ -114,12 +115,188 @@ ESO["noao-ic405block"] = {"ra": 79.2, "dec": 34.2, "width": 151.72, "credit": "K
                           "fit": [[22.542076, -2.295824, 0.408768], [2.297925, 22.551987, 0.356852]],
                           "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic405block.jpg", "page": "https://noirlab.edu/public/images/noao-ic405block/",
                           "sha256": "66edf0c0993e7af973e35d10a014f2d5bab010d9315c7e327a17d2dfbe4cd563"}
+# Fitted to 298 stars of Gaia DR3 to 1 arcsec (the picture is mirrored), to 213 to 0.2 arcsec, and to 139 to 3 arcsec.
+ESO["noao-04494"] = {"ra": 303.0273, "dec": 38.3549, "width": 60.73, "credit": "T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA)",
+                   "fit": [[0.05225, -56.57805, 0.562701], [-56.644751, -0.127638, 0.551929]],
+                   "url": "https://storage.noirlab.edu/media/archives/images/large/noao-04494.jpg", "page": "https://noirlab.edu/public/images/noao-04494/",
+                   "sha256": "28d1d557913b1a69a7c9cb1b5c64687921daadcdc09077494d43a4d398aa067d"}
+ESO["noao-ic468"] = {"ra": 109.62, "dec": -13.217, "width": 16.64, "credit": "T.A. Rector (University of Alaska Anchorage) and NOIRLab/NSF/AURA",
+                   "fit": [[-1.166923, -206.502641, 0.469372], [206.804081, -0.970884, 0.425831]],
+                   "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic468.jpg", "page": "https://noirlab.edu/public/images/noao-ic468/",
+                   "sha256": "87acc2dbd3d39a3f88847e16309b7716e47699acc3af2efd594d64caf27fe156"}
+ESO["noao-ic443block2"] = {"ra": 94.6, "dec": 22.6, "width": 121.22, "credit": "KPNO/NOIRLab/NSF/AURA/Tom Bash and John Fox/Adam Block",
+                         "fit": [[10.287007, 26.439837, 0.389828], [-26.417514, 10.279884, 0.17939]],
+                         "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic443block2.jpg", "page": "https://noirlab.edu/public/images/noao-ic443block2/",
+                         "sha256": "ea213b16789f28f632e3f37708b1dc55e704d233dce3921a9570dbb772d5f429"}
+# Fitted to 181 stars of Gaia DR3 to 7 arcsec, and around Antares to 94 to 18 arcsec, both under two pixels.
+ESO["simeis147-donatiello"] = {"ra": 84.75, "dec": 27.83, "width": 312.9, "credit": "Giuseppe Donatiello", "license": "CC0",
+                             "fit": [[-10.957584, 0.129967, 0.58494], [-0.172094, -11.014065, 0.373695]],
+                             "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Simeis_147_-_Sh2-240_%28Giuseppe_Donatiello%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Simeis_147_-_Sh2-240_(Giuseppe_Donatiello).jpg",
+                             "sha256": "158d8ac09ea2bfe731ab13c795287baa2ed6fac1c76fe017171bd3fcd4bda434"}
+ESO["eso0934a"] = {"ra": 246.9, "dec": -25.0, "width": 1951.27, "credit": "ESO/S. Guisard",
+                 "fit": [[-1.755781, 0.154565, 0.808382], [-0.15355, -1.754315, 0.201187]],
+                 "sha256": "479925c063381aa28c7bbc36177071d6927d6e0f2cbd698816203237af4ecc8c"}
+# Fitted to 43 stars of Gaia DR3 to 0.03 arcsec. The Cat's Eye shows no stars but its own; it is matched to the wider picture heic0414b, which 37 stars place.
+ESO["heic1310a"] = {"ra": 283.3962, "dec": 33.0291, "width": 2.1, "credit": "NASA, ESA, and C. Robert O’Dell (Vanderbilt University)",
+                  "fit": [[-1603.942368, -333.029137, 0.509777], [332.54086, -1603.424292, 0.493482]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic1310a.jpg", "page": "https://esahubble.org/images/heic1310a/",
+                  "sha256": "9ff71b3d9cc02a609e60fa8dec55e1803358a033011fbc4a0c8b9f586a46b7b6"}
+ESO["heic0414a"] = {"ra": 269.639, "dec": 66.633, "width": 1.18, "credit": "ESA, NASA, HEIC and The Hubble Heritage Team (STScI/AURA)",
+                  "fit": [[2426.770857, -1596.349733, 0.492301], [1595.599857, 2426.493989, 0.506492]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic0414a.jpg", "page": "https://esahubble.org/images/heic0414a/",
+                  "sha256": "7c1b9a71f3cfcdfb49bce71ed03cc989e977158e4f28ea9efbd6612d21f272c0"}
+# Fitted to Gaia DR3 stars: 24 to 0.05 arcsec, 58 to 0.01, 300 to 0.06 and 211 to 0.7.
+ESO["heic1118a"] = {"ra": 306.8618, "dec": 37.3802, "width": 2.865, "credit": "NASA & ESA",
+                  "fit": [[-363.932039, -1143.097369, 0.43003], [1143.856742, -363.852308, 0.401905]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic1118a.jpg", "page": "https://esahubble.org/images/heic1118a/",
+                  "sha256": "67a3318669a987bc021f6e8397c51db2c3e7bc27ddcd6e3c44fbfba150acf00a"}
+ESO["heic1907a"] = {"ra": 212.96691848, "dec": -51.44005198, "width": 1.385, "credit": "NASA, ESA, and STScI",
+                  "fit": [[-2381.774569, -698.954533, 0.498787], [699.198899, -2381.684596, 0.52653]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic1907a.jpg", "page": "https://esahubble.org/images/heic1907a/",
+                  "sha256": "c0e1a691d17e825d6f95df39706cb64d0041a7c620adfc5a329693633e793f01"}
+ESO["opo9920a"] = {"ra": 168.78, "dec": -61.26, "width": 2.46, "credit": "Wolfgang Brandner (JPL/IPAC), Eva K. Grebel (Univ. Washington), You-Hua Chu (Univ. Illinois Urbana-Champaign), and NASA/ESA",
+                 "fit": [[-877.438506, -1087.770318, 0.521346], [1086.934832, -878.568969, 0.468359]],
+                 "url": "https://cdn.esahubble.org/archives/images/large/opo9920a.jpg", "page": "https://esahubble.org/images/opo9920a/",
+                 "sha256": "2487c0b76cd3d5b84322fe0e2c70811d685cb1e5bb21e3150d86cc0d97287a7e"}
+ESO["eso0837a"] = {"ra": 156.06, "dec": -57.78, "width": 32.64, "credit": "ESO",
+                 "fit": [[-105.321235, -0.010444, 0.494152], [0.019277, -105.324768, 0.526864]],
+                 "sha256": "2d898331fb45ab0990d674029470cfb7c0d9aacbc7fab2d0abfb60d8bb4a1fab"}
+# Fitted to Gaia DR3 stars: 11 to 0.005 arcsec, 50 to 0.07, 72 to 0.4 and 124 to 0.3. The Pistol Star itself and 9 others place the Pistol Nebula to 0.09, as dust hides most stars there.
+ESO["heic1912a"] = {"ra": 161.2648, "dec": -59.6844, "width": 0.674, "credit": "NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York)",
+                  "fit": [[-5099.299784, -10.434645, 0.505772], [15.502213, -5095.612562, 0.539769]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic1912a.jpg", "page": "https://esahubble.org/images/heic1912a/",
+                  "sha256": "fd40239a7861f3fd19c95fcf6873cfaa851c38b0060fb4a0d96172844e85b629"}
+ESO["potw1533a"] = {"ra": 287.8786, "dec": 16.8606, "width": 2.18, "credit": "ESA/Hubble & NASA. Acknowledgement: Judy Schmidt",
+                  "fit": [[-1056.888426, 1169.926818, 0.505443], [-1170.614935, -1056.70633, 0.510309]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/potw1533a.jpg", "page": "https://esahubble.org/images/potw1533a/",
+                  "sha256": "3da01683da2fc0c0cf4823a6c86c2c5eb927802133d2314011e011a81e0ff92f"}
+ESO["noao-ttau"] = {"ra": 65.38, "dec": 19.475, "width": 34.07, "credit": "T. A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA",
+                  "fit": [[0.081562, -100.909406, 0.606337], [101.289865, 0.548534, 0.303661]],
+                  "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ttau.jpg", "page": "https://noirlab.edu/public/images/noao-ttau/",
+                  "sha256": "fc41bd342f71dadf23164daab4beef3d83ee45af8987614645019e5a0240471b"}
+ESO["eso1027a"] = {"ra": 285.474, "dec": -36.953, "width": 34.88, "credit": "ESO",
+                 "fit": [[-98.546307, 0.015315, 0.518256], [0.003764, -98.546668, 0.450862]],
+                 "sha256": "d3fdbf4e0d372b01c4f56919d0117543cbf97d642d6f9b5196ae807b79890dcc"}
+ESO["opo9733a"] = {"ra": 266.5635, "dec": -28.834328, "width": 0.64, "credit": "Don F. Figer (UCLA), and NASA/ESA",
+                 "fit": [[-3780.228952, 3820.338521, 0.510261], [-3820.338521, -3780.228952, 0.59857]],
+                 "url": "https://cdn.esahubble.org/archives/images/large/opo9733a.jpg", "page": "https://esahubble.org/images/opo9733a/",
+                 "sha256": "810e7c163ff9f99c60f338640ee5923ff69f479d316ed7180d8f0869b684ebff"}
+# Fitted to 52 stars of Gaia DR3 to 0.1 arcsec, and to 89 stars of DSS2 to 4.3 arcsec, under a pixel.
+ESO["gemini0505a"] = {"ra": 65.489, "dec": 28.443, "width": 4.86, "credit": "International Gemini Observatory/Club d’astronomie",
+                    "fit": [[-708.157107, -1.601702, 0.582581], [1.47371, -707.824654, 0.611178]],
+                    "url": "https://storage.noirlab.edu/media/archives/images/large/gemini0505a.jpg", "page": "https://noirlab.edu/public/images/gemini0505a/",
+                    "sha256": "b2f5b02086060eed73ac913cc21478852ca644bf854ddf9d762875b2e6b528a5"}
+ESO["vdb105-bok"] = {"ra": 246.4, "dec": -24.0, "width": 130.19, "credit": "Ivan Bok",
+                   "fit": [[-0.048789, 26.404523, 0.500895], [-26.408198, -0.045856, 0.402675]],
+                   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/VdB_105_and_106.jpg", "page": "https://commons.wikimedia.org/wiki/File:VdB_105_and_106.jpg",
+                   "sha256": "b567d5f30342911aa7a013ddb55ff4d4b46c08e3a1d0b25d662cc2d97410493b"}
+# Fitted to Gaia DR3 stars: 421 to 0.3 arcsec, 155 to 0.11, 228 to 0.07, 15 to 0.09, 86 to 0.08, 162 to 0.4 and 28 to 0.3.
+ESO["noaoann09008a"] = {"ra": 112.2644, "dec": 13.2545, "width": 36.17, "credit": "T.A. Rector (University of Alaska Anchorage), H. Schweiker and NOIRLab/NSF/AURA",
+                      "fit": [[-0.033651, -95.053965, 0.499956], [95.418721, 0.425812, 0.498146]],
+                      "url": "https://storage.noirlab.edu/media/archives/images/large/noaoann09008a.jpg", "page": "https://noirlab.edu/public/images/noaoann09008a/",
+                      "sha256": "d80d766b9bc9d856ba55dbd0eab4981ac183a93d4344609d6230309e10cf7a5f"}
+ESO["noirlab2530a"] = {"ra": 258.416, "dec": -37.1016, "width": 5.82, "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Image Processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani (NSF NOIRLab)",
+                     "fit": [[-590.569189, 0.897335, 0.498237], [-0.955634, -590.871033, 0.348071]],
+                     "url": "https://storage.noirlab.edu/media/archives/images/large/noirlab2530a.jpg", "page": "https://noirlab.edu/public/images/noirlab2530a/",
+                     "sha256": "015460ef1d306ee4a2ef437161d2fc595c6068a0d7059a76661e5dacc2e0d708"}
+ESO["heic0101a"] = {"ra": 244.3057, "dec": -51.9861, "width": 1.778, "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+                  "fit": [[329.973586, 1905.100547, 0.501774], [-1903.759921, 328.739076, 0.332596]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic0101a.jpg", "page": "https://esahubble.org/images/heic0101a/",
+                  "sha256": "51e2bbc9e2cf827cc10bf33e692b8ca06bdac4a78bd6b854d2b43d3b4ec6ebe7"}
+ESO["heic9910a"] = {"ra": 112.2953, "dec": 20.912, "width": 1.254, "credit": "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF)",
+                  "fit": [[2686.012854, -548.633088, 0.500563], [562.66029, 2682.864839, 0.506261]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic9910a.jpg", "page": "https://esahubble.org/images/heic9910a/",
+                  "sha256": "d801ee0d77bf259342e69ce1183ae4be601e537129d940c87eb1de15af2e655c"}
+ESO["heic0609a"] = {"ra": 350.8588, "dec": 58.8149, "width": 8.544, "credit": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Robert A. Fesen (Dartmouth College, USA) and James Long (ESA/Hubble)",
+                  "fit": [[-402.334759, -3.363939, 0.499359], [3.319328, -402.391516, 0.359609]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic0609a.jpg", "page": "https://esahubble.org/images/heic0609a/",
+                  "sha256": "4601a43e82138bcb1f739118267980973348d345bfd177f42fb26988e8f07af9"}
+ESO["noao0706b"] = {"ra": 52.2659, "dec": 31.2842, "width": 34.83, "credit": "T.A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA",
+                  "fit": [[-98.699582, -0.357077, 0.541239], [-0.106427, -98.318771, 0.653572]],
+                  "url": "https://storage.noirlab.edu/media/archives/images/large/noao0706b.jpg", "page": "https://noirlab.edu/public/images/noao0706b/",
+                  "sha256": "ed9a745764a168475274877849bb82cd4ea8b9d2be50c881fa2b7818ff796250"}
+ESO["noao-n2023block"] = {"ra": 85.4262, "dec": -2.2495, "width": 14.29, "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+                        "fit": [[-235.771029, -47.496386, 0.38224], [47.065505, -235.605853, 0.224583]],
+                        "url": "https://storage.noirlab.edu/media/archives/images/large/noao-n2023block.jpg", "page": "https://noirlab.edu/public/images/noao-n2023block/",
+                        "sha256": "97bc2158d7d7b81c64b3fb088021414a61c30cc2fde99f912acd643cbb45e332"}
+# Fitted to Gaia DR3 stars: 5 to 0.05 arcsec, 8 to 0.03 and 14 to 0.05. The last three show hardly any other stars: rotation and scale are the publisher's, pinned to the central star.
+ESO["opo9738a"] = {"ra": 256.40796, "dec": -10.14255, "width": 0.9685, "credit": "Bruce Balick (University of Washington), Vincent Icke (Leiden University, The Netherlands), Garrelt Mellema (Stockholm University), and NASA/ESA",
+                 "fit": [[1427.749624, -3249.723317, 0.494388], [3249.723317, 1427.749624, 0.279164]],
+                 "url": "https://cdn.esahubble.org/archives/images/large/opo9738a.jpg", "page": "https://esahubble.org/images/opo9738a/",
+                 "sha256": "ae5be42538c84abdf23b64a4da77a7cc64ada855ea0db36108b600905f6680a7"}
+ESO["opo0309a"] = {"ra": 315.5778, "dec": 36.6941, "width": 1.4345, "credit": "NASA/ESA and The Hubble Heritage Team (STScI/AURA)",
+                 "fit": [[336.163685, 2372.782221, 0.485966], [-2372.782221, 336.163685, 0.2903]],
+                 "url": "https://cdn.esahubble.org/archives/images/large/opo0309a.jpg", "page": "https://esahubble.org/images/opo0309a/",
+                 "sha256": "c9ee03568b2d7017d04fa3a58f0351c74d03f19b7c8dd67d5bfd00e642c51756"}
+ESO["potw1705a"] = {"ra": 115.5692, "dec": -14.7163, "width": 1.1728, "credit": "ESA/Hubble & NASA. Acknowledgement: Judy Schmidt",
+                  "fit": [[-2038.798649, -2106.091984, 0.500979], [2106.091984, -2038.798649, 0.458533]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/potw1705a.jpg", "page": "https://esahubble.org/images/potw1705a/",
+                  "sha256": "d0924330647354988b011d33a79bc590aecd957ceb384d0bef926642fba5b61e"}
+ESO["opo9607a"] = {"ra": 204.8963, "dec": -67.3812, "width": 0.41, "credit": "Raghvendra Sahai and John Trauger (JPL), the WFPC2 science team, and NASA/ESA",
+                 "fit": [[7623.715848, 3490.409633, 0.502531], [-3490.409633, 7623.715848, 0.476869]],
+                 "url": "https://cdn.esahubble.org/archives/images/large/opo9607a.jpg", "page": "https://esahubble.org/images/opo9607a/",
+                 "sha256": "7f50edca85f5c24bb7dfc5dec0c5f7b81afbb30a60e8ed9676639a4213310a3f"}
+ESO["heic0408a"] = {"ra": 94.9927, "dec": -10.6374, "width": 0.52, "credit": "NASA/ESA, Hans Van Winckel (Catholic University of Leuven, Belgium) and Martin Cohen (University of California, USA)",
+                  "fit": [[3305.525741, 5725.338529, 0.501773], [-5725.338529, 3305.525741, 0.369959]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic0408a.jpg", "page": "https://esahubble.org/images/heic0408a/",
+                  "sha256": "bf922e3303ebb7c6279f83038afdb57a914a7cb52c0bad1ca90096cdc69dae85"}
+ESO["opo9815a"] = {"ra": 259.0878, "dec": -59.4898, "width": 0.1, "credit": "Matt Bobrowsky, Orbital Sciences Corporation and NASA/ESA",
+                 "fit": [[-34377.467708, -0.0, 0.478551], [0.0, -34377.467708, 0.4816]],
+                 "url": "https://cdn.esahubble.org/archives/images/large/opo9815a.jpg", "page": "https://esahubble.org/images/opo9815a/",
+                 "sha256": "40d8241be63f3fd9354a57b45ec5ca971460ab8ad0455f7df99c5b2644231995"}
+# Fitted to 75 stars of Gaia DR3, to 0.06 arcsec.
+ESO["eso1343a"] = {"ra": 119.2139, "dec": -59.1254, "width": 7.073, "credit": "ESO",
+                 "fit": [[-486.035201, -0.004666, 0.451091], [-0.131371, -486.044649, 0.524052]],
+                 "sha256": "23ff8bcfb25ddae5b3803bb53e17a04bbdd51d4432d88607551f3ea8ebc596bf"}
+# The publisher's rotation and scale, pinned to the supernova.
+ESO["heic0704a"] = {"ra": 83.866625, "dec": -69.269778, "width": 0.14, "up": 6, "credit": "NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics)",
+                    "url": "https://cdn.esahubble.org/archives/images/large/heic0704a.jpg", "page": "https://esahubble.org/images/heic0704a/",
+                    "sha256": "1ad029641101d271d87e6ee3c041c970c3f45d2ab60f5a39300840bb4f5c7ea8"}
+# Fitted to Gaia DR3 stars: 170 to 0.11 arcsec, 48 to 0.06, 129 to 0.44 and 31 to 0.26.
+ESO["noirlab2624a"] = {"ra": 13.29683, "dec": 67.50121, "width": 4.3563, "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Acknowledgment: PI: T. Cunningham (Center for Astrophysics | Harvard & Smithsonian). Image Processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab)",
+                     "fit": [[777.064544, -137.268366, 0.500837], [137.064105, 777.002231, 0.535851]],
+                     "url": "https://storage.noirlab.edu/media/archives/images/large/noirlab2624a.jpg", "page": "https://noirlab.edu/public/images/noirlab2624a/",
+                     "sha256": "3035ae2d037396fca2251b4f480e94c8cb5184aeed0285fc8181016f1a968685"}
+ESO["heic0405a"] = {"ra": 106.02009, "dec": -3.8474, "width": 2.4049, "credit": "NASA, the Hubble Heritage Team (AURA/STScI) and ESA",
+                  "fit": [[-940.274956, -1076.509727, 0.540968], [1076.037698, -940.4462, 0.535756]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic0405a.jpg", "page": "https://esahubble.org/images/heic0405a/",
+                  "sha256": "36c89d1d31863c44be64d1644974e9fa2a0548b6be1a3fdb0c91e96967d632c0"}
+ESO["noao-vdb152"] = {"ra": 333.19138, "dec": 70.19457, "width": 23.4996, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                    "fit": [[146.316895, 0.688804, 0.231417], [-0.642643, 146.26302, 0.334718]],
+                    "url": "https://storage.noirlab.edu/media/archives/images/large/noao-vdb152.jpg", "page": "https://noirlab.edu/public/images/noao-vdb152/",
+                    "sha256": "f5b365e11b3e71796ce55edca82b1a6c6f16d76585699172ca1a8c9d7928edac"}
+ESO["noao-vdb141"] = {"ra": 319.27175, "dec": 68.24987, "width": 17.7218, "credit": "KPNO/NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage) & H. Schweiker (WIYN)",
+                    "fit": [[194.157023, 0.515766, 0.673466], [0.392489, 193.349839, 0.211283]],
+                    "url": "https://storage.noirlab.edu/media/archives/images/large/noao-vdb141.jpg", "page": "https://noirlab.edu/public/images/noao-vdb141/",
+                    "sha256": "ae4de3e2bf65ea8b6ebd57615cda6aa5a50756920fc7d07779e71730404e4432"}
+# Fitted to Gaia DR3 stars: 142 to 0.59 arcsec, 68 to 0.3 and 53 to 0.35.
+ESO["noao-ic426"] = {"ra": 84.10083, "dec": -0.36169, "width": 35.882, "credit": "T. A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA",
+                   "fit": [[-95.838246, -0.377444, 0.587632], [-0.07818, -95.434333, 0.234498]],
+                   "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic426.jpg", "page": "https://noirlab.edu/public/images/noao-ic426/",
+                   "sha256": "3406e9b1e63dec5d76499d997732ee7993f3840fbb2adf182e719870f40ed47d"}
+ESO["noao-mwp1"] = {"ra": 319.32438, "dec": 34.15754, "width": 16.5346, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                  "fit": [[-207.900142, 0.326976, 0.410744], [-0.39543, -207.902708, 0.541524]],
+                  "url": "https://storage.noirlab.edu/media/archives/images/large/noao-mwp1.jpg", "page": "https://noirlab.edu/public/images/noao-mwp1/",
+                  "sha256": "fd7a1a0d3f01cd6ad6d5faea7e331f0522309817bd1588c159236d3a4bb31d8e"}
+ESO["noao-sh2-68"] = {"ra": 276.28263, "dec": 0.8176, "width": 21.5585, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                    "fit": [[0.599925, 159.455476, 0.340539], [-159.466255, 0.588522, 0.293644]],
+                    "url": "https://storage.noirlab.edu/media/archives/images/large/noao-sh2-68.jpg", "page": "https://noirlab.edu/public/images/noao-sh2-68/",
+                    "sha256": "19e8b0a01fcd22424c05f33fe8efdd99c43ee9d6f8f66f68cc4d2a5d61592599"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
 # Moonlight spoils WISE's map near the ecliptic; this one shows colder dust.
 DUST = {"id": "CDS/P/PLANCK/R3/HFI857", "label": "Planck 857 GHz map, 2018 release (ESA)"}
 HERSCHEL = {"id": "ESAVO/P/HERSCHEL/PACS100", "label": "Herschel PACS 100 µm (ESA)"}
+SPITZER = {"id": "CDS/P/SPITZER/IRAC4", "label": "Spitzer IRAC 8 µm (NASA/JPL-Caltech)"}
+HERSCHEL_70 = {"id": "ESAVO/P/HERSCHEL/PACS70", "label": "Herschel PACS 70 µm (ESA)"}
+# X-rays in three colors, and maps of remnants that dust hides or that hardly shine in visible light.
+CHANDRA = {"id": "cxc.harvard.edu/P/cda/hips/allsky/rgb", "label": "Chandra Data Archive sky in color (NASA/CXC/SAO)"}
+EROSITA = {"id": "erosita/dr1/rate/024", "label": "eROSITA all-sky survey, data release 1 (MPE), Merloni et al. (2024)"}
+# Its softest X-rays, from 0.2 to 0.6 keV.
+EROSITA_SOFT = {**EROSITA, "id": "erosita/dr1/rate/021"}
+THOR = {"id": "CDS/P/THOR/continuum/1440", "label": "THOR 1.4 GHz map, Wang et al. (2020)"}
+LOFAR = {"id": "astron.nl/P/lotss_dr3_high", "label": "LOFAR Two-metre Sky Survey at 144 MHz, data release 3 (ASTRON)"}
 # field: arcmin across. black: percentile of the field that is empty sky.
 # photo_black: the same for the photograph alone, where the nebula fills it.
 # stretch: optical depth of the brightest gas, raised for faint nebulae like a longer exposure. stars: bright foreground
@@ -151,7 +328,7 @@ NEBULAE = {
                      "stars": [[337.2888, -20.7688, 0.8], [337.2469, -20.8155, 0.55], [337.3042, -20.9639, 0.55], [337.3583, -20.9487, 0.6],
                                [337.5977, -20.8375, 0.6], [337.2553, -20.7298, 0.5], [337.5663, -20.851, 0.5], [337.3733, -20.9806, 0.45]]},
     # tint: optical depth of the brightest hydrogen in red, green and blue. around_only: center (north, longitude) and the radii where the
-    # surroundings fade. map: another map of the ionized gas than H-alpha. power: contrast of that map. stars: also other nebulae, which are drawn on their own.
+    # surroundings fade. map: another map of the ionized gas than H-alpha. picture: a survey in color instead of a photograph. power: contrast of that map, or of a photograph. stars: also other nebulae, which are drawn on their own.
     # median: cells whose median replaces each one, against remains of stars in the map of a very faint nebula.
     # reflected: starlight that dust reflects, from DSS2's blue plate: strength, percentile that is empty sky, and bright stars to leave out.
     # dusty: color of a reflection nebula too faint for the plates, whose light then follows the map of its warm dust.
@@ -195,6 +372,100 @@ NEBULAE = {
     # The Cygnus Rift hides most of its visible light, so radio waves show where the gas glows. Without Sh 2-106.
     "cygnus-x": {"field": 480, "map": PLANCK, "black": 34, "power": 1.5, "gain": 1.4, "tint": [2.9, 0.78, 0.98], "warm_black": 10, "around_only": [[0, 5], 165, 225],
                  "stars": [[306.862, 37.38, 22]]},
+    "crescent-nebula": {"field": 34, "image": "noao-04494", "photo_black": 76, "filaments": True, "around_only": [[-0.3, -0.4], 8.6, 11], "stars": []},
+    "thors-helmet": {"field": 22, "image": "noao-ic468", "photo_black": 25, "filaments": True, "surroundings": True, "around_only": [[0, 0], 8, 10.5], "stars": [[109.7725, -13.2598, 1]]},
+    # around_only also cuts other gas out of a photograph. Without the glare of Eta Geminorum.
+    "ic-443": {"field": 84, "image": "noao-ic443block2", "photo_black": 45, "gain": 1.6, "filaments": True, "around_only": [[-2, 3], 29, 38], "stars": [[93.7194, 22.5068, 6.5]]},
+    "simeis-147": {"field": 250, "image": "simeis147-donatiello", "photo_black": 45, "gain": 1.8, "filaments": True, "stars": []},
+    # Each without the nebulae and bright stars around it, which are drawn on their own.
+    "ic-4604": {"field": 170, "image": "eso0934a", "pixels": 256, "gain": 1.4, "photo_black": 50, "around_only": [[4, 2], 46, 68], "stars": [[246.3553, -24.4660, 14]]},
+    "ic-4606": {"field": 210, "image": "eso0934a", "pixels": 256, "photo_black": 78, "gain": 1.8, "glare": [0.67, 0.3], "around_only": [[24, 26], 40, 84], "warm_holes": [[247.3519, -26.432, 17], [247.237, -27.119, 6.5]], "stars": [[247.3519, -26.4320, 9], [245.8968, -26.5258, 16], [246.8077, -26.0235, 5], [247.5520, -25.1152, 14]]},
+    "sh-2-126": {"field": 420, "black": 40, "tint": [2.4, 0.5, 0.72], "power": 1.3, "around_only": [[10, 10], 150, 200]},
+    # Dust hides both in visible light: the rims of W40's lobes and the walls of W51 glow in the WISE map, which does not show the supernova remnant W51C.
+    "sh-2-64": {"field": 70, "map": WISE, "black": 45, "power": 0.75, "tint": [2.6, 0.7, 0.9], "around_only": [[-3, 0], 17, 27]},
+    "w51": {"field": 110, "map": WISE, "black": 45, "power": 0.7, "tint": [2.9, 0.78, 0.98], "around_only": [[1, -3], 30, 44], "stars": []},
+    "rcw-49": {"field": 44, "warm": "herschel-70", "image": "eso0837a", "photo_black": 20, "gain": 1.7, "filaments": True, "surroundings": True, "glare": [0.72, 0.58], "around_only": [[2, 0], 11, 18], "stars": [[155.9664, -57.956, 6.5]]},
+    "sh-2-106": {"field": 4.6, "warm": "herschel-70", "image": "heic1118a", "photo_black": 8, "filaments": True, "surroundings": True, "around_only": [[0, 0], 1.5, 2.1], "stars": []},
+    "southern-crab-nebula": {"field": 2, "warm": "light", "image": "heic1907a", "photo_black": 45, "power": 0.7, "gain": 2, "filaments": True, "stars": []},
+    "sher-25-nebula": {"field": 1.3, "warm": "light", "image": "opo9920a", "photo_black": 45, "power": 0.42, "gain": 1.7, "filaments": True, "around_only": [[0.02, 0], 0.33, 0.42], "stars": [[168.7819, -61.2549, 0.035], [168.78, -61.2606, 0.12], [168.7853, -61.2607, 0.05], [168.7911, -61.2584, 0.05]]},
+    "ring-nebula": {"field": 2.8, "image": "heic1310a", "photo_black": 8, "filaments": True, "stars": []},
+    "cats-eye-nebula": {"field": 1.3, "image": "heic0414a", "photo_black": 8, "filaments": True, "stars": []},
+    "homunculus-nebula": {"field": 0.6, "warm": "light", "image": "heic1912a", "photo_black": 20, "power": 3, "filaments": True, "stars": []},
+    "m1-67": {"field": 2.9, "warm": "herschel-70", "warm_black": 78, "image": "potw1533a", "photo_black": 25, "filaments": True, "stars": [[287.8786, 16.8606, 0.07]]},
+    "pistol-nebula": {"field": 1.2, "warm": "light", "image": "opo9733a", "photo_black": 30, "grain": 5, "glare": [0.3, 0.42], "filaments": True, "stars": [[266.5635, -28.8343, 0.05]]},
+    # Dust hides it in visible light.
+    "w49a": {"field": 13, "warm": "herschel-70", "map": SPITZER, "black": 45, "power": 0.75, "median": 2, "tint": [2.8, 0.78, 0.98], "around_only": [[0, 0], 3.4, 5.4], "stars": []},
+    # T Tauri itself burns out the WISE map. Without the glare of the bright star south of it.
+    "hinds-variable-nebula": {"field": 22, "warm": "light", "image": "noao-ttau", "photo_black": 25, "gain": 1.6, "filaments": True, "stars": [[65.4279, 19.4685, 2.1], [65.4976, 19.5351, 0.12], [np.float64(65.5212), np.float64(19.5795), 0.6], [np.float64(65.4303), np.float64(19.5712), 0.6], [np.float64(65.4315), np.float64(19.5197), 0.6], [np.float64(65.3631), np.float64(19.5569), 0.6], [np.float64(65.597), np.float64(19.6078), 0.6], [np.float64(65.5904), np.float64(19.4138), 0.6], [np.float64(65.4968), np.float64(19.6787), 0.6]]},
+    "ic-4592": {"field": 200, "image": "eso0934a", "pixels": 512, "feather": 0.02, "photo_black": 45, "gain": 2, "surroundings": True, "stars": [[242.9989, -19.4607, 5]]},
+    "ic-4591": {"field": 40, "image": "eso0934a", "pixels": 256, "photo_black": 60, "warm_black": 60, "grain": 9, "gain": 1.6, "around_only": [[0, 0], 6, 12], "stars": [[243.0759, -27.9264, 2.2]]},
+    # Without NGC 6726 and NGC 6729.
+    "ic-4812": {"field": 40, "image": "eso1027a", "photo_black": 25, "filaments": True, "surroundings": True, "around_only": [[1, -1], 6, 10.5], "warm_holes": [[285.4236, -36.881, 3.5], [285.4736, -36.9522, 5], [285.2861, -36.9555, 1.5]], "stars": [[285.27, -37.061, 0.5], [285.41, -36.89, 5.5]]},
+    # Without the Coronet cluster's R and T Coronae Australis, and IC 4812.
+    "ngc-6726": {"field": 24, "image": "eso1027a", "photo_black": 30, "filaments": True, "surroundings": True, "warm": "light", "around_only": [[0.8, 1.2], 4, 7.6],
+                 "stars": [[285.4122, -36.8908, 0.4], [285.4201, -36.8762, 0.4], [285.4736, -36.9522, 1.8]]},
+    # WISE shows other clouds of the Milky Way at IC 1287. The burnt-out images of the stars hide the plates' innermost light. IC 4601 lies beside HD 146834's own patch, vdB 101.
+    "ic-4605": {"field": 80, "black": 62, "warm_black": 8, "scattered": True, "stretch": 2.4, "gain": 1.3, "around_only": [[4, -10], 5, 19], "stars": [[247.552, -25.1152, 1.6]]},
+    "ic-4601": {"field": 60, "black": 55, "scattered": True, "stretch": 2.4, "gain": 1.3, "around_only": [[4, 2], 10, 19],
+                "stars": [[245.0228, -20.0565, 1.3], [245.0165, -20.0450, 1.3], [245.1266, -20.1162, 1.3], [244.7823, -20.2181, 5]]},
+    "vdb-111": {"field": 40, "black": 60, "scattered": True, "stretch": 2.6, "gain": 1.4, "around_only": [[0, 0], 5, 10], "stars": [[259.72, 6.0855, 0.8], [259.6779, 6.0932, 0.8]]},
+    "ic-1287": {"field": 80, "black": 60, "warm": "light", "scattered": True, "stretch": 2.4, "gain": 1.4, "around_only": [[7, -4], 10, 20], "stars": [[277.8571, -10.7959, 1.4], [277.6344, -10.8639, 1.5]]},
+    # Without the Rho Ophiuchi Nebula, whose picture it shares.
+    "ic-4603": {"field": 64, "image": "vdb105-bok", "pixels": 512, "photo_black": 45, "gain": 1.3, "filaments": True, "around_only": [[4, -7], 12, 22], "stars": [[246.3513, -24.4658, 0.7], [246.3301, -24.4481, 0.4]]},
+    # WISE is empty here, as RY Tauri saturates it.
+    "vdb-27": {"field": 10, "image": "gemini0505a", "photo_black": 32, "gain": 1.3, "filaments": True, "surroundings": True, "warm": "light", "around_only": [[0.8, -0.8], 1.9, 3.4],
+               "stars": [[65.4892, 28.4431, 0.12], [65.4793, 28.4334, 0.12], [65.5132, 28.4274, 0.25]]},
+    # Too faint for the plates among the stars of the Milky Way. The giant Delta Sagittae lights this dust in its own orange.
+    "vdb-127": {"field": 180, "dusty": [1.5, 0.95, 0.5], "warm_black": 42, "around_only": [[-4, 2], 26, 46]},
+    "medusa-nebula": {"field": 24, "image": "noaoann09008a", "photo_black": 45, "gain": 1.4, "filaments": True, "around_only": [[0, -1.2], 7.2, 10], "stars": []},
+    "butterfly-nebula": {"field": 9, "warm": "light", "image": "noirlab2530a", "photo_black": 74, "power": 1.2, "gain": 1.3, "filaments": True, "stars": []},
+    "ant-nebula": {"field": 2.2, "warm": "light", "image": "heic0101a", "photo_black": 45, "gain": 1.3, "filaments": True,
+                   "stars": [[244.3119, -51.9984, 0.13], [244.2945, -52.0008, 0.09], [244.2851, -51.9962, 0.09], [244.3094, -51.9821, 0.05], [244.3170, -51.9781, 0.07], [244.2956, -51.9742, 0.05], [244.2903, -51.9768, 0.05], [244.2963, -51.9795, 0.06]]},
+    "ngc-2392": {"field": 1.3, "warm": "light", "image": "heic9910a", "photo_black": 8, "filaments": True, "stars": []},
+    "cassiopeia-a": {"field": 8.4, "image": "heic0609a", "photo_black": 78, "power": 0.75, "gain": 2.6, "filaments": True, "around_only": [[0, 0], 2.6, 3.6], "warm_black": 40,
+                     "stars": [[350.7940, 58.8126, 0.35], [350.8478, 58.7543, 0.3], [350.8455, 58.7803, 0.25], [350.8244, 58.8485, 0.2], [350.8411, 58.7636, 0.25], [350.7668, 58.7849, 0.2], [350.8160, 58.8152, 0.22], [350.8433, 58.8065, 0.25], [350.8365, 58.7698, 0.15], [350.8841, 58.8122, 0.12], [350.9079, 58.8087, 0.12], [350.8802, 58.7770, 0.12], [350.9106, 58.8461, 0.12], [350.9008, 58.8172, 0.1], [350.8919, 58.7807, 0.1]]},
+    "ngc-1333": {"field": 36, "image": "noao0706b", "photo_black": 35, "gain": 1.3, "filaments": True, "surroundings": True, "around_only": [[4, -1.5], 6, 12],
+                 "stars": [[52.3324, 31.4158, 0.35], [52.2384, 31.2386, 1.5], [52.4614, 31.3033, 1.2], [52.5028, 31.4912, 1], [52.4265, 31.4875, 0.7], [52.5233, 31.3726, 0.8], [52.2317, 31.5089, 0.8]]},
+    "ngc-2023": {"field": 18, "image": "noao-n2023block", "photo_black": 55, "gain": 1.2, "filaments": True, "surroundings": True, "around_only": [[0.2, 0], 2.8, 6], "stars": []},
+    "ngc-2071": {"field": 24, "image": "eso1105a", "photo_black": 40, "gain": 0.85, "filaments": True, "surroundings": True, "around_only": [[0.4, -0.6], 4, 7.6], "stars": []},
+    "twin-jet-nebula": {"field": 1.35, "warm": "light", "image": "opo9738a", "photo_black": 40, "gain": 1.3, "filaments": True, "stars": []},
+    "hourglass-nebula": {"field": 0.44, "warm": "light", "image": "opo9607a", "photo_black": 30, "gain": 1.3, "filaments": True, "stars": []},
+    "egg-nebula": {"field": 1.5, "warm": "light", "image": "opo0309a", "photo_black": 40, "gain": 1.7, "filaments": True, "stars": [[315.56967, 36.69158, 0.05], [315.57015, 36.69712, 0.03]]},
+    "red-rectangle-nebula": {"field": 0.56, "warm": "light", "image": "heic0408a", "photo_black": 35, "gain": 1.3, "filaments": True, "stars": []},
+    "calabash-nebula": {"field": 1.6, "warm": "light", "image": "potw1705a", "photo_black": 45, "gain": 1.2, "filaments": True, "stars": [[115.57637, -14.71449, 0.06], [115.56008, -14.71421, 0.06], [115.56628, -14.71702, 0.05], [115.57211, -14.71973, 0.05]]},
+    "stingray-nebula": {"field": 0.1, "warm": "light", "image": "opo9815a", "photo_black": 25, "filaments": True, "stars": []},
+    "toby-jug-nebula": {"field": 9, "warm": "light", "image": "eso1343a", "photo_black": 40, "gain": 1.2, "filaments": True, "around_only": [[0, 0], 2.4, 3.3], "stars": [[119.1712, -59.09195, 0.6], [119.10166, -59.115, 0.5], [119.15078, -59.17311, 0.3], [119.27507, -59.1396, 0.25]]},
+    "ic-348": {"field": 50, "black": 60, "scattered": True, "stretch": 2.4, "gain": 1.3, "around_only": [[-1, 1.5], 3, 12], "stars": [[56.0798, 32.2882, 6.2]]},
+    # Remnants that shine in X-rays and radio waves; hardly any of their light is visible.
+    "tychos-supernova-remnant": {"field": 13, "picture": CHANDRA, "black": 30, "power": 2.2, "around_only": [[0, 0], 4.8, 6], "stars": []},
+    "keplers-supernova-remnant": {"field": 7, "picture": CHANDRA, "black": 40, "power": 1.9, "around_only": [[0, 0], 2.4, 3.1], "stars": []},
+    "sn-1006": {"field": 50, "map": EROSITA, "black": 72, "power": 0.8, "grain": 6, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 17.5, 21], "warm": "light"},
+    "puppis-a": {"field": 90, "map": EROSITA, "black": 74, "power": 0.75, "grain": 3, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 32, 40], "warm": "light"},
+    # Soft X-rays leave out the Vela Junior remnant behind it. Without Puppis A, which is drawn on its own.
+    "vela-supernova-remnant": {"field": 800, "map": EROSITA_SOFT, "black": 66, "power": 0.92, "gain": 1.35, "grain": 4, "tint": [1.6, 1.7, 2.2], "around_only": [[10, -35], 300, 350], "warm": "light", "stars": [[125.54, -43.0, 34]], "fill": 40},
+    "w44": {"field": 56, "map": THOR, "black": 72, "power": 0.7, "gain": 1.4, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 17, 21], "warm": "light"},
+    "w50": {"field": 220, "map": LOFAR, "black": 78, "power": 0.7, "gain": 1.8, "tint": [1.6, 1.7, 2.2], "around_only": [[-2, 3], 60, 74], "warm": "light"},
+    "3c-58": {"field": 14, "map": LOFAR, "black": 60, "power": 0.8, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 5, 6.5], "warm": "light"},
+    "sn-1987a": {"field": 0.15, "warm": "light", "image": "heic0704a", "photo_black": 60, "power": 0.6, "glare": [0.6, 0.72], "filaments": True,
+                 "stars": [[83.867626, -69.270111, 0.0165], [83.865462, -69.269087, 0.0195], [83.864974, -69.269964, 0.004]]},
+    "rcw-86": {"field": 64, "map": EROSITA, "black": 74, "power": 0.7, "grain": 3, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 25, 31], "warm": "light"},
+    "rx-j1713-3946": {"field": 88, "map": EROSITA, "black": 62, "power": 0.6, "gain": 2, "grain": 7, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 34, 42], "warm": "light"},
+    "pa-30": {"field": 4.6, "gain": 1.4, "warm": "light", "image": "noirlab2624a", "pixels": 512, "photo_black": 45, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.55, 1.9], "glare": [0.5, 0.3], "stars": [[13.28076, 67.50018, 0.2], [13.30967, 67.51498, 0.12]]},
+    "v838-monocerotis-light-echo": {"field": 3, "warm": "light", "image": "heic0405a", "pixels": 512, "photo_black": 40, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.05, 1.25],
+                                    "stars": [[106.02009, -3.8474, 0.24], [106.02527, -3.85112, 0.08], [106.02733, -3.83932, 0.08], [106.02426, -3.84404, 0.09], [106.03114, -3.85168, 0.09], [106.02284, -3.84703, 0.06], [106.00701, -3.85667, 0.05]]},
+    "ngc-1360": {"field": 14, "black": 50, "stretch": 1.6, "around_only": [[0, 0], 4.4, 6], "stars": [[53.311, -25.8717, 0.35]]},
+    "vdb-152": {"field": 34, "image": "noao-vdb152", "pixels": 512, "photo_black": 40, "filaments": True, "warm": "light", "around_only": [[3, 3], 8, 13], "stars": []},
+    "vdb-141": {"field": 24, "image": "noao-vdb141", "pixels": 512, "photo_black": 35, "filaments": True, "surroundings": True, "warm": "light", "around_only": [[0, 1], 5, 9], "stars": []},
+    "abell-31": {"field": 34, "plates": [1.3, 0.9], "warm": "light", "around_only": [[-0.2, -0.2], 7.3, 8.8], "stars": [[133.4416, 8.8759, 0.9]]},
+    "abell-7": {"field": 28, "plates": [1.1, 1.1], "warm": "light", "around_only": [[0.3, 0], 6.6, 8]},
+    # The blue plates show their edges here.
+    "sh-2-216": {"field": 210, "plates": [1.5, 0], "warm": "light", "around_only": [[-17, -5], 58, 70]},
+    "mwp-1": {"field": 22, "gain": 1.5, "image": "noao-mwp1", "pixels": 512, "photo_black": 45, "filaments": True, "warm": "light", "around_only": [[0, 0], 7.5, 9.5], "stars": []},
+    "sh-2-68": {"field": 22, "image": "noao-sh2-68", "pixels": 512, "photo_black": 45, "filaments": True, "warm": "light", "around_only": [[0, 1], 5.5, 9], "stars": []},
+    "ic-432": {"field": 30, "black": 60, "scattered": True, "stretch": 1.8, "around_only": [[0, 0], 4, 7], "stars": [[85.2375, -1.50833, 0.7]]},
+    "ic-435": {"field": 20, "black": 60, "scattered": True, "stretch": 1.6, "around_only": [[0, 0], 3, 6], "stars": [[85.75208, -2.3125, 0.6]]},
+    "ic-426": {"field": 24, "image": "noao-ic426", "pixels": 512, "photo_black": 45, "filaments": True, "gain": 1.3, "around_only": [[0.5, 0.5], 4, 8], 
+               "stars": [[84.16074, -0.4176, 0.25], [84.16039, -0.41766, 0.34], [84.06356, -0.41283, 0.58], [84.06463, -0.39654, 0.45], [84.07042, -0.35994, 0.42], [84.02447, -0.32821, 0.76], [84.18761, -0.39449, 0.67], [84.15082, -0.36659, 0.32], [84.16728, -0.35934, 0.25], [84.2337, -0.32428, 0.25], [84.14158, -0.33478, 0.45], [84.12698, -0.32965, 0.25], [84.18497, -0.30202, 0.48], [84.12785, -0.31222, 0.25], [84.07817, -0.30366, 0.81], [84.08801, -0.28756, 0.56], [84.2302, -0.18358, 0.25], [83.99016, -0.31567, 0.52], [83.9968, -0.31212, 0.42], [84.09847, -0.19863, 0.25]]},
     "pleiades-nebula": {"field": 110, "black": 35, "scattered": True, "stretch": 1.1,
                         # The cluster's brightest stars burn out the plates.
                         "stars": [[57.2906, 24.0534, 8], [57.2967, 24.1367, 4], [56.871, 24.105, 8.5], [56.4567, 24.3678, 4.5], [56.2189, 24.1133, 6.5], [56.302, 24.4673, 5],
@@ -216,7 +487,7 @@ def survey(directory, name, hips, nebula, field):
     return np.asarray(Image.open(path).convert("RGB"), dtype=float)[::-1, ::-1] / 255
 
 
-def photograph(directory, name, nebula, field, pixels):
+def photograph(directory, name, nebula, field, pixels, feather=0.09):
     """An image resampled onto the survey's grid, with its coverage feathered to 0 at the image edge."""
     source = ESO[name]
     path = directory / f"{name}.large.jpg"
@@ -251,12 +522,34 @@ def photograph(directory, name, nebula, field, pixels):
         row = (height - 1) / 2 - (north * math.cos(up) + east * math.sin(up)) / scale
     edge = np.minimum(np.minimum(column, width - 1 - column), np.minimum(row, height - 1 - row))
     index = np.clip(np.round(row), 0, height - 1).astype(int), np.clip(np.round(column), 0, width - 1).astype(int)
-    return image[index], smoothstep(0, 0.09 * min(width, height), edge)
+    return image[index], smoothstep(0, feather * min(width, height), edge)
 
 
 def smoothstep(low, high, value):
     t = np.clip((value - low) / (high - low), 0, 1)
     return t * t * (3 - 2 * t)
+
+
+def plates(directory, name, nebula, field, shares):
+    """The glow on DSS2's red and blue plates in their full depth, for shells too faint for its color version: hydrogen crimson, doubly ionized oxygen teal."""
+    glow = 0
+    for plate, share, color in zip(("red", "blue"), shares, ((1, 0.2, 0.24), (0.1, 0.8, 0.85))):
+        if not share:
+            continue
+        path = directory / f"{name}.{plate}.{field}.fits"
+        download(path, HIPS + "?" + urllib.parse.urlencode({
+            "hips": f"CDS/P/DSS2/{plate}", "width": FIELD_PIXELS, "height": FIELD_PIXELS, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
+            "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
+        grid = without_stars(cells(np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1, None], FINE, 35)[..., 0], 0.03, 4)
+        for star in NEBULAE[name].get("stars", []):
+            grid = without_star(grid[..., None], nebula, field, *star)[..., 0]
+        steps = ((np.arange(FINE) + 0.5) / FINE - 0.5) * field
+        (north, east), inner, outer = NEBULAE[name]["around_only"]
+        away = np.hypot(steps[:, None] - north, steps[None] - east)
+        # The sky just outside the shell, and the shell's brightest parts.
+        low, high = np.median(grid[(away > outer) & (away < 1.2 * outer)]), np.percentile(grid[away < inner], 99)
+        glow = glow + share * np.clip((grid - low) / (high - low), 0, 1.2)[..., None] * np.array(color)
+    return glow
 
 
 def cells(image, count, percentile):
@@ -425,25 +718,29 @@ def warm_dust(directory, name, nebula, field, instrument):
         data = np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1]
         low, high = np.percentile(data, 25), np.percentile(data, 99.7)
         return np.clip((data - low) / (high - low), 0, 1)
-    if instrument is HERSCHEL:
+    if instrument in (HERSCHEL, HERSCHEL_70):
         # WISE is saturated here. Herschel spans a factor of a thousand, so its logarithm is drawn.
         path = directory / f"{name}.herschel.{field}.fits"
         download(path, HIPS + "?" + urllib.parse.urlencode({
-            "hips": HERSCHEL["id"], "width": 2 * FINE, "height": 2 * FINE, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
+            "hips": instrument["id"], "width": 2 * FINE, "height": 2 * FINE, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
             "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
         data = np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1]
         # A few pixels at the very peak hold no value.
         y, x = np.indices(data.shape) - FINE
         core = np.hypot(x, y) < 0.12 * FINE
         data = np.where(core, np.maximum(data, -neighbours(-neighbours(data, 4).max(axis=0), 4).max(axis=0)), data)
-        data = seamless(data, *NEBULAE[name]["seam"])
-        low, high = np.percentile(data, 50), np.percentile(data, 99.9)
+        if "seam" in NEBULAE[name]:
+            data = seamless(data, *NEBULAE[name]["seam"])
+        low, high = np.percentile(data, NEBULAE[name].get("warm_black", 50)), np.percentile(data, 99.9)
         warm = halved(np.log1p(60 * np.clip((data - low) / (high - low), 0, 1)) / math.log(61))
         return warm ** 1.5
     warm = without_stars(cells(survey(directory, name, WISE, nebula, field)[..., :1], FINE, 50)[..., 0], 0.35, 4)
     if "tint" in NEBULAE[name]:
         for star in NEBULAE[name].get("stars", []):
             warm = without_star(warm[..., None], nebula, field, *star, level=15)[..., 0]
+    # The map is empty at stars that saturate it, with a glare around them.
+    for star in NEBULAE[name].get("warm_holes", []):
+        warm = without_star(warm[..., None], nebula, field, *star)[..., 0]
     low, high = np.percentile(warm, NEBULAE[name].get("warm_black", 25)), np.percentile(warm, 99.7)
     return np.clip((warm - low) / (high - low), 0, 1)
 
@@ -457,7 +754,7 @@ def hydrogen(directory, name, nebula, field, size):
         "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
     data = np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1]
     for star in settings.get("stars", []):
-        data = without_star(data[..., None], nebula, field, *star, level=15)[..., 0]
+        data = without_star(data[..., None], nebula, field, *star, level=settings.get("fill", 15))[..., 0]
     if "median" in settings:
         data = np.median(neighbours(data, settings["median"]), axis=0)
     low, high = np.percentile(data, settings["black"]), np.percentile(data, 99.7)
@@ -488,6 +785,11 @@ def prepare(directory, name, nebula):
         image, coverage = hydrogen(directory, name, nebula, field, size), 1
     elif "dusty" in settings:
         image, coverage = 1 - np.exp(-resized(warm_dust(directory, name, nebula, field, WISE)[..., None], size) * np.array(settings["dusty"])), 1
+    elif "picture" in settings:
+        # A survey that comes in color.
+        image, coverage = without_sky(survey(directory, name, settings["picture"], nebula, field), settings["black"]) ** settings.get("power", 1), 1
+    elif "plates" in settings:
+        image, coverage = 1 - np.exp(-resized(plates(directory, name, nebula, field, settings["plates"]), size) ** settings.get("power", 1)), 1
     elif "image" not in settings:
         # Too wide for a photograph with free terms: the survey's plates, whose stars drop out in coarse cells.
         image, coverage = without_sky(cells(natural(survey(directory, name, DSS, nebula, field), settings.get("scattered")), FINE, 35), settings["black"]), 1
@@ -495,14 +797,21 @@ def prepare(directory, name, nebula):
             image = without_star(image, nebula, field, *star)
         image = 1 - (1 - np.clip(resized(image, size), 0, 1)) ** settings["stretch"]
     else:
-        image, coverage = photograph(directory, settings["image"], nebula, field, 2 * size)
+        image, coverage = photograph(directory, settings["image"], nebula, field, 2 * size, settings.get("feather", 0.09))
         image = starless(image, nebula, field, settings["stars"], settings.get("filaments"))
         image, coverage = (np.stack([halved(grid[..., c]) for c in range(grid.shape[2])], axis=-1) for grid in (image, coverage[..., None]))
         image = without_sky(image, settings["photo_black"], coverage[..., 0] > 0.9)
         # H-alpha filters miss hydrogen's fainter blue lines, whose share of the red light this adds.
         image[..., 1:] = np.maximum(image[..., 1:], image[..., :1] * np.array(settings.get("blue_lines", [0, 0])))
+    if "power" in settings and "image" in settings:
+        image = image ** settings["power"]
     if "glare" in settings:
         image[..., 1:] = np.minimum(image[..., 1:], image[..., :1] * np.array(settings["glare"]))
+    if "around_only" in settings and "tint" not in settings:
+        (north, east), inner, outer = settings["around_only"]
+        steps = ((np.arange(size) + 0.5) / size - 0.5) * field
+        x, y = np.meshgrid(steps, steps)
+        image = image * smoothstep(outer, inner, np.hypot(y - north, x - east))[..., None]
     if "golden" in settings:
         # The picture shows hydrogen in green; here it is gold, as in the other nebulae.
         image[..., 0] = np.maximum(image[..., 0], settings["golden"] * (image[..., 1] - 0.6 * image[..., 2]))
@@ -512,19 +821,25 @@ def prepare(directory, name, nebula):
         image, coverage = continued(directory, name, nebula, field, image, coverage[..., 0]), 1
     steps = (np.arange(size) + 0.5) / size * 2 - 1
     image = np.clip(image * smoothstep(0.98, 0.72, np.hypot(*np.meshgrid(steps, steps)))[..., None] * coverage, 0, 0.97)
-    instrument = {"herschel": HERSCHEL, "planck": DUST}.get(settings.get("warm"), WISE)
+    instrument = {"herschel": HERSCHEL, "herschel-70": HERSCHEL_70, "planck": DUST, "light": None}.get(settings.get("warm"), WISE)
     steps = (np.arange(FINE) + 0.5) / FINE * 2 - 1
-    warm = warm_dust(directory, name, nebula, field, instrument) * smoothstep(1, 0.8, np.hypot(*np.meshgrid(steps, steps)))
+    # Too small for any dust map: the dust follows the light.
+    warm = (warm_dust(directory, name, nebula, field, instrument) if instrument else resized(image.max(axis=2, keepdims=True), FINE)[..., 0]) * smoothstep(1, 0.8, np.hypot(*np.meshgrid(steps, steps)))
+    if "around_only" in settings and "tint" not in settings and "image" not in settings:
+        # The clouds around these small nebulae would end in a hard edge.
+        (north, east), inner, outer = settings["around_only"]
+        x, y = np.meshgrid(steps * field / 2, steps * field / 2)
+        warm = warm * smoothstep(outer, 0.5 * inner, np.hypot(y - north, x - east))
     # Square roots spend the picture's levels on the faint dust.
     Image.fromarray(np.round(np.sqrt(np.repeat(warm[..., None], 3, 2)) * 255).astype(np.uint8)[::-1, ::-1]).save(directory / f"{name}.warm.png")
     Image.fromarray((image * 255).astype(np.uint8)[::-1, ::-1]).save(directory / f"{name}.trace.png")
     if "image" not in settings:
-        credit = (settings.get("map", HALPHA) if "tint" in settings else WISE if "dusty" in settings else DSS)["label"] + (f"; {DSS['label']}" if "reflected" in settings else "")
+        credit = (settings.get("map", HALPHA) if "tint" in settings else WISE if "dusty" in settings else PLATES if "plates" in settings else settings.get("picture", DSS))["label"] + (f"; {DSS['label']}" if "reflected" in settings else "")
     else:
         source = ESO[settings["image"]]
         credit = f"{source['credit']} ({source.get('license', 'CC BY 4.0')}), {source.get('page') or 'https://www.eso.org/public/images/' + settings['image'] + '/'}"
     gain = {"gain": settings["gain"]} if "gain" in settings else {}
-    return {"field_arcmin": field, **gain, "sources": list(dict.fromkeys([credit, instrument["label"]]))}
+    return {"field_arcmin": field, **gain, "sources": list(dict.fromkeys([credit, *([instrument["label"]] if instrument else [])]))}
 
 
 def main():

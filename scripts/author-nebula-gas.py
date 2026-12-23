@@ -2,24 +2,34 @@
 """Simulate the gas of a round nebula as one fixed volume that src/nebula-volume.ts looks into from any side.
 
     python3 scripts/author-nebula-gas.py <image directory> [--only id,id]
+    python3 scripts/author-nebula-gas.py --pack
 
 Turbulent gas fills the nebula's measured shell. Light from the central stars is used up along every direction by the gas it keeps
 glowing, which leaves bright fronts on dense clumps and shadows behind them. Then the broad light and color seen from the Sun are scaled
 to the photograph's. Its detail stays out: forced onto the gas, it looks like a flat picture that dissolves as soon as the view turns.
 All threads and clumps are simulated, and look alike from every side. Run
 scripts/author-nebula-traces.py first: it writes <id>.trace.png and <id>.warm.png into the image directory. Needs numpy and Pillow.
+Every run ends by packing: it notes the box that holds each nebula's gas, and gathers all nebulae in one coarse volume for the distant view.
 """
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 OUTPUT = Path(__file__).resolve().parent.parent / "src/data/nebula-volumes"
+FAR = OUTPUT.parent / "nebula-far"
 SIZE = 192
+# Cells along each nebula in the distant view, and nebulae side by side there.
+FAR_CELLS = 48
+FAR_COLUMNS = 7
+# Optical depths of light and dust in one cell that are too faint to see.
+FAINTEST = 2e-4, 3e-4
 # Slices of the depth lie side by side in the pictures.
 COLUMNS = 12
+QUALITY = {"gas": 80, "smoke": 65}
 # Dust reddens what lies behind it; src/nebula-volume.ts repeats this.
 DUST_COLOR = np.array([0.62, 0.85, 1.15], np.float32)
 # Light of doubly ionized oxygen, of hydrogen, and of sulfur and nitrogen at the edge of the ionized gas.
@@ -46,7 +56,11 @@ OXYGEN, HYDROGEN, SULFUR = (0.10, 1.0, 1.9), (1.9, 1.05, 0.18), (2.3, 0.22, 0.45
 # directions in which it breaks out of the gas. reflect: clouds that also reflect starlight: how strongly, the distance from the first star where
 # that halves, and its color. bow: a shock around the moving first star: its lead, width of the arc, thickness, length, density, and the direction
 # (north, longitude) the star moves in. husks: thin ellipsoidal shells around the first star: polar and equatorial radius, thickness, then tilt, side and
-# density as for rings, whose seventh number makes them flare outward. hot: radius of the hottest gas, instead of the first cavity's.
+# density as for rings, whose seventh number makes them flare outward (0: not), and a place (north, longitude, depth) if it is not the star; rings take one after that number. oval: how much
+# longer rings and husks are along a direction on the sky (degrees from north toward increasing longitude). hot: radius of the hottest gas, instead of the first cavity's.
+# lobes: two hollow lobes around the first star after Solf & Ulrich (1985): reach at the poles and at the equator, a power that narrows them, the latitude
+# where they end open (100: closed; negative: only the lobe that the axis points along), thickness, then as for husks from tilt on. Larger ones first. profile: their measured reach at each latitude, as a share
+# of the reach at the poles, instead of that formula. rough: how far single clumps dent husks, lobes and rings.
 # focus: a place (north, longitude, depth) around which the cells are packed more tightly, and the radius where they widen. pillars: eroded columns
 # along lines of points like the clouds', each after how dense it is; solid: how much light they absorb; steam: how strongly the gas that light boils off
 # them glows, and its color.
@@ -321,6 +335,370 @@ NEBULAE = {
                             "bubbles": [[-14, -8, 1, 44, 0, 4], [-14, -3, 5, 18, 50, 0], [-29, 12, 14, 36, 55, 0], [6, 0, 7, 20, 0, 4], [-24, -22, 6, 20, 50, 2]],
                             "clouds": [[[-10, 8, 2, 2], [-8.5, 2, 5, 3], [-9, -5, 5, 3], [-11, -12, 3, 2.4]], [[-4, -16, -6, 2], [2, -18, -4, 2.2], [6, -14, 0, 1.6]]],
                             "stars": [[-13.6, -4.4, None, 0.35, 0]]},
+    # A bubble around WR 136, longer than wide, whose two halves meet at a waist: clumpy hydrogen inside a thin skin of oxygen (Gruendl et al. 2000).
+    # Its outline and bright rims follow the photograph; its depth is estimated.
+    "crescent-nebula": {"field": 34, "center": [-0.3, -0.4], "half": 11.5, "seed": 14, "raise": 12, "detail": 40, "fine": 1.8, "sheet": 0.8, "top": 99.98, "thin": 0.35, "plain": True, "colors": [[0.12, 1.1, 1.3], [2.2, 0.5, 0.45]],
+                        "shocks": [[-0.8, 3.3, 0, 5.3], [-0.8, -4, 0, 5.2], [0.8, -0.4, 0, 5.4]], "layers": [[1.02, 0.03], [0.98, 0.04], [0.92, 0.05], [0.84, 0.06], [0.74, 0.07]]},
+    # A thin bubble that the wind of WR 7 blows into the edge of a cloud (Rizzo et al. 2003). The horns are ragged clouds that the star lights (reflect, in
+    # hydrogen's color). They follow the photograph; all depths are estimated.
+    "thors-helmet": {"field": 22, "center": [-1, 0], "half": 10, "seed": 21, "ragged": 0.1, "threads": 0, "dull": 0.85, "back": 1, "raise": 4, "detail": 100, "contrast": 1.2, "fine": 1.6,
+                     "round": 8.5, "top": 99.98, "hot": 3, "thin": 0.6, "colors": [[0.1, 1.25, 1.3], [0.9, 1.1, 1.0], [2.2, 0.6, 0.5]], "reflect": [1.3, 7, [2.0, 0.95, 0.8]],
+                     "fray": [0.9, 6], "opaque": 0.12, "torn": 0.6,
+                     "husks": [[2.25, 2.15, 0.04, 0, 0, 2.6], [1.7, 2, 0.045, 40, 30, 1.5], [1.2, 1.15, 0.06, 0, 0, 1.6, 0.6, -0.4, -0.6]], "bubbles": [[0.1, 0.2, 2.1, 2.5, 0, 0]],
+                     "clouds": [[[2.7, -0.8, 1.6, 0.35], [2.7, 1.4, 1.8, 0.5], [1, 3.2, 1.4, 0.6], [-1.2, 3.6, 0.8, 0.65], [-3.2, 3.2, 0, 0.6], [-4.8, 2.3, -0.6, 0.45], [-6.4, 1, -1.2, 0.35], [-7.8, 0, -1.8, 0.2]],
+                                [[1.7, -2.2, 0.8, 0.25], [0.9, -3.4, 1.2, 0.35], [-0.4, -4.7, 1.6, 0.4], [-1.5, -5.7, 2, 0.35]], [[4.2, 0.2, 0.8, 0.2], [6.4, 1.3, 1, 0.3], [8.4, 2.7, 1.2, 0.25]],
+                                [[-1.6, 2.7, 0.8, 0.45], [-3.4, 2, 0, 0.3]]],
+                     "stars": [[0, 0, None, 0.5, 0]]},
+    # Two joined shells of different size and center (Braun & Strom 1986). The smaller one runs into a cloud and shines, the larger one breaks out of it.
+    # How they are placed in depth is estimated.
+    "ic-443": {"field": 84, "center": [-2, 2], "half": 37, "seed": 14, "raise": 12, "detail": 48, "fine": 1.3, "sheet": 0.6, "top": 99.98, "thin": 0.35, "plain": True, "colors": [[0.6, 0.42, 0.55], [2.3, 0.42, 0.32]],
+               "shocks": [[5.5, -0.8, 0, 15.5], [-9, 5, 3, 20]], "layers": [[1.02, 0.05], [0.96, 0.06], [0.89, 0.07], [0.8, 0.08]]},
+    # An old blast wave with a smaller shell bulging out of it (Drew et al. 2005 show its filaments in H-alpha). Where its sheets shine follows the photograph.
+    "simeis-147": {"field": 250, "size": 240, "center": [4, 4], "half": 120, "seed": 14, "raise": 14, "detail": 48, "fine": 1, "sheet": 0.7, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.2, 0.42, 0.75], [2.3, 0.42, 0.3]],
+                   "shocks": [[3, 9, 0, 86], [66, -38, 8, 37]], "layers": [[1.01, 0.05], [0.97, 0.06], [0.92, 0.07], [0.86, 0.08]]},
+    # Dust around Rho Ophiuchi at the edge of its molecular cloud, whose dark lanes lie before it. They follow the photograph; all depths are estimated.
+    "ic-4604": {"field": 170, "center": [4, 2], "half": 64, "seed": 21, "ragged": 0.2, "threads": 0, "back": 1, "raise": 5, "detail": 90, "contrast": 1.6, "fine": 1.5, "flat": 0.8, "veil": 0.12,
+                "top": 99.99, "colors": [[0.3, 0.62, 1.35], [0.85, 1.1, 1.5]], "stars": [], "scattered": [[2.4, -5.9, 2.6, 0]], "reach": 16, "shade": 4, "thin": 1.4,
+                "fray": [0.8, 6], "opaque": 4, "torn": 0.5, "bubbles": [[0, -4, 0.3, 36, 0, 3], [24, 22, 0.3, 28, 0, 8], [2, -4, 7, 18, 50, 0]],
+                "clouds": [[[27, 14, -14, 2], [22, 4, -17, 3.4], [14, -10, -18, 3.4], [7, -24, -15, 2.4]], [[-14, -30, -8, 3], [-24, -42, -4, 6], [-22, -54, 0, 5]]]},
+    # Dust that the red supergiant Antares lights in its own yellow. Where the star stands in it is not known; here it is inside the near side.
+    "ic-4606": {"field": 210, "center": [20, 22], "half": 84, "seed": 31, "ragged": 0.2, "threads": 0, "back": 1, "raise": 5, "detail": 80, "contrast": 2, "fine": 1.4, "flat": 0.75, "veil": 0.12,
+                "top": 99.99, "colors": [[1.9, 0.72, 0.2], [1.9, 1.3, 0.55]], "stars": [], "scattered": [[2.6, 11.2, 2.6, 0]], "reach": 34, "shade": 3, "thin": 1.2,
+                "streaks": [0.6, 0.8, 0.5], "fray": [0.8, 6], "opaque": 1.6, "torn": 0.5, "bubbles": [[28, 32, 0.3, 48, 0, 12], [2, 8, 0.3, 32, 0, 4], [4, 11, 8, 22, 55, 0]],
+                "clouds": [[[62, 24, -10, 4], [52, 40, -14, 7], [36, 58, -10, 6]], [[30, 4, -14, 2], [24, 22, -20, 3.4], [12, 40, -16, 2.6]]]},
+    # An ellipsoid seen almost along its axis: a dense ring around its waist, thinner gas inside it and faint caps toward and away from us (O'Dell et al. 2013;
+    # Kastner et al. 2025). The thickness of the shells is estimated.
+    "ring-nebula": {"field": 2.8, "center": [0, 0], "half": 1.15, "seed": 5, "ragged": 0.07, "threads": 0, "back": 1, "raise": 6, "detail": 120, "contrast": 0.75, "swept": 0.6, "round": 0.95, "top": 99.99, "thin": 0.7, "hot": 0.36,
+                    "oval": [1.3, -52], "colors": [[0.12, 0.85, 1.7], [1.5, 1.2, 0.7], [2.3, 0.75, 0.22]], "bubbles": [[0, 0, 0.3, 0.42, 0]],
+                    "rings": [[0.44, 0.1, 0.3, 5, 40, 1.1], [0, 0.4, 0.45, 5, 40, 0.3], [0.6, 0.09, 0.2, 8, 40, 0.8]], "husks": [[0.86, 0.58, 0.06, 12, 40, 0.4]],
+                    "stars": [[0, 0, None, 0.4]]},
+    # A dense inner bubble inside two larger ones that lean apart, knots and jets at their ends that a precessing outflow left (Clairmont et al. 2022), and round
+    # shells that the star shed before (Balick et al. 2001). Their outlines follow the photograph; all depths are estimated.
+    "cats-eye-nebula": {"field": 1.3, "center": [0, 0], "half": 0.5, "seed": 21, "ragged": 0.02, "threads": 0, "back": 1, "raise": 7, "detail": 130, "contrast": 0.8, "fine": 1.3, "round": 0.42, "top": 99.99, "thin": 0.5, "hot": 0.1, "calm": [0.03, 0.17, 0.08],
+                        "colors": [[0.55, 0.95, 1.7], [1.05, 1.05, 1.3], [1.0, 1.0, 1.15]], "bubbles": [[0, 0, 0.02, 0.05, 0]],
+                        "husks": [[0.1, 0.066, 0.09, 60, -50, 1.6], [0.15, 0.115, 0.05, 55, -60, 0.9, -0.02, 0.05, -0.03], [0.15, 0.115, 0.05, 55, -60, 0.9, 0.03, -0.065, 0.03],
+                                  [0.21, 0.21, 0.16, 0, 0, 0.12], [0.255, 0.255, 0.05, 0, 0, 0.12], [0.3, 0.3, 0.06, 0, 0, 0.09], [0.35, 0.35, 0.07, 0, 0, 0.06]],
+                        "fray": [0.7, 8], "opaque": 0.05, "torn": 0.5, "reflect": [2.5, 0.4, [2.0, 1.0, 0.5]],
+                        "clouds": [[[0.1, -0.21, 0.05, 0.022], [0.07, -0.25, 0.055, 0.018], [0.02, -0.31, 0.06, 0.01], [0, -0.385, 0.065, 0.004]], [[-0.085, 0.19, -0.05, 0.022], [-0.055, 0.23, -0.055, 0.016], [-0.01, 0.28, -0.06, 0.009], [0.003, 0.35, -0.065, 0.004]]],
+                        "stars": [[0, 0, None, 0.5]]},
+    # The gas around 10 Lacertae: a hollow beside the star whose walls, seen edge on, are the bright ridges. They follow the H-alpha map; all depths are
+    # estimated.
+    "sh-2-126": {"field": 420, "center": [5, 15], "half": 205, "seed": 21, "ragged": 0.2, "threads": 0.4, "dull": 0.85, "back": 0.8, "raise": 4, "veil": 0.1, "thin": 0.4,
+                 "carved": True, "steps": 64, "contrast": 1.5, "detail": 90, "swept": 0.85, "round": 175, "top": 99.99, "colors": [[1.7, 0.7, 0.95], [2.1, 0.45, 0.65], [2.2, 0.34, 0.42]],
+                 "bubbles": [[0, 20, 80, 145, 60, 10], [-30, 85, 50, 105, 60, 0], [10, 0, 34, 72, 55, -10]],
+                 "sheets": [[[85, 145], [20, -65], 0, 15, 45, 2.4], [[70, 120], [-80, 5], -20, 15, 50, 2]],
+                 "stars": [[-11.3, 72.5, None, 0.35, 0]]},
+    # Two bubbles that meet at a narrow waist beside the young stars, some 4 by 2.5 pc. The dark cloud before the waist is what hides the cluster. The hollows
+    # follow the WISE map; all depths are estimated.
+    "sh-2-64": {"field": 70, "center": [-2, 0], "half": 27, "seed": 21, "ragged": 0.12, "threads": 0.15, "dull": 0.8, "back": 1, "raise": 4, "veil": 0.45,
+                "carved": True, "bare": 0.16, "detail": 80, "swept": 0.85, "contrast": 1.1, "flare": [4, 3], "round": 21, "top": 99.99,
+                "fray": [0.7, 6], "opaque": 1.6, "torn": 0.5, "colors": [[1.7, 0.95, 1.05], [2.1, 0.55, 0.65], [2.2, 0.36, 0.4]],
+                "bubbles": [[4, 4.5, 4.6, 9.5, 50, 0], [-7.5, -6, 5.4, 11.5, 50, 0], [1.5, -1.5, 0.8, 5, 0, 1]],
+                "clouds": [[[6, -6, -4, 0.7], [1.5, -2.5, -6, 1.3], [-3, 2, -6, 1.5], [-7, 5, -4, 0.8]], [[-2, 6, -4, 0.6], [-3, 1, -5.5, 1], [-3, -4, -4.5, 0.6]]],
+                "stars": [[-0.7, -1, None, 0.4, 0]]},
+    # Two groups of young bubbles in one long cloud, W51A in the east and W51B in the west. They follow the WISE map. How they lie in depth is not known;
+    # it is estimated here.
+    "w51": {"field": 110, "size": 240, "center": [3, -4], "half": 41, "seed": 12, "ragged": 0.2, "threads": 1.1, "dull": 0.85, "back": 0.9, "raise": 5, "veil": 0.08,
+            "carved": True, "bare": 0.2, "detail": 70, "contrast": 1.4, "fine": 1.3, "round": 33, "top": 99.99, "fray": [0.8, 5], "opaque": 2, "torn": 0.5,
+            "colors": [[1.6, 0.95, 1.15], [2.1, 0.55, 0.68], [2.2, 0.36, 0.4]],
+            "bubbles": [[2.5, 12, 0.5, 12, 0, 3], [5, 0, 0.5, 11, 0, 5], [6, -13, 0.5, 14, 0, 2], [2, 12, 2.6, 7, 52, 0], [6.5, 5.5, 2, 5, 50, 2], [3, -6, 1.8, 5, 50, 1], [6, -16, 4.5, 10, 55, 0], [4, -24, 2, 6, 0, 3]],
+            "clouds": [[[-3, 20, -6, 1], [-2.5, 12, -8, 1.8], [-1, 4, -7, 1.6], [0, -3, -6, 0.8]], [[11, -4, -5, 0.9], [9.5, -11, -8, 1.6], [11, -19, -6, 0.9]]],
+            "stars": [[1.8, 11.4, [0, 3], 0.35, 0], [6.5, 5.5, [4], 0.3, 2], [3, -6, [1, 5], 0.35, 1], [6, -16, [2, 6, 7], 0.35, 0]]},
+    # A shell of 6 pc in radius around Westerlund 2 with a bright eastern arc, broken open toward the west (Tiwari et al. 2021), in a larger cloud.
+    # The depths and the outer hollows are estimated.
+    "rcw-49": {"field": 44, "center": [0.5, 1], "half": 20, "seed": 31, "ragged": 0.2, "threads": 1, "dull": 0.85, "back": 1, "raise": 4, "veil": 0.08,
+               "carved": True, "bare": 0.16, "detail": 80, "swept": 0.85, "contrast": 1.2, "flare": [5, 3], "round": 15.5, "top": 99.99, "flat": 0.85,
+               "fray": [0.7, 6], "opaque": 1.6, "torn": 0.5, "colors": [[1.6, 1.0, 1.05], [2.0, 0.75, 0.6], [2.3, 0.4, 0.3]],
+               "bubbles": [[0, 0, 1, 13, 0, 3], [-0.2, -2.4, 3, 7, 58, 0], [0.5, -7.5, 2.4, 6, 55, 0], [8, 6, 3.2, 9, 50, 2]],
+               "clouds": [[[5, -1, -5, 0.4], [3, 2.5, -6, 0.8], [-0.5, 4, -6, 0.9], [-4, 3, -5, 0.5]], [[-3, -8, -4, 0.5], [-4.5, -4, -5, 0.9], [-7, -1, -4, 0.8]]],
+               "stars": [[-0.2, -2.5, None, 0.4, 0]]},
+    # Two lobes that S106 IR blows into its cloud, the southern one, on the right in Galactic north, toward us (Solf & Carsenty 1982). A dusty waist pinches them.
+    # Their outline follows the photograph; the tilt is estimated.
+    "sh-2-106": {"field": 4.6, "center": [0, 0], "half": 2, "seed": 21, "ragged": 0.12, "threads": 0.5, "dull": 0.8, "back": 1, "raise": 5, "detail": 110, "contrast": 1.4, "fine": 1.6,
+                 "round": 1.6, "top": 99.98, "hot": 0.9, "colors": [[0.5, 0.95, 1.35], [0.95, 0.95, 1.05], [2.0, 0.75, 0.4]],
+                 "fray": [0.7, 6], "opaque": 1.4, "torn": 0.6, "bubbles": [[-0.05, 0, 0.05, 1.05, 0, 0.1]],
+                 "lobes": [[1.3, 0.09, 5.5, 90, 0.06, 72, 72, 1.6]],
+                 "clouds": [[[0.12, 0.02, -0.05, 0.05], [0.4, 0.08, -0.08, 0.09], [0.8, 0.2, 0, 0.1]], [[-0.12, 0.02, -0.05, 0.06], [-0.4, 0.12, -0.1, 0.1], [-0.7, 0.35, 0, 0.08]], [[-0.15, -0.02, -0.05, 0.05], [-0.5, -0.12, -0.1, 0.09], [-0.85, -0.2, 0, 0.07]]],
+                 "stars": [[0, 0, None, 0.4, 0]]},
+    # Two nested hourglasses with the measured shape and tilt, the southeastern half toward us (Santander-García et al. 2008); the outer one is torn into
+    # knots. The jets lie on the same axis.
+    "southern-crab-nebula": {"field": 2, "size": 240, "center": [0, 0], "half": 0.95, "seed": 21, "ragged": 0.04, "threads": 0, "back": 1, "raise": 8, "detail": 110, "contrast": 1.9, "fine": 2, "swept": 0.7,
+                             "round": 0.78, "top": 99.98, "thin": 0.4, "hot": 0.1, "focus": [0, 0, 0, 0.16], "colors": [[0.6, 1.0, 1.25], [1.9, 1.0, 0.45], [2.2, 0.6, 0.25]], "bubbles": [],
+                             "lobes": [[1.05, 0.055, 3.2, 52, 0.014, 58, 320.1, 0.8], [0.348, 0.044, 4.5, 39, 0.007, 58, 320.1, 5]],
+                             "fray": [0.8, 8], "opaque": 0.1, "torn": 0.7, "reflect": [1.6, 0.8, [1.5, 1.1, 0.6]],
+                             "clouds": [[[0.44, -0.37, 0.36, 0.02], [0.5, -0.43, 0.41, 0.035], [0.57, -0.5, 0.47, 0.02]], [[-0.44, 0.37, -0.36, 0.02], [-0.5, 0.42, -0.41, 0.04], [-0.55, 0.45, -0.45, 0.025]]],
+                             "stars": [[0, 0, None, 0.5, 0]]},
+    # A clumpy ring around the waist of an hourglass, tilted by 64 degrees, whose northeastern lobe comes toward us (Brandner et al. 1997). How far the lobes
+    # are closed is estimated.
+    "sher-25-nebula": {"field": 1.3, "center": [0, 0], "half": 0.5, "seed": 5, "ragged": 0.06, "threads": 0, "back": 1, "raise": 5, "detail": 90, "contrast": 1.4, "fine": 1.6,
+                       "round": 0.42, "top": 99.98, "thin": 0.4, "hot": 0.08, "colors": [[0.7, 0.9, 1.6], [1.1, 0.8, 1.3], [1.4, 0.75, 1.1]], "bubbles": [],
+                       "lobes": [[0.4, 0.115, 3, 62, 0.016, 64, 233.7, 0.5]], "rings": [[0.115, 0.013, 0.02, 64, 233.7, 2]],
+                       "stars": [[0, 0, None, 0.5, 0]]},
+    # The measured outline of the two lobes and their tilt, the southeastern one toward us (Smith 2006, table 1). A thin disk and streamers in the plane between
+    # them make the skirt; where each streamer runs is estimated.
+    "homunculus-nebula": {"field": 0.6, "size": 240, "center": [0, 0], "half": 0.26, "seed": 7, "ragged": 0.03, "rough": 0.015, "threads": 0, "back": 1, "raise": 3, "detail": 90, "contrast": 1.8, "fine": 5, "round": 0.21, "top": 99.98, "plain": True,
+                          "colors": [[1.25, 0.66, 0.56], [1.3, 0.92, 0.82]], "bubbles": [], "stars": [[0, 0, None, 0.5, 0]], "scattered": [[0, 0, 3, 0]], "reach": 0.09, "shade": 2, "thin": 5,
+                          "lobes": [[0.182, 0.018, 2.3, 100, 0.006, 41, 284.2, 4]], "rings": [[0, 0.1, 0.005, 41, 284.2, 1]],
+                          "profile": [[0, 0.097], [4, 0.138], [8.6, 0.171], [13.9, 0.201], [21.9, 0.259], [28.6, 0.316], [34.2, 0.369], [40.7, 0.458], [45.5, 0.548], [50.5, 0.667], [54.7, 0.779], [59.1, 0.888], [62.9, 0.964], [65.9, 0.998], [69.5, 1.015], [78.3, 1.009], [90, 1]],
+                          "fray": [0.35, 8], "opaque": 1.2, "torn": 0.5, "clouds": [[[0.0185, 0.0074, 0.0023, 0.004], [0.0761, 0.0304, 0.0094, 0.0085], [0.1384, 0.0553, 0.0171, 0.004]], [[0.0196, 0.0041, -0.0007, 0.004], [0.0914, 0.0193, -0.0032, 0.0085], [0.1662, 0.0351, -0.0058, 0.004]], [[0.0197, 0.0007, -0.0036, 0.004], [0.0649, 0.0023, -0.0119, 0.0085], [0.1179, 0.0041, -0.0217, 0.004]], [[0.0172, -0.0056, -0.0084, 0.004], [0.0379, -0.0124, -0.0186, 0.0085], [0.0689, -0.0226, -0.0337, 0.004]], [[0.0077, -0.0133, -0.0128, 0.004], [0.0189, -0.0329, -0.0318, 0.0085], [0.0344, -0.0598, -0.0578, 0.004]], [[-0.0065, -0.0151, -0.0114, 0.004], [-0.0143, -0.0333, -0.025, 0.0085], [-0.026, -0.0605, -0.0455, 0.004]], [[-0.0166, -0.01, -0.0049, 0.004], [-0.0502, -0.0303, -0.0149, 0.0085], [-0.0912, -0.0552, -0.027, 0.004]], [[-0.0191, -0.0059, -0.0009, 0.004], [-0.0735, -0.0228, -0.0035, 0.0085], [-0.1336, -0.0414, -0.0064, 0.004]], [[-0.0197, -0.0018, 0.0027, 0.004], [-0.0705, -0.0063, 0.0098, 0.0085], [-0.1283, -0.0114, 0.0177, 0.004]], [[-0.0189, 0.0025, 0.0062, 0.004], [-0.0596, 0.008, 0.0195, 0.0085], [-0.1084, 0.0146, 0.0354, 0.004]], [[-0.0134, 0.0098, 0.0111, 0.004], [-0.0295, 0.0216, 0.0245, 0.0085], [-0.0537, 0.0392, 0.0445, 0.004]], [[0.0038, 0.0154, 0.0122, 0.004], [0.0084, 0.0339, 0.0268, 0.0085], [0.0153, 0.0616, 0.0487, 0.004]], [[0.0149, 0.0116, 0.0066, 0.004], [0.0452, 0.035, 0.0198, 0.0085], [0.0822, 0.0636, 0.0361, 0.004]]]},
+    # Hollow ellipsoids and the rings around their waists, seen edge on, whose axis lies in the plane of the sky (Zavala et al. 2022).
+    "m1-67": {"field": 2.9, "center": [0, 0], "half": 1.3, "seed": 21, "ragged": 0.14, "threads": 0.4, "dull": 0.8, "back": 1, "raise": 6, "detail": 100, "contrast": 1.7, "fine": 1.7, "swept": 0.65, "round": 1.05, "top": 99.98, "thin": 0.5, "hot": 0.15,
+              "colors": [[1.9, 1.25, 0.6], [2.1, 0.85, 0.3], [2.3, 0.45, 0.16]], "flare": [3, 0.15], "bubbles": [[0, 0, 0.12, 0.6, 0]],
+              "husks": [[0.84, 0.55, 0.12, 90, 22.6, 1.1], [0.65, 0.36, 0.14, 90, 22.6, 1.1]], "rings": [[0.36, 0.12, 0.13, 90, 22.6, 1.5], [0.62, 0.15, 0.24, 90, 22.6, 1.3]],
+              "stars": [[0, 0, None, 0.45, 0]]},
+    # A nearly spherical shell that the Pistol Star shed. The hot stars of the Quintuplet cluster beside it light its near edge (Figer et al. 1999).
+    "pistol-nebula": {"field": 1.2, "center": [0.02, 0.06], "half": 0.48, "seed": 31, "ragged": 0.2, "bare": 0.12, "threads": 0.6, "dull": 0.8, "back": 1, "raise": 6, "detail": 90, "contrast": 1.4, "fine": 1.7, "round": 0.39, "top": 99.98, "plain": True, "thin": 0.6, "hot": 0.12,
+                      "colors": [[1.7, 0.85, 1.05], [2.1, 0.5, 0.62], [2.2, 0.36, 0.38]], "bubbles": [[0.03, 0.06, 0.15, 0.235, 48, 0]], "carved": True,
+                      "stars": [[0.36, 0.4, None, 0.4, 0], [0, 0, None, 0.5, 0]]},
+    # Two shells 2.9 pc in radius around the central cluster (Peng et al. 2010) in a much larger cloud, and the smaller regions W49 South and Southwest. They follow
+    # the Spitzer map; all depths are estimated.
+    "w49a": {"field": 13, "center": [0, 0], "half": 5.8, "seed": 21, "ragged": 0.2, "threads": 1, "dull": 0.85, "back": 1, "raise": 5, "veil": 0.08, "carved": True, "bare": 0.16, "detail": 90, "swept": 0.7, "contrast": 1.4, "fine": 1.4, "round": 4.6,
+             "top": 99.99, "fray": [0.7, 6], "opaque": 1.6, "torn": 0.5, "colors": [[1.6, 0.95, 1.15], [2.1, 0.55, 0.68], [2.2, 0.36, 0.4]], "flare": [4, 0.8],
+             "bubbles": [[0, 0.3, 0.5, 3.4, 0, 0.8], [0.3, 0.2, 0.9, 1.9, 52, 0], [-1.7, -0.7, 0.6, 1.5, 50, 0], [0.7, -1.5, 0.55, 1.3, 50, 0.2], [1.6, 0.9, 0.5, 1.3, 0, 0.4]],
+             "clouds": [[[-0.6, 1.6, -1, 0.15], [-0.8, 0.5, -1.4, 0.28], [-0.7, -0.7, -1.4, 0.25], [-0.4, -1.7, -1, 0.15]], [[1.7, -0.2, -1, 0.15], [1.2, -0.8, -1.3, 0.25], [0.2, -1.2, -1.2, 0.18]]],
+             "stars": [[0.4, 0.05, [0, 1, 4], 0.35, 0], [-1.6, -0.75, [2], 0.3, 0], [0.65, -1.45, [3], 0.3, 0.2]]},
+    # T Tauri inside a small hollow of its dark cloud, whose lit wall beside it is Hind's nebula. It follows the photograph; all depths are estimated.
+    "hinds-variable-nebula": {"field": 22, "center": [0, 1], "half": 9.6, "seed": 21, "ragged": 0.2, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 1.4, "fine": 1.6, "flat": 0.8, "veil": 0.1, "round": 7.8, "top": 99.99,
+                              "colors": [[1.25, 0.72, 0.5], [1.5, 1.2, 0.95]], "stars": [], "scattered": [[0, 0, 3, 0]], "reach": 1.1, "shade": 3, "thin": 1.2, "fray": [0.6, 7], "opaque": 1.4, "torn": 0.5,
+                              "bubbles": [[1, 3.5, 0.3, 6.5, 0, 2], [-2, -2.5, 0.3, 5, 0, 2.5], [0.1, 0.9, 1.1, 3, 55, 0]],
+                              "clouds": [[[-0.2, -0.25, 0.1, 0.18], [-0.5, -0.55, 0.15, 0.3], [-0.9, -0.8, 0.2, 0.3], [-1.6, -0.6, 0.3, 0.2]], [[0.2, -0.3, 0.2, 0.15], [0.1, -1, 0.3, 0.3], [0.5, -1.6, 0.4, 0.3]]]},
+    # A long cloud with a sharp edge beside Nu Scorpii, whose light it reflects. It follows the photograph and the WISE map; all depths are estimated.
+    "ic-4592": {"field": 200, "center": [6, 8], "half": 88, "seed": 21, "ragged": 0.18, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 90, "contrast": 1.7, "plain": True, "fine": 1.5, "flat": 0.7, "veil": 0.12, "round": 72, "top": 99.99,
+                "colors": [[0.22, 0.58, 1.45], [0.6, 1.0, 1.55]], "stars": [], "scattered": [[4.1, -16.7, 2.6, 0]], "reach": 30, "shade": 3, "thin": 1.2, "streaks": [0.98, -0.2, 0.55], "fray": [0.8, 6], "opaque": 2, "torn": 0.5,
+                "bubbles": [[45, -12, 0.3, 30, 0, 6], [10, 0, 0.3, 40, 0, 8], [-32, 12, 0.3, 38, 0, 8]],
+                "clouds": [[[38, 22, -8, 2], [22, 26, -12, 4], [4, 24, -12, 4], [-8, 14, -8, 2.5]], [[-22, 0, -8, 2], [-38, 4, -10, 3.5], [-54, 2, -6, 3]]]},
+    # A faint veil of dust around c2 Scorpii. It follows the photograph; all depths are estimated.
+    "ic-4591": {"field": 40, "center": [0, 0], "half": 16, "seed": 21, "ragged": 0.22, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 60, "contrast": 1.9, "fine": 1.8, "plain": True, "flat": 0.8, "veil": 0.12, "round": 12.5, "top": 99.99,
+                "colors": [[0.25, 0.58, 1.4], [0.6, 0.95, 1.5]], "stars": [], "scattered": [[0, 0, 2.6, 0]], "reach": 4.5, "shade": 3, "thin": 0.9, "streaks": [-0.5, -0.87, 0.7],
+                "bubbles": [[0.5, 0.5, 0.3, 8.5, 0, 1.5], [0, 0, 1.6, 5, 55, 0]]},
+    # Dust around HD 176269 and HD 176270, with a round hollow north of them in Galactic direction. It follows the photograph; all depths are estimated.
+    "ic-4812": {"field": 40, "center": [1, -0.5], "half": 14.5, "seed": 21, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 100, "contrast": 1.8, "fine": 1.4, "flat": 0.8, "veil": 0.12, "round": 11.5, "top": 99.99,
+                "colors": [[0.3, 0.62, 1.35], [0.8, 1.08, 1.5]], "stars": [], "scattered": [[-0.2, 0.05, 2.6, 0]], "reach": 4, "shade": 4, "thin": 1.2, "fray": [0.8, 6], "opaque": 1, "torn": 0.5,
+                "bubbles": [[0, 1, 0.3, 8, 0, 2], [5, -1, 0.3, 6, 0, 2], [5.4, 0, 1.7, 4, 58, 0], [-0.3, 0, 1.1, 4, 55, 0]],
+                "clouds": [[[-4, 6, -2, 0.5], [-5, 2, -2.5, 0.9], [-5.5, -3, -2, 0.7]]]},
+    # A pair of stars inside the dust they light: HD 176386 and the young TY Coronae Australis beside it. The dust streams away from them, as in the photograph; all depths are estimated.
+    "ngc-6726": {"field": 24, "center": [0, 0], "half": 10, "seed": 53, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 1.7, "fine": 1.6, "flat": 0.85, "veil": 0.12, "round": 8, "top": 99.99,
+                 "colors": [[0.28, 0.62, 1.4], [0.95, 1.15, 1.45]], "stars": [], "scattered": [[-0.16, 0.11, 2.4, 0], [-0.2, 1.07, 1.4, 0.2]], "reach": 2.2, "shade": 4, "thin": 1.2,
+                 "bubbles": [[0, 0.5, 0.3, 6.2, 0, 1], [1.5, -3, 0.3, 4.5, 0, 1.6], [-0.2, 0.5, 0.75, 2.6, 58, 0]]},
+    # Dust combed into streaks around 22 Scorpii. It follows the plates; all depths are estimated.
+    "ic-4605": {"field": 80, "center": [3, -10], "half": 23, "seed": 12, "ragged": 0.22, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 90, "contrast": 1.8, "fine": 1.6, "plain": True, "flat": 0.8, "veil": 0.12, "round": 18, "top": 99.99,
+                "colors": [[0.24, 0.58, 1.42], [0.65, 1.0, 1.5]], "stars": [], "scattered": [[6.5, -10.5, 2.6, 0]], "reach": 5.5, "shade": 3, "thin": 1, "streaks": [0.6, 0.8, 0.5], "fray": [0.8, 6], "opaque": 1.4, "torn": 0.5,
+                "bubbles": [[4, -9, 0.3, 14, 0, 2], [6.5, -10.5, 1.8, 6, 55, 0]], "clouds": [[[4, -9, -2, 0.6], [0, -5, -3, 1.1], [-4, 0, -2, 0.8]]]},
+    # Dust in long streaks around two pairs of stars, HD 147009 with a companion and HD 147103. It follows the plates; all depths are estimated.
+    "ic-4601": {"field": 60, "center": [3, 2], "half": 22, "seed": 21, "ragged": 0.2, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 90, "contrast": 1.8, "fine": 1.6, "plain": True, "flat": 0.75, "veil": 0.12, "round": 17.5, "top": 99.99,
+                "colors": [[0.24, 0.58, 1.42], [0.65, 1.0, 1.5]], "stars": [], "scattered": [[7.9, 1.6, 2, 0], [0.95, 2.65, 2, 0.5]], "reach": 5, "shade": 3, "thin": 1, "streaks": [1, 0.1, 0.42], "fray": [0.8, 6], "opaque": 1.4, "torn": 0.5,
+                "bubbles": [[8, 1.5, 0.3, 11, 0, 1.5], [0, 2, 0.3, 11, 0, 2], [7.9, 1.6, 1.4, 4.5, 55, 0], [0.95, 2.65, 1.4, 4.5, 55, 0.5]], "carved": True, "clouds": [[[10, 4.5, -2, 0.5], [5, 5, -2.5, 0.8], [0, 5.5, -2, 0.5]]]},
+    # A small cloud beside V2112 Ophiuchi, in two streaks that WISE shows. It follows the plates; all depths are estimated.
+    "vdb-111": {"field": 40, "center": [0, 0], "half": 11.5, "seed": 7, "ragged": 0.22, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 70, "contrast": 1.9, "fine": 1.6, "plain": True, "flat": 0.8, "veil": 0.12, "round": 9, "top": 99.99,
+                "colors": [[0.28, 0.6, 1.4], [0.62, 0.95, 1.5]], "stars": [], "scattered": [[0, 0, 2.6, 0]], "reach": 3, "shade": 3, "thin": 0.9, "streaks": [0.75, -0.66, 0.45],
+                "bubbles": [[0.5, -0.5, 0.3, 7, 0, 1.6], [0, 0, 0.75, 3.2, 55, 0]]},
+    # Dust around HD 170740 that fades into the wide clouds before the Milky Way. It follows the plates; all depths are estimated.
+    "ic-1287": {"field": 80, "center": [7, -4], "half": 24, "seed": 8, "ragged": 0.22, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 80, "contrast": 1.9, "fine": 1.6, "plain": True, "flat": 0.8, "veil": 0.12, "round": 19, "top": 99.99,
+                "colors": [[0.24, 0.58, 1.42], [0.65, 1.0, 1.5]], "stars": [], "scattered": [[7.6, -3.7, 2.6, 0]], "reach": 5.5, "shade": 3, "thin": 1, "streaks": [-0.5, 0.87, 0.6], "fray": [0.8, 6], "opaque": 1.2, "torn": 0.5,
+                "bubbles": [[7, -4, 0.3, 14.5, 0, 2], [7.6, -3.7, 1.8, 6, 55, 0]], "clouds": [[[12, -1, -2, 0.6], [8, 3, -3, 1], [2, 5, -2, 0.7]]]},
+    # The western edge of the Rho Ophiuchi cloud, which HD 147889 lights from inside a hollow; dark lanes of the cloud lie before it. It follows the photograph; all depths are estimated.
+    "ic-4603": {"field": 64, "center": [3.5, -7.5], "half": 24, "seed": 21, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 100, "contrast": 1.7, "fine": 1.5, "flat": 0.8, "veil": 0.12, "plain": True, "round": 19, "top": 99.99,
+                "colors": [[0.3, 0.62, 1.35], [0.85, 1.1, 1.5]], "stars": [], "scattered": [[3.5, -8.3, 2.6, 0]], "reach": 5.5, "shade": 4, "thin": 1.3, "fray": [0.8, 6], "opaque": 2.2, "torn": 0.5,
+                "bubbles": [[5, -7, 0.3, 14, 0, 2], [12, -10, 0.3, 9, 0, 3], [3.5, -8.3, 1.9, 6, 55, 0]],
+                "clouds": [[[12, 2, -4, 0.7], [7, 2.5, -5, 1.2], [6, 6, -4, 1]], [[15, -4, -4, 0.5], [10, -5.5, -5, 0.9], [6, -5.5, -4, 0.5]]]},
+    # The remains of the cloud that RY Tauri formed in. Its outflow has opened a hollow in it (Garufi et al. 2019); a separate wisp lies beyond a dark gap. It follows the photograph; all depths are estimated.
+    "vdb-27": {"field": 10, "center": [0.8, -0.8], "half": 3.7, "seed": 21, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 1.5, "fine": 1.6, "flat": 0.85, "veil": 0.1, "plain": True, "round": 2.9, "top": 99.99,
+               "colors": [[1.4, 0.88, 0.58], [1.5, 1.18, 0.85]], "stars": [], "scattered": [[0, 0, 2.8, 0]], "reach": 0.8, "shade": 3, "thin": 1, "fray": [0.6, 7], "opaque": 1.2, "torn": 0.5,
+               "bubbles": [[0.8, -1.1, 0.2, 2.3, 0, 0.4], [2, 0.8, 0.2, 1.5, 0, 0.5], [0.9, -1.4, 0.55, 1.5, 50, 0]],
+               "clouds": [[[0.4, 0.5, -0.3, 0.1], [1.1, 0.25, -0.4, 0.2], [1.9, -0.2, -0.3, 0.15]]]},
+    # Patches of a wide dust cloud that the giant Delta Sagittae lights from their near side. They follow the WISE map; the star's place before them and all depths are estimated.
+    "vdb-127": {"field": 180, "center": [-4, 2], "half": 60, "steps": 72, "seed": 21, "ragged": 0.24, "bare": 0.08, "threads": 0, "back": 1, "raise": 6, "detail": 60, "contrast": 2.2, "fine": 1.7, "plain": True, "flat": 0.6, "veil": 0.12, "round": 48, "top": 99.99,
+                "colors": [[1.7, 0.85, 0.36], [1.9, 1.3, 0.7]], "stars": [], "scattered": [[0, 0, 2.2, 0]], "reach": 26, "shade": 3, "thin": 0.8, "streaks": [0.6, 0.8, 0.7],
+                "bubbles": [[-6, 0, 0.3, 40, 0, 14], [14, 8, 0.3, 24, 0, 10], [0, 0, 6, 18, 60, 0]]},
+    # An old shell whose filaments curl over its surface, brighter on one side. Its outline and bright rims follow the photograph; its depth is estimated.
+    "medusa-nebula": {"field": 24, "center": [-0.3, -1.2], "half": 9.4, "seed": 14, "raise": 12, "detail": 60, "fine": 1, "sheet": 0.8, "top": 99.98, "thin": 0.35, "colors": [[0.3, 0.8, 1.2], [2.1, 0.95, 0.5]],
+                      "shocks": [[0.7, 0.8, 0, 4.9], [-1, -2.8, 0, 4.8], [0, -1, 0, 5.3]], "layers": [[1.01, 0.06], [0.94, 0.08], [0.85, 0.1], [0.74, 0.12]]},
+    # A long lobe with a round cross-section that leans 12.8 degrees away from us, and shorter, wider ones on other axes (Meaburn et al. 2005). A dense torus
+    # pinches them, seen almost edge on (Peretto et al. 2007). Their outlines follow the photograph; the depths of the wide lobes are estimated.
+    "butterfly-nebula": {"field": 9, "size": 240, "center": [0.7, -0.2], "half": 2.7, "seed": 31, "ragged": 0.12, "bare": 0.16, "threads": 0, "back": 1, "raise": 12, "detail": 100, "contrast": 1.6, "fine": 1.5, "swept": 0.6,
+                         "round": 2.2, "top": 99.98, "thin": 0.5, "hot": 0.45, "focus": [0, 0, 0, 0.6], "colors": [[0.65, 0.95, 1.4], [1.8, 0.8, 0.75], [2.3, 0.42, 0.22]], "bubbles": [],
+                         "lobes": [[2.9, 0.05, 15, 86, 0.07, 77.2, -10, 1.5], [1.7, 0.06, 4, 68, 0.055, 77.2, -24, 1.3], [0.9, 0.05, 5, 70, 0.05, 75, -58, 0.9]],
+                         "fray": [0.6, 7], "opaque": 1.6, "torn": 0.5,
+                         "clouds": [[[0.06, 0.26, 0.02, 0.03], [0.03, 0.12, -0.07, 0.05], [0, 0, -0.1, 0.05], [-0.03, -0.12, -0.07, 0.05], [-0.06, -0.26, 0.02, 0.03]]],
+                         "stars": [[0, 0, None, 0.5, 0]]},
+    # Three nested pairs of lobes on one axis, whose southern half leans toward us: closed round ones, long columns and open cones (Guerrero et al. 2004;
+    # Santander-García et al. 2004; Clyne et al. 2015).
+    "ant-nebula": {"field": 2.2, "size": 240, "center": [0, 0], "half": 1, "seed": 21, "bare": 0.12, "ragged": 0.13, "rough": 0.07, "threads": 0, "back": 1, "raise": 10, "detail": 130, "contrast": 2.1, "fine": 2.1, "swept": 0.55, "streaks": [0.62, 0.79, 0.75],
+                   "round": 0.82, "top": 99.98, "thin": 0.4, "hot": 0.16, "focus": [0, 0, 0, 0.24], "colors": [[1.0, 0.95, 1.2], [1.5, 1.05, 0.85], [0.6, 1.15, 0.95]], "bubbles": [],
+                   "lobes": [[0.75, 0.03, 2, 60, 0.03, 73, 52, 0.25], [0.9, 0.035, 11, 82, 0.025, 73, 52, 0.6], [0.31, 0.02, 3, 100, 0.016, 73, 52, 2]],
+                   "stars": [[0, 0, None, 0.5, 0]]},
+    # An elongated bubble that points almost at us, 9 degrees off the line of sight, inside a rounder shell with a ring of comet-like knots around its waist
+    # (García-Díaz et al. 2012). How long the bubble is is estimated.
+    "ngc-2392": {"field": 1.3, "size": 240, "center": [0, 0], "half": 0.5, "seed": 21, "ragged": 0.05, "threads": 0, "back": 1, "raise": 7, "detail": 130, "contrast": 1.5, "fine": 1.6, "swept": 0.5, "round": 0.42, "top": 99.99, "thin": 0.5, "hot": 0.1,
+                 "colors": [[1.1, 1.0, 0.95], [1.7, 1.0, 0.42], [1.7, 0.95, 0.4]], "bubbles": [[0, 0, 0.02, 0.05, 0]],
+                 "husks": [[0.385, 0.385, 0.1, 0, 0, 0.22], [0.3, 0.145, 0.065, 9, -41.9, 1.6], [0.25, 0.135, 0.065, 16, 70, 0.9]], "rings": [[0.29, 0.06, 0.08, 9, -41.9, 0.9]],
+                 "stars": [[0, 0, None, 0.5]]},
+    # Knots of the exploded star that the reverse shock has just lit, on a shell around the center of the explosion (Milisavljevic & Fesen 2013, 2015). The larger
+    # blast wave shines only in X-rays and radio waves. Where the shell is bright follows the photograph; its folds are simulated.
+    "cassiopeia-a": {"field": 8.4, "size": 240, "center": [0.6, 0.35], "half": 2.9, "seed": 14, "raise": 16, "detail": 64, "fine": 1.6, "sheet": 0.65, "top": 99.98, "thin": 0.35, "plain": True, "colors": [[0.45, 1.2, 0.95], [2.2, 0.95, 0.7]],
+                     "shocks": [[0.7, 0.45, 0, 1.75]], "layers": [[1.03, 0.05], [0.95, 0.06], [0.87, 0.08]]},
+    # The cloud around BD+30 549 and, below it, the young star SVS 3 behind a dark lane. They follow the photograph; all depths are estimated.
+    "ngc-1333": {"field": 36, "center": [3.5, -1.8], "half": 11, "seed": 12, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 100, "contrast": 1.6, "fine": 1.5, "flat": 0.85, "veil": 0.12, "round": 8.8, "top": 99.99,
+                 "colors": [[0.36, 0.62, 1.3], [1.05, 1.12, 1.4]], "stars": [], "scattered": [[6.15, -2.4, 2.6, 0], [2.58, -2.2, 1.7, 0.3]], "reach": 2.2, "shade": 4, "thin": 1.2, "fray": [0.8, 6], "opaque": 2.4, "torn": 0.5,
+                 "bubbles": [[5, -2, 0.3, 7.4, 0, 1.6], [0, -3, 0.3, 4.6, 0, 1.5], [6.15, -2.4, 1, 3.6, 55, 0], [2.6, -2.2, 0.6, 2.2, 50, 0.3]],
+                 "clouds": [[[-0.6, 3.4, -1.6, 0.4], [0.4, 1.2, -2.2, 0.8], [1.3, -0.8, -2.2, 0.5], [1.5, -2.6, -1.8, 0.25]], [[9, -5.5, -2, 0.3], [7.6, -4.4, -2.4, 0.45], [6.4, -4.4, -2, 0.3]]]},
+    # HD 37903 inside the hollow it made in the edge of the Orion B cloud. It follows the photograph; all depths are estimated.
+    "ngc-2023": {"field": 18, "center": [0, 0], "half": 6, "seed": 53, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 60, "contrast": 1.6, "fine": 1.6, "plain": True, "flat": 0.85, "veil": 0.12, "round": 4.8, "top": 99.99,
+                 "colors": [[0.3, 0.62, 1.4], [0.72, 1.05, 1.5]], "stars": [], "scattered": [[0.26, -0.23, 1.8, 0]], "reach": 1.4, "shade": 4, "thin": 1.2, "fray": [0.7, 7], "opaque": 1.6, "torn": 0.5,
+                 "bubbles": [[0, 0, 0.3, 3.9, 0, 0.8], [1, 0.8, 0.8, 2.2, 0, 0.3]],
+                 "clouds": [[[1.6, 1.4, -1, 0.15], [1.2, 0.8, -1.3, 0.28], [1.3, 0, -1.2, 0.15]]]},
+    # The northern neighbor of M78: dust around HD 290861, with dark lanes before it. They follow the photograph; all depths are estimated.
+    "ngc-2071": {"field": 24, "center": [0.2, 0.2], "half": 8.2, "seed": 53, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 1.6, "fine": 1.5, "flat": 0.85, "veil": 0.12, "round": 6.6, "top": 99.99,
+                 "colors": [[0.32, 0.68, 1.25], [1.25, 1.35, 1.45]], "stars": [], "scattered": [[-0.46, -0.17, 2.5, 0], [-1.7, -3.4, 0.9, 0.4]], "reach": 1.8, "shade": 4, "thin": 1.3, "fray": [0.7, 6], "opaque": 2.4, "torn": 0.5,
+                 "bubbles": [[0, 0.2, 0.3, 5.6, 0, 1], [-0.6, 0.1, 0.8, 2.8, 55, 0]],
+                 "clouds": [[[-1, 3.8, -1.4, 0.2], [-1.6, 3, -1.8, 0.4], [-2.2, 1.8, -2, 0.45], [-2.9, 0.9, -1.6, 0.2]], [[3, -1, -1.6, 0.25], [2.1, -1.9, -2, 0.45], [1.1, -2.8, -1.8, 0.4], [0.3, -3.8, -1.4, 0.25]]]},
+    # Closed lobes inside longer open ones on the same axis, whose southern half leans toward us by 18 degrees (Corradi et al. 2011). Their outlines follow
+    # the photograph.
+    "twin-jet-nebula": {"field": 1.35, "size": 240, "center": [0, 0], "half": 0.56, "seed": 31, "ragged": 0.06, "bare": 0.12, "threads": 0, "back": 1, "raise": 10, "detail": 110, "contrast": 1.9, "fine": 2, "streaks": [0.62, 0.79, 0.85],
+                        "round": 0.46, "top": 99.98, "thin": 0.4, "hot": 0.08, "focus": [0, 0, 0, 0.14], "colors": [[1.1, 0.9, 1.4], [0.7, 1.05, 1.1], [0.45, 1.1, 0.85]], "bubbles": [],
+                        "lobes": [[0.47, 0.012, 15, 85, 0.011, 72, 52, 0.7], [0.205, 0.01, 4, 100, 0.009, 72, 52, 1.1]],
+                        "stars": [[0, 0, None, 0.5, 0]]},
+    # Two open cups that meet at a narrow waist, the southeastern one toward us, with the measured length, widths and tilt (Clyne et al. 2014). The rings etched
+    # into their walls and the eye inside follow the photograph.
+    "hourglass-nebula": {"field": 0.44, "size": 240, "center": [0, 0], "half": 0.19, "seed": 21, "ragged": 0.03, "rough": 0.025, "bare": 0.12, "threads": 0, "back": 1, "raise": 8, "detail": 150, "contrast": 1, "fine": 2.4,
+                         "round": 0.155, "top": 99.98, "thin": 0.4, "hot": 0.02, "colors": [[0.35, 1.3, 1.2], [2.0, 0.9, 0.4], [2.3, 0.55, 0.2]], "bubbles": [],
+                         "lobes": [[0.161, 0.015, 2, 64, 0.0045, 38, -14.3, 0.9]], "profile": [[0, 0.093], [18, 0.196], [27.5, 0.335], [39.8, 0.484], [55.4, 0.755], [63.9, 1], [90, 1]],
+                         "husks": [[0.03, 0.022, 0.12, 38, -14.3, 0.5]], "rings": [[0.017, 0.004, 0.005, 38, -14.3, 3], [0.06, 0.0026, 0.0026, 38, -14.3, 4.5, 0, 0.0298, -0.0076, 0.0394], [0.06, 0.0026, 0.0026, 38, -14.3, 4.5, 0, -0.0298, 0.0076, -0.0394], [0.0665, 0.0026, 0.0026, 38, -14.3, 4.5, 0, 0.0465, -0.0119, 0.0615], [0.0665, 0.0026, 0.0026, 38, -14.3, 4.5, 0, -0.0465, 0.0119, -0.0615], [0.0695, 0.0026, 0.0026, 38, -14.3, 4.5, 0, 0.0644, -0.0164, 0.0851], [0.0695, 0.0026, 0.0026, 38, -14.3, 4.5, 0, -0.0644, 0.0164, -0.0851]],
+                         "stars": [[0, 0, None, 0.5, 0]]},
+    # Round shells of dust that the star shed one after the other, and a thick torus that lets its light out only along two hollow beams (Balick et al. 2012). The
+    # northern beam leans toward us by some 10 degrees (Ueta et al. 2006, 2013). The spacing of the shells is simplified.
+    "egg-nebula": {"field": 1.5, "size": 240, "center": [0, 0], "half": 0.66, "seed": 21, "ragged": 0.02, "rough": 0.02, "bare": 0.08, "threads": 0, "back": 1, "raise": 16, "detail": 110, "contrast": 1.1, "fine": 2, "round": 0.54, "top": 99.98, "plain": True,
+                   "colors": [[1.35, 1.12, 0.82], [1.6, 1.42, 1.15]], "bubbles": [], "stars": [[0, 0, None, 0.5, 0]], "scattered": [[0, 0, 3, 0]], "reach": 0.13, "shade": 5, "thin": 1,
+                   "husks": [[0.07, 0.07, 0.05, 0, 0, 0.6], [0.095, 0.095, 0.045, 0, 0, 0.55], [0.12, 0.12, 0.04, 0, 0, 0.5], [0.148, 0.148, 0.036, 0, 0, 0.45], [0.178, 0.178, 0.032, 0, 0, 0.4], [0.21, 0.21, 0.03, 0, 0, 0.36], [0.245, 0.245, 0.028, 0, 0, 0.32], [0.285, 0.285, 0.026, 0, 0, 0.28], [0.33, 0.33, 0.024, 0, 0, 0.24]],
+                   "lobes": [[0.6, 0.02, 2, 82, 0.012, 80, -116.1, 3.5]], "profile": [[0, 0.03], [72, 0.05], [79, 0.5], [81, 1], [90, 1]],
+                   "rings": [[0.04, 0.03, 0.022, 80, -116.1, 9]]},
+    # Two hollow cones back to back, seen from the side, with rims of older cones across them like rungs (Cohen et al. 2004). Their opening and the rungs follow
+    # the photograph.
+    "red-rectangle-nebula": {"field": 0.56, "size": 240, "center": [0, 0], "half": 0.26, "seed": 21, "ragged": 0.02, "rough": 0.02, "bare": 0.1, "threads": 0, "back": 1, "raise": 8, "detail": 110, "contrast": 1, "fine": 2,
+                             "round": 0.21, "top": 99.98, "thin": 0.4, "hot": 0.03, "colors": [[1.7, 1.1, 1.05], [2.0, 0.85, 0.55], [2.1, 0.7, 0.42]], "bubbles": [],
+                             "lobes": [[0.24, 0.02, 2, 58.5, 0.007, 90, -50.5, 1]], "profile": [[0, 0.03], [46, 0.05], [53, 0.4], [57.5, 1], [90, 1]],
+                             "rings": [[0.0166, 0.0045, 0.0036, 90, -50.5, 3.2, 0, 0.0165, -0.0201, 0.0], [0.0166, 0.0045, 0.0036, 90, -50.5, 3.2, 0, -0.0165, 0.0201, -0.0], [0.028, 0.0045, 0.0036, 90, -50.5, 2.9, 0, 0.028, -0.034, 0.0], [0.028, 0.0045, 0.0036, 90, -50.5, 2.9, 0, -0.028, 0.034, -0.0], [0.042, 0.0045, 0.0036, 90, -50.5, 2.5, 0, 0.042, -0.0509, 0.0], [0.042, 0.0045, 0.0036, 90, -50.5, 2.5, 0, -0.042, 0.0509, -0.0], [0.0586, 0.0045, 0.0036, 90, -50.5, 2.2, 0, 0.0585, -0.071, 0.0], [0.0586, 0.0045, 0.0036, 90, -50.5, 2.2, 0, -0.0585, 0.071, -0.0], [0.0777, 0.0045, 0.0036, 90, -50.5, 1.8, 0, 0.0776, -0.0941, 0.0], [0.0777, 0.0045, 0.0036, 90, -50.5, 1.8, 0, -0.0776, 0.0941, -0.0]],
+                             "stars": [[0, 0, None, 0.5, 0]]},
+    # A short closed lobe toward us and a longer, open one away from us, on an axis 36 degrees out of the plane of the sky (Kastner et al. 1992), inside the wider
+    # bubble of a shock. Their outlines follow the photograph.
+    "calabash-nebula": {"field": 1.6, "size": 240, "center": [-0.1, 0.08], "half": 0.62, "seed": 21, "ragged": 0.09, "bare": 0.14, "threads": 0, "back": 1, "raise": 9, "detail": 110, "contrast": 1.7, "fine": 2, "streaks": [-0.77, 0.64, 0.6],
+                        "round": 0.51, "top": 99.98, "thin": 0.5, "hot": 0.06, "colors": [[1.7, 1.25, 0.75], [1.9, 1.05, 0.4], [0.5, 0.75, 1.4]], "bubbles": [],
+                        "lobes": [[0.76, 0.02, 6.5, -100, 0.018, 54, 140.5, 0.35], [0.72, 0.02, 30, -86, 0.018, 54, 141, 1.2], [0.38, 0.015, 12, -100, 0.013, 126, -36, 1.6]],
+                        "fray": [0.5, 8], "opaque": 0.25, "torn": 0.5, "reflect": [1.6, 0.35, [1.9, 1.25, 0.6]],
+                        "clouds": [[[0, 0, 0, 0.02], [-0.17, 0.14, 0.16, 0.035], [-0.34, 0.28, 0.32, 0.03], [-0.44, 0.35, 0.41, 0.015]]],
+                        "stars": [[0, 0, None, 0.5, 0]]},
+    # A tilted ring with a bubble on either side of it, inside a thin shell drawn out at both ends (Bobrowsky et al. 1998). They follow the photograph; which side
+    # is nearer is not known.
+    "stingray-nebula": {"field": 0.1, "center": [0, 0], "half": 0.047, "seed": 5, "ragged": 0.05, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 1, "fine": 1.5, "round": 0.0385, "top": 99.98, "thin": 0.4, "hot": 0.012,
+                        "colors": [[0.6, 1.2, 0.8], [1.2, 1.2, 0.85], [2.1, 0.7, 0.62]], "bubbles": [],
+                        "husks": [[0.04, 0.026, 0.07, 59, -12, 0.8], [0.013, 0.015, 0.09, 59, -12, 1, 0.012, -0.0025, 0.0072], [0.013, 0.015, 0.09, 59, -12, 0.8, -0.012, 0.0025, -0.0072], [0.027, 0.0245, 0.09, 59, -12, 0.2]],
+                        "rings": [[0.0158, 0.0028, 0.0032, 59, -12, 3.5]], "stars": [[0, 0, None, 0.5, 0]]},
+    # Dust that the red giant V341 Carinae sheds: two lobes on the axis of its disk, which leans 50 degrees from the line of sight (Ohnaka et al. 2021). Which one
+    # is nearer is not known.
+    "toby-jug-nebula": {"field": 9, "center": [-0.1, 0], "half": 3.5, "seed": 31, "ragged": 0.16, "bare": 0.12, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 1.6, "fine": 1.6, "round": 2.8, "top": 99.98,
+                        "colors": [[1.9, 0.8, 0.42], [1.8, 1.3, 0.85]], "stars": [[0, 0, None, 0.5, 0]], "scattered": [[0, 0, 2.8, 0]], "reach": 0.7, "shade": 3, "thin": 1.1,
+                        "bubbles": [[0, 0, 0.2, 2.3, 0, 0]], "lobes": [[2.7, 0.12, 2, 74, 0.13, 50, 14.7, 1.8]]},
+    # Dust around HD 281159 in the middle of its young cluster, at the edge of the Perseus cloud. It follows the plates; all depths are estimated.
+    "ic-348": {"field": 50, "center": [-0.5, 1.5], "half": 11.5, "seed": 31, "ragged": 0.36, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 80, "contrast": 1.8, "fine": 1.5, "plain": True, "flat": 0.8, "veil": 0.12, "round": 9.2, "top": 99.99,
+               "colors": [[0.28, 0.62, 1.4], [0.68, 1.02, 1.5]], "stars": [], "scattered": [[0.52, 0.25, 2.6, 0]], "reach": 2.8, "shade": 3, "thin": 1, "fray": [0.8, 6], "opaque": 1.2, "torn": 0.5,
+               "bubbles": [[0.8, 0.4, 0.3, 5.2, 0, 1.2], [-3, 4, 0.3, 4.6, 0, 1.8], [-4, -1.5, 0.3, 4, 0, 1], [0.5, 0.3, 0.9, 3, 55, 0]], "clouds": [[[-3, 5, -1.5, 0.4], [-4.5, 2, -2, 0.7], [-5, -1.5, -1.5, 0.4]]]},
+    # Clumps of the exploded star that have almost caught up with the thin blast wave around them (Williams et al. 2017). Their light follows Chandra; the folds are
+    # simulated.
+    "tychos-supernova-remnant": {"field": 13, "center": [-0.5, 0], "half": 5.5, "seed": 14, "raise": 9, "detail": 90, "fine": 2, "sheet": 0.8, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[1.9, 1.1, 0.75], [0.65, 1.0, 1.7]],
+                                 "shocks": [[-0.5, -0.1, 0, 4.15]], "layers": [[1.0, 0.012], [0.93, 0.045], [0.86, 0.06], [0.77, 0.07], [0.67, 0.08]]},
+    # The same, denser in the north, where the blast meets gas that the star had shed, with an ear on either side. Its depth is estimated.
+    "keplers-supernova-remnant": {"field": 7, "center": [-0.1, -0.55], "half": 2.6, "seed": 21, "raise": 9, "detail": 90, "fine": 1.8, "sheet": 0.75, "top": 99.98, "thin": 0.3, "colors": [[2.0, 1.1, 0.75], [0.7, 1.05, 1.7]],
+                                  "shocks": [[-0.3, -0.55, 0, 1.72], [1.1, -0.85, 0, 0.9], [-1.3, -0.05, 0, 0.95]], "layers": [[1.0, 0.02], [0.93, 0.05], [0.84, 0.07], [0.72, 0.09], [0.58, 0.1]]},
+    # A thin, smooth blast wave whose two bright limbs shine in synchrotron light, around faint ejecta. Which way the limbs lie in depth is not known.
+    "sn-1006": {"field": 50, "center": [-1, 0.5], "half": 20, "seed": 31, "raise": 9, "detail": 60, "fine": 1.4, "sheet": 0.8, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[1.45, 0.95, 1.05], [0.62, 0.98, 1.9]],
+                "shocks": [[-1.8, 0.5, 0, 14.2], [-0.5, 3.4, 0, 12.8], [-0.5, -2.4, 0, 12.8]], "layers": [[1.02, 0.01], [0.99, 0.015], [0.93, 0.04], [0.84, 0.06]]},
+    # The star's three rings: the blast wave lights the knotty inner one, tilted by some 45 degrees; the two outer ones stand before and behind it on the
+    # same axis (Crotts & Heathcote 2000), at the ends of a faint hourglass. The debris inside is still spreading.
+    "sn-1987a": {"field": 0.15, "size": 240, "center": [0, 0], "half": 0.053, "seed": 21, "ragged": 0.02, "rough": 0.02, "bare": 0.08, "threads": 0, "back": 1, "raise": 5, "detail": 130, "contrast": 2, "fine": 3, "round": 0.0435, "top": 99.99, "thin": 0.4, "hot": 0.006,
+                 "colors": [[1.5, 0.7, 1.5], [2.0, 1.05, 1.15], [2.3, 0.5, 0.35]], "bubbles": [],
+                 "lobes": [[0.0424, 0.014, 2, 46, 0.0011, 45, -105.4, 0.05]], "profile": [[0, 0.33], [15, 0.4], [30, 0.62], [45, 1], [90, 1]],
+                 "rings": [[0.0141, 0.0011, 0.0011, 45, -105.4, 7], [0, 0.0045, 0.006, 45, -105.4, 0.8], [0.03, 0.0008, 0.0008, 45, -105.4, 2.5, 0, -0.00563, -0.02045, 0.02121], [0.03, 0.0008, 0.0008, 45, -105.4, 2.5, 0, 0.00563, 0.02045, -0.02121]],
+                 "stars": [[0, 0, None, 0.5, 0]]},
+    # A blast wave in uneven gas, bright and flat in the northeast where it runs into clouds (Dubner et al. 2013; Mayer et al. 2022). It follows the eROSITA map; all
+    # depths are estimated.
+    "puppis-a": {"field": 90, "center": [-1, 1], "half": 32, "seed": 12, "raise": 10, "detail": 90, "fine": 1.5, "sheet": 0.75, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.75, 1.0, 1.75], [1.9, 1.0, 0.7]],
+                 "shocks": [[4, 0, 0, 20.5], [-6, -7, 3, 18], [6, 9, -2, 15.5], [-8, 6, 0, 15]], "layers": [[1.0, 0.04], [0.93, 0.06], [0.84, 0.08], [0.72, 0.1]]},
+    # Two joined shells: gas in the north is denser than in the south, where the star exploded at the edge of a bubble that Gamma Velorum blew, so the southern one
+    # reaches farther (Sushch et al. 2011; 18 and 23 pc). The small shells are bow shocks of debris that has run ahead. Outlines follow the eROSITA map; all depths are estimated.
+    "vela-supernova-remnant": {"field": 800, "center": [10, -25], "half": 330, "seed": 17, "raise": 18, "detail": 48, "fine": 1.1, "sheet": 0.7, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[0.12, 1.15, 1.2], [2.2, 0.5, 0.42]],
+                               "shocks": [[35, 0, 0, 212], [0, -35, 0, 240], [205, 148, -30, 42], [285, 72, 40, 34], [78, 228, 30, 40], [-105, 165, -20, 40], [-232, -228, 0, 44]], "layers": [[1.02, 0.05], [0.95, 0.07], [0.86, 0.09]]},
+    # An old shell that breaks up into filaments where it runs into molecular clouds; hotter gas fills it (Shelton et al. 2004). It follows the THOR radio map; all depths are
+    # estimated.
+    "w44": {"field": 56, "center": [0, 0], "half": 21.5, "seed": 21, "raise": 14, "detail": 56, "fine": 1.1, "sheet": 0.8, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.65, 0.95, 1.7], [2.1, 0.85, 0.6]],
+            "shocks": [[3, 1, 0, 11.5], [-4.5, -1.5, 0, 11], [7, 4, 0, 8.5], [0, -4, 0, 10]], "layers": [[1.02, 0.05], [0.94, 0.07], [0.84, 0.1], [0.68, 0.12]]},
+    # A shell that the jets of SS 433 have drawn out into two trunks. The axis of the jets lies almost in the plane of the sky (Blundell & Bowler 2004). It follows the
+    # LOFAR map; the folds are simulated.
+    "w50": {"field": 220, "size": 240, "center": [-2, 2], "half": 82, "seed": 14, "raise": 14, "detail": 90, "fine": 1.4, "sheet": 0.8, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.6, 1.0, 1.7], [1.9, 0.9, 0.9]],
+            "shocks": [[9, -1, 0, 28], [18, -4, 0, 25.5], [26, -7, 0, 21.5], [33, -10, 0, 17.5], [39, -12, 0, 14.5], [45, -14, 0, 12], [50, -16, 0, 10], [55, -18, 0, 8], [-3, 3, 0, 25], [-12, 7, 0, 21.5], [-20, 10, 0, 19], [-28, 14, 0, 17], [-35, 16, 0, 15.5], [-42, 18, 0, 14], [-49, 20, 0, 12], [-56, 21, 0, 9]],
+            "layers": [[1.0, 0.05], [0.93, 0.07], [0.83, 0.09], [0.72, 0.1]]},
+    # Not a blast wave: a cloud of fast particles that its pulsar blows, full of looped filaments (Slane et al. 2004). It follows the LOFAR map; all depths are estimated.
+    "3c-58": {"field": 14, "size": 240, "center": [0.4, 0], "half": 6.3, "seed": 31, "raise": 10, "detail": 70, "fine": 1.5, "sheet": 1.1, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[0.7, 1.0, 1.75], [1.8, 0.95, 0.9]],
+              "shocks": [[0.4, 0, 0, 2.1], [0.9, 2.4, 0, 1.55], [0.1, -2.4, 0, 1.6], [1.3, 3.9, 0, 0.95], [0, -3.9, 0, 0.9]], "layers": [[1.0, 0.1], [0.82, 0.14], [0.62, 0.18], [0.4, 0.2]]},
+    # A shell that has reached the wall of the hollow its star had blown, first in the southwest, where it shines brightest (Broersen et al. 2014). It follows the eROSITA
+    # map; all depths are estimated.
+    "rcw-86": {"field": 64, "center": [2, -1], "half": 29, "seed": 14, "raise": 12, "detail": 76, "fine": 1.4, "sheet": 0.75, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.6, 1.0, 1.75], [2.1, 0.75, 0.55]],
+               "shocks": [[3, 1, 0, 17.5], [0, -5.5, 0, 15.5], [2, 4, 0, 15], [-2, -2, 0, 14]], "layers": [[1.02, 0.03], [0.96, 0.045], [0.88, 0.06], [0.78, 0.08]]},
+    # A thin blast wave that shines only through its fast electrons, brighter in the northwest where it meets dense clouds (Fukui et al. 2012). It follows the eROSITA map;
+    # all depths are estimated.
+    "rx-j1713-3946": {"field": 88, "center": [0, 0], "half": 42, "seed": 31, "raise": 14, "detail": 44, "fine": 1.2, "sheet": 0.8, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[0.8, 0.95, 1.85], [1.4, 0.9, 1.6]],
+                      "shocks": [[3, 0, 0, 27], [-7, 2, 0, 23], [10, -5, 0, 21]], "layers": [[1.02, 0.04], [0.94, 0.06], [0.84, 0.08], [0.7, 0.1]]},
+    # Hundreds of straight threads of sulfur that fly out from the star, between 700 and 1300 km/s since 1181, around an empty middle (Cunningham et al. 2024). Slightly
+    # more lies on the far side. Each thread is simulated.
+    "pa-30": {"field": 4.6, "size": 240, "center": [0, 0], "half": 1.95, "seed": 21, "ragged": 0.05, "threads": 0, "back": 1, "raise": 4, "detail": 30, "contrast": 2.8, "swept": 0.05, "rays": [23, 50], "plain": True, "round": 1.6, "top": 99.998, "thin": 0.2,
+              "colors": [[2.3, 0.62, 0.3], [2.3, 0.62, 0.3], [2.3, 0.55, 0.25]], "bubbles": [[0, 0, 0.7, 1.5, 0, 0.05]], "stars": [[0, 0, None, 0.95, 0]]},
+    # Dust that the flash of 2002 lit two years later: where light by way of the dust took two years longer, 0.613 parsecs. The surface is exact, its folds are simulated.
+    "v838-monocerotis-light-echo": {"field": 3, "size": 240, "center": [0.1, 0], "half": 1.3, "depth": -0.55, "seed": 21, "ragged": 0.02, "threads": 0, "back": 1, "raise": 8, "detail": 64, "contrast": 1.2, "fine": 2, "round": 1.08, "top": 99.98, "thin": 0.35,
+                                    "colors": [[1.15, 0.95, 0.8], [1.6, 1.3, 1.05]], "bubbles": [], "stars": [[0, 0, None, 0.5, 0]], "scattered": [[0, 0, 2.5, 0]], "reach": 0.8, "echo": [0.3435, 0.05, 1.2]},
+    # Dust from the shock between the winds of two stars that circle each other: a cone 17.5 degrees wide to each side, wound up by 66 milliarcseconds a turn (Soulain et al.
+    # 2018), seen within 16 degrees of its pole. Its tilt, phase and clumps are illustrative.
+    "wr-104-pinwheel": {"field": 0.02, "size": 240, "center": [0, 0], "half": 0.0072, "seed": 21, "ragged": 0, "threads": 0, "back": 1, "raise": 1, "measured": True, "contrast": 0.7, "fine": 2.5, "round": 0.006, "top": 99.95, "thin": 0.4,
+                        "colors": [[12, 6.8, 3.4], [15, 11.5, 7.5]], "bubbles": [], "stars": [[0, 0, None, 0.5, 0]], "scattered": [[0, 0, 2.5, 0]], "reach": 0.0022, "spiral": [0.0011, 0.0055, 0.00022, 17.5, 9, 11, 60.4]},
+    # A thick shell without a sharp inner edge, twice as long as wide; its long axis leans 60 degrees from the line of sight, with the northeastern end behind (Goldman et
+    # al. 2004). The clumps are simulated.
+    "ngc-1360": {"field": 14, "center": [0, 0], "half": 5.2, "seed": 31, "ragged": 0.08, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 50, "contrast": 0.5, "fine": 1.6, "plain": True, "round": 4.2, "top": 99.98, "thin": 0.3, "hot": 3,
+                 "colors": [[0.3, 1.15, 1.25], [0.62, 1.02, 1.02], [1.45, 0.62, 0.62]], "bubbles": [], "husks": [[1.9, 0.95, 0.75, 60, -51.8, 1]], "stars": [[0, 0, None, 0.5, 0]]},
+    # The tip of a long dark cloud (Barnard 175) that BD+69 1231 lights on its near side in passing. It follows the photograph; all depths are estimated.
+    "vdb-152": {"field": 34, "center": [4, 4], "half": 13.5, "seed": 21, "ragged": 0.2, "bare": 0.12, "threads": 0, "back": 1, "raise": 9, "detail": 90, "plain": True, "contrast": 1.6, "fine": 1.6, "veil": 0.12, "round": 11, "top": 99.99,
+                "colors": [[1.15, 0.78, 0.5], [0.95, 1.12, 1.5]], "stars": [], "scattered": [[0, 0, 2.8, 0]], "reach": 2, "shade": 3, "thin": 1.1, "fray": [0.7, 6], "opaque": 1.1, "torn": 0.5, "bubbles": [[0, 0.5, 0.3, 2, 0, 0.7]],
+                "clouds": [[[0, 1, 1.4, 2], [2, 3.4, 2, 2.6], [5.7, 6.2, 2.5, 2.7], [9, 8.4, 3, 3]], [[1.2, 2.4, -0.2, 0.35], [0, 2.7, -0.1, 0.5], [-1.2, 2.2, 0, 0.3]], [[-1, 0.8, 0.8, 1.2], [-3, 1.4, 1, 0.9], [-4.6, 0.6, 1, 0.5]], [[9, 8.4, 3, 3], [12.5, 8.2, 3, 2.4]]]},
+    # A lit ridge at the edge of a dark cloud, with the cones and arms that gave the Ghost Nebula its name. It follows the photograph; all depths are estimated.
+    "vdb-141": {"field": 24, "center": [0.8, 1.6], "half": 10.5, "seed": 21, "ragged": 0.2, "bare": 0.06, "threads": 0, "back": 1, "raise": 9, "detail": 100, "contrast": 1.4, "fine": 1.6, "veil": 0.12, "round": 8.6, "top": 99.99,
+                "colors": [[1.15, 0.78, 0.42], [1.35, 1.2, 0.95]], "stars": [], "scattered": [[0, 0, 2.8, 0]], "reach": 1.6, "shade": 3, "thin": 1.1, "fray": [0.6, 7], "opaque": 1.1, "torn": 0.5, "bubbles": [[0.8, 0.4, 0.3, 2.6, 0, 0.8]],
+                "clouds": [[[1.2, -0.2, 1, 1.3], [0.9, 2, 1.4, 1.6], [0, 4.4, 1.6, 1.7], [-2.4, 6.2, 1.6, 1.4]], [[3.6, 1.6, 2, 2.2], [1.6, 3.4, 2, 2.2]], [[0.4, -0.4, 0.4, 0.7], [-1, -0.7, 0.2, 0.6], [-2.2, -1.2, 0.2, 0.5]], [[-0.8, -1.2, -0.3, 0.25], [-1, -0.4, -0.3, 0.3]], [[1.6, -0.9, 0.8, 0.6], [3, -1.7, 0.7, 0.4], [3.9, -2, 0.6, 0.35], [3.3, -3.6, 0.6, 0.35], [2.8, -4.4, 0.6, 0.2]]]},
+    # An old shell that runs into the gas between the stars: a sharp bright rim ahead, and oxygen glowing only near the star. It follows the red and blue plates; its depth
+    # is estimated.
+    "abell-31": {"field": 34, "center": [-0.2, 0], "half": 11.5, "seed": 21, "ragged": 0.07, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 70, "contrast": 1.3, "fine": 1.7, "round": 9.2, "top": 99.98, "thin": 0.3, "hot": 3.4,
+                 "colors": [[0.35, 1.15, 1.2], [1.9, 0.62, 0.6], [2.2, 0.4, 0.42]], "bubbles": [[-0.2, -0.2, 5, 7.2, 0, 0]], "husks": [[7, 7, 0.05, 0, 0, 2.2, -0.2, -0.2, 0], [3, 3.2, 0.5, 0, 0, 0.7, 0.4, 0.4, 0]], "stars": [[0, 0, None, 0.6, 0]]},
+    # A thin round shell with a few denser patches. It follows the red and blue plates; its depth is estimated.
+    "abell-7": {"field": 28, "center": [0.2, 0], "half": 10, "seed": 31, "ragged": 0.07, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 44, "contrast": 1.2, "fine": 1.7, "round": 8, "top": 99.98, "thin": 0.3, "hot": 4,
+                "colors": [[0.4, 1.1, 1.15], [1.6, 0.8, 0.8], [2.1, 0.5, 0.5]], "bubbles": [[0.2, 0, 4.2, 6.5, 0, 0]], "husks": [[6.3, 6.3, 0.06, 0, 0, 1.1, 0.2, 0, 0]], "stars": [[0, 0, None, 0.6, 0]]},
+    # The nearest planetary nebula, slowed down by the gas between the stars, whose magnetic field combs it into stripes (Ransom et al. 2008). It follows the red plates; its
+    # depth is estimated.
+    "sh-2-216": {"field": 210, "center": [-10, -5], "half": 82, "seed": 21, "ragged": 0.07, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 60, "contrast": 1.3, "fine": 1.6, "plain": True, "round": 66, "top": 99.98, "thin": 0.3, "hot": 24,
+                 "colors": [[1.3, 0.85, 0.85], [2.0, 0.55, 0.55], [2.25, 0.4, 0.42]], "streaks": [0.91, -0.42, 0.4], "bubbles": [[-10, -5, 36, 53, 0, 0]], "husks": [[52, 52, 0.05, 0, 0, 1.4, -10, -5, 0]], "stars": [[0, 0, None, 0.6, 0]]},
+    # A wide shell of oxygen, open on one side, around a bar and a bowl of hydrogen. They follow the photograph; all depths are estimated.
+    "mwp-1": {"field": 22, "center": [0, 0.3], "half": 10, "seed": 31, "ragged": 0.09, "bare": 0.1, "threads": 0, "back": 0.01, "veil": 0.01, "raise": 4, "detail": 80, "contrast": 1.2, "fine": 1.7, "round": 8, "top": 99.98, "thin": 0.3, "hot": 4.4,
+              "colors": [[1.25, 1.05, 0.95], [1.25, 1.05, 0.95], [1.25, 1.05, 0.95]], "bubbles": [[-0.8, -0.3, 5.2, 7.2, 62, 0]], "husks": [[2.5, 2.5, 0.3, 0, 0, 1.8, -1.3, -0.4, 0], [3.4, 1.5, 0.55, 90, 20, 1.5, 1.6, 0.8, 0]], "stars": [[0, 0, None, 0.6, 0]]},
+    # A round nebula that has met thin gas in its way, which sweeps its hydrogen into a wide tail (Wareing 2010). It follows the photograph; all depths are estimated.
+    "sh-2-68": {"field": 22, "center": [0, 3], "half": 9, "seed": 21, "ragged": 0.12, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 80, "contrast": 1.4, "fine": 1.6, "round": 7.4, "top": 99.98, "thin": 0.3, "hot": 2.4, "streaks": [-0.2, 0.98, 0.45],
+                "colors": [[0.3, 0.95, 1.5], [1.9, 0.9, 0.35], [2.0, 0.8, 0.25]], "bubbles": [[0, 0, 1.4, 3.1, 0, 0]], "husks": [[4.2, 2.9, 0.6, 90, 95, 0.8, -0.3, 5, 0], [2.9, 2.7, 0.12, 90, 90, 1.2, 0, 0, 0]], "stars": [[0, 0, None, 0.6, 0]]},
+    # Dust that V901 Orionis lights at the edge of the Orion B cloud, combed into streaks. It follows the plates; all depths are estimated.
+    "ic-432": {"field": 30, "center": [-0.8, 1.6], "half": 9.5, "seed": 21, "ragged": 0.26, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 80, "contrast": 1.7, "fine": 1.5, "plain": True, "flat": 0.8, "veil": 0.12, "round": 7.6, "top": 99.99,
+               "colors": [[0.28, 0.62, 1.4], [0.68, 1.02, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, 0]], "reach": 2.2, "shade": 3, "thin": 1, "streaks": [-0.92, 0.39, 0.4],
+               "bubbles": [[-1, 1.6, 0.3, 5, 0, 1.2], [0, 0, 0.5, 2.6, 55, 0]]},
+    # Dust around HD 38087 in the Orion B cloud. It follows the plates; all depths are estimated.
+    "ic-435": {"field": 20, "center": [-0.3, 0], "half": 6.6, "seed": 12, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 6, "detail": 80, "contrast": 2, "fine": 1.5, "plain": True, "flat": 0.8, "veil": 0.12, "round": 5.3, "top": 99.99,
+               "colors": [[0.28, 0.62, 1.4], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, 0]], "reach": 1.4, "shade": 1.2, "thin": 1, "streaks": [0.25, 0.97, 0.6],
+               "bubbles": [[-0.4, 0, 0.3, 4.2, 0, 1], [0, 0, 0.4, 1.9, 55, 0]]},
+    # A small cloud with a wing of dust in the light of HD 37140. It follows the photograph; all depths are estimated.
+    "ic-426": {"field": 24, "center": [0.3, 1.6], "half": 7.5, "seed": 21, "ragged": 0.2, "bare": 0.2, "threads": 0, "back": 1, "raise": 7, "detail": 100, "contrast": 1.5, "fine": 1.6, "flat": 0.85, "veil": 0.12, "round": 6, "top": 99.99,
+               "colors": [[0.45, 0.62, 1.2], [1.0, 1.05, 1.25]], "stars": [], "scattered": [[0, 0, 2.7, -0.6]], "reach": 1.8, "shade": 3, "thin": 1.1, "fray": [0.6, 7], "opaque": 0.9, "torn": 0.5,
+               "bubbles": [[0.7, 0.7, 0.3, 2.7, 0, 0.9]], "clouds": [[[-1.9, 0.3, 0.4, 0.5], [-0.8, 0.5, 0.6, 1.2], [0.8, 0.8, 0.8, 1.7], [2.2, 1.2, 0.8, 1]], [[1.4, 2.4, 0.8, 0.7], [1.2, 4, 1, 0.7], [0, 5.4, 1.2, 0.45], [-0.8, 6, 1.2, 0.25]]]},
     # Gas around Sigma Scorpii, whose light meets a dusty wall in the north: its lit edge and the dust before it follow the photograph and the WISE map.
     # The hollows and all depths are estimated.
     "sh-2-9": {"field": 150, "center": [-4, -8], "half": 70, "seed": 21, "ragged": 0.3, "threads": 0.6, "dull": 0.85, "back": 0.9, "raise": 5, "veil": 0.1, "thin": 0.6,
@@ -455,7 +833,10 @@ def simulate(settings):
         squeeze = (np.maximum(np.sqrt(a * a + b * b + c * c), 1) / half) ** (settings["swept"] - 1)
         return smooth(grid, *((part * squeeze / half + 1) * n / 2 - 0.5 for part in (a, b, c)))
 
-    if "swept" in settings:
+    if "rays" in settings:
+        # Sparse threads that point straight at the star: structure between two wave numbers only.
+        turbulence = swept(field(0, *settings["rays"]))
+    elif "swept" in settings:
         turbulence = swept(turbulence)
     else:
         turbulence = placed(turbulence)
@@ -515,26 +896,67 @@ def simulate(settings):
         firm = np.maximum(firm, smoothstep(0.2, 0.8, wall) * (1 - smoothstep(0.62 * outer + 0.3 * inner, 0.92 * outer + 0.08 * inner, ragged)))
         hollow = hollow * (0.02 + 0.98 * np.maximum(wall, 1 - smoothstep(0.9, 1.0, body) * (ragged < 1.15 * inner)))
         outline = np.maximum(outline, 1 - smoothstep(0.95 * outer, 1.45 * outer, frayed))
-    def leaning(tilt, turned):
-        """Offsets along an axis through the first star, which leans from the line of sight toward one side, and away from it."""
+    def leaning(tilt, turned, *place):
+        """Offsets along an axis through the first star or a place, which leans from the line of sight toward one side, and away from it."""
         lean, side = np.radians(tilt), np.radians(turned)
-        a, b, c = local(*settings["stars"][0][:2])
+        a, b, c = local(*(place or settings["stars"][0][:2]))
+        if "oval" in settings:
+            stretch, toward = settings["oval"][0], np.radians(settings["oval"][1])
+            longer = (b * np.cos(toward) - c * np.sin(toward)) * (1 / stretch - 1)
+            b, c = b + longer * np.cos(toward), c - longer * np.sin(toward)
         up = a * np.cos(lean) + b * np.sin(lean) * np.cos(side) - c * np.sin(lean) * np.sin(side)
-        return up, np.sqrt(np.maximum(a * a + b * b + c * c - up * up, 0)) * (1 + settings["ragged"] * np.tanh(broad / 1.3) + 0.05 * turbulence)
+        return up, np.sqrt(np.maximum(a * a + b * b + c * c - up * up, 0)) * (1 + settings["ragged"] * np.tanh(broad / 1.3) + settings.get("rough", 0.05) * turbulence)
 
-    for polar, equatorial, thickness, tilt, turned, weight in settings.get("husks", []):
-        up, outward = leaning(tilt, turned)
+    for polar, equatorial, thickness, tilt, turned, weight, *place in settings.get("husks", []):
+        up, outward = leaning(tilt, turned, *place)
         husk = np.sqrt((up / polar) ** 2 + (outward / equatorial) ** 2) * (1 + 0.012 * turbulence)
         shell = np.maximum(shell, weight * np.exp(-((husk - 1) / thickness) ** 2))
         outline = np.maximum(outline, 1 - smoothstep(1, 1 + 3 * thickness, husk))
-    for radius, width, height, tilt, turned, weight, *flaring in settings.get("rings", []):
-        # A thick ring, or a filled disk for radius 0, around the first star.
-        up, outward = leaning(tilt, turned)
-        if flaring:
-            height = height * (0.25 + 0.75 * (outward / radius) ** flaring[0])
+    for polar, equatorial, narrow, last, thickness, tilt, turned, weight, *place in settings.get("lobes", []):
+        up, outward = leaning(tilt, turned, *place)
+        away, latitude = np.hypot(up, outward), np.arctan2(np.abs(up), outward)
+        reach = equatorial + (polar - equatorial) * np.sin(latitude) ** narrow
+        slope = (polar - equatorial) * narrow * np.sin(latitude) ** (narrow - 1) * np.cos(latitude)
+        if "profile" in settings:
+            known, share = np.array(settings["profile"]).T
+            reach = polar * np.interp(np.degrees(latitude), known, share)
+            slope = polar * np.interp(np.degrees(latitude), known, np.gradient(share, np.radians(known)))
+        slope = slope / np.maximum(away, 0.02 * polar)
+        gap = (away * (1 + 0.02 * turbulence) - reach) / np.sqrt(1 + slope ** 2)
+        if last < 0:
+            gap = np.where(up < 0, 9 * polar, gap)
+        end = 1 - smoothstep(abs(last) - 4, abs(last) + 4, np.degrees(latitude) * (1 + 0.05 * turbulence))
+        # The wind has swept them empty.
+        shell = np.maximum(shell * (0.06 + 0.94 * smoothstep(-thickness, 0, gap)), weight * end * np.exp(-(gap / thickness) ** 2))
+        outline = np.maximum(outline, end * (1 - smoothstep(0, 3 * thickness, gap)))
+    for radius, width, height, tilt, turned, weight, *more in settings.get("rings", []):
+        # A thick ring, or a filled disk for radius 0, around the first star or a place.
+        up, outward = leaning(tilt, turned, *more[1:])
+        if more and more[0]:
+            height = height * (0.25 + 0.75 * (outward / radius) ** more[0])
         ring = weight * np.exp(-((outward - radius) / width) ** 2 - np.abs(up * (1 + 0.12 * turbulence) / height) ** 3)
         shell = np.maximum(shell, ring)
         outline = np.maximum(outline, np.minimum(1, 6 * ring))
+    if "echo" in settings:
+        # The dust that a flash lights at one moment: the way from the star and on to us is equally much longer everywhere, a paraboloid open toward us.
+        delay, thickness, weight = settings["echo"]
+        a, b, c = local(*settings["stars"][0][:2])
+        away = np.sqrt(a * a + b * b + c * c)
+        gap = (away + a - delay * (1 + 0.02 * turbulence)) / np.sqrt(np.maximum(2 * (1 + a / np.maximum(away, 1e-3)), 0.02))
+        lit = weight * np.exp(-(gap / thickness) ** 2)
+        shell, outline = np.maximum(shell, lit), np.maximum(outline, np.minimum(1, 3 * lit))
+    if "spiral" in settings:
+        # Dust forms on the cone where two winds meet and flies straight out while the stars turn: at each distance it lies at one angle from where the cone pointed.
+        step, last, start, opening, wide, tilt, turned = settings["spiral"]
+        a, b, c = local(*settings["stars"][0][:2])
+        lean = np.radians(tilt)
+        b, a = b * np.cos(lean) + a * np.sin(lean), a * np.cos(lean) - b * np.sin(lean)
+        away = np.maximum(np.sqrt(a * a + b * b + c * c), 1e-6)
+        pointed = np.radians(turned) + 2 * np.pi * away / step
+        apart = np.degrees(np.arccos(np.clip((b * np.cos(pointed) - c * np.sin(pointed)) / away, -1, 1))) * (1 + 0.05 * turbulence)
+        lit = np.exp(-((apart - opening) / wide) ** 2) + 0.12 * smoothstep(opening, 0.8 * opening, apart)
+        lit = lit * smoothstep(0.7 * start, 1.3 * start, away) * smoothstep(1.06 * last, 0.88 * last, away * (1 + 0.04 * turbulence))
+        shell, outline = np.maximum(shell, lit), np.maximum(outline, np.minimum(1, 3 * lit))
     shell = shell * hollow
     streaming = 0
     if "wall" in settings:
@@ -749,6 +1171,9 @@ def steered(directory, name):
     settings = NEBULAE[name]
     light, dust, fade = simulate(settings)
     size = settings.get("size", SIZE)
+    if settings.get("measured"):
+        # No photograph with free terms: its measured shape stands for itself.
+        return light * fade[..., None], dust
     step = widths(settings)
     wanted = photographed(directory, name)
     clear = np.exp(-np.cumsum(dust * step, axis=0)[..., None] * DUST_COLOR)
@@ -774,27 +1199,89 @@ def photographed(directory, name):
     return -np.log(1 - np.clip(crop(directory / f"{name}.trace.png", NEBULAE[name]), 0, 0.97))
 
 
+def unpacked(path, size):
+    """The cells of a picture of slices."""
+    image = np.asarray(Image.open(path).convert("RGB"))
+    return image.reshape(size // COLUMNS, size, COLUMNS, size, 3).transpose(0, 2, 1, 3, 4).reshape(size, size, size, 3)
+
+
+def coarsened(volume, coarser):
+    """Means of the square roots, as the GPU makes its coarser levels."""
+    size = len(volume) // coarser
+    return np.round(volume.reshape(size, coarser, size, coarser, size, coarser, 3).mean(axis=(1, 3, 5), dtype=np.float32)).astype(np.uint8)
+
+
+def halve(path, cells):
+    """Half as many cells along each side, about a sixth of the bytes, for small views and the first look at a selected nebula."""
+    for kind, volume in cells.items():
+        Image.fromarray(slices(coarsened(volume, 2))).save(path.with_suffix(f".half-{kind}.webp"), quality=QUALITY[kind], method=6)
+
+
+def pack():
+    """Notes the box that holds each nebula's gas, halves its cells, and gathers all nebulae in one coarse volume."""
+    paths = sorted(OUTPUT.glob("*.json"))
+    rows = -(-len(paths) // FAR_COLUMNS)
+    far = {kind: np.zeros((FAR_CELLS, rows * FAR_CELLS, FAR_COLUMNS * FAR_CELLS, 3), np.uint8) for kind in ("gas", "smoke")}
+    far_warm = np.zeros((rows * FAR_CELLS, FAR_COLUMNS * FAR_CELLS, 3), np.uint8)
+
+    def place(index, path):
+        file = json.loads(path.read_text())
+        gas = file["gas"]
+        size, coarser = gas["size"], gas["size"] // FAR_CELLS
+        cells = {kind: unpacked(path.with_suffix(f".{kind}.webp"), size) for kind in far}
+        seen = np.zeros((size,) * 3, bool)
+        for kind, top, faintest in zip(cells, (gas["light"], gas["dust"]), FAINTEST):
+            seen |= top * (cells[kind].max(axis=-1) / 255) ** 2 * 2 / size > faintest
+        gas["box"] = []
+        for axis in range(3):
+            along = np.flatnonzero(seen.any(axis=tuple({0, 1, 2} - {axis})))
+            # Two clear cells around it, on whole cells of the coarser levels.
+            gas["box"].append([max(0, int(along[0]) - 2) // 4 * 4, min(size, -(-(int(along[-1]) + 3) // 4) * 4)])
+        path.write_text(json.dumps(file, ensure_ascii=False) + "\n")
+        halve(path, cells)
+        row, column = (FAR_CELLS * place for place in divmod(index, FAR_COLUMNS))
+        tile = np.s_[row:row + FAR_CELLS, column:column + FAR_CELLS]
+        for kind, volume in cells.items():
+            far[kind][(slice(None), *tile)] = coarsened(volume, coarser)
+        far_warm[tile] = np.asarray(Image.open(path.with_suffix(".warm.webp")).convert("RGB").resize((FAR_CELLS,) * 2, Image.BOX))
+    # Each nebula fills its own tile. Reading pictures and numpy release the interpreter lock.
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(place, range(len(paths)), paths))
+    FAR.mkdir(exist_ok=True)
+    for kind, volume in far.items():
+        depth, height, width, _ = volume.shape
+        tiles = volume.reshape(-1, COLUMNS, height, width, 3).transpose(0, 2, 1, 3, 4).reshape(-1, COLUMNS * width, 3)
+        Image.fromarray(tiles).save(FAR / f"{kind}.webp", quality=80, method=6)
+    Image.fromarray(far_warm).save(FAR / "warm.webp", quality=85, method=6)
+    (FAR / "far.json").write_text(json.dumps({"cells": FAR_CELLS, "columns": FAR_COLUMNS, "ids": [path.stem for path in paths]}) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("directory", type=Path)
+    parser.add_argument("directory", type=Path, nargs="?")
+    parser.add_argument("--pack", action="store_true", help="Only pack the volumes that exist")
     parser.add_argument("--only", help="Comma-separated nebula ids")
     args = parser.parse_args()
-    for name in args.only.split(",") if args.only else NEBULAE:
+    if not args.pack and not args.directory:
+        parser.error("needs the image directory")
+    for name in [] if args.pack else args.only.split(",") if args.only else NEBULAE:
         settings = NEBULAE[name]
         light, dust = steered(args.directory, name)
         tops = [float(np.percentile(light.max(axis=-1), settings.get("top", 99.95))), float(np.percentile(dust, settings.get("densest", 99.95)))]
         # Square roots spend the pictures' levels on the faint gas.
         encode = lambda volume, top: np.round(255 * np.sqrt(np.clip(volume / top, 0, 1))).astype(np.uint8)
-        Image.fromarray(slices(encode(light, tops[0]))).save(OUTPUT / f"{name}.gas.webp", quality=80, method=6)
-        Image.fromarray(slices(encode(dust, tops[1]))[..., 0]).convert("RGB").save(OUTPUT / f"{name}.smoke.webp", quality=65, method=6)
+        Image.fromarray(slices(encode(light, tops[0]))).save(OUTPUT / f"{name}.gas.webp", quality=QUALITY["gas"], method=6)
+        Image.fromarray(slices(encode(dust, tops[1]))[..., 0]).convert("RGB").save(OUTPUT / f"{name}.smoke.webp", quality=QUALITY["smoke"], method=6)
         # What scales the dust's glow to the measured warm dust, line of sight by line of sight.
-        warm = crop(args.directory / f"{name}.warm.png", settings)[..., :1] ** 2
+        # Without a map the dust glows evenly.
+        warm = np.full((len(light), len(light), 1), 0.25, np.float32) if settings.get("measured") else crop(args.directory / f"{name}.warm.png", settings)[..., :1] ** 2
         steer = np.clip(blur(warm, 1) / (blur(even((dust * widths(settings)).sum(axis=0)[..., None], settings), 1) + 0.05), 0, 4) / 4
         Image.fromarray(np.repeat(np.round(255 * np.sqrt(steer)).astype(np.uint8)[::-1], 3, axis=2)).save(OUTPUT / f"{name}.warm.webp", quality=85, method=6)
         path = OUTPUT / f"{name}.json"
         north, east = settings["center"]
         gas = {"size": len(light), "half": settings["half"], "north": north, "east": east, **{key: settings[key] for key in ("depth", "steps", "focus") if key in settings}, "light": round(tops[0], 3), "dust": round(tops[1], 3)}
         path.write_text(json.dumps({**json.loads(path.read_text()), "gas": gas}, ensure_ascii=False) + "\n")
+    pack()
 
 
 if __name__ == "__main__":
