@@ -367,7 +367,7 @@ const fullScreen = `
     `
 
 export function atHalfResolution(disk: ReturnType<typeof createGalaxyDisk>): OffscreenGalaxy {
-  const target = halfResolutionTarget(1, 0.6, 1.5 * MOST_PIXELS)
+  const target = halfResolutionTarget(1, 0.5, MOST_PIXELS)
   // The marched light has no fine detail, so far fewer pixels carry it. The contents are drawn over it.
   const light = halfResolutionTarget(1, 0.25, MOST_PIXELS / 4)
   const lightScene = new Scene().add(disk.mesh)

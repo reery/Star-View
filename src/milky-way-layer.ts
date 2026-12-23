@@ -11,9 +11,6 @@ import farInfraredPanoramaUrl from './assets/wavelength/far-infrared.avif'
 import radioPanoramaUrl from './assets/wavelength/radio.avif'
 import { wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
-/** Basic draws the Galaxy as soft puffs of light and dust; Detailed marches its glow, clouds and lights. */
-export type MilkyWayStyle = 'basic' | 'detailed'
-
 export interface MilkyWayLayer {
   /** The sky panorama near the Sun and, beyond, the model of the Galaxy and its neighbors. */
   group: Group
@@ -23,7 +20,6 @@ export interface MilkyWayLayer {
   setBand(band: WavelengthBandId): void
   /** Realistic stars remove the panorama's own star peaks, which blur into blobs when magnified. */
   setStarStyle(style: StarStyle): void
-  setStyle(style: MilkyWayStyle): void
   /** Crossfades from the Sun's sky panorama to the galaxy models as the camera leaves the Sun. */
   setSunDistance(distancePc: number): void
   /** Sorts the galaxy models and picks their detail for the coming frame. */
@@ -47,10 +43,6 @@ const PANORAMA_INTENSITY = 0.12
 // The panorama is the real sky, but only as seen from the Sun. Between these distances it gives way to the model
 // of the Galaxy and to the other galaxies, which it already shows, so none is ever drawn twice.
 const PANORAMA_FADE_PC = [300, 2_500].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
-// The Basic model is coarser: the photograph stays longer, and the model builds up farther out.
-const BASIC_PANORAMA_FADE_PC = [2_000, 15_000].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
-// Each version of the Milky Way is its own chunk, fetched only when chosen.
-const MILKY_WAY_VERSIONS = { basic: () => import('./milky-way-basic'), detailed: () => import('./milky-way') }
 /** The Galaxy model takes a moment to build. Start before it is needed. */
 const GALAXY_LOAD_PC = PANORAMA_FADE_PC[0] / 2
 export const GALAXY_FADE_PC = [3_000, 40_000].map((ly) => ly / LIGHT_YEARS_PER_PARSEC) as [number, number]
@@ -288,7 +280,6 @@ export function createMilkyWayLayer(
   let sunDistance = 0
   let gain = 1
   let panoramaFailed = false
-  let style: MilkyWayStyle = 'detailed'
   let galaxy: GalaxyLayer | null = null
   let galaxyRequested = false
   // Whether a galaxy in view needs its model near the Sun, checked until the models are built.
@@ -321,24 +312,17 @@ export function createMilkyWayLayer(
   function updateGalaxy(): void {
     // Some bands have no survey of the sky. The model stands in for those, and for a photograph that failed to load.
     const hasPanorama = band === 'visible' ? !panoramaFailed : band in BAND_PANORAMAS
-    const share = hasPanorama ? distanceFade(sunDistance, style === 'basic' ? BASIC_PANORAMA_FADE_PC : PANORAMA_FADE_PC) : 1
+    const share = hasPanorama ? distanceFade(sunDistance, PANORAMA_FADE_PC) : 1
     uniforms.distanceOpacity.value = 1 - share
     uniforms.intensity.value = PANORAMA_INTENSITY * gain
     updateMeshVisibility()
     const opacity = visible ? share * gain : 0
-    const home = style === 'basic' && visible ? distanceFade(sunDistance, GALAXY_FADE_PC) * gain : opacity
     // Models the panorama cannot resolve keep their brightness under magnification: they have no stars to swell.
-    if (galaxy) galaxy.setOpacity(home, opacity, visible ? (1 - share) * exposure ** 0.25 : 0)
+    if (galaxy) galaxy.setOpacity(opacity, visible ? (1 - share) * exposure ** 0.25 : 0)
     else if (visible && (share > 0 || sunDistance > GALAXY_LOAD_PC || resolvable) && !galaxyRequested) {
       galaxyRequested = true
-      const requested = style
-      Promise.all([import('./galaxy-layer'), MILKY_WAY_VERSIONS[requested]()]).then(([{ createGalaxyLayer }, { createMilkyWay }]) => {
+      Promise.all([import('./galaxy-layer'), import('./milky-way')]).then(([{ createGalaxyLayer }, { createMilkyWay }]) => {
         if (disposed) return
-        if (requested !== style) {
-          galaxyRequested = false
-          updateGalaxy()
-          return
-        }
         galaxy = createGalaxyLayer(colorMode, galaxies, createMilkyWay(colorMode, galaxies), onGalaxyLoad)
         galaxy.setViewportHeight(viewportHeight, pixelRatio)
         galaxy.setBand(band)
@@ -428,18 +412,6 @@ export function createMilkyWayLayer(
     },
     setStarStyle(next) {
       uniforms.peakSuppression.value = next === 'exaggerated' ? 0.25 : 1
-    },
-    setStyle(next) {
-      if (next === style) return
-      style = next
-      // Built again on next need, like the first time. A version still loading is set aside for the new one.
-      if (galaxy) {
-        group.remove(galaxy.group)
-        galaxy.dispose()
-        galaxy = null
-        galaxyRequested = false
-      }
-      updateGalaxy()
     },
     setSunDistance(distance) {
       sunDistance = distance

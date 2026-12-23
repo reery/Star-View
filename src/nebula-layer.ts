@@ -1,7 +1,7 @@
 import {
   AddEquation, Color, CustomBlending, Data3DTexture, DataTexture, Float32BufferAttribute, Frustum, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry,
   LinearFilter, Matrix4, Mesh, MinEquation, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, RedFormat, RepeatWrapping, Scene,
-  ShaderMaterial, Sphere, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, ZeroFactor,
+  ShaderMaterial, Sphere, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget,
   type Camera, type Texture, type WebGLRenderer,
 } from 'three'
 import type { StarColorMode } from './astronomy'
@@ -320,8 +320,6 @@ export interface NebulaLayer {
 }
 
 interface PuffLayerOptions {
-  /** Dim what lies behind instead of emitting light; the puff color is the absorbed fraction. */
-  absorb?: boolean
   maxScreenFraction?: number
   /**
    * Render emitting puffs at half resolution, a quarter of the fill cost, and composite them
@@ -513,7 +511,7 @@ export function puffInstances(capacity: number | PuffInstances, grow = false) {
 export function createPuffLayer(
   sources: readonly PuffSource[],
   mode: StarColorMode,
-  { absorb = false, maxScreenFraction = NEBULA_MAX_SCREEN_FRACTION, halfResolution = false, frames, keeper: createKeeper }: PuffLayerOptions = {},
+  { maxScreenFraction = NEBULA_MAX_SCREEN_FRACTION, halfResolution = false, frames, keeper: createKeeper }: PuffLayerOptions = {},
 ): NebulaLayer {
   const simulated = (source: PuffSource) => !!frames && !!source.volume
   const gas = puffInstances(sources.reduce((sum, source) => sum + (simulated(source) ? source.cluster?.count ?? 0 : source.count), 0), true)
@@ -714,12 +712,11 @@ export function createPuffLayer(
     transparent: true,
     // Screen compositing gives overlapping emission a gentle highlight rolloff
     // instead of clipping large areas to white and overwhelming stellar marks.
-    // Absorbing puffs instead multiply what lies behind by one minus their color.
     // Half-resolution targets keep the nearest puff depth in alpha instead of coverage.
     blending: CustomBlending,
-    blendSrc: absorb ? ZeroFactor : OneFactor,
+    blendSrc: OneFactor,
     blendDst: OneMinusSrcColorFactor,
-    blendSrcAlpha: absorb ? ZeroFactor : OneFactor,
+    blendSrcAlpha: OneFactor,
     blendDstAlpha: OneMinusSrcAlphaFactor,
     blendEquationAlpha: halfResolution ? MinEquation : AddEquation,
     premultipliedAlpha: true,
@@ -839,10 +836,9 @@ export function createPuffLayer(
         dirty = true
       }
       // The gas widens with depth, up to half again as wide as its cube.
-      const shown = pixels > 2 && frustum.intersectsSphere(bounds.set(center, 1.8 * volume.half))
+      const shown = volume.setPixels(pixels, fraction < 1 ? 0.4 : MAP_STEPS) && frustum.intersectsSphere(bounds.set(center, 1.8 * volume.half))
       if (shown || volume.id === selected) seen.push({ volume, pixels })
       if (!shown) continue
-      volume.setPixels(pixels, fraction < 1 ? 0.4 : MAP_STEPS)
       if (volume.ready()) hasDetail = volume.mesh.visible = true
     }
     if (renderer) keeper?.update(renderer, seen, fraction < 1, selected)
@@ -941,7 +937,7 @@ export function createPuffLayer(
       for (const { volume } of resolved.values()) volume.setBand(next)
       // A band shape may change puff sizes, which set each source's detail.
       puffRadii.fill(0)
-      uniforms.bandMix.value = next === 'visible' || absorb ? 0 : 1
+      uniforms.bandMix.value = next === 'visible' ? 0 : 1
       wavelengthBandColor(next, 0, uniforms.bandShort.value)
       wavelengthBandColor(next, 1, uniforms.bandLong.value)
       dirty = true

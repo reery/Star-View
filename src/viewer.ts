@@ -12,7 +12,7 @@ import { clamp } from './math'
 import type { ScenePass } from './scene-shader'
 import { createSceneCrossfade } from './scene-crossfade'
 import { updateCameraNearPlane } from './camera-depth'
-import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GALAXY_LABEL_PRIORITY_PC, type MilkyWayStyle } from './milky-way-layer'
+import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GALAXY_LABEL_PRIORITY_PC } from './milky-way-layer'
 import { createRenderStats, type RenderSetup, type RenderStats } from './render-stats'
 import { createEarthOrbitLayer } from './earth-orbit-layer'
 import { createOortCloudLayer, OORT_CLOUD_RADIUS_PC } from './oort-cloud-layer'
@@ -27,7 +27,7 @@ import type { SkyHours } from './constellation-visibility'
 import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, isDimStar, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode, type VisibilityTier } from './astronomy'
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
-import { centeredForegroundLabelBounds, pathClearsLabel, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
+import { centeredForegroundLabelBounds, pathClearsLabel, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type ViewportRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
 import { nebulaBasis } from './nebula-layer'
 import { createMolecularCloudLayer } from './molecular-cloud-layer'
 import { createBubbleLayer } from './bubble-layer'
@@ -128,7 +128,6 @@ export interface StarViewer {
   setMotionArrowsVisible(visible: boolean): void
   setEarthOrbitDate(date: Date | null): void
   setMilkyWayVisible(visible: boolean): void
-  setMilkyWayStyle(style: MilkyWayStyle): void
   setOortCloudVisible(visible: boolean): void
   setVisibilityCone(view: VisibilityConeView | null): void
   /** Draws a light front and tints the stars by whether it has reached them; null removes both. */
@@ -263,7 +262,6 @@ interface ViewerOptions {
   wavelengthBoost?: boolean
   earthOrbitDate?: Date | null
   milkyWayVisible?: boolean
-  milkyWayStyle?: MilkyWayStyle
   oortCloudVisible?: boolean
   visibilityCone?: VisibilityConeView | null
   /** Draws the nebulae among the stars; loaded only with them. Without it they stay invisible, so every caller has to decide. */
@@ -535,7 +533,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     programsStale = true
     requestRender()
   }, galaxyIndices.map((index) => stars[index]!))
-  milkyWay.setStyle(options.milkyWayStyle ?? 'detailed')
   scene.add(milkyWay.group)
 
   const starViewDistance = { value: camera.position.distanceTo(controls.target) }
@@ -1241,7 +1238,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const clipTangent = new Vector4()
   const viewPoint = new Vector4()
   const viewVelocity = new Vector4()
-  let projectionViewport: DOMRect | null = null
+  let projectionViewport: ViewportRect | null = null
   let projectionDirty = true
   let viewportDirty = true
 
@@ -2169,7 +2166,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   /** Callers outside the frame must update the camera's matrices first; the frame already has. */
   function refreshProjectionCache(): void {
     if (viewportDirty || !projectionViewport) {
-      projectionViewport = canvas.getBoundingClientRect()
+      // A plain copy: each read of a DOMRect calls into the browser, and every object reads several.
+      const { left, top, right, bottom, width, height } = canvas.getBoundingClientRect()
+      projectionViewport = { left, top, right, bottom, width, height }
       viewportDirty = false
     }
     const viewport = projectionViewport
@@ -3089,7 +3088,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   // While a cluster looks small, it wins over its members: its notable members, whose own distances can be poor, and
   // the stars within its tidal radius. A pointer right on a member's drawn core, at least a quarter and at most half
   // the pick radius, still picks the star. Once its half-member radius spans a tenth of the view, the stars win again.
-  function clusterAroundPick(id: string, event: PointerPosition, viewport: DOMRect, radius: number): string | null {
+  function clusterAroundPick(id: string, event: PointerPosition, viewport: ViewportRect, radius: number): string | null {
     const index = starsById.get(id)!.index
     if (isCluster[index]) return null
     const star = projections[index]!
@@ -3125,7 +3124,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     return null
   }
-  function pickExtendedVolume(event: PointerPosition, viewport: DOMRect): string | null {
+  function pickExtendedVolume(event: PointerPosition, viewport: ViewportRect): string | null {
     let picked: string | null = null
     let nearestDepth = Infinity
     const projectionScale = pixelsPerUnitAtUnitDepth(viewport.height)
@@ -3835,10 +3834,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       applyOrbitLimit()
       // Galaxies themselves show and hide with their visuals.
       if (galaxyIndices.length > 0) updatePresentation()
-      requestRender()
-    },
-    setMilkyWayStyle(style) {
-      milkyWay.setStyle(style)
       requestRender()
     },
     setOortCloudVisible(visible) {

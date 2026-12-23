@@ -25,7 +25,7 @@ FAR = OUTPUT.parent / "nebula-far"
 FINE = OUTPUT.parent / "nebula-hd"
 SIZE = 192
 # Cells along each nebula in the distant view, and nebulae side by side there.
-FAR_CELLS = 48
+FAR_CELLS = 24
 FAR_COLUMNS = 7
 # Optical depths of light and dust in one cell that are too faint to see.
 FAINTEST = 2e-4, 3e-4

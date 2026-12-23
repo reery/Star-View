@@ -26,7 +26,6 @@ import type { RenderSetup, RenderStats } from './render-stats'
 import { CAMERA_FOV_DEG, LABEL_STYLES, MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, observerZoomOf, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type ObserverZoom, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
 import { PRECESSION_YEAR_LIMIT } from './precession'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
-import type { MilkyWayStyle } from './milky-way-layer'
 import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, yearlyMotionPc } from './viewer-primitives'
 import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
@@ -596,7 +595,6 @@ let hdNebulae = false
 /** They wait for the first touch of the map, so that the app always starts without them, even after they crashed it. */
 let hdNebulaeAwake = false
 let hdNebulaeCrashed = false
-let milkyWayStyle: MilkyWayStyle = 'detailed'
 let shader: Shader = 'none'
 let labelStyle: LabelStyle = 'basic'
 let colorBlindPalette = false
@@ -670,7 +668,6 @@ try {
   hdNebulaeCrashed = hdTrialFailed()
   if (hdNebulaeCrashed) localStorage.setItem('star-view-hd-nebulae', 'false')
   hdNebulae = !touchFirstInput.matches && localStorage.getItem('star-view-hd-nebulae') === 'true'
-  if (localStorage.getItem('star-view-milky-way-style') === 'basic') milkyWayStyle = 'basic'
   const storedShader = localStorage.getItem('star-view-shader')
   if (SHADERS.includes(storedShader as Shader)) shader = storedShader as Shader
   const storedLabelStyle = localStorage.getItem('star-view-label-style')
@@ -709,7 +706,6 @@ element<HTMLInputElement>(`faint-stars-${faintStars}`).checked = true
 element<HTMLInputElement>('highlight-faint-objects').checked = highlightFaintObjects
 element<HTMLInputElement>('hd-nebulae').checked = hdNebulae
 element<HTMLInputElement>('hd-nebulae').disabled = touchFirstInput.matches
-element<HTMLInputElement>(`milky-way-style-${milkyWayStyle}`).checked = true
 element<HTMLInputElement>(`label-style-${labelStyle}`).checked = true
 syncFaintStarsAvailability()
 // bootstrap.ts has already applied the saved theme.
@@ -4306,7 +4302,6 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
       wavelengthBoost,
       earthOrbitDate: earthOrbitDateForMode(earthOrbitMode),
       milkyWayVisible,
-      milkyWayStyle,
       oortCloudVisible,
       visibilityCone: visibilityConeView(),
       nebulaMap,
@@ -6169,11 +6164,6 @@ element('highlight-faint-objects').addEventListener('change', () => {
   highlightFaintObjects = element<HTMLInputElement>('highlight-faint-objects').checked
   try { localStorage.setItem('star-view-highlight-faint-objects', String(highlightFaintObjects)) } catch {}
   viewer?.setFaintHighlight(highlightFaintObjects)
-}, { signal: events.signal })
-element('milky-way-style').addEventListener('change', () => {
-  milkyWayStyle = element<HTMLInputElement>('milky-way-style-basic').checked ? 'basic' : 'detailed'
-  try { localStorage.setItem('star-view-milky-way-style', milkyWayStyle) } catch {}
-  viewer?.setMilkyWayStyle(milkyWayStyle)
 }, { signal: events.signal })
 element('theme').addEventListener('change', () => {
   const theme = element<HTMLSelectElement>('theme-select').value

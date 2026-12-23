@@ -844,15 +844,15 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
       if (!sceneTarget) {
         sceneTarget = new WebGLRenderTarget(viewportSize.x, viewportSize.y, { samples })
         sceneTarget.depthTexture = new DepthTexture(viewportSize.x, viewportSize.y)
-        // Only optical depth (red) is read back, so a single half-float channel suffices.
-        absorptionTarget = new WebGLRenderTarget(viewportSize.x, viewportSize.y, { type: HalfFloatType, format: RedFormat, depthBuffer: false })
+        // Only optical depth (red) is read back, so a single half-float channel suffices. The dust is soft, so half the pixels along each side do too.
+        absorptionTarget = new WebGLRenderTarget(1, 1, { type: HalfFloatType, format: RedFormat, depthBuffer: false })
         sourceAbsorptionMaterial.uniforms.sceneDepth!.value = sceneTarget.depthTexture
         compositeMaterial.uniforms.sceneColor!.value = sceneTarget.texture
         compositeMaterial.uniforms.opticalDepth!.value = absorptionTarget.texture
       }
       sceneTarget.setSize(viewportSize.x, viewportSize.y)
-      absorptionTarget!.setSize(viewportSize.x, viewportSize.y)
-      sourceAbsorptionMaterial.uniforms.viewportSize!.value.copy(viewportSize)
+      absorptionTarget!.setSize(Math.ceil(viewportSize.x / 2), Math.ceil(viewportSize.y / 2))
+      sourceAbsorptionMaterial.uniforms.viewportSize!.value.set(absorptionTarget!.width, absorptionTarget!.height)
       renderer.getClearColor(clearColor)
       const clearAlpha = renderer.getClearAlpha()
       const background = scene.background

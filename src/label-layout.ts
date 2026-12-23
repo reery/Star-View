@@ -5,6 +5,9 @@ export interface LabelRect {
   bottom: number
 }
 
+/** A DOMRect's measures, or a plain copy of them, whose reads do not call into the browser. */
+export type ViewportRect = LabelRect & { width: number; height: number }
+
 export interface LayoutViewport {
   left: number
   top: number

@@ -3,7 +3,7 @@ import moonMap from './assets/moons/moon-surface-map.jpg'
 import planetarySystems from './data/planetary-systems.json'
 import { displayMagnitude, haloGlowCanvas, type StarBrightness, type StarStyle } from './star-appearance'
 import { earthShadowRadii, MOON_RADIUS_KM, solarSystemSky } from './solar-system-sky'
-import { overlaps, type LabelRect } from './label-layout'
+import { overlaps, type LabelRect, type ViewportRect } from './label-layout'
 import { projectWorldPointInto, starApparentDiameter, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
 
 // Inside the nearest star but beyond the 0.01 pc near plane; the observer camera sits 1e-6 pc off the Sun,
@@ -46,7 +46,7 @@ export interface SolarSystemSkyLayer {
    * Sizes the Moon's disc and places the names before any star's, beside each body and clear of the others;
    * call each drawn frame while visible. Returns the bodies and names, for star names to keep clear of.
    */
-  updateView(camera: PerspectiveCamera, viewProjection: Matrix4, viewport: DOMRect, renderHeight: number, pixelRatio: number): readonly LabelRect[]
+  updateView(camera: PerspectiveCamera, viewProjection: Matrix4, viewport: ViewportRect, renderHeight: number, pixelRatio: number): readonly LabelRect[]
   /** The body or name under a point in client pixels: a planet ID from the Solar System card, or moon. */
   pick(x: number, y: number, radius: number): string | null
   setVisible(visible: boolean): void

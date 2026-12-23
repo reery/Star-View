@@ -901,6 +901,9 @@ function gasBounds({ size, box }: VolumeFile['gas'], packed: ReturnType<typeof p
 const marchDefines = (share: number, focused: boolean, steps = 96) => ({ SHARE: (share / 2).toFixed(3), MOST_STEPS: Math.max(200, 2 * steps), EVEN: focused ? 'even' : 'size', ...(focused && { FOCUS: '' }) })
 /** The fewest steps through a nebula a few pixels wide. */
 const LEAST_STEPS = 12
+/** Pixels across a cube, whose gas fills about half of it, up to which it is neither drawn nor loaded, and from which it shows fully. */
+const UNSEEN_PIXELS = 4
+const CLEAR_PIXELS = 8
 
 /** A nebula's natural colors as displayed, each equally bright: of its bright core, then the warmest and the coolest of them. */
 function naturalColors(star: Star): Vector3[] {
@@ -949,6 +952,7 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
   const mostSteps = hasHdVolume(star.id) ? gasFile(star.id, true).steps : gas.steps
   let held: Gas | null = null
   let brightness = gain
+  let opaqueness = 1
   let fade = 1
   const mesh = new Mesh(new BoxGeometry(extent, extent, extent), new ShaderMaterial({
     uniforms: {
@@ -987,12 +991,17 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
       boxLow.value.copy(box.boxLow.value)
       boxHigh.value.copy(box.boxHigh.value)
     },
-    /** Takes as many steps as the pixels across the cube and its cells can show, or a share of them. The last pixels fade out, or they would flicker. */
-    setPixels(pixels: number, share: number) {
+    /**
+     * Takes as many steps as the pixels across the cube and its cells can show, or a share of them. The last pixels fade out, or
+     * they would flicker. Returns whether it is large enough to be seen.
+     */
+    setPixels(pixels: number, share: number): boolean {
       const file = held?.file ?? gas
       steps.value = Math.max(LEAST_STEPS, (file.steps ?? 96) * Math.min(1, pixels / file.size, 1.25 * (held?.cells ?? 0) / file.size) * share)
-      fade = Math.min(1, Math.max(0, (pixels - 2) / 4))
+      fade = Math.min(1, Math.max(0, (pixels - UNSEEN_PIXELS) / (CLEAR_PIXELS - UNSEEN_PIXELS)))
       exposure.value = brightness * fade
+      absorption.value = opaqueness * fade
+      return fade > 0
     },
     setExposure(value: number) {
       brightness = value * gain
@@ -1001,7 +1010,8 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
     /** `telescope` colors a band as its telescope's images do; the default follows the app's setting. */
     setBand(view: WavelengthBandId | 'composite', telescope?: boolean) {
       setVolumeBand(colors, star.type === 'supernova_remnant' ? REMNANT_BANDS : star.id === HOMUNCULUS_ID ? HOMUNCULUS_BANDS : BANDS, view, telescope)
-      absorption.value = MOLECULAR_CLOUD_BANDS[view === 'composite' ? 'visible' : view].absorption
+      opaqueness = MOLECULAR_CLOUD_BANDS[view === 'composite' ? 'visible' : view].absorption
+      absorption.value = opaqueness * fade
     },
     dispose() {
       mesh.geometry.dispose()

@@ -624,9 +624,9 @@ const CLOSE_PX = [240, 320] as const
 
 export interface GalaxyLayer extends Pick<OffscreenGalaxy, 'renderOffscreen' | 'invalidate'> {
   group: Group
-  /** Takes effect for the other galaxies with the next update. The Milky Way model and they fade on their own schedules. Near the Sun, galaxies the panorama
+  /** Takes effect for the galaxies other than the Milky Way with the next update. Near the Sun, those the panorama
    * cannot resolve add their resolved share of the last opacity as they grow on screen. */
-  setOpacity(milkyWay: number, others: number, resolved: number): void
+  setOpacity(opacity: number, resolved: number): void
   setColorMode(mode: StarColorMode): void
   /** Weighs each galaxy's starlight and dust for the band. */
   setBand(band: WavelengthBandId): void
@@ -636,8 +636,8 @@ export interface GalaxyLayer extends Pick<OffscreenGalaxy, 'renderOffscreen' | '
   dispose(): void
 }
 
-/** One version of the Milky Way. A glow drawn offscreen is rendered ahead of the frame. */
-export interface MilkyWayModel { glow?: OffscreenGalaxy; layers: GalaxyComponent[] }
+/** The Milky Way. Its glow is drawn offscreen, ahead of the frame. */
+export interface MilkyWayModel { glow: OffscreenGalaxy; layers: GalaxyComponent[] }
 
 /** A galaxy's light in each band relative to visible light, for its dot. */
 const bandBrightness = ({ profiles, uniforms }: DiskAppearance) => (band: WavelengthBandId) => {
@@ -675,7 +675,7 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
   const eachLayer = (action: (layer: GalaxyComponent) => void) => all.forEach(({ layers }) => layers.forEach(action))
   const cameraPosition = new Vector3()
   const frustum = new Frustum(), viewProjection = new Matrix4()
-  let homeOpacity = 0, homeWidth = 0, othersOpacity = 0, resolvedOpacity = 0, viewportHeight = 1, pixelRatio = 1, marked = 0, modelPx = MODEL_PX, updates = 0
+  let shownOpacity = 0, homeWidth = 0, resolvedOpacity = 0, viewportHeight = 1, pixelRatio = 1, marked = 0, modelPx = MODEL_PX, updates = 0
   const refresh = () => {
     close.invalidate()
     onLoad()
@@ -689,7 +689,7 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
   }
   function showOthers(): void {
     others.forEach((other, index) => {
-      const opacity = othersOpacity + resolvedOpacity * other.share
+      const opacity = shownOpacity + resolvedOpacity * other.share
       const model = other.inView ? distanceFade(other.width, [modelPx, MODEL_FADE * modelPx]) : 0
       const light = opacity * model
       const { map } = other.disk
@@ -706,7 +706,7 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
       if (close.disk === other.disk.mesh) close.invalidate()
       other.light = light
     })
-    if (home.length > 0) glows.set(others.length, homeWidth, homeOpacity * marked * (1 - distanceFade(homeWidth, [MODEL_PX, MODEL_FADE * MODEL_PX])), marked, pixelRatio)
+    if (home.length > 0) glows.set(others.length, homeWidth, shownOpacity * marked * (1 - distanceFade(homeWidth, [MODEL_PX, MODEL_FADE * MODEL_PX])), marked, pixelRatio)
     glows.commit()
   }
   function releaseMaps(): void {
@@ -718,24 +718,22 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
   return {
     group,
     renderOffscreen(renderer, camera) {
-      glow?.renderOffscreen(renderer, camera)
+      glow.renderOffscreen(renderer, camera)
       close.render(renderer, camera)
     },
     invalidate() {
-      glow?.invalidate()
+      glow.invalidate()
       close.invalidate()
       // A lost context takes the maps with it, and their decoded images are gone.
       for (const { disk } of others) disk.map?.release()
     },
-    setOpacity(milkyWayOpacity, otherOpacity, resolved) {
-      homeOpacity = milkyWayOpacity
-      othersOpacity = otherOpacity
+    setOpacity(opacity, resolved) {
+      shownOpacity = opacity
       resolvedOpacity = resolved
-      group.visible = milkyWayOpacity > 0 || (others.length > 0 && (otherOpacity > 0 || resolved > 0))
+      group.visible = opacity > 0 || (others.length > 0 && resolved > 0)
       for (const layer of milkyWay.layers) {
-        // Puff layers show and hide themselves by what they have to draw.
-        if (glow) layer.mesh.visible = milkyWayOpacity > 0
-        layer.setOpacity(milkyWayOpacity)
+        layer.mesh.visible = opacity > 0
+        layer.setOpacity(opacity)
       }
     },
     setColorMode(next) {
@@ -744,10 +742,10 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
       close.invalidate()
     },
     setBand(band) {
-      if (glow) for (const layer of milkyWay.layers) layer.setBand(band)
+      for (const layer of milkyWay.layers) layer.setBand(band)
       // Each puff galaxy's layers are its starlight, then its dust.
       const { emission, dust } = GALAXY_BANDS[band]
-      for (const { layers } of glow ? others : all) layers.forEach((layer, index) => layer.setBand(band, index === 0 ? emission : dust))
+      for (const { layers } of others) layers.forEach((layer, index) => layer.setBand(band, index === 0 ? emission : dust))
       glows.setBand(band)
       close.invalidate()
     },
