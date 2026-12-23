@@ -28,8 +28,7 @@ import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galactic
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
 import { centeredForegroundLabelBounds, pathClearsLabel, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
-import { createNebulaLayer, nebulaBasis, nebulaMaskHitTest } from './nebula-layer'
-import { hasNebulaVolume, nebulaFrame } from './nebula-volume'
+import { nebulaBasis } from './nebula-layer'
 import { createMolecularCloudLayer } from './molecular-cloud-layer'
 import { createBubbleLayer } from './bubble-layer'
 import { createLightFrontLayer, type LightFront } from './light-front-layer'
@@ -47,7 +46,7 @@ import {
   CONTEXT_MENU_HOLD_MS, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
   focusProgress, mapLabelRankComparator,
   guideDashScale, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
-  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto,
+  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, resortChanged,
   shouldRunOrdinaryLabelLayout, starApparentDiameter, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   type MotionArrowGeometry, type PointerPosition, type ProjectedPickable,
 } from './viewer-primitives'
@@ -144,6 +143,8 @@ export interface StarViewer {
   setSimulationPlaying(playing: boolean): void
   setSimulationYears(years: number): void
   setPowerSavingMode(enabled: boolean): void
+  /** Draws the nebula one is closest to with its finest cells, where it has them. */
+  setHdNebulae(enabled: boolean): void
   /** Reports frame timings about twice a second while set; null stops measuring. */
   setRenderStatsListener(listener: ((stats: RenderStats & RenderSetup) => void) | null): void
   setStarColorMode(mode: StarColorMode): void
@@ -251,6 +252,8 @@ interface ViewerOptions {
   /** Reported on every drawn frame while a ship exists. */
   onSpaceship?(telemetry: SpaceshipTelemetry): void
   onStatus(message: string | null): void
+  /** The graphics context was lost while a nebula had its finest cells. */
+  onHdNebulaeFailed?(): void
   colorMode: StarColorMode
   starStyle?: StarStyle
   starBrightness?: StarBrightness
@@ -263,6 +266,8 @@ interface ViewerOptions {
   milkyWayStyle?: MilkyWayStyle
   oortCloudVisible?: boolean
   visibilityCone?: VisibilityConeView | null
+  /** Draws the nebulae among the stars; loaded only with them. Without it they stay invisible, so every caller has to decide. */
+  nebulaMap: typeof import('./nebula-map') | undefined
 }
 
 export interface VisibilityConeView { latitude: number; hours: SkyHours }
@@ -646,7 +651,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const nextHaloEnabled = new Uint8Array(stars.length)
   let pointVisibilityInitialized = false
   // Realistic stars cover what they are drawn over, so they are drawn faintest first and selected last.
-  const coreDrawOrder = Uint32Array.from(stars, (_, index) => index)
+  const coreDrawOrder = Int32Array.from(stars, (_, index) => index)
   const coreDrawBrightness = new Float32Array(stars.length)
   let coreOrderDirty = false
   const haloOpacities = starAttribute(0)
@@ -692,8 +697,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const nebulaIndices = stars.flatMap((star, index) => star.nebula ? [index] : [])
   const isNebula = new Uint8Array(stars.length)
   for (const index of nebulaIndices) isNebula[index] = 1
-  const nebulaLayer = nebulaIndices.length > 0
-    ? createNebulaLayer(nebulaIndices.map((index) => stars[index]!), galacticToWorld(sun), starColorMode, 'map', () => requestRender())
+  const { nebulaMap } = options
+  const nebulaLayer = nebulaMap && nebulaIndices.length > 0
+    ? nebulaMap.createNebulaLayer(nebulaIndices.map((index) => stars[index]!), galacticToWorld(sun), starColorMode, 'map', () => requestRender())
     : null
   if (nebulaLayer) scene.add(nebulaLayer.mesh)
   // Sky-plane picking radius in pc; the volume center alone is too small a target.
@@ -702,7 +708,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return 0.6 * Math.max(major, minor)
   })
   // Mask-shaped nebulae are also picked wherever their glow is drawn, even with the center off screen.
-  const nebulaMaskHits = nebulaIndices.map((index) => nebulaMaskHitTest(stars[index]!, galacticToWorld(sun)))
+  const nebulaMaskHits = nebulaIndices.map((index) => nebulaMap?.nebulaMaskHitTest(stars[index]!, galacticToWorld(sun)))
   // Clouds and dark nebulae are dust volumes: no point core, picked by their extent. The layer draws every
   // cloud and each dark nebula with dust of its own; the others are part of a cloud's dust.
   const dustIndices = stars.flatMap((star, index) => star.molecular_cloud || star.dark_nebula ? [index] : [])
@@ -1093,6 +1099,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const closeGains = new Float64Array(stars.length).fill(1)
   /** Whether magnitudes, labels and the magnitude limit still miss the latest close gains. */
   let closeGainsStale = false
+  /** Stars whose close gain or distance from the base changed since the last updatePresentation(). */
+  const closeLightChanged = new Uint8Array(stars.length)
   /** The visibility base the close gains were rated against. */
   let closeGainsBase = visibilityBaseStar
   /** Glare from stars the camera approaches fades in over their first 1.5 magnitudes of brightening. */
@@ -1528,7 +1536,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     baseDistancesFor = visibilityBaseStar
     const base = pickable[visibilityBaseIndex]!.position
     for (let index = 0; index < stars.length; index++) {
-      baseDistances[index] = (sharesBasePlace(index, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
+      const distance = (sharesBasePlace(index, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
+      if (distance === baseDistances[index]) continue
+      baseDistances[index] = distance
+      closeLightChanged[index] = 1
     }
     return baseDistances
   }
@@ -1551,6 +1562,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const gain = ratio > 1 ? ratio * ratio : 1
       if (gain !== closeGains[index]) {
         closeGains[index] = gain
+        closeLightChanged[index] = 1
         closeGainsStale = true
       }
       if (coreEnabled[index] && starFluxes.getX(index) > 0) brightest = Math.max(brightest, gain)
@@ -1596,7 +1608,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       return
     }
     closeLightTime = time
-    updatePresentation()
+    updatePresentation(!switched)
   }
 
   function reportSpaceship(): void {
@@ -1859,7 +1871,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   let presentationHeld = false
-  let presentationPending = false
+  let presentationPending: 'close light' | 'everything' | null = null
 
   /** Runs the update with presentation changes held, then applies them in a single pass. */
   function holdPresentation(update: () => void): void {
@@ -1870,28 +1882,35 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     } finally {
       presentationHeld = false
       if (presentationPending) {
-        presentationPending = false
-        updatePresentation()
+        const closeLightOnly = presentationPending === 'close light'
+        presentationPending = null
+        updatePresentation(closeLightOnly)
       }
     }
   }
 
-  function updatePresentation(): void {
+  /** Applies everything that decides which objects show and how. With `closeLightOnly`, nothing but the light of stars near the camera changed. */
+  function updatePresentation(closeLightOnly = false): void {
     if (presentationHeld) {
-      presentationPending = true
+      presentationPending = closeLightOnly ? presentationPending ?? 'close light' : 'everything'
       return
     }
-    componentVisible = mapComponentVisibility(stars, selectedId, closeCompanions)
-    componentVisible[referenceIndex] = 1
     ordinaryLayoutDirty = true
     // Gains rated against the previous base would light a newly selected far base as if the camera were beside it.
     if (closeGainsBase !== visibilityBaseStar) rateCloseGains()
     const visibilityBase = observerPoint() ? spaceshipObserver : visibilityBaseStar
     const baseChanged = closeGainsStale || rankedBaseId !== visibilityBase.id
     closeGainsStale = false
-    const rankingChanged = baseChanged || rankedSelection !== selectedId || rankedGalaxiesFirst !== galaxyLabelsFirst
+    const rankingOutdated = rankedBaseId !== visibilityBase.id || rankedSelection !== selectedId || rankedGalaxiesFirst !== galaxyLabelsFirst
+    // Stars whose light stayed the same then keep their values and their order.
+    const partial = closeLightOnly && !rankingOutdated
+    if (!partial) {
+      componentVisible = mapComponentVisibility(stars, selectedId, closeCompanions)
+      componentVisible[referenceIndex] = 1
+    }
     if (baseChanged) {
       stars.forEach((star, index) => {
+        if (partial && !closeLightChanged[index]) return
         const dx = star.x_pc - visibilityBase.x_pc
         const dy = star.y_pc - visibilityBase.y_pc
         const dz = star.z_pc - visibilityBase.z_pc
@@ -1904,14 +1923,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         if (visibilityBase === visibilityBaseStar && closeGains[index]! > 1) apparentMagnitudes[index] -= 2.5 * Math.log10(closeGains[index]!)
       })
     }
-    if (rankingChanged) {
+    if (baseChanged || rankingOutdated) {
       for (let index = 0; index < stars.length; index++) {
         // Extended objects have no point magnitude, so stars fill the budget before them.
         labelPriorities[index] = index === selectedIndex ? 0 : galaxyLabelsFirst && isGalaxy[index] ? 0.5 : isMolecularCloud[index] ? 3
           : isNebula[index] || isBubble[index] || isGalaxy[index] || isCluster[index] ? 2 : 1
       }
       // Magnitudes change only with the base, which reranks, so apparentMagnitudes stays in step with the order.
-      rankedOrder.sort(compareLabelRanks)
+      if (partial) resortChanged(rankedOrder, closeLightChanged, compareLabelRanks)
+      else rankedOrder.sort(compareLabelRanks)
       for (let rank = 0; rank < rankedOrder.length; rank++) labelRanks[rankedOrder[rank]!] = rank
       rankedBaseId = visibilityBase.id
       rankedSelection = selectedId
@@ -1919,8 +1939,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     const observerIndex = hiddenObserverIndex()
     const distances = closeLightOff ? null : closeBaseDistances()
-    let clusterLight = 0
     stars.forEach((star, index) => {
+      if (partial && !closeLightChanged[index]) return
       // A boosted band shows each of its sources wherever the visibility base is: never below the magnitude limit and
       // no fainter than a clear star; brighter sources keep their own brightness.
       const boosted = wavelengthBoost && wavelengthBand !== 'visible' && bandShown[index] === 1 && Number.isFinite(apparentMagnitudes[index]!)
@@ -1969,12 +1989,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const flux = ownLight && haloMagnitude !== null && Number.isFinite(haloMagnitude) ? 10 ** (-0.4 * haloMagnitude) : 0
       setAttributeValue(starFluxes, index, rated ? flux / closeGains[index]! : flux)
       setAttributeValue(ratedDistances, index, rated ? distances![index]! : 0)
-      if (rated && mapVisible[index]) clusterLight += starClusterLight(starFluxes.getX(index), distances![index]!)
       setAttributeValue(coreEmphases, index, haloEmphasis)
       setAttributeValue(selectionEmphases, index, selectionGlows[index]!)
       setAttributeValue(haloOpacities, index, background ? 0 : starHaloOpacity(haloMagnitude, glows))
       setAttributeValue(haloDiameters, index, starHaloDiameter(haloMagnitude, diameter))
     })
+    let clusterLight = 0
+    for (let index = 0; index < stars.length; index++) {
+      if (mapVisible[index] && ratedDistances.getX(index) > 0) clusterLight += starClusterLight(starFluxes.getX(index), distances![index]!)
+    }
     clusterCrowd.value = starClusterCrowd(clusterLight)
     // The selected object, the stars glowing with it, the origin and ringed objects always stay drawn, even inside a
     // collapsed blob or the faded catalog.
@@ -2008,13 +2031,16 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     collectAdaptingStars()
     if (starStyle === 'realistic') {
+      const compareBrightness = (first: number, second: number) => coreDrawBrightness[first]! - coreDrawBrightness[second]! || first - second
       for (let index = 0; index < stars.length; index++) {
         coreDrawBrightness[index] = selectionGlows[index] ? Infinity
           : starFluxes.getX(index) * (ratedDistances.getX(index) > 0 ? closeGains[index]! : 1)
       }
-      coreDrawOrder.sort((first, second) => coreDrawBrightness[first]! - coreDrawBrightness[second]! || first - second)
+      if (partial) resortChanged(coreDrawOrder, closeLightChanged, compareBrightness)
+      else coreDrawOrder.sort(compareBrightness)
       coreOrderDirty = true
     }
+    closeLightChanged.fill(0)
     updatePointVisibility()
     updateEarthOrbitVisibility()
     updateGuidesVisible()
@@ -2685,10 +2711,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     homeBounds.getBoundingSphere(homeSphere)
     const distance = Math.max(HOME_DISTANCE_PC, fitDistance(homeSphere.radius))
     if (stars[index]!.galaxy) extendReach(distance)
-    if (hasNebulaVolume(stars[index]!.id)) {
+    if (nebulaMap?.hasNebulaVolume(stars[index]!.id)) {
       // Simulated nebulae open as seen from the Sun.
       const direction = pickable[sunIndex]!.position.clone().sub(homeSphere.center).normalize()
-      const { radius, center } = nebulaFrame(stars[index]!)
+      const { radius, center } = nebulaMap.nebulaFrame(stars[index]!)
       const { major, minor } = nebulaBasis(homeSphere.center, pickable[sunIndex]!.position, 0)
       homeSphere.center.addScaledVector(major, center.y).addScaledVector(minor, -center.z)
       placeHomeCamera(Math.min(controls.maxDistance, fitDistance(radius, 0)), direction)
@@ -3519,7 +3545,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         // The photo was drawn into the same buffer, so the map's own frame goes back before the browser shows it.
         drawPasses()
       }
-      if (nebulaLayer) setData(labelLayer, 'nebulaDrawnPuffCount', String(nebulaLayer.instanceCount()))
+      if (nebulaLayer) {
+        setData(labelLayer, 'nebulaDrawnPuffCount', String(nebulaLayer.instanceCount()))
+        setData(labelLayer, 'nebulaGas', nebulaLayer.loading() ? 'loading' : 'ready')
+      }
       const calls = renderer.info.render.calls - offscreenCalls
       if (calls !== drawCalls) {
         drawCalls = calls
@@ -3544,6 +3573,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     focusTransition = null
     contextLost = true
     cancelRender()
+    if (nebulaLayer?.hdActive()) options.onHdNebulaeFailed?.()
     nebulaLayer?.reload()
     options.onStatus('The 3D view lost its graphics context. Star details are still available.')
   }, { signal: events.signal })
@@ -3907,6 +3937,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
           textures: memory.textures,
         })
       }) : null
+    },
+    setHdNebulae(enabled) {
+      nebulaLayer?.setHd(enabled)
+      requestRender()
     },
     setPowerSavingMode(enabled) {
       if (enabled === powerSavingMode) return

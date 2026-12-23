@@ -27,7 +27,7 @@ export function orionClusterSampler(random: () => number, normal: () => number) 
     const w = 0.16 + 1.12 * random() ** 2
     return {
       position: orionPosition(w * normal(), 1.32 * w * normal(), w * normal()),
-      radius: 0.009 + 0.022 * random(), alpha: 0.045 + 0.98 * random() ** 8, color: 0xffffff,
+      radius: 0.009 + 0.022 * random(), alpha: 0.045 + 0.98 * random() ** 8,
     }
   }
 }

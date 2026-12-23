@@ -3,7 +3,7 @@ import {
   Scene, ShaderMaterial, Vector3, WebGLRenderer, ZeroFactor,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { LIGHT_YEARS_PER_PARSEC, type DistanceUnit } from './astronomy'
+import { LIGHT_YEARS_PER_PARSEC, type DistanceUnit, type StarColorMode } from './astronomy'
 import { cloudContrast, EOS_ID, type CloudExtent } from './cloud-extent'
 import type { Star } from './catalog-model'
 import { FLAME_ID, flameRoll } from './flame-nebula'
@@ -11,8 +11,9 @@ import { renderMagnifyButton, setGlobeEnlarged } from './globe-controls'
 import { HOMUNCULUS_ID, homunculusRoll } from './homunculus-nebula'
 import { ORION_ID, orionNotes, orionRoll } from './orion-nebula'
 import { nebulaObjects, objectLabels } from './nebula-objects'
-import { createCardVolume, hasNebulaVolume, loadGas, nebulaFrame, VIEW_DISTANCE, volumeNote, type Gas, type VolumeMesh } from './nebula-volume'
-import { CLUSTER_BANDS, FILAMENT_EXTENT, nebulaPuffSource, nebulaPuffVariant, nebulaVolumeShader, nebulaVolumeTextures, puffInstances, type PuffInstances } from './nebula-layer'
+import { createCardVolume, HD, hasHdVolume, hasNebulaVolume, loadGas, nebulaFrame, VIEW_DISTANCE, volumeNote, type Gas, type VolumeMesh } from './nebula-volume'
+import { acquireVolumeNoise, CLUSTER_BANDS, FILAMENT_EXTENT, nebulaVolumeShader, puffInstances, type PuffInstances } from './nebula-layer'
+import { nebulaPuffSource, nebulaPuffVariant } from './nebula-map'
 import {
   isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaReferenceInBand, remnantBandShape, WAVELENGTH_BANDS, wavelengthBand,
   wavelengthBandColor, type WavelengthBandId,
@@ -22,6 +23,7 @@ type View = WavelengthBandId | 'composite'
 
 /** Young stars in X-rays among the composite's colors. */
 const CLUSTER_COLOR = 0x9a85ff
+const REFERENCE_NOTE = 'Reference shape only. No emission is modeled in this band.'
 
 // Reuse the volume shader and one set of instances for every cloud band.
 // The three tint channels carry survey weights instead of RGB.
@@ -38,9 +40,9 @@ function cloudPuffs(model: CloudExtent): PuffInstances {
   return { count, centers, shapes, vividColors, realColors: vividColors }
 }
 
-function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof nebulaVolumeTextures>, profile: number) {
+function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof acquireVolumeNoise>, profile: number) {
   const instances = puffInstances(puffs)
-  // The card always draws vivid colors, so leave the others off the GPU.
+  // The card draws one set of colors, so leave the others off the GPU.
   instances.geometry.deleteAttribute('puffRealColor')
   instances.update(puffs.count)
   const hot = new Color(0)
@@ -150,7 +152,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   const renderer = new WebGLRenderer({ canvas, powerPreference: 'low-power' })
   const scene = new Scene()
   // All bands share the same volumes. Hardware interpolation keeps the noise continuous in depth.
-  const noise = nebulaVolumeTextures()
+  const noise = acquireVolumeNoise()
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
   camera.position.set(-4, 0, 0)
   const controls = new OrbitControls(camera, canvas)
@@ -165,10 +167,16 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   let gas: Gas | undefined
   /** Nothing is drawn until the simulated gas has loaded. */
   let pending = false
+  /** Ends the load of gas that is no longer wanted. */
+  let loading = new AbortController()
+  const hdButton = card.querySelector<HTMLButtonElement>('#nebula-hd')!
+  let hd = false
   let current: Star
   let unit: DistanceUnit
   let selected: View = 'composite'
   let saving = false
+  /** Whether visible light shows its natural colors; shared with the volume's shader. */
+  const natural = { value: false }
   let cloudShown = false
 
   const toggle = card.querySelector<HTMLButtonElement>('#nebula-objects')!
@@ -245,7 +253,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     // Keep the same samples and pixel grid through rotation and at rest.
     // The final gesture frame remains on screen until the view changes.
     drawnWidth = canvas.clientWidth
-    const limit = saving && (cloudShown || !current.nebula) ? 384 : drawnWidth > 384 ? 1024 : 768
+    const limit = saving && (cloudShown || !current.nebula) ? 384 : hd && gas ? 4 * gas.cells : drawnWidth > 384 ? 1024 : 768
     const size = Math.min(limit, Math.round(drawnWidth * devicePixelRatio))
     if (size && (canvas.width !== size || canvas.height !== size)) renderer.setSize(size, size, false)
     volume?.setPixels(size * volume.half * camera.zoom / camera.right, saving ? 0.6 : 1)
@@ -278,7 +286,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
 
   function buildLayers(radius: number) {
     if (gas) {
-      volume = createCardVolume(current)
+      volume = createCardVolume(current, natural)
       volume.setGas(gas)
       scene.add(volume.mesh)
       const { cluster } = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
@@ -297,7 +305,8 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       const exposure = source.exposure!(1, id)
       if (!exposure || nebulaReferenceInBand(current, id)) continue
       const variant = nebulaPuffVariant(current, id)
-      const gas = groups.get(variant) ?? layer(source.instances(source.count, id), radius, noise, 0)
+      const puffs = source.instances(source.count, id)
+      const gas = groups.get(variant) ?? layer(natural.value ? { ...puffs, vividColors: puffs.realColors } : puffs, radius, noise, 0)
       groups.set(variant, gas)
       bands.set(id, { gas, gain: exposure ** 0.25 })
     }
@@ -305,21 +314,38 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     for (const { mesh } of layers) scene.add(mesh)
   }
 
+  function pressHd(pressed: boolean): void {
+    hdButton.setAttribute('aria-pressed', String(pressed))
+    hdButton.title = pressed ? 'Normal detail' : 'High detail'
+  }
+
   /** Loads simulated gas, then draws it. Power saving takes coarser cells. */
   async function loadVolume(): Promise<void> {
     const star = current
+    loading.abort()
+    loading = new AbortController()
+    const { signal } = loading
+    const fine = hdButton.getAttribute('aria-pressed') === 'true'
+    if (gas) hdButton.setAttribute('aria-busy', 'true')
     try {
-      const loaded = await loadGas(renderer, star.id, saving ? 2 : 1, events.signal)
-      if (star !== current || events.signal.aborted) return loaded.dispose()
+      const loaded = await loadGas(renderer, star.id, fine ? HD : saving ? 2 : 1, signal)
+      if (signal.aborted) return loaded.dispose()
+      hd = fine
+      hdButton.removeAttribute('aria-busy')
       clear()
       gas = loaded
       buildLayers(Math.max(...star.nebula!.shape.semi_axes_pc))
       select(selected)
     } catch {
-      if (star !== current || events.signal.aborted) return
+      if (signal.aborted) return
+      hdButton.removeAttribute('aria-busy')
       const note = card.querySelector<HTMLElement>('#nebula-band-note')!
       note.hidden = false
       note.textContent = 'The gas could not be loaded. Close the card and open it again to retry.'
+      if (!gas) return
+      // What was shown before stays.
+      pressHd(hd)
+      note.textContent = 'The other version could not be loaded. Press HD to retry.'
     }
   }
 
@@ -361,15 +387,19 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     const composite = view === 'composite'
     if (volume || pending) {
       const exposure = composite ? 1 : nebulaPuffSource(current, new Vector3()).exposure!(1, view)
+      let note = composite ? '' : current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)
+      if (natural.value) note = note?.replace('light and colors follow', 'light follows')
+      // Without a note that says why a band is dark, the gas still shows its shape there.
+      const reference = !composite && note === undefined && (!exposure || nebulaReferenceInBand(current, view))
       volume?.setBand(view, false)
-      volume?.setExposure(exposure)
+      volume?.setExposure(reference ? exposure || 1 : exposure)
       for (const { mesh, hot, cool } of layers) {
         mesh.visible = composite || CLUSTER_BANDS.includes(view)
         if (composite) hot.setHex(CLUSTER_COLOR)
         else wavelengthBandColor(view, 0, hot, false)
         cool.copy(hot.multiplyScalar(composite ? 1.5 : 4))
       }
-      return composite ? '' : (current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)) ?? 'Modeled emission in false color.'
+      return note ?? (reference ? REFERENCE_NOTE : 'Modeled emission in false color.')
     }
     for (const { mesh, hot, cool, visible } of layers) {
       mesh.visible = false
@@ -407,7 +437,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       gas.cool.setRGB(0.6, 0.6, 0.6)
     }
     if (composite) return ''
-    if (reference) return 'Reference shape only. No emission is modeled in this band.'
+    if (reference) return REFERENCE_NOTE
     return remnantBandShape(current.id, view)?.drawnAs
       ?? (view === 'visible' ? 'Visible light with enhanced brightness.' : 'Modeled emission in false color.')
   }
@@ -438,6 +468,10 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   frameElement.addEventListener('click', ({ target }) => {
     if ((target as Element).closest('.globe-magnify > button')) setGlobeEnlarged(card, !card.classList.contains('is-globe-enlarged'))
   }, { signal: events.signal })
+  hdButton.addEventListener('click', () => {
+    pressHd(hdButton.getAttribute('aria-pressed') !== 'true')
+    void loadVolume()
+  }, { signal: events.signal })
   card.querySelector('#nebula-reset')!.addEventListener('click', () => controls.reset(), { signal: events.signal })
   canvas.addEventListener('keydown', (event) => {
     const step = Math.PI / 12
@@ -449,7 +483,12 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     event.preventDefault()
     event.stopPropagation()
   }, { signal: events.signal })
-  canvas.addEventListener('webglcontextrestored', () => { if (gas) void loadVolume() }, { signal: events.signal })
+  canvas.addEventListener('webglcontextrestored', () => {
+    if (!gas) return
+    // The finer cells may be why the graphics context was lost.
+    pressHd(false)
+    void loadVolume()
+  }, { signal: events.signal })
   // Trackpads send several wheel and pointer events per frame. Render once per frame.
   controls.addEventListener('change', () => {
     if (!layers.length && !volume) return // show() resets the controls before drawing the new layers.
@@ -464,11 +503,23 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   resize.observe(canvas)
 
   return {
+    setColorMode(mode: StarColorMode) {
+      const next = mode === 'real'
+      if (next === natural.value) return
+      natural.value = next
+      if (!current?.nebula) return
+      // Puffs hold their colors, simulated gas takes them in its shader.
+      if (!volume && !pending) {
+        clear()
+        buildLayers(Math.max(...current.nebula.shape.semi_axes_pc))
+      }
+      select(selected)
+    },
     setPowerSaving(enabled: boolean) {
       saving = enabled
       if (!current) return
       // Sharper cells once power saving ends.
-      if (!saving && gas) void loadVolume()
+      if (!saving && gas && gas.cells < volume!.cells) void loadVolume()
       draw()
     },
     show(star: Star, distanceUnit: DistanceUnit, cloud?: CloudExtent) {
@@ -476,7 +527,13 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       unit = distanceUnit
       if (current === star) return draw()
       clear()
+      loading.abort()
       current = star
+      // Its cells take much memory, so every nebula starts without them.
+      hd = false
+      pressHd(false)
+      hdButton.removeAttribute('aria-busy')
+      hdButton.hidden = !hasHdVolume(star.id)
       // The larger view stays open from one nebula to the next.
       renderMagnifyButton(frameElement, star.name)
       setGlobeEnlarged(card, card.classList.contains('is-globe-enlarged'))
@@ -520,11 +577,11 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       controls.zoom0 = 1
       void showObjects(false)
       events.abort()
+      loading.abort()
       resize.disconnect()
       controls.dispose()
       clear()
-      noise.volumeMap.dispose()
-      noise.packedMap.dispose()
+      noise.release()
       renderer.dispose()
     },
   }

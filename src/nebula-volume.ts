@@ -8,6 +8,7 @@ import farGasUrl from './data/nebula-far/gas.webp?url&no-inline'
 import farSmokeUrl from './data/nebula-far/smoke.webp?url&no-inline'
 import farWarmUrl from './data/nebula-far/warm.webp?url&no-inline'
 import type { Star } from './catalog-model'
+import { endHdTrial, passHdTrial, startHdTrial } from './hd-guard'
 import { HOMUNCULUS_ID, homunculusNotes } from './homunculus-nebula'
 import { nebulaReferenceInBand, MOLECULAR_CLOUD_BANDS, WAVELENGTH_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
@@ -32,6 +33,19 @@ type Span = [number, number]
 const files = import.meta.glob<VolumeFile>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
 const images = import.meta.glob<string>('./data/nebula-volumes/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const path = (id: string) => `./data/nebula-volumes/${id}`
+
+/** Safari on phones closes pages that take too much memory. */
+const TOUCH = !!globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches
+// Finer cells of a few famous nebulae, for the card's HD button and the map; fewer of them on touch devices.
+const hdFiles = import.meta.glob<VolumeFile['gas']>('./data/nebula-hd/*.json', { eager: true, import: 'default' })
+const hdImages = import.meta.glob<string>('./data/nebula-hd/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
+const hdPath = (id: string) => `./data/nebula-hd/${id}${TOUCH ? '-touch' : ''}`
+
+/** How many of a nebula's usual cells each cell spans, along each side: all of them, half as many, or the finer ones. */
+export const HD = 0.5
+type Coarser = typeof HD | 1 | 2
+export const hasHdVolume = (id: string) => `${hdPath(id)}.json` in hdFiles
+const gasFile = (id: string, hd: boolean) => hd ? hdFiles[`${hdPath(id)}.json`]! : files[`${path(id)}.json`]!.gas
 
 export const hasNebulaVolume = (id: string) => `${path(id)}.json` in files
 
@@ -235,6 +249,8 @@ export function clusterOffset(star: Star): [number, number] | undefined {
 
 /** Cells on the GPU. Places in a nebula's cube run from 0 to 1 toward west, north and depth. */
 export interface Gas {
+  /** Its measures: strongest light and dust, steps and the box that holds gas. */
+  file: VolumeFile['gas']
   map: Texture
   /** Scales the dust's glow to the measured warm dust. */
   warm: Texture
@@ -361,15 +377,25 @@ function gasBytes(id: string, coarser: number): number {
   return 4 * 8 / 7 * box.reduce((cells, [first, last]) => cells * (last - first) / coarser, 1)
 }
 
-/** One nebula's cells, all of them or with `coarser` 2 half as many along each side, from smaller pictures. */
-export async function loadGas(renderer: WebGLRenderer, id: string, coarser: 1 | 2, signal: AbortSignal): Promise<Gas> {
-  const { size, box } = files[`${path(id)}.json`]!.gas
-  const [light, dust, warmth] = await Promise.all((coarser === 2 ? ['half-gas', 'half-smoke', 'warm'] : ['gas', 'smoke', 'warm']).map((kind) => download(images[`${path(id)}.${kind}.webp`]!, signal)))
+/** One nebula's cells, all of them or with `coarser` 2 half as many along each side, from smaller pictures. `HD` takes its finer ones. */
+export async function loadGas(renderer: WebGLRenderer, id: string, level: Coarser, signal: AbortSignal): Promise<Gas> {
+  const hd = level === HD
+  const coarser = hd ? 1 : level
+  const file = gasFile(id, hd)
+  const { size, box } = file
+  const cells = (kind: string) => hd ? hdImages[`${hdPath(id)}.${kind}.webp`]! : images[`${path(id)}.${coarser === 2 ? 'half-' : ''}${kind}.webp`]!
+  const [light, dust, warmth] = await Promise.all([cells('gas'), cells('smoke'), images[`${path(id)}.warm.webp`]!].map((url) => download(url, signal)))
+  const gl = renderer.getContext()
+  if (hd) while (gl.getError() !== gl.NO_ERROR); // Earlier ones are not its own.
   const target = await unpack(renderer, [light!, dust!], [size / coarser, size / coarser], box.map((span) => span.map((cell) => cell / coarser)) as typeof box, signal)
+  if (hd && gl.getError() !== gl.NO_ERROR) {
+    target.dispose()
+    throw new Error('The graphics card has no room for the finest nebula.')
+  }
   const warm = pictureTexture(LinearMipmapLinearFilter, await createImageBitmap(warmth!, EXACT))
   const [depth, north, west] = box.map(([first, last]) => ({ start: -first / (last - first), scale: size / (last - first) }))
   return {
-    map: target.texture, warm, cells: size / coarser, edge: -1, warmArea: new Vector4(0, 0, 1, 1),
+    file, map: target.texture, warm, cells: size / coarser, edge: -1, warmArea: new Vector4(0, 0, 1, 1),
     start: new Vector3(west!.start, north!.start, depth!.start), scale: new Vector3(west!.scale, north!.scale, depth!.scale),
     dispose() {
       target.dispose()
@@ -394,7 +420,7 @@ async function loadFarGas(renderer: WebGLRenderer, signal: AbortSignal) {
       const index = ids.indexOf(id)
       const [column, row] = [index % columns / columns, Math.floor(index / columns) / rows]
       return {
-        map: target.texture, warm, cells, edge: 0.5 / cells, warmArea: new Vector4(column, row, 1 / columns, 1 / rows),
+        file: gasFile(id, false), map: target.texture, warm, cells, edge: 0.5 / cells, warmArea: new Vector4(column, row, 1 / columns, 1 / rows),
         start: new Vector3(column, row, 0), scale: new Vector3(1 / columns, 1 / rows, 1), dispose() {},
       }
     },
@@ -405,19 +431,26 @@ async function loadFarGas(renderer: WebGLRenderer, signal: AbortSignal) {
   }
 }
 
-/** The most memory for the detailed cells of all nebulae on the map. Safari on phones closes pages that take too much. */
-const MOST_BYTES = globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 64e6 : 160e6
+/** The most memory for the detailed cells of all nebulae on the map. */
+const MOST_BYTES = TOUCH ? 64e6 : 160e6
 /** Detailed cells load a little before a coarser one would cover 1.4 pixels and show. */
 const LOAD_AT = 1.25
 const RETRY_MS = 3000
+/** Pixels across a cube, per finer cell, from which one nebula gets those, and below which it gives them back at once. */
+const HD_FROM = 1.5
+const HD_UNTIL = 1.2
 
 /** Gives each volume the cells its size on screen needs, the selected one and then the largest first, as far as the memory reaches. */
 export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => void) {
   let events = new AbortController()
   let distant: Awaited<ReturnType<typeof loadFarGas>> | undefined
   let distantRequested = false
-  let loading: { volume: VolumeMesh; events: AbortController } | undefined
-  const held = new Map<VolumeMesh, { gas: Gas; coarser: 1 | 2; bytes: number }>()
+  let loading: { volume: VolumeMesh; coarser: Coarser; events: AbortController } | undefined
+  const held = new Map<VolumeMesh, { gas: Gas; coarser: Coarser; bytes: number }>()
+  let complete = false
+  let hd = false
+  /** Their finer cells could not be loaded. */
+  const failed = new Set<VolumeMesh>()
 
   function load(request: Promise<() => void>, signal: AbortSignal, ended: () => void): void {
     request.then((apply) => {
@@ -436,12 +469,16 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
   }
 
   function release(volume: VolumeMesh): void {
+    if (held.get(volume)!.coarser === HD) endHdTrial()
     held.get(volume)!.gas.dispose()
     held.delete(volume)
     volume.setGas(distant?.of(volume.id) ?? null)
   }
 
+  const hdActive = () => loading?.coarser === HD || [...held.values()].some(({ coarser }) => coarser === HD)
+
   function clear(): void {
+    if (hdActive()) endHdTrial()
     events.abort()
     loading?.events.abort()
     loading = undefined
@@ -454,14 +491,39 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
   }
 
   return {
+    /** Whether everything the last update saw has all the cells it wants. */
+    get complete() { return complete },
+    /** Whether finer cells are loading or shown. */
+    hdActive,
+    /** Lets the nebula one is closest to take its finer cells. */
+    setHd(enabled: boolean): void {
+      hd = enabled
+      failed.clear()
+    },
     /** `seen` are the volumes on screen and the selected one, with the pixels each cube covers. */
     update(renderer: WebGLRenderer, seen: readonly { volume: VolumeMesh; pixels: number }[], saving: boolean, selected: string | null): void {
-      if (!seen.length) return
+      // Finer cells of what is out of sight go at once, as they take more memory than all others together.
+      for (const [volume, { coarser }] of held) if (coarser === HD && !seen.some((other) => other.volume === volume)) release(volume)
+      complete = !seen.length
+      if (complete) return
       // Nebulae of about the same size must not keep taking the memory from each other.
       const weight = ({ volume, pixels }: { volume: VolumeMesh; pixels: number }) => volume.id === selected ? Infinity : pixels * (held.has(volume) ? 1.3 : 1)
-      const wanted = new Map<VolumeMesh, 1 | 2>()
+      const wanted = new Map<VolumeMesh, Coarser>()
       let left = MOST_BYTES
-      for (const { volume, pixels } of [...seen].sort((a, b) => weight(b) - weight(a))) {
+      const order = [...seen].sort((a, b) => weight(b) - weight(a))
+      const finest = hd && !saving ? order.find(({ volume, pixels }) => hasHdVolume(volume.id) && !failed.has(volume)
+        && pixels > gasFile(volume.id, true).size * (held.get(volume)?.coarser === HD ? HD_UNTIL : HD_FROM))?.volume : undefined
+      if (loading?.coarser === HD && loading.volume !== finest) {
+        loading.events.abort()
+        loading = undefined
+        endHdTrial()
+      }
+      for (const { volume, pixels } of order) {
+        if (volume === finest) {
+          // On top of the memory for the others.
+          wanted.set(volume, HD)
+          continue
+        }
         const enough = Math.SQRT2 * pixels * LOAD_AT
         if (enough < far.cells && volume.id !== selected) continue
         const coarser = ([1, 2] as const).find((level) => (level === 2 || (!saving && enough > volume.cells / 2)) && gasBytes(volume.id, level) <= left)
@@ -469,7 +531,11 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
         left -= gasBytes(volume.id, coarser)
         wanted.set(volume, coarser)
       }
-      const next = [...wanted].find(([volume, coarser]) => !(held.has(volume) && held.get(volume)!.coarser <= coarser))
+      const next = [...wanted].find(([volume, coarser]) => {
+        const has = held.get(volume)?.coarser
+        return has === undefined || has > coarser || (has === HD && coarser !== HD)
+      })
+      complete = !!distant && !next
       // Whoever selects a nebula waits for it, so it comes before the distant view and stops the load of any other.
       const urgent = next?.[0].id === selected
       if (urgent ? loading?.volume === next![0] : loading || distantRequested) return
@@ -488,8 +554,10 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
       if (!next) return
       const [volume] = next
       // Half the cells are a sixth of the bytes, so the selected nebula shows with them first.
-      const coarser = urgent && !held.has(volume) ? 2 : next[1]
-      const bytes = gasBytes(volume.id, coarser)
+      // The finer ones come after all the usual cells.
+      const usual = next[1] === HD && held.get(volume)?.coarser !== 1 ? 1 : next[1]
+      const coarser = urgent && !held.has(volume) ? 2 : usual
+      const bytes = coarser === HD ? 0 : gasBytes(volume.id, coarser)
       // Make room before loading: first what is out of sight or small, then what has more cells than it needs.
       const spare = [...held].filter(([other]) => !wanted.has(other)).concat([...held].filter(([other, { coarser }]) => coarser < (wanted.get(other) ?? 0)))
       for (const [other] of spare) {
@@ -497,16 +565,25 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
         release(other)
       }
       loading?.events.abort()
-      loading = { volume, events: new AbortController() }
+      loading = { volume, coarser, events: new AbortController() }
       const { signal } = loading.events
+      if (coarser === HD) startHdTrial()
       load(loadGas(renderer, volume.id, coarser, signal).then((gas) => {
         if (signal.aborted) gas.dispose()
         return () => {
+          if (coarser === HD) passHdTrial()
+          else if (held.get(volume)?.coarser === HD) endHdTrial()
           held.get(volume)?.gas.dispose()
           held.delete(volume)
           held.set(volume, { gas, coarser, bytes })
           volume.setGas(gas)
         }
+      }).catch((error: unknown) => {
+        if (coarser === HD && !signal.aborted) {
+          failed.add(volume)
+          endHdTrial()
+        }
+        throw error
       }), signal, () => { loading = undefined })
     },
     /** Drops everything, as the graphics context was lost. The next update starts over. */
@@ -670,8 +747,9 @@ const marchShader = `
       uniform vec4 warmArea;
       uniform vec3 boxLow, boxHigh; // around the gas
       uniform float steps; // through the cube
-      uniform float widening, absorption, exposure, photo;
-      uniform bool lit, dusty;
+      uniform float widening, absorption, exposure, alphaScale, photo;
+      uniform bool lit, dusty, natural;
+      uniform vec3 naturalColors[3];
       uniform vec3 gasShort, gasLong, warmColor, coreColor;
       varying vec3 eye, ray, viewAxis;
       #ifdef FOCUS
@@ -755,6 +833,15 @@ const marchShader = `
         light.rgb *= gasPeak.x * size;
         return light;
       }
+      // As a short, unprocessed exposure shows it: the faint outskirts fall away beside the core, and the nebula's natural
+      // colors tame the hues that long exposures through narrow filters bring out. The gas's own hue tells hydrogen from oxygen.
+      vec3 naturally(vec3 optical) {
+        float light = dot(optical, vec3(.3, .5, .2));
+        vec3 own = optical / max(light, 1e-5);
+        vec3 tint = mix(naturalColors[1], naturalColors[2], smoothstep(-.25, .35, min(own.g, own.b) - own.r));
+        tint = mix(tint, naturalColors[0], smoothstep(.7, 2.8, light));
+        return 1.15 * light * light / (light + .5) * mix(tint, own, .4);
+      }
       /** Optical depth in the band's colors. */
       vec3 gasColumn(out float at, out float open) {
         float star;
@@ -762,7 +849,10 @@ const marchShader = `
         vec4 light = march(at, star, through);
         open = through.g;
         float brightest = max(light.r, max(light.g, light.b));
-        return exposure * (light.rgb * photo + mix(gasLong, gasShort, smoothstep(.1, 1.2, brightest)) * brightest + warmColor * light.a + coreColor * star);
+        float shown = exposure * alphaScale;
+        vec3 seen = shown * photo * light.rgb;
+        if (natural) seen = naturally(seen);
+        return seen + shown * (mix(gasLong, gasShort, smoothstep(.1, 1.2, brightest)) * brightest + warmColor * light.a + coreColor * star);
       }
 `
 
@@ -808,13 +898,24 @@ function gasBounds({ size, box }: VolumeFile['gas'], packed: ReturnType<typeof p
 }
 
 /** `share` of the steps to take. A ray across packed cells takes more steps, as it bends through them. */
-const marchDefines = (share: number, focused: boolean) => ({ SHARE: (share / 2).toFixed(3), MOST_STEPS: 200, EVEN: focused ? 'even' : 'size', ...(focused && { FOCUS: '' }) })
+const marchDefines = (share: number, focused: boolean, steps = 96) => ({ SHARE: (share / 2).toFixed(3), MOST_STEPS: Math.max(200, 2 * steps), EVEN: focused ? 'even' : 'size', ...(focused && { FOCUS: '' }) })
 /** The fewest steps through a nebula a few pixels wide. */
 const LEAST_STEPS = 12
 
+/** A nebula's natural colors as displayed, each equally bright: of its bright core, then the warmest and the coolest of them. */
+function naturalColors(star: Star): Vector3[] {
+  const colors = star.nebula!.palette.real.map((hex) => {
+    const { r, g, b } = new Color(hex).convertLinearToSRGB()
+    return new Vector3(r, g, b).divideScalar(0.3 * r + 0.5 * g + 0.2 * b)
+  })
+  const byWarmth = [...colors].sort((first, second) => second.x - first.x)
+  return [colors[0]!, byWarmth[0]!, byWarmth.at(-1)!]
+}
+
 /** A nebula's box, whose rays gather its light; the map and the card write that light differently. */
-function volumeMesh(star: Star, extra: Record<string, IUniform>, output: string, card: boolean) {
-  const { gas, gain = 1, field_arcmin } = files[`${path(star.id)}.json`]!
+function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: IUniform; natural: IUniform }, output: string, card: boolean) {
+  const { gain = 1, field_arcmin } = files[`${path(star.id)}.json`]!
+  const gas = gasFile(star.id, false)
   // Lengths are in units of the largest semi-axis.
   const axis = Math.max(...star.nebula!.shape.semi_axes_pc)
   const arcmin = star.nebula!.distance_pc * Math.PI / 10800 / axis
@@ -842,15 +943,19 @@ function volumeMesh(star: Star, extra: Record<string, IUniform>, output: string,
     gasMap: { value: null as Texture | null }, warmMap: { value: null as Texture | null }, warmArea: { value: new Vector4() }, gasEdge: { value: -1 },
     gasStart: { value: new Vector3() }, gasScale: { value: new Vector3() }, gasBox: { value: new Vector4(gas.north * arcmin, -gas.east * arcmin, half, gas.size / 2) },
   }
+  const gasPeak = { value: new Vector2(gas.light, gas.dust) }
+  const bounds = (file: VolumeFile['gas']) => gasBounds(file, packed, (place) => 1 + widening * (depth + half * place))
+  const { boxLow, boxHigh } = bounds(gas)
+  const mostSteps = hasHdVolume(star.id) ? gasFile(star.id, true).steps : gas.steps
   let held: Gas | null = null
   let brightness = gain
   let fade = 1
   const mesh = new Mesh(new BoxGeometry(extent, extent, extent), new ShaderMaterial({
     uniforms: {
-      ...extra, ...colors, ...cells, exposure, absorption, steps, core: { value: core }, widening: { value: widening },
-      gasDepth: { value: depth }, gasPeak: { value: new Vector2(gas.light, gas.dust) }, ...packed, ...gasBounds(gas, packed, (place) => 1 + widening * (depth + half * place)),
+      ...extra, ...colors, ...cells, naturalColors: { value: naturalColors(star) }, exposure, absorption, steps, core: { value: core }, widening: { value: widening },
+      gasDepth: { value: depth }, gasPeak, ...packed, boxLow, boxHigh,
     },
-    defines: { ...marchDefines(1, !!packed), FINEST: '1.', ...(card && { CARD: '' }) },
+    defines: { ...marchDefines(1, !!packed, mostSteps), FINEST: '1.', ...(card && { CARD: '' }) },
     vertexShader, fragmentShader: marchShader + output,
     // Back faces bound the rays from inside the gas as well.
     side: BackSide, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
@@ -876,10 +981,16 @@ function volumeMesh(star: Star, extra: Record<string, IUniform>, output: string,
       cells.warmArea.value.copy(next.warmArea)
       cells.gasEdge.value = next.edge
       cells.gasBox.value.w = next.cells / 2
+      // The finer cells have measures of their own.
+      gasPeak.value.set(next.file.light, next.file.dust)
+      const box = bounds(next.file)
+      boxLow.value.copy(box.boxLow.value)
+      boxHigh.value.copy(box.boxHigh.value)
     },
     /** Takes as many steps as the pixels across the cube and its cells can show, or a share of them. The last pixels fade out, or they would flicker. */
     setPixels(pixels: number, share: number) {
-      steps.value = Math.max(LEAST_STEPS, (gas.steps ?? 96) * Math.min(1, pixels / gas.size, 1.25 * (held?.cells ?? 0) / gas.size) * share)
+      const file = held?.file ?? gas
+      steps.value = Math.max(LEAST_STEPS, (file.steps ?? 96) * Math.min(1, pixels / file.size, 1.25 * (held?.cells ?? 0) / file.size) * share)
       fade = Math.min(1, Math.max(0, (pixels - 2) / 4))
       exposure.value = brightness * fade
     },
@@ -923,20 +1034,20 @@ function dustMesh({ mesh }: VolumeMesh): Mesh<BoxGeometry, ShaderMaterial> {
   return dust
 }
 
-/** The volume in the nebula layer's half-resolution targets. `alphaScale` and `resolveGas` are the layer's uniforms. */
+/** The volume in the nebula layer's half-resolution targets. `alphaScale`, `resolveGas` and `natural` are the layer's uniforms. */
 export function createMapVolume(
   star: Star, { center, lineOfSight, major }: { center: Vector3; lineOfSight: Vector3; major: Vector3 },
-  shared: { alphaScale: IUniform; resolveGas: IUniform }, depthRange: number, depthScale: number,
+  shared: { alphaScale: IUniform; resolveGas: IUniform; natural: IUniform }, depthRange: number, depthScale: number,
 ): VolumeMesh & { dust?: Mesh } {
   const axis = Math.max(...star.nebula!.shape.semi_axes_pc)
   const volume = volumeMesh(star, { ...shared, unitPc: { value: axis } }, `
       layout(location = 1) out vec4 distantLight;
       layout(location = 2) out vec4 highlights;
-      uniform float alphaScale, unitPc;
+      uniform float unitPc;
       uniform bool resolveGas;
       void main() {
         float at, open;
-        vec3 optical = alphaScale * gasColumn(at, open);
+        vec3 optical = gasColumn(at, open);
         // The composite shows resolved gas at about half its depth, which keeps highlights from burning out.
         if (resolveGas) optical *= 1.9;
         float brightest = max(optical.r, max(optical.g, optical.b));
@@ -958,9 +1069,9 @@ export function createMapVolume(
   return { ...volume, dust, dispose() { volume.dispose(); dust.material.dispose() } }
 }
 
-/** The volume in the extent card's scene, in pc around the nebula's center. */
-export function createCardVolume(star: Star): VolumeMesh {
-  const volume = volumeMesh(star, {}, `
+/** The volume in the extent card's scene, in pc around the nebula's center. With `natural` on, its visible light is a short exposure. */
+export function createCardVolume(star: Star, natural: IUniform = { value: false }): VolumeMesh {
+  const volume = volumeMesh(star, { alphaScale: { value: 1 }, natural }, `
       void main() {
         float at, open;
         gl_FragColor = vec4(1. - exp(-gasColumn(at, open)), 1.);

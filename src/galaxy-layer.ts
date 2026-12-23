@@ -624,7 +624,7 @@ const CLOSE_PX = [240, 320] as const
 
 export interface GalaxyLayer extends Pick<OffscreenGalaxy, 'renderOffscreen' | 'invalidate'> {
   group: Group
-  /** The Milky Way model and the other galaxies fade on their own schedules. Near the Sun, galaxies the panorama
+  /** Takes effect for the other galaxies with the next update. The Milky Way model and they fade on their own schedules. Near the Sun, galaxies the panorama
    * cannot resolve add their resolved share of the last opacity as they grow on screen. */
   setOpacity(milkyWay: number, others: number, resolved: number): void
   setColorMode(mode: StarColorMode): void
@@ -737,7 +737,6 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
         if (glow) layer.mesh.visible = milkyWayOpacity > 0
         layer.setOpacity(milkyWayOpacity)
       }
-      showOthers()
     },
     setColorMode(next) {
       eachLayer((layer) => layer.setColorMode(next))

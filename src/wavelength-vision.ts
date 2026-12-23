@@ -414,12 +414,7 @@ const NEBULA_BAND_SHAPES: Record<string, Partial<Record<WavelengthBandId, Remnan
   'vela-supernova-remnant': { 'x-ray': SHOCK_SHELL },
   'monogem-ring': { 'x-ray': HOT_GAS },
   'rcw-86': { gamma: SHOCK_SHELL, 'x-ray': SHOCK_SHELL },
-  // The traced field spans 1.25 times the Cygnus Loop's catalogued size; its shell is drawn at that size.
-  'veil-nebula': { 'x-ray': { ...SHOCK_SHELL, scale: 0.67 } },
-  'tarantula-nebula': { 'x-ray': { ...HOT_GAS, scale: 0.8 } },
-  'omega-nebula': { 'x-ray': { ...HOT_GAS, scale: 0.6 } },
-  'carina-nebula': { 'x-ray': { ...HOT_GAS, scale: 0.5 } },
-  'rosette-nebula': { 'x-ray': { ...HOT_GAS, scale: 0.4 } },
+  'veil-nebula': { 'x-ray': SHOCK_SHELL },
 }
 
 export const remnantBandShape = (id: string, band: WavelengthBandId): RemnantBandShape | undefined => NEBULA_BAND_SHAPES[id]?.[band]

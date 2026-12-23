@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { PNG } from 'pngjs'
 import { LIGHT_YEARS_PER_PARSEC } from '../src/astronomy'
 import { hideEarthOrbit, hideMilkyWay, openFilter, openPreferences, openViewer, selectObject, zoomViewer } from './support'
@@ -24,6 +24,17 @@ async function nextFrames(page: Page, count = 2) {
   }), count)
 }
 
+/** Simulated gas loads after the first frame that shows it. */
+async function gasLoaded(page: Page) {
+  await nextFrames(page)
+  await expect(page.locator('.projected-labels')).toHaveAttribute('data-nebula-gas', 'ready')
+}
+
+/** The card draws its nebula only once the gas has loaded. */
+async function cardDrawn(view: Locator) {
+  await expect.poll(async () => nebulaPixels(PNG.sync.read(await view.screenshot())).count).toBeGreaterThan(1000)
+}
+
 async function enableNebulae(page: Page, distanceStep = '20') {
   await openFilter(page)
   await page.getByRole('switch', { name: 'Interstellar medium', exact: true }).check()
@@ -44,23 +55,26 @@ async function focusOrionNebula(page: Page) {
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   // The home view frames every visible nebula, so Orion starts small.
   await zoomViewer(page, 'in', 15)
-  await nextFrames(page)
+  await gasLoaded(page)
 }
 
 function nebulaPixels(image: PNG) {
   let count = 0
   let saturation = 0
+  let filtered = 0
   for (let offset = 0; offset < image.data.length; offset += 4) {
     const red = image.data[offset]!
     const green = image.data[offset + 1]!
     const blue = image.data[offset + 2]!
-    const max = Math.max(red, green, blue)
     // Pink/red emission dominates the Orion palette in both color modes.
     if (red + green + blue < 90 || red < blue) continue
     count++
+    const max = Math.max(red, green, blue)
     saturation += (max - Math.min(red, green, blue)) / max
+    // Orange and green come out only in long exposures through narrow filters.
+    if (green > blue * 1.1) filtered++
   }
-  return { count, saturation: count ? saturation / count : 0 }
+  return { count, saturation: count ? saturation / count : 0, filtered: count ? filtered / count : 0 }
 }
 
 test('loads nebulae on demand through the interstellar-medium category', async ({ page }) => {
@@ -147,8 +161,8 @@ test('explores modeled extent in 3D without changing the map wavelength', { tag:
   await expect(radio).toHaveCSS('box-shadow', 'none')
   const pixels = async () => nebulaPixels(PNG.sync.read(await view.screenshot())).count
   await view.focus()
+  await cardDrawn(view)
   const front = await pixels()
-  expect(front).toBeGreaterThan(1000)
   await view.press('ArrowRight')
   expect(await pixels()).not.toBe(front)
   await card.getByRole('button', { name: 'Gamma rays' }).click()
@@ -165,6 +179,16 @@ test('explores modeled extent in 3D without changing the map wavelength', { tag:
   await expect(radio).toHaveCSS('box-shadow', 'none')
   await expect(spectrum).toHaveAttribute('data-composite', '')
   await expect(pressed('wavelength')).toHaveAttribute('data-band', 'visible')
+  // The card's visible light follows the Colors setting, also while it is open.
+  const filtered = async () => nebulaPixels(PNG.sync.read(await view.screenshot())).filtered
+  const colors = (mode: string) => page.locator(`#star-colors-${mode}`).evaluate((input: HTMLInputElement) => input.click())
+  await card.getByRole('button', { name: 'Visible light' }).click()
+  expect(await filtered()).toBeGreaterThan(0.4)
+  await colors('real')
+  expect(await filtered()).toBeLessThan(0.2)
+  await colors('exaggerated')
+  expect(await filtered()).toBeGreaterThan(0.4)
+  await card.getByRole('button', { name: 'All wavelengths' }).click()
   const objects = card.getByRole('button', { name: 'Show nearby objects' })
   const labels = card.locator('#nebula-labels')
   await expect(objects).toHaveAttribute('aria-pressed', 'false')
@@ -213,6 +237,7 @@ test('keeps the last Flame composite frame after rotation stops', { tag: '@mobil
   await page.locator('#nebula-toggle').click()
   const view = page.locator('#nebula-view')
   await expect(page.locator('#nebula-spectrum')).toHaveAttribute('data-composite', '')
+  await cardDrawn(view)
   // Observe the actual draws so even a same-size resample after release is caught.
   const widths = await view.evaluate(async (canvas: HTMLCanvasElement) => {
     const gl = canvas.getContext('webgl2')!
@@ -238,7 +263,7 @@ test('keeps the last Flame composite frame after rotation stops', { tag: '@mobil
   await expect(view).toHaveJSProperty('width', Math.min(768, await view.evaluate((el) => Math.round(el.clientWidth * devicePixelRatio))))
 })
 
-test('draws all nebulae with a separate detail pass only in Exaggerated mode and sleeps when idle', { tag: '@mobile' }, async ({ page, isMobile }, testInfo) => {
+test('draws all nebulae with a separate detail pass only in Exaggerated mode and sleeps when idle', { tag: '@mobile' }, async ({ page }, testInfo) => {
   await openViewer(page)
   await hideMilkyWay(page)
   // Refitting the home view can bring Earth's orbit (three draws) in or out of range.
@@ -250,13 +275,13 @@ test('draws all nebulae with a separate detail pass only in Exaggerated mode and
   const layer = page.locator('.projected-labels')
   await expect(layer).toHaveAttribute('data-nebula-puff-count', expectedPuffs(1500))
   await zoomViewer(page, 'in')
-  await nextFrames(page)
+  await gasLoaded(page)
   const withNebulae = Number(await layer.getAttribute('data-draw-calls'))
   await openFilter(page)
   await page.getByLabel('Object visibility distance', { exact: true }).fill('14')
   await expect(layer).toHaveAttribute('data-nebula-puff-count', '0')
-  // At this zoom, the distant light and resolved gas each composite once for the whole catalog.
-  await expect(layer).toHaveAttribute('data-draw-calls', String(withNebulae - 2))
+  // No nebula is in this view, so only the layer's one composite goes, without the detail pass.
+  await expect(layer).toHaveAttribute('data-draw-calls', String(withNebulae - 1))
   await page.getByLabel('Object visibility distance', { exact: true }).fill('20')
   await expect(layer).toHaveAttribute('data-draw-calls', String(withNebulae))
 
@@ -275,7 +300,10 @@ test('draws all nebulae with a separate detail pass only in Exaggerated mode and
   const realStats = nebulaPixels(real)
   expect(vividStats.count).toBeGreaterThan(1500)
   expect(realStats.count).toBeGreaterThan(1500)
-  expect(vividStats.saturation).toBeGreaterThan(realStats.saturation + (isMobile ? 0.05 : 0.1))
+  // Realistic is a short exposure in natural colors: pink instead of orange and green, without the faint outskirts.
+  expect(vividStats.filtered).toBeGreaterThan(0.4)
+  expect(realStats.filtered).toBeLessThan(0.2)
+  expect(realStats.count).toBeLessThan(vividStats.count * 0.8)
 
   const passes = Number(await layer.getAttribute('data-ordinary-layout-passes'))
   await page.waitForTimeout(500)

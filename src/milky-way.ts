@@ -5,10 +5,10 @@ import {
 } from 'three'
 import { galacticToWorld, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
-import { acquireGalaxyNoise, atHalfResolution, createGalaxyDisk, diskRay, type DiskAppearance, type DiskProfiles } from './galaxy-disk'
+import { atHalfResolution, createGalaxyDisk, diskRay, type DiskAppearance, type DiskProfiles } from './galaxy-disk'
 import type { GalaxyComponent, MilkyWayModel } from './galaxy-layer'
 import { ARMS, armRadius, GALACTIC_CENTER, R0_PC, SUN_HEIGHT_PC } from './milky-way-arms'
-import { nebulaVolumeNoise, seededRandom } from './nebula-layer'
+import { acquireVolumeNoise, nebulaVolumeNoise, seededRandom } from './nebula-layer'
 import { GALAXY_BANDS, wavelengthBandColor } from './wavelength-vision'
 
 const DEG = Math.PI / 180
@@ -462,7 +462,7 @@ const smoothLight = `
 const uniformNames = 'uniform float vivid, absorption, immersed, within; uniform bool visibleLight, farIR, radio, xray, gamma; uniform vec3 weights, shortColor, longColor;'
 
 function cloudLayer(shared: Record<string, { value: unknown }>) {
-  const noise = acquireGalaxyNoise()
+  const noise = acquireVolumeNoise()
   const pictures = new WebGLRenderTarget(PICTURE_SIZE * 4, PICTURE_SIZE * 2, {
     depthBuffer: false, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, generateMipmaps: true,
   })

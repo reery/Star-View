@@ -7,6 +7,7 @@ import type { StarStyle } from '../../src/star-appearance'
 import type { StarColorMode } from '../../src/astronomy'
 import { createMolecularCloudLayer } from '../../src/molecular-cloud-layer'
 import { galacticToWorld } from '../../src/astronomy'
+import * as nebulaMap from '../../src/nebula-map'
 import { createStarViewer, type StarViewer } from '../../src/viewer'
 import { renderConstellationStars } from '../../src/constellation-star-appearance'
 import { FILTER_KEYS } from '../../src/object-filter'
@@ -67,7 +68,7 @@ Object.assign(window, {
     viewerContainer.hidden = false
     const stars = options.stars.filter((star) => options.showClouds || !star.molecular_cloud)
     viewer = createStarViewer(viewerContainer, stars, {
-      colorMode: options.mode, starStyle: options.starStyle, milkyWayVisible: false, earthOrbitDate: null, wavelengthBand: options.wavelengthBand,
+      colorMode: options.mode, starStyle: options.starStyle, milkyWayVisible: false, earthOrbitDate: null, wavelengthBand: options.wavelengthBand, nebulaMap,
       onInteraction() {}, onSelect() {}, onStatus() {},
     })
     viewer.setObjectDistanceLimit(2000)
@@ -86,7 +87,12 @@ Object.assign(window, {
       : target.clone().sub(position).setLength(options.orbitDistancePc).add(position)
     viewer.setViewState({ position: position.toArray(), target: orbitTarget.toArray(), home: false, observerRollRadians: 0 })
     if (options.observerView) viewer.setObserverView(true, 'sun')
-    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    const frames = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    await frames()
+    // Simulated gas loads after the first frame that shows it.
+    if (stars.some((star) => star.nebula)) {
+      while (viewerContainer.querySelector<HTMLElement>('.projected-labels')?.dataset.nebulaGas !== 'ready') await frames()
+    }
     const state = viewer.getViewState()
     const camera = new PerspectiveCamera(44, viewerContainer.clientWidth / viewerContainer.clientHeight, 0.01, 10000)
     camera.position.fromArray(state.position)
