@@ -482,6 +482,18 @@ NEBULAE = {
     "vdb-150": {"field": 40, "plates": [0, 1.4], "warm_black": 93, "power": 1.6, "around_only": [[-1.6, -0.4], 6, 11], "stars": [[332.41727, 73.3909, 0.8], [332.32386, 73.41544, 0.6], [332.71316, 73.33665, 0.5]]},
     # The glare of 6 Cephei covers the plates.
     "lbn-472": {"field": 80, "dusty": [0.55, 0.85, 1.35], "warm_black": 50, "around_only": [[8, -3], 7, 18]},
+    "vdb-50": {"field": 20, "plates": [0.3, 1.1], "warm": "light", "power": 1.4, "around_only": [[0.2, 0.6], 2.6, 5], "stars": [[85.05642, -1.46257, 0.42], [85.01661, -1.42547, 1], [85.06749, -1.51358, 0.4], [85.1424, -1.36498, 0.4]]},
+    # The red plates show the hydrogen that HD 34989 makes glow, the blue ones the dust that reflects it.
+    "vdb-38": {"field": 60, "plates": [1.2, 1], "blue_plate": [0.32, 0.66, 1], "warm_black": 75, "power": 1.6, "around_only": [[-1, 1], 8, 20], "stars": [[80.43151, 8.42856, 1.9], [80.50922, 8.39283, 0.6], [80.5708, 8.42111, 0.6]]},
+    # The red plates show hydrogen of Barnard's Loop here.
+    "vdb-49": {"field": 70, "plates": [0, 1.4], "warm_black": 62, "power": 1.25, "around_only": [[0, -4], 14, 22], "stars": [[84.79644, 4.12147, 2.3], [84.74906, 4.13863, 0.8], [84.78829, 4.33562, 0.9], [84.62659, 4.07759, 0.8]]},
+    "vdb-26": {"field": 26, "plates": [0.3, 1.2], "warm_black": 80, "power": 1.35, "around_only": [[0.3, -0.2], 5, 8.5], "stars": [[63.39412, 10.21236, 0.8]]},
+    # WISE shows an edge of its own here.
+    "vdb-29": {"field": 30, "plates": [0.3, 1.2], "warm": "light", "power": 1.5, "around_only": [[-2.4, -1], 6, 10.5], "stars": [[72.09479, 29.77289, 0.9], [72.14358, 29.77139, 0.4]]},
+    "vdb-42": {"field": 18, "plates": [0.8, 0.9], "warm": "light", "power": 1.5, "around_only": [[-1, -0.8], 4, 6.5], "stars": [[82.82669, -5.70377, 0.5], [82.75959, -5.62455, 0.4]]},
+    # The red plates show hydrogen around the Orion Nebula here.
+    "ic-420": {"field": 26, "plates": [0, 1.4], "warm": "light", "power": 2.2, "around_only": [[-1.2, -2], 3.4, 7], "stars": [[83.06178, -4.51839, 0.55], [83.11252, -4.57555, 0.75], [83.08486, -4.448, 0.4]]},
+    "ced-184": {"field": 30, "plates": [0.2, 1.3], "warm": "light", "power": 1.6, "around_only": [[1, 0.3], 4.5, 8.5], "stars": [[312.57608, 56.79846, 0.85]]},
     "pleiades-nebula": {"field": 110, "black": 35, "scattered": True, "stretch": 1.1,
                         # The cluster's brightest stars burn out the plates.
                         "stars": [[57.2906, 24.0534, 8], [57.2967, 24.1367, 4], [56.871, 24.105, 8.5], [56.4567, 24.3678, 4.5], [56.2189, 24.1133, 6.5], [56.302, 24.4673, 5],
@@ -549,7 +561,7 @@ def smoothstep(low, high, value):
 def plates(directory, name, nebula, field, shares):
     """The glow on DSS2's red and blue plates in their full depth, for shells too faint for its color version: hydrogen crimson, doubly ionized oxygen teal."""
     glow = 0
-    for plate, share, color in zip(("red", "blue"), shares, ((1, 0.2, 0.24), (0.1, 0.8, 0.85))):
+    for plate, share, color in zip(("red", "blue"), shares, ((1, 0.2, 0.24), NEBULAE[name].get("blue_plate", (0.1, 0.8, 0.85)))):
         if not share:
             continue
         path = directory / f"{name}.{plate}.{field}.fits"

@@ -731,6 +731,42 @@ NEBULAE = {
     "lbn-472": {"field": 80, "center": [7, -3.5], "half": 24, "seed": 21, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 9, "detail": 120, "contrast": 2.4, "fine": 2.6, "plain": True, "flat": 0.8, "veil": 0.12, "round": 19.5, "top": 99.99,
                 "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, -1.5]], "reach": 7.5, "shade": 2.5, "thin": 1, "streaks": [0.97, -0.24, 0.28], "fray": [0.7, 6], "opaque": 0.7, "torn": 0.9,
                 "bubbles": [[1, -2, 0.3, 9, 0, 1.5]], "clouds": [[[-1.5, 1.5, 0.5, 2.4], [5, -0.5, 1, 3.2], [11, -1.5, 1.5, 3], [17, -2, 2, 1.8]], [[0, -5.5, 1, 0.9], [6, -8.5, 1.5, 1.4], [13, -12, 2, 1]]]},
+    # A small cloud that HD 37674 lights, combed across it. It follows the plates; all depths are estimated.
+    "vdb-50": {"field": 20, "center": [0.3, 0.7], "half": 5.6, "seed": 28, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 9, "detail": 110, "contrast": 1.8, "fine": 2.2, "plain": True, "flat": 0.8, "veil": 0.12, "round": 4.6, "top": 99.99,
+               "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, -0.4]], "reach": 1.4, "shade": 2, "thin": 1, "streaks": [0.5, -0.87, 0.45], "fray": [0.7, 6], "opaque": 0.8, "torn": 0.6,
+               "bubbles": [[0.2, 0.6, 0.3, 2.8, 0, 0.7]], "clouds": [[[2.4, -0.8, 0.4, 0.4], [1, -0.1, 0.3, 0.8], [-0.7, 1.4, 0.3, 0.8], [-1.6, 2.8, 0.5, 0.45]]]},
+    # Hydrogen that HD 34989 makes glow, up to the sharp edge of a cloud in the south, and curls of dust before that edge that reflect its blue light.
+    # They follow the plates and the WISE map; the hollow and all depths are estimated.
+    "vdb-38": {"field": 60, "center": [-1.5, 0.5], "half": 19, "seed": 33, "ragged": 0.34, "threads": 0.3, "dull": 0.9, "back": 0.8, "raise": 5, "veil": 0.3, "thin": 0.6, "bare": 0.1,
+               "carved": True, "contrast": 1.7, "detail": 80, "fine": 1.6, "round": 15.5, "top": 99.98, "fray": [0.6, 6], "opaque": 0.3, "torn": 0.5,
+               "colors": [[1.7, 0.7, 0.95], [2.1, 0.42, 0.55], [2.2, 0.32, 0.4]], "reflect": [5, 8, [0.38, 0.66, 1.15]],
+               "bubbles": [[0.5, 1, 2, 10.5, 0, 0]], "stars": [[0, 0, None, 0.3, 0]],
+               "clouds": [[[-2.6, 1.6, 0.5, 0.8], [-4.6, 3.6, 1, 1.3], [-7.4, 4, 1.5, 1.5], [-10, 2, 2, 1.3]], [[-3, -0.6, 0.5, 0.7], [-5.6, -1.4, 1, 1.2], [-8.6, -0.6, 1.5, 1.5], [-13, -4, 2.5, 1.6]],
+                          [[-2.6, -9.4, 1, 0.8], [-5, -6.4, 1.5, 1.3], [-7.6, -3, 2, 1.5]]]},
+    # Dust close to Omega Orionis with a spur that reaches away from it, and a filament farther out. They follow the plates and the WISE map; all depths are estimated.
+    "vdb-49": {"field": 70, "center": [0.5, -5], "half": 22, "seed": 47, "ragged": 0.2, "bare": 0.1, "threads": 0, "back": 1, "raise": 14, "detail": 110, "contrast": 1.9, "fine": 2.2, "plain": True, "flat": 0.8, "veil": 0.12, "round": 18, "top": 99.99,
+               "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.5, -0.8]], "reach": 6, "shade": 2, "thin": 1, "streaks": [0.7, 0.7, 0.4], "fray": [0.7, 6], "opaque": 0.4, "torn": 0.6,
+               "bubbles": [[0, -1, 0.3, 9, 0, 1.5]], "clouds": [[[-0.4, -1.4, 0.4, 0.8], [-2.6, -3.6, 0.6, 1.2], [-5.6, -6.2, 0.8, 0.6]], [[8, -12.5, 1.5, 0.7], [4.4, -16.2, 1.8, 1.1], [1, -20, 2, 0.6]]]},
+    # Dust combed past HD 26676, with a streak above it and ragged arms on both sides. It follows the plates and the WISE map; all depths are estimated.
+    "vdb-26": {"field": 26, "center": [0.4, 0], "half": 8.4, "seed": 53, "ragged": 0.26, "bare": 0.35, "threads": 0, "back": 1, "raise": 10, "detail": 120, "contrast": 2.3, "fine": 2.4, "plain": True, "flat": 0.8, "veil": 0.12, "round": 6.9, "top": 99.99,
+               "colors": [[0.26, 0.6, 1.42], [0.66, 1.0, 1.5]], "stars": [], "scattered": [[0, 0, 2.7, -0.4]], "reach": 2.1, "shade": 2, "thin": 0.6, "streaks": [0.4, -0.92, 0.35], "fray": [0.7, 6], "opaque": 0.8, "torn": 0.7,
+               "bubbles": [[0.2, 0.2, 0.3, 4.4, 0, 1]], "clouds": [[[1, 0.7, 0.3, 0.5], [3, 1.8, 0.5, 0.6], [5.4, 2.8, 0.7, 0.35]], [[1.2, 3.4, 0.4, 0.6], [-1, 3.2, 0.4, 0.7], [-2.8, 2.6, 0.5, 0.4]], [[0.8, -1.4, 0.3, 0.7], [2.2, -2.8, 0.5, 0.7], [1.3, -5, 0.7, 0.4]]]},
+    # A fan of dust below HD 30378, which stands outside it (van den Bergh 1966). It follows the plates; all depths are estimated.
+    "vdb-29": {"field": 30, "center": [-2.6, -0.6], "half": 9.4, "seed": 64, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 11, "detail": 120, "contrast": 2.4, "fine": 2.5, "plain": True, "flat": 0.8, "veil": 0.12, "round": 7.7, "top": 99.99,
+               "colors": [[0.26, 0.6, 1.42], [0.46, 0.86, 1.55]], "stars": [], "scattered": [[0, 0, 2.2, -0.8]], "reach": 3.4, "shade": 2, "thin": 0.7, "streaks": [0.95, 0.3, 0.28], "fray": [0.7, 6], "opaque": 0.9, "torn": 0.6,
+               "bubbles": [[-1.4, -0.4, 0.3, 4, 0, 0.9]], "clouds": [[[-0.9, -0.5, 0.3, 0.6], [-2.4, -1.5, 0.5, 1.2], [-4.6, -0.4, 0.7, 0.9], [-7.4, 0.8, 0.9, 0.5]], [[-2.2, -2.4, 0.6, 0.8], [-1.5, -4.6, 0.8, 0.6], [-0.2, -7, 1, 0.35]], [[-1.4, 1.6, 0.4, 0.5], [-3.6, 3, 0.6, 0.6], [-6.4, 4, 0.8, 0.4]]]},
+    # Upright streaks of dust beside HD 36412, in its nearly white light. They follow the plates; all depths are estimated.
+    "vdb-42": {"field": 18, "center": [-0.8, -1], "half": 6.6, "seed": 74, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 11, "detail": 120, "contrast": 1.9, "fine": 2.4, "plain": True, "flat": 0.75, "veil": 0.12, "round": 5.4, "top": 99.99,
+               "colors": [[0.94, 0.93, 1.02], [1.24, 1.14, 1.04]], "stars": [], "scattered": [[0, 0, 2.7, -0.5]], "reach": 2.4, "shade": 2, "thin": 1, "streaks": [0.98, -0.17, 0.3], "fray": [0.7, 6], "opaque": 0.9, "torn": 0.6,
+               "bubbles": [[-0.6, -0.6, 0.3, 2.8, 0, 0.6]], "clouds": [[[2.6, -2.6, 0.4, 0.45], [0.6, -2, 0.4, 0.75], [-1.5, -1.4, 0.4, 0.85], [-3.2, -0.8, 0.5, 0.45]], [[2.6, 0.5, 0.2, 0.4], [0.8, 0.4, 0.3, 0.5], [-1.6, 0.5, 0.3, 0.6]], [[-2, -2.2, 0.6, 0.5], [-4, -2.8, 0.8, 0.6], [-5.8, -2.5, 0.9, 0.35]]]},
+    # A fan of dust below HD 36540, which stands outside it (van den Bergh 1966), with a wisp above. It follows the blue plates; all depths are estimated.
+    "ic-420": {"field": 26, "center": [-1.3, -1.6], "half": 7.8, "seed": 86, "ragged": 0.24, "bare": 0.1, "threads": 0, "back": 1, "raise": 10, "detail": 120, "contrast": 2.4, "fine": 2.5, "plain": True, "flat": 0.8, "veil": 0.12, "round": 6.4, "top": 99.99,
+               "colors": [[0.26, 0.6, 1.42], [0.46, 0.86, 1.55]], "stars": [], "scattered": [[0.2, 0, 2.7, -0.6]], "reach": 2.6, "shade": 2, "thin": 0.7, "streaks": [0.93, 0.36, 0.28], "fray": [0.7, 6], "opaque": 0.9, "torn": 0.6,
+               "bubbles": [[-1.4, -0.4, 0.3, 3.4, 0, 0.8]], "clouds": [[[-0.5, -0.8, 0.3, 0.6], [-2.2, -1.6, 0.5, 1.2], [-4.4, -0.8, 0.7, 0.8], [-6, 0, 0.9, 0.4]], [[-0.6, -2.2, 0.4, 0.5], [1.6, -3, 0.6, 0.6], [4, -5, 0.8, 0.3]]]},
+    # A small round cloud around HD 198793, densest just above it. It follows the plates; all depths are estimated.
+    "ced-184": {"field": 30, "center": [0.8, 0.2], "half": 8, "seed": 96, "ragged": 0.34, "bare": 0.1, "threads": 0, "back": 1, "raise": 9, "detail": 110, "contrast": 2, "fine": 2.2, "plain": True, "flat": 0.8, "veil": 0.12, "round": 6.6, "top": 99.99,
+                "colors": [[0.26, 0.6, 1.42], [0.5, 0.88, 1.52]], "stars": [], "scattered": [[0, 0, 2.4, -0.4]], "reach": 2.2, "shade": 2, "thin": 0.6, "streaks": [0.55, 0.83, 0.45], "fray": [0.7, 6], "opaque": 0.8, "torn": 0.6,
+                "bubbles": [[0.6, 0.2, 0.3, 4.2, 0, 1]], "clouds": [[[0.4, 1.8, 0.3, 0.6], [1.5, 0.2, 0.3, 0.8], [1.2, -1.8, 0.4, 0.6]]]},
     # Gas around Sigma Scorpii, whose light meets a dusty wall in the north: its lit edge and the dust before it follow the photograph and the WISE map.
     # The hollows and all depths are estimated.
     "sh-2-9": {"field": 150, "center": [-4, -8], "half": 70, "seed": 21, "ragged": 0.3, "threads": 0.6, "dull": 0.85, "back": 0.9, "raise": 5, "veil": 0.1, "thin": 0.6,

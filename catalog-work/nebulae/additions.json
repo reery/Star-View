@@ -412,7 +412,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.7,
       "notes": "Blue reflection nebula near HD 30378 in the Taurus-Auriga clouds. Van den Bergh type II: the star lies outside the nebulosity, so its distance only approximates the dust.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a fan of dust below HD 30378. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-31", "name": "vdB 31", "type": "reflection_nebula",
@@ -449,7 +449,7 @@
       "shape": "ellipsoid", "palette": "neutral_dust", "brightness": 0.7,
       "notes": "Reflection nebula near the hot B star HD 34989 in the Lambda Orionis region. Van den Bergh type II: the star lies outside the nebulosity, so its distance only approximates the dust.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the gas and dust are simulated: hydrogen that HD 34989 makes glow (Sh 2-263), up to the sharp edge of a cloud, and curls of dust that reflect the star's blue light. Their broad light and colors as seen from the Sun follow the red and blue plates of the Digitized Sky Survey 2, and their warm dust WISE 12 μm maps. The hollow around the star, all depths and all threads are illustrative."
     },
     {
       "id": "vdb-42", "name": "vdB 42", "type": "reflection_nebula",
@@ -461,7 +461,7 @@
       "shape": "ellipsoid", "palette": "warm_star_dust", "brightness": 0.55,
       "notes": "Faint, slightly red reflection nebula near HD 36412 in Orion. Van den Bergh type II: the star lies outside the nebulosity, so its distance only approximates the dust.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: upright streaks beside HD 36412, in its nearly white light. Their broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Their colors, depth and all threads are illustrative."
     },
     {
       "id": "ic-420", "name": "IC 420", "type": "reflection_nebula",
@@ -473,7 +473,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint, very blue reflection nebula near HD 36540 in Orion. Van den Bergh type II: the star lies outside the nebulosity, so its distance only approximates the dust.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a fan of dust below HD 36540. Its broad light as seen from the Sun follows the blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-49", "name": "vdB 49", "type": "reflection_nebula",
@@ -486,7 +486,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.7,
       "notes": "Blue reflection nebula around the Be star Omega Orionis.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: dust close to Omega Orionis with a spur that reaches away from it, and a filament farther out. Their broad light as seen from the Sun follows the blue plates of the Digitized Sky Survey 2, and their warm dust WISE 12 μm maps. Their colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-50", "name": "vdB 50", "type": "reflection_nebula",
@@ -498,7 +498,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.7,
       "notes": "Very blue reflection nebula around HD 37674 in the Orion B cloud, north-west of the Flame Nebula.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a small cloud combed across HD 37674. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "ic-432", "name": "IC 432", "type": "reflection_nebula",
@@ -670,7 +670,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint reflection nebula around the blue-white star HD 198793.",
       "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-      "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+      "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle. Up close, the dust is simulated: a small cloud around HD 198793, densest just above it. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "ic-4591", "name": "IC 4591", "type": "reflection_nebula",

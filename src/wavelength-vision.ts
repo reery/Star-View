@@ -326,6 +326,8 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   // Faint X-ray reflection (Chandra, Corcoran et al. 2004) and compact
   // free–free emission (Duncan & White 2003). Display estimates only.
   'homunculus-nebula': { 'x-ray': 24, radio: 22 },
+  // The hydrogen of Sh 2-263 around HD 34989, one magnitude above its visible light as in other H II regions. A display estimate.
+  'vdb-38': { radio: 23.5 },
   'pistol-nebula': { 'near-infrared': 21.5, 'far-infrared': 20.5, radio: 21 },
   'crescent-nebula': { 'x-ray': 22 },
   'thors-helmet': { 'x-ray': 23 },
