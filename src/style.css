@@ -1304,7 +1304,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .globe-band-buttons { display: flex; }
 .globe-magnify { position: absolute; z-index: 1; top: 4px; left: 4px; display: flex; align-items: center; gap: 6px; pointer-events: none; }
 .globe-magnify > button { pointer-events: auto; }
-.globe-magnify > span, .moon-globe-frame > .planet-earth-button { display: none; }
+.globe-magnify > span, .moon-compare-buttons, .planet-card:not(.is-globe-enlarged) #planet-add-moon { display: none; }
 /* Isolated, so the star canvas blends with the chart alone: blending beyond it would cost the card's glass its blur in Chrome. */
 .constellation-chart { position: relative; isolation: isolate; margin: 0; background: #090b10; }
 .constellation-chart > svg { position: relative; width: 100%; height: auto; }
@@ -1842,12 +1842,12 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .is-globe-enlarged .planet-specs-pinned > .planet-globe-frame { display: contents; }
 .is-globe-enlarged .planet-specs-pinned .media-credit { grid-row: 2; }
 .is-globe-enlarged .planet-specs-pinned :is(#planet-globe, .planet-physical-header) { grid-area: 1 / 1; }
-.is-globe-enlarged .planet-physical-header { place-self: end; z-index: 1; border: 0; }
+.is-globe-enlarged .planet-physical-header { flex-direction: column; place-self: end; z-index: 1; border: 0; }
 .is-globe-enlarged .moon-browser { display: block; }
 .is-globe-enlarged .moon-visual { border: 0; }
 .is-globe-enlarged .moon-globe-frame { display: grid; }
-.is-globe-enlarged .moon-globe-frame > :is(#planet-moon-globe, .planet-earth-button) { grid-area: 1 / 1; }
-.is-globe-enlarged .moon-globe-frame > .planet-earth-button { display: grid; place-self: end; z-index: 1; }
+.is-globe-enlarged .moon-globe-frame > :is(#planet-moon-globe, .moon-compare-buttons) { grid-area: 1 / 1; }
+.is-globe-enlarged .moon-compare-buttons { display: grid; place-self: end; z-index: 1; }
 /* Quiet in the globe's corner, like the magnifier and wavelength buttons. */
 .dock-card.planet-card.is-globe-enlarged .planet-earth-button { height: 44px; margin: 0 4px 4px 0; border-color: transparent; border-radius: 10px; }
 .dock-card.planet-card.is-globe-enlarged .planet-earth-button::after { display: none; }

@@ -1,5 +1,4 @@
-import type { GlobeAppearance } from './planet-globe'
-import moonMap from './assets/moons/moon-surface-map.jpg'
+import { moonGlobeAppearance, type GlobeAppearance } from './planet-globe'
 import ioMap from './assets/moons/io-map.jpg'
 import europaMap from './assets/moons/europa-map.jpg'
 import ganymedeMap from './assets/moons/ganymede-map.jpg'
@@ -17,11 +16,7 @@ import phobosModel from './assets/moons/phobos-shape.glb?url'
 import deimosModel from './assets/moons/deimos-shape.glb?url'
 
 export const moonGlobeAppearances: Readonly<Record<string, GlobeAppearance>> = {
-  moon: {
-    name: 'Moon', map: moonMap, roughness: 1, mapBlend: 1, tint: '#ffffff',
-    description: 'Lunar maria and cratered highlands from Lunar Reconnaissance Orbiter imagery.',
-    credit: 'NASA’s Scientific Visualization Studio / Ernie Wright / LROC · 2025 CGI Moon Kit color composite. Color adjusted for visualization; polar gaps filled from laser-altimeter albedo. No surface relief is inferred. Lighting and orientation are illustrative.',
-  },
+  moon: moonGlobeAppearance,
   mimas: {
     name: 'Mimas', map: mimasMap, roughness: 1, mapBlend: 1, tint: '#ffffff',
     description: 'Cratered surface and the large Herschel crater from Cassini’s June 2017 global mosaic.',

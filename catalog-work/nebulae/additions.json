@@ -351,7 +351,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint blue reflection nebula around the young emission-line star BD+61 154.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: dust around BD+61 154, with a tail below it and a curl beside it. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-9", "name": "vdB 9", "type": "reflection_nebula",
@@ -364,7 +364,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint blue reflection nebula around SU Cassiopeiae, one of the few Cepheid variables that light a reflection nebula. Van den Bergh type II: the star lies outside the nebulosity, so its distance only approximates the dust.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: dust combed into streaks below SU Cassiopeiae. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2, without the glare of the star, and its warm dust WISE 12 μm maps. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-16", "name": "vdB 16", "type": "reflection_nebula",
@@ -388,7 +388,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint blue reflection nebula near the chemically peculiar star V496 Persei. Van den Bergh type II: the star lies outside the nebulosity, so its distance only approximates the dust.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a fan of dust above V496 Persei and torn arcs below it. Their broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2, without the glare of the star, and their warm dust WISE 12 μm maps. Their colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-24", "name": "vdB 24", "type": "reflection_nebula",
@@ -561,7 +561,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint blue reflection nebula around Omega-1 Cygni.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: tattered dust around Omega-1 Cygni. Its broad light as seen from the Sun follows WISE 12 μm maps of its warm dust, as it is too faint for the plates of the sky surveys. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-141", "name": "vdB 141", "type": "reflection_nebula",
@@ -645,7 +645,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint blue reflection nebula around HD 199714 in Cygnus. The star's parallax is uncertain, so this distance is approximate.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a small cloud around HD 199714 with an arm to one side. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2, and its warm dust WISE 12 μm maps. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "vdb-151", "name": "vdB 151", "type": "reflection_nebula",
@@ -658,7 +658,7 @@
       "shape": "ellipsoid", "palette": "neutral_dust", "brightness": 0.55,
       "notes": "Faint reflection nebula near the orange giant HD 211073 in Lacerta. Van den Bergh type II: the star lies outside the nebulosity, so its distance only approximates the dust.",
       "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a patch of dust above HD 211073. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2, without the glare of the star. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "ced-184", "name": "Ced 184", "type": "reflection_nebula",
@@ -758,7 +758,7 @@
       "shape": "ellipsoid", "palette": "hot_star_dust", "brightness": 0.55,
       "notes": "Faint blue reflection nebula around the hot star HD 68982, from the southern catalogue of van den Bergh and Herbst.",
       "source_label": "van den Bergh & Herbst (1975), Catalogue of southern stars embedded in nebulosity", "source_url": "https://ui.adsabs.harvard.edu/abs/1975AJ.....80..208V",
-      "model_note": "Sky extent is the maximum blue-plate diameter measured by van den Bergh & Herbst (1975), drawn circular; depth and clumping are illustrative."
+      "model_note": "Sky extent is the maximum blue-plate diameter measured by van den Bergh & Herbst (1975), drawn circular. Up close, the dust is simulated: a soft cloud around HD 68982 with an arm above it. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
     },
     {
       "id": "sh-2-64", "name": "W40", "type": "hii_region",

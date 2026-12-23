@@ -494,6 +494,22 @@ NEBULAE = {
     # The red plates show hydrogen around the Orion Nebula here.
     "ic-420": {"field": 26, "plates": [0, 1.4], "warm": "light", "power": 2.2, "around_only": [[-1.2, -2], 3.4, 7], "stars": [[83.06178, -4.51839, 0.55], [83.11252, -4.57555, 0.75], [83.08486, -4.448, 0.4]]},
     "ced-184": {"field": 30, "plates": [0.2, 1.3], "warm": "light", "power": 1.6, "around_only": [[1, 0.3], 4.5, 8.5], "stars": [[312.57608, 56.79846, 0.85]]},
+    "vdb-4": {"field": 24, "plates": [0.3, 1.2], "blue_plate": [0.32, 0.66, 1], "warm": "light", "power": 1.4, "around_only": [[-1, 0], 4.5, 8], "stars": [[10.82607, 61.91115, 0.4], [10.63033, 61.90811, 0.4]]},
+    # The glare of RZ Cassiopeiae and of the bright stars below hides these faint clouds.
+    "vdb-7": {"field": 20, "plates": [0.7, 1], "warm": "light", "power": 1.4, "around_only": [[-0.4, 0.4], 2.1, 4.4], "halos": [[42.2313, 69.6345, 6]], "stars": [[42.2313, 69.6345, 1.4, 15], [42.1735, 69.5919, 0.4]]},
+    "vdb-9": {"field": 30, "plates": [0.4, 1.1], "warm_black": 60, "power": 1.4, "around_only": [[-1.6, 0.6], 3.6, 7.8], "halos": [[42.9948, 68.8885, 7]], "stars": [[42.9948, 68.8885, 1.1], [42.8102, 68.8312, 0.9]]},
+    "vdb-18": {"field": 40, "plates": [0.3, 1.2], "warm_black": 65, "power": 1.4, "around_only": [[-1.5, 0.5], 8, 15], "halos": [[53.7995, 38.0151, 4.5]], "stars": [[53.7995, 38.0151, 1.5]]},
+    "vdb-25": {"field": 30, "plates": [0.6, 1], "warm": "light", "power": 1.4, "around_only": [[0, -0.8], 3.8, 7.6], "halos": [[63.1041, 23.5745, 6], [63.1949, 23.5207, 4]], "stars": [[63.1041, 23.5745, 1.1], [63.1949, 23.5207, 1.2], [63.0938, 23.5912, 0.5]]},
+    "vdb-101": {"field": 36, "plates": [0.5, 1.1], "warm_black": 55, "power": 1.4, "around_only": [[0, 0], 5, 9.5], "halos": [[244.7823, -20.2181, 5]], "stars": [[244.7823, -20.2181, 1.1]]},
+    # The red plates end beside this one.
+    "vdb-109": {"field": 90, "plates": [0, 1.4], "warm_black": 55, "power": 1.4, "around_only": [[3, 1], 11, 25], "halos": [[250.39332, -17.74216, 12], [250.32772, -18.05938, 6]], "stars": [[250.39332, -17.74216, 2.6], [250.32772, -18.05938, 1.4, 70]]},
+    # Too faint and too wide for the plates, beside the glare of their stars.
+    "vdb-129": {"field": 180, "dusty": [0.55, 0.85, 1.35], "warm_black": 60, "around_only": [[-30, 12], 38, 72]},
+    "vdb-134": {"field": 60, "dusty": [0.55, 0.85, 1.35], "warm_black": 66, "around_only": [[0.5, 0], 5, 18]},
+    "vdb-156": {"field": 280, "dusty": [0.85, 0.9, 1.05], "warm_black": 70, "around_only": [[10, 0], 35, 95]},
+    "vdb-138": {"field": 24, "plates": [0.2, 1.2], "warm_black": 80, "power": 1.4, "around_only": [[0, -1], 3, 6.5], "stars": [[314.3191, 48.2958, 0.6], [314.112, 48.288, 0.4]]},
+    "vdb-151": {"field": 36, "plates": [0.8, 1], "warm": "light", "power": 1.4, "around_only": [[4.2, 0], 2.6, 5.6], "halos": [[333.4699, 39.715, 8]], "stars": [[333.4699, 39.715, 1.7, 35]]},
+    "vdbh-7": {"field": 30, "plates": [0.2, 1.3], "warm": "light", "power": 1.5, "around_only": [[-0.6, -0.4], 5.5, 11], "stars": [[123.3429, -38.4383, 0.7]]},
     "pleiades-nebula": {"field": 110, "black": 35, "scattered": True, "stretch": 1.1,
                         # The cluster's brightest stars burn out the plates.
                         "stars": [[57.2906, 24.0534, 8], [57.2967, 24.1367, 4], [56.871, 24.105, 8.5], [56.4567, 24.3678, 4.5], [56.2189, 24.1133, 6.5], [56.302, 24.4673, 5],
@@ -569,6 +585,8 @@ def plates(directory, name, nebula, field, shares):
             "hips": f"CDS/P/DSS2/{plate}", "width": FIELD_PIXELS, "height": FIELD_PIXELS, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
             "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
         grid = without_stars(cells(np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1, None], FINE, 35)[..., 0], 0.03, 4)
+        for star in NEBULAE[name].get("halos", []):
+            grid = without_halo(grid, nebula, field, *star)
         for star in NEBULAE[name].get("stars", []):
             grid = without_star(grid[..., None], nebula, field, *star)[..., 0]
         steps = ((np.arange(FINE) + 0.5) / FINE - 0.5) * field
@@ -639,6 +657,19 @@ def without_star(grid, nebula, field, ra, dec, radius, level=50):
     distance = np.hypot(x - east.arcmin, y - north.arcmin)
     ring = np.percentile(grid[(distance > radius) & (distance < 1.5 * radius)], level, axis=0)
     return grid + (ring - grid) * smoothstep(1.2 * radius, 0.8 * radius, distance)[..., None]
+
+
+def without_halo(grid, nebula, field, ra, dec, radius):
+    """Takes the round glare of a bright star off a plate: what every direction shares, down to its level at the radius."""
+    center = SkyCoord(nebula["ra_deg"], nebula["dec_deg"], unit="deg").galactic
+    east, north = center.spherical_offsets_to(SkyCoord(ra, dec, unit="deg").galactic)
+    steps = ((np.arange(len(grid)) + 0.5) / len(grid) - 0.5) * field
+    cell = field / len(grid)
+    distance = np.hypot(steps[None] - east.arcmin, steps[:, None] - north.arcmin) / cell
+    rings = np.arange(int(radius / cell) + 1)
+    # A low percentile, or the nebula itself would count as glare.
+    glare = np.array([np.percentile(grid[np.abs(distance - ring) <= 1], 30) for ring in rings])
+    return grid - np.interp(distance, rings, glare - glare[-1])
 
 
 def wide_blur(grid, sigma):

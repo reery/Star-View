@@ -967,6 +967,24 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let lastSelectionDistanceUpdate = -Infinity
   let selectedId: string | null = null
   let selectedIndex = -1
+  /** Stars that glow like the selection: the selected one, or those in and lighting the selected nebula. */
+  const selectionGlows = new Uint8Array(stars.length)
+  function updateSelectionGlows(): void {
+    selectionGlows.fill(0)
+    if (selectedIndex < 0) return
+    selectionGlows[selectedIndex] = 1
+    const selected = stars[selectedIndex]!
+    if (!selected.nebula) return
+    const { kind, semi_axes_pc } = selected.nebula.shape
+    // Shells and remnants are hollow: of the stars they enclose, only those at the center belong to them.
+    const radius = Math.min(Math.max(...semi_axes_pc), kind === 'shell' || kind === 'filaments' ? EXTENDED_BASE_PLACE_PC : Infinity)
+    const linked = new Set(selected.nebula.illuminating_star_links?.map(({ id }) => id))
+    stars.forEach((star, index) => {
+      // Compact remnants are drawn as symbols, not as light.
+      if (isExtended[index] || starCoreShape(star) !== 0) return
+      if (linked.has(star.id) || Math.hypot(star.x_pc - selected.x_pc, star.y_pc - selected.y_pc, star.z_pc - selected.z_pc) <= radius) selectionGlows[index] = 1
+    })
+  }
   const selectedOffset = new Vector3()
   let visibilityBaseStar = sun
   let visibilityBaseIndex = sunIndex
@@ -1909,7 +1927,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const magnitude = boosted ? Math.min(apparentMagnitudes[index]!, BAND_BOOST_MAGNITUDE) : apparentMagnitudes[index]!
       const visibilityTier = sharesBasePlace(index, visibilityBase) ? 'base'
         : mapVisibilityTier(star, visibilityBase, selectedId, stars[referenceIndex]!.id, magnitude, starPaints ? MAX_MAGNITUDE_LIMIT : magnitudeLimit)
-      const tier = boosted && visibilityTier === 'background' ? 'eligible' : visibilityTier
+      const glows = selectionGlows[index] === 1
+      const tier = (boosted || glows && !hideFainterObjects) && visibilityTier === 'background' ? 'eligible' : visibilityTier
       const pinned = originAlwaysVisible && index === referenceIndex
       const visible = pinned || isObjectMapVisible(
         star,
@@ -1929,11 +1948,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const paintedMagnitude = paintAt(index)?.magnitude
       // A star is not seen in its own sky, so from afar the visibility base never shines with its absolute magnitude,
       // which would make Canopus blinding and Sirius dimmer than from Earth (and giants far brighter still in the
-      // near infrared). Selected, it takes the selection glow; otherwise it looks as seen from the origin.
+      // near infrared). With the selection glow, it takes that; otherwise it looks as seen from the origin.
       const farBase = tier === 'base' && paintedMagnitude === undefined && closeGains[index] === 1
       const originDistancePc = referenceDistancesLy[index]! / LIGHT_YEARS_PER_PARSEC
       const lightMagnitude = paintedMagnitude !== undefined ? paintedMagnitude : !farBase ? magnitude
-        : index !== selectedIndex && originDistancePc > 0 ? apparentVisualMagnitude(bandMagnitudes[index]!, originDistancePc) ?? Infinity
+        : !glows && originDistancePc > 0 ? apparentVisualMagnitude(bandMagnitudes[index]!, originDistancePc) ?? Infinity
           : bandMagnitudes[index]!
       // Painted sizes encode data, so the brightness preference leaves them alone.
       const haloMagnitude = paintedMagnitude === undefined ? displayMagnitude(lightMagnitude, star, starBrightness) : lightMagnitude
@@ -1943,7 +1962,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const diameter = starApparentDiameter(haloMagnitude)
       setAttributeValue(coreDiameters, index, background ? 3 : diameter)
       // Up close, the camera sees the base like any other star.
-      const ownLight = !background && !(farBase && (index === selectedIndex || originDistancePc === 0))
+      const ownLight = !background && !(farBase && (glows || originDistancePc === 0))
       // Light rated from the base leaves the close gain to the shader, which follows the camera every frame.
       const rated = !closeLightOff && visibilityBase === visibilityBaseStar && paintedMagnitude === undefined && !farBase
         && magnitude === apparentMagnitudes[index]
@@ -1952,16 +1971,17 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       setAttributeValue(ratedDistances, index, rated ? distances![index]! : 0)
       if (rated && mapVisible[index]) clusterLight += starClusterLight(starFluxes.getX(index), distances![index]!)
       setAttributeValue(coreEmphases, index, haloEmphasis)
-      setAttributeValue(selectionEmphases, index, index === selectedIndex ? 1 : 0)
-      setAttributeValue(haloOpacities, index, background ? 0 : starHaloOpacity(haloMagnitude, index === selectedIndex))
+      setAttributeValue(selectionEmphases, index, selectionGlows[index]!)
+      setAttributeValue(haloOpacities, index, background ? 0 : starHaloOpacity(haloMagnitude, glows))
       setAttributeValue(haloDiameters, index, starHaloDiameter(haloMagnitude, diameter))
     })
     clusterCrowd.value = starClusterCrowd(clusterLight)
-    // The selected object, the origin and ringed objects always stay drawn, even inside a collapsed blob or the faded catalog.
+    // The selected object, the stars glowing with it, the origin and ringed objects always stay drawn, even inside a
+    // collapsed blob or the faded catalog.
     const faintShown = faintBlobs.map(() => false)
     let faintHiddenCount = 0
     stars.forEach((star, index) => {
-      const kept = mapVisible[index] === 1 && index !== selectedIndex && index !== referenceIndex && !ringPredicate?.(star)
+      const kept = mapVisible[index] === 1 && !selectionGlows[index] && index !== referenceIndex && !ringPredicate?.(star)
       const blob = faintBlobOf[index]!
       const faded = kept && catalogLod === 'gone' && !isGalaxy[index]
       if (kept && blob >= 0 && !faded) faintShown[blob] = true
@@ -1989,7 +2009,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     collectAdaptingStars()
     if (starStyle === 'realistic') {
       for (let index = 0; index < stars.length; index++) {
-        coreDrawBrightness[index] = index === selectedIndex ? Infinity
+        coreDrawBrightness[index] = selectionGlows[index] ? Infinity
           : starFluxes.getX(index) * (ratedDistances.getX(index) > 0 ? closeGains[index]! : 1)
       }
       coreDrawOrder.sort((first, second) => coreDrawBrightness[first]! - coreDrawBrightness[second]! || first - second)
@@ -2552,6 +2572,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const previousSelectedIndex = selectedIndex
     selectedId = id
     selectedIndex = entry?.index ?? -1
+    updateSelectionGlows()
     molecularCloudLayer?.setSelected(id)
     nebulaLayer?.setSelected(id)
     bubbleLayer?.setSelected(id)

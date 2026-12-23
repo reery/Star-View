@@ -1,8 +1,9 @@
+import { Earth, Moon } from 'lucide'
 import type { PlanetMoon, PlanetSpec } from './planet-properties'
 import { planetMoonSpecs, planetMoonsForId } from './moon-properties'
-import { disposePlanetGlobe, planetGlobeCreditLine, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand } from './planet-globe'
+import { disposePlanetGlobe, earthGlobeAppearance, moonGlobeAppearance, planetGlobeCreditLine, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand, type GlobeAppearance } from './planet-globe'
 import { renderBandButtons, type GlobeBand } from './globe-bands'
-import { bindEarthButton, createEarthButton, renderMagnifyButton } from './globe-controls'
+import { bindCompareButtons, createCompareButton, renderMagnifyButton } from './globe-controls'
 import { moonGlobeAppearances } from './moon-globe-appearances'
 import { moonPhotographs } from './moon-photographs'
 import { svgNode } from './spectral-chart'
@@ -107,9 +108,13 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
   photograph.decoding = 'async'
   const mediaCredit = document.createElement('p')
   mediaCredit.className = 'media-credit'
-  const addEarth = createEarthButton()
-  addEarth.setAttribute('aria-controls', globe.id)
-  frame.append(globe, photograph, addEarth, mediaCredit)
+  const addMoon = createCompareButton(Moon)
+  const addEarth = createCompareButton(Earth)
+  const compareButtons = document.createElement('div')
+  compareButtons.className = 'moon-compare-buttons'
+  for (const button of [addMoon, addEarth]) button.setAttribute('aria-controls', globe.id)
+  compareButtons.append(addMoon, addEarth)
+  frame.append(globe, photograph, compareButtons, mediaCredit)
   const unavailable = document.createElement('p')
   unavailable.className = 'system-empty moon-globe-unavailable'
   unavailable.textContent = '3D view unavailable'
@@ -143,8 +148,8 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
       photograph.title = photo.credit
     } else photograph.removeAttribute('src')
     const appearance = moonGlobeAppearances[moon.id]
-    const showGlobe = (comparing: boolean) => renderPlanetGlobe(globe, moon.id, comparing, appearance && { ...appearance, meanRadiusKm: moon.meanRadiusKm ?? undefined })
-    const available = Boolean(photo) || showGlobe(false)
+    const showGlobe = (companion?: GlobeAppearance) => renderPlanetGlobe(globe, moon.id, companion, appearance && { ...appearance, meanRadiusKm: moon.meanRadiusKm ?? undefined })
+    const available = Boolean(photo) || showGlobe()
     if (!photo && available) resetPlanetGlobe(globe)
     globe.hidden = Boolean(photo) || !available
     frame.dataset.mediaType = photo ? 'photograph' : 'globe'
@@ -152,17 +157,24 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
     unavailable.hidden = available
     if (!available) disposePlanetGlobe(globe)
     let band: GlobeBand | undefined
+    let companion: GlobeAppearance | undefined
     const updateCredit = () => {
       mediaCredit.textContent = photo ? photo.credit.split(' · ')[0]!
-        : `${planetGlobeCreditLine(moon.id, band)}${addEarth.getAttribute('aria-pressed') === 'true' ? ` · Earth: ${planetGlobeCreditLine('earth')}` : ''}`
+        : planetGlobeCreditLine(moon.id, band, companion)
     }
-    bindEarthButton(addEarth, (comparing) => {
-      showGlobe(comparing)
+    bindCompareButtons(new Map([[addMoon, moonGlobeAppearance], [addEarth, earthGlobeAppearance]]), (next) => {
+      companion = next
+      showGlobe(companion)
       updateCredit()
     })
-    // Phobos and Deimos would be smaller than a pixel beside Earth.
-    addEarth.disabled = (moon.meanRadiusKm ?? 0) < 50
-    if (addEarth.disabled) addEarth.title = 'Too small to show beside Earth'
+    // Phobos and Deimos would be about a pixel wide beside the Moon, and smaller beside Earth.
+    const tooSmall = (moon.meanRadiusKm ?? 0) < 50
+    addEarth.disabled = tooSmall
+    addMoon.disabled = tooSmall || moon.id === 'moon'
+    if (tooSmall) {
+      addEarth.title = 'Too small to show beside Earth'
+      addMoon.title = 'Too small to show beside the Moon'
+    } else if (addMoon.disabled) addMoon.title = 'The Moon is already selected'
     updateCredit()
     const hasGlobe = !photo && available
     renderMagnifyButton(frame, hasGlobe ? moon.name : undefined)
