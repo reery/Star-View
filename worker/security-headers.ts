@@ -9,7 +9,7 @@ export const CONTENT_SECURITY_POLICY = [
   "base-uri 'none'",
   "form-action 'none'",
   "require-trusted-types-for 'script'",
-  "trusted-types 'none'",
+  "trusted-types star-view-worker",
 ].join('; ')
 
 // Meta policies ignore frame-ancestors, so only response headers carry it.

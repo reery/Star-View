@@ -5,6 +5,7 @@ import type { SkyHours } from './constellation-visibility'
 import { earthEclipticLongitude } from './earth-orbit'
 import { julianEpoch, precessionAxes } from './precession'
 import { overlaps, type LabelRect, type LayoutViewport } from './label-layout'
+import { setHidden } from './viewer-primitives'
 
 export type SkyGridMode = 'off' | 'equatorial' | 'galactic'
 type SkyGridFrame = Exclude<SkyGridMode, 'off'>
@@ -165,7 +166,7 @@ export type SkyLabel = SkyGridLabelSlot & { direction: Vector3; anchor: HTMLDivE
 export function createSkyLabel(layer: HTMLElement, direction: Vector3, content: string, className: string): SkyLabel {
   const anchor = document.createElement('div')
   anchor.className = 'map-anchor'
-  anchor.hidden = true
+  setHidden(anchor, true)
   const text = document.createElement('div')
   text.className = `map-label ${className}`
   text.textContent = content
@@ -190,7 +191,7 @@ export function layoutSkyLabels(labels: SkyLabel[], camera: PerspectiveCamera, v
   }
   // Label text is fixed, so sizes are read once in a single layout pass until fonts change.
   if (relayout) {
-    for (const label of labels) if (label.visible && label.width === 0) label.anchor.hidden = false
+    for (const label of labels) if (label.visible && label.width === 0) setHidden(label.anchor, false)
     for (const label of labels) {
       if (!label.visible || label.width > 0) continue
       label.width = label.text.offsetWidth
@@ -199,7 +200,7 @@ export function layoutSkyLabels(labels: SkyLabel[], camera: PerspectiveCamera, v
   }
   placeSkyGridLabels(labels, viewport, isBlocked, relayout)
   for (const label of labels) {
-    if (label.anchor.hidden !== !label.placed) label.anchor.hidden = !label.placed
+    setHidden(label.anchor, !label.placed)
     if (label.placed) label.anchor.style.transform = `translate(${label.x}px, ${label.y + (label.shift ?? 0)}px)`
   }
 }
@@ -307,7 +308,7 @@ export function createSkyGridLayer(container: HTMLElement, opacity: { value: num
         for (const { anchor, direction } of cardinals) {
           clip.set(direction.x, direction.y, direction.z, 0).applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix)
           const visible = clip.w > 0 && Math.abs(clip.x) < clip.w && Math.abs(clip.y) < clip.w
-          if (anchor.hidden === visible) anchor.hidden = !visible
+          setHidden(anchor, !visible)
           if (visible) anchor.style.transform = `translate(${(clip.x / clip.w + 1) * viewport.width / 2}px, ${(1 - clip.y / clip.w) * viewport.height / 2}px)`
         }
       }

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 import { build } from 'vite'
 import { PNG } from 'pngjs'
 import { parseStarCatalog, type Star } from '../src/catalog'
-import { sampleCloud } from '../src/molecular-cloud-layer'
+import { sampleCloud } from '../src/cloud-extent'
 import { galacticToWorld, type StarColorMode } from '../src/astronomy'
 import type { CloudRenderOptions, ViewerRenderOptions } from './fixtures/molecular-cloud-rendering'
 
@@ -27,6 +27,10 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/*.webp', (route) => {
     const body = fixtureAssets.get(new URL(route.request().url()).pathname.split('/').at(-1)!)
     return body ? route.fulfill({ contentType: 'image/webp', body }) : route.abort()
+  })
+  await page.route('**/*.worker*.js', (route) => {
+    const body = fixtureAssets.get(new URL(route.request().url()).pathname.split('/').at(-1)!)
+    return body ? route.fulfill({ contentType: 'text/javascript', body }) : route.abort()
   })
   await page.goto('/__cloud-rendering')
   await page.waitForFunction(() => 'renderCloud' in window)
@@ -56,7 +60,7 @@ test('dense clouds darken the sky and gently dim overlapping catalog sources', a
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
   const render = (options: Omit<CloudRenderOptions, 'cloud'>) => page.evaluate((input) =>
-    (window as unknown as { renderCloud(options: CloudRenderOptions): number[] }).renderCloud(input), { ...options, cloud })
+    (window as unknown as { renderCloud(options: CloudRenderOptions): Promise<number[]> }).renderCloud(input), { ...options, cloud })
 
   for (const mode of ['real', 'exaggerated'] as const) {
     const empty = await render({ samples: 0, mode })

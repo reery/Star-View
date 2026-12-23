@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest'
 import manifestRaw from './data/overlays/molecular-clouds/manifest.json?raw'
 import payloadRaw from './data/overlays/molecular-clouds/objects.json?raw'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor } from './astronomy'
-import { cloudExtent } from './cloud-extent'
-import { sampleCloud } from './molecular-cloud-layer'
+import { cloudExtent, sampleCloud } from './cloud-extent'
 import { parseMolecularCloudOverlayManifest, parseMolecularCloudOverlayPayload } from './molecular-cloud-overlay-model'
 
 const manifest = parseMolecularCloudOverlayManifest(manifestRaw)

@@ -3,7 +3,7 @@ import {
   OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, OrthographicCamera, PlaneGeometry, RedFormat, Scene, ShaderMaterial, Color, Vector2, Vector3, WebGLRenderTarget,
   type Camera, type Material, type Texture, type WebGLRenderer,
 } from 'three'
-import { cloudContrast, EOS_ID, reflectionWeight } from './cloud-extent'
+import { EOS_ID, reflectionWeight, sampleCloud, surveyOpacity } from './cloud-extent'
 import { columnBefore, createCloudGas } from './cloud-gas'
 import { dustGeometry, type Star } from './catalog-model'
 import type { StarColorMode } from './astronomy'
@@ -22,54 +22,6 @@ const OUTLINE_LEVEL = 0.3
 const MIN_OUTLINE_PIXELS = 8
 /** The dust is drawn over the sky and what else comes before it. Whatever comes later dims itself; see `dimByDust`. */
 const DUST_ORDER = 1.8
-
-/** A cloud's dust, as soft balls in world coordinates. */
-export interface CloudSamples {
-  count: number
-  centers: Float32Array
-  /** Per sample: radius in pc and opacity. */
-  shapes: Float32Array
-  /** Whether its samples carry the contrasts of survey maps. */
-  surveyed: boolean
-}
-
-function hash32(value: number): number {
-  value = Math.imul(value ^ value >>> 16, 0x21f0aaad)
-  value = Math.imul(value ^ value >>> 15, 0x735a2d97)
-  return (value ^ value >>> 15) >>> 0
-}
-
-function hashUnit(seed: number, index: number): number {
-  return hash32(seed ^ Math.imul(index + 1, 0x9e3779b1)) / 0x100000000
-}
-
-export function sampleCloud(star: Star): CloudSamples {
-  const cloud = dustGeometry(star)
-  if (!cloud) throw new Error(`No dust geometry: ${star.id}`)
-  const points = cloud.sample_points_pc
-  const count = points.length / 3
-  const centers = new Float32Array(count * 3)
-  const shapes = new Float32Array(count * 2)
-  const weights = cloud.survey_weights
-  const densityContrast = cloud.peak_density_cm3 && cloud.mean_density_cm3
-    ? Math.min(1, Math.log10(cloud.peak_density_cm3 / cloud.mean_density_cm3 + 1) / 1.5) : 0
-  for (let index = 0; index < count; index++) {
-    // Galactic (x, y, z) maps to Three.js world (x, z, -y).
-    centers[index * 3] = points[index * 3]!
-    centers[index * 3 + 1] = points[index * 3 + 2]!
-    centers[index * 3 + 2] = -points[index * 3 + 1]!
-    shapes[index * 2] = weights ? cloud.radius_pc ?? 1.65 : 1.65 + 1.25 * hashUnit(cloud.catalog_id + 0x51f15e, index) + 0.45 * densityContrast
-    shapes[index * 2 + 1] = weights ? surveyOpacity(star.id, weights, index, 0) : cloud.opacity * (0.52 + 0.48 * hashUnit(cloud.catalog_id + 0xb5297a4d, index))
-  }
-  return { count, centers, shapes, surveyed: !!weights }
-}
-
-function surveyOpacity(id: string, weights: string, index: number, tracer: number) {
-  const contrast = cloudContrast(weights, index, tracer)
-  // Eos is diffuse even where it stands out in the infrared.
-  if (id === EOS_ID && tracer === 0) return 0.008 + 0.055 * contrast ** 2
-  return tracer === 0 ? 0.03 + 0.45 * contrast ** 2 : 0.85 * contrast ** 2
-}
 
 export interface MolecularCloudLayer {
   root: Group

@@ -59,6 +59,14 @@ export function shouldRunOrdinaryLabelLayout(
   return timeMs - lastLayoutTimeMs >= ORDINARY_LABEL_LAYOUT_INTERVAL_MS
 }
 
+/** Hides a name on the map. Safari checks every `:has()` rule about `[hidden]` when that attribute changes, 0.3 ms or more each time. */
+export function setHidden(element: HTMLElement, hidden: boolean): void {
+  const display = hidden ? 'none' : ''
+  if (element.style.display !== display) element.style.display = display
+}
+
+export const isHidden = (element: HTMLElement) => element.style.display === 'none'
+
 const budgetScratch: number[] = []
 
 export function budgetVisibleLabelIndices(

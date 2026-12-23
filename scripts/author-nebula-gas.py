@@ -835,10 +835,11 @@ NEBULAE = {
 
 # The same nebulae in finer cells for the card's HD button, from the same settings. waves: cells along each side of the usual
 # volume, whose random structure stays, so that it is the same cloud; finer waves join it. wisps: strength of small clumps that
-# only these cells can hold.
+# only these cells can hold. quality: of the picture of the light, where the faint outskirts would lose their colors.
 HD = {
     "orion-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "carina-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.6},
+    "eagle-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45, "top": 99.9, "quality": 86},
 }
 # What touch devices take instead, within the 64 MB that src/nebula-volume.ts allows them.
 TOUCH = {"size": 240, "steps": 160}
@@ -972,7 +973,7 @@ def simulate(settings):
         """The grid between its cells, without structure finer than the volume's cells where those are wide."""
         if "focus" not in settings:
             return sample(grid, *at)
-        soft = np.fft.irfftn(np.fft.rfftn(grid) * np.exp(-(wave / (n / 10)) ** 2), s=grid.shape, axes=(0, 1, 2)).astype(np.float32)
+        soft = np.fft.irfftn(np.fft.rfftn(grid) * np.exp(-(wave / (n / (12.5 if "wisps" in settings else 10))) ** 2), s=grid.shape, axes=(0, 1, 2)).astype(np.float32)
         cell = np.maximum(np.maximum(np.gradient(x, axis=0), np.gradient(y, axis=1)), np.gradient(z, axis=2)) * n / 2 / half
         share = smoothstep(0.9, 2.2, cell * finer)
         return (sample(grid, *at) * (1 - share) + sample(soft, *at) * share).astype(np.float32)
@@ -983,6 +984,9 @@ def simulate(settings):
         # Random numbers of their own leave the rest of the cloud as it is.
         usual, random = random, np.random.default_rng(settings["seed"] + 2)
         turbulence = turbulence + settings["wisps"] * stirred(field(2.7, 18))
+        if "focus" in settings:
+            # For the packed cells and the skin of the pillars.
+            packed_wisps, etching = (stirred(field(2.7, 18)) for _ in range(2))
         random = usual
     broad = placed(field(3.6, fine, 4 * fine))
 
@@ -1007,6 +1011,8 @@ def simulate(settings):
     if "focus" in settings:
         # The packed cells hold finer wisps.
         turbulence = turbulence + 0.4 * placed(stirred(field(3.4, 3)), 3.3)
+        if "wisps" in settings:
+            turbulence = turbulence + 0.3 * placed(packed_wisps, 3.3)
     if "calm" in settings:
         # Thin hot gas around the star is smooth, and so is the faint outermost gas.
         a, b, c = local(*settings["stars"][0][:2])
@@ -1203,6 +1209,8 @@ def simulate(settings):
     if "pillars" in settings:
         shifts = [placed(stirred(field(3.2, 4, 60)), 5) * 0.06 for _ in range(3)]
         grain = placed(stirred(field(2.7, 6, 60)), 5)
+        if "wisps" in settings and "focus" in settings:
+            grain = grain + 0.5 * placed(etching, 3.3)
         total, solid, girth = 1e-30, 0, 0
         for thick, *line in settings["pillars"]:
             nearest = np.inf
@@ -1446,7 +1454,7 @@ def main():
         tops = [float(np.percentile(light.max(axis=-1), settings.get("top", 99.95))), float(np.percentile(dust, settings.get("densest", 99.95)))]
         # Square roots spend the pictures' levels on the faint gas.
         encode = lambda volume, top: np.round(255 * np.sqrt(np.clip(volume / top, 0, 1))).astype(np.uint8)
-        Image.fromarray(slices(encode(light, tops[0]))).save(output / f"{file}.gas.webp", quality=QUALITY["gas"], method=6)
+        Image.fromarray(slices(encode(light, tops[0]))).save(output / f"{file}.gas.webp", quality=settings.get("quality", QUALITY["gas"]), method=6)
         Image.fromarray(slices(encode(dust, tops[1]))[..., 0]).convert("RGB").save(output / f"{file}.smoke.webp", quality=QUALITY["smoke"], method=6)
         north, east = settings["center"]
         gas = {"size": len(light), "half": settings["half"], "north": north, "east": east, **{key: settings[key] for key in ("depth", "steps", "focus") if key in settings}, "light": round(tops[0], 3), "dust": round(tops[1], 3)}

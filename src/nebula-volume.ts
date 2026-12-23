@@ -10,6 +10,8 @@ import farWarmUrl from './data/nebula-far/warm.webp?url&no-inline'
 import type { Star } from './catalog-model'
 import { endHdTrial, passHdTrial, startHdTrial } from './hd-guard'
 import { HOMUNCULUS_ID, homunculusNotes } from './homunculus-nebula'
+import type { CutPicture, PictureToCut } from './nebula-picture.worker'
+import { startWorker } from './worker-scripts'
 import { nebulaReferenceInBand, MOLECULAR_CLOUD_BANDS, WAVELENGTH_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
 // Nebulae drawn like the galaxies: each ray gathers light from one fixed volume of simulated gas, instead of blending
@@ -307,6 +309,37 @@ const slicer = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
 slicer.frustumCulled = false
 const slicerCamera = new Camera()
 
+let cutter: Worker | undefined
+let cuts = 0
+const cutting = new Map<number, (cut: CutPicture) => void>()
+
+/** The rows of slices in a picture, decoded in a worker. */
+async function cutPicture(task: Omit<PictureToCut, 'id'>) {
+  if (!cutter) {
+    cutter = startWorker('nebulae')
+    const reply = (cut: CutPicture) => {
+      cutting.get(cut.id)?.(cut)
+      cutting.delete(cut.id)
+    }
+    cutter.onmessage = ({ data }: MessageEvent<CutPicture>) => reply(data)
+    // One that did not start answers nothing. The next picture tries a new one.
+    cutter.onerror = () => {
+      cutter = undefined
+      for (const id of [...cutting.keys()]) reply({ id, error: 'The worker failed.' })
+    }
+  }
+  const id = cuts++
+  const cut = await new Promise<CutPicture>((resolve) => {
+    cutting.set(id, resolve)
+    cutter!.postMessage({ id, ...task } satisfies PictureToCut)
+  })
+  if ('error' in cut) throw new Error(`Could not decode a nebula picture: ${cut.error}`)
+  return cut
+}
+
+/** Rows of slices that go to the GPU in one frame. */
+const ROWS_PER_FRAME = 2
+
 let unpacking: Promise<unknown> = Promise.resolve()
 
 /**
@@ -326,13 +359,12 @@ function unpack(renderer: WebGLRenderer, pictures: readonly [Blob, Blob], [width
     try {
       for (const picture of pictures) {
         const dust = picture === pictures[1]
-        const whole = await createImageBitmap(picture, EXACT)
-        const across = whole.width / width
+        const { across, rows } = await cutPicture({ picture, width, height, first: box[0][0], last: box[0][1] })
         try {
-          for (let first = Math.floor(box[0][0] / across) * across; first < box[0][1]; first += across) {
-            const row = await createImageBitmap(whole, 0, first / across * height, whole.width, height, EXACT)
+          for (const [index, row] of rows.entries()) {
+            const first = (Math.floor(box[0][0] / across) + index) * across
             // Let frames through between the rows.
-            await new Promise((resolve) => setTimeout(resolve))
+            if (index % ROWS_PER_FRAME === 0) await new Promise((resolve) => requestAnimationFrame(resolve))
             signal.throwIfAborted()
             slices.image = row
             slices.needsUpdate = true
@@ -351,10 +383,9 @@ function unpack(renderer: WebGLRenderer, pictures: readonly [Blob, Blob], [width
             }
             renderer.setRenderTarget(previous)
             renderer.autoClear = autoClear
-            row.close()
           }
         } finally {
-          whole.close()
+          for (const row of rows) row.close()
         }
       }
       return target
@@ -431,11 +462,15 @@ async function loadFarGas(renderer: WebGLRenderer, signal: AbortSignal) {
   }
 }
 
-/** The most memory for the detailed cells of all nebulae on the map. */
-const MOST_BYTES = TOUCH ? 64e6 : 160e6
-/** Detailed cells load a little before a coarser one would cover 1.4 pixels and show. */
+/** The most memory for the detailed cells of all nebulae on the map. Around the Sun they take about 240 MB, and looking around must not load them twice. */
+const MOST_BYTES = TOUCH ? 64e6 : 320e6
+/** All cells load a little before one of half as many would cover 1.4 pixels and show. Those are small, so they replace the distant view at half that size. */
 const LOAD_AT = 1.25
 const RETRY_MS = 3000
+/** Finer cells fade in this long. */
+const SHARPEN_MS = 400
+/** With the memory full, nebulae replace others only once the same ones have been on screen this long. Turning around would otherwise load them over and over. */
+const SETTLE_MS = 400
 /** Pixels across a cube, per finer cell, from which one nebula gets those, and below which it gives them back at once. */
 const HD_FROM = 1.5
 const HD_UNTIL = 1.2
@@ -447,6 +482,10 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
   let distantRequested = false
   let loading: { volume: VolumeMesh; coarser: Coarser; events: AbortController } | undefined
   const held = new Map<VolumeMesh, { gas: Gas; coarser: Coarser; bytes: number }>()
+  /** The volumes on screen, and since when they have been the same. */
+  let shown: VolumeMesh[] = []
+  let shownSince = 0
+  let settling: ReturnType<typeof setTimeout> | undefined
   let complete = false
   let hd = false
   /** Their finer cells could not be loaded. */
@@ -479,6 +518,7 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
 
   function clear(): void {
     if (hdActive()) endHdTrial()
+    clearTimeout(settling)
     events.abort()
     loading?.events.abort()
     loading = undefined
@@ -504,6 +544,10 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
     update(renderer: WebGLRenderer, seen: readonly { volume: VolumeMesh; pixels: number }[], saving: boolean, selected: string | null): void {
       // Finer cells of what is out of sight go at once, as they take more memory than all others together.
       for (const [volume, { coarser }] of held) if (coarser === HD && !seen.some((other) => other.volume === volume)) release(volume)
+      if (seen.length !== shown.length || seen.some(({ volume }, index) => volume !== shown[index])) {
+        shown = seen.map(({ volume }) => volume)
+        shownSince = performance.now()
+      }
       complete = !seen.length
       if (complete) return
       // Nebulae of about the same size must not keep taking the memory from each other.
@@ -526,7 +570,7 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
         }
         const enough = Math.SQRT2 * pixels * LOAD_AT
         if (enough < far.cells && volume.id !== selected) continue
-        const coarser = ([1, 2] as const).find((level) => (level === 2 || (!saving && enough > volume.cells / 2)) && gasBytes(volume.id, level) <= left)
+        const coarser = ([1, 2] as const).find((level) => (level === 2 || (!saving && enough > volume.cells)) && gasBytes(volume.id, level) <= left)
         if (!coarser) continue
         left -= gasBytes(volume.id, coarser)
         wanted.set(volume, coarser)
@@ -535,7 +579,9 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
         const has = held.get(volume)?.coarser
         return has === undefined || has > coarser || (has === HD && coarser !== HD)
       })
-      complete = !!distant && !next
+      const sharpening = seen.some(({ volume }) => volume.sharpening())
+      if (sharpening) loaded()
+      complete = !!distant && !next && !sharpening
       // Whoever selects a nebula waits for it, so it comes before the distant view and stops the load of any other.
       const urgent = next?.[0].id === selected
       if (urgent ? loading?.volume === next![0] : loading || distantRequested) return
@@ -558,6 +604,13 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
       const usual = next[1] === HD && held.get(volume)?.coarser !== 1 ? 1 : next[1]
       const coarser = urgent && !held.has(volume) ? 2 : usual
       const bytes = coarser === HD ? 0 : gasBytes(volume.id, coarser)
+      const total = [...held.values()].reduce((sum, { bytes }) => sum + bytes, bytes)
+      const wait = shownSince + SETTLE_MS - performance.now()
+      if (!urgent && wait > 0 && (coarser === HD || total > MOST_BYTES)) {
+        clearTimeout(settling)
+        settling = setTimeout(loaded, wait)
+        return
+      }
       // Make room before loading: first what is out of sight or small, then what has more cells than it needs.
       const spare = [...held].filter(([other]) => !wanted.has(other)).concat([...held].filter(([other, { coarser }]) => coarser < (wanted.get(other) ?? 0)))
       for (const [other] of spare) {
@@ -744,6 +797,7 @@ const marchShader = `
       uniform vec2 gasPeak; // strongest light and dust
       uniform vec3 gasStart, gasScale; // of the cube in the map
       uniform float gasEdge;
+      uniform float blur; // levels that finer cells still start above their own
       uniform vec4 warmArea;
       uniform vec3 boxLow, boxHigh; // around the gas
       uniform float steps; // through the cube
@@ -763,9 +817,11 @@ const marchShader = `
       }
 
       /** The cell at a place in the cube, from the level whose cells are as wide as this many of the finest. */
-      vec4 cellAt(vec3 place, float width) {
+      vec4 cellAt(vec3 place, float width, int i) {
         // Never fewer than six cells across a nebula, or its bright core would blur away.
         width = clamp(width, FINEST, min(8., gasBox.w / 3.));
+        // The steps of a ray take turns between two levels, so one fades into the other without a second lookup.
+        if (blur > 0.) width = max(width, exp2(floor(blur + fract(.618034 * float(i)))));
         return textureLod(gasMap, gasStart + clamp(place, gasEdge * width, 1. - gasEdge * width) * gasScale, log2(width));
       }
 
@@ -807,9 +863,9 @@ const marchShader = `
             vec3 aside = (p - focus.xyz) / focus.w, packing = 2. / (focusSpan * focus.w * sqrt(1. + aside * aside));
             size = even / length(dir * packing);
             if (i == 0) { s += size * stagger; continue; }
-            vec4 cell = cellAt(((asinh(aside) - focusStart) / focusSpan).zyx, s * pixel * gasBox.w * max(packing.x, max(packing.y, packing.z)));
+            vec4 cell = cellAt(((asinh(aside) - focusStart) / focusSpan).zyx, s * pixel * gasBox.w * max(packing.x, max(packing.y, packing.z)), i);
           #else
-            vec4 cell = cellAt(.5 + .5 * p.zyx, s * pixel * gasBox.w);
+            vec4 cell = cellAt(.5 + .5 * p.zyx, s * pixel * gasBox.w, i);
           #endif
           cell *= cell;
           float dust = cell.a * gasPeak.y * size;
@@ -944,7 +1000,7 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
   const half = gas.half * arcmin
   const depth = (gas.depth ?? 0) * arcmin
   const cells = {
-    gasMap: { value: null as Texture | null }, warmMap: { value: null as Texture | null }, warmArea: { value: new Vector4() }, gasEdge: { value: -1 },
+    gasMap: { value: null as Texture | null }, warmMap: { value: null as Texture | null }, warmArea: { value: new Vector4() }, gasEdge: { value: -1 }, blur: { value: 0 },
     gasStart: { value: new Vector3() }, gasScale: { value: new Vector3() }, gasBox: { value: new Vector4(gas.north * arcmin, -gas.east * arcmin, half, gas.size / 2) },
   }
   const gasPeak = { value: new Vector2(gas.light, gas.dust) }
@@ -952,6 +1008,9 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
   const { boxLow, boxHigh } = bounds(gas)
   const mostSteps = hasHdVolume(star.id) ? gasFile(star.id, true).steps : gas.steps
   let held: Gas | null = null
+  /** Levels between the last cells and the finer ones that replaced them, and when these were first drawn. */
+  let blurred = 0
+  let sharpening = 0
   let brightness = gain
   let opaqueness = 1
   let fade = 1
@@ -976,7 +1035,12 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
     /** Half the width of the cube in pc. */
     half: half * axis,
     ready: () => held !== null,
+    /** Whether finer cells still fade in. */
+    sharpening: () => blurred > 0,
     setGas(next: Gas | null) {
+      // The card draws only on change, so its cells show at once.
+      blurred = !card && next && held ? Math.max(0, Math.log2(next.cells / held.cells) + cells.blur.value) : 0
+      sharpening = 0
       held = next
       cells.gasMap.value = next?.map ?? null
       cells.warmMap.value = next?.warm ?? null
@@ -998,6 +1062,10 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
      */
     setPixels(pixels: number, share: number): boolean {
       const file = held?.file ?? gas
+      const now = performance.now()
+      sharpening ||= now
+      cells.blur.value = blurred * Math.max(0, 1 - (now - sharpening) / SHARPEN_MS)
+      if (cells.blur.value === 0) blurred = 0
       steps.value = Math.max(LEAST_STEPS, (file.steps ?? 96) * Math.min(1, pixels / file.size, 1.25 * (held?.cells ?? 0) / file.size) * share)
       fade = Math.min(1, Math.max(0, (pixels - UNSEEN_PIXELS) / (CLEAR_PIXELS - UNSEEN_PIXELS)))
       exposure.value = brightness * fade
