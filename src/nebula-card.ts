@@ -466,8 +466,19 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   }, { signal: events.signal })
   const frameElement = card.querySelector<HTMLElement>('.planet-globe-frame')!
   frameElement.addEventListener('click', ({ target }) => {
-    if ((target as Element).closest('.globe-magnify > button')) setGlobeEnlarged(card, !card.classList.contains('is-globe-enlarged'))
+    if ((target as Element).closest('.globe-magnify > button')) enlarge(!card.classList.contains('is-globe-enlarged'))
   }, { signal: events.signal })
+  // The view already fills the widest card there is room for, as on a phone.
+  const noRoom = window.matchMedia('(max-width: 480px), (min-width: 721px) and (max-width: 800px), (max-height: 500px)')
+  /** Without room, the magnifier is greyed out, though it can still shrink a view enlarged before the window did. */
+  function enlarge(enlarged: boolean): void {
+    setGlobeEnlarged(card, enlarged)
+    const button = frameElement.querySelector<HTMLButtonElement>('.globe-magnify > button')
+    if (!button) return
+    button.disabled = noRoom.matches && !enlarged
+    if (button.disabled) button.title = 'No room for a larger view'
+  }
+  noRoom.addEventListener('change', () => enlarge(card.classList.contains('is-globe-enlarged')), { signal: events.signal })
   hdButton.addEventListener('click', () => {
     pressHd(hdButton.getAttribute('aria-pressed') !== 'true')
     void loadVolume()
@@ -536,7 +547,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       hdButton.hidden = !hasHdVolume(star.id)
       // The larger view stays open from one nebula to the next.
       renderMagnifyButton(frameElement, star.name)
-      setGlobeEnlarged(card, card.classList.contains('is-globe-enlarged'))
+      enlarge(card.classList.contains('is-globe-enlarged'))
       cloudShown = !!cloud
       scene.background = null
       resolveObjects = cloud ? (cloud.labels.length ? async () => cloud.labels : null) : nebulaObjects(star, active(), load)
@@ -572,7 +583,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       select(selected)
     },
     dispose() {
-      setGlobeEnlarged(card, false)
+      enlarge(false)
       resolveObjects = null
       controls.zoom0 = 1
       void showObjects(false)

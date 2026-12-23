@@ -324,7 +324,7 @@ function disposeGeometry(root: Object3D): void {
 function lineBetween(points: Vector3[], color: number, dashed = false): Line {
   const geometry = new BufferGeometry().setFromPoints(points)
   // Transparent so renderOrder can place guides after the dust cloud bodies (1.8), which darken everything drawn
-  // before them; clouds in front still dim the guides through the source-absorption composite.
+  // before them; clouds in front still dim the guides, like all that comes after the dust.
   const material = dashed
     ? new LineDashedMaterial({ color, dashSize: GUIDE_DASH_PX, gapSize: GUIDE_GAP_PX, transparent: true, depthWrite: false })
     : new LineBasicMaterial({ color, transparent: true, depthWrite: false })
@@ -714,7 +714,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const molecularCloudIndices = dustIndices.filter((index) => dustGeometry(stars[index]!))
   const molecularCloudLayer = molecularCloudIndices.length > 0
     ? createMolecularCloudLayer(molecularCloudIndices.map((index) => stars[index]!), starColorMode,
-      dustIndices.flatMap((index) => stars[index]!.dark_nebula?.parent_cloud_id ? [stars[index]!] : []))
+      dustIndices.flatMap((index) => stars[index]!.dark_nebula?.parent_cloud_id ? [stars[index]!] : []), () => requestRender())
     : null
   if (molecularCloudLayer) scene.add(molecularCloudLayer.root)
   const dustPickRadii = dustIndices.map((index) => {
@@ -2016,8 +2016,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       labelLayer.dataset.nebulaPuffCount = String(nebulaLayer.puffCount())
     }
     if (molecularCloudLayer) {
-      molecularCloudLayer.setVisible(molecularCloudIndices.map(shown))
-      labelLayer.dataset.molecularCloudPuffCount = String(molecularCloudLayer.instanceCount())
+      const visible = molecularCloudIndices.map(shown)
+      molecularCloudLayer.setVisible(visible)
+      labelLayer.dataset.molecularCloudCount = String(visible.filter(Boolean).length)
     }
     galacticCenter?.setVisible(shown(galacticCenterIndex), new Set(galacticCenterStars.filter(shown).map((index) => stars[index]!.id)))
     clusterLayer?.setVisible(clusterIndices.map(shown))
@@ -3022,7 +3023,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (!width || !height) return
     const nextDisplayPixelRatio = window.devicePixelRatio
     const pixelRatio = renderPixelRatio(nextDisplayPixelRatio, powerSavingMode)
-    molecularCloudLayer?.setMultisampling(renderMultisampling(nextDisplayPixelRatio, powerSavingMode))
     const sizeChanged = width !== renderWidth || height !== renderHeight
     const displayPixelRatioChanged = displayPixelRatio !== nextDisplayPixelRatio
     if (!sizeChanged && renderer.getPixelRatio() === pixelRatio && !displayPixelRatioChanged) return
@@ -3320,6 +3320,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     setResolvedGas(gas)
     starPoints.renderOrder = gas ? 2.45 : 2
     const offscreenCalls = renderer.info.render.calls
+    scenePass?.begin(renderer)
     if (molecularCloudLayer) molecularCloudLayer.render(renderer, scene, camera)
     else renderer.render(scene, camera)
     scenePass?.render(renderer)
@@ -3942,9 +3943,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       powerSavingMode = enabled
       nebulaLayer?.setLevelOfDetail(enabled ? 0.5 : 1)
       if (nebulaLayer) labelLayer.dataset.nebulaPuffCount = String(nebulaLayer.puffCount())
-      molecularCloudLayer?.setLevelOfDetail(enabled ? 0.4 : 1)
-      molecularCloudLayer?.setSourceDepthCapture(!enabled)
-      if (molecularCloudLayer) labelLayer.dataset.molecularCloudPuffCount = String(molecularCloudLayer.instanceCount())
+      molecularCloudLayer?.setPowerSaving(enabled)
       resetCadenceSamples()
       resize()
       requestRender()
@@ -4224,8 +4223,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       delete container.dataset.simulationYears
       delete container.dataset.followTarget
       delete container.dataset.spaceship
+      delete labelLayer.dataset.molecularCloudCount
       delete labelLayer.dataset.bubbleTriangleCount
-      delete labelLayer.dataset.molecularCloudPuffCount
       delete labelLayer.dataset.faintCloudHiddenCount
     },
   }

@@ -13,13 +13,9 @@ const DEFAULT_ROWS = 22
 const GALAXIES: unknown[] = JSON.parse(readFileSync(new URL('../src/data/overlays/galaxies/objects.json', import.meta.url), 'utf8')).objects
 
 // Clouds and the dark nebulae no cloud holds draw their own dust; the distance filter follows their centers.
-function expectedPuffs(limitLy: number, fraction = 1) {
-  return String(CLOUDS
-    .flatMap((row) => {
-      const geometry = row.molecular_cloud ?? row.dark_nebula?.geometry
-      return geometry && Math.hypot(row.x_pc, row.y_pc, row.z_pc) * LIGHT_YEARS_PER_PARSEC <= limitLy ? [geometry] : []
-    })
-    .reduce((sum, geometry) => sum + Math.max(1, Math.ceil(geometry.sample_points_pc.length / 3 * fraction)), 0))
+function expectedClouds(limitLy: number) {
+  return String(CLOUDS.filter((row) => (row.molecular_cloud ?? row.dark_nebula?.geometry)
+    && Math.hypot(row.x_pc, row.y_pc, row.z_pc) * LIGHT_YEARS_PER_PARSEC <= limitLy).length)
 }
 
 function darkenedCloudPixels(cloudy: PNG, clear: PNG) {
@@ -56,16 +52,17 @@ test('loads the clouds and dark nebulae on demand and exposes sourced cloud prop
   await page.getByLabel('H II regions', { exact: true }).uncheck()
 
   const layer = page.locator('.projected-labels')
-  await expect(layer).toHaveAttribute('data-molecular-cloud-puff-count', expectedPuffs(100))
+  await page.getByLabel('Object visibility distance', { exact: true }).fill('14')
+  await expect(layer).toHaveAttribute('data-molecular-cloud-count', expectedClouds(100))
   await page.getByLabel('Object visibility distance', { exact: true }).fill('20')
-  await expect(layer).toHaveAttribute('data-molecular-cloud-puff-count', expectedPuffs(1500))
+  await expect(layer).toHaveAttribute('data-molecular-cloud-count', expectedClouds(1500))
   await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${DEFAULT_ROWS + GALAXIES.length + CLOUDS.length}$`))
 
   await openPreferences(page)
   await page.getByRole('switch', { name: 'Power saving mode' }).check()
-  await expect(layer).toHaveAttribute('data-molecular-cloud-puff-count', expectedPuffs(1500, 0.4))
+  await expect(layer).toHaveAttribute('data-molecular-cloud-count', expectedClouds(1500))
   await page.getByRole('switch', { name: 'Power saving mode' }).uncheck()
-  await expect(layer).toHaveAttribute('data-molecular-cloud-puff-count', expectedPuffs(1500))
+  await expect(layer).toHaveAttribute('data-molecular-cloud-count', expectedClouds(1500))
 
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await page.getByLabel('Search objects').fill('Taurus Molecular')
@@ -97,7 +94,7 @@ test('loads the clouds and dark nebulae on demand and exposes sourced cloud prop
   await openFilter(page)
   await page.getByRole('switch', { name: 'Interstellar medium', exact: true }).uncheck()
   await expect(page.locator('#catalog-count')).toHaveText(new RegExp(`/${DEFAULT_ROWS + GALAXIES.length}$`))
-  await expect(layer).not.toHaveAttribute('data-molecular-cloud-puff-count')
+  await expect(layer).not.toHaveAttribute('data-molecular-cloud-count')
   expect(cloudRequests).toHaveLength(1)
   await expect(page.locator('#scene')).toHaveAttribute('data-milky-way-ready', 'true')
   await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))

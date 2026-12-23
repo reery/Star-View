@@ -6228,8 +6228,6 @@ element('object-distance-limit').addEventListener('input', () => {
 element('object-distance-limit').addEventListener('change', () => graphs?.refresh(), { signal: events.signal })
 element('power-saving-mode').addEventListener('change', () => {
   powerSavingMode = element<HTMLInputElement>('power-saving-mode').checked
-  // The Glass theme blurs the toolbar as a whole instead of each button while power saving.
-  document.documentElement.toggleAttribute('data-power-saving', powerSavingMode)
   viewer?.setPowerSavingMode(powerSavingMode)
   nebulaCard?.setPowerSaving(powerSavingMode)
 }, { signal: events.signal })
@@ -6257,6 +6255,28 @@ element('render-stats-visible').addEventListener('change', () => {
   try { localStorage.setItem('star-view-render-stats', String(renderStatsVisible)) } catch {}
   element('render-stats').hidden = !renderStatsVisible
   viewer?.setRenderStatsListener(renderStatsVisible ? showRenderStats : null)
+}, { signal: events.signal })
+element('render-stats-close').addEventListener('click', () => element('render-stats-visible').click(), { signal: events.signal })
+const renderStatsHeader = element('render-stats-header')
+/** Where the drag holds the window, from its top left corner. */
+let renderStatsGrip: { x: number; y: number } | null = null
+renderStatsHeader.addEventListener('pointerdown', (event) => {
+  if (event.button || (event.target as Element).closest('button')) return
+  const tile = element('render-stats')
+  renderStatsHeader.setPointerCapture(event.pointerId)
+  renderStatsGrip = { x: event.clientX - tile.offsetLeft, y: event.clientY - tile.offsetTop }
+}, { signal: events.signal })
+renderStatsHeader.addEventListener('pointermove', (event) => {
+  if (!renderStatsGrip || !renderStatsHeader.hasPointerCapture(event.pointerId)) return
+  const tile = element('render-stats')
+  tile.dataset.moved = ''
+  // Clamped in CSS, so the window also stays in reach when the browser window shrinks.
+  tile.style.inset = `clamp(0px, ${event.clientY - renderStatsGrip.y}px, 100% - ${tile.offsetHeight}px) auto auto clamp(0px, ${event.clientX - renderStatsGrip.x}px, 100% - ${tile.offsetWidth}px)`
+  tile.style.margin = '0'
+}, { signal: events.signal })
+renderStatsHeader.addEventListener('lostpointercapture', () => {
+  renderStatsGrip = null
+  viewer?.refreshObstacles()
 }, { signal: events.signal })
 element('label-limit').addEventListener('input', () => {
   const input = element<HTMLInputElement>('label-limit')

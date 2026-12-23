@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 import { build } from 'vite'
 import { PNG } from 'pngjs'
 import { parseStarCatalog, type Star } from '../src/catalog'
-import { generateMolecularCloudPuffs } from '../src/molecular-cloud-layer'
+import { sampleCloud } from '../src/molecular-cloud-layer'
 import { galacticToWorld, type StarColorMode } from '../src/astronomy'
 import type { CloudRenderOptions, ViewerRenderOptions } from './fixtures/molecular-cloud-rendering'
 
@@ -50,6 +50,8 @@ test.beforeAll(async () => {
 })
 
 test('dense clouds darken the sky and gently dim overlapping catalog sources', async ({ page }) => {
+  // Compiles its shaders for each of some hundred pictures.
+  test.slow()
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
@@ -64,13 +66,15 @@ test('dense clouds darken the sky and gently dim overlapping catalog sources', a
     expect(diffuse[0]).toBeLessThan(empty[0]!)
     expect(dense[0]).toBeLessThan(diffuse[0]! - 50)
     expect(densest[0]).toBeLessThan(dense[0]!)
-    expect(await render({ samples: 16, mode, selected: true })).toEqual(dense)
-    const reduced = await render({ samples: 16, mode, fraction: 0.4 })
+    // The highlight of a selected cloud is faint.
+    expect(Math.abs((await render({ samples: 16, mode, selected: true }))[0]! - dense[0]!)).toBeLessThan(5)
+    const reduced = await render({ samples: 16, mode, powerSaving: true })
     expect(Math.abs(reduced[0]! - dense[0]!)).toBeLessThan(15)
 
     const black = await render({ samples: 64, mode, blackSky: true })
-    expect(black.slice(0, 3)).toEqual([0, 0, 0])
-    expect(black[3]).toBeGreaterThan(240)
+    // Only a trace of scattered light.
+    expect(Math.max(...black.slice(0, 3))).toBeLessThan(5)
+    expect(black[3]).toBeGreaterThan(180)
 
     const foreground = await render({ samples: 0, mode, source: 'foreground' })
     expect(await render({ samples: 64, mode, source: 'foreground' })).toEqual(foreground)
@@ -78,7 +82,12 @@ test('dense clouds darken the sky and gently dim overlapping catalog sources', a
       for (const sourceBrightness of [1, 0.02]) {
         const options = { mode, source, sourceBrightness, sourceDepth: 'foreground' as const, blackSky: true }
         const clear = await render({ ...options, samples: 0 })
-        expect(await render({ ...options, samples: 64 })).toEqual(clear)
+        const behind = await render({ ...options, samples: 64 })
+        // The light adds to the trace that the dust behind it scatters.
+        for (let channel = 0; channel < 3; channel++) {
+          expect(behind[channel]).toBeGreaterThanOrEqual(clear[channel]!)
+          expect(behind[channel]).toBeLessThan(clear[channel]! + 5)
+        }
       }
     }
 
@@ -88,16 +97,19 @@ test('dense clouds darken the sky and gently dim overlapping catalog sources', a
         const clear = await render({ ...options, samples: 0 })
         const obscured = await render({ ...options, samples: 16 })
         const dense = await render({ ...options, samples: 64 })
+        // Additive light joins the trace that the dust scatters. Only the source's own light is dimmed.
+        const [trace, denseTrace] = source === 'background' ? [[0, 0, 0], [0, 0, 0]]
+          : [await render({ samples: 16, mode, blackSky: true }), await render({ samples: 64, mode, blackSky: true })]
         for (let channel = 0; channel < 3; channel++) {
-          expect(obscured[channel]).toBeLessThan(clear[channel]! * 0.95)
-          expect(dense[channel]).toBeLessThan(obscured[channel]!)
-          // The 30% cap can round down to the adjacent framebuffer byte.
-          expect(dense[channel]).toBeGreaterThanOrEqual(Math.floor(clear[channel]! * 0.7))
+          const own = obscured[channel]! - trace![channel]!, denseOwn = dense[channel]! - denseTrace![channel]!
+          expect(own).toBeLessThan(clear[channel]! * 0.95)
+          expect(denseOwn).toBeLessThanOrEqual(own)
+          // The 30% cap can round down to the adjacent framebuffer byte, of the sum and of the trace.
+          expect(denseOwn).toBeGreaterThanOrEqual(Math.floor(clear[channel]! * 0.7) - 1)
         }
-        expect(await render({ ...options, samples: 16, selected: true })).toEqual(obscured)
-        const reduced = await render({ ...options, samples: 16, fraction: 0.4 })
-        // Prefix sampling changes the filament/noise mixture. Keep its visible
-        // attenuation within two percent of the full-density rendering.
+        expect(Math.abs((await render({ ...options, samples: 16, selected: true }))[0]! - obscured[0]!)).toBeLessThan(5)
+        const reduced = await render({ ...options, samples: 16, powerSaving: true })
+        // Longer steps through the dust keep its visible attenuation within two percent.
         expect(Math.abs(reduced[0]! - obscured[0]!)).toBeLessThan(clear[0]! * 0.02 + 1)
         expect(await render({ ...options, samples: 64, cloudOffsetPc: 10 })).toEqual(clear)
       }
@@ -119,7 +131,7 @@ function regionLight(image: PNG, point: { x: number; y: number }, radius: number
 }
 
 test('respects foreground and background star depth through the actual dense Taurus cloud samples', { tag: '@mobile' }, async ({ page }, testInfo) => {
-  const puffs = generateMolecularCloudPuffs(cloud, 0)
+  const puffs = sampleCloud(cloud)
   // Choose the densest source-backed sightline, rather than stacking artificial
   // samples at one position or assuming a catalog star lies behind the cloud.
   let bestPoint = 0
@@ -135,8 +147,8 @@ test('respects foreground and background star depth through the actual dense Tau
       const y = puffs.centers[index * 3 + 1]!
       const z = puffs.centers[index * 3 + 2]!
       const depth = x * dx + y * dy + z * dz
-      const r2 = Math.max(0, x * x + y * y + z * z - depth * depth) / puffs.shapes[index * 4]! ** 2
-      if (r2 < 1) density += puffs.shapes[index * 4 + 1]! * (1 - r2) ** 1.65
+      const r2 = Math.max(0, x * x + y * y + z * z - depth * depth) / puffs.shapes[index * 2]! ** 2
+      if (r2 < 1) density += puffs.shapes[index * 2 + 1]! * (1 - r2) ** 1.65
     }
     if (density > bestDensity) { bestDensity = density; bestPoint = candidate }
   }

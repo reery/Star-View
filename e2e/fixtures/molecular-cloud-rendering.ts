@@ -34,7 +34,7 @@ export interface CloudRenderOptions {
   samples: number
   mode: StarColorMode
   selected?: boolean
-  fraction?: number
+  powerSaving?: boolean
   blackSky?: boolean
   cloudOffsetPc?: number
   sourceBrightness?: number
@@ -126,7 +126,7 @@ Object.assign(window, {
     }
     const layer = createMolecularCloudLayer([cloud], options.mode)
     layer.setViewportHeight(128)
-    layer.setLevelOfDetail(options.fraction ?? 1)
+    layer.setPowerSaving(options.powerSaving ?? false)
     layer.setVisible([options.samples > 0])
     layer.setSelected(options.selected ? cloud.id : null)
     scene.add(layer.root)

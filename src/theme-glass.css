@@ -218,12 +218,12 @@
 :root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-property: translate, background, border-color; }
 :root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { opacity: 1; }
 :root[data-theme="glass"] .icon-button:disabled::before { opacity: 0.5; }
-/* Power saving blurs the sky once behind each button column and the row of active-change buttons, gaps included, instead of
+/* The sky is blurred once behind each button column and the row of active-change buttons, gaps included, instead of
    behind every button. Flyouts, open only briefly, keep their buttons' own blur, and so does the short landscape layout,
    whose toolbar scrolls. */
 @media not ((max-height: 500px) and (orientation: landscape) and (pointer: coarse)) {
-  :root[data-theme="glass"][data-power-saving] .dock-indicators { isolation: isolate; }
-  :root[data-theme="glass"][data-power-saving] :is(.scene-toolbar, .dock-rail, .dock-indicators)::before {
+  :root[data-theme="glass"] .dock-indicators { isolation: isolate; }
+  :root[data-theme="glass"] :is(.scene-toolbar, .dock-rail, .dock-indicators)::before {
     content: '';
     position: absolute;
     z-index: -1;
@@ -233,16 +233,16 @@
     backdrop-filter: blur(14px) saturate(2.2);
     pointer-events: none;
   }
-  :root[data-theme="glass"][data-power-saving] :is(.scene-toolbar > [data-toolbar-flyout], .dock-rail, .dock-rail > [data-toolbar-flyout], .dock-indicators) > .icon-button::before {
+  :root[data-theme="glass"] :is(.scene-toolbar > [data-toolbar-flyout], .dock-rail, .dock-rail > [data-toolbar-flyout], .dock-indicators) > .icon-button::before {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   /* Hidden UI slides the columns' blur away with their buttons. */
-  :root[data-theme="glass"][data-power-saving][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail)::before { translate: calc(100% + 24px + var(--safe-right)) 0; }
+  :root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail)::before { translate: calc(100% + 24px + var(--safe-right)) 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-theme="glass"][data-power-saving][data-ui-hidden] :is(.scene-toolbar, .dock-rail)::before { transition: translate 220ms ease; }
-  :root[data-theme="glass"][data-power-saving][data-ui-hidden][data-ui-hiding] :is(.scene-toolbar, .dock-rail)::before { transition-duration: 520ms; transition-delay: 160ms; }
+  :root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar, .dock-rail)::before { transition: translate 220ms ease; }
+  :root[data-theme="glass"][data-ui-hidden][data-ui-hiding] :is(.scene-toolbar, .dock-rail)::before { transition-duration: 520ms; transition-delay: 160ms; }
 }
 /* The tutorial frames controls in the theme's amber, its ring rounded like the buttons. Its arrow, shared with the swipe hints,
    is lit glass that brightens towards its head. */

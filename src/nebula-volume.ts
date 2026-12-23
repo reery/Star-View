@@ -764,7 +764,8 @@ const marchShader = `
 
       /** The cell at a place in the cube, from the level whose cells are as wide as this many of the finest. */
       vec4 cellAt(vec3 place, float width) {
-        width = clamp(width, FINEST, 8.);
+        // Never fewer than six cells across a nebula, or its bright core would blur away.
+        width = clamp(width, FINEST, min(8., gasBox.w / 3.));
         return textureLod(gasMap, gasStart + clamp(place, gasEdge * width, 1. - gasEdge * width) * gasScale, log2(width));
       }
 
@@ -902,8 +903,8 @@ const marchDefines = (share: number, focused: boolean, steps = 96) => ({ SHARE: 
 /** The fewest steps through a nebula a few pixels wide. */
 const LEAST_STEPS = 12
 /** Pixels across a cube, whose gas fills about half of it, up to which it is neither drawn nor loaded, and from which it shows fully. */
-const UNSEEN_PIXELS = 4
-const CLEAR_PIXELS = 8
+const UNSEEN_PIXELS = 3
+const CLEAR_PIXELS = 5
 
 /** A nebula's natural colors as displayed, each equally bright: of its bright core, then the warmest and the coolest of them. */
 function naturalColors(star: Star): Vector3[] {

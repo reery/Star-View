@@ -85,7 +85,7 @@ test('spends a small label budget on stars before nebulae and molecular clouds',
   await page.getByRole('switch', { name: 'Western constellation stars', exact: true }).check()
   await page.getByRole('switch', { name: 'Interstellar medium', exact: true }).check()
   await page.getByLabel('Object visibility distance', { exact: true }).fill('20')
-  await expect(page.locator('.projected-labels')).toHaveAttribute('data-molecular-cloud-puff-count', /[1-9]\d*/)
+  await expect(page.locator('.projected-labels')).toHaveAttribute('data-molecular-cloud-count', /[1-9]\d*/)
   await expect(page.locator('.projected-labels')).toHaveAttribute('data-nebula-puff-count', /[1-9]\d*/)
   await page.getByRole('button', { name: 'Filter', exact: true }).click()
   await page.getByRole('button', { name: 'Reset view', exact: true }).click()
