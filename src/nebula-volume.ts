@@ -161,6 +161,19 @@ const frames: Record<string, readonly [number, number, number]> = {
   'vdb-42': [4.8, -0.8, -1],
   'ic-420': [5.5, -1.3, -1.6],
   'ced-184': [5.6, 0.8, 0.2],
+  'vdb-4': [6.3, -1.2, 0.4],
+  'vdb-7': [4, -0.2, 0.5],
+  'vdb-9': [6.4, -1.6, 0.7],
+  'vdb-18': [11.9, -1.6, 0.4],
+  'vdb-25': [6.5, 0, -0.6],
+  'vdb-101': [7.9, -0.6, 0.6],
+  'vdb-109': [21, 2, 0.5],
+  'vdb-129': [45, -30, 14],
+  'vdb-134': [14.1, 0.5, 1],
+  'vdb-156': [70, 20, 4],
+  'vdb-138': [5.1, 0.2, -0.8],
+  'vdb-151': [5.5, 3.2, 0],
+  'vdbh-7': [8.5, -0.5, 0],
 }
 
 export const LOOP_ID = 'barnards-loop'
@@ -562,11 +575,19 @@ const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID]
 const dustLikeLight = ['southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
   'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
   'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
-  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184']
+  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
+  'vdb-4', 'vdb-7', 'vdb-25', 'vdb-151', 'vdbh-7']
 
 /** Their images only set the broad light, not the colors. */
 const ownColors = ['ngc-1360', 'sh-2-216', 'vdb-152', 'vdb-1', 'vdb-16', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150',
-  'vdb-50', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184']
+  'vdb-50', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
+  'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-138', 'vdb-151', 'vdbh-7']
+
+/** Too faint for the plates. They take their shape from the WISE map, and this light from their star. */
+const dustMapped: Record<string, string> = {
+  'vdb-127': 'orange light of Delta Sagittae', 'lbn-472': 'blue light of 6 Cephei', 'vdb-129': 'blue light of Theta Aquilae',
+  'vdb-134': 'blue light of Omega-1 Cygni', 'vdb-156': 'pale blue light of Omicron Andromedae',
+}
 
 /** What the card says about a band of a simulated nebula. */
 export function volumeNote(star: Star, band: WavelengthBandId): string | undefined {
@@ -580,8 +601,7 @@ export function volumeNote(star: Star, band: WavelengthBandId): string | undefin
   if (star.id === 'witch-head-nebula' && band === 'visible') return 'Simulated dust in the blue of Rigel’s scattered light. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
   if (star.id === 'wr-104-pinwheel' && band === 'visible') return 'Simulated dust in the spiral measured in infrared images. Its tilt, phase and clumps are illustrative.'
   if (star.id === 'v838-monocerotis-light-echo' && band === 'visible') return 'The dust that the flash of 2002 had reached by early 2004. Its broad light and colors follow a Hubble image. Its folds are simulated.'
-  if (star.id === 'vdb-127' && band === 'visible') return 'Simulated dust in the orange light of Delta Sagittae. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
-  if (star.id === 'lbn-472' && band === 'visible') return 'Simulated dust in the blue light of 6 Cephei. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
+  if (star.id in dustMapped && band === 'visible') return `Simulated dust in the ${dustMapped[star.id]}. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.`
   if (star.id === 'vdb-38' && band === 'visible') return 'Simulated hydrogen and blue dust whose broad light and colors follow real images. Threads and depth are illustrative.'
   if (star.id === 'vdb-38' && band === 'radio') return notes.radio
   if (star.id === 'vdb-38' && band === 'x-ray') return 'HD 34989 lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.'

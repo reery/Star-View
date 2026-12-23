@@ -1,4 +1,5 @@
-import { Earth, Minus, Plus, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
+import { Minus, Plus, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
+import type { GlobeAppearance } from './planet-globe'
 
 const icon = (node: IconNode, size: number) => createElement(node, { width: size, height: size, 'stroke-width': 1.7, 'aria-hidden': 'true' })
 
@@ -28,26 +29,33 @@ export function renderMagnifyButton(frame: HTMLElement, name: string | undefined
 export function setGlobeEnlarged(card: HTMLElement, enlarged: boolean): void {
   card.classList.toggle('is-globe-enlarged', enlarged)
   for (const button of card.querySelectorAll<HTMLButtonElement>('.globe-magnify > button')) labelMagnifyButton(button, enlarged)
-  // A moon's Earth button exists in the larger view only.
-  if (!enlarged) card.querySelector<HTMLButtonElement>('.moon-globe-frame .planet-earth-button[aria-pressed="true"]')?.click()
+  if (enlarged) return
+  // A planet's Moon button and both buttons of a moon exist in the larger view only.
+  for (const button of card.querySelectorAll<HTMLButtonElement>(':is(#planet-add-moon, .moon-globe-frame .planet-earth-button)[aria-pressed="true"]')) button.click()
 }
 
-/** Resets an Earth button for a new globe; `compare` shows or removes Earth on each click. */
-export function bindEarthButton(button: HTMLButtonElement, compare: (comparing: boolean) => void): void {
-  const update = (comparing: boolean) => {
-    button.setAttribute('aria-pressed', String(comparing))
-    button.setAttribute('aria-label', comparing ? 'Remove Earth' : 'Add Earth')
-    button.title = comparing ? 'Remove Earth from size comparison' : 'Add Earth for size comparison'
+/** Resets a globe's Earth and Moon buttons; `compare` receives the one to show beside the globe, or nothing to remove it. Only one is pressed at a time. */
+export function bindCompareButtons(buttons: ReadonlyMap<HTMLButtonElement, GlobeAppearance>, compare: (companion?: GlobeAppearance) => void): void {
+  const update = (pressed?: HTMLButtonElement) => {
+    for (const [button, { name }] of buttons) {
+      const comparing = button === pressed
+      const label = name === 'Moon' ? 'the Moon' : name
+      button.setAttribute('aria-pressed', String(comparing))
+      button.setAttribute('aria-label', `${comparing ? 'Remove' : 'Add'} ${label}`)
+      button.title = comparing ? `Remove ${label} from size comparison` : `Add ${label} for size comparison`
+    }
   }
-  update(false)
-  button.onclick = () => {
-    const comparing = button.getAttribute('aria-pressed') !== 'true'
-    update(comparing)
-    compare(comparing)
+  update()
+  for (const [button, companion] of buttons) {
+    button.onclick = () => {
+      const comparing = button.getAttribute('aria-pressed') !== 'true'
+      update(comparing ? button : undefined)
+      compare(comparing ? companion : undefined)
+    }
   }
 }
 
-export function createEarthButton(): HTMLButtonElement {
+export function createCompareButton(node: IconNode): HTMLButtonElement {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'panel-lock planet-earth-button'
@@ -60,7 +68,7 @@ export function createEarthButton(): HTMLButtonElement {
     span.append(icon(node, 20))
     return span
   }
-  symbol.append(part('planet-earth-globe', Earth), part('planet-earth-mark is-plus', Plus), part('planet-earth-mark is-minus', Minus))
+  symbol.append(part('planet-earth-globe', node), part('planet-earth-mark is-plus', Plus), part('planet-earth-mark is-minus', Minus))
   button.append(symbol)
   return button
 }

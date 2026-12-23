@@ -8,11 +8,11 @@ import { magnitudeNumber, NAKED_EYE_MAGNITUDE } from './magnitude-card'
 import { renderExoplanetSpecs } from './exoplanet-card'
 import type { Star } from './catalog-model'
 import index from './data/generated/startup-index.json'
-import { disposePlanetGlobe, planetGlobeCreditLine, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand } from './planet-globe'
+import { disposePlanetGlobe, earthGlobeAppearance, moonGlobeAppearance, planetGlobeCreditLine, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand, type GlobeAppearance } from './planet-globe'
 import { renderBandButtons, type GlobeBand } from './globe-bands'
-import { bindEarthButton, renderMagnifyButton } from './globe-controls'
+import { bindCompareButtons, createCompareButton, renderMagnifyButton } from './globe-controls'
 export { setGlobeEnlarged } from './globe-controls'
-import { ArrowDownToLine, ArrowUpRight, Atom, Box, Diameter, Earth, Eye, Orbit, Radius, ScanLine, Sun, Thermometer, Weight, createElement, type IconNode } from 'lucide'
+import { ArrowDownToLine, ArrowUpRight, Atom, Box, Diameter, Earth, Eye, Moon, Orbit, Radius, ScanLine, Sun, Thermometer, Weight, createElement, type IconNode } from 'lucide'
 
 const primarySpecIds = ['mean-diameter', 'mean-radius', 'mass', 'volume', 'mean-density', 'surface-gravity',
   'escape-velocity', 'synodic-rotation-period', 'sidereal-rotation-period', 'surface-temperature', 'temperature']
@@ -294,19 +294,28 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription, h
     photograph.title = photo.credit
   } else photograph.removeAttribute('src')
   const addEarth = card.querySelector<HTMLButtonElement>('#planet-add-earth')!
+  let addMoon = card.querySelector<HTMLButtonElement>('#planet-add-moon')
+  if (!addMoon) {
+    addMoon = createCompareButton(Moon)
+    addMoon.id = 'planet-add-moon'
+    addMoon.setAttribute('aria-controls', globe.id)
+    addEarth.before(addMoon)
+  }
   const globeAvailable = !photo && renderPlanetGlobe(globe, planet.id)
   if (photo) resetPlanetGlobe(globe)
   let band: GlobeBand | undefined
+  let companion: GlobeAppearance | undefined
   const updateCredit = () => {
     mediaCredit.textContent = photo ? photo.caption.split(' · ')[0]!
-      : `${planetGlobeCreditLine(planet.id, band)}${addEarth.getAttribute('aria-pressed') === 'true' ? ` · Earth: ${planetGlobeCreditLine('earth')}` : ''}`
+      : planetGlobeCreditLine(planet.id, band, companion)
   }
   globe.parentElement!.hidden = !photo && !globeAvailable
   globe.parentElement!.dataset.mediaType = photo ? 'photograph' : 'globe'
-  addEarth.hidden = extrasolar || !globeAvailable
+  addEarth.hidden = addMoon.hidden = extrasolar || !globeAvailable
   addEarth.disabled = planet.id === 'earth' || !globeAvailable
-  bindEarthButton(addEarth, (comparing) => {
-    renderPlanetGlobe(globe, planet.id, comparing)
+  bindCompareButtons(new Map([[addMoon, moonGlobeAppearance], [addEarth, earthGlobeAppearance]]), (next) => {
+    companion = next
+    renderPlanetGlobe(globe, planet.id, companion)
     updateCredit()
   })
   if (planet.id === 'earth') addEarth.title = 'Earth is already selected'

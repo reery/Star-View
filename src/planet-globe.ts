@@ -20,6 +20,8 @@ import { loadJsonData } from './json-data'
 import uranusMap from './assets/planets/uranus-cloud-map.jpg'
 import neptuneMap from './assets/planets/neptune-cloud-map.jpg'
 import plutoMap from './assets/small-bodies/pluto-map.jpg'
+import moonMap from './assets/moons/moon-surface-map.jpg'
+import { MOON_RADIUS_KM } from './solar-system-sky'
 import { solarPlanetDescriptionForId as planetDescriptionForId } from './planet-properties'
 import { smallBodies } from './small-body-properties'
 import type { GlobeBand } from './globe-bands'
@@ -33,7 +35,7 @@ export interface GlobeAppearance {
   readonly roughness: number
   readonly mapBlend: number
   readonly tint: string
-  /** Sizes a moon beside Earth; planets use their reviewed radius. */
+  /** Sizes a globe in comparisons; planets use their reviewed radius. */
   readonly meanRadiusKm?: number
 }
 
@@ -54,7 +56,7 @@ const appearances: Record<string, GlobeAppearance> = {
     credit: 'NASA / JPL-Caltech / David Seal · illustrative cloud map repeated from a visible-light Mariner 10 image. Color and contrast softened to approximate the human-eye view; not a measured global cloud map.',
   },
   earth: {
-    name: 'Earth', map: earthMap, roughness: 1, mapBlend: 1, tint: '#ffffff',
+    name: 'Earth', map: earthMap, roughness: 1, mapBlend: 1, tint: '#ffffff', meanRadiusKm: planetDescriptionForId('earth')!.meanRadiusKm,
     description: 'Blue oceans, continents, ice and white clouds from NASA’s Blue Marble composite.',
     credit: 'NASA / GSFC / Reto Stöckli / Robert Simmon · Blue Marble (2002), composed from satellite observations of land, ocean, ice and clouds taken at different times. Ocean tones lightened toward NASA’s Artemis II “Hello, World” photograph; approximate photographic color, not a calibrated measurement. Static composite, not current weather. Illustrative lighting and orientation.',
   },
@@ -85,6 +87,14 @@ const appearances: Record<string, GlobeAppearance> = {
   },
 }
 
+export const earthGlobeAppearance = appearances.earth!
+/** Compared with planets as well as shown in Earth's moon section. */
+export const moonGlobeAppearance: GlobeAppearance = {
+  name: 'Moon', map: moonMap, roughness: 1, mapBlend: 1, tint: '#ffffff', meanRadiusKm: MOON_RADIUS_KM,
+  description: 'Lunar maria and cratered highlands from Lunar Reconnaissance Orbiter imagery.',
+  credit: 'NASA’s Scientific Visualization Studio / Ernie Wright / LROC · 2025 CGI Moon Kit color composite. Color adjusted for visualization; polar gaps filled from laser-altimeter albedo. No surface relief is inferred. Lighting and orientation are illustrative.',
+}
+
 // Lift the map's almost-black, violet-blue water toward Artemis II's softer blue.
 // Three.js decodes the sRGB map before this adjustment, so the lift is linear RGB.
 const earthOceanLift = new Color('#315979').sub(new Color('#0a123b'))
@@ -96,7 +106,7 @@ const earthOceanFragment = `
 
 // Soften only the grazing-angle cloud detail, then add pale scattering inside
 // the lit limb. Orthographic view normals keep the effect attached to the edge
-// as the oblate globe rotates, including during Earth size comparisons.
+// as the oblate globe rotates, including during size comparisons.
 const jupiterCloudFragment = `
   #ifdef USE_MAP
     if (jupiterLimbHaze > 0.0) {
@@ -314,16 +324,18 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   rings.receiveShadow = true
   sphere.add(rings)
   let ringTexture: Texture | undefined
-  const earthMaterial = new MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
-  earthMaterial.onBeforeCompile = (shader) => {
+  // Earth or the Moon, beside the selected globe for size comparison.
+  const companionMaterial = new MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
+  const companionOceanAdjustment = { value: 1 }
+  companionMaterial.onBeforeCompile = (shader) => {
     shader.uniforms.earthOceanLift = { value: earthOceanLift }
-    shader.uniforms.earthOceanAdjustment = { value: 1 }
+    shader.uniforms.earthOceanAdjustment = companionOceanAdjustment
     shader.fragmentShader = `${oceanUniforms}${shader.fragmentShader}`
       .replaceAll('#include <map_fragment>', `#include <map_fragment>\n${earthOceanFragment}`)
   }
-  const earthSphere = new Mesh(geometry, earthMaterial)
-  earthSphere.visible = false
-  scene.add(earthSphere)
+  const companionSphere = new Mesh(geometry, companionMaterial)
+  companionSphere.visible = false
+  scene.add(companionSphere)
   sphere.rotation.set(0.08, -1.2, 0)
   // A faint fill keeps the lower-right night-side sliver just visible.
   scene.add(sphere, new AmbientLight(0xffffff, 0.08))
@@ -351,9 +363,9 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   let frame: number | null = null
   let width = 0
   let height = 0
-  let comparingEarth = false
+  let companion: GlobeAppearance | undefined
   let selectedRadius = 1
-  let earthRadius = 1
+  let companionRadius = 1
   let velocityX = 0
   let velocityY = 0
   let inertiaTime: number | null = null
@@ -374,13 +386,13 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   }
   function layoutGlobes(): void {
     const hasRings = planetId === 'saturn'
-    sphere.scale.setScalar(comparingEarth ? selectedRadius : 1)
-    sphere.position.x = comparingEarth ? hasRings ? -0.7 : -1.12 : 0
-    earthSphere.scale.setScalar(earthRadius)
-    earthSphere.position.x = hasRings ? 2 : 1.12
-    earthSphere.visible = comparingEarth
+    sphere.scale.setScalar(companion ? selectedRadius : 1)
+    sphere.position.x = companion ? hasRings ? -0.7 : -1.12 : 0
+    companionSphere.scale.setScalar(companionRadius)
+    companionSphere.position.x = hasRings ? 2 : 1.12
+    companionSphere.visible = companion !== undefined
     const aspect = (width || 380) / (height || 172)
-    const halfHeight = hasRings ? Math.max(ringOuterRadius * 1.08, (comparingEarth ? 3.3 : ringOuterRadius * 1.08) / aspect) : comparingEarth ? Math.max(1.2, 2.32 / aspect) : 1.2
+    const halfHeight = hasRings ? Math.max(ringOuterRadius * 1.08, (companion ? 3.3 : ringOuterRadius * 1.08) / aspect) : companion ? Math.max(1.2, 2.32 / aspect) : 1.2
     camera.top = halfHeight
     camera.bottom = -halfHeight
     camera.left = -halfHeight * aspect
@@ -422,7 +434,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   let planetId: string | undefined
   let band: GlobeBand | undefined
   let texture: Texture | undefined
-  let earthTexture: Texture | undefined
+  const companionTextures = new Map<GlobeAppearance, Texture>()
   let textureVersion = 0
   const moonGeometries = new Map<string, BufferGeometry>()
   const loadingModels = new Set<string>()
@@ -468,7 +480,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     cloudTint.value.set(appearance.tint)
     mapBlend.value = visible ? appearance.mapBlend : 1
     // Keep Venus's near-white diffuse clouds below display clipping. Apply this
-    // before output conversion, without dimming the Earth comparison or sunlight.
+    // before output conversion, without dimming the comparison globe or sunlight.
     planetExposure.value = visible && id === 'venus' ? 0.68 : 1
     earthOceanAdjustment.value = visible && id === 'earth' ? 1 : 0
     jupiterLimbHaze.value = visible && id === 'jupiter' ? 1 : 0
@@ -498,7 +510,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     applyLook(id, appearance)
     material.needsUpdate = true
     canvas.dataset.textureReady = 'true'
-    setComparison(comparingEarth)
+    setComparison(companion)
     return true
   }
   function setPlanet(id: string, appearance: GlobeAppearance): void {
@@ -564,45 +576,54 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     }
     requestRender()
   }
-  function setComparison(enabled: boolean): void {
-    if (enabled && !comparingEarth) earthSphere.rotation.copy(sphere.rotation)
-    const nextComparison = enabled && planetId !== 'earth'
-    if (comparingEarth !== nextComparison) controls.reset()
-    comparingEarth = nextComparison
-    controls.enableZoom = controls.enablePan = !comparingEarth
-    const radius = appearances[planetId ?? '']?.meanRadiusKm ?? planetDescriptionForId(planetId ?? '')?.meanRadiusKm
-      ?? smallBodies.find((body) => body.id === planetId)?.metrics['mean-radius']?.value ?? 1
-    const earthMeanRadius = planetDescriptionForId('earth')!.meanRadiusKm
-    const largestRadius = Math.max(radius, earthMeanRadius)
-    selectedRadius = radius / largestRadius
-    earthRadius = earthMeanRadius / largestRadius
-    canvas.dataset.comparingEarth = String(comparingEarth)
+  function showCompanionTexture(shown: GlobeAppearance, selectedName?: string): void {
+    const readyKey = `${shown.name.toLowerCase()}TextureReady`
+    const apply = (map: Texture | null) => {
+      companionMaterial.map = map
+      companionMaterial.needsUpdate = true
+      companionOceanAdjustment.value = shown.name === 'Earth' ? 1 : 0
+    }
+    const loaded = companionTextures.get(shown)
+    // A map that is still loading has no image yet; it applies itself once it arrives.
+    if (loaded) return apply(loaded.image ? loaded : null)
+    apply(null)
+    canvas.dataset[readyKey] = 'false'
+    companionTextures.set(shown, new TextureLoader().load(shown.map, (map) => {
+      if (disposed) { map.dispose(); return }
+      configureMap(map, true)
+      canvas.dataset[readyKey] = 'true'
+      if (companion !== shown) return
+      apply(map)
+      requestRender()
+    }, undefined, () => {
+      if (disposed) return
+      companionTextures.get(shown)?.dispose()
+      companionTextures.delete(shown)
+      if (companion === shown) canvas.setAttribute('aria-label', `${selectedName} and ${shown.name} globes. ${shown.name} texture unavailable. Drag or use arrow keys to rotate.`)
+    }))
+  }
+  /** Shows Earth or the Moon beside the globe, replacing the other one; removes it without a companion. */
+  function setComparison(next?: GlobeAppearance): void {
     const appearance = appearances[planetId ?? '']
+    if (next?.name === appearance?.name) next = undefined
+    if (next && !companion) companionSphere.rotation.copy(sphere.rotation)
+    if (!companion !== !next) controls.reset()
+    companion = next
+    controls.enableZoom = controls.enablePan = !companion
+    const radius = appearance?.meanRadiusKm ?? planetDescriptionForId(planetId ?? '')?.meanRadiusKm
+      ?? smallBodies.find((body) => body.id === planetId)?.metrics['mean-radius']?.value ?? 1
+    const companionMeanRadius = companion?.meanRadiusKm ?? radius
+    const largestRadius = Math.max(radius, companionMeanRadius)
+    selectedRadius = radius / largestRadius
+    companionRadius = companionMeanRadius / largestRadius
+    canvas.dataset.comparingEarth = String(companion?.name === 'Earth')
+    canvas.dataset.comparingMoon = String(companion?.name === 'Moon')
     if (appearance) {
       const { credit, description } = band ?? appearance
-      canvas.title = `${credit}${comparingEarth ? ` Earth: ${appearances.earth!.credit} Both globes use the same diameter scale.` : ''}`
-      canvas.setAttribute('aria-label', `${appearance.name}${comparingEarth ? ' and Earth globes at the same diameter scale' : appearance.model ? ' 3D view' : ' globe'}${band ? ` in ${band.label.toLowerCase()} light, false color` : ''}. ${description} Drag or use arrow keys to rotate${comparingEarth ? ' both globes' : ''}. Release to coast; click to stop.${comparingEarth ? '' : ' Scroll or pinch to zoom; Command/Ctrl-drag or drag with two fingers to pan.'}`)
+      canvas.title = `${credit}${companion ? ` ${companion.name}: ${companion.credit} Both globes use the same diameter scale.` : ''}`
+      canvas.setAttribute('aria-label', `${appearance.name}${companion ? ` and ${companion.name} globes at the same diameter scale` : appearance.model ? ' 3D view' : ' globe'}${band ? ` in ${band.label.toLowerCase()} light, false color` : ''}. ${description} Drag or use arrow keys to rotate${companion ? ' both globes' : ''}. Release to coast; click to stop.${companion ? '' : ' Scroll or pinch to zoom; Command/Ctrl-drag or drag with two fingers to pan.'}`)
     }
-    if (comparingEarth && !earthTexture) {
-      canvas.dataset.earthTextureReady = 'false'
-      earthTexture = new TextureLoader().load(earthMap, (map) => {
-        if (disposed) { map.dispose(); return }
-        map.colorSpace = SRGBColorSpace
-        map.wrapS = RepeatWrapping
-        map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
-        earthMaterial.map = map
-        earthMaterial.needsUpdate = true
-        canvas.dataset.earthTextureReady = 'true'
-        requestRender()
-      }, undefined, () => {
-        if (!disposed) {
-          earthTexture?.dispose()
-          earthTexture = undefined
-          canvas.dataset.earthTextureReady = 'false'
-          canvas.setAttribute('aria-label', `${appearance?.name} and Earth globes. Earth texture unavailable. Drag or use arrow keys to rotate.`)
-        }
-      })
-    }
+    if (companion) showCompanionTexture(companion, appearance?.name)
     layoutGlobes()
     requestRender()
   }
@@ -615,12 +636,12 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
   })
   canvas.addEventListener('wheel', (event) => {
     // Disabled comparison zoom must not scroll or overscroll the containing card.
-    if (comparingEarth) event.preventDefault()
+    if (companion) event.preventDefault()
   }, { ...options, passive: false })
   function rotate(spin: number, tilt: number): void {
     sphere.rotation.y += spin
     sphere.rotation.x = MathUtils.clamp(sphere.rotation.x + tilt, -Math.PI / 2, Math.PI / 2)
-    if (comparingEarth) earthSphere.rotation.copy(sphere.rotation)
+    if (companion) companionSphere.rotation.copy(sphere.rotation)
     requestRender()
   }
   let drag: { id: number; x: number; y: number; time: number } | null = null
@@ -637,7 +658,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
       planetId === 'saturn' ? -0.15 : planetId === 'uranus' ? 97.77 * Math.PI / 180 : 0, 'XYZ')
     // Turning then spins every globe about its own poles. Uranus lies on its side, so it keeps turning about the upright axis.
     if (planetId !== 'uranus') sphere.rotation.reorder('XZY')
-    earthSphere.rotation.copy(sphere.rotation)
+    companionSphere.rotation.copy(sphere.rotation)
     requestRender()
   }
   canvas.addEventListener('pointerdown', (event) => {
@@ -726,7 +747,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
       if (drag && canvas.hasPointerCapture(drag.id)) canvas.releasePointerCapture(drag.id)
       canvas.classList.remove('is-dragging')
       texture?.dispose()
-      earthTexture?.dispose()
+      for (const companionTexture of companionTextures.values()) companionTexture.dispose()
       geometry.dispose()
       jupiterGeometry.dispose()
       for (const ellipsoid of ellipsoidGeometries.values()) ellipsoid.dispose()
@@ -737,7 +758,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
       ringTexture?.dispose()
       light.shadow.dispose()
       material.dispose()
-      earthMaterial.dispose()
+      companionMaterial.dispose()
       titanAtmosphereMaterial.dispose()
       renderPass.dispose()
       bloomPass.dispose()
@@ -757,12 +778,12 @@ export function planetHasGlobe(planetId: string): boolean {
 }
 
 /** Creator part of a globe's credit, shown visibly below the globe; the full credit stays in the tooltip. */
-export function planetGlobeCreditLine(planetId: string, band?: GlobeBand): string {
+export function planetGlobeCreditLine(planetId: string, band?: GlobeBand, companion?: GlobeAppearance): string {
   const creator = (band ?? appearances[planetId])?.credit.split(' · ')[0] ?? ''
-  return band ? `${band.label}, false color · ${creator}` : creator
+  return `${band ? `${band.label}, false color · ` : ''}${creator}${companion ? ` · ${companion.name}: ${companion.credit.split(' · ')[0]}` : ''}`
 }
 
-export function renderPlanetGlobe(canvas: HTMLCanvasElement, planetId: string, compareEarth = false, moonAppearance?: GlobeAppearance): boolean {
+export function renderPlanetGlobe(canvas: HTMLCanvasElement, planetId: string, companion?: GlobeAppearance, moonAppearance?: GlobeAppearance): boolean {
   if (moonAppearance) {
     appearances[planetId] = moonAppearance
     moonAppearanceIds.add(planetId)
@@ -775,7 +796,7 @@ export function renderPlanetGlobe(canvas: HTMLCanvasElement, planetId: string, c
     globes.set(canvas, globe)
   }
   globe.setPlanet(planetId, appearance)
-  globe.setComparison(compareEarth)
+  globe.setComparison(companion)
   globe.requestRender()
   return true
 }
