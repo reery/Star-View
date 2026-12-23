@@ -650,6 +650,7 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
       const within = (1 - smoothstep(0.09, 0.3, Math.abs(eye.z))) * (1 - smoothstep(14, 17, rim))
       shared.within!.value = within
       shared.lift!.value = 1 + 0.7 * within * smoothstep(8.4, 10.2, rim)
+      shared.central!.value = (1 - smoothstep(1.5, 8, eye.length())) ** 2
       if (drawn && !again) return
       const previousTarget = renderer.getRenderTarget(), { frame } = renderer.info.render
       renderer.setRenderTarget(pictures)
@@ -675,7 +676,7 @@ export function milkyWayAppearance(nucleus: Vector3): DiskAppearance {
     volume: true,
     linear: true,
     contents: cloudLayer,
-    uniforms: { nucleus: { value: nucleus }, armMap: { value: armMap() }, immersed: { value: 0 }, within: { value: 0 }, lift: { value: 1 } },
+    uniforms: { nucleus: { value: nucleus }, armMap: { value: armMap() }, immersed: { value: 0 }, within: { value: 0 }, lift: { value: 1 }, central: { value: 0 } },
     functions: `
       uniform float immersed, within;
       ${smoothLight}
@@ -704,8 +705,9 @@ export function milkyWayAppearance(nucleus: Vector3): DiskAppearance {
     `,
     // Inside the disk, keep the sky between the star clouds dark for the catalog stars.
     // By its brightness alone, as a curve for each color would tint the dim haze violet.
+    // Around the nucleus, the bulge shines from all sides. Hold it at a deep gold instead of white.
     tone: `float level = dot(light, vec3(.3, .5, .2));
-        light *= mix(vec3(.85), visibleLight ? lift * mix(.47 * light / (light + .28), vec3(.55 * level / (level + .24)), within) : vec3(farIR || radio || gamma ? .45 : weights.x > 1. ? .38 : 1.3), immersed);`,
+        light *= mix(mix(vec3(.85 / (1. + .9 * central * level)), 1.5 * light / (level * level + 14.), central), visibleLight ? lift * mix(.47 * light / (light + .28), vec3(.55 * level / (level + .24)), within) : vec3(farIR || radio || gamma ? .45 : weights.x > 1. ? .38 : 1.3), immersed);`,
   }
 }
 

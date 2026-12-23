@@ -750,7 +750,7 @@ try {
 } catch {}
 // While locked, these cards move the 3D view center so the scene stays visible: left of them on desktop,
 // above them on phones, where they shrink to the lower part of the screen.
-const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter', 'tools', 'constellations']
+const viewCenteringPanels: readonly typeof lockablePanelNames[number][] = ['paint', 'graphs', 'preferences', 'filter', 'tools', 'constellations', 'top-lists']
 
 function selectedStarAvailable(id: string): boolean {
   return starIndex.has(id)
@@ -1311,7 +1311,12 @@ async function loadTopListsPanel(): Promise<void> {
       focusTarget: element('top-lists-close'), onChange: syncPanelLayout,
     })
   if (!result || topLists) return
-  topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit, onSelect: (object) => { void selectTopListObject(object) },
+  topLists = result.value.initializeTopLists(events.signal, () => ({ distanceUnit,
+    // The card stays open beside the object picked from it.
+    onSelect: (object) => {
+      if (!lockedPanels.has('top-lists')) togglePanelLock('top-lists')
+      void selectTopListObject(object)
+    },
     onFilter: (objects) => { void setTopListFilter(objects) },
     onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }))
   topLists.open(pendingTopList ?? (routedExplorePage?.kind === 'lists' ? routedExplorePage.id : undefined))
@@ -1918,13 +1923,17 @@ async function openSolarSystemLink(planetId: string, moonId?: string): Promise<v
 /** Opens a planet card of the selected host; false when the selection moved on meanwhile. */
 async function openHostPlanet(hostId: string, planetId: string): Promise<boolean> {
   // Until the planet modules and the host's planets load, its card cannot tell that it owns the open planet card, and closes it.
-  await Promise.all([loadPlanetModules(), loadPlanetarySystem(hostId)]).catch(() => undefined)
+  const host = starById(hostId)
+  await Promise.all([loadPlanetModules(), host && loadSystemSection(host)]).catch(() => undefined)
   if (selectedId !== hostId) return false
   if (!observerView) {
     // The planet's row lives in the System section, which owns the open planet card.
     activeObjectSection = 'system'
     element<HTMLDetailsElement>('object-card-details').open = true
     syncObjectSections()
+  } else if (host && systemCardModule) {
+    // Swipes on the planet card step through these rows, also while the section stays closed.
+    renderSystemSection(host)
   }
   if (element('planet-card').hidden || activePlanetId !== planetId) await selectSystemPlanet(planetId)
   return true
@@ -2865,6 +2874,20 @@ let starInfoModule: typeof import('./star-info') | undefined
 let infoContentStarId: string | null = null
 let specsContentStar: Star | undefined
 
+async function loadSystemSection(star: Star): Promise<void> {
+  systemLoad ??= import('./system-card')
+    .then((module) => { systemCardModule = module })
+    .catch((error: unknown) => { systemLoad = undefined; throw error })
+  const system = starSystems.get(star.id)
+  await Promise.all([systemLoad, ...systemPlanetHosts(star).map(loadPlanetarySystem), system ? loadStellarOrbits(system.id) : undefined])
+}
+
+function renderSystemSection(star: Star): void {
+  const container = element('object-system')
+  systemCardModule!.renderSystemCard(container, systemPlanetHosts(star).flatMap((id) => planetarySystemForStar(id) ?? []), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool, selectStar)
+  highlightSystemPlanet(container, element('planet-card').hidden ? null : activePlanetId)
+}
+
 function highlightSystemPlanet(...args: Parameters<typeof import('./system-card').highlightSystemPlanet>): void {
   systemCardModule?.highlightSystemPlanet(...args)
 }
@@ -2903,11 +2926,7 @@ async function renderActiveObjectSection(): Promise<void> {
       })())
     } else {
       container.setAttribute('aria-busy', 'true')
-      systemLoad ??= import('./system-card')
-        .then((module) => { systemCardModule = module })
-        .catch((error: unknown) => { systemLoad = undefined; throw error })
-      const system = starSystems.get(star.id)
-      await streamWhenLoaded(container, Promise.all([systemLoad, ...systemPlanetHosts(star).map(loadPlanetarySystem), system ? loadStellarOrbits(system.id) : Promise.resolve()]))
+      await streamWhenLoaded(container, loadSystemSection(star))
     }
     if (request !== objectSectionRequest || selectedId !== star.id || container.hidden || !element<HTMLDetailsElement>('object-card-details').open) return
     container.removeAttribute('aria-busy')
@@ -2917,8 +2936,7 @@ async function renderActiveObjectSection(): Promise<void> {
       if (starInfoModule!.renderStarInfo(container, star.id, infoLinks(star.id)) && seeAlso?.querySelector('a')) container.append(seeAlso)
       infoContentStarId = star.id
     } else {
-      systemCardModule!.renderSystemCard(container, systemPlanetHosts(star).flatMap((id) => planetarySystemForStar(id) ?? []), starSystems.get(star.id), star, starColorMode, selectSystemPlanet, openOrbitTool, selectStar)
-      highlightSystemPlanet(container, element('planet-card').hidden ? null : activePlanetId)
+      renderSystemSection(star)
     }
     syncSelectedObjectLayout()
     syncObjectTypeLayout()
@@ -6745,7 +6763,8 @@ document.addEventListener('keydown', (event) => {
     return
   }
   if (!element('nebula-card').hidden) {
-    closeNebulaCard(true)
+    if (element('nebula-card').classList.contains('is-globe-enlarged')) element('nebula-card').querySelector<HTMLElement>('.globe-magnify > button')!.click()
+    else closeNebulaCard(true)
     return
   }
   if (!element('luminosity-card').hidden) {

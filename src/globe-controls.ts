@@ -24,7 +24,7 @@ export function renderMagnifyButton(frame: HTMLElement, name: string | undefined
   frame.append(group)
 }
 
-/** Switches the planet card between its sections and a view of the globe alone. */
+/** Switches a planet or nebula card between its full contents and a larger view of the globe or gas. */
 export function setGlobeEnlarged(card: HTMLElement, enlarged: boolean): void {
   card.classList.toggle('is-globe-enlarged', enlarged)
   for (const button of card.querySelectorAll<HTMLButtonElement>('.globe-magnify > button')) labelMagnifyButton(button, enlarged)

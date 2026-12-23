@@ -6,7 +6,7 @@ import {
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { clusterExtentPc, clusterHasCatalogMembers, dustGeometry, isCompactObject, type Star } from './catalog-model'
-import { createStarAppearance, displayMagnitude, STAR_ADAPTATION_FLUX, STAR_BRIGHTNESSES, starCrowdCoverage, starEyeExposure, STAR_GLARE_MAX_RADIUS_PX, STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
+import { createStarAppearance, displayMagnitude, STAR_ADAPTATION_FLUX, STAR_BRIGHTNESSES, starClusterCrowd, starClusterLight, starCrowdCoverage, starEyeExposure, STAR_GLARE_MAX_RADIUS_PX, STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
 import { createDepthLabel } from './depth-label'
 import { clamp } from './math'
 import type { ScenePass } from './scene-shader'
@@ -534,7 +534,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   scene.add(milkyWay.group)
 
   const starViewDistance = { value: camera.position.distanceTo(controls.target) }
-  const { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle: setStarAppearanceStyle, pixelRatio: starPixelRatio, crowdCoverage, zoomGain: starZoomGain, faintLift,
+  const { dotTexture, haloTexture, starMaterial, haloMaterial, setResolvedGas, setStyle: setStarAppearanceStyle, pixelRatio: starPixelRatio, crowdCoverage, zoomGain: starZoomGain, faintLift, clusterCrowd,
     brightCap: starBrightCap, exposure: starExposure, maxRadius: starMaxRadius, fade: starFade, lightFront: starLightFront } = createStarAppearance(starViewDistance, true)
   const cappedStarMaxRadius = starMaxRadius.value
   const maxPointSize = (renderer.getContext().getParameter(renderer.getContext().ALIASED_POINT_SIZE_RANGE) as Float32Array)[1]!
@@ -1172,7 +1172,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let ordinaryLayoutPasses = 0
   let drawCalls = -1
   const sceneObstacleElements = [...container.parentElement!.querySelectorAll<HTMLElement>('[data-scene-obstacle]')]
-  let obstacleBounds: Array<{ bounds: DOMRect; blocksSelected: boolean }> = []
+  let obstacleBounds: Array<{ element: HTMLElement; bounds: DOMRect; blocksSelected: boolean }> = []
   let obstacleBoundsDirty = true
   interface CachedProjection extends ProjectedPickable {
     index: number
@@ -1901,6 +1901,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     const observerIndex = hiddenObserverIndex()
     const distances = closeLightOff ? null : closeBaseDistances()
+    let clusterLight = 0
     stars.forEach((star, index) => {
       // A boosted band shows each of its sources wherever the visibility base is: never below the magnitude limit and
       // no fainter than a clear star; brighter sources keep their own brightness.
@@ -1949,11 +1950,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const flux = ownLight && haloMagnitude !== null && Number.isFinite(haloMagnitude) ? 10 ** (-0.4 * haloMagnitude) : 0
       setAttributeValue(starFluxes, index, rated ? flux / closeGains[index]! : flux)
       setAttributeValue(ratedDistances, index, rated ? distances![index]! : 0)
+      if (rated && mapVisible[index]) clusterLight += starClusterLight(starFluxes.getX(index), distances![index]!)
       setAttributeValue(coreEmphases, index, haloEmphasis)
       setAttributeValue(selectionEmphases, index, index === selectedIndex ? 1 : 0)
       setAttributeValue(haloOpacities, index, background ? 0 : starHaloOpacity(haloMagnitude, index === selectedIndex))
       setAttributeValue(haloDiameters, index, starHaloDiameter(haloMagnitude, diameter))
     })
+    clusterCrowd.value = starClusterCrowd(clusterLight)
     // The selected object, the origin and ringed objects always stay drawn, even inside a collapsed blob or the faded catalog.
     const faintShown = faintBlobs.map(() => false)
     let faintHiddenCount = 0
@@ -2341,10 +2344,16 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       obstacleBounds = sceneObstacleElements
         .filter((element) => !element.hidden)
         .map((element) => ({
+          element,
           // While the selected object card folds, only its header is sure to stay.
           bounds: ((element.matches('.is-folding') && element.querySelector('#object-card-header')) || element).getBoundingClientRect(),
           blocksSelected: element.matches('.selected-object, .scene-toolbar, .time-controls, .spaceship-card, .spaceship-hud, .control-dock, .scene-legend, .visibility-observer'),
         }))
+      // Cards are translucent, so the text along the bottom hides while one covers it.
+      const cards = obstacleBounds.filter(({ element }) => element.matches('.selected-object, .dock-card, .tip-tile, .spaceship-hud'))
+      for (const { element, bounds } of obstacleBounds) {
+        if (element.matches('.scene-legend, .visibility-observer')) element.classList.toggle('is-covered', cards.some((card) => overlaps(bounds, card.bounds)))
+      }
       obstacleBoundsDirty = false
     }
     const obstacles = obstacleBounds
@@ -2544,6 +2553,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     selectedId = id
     selectedIndex = entry?.index ?? -1
     molecularCloudLayer?.setSelected(id)
+    nebulaLayer?.setSelected(id)
     bubbleLayer?.setSelected(id)
     galacticCenter?.setSelected(id)
     obstacleBoundsDirty = true
@@ -2623,10 +2633,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   /** The camera distance that frames a sphere of the radius, at least 0.75 pc, with a margin. */
-  function fitDistance(radius: number): number {
+  function fitDistance(radius: number, smallest = 0.75): number {
     const verticalAngle = camera.fov * Math.PI / 360
     const fitAngle = Math.min(verticalAngle, Math.atan(Math.tan(verticalAngle) * camera.aspect))
-    return Math.max(radius, 0.75) / Math.sin(fitAngle) * 1.6
+    return Math.max(radius, smallest) / Math.sin(fitAngle) * 1.6
   }
 
   function expandHomeBounds(index: number): void {
@@ -2660,7 +2670,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const { radius, center } = nebulaFrame(stars[index]!)
       const { major, minor } = nebulaBasis(homeSphere.center, pickable[sunIndex]!.position, 0)
       homeSphere.center.addScaledVector(major, center.y).addScaledVector(minor, -center.z)
-      placeHomeCamera(Math.min(controls.maxDistance, fitDistance(radius)), direction)
+      placeHomeCamera(Math.min(controls.maxDistance, fitDistance(radius, 0)), direction)
     } else placeHomeCamera(Math.min(controls.maxDistance, distance))
     controls.saveState()
     home = true
@@ -3216,7 +3226,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     controlsInteracting = true
     controlsSettling = true
     invalidateProjection()
-    resize()
     requestRender()
   }
   function onControlsEnd(): void {
@@ -3514,6 +3523,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     focusTransition = null
     contextLost = true
     cancelRender()
+    nebulaLayer?.reload()
     options.onStatus('The 3D view lost its graphics context. Star details are still available.')
   }, { signal: events.signal })
   canvas.addEventListener('webglcontextrestored', () => {

@@ -24,13 +24,13 @@ function expectCamera(actual: ViewerViewState, expected: ViewerViewState) {
   expect(actual.observerZoom).toBe(expected.observerZoom)
 }
 
-for (const name of ['paint', 'preferences', 'filter'] as const) {
+for (const name of ['paint', 'preferences', 'filter', 'top-lists'] as const) {
   test(`locking the ${name} card moves the view center left without moving the camera`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openViewer(page)
-    if (name === 'paint') {
+    if (name === 'paint' || name === 'top-lists') {
       await page.locator('#discover-toggle').click()
-      await page.locator('#paint-toggle').click()
+      await page.locator(`#${name}-toggle`).click()
     } else await page.locator(`#${name}-toggle`).click()
     await expect(page.locator(`#${name}-panel`)).toBeVisible()
     const labels = () => page.evaluate(async () => {
@@ -53,6 +53,30 @@ for (const name of ['paint', 'preferences', 'filter'] as const) {
     await expect.poll(async () => Math.abs(medianShift(before, await labels()))).toBeLessThan(2)
   })
 }
+
+test('text along the bottom hides while a card covers it @mobile', async ({ page }) => {
+  await openViewer(page)
+  const caption = page.locator('.visibility-observer')
+  await expect(caption).toBeVisible()
+  for (const name of ['filter', 'objects', 'preferences', 'info']) {
+    await page.locator(`#${name}-toggle`).click()
+    await expect(caption, name).toBeHidden()
+    await page.locator(`#${name}-close`).click()
+    await expect(caption, name).toBeVisible()
+  }
+})
+
+test('selecting an object in Top lists locks the card', async ({ page }) => {
+  await openViewer(page)
+  await page.locator('#discover-toggle').click()
+  await page.locator('#top-lists-toggle').click()
+  const lock = page.locator('#top-lists-lock')
+  await expect(lock).toHaveAttribute('aria-pressed', 'false')
+  for (const row of [0, 1]) {
+    await page.locator('.top-list-select').nth(row).click()
+    await expect(lock).toHaveAttribute('aria-pressed', 'true')
+  }
+})
 
 for (const mode of ['overview', 'manual', 'observer'] as const) {
   test(`filter changes preserve the ${mode} camera @mobile`, async ({ page }) => {

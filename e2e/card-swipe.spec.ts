@@ -244,6 +244,46 @@ test('a sideways swipe stops at the ends of the card sequence @mobile', async ({
   await expect(page.locator('#distance-card')).toBeVisible()
 })
 
+for (const [host, planets] of [['sun', ['Mercury', 'Venus', 'Earth']], ['cns5-5691', ['TRAPPIST-1 b', 'TRAPPIST-1 c', 'TRAPPIST-1 d']]] as const) {
+  test(`sideways swipes on the planet card step through the planets of ${host} @mobile`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Real touch input')
+    await page.goto(`/objects/${host}`)
+    await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
+    if (!await page.locator('#object-card-details').evaluate((details: HTMLDetailsElement) => details.open)) await page.locator('#object-specs-toggle').tap()
+    await page.locator('#object-system-toggle').tap()
+    await page.locator('.planet-row button').first().tap()
+    const name = page.locator('#planet-name')
+    const incoming = page.locator('.planet-step-title')
+    await expect(name).toHaveText(planets[0])
+    const touch = await touchSession(page)
+    const start = await headerPoint(page, 'planet-card')
+    const left = { x: start.x - 130, y: start.y }
+    const right = { x: start.x + 130, y: start.y }
+
+    // The first planet has none before it.
+    await touch.swipe(start, right)
+    await expect(name).toHaveText(planets[0])
+
+    // The next planet's title is in place past the commit point; moving back cancels.
+    await touch.down(start)
+    await touch.move(start, left)
+    await expect(incoming).toHaveText(planets[1])
+    await expect(incoming).toHaveCSS('opacity', '1')
+    await touch.move(left, start)
+    await touch.up()
+    await expect(incoming).toHaveCount(0)
+    await expect(name).toHaveText(planets[0])
+
+    for (const [to, planet] of [[left, planets[1]], [left, planets[2]], [right, planets[1]]] as const) {
+      await touch.swipe(start, to)
+      await expect(name).toHaveText(planet)
+      await expect(incoming).toHaveCount(0)
+      await expect(page.locator('.planet-row:has(button[aria-expanded="true"]) dt')).toHaveText(planet)
+      await expect(page.locator('.card-swipe-frame')).toBeHidden()
+    }
+  })
+}
+
 test('swiping down closes a card unless it has content to scroll back to @mobile', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Real touch input')
   await openMass(page)

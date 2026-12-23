@@ -185,6 +185,27 @@ test('explores modeled extent in 3D without changing the map wavelength', { tag:
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('enlarges the modeled extent and returns with Escape', async ({ page }) => {
+  await openViewer(page)
+  await enableNebulae(page)
+  await selectObject(page, 'Orion Nebula', { showSpecs: true })
+  await page.locator('#nebula-toggle').click()
+  const card = page.locator('#nebula-card')
+  const width = () => card.locator('#nebula-view').evaluate((el) => el.clientWidth)
+  await expect(card.locator('.nebula-dimensions')).toBeVisible()
+  const small = await width()
+  await card.getByRole('button', { name: 'Larger view' }).click()
+  await expect(card.locator('.nebula-dimensions')).toBeHidden()
+  expect(await width()).toBeGreaterThan(small)
+  await card.getByRole('button', { name: 'Gamma rays' }).click()
+  await expect(card.locator('#nebula-band-note')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(card.locator('.nebula-dimensions')).toBeVisible()
+  expect(await width()).toBe(small)
+  await page.keyboard.press('Escape')
+  await expect(card).toBeHidden()
+})
+
 test('keeps the last Flame composite frame after rotation stops', { tag: '@mobile' }, async ({ page }) => {
   await openViewer(page)
   await enableNebulae(page)

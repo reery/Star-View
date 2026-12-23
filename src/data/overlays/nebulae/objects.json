@@ -141,9 +141,9 @@
       "name": "Blue Horsehead Nebula",
       "spectral_type": null,
       "constellation": "Scorpius",
-      "x_pc": 133.628049,
-      "y_pc": -11.902393,
-      "z_pc": 55.932995,
+      "x_pc": 132.414503,
+      "y_pc": -11.794301,
+      "z_pc": 55.425038,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -161,15 +161,15 @@
         "designations": ["IC 4592", "vdB 100", "LBN 1113"],
         "ra_deg": 243.25,
         "dec_deg": -19.3,
-        "distance_pc": 145.35,
-        "distance_error_pc": 16.06,
-        "distance_source": "Hipparcos new reduction parallax of nu Sco (6.88 ± 0.76 mas); van Leeuwen 2007, A&A 474, 653",
+        "distance_pc": 144.03,
+        "distance_error_pc": 2.26,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of nu Sco A (6.9429 ± 0.1088 mas); Gaia Collaboration 2026, arXiv:2612.06191. Replaces the Hipparcos parallax 6.88 ± 0.76 mas (van Leeuwen 2007)",
         "position_source": "SIMBAD IC 4592",
         "angular_size_arcmin": [60, 40],
         "illuminating_stars": "nu Scorpii (B2 IV-V)",
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.845622, 1.26845, 0.845622],
+          "semi_axes_pc": [0.837942, 1.256931, 0.837942],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -184,7 +184,7 @@
         "seed": 5000,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (60 × 40 arcmin); depth, orientation and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (60 × 40 arcmin); depth, orientation and clumping are illustrative. Up close, the dust is simulated: a long cloud with a sharp edge beside Nu Scorpii. Its broad light as seen from the Sun follows a photograph by ESO/S. Guisard (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -236,7 +236,7 @@
         "seed": 5097,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (20 × 10 arcmin); depth, orientation and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (20 × 10 arcmin); depth, orientation and clumping are illustrative. Up close, the dust is simulated: a streaky cloud around HD 147009 and HD 147103. Its broad light as seen from the Sun follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -288,7 +288,7 @@
         "seed": 5194,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (20 × 5 arcmin); depth, orientation and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (20 × 5 arcmin); depth, orientation and clumping are illustrative. Up close, the dust is simulated: the edge of a dark cloud that HD 147889 lights from inside a small hollow, with dark lanes before it. The star stands beside the catalogued center. Its broad light as seen from the Sun follows a photograph by Ivan Bok (CC BY 4.0), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -347,7 +347,7 @@
         "seed": 5291,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (60 × 25 arcmin); depth, orientation and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (60 × 25 arcmin); depth, orientation and clumping are illustrative. Up close, the dust is simulated: a cloud around Rho Ophiuchi that reflects its blue light, with dark lanes before it. Its broad light and colors as seen from the Sun follow a photograph by ESO/S. Guisard (CC BY 4.0), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -406,7 +406,7 @@
         "seed": 5388,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (30 × 15 arcmin); depth, orientation and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (30 × 15 arcmin); depth, orientation and clumping are illustrative. Up close, the dust is simulated: a streaky cloud around 22 Scorpii, which stands beside the catalogued center. Its broad light as seen from the Sun follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -465,7 +465,7 @@
         "seed": 5485,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (60 × 40 arcmin); depth, orientation and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds Bright Nebula dimensions (60 × 40 arcmin); depth, orientation and clumping are illustrative. Up close, the dust is simulated: a cloud that reflects the yellow light of Antares. Its broad light and colors as seen from the Sun follow a photograph by ESO/S. Guisard (CC BY 4.0), and its warm dust WISE 12 μm maps. Where Antares stands in the cloud, all depths and all threads and clumps are illustrative."
       }
     },
     {
@@ -635,7 +635,7 @@
         "seed": 5776,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: a small streaky cloud around V2112 Ophiuchi. Its broad light as seen from the Sun follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -746,7 +746,7 @@
         "seed": 5970,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: streaks combed past HD 26676, with ragged arms on both sides. Their broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2, and their warm dust WISE 12 μm maps. Their colors, depth and all threads are illustrative."
       }
     },
     {
@@ -798,7 +798,7 @@
         "seed": 6067,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: the remains of the cloud that RY Tauri formed in, hollowed by the star’s outflow (Garufi et al. 2019), and a separate wisp beside it. Its broad light as seen from the Sun follows a photograph by the International Gemini Observatory/Club d’astronomie (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -850,7 +850,7 @@
         "seed": 6164,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: T Tauri in a small hollow of its dark cloud, whose lit wall beside it is the variable nebula. Its broad light and colors as seen from the Sun follow a photograph by T. A. Rector, H. Schweiker and NOIRLab/NSF/AURA (CC BY 4.0). All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -1079,7 +1079,7 @@
         "seed": 6843,
         "source_label": "Chornay & Walton (2021); HASH PN radius",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...656A.110C",
-        "model_note": "Sky extent from the HASH radius used by Chornay & Walton (2021), drawn as a hollow shell; the real central star sits off-centre and the clumping is illustrative."
+        "model_note": "Sky extent from the HASH radius used by Chornay & Walton (2021), drawn as a hollow shell; the real central star sits off-centre. Up close, the gas is simulated: a shell combed into stripes, brightest where it runs into the gas between the stars. Its broad light as seen from the Sun follows the red plates of the Digitized Sky Survey. Its color, its depth and all threads are illustrative."
       }
     },
     {
@@ -1679,7 +1679,7 @@
         "seed": 7566,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: a cloud that HD 290861 lights from within, with dark lanes before it placed where the photograph shows them. Its broad light and colors as seen from the Sun follow a photograph by ESO/Igor Chekalin (eso1105a, CC BY 4.0), without Messier 78 and continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -1731,7 +1731,7 @@
         "seed": 7143,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: a cloud that HD 37903 lights from within. Its broad light as seen from the Sun follows a photograph by Adam Block (KPNO/NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. Its colors, all depths, threads and clumps are illustrative."
       }
     },
     {
@@ -1842,7 +1842,7 @@
         "seed": 5225,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: a cloud that BD+30 549 and the young star SVS 3 light from within, with dark lanes placed where the photograph shows them. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -1894,7 +1894,7 @@
         "seed": 2311,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: a cloud that HD 281159 lights from within. Its broad light as seen from the Sun follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), without the glare of Omicron Persei, and its warm dust WISE 12 μm maps. Its colors, all depths, threads and clumps are illustrative."
       }
     },
     {
@@ -2161,7 +2161,7 @@
         "seed": 2286,
         "source_label": "Stanghellini, Shaw & Villaver (2008); SIMBAD-adopted angular diameter",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...689..194S",
-        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; the real nebula is elongated and the clumping is illustrative."
+        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell. Up close, the gas is simulated: a thick shell twice as long as wide, whose long axis leans 60 degrees from the line of sight with its northeastern end behind (Goldman et al. 2004). Its broad light as seen from the Sun follows the Digitized Sky Survey, and its warm dust WISE 12 μm maps. Its colors and clumps are illustrative."
       }
     },
     {
@@ -2213,7 +2213,7 @@
         "seed": 3652,
         "source_label": "Stanghellini, Shaw & Villaver (2008); SIMBAD-adopted angular diameter",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...689..194S",
-        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; the real nebula is crescent-shaped and the clumping is illustrative."
+        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; the real nebula is crescent-shaped and the clumping is illustrative. Up close, the gas is simulated: crumpled sheets of gas on a shell, longer than wide as in the photograph. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector, H. Schweiker (NOIRLab/NSF/AURA, CC BY 4.0), and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative."
       }
     },
     {
@@ -2265,7 +2265,7 @@
         "seed": 6591,
         "source_label": "Stanghellini, Shaw & Villaver (2008); SIMBAD-adopted angular diameter",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...689..194S",
-        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; clumping is illustrative."
+        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell. Up close, the gas is simulated: a hollow shell with a sharp rim where it runs into the gas between the stars, and oxygen glowing near the star. Its broad light and colors as seen from the Sun follow the red and blue plates of the Digitized Sky Survey. Its depth and all threads are illustrative."
       }
     },
     {
@@ -2317,7 +2317,7 @@
         "seed": 4772,
         "source_label": "Stanghellini, Shaw & Villaver (2008); SIMBAD-adopted angular diameter",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...689..194S",
-        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell; clumping is illustrative."
+        "model_note": "Sky extent from the SIMBAD-adopted angular diameter, drawn as a hollow shell. Up close, the gas is simulated: a thin round shell with a few denser patches. Its broad light and colors as seen from the Sun follow the red and blue plates of the Digitized Sky Survey. Its depth and all threads are illustrative."
       }
     },
     {
@@ -2473,7 +2473,7 @@
         "seed": 5013,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a small cloud around three hot stars. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
       }
     },
     {
@@ -2636,7 +2636,7 @@
         "seed": 5490,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: curled wisps beside the star. Their broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Their colors, depth and all threads are illustrative."
       }
     },
     {
@@ -2740,7 +2740,7 @@
         "seed": 7541,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: three patches at the edge of a dark cloud. Their broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA) (CC BY 4.0). Their depth and all threads are illustrative."
       }
     },
     {
@@ -2792,7 +2792,7 @@
         "seed": 6344,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a fan of dust below HD 30378. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
       }
     },
     {
@@ -2844,7 +2844,7 @@
         "seed": 2555,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: streaks of dust through AB Aurigae and past its neighbor SU Aurigae. Their broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Their colors, depth and all threads are illustrative."
       }
     },
     {
@@ -2896,7 +2896,7 @@
         "seed": 2726,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a ridge beside the star and threads that reach away from it, in its orange light. Their broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Their colors, depth and all threads are illustrative."
       }
     },
     {
@@ -2955,7 +2955,7 @@
         "seed": 6143,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the gas and dust are simulated: hydrogen that HD 34989 makes glow (Sh 2-263), up to the sharp edge of a cloud, and curls of dust that reflect the star's blue light. Their broad light and colors as seen from the Sun follow the red and blue plates of the Digitized Sky Survey 2, and their warm dust WISE 12 μm maps. The hollow around the star, all depths and all threads are illustrative."
       }
     },
     {
@@ -3007,7 +3007,7 @@
         "seed": 9070,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: upright streaks beside HD 36412, in its nearly white light. Their broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Their colors, depth and all threads are illustrative."
       }
     },
     {
@@ -3059,7 +3059,7 @@
         "seed": 5270,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a fan of dust below HD 36540. Its broad light as seen from the Sun follows the blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
       }
     },
     {
@@ -3118,7 +3118,7 @@
         "seed": 3486,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: dust close to Omega Orionis with a spur that reaches away from it, and a filament farther out. Their broad light as seen from the Sun follows the blue plates of the Digitized Sky Survey 2, and their warm dust WISE 12 μm maps. Their colors, depth and all threads are illustrative."
       }
     },
     {
@@ -3170,7 +3170,7 @@
         "seed": 9211,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a small cloud combed across HD 37674. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
       }
     },
     {
@@ -3222,7 +3222,7 @@
         "seed": 6619,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a cloud beside the star, combed into streaks. Its broad light as seen from the Sun follows the Digitized Sky Survey, and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative."
       }
     },
     {
@@ -3274,7 +3274,7 @@
         "seed": 4776,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a cloud around the star. Its broad light as seen from the Sun follows the Digitized Sky Survey, and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative."
       }
     },
     {
@@ -3333,7 +3333,7 @@
         "seed": 6111,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: a cloud around HD 170740, which stands beside the catalogued center. Its broad light as seen from the Sun follows the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -3392,7 +3392,7 @@
         "seed": 9988,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative. Up close, the dust is simulated: patches of a wide cloud that follow the WISE 12 μm map, in the orange light of Delta Sagittae. Which of the patches the star really lights is not known. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -3503,7 +3503,7 @@
         "seed": 7263,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a lit ridge at the edge of a dark cloud, with cones and arms where the photograph shows them. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage), H. Schweiker (WIYN) and KPNO/NOIRLab/NSF/AURA (CC BY 4.0). Its depth and all threads are illustrative."
       }
     },
     {
@@ -3555,7 +3555,7 @@
         "seed": 7637,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: a small cloud that ends at a dark one. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2, and its warm dust WISE 12 μm maps. Its colors, depth and all threads are illustrative."
       }
     },
     {
@@ -3607,7 +3607,7 @@
         "seed": 5424,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: dust combed into long parallel streaks. Their broad light as seen from the Sun follows the blue plates of the Digitized Sky Survey 2, and their warm dust WISE 12 μm maps. Their colors, depth and all threads are illustrative."
       }
     },
     {
@@ -3659,7 +3659,7 @@
         "seed": 4916,
         "source_label": "van den Bergh (1966), Catalogue of Reflection Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1966AJ.....71..990V",
-        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular; depth and clumping are illustrative."
+        "model_note": "Sky extent is twice the maximum radius measured by van den Bergh (1966), drawn circular. Up close, the dust is simulated: the lit tip of the long dark cloud Barnard 175, which reaches past the catalogued circle. Its broad light as seen from the Sun follows a photograph by T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0). Its colors, its depth and all threads are illustrative."
       }
     },
     {
@@ -3711,7 +3711,7 @@
         "seed": 5472,
         "source_label": "Sharpless (1959), Catalogue of H II Regions",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
-        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a hollow shell; clumping is illustrative."
+        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a hollow shell. Up close, the gas is simulated: a round shell whose hydrogen the gas between the stars sweeps into a tail, which reaches past the catalogued circle. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0). Its depth and all threads are illustrative."
       }
     },
     {
@@ -3926,7 +3926,7 @@
         "seed": 4088,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle. Up close, the dust is simulated: a small cloud around HD 198793, densest just above it. Its broad light as seen from the Sun follows the red and blue plates of the Digitized Sky Survey 2. Its colors, depth and all threads are illustrative."
       }
     },
     {
@@ -3985,7 +3985,7 @@
         "seed": 2628,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: a thin veil around c2 Scorpii. Its broad light as seen from the Sun follows a photograph by ESO/S. Guisard (CC BY 4.0), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -4037,7 +4037,7 @@
         "seed": 5419,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle. Up close, the dust is simulated: a small cloud with a wing on one side. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage), H. Schweiker (WIYN) and NOIRLab/NSF/AURA (CC BY 4.0), and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative."
       }
     },
     {
@@ -4096,7 +4096,7 @@
         "seed": 4641,
         "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the Lynds (1965) dimensions, drawn as an equal-area circle. Up close, the dust is simulated: dust combed into streaks on one side of 6 Cephei. As the star outshines it in photographs, its shape follows WISE 12 μm maps. Its colors, depth and all threads are illustrative."
       }
     },
     {
@@ -4148,7 +4148,7 @@
         "seed": 9010,
         "source_label": "Lauberts (1982), ESO/Uppsala Survey (VizieR VII/34)",
         "source_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/34",
-        "model_note": "Sky extent from the ESO/Uppsala Survey dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the ESO/Uppsala Survey dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: a cloud that HD 176386 and TY Coronae Australis light from within, without the variable nebula NGC 6729 beside it. Its broad light and colors as seen from the Sun follow a photograph by ESO (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -4207,7 +4207,7 @@
         "seed": 2885,
         "source_label": "Lauberts (1982), ESO/Uppsala Survey (VizieR VII/34)",
         "source_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/34",
-        "model_note": "Sky extent from the ESO/Uppsala Survey dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the ESO/Uppsala Survey dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: a cloud around HD 176269 and HD 176270 with a round hollow beside them. Its broad light and colors as seen from the Sun follow a photograph by ESO (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. NGC 6726 beside it is left out. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -4266,7 +4266,7 @@
         "seed": 1699,
         "source_label": "Lauberts (1982), ESO/Uppsala Survey (VizieR VII/34)",
         "source_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/34",
-        "model_note": "Sky extent from the ESO/Uppsala Survey dimensions, drawn as an equal-area circle; depth and clumping are illustrative."
+        "model_note": "Sky extent from the ESO/Uppsala Survey dimensions, drawn as an equal-area circle; depth and clumping are illustrative. Up close, the dust is simulated: two lobes on the axis of the star’s disk, which leans 50 degrees from the line of sight (Ohnaka et al. 2021). Its broad light and colors as seen from the Sun follow a photograph by ESO (eso1343a, CC BY 4.0). Which lobe is nearer is not known; all threads and clumps are illustrative."
       }
     },
     {
@@ -4370,7 +4370,7 @@
         "seed": 2427,
         "source_label": "Sharpless (1959), Catalogue of H II Regions",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
-        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere; clumping is illustrative."
+        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere; clumping is illustrative. Up close, the gas is simulated as it would look without the dust in front: two bubbles that meet at a narrow waist beside the young stars. Its broad light as seen from the Sun follows the WISE 12 μm map, in which the rims of the bubbles glow, in hydrogen's natural red. All depths, threads, clumps and dust lanes and the young stars are illustrative."
       }
     },
     {
@@ -4433,7 +4433,7 @@
         "seed": 8034,
         "source_label": "Finkbeiner (2003), full-sky H-alpha map",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 200-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative."
+        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 200-arcmin field; the listed extent is the Sharpless (1959) diameter. Depth is illustrative. Up close, the gas is simulated: hollows beside 10 Lacertae whose walls, seen edge on, are the bright ridges. Its broad light as seen from the Sun follows the Finkbeiner (2003) H-alpha map, in hydrogen's natural red, and its warm dust WISE 12 μm maps. The hollows, all depths, threads and clumps are illustrative."
       }
     },
     {
@@ -4641,7 +4641,7 @@
         "seed": 2473,
         "source_label": "Chornay & Walton (2021); HASH PN radius",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...656A.110C",
-        "model_note": "Sky extent from the HASH PN radius listed by Chornay & Walton (2021), drawn as a hollow shell; clumping is illustrative."
+        "model_note": "Sky extent from the HASH PN radius listed by Chornay & Walton (2021), drawn as a hollow shell. Up close, the gas is simulated: arcs of a wide oxygen shell around a bar and a bowl of hydrogen. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0). Its depth and all threads are illustrative."
       }
     },
     {
@@ -4797,7 +4797,7 @@
         "seed": 8612,
         "source_label": "Sushch, Hnatyk & Neronov (2011)",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2011A%26A...525A.154S",
-        "model_note": "A sphere about 8 degrees across (radius about 20 pc at 287 pc) centered on the Green (2024) position. The filaments are illustrative: thin wavy arcs on the shell, red for hydrogen-alpha with teal [O III] sheaths just outside them. The all-sky H-alpha map cannot separate the remnant from the Gum Nebula behind it.",
+        "model_note": "A sphere about 8 degrees across (radius about 20 pc at 287 pc) centered on the Green (2024) position. The gas is simulated: crumpled sheets of shocked gas on two joined shells, the southern one larger (Sushch et al. 2011), and on small bow shocks of debris outside them. The sheets look like threads where they are seen edge on, with [O III] in teal beside hydrogen in red. The all-sky H-alpha map cannot separate the remnant from the Gum Nebula behind it, so its broad light as seen from the Sun follows soft X-rays (0.2 to 0.6 keV) in the eROSITA all-sky survey (MPE, data release 1), without Puppis A. Its colors, its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [11000, 12300],
           "age_source": "Vela pulsar spin-down age; Wikipedia: Vela Pulsar",
@@ -5050,14 +5050,14 @@
         "seed": 9616,
         "source_label": "Broersen et al. (2014)",
         "source_url": "https://arxiv.org/abs/1404.5434",
-        "model_note": "A sphere 42 arcminutes across (radius about 15 pc at 2.5 kpc) centered on the Green (2024) position. The filaments are illustrative: thin wavy arcs on the shell, red for hydrogen-alpha with teal [O III] sheaths just outside them. The real shell is irregular, and its shape is not modelled.",
+        "model_note": "A sphere 42 arcminutes across (radius about 15 pc at 2.5 kpc) centered on the Green (2024) position. Its gas is simulated: crumpled sheets on an uneven shell that is brightest in the southwest. Its broad light as seen from the Sun follows the eROSITA X-ray map (Merloni et al. 2024), in false color. Its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [1841, 1841],
           "age_source": "SN 185, recorded by Chinese astronomers on 7 December 185 (Book of Later Han); the identification with RCW 86 is probable but not certain",
           "neutron_star": null,
           "hot_gas_kev": null,
           "hot_gas_source": null,
-          "drawn_as": "Modeled red H-alpha and teal [O III] filaments"
+          "drawn_as": "Simulated shock sheets in false color"
         }
       }
     },
@@ -5110,7 +5110,7 @@
         "seed": 6957,
         "source_label": "Leike et al. (2021)",
         "source_url": "https://doi.org/10.1038/s41550-021-01344-w",
-        "model_note": "A shell about 60 arcminutes across (the equal-area circle of the catalogued 65 × 55 arcminutes; radius about 10 pc at 1.12 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen in X-rays and gamma rays, not in visible light.",
+        "model_note": "A shell about 60 arcminutes across (the equal-area circle of the catalogued 65 × 55 arcminutes; radius about 10 pc at 1.12 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen in X-rays and gamma rays, not in visible light. Its gas is simulated: crumpled sheets on an uneven shell whose broad light as seen from the Sun follows the eROSITA X-ray map (Merloni et al. 2024). Its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [1550, 2300],
           "age_source": "X-ray expansion of the south-east rim at 1 kpc, Acero et al. 2017, A&A 597, A106; SN 393 (1,633 years ago) is the proposed historical match",
@@ -5120,7 +5120,7 @@
           },
           "hot_gas_kev": null,
           "hot_gas_source": null,
-          "drawn_as": "X-ray shell in false color"
+          "drawn_as": "Simulated X-ray shell in false color"
         }
       }
     },
@@ -5173,7 +5173,7 @@
         "seed": 4585,
         "source_label": "Winkler, Gupta & Long (2003)",
         "source_url": "https://doi.org/10.1086/345985",
-        "model_note": "A shell 30 arcminutes across (radius about 9.5 pc at 2.18 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves.",
+        "model_note": "A shell 30 arcminutes across (radius about 9.5 pc at 2.18 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves. The gas is simulated: a thin blast wave around faint ejecta. Its broad light as seen from the Sun follows the eROSITA all-sky survey (MPE, data release 1). Its colors, its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [1020, 1020],
           "age_source": "SN 1006, first recorded between 15 April and 1 May 1006",
@@ -5233,7 +5233,7 @@
         "seed": 6523,
         "source_label": "Fesen, Schaefer & Patchick (2023)",
         "source_url": "https://arxiv.org/abs/2301.04809",
-        "model_note": "A shell 170 arcseconds across (radius about 0.95 pc at 2.3 kpc) around the central star. The radial [S II] filaments are not drawn individually.",
+        "model_note": "A shell 170 arcseconds across (radius about 0.95 pc at 2.3 kpc) around the central star. Its [S II] filaments are simulated: straight threads that point at the star, between the distances that gas thrown out in 1181 at 700 and 1,300 km/s has reached (Cunningham et al. 2024). Their broad light as seen from the Sun follows a Gemini photograph by the International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0). Single threads are illustrative.",
         "remnant": {
           "age_yr": [845, 845],
           "age_source": "SN 1181, first recorded by Chinese and Japanese astronomers on 4–6 August 1181; Ritter et al. 2021, ApJL 918, L33",
@@ -5245,7 +5245,7 @@
           },
           "hot_gas_kev": null,
           "hot_gas_source": null,
-          "drawn_as": "Modeled shell of [S II] filaments"
+          "drawn_as": "Simulated threads of [S II]"
         }
       }
     },
@@ -5298,7 +5298,7 @@
         "seed": 6052,
         "source_label": "Neumann et al. (2024)",
         "source_url": "https://arxiv.org/abs/2407.14584",
-        "model_note": "A shell 8 arcminutes across (radius about 3.7 pc at 3.2 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves.",
+        "model_note": "A shell 8 arcminutes across (radius about 3.7 pc at 3.2 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves. The gas is simulated: clumps of the exploded star inside a thin blast wave. Its broad light as seen from the Sun follows the Chandra Data Archive’s color map (NASA/CXC/SAO), and its warm dust WISE 12 μm maps. Its colors, its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [454, 454],
           "age_source": "SN 1572, first seen in early November 1572 and observed by Tycho Brahe from 11 November",
@@ -5358,7 +5358,7 @@
         "seed": 2761,
         "source_label": "Sankrit et al. (2016)",
         "source_url": "https://doi.org/10.3847/0004-637X/817/1/36",
-        "model_note": "A shell 3 arcminutes across (radius about 2.2 pc at 5.1 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves.",
+        "model_note": "A shell 3 arcminutes across (radius about 2.2 pc at 5.1 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves. The gas is simulated: clumps of the exploded star inside a thin blast wave, denser in the north, with an ear on either side. Its broad light and colors as seen from the Sun follow the Chandra Data Archive’s color map (NASA/CXC/SAO), and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [422, 422],
           "age_source": "SN 1604, first seen on 9 October 1604",
@@ -5418,7 +5418,7 @@
         "seed": 4163,
         "source_label": "Neumann et al. (2024)",
         "source_url": "https://arxiv.org/abs/2407.14584",
-        "model_note": "A shell 5 arcminutes across (radius about 2.6 pc at 3.6 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves; in visible light only fast-moving knots of ejecta glow.",
+        "model_note": "A shell 5 arcminutes across (radius about 2.6 pc at 3.6 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves; in visible light only fast-moving knots of ejecta glow. Up close, the gas is simulated: crumpled sheets on a shell of ejecta 1.75 arcminutes in radius around the center of the explosion, where the reverse shock lights them (Milisavljevic & Fesen 2013). Where they are bright as seen from the Sun follows a photograph by NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration (CC BY 4.0), and its warm dust WISE 12 μm maps. The larger blast wave is not drawn; the folds, colors and all threads are illustrative.",
         "remnant": {
           "age_yr": [326, 364],
           "age_source": "Expansion of its ejecta knots, explosion in 1681 ± 19; Fesen et al. 2006, ApJ 645, 283. No certain historical sighting",
@@ -5428,7 +5428,7 @@
           },
           "hot_gas_kev": null,
           "hot_gas_source": null,
-          "drawn_as": "X-ray shell in false color"
+          "drawn_as": "Simulated teal oxygen and red sulfur in the ejecta"
         }
       }
     },
@@ -5481,7 +5481,7 @@
         "seed": 9829,
         "source_label": "Gould & Uza (1997)",
         "source_url": "https://arxiv.org/abs/astro-ph/9705051",
-        "model_note": "A shell the size of the inner ring, 1.6 arcseconds across (radius about 0.2 pc, or 0.64 light-years, at 49.59 kpc). The ring and the debris inside it are not drawn separately. Distance: light echoes put the disk of the Large Magellanic Cloud about 500 pc in front of SN 1987A (Xu et al. 1995), which places it level with the galaxy’s center (Gould & Uza 1997, arXiv:astro-ph/9705051), at 49.59 ± 0.54 kpc (Pietrzyński et al. 2019, Nature 567, 200). The light-travel geometry of the inner ring alone gives 51.4 ± 1.2 kpc (Panagia 2005, IAU Colloquium 192, arXiv:astro-ph/0309416).",
+        "model_note": "A shell the size of the inner ring, 1.6 arcseconds across (radius about 0.2 pc, or 0.64 light-years, at 49.59 kpc). Distance: light echoes put the disk of the Large Magellanic Cloud about 500 pc in front of SN 1987A (Xu et al. 1995), which places it level with the galaxy’s center (Gould & Uza 1997, arXiv:astro-ph/9705051), at 49.59 ± 0.54 kpc (Pietrzyński et al. 2019, Nature 567, 200). The light-travel geometry of the inner ring alone gives 51.4 ± 1.2 kpc (Panagia 2005, IAU Colloquium 192, arXiv:astro-ph/0309416). The rings are simulated: the knotty inner one, tilted by about 45 degrees, two outer ones before and behind it on the same axis (Crotts & Heathcote 2000), a faint hourglass between them and the debris inside. Their broad light and colors as seen from the Sun follow a photograph by NASA, ESA and R. Kirshner (Harvard-Smithsonian Center for Astrophysics, CC BY 4.0). The hourglass and all threads and clumps are illustrative.",
         "remnant": {
           "age_yr": [39, 39],
           "age_source": "SN 1987A, whose light and neutrinos reached Earth on 23 February 1987",
@@ -5491,7 +5491,7 @@
           },
           "hot_gas_kev": null,
           "hot_gas_source": null,
-          "drawn_as": "Modeled shell at the size of its inner ring"
+          "drawn_as": "Simulated rings and debris"
         }
       }
     },
@@ -6211,7 +6211,7 @@
         "seed": 3955,
         "source_label": "Dinçel et al. (2015)",
         "source_url": "https://doi.org/10.1093/mnras/stv124",
-        "model_note": "A sphere 3 degrees across (radius about 35 pc at 1.33 kpc) centered on the Green (2025) position. Where the filaments lie on it follows the Finkbeiner (2003) H-alpha map at 6 arcmin resolution; the thin wavy filaments themselves are illustrative, red for hydrogen-alpha with teal [O III] sheaths just outside them.",
+        "model_note": "A sphere 3 degrees across (radius about 35 pc at 1.33 kpc) centered on the Green (2025) position. Where the filaments lie on it follows the Finkbeiner (2003) H-alpha map at 6 arcmin resolution; the thin wavy filaments themselves are illustrative, red for hydrogen-alpha with teal [O III] sheaths just outside them. Up close, the gas is simulated: crumpled sheets of shocked gas on a shell with a smaller one bulging out of it, which look like threads where they are seen edge on. Where they are bright as seen from the Sun follows a photograph by Giuseppe Donatiello (CC0), and its warm dust WISE 12 μm maps. All depths and threads are illustrative.",
         "remnant": {
           "age_yr": [26000, 34000],
           "age_source": "30 ± 4 thousand years since the runaway star HD 37424 and PSR J0538+2817 were at the same place; Dinçel et al. 2015, MNRAS, doi:10.1093/mnras/stv124",
@@ -6278,7 +6278,7 @@
         "seed": 9066,
         "source_label": "Dinçel et al. (2026)",
         "source_url": "https://doi.org/10.1051/0004-6361/202556086",
-        "model_note": "A sphere 45 arcminutes across (radius about 11 pc at 1.7 kpc) centered on the Green (2025) position. Where the filaments lie on it follows the Finkbeiner (2003) H-alpha map at 6 arcmin resolution, which resolves the remnant only coarsely; the thin wavy filaments themselves are illustrative.",
+        "model_note": "A sphere 45 arcminutes across (radius about 11 pc at 1.7 kpc) centered on the Green (2025) position. Where the filaments lie on it follows the Finkbeiner (2003) H-alpha map at 6 arcmin resolution, which resolves the remnant only coarsely; the thin wavy filaments themselves are illustrative. Up close, the gas is simulated: crumpled sheets of shocked gas on two joined shells of different size and center (Braun & Strom 1986), which look like threads where they are seen edge on. Where they are bright as seen from the Sun follows a photograph by Tom Bash, John Fox and Adam Block (KPNO/NOIRLab/NSF/AURA, CC BY 4.0), and its warm dust WISE 12 μm maps. How the shells are placed in depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [3000, 30000],
           "age_source": "Most estimates lie between 3,000 and 30,000 years; Wikipedia: IC 443",
@@ -6341,7 +6341,7 @@
         "seed": 7330,
         "source_label": "Reynoso, Cichowolski & Walsh (2017)",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2017MNRAS.464.3029R",
-        "model_note": "A shell of equal area to the catalogued 60 × 50 arcminutes (radius about 10 pc at 1.3 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen mainly in X-rays.",
+        "model_note": "A shell of equal area to the catalogued 60 × 50 arcminutes (radius about 10 pc at 1.3 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen mainly in X-rays. The gas is simulated: crumpled sheets on several joined shells. Its broad light as seen from the Sun follows the eROSITA all-sky survey (MPE, data release 1). Its colors, its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [4000, 5300],
           "age_source": "4,600 +700/−600 years from the proper motion of its neutron star away from the expansion centre; Mayer et al. 2020, ApJ 899, 138",
@@ -6404,7 +6404,7 @@
         "seed": 9317,
         "source_label": "Harrus et al. (1997)",
         "source_url": "https://doi.org/10.1086/304717",
-        "model_note": "A filled ellipsoid of equal area to the catalogued 35 × 27 arcminutes (radius about 13 pc at 3 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen in X-rays and radio waves; its X-ray-emitting gas fills the interior.",
+        "model_note": "A filled ellipsoid of equal area to the catalogued 35 × 27 arcminutes (radius about 13 pc at 3 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen in X-rays and radio waves; its X-ray-emitting gas fills the interior. The gas is simulated: crumpled sheets on several joined shells. Its broad light as seen from the Sun follows the THOR 1.4 GHz map (Wang et al. 2020). Its colors, its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [20000, 20000],
           "age_source": "About 20,000 years, the characteristic age of its pulsar PSR B1853+01; Harrus et al. 1997, ApJ 488, 781",
@@ -6527,7 +6527,7 @@
         "seed": 6381,
         "source_label": "Lockman, Blundell & Goss (2007)",
         "source_url": "https://arxiv.org/abs/0707.0506",
-        "model_note": "A shell of equal area to the catalogued 120 × 60 arcminutes (radius about 68 pc at 5.5 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen in radio waves and X-rays. The two lobes blown by the jets of SS 433 are not drawn.",
+        "model_note": "A shell of equal area to the catalogued 120 × 60 arcminutes (radius about 68 pc at 5.5 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen in radio waves and X-rays. The gas is simulated: a shell drawn out into two trunks along the jets of SS 433, which lie almost in the plane of the sky. Its broad light as seen from the Sun follows the LOFAR Two-metre Sky Survey at 144 MHz (ASTRON, data release 3). Its colors and all threads are illustrative.",
         "remnant": {
           "age_yr": [20000, 30000],
           "age_source": "20,000–30,000 years from an X-ray shell around SS 433 (Chi et al. 2024, arXiv:2410.06510); H I limits it to less than 100,000 years (Lockman, Blundell & Goss 2007)",
@@ -6591,7 +6591,7 @@
         "seed": 9789,
         "source_label": "Kothes (2013)",
         "source_url": "https://doi.org/10.1051/0004-6361/201219839",
-        "model_note": "A filled ellipsoid of equal area to the catalogued 9 × 5 arcminutes (radius about 2 pc at 2 kpc) centered on the Green (2025) position, drawn in false color because the nebula shines by synchrotron radiation in radio waves and X-rays.",
+        "model_note": "A filled ellipsoid of equal area to the catalogued 9 × 5 arcminutes (radius about 2 pc at 2 kpc) centered on the Green (2025) position, drawn in false color because the nebula shines by synchrotron radiation in radio waves and X-rays. The cloud is simulated as nested, crumpled sheets. Its broad light as seen from the Sun follows the LOFAR Two-metre Sky Survey at 144 MHz (ASTRON, data release 3). Its colors, its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [3500, 7000],
           "age_source": "About 3,500 years from the proper motions of its optical knots and about 7,000 years from the expansion of its radio filaments; Wikipedia: 3C 58",
@@ -6654,7 +6654,7 @@
         "seed": 8937,
         "source_label": "SIMBAD W 49a",
         "source_url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=W+49a",
-        "model_note": "Sky extent from the SIMBAD size, drawn as a filled sphere; clumping is illustrative. Its visible-light brightness is a faint estimate, because dust absorbs nearly all of its light on the way to Earth."
+        "model_note": "Sky extent from the SIMBAD size, drawn as a filled sphere; clumping is illustrative. Its visible-light brightness is a faint estimate, because dust absorbs nearly all of its light on the way to Earth. Up close, the gas is simulated as it would look without the dust in front: shells 2.9 pc in radius around the central cluster (Peng et al. 2010) inside a larger cloud, and the smaller regions W49 South and Southwest. Its broad light as seen from the Sun follows the Spitzer map at 8 μm, in hydrogen’s natural red, and its warm dust Herschel images at 70 μm. All depths, threads, clumps and dust lanes and the young stars are illustrative."
       }
     },
     {
@@ -6706,7 +6706,7 @@
         "seed": 9595,
         "source_label": "Fujita et al., extent of the H II regions of W51 (arXiv:1711.01695)",
         "source_url": "https://arxiv.org/abs/1711.01695",
-        "model_note": "Sky extent of the H II regions, about 1° (100 pc at 5.4 kpc), drawn as a filled sphere; clumping is illustrative. Its visible-light brightness is a faint estimate, because dust absorbs nearly all of its light on the way to Earth."
+        "model_note": "Sky extent of the H II regions, about 1° (100 pc at 5.4 kpc), drawn as a filled sphere; clumping is illustrative. Its visible-light brightness is a faint estimate, because dust absorbs nearly all of its light on the way to Earth. Up close, the gas is simulated as it would look without the dust in front: two groups of young bubbles in one long cloud. Its broad light as seen from the Sun follows the WISE 12 μm map, which does not show the supernova remnant W51C, in hydrogen's natural red. How the bubbles lie in depth is not known; that, all threads, clumps and dust lanes and the young stars are illustrative."
       }
     },
     {
@@ -6818,7 +6818,7 @@
         "seed": 4709,
         "source_label": "Finkbeiner (2003), full-sky H-alpha map",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 112-arcmin field; the listed extent is the RCW (1960) size. Depth is illustrative."
+        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 112-arcmin field; the listed extent is the RCW (1960) size. Depth is illustrative. Up close, the gas is simulated: a shell of 6 pc in radius around Westerlund 2 with a bright eastern arc, broken open toward the west (Tiwari et al. 2021), in a larger cloud. Its broad light and colors as seen from the Sun follow a photograph by ESO (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust Herschel 70 μm images. The outer hollows, all depths, threads, clumps and dust lanes and the young stars are illustrative."
       }
     },
     {
@@ -6982,7 +6982,7 @@
         "seed": 6816,
         "source_label": "Sharpless (1959), Catalogue of H II Regions",
         "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
-        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere; the two lobes and clumping are not modeled."
+        "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere from afar. Up close, the gas is simulated: two lobes that S106 IR blows into its cloud, the southern one toward us (Solf & Carsenty 1982), pinched by a dusty waist. Its broad light and colors as seen from the Sun follow a photograph by NASA & ESA (CC BY 4.0), which shows hydrogen in blue, continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust Herschel 70 μm images. The tilt, all depths, threads, clumps and dust lanes and the young stars are illustrative."
       }
     },
     {
@@ -7034,7 +7034,7 @@
         "seed": 4109,
         "source_label": "Ring Nebula, optical dimensions after O’Dell et al. (2002)",
         "source_url": "https://en.wikipedia.org/wiki/Ring_Nebula",
-        "model_note": "Bright oval rim around a more tenuous central cavity, seen nearly along its axis. Depth, texture and brightness are illustrative."
+        "model_note": "Bright oval rim around a more tenuous central cavity, seen nearly along its axis. Depth, texture and brightness are illustrative. Up close, the gas is simulated: a dense ring around the waist of an ellipsoid seen almost along its axis, with thinner gas inside and faint caps toward and away from us (O’Dell et al. 2013; Kastner et al. 2025). Its broad light and colors as seen from the Sun follow a photograph by NASA, ESA and C. Robert O’Dell (Vanderbilt University, CC BY 4.0), and its warm dust WISE 12 μm maps. The thickness of the shells and all threads and clumps are illustrative."
       }
     },
     {
@@ -7086,7 +7086,7 @@
         "seed": 5000,
         "source_label": "ESA/Hubble, heic1518a",
         "source_url": "https://esahubble.org/images/heic1518a/",
-        "model_note": "The two bright inner lobes span about 46″. The distant knots extend beyond this model. Depth, texture and brightness are illustrative."
+        "model_note": "The two bright inner lobes span about 46″. The distant knots extend beyond this model. Depth, texture and brightness are illustrative. Up close, the gas is simulated: closed lobes inside longer open ones, whose southern half leans toward us by 18 degrees (Corradi et al. 2011). Its broad light and colors as seen from the Sun follow a photograph by Bruce Balick, Vincent Icke, Garrelt Mellema and NASA/ESA (CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative."
       }
     },
     {
@@ -7138,7 +7138,7 @@
         "seed": 7913,
         "source_label": "ESA/Hubble, heic0408a",
         "source_url": "https://esahubble.org/images/heic0408a/",
-        "model_note": "Two hollow cones of scattered light with rungs across their walls. Depth, texture and brightness are illustrative."
+        "model_note": "Two hollow cones of scattered light with rungs across their walls. Depth, texture and brightness are illustrative. Up close, the gas and dust are simulated: two hollow cones seen from the side, with the rims of older cones as rungs across them (Cohen et al. 2004). Its broad light and colors as seen from the Sun follow a photograph by NASA/ESA, Hans Van Winckel (Catholic University of Leuven) and Martin Cohen (University of California, CC BY 4.0). The number and spacing of the rungs and all threads and clumps are illustrative."
       }
     },
     {
@@ -7190,7 +7190,7 @@
         "seed": 6140,
         "source_label": "SIMBAD NGC 6543, optical axes (2006AJ....131.1163S)",
         "source_url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+6543",
-        "model_note": "Nested shells represent the bright inner nebula. The much fainter outer halo extends farther. Depth, texture and brightness are illustrative."
+        "model_note": "Nested shells represent the bright inner nebula. The much fainter outer halo extends farther. Depth, texture and brightness are illustrative. Up close, the gas is simulated: a dense inner bubble inside two larger ones, jets at their ends and round shells that the star shed before. Its broad light and colors as seen from the Sun follow a photograph by ESA, NASA, HEIC and the Hubble Heritage Team (STScI/AURA, CC BY 4.0), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -7242,7 +7242,7 @@
         "seed": 1344,
         "source_label": "Egg Nebula, apparent dimensions",
         "source_url": "https://en.wikipedia.org/wiki/Egg_Nebula",
-        "model_note": "Light escapes through opposite openings in the dust and catches a series of arcs. Depth, texture and brightness are illustrative."
+        "model_note": "Light escapes through opposite openings in the dust and catches a series of arcs. Depth, texture and brightness are illustrative. Up close, the dust is simulated: round shells that the star shed one after the other, and a torus that lets its light out along two hollow beams, the northern one toward us by some 10 degrees (Ueta et al. 2006, 2013). Its broad light as seen from the Sun follows a photograph by NASA/ESA and the Hubble Heritage Team (STScI/AURA, CC BY 4.0), whose false colors show polarization and are not used. The number and spacing of the shells, the colors and all threads are illustrative."
       }
     },
     {
@@ -7306,7 +7306,7 @@
         "seed": 9542,
         "source_label": "Soulain et al. (2018), SPHERE infrared spiral",
         "source_url": "https://arxiv.org/abs/1806.08525",
-        "model_note": "Five turns at 66 milliarcseconds per turn, as seen in the near infrared. The spiral phase is illustrative. Depth, texture and brightness are illustrative."
+        "model_note": "Five turns at 66 milliarcseconds per turn, as seen in the near infrared. Up close, the dust is simulated: it lies on the cone where the winds of the two stars meet, 17.5 degrees wide to each side (Soulain et al. 2018), wound up as they circle each other. The phase, the tilt of 11 degrees, texture and brightness are illustrative."
       }
     },
     {
@@ -7358,7 +7358,7 @@
         "seed": 2929,
         "source_label": "ESA/Hubble, heic0101a",
         "source_url": "https://esahubble.org/images/heic0101a/",
-        "model_note": "Rounded inner lobes and a fainter pair of long, narrow columns. Depth, texture and brightness are illustrative."
+        "model_note": "Rounded inner lobes and a fainter pair of long, narrow columns. Depth, texture and brightness are illustrative. Up close, the gas is simulated: three nested pairs of lobes on one axis whose southern half leans toward us, by 17 degrees here (Guerrero et al. 2004; Clyne et al. 2015). Its broad light and colors as seen from the Sun follow a photograph by NASA, ESA and the Hubble Heritage Team (STScI/AURA, CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative; the faint ellipse of gas around the waist is left out."
       }
     },
     {
@@ -7417,7 +7417,7 @@
         "seed": 9848,
         "source_label": "Crescent Nebula, optical extent",
         "source_url": "https://en.wikipedia.org/wiki/Crescent_Nebula",
-        "model_note": "An uneven shell marks where the fast wind from WR 136 catches up with earlier ejecta. Depth, texture and brightness are illustrative."
+        "model_note": "An uneven shell marks where the fast wind from WR 136 catches up with earlier ejecta. Depth, texture and brightness are illustrative. Up close, the gas is simulated: crumpled sheets of clumpy hydrogen inside a skin of oxygen, on a bubble longer than wide around WR 136. Its outline and where it is bright as seen from the Sun follow a photograph by T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA, CC BY 4.0), and its warm dust WISE 12 μm maps. Its depth and all threads and clumps are illustrative."
       }
     },
     {
@@ -7469,7 +7469,7 @@
         "seed": 2691,
         "source_label": "ESA/Hubble, heic9910a",
         "source_url": "https://esahubble.org/images/heic9910a/",
-        "model_note": "A bright inner shell surrounded by a broad fringe of gas. Depth, texture and brightness are illustrative."
+        "model_note": "A bright inner shell surrounded by a broad fringe of gas. Depth, texture and brightness are illustrative. Up close, the gas is simulated: an elongated bubble that points almost at us, 9 degrees off the line of sight, inside a rounder shell with a ring of knots around its waist (García-Díaz et al. 2012). Its broad light and colors as seen from the Sun follow a photograph by NASA, ESA, Andrew Fruchter and the ERO team (STScI and ST-ECF, CC BY 4.0). The length of the bubble, the dust and all threads and clumps are illustrative."
       }
     },
     {
@@ -7521,7 +7521,7 @@
         "seed": 7217,
         "source_label": "NGC 6302, extent of bipolar outflow",
         "source_url": "https://en.wikipedia.org/wiki/NGC_6302",
-        "model_note": "Two flaring wings emerge from a narrow, dusty waist. Faint extensions reach beyond the bright wings. Depth, texture and brightness are illustrative."
+        "model_note": "Two flaring wings emerge from a narrow, dusty waist. Faint extensions reach beyond the bright wings. Depth, texture and brightness are illustrative. Up close, the gas is simulated: a long lobe that leans 12.8 degrees away from us and shorter, wider ones on other axes (Meaburn et al. 2005), pinched by a dusty torus seen almost edge on (Peretto et al. 2007). Its broad light and colors as seen from the Sun follow a photograph by the International Gemini Observatory (NOIRLab/NSF/AURA, CC BY 4.0). The depths of the wide lobes, the dust and all threads and clumps are illustrative."
       }
     },
     {
@@ -7573,7 +7573,7 @@
         "seed": 7860,
         "source_label": "Calabash Nebula, optical extent",
         "source_url": "https://en.wikipedia.org/wiki/Calabash_Nebula",
-        "model_note": "A narrow, asymmetric outflow from a pair of stars including a pulsating giant. Depth, texture and brightness are illustrative."
+        "model_note": "A narrow, asymmetric outflow from a pair of stars including a pulsating giant. Depth, texture and brightness are illustrative. Up close, the gas and dust are simulated: a short closed lobe toward us and a longer one away from us, 36 degrees out of the plane of the sky (Kastner et al. 1992), inside the wider bubble of a shock. Its broad light and colors as seen from the Sun follow a photograph by ESA/Hubble & NASA, Judy Schmidt (CC BY 4.0). The thickness of the walls and all threads and clumps are illustrative."
       }
     },
     {
@@ -7596,7 +7596,7 @@
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000,
-      "notes": "Two nested hourglasses around a symbiotic binary. The model omits the furthest jets.",
+      "notes": "Two nested hourglasses around a symbiotic binary. A pair of jets reaches farther out along the same axis.",
       "raw_astrometry": null,
       "nebula": {
         "designations": ["Hen 2-104", "WRAY 16-147", "He 2-104"],
@@ -7625,7 +7625,7 @@
         "seed": 1222,
         "source_label": "Santander-García et al. (2008), Hen 2-104",
         "source_url": "https://arxiv.org/abs/0803.0448",
-        "model_note": "Two nested hourglasses around a symbiotic binary. The model omits the furthest jets. Depth, texture and brightness are illustrative."
+        "model_note": "Two nested hourglasses around a symbiotic binary. Depth, texture and brightness are illustrative. Up close, the gas is simulated: two nested hourglasses with the shape and tilt that Santander-García et al. (2008) measured, their southeastern half toward us, and the jets on the same axis. Its broad light and colors as seen from the Sun follow a photograph by NASA, ESA and STScI (CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative."
       }
     },
     {
@@ -7689,7 +7689,7 @@
         "seed": 4794,
         "source_label": "Homunculus Nebula, lobes and equatorial skirt",
         "source_url": "https://en.wikipedia.org/wiki/Homunculus_Nebula",
-        "model_note": "The southeastern lobe tilts toward us. A ragged skirt extends around the waist. Depth, texture and brightness are illustrative."
+        "model_note": "The southeastern lobe tilts toward us. A ragged skirt extends around the waist. Depth, texture and brightness are illustrative. Up close, the dust is simulated: two hollow lobes with the outline and the tilt of 41° that Smith (2006) measured, and a thin skirt of streamers in the plane between them. Its broad light as seen from the Sun follows a photograph by NASA, ESA, N. Smith and J. Morse (CC BY 4.0), in natural instead of ultraviolet colors and without the outer debris. The thickness of the walls, the streamers and all clumps are illustrative."
       }
     },
     {
@@ -7741,7 +7741,7 @@
         "seed": 9220,
         "source_label": "ESA/Hubble, opo9607a",
         "source_url": "https://esahubble.org/images/opo9607a/",
-        "model_note": "Two widening cups of gas meet at a bright, narrow ring. Depth, texture and brightness are illustrative."
+        "model_note": "Two widening cups of gas meet at a bright, narrow ring. Depth, texture and brightness are illustrative. Up close, the gas is simulated: two open cups with the length, widths and tilt that Clyne et al. (2014) measured, the southeastern one toward us, with rings etched into their walls. Its broad light and colors as seen from the Sun follow a photograph by Raghvendra Sahai and John Trauger (JPL), the WFPC2 science team and NASA/ESA (CC BY 4.0). The places of the rings, the dust and all threads are illustrative."
       }
     },
     {
@@ -7800,7 +7800,7 @@
         "seed": 7565,
         "source_label": "NGC 2359, optical dimensions",
         "source_url": "https://en.wikipedia.org/wiki/NGC_2359",
-        "model_note": "A wind-blown bubble at the distance of WR 7. The shell represents the bright body of the helmet. Depth, texture and brightness are illustrative."
+        "model_note": "A wind-blown bubble at the distance of WR 7. The shell represents the bright body of the helmet. Depth, texture and brightness are illustrative. Up close, the gas is simulated: a thin bubble that the wind of WR 7 blows into the edge of a cloud, with the horns as ragged clouds beside it. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage) and NOIRLab/NSF/AURA (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust WISE 12 μm maps. All depths, threads and clumps are illustrative."
       }
     },
     {
@@ -7859,7 +7859,7 @@
         "seed": 7252,
         "source_label": "SIMBAD WR 124, Stanghellini et al. (2008) diameter",
         "source_url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+124",
-        "model_note": "Knots of stellar ejecta around the runaway Wolf–Rayet star WR 124. Depth, texture and brightness are illustrative."
+        "model_note": "Knots of stellar ejecta around the runaway Wolf–Rayet star WR 124. Depth, texture and brightness are illustrative. Up close, the gas is simulated: nested hollow ellipsoids with dense rings around their waists, whose axis lies in the plane of the sky, after the model of Zavala et al. (2022). Its broad light and colors as seen from the Sun follow a photograph by ESA/Hubble and NASA (acknowledgement: Judy Schmidt, CC BY 4.0), and its warm dust Herschel images at 70 μm. All threads and clumps are illustrative."
       }
     },
     {
@@ -7911,7 +7911,7 @@
         "seed": 4275,
         "source_label": "Stingray Nebula, bright inner ring",
         "source_url": "https://en.wikipedia.org/wiki/Stingray_Nebula",
-        "model_note": "The bright ring before its rapid fading. Its appearance changes on a timescale of decades. Depth, texture and brightness are illustrative."
+        "model_note": "The bright ring before its rapid fading. Its appearance changes on a timescale of decades. Depth, texture and brightness are illustrative. Up close, the gas is simulated: a tilted ring with a bubble on either side, inside a thin shell drawn out at both ends. Its broad light and colors as seen from the Sun follow a photograph by Matt Bobrowsky (Orbital Sciences Corporation) and NASA/ESA (CC BY 4.0). Its tilt is estimated from the shape of the ring, which side is nearer is not known, and the dust and all threads are illustrative."
       }
     },
     {
@@ -7970,7 +7970,7 @@
         "seed": 2516,
         "source_label": "ESA/Hubble, 8 February 2004",
         "source_url": "https://esahubble.org/images/heic0405a/",
-        "model_note": "A snapshot of dust illuminated about two years after the 2002 outburst. The apparent expansion traces light moving through the dust. Depth, texture and brightness are illustrative."
+        "model_note": "A snapshot of dust illuminated about two years after the 2002 outburst. The apparent expansion traces light moving through the dust. Up close, the dust is simulated on the surface that light reached with two years of delay, a paraboloid open toward us. Its broad light and colors as seen from the Sun follow a photograph by NASA, the Hubble Heritage Team (AURA/STScI) and ESA (CC BY 4.0). Its folds are illustrative."
       }
     },
     {
@@ -8029,7 +8029,7 @@
         "seed": 6824,
         "source_label": "Brandner et al. (1997), Sher 25 ring and outflow",
         "source_url": "https://doi.org/10.1086/310460",
-        "model_note": "An equatorial ring 13.8″ across with filaments reaching to either side. Its major axis lies at 165° east of north. Depth, texture and brightness are illustrative."
+        "model_note": "An equatorial ring 13.8″ across with filaments reaching to either side. Its major axis lies at 165° east of north. Depth, texture and brightness are illustrative. Up close, the gas is simulated: a ring around the waist of an hourglass, tilted by 64° with its northeastern lobe toward us (Brandner et al. 1997). Its broad light and colors as seen from the Sun follow a photograph by Wolfgang Brandner, Eva K. Grebel, You-Hua Chu and NASA/ESA (CC BY 4.0). The dust, how far the lobes are closed, their thickness and all threads and clumps are illustrative."
       }
     },
     {
@@ -8088,7 +8088,7 @@
         "seed": 4955,
         "source_label": "Figer et al. (1999), infrared shells",
         "source_url": "https://arxiv.org/abs/astro-ph/9906479",
-        "model_note": "Two shells surround the Pistol Star. The model rounds their corners and uses the angular sizes implied by the published 8 kpc scale. Depth, texture and brightness are illustrative."
+        "model_note": "Two shells surround the Pistol Star. The model rounds their corners and uses the angular sizes implied by the published 8 kpc scale. Depth, texture and brightness are illustrative. Up close, the gas is simulated as it would look without the dust in front: one hollow shell, brightest where it faces the hot stars of the Quintuplet cluster (Figer et al. 1999). Its broad light as seen from the Sun follows an infrared photograph by Don F. Figer (UCLA) and NASA/ESA (CC BY 4.0), in hydrogen’s natural red. Its dust, depth and all threads and clumps are illustrative."
       }
     },
     {

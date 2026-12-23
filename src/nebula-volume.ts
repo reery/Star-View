@@ -1,9 +1,15 @@
 import {
-  BackSide, BoxGeometry, Color, CustomBlending, Data3DTexture, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, Mesh, MinEquation, OneFactor,
-  OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, ShaderMaterial, Texture, Vector2, Vector3, Vector4, ZeroFactor, type IUniform,
+  BackSide, BoxGeometry, Camera, Color, CustomBlending, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, Mesh, MinEquation, NearestFilter,
+  OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, ShaderMaterial, Texture, Vector2, Vector3, Vector4, WebGL3DRenderTarget, ZeroFactor,
+  type IUniform, type WebGLRenderer,
 } from 'three'
+import far from './data/nebula-far/far.json'
+import farGasUrl from './data/nebula-far/gas.webp?url&no-inline'
+import farSmokeUrl from './data/nebula-far/smoke.webp?url&no-inline'
+import farWarmUrl from './data/nebula-far/warm.webp?url&no-inline'
 import type { Star } from './catalog-model'
-import { MOLECULAR_CLOUD_BANDS, WAVELENGTH_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
+import { HOMUNCULUS_ID, homunculusNotes } from './homunculus-nebula'
+import { nebulaReferenceInBand, MOLECULAR_CLOUD_BANDS, WAVELENGTH_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
 // Nebulae drawn like the galaxies: each ray gathers light from one fixed volume of simulated gas, instead of blending
 // thousands of puffs. scripts/author-nebula-traces.py prepares the images it follows, scripts/author-nebula-gas.py the gas.
@@ -17,21 +23,19 @@ interface VolumeFile {
   gas: { size: number; half: number; north: number; east: number; depth?: number; light: number; dust: number; steps?: number
     /** Place (north, longitude, depth) around which the cells are packed more tightly, and the radius where they widen. */
     focus?: [number, number, number, number]
+    /** First and last cells of the part that holds gas, along depth, north and west. Only these are kept in memory and looked through. */
+    box: [Span, Span, Span]
   }
 }
-/** The cells of the gas, and a picture that scales the dust's glow to the measured warm dust. */
-interface NebulaVolume extends VolumeFile { warm: ImageBitmap; cells: Uint8Array<ArrayBuffer> }
+type Span = [number, number]
 
 const files = import.meta.glob<VolumeFile>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
 const images = import.meta.glob<string>('./data/nebula-volumes/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const path = (id: string) => `./data/nebula-volumes/${id}`
-/** Each volume takes about 60 MB. Safari on phones closes pages that hold many, so touch devices keep only a few. */
-export const MOST_VOLUMES = globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 4 : Infinity
-const loaded = new Map<string, NebulaVolume>()
-const loading = new Map<string, Promise<void>>()
 
 export const hasNebulaVolume = (id: string) => `${path(id)}.json` in files
-export const nebulaVolume = (id: string) => loaded.get(id)
+
+const SN_1987A_ID = 'sn-1987a'
 
 // The opening view, as seen from the Sun, fits the nebula: its radius, and its center's offsets toward north and increasing longitude (arcmin).
 const frames: Record<string, readonly [number, number, number]> = {
@@ -69,9 +73,106 @@ const frames: Record<string, readonly [number, number, number]> = {
   'sh-2-9': [56, -4, -8],
   'sh-2-277': [33, -21, 5],
   'eagle-nebula': [16, -1, -1],
+  'crescent-nebula': [10, -0.3, -0.4],
+  'thors-helmet': [8.5, -1, 0],
+  'ic-443': [31, -2, 2],
+  'simeis-147': [100, 4, 4],
+  'ic-4604': [52, 4, 2],
+  'ic-4606': [68, 20, 22],
+  'ring-nebula': [0.95, 0, 0],
+  'cats-eye-nebula': [0.42, 0, 0],
+  'sh-2-126': [175, 5, 15],
+  'sh-2-64': [21, -2, 0],
+  w51: [33, 3, -4],
+  'rcw-49': [15.5, 0.5, 1],
+  'sh-2-106': [1.6, 0, -0.1],
+  'southern-crab-nebula': [0.78, 0, 0],
+  'sher-25-nebula': [0.42, 0, 0],
+  [HOMUNCULUS_ID]: [0.21, 0, 0],
+  'm1-67': [1.05, 0, 0],
+  'pistol-nebula': [0.39, 0.02, 0.06],
+  w49a: [4.6, 0, 0],
+  'hinds-variable-nebula': [7.8, 0, 1],
+  'ic-4592': [72, 6, 8],
+  'ic-4591': [10, 0, 0],
+  'ic-4812': [10.5, 1, -0.5],
+  'ngc-6726': [7, 0.2, 0.6],
+  'ic-4605': [16, 4, -10],
+  'ic-4601': [16, 3.5, 2],
+  'ic-4603': [17, 4, -7.5],
+  'vdb-27': [2.7, 0.8, -0.8],
+  'vdb-111': [8, 0, 0],
+  'vdb-127': [44, -4, 2],
+  'ic-1287': [17, 7, -4],
+  'medusa-nebula': [7.2, -0.2, -1.1],
+  'butterfly-nebula': [2.2, 0.6, -0.1],
+  'ant-nebula': [0.8, 0, 0],
+  'ngc-2392': [0.42, 0, 0],
+  'cassiopeia-a': [2.1, 0.6, 0.35],
+  'ngc-1333': [8, 3.6, -1.9],
+  'ngc-2023': [4.6, 0, -0.2],
+  'ngc-2071': [6, 0.1, 0.2],
+  'twin-jet-nebula': [0.45, 0, 0],
+  'hourglass-nebula': [0.155, 0, 0],
+  'egg-nebula': [0.5, 0, 0.03],
+  'red-rectangle-nebula': [0.2, 0, 0],
+  'calabash-nebula': [0.45, -0.1, 0.08],
+  'stingray-nebula': [0.0385, 0, 0],
+  'toby-jug-nebula': [2.5, 0, 0],
+  'ic-348': [8, -0.4, 1.3],
+  'tychos-supernova-remnant': [4.7, -0.5, 0],
+  'keplers-supernova-remnant': [2.3, -0.1, -0.55],
+  'sn-1006': [17, -1, 0.5],
+  [SN_1987A_ID]: [0.0435, 0, 0],
+  'puppis-a': [27, -1, 1],
+  'vela-supernova-remnant': [285, 10, -25],
+  w44: [17.5, 0, 0],
+  w50: [68, -2, 2],
+  '3c-58': [5.3, 0.4, 0],
+  'rcw-86': [24, 2, -1],
+  'rx-j1713-3946': [34, 0, 0],
+  'pa-30': [1.65, 0, 0],
+  'v838-monocerotis-light-echo': [1.08, 0.1, 0],
+  'wr-104-pinwheel': [0.006, 0, 0],
+  'ngc-1360': [4, 0, 0],
+  'vdb-152': [10, 4, 4],
+  'vdb-141': [8, 0.8, 1.6],
+  'abell-31': [8.6, -0.2, 0],
+  'abell-7': [7.8, 0.2, 0],
+  'sh-2-216': [62, -10, -5],
+  'mwp-1': [7.8, 0, 0.3],
+  'sh-2-68': [7.2, 0, 3],
+  'ic-432': [7, -0.8, 1.6],
+  'ic-435': [5, -0.3, 0],
+  'ic-426': [5.4, 0.3, 1.6],
+  'vdb-1': [3.9, -0.5, -0.3],
+  'vdb-16': [7.2, -0.8, -1.6],
+  'vdb-24': [4.4, -1, -0.4],
+  'vdb-31': [5.6, 0.3, 0.2],
+  'vdb-37': [9.4, 1, -0.7],
+  'vdb-149': [4.6, 0, 0.2],
+  'vdb-150': [9.6, -1.6, -0.3],
+  'lbn-472': [17, 7, -3.5],
+  'vdb-50': [4, 0.3, 0.7],
+  'vdb-38': [13, -1.5, 0.5],
+  'vdb-49': [14.5, 0, -4],
+  'vdb-26': [6, 0.4, 0],
+  'vdb-29': [6.6, -2.6, -0.6],
+  'vdb-42': [4.8, -0.8, -1],
+  'ic-420': [5.5, -1.3, -1.6],
+  'ced-184': [5.6, 0.8, 0.2],
 }
 
 export const LOOP_ID = 'barnards-loop'
+/** Planetary nebulae drawn dark in X-rays, and why. Chandra looked at the first two (Kastner et al. 2012). */
+const xrayDark: Record<string, string> = {
+  'ring-nebula': 'The Chandra telescope found no X-rays here.',
+  'butterfly-nebula': 'The Chandra telescope found no X-rays here.',
+  'twin-jet-nebula': 'No X-rays are known from this nebula.',
+  'hourglass-nebula': 'No X-rays are known from this nebula.',
+  'stingray-nebula': 'No X-rays are known from this nebula.',
+}
+const M1_67_ID = 'm1-67'
 
 /** Radius of a nebula's opening view and its center in local line-of-sight, north and east offsets, in pc. */
 export function nebulaFrame(star: Star) {
@@ -83,11 +184,12 @@ export function nebulaFrame(star: Star) {
 export const VIEW_DISTANCE = 4.3
 
 // Clusters that lie beside the nebula's catalogued center: NGC 2244, HD 164492, NGC 6530, Trumpler 14 and 16, NGC 6618,
-// R136, the young stars in LDN 935, Cygnus OB2, NGC 2024 and NGC 6611 (offsets toward north and increasing longitude, arcmin).
+// R136, the young stars in LDN 935, Cygnus OB2, NGC 2024, NGC 6611, Westerlund 2, W51 Main, the W40 cluster and the central cluster of W49A (offsets toward north and increasing longitude, arcmin).
 const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
   'rosette-nebula': [-2.9, -11.4], 'trifid-nebula': [2, -5.2], 'lagoon-nebula': [-6, 5], 'carina-nebula': [2, -5],
   'omega-nebula': [-0.5, 3.5], 'tarantula-nebula': [0.7, 0.8], 'north-america-nebula': [5, -35],
   'cygnus-x': [-12, 43], 'sh-2-277': [-8.3, -5.9], 'eagle-nebula': [1.6, -1.5],
+  'rcw-49': [-0.2, -2.5], w51: [1.8, 11.4], 'sh-2-64': [-0.7, -1], w49a: [0.4, 0.05],
 }
 /** Passing or widely scattered stars light these, not a cluster of their own (what the card says about their X-rays); the Pleiades are in the catalog. */
 const clusterless: Record<string, string> = {
@@ -100,8 +202,15 @@ const clusterless: Record<string, string> = {
   'sh-2-9': 'Sigma Scorpii lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'ic-63': 'Gamma Cassiopeiae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'flaming-star-nebula': 'The runaway star AE Aurigae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  'sh-2-126': '10 Lacertae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  'southern-crab-nebula': 'A white dwarf beside a red giant lights this gas. It has no young cluster to shine in X-rays.',
+  'sher-25-nebula': 'The blue supergiant Sher 25 shed this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  [M1_67_ID]: 'The Chandra telescope barely detected WR 124 itself. No X-rays are known from the gas it shed.',
+  'pistol-nebula': 'The Pistol Star shed this gas and the hot stars of the Quintuplet cluster light it. They are drawn on their own.',
   'sh-2-174': 'A single hot white dwarf lights this gas. It has no young cluster to shine in X-rays.',
   'abell-35': 'A single hot white dwarf lights this gas. It has no young cluster to shine in X-rays.',
+  'crescent-nebula': 'The fast wind of WR 136 fills this bubble with hot gas. How it spreads is estimated.',
+  'thors-helmet': 'The fast wind of WR 7 fills this bubble with hot gas. How it spreads is estimated.',
 }
 export const hasCluster = (star: Star) => star.type === 'hii_region' && !(star.id in clusterless)
 
@@ -111,67 +220,289 @@ export function clusterOffset(star: Star): [number, number] | undefined {
   return north === undefined ? undefined : [north, east!]
 }
 
-async function download(id: string, kind: 'warm' | 'gas' | 'smoke'): Promise<Blob> {
-  const response = await fetch(images[`${path(id)}.${kind}.webp`]!)
+/** Cells on the GPU. Places in a nebula's cube run from 0 to 1 toward west, north and depth. */
+export interface Gas {
+  map: Texture
+  /** Scales the dust's glow to the measured warm dust. */
+  warm: Texture
+  /** Along the whole cube. */
+  cells: number
+  /** Where the cube starts in the map, and how long it is there. */
+  start: Vector3
+  scale: Vector3
+  /** The same in the warm picture. */
+  warmArea: Vector4
+  /** Keeps lookups out of the neighbors where nebulae share a map: half a cell, or -1. */
+  edge: number
+  dispose(): void
+}
+
+async function download(url: string, signal?: AbortSignal): Promise<Blob> {
+  const response = await fetch(url, signal && { signal })
   if (!response.ok) throw new Error(`Could not load a nebula picture (${response.status}).`)
   return response.blob()
 }
 
 // Brightnesses are data, so no color profile may change them.
-const decode = (picture: Blob) => createImageBitmap(picture, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+const EXACT: ImageBitmapOptions = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }
+
+function pictureTexture(minFilter: Texture['minFilter'], picture?: ImageBitmap): Texture {
+  const texture = new Texture(picture)
+  texture.flipY = false
+  texture.generateMipmaps = minFilter === LinearMipmapLinearFilter
+  texture.minFilter = minFilter
+  if (minFilter === NearestFilter) texture.magFilter = NearestFilter
+  texture.needsUpdate = !!picture
+  return texture
+}
+
+/** Copies one slice of cells out of a row of slices that lie side by side. */
+const slicer = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
+  uniforms: { slices: { value: null }, slice: { value: new Vector2() }, start: { value: new Vector3() }, dust: { value: false } },
+  vertexShader: 'void main() { gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `
+      uniform sampler2D slices;
+      uniform vec2 slice;
+      uniform vec3 start; // column, row and slice
+      uniform bool dust;
+      void main() {
+        ivec3 cell = ivec3(start) + ivec3(gl_FragCoord.xy, 0);
+        vec3 value = texelFetch(slices, ivec2(cell.x + cell.z * int(slice.x), cell.y), 0).rgb;
+        gl_FragColor = dust ? vec4(0., 0., 0., value.r) : vec4(value, 0.);
+      }
+`,
+  // Light, then dust, add up in empty cells.
+  blending: CustomBlending, blendSrc: OneFactor, blendDst: OneFactor, blendSrcAlpha: OneFactor, blendDstAlpha: OneFactor,
+  depthTest: false, depthWrite: false, toneMapped: false,
+}))
+slicer.frustumCulled = false
+const slicerCamera = new Camera()
 
 let unpacking: Promise<unknown> = Promise.resolve()
 
-/** Light and, in alpha, dust of every cell, from pictures that hold the slices of the depth side by side. */
-async function gasCells(id: string, size: number): Promise<Uint8Array<ArrayBuffer>> {
-  const [light, dust] = await Promise.all([download(id, 'gas'), download(id, 'smoke')])
-  // One nebula after the other: unpacked together, the first would be ready only with the last, and all decoded pictures would fill the memory.
-  const cells = unpacking.then(() => unpack([[light, [0, 1, 2]], [dust, [3]]], size))
-  unpacking = cells.catch(() => {})
-  return cells
-}
-
-async function unpack(pictures: readonly (readonly [Blob, readonly number[]])[], size: number): Promise<Uint8Array<ArrayBuffer>> {
-  const cells = new Uint8Array(4 * size ** 3)
-  for (const [picture, channels] of pictures) {
-    const slices = await decode(picture)
-    const canvas = document.createElement('canvas')
-    canvas.width = slices.width
-    canvas.height = size
-    const context = canvas.getContext('2d', { willReadFrequently: true })!
-    const columns = slices.width / size
-    for (let first = 0; first < size; first += columns) {
-      context.drawImage(slices, 0, first / columns * size, slices.width, size, 0, 0, slices.width, size)
-      const { data } = context.getImageData(0, 0, slices.width, size)
-      // Let frames through between the rows.
-      await new Promise((resolve) => setTimeout(resolve))
-      for (let depth = 0; depth < columns; depth++) for (let row = 0; row < size; row++) {
-        let from = 4 * (row * slices.width + depth * size)
-        let to = 4 * ((first + depth) * size + row) * size
-        for (let column = 0; column < size; column++, from += 4, to += 4) for (const channel of channels) cells[to + channel] = data[from + channel % 3]!
-      }
-    }
-    slices.close()
-  }
-  return cells
-}
-
-/** Loads a nebula's pictures once. A failed download can be retried. */
-export function loadNebulaVolume(id: string): Promise<void> {
-  let request = loading.get(id)
-  if (!request) {
-    const file = files[`${path(id)}.json`]!
-    request = Promise.all([download(id, 'warm').then(decode), gasCells(id, file.gas.size)]).then(([warm, cells]) => {
-      loaded.set(id, { ...file, warm, cells })
-      if (loaded.size <= MOST_VOLUMES) return
-      const [oldest] = loaded.keys()
-      loaded.delete(oldest!)
-      loading.delete(oldest!)
+/**
+ * Light and, in alpha, dust of the cells in the box, from pictures that hold the slices of the depth side by side. The GPU moves the
+ * cells, a row of slices at a time, so frames get through and none of the cells takes up the page's own memory.
+ */
+function unpack(renderer: WebGLRenderer, pictures: readonly [Blob, Blob], [width, height]: readonly [number, number], box: VolumeFile['gas']['box'], signal: AbortSignal) {
+  const work = async () => {
+    signal.throwIfAborted()
+    const [depth, rows, columns] = box.map(([first, last]) => last - first) as [number, number, number]
+    const target = new WebGL3DRenderTarget(columns, rows, depth, {
+      // Blending two mip levels would double the cost of every step.
+      magFilter: LinearFilter, minFilter: LinearMipmapNearestFilter, generateMipmaps: false, depthBuffer: false,
     })
-    request.catch(() => loading.delete(id))
-    loading.set(id, request)
+    const slices = pictureTexture(NearestFilter)
+    const { uniforms } = slicer.material
+    try {
+      for (const picture of pictures) {
+        const dust = picture === pictures[1]
+        const whole = await createImageBitmap(picture, EXACT)
+        const across = whole.width / width
+        try {
+          for (let first = Math.floor(box[0][0] / across) * across; first < box[0][1]; first += across) {
+            const row = await createImageBitmap(whole, 0, first / across * height, whole.width, height, EXACT)
+            // Let frames through between the rows.
+            await new Promise((resolve) => setTimeout(resolve))
+            signal.throwIfAborted()
+            slices.image = row
+            slices.needsUpdate = true
+            uniforms.slices!.value = slices
+            uniforms.slice!.value.set(width, height)
+            uniforms.dust!.value = dust
+            const { autoClear } = renderer
+            const previous = renderer.getRenderTarget()
+            renderer.autoClear = false
+            for (let slice = Math.max(first, box[0][0]); slice < Math.min(first + across, box[0][1]); slice++) {
+              uniforms.start!.value.set(box[2][0], box[1][0], slice - first)
+              // The last slice completes the cells, whose coarser levels follow.
+              target.texture.generateMipmaps = dust && slice + 1 === box[0][1]
+              renderer.setRenderTarget(target, slice - box[0][0])
+              renderer.render(slicer, slicerCamera)
+            }
+            renderer.setRenderTarget(previous)
+            renderer.autoClear = autoClear
+            row.close()
+          }
+        } finally {
+          whole.close()
+        }
+      }
+      return target
+    } catch (error) {
+      target.dispose()
+      throw error
+    } finally {
+      slices.dispose()
+    }
   }
-  return request
+  // One nebula after the other, as each decoded picture takes about 30 MB.
+  const target = unpacking.then(work)
+  unpacking = target.catch(() => {})
+  return target
+}
+
+/** Bytes of a nebula's cells with their coarser levels. */
+function gasBytes(id: string, coarser: number): number {
+  const { box } = files[`${path(id)}.json`]!.gas
+  return 4 * 8 / 7 * box.reduce((cells, [first, last]) => cells * (last - first) / coarser, 1)
+}
+
+/** One nebula's cells, all of them or with `coarser` 2 half as many along each side, from smaller pictures. */
+export async function loadGas(renderer: WebGLRenderer, id: string, coarser: 1 | 2, signal: AbortSignal): Promise<Gas> {
+  const { size, box } = files[`${path(id)}.json`]!.gas
+  const [light, dust, warmth] = await Promise.all((coarser === 2 ? ['half-gas', 'half-smoke', 'warm'] : ['gas', 'smoke', 'warm']).map((kind) => download(images[`${path(id)}.${kind}.webp`]!, signal)))
+  const target = await unpack(renderer, [light!, dust!], [size / coarser, size / coarser], box.map((span) => span.map((cell) => cell / coarser)) as typeof box, signal)
+  const warm = pictureTexture(LinearMipmapLinearFilter, await createImageBitmap(warmth!, EXACT))
+  const [depth, north, west] = box.map(([first, last]) => ({ start: -first / (last - first), scale: size / (last - first) }))
+  return {
+    map: target.texture, warm, cells: size / coarser, edge: -1, warmArea: new Vector4(0, 0, 1, 1),
+    start: new Vector3(west!.start, north!.start, depth!.start), scale: new Vector3(west!.scale, north!.scale, depth!.scale),
+    dispose() {
+      target.dispose()
+      warm.dispose()
+    },
+  }
+}
+
+let farPictures: Promise<[Blob, Blob, Blob]> | undefined
+
+/** Coarse cells of all nebulae in one map, for the distant view. */
+async function loadFarGas(renderer: WebGLRenderer, signal: AbortSignal) {
+  farPictures ??= Promise.all([download(farGasUrl), download(farSmokeUrl), download(farWarmUrl)])
+  farPictures.catch(() => { farPictures = undefined })
+  const [light, dust, warmth] = await farPictures
+  const { cells, columns, ids } = far
+  const rows = Math.ceil(ids.length / columns)
+  const target = await unpack(renderer, [light, dust], [columns * cells, rows * cells], [[0, cells], [0, rows * cells], [0, columns * cells]], signal)
+  const warm = pictureTexture(LinearFilter, await createImageBitmap(warmth, EXACT))
+  return {
+    of(id: string): Gas {
+      const index = ids.indexOf(id)
+      const [column, row] = [index % columns / columns, Math.floor(index / columns) / rows]
+      return {
+        map: target.texture, warm, cells, edge: 0.5 / cells, warmArea: new Vector4(column, row, 1 / columns, 1 / rows),
+        start: new Vector3(column, row, 0), scale: new Vector3(1 / columns, 1 / rows, 1), dispose() {},
+      }
+    },
+    dispose() {
+      target.dispose()
+      warm.dispose()
+    },
+  }
+}
+
+/** The most memory for the detailed cells of all nebulae on the map. Safari on phones closes pages that take too much. */
+const MOST_BYTES = globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 64e6 : 160e6
+/** Detailed cells load a little before a coarser one would cover 1.4 pixels and show. */
+const LOAD_AT = 1.25
+const RETRY_MS = 3000
+
+/** Gives each volume the cells its size on screen needs, the selected one and then the largest first, as far as the memory reaches. */
+export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => void) {
+  let events = new AbortController()
+  let distant: Awaited<ReturnType<typeof loadFarGas>> | undefined
+  let distantRequested = false
+  let loading: { volume: VolumeMesh; events: AbortController } | undefined
+  const held = new Map<VolumeMesh, { gas: Gas; coarser: 1 | 2; bytes: number }>()
+
+  function load(request: Promise<() => void>, signal: AbortSignal, ended: () => void): void {
+    request.then((apply) => {
+      if (signal.aborted) return
+      ended()
+      apply()
+      loaded()
+    }).catch(() => {
+      // A later frame tries again.
+      setTimeout(() => {
+        if (signal.aborted) return
+        ended()
+        loaded()
+      }, RETRY_MS)
+    })
+  }
+
+  function release(volume: VolumeMesh): void {
+    held.get(volume)!.gas.dispose()
+    held.delete(volume)
+    volume.setGas(distant?.of(volume.id) ?? null)
+  }
+
+  function clear(): void {
+    events.abort()
+    loading?.events.abort()
+    loading = undefined
+    for (const { gas } of held.values()) gas.dispose()
+    held.clear()
+    distant?.dispose()
+    distant = undefined
+    distantRequested = false
+    for (const volume of volumes) volume.setGas(null)
+  }
+
+  return {
+    /** `seen` are the volumes on screen and the selected one, with the pixels each cube covers. */
+    update(renderer: WebGLRenderer, seen: readonly { volume: VolumeMesh; pixels: number }[], saving: boolean, selected: string | null): void {
+      if (!seen.length) return
+      // Nebulae of about the same size must not keep taking the memory from each other.
+      const weight = ({ volume, pixels }: { volume: VolumeMesh; pixels: number }) => volume.id === selected ? Infinity : pixels * (held.has(volume) ? 1.3 : 1)
+      const wanted = new Map<VolumeMesh, 1 | 2>()
+      let left = MOST_BYTES
+      for (const { volume, pixels } of [...seen].sort((a, b) => weight(b) - weight(a))) {
+        const enough = Math.SQRT2 * pixels * LOAD_AT
+        if (enough < far.cells && volume.id !== selected) continue
+        const coarser = ([1, 2] as const).find((level) => (level === 2 || (!saving && enough > volume.cells / 2)) && gasBytes(volume.id, level) <= left)
+        if (!coarser) continue
+        left -= gasBytes(volume.id, coarser)
+        wanted.set(volume, coarser)
+      }
+      const next = [...wanted].find(([volume, coarser]) => !(held.has(volume) && held.get(volume)!.coarser <= coarser))
+      // Whoever selects a nebula waits for it, so it comes before the distant view and stops the load of any other.
+      const urgent = next?.[0].id === selected
+      if (urgent ? loading?.volume === next![0] : loading || distantRequested) return
+      if (!distant && !urgent) {
+        const { signal } = events
+        distantRequested = true
+        load(loadFarGas(renderer, signal).then((gas) => {
+          if (signal.aborted) gas.dispose()
+          return () => {
+            distant = gas
+            for (const volume of volumes) if (!held.has(volume)) volume.setGas(gas.of(volume.id))
+          }
+        }), signal, () => { distantRequested = false })
+        return
+      }
+      if (!next) return
+      const [volume] = next
+      // Half the cells are a sixth of the bytes, so the selected nebula shows with them first.
+      const coarser = urgent && !held.has(volume) ? 2 : next[1]
+      const bytes = gasBytes(volume.id, coarser)
+      // Make room before loading: first what is out of sight or small, then what has more cells than it needs.
+      const spare = [...held].filter(([other]) => !wanted.has(other)).concat([...held].filter(([other, { coarser }]) => coarser < (wanted.get(other) ?? 0)))
+      for (const [other] of spare) {
+        if ([...held.values()].reduce((sum, { bytes }) => sum + bytes, bytes) <= MOST_BYTES) break
+        release(other)
+      }
+      loading?.events.abort()
+      loading = { volume, events: new AbortController() }
+      const { signal } = loading.events
+      load(loadGas(renderer, volume.id, coarser, signal).then((gas) => {
+        if (signal.aborted) gas.dispose()
+        return () => {
+          held.get(volume)?.gas.dispose()
+          held.delete(volume)
+          held.set(volume, { gas, coarser, bytes })
+          volume.setGas(gas)
+        }
+      }), signal, () => { loading = undefined })
+    },
+    /** Drops everything, as the graphics context was lost. The next update starts over. */
+    reload(): void {
+      clear()
+      events = new AbortController()
+    },
+    dispose: clear,
+  }
 }
 
 // Blended like NASA's multi-wavelength composites: X-rays violet, the visible gas in its own colors, warm dust orange.
@@ -196,17 +527,77 @@ const remnantNotes: Partial<Record<WavelengthBandId, string>> = {
   radio: 'Fast electrons spiraling in magnetic fields. Estimated from the visible shell.',
 }
 
+/** Remnants that hardly shine in visible light, or, like Vela, are lost there before brighter gas, follow a map of the band given here. */
+const remnantMaps: Record<string, readonly [WavelengthBandId, string]> = {
+  'tychos-supernova-remnant': ['x-ray', 'Chandra images'], 'keplers-supernova-remnant': ['x-ray', 'Chandra images'],
+  'sn-1006': ['x-ray', 'the eROSITA X-ray map'], 'puppis-a': ['x-ray', 'the eROSITA X-ray map'],
+  'vela-supernova-remnant': ['x-ray', 'the eROSITA X-ray map'],
+  'rcw-86': ['x-ray', 'the eROSITA X-ray map'], 'rx-j1713-3946': ['x-ray', 'the eROSITA X-ray map'],
+  w44: ['radio', 'the THOR radio map at 1.4 GHz'], w50: ['radio', 'the LOFAR radio map at 144 MHz'], '3c-58': ['radio', 'the LOFAR radio map at 144 MHz'],
+}
+
+function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
+  const [mapped, map] = remnantMaps[star.id] ?? []
+  const pulsarWind = star.id === '3c-58'
+  if (star.id === 'cassiopeia-a' && band === 'visible') return 'Simulated knots and sheets of the exploded star. Where they shine follows a Hubble image; their colors are illustrative.'
+  if (star.id === SN_1987A_ID && band === 'visible') return 'Simulated rings that the star shed before it exploded. Their broad light and colors follow a Hubble image.'
+  if (star.id === 'pa-30' && band === 'visible') return 'Simulated threads of glowing sulfur that point straight at the star. Their broad light follows a Gemini image.'
+  if (star.id === 'pa-30' && band === 'near-infrared') return 'Glowing sulfur. Estimated from the visible threads.'
+  if (star.id === 'pa-30' && band === 'radio') return 'No radio waves are known from this remnant.'
+  if (star.id === 'pa-30' && band === 'x-ray') return 'Hot gas around the star. How it spreads is estimated.'
+  if (band === 'far-infrared' && dustLikeLight.includes(star.id)) return 'Glowing dust. Estimated from the gas.'
+  if (star.id === 'vela-supernova-remnant' && band === 'visible') return `Simulated gas in the red and teal of the real filaments. Its broad pattern follows ${map}, not visible light.`
+  if (star.id === 'vela-supernova-remnant' && band === mapped) return `Hot gas behind the blast wave. The broad pattern follows ${map}.`
+  if (map && band === 'visible') return `Simulated ${pulsarWind ? 'filaments' : 'gas'} in false color, as hardly any of it shines in visible light. Its broad pattern follows ${map}.`
+  if (band === mapped) return `${band === 'radio' ? 'Fast electrons spiraling in magnetic fields.' : 'Hot gas and fast electrons behind the blast wave.'} The broad pattern follows ${map}.`
+  if (pulsarWind && band !== 'far-infrared') return 'Fast electrons that the pulsar blows out. Estimated from the radio map.'
+  if (map && band === 'near-infrared') return 'Shocked gas, faint at these wavelengths. Estimated from the simulated shell.'
+  const note = remnantNotes[band] ?? notes[band]
+  return map ? note?.replace('visible shell', 'simulated shell') : note
+}
+
+/** Where WISE is saturated or too coarse, and Herschel shows the dust. */
+const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID]
+/** Too small or too bright for either map, or lost before brighter clouds; their dust follows their light. */
+const dustLikeLight = ['southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
+  'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
+  'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
+  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184']
+
+/** Their images only set the broad light, not the colors. */
+const ownColors = ['ngc-1360', 'sh-2-216', 'vdb-152', 'vdb-1', 'vdb-16', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150',
+  'vdb-50', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184']
+
 /** What the card says about a band of a simulated nebula. */
 export function volumeNote(star: Star, band: WavelengthBandId): string | undefined {
+  if (star.id === HOMUNCULUS_ID) return homunculusNotes[band]
   if (star.id === 'cygnus-x' && band === 'visible') return 'Simulated gas as it would look without the dust of the Cygnus Rift in front. Its broad light follows a radio map. Threads and depth are illustrative.'
   if (star.id === 'cygnus-x' && band === 'radio') return 'Ionized gas shines through the dust. Its broad pattern comes from the Planck map at 70 GHz.'
-  if (star.type === 'supernova_remnant') return remnantNotes[band] ?? notes[band]
+  if ((star.id === 'w51' || star.id === 'sh-2-64') && band === 'visible') return 'Simulated gas as it would look without the dust in front. Its broad light follows the WISE map at 12 μm. Threads and depth are illustrative.'
+  if (star.id === 'w49a' && band === 'visible') return 'Simulated gas as it would look without the dust in front. Its broad light follows the Spitzer map at 8 μm. Threads and depth are illustrative.'
+  if (star.id === 'pistol-nebula' && band === 'visible') return 'Simulated gas as it would look without the dust in front. Its broad light follows an infrared Hubble image. Threads and depth are illustrative.'
+  if (star.type === 'supernova_remnant') return remnantNote(star, band)
   if (star.id === 'witch-head-nebula' && band === 'visible') return 'Simulated dust in the blue of Rigel’s scattered light. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
+  if (star.id === 'wr-104-pinwheel' && band === 'visible') return 'Simulated dust in the spiral measured in infrared images. Its tilt, phase and clumps are illustrative.'
+  if (star.id === 'v838-monocerotis-light-echo' && band === 'visible') return 'The dust that the flash of 2002 had reached by early 2004. Its broad light and colors follow a Hubble image. Its folds are simulated.'
+  if (star.id === 'vdb-127' && band === 'visible') return 'Simulated dust in the orange light of Delta Sagittae. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
+  if (star.id === 'lbn-472' && band === 'visible') return 'Simulated dust in the blue light of 6 Cephei. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
+  if (star.id === 'vdb-38' && band === 'visible') return 'Simulated hydrogen and blue dust whose broad light and colors follow real images. Threads and depth are illustrative.'
+  if (star.id === 'vdb-38' && band === 'radio') return notes.radio
+  if (star.id === 'vdb-38' && band === 'x-ray') return 'HD 34989 lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.'
+  if (ownColors.includes(star.id) && band === 'visible') return `Simulated ${star.type === 'reflection_nebula' ? 'dust' : 'gas'} whose broad light follows real images. Colors, threads and depth are illustrative.`
   if (band === 'visible') return `Simulated ${star.type === 'reflection_nebula' ? 'dust' : 'gas'} whose broad light and colors follow real images. Threads and depth are illustrative.`
+  if (band === 'radio' && nebulaReferenceInBand(star, band)) return 'Reference shape only. No emission is modeled in this band.'
   if (star.type === 'reflection_nebula' && (band === 'radio' || band === 'x-ray')) return `This cool dust only reflects starlight. It hardly shines in ${band === 'radio' ? 'radio waves' : 'X-rays'}.`
+  if (band === 'x-ray' && star.id in xrayDark) return xrayDark[star.id]
+  if (band === 'x-ray' && (star.id === 'cats-eye-nebula' || star.id === 'ngc-2392')) return 'X-rays come from the central star. Hot gas in the inner bubble, not drawn here, shines as well.'
+  if (band === 'x-ray' && star.id === 'ant-nebula') return 'X-rays come from the center. Hot gas in the inner lobes, not drawn here, shines as well.'
   if (band === 'x-ray' && star.type === 'planetary_nebula') return 'X-rays come from the hot white dwarf at the center.'
   if (band === 'x-ray' && star.id in clusterless) return clusterless[star.id]
   if (star.id === 'spica-nebula' && band === 'near-infrared') return 'Dust turns nearly transparent and the hidden gas shows through. Estimated from the gas.'
+  if (dustLikeLight.includes(star.id) && (band === 'near-infrared' || band === 'far-infrared')) return `${band === 'far-infrared' ? 'Glowing dust.' : 'Dust turns nearly transparent and the hidden gas shows through.'} Estimated from the ${star.type === 'reflection_nebula' ? 'visible light' : 'gas'}.`
+  if (herschelDust.includes(star.id) && band === 'far-infrared') return 'Glowing dust. Its pattern comes from Herschel images at 70 μm.'
+  if (herschelDust.includes(star.id) && band === 'near-infrared') return notes[band]!.replace('12 μm', '70 μm')
   if (star.id === 'spica-nebula' && band === 'far-infrared') return 'Glowing dust. Its pattern comes from the Planck map at 857 GHz.'
   return notes[band]
 }
@@ -215,6 +606,10 @@ export function volumeNote(star: Star, band: WavelengthBandId): string | undefin
 const BANDS: Partial<Record<WavelengthBandId, readonly [number, number, number]>> = {
   'x-ray': [0, 0, 1], 'near-infrared': [0.5, 0.6, 0], 'far-infrared': [0, 1.3, 0],
 }
+/** A blast wave heats its own shell. */
+const REMNANT_BANDS: typeof BANDS = { ...BANDS, 'x-ray': [0.8, 0, 1] }
+/** The Homunculus reflects X-rays; its radio light comes from ionized gas near the stars (Duncan & White 2003). */
+const HOMUNCULUS_BANDS: typeof BANDS = { ...BANDS, 'x-ray': [0.4, 0, 0], radio: [0, 0, 1] }
 
 const volumeColors = () => ({
   /** Share of the gas in its own colors. */
@@ -224,14 +619,13 @@ const volumeColors = () => ({
   gasShort: { value: new Color(0) }, gasLong: { value: new Color(0) }, warmColor: { value: new Color(0) }, coreColor: { value: new Color(0) },
 })
 
-function setVolumeBand(colors: ReturnType<typeof volumeColors>, remnant: boolean, view: WavelengthBandId | 'composite', telescope?: boolean): void {
+function setVolumeBand(colors: ReturnType<typeof volumeColors>, bands: typeof BANDS, view: WavelengthBandId | 'composite', telescope?: boolean): void {
   const { photo, lit, dusty, gasShort, gasLong, warmColor, coreColor } = colors
   photo.value = view === 'visible' || view === 'composite' ? 1 : 0
   for (const color of [gasShort, gasLong, warmColor, coreColor]) color.value.set(0)
   for (const { id } of WAVELENGTH_BANDS) {
     if (id === 'visible' || (view !== 'composite' && view !== id)) continue
-    // A blast wave heats its own shell.
-    const [gas, warm, core] = remnant && id === 'x-ray' ? [0.8, 0, 1] : BANDS[id] ?? [1, 0, 0]
+    const [gas, warm, core] = bands[id] ?? [1, 0, 0]
     const short = view === 'composite' ? new Color(compositeColors[id] ?? 0) : wavelengthBandColor(id, 0, new Color(), telescope)
     const long = view === 'composite' ? short : wavelengthBandColor(id, 1, new Color(), telescope)
     gasShort.value.add(short.clone().multiplyScalar(gas))
@@ -251,6 +645,11 @@ const marchShader = `
       uniform vec4 gasBox; // center (north, west), half the width, cells along it
       uniform float gasDepth; // of its center
       uniform vec2 gasPeak; // strongest light and dust
+      uniform vec3 gasStart, gasScale; // of the cube in the map
+      uniform float gasEdge;
+      uniform vec4 warmArea;
+      uniform vec3 boxLow, boxHigh; // around the gas
+      uniform float steps; // through the cube
       uniform float widening, absorption, exposure, photo;
       uniform bool lit, dusty;
       uniform vec3 gasShort, gasLong, warmColor, coreColor;
@@ -263,6 +662,12 @@ const marchShader = `
       // The hot white dwarf, with a soft halo that keeps it visible at any size, or the hot gas that fills a cavity.
       float starAt(float miss) {
         return core.w > 0. ? .35 * exp(-miss / (core.w * core.w)) : 1.5 * exp(-miss / 4e-4) + .18 * exp(-miss / 5e-3);
+      }
+
+      /** The cell at a place in the cube, from the level whose cells are as wide as this many of the finest. */
+      vec4 cellAt(vec3 place, float width) {
+        width = clamp(width, FINEST, 8.);
+        return textureLod(gasMap, gasStart + clamp(place, gasEdge * width, 1. - gasEdge * width) * gasScale, log2(width));
       }
 
       /**
@@ -280,8 +685,11 @@ const marchShader = `
         float along = -dot(e, dir), chord = 1.1 - dot(e, e) + along * along;
         if (chord <= 0. || along + sqrt(chord) <= 0.) return vec4(0.);
         chord = sqrt(chord);
-        float from = max(0., along - chord), to = along + chord;
-        float count = ceil((to - from) * float(STEPS) * .5), size = (to - from) / count;
+        // Only the part of the way that crosses the gas.
+        vec3 a = (boxLow - e) / dir, b = (boxHigh - e) / dir, enter = min(a, b), leave = max(a, b);
+        float from = max(max(0., along - chord), max(enter.x, max(enter.y, enter.z))), to = min(along + chord, min(leave.x, min(leave.y, leave.z)));
+        if (to <= from) return vec4(0.);
+        float count = ceil((to - from) * steps * SHARE), size = (to - from) / count;
         // Steps stagger between pixels, or they would show as contours.
         float stagger = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))), s = from + size * stagger;
         float pixel = length(fwidth(dir));
@@ -300,9 +708,9 @@ const marchShader = `
             vec3 aside = (p - focus.xyz) / focus.w, packing = 2. / (focusSpan * focus.w * sqrt(1. + aside * aside));
             size = even / length(dir * packing);
             if (i == 0) { s += size * stagger; continue; }
-            vec4 cell = textureLod(gasMap, ((asinh(aside) - focusStart) / focusSpan).zyx, log2(max(FINEST, s * pixel * gasBox.w * max(packing.x, max(packing.y, packing.z)))));
+            vec4 cell = cellAt(((asinh(aside) - focusStart) / focusSpan).zyx, s * pixel * gasBox.w * max(packing.x, max(packing.y, packing.z)));
           #else
-            vec4 cell = textureLod(gasMap, .5 + .5 * p.zyx, log2(max(FINEST, s * pixel * gasBox.w)));
+            vec4 cell = cellAt(.5 + .5 * p.zyx, s * pixel * gasBox.w);
           #endif
           cell *= cell;
           float dust = cell.a * gasPeak.y * size;
@@ -312,7 +720,7 @@ const marchShader = `
             #endif
             if (lit) light.rgb += through * cell.rgb;
             if (dusty) {
-              float steer = textureLod(warmMap, .5 + .5 * vec2(p.z, -p.y), 0.).r;
+              float steer = textureLod(warmMap, warmArea.xy + clamp(.5 + .5 * vec2(p.z, -p.y), 0., 1.) * warmArea.zw, 0.).r;
               light.a += dust * 4. * steer * steer;
             }
           #endif
@@ -363,42 +771,66 @@ function packing({ half, north, east, depth = 0 }: VolumeFile['gas'], [toNorth, 
   return { focus: { value: new Vector4(at.x, at.y, at.z, radius / half) }, focusStart: { value: low }, focusSpan: { value: high.sub(low) } }
 }
 
-/** A ray across packed cells takes more steps, as it bends through them. */
-const marchSteps = (steps: number, focused: boolean) => ({ STEPS: steps, MOST_STEPS: focused ? 2 * steps : steps + 8, EVEN: focused ? 'even' : 'size', ...(focused && { FOCUS: '' }) })
+/** Bounds of the filled cells, in half widths of the cube. The gas widens with depth. */
+function gasBounds({ size, box }: VolumeFile['gas'], packed: ReturnType<typeof packing> | undefined, widen: (depth: number) => number) {
+  const [low, high] = [0, 1].map((end) => new Vector3(...box.map((span, axis) => {
+    const place = span[end]! / size
+    if (!packed) return 2 * place - 1
+    const { focus, focusStart, focusSpan } = packed
+    return focus.value.getComponent(axis) + focus.value.w * Math.sinh(focusStart.value.getComponent(axis) + place * focusSpan.value.getComponent(axis))
+  }) as [number, number, number])) as [Vector3, Vector3]
+  const widths = [widen(low.x), widen(high.x)]
+  for (const axis of ['y', 'z'] as const) {
+    low[axis] = Math.min(...widths.map((width) => low[axis] * width))
+    high[axis] = Math.max(...widths.map((width) => high[axis] * width))
+  }
+  return { boxLow: { value: low }, boxHigh: { value: high } }
+}
+
+/** `share` of the steps to take. A ray across packed cells takes more steps, as it bends through them. */
+const marchDefines = (share: number, focused: boolean) => ({ SHARE: (share / 2).toFixed(3), MOST_STEPS: 200, EVEN: focused ? 'even' : 'size', ...(focused && { FOCUS: '' }) })
+/** The fewest steps through a nebula a few pixels wide. */
+const LEAST_STEPS = 12
 
 /** A nebula's box, whose rays gather its light; the map and the card write that light differently. */
 function volumeMesh(star: Star, extra: Record<string, IUniform>, output: string, card: boolean) {
-  const { gas, gain = 1, field_arcmin, warm, cells } = loaded.get(star.id)!
+  const { gas, gain = 1, field_arcmin } = files[`${path(star.id)}.json`]!
   // Lengths are in units of the largest semi-axis.
   const axis = Math.max(...star.nebula!.shape.semi_axes_pc)
   const arcmin = star.nebula!.distance_pc * Math.PI / 10800 / axis
   // The gas lies beside the center of the images.
   const extent = 2.5 * Math.tan(field_arcmin / 120 * Math.PI / 180) * star.nebula!.distance_pc / axis
-  const warmMap = new Texture(warm)
-  warmMap.flipY = false
-  warmMap.minFilter = LinearMipmapLinearFilter
-  warmMap.needsUpdate = true
-  const gasMap = new Data3DTexture(cells, gas.size, gas.size, gas.size)
-  gasMap.magFilter = LinearFilter
-  // Blending two mip levels would double the cost of every step.
-  gasMap.minFilter = LinearMipmapNearestFilter
-  gasMap.generateMipmaps = true
-  gasMap.needsUpdate = true
   const colors = volumeColors()
   const { radius, center } = nebulaFrame(star)
-  // Hot gas around the young stars, or inside a remnant.
+  // Hot gas around the young stars, or inside a remnant or the bubble of a star's wind.
   const [north, east] = clusterOffset(star) ?? [center.y, -center.z]
-  const core = star.type === 'planetary_nebula' ? new Vector4(0, 0, 0, 0) : hasCluster(star) || star.type === 'supernova_remnant' ? new Vector4(0, north / axis, -east / axis, (hasCluster(star) ? 0.4 : 0.6) * radius / axis) : new Vector4(0, 1e3, 0, 1)
+  const { kind, semi_axes_pc: axes } = star.nebula!.shape
+  // An X-ray map shows the hot gas itself, and SN 1987A shines in its rings.
+  const hotShell = remnantMaps[star.id]?.[0] === 'x-ray' || star.id === SN_1987A_ID
+  const core = star.type === 'planetary_nebula' && !(star.id in xrayDark) ? new Vector4(0, 0, 0, 0)
+    : star.id === HOMUNCULUS_ID ? new Vector4(0, 0, 0, 0.2)
+    : kind === 'wind-shell' && star.id !== M1_67_ID ? new Vector4(0, 0, 0, 0.45 * Math.min(...axes) / axis)
+      : hasCluster(star) || (star.type === 'supernova_remnant' && !hotShell) ? new Vector4(0, north / axis, -east / axis, (hasCluster(star) ? 0.4 : 0.6) * radius / axis) : new Vector4(0, 1e3, 0, 1)
   const packed = gas.focus && packing(gas, gas.focus)
   const exposure = { value: gain }
   const absorption = { value: 1 }
+  const steps = { value: gas.steps ?? 96 }
+  const widening = axis / (VIEW_DISTANCE * radius)
+  const half = gas.half * arcmin
+  const depth = (gas.depth ?? 0) * arcmin
+  const cells = {
+    gasMap: { value: null as Texture | null }, warmMap: { value: null as Texture | null }, warmArea: { value: new Vector4() }, gasEdge: { value: -1 },
+    gasStart: { value: new Vector3() }, gasScale: { value: new Vector3() }, gasBox: { value: new Vector4(gas.north * arcmin, -gas.east * arcmin, half, gas.size / 2) },
+  }
+  let held: Gas | null = null
+  let brightness = gain
+  let fade = 1
   const mesh = new Mesh(new BoxGeometry(extent, extent, extent), new ShaderMaterial({
     uniforms: {
-      ...extra, ...colors, exposure, absorption, core: { value: core }, widening: { value: axis / (VIEW_DISTANCE * radius) },
-      warmMap: { value: warmMap }, gasMap: { value: gasMap }, gasDepth: { value: (gas.depth ?? 0) * arcmin }, gasPeak: { value: new Vector2(gas.light, gas.dust) },
-      gasBox: { value: new Vector4(gas.north, -gas.east, gas.half).multiplyScalar(arcmin).setW(gas.size / 2) }, ...packed,
+      ...extra, ...colors, ...cells, exposure, absorption, steps, core: { value: core }, widening: { value: widening },
+      gasDepth: { value: depth }, gasPeak: { value: new Vector2(gas.light, gas.dust) }, ...packed, ...gasBounds(gas, packed, (place) => 1 + widening * (depth + half * place)),
     },
-    defines: { ...marchSteps(gas.steps ?? 96, !!packed), FINEST: '1.', ...(card && { CARD: '' }) },
+    defines: { ...marchDefines(1, !!packed), FINEST: '1.', ...(card && { CARD: '' }) },
     vertexShader, fragmentShader: marchShader + output,
     // Back faces bound the rays from inside the gas as well.
     side: BackSide, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
@@ -409,15 +841,38 @@ function volumeMesh(star: Star, extra: Record<string, IUniform>, output: string,
   mesh.frustumCulled = false
   return {
     mesh,
-    setExposure(value: number) { exposure.value = value * gain },
+    id: star.id,
+    cells: gas.size,
+    /** Half the width of the cube in pc. */
+    half: half * axis,
+    ready: () => held !== null,
+    setGas(next: Gas | null) {
+      held = next
+      cells.gasMap.value = next?.map ?? null
+      cells.warmMap.value = next?.warm ?? null
+      if (!next) return
+      cells.gasStart.value.copy(next.start)
+      cells.gasScale.value.copy(next.scale)
+      cells.warmArea.value.copy(next.warmArea)
+      cells.gasEdge.value = next.edge
+      cells.gasBox.value.w = next.cells / 2
+    },
+    /** Takes as many steps as the pixels across the cube and its cells can show, or a share of them. The last pixels fade out, or they would flicker. */
+    setPixels(pixels: number, share: number) {
+      steps.value = Math.max(LEAST_STEPS, (gas.steps ?? 96) * Math.min(1, pixels / gas.size, 1.25 * (held?.cells ?? 0) / gas.size) * share)
+      fade = Math.min(1, Math.max(0, (pixels - 2) / 4))
+      exposure.value = brightness * fade
+    },
+    setExposure(value: number) {
+      brightness = value * gain
+      exposure.value = brightness * fade
+    },
     /** `telescope` colors a band as its telescope's images do; the default follows the app's setting. */
     setBand(view: WavelengthBandId | 'composite', telescope?: boolean) {
-      setVolumeBand(colors, star.type === 'supernova_remnant', view, telescope)
+      setVolumeBand(colors, star.type === 'supernova_remnant' ? REMNANT_BANDS : star.id === HOMUNCULUS_ID ? HOMUNCULUS_BANDS : BANDS, view, telescope)
       absorption.value = MOLECULAR_CLOUD_BANDS[view === 'composite' ? 'visible' : view].absorption
     },
     dispose() {
-      warmMap.dispose()
-      gasMap.dispose()
       mesh.geometry.dispose()
       mesh.material.dispose()
     },
@@ -425,11 +880,11 @@ function volumeMesh(star: Star, extra: Record<string, IUniform>, output: string,
 }
 export type VolumeMesh = ReturnType<typeof volumeMesh>
 
-/** A volume's dust alone, in fewer and coarser steps. Drawn before its light, it dims the nebulae behind it. */
+/** A volume's dust alone, in half the steps and coarser cells. Drawn before its light, it dims the nebulae behind it. */
 function dustMesh({ mesh }: VolumeMesh): Mesh<BoxGeometry, ShaderMaterial> {
   const { uniforms } = mesh.material
   const dust = new Mesh(mesh.geometry, new ShaderMaterial({
-    uniforms, defines: { ...marchSteps(48, 'focus' in uniforms), FINEST: '2.', DUST: '' },
+    uniforms, defines: { ...marchDefines(0.5, 'focus' in uniforms), FINEST: '2.', DUST: '' },
     vertexShader, fragmentShader: `${marchShader}
       layout(location = 1) out vec4 distantLight;
       layout(location = 2) out vec4 highlights;

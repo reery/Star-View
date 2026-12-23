@@ -4,6 +4,7 @@ import jupiterMap from './assets/radius-comparison/jupiter-map.webp'
 import type { Star } from './catalog-model'
 import { objectSkyPosition, projectConstellationPosition, type SkyPosition } from './constellations'
 import { svgNode } from './glossary-widget'
+import { hasNebulaVolume, nebulaFrame } from './nebula-volume'
 import type { ObjectPortrait } from './object-portrait'
 
 /** A star at x and y arcminutes from the middle of the view, with its magnitude. */
@@ -285,7 +286,9 @@ export function modelTarget(object: Star): TelescopeTarget | null {
   const surface = object.nebula?.surface_brightness_mag_arcsec2 ?? object.galaxy?.spheroid?.surface_brightness_v ?? GALAXY_SURFACE[object.id]
   const outline = () => svgNode('ellipse', { rx: size[0] / 2, ry: size[1] / 2, class: 'telescope-outline', 'vector-effect': 'non-scaling-stroke' })
   // The map models only the brightest part of a few wide nebulae, such as the Eagle Nebula; what is drawn counts.
-  const modelled = object.nebula?.shape.mask ? 2 * Math.max(...object.nebula.shape.semi_axes_pc.slice(1)) / object.nebula.distance_pc * 180 * 60 / Math.PI : Infinity
+  const { nebula } = object
+  const radius = !nebula ? Infinity : hasNebulaVolume(object.id) ? nebulaFrame(object).radius : nebula.shape.mask ? Math.max(...nebula.shape.semi_axes_pc.slice(1)) : Infinity
+  const modelled = nebula ? 2 * arcminutes(radius, nebula.distance_pc) : Infinity
   return {
     id: 'selected', name: object.name, modelled: true, sky: objectSkyPosition(object)!, objectId: object.id, size: Math.min(modelled, Math.max(...size)), ...surface !== undefined && { surface },
     // Without a model or WebGL, its size alone.

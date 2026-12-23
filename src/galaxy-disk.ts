@@ -411,7 +411,7 @@ export function atHalfResolution(disk: ReturnType<typeof createGalaxyDisk>): Off
     vertexShader: fullScreen,
     fragmentShader: `
       uniform sampler2D glow;
-      uniform float opacity, immersed, within, lift;
+      uniform float opacity, immersed, within, lift, central;
       uniform bool visibleLight, farIR, radio, gamma;
       uniform vec3 weights;
       varying vec2 at;

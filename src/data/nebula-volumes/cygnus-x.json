@@ -1,1 +1,1 @@
-{"field_arcmin": 480, "gain": 1.4, "sources": ["Planck 70 GHz map, 2018 release (ESA)", "WISE 12 µm, Meisner & Finkbeiner (2014)"], "gas": {"size": 192, "half": 215, "north": 0, "east": 5, "light": 25.43, "dust": 75.093}}
+{"field_arcmin": 480, "gain": 1.4, "sources": ["Planck 70 GHz map, 2018 release (ESA)", "WISE 12 µm, Meisner & Finkbeiner (2014)"], "gas": {"size": 192, "half": 215, "north": 0, "east": 5, "light": 25.43, "dust": 75.093, "box": [[0, 192], [4, 188], [0, 192]]}}
