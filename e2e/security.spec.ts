@@ -29,3 +29,14 @@ test('runs under the strict production content security policy without violation
   await expect(page.locator('#planet-globe')).toHaveAttribute('data-texture-ready', 'true')
   expect(violations).toEqual([])
 })
+
+test('starts the cloud worker under the production content security policy', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('star-view-saved-filter', JSON.stringify({
+    version: 1, catalogId: 'nearest-5000', showAlwaysBright: false, showWesternConstellationStars: true, showNakedEyeStars: true, showNotableDistantStars: true,
+    filterCategories: ['interstellar_medium'], filterSubtypes: ['sun', 'star', 'molecular_cloud'], magnitudeLimit: 30, hideFainterObjects: false, objectDistanceLimitLy: null,
+  })))
+  const worker = page.waitForEvent('worker')
+  await page.goto('/')
+  expect((await worker).url()).toContain('cloud-cells.worker')
+  await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true', { timeout: 30_000 })
+})

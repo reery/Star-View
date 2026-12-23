@@ -26,7 +26,6 @@ import type { RenderSetup, RenderStats } from './render-stats'
 import { CAMERA_FOV_DEG, LABEL_STYLES, MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, observerZoomOf, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type ObserverZoom, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
 import { PRECESSION_YEAR_LIMIT } from './precession'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
-import type { MilkyWayStyle } from './milky-way-layer'
 import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, yearlyMotionPc } from './viewer-primitives'
 import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
@@ -596,7 +595,6 @@ let hdNebulae = false
 /** They wait for the first touch of the map, so that the app always starts without them, even after they crashed it. */
 let hdNebulaeAwake = false
 let hdNebulaeCrashed = false
-let milkyWayStyle: MilkyWayStyle = 'detailed'
 let shader: Shader = 'none'
 let labelStyle: LabelStyle = 'basic'
 let colorBlindPalette = false
@@ -670,7 +668,6 @@ try {
   hdNebulaeCrashed = hdTrialFailed()
   if (hdNebulaeCrashed) localStorage.setItem('star-view-hd-nebulae', 'false')
   hdNebulae = !touchFirstInput.matches && localStorage.getItem('star-view-hd-nebulae') === 'true'
-  if (localStorage.getItem('star-view-milky-way-style') === 'basic') milkyWayStyle = 'basic'
   const storedShader = localStorage.getItem('star-view-shader')
   if (SHADERS.includes(storedShader as Shader)) shader = storedShader as Shader
   const storedLabelStyle = localStorage.getItem('star-view-label-style')
@@ -709,7 +706,6 @@ element<HTMLInputElement>(`faint-stars-${faintStars}`).checked = true
 element<HTMLInputElement>('highlight-faint-objects').checked = highlightFaintObjects
 element<HTMLInputElement>('hd-nebulae').checked = hdNebulae
 element<HTMLInputElement>('hd-nebulae').disabled = touchFirstInput.matches
-element<HTMLInputElement>(`milky-way-style-${milkyWayStyle}`).checked = true
 element<HTMLInputElement>(`label-style-${labelStyle}`).checked = true
 syncFaintStarsAvailability()
 // bootstrap.ts has already applied the saved theme.
@@ -4306,7 +4302,6 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
       wavelengthBoost,
       earthOrbitDate: earthOrbitDateForMode(earthOrbitMode),
       milkyWayVisible,
-      milkyWayStyle,
       oortCloudVisible,
       visibilityCone: visibilityConeView(),
       nebulaMap,
@@ -6170,11 +6165,6 @@ element('highlight-faint-objects').addEventListener('change', () => {
   try { localStorage.setItem('star-view-highlight-faint-objects', String(highlightFaintObjects)) } catch {}
   viewer?.setFaintHighlight(highlightFaintObjects)
 }, { signal: events.signal })
-element('milky-way-style').addEventListener('change', () => {
-  milkyWayStyle = element<HTMLInputElement>('milky-way-style-basic').checked ? 'basic' : 'detailed'
-  try { localStorage.setItem('star-view-milky-way-style', milkyWayStyle) } catch {}
-  viewer?.setMilkyWayStyle(milkyWayStyle)
-}, { signal: events.signal })
 element('theme').addEventListener('change', () => {
   const theme = element<HTMLSelectElement>('theme-select').value
   // The Glass rules apply only while the root names the theme.
@@ -6238,8 +6228,6 @@ element('object-distance-limit').addEventListener('input', () => {
 element('object-distance-limit').addEventListener('change', () => graphs?.refresh(), { signal: events.signal })
 element('power-saving-mode').addEventListener('change', () => {
   powerSavingMode = element<HTMLInputElement>('power-saving-mode').checked
-  // The Glass theme blurs the toolbar as a whole instead of each button while power saving.
-  document.documentElement.toggleAttribute('data-power-saving', powerSavingMode)
   viewer?.setPowerSavingMode(powerSavingMode)
   nebulaCard?.setPowerSaving(powerSavingMode)
 }, { signal: events.signal })
@@ -6267,6 +6255,28 @@ element('render-stats-visible').addEventListener('change', () => {
   try { localStorage.setItem('star-view-render-stats', String(renderStatsVisible)) } catch {}
   element('render-stats').hidden = !renderStatsVisible
   viewer?.setRenderStatsListener(renderStatsVisible ? showRenderStats : null)
+}, { signal: events.signal })
+element('render-stats-close').addEventListener('click', () => element('render-stats-visible').click(), { signal: events.signal })
+const renderStatsHeader = element('render-stats-header')
+/** Where the drag holds the window, from its top left corner. */
+let renderStatsGrip: { x: number; y: number } | null = null
+renderStatsHeader.addEventListener('pointerdown', (event) => {
+  if (event.button || (event.target as Element).closest('button')) return
+  const tile = element('render-stats')
+  renderStatsHeader.setPointerCapture(event.pointerId)
+  renderStatsGrip = { x: event.clientX - tile.offsetLeft, y: event.clientY - tile.offsetTop }
+}, { signal: events.signal })
+renderStatsHeader.addEventListener('pointermove', (event) => {
+  if (!renderStatsGrip || !renderStatsHeader.hasPointerCapture(event.pointerId)) return
+  const tile = element('render-stats')
+  tile.dataset.moved = ''
+  // Clamped in CSS, so the window also stays in reach when the browser window shrinks.
+  tile.style.inset = `clamp(0px, ${event.clientY - renderStatsGrip.y}px, 100% - ${tile.offsetHeight}px) auto auto clamp(0px, ${event.clientX - renderStatsGrip.x}px, 100% - ${tile.offsetWidth}px)`
+  tile.style.margin = '0'
+}, { signal: events.signal })
+renderStatsHeader.addEventListener('lostpointercapture', () => {
+  renderStatsGrip = null
+  viewer?.refreshObstacles()
 }, { signal: events.signal })
 element('label-limit').addEventListener('input', () => {
   const input = element<HTMLInputElement>('label-limit')

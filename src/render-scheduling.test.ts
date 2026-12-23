@@ -51,6 +51,17 @@ describe('frame cadence', () => {
     expect(advanceFrameDeadline(20, 10 + 1000 / 30, 30)).toEqual({ due: false, next: 10 + 1000 / 30 })
   })
 
+  it.each([[60, 60], [120, 120], [60, 30], [120, 30]])('keeps an even cadence on a %s Hz display at %s fps with whole, jittering milliseconds', (refreshRate, fps) => {
+    let next = 0
+    const drawn: number[] = []
+    for (let frame = 0; frame < 600; frame++) {
+      const deadline = advanceFrameDeadline(Math.round(100 + frame * 1000 / refreshRate + [0, 0.6, -0.5, 0.3, -0.7][frame % 5]!), next, fps)
+      next = deadline.next
+      if (deadline.due) drawn.push(frame)
+    }
+    expect(new Set(drawn.slice(1).map((frame, index) => frame - drawn[index]!))).toEqual(new Set([refreshRate / fps]))
+  })
+
   it('preserves phase after a late callback without catch-up frames', () => {
     expect(advanceFrameDeadline(79, 50, 60).next).toBeCloseTo(250 / 3)
   })

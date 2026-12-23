@@ -12,7 +12,7 @@ import { clamp } from './math'
 import type { ScenePass } from './scene-shader'
 import { createSceneCrossfade } from './scene-crossfade'
 import { updateCameraNearPlane } from './camera-depth'
-import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GALAXY_LABEL_PRIORITY_PC, type MilkyWayStyle } from './milky-way-layer'
+import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GALAXY_LABEL_PRIORITY_PC } from './milky-way-layer'
 import { createRenderStats, type RenderSetup, type RenderStats } from './render-stats'
 import { createEarthOrbitLayer } from './earth-orbit-layer'
 import { createOortCloudLayer, OORT_CLOUD_RADIUS_PC } from './oort-cloud-layer'
@@ -27,7 +27,7 @@ import type { SkyHours } from './constellation-visibility'
 import { apparentVisualMagnitude, displayMotionForStar, formatDistance, galacticToWorld, gridScaleForViewDistance, isDimStar, LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type GridScale, type MotionFrame, type MotionMode, type StarColorMode, type VisibilityTier } from './astronomy'
 import { EARTH_ORBIT_DISPLAY_RADIUS_PC, EARTH_ORBIT_MAX_VIEW_DISTANCE_PC, EARTH_ORBIT_SHRINK_DISTANCE_PC } from './earth-orbit'
 import { advanceFrameDeadline, effectiveDampingFactor, estimateRefreshRate, renderMultisampling, renderPixelRatio, targetRenderFps } from './render-scheduling'
-import { centeredForegroundLabelBounds, pathClearsLabel, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
+import { centeredForegroundLabelBounds, pathClearsLabel, chooseOrdinaryLabelPlacement, ordinaryLabelCandidates, overlaps, placeLabelRect, type LabelRect, type ViewportRect, type OrdinaryLabelCandidate, type OrdinaryLabelPlacement } from './label-layout'
 import { nebulaBasis } from './nebula-layer'
 import { createMolecularCloudLayer } from './molecular-cloud-layer'
 import { createBubbleLayer } from './bubble-layer'
@@ -45,8 +45,8 @@ import {
   MOTION_ARROW_TAIL_OFFSET_PX,
   CONTEXT_MENU_HOLD_MS, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
   focusProgress, mapLabelRankComparator,
-  guideDashScale, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
-  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, resortChanged,
+  guideDashScale, isHidden, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
+  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, resortChanged, setHidden,
   shouldRunOrdinaryLabelLayout, starApparentDiameter, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   type MotionArrowGeometry, type PointerPosition, type ProjectedPickable,
 } from './viewer-primitives'
@@ -128,7 +128,6 @@ export interface StarViewer {
   setMotionArrowsVisible(visible: boolean): void
   setEarthOrbitDate(date: Date | null): void
   setMilkyWayVisible(visible: boolean): void
-  setMilkyWayStyle(style: MilkyWayStyle): void
   setOortCloudVisible(visible: boolean): void
   setVisibilityCone(view: VisibilityConeView | null): void
   /** Draws a light front and tints the stars by whether it has reached them; null removes both. */
@@ -198,6 +197,8 @@ const BAND_BOOST_NEBULA_EXPOSURE = 0.3
 const LABEL_COVERS_FAINTER_MAG = 2.5
 /** Stars this close to an extended visibility base's center share its place (Alniyat Aa1 in Sh 2-9, Sgr A* in the Milky Way). */
 const EXTENDED_BASE_PLACE_PC = 1
+/** The share of a molecular cloud's equivalent radius that picks it. */
+const CLOUD_PICK_SHARE = 0.4
 /** How far the camera starts from an object too small to need more room. */
 const HOME_DISTANCE_PC = 50 / LIGHT_YEARS_PER_PARSEC
 /** RAF deltas measured after each cadence reset to estimate the display's refresh rate. */
@@ -263,7 +264,6 @@ interface ViewerOptions {
   wavelengthBoost?: boolean
   earthOrbitDate?: Date | null
   milkyWayVisible?: boolean
-  milkyWayStyle?: MilkyWayStyle
   oortCloudVisible?: boolean
   visibilityCone?: VisibilityConeView | null
   /** Draws the nebulae among the stars; loaded only with them. Without it they stay invisible, so every caller has to decide. */
@@ -326,7 +326,7 @@ function disposeGeometry(root: Object3D): void {
 function lineBetween(points: Vector3[], color: number, dashed = false): Line {
   const geometry = new BufferGeometry().setFromPoints(points)
   // Transparent so renderOrder can place guides after the dust cloud bodies (1.8), which darken everything drawn
-  // before them; clouds in front still dim the guides through the source-absorption composite.
+  // before them; clouds in front still dim the guides, like all that comes after the dust.
   const material = dashed
     ? new LineDashedMaterial({ color, dashSize: GUIDE_DASH_PX, gapSize: GUIDE_GAP_PX, transparent: true, depthWrite: false })
     : new LineBasicMaterial({ color, transparent: true, depthWrite: false })
@@ -362,10 +362,6 @@ function updateLinePoints(line: Line, points: readonly Vector3[]): void {
   }
   distances.needsUpdate = true
   line.userData.dashWorldLength = length
-}
-
-function setHidden(element: HTMLElement, hidden: boolean): void {
-  if (element.hidden !== hidden) element.hidden = hidden
 }
 
 const boxCorner = new Vector3()
@@ -535,7 +531,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     programsStale = true
     requestRender()
   }, galaxyIndices.map((index) => stars[index]!))
-  milkyWay.setStyle(options.milkyWayStyle ?? 'detailed')
   scene.add(milkyWay.group)
 
   const starViewDistance = { value: camera.position.distanceTo(controls.target) }
@@ -717,7 +712,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const molecularCloudIndices = dustIndices.filter((index) => dustGeometry(stars[index]!))
   const molecularCloudLayer = molecularCloudIndices.length > 0
     ? createMolecularCloudLayer(molecularCloudIndices.map((index) => stars[index]!), starColorMode,
-      dustIndices.flatMap((index) => stars[index]!.dark_nebula?.parent_cloud_id ? [stars[index]!] : []))
+      dustIndices.flatMap((index) => stars[index]!.dark_nebula?.parent_cloud_id ? [stars[index]!] : []), () => {
+        labelLayer.dataset.cloudGas = 'ready'
+        requestRender()
+      })
     : null
   if (molecularCloudLayer) scene.add(molecularCloudLayer.root)
   const dustPickRadii = dustIndices.map((index) => {
@@ -1241,7 +1239,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const clipTangent = new Vector4()
   const viewPoint = new Vector4()
   const viewVelocity = new Vector4()
-  let projectionViewport: DOMRect | null = null
+  let projectionViewport: ViewportRect | null = null
   let projectionDirty = true
   let viewportDirty = true
 
@@ -2019,8 +2017,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       labelLayer.dataset.nebulaPuffCount = String(nebulaLayer.puffCount())
     }
     if (molecularCloudLayer) {
-      molecularCloudLayer.setVisible(molecularCloudIndices.map(shown))
-      labelLayer.dataset.molecularCloudPuffCount = String(molecularCloudLayer.instanceCount())
+      const visible = molecularCloudIndices.map(shown)
+      molecularCloudLayer.setVisible(visible)
+      labelLayer.dataset.molecularCloudCount = String(visible.filter(Boolean).length)
     }
     galacticCenter?.setVisible(shown(galacticCenterIndex), new Set(galacticCenterStars.filter(shown).map((index) => stars[index]!.id)))
     clusterLayer?.setVisible(clusterIndices.map(shown))
@@ -2121,7 +2120,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       nextRingEnabled[index] = ringed && componentVisible[index] && mapVisible[index] && !faintHidden[index] && index !== observerIndex && index !== selectedIndex ? 1 : 0
     }
     if (futuristicLabels) {
-      for (const [index, label] of activeStarLabels) if (!label.anchor.hidden && !label.text.hidden) nextRingEnabled[index] = 0
+      for (const [index, label] of activeStarLabels) if (!isHidden(label.anchor) && !isHidden(label.text)) nextRingEnabled[index] = 0
     }
     if (nextRingEnabled.every((enabled, index) => enabled === ringEnabled[index])) return
     ringEnabled.set(nextRingEnabled)
@@ -2169,7 +2168,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   /** Callers outside the frame must update the camera's matrices first; the frame already has. */
   function refreshProjectionCache(): void {
     if (viewportDirty || !projectionViewport) {
-      projectionViewport = canvas.getBoundingClientRect()
+      // A plain copy: each read of a DOMRect calls into the browser, and every object reads several.
+      const { left, top, right, bottom, width, height } = canvas.getBoundingClientRect()
+      projectionViewport = { left, top, right, bottom, width, height }
       viewportDirty = false
     }
     const viewport = projectionViewport
@@ -3023,7 +3024,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (!width || !height) return
     const nextDisplayPixelRatio = window.devicePixelRatio
     const pixelRatio = renderPixelRatio(nextDisplayPixelRatio, powerSavingMode)
-    molecularCloudLayer?.setMultisampling(renderMultisampling(nextDisplayPixelRatio, powerSavingMode))
     const sizeChanged = width !== renderWidth || height !== renderHeight
     const displayPixelRatioChanged = displayPixelRatio !== nextDisplayPixelRatio
     if (!sizeChanged && renderer.getPixelRatio() === pixelRatio && !displayPixelRatioChanged) return
@@ -3076,6 +3076,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (projectionGridDirty) {
       projectionGrid.clear()
       for (const projected of projectedPickables) {
+        // A molecular cloud's center never competes with other objects; pickExtendedVolume picks clouds last.
+        if (stars[projected.index]!.molecular_cloud) continue
         pickRect.left = pickRect.right = projected.x
         pickRect.top = pickRect.bottom = projected.y
         projectionGrid.insert(pickRect, projected)
@@ -3084,12 +3086,12 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     const radius = pointerPickRadius(event.pointerType)
     const id = pickProjectedStarAtScreenPoint(projectionGrid, projectionViewport, event, radius)
-    return id ? galaxyAroundPick(id, event, radius) ?? clusterAroundPick(id, event, projectionViewport, radius) ?? id : pickExtendedVolume(event, projectionViewport)
+    return id ? galaxyAroundPick(id, event, radius) ?? clusterAroundPick(id, event, projectionViewport, radius) ?? id : pickExtendedVolume(event, projectionViewport, radius)
   }
   // While a cluster looks small, it wins over its members: its notable members, whose own distances can be poor, and
   // the stars within its tidal radius. A pointer right on a member's drawn core, at least a quarter and at most half
   // the pick radius, still picks the star. Once its half-member radius spans a tenth of the view, the stars win again.
-  function clusterAroundPick(id: string, event: PointerPosition, viewport: DOMRect, radius: number): string | null {
+  function clusterAroundPick(id: string, event: PointerPosition, viewport: ViewportRect, radius: number): string | null {
     const index = starsById.get(id)!.index
     if (isCluster[index]) return null
     const star = projections[index]!
@@ -3125,7 +3127,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     return null
   }
-  function pickExtendedVolume(event: PointerPosition, viewport: DOMRect): string | null {
+  function pickExtendedVolume(event: PointerPosition, viewport: ViewportRect, pointerRadius: number): string | null {
     let picked: string | null = null
     let nearestDepth = Infinity
     const projectionScale = pixelsPerUnitAtUnitDepth(viewport.height)
@@ -3143,6 +3145,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     for (const [indices, radii, maskHits] of [[nebulaIndices, nebulaPickRadii, nebulaMaskHits], [dustIndices, dustPickRadii, null], [clusterIndices, clusterPickRadii, null]] as const) {
       for (let order = 0; order < indices.length; order++) {
         const projected = projections[indices[order]!]!
+        if (stars[projected.index]!.molecular_cloud) continue
         const maskHit = maskHits?.[order]
         if (!projected.visible && !(maskHit && shownOnMap(projected.index, observerIndex))) continue
         const depth = projected.visible ? projected.depth : -pickPoint.copy(pickable[projected.index]!.position).applyMatrix4(camera.matrixWorldInverse).z
@@ -3155,8 +3158,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         nearestDepth = Math.min(nearestDepth, depth)
       }
     }
-    // A dark nebula lies inside its cloud at nearly the same depth: the smallest target within 10% of the
-    // nearest depth wins, so the nebula is picked over the cloud around it.
+    // Where volumes overlap, the smallest target within 10% of the nearest depth wins.
     let pickedRadius = Infinity
     for (const hit of hits) {
       if (hit.depth > 1.1 * nearestDepth || hit.radius >= pickedRadius) continue
@@ -3170,6 +3172,19 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (extent === 0 || Math.hypot(event.clientX - projected.x, event.clientY - projected.y) > extent * projectionScale / projected.depth) continue
       picked = projected.id
       nearestDepth = projected.depth
+    }
+    if (picked) return picked
+    // Molecular clouds cover much of the sky, so they give way to all of the above and pick only near their center.
+    // In the observer view they surround the camera and are not picked at all.
+    if (!observerViewEnabled) {
+      for (let order = 0; order < dustIndices.length; order++) {
+        const projected = projections[dustIndices[order]!]!
+        if (!stars[projected.index]!.molecular_cloud || !projected.visible || projected.depth >= nearestDepth) continue
+        const radius = Math.max(pointerRadius, CLOUD_PICK_SHARE * dustPickRadii[order]! * projectionScale / projected.depth)
+        if (Math.hypot(event.clientX - projected.x, event.clientY - projected.y) > radius) continue
+        picked = projected.id
+        nearestDepth = projected.depth
+      }
     }
     // Bubbles come last, so a cloud or nebula seen through a shell keeps the pick.
     if (picked || !bubbleLayer) return picked
@@ -3321,6 +3336,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     setResolvedGas(gas)
     starPoints.renderOrder = gas ? 2.45 : 2
     const offscreenCalls = renderer.info.render.calls
+    scenePass?.begin(renderer)
     if (molecularCloudLayer) molecularCloudLayer.render(renderer, scene, camera)
     else renderer.render(scene, camera)
     scenePass?.render(renderer)
@@ -3837,10 +3853,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (galaxyIndices.length > 0) updatePresentation()
       requestRender()
     },
-    setMilkyWayStyle(style) {
-      milkyWay.setStyle(style)
-      requestRender()
-    },
     setOortCloudVisible(visible) {
       if (visible === oortCloudEnabled) return
       oortCloudEnabled = visible
@@ -3947,9 +3959,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       powerSavingMode = enabled
       nebulaLayer?.setLevelOfDetail(enabled ? 0.5 : 1)
       if (nebulaLayer) labelLayer.dataset.nebulaPuffCount = String(nebulaLayer.puffCount())
-      molecularCloudLayer?.setLevelOfDetail(enabled ? 0.4 : 1)
-      molecularCloudLayer?.setSourceDepthCapture(!enabled)
-      if (molecularCloudLayer) labelLayer.dataset.molecularCloudPuffCount = String(molecularCloudLayer.instanceCount())
+      molecularCloudLayer?.setPowerSaving(enabled)
       resetCadenceSamples()
       resize()
       requestRender()
@@ -4229,8 +4239,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       delete container.dataset.simulationYears
       delete container.dataset.followTarget
       delete container.dataset.spaceship
+      delete labelLayer.dataset.molecularCloudCount
+      delete labelLayer.dataset.cloudGas
       delete labelLayer.dataset.bubbleTriangleCount
-      delete labelLayer.dataset.molecularCloudPuffCount
       delete labelLayer.dataset.faintCloudHiddenCount
     },
   }

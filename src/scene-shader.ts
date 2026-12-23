@@ -1,10 +1,12 @@
-import { FramebufferTexture, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, OrthographicCamera, PlaneGeometry, ShaderMaterial, Vector2, WebGLRenderTarget, type WebGLRenderer } from 'three'
+import { HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, OrthographicCamera, PlaneGeometry, ShaderMaterial, SRGBColorSpace, Vector2, WebGLRenderTarget, type WebGLRenderer } from 'three'
 import type { Shader } from './viewer'
 
 type ShaderStyle = Exclude<Shader, 'none'>
 
 export interface ScenePass {
-  /** Repaints the frame already on the canvas in the shader's style. */
+  /** Sends the scene drawn next to the shader's own frame rather than the canvas, which would have to be copied. */
+  begin(renderer: WebGLRenderer): void
+  /** Paints that frame onto the canvas in the shader's style. */
   render(renderer: WebGLRenderer): void
   dispose(): void
 }
@@ -100,9 +102,14 @@ void main() {
 
 export function createScenePass(style: ShaderStyle): ScenePass {
   const size = new Vector2()
-  const source = { value: null as FramebufferTexture | null }
   // The atlas has no glow, so it skips the blur and the mip levels behind it.
   const blurTarget = style === 'atlas' ? null : new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false })
+  // Mip levels give the glows wide, smooth blurs for a few texture reads. They are built once per frame, not after every draw.
+  const frame = new WebGLRenderTarget(1, 1, { internalFormat: 'RGBA8', colorSpace: SRGBColorSpace, minFilter: blurTarget ? LinearMipmapLinearFilter : LinearFilter, resolveDepthBuffer: false })
+  // three writes linear light to ordinary targets; this flag makes it write the canvas's sRGB, with the canvas's programs.
+  // The plain format keeps the GPU from encoding those values a second time.
+  Object.assign(frame, { isXRRenderTarget: true })
+  const source = { value: frame.texture }
   const blurMaterial = new ShaderMaterial({
     uniforms: { source, texel: { value: new Vector2() }, pixelRatio: { value: 1 } },
     vertexShader, fragmentShader: blurShader, depthTest: false, depthWrite: false,
@@ -118,36 +125,34 @@ export function createScenePass(style: ShaderStyle): ScenePass {
   blurQuad.frustumCulled = false
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
   return {
-    render(renderer) {
+    begin(renderer) {
       renderer.getDrawingBufferSize(size)
-      if (!source.value || source.value.image.width !== size.x || source.value.image.height !== size.y) {
-        source.value?.dispose()
-        source.value = new FramebufferTexture(size.x, size.y)
-        // Mip levels give the glows wide, smooth blurs for a few texture reads.
-        source.value.minFilter = blurTarget ? LinearMipmapLinearFilter : LinearFilter
-        source.value.magFilter = LinearFilter
+      if (frame.width !== size.x || frame.height !== size.y) {
+        const gl = renderer.getContext()
+        renderer.setRenderTarget(null)
+        // As smooth as the canvas, whose multisampling depends on the display.
+        frame.samples = gl.getParameter(gl.SAMPLES) as number
+        frame.setSize(size.x, size.y)
         blurMaterial.uniforms.texel!.value.set(1 / size.x, 1 / size.y)
         blurTarget?.setSize(Math.ceil(size.x / 4), Math.ceil(size.y / 4))
       }
-      const gl = renderer.getContext()
-      // three binds the copy target on unit 0 but skips activating it when that binding is cached,
-      // so the copy would otherwise land in whatever texture the active unit holds.
-      renderer.state.activeTexture(gl.TEXTURE0)
-      renderer.copyFramebufferToTexture(source.value)
+      renderer.setRenderTarget(frame)
+    },
+    render(renderer) {
       if (blurTarget) {
-        // three copies only the base level; build the rest of the chain on the same texture.
-        renderer.state.bindTexture(gl.TEXTURE_2D, (renderer.properties.get(source.value) as { __webglTexture: WebGLTexture }).__webglTexture)
+        const gl = renderer.getContext()
+        renderer.state.bindTexture(gl.TEXTURE_2D, (renderer.properties.get(frame.texture) as { __webglTexture: WebGLTexture }).__webglTexture)
         gl.generateMipmap(gl.TEXTURE_2D)
         renderer.state.unbindTexture()
         blurMaterial.uniforms.pixelRatio!.value = renderer.getPixelRatio()
         renderer.setRenderTarget(blurTarget)
         renderer.render(blurQuad, camera)
-        renderer.setRenderTarget(null)
       }
+      renderer.setRenderTarget(null)
       renderer.render(quad, camera)
     },
     dispose() {
-      source.value?.dispose()
+      frame.dispose()
       blurTarget?.dispose()
       geometry.dispose()
       material.dispose()

@@ -230,6 +230,19 @@ test('enlarges the modeled extent and returns with Escape', async ({ page }) => 
   await expect(card).toBeHidden()
 })
 
+test('greys out the magnifier without room for a larger view', { tag: '@mobile' }, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openViewer(page)
+  await enableNebulae(page)
+  await selectObject(page, 'Orion Nebula', { showSpecs: true })
+  await page.locator('#nebula-toggle').click()
+  const magnifier = page.locator('#nebula-card').getByRole('button', { name: 'Larger view' })
+  await expect(magnifier).toBeVisible()
+  await expect(magnifier).toBeDisabled()
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(magnifier).toBeEnabled()
+})
+
 test('keeps the last Flame composite frame after rotation stops', { tag: '@mobile' }, async ({ page }) => {
   await openViewer(page)
   await enableNebulae(page)

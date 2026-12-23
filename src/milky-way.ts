@@ -461,6 +461,9 @@ const smoothLight = `
 
 const uniformNames = 'uniform float vivid, absorption, immersed, within; uniform bool visibleLight, farIR, radio, xray, gamma; uniform vec3 weights, shortColor, longColor;'
 
+/** Optical depth of a cloud picture's thickest dust, and the least that is drawn. */
+const THICKEST = '6.', THINNEST = '.004'
+
 function cloudLayer(shared: Record<string, { value: unknown }>) {
   const noise = acquireVolumeNoise()
   const pictures = new WebGLRenderTarget(PICTURE_SIZE * 4, PICTURE_SIZE * 2, {
@@ -565,27 +568,37 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
           gl_Position = vec4(2., 2., 2., 1.);
           return;
         }
-        mixPalette();
-        vec3 ray = normalize(place.xyz + offset - eye), through, clear;
-        vec3 all = lightAlong(ray, s, .001, 12, front, through, clear);
-        behind = max(all - front, 0.);
         vec4 gas = textureLod(armMap, place.xy / ${MAP_KPC}. + .5, 1.);
         // From above, stray clouds between the lanes would look like specks.
         lane = .7 * mix(.25, 1., smoothstep(.08, .36, gas.g));
-        // Wisps shine in the color of their surroundings. Dust scatters a little of the starlight around it.
-        shine = look.z < 0. ? clear * weights.z * mix(1., .85 * smoothstep(.5, 3.2, s), within) * mix(.12 + .88 * smoothstep(.4, 3., length(place.xy - SUN.xy)), 1., smoothstep(1., 6., length(eye - SUN))) * (.42 * gas.r * young + .13 * gas.a * ionized)
-          : clear * (gasGlow > 0. ? gasGlow * .4 * longColor : visibleLight ? mix(.15, .04, immersed) * (exp(-length(place.xy) / 4.5) * oldInner + .5 * gas.b * young) : vec3(0.));
         // An upright wisp covers more of the view than its foreshortened picture. Seen low over the disk from outside,
         // those piled up into a bright front that swept through the Galaxy as the camera tilted. Give each the light
         // of its lying picture instead, growing toward edge-on like the glow's column. Within the plane, as before.
         float rise = abs(view.z), cover = min(1., max(rise, .1) / (1.75 * look.y));
         float column = mix(max(1., min(1.6, .7 / sqrt(rise + .13)) / .81), 1., within);
         uprightLight = mix(cover, 1., within);
-        if (look.z < 0.) shine *= column;
         // The same for dust, or a wave of darker clouds swept through the disk as their pictures turned during a zoom.
         // Below the turn, where only the upright picture shows, it darkens again toward edge-on.
         lane *= column;
         uprightDust = mix(lane * mix(cover, 1., 1. - smoothstep(.1, .3, rise)), .55, within);
+        // Dust too thin for the fragment shader to draw anywhere, such as most of it around the Sun, need not be painted.
+        if (look.z > 0. && ${THICKEST} * look.z * shape.w * max(uprightDust, lying > 0. ? lane : 0.) < ${THINNEST}) {
+          gl_Position = vec4(2., 2., 2., 1.);
+          return;
+        }
+        mixPalette();
+        vec3 ray = normalize(place.xyz + offset - eye), through, clear;
+        vec3 all = lightAlong(ray, s, .001, 12, front, through, clear);
+        behind = max(all - front, 0.);
+        // Wisps shine in the color of their surroundings. Dust scatters a little of the starlight around it.
+        shine = look.z < 0. ? clear * weights.z * mix(1., .85 * smoothstep(.5, 3.2, s), within) * mix(.12 + .88 * smoothstep(.4, 3., length(place.xy - SUN.xy)), 1., smoothstep(1., 6., length(eye - SUN))) * (.42 * gas.r * young + .13 * gas.a * ionized)
+          : clear * (gasGlow > 0. ? gasGlow * .4 * longColor : visibleLight ? mix(.15, .04, immersed) * (exp(-length(place.xy) / 4.5) * oldInner + .5 * gas.b * young) : vec3(0.));
+        if (look.z < 0.) {
+          shine *= column;
+          // Nor do wisps too faint for the display, even many together.
+          float brightest = 3. * -look.z * shape.w * max(shine.r, max(shine.g, shine.b)) * max(uprightLight, lying);
+          if (brightest < .0005) gl_Position = vec4(2., 2., 2., 1.);
+        }
       }
     `,
     fragmentShader: `
@@ -619,8 +632,8 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
           gl_FragColor = vec4(shine * paint.g * 3. * -look.z * shape.w * mix(1., paint.b * 3., .5), 0.);
           return;
         }
-        float depth = paint.r * 6. * look.z * shape.w;
-        if (depth < .004) discard;
+        float depth = paint.r * ${THICKEST} * look.z * shape.w;
+        if (depth < ${THINNEST}) discard;
         vec3 block = exp(-(visibleLight ? vec3(.86, 1., 1.16) : vec3(1.)) * absorption * depth);
         float hidden = 1. - block.g;
         // One alpha dims all colors alike. Make up for what the dust lets through in red and takes in blue.
@@ -711,7 +724,7 @@ export function milkyWayAppearance(nucleus: Vector3): DiskAppearance {
   }
 }
 
-/** The Detailed Milky Way: a marched glow with its clouds, and single lights. */
+/** The Milky Way: a marched glow with its clouds, and single lights. */
 export function createMilkyWay(mode: StarColorMode, galaxies: readonly Star[]): MilkyWayModel {
   // +u points toward the Sun, +v toward l = 270°, +w toward Galactic north.
   const home = galaxies.find(({ id }) => id === 'milky-way')

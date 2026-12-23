@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest'
 import manifestRaw from './data/overlays/molecular-clouds/manifest.json?raw'
 import payloadRaw from './data/overlays/molecular-clouds/objects.json?raw'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor } from './astronomy'
-import { cloudExtent } from './cloud-extent'
-import { generateMolecularCloudPuffs, packMolecularCloudInstances } from './molecular-cloud-layer'
+import { cloudExtent, sampleCloud } from './cloud-extent'
 import { parseMolecularCloudOverlayManifest, parseMolecularCloudOverlayPayload } from './molecular-cloud-overlay-model'
 
 const manifest = parseMolecularCloudOverlayManifest(manifestRaw)
@@ -79,7 +78,7 @@ describe('molecular-cloud overlay data', () => {
     expect(whole.labels.map(({ name }) => name)).toEqual(['Chamaeleon I', 'Chamaeleon II', 'Chamaeleon III', 'Musca Cloud'])
     expect(whole.positions).toHaveLength(934)
     expect(whole.weights).toHaveLength(3 * whole.positions.length)
-    const puffs = generateMolecularCloudPuffs(parent, 0)
+    const puffs = sampleCloud(parent)
     expect(puffs.count).toBe(whole.positions.length)
     const indices = new Set<number>()
     const ridge = cloudExtent(byId('musca-cloud'), byId)!
@@ -107,7 +106,7 @@ describe('molecular-cloud overlay data', () => {
     expect(extent.positions.length).toBe(members.reduce((n, id) => n + byId(id).molecular_cloud!.sample_points_pc.length / 3, 0))
     for (const id of ['ldn-483', 'musca-cloud', 'eos-cloud']) {
       const model = cloudExtent(byId(id), byId)!
-      const puffs = generateMolecularCloudPuffs(byId(id), 0)
+      const puffs = sampleCloud(byId(id))
       expect(puffs.shapes[0]).toBeCloseTo(model.radius)
       expect(puffs.count * 3).toBe(model.weights.length)
     }
@@ -142,32 +141,11 @@ describe('molecular-cloud overlay data', () => {
 describe('molecular-cloud fog volumes', () => {
   it('maps Galactic source voxels into viewer world coordinates deterministically', () => {
     const cloud = byId('cahlon-cloud-22')
-    const first = generateMolecularCloudPuffs(cloud, 0)
-    const second = generateMolecularCloudPuffs(cloud, 0)
+    const first = sampleCloud(cloud)
+    const second = sampleCloud(cloud)
     expect(second.centers).toEqual(first.centers)
     expect(second.shapes).toEqual(first.shapes)
     const source = cloud.molecular_cloud!.sample_points_pc
     expect(Array.from(first.centers.slice(0, 3))).toEqual([source[0], source[2], -source[1]!])
-  })
-
-  it('packs visible clouds and deterministic LOD prefixes', () => {
-    const sources = clouds.slice(0, 2).map((cloud, index) => generateMolecularCloudPuffs(cloud, index))
-    const capacity = sources.reduce((sum, source) => sum + source.count, 0)
-    const target = {
-      centers: new Float32Array(capacity * 3),
-      shapes: new Float32Array(capacity * 4),
-      realBodyColors: new Float32Array(capacity * 3),
-      realRimColors: new Float32Array(capacity * 3),
-      vividBodyColors: new Float32Array(capacity * 3),
-      vividRimColors: new Float32Array(capacity * 3),
-      cloudIndices: new Float32Array(capacity),
-    }
-    const first = sources[0]!
-    expect(packMolecularCloudInstances(sources, [true, false], 1, target, [0.125])).toBe(Math.ceil(first.count / 8))
-    expect(target.shapes[0]! ** 2 * Math.ceil(first.count / 8)).toBeCloseTo(first.shapes[0]! ** 2 * first.count, 2)
-    expect(packMolecularCloudInstances(sources, [true, true], 1, target)).toBe(capacity)
-    expect(target.shapes[0]).toBe(first.shapes[0])
-    expect(packMolecularCloudInstances(sources, [false, true], 1, target)).toBe(sources[1]!.count)
-    expect(packMolecularCloudInstances(sources, [true, true], 0.4, target)).toBe(sources.reduce((sum, source) => sum + Math.ceil(source.count * 0.4), 0))
   })
 })

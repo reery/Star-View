@@ -39,12 +39,18 @@ export interface FrameDeadline {
   next: number
 }
 
+// Safari rounds frame times to whole milliseconds and they jitter, so on a 60 Hz display every few frames seemed to come too early for 60 fps.
+const EARLY_SHARE = 0.2
+const MOST_EARLY_MS = 4
+
+/** Whether a frame is due. One that comes a little early is drawn, and later deadlines count from it, so that they follow the display. */
 export function advanceFrameDeadline(now: number, next: number, fps: number): FrameDeadline {
   const interval = 1000 / fps
   if (!Number.isFinite(now) || !Number.isFinite(next) || next <= 0) {
     return { due: true, next: now + interval }
   }
-  if (now + 0.5 < next) return { due: false, next }
+  if (now < next - Math.min(EARLY_SHARE * interval, MOST_EARLY_MS)) return { due: false, next }
+  if (now < next) return { due: true, next: now + interval }
   const elapsedIntervals = Math.max(1, Math.floor((now - next) / interval) + 1)
   return { due: true, next: next + elapsedIntervals * interval }
 }

@@ -3,7 +3,6 @@ import { createGalaxyLayer, createLocalGalaxyLayers, generateLocalGalaxyPuffs, s
 import { createGalaxyDisk } from './galaxy-disk'
 import { createMilkyWay, milkyWayAppearance } from './milky-way'
 import { ARMS, armRadius, galactocentricToWorld } from './milky-way-arms'
-import { generateGalaxyPuffs } from './milky-way-basic'
 import { TARANTULA } from './large-magellanic-cloud'
 import nebulae from './data/overlays/nebulae/objects.json'
 import { distanceFade } from './milky-way-layer'
@@ -37,22 +36,6 @@ describe('Galaxy model', () => {
 
   it('continues Norma across the far side into the Outer arm', () => {
     expect(armRadius(arm('Norma'), -289)).toBeCloseTo(armRadius(arm('Outer'), 71), 1)
-  })
-
-  it('generates the same finite Basic puffs every time, within the Galactic disk', () => {
-    const first = generateGalaxyPuffs()
-    const second = generateGalaxyPuffs()
-    expect(second.emission.centers).toEqual(first.emission.centers)
-    expect(second.dust.shapes).toEqual(first.dust.shapes)
-    for (const puffs of [first.emission, first.dust]) {
-      expect(puffs.count).toBeGreaterThan(0)
-      expect(puffs.centers.every(Number.isFinite) && puffs.shapes.every(Number.isFinite)).toBe(true)
-      for (let index = 0; index < puffs.count; index++) {
-        const [x, y, z] = puffs.centers.subarray(index * 3, index * 3 + 3)
-        expect(Math.hypot(x! - 8150, z!)).toBeLessThan(20_000)
-        expect(Math.abs(y!)).toBeLessThan(3000)
-      }
-    }
   })
 })
 
@@ -149,9 +132,9 @@ describe('Nearby galaxies', () => {
       expect(positions.array).toBeInstanceOf(Int16Array)
       const camera = new PerspectiveCamera(35, 1.5, 1, 6e6)
       layer.setViewportHeight(720)
-      layer.setOpacity(0, .2, 0)
+      layer.setOpacity(0, 0)
       expect(glow.visible || clouds.visible).toBe(false)
-      layer.setOpacity(.5, 1, 0)
+      layer.setOpacity(.5, 0)
       for (const [i, { id }] of WAVELENGTH_BANDS.entries()) {
         camera.position.setFromSphericalCoords(7000, 1.4 + i * .05, i)
         camera.lookAt(0, 0, 0)
@@ -420,7 +403,7 @@ describe('Nearby galaxies', () => {
     const layer = createGalaxyLayer('real', [home, target], createMilkyWay('real', [home]))
     try {
       layer.setViewportHeight(900)
-      layer.setOpacity(1, 1, 0)
+      layer.setOpacity(1, 0)
       const center = galacticToWorld(target)
       const radius = target.galaxy!.model_radius_pc
       const camera = new PerspectiveCamera(44, 1.6, 1, 1e9)
@@ -455,7 +438,7 @@ describe('Nearby galaxies', () => {
     const layer = createGalaxyLayer('real', [home, ...crowd], createMilkyWay('real', [home]))
     try {
       layer.setViewportHeight(900)
-      layer.setOpacity(1, 1, 0)
+      layer.setOpacity(1, 0)
       const camera = new PerspectiveCamera(44, 1.6, 1, 1e9)
       const look = (target: Vector3, distance: number) => {
         camera.position.copy(target).add(new Vector3(0, distance * radius, 0))

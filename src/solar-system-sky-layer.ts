@@ -3,8 +3,8 @@ import moonMap from './assets/moons/moon-surface-map.jpg'
 import planetarySystems from './data/planetary-systems.json'
 import { displayMagnitude, haloGlowCanvas, type StarBrightness, type StarStyle } from './star-appearance'
 import { earthShadowRadii, MOON_RADIUS_KM, solarSystemSky } from './solar-system-sky'
-import { overlaps, type LabelRect } from './label-layout'
-import { projectWorldPointInto, starApparentDiameter, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
+import { overlaps, type LabelRect, type ViewportRect } from './label-layout'
+import { projectWorldPointInto, setHidden, starApparentDiameter, starHaloDiameter, starHaloEmphasis, starHaloOpacity } from './viewer-primitives'
 
 // Inside the nearest star but beyond the 0.01 pc near plane; the observer camera sits 1e-6 pc off the Sun,
 // which shifts these points by about 2″. The Moon sits in front, so it covers the planets it passes.
@@ -46,7 +46,7 @@ export interface SolarSystemSkyLayer {
    * Sizes the Moon's disc and places the names before any star's, beside each body and clear of the others;
    * call each drawn frame while visible. Returns the bodies and names, for star names to keep clear of.
    */
-  updateView(camera: PerspectiveCamera, viewProjection: Matrix4, viewport: DOMRect, renderHeight: number, pixelRatio: number): readonly LabelRect[]
+  updateView(camera: PerspectiveCamera, viewProjection: Matrix4, viewport: ViewportRect, renderHeight: number, pixelRatio: number): readonly LabelRect[]
   /** The body or name under a point in client pixels: a planet ID from the Solar System card, or moon. */
   pick(x: number, y: number, radius: number): string | null
   setVisible(visible: boolean): void
@@ -342,7 +342,7 @@ export function createSolarSystemSkyLayer(container: HTMLElement, starMaterial: 
       for (let index = bodies.length - 1; index >= 0; index--) {
         const body = bodies[index]!
         if (body.visible && body.width === 0) {
-          body.anchor.hidden = false
+          setHidden(body.anchor, false)
           body.width = body.text.offsetWidth
           body.height = body.text.offsetHeight
         }
@@ -352,7 +352,7 @@ export function createSolarSystemSkyLayer(container: HTMLElement, starMaterial: 
           .map((left) => ({ left, right: left + body.width, top, bottom: top + body.height }))
           .find((bounds) => bounds.left >= viewport.left && bounds.right <= viewport.right
             && !placed.some((other) => other !== body.dot && overlaps(bounds, other, 2))) ?? null
-        if (body.anchor.hidden !== !body.name) body.anchor.hidden = !body.name
+        setHidden(body.anchor, !body.name)
         if (!body.name) continue
         placed.push(body.name)
         body.anchor.style.transform = `translate(${body.x - viewport.left}px, ${body.y - viewport.top}px)`

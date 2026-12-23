@@ -708,15 +708,26 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .scene-legend, .visibility-observer { position: absolute; z-index: 2; bottom: calc(22px + var(--safe-bottom)); color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 9px; pointer-events: none; }
 .scene-wrap:has(.control-dock[data-motion-open]) .scene-legend,
 .visibility-observer.is-avoiding-motion { bottom: var(--motion-panel-clearance, 150px); }
-:is(.scene-legend, .visibility-observer).is-covered { visibility: hidden; }
+:is(.scene-legend:not([data-moved]), .visibility-observer).is-covered { visibility: hidden; }
 .scene-legend { left: calc(28px + var(--safe-left)); font-variant-numeric: tabular-nums; }
 .grid-legend { display: inline-flex; align-items: center; gap: 9px; }
 /* Sits above the grid legend wherever that moves; fixed columns keep its size, so updates do not re-layout labels. */
-.render-stats { display: grid; grid-template-columns: auto calc(11ch + 12px); gap: 2px 0; margin: 0 0 26px; padding: 6px 10px; background: var(--panel-glass); border: 1px solid var(--line); border-radius: var(--card-radius); }
+.render-stats { display: block; width: max-content; margin: 0 0 26px; background: var(--panel-glass); border: 1px solid var(--line); border-radius: var(--card-radius); }
+/* Dragged to a place of its own, it stays above the cards instead of hiding under them. */
+.render-stats[data-moved] { z-index: 5; }
+.render-stats-header { display: flex; align-items: center; justify-content: space-between; padding-left: 10px; color: var(--ink); background: var(--card-header-gradient); border-bottom: 1px solid var(--line); border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0; font-weight: 600; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.render-stats-header:active { cursor: grabbing; }
+/* A bare X: no box or glow, in Glass either. */
+.render-stats-header > #render-stats-close::after { content: none; }
+.render-stats-header > .panel-lock { width: 28px; height: 28px; flex-basis: 28px; }
+@media (hover: hover) and (pointer: fine) {
+  .render-stats-header > .panel-lock:hover:not(:disabled) { color: var(--accent-vibrant); background: none; }
+}
+.render-stats dl { display: grid; grid-template-columns: auto calc(11ch + 12px); gap: 2px 0; margin: 0; padding: 6px 10px; }
 .render-stats dd { margin: 0; padding-left: 12px; color: var(--ink); text-align: right; }
 /* No column gap, so the divider runs unbroken across label and value. */
 .render-stats .render-stats-group { margin-top: 3px; padding-top: 4px; border-top: var(--mass-metric-divider); }
-/* The tile ignores the pointer like the legend; only its help label takes hover and taps. */
+/* The tile ignores the pointer like the legend; only its header and help labels take hover and taps. */
 .render-stats .mass-metric-help { pointer-events: auto; }
 .render-stats .mass-metric-tooltip { width: 220px; max-width: none; }
 /* Sits above the grid legend like the render stats, which move to its right while both show. */
@@ -1788,8 +1799,6 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 #nebula-card.is-globe-enlarged { width: min(var(--globe-view-room, calc(var(--ui-width) - 402px)), max(380px, min(640px, calc(var(--ui-height) - var(--object-detail-top, 20px) - 200px)))); }
 #nebula-card.is-globe-enlarged .nebula-dimensions { display: none; }
 #nebula-card.is-globe-enlarged #nebula-bands { margin-top: 10px; }
-/* No magnifier where the view already fills the widest card there is room for, as on a phone. */
-@media (max-width: 480px), (min-width: 721px) and (max-width: 800px), (max-height: 500px) { #nebula-card .globe-magnify { display: none; } #nebula-hd { top: 4px; } }
 #nebula-scale { position: absolute; bottom: 14px; left: 16px; text-align: center; white-space: nowrap; font-size: 12px; color: #fff; text-shadow: 0 1px 3px #000; pointer-events: none; }
 #nebula-scale::after { content: ''; display: block; height: 5px; border: 1px solid; border-top: 0; }
 .nebula-dimensions { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 10px; padding: 12px 0; text-align: center; border-bottom: var(--mass-metric-divider); }

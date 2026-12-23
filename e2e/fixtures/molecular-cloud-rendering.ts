@@ -34,7 +34,7 @@ export interface CloudRenderOptions {
   samples: number
   mode: StarColorMode
   selected?: boolean
-  fraction?: number
+  powerSaving?: boolean
   blackSky?: boolean
   cloudOffsetPc?: number
   sourceBrightness?: number
@@ -89,6 +89,11 @@ Object.assign(window, {
     if (options.observerView) viewer.setObserverView(true, 'sun')
     const frames = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
     await frames()
+    // A worker fills the clouds' cells.
+    if (stars.some((star) => star.molecular_cloud)) {
+      while (viewerContainer.querySelector<HTMLElement>('.projected-labels')?.dataset.cloudGas !== 'ready') await frames()
+      await frames()
+    }
     // Simulated gas loads after the first frame that shows it.
     if (stars.some((star) => star.nebula)) {
       while (viewerContainer.querySelector<HTMLElement>('.projected-labels')?.dataset.nebulaGas !== 'ready') await frames()
@@ -114,7 +119,7 @@ Object.assign(window, {
       object, ...points[object.id]!, magnitude: object.apparent_mag ?? null,
     })), window.innerWidth, window.innerHeight, mode)
   },
-  renderCloud(options: CloudRenderOptions): number[] {
+  async renderCloud(options: CloudRenderOptions): Promise<number[]> {
     const scene = new Scene()
     scene.background = options.blackSky ? null : new Color('#808080')
     const cloud: Star = {
@@ -124,9 +129,11 @@ Object.assign(window, {
         sample_points_pc: Array.from({ length: options.samples * 3 }, (_, index) => index % 3 === 0 ? options.cloudOffsetPc ?? 0 : 0),
       },
     }
-    const layer = createMolecularCloudLayer([cloud], options.mode)
+    let filled = () => {}
+    const ready = new Promise<void>((resolve) => { filled = resolve })
+    const layer = createMolecularCloudLayer([cloud], options.mode, [], filled)
     layer.setViewportHeight(128)
-    layer.setLevelOfDetail(options.fraction ?? 1)
+    layer.setPowerSaving(options.powerSaving ?? false)
     layer.setVisible([options.samples > 0])
     layer.setSelected(options.selected ? cloud.id : null)
     scene.add(layer.root)
@@ -143,6 +150,7 @@ Object.assign(window, {
       source.renderOrder = options.source === 'halo' ? 3 : options.source === 'nebula' ? 2.5 : 2
       scene.add(source)
     }
+    await ready
     layer.render(renderer, scene, camera)
     const pixels = new Uint8Array(4)
     const gl = renderer.getContext()
