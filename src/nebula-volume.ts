@@ -54,6 +54,7 @@ const gasFile = (id: string, hd: boolean) => hd ? hdFiles[`${hdPath(id)}.json`]!
 export const hasNebulaVolume = (id: string) => `${path(id)}.json` in files
 
 const SN_1987A_ID = 'sn-1987a'
+const CRAB_ID = 'crab-nebula'
 
 // The opening view, as seen from the Sun, fits the nebula: its radius, and its center's offsets toward north and increasing longitude (arcmin).
 const frames: Record<string, readonly [number, number, number]> = {
@@ -127,6 +128,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'ant-nebula': [0.8, 0, 0],
   'ngc-2392': [0.42, 0, 0],
   'cassiopeia-a': [2.1, 0.6, 0.35],
+  [CRAB_ID]: [3.1, 0, 0],
   'ngc-1333': [8, 3.6, -1.9],
   'ngc-2023': [4.6, 0, -0.2],
   'ngc-2071': [6, 0.1, 0.2],
@@ -709,7 +711,18 @@ const remnantMaps: Record<string, readonly [WavelengthBandId, string]> = {
   w44: ['radio', 'the THOR radio map at 1.4 GHz'], w50: ['radio', 'the LOFAR radio map at 144 MHz'], '3c-58': ['radio', 'the LOFAR radio map at 144 MHz'],
 }
 
+/** Its pulsar's fast particles light the Crab, not a blast wave. */
+const crabNotes: Partial<Record<WavelengthBandId, string>> = {
+  'x-ray': 'Fast particles near the pulsar. How they spread is estimated.',
+  ultraviolet: 'Mostly the glow of fast electrons. Estimated from the visible nebula.',
+  visible: 'Filaments measured in 3D around the blue glow of fast electrons. The finest threads are simulated. Colors are illustrative.',
+  'near-infrared': 'The glow of fast electrons, with gas and dust in the filaments. Estimated from the visible nebula.',
+  'far-infrared': 'Warm dust in the filaments. Estimated from the gas.',
+  radio: 'Fast electrons spiraling in magnetic fields. Estimated from the visible nebula.',
+}
+
 function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
+  if (star.id === CRAB_ID) return crabNotes[band]
   const [mapped, map] = remnantMaps[star.id] ?? []
   const pulsarWind = star.id === '3c-58'
   if (star.id === 'cassiopeia-a' && band === 'visible') return 'Simulated knots and sheets of the exploded star. Where they shine follows a Hubble image; their colors are illustrative.'
@@ -789,6 +802,8 @@ const BANDS: Partial<Record<WavelengthBandId, readonly [number, number, number]>
 }
 /** A blast wave heats its own shell. */
 const REMNANT_BANDS: typeof BANDS = { ...BANDS, 'x-ray': [0.8, 0, 1] }
+/** Only the core of the Crab shines at the highest energies. */
+const CRAB_BANDS: typeof BANDS = { ...BANDS, gamma: [0, 0, 3], 'x-ray': [0, 0, 3] }
 /** The Homunculus reflects X-rays; its radio light comes from ionized gas near the stars (Duncan & White 2003). */
 const HOMUNCULUS_BANDS: typeof BANDS = { ...BANDS, 'x-ray': [0.4, 0, 0], radio: [0, 0, 1] }
 
@@ -1030,6 +1045,7 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
   const hotShell = remnantMaps[star.id]?.[0] === 'x-ray' || star.id === SN_1987A_ID
   const core = star.type === 'planetary_nebula' && !(star.id in xrayDark) ? new Vector4(0, 0, 0, 0)
     : star.id === HOMUNCULUS_ID ? new Vector4(0, 0, 0, 0.2)
+    : star.id === CRAB_ID ? new Vector4(0, 0, 0, 0.22 * radius / axis)
     : kind === 'wind-shell' && star.id !== M1_67_ID ? new Vector4(0, 0, 0, 0.45 * Math.min(...axes) / axis)
       : hasCluster(star) || (star.type === 'supernova_remnant' && !hotShell) ? new Vector4(0, north / axis, -east / axis, (hasCluster(star) ? 0.4 : 0.6) * radius / axis) : new Vector4(0, 1e3, 0, 1)
   const packed = gas.focus && packing(gas, gas.focus)
@@ -1155,7 +1171,7 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
     },
     /** `telescope` colors a band as its telescope's images do; the default follows the app's setting. */
     setBand(view: WavelengthBandId | 'composite', telescope?: boolean) {
-      setVolumeBand(colors, star.type === 'supernova_remnant' ? REMNANT_BANDS : star.id === HOMUNCULUS_ID ? HOMUNCULUS_BANDS : BANDS, view, telescope)
+      setVolumeBand(colors, star.id === CRAB_ID ? CRAB_BANDS : star.type === 'supernova_remnant' ? REMNANT_BANDS : star.id === HOMUNCULUS_ID ? HOMUNCULUS_BANDS : BANDS, view, telescope)
       opaqueness = MOLECULAR_CLOUD_BANDS[view === 'composite' ? 'visible' : view].absorption
       absorption.value = opaqueness * fade
     },

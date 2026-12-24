@@ -8,7 +8,7 @@ import objectLinks from './data/object-links.json'
 import compactInfo from './data/compact-object-info.json'
 import { equatorialToGalacticPc, type Star } from './catalog-model'
 import { galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor } from './astronomy'
-import { decodeNebulaMask, parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-overlay-model'
+import { parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-overlay-model'
 import { detailPuffCount, nebulaBasis, packNebulaInstances, puffSource, seededRandom } from './nebula-layer'
 import { createNebulaLayer, generateNebulaPuffs, nebulaExposure, nebulaPuffSource } from './nebula-map'
 import far from './data/nebula-far/far.json'
@@ -187,7 +187,7 @@ describe('simulated nebulae', () => {
     const files = import.meta.glob<{ field_arcmin: number; gas: { size: number; half: number; north: number; east: number; box: [number, number][] } }>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
     // Every nebula has a place in the distant view.
     expect(far.ids).toEqual(Object.keys(files).map((file) => file.slice(file.lastIndexOf('/') + 1, -5)).sort())
-    expect(Object.keys(files)).toHaveLength(152)
+    expect(Object.keys(files)).toHaveLength(153)
     for (const [path, { gas, field_arcmin }] of Object.entries(files)) {
       const id = path.split('/').at(-1)!.replace('.json', '')
       const star = byId(id)
@@ -243,8 +243,8 @@ describe('nebula puff volumes', () => {
     const random = seededRandom(7)
     const again = seededRandom(7)
     expect(Array.from({ length: 5 }, random)).toEqual(Array.from({ length: 5 }, again))
-    const first = generateNebulaPuffs(byId('crab-nebula'), sun)
-    const second = generateNebulaPuffs(byId('crab-nebula'), sun)
+    const first = generateNebulaPuffs(byId('monogem-ring'), sun)
+    const second = generateNebulaPuffs(byId('monogem-ring'), sun)
     expect(second.centers).toEqual(first.centers)
     expect(second.shapes).toEqual(first.shapes)
   })
@@ -349,18 +349,6 @@ describe('nebula puff volumes', () => {
     expect(puffs.shapes[0]! / major).toBeLessThan(0.5 * shell.shapes[0]! / planetary.nebula!.shape.semi_axes_pc[1])
   })
 
-  it('draws the Crab Nebula in X-rays as its compact pulsar wind nebula core', () => {
-    const crab = byId('crab-nebula')
-    const [depth, major, minor] = crab.nebula!.shape.semi_axes_pc
-    const xRays = localOffsets(crab, (near) => generateNebulaPuffs(near, sun, undefined, 'x-ray'))
-    expect(xRays).toHaveLength(crab.nebula!.puff_count)
-    for (const [d, u, v] of xRays) {
-      expect(Math.hypot(d! / depth, u! / major, v! / minor)).toBeLessThanOrEqual(0.4 + 1e-6)
-    }
-    // Bands without a shape of their own keep the visible-light model.
-    expect(generateNebulaPuffs(crab, sun, 64, 'ultraviolet').centers).toEqual(generateNebulaPuffs(crab, sun, 64).centers)
-  })
-
   it('samples the planetary nebula as a hollow shell', () => {
     const shell = byId('sh-2-216')
     expect(shell.nebula!.shape.kind).toBe('shell')
@@ -372,24 +360,7 @@ describe('nebula puff volumes', () => {
     }
   })
 
-  it('places measured Crab filaments inside a smooth synchrotron body', () => {
-    const crab = byId('crab-nebula')
-    const { semi_axes_pc: [depth, major, minor], points } = crab.nebula!.shape
-    const measured = decodeNebulaMask(points!).length / 4
-    const puffs = generateNebulaPuffs(crab, sun)
-    const local = localOffsets(crab, (near) => generateNebulaPuffs(near, sun))
-    expect(puffs.count).toBe(crab.nebula!.puff_count)
-    const body: number[] = []
-    for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = local[index]!
-      expect(Math.abs(d!)).toBeLessThanOrEqual(depth + 1e-6)
-      expect(Math.abs(u!)).toBeLessThanOrEqual(major + 1e-6)
-      expect(Math.abs(v!)).toBeLessThanOrEqual(minor + 1e-6)
-      if (puffs.shapes[index * 4]! > 2 * points!.radius_pc) body.push(index)
-    }
-    expect(body).toHaveLength(puffs.count - measured)
-    // Body puffs are spread through the order, so a level-of-detail prefix keeps the glow.
-    expect(body.filter((index) => index < puffs.count / 2).length).toBeCloseTo(body.length / 2, -1)
+  it('checks the measured points of the Crab Nebula', () => {
     const withPoints = (change: (shape: Record<string, any>) => void) => {
       const payload = JSON.parse(payloadRaw)
       change(payload.objects.find((object: Record<string, any>) => object.id === 'crab-nebula').nebula.shape)
@@ -456,7 +427,7 @@ describe('nebula puff volumes', () => {
   })
 
   it('generates any prefix of a nebula identically', () => {
-    for (const id of ['crab-nebula', 'monogem-ring', 'hoinga']) {
+    for (const id of ['g1-9p0-3', 'monogem-ring', 'hoinga']) {
       const full = generateNebulaPuffs(byId(id), sun)
       const prefix = generateNebulaPuffs(byId(id), sun, 16)
       expect(prefix.count, id).toBe(16)
@@ -467,7 +438,7 @@ describe('nebula puff volumes', () => {
   })
 
   it('thins nebulae only while their widened puffs stay below the minimum kernel', () => {
-    const source = { ...puffSource(generateNebulaPuffs(byId('crab-nebula'), sun)), extent: { center: sun, semiAxes: [1.8, 1.5] as const } }
+    const source = { ...puffSource(generateNebulaPuffs(byId('monogem-ring'), sun)), extent: { center: sun, semiAxes: [1.8, 1.5] as const } }
     // A few pixels across: the coarsest prefix; large on screen: every puff.
     expect(detailPuffCount(source, 0.05, 0.1)).toBe(16)
     expect(detailPuffCount(source, 0.05, 100)).toBe(source.count)

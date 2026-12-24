@@ -13,6 +13,7 @@ scripts/author-nebula-traces.py first: it writes <id>.trace.png and <id>.warm.pn
 Every run ends by packing: it notes the box that holds each nebula's gas, and gathers all nebulae in one coarse volume for the distant view.
 """
 import argparse
+import importlib.util
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -47,7 +48,8 @@ OXYGEN, HYDROGEN, SULFUR = (0.10, 1.0, 1.9), (1.9, 1.05, 0.18), (2.3, 0.22, 0.45
 # of the glow beyond which loose dust is left out. swept: below 1, structure is drawn out away from the first star. flare: how much brighter
 # gas glows beside the first star, and the distance where that halves. contrast: of the clumps. dull: how little cold dust
 # glows on its skin. steps: samples along a ray,
-# fewer for soft gas. thin: share of the usual dust. round: fades toward a sphere, for gas
+# fewer for soft gas. cage: of measured filaments: strength of the measured points, how far they join along their filament and how much of the haze around them is
+# left out, strength of the simulated threads, their clumps, the oxygen around them and the glow inside. thin: share of the usual dust. round: fades toward a sphere, for gas
 # that fills the volume; the radius of the opening view in src/nebula-volume.ts. top: percentile of the strongest light kept, higher for a small bright core; densest: the same for the dust, for a few small dark clouds. streaks: a direction (north, longitude) along which structure is drawn out to a
 # multiple of 1 / the third number. warp: how far layers bend in depth. calm: radii inside and outside
 # which the gas is smoother, and how much of its structure remains there. rings: radius, width, height, tilt from the line of sight, side it leans to
@@ -641,6 +643,10 @@ NEBULAE = {
     # Not a blast wave: a cloud of fast particles that its pulsar blows, full of looped filaments (Slane et al. 2004). It follows the LOFAR map; all depths are estimated.
     "3c-58": {"field": 14, "size": 240, "center": [0.4, 0], "half": 6.3, "seed": 31, "raise": 10, "detail": 70, "fine": 1.5, "sheet": 1.1, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[0.7, 1.0, 1.75], [1.8, 0.95, 0.9]],
               "shocks": [[0.4, 0, 0, 2.1], [0.9, 2.4, 0, 1.55], [0.1, -2.4, 0, 1.6], [1.3, 3.9, 0, 0.95], [0, -3.9, 0, 0.9]], "layers": [[1.0, 0.1], [0.82, 0.14], [0.62, 0.18], [0.4, 0.2]]},
+    # A cage of filaments around the glow of the fast particles that its pulsar blows. All 416573 points of the 3D map by Martin et al. (2021) place the
+    # filaments; only their finest threads, the oxygen around them and the texture of the glow are simulated. The glow fills the cage and follows a photograph.
+    "crab-nebula": {"field": 9, "center": [0, 0], "half": 3.7, "seed": 21, "raise": 4, "detail": 24, "fine": 1.4, "plain": True, "top": 99.98, "thin": 1,
+                    "colors": [[0.42, 0.78, 1.5], [2.1, 0.95, 0.3], [2.2, 0.4, 0.26], [0.3, 1.05, 0.95]], "cage": {"flux": 1.05, "join": 1, "thin": 0.3, "threads": 8, "clumps": 0.55, "sheath": 0.4, "glow": 0.65}},
     # A shell that has reached the wall of the hollow its star had blown, first in the southwest, where it shines brightest (Broersen et al. 2014). It follows the eROSITA
     # map; all depths are estimated.
     "rcw-86": {"field": 64, "center": [2, -1], "half": 29, "seed": 14, "raise": 12, "detail": 76, "fine": 1.4, "sheet": 0.75, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.6, 1.0, 1.75], [2.1, 0.75, 0.55]],
@@ -926,6 +932,7 @@ NEBULAE = {
 # volume, whose random structure stays, so that it is the same cloud; finer waves join it. wisps: strength of small clumps that
 # only these cells can hold. quality: of the picture of the light, where the faint outskirts would lose their colors.
 HD = {
+    "crab-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "orion-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "carina-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.6},
     "eagle-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45, "top": 99.9, "quality": 86},
@@ -991,7 +998,7 @@ def widths(settings):
 
 
 def simulate(settings):
-    """Emission in red, green and blue, and dust, by depth, north and west; optical depths are per half width."""
+    """Emission in red, green and blue, and dust, by depth, north and west, how both fade, and light of measured shape; optical depths are per half width."""
     n, half = settings.get("size", SIZE), settings["half"]
     random = np.random.default_rng(settings["seed"])
     finer = np.random.default_rng(settings["seed"] + 1)
@@ -1115,6 +1122,74 @@ def simulate(settings):
         north, east, share = settings["streaks"]
         along = (y * north - z * east) * (share - 1)
         turbulence = sample(turbulence, *((part / half + 1) * n / 2 - 0.5 for part in np.broadcast_arrays(x, y + along * north, z - along * east)))
+    if "cage" in settings:
+        cage, (flux, *offsets) = settings["cage"], settings["points"]
+        at = [(offset / half + 1) * n / 2 - 0.5 for offset in (offsets[0] - inward, offsets[1] - middle[0], middle[1] - offsets[2])]
+        # Rare extreme fluxes are what stars left behind.
+        flux = np.minimum(flux, np.percentile(flux, 99)) / np.median(flux)
+        met = np.zeros((n, n, n), np.float32)
+        corners = [np.floor(place).astype(int) for place in at]
+        for corner in np.ndindex(2, 2, 2):
+            cells = [cell + bit for cell, bit in zip(corners, corner)]
+            share = np.prod([place - cell if bit else 1 - place + cell for place, cell, bit in zip(at, corners, corner)], axis=0)
+            np.add.at(met, tuple(cells), (flux * share).astype(np.float32))
+        # As dense for any size of the cells.
+        spectrum = np.fft.rfftn(met) * (n / SIZE) ** 3
+        spread = lambda sigma: np.maximum(np.fft.irfftn(spectrum * np.exp(-2 * (np.pi * sigma / n * wave) ** 2), s=met.shape, axes=(0, 1, 2)), 0).astype(np.float32)
+        measured, around, wide = spread(0.7), spread(n / 70), spread(n / 34)
+        # The map's points lie apart in faint filaments. Smoothed along each filament, they join into threads instead of beads.
+        slopes = np.gradient(spread(n / 200))
+        tensor = {(i, j): np.fft.irfftn(np.fft.rfftn(slopes[i] * slopes[j]) * np.exp(-2 * (np.pi / 130 * wave) ** 2), s=met.shape, axes=(0, 1, 2)) for i in range(3) for j in range(i, 3)}
+        held = np.nonzero(around > 0.01 * around.max())
+        # In blocks, which sample() shares out between threads. The last repeats a few cells.
+        held = [np.resize(cells, (-(-len(cells) // 65536), 65536)) for cells in held]
+        tensor = {pair: part[tuple(held)] for pair, part in tensor.items()}
+        # Along a filament the light changes least: the direction that is left after the others have worn off.
+        trace, run = tensor[0, 0] + tensor[1, 1] + tensor[2, 2] + 1e-20, [np.full(held[0].shape, value, np.float32) for value in (0.61, 0.53, 0.59)]
+        for _ in range(16):
+            run = [run[i] - sum(tensor[min(i, j), max(i, j)] * run[j] for j in range(3)) / trace for i in range(3)]
+            length = np.sqrt(sum(part * part for part in run)) + 1e-20
+            run = [part / length for part in run]
+        joined, steps = 0, np.arange(-2.5, 2.6) * n / 100 * cage["join"] / 2.5
+        weights = np.exp(-(steps / steps[-1]) ** 2 * 1.5)
+        for step, weight in zip(steps, weights / weights.sum()):
+            joined = joined + weight * sample(measured, *(np.clip(cell + step * part, 0, n - 1.001).astype(np.float32) for cell, part in zip(held, run)))
+        measured = np.zeros_like(measured)
+        # Without the haze between them the threads are thinner.
+        measured[tuple(held)] = np.maximum(joined - cage["thin"] * around[tuple(held)], 0)
+        # A web of finer threads than the map resolves, as dense as the map's filaments, joins them.
+        usual = np.percentile(around, 99)
+        web = 0
+        for low, high, width in ((4, 22, 0.16), (9, 50, 0.2)):
+            first, second = (stirred(field(3.7, low, high)) for _ in range(2))
+            web = web + np.exp(-(first ** 2 + second ** 2) / width ** 2) + 0.12 * np.exp(-(first / (0.6 * width)) ** 2)
+        # Lone points at the rim would be blobs.
+        measured = measured * around / (around + 0.25 * usual)
+        filament = (cage["flux"] * measured + cage["threads"] * usual * (spread(n / 50) / usual) ** 0.7 * web) * np.exp(cage["clumps"] * turbulence)
+        # The cage's reach in every direction bounds the glow.
+        away = np.sqrt(x * x + y * y + z * z)
+        reach = sum(offset ** 2 for offset in offsets) ** 0.5
+        polar = 24
+        way = lambda a, b, c, far: (np.arccos(np.clip(a / np.maximum(far, 1e-6), -1, 1)) / np.pi * polar - 0.5, np.arctan2(c, b) % (2 * np.pi) / np.pi * polar - 0.5)
+        rows, columns = np.mgrid[:polar, :2 * polar]
+        lean, turn = (rows + 0.5) / polar * np.pi, (columns + 0.5) / polar * np.pi
+        directions = np.stack([np.cos(lean), np.sin(lean) * np.cos(turn), np.sin(lean) * np.sin(turn)], axis=-1).reshape(-1, 3)
+        toward = np.stack([offsets[0], offsets[1], -offsets[2]]) / reach
+        shape = np.empty(len(directions))
+        order = np.argsort(reach)
+        for i, direction in enumerate(directions):
+            weight = np.cumsum((flux * np.exp((direction @ toward - 1) / 0.05))[order])
+            shape[i] = reach[order][np.searchsorted(weight, 0.62 * weight[-1])]
+        lean, turn = way(x, np.broadcast_to(y, away.shape), np.broadcast_to(z, away.shape), away)
+        bound = sample(shape.reshape(polar, 2 * polar, 1).astype(np.float32), np.clip(lean, 0, polar - 1.001), turn, np.zeros((1, 1, 1), np.float32))
+        inside = away / bound * (1 + 0.1 * np.tanh(broad) + 0.05 * turbulence)
+        body = (1 - smoothstep(0.55, 1.25, inside)) * (0.25 + np.exp(-(inside / 0.6) ** 2)) * np.exp(0.35 * turbulence + 0.3 * broad)
+        blue, gold, red, teal = (np.array(color, np.float32) for color in settings["colors"])
+        warm = smoothstep(-1.6, 1.6, field(3.4, 2, 30) + 1.2 * (away / bound - 1))[..., None]
+        sheath = np.maximum(wide - 0.4 * around, 0) * smoothstep(0.5, 1.1, inside) * np.exp(0.8 * turbulence)
+        kept = filament[..., None] * (gold * (1 - warm) + red * warm) + (cage["sheath"] * sheath)[..., None] * teal
+        fade = 1 - smoothstep(0.9, 1.0, away / half)
+        return (body[..., None] * blue).astype(np.float32), (settings["thin"] * filament * fade).astype(np.float32), fade, kept.astype(np.float32)
     if "shocks" in settings:
         hydrogen, oxygen = 0, 0
         for scale, deep in settings["layers"]:
@@ -1132,7 +1207,7 @@ def simulate(settings):
             oxygen = oxygen + smoothstep(-0.7, 0.8, -0.6 * patches + 0.7 * field(3.2, 2, 10)) * bright * np.exp(-((away - 2 * thin) / thin) ** 2)
         edge = 1 - smoothstep(0.88, 1.0, np.sqrt(x * x + y * y + z * z) / half)
         light = sum(line[..., None] * np.array(color, np.float32) for line, color in zip((oxygen, hydrogen), settings["colors"]))
-        return light.astype(np.float32), (settings["thin"] * hydrogen * edge).astype(np.float32), edge
+        return light.astype(np.float32), (settings["thin"] * hydrogen * edge).astype(np.float32), edge, 0
     shell, hollow, outline, firm = 0, 1, 0, 0
     veil = settings.get("veil", 0.02)
     for north, east, inner, outer, opening, *depth in settings["bubbles"]:
@@ -1342,7 +1417,7 @@ def simulate(settings):
         share = np.clip(near / 1.5, 0, 1)[..., None]
         light = (density * near)[..., None] * (blue * (1 - share) + white * share)
         edge = 1 - smoothstep(0.8, 1.0, np.sqrt(x * x + y * y + z * z) / half * (1 + 0.05 * np.tanh(turbulence)))
-        return light.astype(np.float32), (0.8 * settings.get("thin", 1) * density * edge).astype(np.float32), np.broadcast_to(edge * (0.03 + 0.97 * outline), density.shape)
+        return light.astype(np.float32), (0.8 * settings.get("thin", 1) * density * edge).astype(np.float32), np.broadcast_to(edge * (0.03 + 0.97 * outline), density.shape), 0
 
     # Light that the gas has used up on the way out from its stars in every direction.
     polar, around, outward = n, 2 * n, n // 2 + n // 4
@@ -1403,7 +1478,7 @@ def simulate(settings):
         edge = edge * (1 - smoothstep(0.8, 1.02, widened / half * (1 + 0.05 * np.tanh(turbulence))))
     dust = (settings.get("thin", 1) * (density * (2.6 - 2.1 * ionized) + 42 * cold + 15 * sheets + settings.get("solid", 0) * pillars) * edge).astype(np.float32)
     fade = edge * (0.03 + 0.97 * outline)
-    return light, dust, np.broadcast_to(fade, distance.shape)
+    return light, dust, np.broadcast_to(fade, distance.shape), 0
 
 
 def crop(path, settings):
@@ -1429,16 +1504,31 @@ def slices(volume):
     return tiles.reshape(rows * size, COLUMNS * size, -1)
 
 
+def measured_points(directory, name):
+    """Flux, depth, north and longitude (arcmin) of the points of a 3D map, whose files scripts/author-nebulae.py names."""
+    spec = importlib.util.spec_from_file_location("nebulae", Path(__file__).with_name("author-nebulae.py"))
+    nebulae = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(nebulae)
+    entry = next(entry for entry in json.loads(nebulae.ADDITIONS.read_text())["objects"] if entry["id"] == name)
+    flux, *offsets = nebulae.measured_points(directory, entry)
+    return flux, *(offset / nebulae.adopted_distance(entry)[0] * 10800 / np.pi for offset in offsets)
+
+
 def steered(directory, name):
     """The simulated light and dust, with the broad light and color seen from the Sun scaled to the photograph's."""
     settings = NEBULAE[name]
-    light, dust, fade = simulate(settings)
+    if "cage" in settings:
+        settings = {**settings, "points": measured_points(directory, name)}
+    light, dust, fade, kept = simulate(settings)
     size = settings.get("size", SIZE)
     if settings.get("measured"):
         # No photograph with free terms: its measured shape stands for itself.
         return light * fade[..., None], dust
     step = widths(settings)
     wanted = photographed(directory, name)
+    if "cage" in settings:
+        # Only the glow follows the photograph, by the blue light that the filaments hardly add to.
+        wanted = settings["cage"]["glow"] * np.repeat(wanted[..., 2:], 3, axis=2)
     clear = np.exp(-np.cumsum(dust * step, axis=0)[..., None] * DUST_COLOR)
     gathered = lambda: even((light * clear * step[..., None]).sum(axis=0), settings)
     for sigma in (size / 14, size / 24, size / settings.get("detail", 24)):
@@ -1448,7 +1538,7 @@ def steered(directory, name):
         ratio = (blur(wanted, sigma) + 0.01) / (blur(seen, sigma) + 0.01)
         # Gas is dimmed freely but hardly raised, or faint outskirts would light up into a disk as round as the photograph's fade.
         light *= packed(np.clip(ratio, 0.05, settings["raise"]), settings)[None].astype(np.float32)
-    light *= fade[..., None]
+    light = (light + kept) * fade[..., None]
     if "bare" in settings:
         # Loose dust beyond the glow would show as dark flecks against the Milky Way.
         dust = dust * packed(0.06 + 0.94 * smoothstep(settings["bare"] / 8, settings["bare"], blur(wanted.max(axis=-1, keepdims=True), size / 40)), settings)[None, ..., 0].astype(np.float32)

@@ -207,6 +207,10 @@ ESO["heic9910a"] = {"ra": 112.2953, "dec": 20.912, "width": 1.254, "credit": "NA
                   "fit": [[2686.012854, -548.633088, 0.500563], [562.66029, 2682.864839, 0.506261]],
                   "url": "https://cdn.esahubble.org/archives/images/large/heic9910a.jpg", "page": "https://esahubble.org/images/heic9910a/",
                   "sha256": "d801ee0d77bf259342e69ce1183ae4be601e537129d940c87eb1de15af2e655c"}
+ESO["heic0515a"] = {"ra": 83.633, "dec": 22.0145, "width": 6.407, "credit": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+                  "fit": [[-536.82892, 0.600019, 0.522151], [-0.764454, -536.239372, 0.506675]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic0515a.jpg", "page": "https://esahubble.org/images/heic0515a/",
+                  "sha256": "43b4ea82bbb50686697634e7cc212e06b0f501d26a9ce2ec5619504840ea4345"}
 ESO["heic0609a"] = {"ra": 350.8588, "dec": 58.8149, "width": 8.544, "credit": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Robert A. Fesen (Dartmouth College, USA) and James Long (ESA/Hubble)",
                   "fit": [[-402.334759, -3.363939, 0.499359], [3.319328, -402.391516, 0.359609]],
                   "url": "https://cdn.esahubble.org/archives/images/large/heic0609a.jpg", "page": "https://esahubble.org/images/heic0609a/",
@@ -470,6 +474,7 @@ NEBULAE = {
     "ant-nebula": {"field": 2.2, "warm": "light", "image": "heic0101a", "photo_black": 45, "gain": 1.3, "filaments": True,
                    "stars": [[244.3119, -51.9984, 0.13], [244.2945, -52.0008, 0.09], [244.2851, -51.9962, 0.09], [244.3094, -51.9821, 0.05], [244.3170, -51.9781, 0.07], [244.2956, -51.9742, 0.05], [244.2903, -51.9768, 0.05], [244.2963, -51.9795, 0.06]]},
     "ngc-2392": {"field": 1.3, "warm": "light", "image": "heic9910a", "photo_black": 8, "filaments": True, "stars": []},
+    "crab-nebula": {"field": 9, "image": "heic0515a", "pixels": 512, "photo_black": 10, "filaments": True, "warm": "light", "stars": []},
     "cassiopeia-a": {"field": 8.4, "image": "heic0609a", "photo_black": 78, "power": 0.75, "gain": 2.6, "filaments": True, "around_only": [[0, 0], 2.6, 3.6], "warm_black": 40,
                      "stars": [[350.7940, 58.8126, 0.35], [350.8478, 58.7543, 0.3], [350.8455, 58.7803, 0.25], [350.8244, 58.8485, 0.2], [350.8411, 58.7636, 0.25], [350.7668, 58.7849, 0.2], [350.8160, 58.8152, 0.22], [350.8433, 58.8065, 0.25], [350.8365, 58.7698, 0.15], [350.8841, 58.8122, 0.12], [350.9079, 58.8087, 0.12], [350.8802, 58.7770, 0.12], [350.9106, 58.8461, 0.12], [350.9008, 58.8172, 0.1], [350.8919, 58.7807, 0.1]]},
     "ngc-1333": {"field": 36, "image": "noao0706b", "photo_black": 35, "gain": 1.3, "filaments": True, "surroundings": True, "around_only": [[4, -1.5], 6, 12],

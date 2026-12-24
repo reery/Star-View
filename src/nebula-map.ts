@@ -68,9 +68,6 @@ function paletteColor(palette: readonly string[], t: number, target: Color, scra
 
 type Sample = { d: number; u: number; v: number; t: number; size: number; alpha: number }
 
-// Whether puff `index` falls in the interleaved share, spread evenly so every prefix keeps it.
-const inShare = (index: number, share: number) => Math.floor((index + 1) * share) > Math.floor(index * share)
-
 /**
  * Whether a ray from the camera (unit direction) crosses the gas that a mask outlines: a lit pixel on the surface
  * of a shell or within the depth of a filled nebula. Its glow then picks a ring like Barnard's Loop, not only its center.
@@ -192,46 +189,6 @@ function filamentSampler(details: NebulaDetails, random: () => number): () => Sa
   }
 }
 
-// Measured 3D emission: thin puffs at reconstructed positions (palette t ≤ 1/3, brighter toward
-// the first stop), interleaved with a smooth body of wide, faint puffs (t ≥ 2/3) so every prefix
-// keeps both. Sizes are in pc.
-const POINT_ALPHA = 6
-const BODY_OVERLAP = 8
-const BODY_ALPHA = 0.9
-const BODY_EXTENT = 0.85
-
-function pointSampler(details: NebulaDetails, random: () => number): () => Sample {
-  const { semi_axes_pc: [depth, major, minor], points } = details.shape
-  const values = decodeNebulaMask(points!)
-  const measured = values.length / 4
-  const bodyShare = (details.puff_count - measured) / details.puff_count
-  const bodyRadius = Math.sqrt(BODY_OVERLAP * major * minor / Math.max(1, details.puff_count - measured))
-  const offset = (byte: number) => byte / 127.5 - 1
-  let index = 0
-  let next = 0
-  return () => {
-    if (inShare(index++, bodyShare) || next >= measured) {
-      for (;;) {
-        const d = random() * 2 - 1
-        const u = random() * 2 - 1
-        const v = random() * 2 - 1
-        const radius = Math.hypot(d, u, v)
-        if (radius > 1) continue
-        return {
-          d: d * depth * BODY_EXTENT, u: u * major * BODY_EXTENT, v: v * minor * BODY_EXTENT,
-          t: 2 / 3 + radius / 3, size: bodyRadius, alpha: BODY_ALPHA * (1 - radius * radius),
-        }
-      }
-    }
-    const at = 4 * next++
-    const brightness = values[at + 3]! / 255
-    return {
-      d: offset(values[at]!) * depth, u: offset(values[at + 1]!) * major, v: offset(values[at + 2]!) * minor,
-      t: (1 - brightness) / 3, size: points!.radius_pc, alpha: POINT_ALPHA * brightness,
-    }
-  }
-}
-
 function shapeSampler(details: NebulaDetails, random: () => number): () => Sample {
   const { kind, semi_axes_pc: [depth, major, minor] } = details.shape
   const clumps = Array.from({ length: 7 }, () => ({ u: (random() * 2 - 1) * 0.7, v: (random() * 2 - 1) * 0.7, d: (random() * 2 - 1) * 0.5, weight: 0.5 + random() }))
@@ -256,7 +213,6 @@ function shapeSampler(details: NebulaDetails, random: () => number): () => Sampl
     }
   }
   if (kind === 'filaments') return filamentSampler(details, random)
-  if (kind === 'points') return pointSampler(details, random)
   return () => {
     for (;;) {
       const d = random() * 2 - 1
@@ -322,8 +278,7 @@ export function generateNebulaPuffs(star: Star, observer: Vector3, limit?: numbe
   const random = seededRandom(details.seed)
   const sample = shapeSampler(details, random)
   const [, major, minor] = details.shape.semi_axes_pc
-  // Point samples give their puff sizes in pc.
-  const baseRadius = details.shape.points ? 1 : Math.sqrt(PUFF_OVERLAP * major * minor / count)
+  const baseRadius = Math.sqrt(PUFF_OVERLAP * major * minor / count)
   const noiseScale = 0.35 / Math.sqrt(major * minor)
   const { puffs, place } = nebulaPuffWriter(star, observer, generated)
   const color = new Color()

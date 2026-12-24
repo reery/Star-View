@@ -341,7 +341,8 @@ def build_masks(fits_path):
     }
 
 
-def build_points(directory):
+def measured_points(directory, entry):
+    """Flux of the released points, and their depth, Galactic north and increasing longitude in pc. scripts/author-nebula-gas.py uses all of them."""
     import numpy as np
     from astropy.coordinates import SkyCoord
     from astropy.io import fits
@@ -357,27 +358,34 @@ def build_points(directory):
     flux_rows, velocity_rows = columns["3dmap_XYZflux.fits"], columns["3dmap_XYZvel.fits"]
     if not np.array_equal(flux_rows[:, :3], velocity_rows[:, :3]):
         raise SystemExit("The flux and velocity maps list different points")
+    distance, _, _ = adopted_distance(entry)
+    pc_per_map_pc = POINT_ARCSEC_PER_MAP_PC * distance / 206264.806
+    east, north = -flux_rows[:, 0] * pc_per_map_pc, flux_rows[:, 1] * pc_per_map_pc
+    depth = velocity_rows[:, 3] * PC_PER_KMS_YR / POINT_EXPANSION_PER_YR
+    # The app's sky axes are Galactic: rotate by the position angle of Galactic north.
+    center = SkyCoord(ra=entry["ra_deg"] * units.deg, dec=entry["dec_deg"] * units.deg, frame="icrs")
+    pole = SkyCoord(l=0 * units.deg, b=90 * units.deg, frame="galactic").icrs
+    tilt = float(center.position_angle(pole).rad)
+    galactic_north = north * math.cos(tilt) + east * math.sin(tilt)
+    galactic_east = -north * math.sin(tilt) + east * math.cos(tilt)
+    return flux_rows[:, 3], depth, galactic_north, galactic_east
+
+
+def build_points(directory):
+    import numpy as np
     clouds = {}
     for entry in json.loads(ADDITIONS.read_text())["objects"]:
         if "points" not in entry:
             continue
         settings = entry["points"]
         distance, _, _ = adopted_distance(entry)
-        pc_per_map_pc = POINT_ARCSEC_PER_MAP_PC * distance / 206264.806
-        east, north = -flux_rows[:, 0] * pc_per_map_pc, flux_rows[:, 1] * pc_per_map_pc
-        depth = velocity_rows[:, 3] * PC_PER_KMS_YR / POINT_EXPANSION_PER_YR
-        # The app's sky axes are Galactic: rotate by the position angle of Galactic north.
-        center = SkyCoord(ra=entry["ra_deg"] * units.deg, dec=entry["dec_deg"] * units.deg, frame="icrs")
-        pole = SkyCoord(l=0 * units.deg, b=90 * units.deg, frame="galactic").icrs
-        tilt = float(center.position_angle(pole).rad)
-        galactic_north = north * math.cos(tilt) + east * math.sin(tilt)
-        galactic_east = -north * math.sin(tilt) + east * math.cos(tilt)
+        flux, depth, galactic_north, galactic_east = measured_points(directory, entry)
         # The major axis of the whole cloud on the sky sets the shape's position angle.
         _, vectors = np.linalg.eigh(np.cov(np.vstack([galactic_north, galactic_east])))
         angle = math.atan2(vectors[1, 1], vectors[0, 1]) % math.pi
         major = galactic_north * math.cos(angle) + galactic_east * math.sin(angle)
         minor = -galactic_north * math.sin(angle) + galactic_east * math.cos(angle)
-        flux = np.minimum(flux_rows[:, 3], np.percentile(flux_rows[:, 3], POINT_FLUX_CAP_PERCENTILE))
+        flux = np.minimum(flux, np.percentile(flux, POINT_FLUX_CAP_PERCENTILE))
         local = np.column_stack([depth, major, minor])
         _, voxel = np.unique(np.floor(local / settings["voxel_pc"]).astype(np.int64), axis=0, return_inverse=True)
         voxel = voxel.ravel()

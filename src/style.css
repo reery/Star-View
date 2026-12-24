@@ -2374,9 +2374,12 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .constellations-detail-heading.top-lists-detail-heading { padding-right: 16px; }
 #top-lists-detail > .top-lists-detail-heading { padding-right: 104px; }
 #top-lists-highlight { right: 43px; }
-.top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; }
+.top-lists-card .constellations-detail { container: top-lists / inline-size; }
+.top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; scroll-padding-top: 84px; }
 .top-list { width: 100%; min-width: 420px; table-layout: fixed; border-collapse: collapse; font-size: 12px; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.top-list th { padding: 8px 6px 6px; color: var(--muted); font-weight: 500; text-align: left; border-bottom: 1px solid var(--line); }
+/* The section title and column titles stay on top until the next section pushes them away. A collapsed border would scroll off, so a shadow draws the line. */
+.top-list th { position: sticky; z-index: 1; top: 0; padding: 8px 6px 6px; color: var(--muted); background: var(--surface-heading); font-weight: 500; text-align: left; box-shadow: inset 0 -1px var(--line); }
+.top-list-group .top-list th { top: 36px; }
 .top-list td { padding: 7px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-list :is(th, td):first-child { padding-left: 12px; }
 .top-list :is(th, td):last-child { padding-right: 12px; }
@@ -2410,7 +2413,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 /* A 13-column sheet of 40px pictures; the border lies over the picture's edge. */
 .top-list-thumbnail { display: inline-block; width: 40px; height: 40px; margin: 0 12px 0 -52px; vertical-align: middle; background: #000 var(--thumbnails) 0 0 / 520px auto border-box; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 7px; }
 .top-list-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
-.top-list-group .card-subgroup-heading { margin: 0; padding: 7px 12px; }
+.top-list-group .card-subgroup-heading { position: sticky; z-index: 2; top: 0; height: 36px; margin: 0; padding: 7px 12px; }
 .top-list-group-heading { display: flex; align-items: center; gap: 8px; }
 /* Marks of every size share one 14px slot, so the titles line up. */
 .top-list-kind-mark { width: var(--kind-size); height: var(--kind-size); margin-inline: calc((14px - var(--kind-size)) / 2); }
@@ -2427,6 +2430,24 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-list[data-list="nebulae"] :is(th, td):nth-child(3) { text-align: center; }
 .top-list[data-list="nebulae"] :is(th, td):nth-child(5) { text-align: right; }
 .top-list-groups .top-list .top-list-number { width: 96px; }
+/* In the narrow card, long names and classifications wrap onto a second line and the columns close up. */
+@container top-lists (max-width: 640px) {
+  .top-list-groups:has(> * > [data-list="nebulae"]) { grid-template-columns: minmax(430px, 1fr); }
+  .top-list-groups .top-list[data-list="nebulae"] { min-width: 430px; }
+  .top-list[data-list="galaxies"] { min-width: 640px; }
+  .top-list.has-thumbnails td { padding-block: 2px; white-space: normal; }
+  .top-list.has-thumbnails tbody td:nth-child(2) { display: flex; align-items: center; }
+  .top-list.has-thumbnails .top-list-thumbnail { flex-shrink: 0; }
+  .top-list.has-thumbnails .top-list-rank { width: 32px; }
+  .top-list.has-thumbnails .top-list-hd { width: 28px; }
+  .top-list.has-thumbnails col.top-list-number { width: 62px; }
+  .top-list[data-list="galaxies"] col.top-list-number { width: 74px; }
+  .top-list.has-thumbnails col:nth-child(2) { width: auto; }
+  .top-list.has-thumbnails .top-list-constellation { width: 104px; }
+  .top-list[data-list="galaxies"] .top-list-field-0 { width: 118px; }
+  .top-list[data-list="galaxies"] .top-list-field-1 { width: 76px; }
+  .top-list[data-list="nebulae"] :is(th, td):last-child { padding-left: 12px; }
+}
 .top-list tbody td:first-child { color: var(--muted); }
 .top-list tbody tr:not(.top-list-marker):hover td { background: var(--panel-selected); }
 .top-list tbody tr:not(.top-list-marker):hover td:first-child { border-radius: 5px 0 0 5px; }

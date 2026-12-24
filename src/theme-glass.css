@@ -298,6 +298,9 @@
 :root[data-theme="glass"] :is(.selected-object, .dock-card, .tip-tile, .tutorial-tile, .spaceship-hud, .saved-view-context-menu, .browser-data-dialog) { --panel-hover: #ffffff12; --panel-selected: #e7a05b24; }
 :root[data-theme="glass"] .saved-views-table th { background: #1e1f21ec; }
 :root[data-theme="glass"] .saved-views-table th:nth-child(even) { background: #26211ded; }
+/* The top lists' sticky titles likewise: list rows pass beneath them. */
+:root[data-theme="glass"] .top-list th { background: #0f1013; }
+:root[data-theme="glass"] .top-list-group .card-subgroup-heading { background-color: #0f1013; }
 /* Row highlights reach 1px past their rows; translucent, neighbors would overlap, so each stops 1px inside its row's top. */
 :root[data-theme="glass"] .object-type-toggle::before,
 :root[data-theme="glass"] .is-comparing #object-specs .properties > div:has(> .comparison-value)::before,

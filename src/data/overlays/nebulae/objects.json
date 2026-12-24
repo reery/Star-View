@@ -4987,7 +4987,7 @@
         "seed": 8892,
         "source_label": "Martin, Milisavljevic & Drissen (2021)",
         "source_url": "https://doi.org/10.1093/mnras/staa4046",
-        "model_note": "The filaments are measured in 3D: their sky positions and line-of-sight velocities come from the SITELLE map of Martin, Milisavljevic & Drissen (2021), and velocity becomes depth under uniform expansion. The brightest 0.045-pc cells of the hydrogen-alpha, [N II] and [S II] emission are drawn. The bluish synchrotron glow inside is modeled as a smooth ellipsoid, because the map traces only the filaments.",
+        "model_note": "The filaments are measured in 3D: their sky positions and line-of-sight velocities come from the SITELLE map of Martin, Milisavljevic & Drissen (2021), and velocity becomes depth under uniform expansion. All 416,573 points of the hydrogen-alpha, [N II] and [S II] emission shape the drawn gas. Threads finer than the map, the oxygen around the filaments and the colors are simulated. So is the bluish synchrotron glow, because the map traces only the filaments: it fills the space they enclose, and its broad light follows a Hubble image.",
         "remnant": {
           "age_yr": [972, 972],
           "age_source": "SN 1054, recorded by Chinese astronomers in July 1054",
@@ -4997,7 +4997,7 @@
           },
           "hot_gas_kev": null,
           "hot_gas_source": null,
-          "drawn_as": "Measured 3D filaments (hydrogen-alpha, [N II] and [S II]) around a modeled synchrotron glow"
+          "drawn_as": "Measured 3D filaments (hydrogen-alpha, [N II] and [S II]) with simulated fine threads, around a simulated synchrotron glow"
         }
       }
     },
