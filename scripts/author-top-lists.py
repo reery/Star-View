@@ -710,7 +710,7 @@ def build():
          "entries": [entry(index, frozen, *row) for row in LARGEST_STARS]},
         {"id": "brightest", "title": "Brightest stars in the sky",
          "description": "The brightest stars in Earth’s night sky, ranked by apparent magnitude, with each star’s distance and constellation.",
-         "metric": "Apparent magnitude", "unit": "V", "digits": 2, "ascending": True,
+         "metric": "Apparent mag.", "unit": "V", "digits": 2, "ascending": True,
          "method": "Johnson V from Star View’s catalogs. Each star system appears once, with the combined light of its stars, "
                    "or the measured V of the unresolved system where that is brighter. Variable stars show their catalog value.",
          "entries": brightest(objects, system_root)},
@@ -816,7 +816,7 @@ def build():
          "entries": black_holes(overlay)},
         {"id": "galaxies", "title": "Galaxies",
          "description": "Every galaxy in Star View, from the Milky Way and its satellites to the great spirals beyond the Local Group such as the Whirlpool Galaxy, nearest first.",
-         "metric": "Diameter", "unit": "distance", "order": "distance", "columns": ["Classification", "Absolute magnitude (V)"],
+         "metric": "Diameter", "unit": "distance", "order": "distance", "columns": ["Classification", "Abs. mag. (V)"],
          "method": "From Star View’s galaxy overlay, nearest first; the Milky Way’s distance is that of its center. Diameter is the optical extent, "
                    "or the half-light diameter for faint dwarf galaxies without a clear edge. Absolute magnitudes are integrated V magnitudes "
                    "from the Local Volume Database, those of the larger spirals from the Third Reference Catalogue of Bright Galaxies, "

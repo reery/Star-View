@@ -340,6 +340,8 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   'keplers-supernova-remnant': { 'x-ray': 22.5 },
   'rcw-86': { 'x-ray': 24 },
   hoinga: { 'x-ray': 26 },
+  // Known from its X-rays, though dust near the Galactic Center holds most of them back.
+  'g1-9p0-3': { 'x-ray': 25 },
   'monogem-ring': { 'x-ray': 27 },
   'pa-30': { 'x-ray': 26 },
   'sn-1987a': { 'x-ray': 22, radio: 22 },
@@ -399,28 +401,25 @@ export function nebulaBandSurfaceBrightness(star: Star, band: WavelengthBandId):
   return modeledSurfaceBrightness(star, band) ?? (isCircumstellarNebula(star) ? 24 : null)
 }
 
-/** A nebula's shape in a band where it looks unlike its visible-light model: the kind drawn, its size relative to the catalogued shape, and a remnant card's “Drawn as”. */
-export interface RemnantBandShape { kind: 'ellipsoid' | 'shell'; scale: number; drawnAs: string }
-
 // The Crab's X-rays and gamma rays come from the pulsar wind nebula's core, about a third of the optical nebula across,
 // while its synchrotron radio and warm dust fill the whole nebula. ROSAT shows the Monogem Ring as a filled
 // glow of hot gas, and Vela, RCW 86 and the Cygnus Loop as complete shells. In the H II regions above, the hot gas fills
 // the cavity the cluster has cleared, inside the glowing hydrogen.
-const CRAB_CORE: RemnantBandShape = { kind: 'ellipsoid', scale: 0.4, drawnAs: 'Pulsar wind nebula core in false color' }
-const CRAB_FILLED: RemnantBandShape = { kind: 'ellipsoid', scale: 1, drawnAs: 'Synchrotron nebula in false color' }
-const HOT_GAS: RemnantBandShape = { kind: 'ellipsoid', scale: 1, drawnAs: 'Hot-gas glow in false color' }
-const SHOCK_SHELL: RemnantBandShape = { kind: 'shell', scale: 1, drawnAs: 'Shock shell in false color' }
-const NEBULA_BAND_SHAPES: Record<string, Partial<Record<WavelengthBandId, RemnantBandShape>>> = {
+const CRAB_CORE = 'Pulsar wind nebula core in false color'
+const HOT_GAS = 'Hot-gas glow in false color'
+const SHOCK_SHELL = 'Shock shell in false color'
+const NEBULA_BANDS_DRAWN_AS: Record<string, Partial<Record<WavelengthBandId, string>>> = {
   'crescent-nebula': { 'x-ray': HOT_GAS },
   'thors-helmet': { 'x-ray': HOT_GAS },
-  'crab-nebula': { gamma: CRAB_CORE, 'x-ray': CRAB_CORE, 'far-infrared': { ...CRAB_FILLED, drawnAs: 'Synchrotron nebula and warm dust in false color' }, radio: CRAB_FILLED },
+  'crab-nebula': { gamma: CRAB_CORE, 'x-ray': CRAB_CORE, 'far-infrared': 'Synchrotron nebula and warm dust in false color', radio: 'Synchrotron nebula in false color' },
   'vela-supernova-remnant': { 'x-ray': SHOCK_SHELL },
   'monogem-ring': { 'x-ray': HOT_GAS },
   'rcw-86': { gamma: SHOCK_SHELL, 'x-ray': SHOCK_SHELL },
   'veil-nebula': { 'x-ray': SHOCK_SHELL },
 }
 
-export const remnantBandShape = (id: string, band: WavelengthBandId): RemnantBandShape | undefined => NEBULA_BAND_SHAPES[id]?.[band]
+/** “Drawn as” in a band where a nebula looks unlike its visible-light model. */
+export const nebulaDrawnAs = (id: string, band: WavelengthBandId): string | undefined => NEBULA_BANDS_DRAWN_AS[id]?.[band]
 
 /**
  * Molecular clouds: absorption scales their visible-light extinction (near-infrared extinction is about a tenth of

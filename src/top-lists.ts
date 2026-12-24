@@ -176,6 +176,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     table.dataset.list = selected.id
     const valueCols = [...metric ? ['top-list-number'] : [], ...columns?.map((_, i) => `top-list-field-${i}`) ?? []]
     const hdColumn = selected.id === 'nebulae'
+    table.classList.toggle('top-list-ranked', !!metric && !columns && !hdColumn)
     cols.append(...['top-list-rank', '', ...hdColumn ? ['top-list-hd'] : [], 'top-list-number', ...valueCols, 'top-list-constellation'].map((className) => {
       const col = document.createElement('col')
       if (className) col.className = className

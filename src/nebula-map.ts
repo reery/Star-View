@@ -1,19 +1,18 @@
-import { Color, DataTexture, FloatType, Vector3 } from 'three'
+import { DataTexture, FloatType, Vector3 } from 'three'
 import type { NebulaDetails, Star } from './catalog-model'
 import { galacticToWorld, type StarColorMode } from './astronomy'
 import {
-  createPuffLayer, GAS_DEPTH_SCALE, gaussian, nebulaBasis, OFFSCREEN_DEPTH_RANGE, PUFF_OVERLAP, seededRandom,
+  createPuffLayer, GAS_DEPTH_SCALE, gaussian, nebulaBasis, OFFSCREEN_DEPTH_RANGE, seededRandom,
   type NebulaLayer, type PuffInstances, type PuffSource,
 } from './nebula-layer'
 import { decodeNebulaMask } from './nebula-overlay-model'
 import { clusterOffset, createGasKeeper, createMapVolume, hasCluster, hasNebulaVolume, nebulaFrame } from './nebula-volume'
 import { ORION_ID, orionClusterSampler } from './orion-nebula'
-import { nebulaBandSurfaceBrightness, remnantBandShape, type RemnantBandShape, type WavelengthBandId } from './wavelength-vision'
+import { nebulaBandSurfaceBrightness } from './wavelength-vision'
 
-// The nebulae themselves: their puffs, young stars and simulated gas. Loads only once nebulae are shown.
+// The nebulae themselves: simulated gas and young stars. Loads only once nebulae are shown.
 export { hasNebulaVolume, nebulaFrame }
 
-const PUFF_ALPHA = 0.22 * 9 / PUFF_OVERLAP
 // How far beyond a mask's lit pixels a click still counts, in mask pixels.
 const MASK_HIT_PIXELS = 2
 
@@ -59,14 +58,6 @@ function nebulaPuffWriter(star: Star, observer: Vector3, count: number, position
     },
   }
 }
-
-function paletteColor(palette: readonly string[], t: number, target: Color, scratch: Color): Color {
-  const scaled = Math.max(0, Math.min(1, t)) * (palette.length - 1)
-  const index = Math.min(palette.length - 2, Math.floor(scaled))
-  return target.set(palette[index]!).lerp(scratch.set(palette[index + 1]!), scaled - index)
-}
-
-type Sample = { d: number; u: number; v: number; t: number; size: number; alpha: number }
 
 /**
  * Whether a ray from the camera (unit direction) crosses the gas that a mask outlines: a lit pixel on the surface
@@ -115,117 +106,10 @@ export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vect
   }
 }
 
-/** Draws items by weight: the first whose running total reaches a uniform pick, found by bisection. */
-function weightedPicker<T>(items: readonly T[], weight: (item: T) => number, random: () => number): () => T {
-  const totals = new Float64Array(items.length)
-  let total = 0
-  items.forEach((item, index) => { totals[index] = total += weight(item) })
-  return () => {
-    const pick = random() * total
-    let low = 0
-    let high = items.length - 1
-    while (low < high) {
-      const middle = (low + high) >> 1
-      if (totals[middle]! < pick) low = middle + 1
-      else high = middle
-    }
-    return items[low]!
-  }
-}
-
-// Supernova-remnant shocks: thin wavy arcs on the shell surface. Arcs seen edge-on crowd into
-// the limb. Each hydrogen-alpha thread (red, t ≤ 0.5) carries an [O III] sheath
-// (teal, t = 1) slightly outside it, where the faster, fresher shock lies.
-const FILAMENT_ARCS = 110
-const FILAMENT_WIDTH = 0.3
-const OXYGEN_SHARE = 0.32
-// Successive puffs of a thread step along it by the golden ratio, so every prefix
-// (a level of detail) spreads evenly instead of beading into random clumps and gaps.
-const GOLDEN = (Math.sqrt(5) - 1) / 2
-
-function filamentSampler(details: NebulaDetails, random: () => number): () => Sample {
-  const [depth, major, minor] = details.shape.semi_axes_pc
-  const unit = () => {
-    const z = random() * 2 - 1
-    const phi = 2 * Math.PI * random()
-    const s = Math.sqrt(1 - z * z)
-    return new Vector3(s * Math.cos(phi), s * Math.sin(phi), z)
-  }
-  const arcs = Array.from({ length: FILAMENT_ARCS }, () => {
-    const pole = unit()
-    const e1 = new Vector3(1, 0, 0).cross(pole)
-    if (e1.lengthSq() < 0.01) e1.set(0, 1, 0).cross(pole)
-    e1.normalize()
-    const angle = 0.3 + 0.9 * random()
-    const length = 0.25 + 0.85 * random()
-    return {
-      pole, e1, e2: pole.clone().cross(e1), angle, length, start: 2 * Math.PI * random(),
-      wiggle: 0.015 + 0.045 * random(), frequency: 3 + 5 * random(), phase: 2 * Math.PI * random(),
-      radius: 0.94 + 0.06 * random(), weight: length * Math.sin(angle), brightness: 0.35 + 0.65 * random(),
-      steps: [random(), random()],
-    }
-  })
-  const nextArc = weightedPicker(arcs, (arc) => arc.weight, random)
-  const point = new Vector3()
-  return () => {
-    for (;;) {
-      const arc = nextArc()
-      const oxygen = random() < OXYGEN_SHARE
-      const step = oxygen ? 1 : 0
-      const along = arc.steps[step] = (arc.steps[step]! + GOLDEN) % 1
-      const theta = arc.start + along * arc.length
-      const angle = arc.angle + arc.wiggle * Math.sin(arc.frequency * theta + arc.phase)
-      point.copy(arc.pole).multiplyScalar(Math.cos(angle))
-        .addScaledVector(arc.e1, Math.sin(angle) * Math.cos(theta)).addScaledVector(arc.e2, Math.sin(angle) * Math.sin(theta))
-      // Threads fade out toward their ends instead of stopping abruptly.
-      const taper = Math.sin(Math.PI * along)
-      const radius = arc.radius + (oxygen ? 0.02 : 0) + gaussian(random) * 0.004
-      return {
-        d: point.x * radius * depth, u: point.y * radius * major, v: point.z * radius * minor,
-        t: oxygen ? 1 : 0.5 * random(), size: FILAMENT_WIDTH,
-        alpha: (oxygen ? 3 : 2.6) * arc.brightness * taper,
-      }
-    }
-  }
-}
-
-function shapeSampler(details: NebulaDetails, random: () => number): () => Sample {
-  const { kind, semi_axes_pc: [depth, major, minor] } = details.shape
-  const clumps = Array.from({ length: 7 }, () => ({ u: (random() * 2 - 1) * 0.7, v: (random() * 2 - 1) * 0.7, d: (random() * 2 - 1) * 0.5, weight: 0.5 + random() }))
-  const density = (d: number, u: number, v: number) => 0.3 + clumps.reduce((sum, clump) =>
-    sum + clump.weight * Math.exp(-((u - clump.u) ** 2 + (v - clump.v) ** 2 + (d - clump.d) ** 2) / 0.08), 0)
-  const maxDensity = 0.3 + clumps.reduce((sum, clump) => sum + clump.weight, 0)
-  const accept = (d: number, u: number, v: number) => random() * maxDensity < density(d, u, v)
-
-  if (kind === 'shell') {
-    return () => {
-      for (;;) {
-        const cosTheta = random() * 2 - 1
-        const sinTheta = Math.sqrt(1 - cosTheta * cosTheta)
-        const phi = 2 * Math.PI * random()
-        const radius = 0.8 + 0.2 * random()
-        const d = radius * cosTheta
-        const u = radius * sinTheta * Math.cos(phi)
-        const v = radius * sinTheta * Math.sin(phi)
-        if (!accept(d, u, v)) continue
-        return { d: d * depth, u: u * major, v: v * minor, t: (radius - 0.8) / 0.2, size: 1, alpha: 0.5 + 2.5 * (radius - 0.8) }
-      }
-    }
-  }
-  if (kind === 'filaments') return filamentSampler(details, random)
-  return () => {
-    for (;;) {
-      const d = random() * 2 - 1
-      const u = random() * 2 - 1
-      const v = random() * 2 - 1
-      const radius = Math.hypot(d, u, v)
-      if (radius > 1 || !accept(d, u, v)) continue
-      return { d: d * depth, u: u * major, v: v * minor, t: radius, size: 1, alpha: 1 - 0.5 * radius * radius }
-    }
-  }
-}
-
 const VOLUME_EXPOSURE = 0.25
+/** In visible light these remnants are 60 to 1000 times fainter per patch of sky than Barnard’s Loop, so the map only hints at them. The card shows them in full. */
+const HARDLY_VISIBLE = ['g1-9p0-3', 'hoinga', 'monogem-ring']
+const HARDLY_VISIBLE_EXPOSURE = 0.1
 
 /** Orion's young stars, kept inside its ellipsoid. */
 function orionPuffs(star: Star, observer: Vector3): PuffInstances {
@@ -262,77 +146,34 @@ function clusterPuffs(star: Star, observer: Vector3): PuffInstances {
   return puffs
 }
 
-// A band shape replaces the measured points, scaled about the same center.
-function withBandShape(details: NebulaDetails, { kind, scale }: RemnantBandShape): NebulaDetails {
-  const { position_angle_deg, layer_offsets_pc, semi_axes_pc } = details.shape
-  return { ...details, shape: { kind, position_angle_deg, layer_offsets_pc, semi_axes_pc: semi_axes_pc.map((axis) => axis * scale) as [number, number, number] } }
-}
-
-/** Generates the first `limit` puffs in a band, the same prefix every larger limit yields. */
-export function generateNebulaPuffs(star: Star, observer: Vector3, limit?: number, band: WavelengthBandId = 'visible'): PuffInstances {
-  if (!star.nebula) throw new Error(`Not a nebula: ${star.id}`)
-  const bandShape = remnantBandShape(star.id, band)
-  const details = bandShape ? withBandShape(star.nebula, bandShape) : star.nebula
-  const count = details.puff_count
-  const generated = Math.min(count, limit ?? count)
-  const random = seededRandom(details.seed)
-  const sample = shapeSampler(details, random)
-  const [, major, minor] = details.shape.semi_axes_pc
-  const baseRadius = Math.sqrt(PUFF_OVERLAP * major * minor / count)
-  const noiseScale = 0.35 / Math.sqrt(major * minor)
-  const { puffs, place } = nebulaPuffWriter(star, observer, generated)
-  const color = new Color()
-  const scratch = new Color()
-  // Puffs are independent draws, so any prefix is an unbiased level-of-detail subset.
-  for (let index = 0; index < generated; index++) {
-    const puff = sample()
-    place(index, puff.d, puff.u, puff.v, baseRadius * puff.size * (0.9 + 0.2 * random()), puff.alpha * PUFF_ALPHA * (0.45 + 0.55 * random()), noiseScale)
-    paletteColor(details.palette.real, puff.t, color, scratch).toArray(puffs.realColors, index * 3)
-    paletteColor(details.palette.exaggerated, puff.t, color, scratch).toArray(puffs.vividColors, index * 3)
-  }
-  return puffs
-}
-
-/** Bands with the same variant draw the same puffs. */
-export function nebulaPuffVariant(star: Star, band: WavelengthBandId): string {
-  const bandShape = remnantBandShape(star.id, band)
-  return `${bandShape?.kind}:${bandShape?.scale}`
-}
-
-// Generates a nebula's puffs only as far as the view has needed them.
+/** A nebula's simulated gas, and its young stars as puffs. */
 export function nebulaPuffSource(star: Star, observer: Vector3): PuffSource {
   const { shape, puff_count: count } = star.nebula!
-  const volume = hasNebulaVolume(star.id)
   const [first, second] = [...shape.semi_axes_pc].sort((a, b) => b - a)
-  let puffs: PuffInstances | null = null
-  let puffVariant = ''
   let cluster: PuffInstances | undefined
   return {
     count,
     extent: { center: galacticToWorld(star), semiAxes: [first!, second!] },
-    ...(volume && hasCluster(star) && { get cluster() { return cluster ??= clusterPuffs(star, observer) } }),
-    ...(volume && {
-      volume: (shared) => createMapVolume(star, { center: galacticToWorld(star), ...nebulaBasis(galacticToWorld(star), observer, 0) }, shared, OFFSCREEN_DEPTH_RANGE, GAS_DEPTH_SCALE),
-    }),
+    ...(hasCluster(star) && { get cluster() { return cluster ??= clusterPuffs(star, observer) } }),
+    volume: (shared) => createMapVolume(star, { center: galacticToWorld(star), ...nebulaBasis(galacticToWorld(star), observer, 0) }, shared, OFFSCREEN_DEPTH_RANGE, GAS_DEPTH_SCALE),
     exposure: (lift, band) => {
       const surfaceBrightness = nebulaBandSurfaceBrightness(star, band)
       if (surfaceBrightness === null) return 0
-      const exposure = nebulaExposure(surfaceBrightness, lift)
       // Simulated gas is already exposed for its nebula. Keep only a hint of the differences between them.
-      return volume ? exposure ** VOLUME_EXPOSURE : exposure
-    },
-    instances(limit, band = 'visible') {
-      const variant = nebulaPuffVariant(star, band)
-      if (!puffs || puffs.count < limit || variant !== puffVariant) puffs = generateNebulaPuffs(star, observer, limit, band)
-      puffVariant = variant
-      return puffs
+      return nebulaExposure(surfaceBrightness, lift) ** VOLUME_EXPOSURE
     },
   }
 }
 
-export function createNebulaLayer(nebulae: readonly Star[], observer: Vector3, mode: StarColorMode, view: 'map' | 'portrait' = 'map', onRefined = () => {}): NebulaLayer {
-  const sources = nebulae.map((nebula) => nebulaPuffSource(nebula, observer))
-  if (view === 'portrait') return createPuffLayer(sources, mode, { halfResolution: true })
+export function createNebulaLayer(nebulae: readonly Star[], observer: Vector3, mode: StarColorMode, onRefined = () => {}): NebulaLayer {
+  const sources = nebulae.map((nebula) => {
+    const source = nebulaPuffSource(nebula, observer)
+    if (HARDLY_VISIBLE.includes(nebula.id)) {
+      const exposure = source.exposure!
+      source.exposure = (lift, band) => exposure(lift, band) * (band === 'visible' ? HARDLY_VISIBLE_EXPOSURE : 1)
+    }
+    return source
+  })
   // Three texels per nebula, shared by every gas and dust instance. Use the same
   // local frame as the extent card, independent of the camera's orbit.
   const data = new Float32Array(12 * Math.max(1, sources.length))

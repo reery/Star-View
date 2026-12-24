@@ -3,8 +3,7 @@ import { galacticToWorld } from './astronomy'
 import type { Star, StarClusterObjectType } from './catalog-model'
 import { createLocalGalaxyLayers, skyFrame, type GalaxyComponent } from './galaxy-layer'
 import { createPuffLayer, nebulaBasis, puffSource, seededRandom } from './nebula-layer'
-import { createNebulaLayer } from './nebula-map'
-import { createCardVolume, hasNebulaVolume, loadGas, nebulaFrame, VIEW_DISTANCE } from './nebula-volume'
+import { createCardVolume, loadGas, nebulaFrame, VIEW_DISTANCE } from './nebula-volume'
 import { clusterStarPuffs, starClusterGlowPuffs } from './star-cluster-layer'
 import { GIANT_TIP, asGlow, horizontalBranch, type FieldStar } from './telescope-targets'
 
@@ -29,7 +28,7 @@ let photographing: Promise<unknown> = Promise.resolve()
 
 /** The map's own model of a nebula, a galaxy or a dense star cluster's glow, photographed once from Earth; null without a model. */
 export async function portraitFromEarth(object: Star): Promise<ObjectPortrait | null> {
-  if (!object.nebula || !hasNebulaVolume(object.id)) return modelPortrait(object)
+  if (!object.nebula) return modelPortrait(object)
   // One after the other, as each holds a WebGL context while its gas loads.
   const portrait = photographing.then(() => gasPortrait(object))
   photographing = portrait.catch(() => {})
@@ -71,23 +70,19 @@ async function gasPortrait(object: Star): Promise<ObjectPortrait> {
 }
 
 function modelPortrait(object: Star): ObjectPortrait | null {
-  const details = object.nebula ?? object.galaxy ?? object.cluster
+  const details = object.galaxy ?? object.cluster
   if (!details) return null
   const center = galacticToWorld(object)
   const distance = center.length()
-  // The Sun is the map's origin, and from this far Earth's own orbit makes no difference.
-  const earth = new Vector3()
   let layers: GalaxyComponent[]
-  if (object.nebula) layers = [createNebulaLayer([object], earth, 'real', 'portrait')]
-  else if (object.cluster) {
+  if (object.cluster) {
     layers = [createPuffLayer([puffSource(starClusterGlowPuffs(object.id, object.type as StarClusterObjectType, object.cluster))], 'real', { maxScreenFraction: 0.25 })]
     // Its puffs are stored relative to the center.
     layers[0]!.mesh.position.copy(center)
   } else layers = createLocalGalaxyLayers(object, 'real')
   if (layers.length === 0) return null
   // Puffs reach a little past the shape they fill.
-  const reach = object.nebula ? 1.3 * Math.max(...object.nebula.shape.semi_axes_pc.slice(1))
-    : object.cluster ? 6 * object.cluster.half_member_radius_pc : 1.05 * object.galaxy!.model_radius_pc
+  const reach = object.cluster ? 6 * object.cluster.half_member_radius_pc : 1.05 * object.galaxy!.model_radius_pc
   const half = reach / distance
 
   const camera = new PerspectiveCamera(2 * Math.atan(half) * 180 / Math.PI, 1, distance * 0.05, distance * 3)

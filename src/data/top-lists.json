@@ -275,7 +275,7 @@
    "id": "brightest",
    "title": "Brightest stars in the sky",
    "description": "The brightest stars in Earth’s night sky, ranked by apparent magnitude, with each star’s distance and constellation.",
-   "metric": "Apparent magnitude",
+   "metric": "Apparent mag.",
    "unit": "V",
    "digits": 2,
    "ascending": true,
@@ -9287,7 +9287,7 @@
    "order": "distance",
    "columns": [
     "Classification",
-    "Absolute magnitude (V)"
+    "Abs. mag. (V)"
    ],
    "method": "From Star View’s galaxy overlay, nearest first; the Milky Way’s distance is that of its center. Diameter is the optical extent, or the half-light diameter for faint dwarf galaxies without a clear edge. Absolute magnitudes are integrated V magnitudes from the Local Volume Database, those of the larger spirals from the Third Reference Catalogue of Bright Galaxies, the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
    "entries": [

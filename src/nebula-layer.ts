@@ -95,8 +95,8 @@ export const CLUSTER_BANDS: readonly WavelengthBandId[] = ['x-ray', 'near-infrar
  */
 export interface PuffSource {
   count: number
-  /** In a band, a source may draw a different shape with the same number of puffs. */
-  instances(limit: number, band?: WavelengthBandId): PuffInstances
+  /** In a band, a source may draw a different shape with the same number of puffs. A source of simulated gas has none. */
+  instances?(limit: number, band?: WavelengthBandId): PuffInstances
   /** The simulated gas that the map draws instead of puffs. */
   volume?(shared: Parameters<typeof createMapVolume>[2]): ReturnType<typeof createMapVolume>
   /** Young stars drawn inside the volume in the bands of CLUSTER_BANDS. */
@@ -878,7 +878,7 @@ export function createPuffLayer(
       const compensation = source.budget ? thinning / (radiusScale * radiusScale) : 1
       const alphaScale = Math.max(exposure, minimumExposure) * compensation
       const volumeIndex = frames ? index : undefined
-      const puffs = source.instances(count, band)
+      const puffs = source.instances!(count, band)
       return [{ puffs, count, radiusScale, volumeIndex, alphaScale, center: source.extent?.center ?? new Vector3().fromArray(puffs.centers) }]
     })
     gas.reserve(drawn.reduce((sum, { count }) => sum + count, 0))
@@ -934,7 +934,7 @@ export function createPuffLayer(
       if (!source.extent || !visibility[index] || resolved.has(index)) return
       if (!source.budget && puffRadii[index] === 0) {
         const floor = Math.min(source.count, MIN_DETAIL_PUFFS)
-        const { shapes } = source.instances(floor, band)
+        const { shapes } = source.instances!(floor, band)
         for (let puff = 0; puff < floor; puff++) puffRadii[index] = Math.max(puffRadii[index]!, shapes[puff * 4]!)
       }
       // The nearest point of the nebula sets its detail; from inside it, everything is drawn.

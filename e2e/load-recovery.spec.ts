@@ -36,7 +36,8 @@ test('an HTML response for a startup module shows recovery without a reload loop
   await expect(recovery).toContainText('Could not load Star View.')
   await recovery.getByRole('button', { name: 'Retry', exact: true }).click()
   await expect(recovery).toBeVisible()
-  expect(navigations).toBe(1)
+  // The app downloads its files again and reloads once by itself before it asks.
+  expect(navigations).toBe(2)
   blocked = false
   await Promise.all([
     page.waitForEvent('load'),
@@ -44,8 +45,24 @@ test('an HTML response for a startup module shows recovery without a reload loop
   ])
   await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
   await expect(recovery).toHaveCount(0)
-  expect(navigations).toBe(2)
+  expect(navigations).toBe(3)
   expect(errors).toEqual([])
+})
+
+test('Reset asks first, then deletes the stored data and starts the app', { tag: '@mobile' }, async ({ page }) => {
+  let blocked = true
+  await page.route(/\/three\.core-[^/]+\.js$/, (route) => blocked ? route.fulfill({ status: 503, body: 'Unavailable' }) : route.continue())
+  await page.goto('/')
+  const recovery = page.locator('#scene-status .load-recovery[role="alert"]')
+  await expect(recovery).toBeVisible()
+  await page.evaluate(() => localStorage.setItem('star-view-distance-unit', 'pc'))
+  await recovery.getByRole('button', { name: 'Reset', exact: true }).click()
+  await expect(recovery).toContainText('deletes your saved views')
+  expect(await page.evaluate(() => localStorage.getItem('star-view-distance-unit'))).toBe('pc')
+  blocked = false
+  await recovery.getByRole('button', { name: 'Delete data', exact: true }).click()
+  await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
+  expect(await page.evaluate(() => localStorage.getItem('star-view-distance-unit'))).toBeNull()
 })
 
 for (const [name, chunk] of cards) {

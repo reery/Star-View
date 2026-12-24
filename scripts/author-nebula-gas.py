@@ -218,17 +218,28 @@ NEBULAE = {
     # The Flame is a bubble inside the Orion B cloud, around stars that its dark lanes hide. IC 434 is the edge of that cloud, which Sigma Orionis
     # lights from outside; gas streams off it toward the star (Bally et al. 2018), and the Horsehead stands before that glow. The edge, the lanes and the
     # Horsehead follow the photograph; all depths are estimated.
-    "sh-2-277": {"field": 170, "size": 240, "center": [-24, 9], "half": 44, "seed": 21, "ragged": 0.16, "threads": 0.5, "dull": 0.85, "back": 1, "raise": 4, "veil": 0.1,
-                 "detail": 80, "contrast": 1.1, "round": 33, "top": 99.99, "densest": 99.995, "fray": [0.6, 5], "opaque": [2.2, 0.6, 0.6, 0.6, 2, 2, 2, 2, 2], "torn": 0.65, "firm": 1,
+    "sh-2-277": {"field": 170, "size": 240, "steps": 128, "center": [-24, 9], "half": 44, "seed": 21, "ragged": 0.16, "threads": 0.2, "dull": 0.85, "back": 1, "raise": 4, "veil": 0.1,
+                 "detail": 80, "contrast": 1.3, "wisps": 0.4, "round": 33, "top": 99.99, "densest": 99.995, "fray": [0.28, 8], "opaque": [2.4, 2.2, 2.2, 0.6, 0.6, 0.6, 3.55, 3.23, 2.5, 1.14, 2.33, 2.05, 1.31, 1.23, 0.7, 1.02, 1.36, 1.02], "torn": 0.5, "firm": 3,
                  "colors": [[1.6, 1.1, 1.0], [2.1, 0.55, 0.68], [2.2, 0.4, 0.45]],
                  "bubbles": [[-5, -8.5, 1, 14, 0, 3]],
-                 "wall": {"points": [[-20, -3.8], [-24.1, -2.6], [-26.7, -0.5], [-28.3, 4.7], [-30.1, 10.6], [-32.6, 17.1], [-34.7, 22.9], [-37.1, 27.6], [-40.1, 32.9], [-41.9, 37.2], [-43, 42.6], [-43.4, 48.4], [-43, 62]],
+                 "wall": {"points": [[-20, -3.8], [-24.1, -2.6], [-26.7, -0.5], [-28.3, 4.7], [-30.1, 10.6], [-32.6, 17.1], [-34.7, 22.9], [-37.1, 27.6], [-40.1, 32.9], [-41.9, 37.2], [-43, 45]],
                           "depth": 11, "deep": 25, "thick": 12, "reach": 13, "cloud": 1.2, "stream": 0.5},
-                 "clouds": [[[-27, 21, -7.5, 1.9], [-29.2, 20.6, -9, 1.75], [-31.2, 20.3, -10, 1.35], [-32.9, 19.8, -10.5, 1.15], [-33.8, 18.9, -10.8, 1.1], [-33.7, 17.9, -11, 1.05], [-32.9, 17, -11, 0.8], [-32.3, 16.4, -11, 0.45]],
-                            [[-18, 23, 6, 4.5], [-21, 22, 0, 4], [-24.5, 21.5, -4.5, 3], [-28, 20.9, -8, 1.8]], [[-20, 16, 8, 3], [-24, 19, 0, 2.6], [-27, 20.8, -6, 1.6]], [[-22, 31, 8, 3.5], [-25, 26, 0, 2.8], [-27, 21.5, -6, 1.5]],
-                            [[-6.7, -18.4, -8, 0.4], [-9, -15.7, -9, 1], [-8.9, -11.8, -10, 1.4], [-8, -8.3, -10.5, 2], [-7.5, -5.5, -10.5, 2.4], [-8.9, -3.2, -10, 1.6], [-10.6, -1.1, -9, 1.2]],
-                            [[-7.8, -5.7, -10.5, 1.3], [-11.6, -5, -10, 1], [-14.3, -5.6, -9, 0.5]], [[-7.3, -5, -10.5, 1.3], [-4.8, -4.9, -10, 1], [-2.4, -5.4, -9, 0.4]],
-                            [[-8.7, -3.1, -10, 1.1], [-7.1, -0.5, -9, 0.9], [-4.7, 1.6, -7, 0.4]], [[-7.9, -10.4, -10, 1.1], [-11.6, -13.2, -9, 0.9], [-13.1, -15.3, -8, 0.4]]],
+                 "clouds": [[[-25.5, 19.7, -7, 2.2], [-28.5, 19.7, -11, 1.55], [-30.5, 20, -13.5, 1.25], [-32.3, 19.8, -15, 1.35], [-33.5, 19.25, -15, 1.35], [-33.8, 18.6, -15, 0.9]],
+                            [[-33.9, 18.6, -15, 0.7], [-34.1, 17.7, -15, 0.55], [-34.2, 17.2, -15, 0.42]],
+                            [[-33.9, 17.7, -15, 0.55], [-33.1, 17.4, -15, 0.55], [-32.6, 16.95, -15, 0.5], [-32.3, 16.6, -15, 0.35]],
+                            [[-18, 23, 6, 4.5], [-21, 22, 0, 4], [-24.5, 21, -4.5, 3], [-27, 20, -9, 1.8]], [[-20, 16, 8, 3], [-24, 19, 0, 2.6], [-26.5, 20, -7, 1.6]],
+                            [[-22, 31, 8, 3.5], [-25, 26, 0, 2.8], [-27, 21.5, -7, 1.5]],
+                            [[-9.3, -2.5, -11.6, 0.84], [-8.3, -3.8, -13.1, 1.14], [-7.7, -5.3, -14.1, 1.5], [-7.4, -6.8, -14.1, 1.44], [-7.5, -7.6, -14.1, 1.25], [-7.9, -8.2, -14.1, 1.05], [-8.7, -9.4, -13.6, 0.48]],
+                            [[-7.2, -6.2, -14.1, 1.2], [-6.5, -7.6, -14.1, 0.72], [-6.4, -8.4, -14.1, 0.48]],
+                            [[-7, -9.3, -14.1, 0.6], [-7.4, -11, -13.6, 0.9], [-8, -12.5, -13.1, 0.9], [-8.5, -14, -12.6, 0.6]],
+                            [[-8.2, -14, -11.6, 0.84], [-7.7, -17, -10.1, 1.56], [-7, -21, -8.6, 2.16]],
+                            [[-7, -4, -14.1, 0.96], [-5.2, -4.1, -13.9, 0.66], [-3.5, -4.3, -13.6, 0.6], [-2.5, -4.9, -13.1, 0.5], [-1.2, -5.5, -12.6, 0.42]],
+                            [[-6, -5.4, -14.1, 0.65], [-4, -5.1, -13.6, 0.55], [-2.8, -4.7, -13.2, 0.51]],
+                            [[-6.3, -6.8, -14.1, 0.87], [-5, -8, -13.8, 0.58], [-3.7, -8.8, -13.4, 0.51]],
+                            [[-6.8, -9.2, -14.1, 0.58], [-5.3, -10.2, -13.6, 0.58], [-4.4, -11.4, -13.2, 0.51]],
+                            [[-9.5, -3.6, -12.6, 0.65], [-11.2, -4.6, -13.1, 0.49], [-12.7, -5.6, -12.6, 0.54], [-14.3, -6.8, -11.6, 0.43], [-15, -8.6, -10.6, 0.38]],
+                            [[-8.9, -1.5, -11.1, 1.2], [-9, 2, -8.6, 1.92], [-8.5, 6, -5.6, 2.64]], [[-4.7, 2, -10.6, 0.65], [-4.4, -0.8, -12.1, 0.55]],
+                            [[-2.6, -12.8, -11.6, 0.58], [-1.3, -12, -12.1, 0.61], [-1.1, -9.5, -12.6, 0.55], [-0.3, -7, -12.6, 0.58], [2, -7.2, -12.1, 0.51]]],
                  "stars": [[-67, 10.7, None, 0.1, 0], [-8.3, -5.9, [0], 0.4, 1]]},
     # Two cavities above and below the galactic plane: the northern one shaped by Trumpler 14, the southern one by Eta Carinae and Trumpler 16
     # (Rebolledo et al. 2021). Smaller hollows around Bochum 11 and in the west, whose sizes and all depths are estimated. The clouds are the
@@ -655,6 +666,18 @@ NEBULAE = {
     # all depths are estimated.
     "rx-j1713-3946": {"field": 88, "center": [0, 0], "half": 42, "seed": 31, "raise": 14, "detail": 44, "fine": 1.2, "sheet": 0.8, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[0.8, 0.95, 1.85], [1.4, 0.9, 1.6]],
                       "shocks": [[3, 0, 0, 27], [-7, 2, 0, 23], [10, -5, 0, 21]], "layers": [[1.02, 0.04], [0.94, 0.06], [0.84, 0.08], [0.7, 0.1]]},
+    # An old shell that hot gas still fills, brightest in the south (Becker et al. 2021). It follows eROSITA's soft X-rays; all depths are estimated. Smooth and
+    # faint, so that fewer cells and steps do.
+    "hoinga": {"field": 420, "size": 144, "steps": 56, "center": [20, 4], "half": 185, "seed": 14, "raise": 12, "detail": 40, "fine": 1.1, "sheet": 0.9, "top": 99.98, "thin": 0.2, "plain": True, "colors": [[0.7, 0.95, 1.8], [1.5, 0.85, 1.5]],
+               "shocks": [[22, 4, 0, 122], [6, 18, 0, 112], [34, -14, 0, 108]], "layers": [[1.02, 0.05], [0.93, 0.07], [0.82, 0.1], [0.67, 0.12]]},
+    # The oldest and largest shell here, with filaments of hydrogen and oxygen around most of its X-ray edge (Fesen et al. 2026). It follows eROSITA's soft X-rays; all
+    # depths are estimated.
+    "monogem-ring": {"field": 2160, "size": 144, "steps": 56, "center": [-140, 60], "half": 1060, "seed": 17, "raise": 12, "detail": 44, "fine": 1.1, "sheet": 0.8, "top": 99.98, "thin": 0.2, "plain": True, "colors": [[0.12, 1.15, 1.2], [2.2, 0.5, 0.42]],
+                     "shocks": [[-40, 50, 0, 650], [-330, 110, 0, 520], [40, -130, 0, 520]], "layers": [[1.02, 0.05], [0.95, 0.07], [0.86, 0.09]]},
+    # The youngest remnant of the Milky Way: fast electrons light a thin blast wave with an ear on either side, brightest beside the ears. It follows
+    # Chandra; all depths are estimated.
+    "g1-9p0-3": {"field": 3, "center": [-0.12, -0.03], "half": 1.4, "seed": 21, "raise": 9, "detail": 80, "fine": 1.6, "sheet": 0.75, "top": 99.98, "thin": 0.2, "plain": True, "colors": [[0.6, 1.0, 1.9], [1.3, 0.9, 1.7]],
+                 "shocks": [[-0.12, -0.03, 0, 0.72], [0.18, -0.06, 0, 0.62], [-0.42, 0.02, 0, 0.6], [0.55, -0.08, 0, 0.32], [-0.84, 0.05, 0, 0.27]], "layers": [[1.0, 0.03], [0.94, 0.05], [0.85, 0.07], [0.73, 0.09]]},
     # Hundreds of straight threads of sulfur that fly out from the star, between 700 and 1300 km/s since 1181, around an empty middle (Cunningham et al. 2024). Slightly
     # more lies on the far side. Each thread is simulated.
     "pa-30": {"field": 4.6, "size": 240, "center": [0, 0], "half": 1.95, "seed": 21, "ragged": 0.05, "threads": 0, "back": 1, "raise": 4, "detail": 30, "contrast": 2.8, "swept": 0.05, "rays": [23, 50], "plain": True, "round": 1.6, "top": 99.998, "thin": 0.2,
@@ -938,6 +961,7 @@ HD = {
     "eagle-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45, "top": 99.9, "quality": 86},
     "lobster-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "cone-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
+    "sh-2-277": {"size": 384, "waves": 240, "steps": 256, "wisps": 0.5},
 }
 # What touch devices take instead, within the 64 MB that src/nebula-volume.ts allows them.
 TOUCH = {"size": 240, "steps": 160}
@@ -1308,6 +1332,8 @@ def simulate(settings):
         # The cloud is rounded in depth, so its edge is brightest where one looks along it.
         gap = across - crest + 0.35 * wall["deep"] * (a / wall["deep"]) ** 2 + settings["ragged"] * wall["thick"] * (0.55 * np.tanh(broad) * np.minimum(1, np.abs(a) / 6) + 0.16 * turbulence)
         extent, begun = np.exp(-(a / wall["deep"] * (1 + 0.3 * np.tanh(broad))) ** 4), along - (points @ ends)[0]
+        # It thins out toward its last point instead of ending in a bright tip.
+        extent = extent * smoothstep(0, 24, (points @ ends)[-1] - along + 5 * np.tanh(broad))
         behind = extent * smoothstep(-8, 4, begun) * smoothstep(0.8, -0.8, gap) * np.exp(np.minimum(gap, 0) / wall["thick"])
         streaming = wall["stream"] * extent * smoothstep(-30, 4, begun) * smoothstep(-0.8, 0.8, gap) * np.exp(-np.maximum(gap, 0) / wall["reach"])
         shell = np.maximum(shell, wall["cloud"] * behind)

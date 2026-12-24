@@ -81,7 +81,7 @@ import { skyGridDirection, type SkyGridMode } from './sky-grid'
 import { createOrientationGlobe } from './orientation-globe'
 import { browserDataSize, deleteBrowserData, exportBrowserData, importBrowserData } from './browser-data'
 import { readSavedFilter, SAVED_FILTER_STORAGE_KEY, type SavedFilter } from './saved-filter'
-import { DEFAULT_WAVELENGTH_BAND, isCircumstellarNebula, mapVisualMagnitude, nebulaReferenceInBand, remnantBandShape, setTelescopeColors, TELESCOPE_COLORS, telescopeColorsEnabled, WAVELENGTH_BANDS, wavelengthBand, wavelengthBandGradient, WavelengthVisionIcon, type WavelengthBandId } from './wavelength-vision'
+import { DEFAULT_WAVELENGTH_BAND, isCircumstellarNebula, mapVisualMagnitude, nebulaDrawnAs, nebulaReferenceInBand, setTelescopeColors, TELESCOPE_COLORS, telescopeColorsEnabled, WAVELENGTH_BANDS, wavelengthBand, wavelengthBandGradient, WavelengthVisionIcon, type WavelengthBandId } from './wavelength-vision'
 import { loadWavelengthBandData } from './wavelength-data'
 import { DEFAULT_PAINT_CONTROLS, DEFAULT_PAINT_LEVEL, isPaintSettingId, PAINT_CHANNELS, PAINT_HISTOGRAM_BINS, PAINT_LEVEL_RANGE, PAINT_SETTINGS, paintLegend, starPainter, type FittedPaint, type PaintChannel, type PaintContext, type PaintControls, type PaintOptions, type PaintSettingId } from './star-paint'
 
@@ -3355,7 +3355,7 @@ function renderSelection(): void {
     if (isCircumstellarNebula(star)) {
       text('nebula-model', nebulaReferenceInBand(star, wavelengthBandId)
         ? 'Reference shape only. No emission data for this band.'
-        : remnantBandShape(star.id, wavelengthBandId)?.drawnAs ?? nebula.model_note)
+        : nebulaDrawnAs(star.id, wavelengthBandId) ?? nebula.model_note)
     }
     // Named stars a catalog holds link to them; the rest of the text stays plain.
     const illumination: (string | Node)[] = []
@@ -3395,7 +3395,7 @@ function renderSelection(): void {
     text('remnant-hot-gas', remnant.hot_gas_kev === null ? '' : `${(remnant.hot_gas_kev * KELVIN_PER_KEV / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })} million K (${remnant.hot_gas_kev} keV)`)
     element('remnant-hot-gas').title = remnant.hot_gas_source ?? ''
     // Outside visible light, a remnant without a shape of its own keeps its visible-light model in the band's colors.
-    text('remnant-drawn-as', remnantBandShape(star.id, wavelengthBandId)?.drawnAs
+    text('remnant-drawn-as', nebulaDrawnAs(star.id, wavelengthBandId)
       ?? (wavelengthBandId === DEFAULT_WAVELENGTH_BAND ? remnant.drawn_as : 'Shape of the visible-light model in false color'))
   }
   const regions = molecularCloud?.regions ?? darkNebula?.members

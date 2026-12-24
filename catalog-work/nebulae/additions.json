@@ -914,7 +914,7 @@
       "notes": "A huge, old supernova remnant about 25 degrees across in Gemini and Monoceros, found in 1971 by its soft X-ray glow. In 2026, deep images revealed faint hydrogen-alpha and [O III] filaments around most of its X-ray edge.",
       "source_label": "Plucinsky et al. (1996)",
       "source_url": "https://ui.adsabs.harvard.edu/abs/1996ApJ...463..224P",
-      "model_note": "A sphere 25 degrees across (radius about 66 pc at 300 pc) around the X-ray center. The faint filaments are illustrative, after the 2026 hydrogen-alpha and [O III] images of Fesen et al. (arXiv:2608.26666), which trace them around most of the X-ray boundary; their exact positions are not modelled.",
+      "model_note": "A sphere 25 degrees across (radius about 66 pc at 300 pc) around the X-ray center. Its gas is simulated: crumpled sheets on an uneven shell whose broad light as seen from the Sun follows the eROSITA map of soft X-rays (Merloni et al. 2024). Its red and teal follow the 2026 hydrogen-alpha and [O III] images of Fesen et al. (arXiv:2608.26666), which trace filaments around most of the X-ray boundary; their exact positions are not modelled. Its depth and all threads are illustrative.",
       "remnant": {
         "age_yr": [86000, 120000],
         "age_source": "Plucinsky et al. 1996 (Sedov model at 300 pc); Knies et al. 2024, A&A 688, A90 (eROSITA)",
@@ -924,7 +924,7 @@
         },
         "hot_gas_kev": 0.14,
         "hot_gas_source": "Knies et al. 2024, A&A 688, A90 (eROSITA)",
-        "drawn_as": "Modeled faint red H-alpha and teal [O III] filaments"
+        "drawn_as": "Simulated faint red H-alpha and teal [O III] filaments"
       }
     },
     {
@@ -948,14 +948,14 @@
       "notes": "A supernova remnant 4.4 degrees across, discovered in 2021 in the first eROSITA all-sky X-ray survey, far from the crowded plane of the Milky Way.",
       "source_label": "Becker et al. (2021)",
       "source_url": "https://doi.org/10.1051/0004-6361/202040156",
-      "model_note": "A filled sphere 4.4 degrees across (radius about 19 pc at 500 pc), drawn in false color because the remnant is seen in soft X-rays, where its emission fills the interior; clumping is illustrative.",
+      "model_note": "A filled shell 4.4 degrees across (radius about 19 pc at 500 pc), drawn in false color because the remnant is seen in soft X-rays, where its emission fills the interior. Its gas is simulated: crumpled sheets whose broad light as seen from the Sun follows the eROSITA map of soft X-rays (Merloni et al. 2024). Its depth and all threads are illustrative.",
       "remnant": {
         "age_yr": [21000, 150000],
         "age_source": "Becker et al. 2021, A&A 648, A30",
         "neutron_star": null,
         "hot_gas_kev": 0.11,
         "hot_gas_source": "Becker et al. 2021, A&A 648, A30 (eROSITA, APEC fit)",
-        "drawn_as": "Soft X-ray glow in false color"
+        "drawn_as": "Simulated soft X-ray glow in false color"
       }
     },
     {
@@ -1570,14 +1570,14 @@
       "shape": "shell", "palette": "soft_xray", "brightness": 0.05,
       "notes": "The youngest known supernova remnant in the Milky Way: its star exploded around 1900, but dust near the Galactic Center hid the explosion from view. It is seen only in X-rays and radio waves.",
       "source_label": "Carlton et al. (2011)", "source_url": "https://doi.org/10.1088/2041-8205/737/1/L22",
-      "model_note": "A shell 1.5 arcminutes across (radius about 1.9 pc at 8.5 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen only in X-rays and radio waves.",
+      "model_note": "A shell 1.5 arcminutes across (radius about 1.9 pc at 8.5 kpc) centered on the Green (2025) position, drawn in false color because the remnant is seen only in X-rays and radio waves. Its gas is simulated: crumpled sheets on an uneven shell with an ear on either side, whose broad light as seen from the Sun follows a Chandra X-ray image (NASA/CXC/SAO). Its depth and all threads are illustrative.",
       "remnant": {
         "age_yr": [126, 173],
         "age_source": "Expansion between Chandra images of 2007 and 2009: about 110 years then with deceleration (explosion about 1900), at most 156 ± 11 years without it; Carlton et al. 2011, ApJ 737, L22. Counted to 2026",
         "neutron_star": null,
         "hot_gas_kev": null,
         "hot_gas_source": null,
-        "drawn_as": "X-ray shell in false color"
+        "drawn_as": "Simulated X-ray shell in false color"
       }
     },
     {

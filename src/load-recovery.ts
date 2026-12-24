@@ -1,4 +1,18 @@
-export function createLoadError(label: string, retry: () => void): HTMLElement {
+import { deleteBrowserData } from './browser-data'
+
+/**
+ * Downloads the app's files again past the browser cache. They are cached for a year without a check,
+ * so a plain reload keeps reusing one that was stored damaged. Rejects without a connection.
+ */
+export async function refreshAppFiles(): Promise<void> {
+  const files = performance.getEntriesByType('resource').map(({ name }) => name)
+    .filter((url) => url.startsWith(`${location.origin}/assets/`) && /\.(?:js|css|json)$/.test(url))
+  const signal = AbortSignal.timeout(20_000)
+  await Promise.all([location.href, ...new Set(files)].map(async (url) => (await fetch(url, { cache: 'reload', signal })).arrayBuffer()))
+}
+
+/** A failed app start also passes its error, which adds the reason and a reset of the stored data. */
+export function createLoadError(label: string, retry: () => void, startError?: unknown): HTMLElement {
   const panel = document.createElement('span')
   panel.className = 'load-recovery'
   panel.setAttribute('role', 'alert')
@@ -8,13 +22,35 @@ export function createLoadError(label: string, retry: () => void): HTMLElement {
   hint.textContent = 'Check your connection and retry, or reload the app to get the latest version.'
   const actions = document.createElement('span')
   actions.className = 'load-recovery-actions browser-data-actions'
-  for (const [title, action] of [['Retry', retry], ['Reload app', () => window.location.reload()]] as const) {
+  const addButton = (title: string, action: (button: HTMLButtonElement) => void, once = true) => {
     const button = document.createElement('button')
     button.type = 'button'
     button.textContent = title
-    button.addEventListener('click', action, { once: true })
+    button.addEventListener('click', () => action(button), { once })
     actions.append(button)
+    return button
   }
+  const reload = () => {
+    actions.querySelectorAll('button').forEach((button) => { button.disabled = true })
+    hint.textContent = 'Downloading the app again…'
+    void refreshAppFiles().catch(() => {}).then(() => window.location.reload())
+  }
+  if (startError !== undefined) {
+    message.textContent += ` (${startError instanceof Error ? startError.message : String(startError)})`
+    let confirmed = false
+    addButton('Reset', (button) => {
+      if (confirmed) {
+        try { deleteBrowserData() } catch {}
+        reload()
+        return
+      }
+      confirmed = true
+      button.textContent = 'Delete data'
+      hint.textContent = 'This deletes your saved views and all settings in this browser, then starts Star View from scratch.'
+    }, false).className = 'load-recovery-reset'
+  }
+  addButton('Retry', retry)
+  addButton('Reload app', reload)
   panel.append(message, hint, actions)
   return panel
 }
