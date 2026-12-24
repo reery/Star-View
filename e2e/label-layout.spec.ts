@@ -76,6 +76,15 @@ test('shows selected Dschubba component names from the Sun without individual vi
     }), `${name} is clear of control panels`).toBe(true)
     await expect(page.locator('#visibility-base')).toHaveText('Sun')
   }
+  // Turn the view until the selected star is out of sight.
+  const selectedAnchor = page.locator('[data-star-id="orb6-16003-2237-a-b-b"].is-selected')
+  await expect(async () => {
+    await page.mouse.move(700, 600)
+    await page.mouse.down()
+    await page.mouse.move(700, 200, { steps: 4 })
+    await page.mouse.up()
+    await expect(selectedAnchor).toHaveClass(/is-clipped/, { timeout: 500 })
+  }).toPass({ timeout: 10_000 })
   await openPreferences(page)
   await page.locator('#label-limit').fill('140')
   await page.getByRole('button', { name: 'Preferences', exact: true }).click()
@@ -85,6 +94,15 @@ test('shows selected Dschubba component names from the Sun without individual vi
   // Preferences replaced the observer card; its indicator brings it back.
   await page.locator('#observer-active').click()
   await page.evaluate(() => new Promise(requestAnimationFrame))
+  // An arrow points to the star, and the name stays at the scene edge, just above the observer card.
+  await expect(selectedAnchor).toHaveAttribute('data-arrow', /left|right/)
+  const card = (await page.locator('#observer-panel').boundingBox())!
+  const gapAboveCard = async () => {
+    const bounds = (await offscreenLabel.boundingBox())!
+    return card.y - bounds.y - bounds.height
+  }
+  await expect.poll(gapAboveCard).toBeGreaterThan(0)
+  expect(await gapAboveCard()).toBeLessThan(30)
   const steadyBounds = await offscreenLabel.boundingBox()
   for (let frame = 0; frame < 8; frame++) {
     // Queue a fresh ordinary layout without changing the camera direction.

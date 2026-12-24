@@ -374,16 +374,17 @@ export function projectSelectedAnchor(position: Vector3, camera: Camera, viewpor
   let horizontal = clip.x / Math.max(Math.abs(clip.w), 1e-9)
   let vertical = clip.y / Math.max(Math.abs(clip.w), 1e-9)
   if (!Number.isFinite(horizontal) || !Number.isFinite(vertical)) return null
-  if (clip.w <= 0) {
-    const extent = Math.max(Math.abs(horizontal), Math.abs(vertical))
+  // Moved along the line from the center, so the edge point keeps the object's direction.
+  const extent = Math.max(Math.abs(horizontal), Math.abs(vertical))
+  if (extent > 1 || clip.w <= 0) {
     if (extent > 1e-9) {
       horizontal /= extent
       vertical /= extent
     } else vertical = -1
   }
   return {
-    x: viewport.left + (Math.max(-1, Math.min(1, horizontal)) + 1) * viewport.width / 2,
-    y: viewport.top + (1 - Math.max(-1, Math.min(1, vertical))) * viewport.height / 2,
+    x: viewport.left + (horizontal + 1) * viewport.width / 2,
+    y: viewport.top + (1 - vertical) * viewport.height / 2,
   }
 }
 

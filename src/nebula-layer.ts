@@ -379,15 +379,15 @@ function createHalfResolutionComposite(target: WebGLRenderTarget) {
       varying vec2 vUv;
       varying vec2 vDepthProjection;
       // Neighboring rays start their steps at different places. Four lookups between the texels even that grain out.
-      vec3 smoothed(sampler2D map) {
+      vec4 smoothed(sampler2D map) {
         vec2 aside = .5 / vec2(textureSize(map, 0));
-        return .25 * (texture2D(map, vUv + aside).rgb + texture2D(map, vUv - aside).rgb
-          + texture2D(map, vUv + vec2(aside.x, -aside.y)).rgb + texture2D(map, vUv + vec2(-aside.x, aside.y)).rgb);
+        return .25 * (texture2D(map, vUv + aside) + texture2D(map, vUv - aside)
+          + texture2D(map, vUv + vec2(aside.x, -aside.y)) + texture2D(map, vUv + vec2(-aside.x, aside.y)));
       }
       void main() {
         #ifdef DETAIL
-          vec3 encoded = smoothed(nebulaMap);
-          vec4 highlights = texture2D(orionMap, vUv);
+          vec3 encoded = smoothed(nebulaMap).rgb;
+          vec4 highlights = smoothed(orionMap);
           if (highlights.a > .998 && max(encoded.r, max(encoded.g, encoded.b)) < 0.0005 / ${GAS_DEPTH_SCALE}.0) discard;
           // Recover channel ratios before dense gas saturates to neutral gray.
           vec3 optical = -${GAS_DEPTH_SCALE}.0 * log(max(vec3(.0001), 1. - encoded));
@@ -412,7 +412,7 @@ function createHalfResolutionComposite(target: WebGLRenderTarget) {
           // A dark lane hides the sky behind it as well as the gas.
           coverage = 1. - (1. - coverage) * highlights.a;
         #else
-          vec3 color = smoothed(lightMap);
+          vec3 color = smoothed(lightMap).rgb;
           float coverage = max(color.r, max(color.g, color.b));
           if (coverage < 0.0005) discard;
         #endif

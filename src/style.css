@@ -758,7 +758,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .projected-axes, .projected-labels { position: absolute; z-index: 3; inset: 0; pointer-events: none; overflow: hidden; contain: strict; }
 .map-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
 .map-label { position: absolute; top: 0; left: 0; width: max-content; max-width: 180px; line-height: 1.4; }
-.star-label { font-size: 14px; font-weight: 500; color: var(--ink); text-shadow: 0 1px 5px #000000, 0 0 4px #000000; transform-origin: top left; }
+.star-label { font-size: 14px; font-weight: 500; color: var(--ink); text-shadow: 0 1px 5px #000000, 0 0 4px #000000; }
 .map-anchor.is-selected { z-index: 1; }
 .is-selected .star-label { font-weight: 600; text-decoration: underline 2px var(--star-color); text-underline-offset: 4px; }
 .selection-ring { display: none; position: absolute; width: 26px; height: 26px; left: -13px; top: -13px; border: 1px solid var(--star-color); border-radius: 50%; box-shadow: 0 0 9px color-mix(in srgb, var(--star-color) 40%, transparent), inset 0 0 5px color-mix(in srgb, var(--star-color) 20%, transparent); }
@@ -770,6 +770,9 @@ button, p, h2, dd { overflow-wrap: anywhere; }
   from { transform: scale(1.35); opacity: 0.4; }
   to { transform: scale(1); opacity: 1; }
 }
+/* Points from the name towards an object out of sight in observer view; OFFSCREEN_ARROW_SPACE_PX (22px) leaves it room. */
+.is-selected[data-arrow] .star-label::after { content: ''; position: absolute; top: calc(50% - 8px); left: calc(100% + 6px); width: 16px; height: 16px; background: var(--star-color); clip-path: polygon(0 40%, 50% 40%, 50% 10%, 100% 50%, 50% 90%, 50% 60%, 0 60%); transform: rotate(var(--arrow-angle)); }
+.is-selected[data-arrow="left"] .star-label::after { left: -22px; }
 /* Futuristic names: a rounded box, a leader line to the star and a faint ring, all drawn by the name itself.
    data-leader names the corner the box sits at, LEADER_REACH_PX (20px) diagonally from the star. */
 .is-futuristic .star-label { padding: 1px 9px; font-size: 12px; text-shadow: none; background: rgb(0 0 0 / 45%); border: 1px solid color-mix(in srgb, var(--star-color) 30%, transparent); border-radius: 999px; }

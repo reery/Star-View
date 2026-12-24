@@ -527,17 +527,16 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
       attribute float order;
       vec3 eye;
       ${smoothLight}
-      varying vec2 upright, lie;
-      flat varying vec4 look;
-      flat varying vec4 shape;
+      varying vec4 spots; // in the upright and in the lying picture
+      flat varying vec4 parts; // strength of the upright and of the lying picture, their mix, and 1 for dust
+      flat varying vec2 cell; // middle of the picture among all
       varying vec3 front, behind, shine;
-      flat varying float lane, uprightLight, uprightDust;
       void main() {
         eye = -modelViewMatrix[3].xyz * mat3(modelViewMatrix) * .001;
         int index = int(order) * 2;
         ivec2 size = textureSize(objects, 0);
         vec4 place = texelFetch(objects, ivec2(index % size.x, index / size.x), 0);
-        look = texelFetch(objects, ivec2((index + 1) % size.x, (index + 1) / size.x), 0);
+        vec4 look = texelFetch(objects, ivec2((index + 1) % size.x, (index + 1) / size.x), 0);
         vec3 view = place.xyz - eye;
         float s = length(view), radius = place.w;
         view /= s;
@@ -546,43 +545,42 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
         vec3 right = normalize(vec3(view.y, -view.x, 0.) + vec3(1e-5, 0., 0.)), up = cross(right, view);
         float height = mix(look.y, max(abs(view.z), look.y), step(1e-3, lying));
         vec3 offset = radius * (position.x * right + position.y * height * up);
-        upright = position.xy * vec2(1., height / look.y);
+        vec2 upright = position.xy * vec2(1., height / look.y);
         // Where the ray meets the cloud's lying picture. Shear draws clouds out along the arms.
-        lie = vec2(0.);
+        vec2 lie = vec2(0.);
         if (lying > 0.) {
           float c = cos(look.w), s = sin(look.w);
           lie = mat2(c, s, -s, c) * ((offset.xy - view.xy / view.z * offset.z) / radius) * vec2(1., 1.75);
         }
-        shape = vec4(radius, lying, place.z, 0.);
         vec4 at = modelViewMatrix * vec4((place.xyz + offset) * 1000., 1.);
         gl_Position = projectionMatrix * at;
         // Let go of a cloud before the camera enters it.
-        shape.w = smoothstep(1., 2.8, s / radius) * smoothstep(0., 1., (17. - length(place.xy)) * 2.);
+        float strength = smoothstep(1., 2.8, s / radius) * smoothstep(0., 1., (17. - length(place.xy)) * 2.);
         // Within the plane, the nearest dust would hide everything beyond. The Sun's own clouds are small and stay.
-        if (look.z > 0.) shape.w *= mix(1., .62 * mix(1., smoothstep(.2, 2.4, s), smoothstep(.06, .12, radius)), within);
+        if (look.z > 0.) strength *= mix(1., .62 * mix(1., smoothstep(.2, 2.4, s), smoothstep(.06, .12, radius)), within);
         // Skip the light behind clouds that lie wholly outside the view.
         vec4 middle = projectionMatrix * modelViewMatrix * vec4(place.xyz * 1000., 1.);
         vec2 zoom = vec2(projectionMatrix[0][0], projectionMatrix[1][1]), shift = 1. + abs(projectionMatrix[2].xy);
         bool outside = any(greaterThan(abs(middle.xy), middle.w + 1420. * radius * sqrt(zoom * zoom + shift * shift)));
-        if (outside || -at.z < 0. || shape.w <= 0. || (look.z < 0. ? weights.z == 0. : absorption == 0. && !farIR && !radio && !gamma)) {
+        if (outside || -at.z < 0. || strength <= 0. || (look.z < 0. ? weights.z == 0. : absorption == 0. && !farIR && !radio && !gamma)) {
           gl_Position = vec4(2., 2., 2., 1.);
           return;
         }
         vec4 gas = textureLod(armMap, place.xy / ${MAP_KPC}. + .5, 1.);
         // From above, stray clouds between the lanes would look like specks.
-        lane = .7 * mix(.25, 1., smoothstep(.08, .36, gas.g));
+        float lane = .7 * mix(.25, 1., smoothstep(.08, .36, gas.g));
         // An upright wisp covers more of the view than its foreshortened picture. Seen low over the disk from outside,
         // those piled up into a bright front that swept through the Galaxy as the camera tilted. Give each the light
         // of its lying picture instead, growing toward edge-on like the glow's column. Within the plane, as before.
         float rise = abs(view.z), cover = min(1., max(rise, .1) / (1.75 * look.y));
         float column = mix(max(1., min(1.6, .7 / sqrt(rise + .13)) / .81), 1., within);
-        uprightLight = mix(cover, 1., within);
+        float uprightLight = mix(cover, 1., within);
         // The same for dust, or a wave of darker clouds swept through the disk as their pictures turned during a zoom.
         // Below the turn, where only the upright picture shows, it darkens again toward edge-on.
         lane *= column;
-        uprightDust = mix(lane * mix(cover, 1., 1. - smoothstep(.1, .3, rise)), .55, within);
+        float uprightDust = mix(lane * mix(cover, 1., 1. - smoothstep(.1, .3, rise)), .55, within);
         // Dust too thin for the fragment shader to draw anywhere, such as most of it around the Sun, need not be painted.
-        if (look.z > 0. && ${THICKEST} * look.z * shape.w * max(uprightDust, lying > 0. ? lane : 0.) < ${THINNEST}) {
+        if (look.z > 0. && ${THICKEST} * look.z * strength * max(uprightDust, lying > 0. ? lane : 0.) < ${THINNEST}) {
           gl_Position = vec4(2., 2., 2., 1.);
           return;
         }
@@ -596,48 +594,49 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
         if (look.z < 0.) {
           shine *= column;
           // Nor do wisps too faint for the display, even many together.
-          float brightest = 3. * -look.z * shape.w * max(shine.r, max(shine.g, shine.b)) * max(uprightLight, lying);
+          float brightest = 3. * -look.z * strength * max(shine.r, max(shine.g, shine.b)) * max(uprightLight, lying);
           if (brightest < .0005) gl_Position = vec4(2., 2., 2., 1.);
         }
+        // Dozens of clouds cover each pixel, so whatever is the same or even across a cloud is worked out here.
+        bool dust = look.z > 0.;
+        strength *= (dust ? ${THICKEST} : 3.) * abs(look.z);
+        parts = vec4(strength * (1. - lying) * (dust ? uprightDust : uprightLight), strength * lying * (dust ? lane : 1.), lying, dust);
+        shine *= dust ? visibleLight ? 3. : 1. : .5;
+        behind *= .3;
+        float number = floor(look.x);
+        cell = vec2(mod(number, 4.), floor(number / 4.)) + .5;
+        spots = vec4(upright, lie);
+        if (fract(look.x) > .25) spots.xz = -spots.xz;
       }
     `,
     fragmentShader: `
       uniform sampler2D pictures;
       uniform float absorption;
       uniform bool visibleLight;
-      varying vec2 upright, lie;
-      flat varying vec4 look;
-      flat varying vec4 shape;
+      varying vec4 spots;
+      flat varying vec4 parts;
+      flat varying vec2 cell;
       varying vec3 front, behind, shine;
-      flat varying float lane, uprightLight, uprightDust;
-      vec3 picture(vec2 p) {
-        float number = floor(look.x);
-        vec2 cell = vec2(mod(number, 4.), floor(number / 4.));
-        if (fract(look.x) > .25) p.x = -p.x;
-        vec2 at = (cell + clamp(.5 + .5 * p, .004, .996)) / vec2(4., 2.);
-        // The same slopes for both views of a cloud, or their seams would show.
-        return texture(pictures, at).rgb;
-      }
+      vec3 picture(vec2 p) { return texture(pictures, (cell + clamp(.5 * p, -.496, .496)) / vec2(4., 2.)).rgb; }
       void main() {
-        // Most clouds show one of their pictures only. Leave the other unread.
-        vec3 standing = shape.y < 1. ? picture(upright) : vec3(0.), lying = shape.y > 0. ? picture(lie) : vec3(0.);
-        if (dot(upright, upright) > 1.) standing = vec3(0.);
-        if (dot(lie, lie) > 1.) lying = vec3(0.);
-        // Seen along the plane, many clouds line up. Thin each, or they would merge into a wall.
-        standing.r *= uprightDust;
-        standing.g *= uprightLight;
-        lying.r *= lane;
-        vec3 paint = mix(standing, lying, shape.y);
-        if (look.z < 0.) {
-          gl_FragColor = vec4(shine * paint.g * 3. * -look.z * shape.w * mix(1., paint.b * 3., .5), 0.);
+        // Most clouds show one of their pictures only. Leave the other unread, and the empty corners undrawn.
+        bool stands = parts.z < 1. && dot(spots.xy, spots.xy) <= 1., lies = parts.z > 0. && dot(spots.zw, spots.zw) <= 1.;
+        if (!stands && !lies) discard;
+        // Read before the circle cuts it off, or its edge would take the wrong level.
+        vec3 standing = parts.z < 1. ? picture(spots.xy) : vec3(0.), lying = parts.z > 0. ? picture(spots.zw) : vec3(0.);
+        if (!stands) standing = vec3(0.);
+        if (!lies) lying = vec3(0.);
+        float relief = mix(standing.b, lying.b, parts.z);
+        if (parts.w == 0.) {
+          gl_FragColor = vec4(shine * (standing.g * parts.x + lying.g * parts.y) * (1. + 3. * relief), 0.);
           return;
         }
-        float depth = paint.r * ${THICKEST} * look.z * shape.w;
+        float depth = standing.r * parts.x + lying.r * parts.y;
         if (depth < ${THINNEST}) discard;
         vec3 block = exp(-(visibleLight ? vec3(.86, 1., 1.16) : vec3(1.)) * absorption * depth);
         float hidden = 1. - block.g;
         // One alpha dims all colors alike. Make up for what the dust lets through in red and takes in blue.
-        gl_FragColor = vec4(front * hidden + behind * .3 * (block - block.g) + shine * (visibleLight ? hidden * paint.b * 3. : depth), hidden);
+        gl_FragColor = vec4(front * hidden + behind * (block - block.g) + shine * (visibleLight ? hidden * relief : depth), hidden);
       }
     `,
   })

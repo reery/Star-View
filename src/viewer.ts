@@ -302,6 +302,9 @@ interface MapLabel {
   candidates?: OrdinaryLabelCandidate[]
 }
 
+/** Room beside an offscreen name for its arrow; matches [data-arrow] in style.css. */
+const OFFSCREEN_ARROW_SPACE_PX = 22
+
 /** Places a label at the given corner, kept 12 px inside the viewport. */
 function clampLabelRect<T extends LabelRect>(rect: T, left: number, top: number, width: number, height: number, viewport: LabelRect): T {
   return placeLabelRect(
@@ -2394,7 +2397,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
           element,
           // While the selected object card folds, only its header is sure to stay.
           bounds: ((element.matches('.is-folding') && element.querySelector('#object-card-header')) || element).getBoundingClientRect(),
-          blocksSelected: element.matches('.selected-object, .scene-toolbar, .time-controls, .spaceship-card, .spaceship-hud, .control-dock, .scene-legend, .visibility-observer'),
+          blocksSelected: element.matches('.selected-object, .scene-toolbar, .time-controls, .spaceship-card, .spaceship-hud, .control-dock *, .scene-legend, .visibility-observer'),
         }))
       // Cards are translucent, so the text along the bottom hides while one covers it.
       const cards = obstacleBounds.filter(({ element }) => element.matches('.selected-object, .dock-card, .tip-tile, .spaceship-hud'))
@@ -2455,12 +2458,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     // Star/arrow obstacles only constrain ordinary names, so skip them on throttled frames.
     if (layoutOrdinaryLabels) {
       starObstacles.clear()
+      // Most stars lie behind every named one or are too faint to keep any name away; see placementCovers.
+      let farthest = -Infinity, faintest = -Infinity
+      if (namesShown) for (const { index } of starLabels) {
+        if (index === undefined || index === selectedIndex || !projections[index]!.visible) continue
+        farthest = Math.max(farthest, projections[index]!.depth)
+        faintest = Math.max(faintest, apparentMagnitudes[index]! + LABEL_COVERS_FAINTER_MAG)
+      }
       const radius = STAR_DIAMETER_PX / 2
       for (const projected of projectedPickables) {
-        if (isExtended[projected.index] || tiers[projected.index] === 'background') continue
+        const magnitude = apparentMagnitudes[projected.index]!
+        if (projected.depth > farthest || magnitude >= faintest || isExtended[projected.index] || tiers[projected.index] === 'background') continue
         const obstacle = starObstacleEntries[projected.index]!
         obstacle.depth = projected.depth
-        obstacle.magnitude = apparentMagnitudes[projected.index]!
+        obstacle.magnitude = magnitude
         obstacle.bounds.left = projected.x - radius
         obstacle.bounds.right = projected.x + radius
         obstacle.bounds.top = projected.y - radius
@@ -2484,7 +2495,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (anchor.style.zIndex !== zIndex) anchor.style.zIndex = zIndex
     }
     orderedLabels.length = 0
-    // Reserve the selected name first, including its enlarged offscreen form.
+    // Reserve the selected name first, including its offscreen form.
     // Otherwise ordinary names can make it oscillate between free positions.
     if (selectedLabel) orderedLabels.push(selectedLabel)
     if (selectionDistanceLabel) orderedLabels.push(selectionDistanceLabel)
@@ -2521,42 +2532,57 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         continue
       }
       if (!layoutOrdinaryLabels && !foreground) continue
-      const labelScale = observerViewEnabled && clippedForeground ? 2 : 1
-      const width = label.width * labelScale
-      const height = label.height * labelScale
+      // In observer view an arrow beside the selected name points to its object while that is out of sight
+      // or behind a control panel.
+      const pointing = observerViewEnabled && foreground && (clippedForeground || selectedLabelObstacles.some((obstacle) =>
+        anchor.x >= obstacle.left && anchor.x <= obstacle.right && anchor.y >= obstacle.top && anchor.y <= obstacle.bottom))
+      const width = label.width + (pointing ? OFFSCREEN_ARROW_SPACE_PX : 0)
+      const height = label.height
       if (foreground) {
         const candidates = label.candidates = ordinaryLabelCandidates(anchor, width, height, label.candidates, futuristicLabels)
         for (const candidate of candidates) clampLabelRect(candidate, candidate.left, candidate.top, width, height, viewport)
         selectedPlacementClipped = clippedForeground
         let placement = chooseOrdinaryLabelPlacement(candidates, label.placement, selectedPlacementBlocked)
-        if (!placement && clippedForeground) {
-          // At a scene corner all four clamped positions can sit under a
-          // control panel. Move along the edge to keep the selected name clear.
+        if (!placement) {
+          // At a scene edge or behind a panel all four clamped positions can sit under a control
+          // panel. Take the nearest spot beside the panels that is clear of them all.
           const nearby = candidates.find((candidate) => candidate.placement === label.placement) ?? candidates[0]!
-          const alternative = (left: number, top: number): OrdinaryLabelCandidate =>
-            clampLabelRect({ placement: nearby.placement, left: 0, top: 0, right: 0, bottom: 0 }, left, top, width, height, viewport)
-          const alternatives = selectedLabelObstacles.flatMap((obstacle) => [
-            alternative(nearby.left, obstacle.bottom + 12),
-            alternative(nearby.left, obstacle.top - height - 12),
-            alternative(obstacle.right + 12, nearby.top),
-            alternative(obstacle.left - width - 12, nearby.top),
-          ])
-          alternatives.sort((first, second) =>
-            Math.hypot(first.left - nearby.left, first.top - nearby.top) -
-            Math.hypot(second.left - nearby.left, second.top - nearby.top))
-          placement = alternatives.find((candidate) => !selectedPlacementBlocked(candidate)) ?? null
+          const lefts = [nearby.left]
+          const tops = [nearby.top]
+          for (const { bounds } of obstacleBounds) {
+            lefts.push(bounds.right + 12, bounds.left - width - 12)
+            tops.push(bounds.bottom + 12, bounds.top - height - 12)
+          }
+          const spot: OrdinaryLabelCandidate = { ...nearby }
+          let nearest = Infinity
+          for (const left of lefts) for (const top of tops) {
+            clampLabelRect(spot, left, top, width, height, viewport)
+            const distance = Math.hypot(spot.left - nearby.left, spot.top - nearby.top)
+            if (distance >= nearest || selectedPlacementBlocked(spot)) continue
+            nearest = distance
+            placement = { ...spot }
+          }
         }
         placement ??=
           candidates.find((candidate) => candidate.placement === label.placement) ?? candidates[0]!
         label.placement = placement.placement
         if (futuristicLabels) {
           // A name pushed off its corner by the viewport edge or a panel no longer lines up with a leader.
-          const slot = clippedForeground ? -1 : candidates.indexOf(placement)
+          const slot = clippedForeground || pointing ? -1 : candidates.indexOf(placement)
           const free = slot >= 0 ? (leaderCandidates = ordinaryLabelCandidates(anchor, width, height, leaderCandidates, true))[slot]! : null
           if (free && free.left === placement.left && free.top === placement.top) setData(label.anchor, 'leader', placement.placement)
           else if (label.anchor.dataset.leader !== undefined) delete label.anchor.dataset.leader
         }
-        setTransform(label.text, `translate(${placement.left - anchor.x}px, ${placement.top - anchor.y}px) scale(${labelScale})`)
+        let textLeft = placement.left
+        if (pointing) {
+          // An object out of sight lies outwards from the center; one behind a panel is where its anchor is.
+          const towardX = anchor.x - (clippedForeground ? viewport.left + viewport.width / 2 : (placement.left + placement.right) / 2)
+          const towardY = anchor.y - (clippedForeground ? viewport.top + viewport.height / 2 : (placement.top + placement.bottom) / 2)
+          if (towardX < 0) textLeft += OFFSCREEN_ARROW_SPACE_PX
+          setData(label.anchor, 'arrow', towardX < 0 ? 'left' : 'right')
+          label.anchor.style.setProperty('--arrow-angle', `${Math.atan2(towardY, towardX).toFixed(3)}rad`)
+        } else if (label.anchor.dataset.arrow !== undefined) delete label.anchor.dataset.arrow
+        setTransform(label.text, `translate(${textLeft - anchor.x}px, ${placement.top - anchor.y}px)`)
         setHidden(label.text, false)
         blocked.insert(placement, placement)
         continue
@@ -2832,11 +2858,17 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     requestRender()
   }
 
+  function updateRotateSpeed(): void {
+    // In observer view a finger pulls the sky along with it, where a mouse drag turns the view.
+    const direction = observerViewEnabled && touches.size > 0 ? -1 : 1
+    // Drags turn by a fixed angle per pixel; magnifying would sweep the sky past faster by the same factor.
+    controls.rotateSpeed = direction * ROTATE_SPEED / camera.zoom
+  }
+
   function applyObserverZoom(zoom: number): void {
     camera.zoom = zoom
     camera.updateProjectionMatrix()
-    // Drags turn by a fixed angle per pixel; magnifying would sweep the sky past faster by the same factor.
-    controls.rotateSpeed = ROTATE_SPEED / zoom
+    updateRotateSpeed()
     // Magnifying gathers more light, but a wider view leaves the eye its own.
     const gathered = Math.max(1, zoom)
     starZoomGain.value = gathered * gathered
@@ -3230,6 +3262,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (touches.size === 0) options.onInteraction()
     gesture.begin(event)
     if (event.pointerType === 'touch') touches.set(event.pointerId, event)
+    updateRotateSpeed()
     pressEvent = event
     clearTimeout(holdTimer)
     if (event.pointerType === 'touch') holdTimer = window.setTimeout(() => {

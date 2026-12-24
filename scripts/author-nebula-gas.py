@@ -1427,7 +1427,8 @@ def pack():
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(place, range(len(paths)), paths))
     FAR.mkdir(exist_ok=True)
-    for kind, volume in far.items():
+    # Pictures keep color at half their size, too coarse for these cells, so each color is a gray picture of its own.
+    for kind, volume in {**{color: far["gas"][..., [channel] * 3] for channel, color in enumerate(("red", "green", "blue"))}, "smoke": far["smoke"]}.items():
         depth, height, width, _ = volume.shape
         tiles = volume.reshape(-1, COLUMNS, height, width, 3).transpose(0, 2, 1, 3, 4).reshape(-1, COLUMNS * width, 3)
         Image.fromarray(tiles).save(FAR / f"{kind}.webp", quality=80, method=6)
