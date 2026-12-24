@@ -528,7 +528,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .glossary-lead:last-child { margin-bottom: 0; }
 .glossary-detail section { margin-top: 20px; }
 .glossary-detail section .glossary-figure { margin: 14px 0 0; }
-.glossary-detail .card-subgroup-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 -22px 12px; padding-inline: 22px; }
+.glossary-detail .card-subgroup-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 -22px 7px; padding-inline: 22px; }
 #glossary-article > .glossary-description { margin-top: 12px; }
 .glossary-deeper { margin-top: 20px; }
 .glossary-deeper > summary { color: var(--accent-strong); font-size: 13px; }
@@ -758,7 +758,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .projected-axes, .projected-labels { position: absolute; z-index: 3; inset: 0; pointer-events: none; overflow: hidden; contain: strict; }
 .map-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
 .map-label { position: absolute; top: 0; left: 0; width: max-content; max-width: 180px; line-height: 1.4; }
-.star-label { font-size: 14px; font-weight: 500; color: var(--ink); text-shadow: 0 1px 5px #000000, 0 0 4px #000000; transform-origin: top left; }
+.star-label { font-size: 14px; font-weight: 500; color: var(--ink); text-shadow: 0 1px 5px #000000, 0 0 4px #000000; }
 .map-anchor.is-selected { z-index: 1; }
 .is-selected .star-label { font-weight: 600; text-decoration: underline 2px var(--star-color); text-underline-offset: 4px; }
 .selection-ring { display: none; position: absolute; width: 26px; height: 26px; left: -13px; top: -13px; border: 1px solid var(--star-color); border-radius: 50%; box-shadow: 0 0 9px color-mix(in srgb, var(--star-color) 40%, transparent), inset 0 0 5px color-mix(in srgb, var(--star-color) 20%, transparent); }
@@ -770,6 +770,9 @@ button, p, h2, dd { overflow-wrap: anywhere; }
   from { transform: scale(1.35); opacity: 0.4; }
   to { transform: scale(1); opacity: 1; }
 }
+/* Points from the name towards an object out of sight in observer view; OFFSCREEN_ARROW_SPACE_PX (22px) leaves it room. */
+.is-selected[data-arrow] .star-label::after { content: ''; position: absolute; top: calc(50% - 8px); left: calc(100% + 6px); width: 16px; height: 16px; background: var(--star-color); clip-path: polygon(0 40%, 50% 40%, 50% 10%, 100% 50%, 50% 90%, 50% 60%, 0 60%); transform: rotate(var(--arrow-angle)); }
+.is-selected[data-arrow="left"] .star-label::after { left: -22px; }
 /* Futuristic names: a rounded box, a leader line to the star and a faint ring, all drawn by the name itself.
    data-leader names the corner the box sits at, LEADER_REACH_PX (20px) diagonally from the star. */
 .is-futuristic .star-label { padding: 1px 9px; font-size: 12px; text-shadow: none; background: rgb(0 0 0 / 45%); border: 1px solid color-mix(in srgb, var(--star-color) 30%, transparent); border-radius: 999px; }
@@ -1394,7 +1397,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .mass-scale-tick > span { position: absolute; top: calc(14px + var(--mass-tick-row, 0) * 28px); left: 50%; transform: translateX(var(--mass-tick-offset, -50%)); white-space: nowrap; font-size: 12px; color: var(--muted); }
 .mass-note { margin-top: 8px; color: var(--muted); }
 .mass-section { margin-top: 16px; }
-.card-subgroup-heading { margin: 0 -16px 12px; padding: 9px 16px; border-top: 1px solid var(--line); text-align: left; }
+.card-subgroup-heading { margin: 0 -16px 7px; padding: 9px 16px; border-top: 1px solid var(--line); text-align: left; }
 .mass-section > p { color: var(--muted); }
 .mass-metric { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 116px); gap: 8px 12px; margin-top: 12px; padding-bottom: 10px; font-variant-numeric: tabular-nums; }
 .mass-metric + .mass-metric { padding-top: 12px; border-top: var(--mass-metric-divider); }
@@ -1870,7 +1873,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .planet-composition li { padding: 1px 0; }
 :is(#planet-info, #object-info, .constellation-info) { font-size: var(--property-text-size); line-height: 1.5; }
 :is(#planet-info, #object-info, .constellation-info) p { margin: 0 0 10px; }
-:is(#planet-info, #object-info, .constellation-info) > section { margin-top: 12px; }
+:is(#planet-info, #object-info, .constellation-info) > section { margin-top: 16px; }
 :is(#planet-info, #object-info, .constellation-info) > section > :last-child { margin-bottom: 0; }
 .constellation-info .info-see-also-link { color: var(--ink); text-decoration: none; }
 .info-see-also-link .wikipedia-mark { font-size: 20px; }
@@ -2371,9 +2374,12 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .constellations-detail-heading.top-lists-detail-heading { padding-right: 16px; }
 #top-lists-detail > .top-lists-detail-heading { padding-right: 104px; }
 #top-lists-highlight { right: 43px; }
-.top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; }
+.top-lists-card .constellations-detail { container: top-lists / inline-size; }
+.top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; scroll-padding-top: 84px; }
 .top-list { width: 100%; min-width: 420px; table-layout: fixed; border-collapse: collapse; font-size: 12px; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.top-list th { padding: 8px 6px 6px; color: var(--muted); font-weight: 500; text-align: left; border-bottom: 1px solid var(--line); }
+/* The section title and column titles stay on top until the next section pushes them away. A collapsed border would scroll off, so a shadow draws the line. */
+.top-list th { position: sticky; z-index: 1; top: 0; padding: 8px 6px 6px; color: var(--muted); background: var(--surface-heading); font-weight: 500; text-align: left; box-shadow: inset 0 -1px var(--line); }
+.top-list-group .top-list th { top: 36px; }
 .top-list td { padding: 7px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-list :is(th, td):first-child { padding-left: 12px; }
 .top-list :is(th, td):last-child { padding-right: 12px; }
@@ -2397,13 +2403,17 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-list[data-list="fastest-stars"] .top-list-field-1 { width: 120px; }
 .top-list[data-list="fastest-stars"] :is(th, td):is(:nth-child(5), :nth-child(6)) { text-align: right; }
 .top-list[data-list="fastest-stars"] :is(th, td):nth-child(6) { padding-right: 18px; }
-.top-list[data-list="galaxies"] { min-width: 820px; }
+.top-list[data-list="galaxies"] { min-width: 850px; }
 .top-list[data-list="galaxies"] .top-list-field-0 { width: 184px; }
 .top-list[data-list="galaxies"] .top-list-field-1 { width: 104px; }
 .top-list[data-list="galaxies"] :is(th, td):nth-child(6) { text-align: right; padding-right: 18px; }
 /* Like single lists, narrow cards scroll the tables sideways instead of squeezing the names. */
+.top-list.has-thumbnails td { height: 50px; padding-block: 4px; }
+.top-list.has-thumbnails :is(th, td):nth-child(2) { padding-left: 58px; }
+/* A 13-column sheet of 40px pictures; the border lies over the picture's edge. */
+.top-list-thumbnail { display: inline-block; width: 40px; height: 40px; margin: 0 12px 0 -52px; vertical-align: middle; background: #000 var(--thumbnails) 0 0 / 520px auto border-box; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 7px; }
 .top-list-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
-.top-list-group .card-subgroup-heading { margin: 0; padding: 7px 12px; }
+.top-list-group .card-subgroup-heading { position: sticky; z-index: 2; top: 0; height: 36px; margin: 0; padding: 7px 12px; }
 .top-list-group-heading { display: flex; align-items: center; gap: 8px; }
 /* Marks of every size share one 14px slot, so the titles line up. */
 .top-list-kind-mark { width: var(--kind-size); height: var(--kind-size); margin-inline: calc((14px - var(--kind-size)) / 2); }
@@ -2411,12 +2421,39 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-list-groups .top-list { min-width: 340px; }
 .top-list-groups.has-metrics { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
 .top-list-groups.has-metrics .top-list { min-width: 460px; }
+.top-list-groups .top-list.has-thumbnails { min-width: 620px; }
+.top-list .top-list-hd { width: 44px; }
+/* The last column takes the spare width, so HD stays beside the name. */
+.top-list[data-list="nebulae"] col:nth-child(2) { width: 236px; }
+.top-list[data-list="nebulae"] .top-list-constellation { width: auto; }
+.top-list[data-list="nebulae"] :is(th, td):last-child { padding-left: 24px; }
+.top-list[data-list="nebulae"] :is(th, td):nth-child(3) { text-align: center; }
+.top-list[data-list="nebulae"] :is(th, td):nth-child(5) { text-align: right; }
 .top-list-groups .top-list .top-list-number { width: 96px; }
+/* In the narrow card, long names and classifications wrap onto a second line and the columns close up. */
+@container top-lists (max-width: 640px) {
+  .top-list-groups:has(> * > [data-list="nebulae"]) { grid-template-columns: minmax(430px, 1fr); }
+  .top-list-groups .top-list[data-list="nebulae"] { min-width: 430px; }
+  .top-list[data-list="galaxies"] { min-width: 640px; }
+  .top-list.has-thumbnails td { padding-block: 2px; white-space: normal; }
+  .top-list.has-thumbnails tbody td:nth-child(2) { display: flex; align-items: center; }
+  .top-list.has-thumbnails .top-list-thumbnail { flex-shrink: 0; }
+  .top-list.has-thumbnails .top-list-rank { width: 32px; }
+  .top-list.has-thumbnails .top-list-hd { width: 28px; }
+  .top-list.has-thumbnails col.top-list-number { width: 62px; }
+  .top-list[data-list="galaxies"] col.top-list-number { width: 74px; }
+  .top-list.has-thumbnails col:nth-child(2) { width: auto; }
+  .top-list.has-thumbnails .top-list-constellation { width: 104px; }
+  .top-list[data-list="galaxies"] .top-list-field-0 { width: 118px; }
+  .top-list[data-list="galaxies"] .top-list-field-1 { width: 76px; }
+  .top-list[data-list="nebulae"] :is(th, td):last-child { padding-left: 12px; }
+}
 .top-list tbody td:first-child { color: var(--muted); }
 .top-list tbody tr:not(.top-list-marker):hover td { background: var(--panel-selected); }
 .top-list tbody tr:not(.top-list-marker):hover td:first-child { border-radius: 5px 0 0 5px; }
 .top-list tbody tr:not(.top-list-marker):hover td:last-child { border-radius: 0 5px 5px 0; }
 .top-list tr[data-entry] { cursor: pointer; }
+.top-list tr[data-entry]:hover .top-list-thumbnail { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
 .top-list tr.is-missing { color: color-mix(in srgb, var(--muted) 65%, transparent); }
 .top-list-select { padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; color: var(--accent-strong); background: transparent; border: 0; font: inherit; text-align: left; }
 .top-list-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

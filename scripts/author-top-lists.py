@@ -733,7 +733,7 @@ def build():
          "entries": [entry(index, frozen, name, identifier, value, ly / LY_PER_PC)
                      for name, identifier, value, ly in HOTTEST_STARS]},
         {"id": "oddities", "title": "Stellar oddities",
-         "description": "Stars that break the usual rules: magnetic and chemically peculiar stars, pulsating red giants, hypervelocity stars and a white-dwarf merger remnant, nearest first.",
+         "description": "Stars that break the usual rules, nearest first: magnetic and chemically peculiar stars, pulsating red giants, hypervelocity stars and a white-dwarf merger.",
          "method": "Stars whose catalog values contradict ordinary stellar physics because the star itself is unusual, found by Star View’s plausibility audit and reviewed one by one. "
                    "Chemically peculiar stars have surface abundances, colours and temperatures unlike their spectral class; the brightness of pulsating giants changes "
                    "by several magnitudes; hypervelocity stars are fast enough to leave the Milky Way.",
@@ -801,7 +801,7 @@ def build():
          "source": {"label": "NASA Exoplanet Archive", "url": "https://exoplanetarchive.ipac.caltech.edu/"},
          "groups": planet_groups(objects)},
         {"id": "nebulae", "title": "Nebulae",
-         "description": "Every nebula in Star View: the H II regions and reflection nebulae around young stars, and the planetary nebulae and supernova remnants that dying stars leave behind, nearest first.",
+         "description": "Every nebula in Star View, nearest first: H II regions and reflection nebulae around young stars, planetary nebulae and supernova remnants left by dying ones.",
          "method": "From Star View’s nebula overlay, nearest first. Size is the largest angular extent at the nebula’s distance.",
          "groups": nebula_groups()},
         {"id": "fastest-pulsars", "title": "Fastest pulsars",

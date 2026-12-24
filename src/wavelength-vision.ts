@@ -316,7 +316,7 @@ const NEBULA_BAND_OFFSETS: Record<NebulaObjectType, Partial<Record<WavelengthBan
 // across its whole shell in GALEX far-ultraviolet images. Hot gas fills IC 443 (Troja et al. 2006) and shines very faintly
 // in Simeis 147 (eROSITA, Michailidis et al. 2024). Hot gas from the winds of massive stars fills the H II
 // regions of the most massive clusters: 30 Doradus (Townsley et al. 2006), M17 and the Rosette (Townsley et al.
-// 2003) and the Carina Nebula (Townsley et al. 2011). Dust hides W49A and W51 in visible light, but they are among the
+// 2003), the Carina Nebula and NGC 3603 (Townsley et al. 2011), and, fainter, NGC 6357 and NGC 6334 (Townsley et al. 2014). Dust hides W49A and W51 in visible light, but they are among the
 // strongest thermal radio sources and the most luminous far-infrared regions of the Milky Way (Westerhout 1958; Harvey et
 // al. 1977): W49A, small and dense, rivals the Orion Nebula per area in radio waves (Paladini et al. 2003). Cygnus X, dimmed by the Cygnus Rift
 // in visible light, glows brighter than its H-alpha suggests in the far infrared and radio waves.
@@ -355,6 +355,9 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   'omega-nebula': { 'x-ray': 22.5 },
   'carina-nebula': { 'x-ray': 23 },
   'rosette-nebula': { 'x-ray': 24 },
+  'ngc-3603-nebula': { 'x-ray': 22.5 },
+  'lobster-nebula': { 'x-ray': 24 },
+  'cats-paw-nebula': { 'x-ray': 24.5 },
   w49a: { 'near-infrared': 23, 'far-infrared': 19, radio: 19.3 },
   w51: { 'near-infrared': 25, 'far-infrared': 21.5, radio: 22 },
   'cygnus-x': { 'far-infrared': 21, radio: 21.5 },

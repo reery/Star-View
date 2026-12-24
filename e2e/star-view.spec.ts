@@ -2209,8 +2209,10 @@ test('orbit and pinch move the rendered scene without changing selection', { tag
   expect(samples.incorrect).toBe(0)
   await expect(page.locator('#star-name')).toHaveText('Sirius')
   await page.getByRole('button', { name: 'Reset view', exact: true }).click()
-  expect(await page.locator('.star-label').count()).toBeGreaterThan(0)
-  expect(await page.locator('.star-label').count()).toBeLessThan(22)
+  // Spare names wait in the page without a star.
+  const named = page.locator('.map-anchor[data-star-id] .star-label')
+  expect(await named.count()).toBeGreaterThan(0)
+  expect(await named.count()).toBeLessThan(22)
 
   if (isMobile) {
     const session = await context.newCDPSession(page)

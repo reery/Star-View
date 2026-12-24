@@ -33329,6 +33329,20 @@
     },
     {
       "path": "src/data/overlays/nebulae/objects.json",
+      "id": "puwe-1",
+      "field": "angular_size_arcmin",
+      "expectedPrevious": [
+        6.667,
+        6.667
+      ],
+      "expectedCurrent": [
+        20.667,
+        20.667
+      ],
+      "reason": "The stored diameter is a third of the nebula's. HASH lists a radius of 620 arcsec (Chornay & Walton 2021), Acker et al. (1992) a diameter of 1200 arcsec, and NOIRLab's and DSS2's images show a shell about 20 arcmin wide."
+    },
+    {
+      "path": "src/data/overlays/nebulae/objects.json",
       "id": "sh-2-27",
       "field": "ra_deg",
       "expectedPrevious": 248.986667,

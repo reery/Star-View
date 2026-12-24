@@ -124,7 +124,8 @@ def contradicted(label, row, simbad_id=""):
         cool = re.match(r"(?:esd|usd|sd|d)?[TY]", re.sub(r"\s+", "", row.get("spectral_type") or "")) or " ".join(simbad_id.split()) in ultracool_review()["brownDwarfs"]
         return base in EVOLVED | PRE_MAIN_SEQUENCE | INTERACTING | set(SPECTRAL_RANGE) | {"Chemically peculiar"} or (base == "Low-mass star" and bool(cool))
     if row["type"] != "star":
-        return False
+        # SIMBAD files the stars of NGC 2264 in one record with their nebula.
+        return row["type"] == "hii_region" and base == "Spectroscopic binary"
     # A bare trailing "+" only notes an unseen companion; a named second spectrum is composite.
     spectrum = re.sub(r"\s+", "", row.get("spectral_type") or "").removesuffix("+")
     if "+" in spectrum:

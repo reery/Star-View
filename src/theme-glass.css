@@ -218,32 +218,6 @@
 :root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-property: translate, background, border-color; }
 :root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { opacity: 1; }
 :root[data-theme="glass"] .icon-button:disabled::before { opacity: 0.5; }
-/* The sky is blurred once behind each button column and the row of active-change buttons, gaps included, instead of
-   behind every button. Flyouts, open only briefly, keep their buttons' own blur, and so does the short landscape layout,
-   whose toolbar scrolls. */
-@media not ((max-height: 500px) and (orientation: landscape) and (pointer: coarse)) {
-  :root[data-theme="glass"] .dock-indicators { isolation: isolate; }
-  :root[data-theme="glass"] :is(.scene-toolbar, .dock-rail, .dock-indicators)::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: 10px;
-    -webkit-backdrop-filter: blur(14px) saturate(2.2);
-    backdrop-filter: blur(14px) saturate(2.2);
-    pointer-events: none;
-  }
-  :root[data-theme="glass"] :is(.scene-toolbar > [data-toolbar-flyout], .dock-rail, .dock-rail > [data-toolbar-flyout], .dock-indicators) > .icon-button::before {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  /* Hidden UI slides the columns' blur away with their buttons. */
-  :root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail)::before { translate: calc(100% + 24px + var(--safe-right)) 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar, .dock-rail)::before { transition: translate 220ms ease; }
-  :root[data-theme="glass"][data-ui-hidden][data-ui-hiding] :is(.scene-toolbar, .dock-rail)::before { transition-duration: 520ms; transition-delay: 160ms; }
-}
 /* The tutorial frames controls in the theme's amber, its ring rounded like the buttons. Its arrow, shared with the swipe hints,
    is lit glass that brightens towards its head. */
 :root[data-theme="glass"] .tutorial-ring { box-shadow: 0 0 0 4px #e7a05b2e, 0 0 18px #e7a05b66; }
@@ -324,6 +298,9 @@
 :root[data-theme="glass"] :is(.selected-object, .dock-card, .tip-tile, .tutorial-tile, .spaceship-hud, .saved-view-context-menu, .browser-data-dialog) { --panel-hover: #ffffff12; --panel-selected: #e7a05b24; }
 :root[data-theme="glass"] .saved-views-table th { background: #1e1f21ec; }
 :root[data-theme="glass"] .saved-views-table th:nth-child(even) { background: #26211ded; }
+/* The top lists' sticky titles likewise: list rows pass beneath them. */
+:root[data-theme="glass"] .top-list th { background: #0f1013; }
+:root[data-theme="glass"] .top-list-group .card-subgroup-heading { background-color: #0f1013; }
 /* Row highlights reach 1px past their rows; translucent, neighbors would overlap, so each stops 1px inside its row's top. */
 :root[data-theme="glass"] .object-type-toggle::before,
 :root[data-theme="glass"] .is-comparing #object-specs .properties > div:has(> .comparison-value)::before,

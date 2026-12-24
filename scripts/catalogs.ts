@@ -221,15 +221,27 @@ function leadSentences(text: string): string {
   return lead.trim()
 }
 
-/** Page summaries for /objects/<id>; each object is listed under the smallest catalog that holds it. */
-function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'notes'>[] }[], constellations: ReadonlySet<string>): Record<string, ObjectPage | ObjectPageAlias> {
+/** Facts of nebulae, galaxies, star clusters and bubbles, worded and rounded as on their cards. */
+function extendedFacts({ nebula, galaxy, cluster, bubble }: Omit<Star, 'notes'>): [string, string][] {
+  const lightYears = (pc: number) => `${Number((pc * LIGHT_YEARS_PER_PARSEC).toPrecision(3)).toLocaleString('en-US')} ly`
+  const arcsec = nebula && Math.max(...nebula.angular_size_arcmin) < 1
+  return [
+    ...nebula ? [['Apparent size', nebula.angular_size_arcmin.map((size) => arcsec ? `${Number((60 * size).toFixed(2))}″` : `${Number(size.toFixed(3))}′`).join(' × ')] as [string, string]] : [],
+    ...galaxy ? [['Classification', galaxy.classification], [galaxy.half_light_diameter ? 'Half-light diameter' : 'Diameter', lightYears(galaxy.diameter_pc)]] as [string, string][] : [],
+    ...cluster ? [['Age', cluster.age_myr >= 1000 ? `${cluster.age_myr / 1000} billion years` : `${cluster.age_myr.toLocaleString('en-US')} million years`] as [string, string]] : [],
+    ...bubble ? [['Average radius', lightYears(bubble.average_radius_pc)] as [string, string]] : [],
+  ]
+}
+
+/** Page summaries for /objects/<id>; each object is listed under the smallest catalog that holds it. `extended` sources hold no stars to merge. */
+function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'notes'>[]; extended?: true }[], constellations: ReadonlySet<string>): Record<string, ObjectPage | ObjectPageAlias> {
   // Catalogs repeat a star under different IDs, so systems are indexed within the owning catalog.
-  const owners = new Map<string, { catalog: string; star: Omit<Star, 'notes'>; systems: ReturnType<typeof indexStarSystems> }>()
+  const owners = new Map<string, { catalog: string; star: Omit<Star, 'notes'>; extended?: true; systems: ReturnType<typeof indexStarSystems> }>()
   const sorted = [...sources].sort((first, second) => first.stars.length - second.stars.length)
-  for (const { catalog, stars } of sorted) {
+  for (const { catalog, stars, extended } of sorted) {
     // Map records defer their notes, which system indexing does not read.
     const systems = indexStarSystems(stars as readonly Star[])
-    for (const star of stars) if (!owners.has(star.id)) owners.set(star.id, { catalog, star, systems })
+    for (const star of stars) if (!owners.has(star.id)) owners.set(star.id, { catalog, star, extended, systems })
   }
   // Like main.ts, merge the additive layers into the nearby catalogs; an absorbed record redirects to its survivor.
   // Parsed map records carry empty notes, as in parseCatalogPayload.
@@ -237,16 +249,19 @@ function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'not
   const aliases = new Map<string, string>()
   const layered = sorted.filter(({ catalog }) => ADDITIVE_CATALOGS.includes(catalog))
   layered.reduce((merged, { stars }) => mergeCatalogStarLayers(merged, parsed(stars), starComponentIdentity, aliases),
-    [...new Map(sorted.filter((source) => !layered.includes(source)).flatMap(({ stars }) => parsed(stars).map((star) => [star.id, star]))).values()])
+    [...new Map(sorted.filter((source) => !source.extended && !layered.includes(source)).flatMap(({ stars }) => parsed(stars).map((star) => [star.id, star]))).values()])
   const canonical = (id: string) => aliases.get(id) ?? id
-  return Object.fromEntries([...owners].sort(([first], [second]) => first < second ? -1 : 1).map(([id, { catalog, star, systems }]) => {
+  return Object.fromEntries([...owners].sort(([first], [second]) => first < second ? -1 : 1).map(([id, { catalog, star, extended, systems }]) => {
     if (aliases.has(id)) return [id, { canonical: canonical(id) }]
     const distanceLy = Math.hypot(star.x_pc, star.y_pc, star.z_pc) * LIGHT_YEARS_PER_PARSEC
+    // Their distances carry about three significant figures; a bubble's center is no useful distance, as the Sun lies inside or beside it.
+    const distance = distanceLy === 0 || star.bubble ? null : extended ? Number(distanceLy.toPrecision(3)).toLocaleString('en-US') : distanceLy.toFixed(2)
     const kind = describeObject(star)
     const planets = star.known_planets ?? 0
     const facts: [string, string][] = [
       ['Object type', objectTypeLabel(star.type)],
-      ...distanceLy > 0 ? [['Distance from Sun', `${distanceLy.toFixed(2)} ly`] as [string, string]] : [],
+      ...distance ? [['Distance from Sun', `${distance} ly`] as [string, string]] : [],
+      ...extendedFacts(star),
       ...star.spectral_type ? [['Spectral type', star.spectral_type] as [string, string]] : [],
       ...star.subtypes?.length ? [['Sub-type', star.subtypes.join(', ')] as [string, string]] : [],
       // Measured values of the object itself, rounded as on the card; model and whole-system values need the card's explanations.
@@ -262,10 +277,13 @@ function objectPages(sources: { catalog: string; stars: readonly Omit<Star, 'not
       ...star.apparent_mag != null ? [['Apparent mag. (V)', star.apparent_mag.toFixed(2).replace('-', '−')] as [string, string]] : [],
       ...planets > 0 ? [['Known planets', [String(planets), planetNames.get(id)?.join(', ')].filter(Boolean).join(': ')] as [string, string]] : [],
     ]
-    const description = `${star.name} is ${/^[AEIOU]/.test(kind) ? 'an' : 'a'} ${kind === 'Sun-like star' ? kind : kind.toLowerCase()}${distanceLy > 0 ? ` ${distanceLy.toFixed(2)} light-years from the Sun` : ''}${star.constellation && constellations.has(star.constellation) ? ` in ${star.constellation}` : ''}${star.spectral_type ? ` with spectral type ${star.spectral_type}` : ''}.`
+    const description = `${star.name} is ${/^[AEIOU]/.test(kind) ? 'an' : 'a'} ${kind === 'Sun-like star' ? kind : kind.toLowerCase()}${distance ? ` ${distance} light-years from the Sun` : ''}${star.constellation && constellations.has(star.constellation) ? ` in ${star.constellation}` : ''}${star.spectral_type ? ` with spectral type ${star.spectral_type}` : ''}.`
+    const remnant = star.nebula?.remnant
+    const linked = [...star.nebula?.illuminating_star_links ?? [], remnant?.neutron_star, remnant?.black_hole, remnant?.surviving_star]
+      .flatMap((object) => object && owners.has(object.id) ? [owners.get(object.id)!.star] : [])
     // Components absorbed by another record link to the surviving page.
-    const related = [...new Map(systems.get(id)?.components.filter((component) => component.star.id !== id)
-      .map((component) => [canonical(component.star.id), component.star.name] as const))].map(([componentId, name]) => ({ id: componentId, name }))
+    const related = [...new Map([...systems.get(id)?.components.map((component) => component.star) ?? [], ...linked].filter((object) => object.id !== id)
+      .map((object) => [canonical(object.id), object.name] as const))].map(([componentId, name]) => ({ id: componentId, name }))
     const page: ObjectPage = { name: star.name, catalog, description: brief(description), facts, ...(planets > 0 ? { planets } : {}), related, ...(star.constellation && constellations.has(star.constellation) ? { constellation: star.constellation } : {}) }
     return [id, page]
   }))
@@ -558,10 +576,13 @@ function generate(): void {
     return [identity?.systemId ?? starId, identity?.canonicalStarId ?? starId, starInfoAliases[starId]].find((candidate) => candidate !== undefined && articles.has(candidate))
   }
   const constellationEntries = loadConstellations()
-  const pages = objectPages([...catalogs.map(({ id }) => ({ catalog: id, stars: effective.get(id)! })), { catalog: overlayManifest.id, stars: objects }],
+  const extended = [nebulae, starClusters, galaxies, bubbles, molecularClouds]
+  const pages = objectPages([...catalogs.map(({ id }) => ({ catalog: id, stars: effective.get(id)! })), { catalog: overlayManifest.id, stars: objects },
+    ...extended.map(({ manifest, objects }) => ({ catalog: manifest.id, stars: objects, extended: true as const }))],
     new Set(constellationEntries.map(({ chart }) => chart.name)))
   // Named objects in the order that claims a shared name: what an article is about, then overlays, then catalogs.
-  const overlays = [{ manifest: overlayManifest, objects }, nebulae, starClusters, galaxies, bubbles, molecularClouds]
+  const overlays = [{ manifest: overlayManifest, objects }, ...extended]
+  const extendedObjects = new Map<string, Star>(extended.flatMap(({ objects }) => objects.map((object) => [object.id, object as Star] as const)))
   const designations = new Map<string, string[]>()
   for (const star of catalogs.flatMap(({ stars }) => stars)) {
     const page = pages[star.id]
@@ -570,7 +591,7 @@ function generate(): void {
   }
   const linkable = new Map<string, LinkableObject>([
     ...overlays.flatMap((overlay) => overlay.objects.map(({ id, name, designations }) => [id, { catalog: overlay.manifest.id, id, name, designations }] as const)),
-    ...Object.entries(pages).flatMap(([id, page]) => 'canonical' in page ? [] : [[id, { catalog: page.catalog, id, name: page.name, designations: designations.get(id), star: page.catalog !== overlayManifest.id }] as const]),
+    ...Object.entries(pages).flatMap(([id, page]) => 'canonical' in page || extendedObjects.has(id) ? [] : [[id, { catalog: page.catalog, id, name: page.name, designations: designations.get(id), star: page.catalog !== overlayManifest.id }] as const]),
   ])
   const linkableObject = (id: string) => {
     const page = pages[id]
@@ -598,7 +619,8 @@ function generate(): void {
   // One page carries each article, with its mentions linked as on the Info card; the other objects it covers link to that page.
   for (const [id, page] of Object.entries(pages)) {
     if ('canonical' in page) continue
-    const names = uniqueDesignations([...split.values()].flatMap((rows) => rows.get(id)?.designations ?? []), page.name).slice(0, PAGE_DESIGNATIONS)
+    const object = extendedObjects.get(id)
+    const names = (object ? objectDesignations(object) : uniqueDesignations([...split.values()].flatMap((rows) => rows.get(id)?.designations ?? []), page.name)).slice(0, PAGE_DESIGNATIONS)
     if (names.length) page.facts.push(['Designations', names.join(', ')])
     const articleId = articleIdFor(id)
     if (!articleId) continue

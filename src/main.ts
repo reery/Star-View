@@ -26,7 +26,7 @@ import type { RenderSetup, RenderStats } from './render-stats'
 import { CAMERA_FOV_DEG, LABEL_STYLES, MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, observerZoomOf, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type ObserverZoom, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
 import { PRECESSION_YEAR_LIMIT } from './precession'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
-import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, yearlyMotionPc } from './viewer-primitives'
+import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, setText, yearlyMotionPc } from './viewer-primitives'
 import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
 import { COMPARISON_DETAIL_TOGGLES, initializeStarComparison } from './star-comparison'
@@ -484,7 +484,7 @@ let visibilityLockId: string | null = null
 let lastSelectedId = observerId
 let referenceId = 'sun'
 let magnitudeLimit = 15
-let hideFainterObjects = false
+let hideFainterObjects = true
 let objectDistanceLimitLy = Infinity
 let showWesternConstellationStars = false
 let showNakedEyeStars = false
@@ -2863,8 +2863,7 @@ function renderViewerDistance(distancePc: number): void {
   viewerDistancePc = distancePc
   const distance = formatDistance(distancePc, distanceUnit)
   const output = element('viewer-distance')
-  if (output.textContent === distance) return
-  output.textContent = distance
+  if (output.textContent !== distance) setText(output, distance)
 }
 
 function renderGridScale(scale: GridScale): void {
@@ -4853,7 +4852,7 @@ function resetAllFilters(): void {
   visibleKeys = effectiveFilterKeys(filterCategories, filterSubtypes, availableKeys)
   objectDistanceLimitLy = Infinity
   magnitudeLimit = 15
-  hideFainterObjects = false
+  hideFainterObjects = true
   syncFilterInputs()
   if (!milkyWayVisible) element<HTMLInputElement>('milky-way-visible').click()
   renderCatalogRange('nearest-neighbors')

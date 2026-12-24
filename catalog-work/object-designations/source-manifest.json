@@ -8,9 +8,9 @@
     "simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
     "components.adql": "060f2470f9a4f0aedbca9c9393a7e33e1b4e154328ab4af6bb8e4ade02d4e07b",
     "components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
-    "extended.adql": "dabfde3d021162fbbed7d868cd275805545bb7f45e56504b04e3fafb1c11d841",
-    "extended.csv": "7b45e1380a59857e07667006ed988b7c968dc8097d5ab31693e261f74b4d423e",
-    "preferred-names.json": "a80097523c15ba3e0af275e76ba404194efdb096802203cd82b8ba3886ae3d6a",
+    "extended.adql": "b5c7fc991e06cb68bd05dccc9ed2fe3f8f4ca3de16bf9cc8ffec1ca8e4c10218",
+    "extended.csv": "2cf07730794068009ac4220924588dd82589da480d1936af678d0714321a35b9",
+    "preferred-names.json": "e86ae7ec128e7e5c4df1be0a8ce9482e07f3a96f067c8ffe6558ce29adbdd83d",
     "iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9"
   },
   "iauSource": "https://iauarchive.eso.org/public/themes/naming_stars/",
@@ -159,6 +159,15 @@
         "extended.csv"
       ],
       "note": "A query appended for the 14 solar twin candidates added to the Notable distant stars catalog. Earlier rows are unchanged."
+    },
+    {
+      "retrieved": "2026-12-24",
+      "source": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "files": [
+        "extended.adql",
+        "extended.csv"
+      ],
+      "note": "A query appended for nine famous nebulae of nebula batch 12. Earlier rows are unchanged."
     }
   ],
   "compactExpansion": {

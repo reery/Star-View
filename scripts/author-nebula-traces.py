@@ -207,6 +207,10 @@ ESO["heic9910a"] = {"ra": 112.2953, "dec": 20.912, "width": 1.254, "credit": "NA
                   "fit": [[2686.012854, -548.633088, 0.500563], [562.66029, 2682.864839, 0.506261]],
                   "url": "https://cdn.esahubble.org/archives/images/large/heic9910a.jpg", "page": "https://esahubble.org/images/heic9910a/",
                   "sha256": "d801ee0d77bf259342e69ce1183ae4be601e537129d940c87eb1de15af2e655c"}
+ESO["heic0515a"] = {"ra": 83.633, "dec": 22.0145, "width": 6.407, "credit": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+                  "fit": [[-536.82892, 0.600019, 0.522151], [-0.764454, -536.239372, 0.506675]],
+                  "url": "https://cdn.esahubble.org/archives/images/large/heic0515a.jpg", "page": "https://esahubble.org/images/heic0515a/",
+                  "sha256": "43b4ea82bbb50686697634e7cc212e06b0f501d26a9ce2ec5619504840ea4345"}
 ESO["heic0609a"] = {"ra": 350.8588, "dec": 58.8149, "width": 8.544, "credit": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Robert A. Fesen (Dartmouth College, USA) and James Long (ESA/Hubble)",
                   "fit": [[-402.334759, -3.363939, 0.499359], [3.319328, -402.391516, 0.359609]],
                   "url": "https://cdn.esahubble.org/archives/images/large/heic0609a.jpg", "page": "https://esahubble.org/images/heic0609a/",
@@ -283,6 +287,49 @@ ESO["noao-mwp1"] = {"ra": 319.32438, "dec": 34.15754, "width": 16.5346, "credit"
                   "fit": [[-207.900142, 0.326976, 0.410744], [-0.39543, -207.902708, 0.541524]],
                   "url": "https://storage.noirlab.edu/media/archives/images/large/noao-mwp1.jpg", "page": "https://noirlab.edu/public/images/noao-mwp1/",
                   "sha256": "fd7a1a0d3f01cd6ad6d5faea7e331f0522309817bd1588c159236d3a4bb31d8e"}
+# Fitted to 172 to 238 stars of Gaia DR3, to 0.3 to 2.3 arcsec; the Owl to 22.
+ESO["noao-04493"] = {"ra": 100.267, "dec": 9.727, "width": 55.7363, "credit": "T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA) and B.A. Wolpa (NOIRLab/NSF/AURA)",
+                     "fit": [[-61.714593, 0.215395, 0.500488], [-0.286277, -61.633941, 0.513103]],
+                     "url": "https://storage.noirlab.edu/media/archives/images/large/noao-04493.jpg", "page": "https://noirlab.edu/public/images/noao-04493/",
+                     "sha256": "6fc711433089f973472855211515258786d6fc4ac99be5b034c05bfc571431b6"}
+ESO["noao0702a"] = {"ra": 350.175, "dec": 61.28, "width": 35.7738, "credit": "T.A. Rector (University of Alaska Anchorage), H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                    "fit": [[96.254666, 0.514264, 0.53833], [-0.055619, 95.933766, 0.557932]],
+                    "url": "https://storage.noirlab.edu/media/archives/images/large/noao0702a.jpg", "page": "https://noirlab.edu/public/images/noao0702a/",
+                    "sha256": "b5bbfd9c7c181ca3954a6e5e7234e6653e5afce79012113f39ecdd30b84d3f5f"}
+ESO["eso1003a"] = {"ra": 259.992, "dec": -35.963, "width": 30.7044, "credit": "ESO",
+                   "fit": [[-111.966089, 0.026157, 0.572273], [-0.019562, -111.96763, 0.54803]],
+                   "sha256": "83fd969c3073501f1eb81b29cac5e2166d7ee4cd1f2b296012609bb4d7740da6"}
+ESO["noirlab2221a"] = {"ra": 261.252, "dec": -34.208, "width": 95.0904, "credit": "CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab)",
+                       "fit": [[-36.151131, -0.012003, 0.500217], [0.009749, -36.150817, 0.414626]],
+                       "url": "https://storage.noirlab.edu/media/archives/images/large/noirlab2221a.jpg", "page": "https://noirlab.edu/public/images/noirlab2221a/",
+                       "sha256": "5f8bc9f130e2ed5528dd2f8effbb2005e91e729c15abebde14229c226bf788c0"}
+ESO["eso1425a"] = {"ra": 168.462, "dec": -61.219, "width": 60.8145, "credit": "ESO/G. Beccari",
+                   "fit": [[-56.531858, 0.398226, 0.50036], [-0.399541, -56.512728, 0.266625]],
+                   "sha256": "b9ac00c392f778cc59589e38b47cd7778418afd37e345b9642f7760314fb7d8c"}
+ESO["noao0310a"] = {"ra": 168.567, "dec": 55.013, "width": 17.0233, "credit": "Karen Kwitter (Williams College), Ron Downes (STScI), You-Hua Chu (University of Illinois) and NOIRLab/NSF/AURA",
+                    "fit": [[-201.692207, -10.423032, 0.773526], [10.34995, -201.717876, 0.320622]],
+                    "url": "https://storage.noirlab.edu/media/archives/images/large/noao0310a.jpg", "page": "https://noirlab.edu/public/images/noao0310a/",
+                    "sha256": "9da3dee5deb814c573d4ead6bfc36eb0027e3954f6a2fa458ea2d4b3aa421d2f"}
+ESO["noao-m76block"] = {"ra": 25.455, "dec": 51.615, "width": 12.3342, "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+                        "fit": [[-277.800069, 22.953325, 0.869195], [-23.260831, -277.664709, 0.154018]],
+                        "url": "https://storage.noirlab.edu/media/archives/images/large/noao-m76block.jpg", "page": "https://noirlab.edu/public/images/noao-m76block/",
+                        "sha256": "126e578f4f6f11c7d38257a71bb00b9eef3a2bdc6b15306f01a1bdf2e2746983"}
+# Placed by the three stars that a picture by the Webb telescope (weic2207b) shows as well, itself fitted to 18 stars of Gaia DR3; to 0.1 arcsec.
+ESO["opo9839a"] = {"ra": 151.75704, "dec": -40.43643, "width": 1.5455, "credit": "The Hubble Heritage Team (STScI/AURA/NASA/ESA)",
+                   "fit": [[722.80866, -2103.58927, 0.55008], [2103.58927, 722.80866, 0.346135]],
+                   "url": "https://cdn.esahubble.org/archives/images/large/opo9839a.jpg", "page": "https://esahubble.org/images/opo9839a/",
+                   "sha256": "06dec9b5cb5d458d7f7de6579294107b5aedee4bf1bd5ca41b4577f731e6076a"}
+# The published center agrees with the central star to 0.1 arcsec.
+ESO["eso1731a"] = {"ra": 316.045042, "dec": -11.3635, "width": 1.21, "up": 0, "credit": "ESO/J. Walsh",
+                   "sha256": "76cf72080bde7093b3da3af3a7ddfeccbd8f09fb43905b3aaf62376a1ae4caf0"}
+# Fitted to 43 stars of Gaia DR3, to 0.12 arcsec, and to 255, to 0.9 arcsec.
+ESO["eso1902a"] = {"ra": 205.172, "dec": -19.882, "width": 6.7598, "credit": "ESO",
+                   "fit": [[-508.672308, 0.102035, 0.502255], [0.043114, -508.631685, 0.516518]],
+                   "sha256": "d683c42fb62110fc9efe95ba3eb1ae3ba6fa113eaa8f604f98e5d30f0b3c601f"}
+ESO["noao-puwe1"] = {"ra": 94.891, "dec": 55.612, "width": 36.5036, "credit": "T.A. Rector (University of Alaska Anchorage/NSF NOIRLab) and H. Schweiker (NOIRLab/NSF/AURA)",
+                     "fit": [[0.280735, -94.16836, 0.518089], [94.178554, 0.311729, 0.406653]],
+                     "url": "https://storage.noirlab.edu/media/archives/images/large/noao-puwe1.jpg", "page": "https://noirlab.edu/public/images/noao-puwe1/",
+                     "sha256": "a7f76cc823960812fd9f233c3acd7e7258735f4c25b38eb0c7cc9e07349766b0"}
 ESO["noao-sh2-68"] = {"ra": 276.28263, "dec": 0.8176, "width": 21.5585, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
                     "fit": [[0.599925, 159.455476, 0.340539], [-159.466255, 0.588522, 0.293644]],
                     "url": "https://storage.noirlab.edu/media/archives/images/large/noao-sh2-68.jpg", "page": "https://noirlab.edu/public/images/noao-sh2-68/",
@@ -427,6 +474,7 @@ NEBULAE = {
     "ant-nebula": {"field": 2.2, "warm": "light", "image": "heic0101a", "photo_black": 45, "gain": 1.3, "filaments": True,
                    "stars": [[244.3119, -51.9984, 0.13], [244.2945, -52.0008, 0.09], [244.2851, -51.9962, 0.09], [244.3094, -51.9821, 0.05], [244.3170, -51.9781, 0.07], [244.2956, -51.9742, 0.05], [244.2903, -51.9768, 0.05], [244.2963, -51.9795, 0.06]]},
     "ngc-2392": {"field": 1.3, "warm": "light", "image": "heic9910a", "photo_black": 8, "filaments": True, "stars": []},
+    "crab-nebula": {"field": 9, "image": "heic0515a", "pixels": 512, "photo_black": 10, "filaments": True, "warm": "light", "stars": []},
     "cassiopeia-a": {"field": 8.4, "image": "heic0609a", "photo_black": 78, "power": 0.75, "gain": 2.6, "filaments": True, "around_only": [[0, 0], 2.6, 3.6], "warm_black": 40,
                      "stars": [[350.7940, 58.8126, 0.35], [350.8478, 58.7543, 0.3], [350.8455, 58.7803, 0.25], [350.8244, 58.8485, 0.2], [350.8411, 58.7636, 0.25], [350.7668, 58.7849, 0.2], [350.8160, 58.8152, 0.22], [350.8433, 58.8065, 0.25], [350.8365, 58.7698, 0.15], [350.8841, 58.8122, 0.12], [350.9079, 58.8087, 0.12], [350.8802, 58.7770, 0.12], [350.9106, 58.8461, 0.12], [350.9008, 58.8172, 0.1], [350.8919, 58.7807, 0.1]]},
     "ngc-1333": {"field": 36, "image": "noao0706b", "photo_black": 35, "gain": 1.3, "filaments": True, "surroundings": True, "around_only": [[4, -1.5], 6, 12],
@@ -466,6 +514,22 @@ NEBULAE = {
     # The blue plates show their edges here.
     "sh-2-216": {"field": 210, "plates": [1.5, 0], "warm": "light", "around_only": [[-17, -5], 58, 70]},
     "mwp-1": {"field": 22, "gain": 1.5, "image": "noao-mwp1", "pixels": 512, "photo_black": 45, "filaments": True, "warm": "light", "around_only": [[0, 0], 7.5, 9.5], "stars": []},
+    "abell-36": {"field": 12, "image": "eso1902a", "pixels": 512, "photo_black": 12, "feather": 0.03, "filaments": True, "warm": "light", "around_only": [[0, 0], 3.8, 4.7], "stars": [[205.17236, -19.88201, 0.38]]},
+    "puwe-1": {"field": 40, "image": "noao-puwe1", "pixels": 512, "photo_black": 40, "filaments": True, "warm": "light", "around_only": [[0, 0], 11, 14], "stars": []},
+    "wede-1": {"field": 34, "gain": 1.3, "plates": [1.5, 0], "warm": "light", "power": 1.3, "grain": 7, "around_only": [[-1.4, 0.3], 9, 11.5], "stars": [[89.9366, 10.6103, 0.7], [89.8849, 10.8034, 0.7], [89.858, 10.8097, 0.7], [89.7247, 10.607, 0.8], [89.7397, 10.6352, 0.6], [89.7987, 10.6032, 0.6]]},
+    "pfp-1": {"field": 36, "gain": 2.3, "plates": [1.5, 0], "warm": "light", "power": 1.2, "grain": 11, "around_only": [[0, 0], 9.6, 11], "stars": [[110.5361, -6.44, 1], [110.4312, -6.3679, 1.2], [110.5825, -6.3233, 0.8]]},
+    "iswe-1": {"field": 26, "gain": 1.6, "plates": [1.5, 0], "warm": "light", "power": 1.3, "grain": 9, "around_only": [[1.8, -2.6], 5.6, 8], "stars": [[57.3043, 49.996, 0.7], [57.3401, 49.9733, 0.6], [57.3306, 49.9512, 0.6], [57.2598, 49.9834, 0.6], [57.134, 50.0478, 1], [57.1136, 49.9311, 1], [57.3872, 50.0146, 0.6]]},
+    "lotr-5": {"field": 24, "plates": [0, 1.3], "warm": "light", "around_only": [[0, 0], 4.7, 6], "grain": 8, "stars": [[193.8905, 25.8918, 1], [193.8262, 25.8468, 0.5], [193.8972, 25.8286, 0.7], [193.9124, 25.927, 0.4]]},
+    "cone-nebula": {"field": 64, "image": "noao-04493", "photo_black": 30, "filaments": True, "surroundings": True, "around_only": [[0, 0], 22, 31], "stars": [[100.2477, 9.8942, 3], [100.3661, 9.8526, 1], [99.8967, 9.7534, 1], [100.5715, 9.5415, 1], [100.297, 9.458, 0.7], [100.1744, 9.7834, 1]]},
+    "elephants-trunk-nebula": {"field": 230, "black": 40, "stretch": 2, "glare": [0.26, 0.24], "around_only": [[0, 14], 72, 90], "stars": [[325.878, 58.7854, 9], [324.737, 57.5025, 6]]},
+    "bubble-nebula": {"field": 18, "image": "noao0702a", "photo_black": 50, "power": 1.5, "gain": 2, "filaments": True, "around_only": [[-0.5, -0.5], 4.4, 6.6], "stars": [[350.0032, 61.1515, 1.8], [350.3759, 61.112, 1.2], [350.1443, 61.0713, 1], [350.145, 61.0281, 0.9], [350.1034, 61.0408, 0.9], [349.958, 61.3448, 1.2], [350.5236, 61.3431, 1.4]]},
+    "cats-paw-nebula": {"field": 50, "image": "eso1003a", "photo_black": 35, "filaments": True, "glare": [0.6, 0.45], "warm": "herschel-70", "around_only": [[-2, -4], 14, 20], "stars": []},
+    "lobster-nebula": {"field": 100, "image": "noirlab2221a", "photo_black": 35, "filaments": True, "glare": [0.8, 0.6], "warm": "herschel-70", "around_only": [[0, 0], 34, 46], "stars": [[261.2533, -34.6906, 7], [261.2863, -34.5593, 4], [261.0302, -34.7778, 5], [261.6714, -34.0882, 4.5], [261.3236, -34.2549, 4], [261.6969, -33.8193, 4], [260.867, -34.4895, 3], [261.5338, -34.563, 2.5]]},
+    "ngc-3603-nebula": {"field": 44, "image": "eso1425a", "photo_black": 45, "filaments": True, "warm": "herschel-70", "around_only": [[1.5, 1.5], 8, 11], "stars": [[168.7555, -61.0693, 1.6], [168.5992, -61.1589, 0.8], [169.0047, -61.1906, 0.7], [168.3747, -61.2638, 0.9], [168.7417, -61.4482, 1]]},
+    "southern-ring-nebula": {"field": 2.2, "image": "opo9839a", "pixels": 512, "photo_black": 10, "feather": 0.02, "filaments": True, "warm": "light", "around_only": [[0, 0], 0.72, 0.95], "stars": [[151.757307, -40.436426, 0.05]]},
+    "owl-nebula": {"field": 8, "plates": [0.9, 1], "power": 2.8, "warm": "light", "around_only": [[0, 0], 1.6, 1.9], "stars": [[168.698802, 55.019029, 0.08]]},
+    "little-dumbbell-nebula": {"field": 9, "gain": 1.4, "image": "noao-m76block", "pixels": 512, "photo_black": 40, "filaments": True, "warm": "light", "around_only": [[0, 0], 2.4, 3.6], "stars": [[25.5602, 51.6095, 0.42], [25.5301, 51.5753, 0.42]]},
+    "saturn-nebula": {"field": 1.3, "image": "eso1731a", "pixels": 512, "photo_black": 12, "filaments": True, "warm": "light", "around_only": [[0, 0], 0.5, 0.62], "stars": []},
     "sh-2-68": {"field": 22, "image": "noao-sh2-68", "pixels": 512, "photo_black": 45, "filaments": True, "warm": "light", "around_only": [[0, 1], 5.5, 9], "stars": []},
     "ic-432": {"field": 30, "black": 60, "scattered": True, "stretch": 1.8, "around_only": [[0, 0], 4, 7], "stars": [[85.2375, -1.50833, 0.7]]},
     "ic-435": {"field": 20, "black": 60, "scattered": True, "stretch": 1.6, "around_only": [[0, 0], 3, 6], "stars": [[85.75208, -2.3125, 0.6]]},
