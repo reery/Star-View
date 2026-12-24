@@ -89,6 +89,14 @@ it('serves listed, unlisted, merged and unknown object pages from the Worker', a
   expect(await listed.text()).toContain('<title>Sirius A – Star View</title>')
   const unlisted = Object.entries(pages).find(([, page]) => 'catalog' in page && !page.introduction && !page.planets && page.catalog === 'nearest-5000')![0]
   expect((await get(`https://starview-app.com/objects/${unlisted}`)).headers.get('X-Robots-Tag')).toBe('noindex')
+  // Overlay objects have pages too; molecular clouds stay out of search results.
+  const nebula = await get('https://starview-app.com/objects/orion-nebula')
+  expect(nebula.status).toBe(200)
+  expect(nebula.headers.get('X-Robots-Tag')).toBeNull()
+  expect(await nebula.text()).toContain('<title>Orion Nebula – Star View</title>')
+  const cloud = await get('https://starview-app.com/objects/cahlon-cloud-0')
+  expect(cloud.status).toBe(200)
+  expect(cloud.headers.get('X-Robots-Tag')).toBe('noindex')
   const merged = await get('https://starview-app.com/objects/hip-32349')
   expect(merged.status).toBe(301)
   expect(merged.headers.get('Location')).toBe('https://starview-app.com/objects/sirius-a')

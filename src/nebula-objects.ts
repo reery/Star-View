@@ -28,6 +28,7 @@ const skySources: Record<string, [string, string]> = {
 // The source of a central cavity or outflow is placed at the model origin.
 const centralSources: Record<string, string> = {
   'trifid-nebula': 'HD 164492 A', 'sh-2-106': 'S106 IR', 'abell-35': 'LW Hydrae',
+  'bubble-nebula': 'BD+60 2522', 'elephants-trunk-nebula': 'HD 206267',
   'rosette-nebula': 'NGC 2244', 'heart-nebula': 'IC 1805', 'soul-nebula': 'IC 1848',
 }
 

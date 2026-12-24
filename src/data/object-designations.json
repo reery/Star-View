@@ -13,11 +13,11 @@
     "catalog-work/nearest-1000/simbad.csv": "0d1ab9881afdfbbac62ea7d05d31cb0d8ca4c4235a4b14eb3d0e5b789a932dbd",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/object-designations/components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
-    "catalog-work/object-designations/extended.csv": "7b45e1380a59857e07667006ed988b7c968dc8097d5ab31693e261f74b4d423e",
+    "catalog-work/object-designations/extended.csv": "2cf07730794068009ac4220924588dd82589da480d1936af678d0714321a35b9",
     "catalog-work/object-designations/iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9",
-    "catalog-work/object-designations/preferred-names.json": "a80097523c15ba3e0af275e76ba404194efdb096802203cd82b8ba3886ae3d6a",
+    "catalog-work/object-designations/preferred-names.json": "e86ae7ec128e7e5c4df1be0a8ce9482e07f3a96f067c8ffe6558ce29adbdd83d",
     "catalog-work/object-designations/simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
-    "catalog-work/object-designations/source-manifest.json": "734c6c45c99f04fe692a14a36e1500d92174d2f20523792e7f3d7d51fe701db5",
+    "catalog-work/object-designations/source-manifest.json": "a503ff751dce32af5dae168af6e9bc3e4c5eaf553fcc9ece0fff8d3650e57da0",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "src/data/catalogs/naked-eye-stars/provenance.json": "8c4d8156a244fdb39e1d3a92fc04cbf945f0ff40d5e52fbbc5efd892eb8b3375",
     "src/data/catalogs/naked-eye-stars/stars.csv": "d05395b3e151f8f316f7affffe4007a7af0008ea46b1bcf53665f72191f7602e",
@@ -35,7 +35,7 @@
     "src/data/overlays/compact-remnants/objects.json": "6f9836c71e164027c111cb921a923e9781a7c8fde05292c9d26b40c8846e74b7",
     "src/data/overlays/galaxies/objects.json": "3008621b4dc42f64273d5b66a66ef8d997fb1a2f8861599ca6f2a4126ee3a3f9",
     "src/data/overlays/molecular-clouds/objects.json": "75ce67f68192655fa1949b8ba001cb3f367d0e808f486ef41f540e3e15d9de79",
-    "src/data/overlays/nebulae/objects.json": "ac4b530ed4858490a53aa2a2d53881797a08a398128cf2744841911cd6194170",
+    "src/data/overlays/nebulae/objects.json": "9ab1251a83fa918046177f382f9fe8214692c4d46d2c9c7c98be87df5d92b930",
     "src/data/overlays/star-clusters/objects.json": "425908467313075c8c86e2fce12724d803fe86fab7d9441e65e8fe1459627a95",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "src/data/stellar-companions.json": "01175c8abb0975f6ccf25bfb48de99d51f1f9f578a113e845b63bab696f3d13e"
@@ -7512,6 +7512,20 @@
       ],
       "simbadId": "* alf Vir"
     },
+    "bubble-nebula": {
+      "name": "Bubble Nebula",
+      "designations": [
+        "Caldwell 11",
+        "LBN 548",
+        "NGC 7635",
+        "Sh 2-162"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "NGC  7635"
+    },
     "butterfly-nebula": {
       "name": "Butterfly Nebula",
       "designations": [
@@ -8196,6 +8210,20 @@
       "sources": [
         "src/data/overlays/nebulae/objects.json"
       ]
+    },
+    "cats-paw-nebula": {
+      "name": "Cat’s Paw Nebula",
+      "designations": [
+        "Gum 62",
+        "NGC 6334",
+        "RCW 127"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+6334",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "NGC  6334"
     },
     "cd-34-8281": {
       "name": "GJ 1161 B",
@@ -146890,6 +146918,23 @@
       "sourceName": "G 267-11",
       "simbadId": "G 267-11"
     },
+    "cone-nebula": {
+      "name": "Cone Nebula",
+      "designations": [
+        "Christmas Tree Cluster",
+        "Fox Fur Nebula",
+        "LBN 202.92+02.18",
+        "LBN 911",
+        "NGC 2264",
+        "Sh 2-273"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+2264",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "NGC  2264"
+    },
     "corona-australis-molecular-cloud": {
       "name": "Corona Australis Molecular Cloud",
       "designations": [
@@ -147799,6 +147844,19 @@
       "sources": [
         "src/data/overlays/nebulae/objects.json"
       ]
+    },
+    "elephants-trunk-nebula": {
+      "name": "Elephant’s Trunk Nebula",
+      "designations": [
+        "IC 1396",
+        "IC 1396A",
+        "Sh 2-131"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "IC 1396"
     },
     "eos-cloud": {
       "name": "Eos Cloud",
@@ -488336,6 +488394,43 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "little-dumbbell-nebula": {
+      "name": "Little Dumbbell Nebula",
+      "designations": [
+        "Barbell Nebula",
+        "Cork Nebula",
+        "M 76",
+        "M76",
+        "NGC 650",
+        "NGC 651",
+        "PK 130-10 1",
+        "PN ARO 2",
+        "PN G130.9-10.5",
+        "PN VV 6",
+        "PN VV' 9"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "M  76"
+    },
+    "lobster-nebula": {
+      "name": "Lobster Nebula",
+      "designations": [
+        "Gum 66",
+        "NGC 6357",
+        "RCW 131",
+        "Sh 2-11",
+        "War and Peace Nebula"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+6357",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "NGC  6357"
+    },
     "local-bubble": {
       "name": "Local Bubble",
       "designations": [
@@ -489762,6 +489857,15 @@
       ],
       "simbadId": "NGC  3603"
     },
+    "ngc-3603-nebula": {
+      "name": "NGC 3603 Nebula",
+      "designations": [
+        "NGC 3603 H II region"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "ngc-3628": {
       "name": "NGC 3628",
       "designations": [
@@ -490087,6 +490191,24 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "M  42"
+    },
+    "owl-nebula": {
+      "name": "Owl Nebula",
+      "designations": [
+        "M 97",
+        "M97",
+        "NGC 3587",
+        "PK 148+57 1",
+        "PN ARO 25",
+        "PN G148.4+57.0",
+        "PN VV 59",
+        "PN VV' 107"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "M  97"
     },
     "pa-30": {
       "name": "Pa 30",
@@ -497147,6 +497269,23 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "saturn-nebula": {
+      "name": "Saturn Nebula",
+      "designations": [
+        "Caldwell 55",
+        "NGC 7009",
+        "PK 037-34 1",
+        "PN ARO 16",
+        "PN G037.7-34.5",
+        "PN VV 259",
+        "PN VV' 541"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "NGC  7009"
+    },
     "scorpius-x-1": {
       "name": "Scorpius X-1",
       "designations": [
@@ -497793,6 +497932,27 @@
       "sources": [
         "src/data/overlays/nebulae/objects.json"
       ]
+    },
+    "southern-ring-nebula": {
+      "name": "Southern Ring Nebula",
+      "designations": [
+        "Eight-Burst Nebula",
+        "Caldwell 74",
+        "ESO 316-27",
+        "NGC 3132",
+        "PK 272+12 1",
+        "PN ARO 504",
+        "PN G272.1+12.3",
+        "PN Sa 2-53",
+        "PN StWr 4-8",
+        "PN VV 54",
+        "PN VV' 94"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "src/data/overlays/nebulae/objects.json"
+      ],
+      "simbadId": "NGC  3132"
     },
     "spica-nebula": {
       "name": "Spica Nebula",

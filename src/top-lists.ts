@@ -53,6 +53,11 @@ function kindMark(kind: string): HTMLElement {
 }
 
 const lists = data.lists as TopList[]
+// In-app snapshots by object ID; a list with any of them shows a picture column.
+const thumbnails = import.meta.glob<string>('./assets/list-thumbnails/*.avif', { query: '?url&no-inline', import: 'default', eager: true })
+const thumbnailOf = (entry: TopListEntry) => entry.object ? thumbnails[`./assets/list-thumbnails/${entry.object.id}.avif`] : undefined
+// Only the file names are used: they tell which nebulae have a high-detail model, without loading the models' code.
+const hdModels = import.meta.glob('./data/nebula-hd/*.json', { query: '?url&no-inline', import: 'default' })
 // Collapsed sidebar icons; lists added later fall back to the Top lists trophy.
 const listIcons: Record<string, IconNode> = {
   largest: Maximize, brightest: StarIcon, 'most-luminous': Zap, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
@@ -159,14 +164,16 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     const { metric, columns } = spec
     const unit = spec.unit === 'distance' ? distanceUnit : spec.unit
     table.classList.toggle('top-list-fields', !!columns && !metric)
+    table.classList.toggle('has-thumbnails', entries.some(thumbnailOf))
     table.dataset.list = selected.id
     const valueCols = [...metric ? ['top-list-number'] : [], ...columns?.map((_, i) => `top-list-field-${i}`) ?? []]
-    cols.append(...['top-list-rank', '', 'top-list-number', ...valueCols, 'top-list-constellation'].map((className) => {
+    const hdColumn = selected.id === 'nebulae'
+    cols.append(...['top-list-rank', '', ...hdColumn ? ['top-list-hd'] : [], 'top-list-number', ...valueCols, 'top-list-constellation'].map((className) => {
       const col = document.createElement('col')
       if (className) col.className = className
       return col
     }))
-    head.append(...['#', 'Name', `Distance (${distanceUnit})`, ...metric ? [unit ? `${metric} (${unit})` : metric] : [], ...columns ?? [], 'Constellation'].map((label) => {
+    head.append(...['#', 'Name', ...hdColumn ? ['HD'] : [], `Distance (${distanceUnit})`, ...metric ? [unit ? `${metric} (${unit})` : metric] : [], ...columns ?? [], 'Constellation'].map((label) => {
       const th = document.createElement('th')
       th.scope = 'col'
       th.textContent = label
@@ -200,6 +207,15 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
         row.className = 'is-missing'
         row.title = 'Not in Star View’s catalogs'
       }
+      const nameCell = cell(name)
+      const thumbnail = thumbnailOf(entry)
+      if (thumbnail) nameCell.prepend(Object.assign(document.createElement('img'), { className: 'top-list-thumbnail', loading: 'lazy', decoding: 'async', width: 40, height: 40, alt: '', src: thumbnail }))
+      const hd: HTMLTableCellElement[] = []
+      if (hdColumn) {
+        const available = !!entry.object && `./data/nebula-hd/${entry.object.id}.json` in hdModels
+        hd.push(cell(available ? Object.assign(document.createElement('span'), { className: 'object-info-dot' }) : ''))
+        if (available) hd[0]!.ariaLabel = hd[0]!.title = 'High-detail model available'
+      }
       const distance = cell(distanceText(entry.distance_pc))
       if (entry.distance_source) distance.title = entry.distance_source
       // Fixed decimals keep a ranked column aligned (6.90 below 10.39).
@@ -214,7 +230,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       }) ?? []]
       // Notes add context to the last value, such as a differing reviewed value or an expected supernova time.
       if (entry.note) values.at(-1)!.append(' *')
-      row.append(cell(String(index + 1)), cell(name), distance, ...values, cell(entry.constellation))
+      row.append(cell(String(index + 1)), nameCell, ...hd, distance, ...values, cell(entry.constellation))
       rows.push(row)
     })
     rows.push(...markers.reverse().map(marker))

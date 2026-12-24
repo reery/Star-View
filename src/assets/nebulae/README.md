@@ -12,7 +12,7 @@ Credits, captions and licenses are stored with each article in `nebula-info.json
 
 Visible light comes first. Six images use other wavelengths because the nebula is hidden or far more striking there: W40 (Spitzer infrared), IC 348 (Webb near-infrared), NGC 2071 (Euclid near-infrared), and W49A (UKIDSS near-infrared), W51 and Cygnus X (Spitzer infrared), which dust hides in visible light. The Heart Nebula is shown through narrowband filters. The Tarantula Nebula’s Hubble mosaic adds the near-infrared I band to ground-based [O III] and hydrogen-alpha images. Supernova remnants that are faint or invisible in visible light are shown in X-rays or radio waves, alone or in false-color composites: SN 1006, RX J1713.7-3946, Tycho’s and Kepler’s remnants, G1.9+0.3 and 3C 58 in X-rays, W44 in gamma rays, X-rays, infrared and radio, and the Manatee Nebula (W50) in radio waves over infrared. Narrowband filter images are labeled in their captions. Where no published image exists, the image is a cutout from the Digitized Sky Survey.
 
-## Published images (117)
+## Published images (127)
 
 | File | Credit | Pixels (source → delivered) | Bytes | Source | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -113,6 +113,16 @@ Visible light comes first. Six images use other wavelengths because the nebula i
 | `heart-nebula.avif` | Ram Samudrala | 1280 × 965 Commons rendition → 600 × 452 | 42,826 | [Wikimedia Commons: Heart Nebula (2020-08-11)](https://commons.wikimedia.org/wiki/File:Heart_Nebula_(2020-08-11).jpg) | CC BY 4.0 |
 | `soul-nebula.avif` | paramsach | 1280 × 1628 Commons rendition → 600 × 750 | 39,485 | [Wikimedia Commons: Soul nebula (53327273623)](https://commons.wikimedia.org/wiki/File:Soul_nebula_(53327273623).jpg) | CC BY 2.0 |
 | `sh-2-106.avif` | NASA & ESA | 1280 × 941 Commons rendition → 600 × 441 | 30,969 | [Wikimedia Commons: Star-forming region S106 (captured by the Hubble Space Telescope)](https://commons.wikimedia.org/wiki/File:Star-forming_region_S106_(captured_by_the_Hubble_Space_Telescope).jpg) | CC BY 4.0 |
+| `cone-nebula.avif` | ESO | 8398 × 9610 → 600 × 549 (cropped) | 33,829 | [ESO: The Cone Nebula and the Christmas Tree Cluster](https://www.eso.org/public/images/eso0848a/) | CC BY 4.0 |
+| `elephants-trunk-nebula.avif` | T.A. Rector (University of Alaska Anchorage) and WIYN/KPNO/NOIRLab/NSF/AURA | 3200 × 3200 → 600 × 600 | 39,314 | [NOIRLab: IC 1396A](https://noirlab.edu/public/images/noao-ic1396/) | CC BY 4.0 |
+| `bubble-nebula.avif` | NASA, ESA and the Hubble Heritage Team (STScI/AURA) | 4000 × 3799 → 600 × 570 | 15,571 | [ESA/Hubble: The Bubble Nebula](https://esahubble.org/images/heic1608a/) | CC BY 4.0 |
+| `cats-paw-nebula.avif` | ESO | 7738 × 8038 → 600 × 623 | 44,078 | [ESO: The Cat’s Paw Nebula](https://www.eso.org/public/images/eso1003a/) | CC BY 4.0 |
+| `lobster-nebula.avif` | CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector, J. Miller, M. Zamani and D. de Martin | 21135 × 17523 → 600 × 560 (cropped) | 41,007 | [NOIRLab: The Lobster Nebula](https://noirlab.edu/public/images/noirlab2221a/) | CC BY 4.0 |
+| `ngc-3603-nebula.avif` | ESO | 2129 × 2148 → 600 × 484 (cropped) | 45,489 | [ESO: The star cluster NGC 3603 and its surroundings](https://www.eso.org/public/images/eso1005a/) | CC BY 4.0 |
+| `southern-ring-nebula.avif` | NASA, ESA, CSA, STScI and the Webb ERO Production Team | 4833 × 4501 → 600 × 559 | 28,266 | [ESA/Webb: Southern Ring Nebula](https://esawebb.org/images/weic2207b/) | CC BY 4.0 |
+| `owl-nebula.avif` | Karen Kwitter (Williams College), Ron Downes (STScI), You-Hua Chu (University of Illinois) and NOIRLab/NSF/AURA | 2099 × 1337 → 600 × 632 (cropped) | 44,351 | [NOIRLab: The Owl Nebula](https://noirlab.edu/public/images/noao0310a/) | CC BY 4.0 |
+| `little-dumbbell-nebula.avif` | KPNO/NOIRLab/NSF/AURA/Adam Block | 2184 × 1472 → 600 × 673 (cropped) | 20,723 | [NOIRLab: M76](https://noirlab.edu/public/images/noao-m76block/) | CC BY 4.0 |
+| `saturn-nebula.avif` | ESO/J. Walsh | 735 × 746 → 600 × 609 | 7,886 | [ESO: The Saturn Nebula](https://www.eso.org/public/images/eso1731a/) | CC BY 4.0 |
 
 Source pixels are the rendition downloaded, usually the publisher’s web size. `ic-4812.avif` and `ic-426.avif` are crops of the full `eso1027a` and `noao-ic426` frames. `ngc-6726.avif` and `ic-4812.avif` show the same ESO field. Pixels marked as crops in the article credits were trimmed to the 5:4 limit. The dark-cloud images were converted with macOS `sips`; Barnard 68 and the Snake Nebula, dense star fields, needed quality 26 and 30 to stay within 45 KB. The seven batch 9 remnant images were converted the same way; Simeis 147 uses Rogelio Bernal Andreo’s wide frame cropped to the remnant, because the denser star field of Giuseppe Donatiello’s CC0 close-up needed quality 22 and showed blocking.
 

@@ -1,7 +1,7 @@
 import {
   AddEquation, Color, CustomBlending, Data3DTexture, DataTexture, Float32BufferAttribute, Frustum, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry,
   LinearFilter, Matrix4, Mesh, MinEquation, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, PlaneGeometry, RedFormat, RepeatWrapping, Scene,
-  ShaderMaterial, Sphere, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget,
+  ShaderMaterial, Sphere, UnsignedByteType, Vector2, Vector3, Vector4, WebGLRenderTarget,
   type Camera, type Texture, type WebGLRenderer,
 } from 'three'
 import type { StarColorMode } from './astronomy'
@@ -349,6 +349,65 @@ const CLUSTER_START = 20
 // Share of a volume's steps that suffices on the map, whose composite evens out the grain.
 const MAP_STEPS = 0.6
 
+// The composite is drawn in tiles, as nebulae leave much of the screen empty.
+const TILE_COLUMNS = 24
+const TILE_ROWS = 16
+/** Pixels of the target around a nebula that its smoothing and its smallest puffs reach. */
+const TILE_MARGIN = 2 + 2 * MIN_PUFF_PIXELS
+
+/** A screen of tiles that draws only the marked ones. */
+function screenTiles() {
+  const geometry = new PlaneGeometry(2, 2, TILE_COLUMNS, TILE_ROWS)
+  const all = geometry.index!.array.slice()
+  const marked = new Uint8Array(TILE_COLUMNS * TILE_ROWS), drawn = new Uint8Array(marked.length).fill(1)
+  const at = new Vector4()
+  return {
+    geometry,
+    clear() { marked.fill(0) },
+    /** Marks the tiles that a body may cover, given corners around it and the size of the target. */
+    mark(corners: readonly Vector3[], viewProjection: Matrix4, { width, height }: { width: number; height: number }) {
+      let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity, behind = 0
+      for (const { x, y, z } of corners) {
+        at.set(x, y, z, 1).applyMatrix4(viewProjection)
+        if (at.w <= 0) {
+          behind++
+          continue
+        }
+        left = Math.min(left, at.x / at.w)
+        right = Math.max(right, at.x / at.w)
+        bottom = Math.min(bottom, at.y / at.w)
+        top = Math.max(top, at.y / at.w)
+      }
+      if (behind === corners.length) return
+      // The camera is in or beside it.
+      if (behind) {
+        marked.fill(1)
+        return
+      }
+      const column = (x: number) => Math.floor((x + 1) / 2 * TILE_COLUMNS), row = (y: number) => Math.floor((1 - y) / 2 * TILE_ROWS)
+      const across = 2 * TILE_MARGIN / width, along = 2 * TILE_MARGIN / height
+      const last = Math.min(TILE_COLUMNS - 1, column(right + across)), lowest = Math.min(TILE_ROWS - 1, row(bottom - along))
+      for (let y = Math.max(0, row(top + along)); y <= lowest; y++) {
+        for (let x = Math.max(0, column(left - across)); x <= last; x++) marked[y * TILE_COLUMNS + x] = 1
+      }
+    },
+    /** Draws the marked tiles from now on. */
+    commit() {
+      if (marked.every((shown, tile) => shown === drawn[tile])) return
+      drawn.set(marked)
+      const index = geometry.index!
+      let count = 0
+      for (let tile = 0; tile < drawn.length; tile++) if (drawn[tile]) for (let i = 0; i < 6; i++) index.array[count++] = all[6 * tile + i]!
+      index.needsUpdate = true
+      geometry.setDrawRange(0, count)
+    },
+  }
+}
+
+/** Corners of a box around a center. */
+const cubeCorners = (center: Vector3, half: number) => Array.from({ length: 8 }, (_, corner) =>
+  new Vector3(corner & 1 ? half : -half, corner & 2 ? half : -half, corner & 4 ? half : -half).add(center))
+
 function createHalfResolutionComposite(target: WebGLRenderTarget) {
   const lightMap = { value: target.texture }
   const materialParameters = {
@@ -425,11 +484,12 @@ function createHalfResolutionComposite(target: WebGLRenderTarget) {
     `,
   } as const
   const material = new ShaderMaterial(materialParameters)
-  const mesh = new Mesh(new PlaneGeometry(2, 2), material)
+  const tiles = screenTiles(), detailTiles = screenTiles()
+  const mesh = new Mesh(tiles.geometry, material)
   mesh.frustumCulled = false
   // Screen blending ties transmission to RGB. Composite resolved gas separately
   // with premultiplied alpha so dimming it cannot reveal more of the sky.
-  const detail = target.textures[1] && new Mesh(mesh.geometry, new ShaderMaterial({
+  const detail = target.textures[1] && new Mesh(detailTiles.geometry, new ShaderMaterial({
     ...materialParameters,
     defines: { DETAIL: '' },
     blendDst: OneMinusSrcAlphaFactor,
@@ -446,8 +506,22 @@ function createHalfResolutionComposite(target: WebGLRenderTarget) {
       detail.visible = visible
       lightMap.value = visible ? target.textures[1]! : target.texture
     },
+    /** Limits drawing to where simulated gas and puffs, given by corners around each, may show. */
+    cover(volumes: readonly (readonly Vector3[])[], puffs: readonly (readonly Vector3[])[], viewProjection: Matrix4) {
+      tiles.clear()
+      detailTiles.clear()
+      for (const corners of puffs) {
+        tiles.mark(corners, viewProjection, target)
+        if (detail?.visible) detailTiles.mark(corners, viewProjection, target)
+      }
+      // Resolved gas is not in the light that the first screen shows then.
+      for (const corners of volumes) (detail?.visible ? detailTiles : tiles).mark(corners, viewProjection, target)
+      tiles.commit()
+      detailTiles.commit()
+    },
     dispose() {
-      mesh.geometry.dispose()
+      tiles.geometry.dispose()
+      detailTiles.geometry.dispose()
       material.dispose()
       detail?.material.dispose()
     },
@@ -731,13 +805,15 @@ export function createPuffLayer(
   // Drawn back to front.
   const layers: { emitter: Mesh; /** Dust of a volume that dims the nebulae behind it. */ veil?: Mesh | undefined; radius: number; center: Vector3; depth: number }[] = []
   /** Simulated gas; `lit` while its source shows in the band, `near` once its young stars can be seen. */
-  const resolved = new Map<number, { volume: ReturnType<typeof createMapVolume>; lit: boolean; near: boolean }>()
+  const resolved = new Map<number, { volume: ReturnType<typeof createMapVolume>; /** Of its box. */ corners: Vector3[]; lit: boolean; near: boolean }>()
   if (offscreen && frames) sources.forEach((source, index) => {
     const volume = source.volume?.(uniforms)
     if (!volume) return
     volume.setBand('visible')
     volume.mesh.visible = false
-    resolved.set(index, { volume, lit: false, near: false })
+    volume.mesh.geometry.computeBoundingBox()
+    const corners = cubeCorners(new Vector3(), volume.mesh.geometry.boundingBox!.max.x).map((corner) => corner.applyMatrix4(volume.mesh.matrix))
+    resolved.set(index, { volume, corners, lit: false, near: false })
     offscreen.add(volume.mesh)
     if (volume.dust) offscreen.add(volume.dust)
     layers.push({ emitter: volume.mesh, veil: volume.dust, center: source.extent!.center, radius: source.extent!.semiAxes[0], depth: 0 })
@@ -765,6 +841,8 @@ export function createPuffLayer(
   let minimumExposure = 0
   let bandWeight = 1
   let selected: string | null = null
+  /** Corners around each nebula's packed puffs. */
+  let puffCorners: Vector3[][] = []
   // Whether anything the packed instances depend on changed since they were packed.
   let dirty = true
 
@@ -789,7 +867,7 @@ export function createPuffLayer(
         simulation.volume.setExposure(Math.max(exposure, minimumExposure) * fraction)
         volumesShown = simulation.lit = true
         const cluster = simulation.near && CLUSTER_BANDS.includes(band) ? source.cluster : undefined
-        return cluster ? [{ puffs: cluster, count: Math.ceil(cluster.count * fraction), radiusScale: 1, volumeIndex: index, alphaScale: Math.max(exposure, minimumExposure) }] : []
+        return cluster ? [{ puffs: cluster, count: Math.ceil(cluster.count * fraction), radiusScale: 1, volumeIndex: index, alphaScale: Math.max(exposure, minimumExposure), center: source.extent!.center }] : []
       }
       const screenCount = screenCounts[index]!
       const count = Math.max(1, Math.ceil(screenCount * fraction))
@@ -800,11 +878,20 @@ export function createPuffLayer(
       const compensation = source.budget ? thinning / (radiusScale * radiusScale) : 1
       const alphaScale = Math.max(exposure, minimumExposure) * compensation
       const volumeIndex = frames ? index : undefined
-      return [{ puffs: source.instances(count, band), count, radiusScale, volumeIndex, alphaScale }]
+      const puffs = source.instances(count, band)
+      return [{ puffs, count, radiusScale, volumeIndex, alphaScale, center: source.extent?.center ?? new Vector3().fromArray(puffs.centers) }]
     })
     gas.reserve(drawn.reduce((sum, { count }) => sum + count, 0))
     const count = gas.update(packNebulaInstances(drawn, gas.buffers))
     if (offscreen) puffs.visible = count > 0
+    if (composite) puffCorners = drawn.map(({ puffs: { centers, shapes }, count, radiusScale, center }) => {
+      let reach = 0
+      for (let puff = 0; puff < count; puff++) {
+        // To the corners of its square, which the shader spreads by up to a third.
+        reach = Math.max(reach, Math.hypot(centers[3 * puff]! - center.x, centers[3 * puff + 1]! - center.y, centers[3 * puff + 2]! - center.z) + 1.9 * radiusScale * shapes[4 * puff]!)
+      }
+      return cubeCorners(center, reach)
+    })
     mesh.visible = (volumesShown || count > 0) && bandWeight > 0
     updateAlphaScale()
   }
@@ -820,7 +907,8 @@ export function createPuffLayer(
     cameraPosition.setFromMatrixPosition(camera.matrixWorld)
     let hasDetail = false
     const seen: { volume: VolumeMesh; pixels: number }[] = []
-    if (resolved.size) frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+    viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+    if (resolved.size) frustum.setFromProjectionMatrix(viewProjection)
     const projection = camera.projectionMatrix.elements[5]!
     const pixelsPerPcAtUnitDistance = projection * 0.5 * height
     for (const [index, entry] of resolved) {
@@ -884,6 +972,7 @@ export function createPuffLayer(
     }
     uniforms.resolveGas.value = !!frames && hasDetail && band === 'visible' && uniforms.fullDetail.value && uniforms.colorMix.value === 1
     composite?.setDetail(uniforms.resolveGas.value)
+    composite?.cover([...resolved.values()].flatMap(({ volume, corners }) => volume.mesh.visible ? [corners] : []), puffCorners, viewProjection)
   }
 
   return {

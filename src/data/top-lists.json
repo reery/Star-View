@@ -1306,7 +1306,7 @@
   {
    "id": "oddities",
    "title": "Stellar oddities",
-   "description": "Stars that break the usual rules: magnetic and chemically peculiar stars, pulsating red giants, hypervelocity stars and a white-dwarf merger remnant, nearest first.",
+   "description": "Stars that break the usual rules, nearest first: magnetic and chemically peculiar stars, pulsating red giants, hypervelocity stars and a white-dwarf merger.",
    "method": "Stars whose catalog values contradict ordinary stellar physics because the star itself is unusual, found by Star View’s plausibility audit and reviewed one by one. Chemically peculiar stars have surface abundances, colours and temperatures unlike their spectral class; the brightness of pulsating giants changes by several magnitudes; hypervelocity stars are fast enough to leave the Milky Way.",
    "groups": [
     {
@@ -6759,7 +6759,7 @@
   {
    "id": "nebulae",
    "title": "Nebulae",
-   "description": "Every nebula in Star View: the H II regions and reflection nebulae around young stars, and the planetary nebulae and supernova remnants that dying stars leave behind, nearest first.",
+   "description": "Every nebula in Star View, nearest first: H II regions and reflection nebulae around young stars, planetary nebulae and supernova remnants left by dying ones.",
    "method": "From Star View’s nebula overlay, nearest first. Size is the largest angular extent at the nebula’s distance.",
    "groups": [
     {
@@ -6945,6 +6945,17 @@
        }
       },
       {
+       "name": "Cone Nebula",
+       "value": 9.202,
+       "distance_pc": 703.0,
+       "constellation": "Monoceros",
+       "object": {
+        "catalog": "nebulae",
+        "id": "cone-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "North America and Pelican Nebulae",
        "value": 55.52,
        "distance_pc": 795.0,
@@ -6952,6 +6963,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "north-america-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "Elephant’s Trunk Nebula",
+       "value": 44.81,
+       "distance_pc": 906.0,
+       "constellation": "Cepheus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "elephants-trunk-nebula",
         "designation": null
        }
       },
@@ -7000,6 +7022,17 @@
        }
       },
       {
+       "name": "Lobster Nebula",
+       "value": 42.99,
+       "distance_pc": 1642.0,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "nebulae",
+        "id": "lobster-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Sh 2-106",
        "value": 1.44,
        "distance_pc": 1650.0,
@@ -7007,6 +7040,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "sh-2-106",
+        "designation": null
+       }
+      },
+      {
+       "name": "Cat’s Paw Nebula",
+       "value": 24.58,
+       "distance_pc": 1690.0,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "nebulae",
+        "id": "cats-paw-nebula",
         "designation": null
        }
       },
@@ -7077,6 +7121,17 @@
        }
       },
       {
+       "name": "Bubble Nebula",
+       "value": 22.7,
+       "distance_pc": 2601.0,
+       "constellation": "Cassiopeia",
+       "object": {
+        "catalog": "nebulae",
+        "id": "bubble-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Southern Crab Nebula",
        "value": 1.024,
        "distance_pc": 3300.0,
@@ -7139,6 +7194,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "m1-67",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 3603 Nebula",
+       "value": 45.63,
+       "distance_pc": 7130.0,
+       "constellation": "Carina",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-3603-nebula",
         "designation": null
        }
       },
@@ -7941,7 +8007,7 @@
       },
       {
        "name": "PuWe 1",
-       "value": 0.7652,
+       "value": 2.372,
        "distance_pc": 394.6,
        "constellation": "Lynx",
        "object": {
@@ -8083,6 +8149,17 @@
        }
       },
       {
+       "name": "Owl Nebula",
+       "value": 0.7755,
+       "distance_pc": 768.9,
+       "constellation": "Ursa Major",
+       "object": {
+        "catalog": "nebulae",
+        "id": "owl-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Ring Nebula",
        "value": 0.3208,
        "distance_pc": 787.7,
@@ -8090,6 +8167,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "ring-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "Southern Ring Nebula",
+       "value": 0.3389,
+       "distance_pc": 813.1,
+       "constellation": "Vela",
+       "object": {
+        "catalog": "nebulae",
+        "id": "southern-ring-nebula",
         "designation": null
        }
       },
@@ -8116,6 +8204,17 @@
        }
       },
       {
+       "name": "Saturn Nebula",
+       "value": 0.2892,
+       "distance_pc": 1326.0,
+       "constellation": "Aquarius",
+       "object": {
+        "catalog": "nebulae",
+        "id": "saturn-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Cat’s Eye Nebula",
        "value": 0.2475,
        "distance_pc": 1366.0,
@@ -8123,6 +8222,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "cats-eye-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "Little Dumbbell Nebula",
+       "value": 1.124,
+       "distance_pc": 1380.0,
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "little-dumbbell-nebula",
         "designation": null
        }
       },

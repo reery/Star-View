@@ -46,7 +46,7 @@ import {
   CONTEXT_MENU_HOLD_MS, STAR_DIAMETER_PX, ScreenSpaceGrid, TapGesture, budgetVisibleLabelIndices,
   focusProgress, mapLabelRankComparator,
   guideDashScale, isHidden, isObjectMapVisible, mapVisibilityTier, maxOrbitDistancePc, motionArrowGeometryInto, motionTravelDistancePc, pickProjectedStarAtScreenPoint, pointerPickRadius,
-  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, resortChanged, setHidden,
+  projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, resortChanged, setHidden, setText,
   shouldRunOrdinaryLabelLayout, starApparentDiameter, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   type MotionArrowGeometry, type PointerPosition, type ProjectedPickable,
 } from './viewer-primitives'
@@ -1773,7 +1773,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     const ring = document.createElement('span')
     ring.className = 'selection-ring'
     label.anchor.prepend(ring)
-    label.anchor.remove()
     starLabelPool.push(label)
     return label
   }
@@ -1781,7 +1780,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function bindStarLabel(label: MapLabel, index: number): void {
     const star = stars[index]!
     label.position = pickable[index]!.position
-    label.text.textContent = star.name
+    setText(label.text, star.name)
     label.placement = undefined
     label.anchor.dataset.starId = star.id
     label.anchor.dataset.visibility = tiers[index]
@@ -1794,7 +1793,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     label.index = index
     label.width = starLabelWidths[index]!
     label.height = starLabelHeights[index]!
-    labelLayer.append(label.anchor)
   }
 
   function syncStarLabels(nameIndices: ReadonlySet<number>, out: MapLabel[]): boolean {
@@ -1802,7 +1800,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     for (const [index, label] of activeStarLabels) {
       if (nameIndices.has(index)) continue
       activeStarLabels.delete(index)
-      label.anchor.remove()
+      // Spare names stay in the page: adding or removing one has the browser check every `:has()` rule, about 3 ms at once.
+      setHidden(label.anchor, true)
+      delete label.anchor.dataset.starId
+      label.anchor.classList.remove('is-selected')
       freeStarLabels.push(label)
       changed = true
     }

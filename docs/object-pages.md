@@ -1,6 +1,6 @@
 # Object pages, Explore pages and the sitemap
 
-Every catalog and compact-remnant object has a page at `/objects/<id>`, named by its stable catalog ID. The app reads the path at startup and selects that object. An object outside the start catalog loads its catalog the way Explore top lists do. Afterwards the URL and the title follow the selection, without adding browser history entries. The start page stays at `/` until a visitor selects an object.
+Every catalog and overlay object (compact remnants, nebulae, galaxies, star clusters, bubbles and molecular clouds) has a page at `/objects/<id>`, named by its stable catalog ID. The app reads the path at startup and selects that object. An object outside the start catalog loads its catalog the way Explore top lists do. Afterwards the URL and the title follow the selection, without adding browser history entries. The start page stays at `/` until a visitor selects an object.
 
 ## Explore pages
 
@@ -34,6 +34,9 @@ Every page serves the app's interface, so Google can take pages for duplicates w
 - known planets,
 - membership in the nearest neighbors or nearest 100,
 - a curated catalog: Western constellation stars or notable distant stars,
-- an entry in an Explore top list.
+- an entry in an Explore top list, which covers every nebula and galaxy,
+- a star cluster or bubble.
+
+Molecular clouds have pages but are never listed: most are numbered segments of a survey.
 
 Change these rules in the script. The build adds `robots.txt`, which points to the sitemap. A sitemap holds at most 50,000 URLs; the script fails before that limit.

@@ -4,11 +4,11 @@
   "label": "Nebulae",
   "description": "A separately loaded overlay of the catalogued nebulae and supernova remnants within about 2000 ly, plus compact nebulae, stellar outflows, light echoes and the remnants of the supernovae with recorded dates, rendered as approximate 3D volumes. Large H II regions take their sky shape from an all-sky H-alpha map; supernova remnants are modeled shells, except the Crab Nebula, whose filaments come from a measured 3D map.",
   "epoch": 2000,
-  "objectCount": 146,
+  "objectCount": 156,
   "counts": {
     "reflection_nebula": 65,
-    "hii_region": 37,
-    "planetary_nebula": 24,
+    "hii_region": 43,
+    "planetary_nebula": 28,
     "supernova_remnant": 20
   },
   "sources": [
@@ -223,8 +223,28 @@
     {
       "name": "Schneider et al. (2016); bubble around Cygnus OB2",
       "url": "https://arxiv.org/abs/1604.03967"
+    },
+    {
+      "name": "Maíz Apellániz et al. (2022); Villafranca catalog of Galactic OB groups II, Gaia EDR3 distances",
+      "url": "https://doi.org/10.1051/0004-6361/202142364"
+    },
+    {
+      "name": "Hunt & Reffert (2023); Gaia DR3 star clusters",
+      "url": "https://doi.org/10.1051/0004-6361/202346285"
+    },
+    {
+      "name": "Povich et al. (2026); Gaia DR3 distance of NGC 6334",
+      "url": "https://arxiv.org/abs/2604.15050"
+    },
+    {
+      "name": "Frew, Parker & Bojičić (2016); planetary nebula dimensions and gravity distances",
+      "url": "https://arxiv.org/abs/1504.01534"
+    },
+    {
+      "name": "Rodgers, Campbell & Whiteoak (1960); Catalogue of H-alpha emission regions (VizieR VII/216)",
+      "url": "https://ui.adsabs.harvard.edu/abs/1960MNRAS.121..103R"
     }
   ],
   "cutoffPolicy": "Every reflection nebula, H II region and planetary nebula that is listed in NGC/IC, van den Bergh, van den Bergh & Herbst, Sharpless, HASH, or in Lynds with a reflection-catalogue identification (Cederblad or Dorschner & Gürtler), spans at least 5 arcmin, and whose adopted distance is within 1 sigma of 2000 ly (distance - error <= 613.2 pc); the census is being added in reviewed batches, so it is not yet complete beyond 500 ly (153.3 pc). Distances come from the SIMBAD-adopted parallax (Gaia EDR3, else Hipparcos 2007) of the illuminating or central star; several stars use an inverse-variance mean, and Gaia DR2 cluster parallaxes or VLBA parallaxes of cluster members replace stars whose own parallax is unreliable or embedded. Sizes come from LBN for named NGC/IC nebulae, Sharpless for ionized nebulae, the SIMBAD-adopted angular diameter (or HASH radius) for planetary nebulae, twice the van den Bergh maximum radius in the north, and ESO/Uppsala or the van den Bergh & Herbst diameter south of the Lynds limit. H II regions larger than about 1 degree take their sky shape and relative brightness from the Finkbeiner (2003) H-alpha map. The Orion Nebula (about 1265 ly) was kept as a showcase beyond the earlier 500-ly cutoff. Barnard’s Loop (Sh 2-276) is placed at 354 pc, the center of its bubble in 3D dust maps (Foley et al. 2023), over the distance of the Orion molecular clouds (440 pc, Wilson et al. 2005) and the closer published estimates of about 160–170 pc; its shape is the H-alpha arc without the separately drawn Orion, Flame and Lambda Orionis nebulae. Excluded: dark nebulae and molecular clouds, nebulae under 5 arcmin, the possible planetary nebula FP J1912-0331, H-alpha-only ionized regions such as Spica's. Supernova remnants: those within 2000 ly whose distances are established (Vela, Monogem Ring, Hoinga), drawn as shells of their published size around their published centers; Antlia, the Gum Nebula and Vela Junior wait for settled distances or classifications. The Crab Nebula (about 6200 ly) is kept as a showcase beyond the cutoff, at the VLBI parallax distance of its pulsar. The remnants of the supernovae with recorded dates are added beyond the cutoff for the light-front topics: RCW 86 (SN 185, probable), RX J1713.7-3946 (SN 393, probable), SN 1006, Pa 30 (SN 1181), Tycho’s and Kepler’s remnants, Cassiopeia A (dated by its expansion) and SN 1987A in the Large Magellanic Cloud. 3C 58 (too old for SN 1181) and G11.2-0.3 (a doubtful match for SN 386) are left out. Selected showcases also include compact nebulae below 5 arcmin and outflows beyond 2000 ly. Their axes refer to the modeled features. Each record gives its own source.",
-  "snapshot": "J2000 map positions; literature reviewed 2026-10-01 (500-ly census), 2026-11-03 (2000-ly batch 1), 2026-11-04 (batches 2 and 3) and 2026-11-13 (supernova remnants, including the Crab Nebula) and 2026-11-15 (remnants of the historical supernovae) and 2026-11-16 (Barnard’s Loop). Compact nebulae and stellar outflows reviewed 2026-12-12."
+  "snapshot": "J2000 map positions; literature reviewed 2026-10-01 (500-ly census), 2026-11-03 (2000-ly batch 1), 2026-11-04 (batches 2 and 3) and 2026-11-13 (supernova remnants, including the Crab Nebula) and 2026-11-15 (remnants of the historical supernovae) and 2026-11-16 (Barnard’s Loop). Compact nebulae and stellar outflows reviewed 2026-12-12. Ten famous nebulae beyond the census limits reviewed 2026-12-24."
 }

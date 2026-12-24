@@ -1520,6 +1520,104 @@
       "basis": {
         "halpha_peak_excess_rayleigh": 4.76
       }
+    },
+    "cone-nebula": {
+      "mag_arcsec2": 24.04,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 147.6 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 147.6
+      }
+    },
+    "elephants-trunk-nebula": {
+      "mag_arcsec2": 23.46,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 251.6 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 251.57
+      }
+    },
+    "bubble-nebula": {
+      "mag_arcsec2": 27.23,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 7.8 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 7.76
+      }
+    },
+    "cats-paw-nebula": {
+      "mag_arcsec2": 22.14,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 844.9 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 844.94
+      }
+    },
+    "lobster-nebula": {
+      "mag_arcsec2": 22.4,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 668.7 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 668.7
+      }
+    },
+    "ngc-3603-nebula": {
+      "mag_arcsec2": 22.71,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 500.6 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 500.6
+      }
+    },
+    "southern-ring-nebula": {
+      "mag_arcsec2": 18.45,
+      "estimated": false,
+      "source": "Acker et al. (1992) Strasbourg-ESO catalogue: mean over the 30-arcsec disk of the observed H-beta flux 10^-10.45 erg/s/cm^2 (PN G272.1+12.3), as H-alpha at the case-B ratio 2.86",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/84",
+      "basis": {
+        "png": "272.1+12.3",
+        "log_hbeta_flux": -10.45,
+        "diameter_arcsec": 30.0
+      }
+    },
+    "owl-nebula": {
+      "mag_arcsec2": 22.14,
+      "estimated": false,
+      "source": "Acker et al. (1992) Strasbourg-ESO catalogue: mean over the 170-arcsec disk of the observed H-beta flux 10^-10.42 erg/s/cm^2 (PN G148.4+57.0), as H-alpha at the case-B ratio 2.86",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/84",
+      "basis": {
+        "png": "148.4+57.0",
+        "log_hbeta_flux": -10.42,
+        "diameter_arcsec": 170.0
+      }
+    },
+    "little-dumbbell-nebula": {
+      "mag_arcsec2": 20.77,
+      "estimated": false,
+      "source": "Acker et al. (1992) Strasbourg-ESO catalogue: mean over the 67-arcsec disk of the observed H-beta flux 10^-10.68 erg/s/cm^2 (PN G130.9-10.5), as H-alpha at the case-B ratio 2.86",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/84",
+      "basis": {
+        "png": "130.9-10.5",
+        "log_hbeta_flux": -10.68,
+        "diameter_arcsec": 67.0
+      }
+    },
+    "saturn-nebula": {
+      "mag_arcsec2": 16.66,
+      "estimated": false,
+      "source": "Acker et al. (1992) Strasbourg-ESO catalogue: mean over the 28.5-arcsec disk of the observed H-beta flux 10^-9.78 erg/s/cm^2 (PN G037.7-34.5), as H-alpha at the case-B ratio 2.86",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/84",
+      "basis": {
+        "png": "037.7-34.5",
+        "log_hbeta_flux": -9.78,
+        "diameter_arcsec": 28.5
+      }
     }
   }
 }

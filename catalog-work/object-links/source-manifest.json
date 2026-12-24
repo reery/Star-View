@@ -7,8 +7,8 @@
     "esaHubble": "https://esahubble.org/images/"
   },
   "checksumsSha256": {
-    "wikidata.json": "22e7cc7df0b538214dd4c9130926f700ae455aaf2560d56f532140e893277cbe",
-    "wikipedia-pages.json": "9f50440172c0c77d6ad1ec4d51d16d68a77874b34d6d78cb594bdb07e688e704",
+    "wikidata.json": "7fd8922631405bda9ab150e3825e868af3ef820cc1591a6c835cae74ab63212a",
+    "wikipedia-pages.json": "952025c0b9956909a3c58549e5321f2c8643db42b7242c4cd5575c772ab3eccd",
     "kaler-pages.json": "a8b4dcd0c11b1df803c21e8287551eaee816cfb7506642528bb2bd230eb2d91e",
     "esa-hubble-images.json": "b5096b0da6f1c61d3d67994c0ab0ee80e4de4b2bacde701c8a85f5167ca4bec3"
   },
@@ -76,6 +76,10 @@
     {
       "retrieved": "2026-12-12",
       "scope": "Wikidata and Wikipedia records for the 14 solar twin candidates added to the Notable distant stars catalog"
+    },
+    {
+      "retrieved": "2026-12-24",
+      "scope": "Wikidata and Wikipedia records for identifiers without one"
     }
   ]
 }

@@ -59,6 +59,13 @@ export function shouldRunOrdinaryLabelLayout(
   return timeMs - lastLayoutTimeMs >= ORDINARY_LABEL_LAYOUT_INTERVAL_MS
 }
 
+/** Changes an element's only text. Replacing the text, as `textContent` does, has the browser check every `:has()` rule. */
+export function setText(element: HTMLElement, value: string): void {
+  const { firstChild } = element
+  if (firstChild instanceof Text && !firstChild.nextSibling) firstChild.data = value
+  else element.textContent = value
+}
+
 /** Hides a name on the map. Safari checks every `:has()` rule about `[hidden]` when that attribute changes, 0.3 ms or more each time. */
 export function setHidden(element: HTMLElement, hidden: boolean): void {
   const display = hidden ? 'none' : ''

@@ -8,8 +8,8 @@
     "gcvs": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B/gcvs/gcvs_cat&-out=GCVS,VarType&-out.max=unlimited"
   },
   "sourceChecksumsSha256": {
-    "simbad.csv": "878d2b8cdcc029f010d9d65d309adce5a70027a55003746234deca2d9d1fc923",
-    "simbad.adql": "01b1901dd5e006aec2019ba318b611efaaf1d8404dba4b1fa7c1e3a48df179d9",
+    "simbad.csv": "f6a1e01735acf1000fca7d37a6b217166e2f1f50c5eb89bf4be9c57173bb3f69",
+    "simbad.adql": "5c4cbc0f2fe708269ae0ad21d4b8708fb70e2e9d12897930e7564e97f980d9e0",
     "types.csv": "78f2745a265e2ec34115ef02072a13ad3b007d8028beeff3b64eef54042372bc",
     "types.adql": "70661c7e93361cd294a039794f4739d98c8d172aa97668bab0a38833a5685ead",
     "planet-hosts.csv": "4e0b982a1c38b8bfae606608ed6c003c1ed3872b5a460f215d4f6965bbe21323",
@@ -7362,6 +7362,17 @@
       "gcvs": "alf Vir: ELL+BCEP",
       "planetHosts": []
     },
+    "bubble-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "NGC  7635",
+      "sourceTypes": [
+        "HII",
+        "IR",
+        "Rad"
+      ],
+      "planetHosts": []
+    },
     "butterfly-nebula": {
       "subtypes": [],
       "known_planets": null,
@@ -7875,6 +7886,24 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "cats-paw-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "NGC  6334",
+      "sourceTypes": [
+        "*",
+        "C?*",
+        "Cl*",
+        "HII",
+        "IR",
+        "ISM",
+        "MoC",
+        "OpC",
+        "Rad",
+        "SNR"
+      ],
       "planetHosts": []
     },
     "cd-34-8281": {
@@ -82311,6 +82340,23 @@
       ],
       "planetHosts": []
     },
+    "cone-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "NGC  2264",
+      "sourceTypes": [
+        "*",
+        "As*",
+        "C?*",
+        "Cl*",
+        "HII",
+        "ISM",
+        "OpC",
+        "Rad",
+        "SB*"
+      ],
+      "planetHosts": []
+    },
     "corona-australis-molecular-cloud": {
       "subtypes": [],
       "known_planets": null,
@@ -82946,6 +82992,19 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "elephants-trunk-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "IC 1396",
+      "sourceTypes": [
+        "As*",
+        "Cl*",
+        "HII",
+        "OpC",
+        "Rad"
+      ],
       "planetHosts": []
     },
     "eos-cloud": {
@@ -219276,6 +219335,34 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "little-dumbbell-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "M  76",
+      "sourceTypes": [
+        "*",
+        "IR",
+        "PN",
+        "Rad",
+        "UV",
+        "WD*"
+      ],
+      "planetHosts": []
+    },
+    "lobster-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "NGC  6357",
+      "sourceTypes": [
+        "*",
+        "C?*",
+        "Cl*",
+        "HII",
+        "OpC",
+        "Rad"
+      ],
+      "planetHosts": []
+    },
     "local-bubble": {
       "subtypes": [],
       "known_planets": null,
@@ -220108,6 +220195,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ngc-3603-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ngc-3628": {
       "subtypes": [],
       "known_planets": null,
@@ -220276,6 +220370,28 @@
         "OpC",
         "Rad",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "owl-nebula": {
+      "subtypes": [
+        "Hot subdwarf candidate"
+      ],
+      "known_planets": null,
+      "simbadId": "M  97",
+      "sourceTypes": [
+        "*",
+        "HS?",
+        "IR",
+        "NIR",
+        "Opt",
+        "PN",
+        "Rad",
+        "UV",
+        "WD*",
+        "WD?",
+        "X",
+        "blu"
       ],
       "planetHosts": []
     },
@@ -225287,6 +225403,24 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "saturn-nebula": {
+      "subtypes": [
+        "Emission-line star"
+      ],
+      "known_planets": null,
+      "simbadId": "NGC  7009",
+      "sourceTypes": [
+        "*",
+        "Em*",
+        "G",
+        "IR",
+        "PN",
+        "Rad",
+        "UV",
+        "cm"
+      ],
+      "planetHosts": []
+    },
     "scorpius-x-1": {
       "subtypes": [
         "Low-mass X-ray binary"
@@ -225637,6 +225771,23 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "southern-ring-nebula": {
+      "subtypes": [
+        "Emission-line star"
+      ],
+      "known_planets": null,
+      "simbadId": "NGC  3132",
+      "sourceTypes": [
+        "*",
+        "Em*",
+        "G",
+        "IR",
+        "NIR",
+        "PN",
+        "Rad"
+      ],
       "planetHosts": []
     },
     "spica-nebula": {

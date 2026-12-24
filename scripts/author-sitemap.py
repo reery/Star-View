@@ -5,7 +5,8 @@ Every top list and constellation has a page at /lists/<id> and
 at /objects/<id>, but an object's card only earns a
 search listing when it offers more than catalog specs: an Info article, known
 planets, a place among the nearest 100 objects, a curated catalog (bright
-constellation stars, notable distant stars) or a Discover top list. The
+constellation stars, notable distant stars), an Explore top list, or a star
+cluster or bubble. Molecular clouds are never listed. The
 build marks every other page noindex. Reads the output of
 `npm run catalog:generate`.
 
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public/sitemap.xml"
 GENERATED = ROOT / "src/data/generated"
 ORIGIN = "https://starview-app.com"
+CURATED_OVERLAYS = ["star-clusters", "bubbles"]
 CURATED_CATALOGS = ["nearest-neighbors", "nearest-100", "western-constellation-stars", "notable-distant-stars"]
 # A sitemap file holds at most 50,000 URLs; split into a sitemap index before reaching it.
 URL_LIMIT = 50000
@@ -43,7 +45,8 @@ def listed_ids():
     return sorted(
         page_id for page_id, page in pages.items()
         # Records the map merges into another catalog's record redirect to that page.
-        if "canonical" not in page and ("introduction" in page or page.get("planets") or page_id in curated)
+        if "canonical" not in page and page["catalog"] != "molecular-clouds"
+        and ("introduction" in page or page.get("planets") or page_id in curated or page["catalog"] in CURATED_OVERLAYS)
     )
 
 

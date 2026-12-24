@@ -160,6 +160,23 @@ const frames: Record<string, readonly [number, number, number]> = {
   'sh-2-216': [62, -10, -5],
   'mwp-1': [7.8, 0, 0.3],
   'sh-2-68': [7.2, 0, 3],
+  'abell-36': [4.1, 0, 0],
+  'puwe-1': [11.4, 0, 0],
+  'wede-1': [10, -1, 0.2],
+  'pfp-1': [10.4, 0, 0],
+  'iswe-1': [7.7, 1.2, -1.8],
+  'lotr-5': [6.6, 0, 0],
+  'tk-1': [21, -1.4, -2.3],
+  'cone-nebula': [23, -1, 0],
+  'elephants-trunk-nebula': [84, 0, 10],
+  'bubble-nebula': [6, -0.5, -0.5],
+  'cats-paw-nebula': [16.5, -1, -5],
+  'lobster-nebula': [36, -3, 2],
+  'ngc-3603-nebula': [10.6, 1.2, 0.8],
+  'southern-ring-nebula': [0.82, 0, 0],
+  'owl-nebula': [1.8, 0, 0],
+  'little-dumbbell-nebula': [1.85, 0, 0],
+  'saturn-nebula': [0.46, 0, 0],
   'ic-432': [7, -0.8, 1.6],
   'ic-435': [5, -0.3, 0],
   'ic-426': [5.4, 0.3, 1.6],
@@ -202,6 +219,9 @@ const xrayDark: Record<string, string> = {
   'twin-jet-nebula': 'No X-rays are known from this nebula.',
   'hourglass-nebula': 'No X-rays are known from this nebula.',
   'stingray-nebula': 'No X-rays are known from this nebula.',
+  'southern-ring-nebula': 'The Chandra telescope found no X-rays here.',
+  'owl-nebula': 'The Chandra telescope found no X-rays here.',
+  'little-dumbbell-nebula': 'The Chandra telescope found no X-rays here.',
 }
 const M1_67_ID = 'm1-67'
 
@@ -221,6 +241,7 @@ const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
   'omega-nebula': [-0.5, 3.5], 'tarantula-nebula': [0.7, 0.8], 'north-america-nebula': [5, -35],
   'cygnus-x': [-12, 43], 'sh-2-277': [-8.3, -5.9], 'eagle-nebula': [1.6, -1.5],
   'rcw-49': [-0.2, -2.5], w51: [1.8, 11.4], 'sh-2-64': [-0.7, -1], w49a: [0.4, 0.05],
+  'cone-nebula': [-2, 7], 'elephants-trunk-nebula': [0.5, -0.8], 'cats-paw-nebula': [-0.5, -2], 'lobster-nebula': [0, 0], 'ngc-3603-nebula': [-0.6, 1.5],
 }
 /** Passing or widely scattered stars light these, not a cluster of their own (what the card says about their X-rays); the Pleiades are in the catalog. */
 const clusterless: Record<string, string> = {
@@ -234,6 +255,7 @@ const clusterless: Record<string, string> = {
   'ic-63': 'Gamma Cassiopeiae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'flaming-star-nebula': 'The runaway star AE Aurigae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'sh-2-126': '10 Lacertae lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
+  'bubble-nebula': 'XMM-Newton found no hot gas inside the bubble. Only its star, not drawn here, shines in X-rays.',
   'southern-crab-nebula': 'A white dwarf beside a red giant lights this gas. It has no young cluster to shine in X-rays.',
   'sher-25-nebula': 'The blue supergiant Sher 25 shed this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   [M1_67_ID]: 'The Chandra telescope barely detected WR 124 itself. No X-rays are known from the gas it shed.',
@@ -708,16 +730,16 @@ function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
 }
 
 /** Where WISE is saturated or too coarse, and Herschel shows the dust. */
-const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID]
+const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID, 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula']
 /** Too small or too bright for either map, or lost before brighter clouds; their dust follows their light. */
 const dustLikeLight = ['southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
   'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
   'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
-  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
+  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-25', 'vdb-151', 'vdbh-7']
 
 /** Their images only set the broad light, not the colors. */
-const ownColors = ['ngc-1360', 'sh-2-216', 'vdb-152', 'vdb-1', 'vdb-16', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150',
+const ownColors = ['ngc-1360', 'sh-2-216', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'owl-nebula', 'vdb-152', 'vdb-1', 'vdb-16', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150',
   'vdb-50', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-138', 'vdb-151', 'vdbh-7']
 
@@ -738,6 +760,7 @@ export function volumeNote(star: Star, band: WavelengthBandId): string | undefin
   if (star.type === 'supernova_remnant') return remnantNote(star, band)
   if (star.id === 'witch-head-nebula' && band === 'visible') return 'Simulated dust in the blue of Rigel’s scattered light. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.'
   if (star.id === 'wr-104-pinwheel' && band === 'visible') return 'Simulated dust in the spiral measured in infrared images. Its tilt, phase and clumps are illustrative.'
+  if (star.id === 'tk-1' && band === 'visible') return 'Too faint for every image used here. The size and the brighter southeastern side are measured, the rest of this simulated gas is illustrative.'
   if (star.id === 'v838-monocerotis-light-echo' && band === 'visible') return 'The dust that the flash of 2002 had reached by early 2004. Its broad light and colors follow a Hubble image. Its folds are simulated.'
   if (star.id in dustMapped && band === 'visible') return `Simulated dust in the ${dustMapped[star.id]}. Its shape follows the WISE map at 12 μm. Threads and depth are illustrative.`
   if (star.id === 'vdb-38' && band === 'visible') return 'Simulated hydrogen and blue dust whose broad light and colors follow real images. Threads and depth are illustrative.'
@@ -748,7 +771,7 @@ export function volumeNote(star: Star, band: WavelengthBandId): string | undefin
   if (band === 'radio' && nebulaReferenceInBand(star, band)) return 'Reference shape only. No emission is modeled in this band.'
   if (star.type === 'reflection_nebula' && (band === 'radio' || band === 'x-ray')) return `This cool dust only reflects starlight. It hardly shines in ${band === 'radio' ? 'radio waves' : 'X-rays'}.`
   if (band === 'x-ray' && star.id in xrayDark) return xrayDark[star.id]
-  if (band === 'x-ray' && (star.id === 'cats-eye-nebula' || star.id === 'ngc-2392')) return 'X-rays come from the central star. Hot gas in the inner bubble, not drawn here, shines as well.'
+  if (band === 'x-ray' && ['cats-eye-nebula', 'ngc-2392', 'saturn-nebula'].includes(star.id)) return 'X-rays come from the central star. Hot gas in the inner bubble, not drawn here, shines as well.'
   if (band === 'x-ray' && star.id === 'ant-nebula') return 'X-rays come from the center. Hot gas in the inner lobes, not drawn here, shines as well.'
   if (band === 'x-ray' && star.type === 'planetary_nebula') return 'X-rays come from the hot white dwarf at the center.'
   if (band === 'x-ray' && star.id in clusterless) return clusterless[star.id]

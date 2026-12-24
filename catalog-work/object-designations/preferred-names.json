@@ -1324,5 +1324,35 @@
     "identifiers": [
       "Cl* NGC 2682 YBP 1194"
     ]
+  },
+  "cone-nebula": {
+    "name": "Cone Nebula",
+    "sources": [
+      "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+2264"
+    ],
+    "withheld": [
+      "NAME XMAS TREE CL"
+    ],
+    "note": "SIMBAD’s spelling repeats a name the entry already has."
+  },
+  "cats-paw-nebula": {
+    "name": "Cat’s Paw Nebula",
+    "sources": [
+      "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+6334"
+    ],
+    "withheld": [
+      "NAME Cat's Paw Nebula"
+    ],
+    "note": "SIMBAD’s spelling repeats a name the entry already has."
+  },
+  "lobster-nebula": {
+    "name": "Lobster Nebula",
+    "sources": [
+      "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=NGC+6357"
+    ],
+    "withheld": [
+      "NAME the War and Peace Nebula"
+    ],
+    "note": "SIMBAD’s spelling repeats a name the entry already has."
   }
 }

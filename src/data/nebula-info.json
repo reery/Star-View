@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-17",
+  "reviewedAt": "2026-12-24",
   "articles": {
     "pleiades-nebula": {
       "name": "Pleiades Nebula",
@@ -4982,6 +4982,407 @@
           "source": {
             "title": "Park et al. (2010) · The structure of the Spica H II region",
             "url": "https://doi.org/10.1088/0004-637X/719/2/1964"
+          }
+        }
+      ]
+    },
+    "cone-nebula": {
+      "name": "Cone Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Cone_Nebula",
+      "introduction": "is a dark pillar of cold gas and dust about 2,290 light-years away in Monoceros, at the southern end of the glowing gas around the Christmas Tree Cluster (NGC 2264). The Cone is about seven light-years long.",
+      "image": {
+        "file": "cone-nebula.avif",
+        "width": 600,
+        "height": 549,
+        "alt": "A dark cone of dust at the bottom of a field of red glowing gas, with a line of bright blue stars above it.",
+        "caption": "ESO · Wide Field Imager, visible light · 2008",
+        "credit": "ESO. Wide Field Imager on the MPG/ESO 2.2-metre telescope, released in 2008. Cropped, resized to 600 × 549 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: The Cone Nebula and the Christmas Tree Cluster",
+          "url": "https://www.eso.org/public/images/eso0848a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A Christmas tree with a cone",
+          "text": "The blue stars above the pillar look like the lights on a Christmas tree, upside down in most pictures. William Herschel noticed the bright cluster in January 1784, and the brightest part of the gas at Christmas nearly two years later. The brightest of them, 15 Monocerotis, can be seen without a telescope.",
+          "source": {
+            "title": "ESO: Observations of the Christmas Tree Cluster",
+            "url": "https://www.eso.org/public/news/eso0848/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Dark against the glow",
+          "text": "The cone shape is cold hydrogen and dust that stands in front of fainter, glowing hydrogen. Light from 15 Monocerotis, the brightest star of the cluster, makes that hydrogen shine."
+        },
+        {
+          "id": "3",
+          "title": "Fur in the sky",
+          "text": "Near 15 Monocerotis the gas has a curious texture like fur, which gave this part the name Fox Fur Nebula. Everything in view is only a small part of a vast cloud that is making the next generation of stars.",
+          "source": {
+            "title": "ESO: Observations of the Christmas Tree Cluster",
+            "url": "https://www.eso.org/public/news/eso0848/"
+          }
+        }
+      ]
+    },
+    "elephants-trunk-nebula": {
+      "name": "Elephant’s Trunk Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_1396",
+      "introduction": "is a dark, winding pillar in the glowing cloud IC 1396, about 2,950 light-years away in Cepheus. The whole cloud is almost three degrees wide, more than five times the full Moon.",
+      "image": {
+        "file": "elephants-trunk-nebula.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A dark, curved column of dust with a glowing rim before a purple and red cloud full of stars.",
+        "caption": "T.A. Rector (University of Alaska Anchorage) and WIYN/KPNO/NOIRLab/NSF/AURA · narrowband filters",
+        "credit": "T.A. Rector (University of Alaska Anchorage) and WIYN/KPNO/NOIRLab/NSF/AURA. Narrowband filters. Resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: IC 1396A",
+          "url": "https://noirlab.edu/public/images/noao-ic1396/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "One star lights it all",
+          "text": "A massive multiple star at the center, HD 206267, makes the gas glow. Two of its stars circle each other every 3.7 days, and its wind blows at 3,225 kilometers per second, among the fastest known for stars of this kind."
+        },
+        {
+          "id": "2",
+          "title": "What the light cannot reach",
+          "text": "Dense globules of dust shield themselves from the harsh ultraviolet light. The best known is the Elephant’s Trunk, IC 1396A, whose bright, sinuous rim is lit by HD 206267."
+        },
+        {
+          "id": "3",
+          "title": "A giant at the edge",
+          "text": "At the edge of the nebula shines Mu Cephei, a red supergiant that is one of the largest stars known."
+        }
+      ]
+    },
+    "bubble-nebula": {
+      "name": "Bubble Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_7635",
+      "introduction": "is a nearly perfect sphere of glowing gas about 8,480 light-years away in Cassiopeia, blown by the wind of a single massive star. The bubble is about eight light-years wide.",
+      "image": {
+        "file": "bubble-nebula.avif",
+        "width": 600,
+        "height": 570,
+        "alt": "A thin blue sphere of glowing gas with a bright star off its center, before yellow and green clouds.",
+        "caption": "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · Hubble WFC3, narrowband filters · 2016",
+        "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Hubble Wide Field Camera 3, narrowband filters, released in 2016. Resized to 600 × 570 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESA/Hubble: The Bubble Nebula",
+          "url": "https://esahubble.org/images/heic1608a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Snowplow in space",
+          "text": "The star BD+60 2522 is some 45 times as massive as the Sun and so hot that gas escapes from it at more than four million miles per hour (6 million km/h). This wind sweeps up the cold gas around it, much as a snowplow piles up snow, and the pile is the rim of the bubble.",
+          "source": {
+            "title": "NASA: Hubble Sees a Star ‘Inflating’ a Giant Bubble",
+            "url": "https://science.nasa.gov/missions/hubble/hubble-sees-a-star-inflating-a-giant-bubble/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Why the star is not in the middle",
+          "text": "The star races through the gas at some 20 to 40 kilometers per second. Computer models suggest that the bubble is a bow shock ahead of it, like the wave before the bow of a ship, which only looks round from our direction.",
+          "source": {
+            "title": "Green et al. (2019) · Thermal emission from bow shocks I",
+            "url": "https://arxiv.org/abs/1903.05505"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Missing X-rays",
+          "text": "A wind this fast should fill the bubble with gas hot enough to shine in X-rays. The XMM-Newton telescope looked for it and saw only the star.",
+          "source": {
+            "title": "Toalá et al. (2020) · The Bubble Nebula NGC 7635",
+            "url": "https://arxiv.org/abs/2003.06371"
+          }
+        }
+      ]
+    },
+    "cats-paw-nebula": {
+      "name": "Cat’s Paw Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6334",
+      "introduction": "is a star-forming cloud about 5,510 light-years away in Scorpius, whose round red bubbles look like the toe beans of a cat. It covers more sky than the full Moon.",
+      "image": {
+        "file": "cats-paw-nebula.avif",
+        "width": 600,
+        "height": 623,
+        "alt": "Several round red clouds among many stars, arranged like the pads of a cat’s paw.",
+        "caption": "ESO · Wide Field Imager, visible light · 2010",
+        "credit": "ESO. Wide Field Imager on the MPG/ESO 2.2-metre telescope, released in 2010. Resized to 600 × 623 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: The Cat’s Paw Nebula",
+          "url": "https://www.eso.org/public/images/eso1003a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "More than meets the eye",
+          "text": "Dust hides most of what goes on here. Radio waves and infrared light reveal several places where stars are forming, and X-rays show ten separate star clusters. Single clumps of dust hold up to 3,000 times the mass of the Sun."
+        },
+        {
+          "id": "2",
+          "title": "A look inside a toe bean",
+          "text": "In July 2025, the James Webb Space Telescope marked its third year of science with a picture of one toe bean. Inside, young stars push the gas and dust around them aside."
+        },
+        {
+          "id": "3",
+          "title": "Discovered from the Cape",
+          "text": "John Herschel found the nebula on 7 June 1837 from the Cape of Good Hope in South Africa. A long filament of gas connects it to its neighbor, the Lobster Nebula, and the two may be one complex."
+        }
+      ]
+    },
+    "lobster-nebula": {
+      "name": "Lobster Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6357",
+      "introduction": "is a large star-forming cloud about 5,360 light-years away in Scorpius, where young clusters full of massive stars have blown great hollows into the gas. It is also known as NGC 6357 and the War and Peace Nebula.",
+      "image": {
+        "file": "lobster-nebula.avif",
+        "width": 600,
+        "height": 560,
+        "alt": "Glowing red and orange clouds with dark hollows, scattered with bright blue stars.",
+        "caption": "CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector, J. Miller, M. Zamani and D. de Martin · Dark Energy Camera · 2022",
+        "credit": "CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani and D. de Martin (NSF NOIRLab). Dark Energy Camera, released in 2022. Cropped, resized to 600 × 560 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: The Lobster Nebula",
+          "url": "https://noirlab.edu/public/images/noirlab2221a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The heaviest star that was not",
+          "text": "Pismis 24-1, in the cluster Pismis 24, was once thought to be the most massive star on record, at nearly 300 times the mass of the Sun. It turned out to be at least three stars, each still near 100 solar masses."
+        },
+        {
+          "id": "2",
+          "title": "War and Peace",
+          "text": "Scientists of the Midcourse Space Experiment gave the nebula its other name. In their infrared images the bright western part resembles a dove, and the eastern part a skull."
+        },
+        {
+          "id": "3",
+          "title": "Two hidden neighbors",
+          "text": "X-rays revealed two more young clusters east and southeast of Pismis 24. The Chandra telescope counted about 800 stars in each."
+        }
+      ]
+    },
+    "ngc-3603-nebula": {
+      "name": "NGC 3603 Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3603",
+      "introduction": "is the most massive visible cloud of glowing gas in the Milky Way, about 23,300 light-years away in Carina. It surrounds one of the densest known gatherings of very massive stars, the star cluster NGC 3603.",
+      "image": {
+        "file": "ngc-3603-nebula.avif",
+        "width": 600,
+        "height": 484,
+        "alt": "A tight cluster of bright stars in a pale cloud of gas with dark dust below it.",
+        "caption": "ESO · Very Large Telescope, FORS · 2010",
+        "credit": "ESO. FORS on the Very Large Telescope, released in 2010. Cropped, resized to 600 × 484 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: The star cluster NGC 3603 and its surroundings",
+          "url": "https://www.eso.org/public/images/eso1005a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Swept clean",
+          "text": "The fierce light and winds of the cluster have cleared away gas and dust, so that we can see it unobscured. Around it they have carved pillars out of the cloud."
+        },
+        {
+          "id": "2",
+          "title": "Once taken for a single star",
+          "text": "The cluster’s core was catalogued as one star, HD 97950. It holds three Wolf–Rayet stars, and one of them, HD 97950B, is about 132 times as massive as the Sun."
+        },
+        {
+          "id": "3",
+          "title": "A starburst next door",
+          "text": "John Herschel found the cloud on 14 March 1834 from South Africa and called it “a very remarkable object”. Today it helps astronomers understand galaxies that make stars at a furious rate, and some compare it to the cluster in the Tarantula Nebula."
+        }
+      ]
+    },
+    "southern-ring-nebula": {
+      "name": "Southern Ring Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3132",
+      "introduction": "is a planetary nebula about 2,650 light-years away in Vela, and one of the first five objects that the James Webb Space Telescope showed the world, on 12 July 2022. It is also known as NGC 3132 and the Eight-Burst Nebula.",
+      "image": {
+        "file": "southern-ring-nebula.avif",
+        "width": 600,
+        "height": 559,
+        "alt": "An oval ring of orange gas filled with blue light, with a bright star at its center.",
+        "caption": "NASA, ESA, CSA, STScI and the Webb ERO Production Team · Webb NIRCam, infrared · 2022",
+        "credit": "NASA, ESA, CSA, STScI and the Webb ERO Production Team. Webb NIRCam, near-infrared light in representative colors, released in 2022. Resized to 600 × 559 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESA/Webb: Southern Ring Nebula",
+          "url": "https://esawebb.org/images/weic2207b/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The faint one did it",
+          "text": "Two stars shine close together at the center. The bright one is an ordinary star. The gas came from its faint companion, a white dwarf with a temperature of about 140,000 K that began with some 2.7 times the mass of the Sun."
+        },
+        {
+          "id": "2",
+          "title": "A ring that is no ball",
+          "text": "Radio observations of carbon monoxide show that the bright ring really is a ring and not the edge of a shell. The nebula is probably shaped like an hourglass that we look into from one end. A second ring crosses the first almost at a right angle.",
+          "source": {
+            "title": "Kastner et al. (2024) · The Molecular Exoskeleton of the Ring-like Planetary Nebula NGC 3132",
+            "url": "https://arxiv.org/abs/2402.11850"
+          }
+        }
+      ]
+    },
+    "owl-nebula": {
+      "name": "Owl Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Owl_Nebula",
+      "introduction": "is a round planetary nebula about 2,510 light-years away in Ursa Major, whose two dark patches look like the eyes of an owl. It is also known as M97.",
+      "image": {
+        "file": "owl-nebula.avif",
+        "width": 600,
+        "height": 632,
+        "alt": "A round, pale blue disk with two darker patches inside, surrounded by a faint blue halo.",
+        "caption": "Karen Kwitter, Ron Downes, You-Hua Chu and NOIRLab/NSF/AURA · narrowband filters",
+        "credit": "Karen Kwitter (Williams College), Ron Downes (STScI), You-Hua Chu (University of Illinois) and NOIRLab/NSF/AURA. Narrowband filters. Cropped, resized to 600 × 632 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: The Owl Nebula",
+          "url": "https://noirlab.edu/public/images/noao0310a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "An owl in an Irish telescope",
+          "text": "Pierre Méchain discovered the nebula on 16 February 1781, and Charles Messier added it to his catalog a few weeks later. When Lord Rosse sketched it in Ireland in 1848, his drawing resembled the head of an owl, and the name stuck."
+        },
+        {
+          "id": "2",
+          "title": "Where the eyes come from",
+          "text": "The nebula has three shells, one inside the other. The innermost is slightly longer than wide and hollowed out along its length, and we see the two ends of that hollow as eyes.",
+          "source": {
+            "title": "Guerrero et al. (2003) · Physical Structure of Planetary Nebulae. I. The Owl Nebula",
+            "url": "https://arxiv.org/abs/astro-ph/0303056"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A star growing cold",
+          "text": "The star at the center has a temperature of about 123,000 K, but its best days are over. It is shrinking into a white dwarf."
+        }
+      ]
+    },
+    "little-dumbbell-nebula": {
+      "name": "Little Dumbbell Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Little_Dumbbell_Nebula",
+      "introduction": "is a planetary nebula roughly 4,500 light-years away in Perseus, a bright bar with a faint wing on either side. It is also known as M76 and takes its name from the larger Dumbbell Nebula.",
+      "image": {
+        "file": "little-dumbbell-nebula.avif",
+        "width": 600,
+        "height": 673,
+        "alt": "A bright, narrow bar of red and green gas with two faint, round lobes, among stars.",
+        "caption": "KPNO/NOIRLab/NSF/AURA/Adam Block · visible light",
+        "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block. Visible light. Cropped, resized to 600 × 673 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: M76",
+          "url": "https://noirlab.edu/public/images/noao-m76block/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "One nebula, two numbers",
+          "text": "Pierre Méchain discovered it in 1780. It was long thought to be two nebulae side by side, which is why the New General Catalogue lists it twice, as NGC 650 and NGC 651."
+        },
+        {
+          "id": "2",
+          "title": "A ring from the side",
+          "text": "In 1891, Isaac Roberts suggested that it might look like the Ring Nebula if we saw it from another side. He was close: the bar is a ring seen from its edge, and the wings are gas that the star blew out through both openings."
+        }
+      ]
+    },
+    "saturn-nebula": {
+      "name": "Saturn Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_7009",
+      "introduction": "is a small, bright planetary nebula about 4,320 light-years away in Aquarius. Thin handles of gas on both sides make it look like Saturn with its rings seen from the edge. It is also known as NGC 7009.",
+      "image": {
+        "file": "saturn-nebula.avif",
+        "width": 600,
+        "height": 609,
+        "alt": "A pale oval shell in a blue halo, with a thin handle ending in a red knot on either side.",
+        "caption": "ESO/J. Walsh · Very Large Telescope, MUSE · 2017",
+        "credit": "ESO/J. Walsh. MUSE on the Very Large Telescope, released in 2017. Resized to 600 × 609 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: The Saturn Nebula",
+          "url": "https://www.eso.org/public/images/eso1731a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Nothing to do with planets",
+          "text": "A star not much heavier than the Sun swelled into a red giant and shed its outer layers. Ultraviolet light from the hot core left behind makes the gas glow. The core is turning into a white dwarf.",
+          "source": {
+            "title": "ESO: The Strange Structures of the Saturn Nebula",
+            "url": "https://www.eso.org/public/news/eso1731/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The first map of its dust",
+          "text": "With the MUSE instrument, astronomers made the first detailed map of the gas and dust throughout a planetary nebula here. They found a wave in the dust that nobody can fully explain, and a gap at the rim of the inner shell, where a shock wave may be smashing the grains.",
+          "source": {
+            "title": "ESO: The Strange Structures of the Saturn Nebula",
+            "url": "https://www.eso.org/public/news/eso1731/"
           }
         }
       ]
