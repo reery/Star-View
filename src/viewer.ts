@@ -697,7 +697,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   for (const index of nebulaIndices) isNebula[index] = 1
   const { nebulaMap } = options
   const nebulaLayer = nebulaMap && nebulaIndices.length > 0
-    ? nebulaMap.createNebulaLayer(nebulaIndices.map((index) => stars[index]!), galacticToWorld(sun), starColorMode, 'map', () => requestRender())
+    ? nebulaMap.createNebulaLayer(nebulaIndices.map((index) => stars[index]!), galacticToWorld(sun), starColorMode, () => requestRender())
     : null
   if (nebulaLayer) scene.add(nebulaLayer.mesh)
   // Sky-plane picking radius in pc; the volume center alone is too small a target.
@@ -2860,10 +2860,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   function updateRotateSpeed(): void {
-    // In observer view a finger pulls the sky along with it, where a mouse drag turns the view.
-    const direction = observerViewEnabled && touches.size > 0 ? -1 : 1
+    // In observer view a finger pulls the sky along with it, so the point it touched stays under it. OrbitControls
+    // turns a full circle per canvas height at speed 1. A mouse drag turns the view.
+    const speed = observerViewEnabled && touches.size > 0 ? -Math.tan(camera.fov * Math.PI / 360) / Math.PI : ROTATE_SPEED
     // Drags turn by a fixed angle per pixel; magnifying would sweep the sky past faster by the same factor.
-    controls.rotateSpeed = direction * ROTATE_SPEED / camera.zoom
+    controls.rotateSpeed = speed / camera.zoom
   }
 
   function applyObserverZoom(zoom: number): void {

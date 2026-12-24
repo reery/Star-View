@@ -459,9 +459,9 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .panel-heading #paint-reset { right: 87px; border-radius: 0; }
 .panel-heading:is(.neighborhood-heading, .demo-heading, .tools-heading) { padding-right: 142px; }
 .panel-heading :is(#neighborhood-clear, #demo-run, #wavelength-boost, #tools-reset) { right: 87px; border-radius: 0; }
-.dock-card.glossary-card { position: relative; display: flex; flex-direction: column; width: min(640px, calc(var(--ui-width) - var(--dock-gutter))); height: min(520px, calc(var(--ui-height) - 100px)); overflow: hidden; }
+.dock-card.glossary-card { position: relative; display: flex; flex-direction: column; width: min(640px, calc(var(--ui-width) - var(--dock-gutter))); height: min(var(--card-height, 520px), calc(var(--ui-height) - 100px)); overflow: hidden; }
 /* Wide enough for the supernova candidates table without horizontal scrolling. */
-.dock-card.top-lists-card { width: min(900px, calc(var(--ui-width) - var(--dock-gutter))); }
+.dock-card.top-lists-card { --card-height: 600px; width: min(900px, calc(var(--ui-width) - var(--dock-gutter))); }
 .dock-card.top-lists-card.is-narrow { width: min(500px, calc(var(--ui-width) - var(--dock-gutter))); }
 .top-lists-card .glossary-heading { padding-right: 186px; }
 .top-lists-card .glossary-heading #top-lists-width { right: 131px; border-radius: 0; }
@@ -589,7 +589,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .glossary-attribution { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); }
 .glossary-attribution a, .glossary-figure figcaption a { color: inherit; }
 .glossary-empty { align-self: center; padding: 22px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.control-dock[data-motion-open]:is([data-open="glossary"], [data-open="constellations"], [data-open="top-lists"], [data-open="graphs"]) .glossary-card { height: min(520px, calc(var(--ui-height) - var(--motion-panel-clearance, 150px) - 40px)); margin-bottom: var(--motion-panel-clearance, 150px); }
+.control-dock[data-motion-open]:is([data-open="glossary"], [data-open="constellations"], [data-open="top-lists"], [data-open="graphs"]) .glossary-card { height: min(var(--card-height, 520px), calc(var(--ui-height) - var(--motion-panel-clearance, 150px) - 40px)); margin-bottom: var(--motion-panel-clearance, 150px); }
 @media (hover: hover) and (pointer: fine) {
   .glossary-term:hover { color: var(--accent-strong); background: var(--panel-hover); }
   .glossary-term[aria-current="true"]:hover { background: var(--panel-selected); }
@@ -1260,6 +1260,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .load-state > :not(.load-recovery) { display: none !important; }
 .load-recovery { display: grid; grid-column: 1 / -1; gap: 8px; margin: 0; padding: 12px; color: var(--muted); font-size: var(--property-text-size); line-height: 1.5; }
 .load-recovery-actions { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink); }
+.load-recovery-actions .load-recovery-reset { margin-right: auto; color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
 /* While visible content loads, a faint highlight runs along the frame from left to right every 1.8 s, taking 0.7 s to cross. */
 @media (prefers-reduced-motion: no-preference) {
   :is(.selected-object, .object-type-card, .glossary-card):is([aria-busy="true"], :has([aria-busy="true"]:not([hidden], [hidden] *, details:not([open]) *)))::after, .tutorial-tile.is-appearing::after {
@@ -2360,7 +2361,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .control-dock[data-motion-open][data-open="constellations"] .constellations-card.is-maximized, .control-dock[data-motion-open][data-open="graphs"]:not([data-graphs-compact]) .graphs-card { height: calc(var(--ui-height) - var(--motion-panel-clearance, 150px) - 40px); }
 /* Beside the observer card, these cards end above it and give up its height at their bottom. The column takes the wider observer card, so both keep to its right edge, by the rail. */
 .control-dock[data-observer-open] .dock-card { justify-self: end; }
-.control-dock[data-observer-open]:is([data-open="glossary"], [data-open="constellations"], [data-open="top-lists"], [data-open="graphs"]) .glossary-card { height: calc(min(520px, var(--ui-height) - 100px) - var(--observer-panel-clearance, 0px)); margin-bottom: var(--observer-panel-clearance, 0px); }
+.control-dock[data-observer-open]:is([data-open="glossary"], [data-open="constellations"], [data-open="top-lists"], [data-open="graphs"]) .glossary-card { height: calc(min(var(--card-height, 520px), var(--ui-height) - 100px) - var(--observer-panel-clearance, 0px)); margin-bottom: var(--observer-panel-clearance, 0px); }
 .control-dock[data-observer-open][data-open="constellations"] .constellations-card.is-maximized { height: calc(var(--ui-height) - 52px - var(--observer-panel-clearance, 0px)); }
 .constellations-detail { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
 .constellations-detail > .card-scroll-content { overflow-x: hidden; }
@@ -2378,7 +2379,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; scroll-padding-top: 84px; }
 .top-list { width: 100%; min-width: 420px; table-layout: fixed; border-collapse: collapse; font-size: 12px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 /* The section title and column titles stay on top until the next section pushes them away. A collapsed border would scroll off, so a shadow draws the line. */
-.top-list th { position: sticky; z-index: 1; top: 0; padding: 8px 6px 6px; color: var(--muted); background: var(--surface-heading); font-weight: 500; text-align: left; box-shadow: inset 0 -1px var(--line); }
+.top-list th { position: sticky; z-index: 1; top: 0; padding: 8px 6px 6px; color: var(--muted); background: var(--surface-heading); font-weight: 500; text-align: left; white-space: nowrap; box-shadow: inset 0 -1px var(--line); }
 .top-list-group .top-list th { top: 36px; }
 .top-list td { padding: 7px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-list :is(th, td):first-child { padding-left: 12px; }
@@ -2386,6 +2387,9 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-list .top-list-rank { width: 36px; }
 .top-list .top-list-number { width: 104px; }
 .top-list .top-list-constellation { width: 112px; }
+/* Long value titles stay on one line; the distance column gives up some of its width. */
+.top-list:is([data-list="brightest"], [data-list="encounters"], [data-list="proper-motion"], [data-list="fastest-pulsars"]) col:nth-child(3) { width: 88px; }
+.top-list:is([data-list="brightest"], [data-list="encounters"], [data-list="proper-motion"], [data-list="fastest-pulsars"]) col:nth-child(4) { width: 132px; }
 .top-list :is(th, td):is(:nth-child(3), :nth-child(4)) { text-align: right; }
 .top-list.top-list-fields { min-width: 740px; }
 .top-list.top-list-fields :is(th, td):nth-child(4) { text-align: left; }
@@ -2395,6 +2399,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) { min-width: 820px; }
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-1 { width: 104px; }
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-3 { width: 88px; }
+.top-list[data-list="pioneer-plaque"] .top-list-field-0 { width: 126px; }
 .top-list[data-list="encounters"] { min-width: 620px; }
 .top-list[data-list="encounters"] .top-list-field-0 { width: 144px; }
 .top-list[data-list="largest-in-sky"] { min-width: 540px; }
@@ -2421,32 +2426,56 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-list-groups .top-list { min-width: 340px; }
 .top-list-groups.has-metrics { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
 .top-list-groups.has-metrics .top-list { min-width: 460px; }
+.top-list-groups:has(.top-list-fields) { grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); }
 .top-list-groups .top-list.has-thumbnails { min-width: 620px; }
 .top-list .top-list-hd { width: 44px; }
-/* The last column takes the spare width, so HD stays beside the name. */
-.top-list[data-list="nebulae"] col:nth-child(2) { width: 236px; }
-.top-list[data-list="nebulae"] .top-list-constellation { width: auto; }
-.top-list[data-list="nebulae"] :is(th, td):last-child { padding-left: 24px; }
+/* The last column takes the spare width, so the values stay beside the name. */
+.top-list:is(.top-list-ranked, [data-list="nebulae"]) col:nth-child(2) { width: 236px; }
+.top-list:is(.top-list-ranked, [data-list="nebulae"]) .top-list-constellation { width: auto; }
+.top-list:is(.top-list-ranked, [data-list="nebulae"]) :is(th, td):last-child:not(:first-child) { padding-left: 24px; }
 .top-list[data-list="nebulae"] :is(th, td):nth-child(3) { text-align: center; }
 .top-list[data-list="nebulae"] :is(th, td):nth-child(5) { text-align: right; }
-.top-list-groups .top-list .top-list-number { width: 96px; }
+.top-list-groups .top-list .top-list-number { width: 102px; }
+/* Descriptive lists fit their columns to the text once the card is too narrow for the set widths. Grouped tables keep theirs, so their columns line up. */
+@container top-lists (max-width: 840px) {
+  .top-lists-stage > :not(.top-list-groups) > .top-list:not(.top-list-ranked, .has-thumbnails) { min-width: 0; table-layout: auto; }
+  .top-lists-stage > :not(.top-list-groups) > .top-list:not(.top-list-ranked, .has-thumbnails) col { width: auto; }
+  .top-list:not(.top-list-ranked, .has-thumbnails) td { white-space: normal; }
+  .top-list:not(.top-list-ranked, .has-thumbnails) :is(th, td):nth-child(2) { min-width: 94px; }
+  .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) td:nth-child(n + 3) { white-space: nowrap; }
+  .top-list[data-list="black-holes"] th:nth-child(5) { min-width: 160px; }
+  .top-list[data-list="encounters"] th:nth-child(5) { min-width: 90px; }
+}
 /* In the narrow card, long names and classifications wrap onto a second line and the columns close up. */
 @container top-lists (max-width: 640px) {
   .top-list-groups:has(> * > [data-list="nebulae"]) { grid-template-columns: minmax(430px, 1fr); }
   .top-list-groups .top-list[data-list="nebulae"] { min-width: 430px; }
-  .top-list[data-list="galaxies"] { min-width: 640px; }
+  .top-list[data-list="galaxies"] { min-width: 680px; }
+  .top-list-groups:is(.has-metrics, :has(.top-list-fields)):not(:has([data-list="nebulae"])) { grid-template-columns: minmax(396px, 1fr); }
+  .top-list-groups:is(.has-metrics, :has(.top-list-fields)):not(:has([data-list="nebulae"])) .top-list { min-width: 396px; }
+  .top-list-select { max-width: none; overflow-wrap: anywhere; }
+  .top-list:not(.has-thumbnails) :is(th, td):first-child:not([colspan]) { padding-right: 2px; }
   .top-list.has-thumbnails td { padding-block: 2px; white-space: normal; }
   .top-list.has-thumbnails tbody td:nth-child(2) { display: flex; align-items: center; }
   .top-list.has-thumbnails .top-list-thumbnail { flex-shrink: 0; }
   .top-list.has-thumbnails .top-list-rank { width: 32px; }
-  .top-list.has-thumbnails .top-list-hd { width: 28px; }
-  .top-list.has-thumbnails col.top-list-number { width: 62px; }
-  .top-list[data-list="galaxies"] col.top-list-number { width: 74px; }
+  .top-list.has-thumbnails .top-list-hd { width: 30px; }
+  .top-list.has-thumbnails col.top-list-number { width: 82px; }
+  .top-list[data-list="nebulae"] col:nth-child(5) { width: 62px; }
   .top-list.has-thumbnails col:nth-child(2) { width: auto; }
   .top-list.has-thumbnails .top-list-constellation { width: 104px; }
   .top-list[data-list="galaxies"] .top-list-field-0 { width: 118px; }
-  .top-list[data-list="galaxies"] .top-list-field-1 { width: 76px; }
-  .top-list[data-list="nebulae"] :is(th, td):last-child { padding-left: 12px; }
+  .top-list[data-list="galaxies"] .top-list-field-1 { width: 104px; }
+  .top-list:is(.top-list-ranked, [data-list="nebulae"]) :is(th, td):last-child:not(:first-child) { padding-left: 12px; }
+  .top-list.top-list-ranked td { white-space: normal; overflow-wrap: anywhere; }
+  .top-list.top-list-ranked :is(th, td):nth-child(2) { padding-right: 0; }
+  .top-list:not(.has-thumbnails) .top-list-rank { width: 28px; }
+  .top-list.top-list-ranked col:nth-child(2) { width: auto; }
+  .top-list-groups .top-list:not(.has-thumbnails) col:nth-child(3), .top-list.top-list-ranked col:nth-child(3) { width: 80px; }
+  .top-list.top-list-ranked .top-list-constellation { width: 108px; }
+  .top-list[data-list="largest"] { min-width: 372px; }
+  .top-list[data-list="largest"] col:nth-child(4) { width: 82px; }
+  .top-list[data-list="largest-in-sky"] { min-width: 448px; }
 }
 .top-list tbody td:first-child { color: var(--muted); }
 .top-list tbody tr:not(.top-list-marker):hover td { background: var(--panel-selected); }

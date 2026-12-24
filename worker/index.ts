@@ -39,7 +39,7 @@ export default {
     const url = new URL(request.url)
     const explore = exploreRouteFromPath(url.pathname)
     // Probes and missing chunks get a bare 404 instead of the app shell.
-    if (!url.pathname.startsWith('/objects/') && !explore) return new Response('Not found', { status: 404, headers: { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' } })
+    if (!url.pathname.startsWith('/objects/') && !explore) return new Response('Not found', { status: 404, headers: { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } })
     let render: ((html: string) => string) | undefined
     let indexable = false
     if (explore) {

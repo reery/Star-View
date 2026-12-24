@@ -405,7 +405,7 @@ NEBULAE = {
                            "stars": [[83.9145, -4.8559, 0.9], [83.77, -4.732, 0.9], [83.8465, -4.8384, 1.1], [83.889, -4.8375, 0.5]]},
     # glare: the most green and blue the gas has beside its red, against the light that bright blue stars spread over the photograph.
     # Without the glare of Alnitak and Sigma Orionis, and the reflection nebulae NGC 2023, IC 435, IC 432 and vdB 50.
-    "sh-2-277": {"field": 170, "image": "rubin-horsehead-nebula-pfl2", "photo_black": 12, "gain": 2, "filaments": True, "surroundings": True, "glare": [0.78, 0.6],
+    "sh-2-277": {"field": 170, "image": "rubin-horsehead-nebula-pfl2", "photo_black": 12, "gain": 2, "filaments": True, "surroundings": True, "glare": [0.8, 0.64],
                  "stars": [[85.1897, -1.9426, 7.5], [84.6865, -2.6001, 13], [85.4079, -2.2645, 7], [85.7525, -2.3124, 6], [85.2357, -1.5068, 6], [85.0564, -1.4626, 5],
                            [85.7887, -1.6116, 1.8], [85.1545, -2.8216, 2], [85.4167, -2.8949, 2], [85.2611, -2.3052, 1.6], [85.0841, -2.4356, 1.8], [84.9857, -1.9267, 1.8], [85.2596, -2.7169, 1.8]]},
     # Without the glare of 52 Cygni.
@@ -503,6 +503,12 @@ NEBULAE = {
                  "stars": [[83.867626, -69.270111, 0.0165], [83.865462, -69.269087, 0.0195], [83.864974, -69.269964, 0.004]]},
     "rcw-86": {"field": 64, "map": EROSITA, "black": 74, "power": 0.7, "grain": 3, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 25, 31], "warm": "light"},
     "rx-j1713-3946": {"field": 88, "map": EROSITA, "black": 62, "power": 0.6, "gain": 2, "grain": 7, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 34, 42], "warm": "light"},
+    # Soft X-rays only: hotter sources outshine these two old remnants. The stars are pulsars, galaxies and stars, among them the Monogem Pulsar, which is drawn on its own.
+    "hoinga": {"field": 420, "map": EROSITA_SOFT, "counts": 13, "black": 58, "power": 1.1, "gain": 1.5, "grain": 6, "tint": [1.6, 1.7, 2.2], "around_only": [[20, 4], 128, 165], "warm": "light", "fill": 50,
+               "stars": [[143.623, -17.354, 11], [143.325, -17.241, 10], [145.403, -17.887, 9], [141.875, -18.096, 8], [144.997, -17.481, 8], [142.603, -14.582, 8], [145.864, -17.355, 8], [145.003, -17.162, 8]]},
+    "monogem-ring": {"field": 2160, "map": EROSITA_SOFT, "counts": 8, "black": 63, "power": 1.1, "gain": 1.5, "grain": 3, "tint": [1.6, 1.7, 2.2], "around_only": [[-140, 60], 740, 900], "warm": "light", "fill": 50,
+                     "stars": [[114.821, 5.221, 45], [104.976, 14.266, 45], [117.831, 14.744, 42], [102.715, 25.029, 40], [99.445, 16.372, 40], [116.2, 3.545, 40], [100.248, 9.907, 40], [119.711, 16.294, 35], [105.59, 25.882, 35]]},
+    "g1-9p0-3": {"field": 3, "warm": "light", "picture": CHANDRA, "black": 40, "power": 1.2, "around_only": [[-0.12, -0.03], 1.08, 1.3], "stars": []},
     "pa-30": {"field": 4.6, "gain": 1.4, "warm": "light", "image": "noirlab2624a", "pixels": 512, "photo_black": 45, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.55, 1.9], "glare": [0.5, 0.3], "stars": [[13.28076, 67.50018, 0.2], [13.30967, 67.51498, 0.12]]},
     "v838-monocerotis-light-echo": {"field": 3, "warm": "light", "image": "heic0405a", "pixels": 512, "photo_black": 40, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.05, 1.25],
                                     "stars": [[106.02009, -3.8474, 0.24], [106.02527, -3.85112, 0.08], [106.02733, -3.83932, 0.08], [106.02426, -3.84404, 0.09], [106.03114, -3.85168, 0.09], [106.02284, -3.84703, 0.06], [106.00701, -3.85667, 0.05]]},
@@ -876,6 +882,9 @@ def hydrogen(directory, name, nebula, field, size):
         "hips": settings.get("map", HALPHA)["id"], "width": size, "height": size, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
         "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
     data = np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1]
+    if "counts" in settings:
+        # Single X-ray photons instead of a glow, or they set the scale.
+        data = wide_blur(data, settings["counts"])
     for star in settings.get("stars", []):
         data = without_star(data[..., None], nebula, field, *star, level=settings.get("fill", 15))[..., 0]
     if "median" in settings:

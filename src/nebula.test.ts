@@ -9,8 +9,8 @@ import compactInfo from './data/compact-object-info.json'
 import { equatorialToGalacticPc, type Star } from './catalog-model'
 import { galacticToWorld, LIGHT_YEARS_PER_PARSEC, starDisplayColor } from './astronomy'
 import { parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-overlay-model'
-import { detailPuffCount, nebulaBasis, packNebulaInstances, puffSource, seededRandom } from './nebula-layer'
-import { createNebulaLayer, generateNebulaPuffs, nebulaExposure, nebulaPuffSource } from './nebula-map'
+import { createPuffLayer, detailPuffCount, nebulaBasis, packNebulaInstances, puffSource, seededRandom } from './nebula-layer'
+import { createNebulaLayer, nebulaExposure, nebulaPuffSource } from './nebula-map'
 import far from './data/nebula-far/far.json'
 import { hasNebulaVolume, nebulaFrame } from './nebula-volume'
 import { nebulaObjects } from './nebula-objects'
@@ -27,19 +27,17 @@ const nebulae = parseNebulaOverlayPayload(JSON.parse(payloadRaw), manifest)
 const byId = (id: string) => nebulae.find((nebula) => nebula.id === id)!
 const sun = new Vector3()
 
-// Each puff's offsets (pc) along the line of sight, major and minor axes. The nebula moves to 1 pc along its line of sight,
-// which keeps its shape, so the float32 centers keep the offsets precise.
-function localOffsets(star: Star, generate: (near: Star) => { count: number; centers: Float32Array }): [number, number, number][] {
-  const scale = 1 / Math.hypot(star.x_pc, star.y_pc, star.z_pc)
-  const near = { ...star, x_pc: star.x_pc * scale, y_pc: star.y_pc * scale, z_pc: star.z_pc * scale }
-  const center = galacticToWorld(near)
-  const { lineOfSight, major, minor } = nebulaBasis(center, sun, star.nebula!.shape.position_angle_deg)
-  const { count, centers } = generate(near)
-  const offset = new Vector3()
-  return Array.from({ length: count }, (_, index): [number, number, number] => {
-    offset.fromArray(centers, index * 3).sub(center)
-    return [offset.dot(lineOfSight), offset.dot(major), offset.dot(minor)]
-  })
+/** A ball of puffs, 1.8 pc in radius. */
+function puffBall(count: number, center = sun) {
+  const random = seededRandom(3)
+  const puffs = {
+    count,
+    centers: new Float32Array(count * 3).map((_, index) => center.getComponent(index % 3) + 2 * random() - 1),
+    shapes: new Float32Array(count * 4).map(() => 0.05 + 0.1 * random()),
+    realColors: new Float32Array(count * 3).fill(1),
+    vividColors: new Float32Array(count * 3).fill(1),
+  }
+  return { ...puffSource(puffs), puffs, extent: { center, semiAxes: [1.8, 1.5] as const } }
 }
 
 function payloadWith(change: (object: Record<string, any>) => void) {
@@ -187,7 +185,7 @@ describe('simulated nebulae', () => {
     const files = import.meta.glob<{ field_arcmin: number; gas: { size: number; half: number; north: number; east: number; box: [number, number][] } }>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
     // Every nebula has a place in the distant view.
     expect(far.ids).toEqual(Object.keys(files).map((file) => file.slice(file.lastIndexOf('/') + 1, -5)).sort())
-    expect(Object.keys(files)).toHaveLength(153)
+    expect(Object.keys(files)).toHaveLength(nebulae.length)
     for (const [path, { gas, field_arcmin }] of Object.entries(files)) {
       const id = path.split('/').at(-1)!.replace('.json', '')
       const star = byId(id)
@@ -210,7 +208,7 @@ describe('simulated nebulae', () => {
       expect(nebulaPuffSource(star, sun).cluster!.centers.every(Number.isFinite), id).toBe(true)
     }
     // Xi Persei lights the California Nebula from outside, the scattered stars of Orion Barnard’s Loop, and single stars, pairs or a cluster drawn on its own the others.
-    for (const id of ['helix-nebula', 'dumbbell-nebula', 'ring-nebula', 'cats-eye-nebula', 'pleiades-nebula', 'ic-4604', 'ic-4606', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'ic-443', 'simeis-147', 'california-nebula', 'barnards-loop', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35', 'ic-59', 'ic-63', 'sh-2-9', 'sh-2-174', 'flaming-star-nebula', 'crescent-nebula', 'thors-helmet', 'sh-2-126', 'southern-crab-nebula', 'sher-25-nebula', 'homunculus-nebula', 'm1-67', 'pistol-nebula', 'hinds-variable-nebula', 'ic-4592', 'ic-4591', 'ic-4812', 'ngc-6726', 'ic-4605', 'ic-4601', 'ic-4603', 'vdb-27', 'vdb-111', 'vdb-127', 'ic-1287', 'medusa-nebula', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'cassiopeia-a', 'ngc-1333', 'ngc-2023', 'ngc-2071', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula', 'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'ic-348', 'tychos-supernova-remnant', 'keplers-supernova-remnant', 'sn-1006', 'sn-1987a', 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58', 'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'ngc-1360', 'vdb-152', 'vdb-141', 'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'ic-432', 'ic-435', 'ic-426', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150', 'lbn-472', 'vdb-50', 'vdb-38', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184', 'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-129', 'vdb-134', 'vdb-138', 'vdb-151', 'vdb-156', 'vdbh-7', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'bubble-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
+    for (const id of ['monogem-ring', 'hoinga', 'g1-9p0-3', 'helix-nebula', 'dumbbell-nebula', 'ring-nebula', 'cats-eye-nebula', 'pleiades-nebula', 'ic-4604', 'ic-4606', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'ic-443', 'simeis-147', 'california-nebula', 'barnards-loop', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35', 'ic-59', 'ic-63', 'sh-2-9', 'sh-2-174', 'flaming-star-nebula', 'crescent-nebula', 'thors-helmet', 'sh-2-126', 'southern-crab-nebula', 'sher-25-nebula', 'homunculus-nebula', 'm1-67', 'pistol-nebula', 'hinds-variable-nebula', 'ic-4592', 'ic-4591', 'ic-4812', 'ngc-6726', 'ic-4605', 'ic-4601', 'ic-4603', 'vdb-27', 'vdb-111', 'vdb-127', 'ic-1287', 'medusa-nebula', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'cassiopeia-a', 'ngc-1333', 'ngc-2023', 'ngc-2071', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula', 'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'ic-348', 'tychos-supernova-remnant', 'keplers-supernova-remnant', 'sn-1006', 'sn-1987a', 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58', 'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'ngc-1360', 'vdb-152', 'vdb-141', 'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'ic-432', 'ic-435', 'ic-426', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150', 'lbn-472', 'vdb-50', 'vdb-38', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184', 'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-129', 'vdb-134', 'vdb-138', 'vdb-151', 'vdb-156', 'vdbh-7', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'bubble-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
   })
 })
 
@@ -243,10 +241,7 @@ describe('nebula puff volumes', () => {
     const random = seededRandom(7)
     const again = seededRandom(7)
     expect(Array.from({ length: 5 }, random)).toEqual(Array.from({ length: 5 }, again))
-    const first = generateNebulaPuffs(byId('monogem-ring'), sun)
-    const second = generateNebulaPuffs(byId('monogem-ring'), sun)
-    expect(second.centers).toEqual(first.centers)
-    expect(second.shapes).toEqual(first.shapes)
+    expect(nebulaPuffSource(byId('orion-nebula'), sun).cluster).toEqual(nebulaPuffSource(byId('orion-nebula'), sun).cluster)
   })
 
   it('links each supernova remnant to a neutron star or black hole in the compact-object overlay', () => {
@@ -288,14 +283,11 @@ describe('nebula puff volumes', () => {
     expect(label.x).toBeLessThan(sky.dot(lineOfSight))
   })
 
-  it('restores close detail after a distant view or Power Saving, and never draws puffs for simulated gas', () => {
-    const flame = byId('sh-2-277')
-    // A nebula without simulated gas of its own, put beside the Flame.
-    const puffs = { ...byId('abell-36'), id: 'puffs-only', x_pc: flame.x_pc, y_pc: flame.y_pc, z_pc: flame.z_pc }
-    const layer = createNebulaLayer([flame, puffs], sun, 'real')
-    const total = puffs.nebula!.puff_count
+  it('restores close detail after a distant view or Power Saving', () => {
+    const center = new Vector3(400, 0, 0)
+    const total = 512
+    const layer = createPuffLayer([puffBall(total, center)], 'real')
     const camera = new PerspectiveCamera(44, 1, 0.01, 1000)
-    const center = galacticToWorld(flame)
     layer.setViewportHeight(360)
     const count = (distance: number) => {
       camera.position.copy(center).addScaledVector(center.clone().normalize(), -distance)
@@ -305,7 +297,7 @@ describe('nebula puff volumes', () => {
       return layer.instanceCount()
     }
     try {
-      layer.setVisible([true, true])
+      layer.setVisible([true])
       expect(count(16)).toBe(total)
       expect(count(400)).toBeLessThan(total)
       expect(count(16)).toBe(total)
@@ -313,8 +305,20 @@ describe('nebula puff volumes', () => {
       expect(count(16)).toBeLessThan(total)
       layer.setLevelOfDetail(1)
       expect(count(16)).toBe(total)
-      layer.setVisible([true, false])
+      layer.setVisible([false])
       expect(count(16)).toBe(0)
+    } finally {
+      layer.dispose()
+    }
+  })
+
+  it('never draws puffs for simulated gas in visible light', () => {
+    const layer = createNebulaLayer(nebulae, sun, 'real')
+    const camera = new PerspectiveCamera(44, 1, 0.01, 1000)
+    try {
+      layer.setVisible(nebulae.map(() => true))
+      layer.updateDetail(camera)
+      expect(layer.instanceCount()).toBe(0)
     } finally {
       layer.dispose()
     }
@@ -329,37 +333,6 @@ describe('nebula puff volumes', () => {
     expect(() => parseNebulaOverlayPayload(malformed, manifest)).toThrow(/Invalid nebula payload row: eagle-nebula/)
   })
 
-  it('draws remnant filaments as thin threads on the shell surface', () => {
-    const remnant = byId('monogem-ring')
-    const [depth, major, minor] = remnant.nebula!.shape.semi_axes_pc
-    const puffs = generateNebulaPuffs(remnant, sun)
-    const local = localOffsets(remnant, (near) => generateNebulaPuffs(near, sun))
-    const planetary = byId('sh-2-216')
-    const shell = generateNebulaPuffs(planetary, sun)
-    let oxygen = 0
-    for (let index = 0; index < puffs.count; index++) {
-      const [d, u, v] = local[index]!
-      expect(Math.hypot(d! / depth, u! / major, v! / minor)).toBeGreaterThan(0.9)
-      if (puffs.vividColors[index * 3 + 1]! > puffs.vividColors[index * 3]!) oxygen++
-    }
-    // A teal [O III] sheath accompanies the red hydrogen threads.
-    expect(oxygen / puffs.count).toBeGreaterThan(0.25)
-    expect(oxygen / puffs.count).toBeLessThan(0.4)
-    // Threads are much thinner than the soft puffs of a filled shell of the same puff budget.
-    expect(puffs.shapes[0]! / major).toBeLessThan(0.5 * shell.shapes[0]! / planetary.nebula!.shape.semi_axes_pc[1])
-  })
-
-  it('samples the planetary nebula as a hollow shell', () => {
-    const shell = byId('sh-2-216')
-    expect(shell.nebula!.shape.kind).toBe('shell')
-    const [depth, major, minor] = shell.nebula!.shape.semi_axes_pc
-    for (const [d, u, v] of localOffsets(shell, (near) => generateNebulaPuffs(near, sun))) {
-      const radius = Math.hypot(d! / depth, u! / major, v! / minor)
-      expect(radius).toBeGreaterThanOrEqual(0.8 - 1e-6)
-      expect(radius).toBeLessThanOrEqual(1 + 1e-6)
-    }
-  })
-
   it('checks the measured points of the Crab Nebula', () => {
     const withPoints = (change: (shape: Record<string, any>) => void) => {
       const payload = JSON.parse(payloadRaw)
@@ -372,7 +345,7 @@ describe('nebula puff volumes', () => {
   })
 
   it('packs drawn nebulae as level-of-detail prefixes with widened puffs', () => {
-    const sources = nebulae.filter(({ id }) => !hasNebulaVolume(id)).map((nebula) => generateNebulaPuffs(nebula, sun))
+    const sources = [puffBall(64).puffs, puffBall(100).puffs]
     const capacity = sources.reduce((sum, puffs) => sum + puffs.count, 0)
     const target = {
       centers: new Float32Array(capacity * 3),
@@ -426,19 +399,8 @@ describe('nebula puff volumes', () => {
     expect(byId('messier-78').nebula!.surface_brightness_estimated).toBe(true)
   })
 
-  it('generates any prefix of a nebula identically', () => {
-    for (const id of ['g1-9p0-3', 'monogem-ring', 'hoinga']) {
-      const full = generateNebulaPuffs(byId(id), sun)
-      const prefix = generateNebulaPuffs(byId(id), sun, 16)
-      expect(prefix.count, id).toBe(16)
-      expect(prefix.centers, id).toEqual(full.centers.subarray(0, 16 * 3))
-      expect(prefix.shapes, id).toEqual(full.shapes.subarray(0, 16 * 4))
-      expect(prefix.realColors, id).toEqual(full.realColors.subarray(0, 16 * 3))
-    }
-  })
-
   it('thins nebulae only while their widened puffs stay below the minimum kernel', () => {
-    const source = { ...puffSource(generateNebulaPuffs(byId('monogem-ring'), sun)), extent: { center: sun, semiAxes: [1.8, 1.5] as const } }
+    const source = puffBall(4096)
     // A few pixels across: the coarsest prefix; large on screen: every puff.
     expect(detailPuffCount(source, 0.05, 0.1)).toBe(16)
     expect(detailPuffCount(source, 0.05, 100)).toBe(source.count)

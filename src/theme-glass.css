@@ -298,9 +298,47 @@
 :root[data-theme="glass"] :is(.selected-object, .dock-card, .tip-tile, .tutorial-tile, .spaceship-hud, .saved-view-context-menu, .browser-data-dialog) { --panel-hover: #ffffff12; --panel-selected: #e7a05b24; }
 :root[data-theme="glass"] .saved-views-table th { background: #1e1f21ec; }
 :root[data-theme="glass"] .saved-views-table th:nth-child(even) { background: #26211ded; }
-/* The top lists' sticky titles likewise: list rows pass beneath them. */
-:root[data-theme="glass"] .top-list th { background: #0f1013; }
-:root[data-theme="glass"] .top-list-group .card-subgroup-heading { background-color: #0f1013; }
+/* The top lists' sticky titles frost the rows passing beneath them. Like the object card header's, each layer reaches past its title
+   and is clipped back to it, so the blur doesn't thin out at the edges or between columns. The columns carry their own layers, as
+   Safari would stretch one on the header row over the whole table, and only blur: darkening would double where they
+   overlap, so the backgrounds do that. A heading's layer leaves out its lit left edge, but covers its hairlines so no row shows
+   through them unblurred, and redraws them on top. */
+:root[data-theme="glass"] .top-list thead { position: sticky; z-index: 1; top: 0; }
+:root[data-theme="glass"] .top-list-group .top-list thead { top: 36px; }
+:root[data-theme="glass"] .top-list th { position: relative; top: auto; z-index: auto; background: #0000004d; }
+:root[data-theme="glass"] :is(.top-list th, .top-list-group .card-subgroup-heading)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -24px;
+  clip-path: inset(24px);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+:root[data-theme="glass"] .top-list th:last-child::before { right: 0; clip-path: inset(24px 0 24px 24px); }
+:root[data-theme="glass"] .top-list-group .card-subgroup-heading::before { inset: -25px 0 -25px 1px; padding-block: 24px; clip-path: inset(24px 0); background: linear-gradient(#ffffff12 1px, #0000 1px calc(100% - 1px), #ffffff12 calc(100% - 1px)) content-box, #0000004d; }
+/* Chrome thins that blur where the scrolling area cuts it off, so a dark fade at either side hides the rows there, above them but
+   beneath the titles. The fades share one grid cell with the tables, which grows as wide as they are so the fades stay put sideways. */
+:root[data-theme="glass"] .top-lists-stage { display: grid; min-width: min-content; }
+:root[data-theme="glass"] .top-lists-stage > * { grid-area: 1 / 1; }
+:root[data-theme="glass"] .top-lists-stage::before,
+:root[data-theme="glass"] .top-lists-stage::after {
+  content: '';
+  grid-area: 1 / 1;
+  position: sticky;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  align-self: start;
+  width: 40px;
+  height: 29px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #060709 50%, #06070900);
+}
+:root[data-theme="glass"] .top-lists-stage::after { right: 0; left: auto; justify-self: end; background: linear-gradient(270deg, #060709 50%, #06070900); }
+:root[data-theme="glass"] .top-lists-stage:has(.top-list-group)::before,
+:root[data-theme="glass"] .top-lists-stage:has(.top-list-group)::after { height: 65px; }
 /* Row highlights reach 1px past their rows; translucent, neighbors would overlap, so each stops 1px inside its row's top. */
 :root[data-theme="glass"] .object-type-toggle::before,
 :root[data-theme="glass"] .is-comparing #object-specs .properties > div:has(> .comparison-value)::before,

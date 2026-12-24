@@ -13,9 +13,9 @@ import { ORION_ID, orionNotes, orionRoll } from './orion-nebula'
 import { nebulaObjects, objectLabels } from './nebula-objects'
 import { createCardVolume, HD, hasHdVolume, hasNebulaVolume, loadGas, nebulaFrame, VIEW_DISTANCE, volumeNote, type Gas, type VolumeMesh } from './nebula-volume'
 import { acquireVolumeNoise, CLUSTER_BANDS, FILAMENT_EXTENT, nebulaVolumeShader, puffInstances, type PuffInstances } from './nebula-layer'
-import { nebulaPuffSource, nebulaPuffVariant } from './nebula-map'
+import { nebulaPuffSource } from './nebula-map'
 import {
-  isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaReferenceInBand, remnantBandShape, WAVELENGTH_BANDS, wavelengthBand,
+  isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaReferenceInBand, wavelengthBand,
   wavelengthBandColor, type WavelengthBandId,
 } from './wavelength-vision'
 
@@ -162,7 +162,6 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   controls.rotateSpeed = 0.6
   type Layer = ReturnType<typeof layer>
   const layers: Layer[] = []
-  const bands = new Map<WavelengthBandId, { gas: Layer; gain: number }>()
   let volume: VolumeMesh | undefined
   let gas: Gas | undefined
   /** Nothing is drawn until the simulated gas has loaded. */
@@ -276,7 +275,6 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       mesh.material.dispose()
     }
     layers.length = 0
-    bands.clear()
     volume?.dispose()
     volume = undefined
     gas?.dispose()
@@ -285,33 +283,15 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   }
 
   function buildLayers(radius: number) {
-    if (gas) {
-      volume = createCardVolume(current, natural)
-      volume.setGas(gas)
-      scene.add(volume.mesh)
-      const { cluster } = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
-      if (cluster) {
-        const stars = layer(cluster, radius, noise, -1)
-        layers.push(stars)
-        scene.add(stars.mesh)
-      }
-      return
-    }
+    volume = createCardVolume(current, natural)
+    volume.setGas(gas!)
+    scene.add(volume.mesh)
     // Work in local parsecs. Storing tiny nebulae at Galactic distances loses detail in float32.
-    const source = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
-    // Bands sharing a shape also share the GPU buffers and one draw in the composite.
-    const groups = new Map<string, Layer>()
-    for (const { id } of WAVELENGTH_BANDS) {
-      const exposure = source.exposure!(1, id)
-      if (!exposure || nebulaReferenceInBand(current, id)) continue
-      const variant = nebulaPuffVariant(current, id)
-      const puffs = source.instances(source.count, id)
-      const gas = groups.get(variant) ?? layer(natural.value ? { ...puffs, vividColors: puffs.realColors } : puffs, radius, noise, 0)
-      groups.set(variant, gas)
-      bands.set(id, { gas, gain: exposure ** 0.25 })
-    }
-    layers.push(...groups.values())
-    for (const { mesh } of layers) scene.add(mesh)
+    const { cluster } = nebulaPuffSource({ ...current, x_pc: 0, y_pc: 0, z_pc: 0 }, new Vector3(-1, 0, 0))
+    if (!cluster) return
+    const stars = layer(cluster, radius, noise, -1)
+    layers.push(stars)
+    scene.add(stars.mesh)
   }
 
   function pressHd(pressed: boolean): void {
@@ -385,61 +365,20 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
 
   function selectNebula(view: View) {
     const composite = view === 'composite'
-    if (volume || pending) {
-      const exposure = composite ? 1 : nebulaPuffSource(current, new Vector3()).exposure!(1, view)
-      let note = composite ? '' : current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)
-      if (natural.value) note = note?.replace('light and colors follow', 'light follows')
-      // Without a note that says why a band is dark, the gas still shows its shape there.
-      const reference = !composite && note === undefined && (!exposure || nebulaReferenceInBand(current, view))
-      volume?.setBand(view, false)
-      volume?.setExposure(reference ? exposure || 1 : exposure)
-      for (const { mesh, hot, cool } of layers) {
-        mesh.visible = composite || CLUSTER_BANDS.includes(view)
-        if (composite) hot.setHex(CLUSTER_COLOR)
-        else wavelengthBandColor(view, 0, hot, false)
-        cool.copy(hot.multiplyScalar(composite ? 1.5 : 4))
-      }
-      return note ?? (reference ? REFERENCE_NOTE : 'Modeled emission in false color.')
+    const exposure = composite ? 1 : nebulaPuffSource(current, new Vector3()).exposure!(1, view)
+    let note = composite ? '' : current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)
+    if (natural.value) note = note?.replace('light and colors follow', 'light follows')
+    // Without a note that says why a band is dark, the gas still shows its shape there.
+    const reference = !composite && note === undefined && (!exposure || nebulaReferenceInBand(current, view))
+    volume?.setBand(view, false)
+    volume?.setExposure(reference ? exposure || 1 : exposure)
+    for (const { mesh, hot, cool } of layers) {
+      mesh.visible = composite || CLUSTER_BANDS.includes(view)
+      if (composite) hot.setHex(CLUSTER_COLOR)
+      else wavelengthBandColor(view, 0, hot, false)
+      cool.copy(hot.multiplyScalar(composite ? 1.5 : 4))
     }
-    for (const { mesh, hot, cool, visible } of layers) {
-      mesh.visible = false
-      hot.set(0)
-      cool.set(0)
-      visible.value = 0
-    }
-    for (const [id, { gas, gain }] of bands) {
-      if (!composite && id !== view) continue
-      gas.mesh.visible = true
-      const strength = gain * (composite ? 2.1 : 7)
-      if (id === 'visible') gas.visible.value = composite ? strength * 0.65 : strength
-      else {
-        // Emphasize shorter wavelengths in the bright interior and longer ones at the rim.
-        const short = id === 'gamma' || id === 'x-ray' || id === 'ultraviolet'
-        // The card compares bands, so it keeps each band's own colors.
-        gas.hot.add(wavelengthBandColor(id, 0, new Color(), false).multiplyScalar(strength * (composite && !short ? 0.08 : 1)))
-        gas.cool.add(wavelengthBandColor(id, 1, new Color(), false).multiplyScalar(strength * (composite && short ? 0.12 : 1)))
-      }
-    }
-    if (composite) {
-      // Separate blue and gold in the overlapping bands before the highlights roll off.
-      for (const { hot, cool } of layers) {
-        hot.r *= 0.36
-        hot.g *= 2.8
-        hot.b *= 1.4
-        cool.g *= 0.7
-      }
-    }
-    const reference = !composite && !bands.has(view)
-    if (reference) {
-      const { gas } = bands.get('visible')!
-      gas.mesh.visible = true
-      gas.hot.setRGB(0.8, 0.8, 0.8)
-      gas.cool.setRGB(0.6, 0.6, 0.6)
-    }
-    if (composite) return ''
-    if (reference) return REFERENCE_NOTE
-    return remnantBandShape(current.id, view)?.drawnAs
-      ?? (view === 'visible' ? 'Visible light with enhanced brightness.' : 'Modeled emission in false color.')
+    return note ?? (reference ? REFERENCE_NOTE : 'Modeled emission in false color.')
   }
 
   function select(view: View) {

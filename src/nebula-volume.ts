@@ -151,6 +151,9 @@ const frames: Record<string, readonly [number, number, number]> = {
   '3c-58': [5.3, 0.4, 0],
   'rcw-86': [24, 2, -1],
   'rx-j1713-3946': [34, 0, 0],
+  hoinga: [145, 20, 4],
+  'monogem-ring': [790, -140, 60],
+  'g1-9p0-3': [1.1, -0.12, -0.03],
   'pa-30': [1.65, 0, 0],
   'v838-monocerotis-light-echo': [1.08, 0.1, 0],
   'wr-104-pinwheel': [0.006, 0, 0],
@@ -708,6 +711,7 @@ const remnantMaps: Record<string, readonly [WavelengthBandId, string]> = {
   'sn-1006': ['x-ray', 'the eROSITA X-ray map'], 'puppis-a': ['x-ray', 'the eROSITA X-ray map'],
   'vela-supernova-remnant': ['x-ray', 'the eROSITA X-ray map'],
   'rcw-86': ['x-ray', 'the eROSITA X-ray map'], 'rx-j1713-3946': ['x-ray', 'the eROSITA X-ray map'],
+  hoinga: ['x-ray', 'the eROSITA X-ray map'], 'monogem-ring': ['x-ray', 'the eROSITA X-ray map'], 'g1-9p0-3': ['x-ray', 'a Chandra image'],
   w44: ['radio', 'the THOR radio map at 1.4 GHz'], w50: ['radio', 'the LOFAR radio map at 144 MHz'], '3c-58': ['radio', 'the LOFAR radio map at 144 MHz'],
 }
 
@@ -721,6 +725,9 @@ const crabNotes: Partial<Record<WavelengthBandId, string>> = {
   radio: 'Fast electrons spiraling in magnetic fields. Estimated from the visible nebula.',
 }
 
+/** Real filaments give their gas these colors in visible light. */
+const redAndTeal = ['vela-supernova-remnant', 'monogem-ring']
+
 function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
   if (star.id === CRAB_ID) return crabNotes[band]
   const [mapped, map] = remnantMaps[star.id] ?? []
@@ -730,10 +737,11 @@ function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
   if (star.id === 'pa-30' && band === 'visible') return 'Simulated threads of glowing sulfur that point straight at the star. Their broad light follows a Gemini image.'
   if (star.id === 'pa-30' && band === 'near-infrared') return 'Glowing sulfur. Estimated from the visible threads.'
   if (star.id === 'pa-30' && band === 'radio') return 'No radio waves are known from this remnant.'
+  if (star.id === 'monogem-ring' && band === 'radio') return 'This old remnant gives off almost no radio waves.'
   if (star.id === 'pa-30' && band === 'x-ray') return 'Hot gas around the star. How it spreads is estimated.'
   if (band === 'far-infrared' && dustLikeLight.includes(star.id)) return 'Glowing dust. Estimated from the gas.'
-  if (star.id === 'vela-supernova-remnant' && band === 'visible') return `Simulated gas in the red and teal of the real filaments. Its broad pattern follows ${map}, not visible light.`
-  if (star.id === 'vela-supernova-remnant' && band === mapped) return `Hot gas behind the blast wave. The broad pattern follows ${map}.`
+  if (redAndTeal.includes(star.id) && band === 'visible') return `Simulated gas in the red and teal of the real filaments. Its broad pattern follows ${map}, not visible light.`
+  if ((redAndTeal.includes(star.id) || star.id === 'hoinga') && band === mapped) return `Hot gas behind the blast wave. The broad pattern follows ${map}.`
   if (map && band === 'visible') return `Simulated ${pulsarWind ? 'filaments' : 'gas'} in false color, as hardly any of it shines in visible light. Its broad pattern follows ${map}.`
   if (band === mapped) return `${band === 'radio' ? 'Fast electrons spiraling in magnetic fields.' : 'Hot gas and fast electrons behind the blast wave.'} The broad pattern follows ${map}.`
   if (pulsarWind && band !== 'far-infrared') return 'Fast electrons that the pulsar blows out. Estimated from the radio map.'
@@ -747,7 +755,7 @@ const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID, 'cats-paw-nebula',
 /** Too small or too bright for either map, or lost before brighter clouds; their dust follows their light. */
 const dustLikeLight = ['southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
   'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
-  'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
+  'rcw-86', 'rx-j1713-3946', 'hoinga', 'monogem-ring', 'g1-9p0-3', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
   'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-25', 'vdb-151', 'vdbh-7']
 
