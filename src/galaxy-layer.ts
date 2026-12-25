@@ -1,14 +1,14 @@
 import { Color, Frustum, Group, Matrix4, PerspectiveCamera, Sphere, Vector3, type Camera, type ColorRepresentation, type Mesh, type Points } from 'three'
 import { galacticToWorld, type StarColorMode } from './astronomy'
 import { ICRS_TO_GALACTIC_ROWS, type GalaxyDetails, type Star } from './catalog-model'
-import { createPuffLayer, gaussian, seededRandom, type NebulaLayer, type PuffInstances, type PuffSource } from './nebula-layer'
+import { seededRandom } from './math'
+import { createPuffLayer, gaussian, type NebulaLayer, type PuffInstances, type PuffSource } from './nebula-layer'
 import { andromedaAppearance, M31_ARM, M31_OUTER, M31_PITCH, M31_RING } from './andromeda'
 import { nearbyAppearance, nearbyStructures } from './nearby-galaxies'
 import { dwarfAppearance, dwarfStars } from './dwarf-galaxies'
 import { createGalaxyGlows } from './galaxy-glow'
-import { createCloseDiskPass, createGalaxyDisk, type DiskAppearance, type OffscreenGalaxy } from './galaxy-disk'
+import { createCloseDiskPass, createGalaxyDisk, GALACTIC_CENTER, type DiskAppearance, type OffscreenGalaxy } from './galaxy-disk'
 import { lmcAppearance, LMC4, N11, N44, N159, TARANTULA } from './large-magellanic-cloud'
-import { GALACTIC_CENTER } from './milky-way-arms'
 import { distanceFade, resolvedShare } from './milky-way-layer'
 import { NGC346, SMC_REGIONS, smcAppearance, smcDepth } from './small-magellanic-cloud'
 import { M33_ARM, M33_NAMED, M33_PITCH, M33_REGIONS, NGC604, triangulumAppearance } from './triangulum'
@@ -675,6 +675,12 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
   const eachLayer = (action: (layer: GalaxyComponent) => void) => all.forEach(({ layers }) => layers.forEach(action))
   const cameraPosition = new Vector3()
   const frustum = new Frustum(), viewProjection = new Matrix4()
+  // Around the whole model. Its glow and clouds are skipped while it is out of view, but only once they were drawn, so that
+  // their programs are ready when it comes into view.
+  const homeBounds = new Sphere(GALACTIC_CENTER, 30_000)
+  glow.mesh.geometry.boundingSphere = homeBounds
+  glow.mesh.frustumCulled = true
+  let homeInView = true, homeDrawn = false
   let shownOpacity = 0, homeWidth = 0, resolvedOpacity = 0, viewportHeight = 1, pixelRatio = 1, marked = 0, modelPx = MODEL_PX, updates = 0
   const refresh = () => {
     close.invalidate()
@@ -718,11 +724,14 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
   return {
     group,
     renderOffscreen(renderer, camera) {
-      glow.renderOffscreen(renderer, camera)
+      const { frame } = renderer.info.render
+      if (homeInView || !homeDrawn) glow.renderOffscreen(renderer, camera)
+      homeDrawn ||= renderer.info.render.frame !== frame
       close.render(renderer, camera)
     },
     invalidate() {
       glow.invalidate()
+      homeDrawn = false
       close.invalidate()
       // A lost context takes the maps with it, and their decoded images are gone.
       for (const { disk } of others) disk.map?.release()
@@ -759,6 +768,7 @@ export function createGalaxyLayer(mode: StarColorMode, galaxies: readonly Star[]
       cameraPosition.setFromMatrixPosition(camera.matrixWorld)
       const pixelsPerRadian = camera.projectionMatrix.elements[5]! * viewportHeight / 2
       frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth)
+      homeInView = frustum.intersectsSphere(homeBounds)
       let widest: (typeof others)[number] | undefined
       for (const other of others) {
         const distance = other.center.distanceTo(cameraPosition)

@@ -2,7 +2,7 @@ import { Camera, Check, Play, Square, createElement, type IconNode } from 'lucid
 import type { Star } from './catalog-model'
 import { significant } from './format'
 import { clamp, reducedMotion, svgNode } from './glossary-widget'
-import { seededRandom } from './nebula-layer'
+import { seededRandom } from './math'
 import { cepheidDistance, cepheidPower, coinDistanceKm, distanceAgainst, distanceOf, FAR_JUMP, isGiantProblem, jumpOf, landmarkFor, metersOnMoon, parallaxSubject, photoMonths, placingSteps, PROXIMA, SIRIUS, TELESCOPES, telescopeError, widthInOrbits, type Landmark, type ParallaxStar, type TelescopeId } from './parallax-model'
 import { createParallaxSky, masText, ruler } from './parallax-sky'
 import { loadStarDetails } from './selected-star-details'

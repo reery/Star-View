@@ -1,6 +1,5 @@
 import { temperatureToColor } from './astronomy'
-import { clamp } from './math'
-import { seededRandom } from './nebula-layer'
+import { clamp, seededRandom } from './math'
 
 /** The glow's reach in star radii. */
 const GLOW_RADIUS = 2

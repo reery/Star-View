@@ -1,8 +1,9 @@
-import { Color, Group, Vector3, type Camera } from 'three'
+import { Color, Frustum, Group, Matrix4, Sphere, Vector3, type Camera } from 'three'
 import type { StarColorMode } from './astronomy'
 import { clusterExtentPc, type Star, type StarClusterDetails, type StarClusterObjectType } from './catalog-model'
 import { distanceFade } from './milky-way-layer'
-import { createPuffLayer, seededRandom, type NebulaLayer, type PuffInstances, type PuffSource } from './nebula-layer'
+import { seededRandom } from './math'
+import { createPuffLayer, type NebulaLayer, type PuffInstances, type PuffSource } from './nebula-layer'
 import { clusterBandWeight, RED_SUPERGIANT_CLUSTER_AGE_MYR, type WavelengthBandId } from './wavelength-vision'
 
 // A cluster's faint members, which no catalog holds, drawn as one soft glow: a Plummer sphere whose scale is the
@@ -73,24 +74,14 @@ function truncatedProfile(slope: number, scale: number, limit: number): { radii:
   return { radii, cumulative }
 }
 
-/** Radius on the sky within which half of a spherical profile's mass appears. */
-function projectedHalfRadius({ radii, cumulative }: ReturnType<typeof truncatedProfile>): number {
-  const total = cumulative[PROFILE_STEPS]!
-  const projected = (sky: number) => {
-    let sum = 0
-    for (let index = 1; index <= PROFILE_STEPS; index++) {
-      const radius = (radii[index - 1]! + radii[index]!) / 2
-      sum += (cumulative[index]! - cumulative[index - 1]!) * (radius <= sky ? 1 : 1 - Math.sqrt(1 - (sky / radius) ** 2))
-    }
-    return sum
+/** Whether less than half of a spherical profile's mass appears within a radius on the sky. */
+function holdsLessThanHalf({ radii, cumulative }: ReturnType<typeof truncatedProfile>, sky: number): boolean {
+  let sum = 0
+  for (let index = 1; index <= PROFILE_STEPS; index++) {
+    const radius = (radii[index - 1]! + radii[index]!) / 2
+    sum += (cumulative[index]! - cumulative[index - 1]!) * (radius <= sky ? 1 : 1 - Math.sqrt(1 - (sky / radius) ** 2))
   }
-  let [low, high] = [0, radii[PROFILE_STEPS]!]
-  for (let step = 0; step < 40; step++) {
-    const middle = (low + high) / 2
-    if (projected(middle) < total / 2) low = middle
-    else high = middle
-  }
-  return (low + high) / 2
+  return sum < cumulative[PROFILE_STEPS]! / 2
 }
 
 /**
@@ -105,7 +96,7 @@ export function globularRadius(core: number, halfLight: number, limit: number): 
   let [low, high] = [1.0001, 60]
   for (let step = 0; step < 40; step++) {
     const middle = (low + high) / 2
-    if (projectedHalfRadius(truncatedProfile(middle, scaleFor(middle), limit)) > halfLight) low = middle
+    if (holdsLessThanHalf(truncatedProfile(middle, scaleFor(middle), limit), halfLight)) low = middle
     else high = middle
   }
   const { radii, cumulative } = truncatedProfile((low + high) / 2, scaleFor((low + high) / 2), limit)
@@ -236,24 +227,28 @@ export function createStarClusterLayer(clusters: readonly Star[], mode: StarColo
       }
       layers.push(createPuffLayer([starSource], mode, { maxScreenFraction: CLUSTER_STAR_MAX_SCREEN_FRACTION }))
     }
-    for (const layer of layers) group.add(layer.mesh)
+    for (const layer of layers) {
+      // The puffs are placed on the GPU, so their quad alone has no useful bounds.
+      layer.mesh.geometry.boundingSphere = new Sphere(new Vector3(), 3 * clusterExtentPc(cluster))
+      layer.mesh.frustumCulled = true
+      group.add(layer.mesh)
+    }
     const fade = glowOnly.has(star.id) ? null : GLOW_FADE_RADII.map((radii) => radii * cluster.half_member_radius_pc) as [number, number]
-    return { layers, source, fade, starsRange: dense ? clusterExtentPc(cluster) + CLUSTER_STARS_RANGE_PC : 0, starsShown: false }
+    return { layers, source, fade, starsRange: dense ? clusterExtentPc(cluster) + CLUSTER_STARS_RANGE_PC : 0, starsShown: false, glowShown: false }
   })
   const visibility = glows.map(() => false)
-  const cameraPosition = new Vector3()
+  const cameraPosition = new Vector3(), frustum = new Frustum(), viewProjection = new Matrix4(), bounds = new Sphere()
   const eachLayer = (action: (layer: NebulaLayer) => void) => glows.forEach(({ layers }) => layers.forEach(action))
   return {
     group,
     setVisible(visible) {
       glows.forEach((glow, index) => {
         visibility[index] = visible[index] === true
-        glow.layers[0]!.setVisible([visibility[index]])
-        // A hidden cluster hides its giants at once; update() shows them again within range.
-        if (!visibility[index] && glow.starsShown) {
-          glow.layers[1]!.setVisible([false])
-          glow.starsShown = false
-        }
+        // A hidden cluster hides at once; update() shows its glow while it has any light, and its giants within range.
+        if (visibility[index]) return
+        if (glow.glowShown) glow.layers[0]!.setVisible([false])
+        if (glow.starsShown) glow.layers[1]!.setVisible([false])
+        glow.glowShown = glow.starsShown = false
       })
     },
     setColorMode(next) {
@@ -267,21 +262,28 @@ export function createStarClusterLayer(clusters: readonly Star[], mode: StarColo
     },
     update(camera, centers, opacity) {
       cameraPosition.setFromMatrixPosition(camera.matrixWorld)
+      frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth)
       glows.forEach((glow, index) => {
         const { layers, source, fade, starsRange } = glow
         const center = centers[index]!
         source.extent!.center.copy(center)
         const distance = cameraPosition.distanceTo(center)
+        const shown = fade ? opacity * distanceFade(distance, fade) : opacity
+        const lit = visibility[index] === true && shown > 0
+        const inView = lit && frustum.intersectsSphere(bounds.set(center, layers[0]!.mesh.geometry.boundingSphere!.radius))
+        // Its puffs are made once it first comes into view, and kept.
+        const glowShown = lit && (inView || glow.glowShown)
+        if (glowShown !== glow.glowShown) layers[0]!.setVisible([glowShown])
+        glow.glowShown = glowShown
         // The giants' layer is drawn only within the range where they can show.
-        const starsShown = visibility[index] === true && distance < starsRange
+        const starsShown = glowShown && distance < starsRange
         if (layers[1] && starsShown !== glow.starsShown) layers[1].setVisible([starsShown])
         glow.starsShown = starsShown
-        const shown = fade ? opacity * distanceFade(distance, fade) : opacity
         for (const layer of layers) {
           // Puffs are stored relative to the center, which moves with the members.
           layer.mesh.position.copy(center)
           layer.setOpacity(shown)
-          if (visibility[index]) layer.updateDetail(camera)
+          if (inView) layer.updateDetail(camera)
         }
       })
     },
