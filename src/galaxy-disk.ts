@@ -1,8 +1,12 @@
 import { BackSide, ClampToEdgeWrapping, LinearFilter, LinearMipmapLinearFilter, Texture, BoxGeometry, Color, HalfFloatType, Matrix3, Matrix4, Mesh, NoBlending, PlaneGeometry, RedFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type Camera, type Object3D, type WebGLRenderer } from 'three'
 import type { StarColorMode } from './astronomy'
+import { galactocentricToWorld } from './milky-way-arms'
 import { acquireVolumeNoise, MOST_PIXELS, nebulaVolumeNoise, noiseTexture } from './nebula-layer'
 import type { GalaxyComponent } from './galaxy-layer'
 import { GALAXY_BANDS, wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
+
+// The Galactic Center in world pc, where the Milky Way model is centered.
+export const GALACTIC_CENTER = new Vector3(...galactocentricToWorld(0, 0, 0))
 
 export type DiskProfiles = Record<WavelengthBandId, {
   central: number; disk: number; young: number; knots: number; field: number

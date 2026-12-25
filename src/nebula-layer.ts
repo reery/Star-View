@@ -7,6 +7,7 @@ import {
 import type { StarColorMode } from './astronomy'
 // Types only: the nebulae's own code loads with them, while galaxies and clusters need this layer from the start.
 import type { createGasKeeper, createMapVolume, VolumeMesh } from './nebula-volume'
+import { seededRandom } from './math'
 import { wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 
 // Each puff is one camera-facing quad: all nebulae share a single instanced draw call.
@@ -15,17 +16,10 @@ const NEBULA_MAX_SCREEN_FRACTION = 0.2
 // Compensate their larger area so smoothing alone does not add light.
 export const PUFF_OVERLAP = 36
 const MIN_PUFF_PIXELS = 1.5
-
-export function seededRandom(seed: number): () => number {
-  let state = seed >>> 0
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0
-    let value = state
-    value = Math.imul(value ^ (value >>> 15), value | 1)
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296
-  }
-}
+/** GLSL: a puff's opacity toward its rim, by the squared distance from its center. */
+const puffFalloff = `
+      float puffFalloff(float r2) { return (0.82 * exp(-4.0 * r2) + 0.18 * exp(-1.4 * r2)) * (1.0 - smoothstep(0.55, 1.0, r2)); }
+`
 
 export function gaussian(random: () => number): number {
   return Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random())
@@ -650,6 +644,10 @@ export function createPuffLayer(
       varying vec3 vColor;
       varying float vAlpha;
       varying float vViewDepth;
+      #ifndef HALF_RESOLUTION_TARGET
+        uniform float gain;
+        ${puffFalloff}
+      #endif
       void main() {
         vec4 viewCenter = modelViewMatrix * vec4(puffCenter, 1.0);
         float depth = -viewCenter.z;
@@ -675,6 +673,12 @@ export function createPuffLayer(
         float brightness = smoothstep(0.02, 0.35, dot(vColor, vec3(0.2126, 0.7152, 0.0722)));
         vColor = mix(vColor, mix(bandLong, bandShort, brightness), bandMix);
         vUv = position.xy;
+        #ifndef HALF_RESOLUTION_TARGET
+          // Light below half a step of an 8-bit frame changes nothing. Leave out the rim that is that faint, at most 1.32 times the falloff.
+          float reach = 1.;
+          for (int i = 0; i < 15 && 1. - exp(-vAlpha * puffFalloff(reach - .0625) * 1.32 * gain) < .49 / 255.; i++) reach -= .0625;
+          vUv *= sqrt(reach);
+        #endif
         float seed = puffShape.w;
         #ifdef NEBULA_VOLUME
           int row = int(puffShape.w);
@@ -729,6 +733,7 @@ export function createPuffLayer(
       varying vec3 vColor;
       varying float vAlpha;
       varying float vViewDepth;
+      ${puffFalloff}
       void main() {
         float r2 = dot(vUv, vUv);
         if (r2 >= 1.0) discard;
@@ -754,7 +759,7 @@ export function createPuffLayer(
         #endif
         // A soft outer wing reveals faint gas like a stretched long exposure,
         // while the smooth cutoff avoids individual circular sprite outlines.
-        float falloff = (0.82 * exp(-4.0 * r2) + 0.18 * exp(-1.4 * r2)) * (1.0 - smoothstep(0.55, 1.0, r2));
+        float falloff = puffFalloff(r2);
         vec3 p = vNoisePosition;
         float broad = texture2D(noiseMap, p.xy * 0.55 + p.z * vec2(0.21, -0.17)).r;
         float detail = texture2D(noiseMap, p.yz + p.x * vec2(-0.31, 0.23)).r;

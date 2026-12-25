@@ -1,4 +1,4 @@
-import { BackSide, BoxGeometry, Color, Group, LinearFilter, Mesh, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Texture, Vector2, Vector3, type Camera, type WebGLRenderer } from 'three'
+import { BackSide, BoxGeometry, Color, Group, LinearFilter, Mesh, NoColorSpace, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Texture, Vector2, Vector3, type Camera, type ColorSpace, type WebGLRenderer } from 'three'
 import { galacticToWorld, LIGHT_YEARS_PER_PARSEC, type StarColorMode } from './astronomy'
 import type { GalaxyLayer } from './galaxy-layer'
 import type { Star } from './catalog-model'
@@ -9,7 +9,9 @@ import gammaPanoramaUrl from './assets/wavelength/gamma.avif'
 import xRayPanoramaUrl from './assets/wavelength/x-ray.avif'
 import farInfraredPanoramaUrl from './assets/wavelength/far-infrared.avif'
 import radioPanoramaUrl from './assets/wavelength/radio.avif'
+import type { CutPanorama, PanoramaToCut } from './panorama.worker'
 import { wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
+import { startWorker } from './worker-scripts'
 
 export interface MilkyWayLayer {
   /** The sky panorama near the Sun and, beyond, the model of the Galaxy and its neighbors. */
@@ -86,41 +88,62 @@ function supportsAvif(): Promise<boolean> {
   return image.decode().then(() => image.naturalWidth === 1, () => false)
 }
 
-async function loadPanorama(url: string): Promise<ImageBitmap> {
+/** An equirectangular sky texture that wraps in longitude. A worker decodes it, and the GPU takes a strip per frame. */
+async function loadPanorama(renderer: WebGLRenderer, url: string, colorSpace: ColorSpace = NoColorSpace): Promise<Texture<PanoramaSize>> {
   const response = await fetch(url)
   if (!response.ok) throw new Error(`Could not load the Milky Way panorama (${response.status}).`)
-  // Decode off the main thread, rather than synchronously during the WebGL upload.
-  // WebGL ignores UNPACK_FLIP_Y for bitmaps, so orient it here as Three.js would.
-  return createImageBitmap(await response.blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none' })
-}
-
-/** An equirectangular sky texture that wraps in longitude; the decoded image is closed once the GPU holds it. */
-function panoramaTexture(image: ImageBitmap): Texture<ImageBitmap> {
-  const texture = new Texture(image)
+  const picture = await response.blob()
+  const worker = startWorker('panorama')
+  const cut = await new Promise<CutPanorama>((resolve) => {
+    worker.onmessage = ({ data }: MessageEvent<CutPanorama>) => resolve(data)
+    worker.onerror = () => resolve({ error: 'The worker failed.' })
+    worker.postMessage({ picture, widest: renderer.capabilities.maxTextureSize } satisfies PanoramaToCut)
+  })
+  worker.terminate()
+  if ('error' in cut) throw new Error(`Could not decode the Milky Way panorama: ${cut.error}`)
+  const { width, height, strips } = cut
+  const texture = new Texture<PanoramaSize>({ width, height })
+  texture.colorSpace = colorSpace
   texture.flipY = false
   texture.wrapS = RepeatWrapping
   texture.generateMipmaps = false
   texture.minFilter = LinearFilter
   texture.magFilter = LinearFilter
-  texture.onUpdate = () => image.close()
+  // Only makes room for it on the GPU.
+  texture.source.dataReady = false
   texture.needsUpdate = true
+  const at = new Vector2()
+  try {
+    for (const image of strips) {
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+      if (renderer.getContext().isContextLost()) throw new Error('The graphics context was lost.')
+      if (at.y === 0) renderer.initTexture(texture)
+      const strip = new Texture(image)
+      strip.flipY = false
+      renderer.copyTextureToTexture(strip, texture, null, at)
+      at.y += image.height
+    }
+  } catch (error) {
+    texture.dispose()
+    throw error
+  } finally {
+    for (const image of strips) image.close()
+  }
   return texture
 }
 
+interface PanoramaSize { width: number; height: number }
+
 // `shown` lets a rebuilt viewer reuse the shared texture without fading in again.
-interface Panorama { texture: Texture<ImageBitmap>; width: number; height: number; shown: boolean }
+interface Panorama { texture: Texture<PanoramaSize>; shown: boolean }
 
 // The panorama is large: upload it once for the shared renderer, across viewer
-// rebuilds. Its ~50 MB decoded copy is closed once the GPU holds the texture.
+// rebuilds. Its ~50 MB decoded copy goes once the GPU holds the texture.
 let texturePromise: Promise<Panorama> | undefined
-function loadMilkyWayTexture(): Promise<Panorama> {
-  texturePromise ??= supportsAvif().then((avif) => avif
-    ? loadPanorama(milkyWayAvifUrl).catch(() => loadPanorama(milkyWayJpegUrl))
-    : loadPanorama(milkyWayJpegUrl)).then((image) => {
-    const texture = panoramaTexture(image)
-    texture.colorSpace = SRGBColorSpace
-    return { texture, width: image.width, height: image.height, shown: false }
-  })
+function loadMilkyWayTexture(renderer: WebGLRenderer): Promise<Panorama> {
+  const load = (url: string) => loadPanorama(renderer, url, SRGBColorSpace)
+  texturePromise ??= supportsAvif().then((avif) => avif ? load(milkyWayAvifUrl).catch(() => load(milkyWayJpegUrl)) : load(milkyWayJpegUrl))
+    .then((texture) => ({ texture, shown: false }))
   const pending = texturePromise
   pending.catch(() => {
     if (texturePromise === pending) texturePromise = undefined
@@ -135,14 +158,14 @@ const BAND_PANORAMAS: Partial<Record<WavelengthBandId, string>> = {
 }
 // The survey maps span their full range, unlike the dim photograph, so they need more gain.
 const BAND_PANORAMA_GAIN = 1.2
-const bandTextures = new Map<WavelengthBandId, Promise<Texture<ImageBitmap>>>()
-function loadBandTexture(band: WavelengthBandId): Promise<Texture<ImageBitmap>> | undefined {
+const bandTextures = new Map<WavelengthBandId, Promise<Texture>>()
+function loadBandTexture(renderer: WebGLRenderer, band: WavelengthBandId): Promise<Texture> | undefined {
   const url = BAND_PANORAMAS[band]
   if (!url) return undefined
   let pending = bandTextures.get(band)
   if (!pending) {
     // Survey intensities are data, not display colors, so they stay without a color space.
-    pending = loadPanorama(url).then(panoramaTexture)
+    pending = loadPanorama(renderer, url)
     bandTextures.set(band, pending)
     pending.catch(() => bandTextures.delete(band))
   }
@@ -153,7 +176,6 @@ function releaseBandTextures(contextLost = false): void {
   for (const pending of bandTextures.values()) {
     void pending.then((texture) => {
       if (!contextLost) texture.dispose()
-      texture.image.close()
     }, () => undefined)
   }
   bandTextures.clear()
@@ -165,7 +187,6 @@ function releaseMilkyWayTexture(contextLost = false): void {
   void pending?.then(({ texture }) => {
     // A lost context already freed the GPU copy; deleting it there only raises a WebGL error.
     if (!contextLost) texture.dispose()
-    texture.image.close()
   }, () => undefined)
 }
 
@@ -175,7 +196,7 @@ function releaseMilkyWayTexture(contextLost = false): void {
 // Galactic x, north is +world y, and increasing longitude points toward
 // -world z, matching galacticToWorld().
 export function createMilkyWayLayer(
-  mode: StarColorMode, maxTextureSize: number, reducedMotion: MediaQueryList,
+  mode: StarColorMode, renderer: WebGLRenderer, reducedMotion: MediaQueryList,
   onLoad: (ready: boolean | null) => void, onGalaxyLoad: () => void, galaxies: readonly Star[] = [],
 ): MilkyWayLayer {
   const uniforms = {
@@ -295,7 +316,7 @@ export function createMilkyWayLayer(
   }
 
   function loadBand(): void {
-    const pending = band === 'visible' ? undefined : loadBandTexture(band)
+    const pending = band === 'visible' ? undefined : loadBandTexture(renderer, band)
     bandRequested = pending
     uniforms.bandMap.value = null
     if (band === 'visible') releaseBandTextures()
@@ -322,7 +343,7 @@ export function createMilkyWayLayer(
     if (galaxy) galaxy.setOpacity(opacity, visible ? (1 - share) * exposure ** 0.25 : 0)
     else if (visible && (share > 0 || sunDistance > GALAXY_LOAD_PC || resolvable) && !galaxyRequested) {
       galaxyRequested = true
-      Promise.all([import('./galaxy-layer'), import('./milky-way')]).then(([{ createGalaxyLayer }, { createMilkyWay }]) => {
+      Promise.all([import('./galaxy-layer'), import('./milky-way').then(async (module) => { await module.prepareArmMap(); return module })]).then(([{ createGalaxyLayer }, { createMilkyWay }]) => {
         if (disposed) return
         galaxy = createGalaxyLayer(colorMode, galaxies, createMilkyWay(colorMode, galaxies), onGalaxyLoad)
         galaxy.setViewportHeight(viewportHeight, pixelRatio)
@@ -344,11 +365,11 @@ export function createMilkyWayLayer(
 
   function load(): void {
     if (uniforms.map.value) return
-    const pending = loadMilkyWayTexture()
+    const pending = loadMilkyWayTexture(renderer)
     if (pending === requested) return
     requested = pending
     pending.then((panorama) => {
-      const { texture, width, height } = panorama
+      const { texture } = panorama
       // Ignore a load that was released, superseded, or outlived this viewer.
       if (disposed || pending !== requested || pending !== texturePromise) return
       fading = !panorama.shown && !reducedMotion.matches
@@ -357,9 +378,7 @@ export function createMilkyWayLayer(
       panorama.shown = true
       uniforms.map.value = texture
       panoramaFailed = false
-      const textureWidth = Math.min(width, maxTextureSize)
-      const textureHeight = height * textureWidth / width
-      uniforms.texelSize.value.set(1 / textureWidth, 1 / textureHeight)
+      uniforms.texelSize.value.set(1 / texture.image.width, 1 / texture.image.height)
       updateMeshVisibility()
       onLoad(true)
     }, () => {

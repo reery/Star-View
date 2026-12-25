@@ -643,8 +643,9 @@ export function clusterHasCatalogMembers(cluster: Pick<Star, 'x_pc' | 'y_pc' | '
   const radius = cluster.cluster ? clusterExtentPc(cluster.cluster) : 0
   let count = 0
   for (const star of stars) {
-    if (!STELLAR_OBJECT_TYPES.some((type) => type === star.type)) continue
-    if (Math.hypot(star.x_pc - cluster.x_pc, star.y_pc - cluster.y_pc, star.z_pc - cluster.z_pc) <= radius && ++count >= CLUSTER_CATALOG_MEMBERS) return true
+    const x = star.x_pc - cluster.x_pc, y = star.y_pc - cluster.y_pc, z = star.z_pc - cluster.z_pc
+    if (x * x + y * y + z * z > radius * radius || !STELLAR_OBJECT_TYPES.some((type) => type === star.type)) continue
+    if (++count >= CLUSTER_CATALOG_MEMBERS) return true
   }
   return false
 }

@@ -414,6 +414,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const renderer = sharedRenderer ??= new WebGLRenderer({
     antialias: renderMultisampling(window.devicePixelRatio, false), alpha: true, powerPreference: 'low-power',
   })
+  // Reading each shader's log waits for the GPU, tens of milliseconds in all.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV
   gpuMemory ??= trackGpuMemory(renderer.getContext() as WebGL2RenderingContext)
   renderer.outputColorSpace = SRGBColorSpace
   renderer.setClearColor(0x000000, 0)
@@ -529,7 +531,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   // Depth precision follows the near plane, so reaching the Local Group costs nothing nearby.
   camera.far = maxOrbitDistancePc(Infinity, true) * 5
 
-  const milkyWay = createMilkyWayLayer(starColorMode, renderer.capabilities.maxTextureSize, reducedMotion, (ready) => {
+  const milkyWay = createMilkyWayLayer(starColorMode, renderer, reducedMotion, (ready) => {
     if (ready === null) delete container.dataset.milkyWayReady
     else container.dataset.milkyWayReady = ready ? 'true' : 'error'
     if (ready) requestRender()

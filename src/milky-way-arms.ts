@@ -1,5 +1,3 @@
-import { Vector3 } from 'three'
-
 // Reid et al. 2019 (ApJ 885, 131): R0 = 8.15 kpc and the Sun 5.5 pc above the plane.
 export const R0_PC = 8150
 export const SUN_HEIGHT_PC = 5.5
@@ -53,6 +51,3 @@ export function armRadius(arm: Arm, beta: number): number {
 export function galactocentricToWorld(radiusPc: number, beta: number, heightPc: number): [number, number, number] {
   return [R0_PC - radiusPc * Math.cos(beta * DEG), heightPc - SUN_HEIGHT_PC, -radiusPc * Math.sin(beta * DEG)]
 }
-
-// The Galactic Center in world pc, where the Milky Way model is centered.
-export const GALACTIC_CENTER = new Vector3(...galactocentricToWorld(0, 0, 0))

@@ -1,10 +1,8 @@
 import { DataTexture, FloatType, Vector3 } from 'three'
 import type { NebulaDetails, Star } from './catalog-model'
 import { galacticToWorld, type StarColorMode } from './astronomy'
-import {
-  createPuffLayer, GAS_DEPTH_SCALE, gaussian, nebulaBasis, OFFSCREEN_DEPTH_RANGE, seededRandom,
-  type NebulaLayer, type PuffInstances, type PuffSource,
-} from './nebula-layer'
+import { seededRandom } from './math'
+import { createPuffLayer, GAS_DEPTH_SCALE, gaussian, nebulaBasis, OFFSCREEN_DEPTH_RANGE, type NebulaLayer, type PuffInstances, type PuffSource } from './nebula-layer'
 import { decodeNebulaMask } from './nebula-overlay-model'
 import { clusterOffset, createGasKeeper, createMapVolume, hasCluster, hasNebulaVolume, nebulaFrame } from './nebula-volume'
 import { ORION_ID, orionClusterSampler } from './orion-nebula'
