@@ -28,6 +28,8 @@ interface VolumeFile {
   gas: { size: number; half: number; north: number; east: number; depth?: number; light: number; dust: number; steps?: number
     /** Place (north, longitude, depth) around which the cells are packed more tightly, and the radius where they widen. */
     focus?: [number, number, number, number]
+    /** The largest factor in the picture that turns its natural colors into invented ones. */
+    invented?: number
     /** First and last cells of the part that holds gas, along depth, north and west. Only these are kept in memory and looked through. */
     box: [Span, Span, Span]
   }
@@ -182,6 +184,15 @@ const frames: Record<string, readonly [number, number, number]> = {
   'owl-nebula': [1.8, 0, 0],
   'little-dumbbell-nebula': [1.85, 0, 0],
   'saturn-nebula': [0.46, 0, 0],
+  'pacman-nebula': [20, 3, 2],
+  'wizard-nebula': [17, 2, -3.5],
+  'monkey-head-nebula': [22, 3, -2],
+  'tadpole-nebula': [23.5, 2, -1],
+  'running-chicken-nebula': [38, -4, 6],
+  'seagull-nebula': [82, 14, -10],
+  'cocoon-nebula': [6.4, 0.8, 0.8],
+  'cave-nebula': [23.5, -5, 0],
+  'skull-nebula': [2.4, 0, 0.25],
   'ic-432': [7, -0.8, 1.6],
   'ic-435': [5, -0.3, 0],
   'ic-426': [5.4, 0.3, 1.6],
@@ -241,12 +252,15 @@ export const VIEW_DISTANCE = 4.3
 
 // Clusters that lie beside the nebula's catalogued center: NGC 2244, HD 164492, NGC 6530, Trumpler 14 and 16, NGC 6618,
 // R136, the young stars in LDN 935, Cygnus OB2, NGC 2024, NGC 6611, Westerlund 2, W51 Main, the W40 cluster and the central cluster of W49A (offsets toward north and increasing longitude, arcmin).
+// The last eight: IC 1590, NGC 7380, the clusters of Sh 2-252, NGC 1893, Collinder 249, Canis Major R1, the cluster around BD+46 3474 and Cepheus OB3b.
 const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
   'rosette-nebula': [-2.9, -11.4], 'trifid-nebula': [2, -5.2], 'lagoon-nebula': [-6, 5], 'carina-nebula': [2, -5],
   'omega-nebula': [-0.5, 3.5], 'tarantula-nebula': [0.7, 0.8], 'north-america-nebula': [5, -35],
   'cygnus-x': [-12, 43], 'sh-2-277': [-8.3, -5.9], 'eagle-nebula': [1.6, -1.5],
   'rcw-49': [-0.2, -2.5], w51: [1.8, 11.4], 'sh-2-64': [-0.7, -1], w49a: [0.4, 0.05],
   'cone-nebula': [-2, 7], 'elephants-trunk-nebula': [0.5, -0.8], 'cats-paw-nebula': [-0.5, -2], 'lobster-nebula': [0, 0], 'ngc-3603-nebula': [-0.6, 1.5],
+  'pacman-nebula': [3.8, 3.3], 'wizard-nebula': [4.2, -3.5], 'monkey-head-nebula': [0, -4], 'tadpole-nebula': [3, -1.4], 'running-chicken-nebula': [-11, 15],
+  'seagull-nebula': [1.6, -46], 'cocoon-nebula': [1, 0.7], 'cave-nebula': [5, 0],
 }
 /** Passing or widely scattered stars light these, not a cluster of their own (what the card says about their X-rays); the Pleiades are in the catalog. */
 const clusterless: Record<string, string> = {
@@ -466,6 +480,27 @@ export async function loadGas(renderer: WebGLRenderer, id: string, level: Coarse
   }
 }
 
+/** What the photographs behind some nebulae show in which color (from their publishers' filter tags; the Soul's names only the lines). */
+const inventedColors: Record<string, string> = {
+  'rosette-nebula': 'hydrogen in red, oxygen in green and sulfur in blue',
+  'eagle-nebula': 'sulfur in red, hydrogen in green and oxygen in blue',
+  'soul-nebula': 'hydrogen, sulfur and oxygen in colors of the photographer’s choice',
+  'bubble-nebula': 'hydrogen in red, oxygen in yellow and sulfur in blue',
+  'sh-2-106': 'infrared light in red and cyan and hydrogen in blue',
+  'southern-crab-nebula': 'sulfur in red, nitrogen in orange, hydrogen in green and oxygen in blue',
+  'ant-nebula': 'sulfur in red, nitrogen in green, hydrogen in blue and oxygen in purple',
+  'twin-jet-nebula': 'neutral oxygen in red, nitrogen in green and ionized oxygen in blue',
+  'hourglass-nebula': 'nitrogen in red, hydrogen in green and oxygen in blue',
+  'calabash-nebula': 'infrared light in red and yellow and hydrogen in blue',
+}
+export const hasInventedColors = (id: string) => id in inventedColors
+export const inventedNote = (id: string) => `The colors of the photograph behind this model: ${inventedColors[id]}.`
+
+/** The small picture that turns a nebula's natural colors into the invented ones, line of sight by line of sight. */
+export async function loadInventedColors(id: string, signal: AbortSignal): Promise<Texture> {
+  return pictureTexture(LinearFilter, await createImageBitmap(await download(images[`${path(id)}.invented.webp`]!, signal), EXACT))
+}
+
 let farPictures: Promise<Blob[]> | undefined
 
 /** Coarse cells of all nebulae in one map, for the distant view. */
@@ -495,11 +530,15 @@ async function loadFarGas(renderer: WebGLRenderer, signal: AbortSignal) {
 
 /** The most memory for the detailed cells of all nebulae on the map. Looking around near the Sun must not load them twice. */
 const MOST_BYTES = TOUCH ? 64e6 : 320e6
-/** All cells load a little before one of half as many would cover 1.4 pixels and show. Touch devices wait until it covers 3.6, or the view from the Sun would not fit in their memory. */
-const LOAD_AT = TOUCH ? 0.39 : 1.25
+/** All cells load a little before one of half as many would cover 1.4 pixels and show. */
+const LOAD_AT = 1.25
+/** Touch devices first give them only to nebulae where it would cover 3.6, or the view from the Sun would not fit in their memory. The others share what is left. */
+const LOAD_FIRST_AT = TOUCH ? 0.39 : LOAD_AT
 /** Pixels across a cube from which a nebula gets cells of its own. Smaller ones show no detail worth a load; 52 are about 70 CSS pixels on a Retina screen. */
 const OWN_CELLS_FROM = 52
 const RETRY_MS = 3000
+/** Cells that a nebula has not needed for this long are given back. */
+const UNUSED_MS = 60_000
 /** New cells fade in over the old ones this long. */
 const FADE_MS = 700
 /** With the memory full, nebulae replace others only once the same ones have been on screen this long. Turning around would otherwise load them over and over. */
@@ -514,11 +553,14 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
   let distant: Awaited<ReturnType<typeof loadFarGas>> | undefined
   let distantRequested = false
   let loading: { volume: VolumeMesh; coarser: Coarser; events: AbortController } | undefined
-  const held = new Map<VolumeMesh, { gas: Gas; coarser: Coarser; bytes: number }>()
+  const held = new Map<VolumeMesh, { gas: Gas; coarser: Coarser; bytes: number; unusedSince?: number }>()
   /** The volumes on screen, and since when they have been the same. */
   let shown: VolumeMesh[] = []
   let shownSince = 0
+  /** The cells that the last update asked for. */
+  let needed: ReadonlyMap<VolumeMesh, Coarser> = new Map()
   let settling: ReturnType<typeof setTimeout> | undefined
+  let releasing: ReturnType<typeof setTimeout> | undefined
   let complete = false
   let hd = false
   /** Their finer cells could not be loaded. */
@@ -540,11 +582,34 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
     })
   }
 
-  function release(volume: VolumeMesh): void {
-    if (held.get(volume)!.coarser === HD) endHdTrial()
-    held.get(volume)!.gas.dispose()
+  function release(volume: VolumeMesh, fades = false): void {
+    const { gas, coarser } = held.get(volume)!
+    if (coarser === HD) endHdTrial()
     held.delete(volume)
-    volume.setGas(distant?.of(volume.id) ?? null)
+    volume.setGas(distant?.of(volume.id) ?? null, fades ? () => gas.dispose() : undefined)
+    if (!fades) gas.dispose()
+  }
+
+  const unused = ({ unusedSince = Infinity }: { unusedSince?: number }) => performance.now() - unusedSince >= UNUSED_MS
+
+  /** Notes which nebulae hold more cells than they need, and later gives those back. The map may stand still by then. */
+  function noteUnused(wanted: ReadonlyMap<VolumeMesh, Coarser>): void {
+    let any = false
+    for (const [volume, entry] of held) {
+      if ((wanted.get(volume) ?? Infinity) <= entry.coarser) entry.unusedSince = undefined
+      else {
+        entry.unusedSince ??= performance.now()
+        any = true
+      }
+    }
+    if (!any || releasing) return
+    releasing = setTimeout(() => {
+      releasing = undefined
+      for (const [volume, entry] of [...held]) if (unused(entry) && !needed.has(volume)) release(volume, shown.includes(volume))
+      // Those that still need some cells load fewer with the next frame.
+      loaded()
+      noteUnused(needed)
+    }, UNUSED_MS)
   }
 
   const hdActive = () => loading?.coarser === HD || [...held.values()].some(({ coarser }) => coarser === HD)
@@ -552,6 +617,8 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
   function clear(): void {
     if (hdActive()) endHdTrial()
     clearTimeout(settling)
+    clearTimeout(releasing)
+    releasing = undefined
     events.abort()
     loading?.events.abort()
     loading = undefined
@@ -582,7 +649,10 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
         shownSince = performance.now()
       }
       complete = !seen.length
-      if (complete) return
+      if (complete) {
+        noteUnused(needed = new Map())
+        return
+      }
       // Nebulae of about the same size must not keep taking the memory from each other.
       const weight = ({ volume, pixels }: { volume: VolumeMesh; pixels: number }) => volume.id === selected ? Infinity : pixels * (held.has(volume) ? 1.3 : 1)
       const wanted = new Map<VolumeMesh, Coarser>()
@@ -602,22 +672,30 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
           continue
         }
         if (pixels < OWN_CELLS_FROM && volume.id !== selected) continue
-        const enough = Math.SQRT2 * pixels * LOAD_AT
-        const coarser = ([1, 2] as const).find((level) => (level === 2 || (!saving && enough > volume.cells)) && gasBytes(volume.id, level) <= left)
+        const coarser = ([1, 2] as const).find((level) => (level === 2 || (!saving && Math.SQRT2 * pixels * LOAD_FIRST_AT > volume.cells)) && gasBytes(volume.id, level) <= left)
         if (!coarser) continue
         left -= gasBytes(volume.id, coarser)
         wanted.set(volume, coarser)
       }
+      if (!saving) for (const { volume, pixels } of order) {
+        if (wanted.get(volume) !== 2 || Math.SQRT2 * pixels * LOAD_AT <= volume.cells) continue
+        const more = gasBytes(volume.id, 1) - gasBytes(volume.id, 2)
+        if (more > left) continue
+        left -= more
+        wanted.set(volume, 1)
+      }
+      noteUnused(needed = wanted)
       const next = [...wanted].find(([volume, coarser]) => {
-        const has = held.get(volume)?.coarser
-        return has === undefined || has > coarser || (has === HD && coarser !== HD)
+        const entry = held.get(volume), has = entry?.coarser
+        return has === undefined || has > coarser || (has === HD && coarser !== HD) || (has < coarser && unused(entry!))
       })
       const fading = seen.some(({ volume }) => volume.fading() > 0)
       if (fading) loaded()
       complete = !!distant && !next && !fading
       // Whoever selects a nebula waits for it, so it comes before the distant view and stops the load of any other.
       const urgent = next?.[0].id === selected
-      if (urgent ? loading?.volume === next![0] : loading || distantRequested) return
+      const makingRoom = !!loading && (held.get(loading.volume)?.coarser ?? 2) < loading.coarser
+      if (urgent ? loading?.volume === next![0] || makingRoom : loading || distantRequested) return
       if (!distant && !urgent) {
         const { signal } = events
         distantRequested = true
@@ -631,24 +709,32 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
         return
       }
       if (!next) return
-      const [volume] = next
+      let [volume] = next
       // Half the cells are a sixth of the bytes, so the selected nebula shows with them first.
       // The finer ones come after all the usual cells.
       const usual = next[1] === HD && held.get(volume)?.coarser !== 1 ? 1 : next[1]
-      const coarser = urgent && !held.has(volume) ? 2 : usual
-      const bytes = coarser === HD ? 0 : gasBytes(volume.id, coarser)
-      const total = [...held.values()].reduce((sum, { bytes }) => sum + bytes, bytes)
+      let coarser = urgent && !held.has(volume) ? 2 : usual
+      let bytes = coarser === HD ? 0 : gasBytes(volume.id, coarser)
+      const heldBytes = () => [...held.values()].reduce((sum, { bytes }) => sum + bytes, 0)
       const wait = shownSince + SETTLE_MS - performance.now()
-      if (!urgent && wait > 0 && (coarser === HD || total > MOST_BYTES)) {
+      if (!urgent && wait > 0 && (coarser === HD || heldBytes() + bytes > MOST_BYTES)) {
         clearTimeout(settling)
         settling = setTimeout(loaded, wait)
         return
       }
       // Make room before loading: first what is out of sight or small, then what has more cells than it needs.
-      const spare = [...held].filter(([other]) => !wanted.has(other)).concat([...held].filter(([other, { coarser }]) => coarser < (wanted.get(other) ?? 0)))
-      for (const [other] of spare) {
-        if ([...held.values()].reduce((sum, { bytes }) => sum + bytes, bytes) <= MOST_BYTES) break
+      for (const [other] of [...held].filter(([other]) => !wanted.has(other))) {
+        if (heldBytes() + bytes <= MOST_BYTES) break
         release(other)
+      }
+      if (heldBytes() + bytes > MOST_BYTES) {
+        // It is on screen, so half its cells replace all of them first. Without any it would turn blurry.
+        const spare = [...held].find(([other, { coarser }]) => other !== volume && coarser === 1 && wanted.get(other) === 2)
+        if (spare) {
+          volume = spare[0]
+          coarser = 2
+          bytes = gasBytes(volume.id, 2)
+        }
       }
       loading?.events.abort()
       loading = { volume, coarser, events: new AbortController() }
@@ -756,7 +842,7 @@ const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID, 'cats-paw-nebula',
 const dustLikeLight = ['southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
   'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
   'rcw-86', 'rx-j1713-3946', 'hoinga', 'monogem-ring', 'g1-9p0-3', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
-  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
+  'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-25', 'vdb-151', 'vdbh-7']
 
 /** Their images only set the broad light, not the colors. */
@@ -787,7 +873,7 @@ export function volumeNote(star: Star, band: WavelengthBandId): string | undefin
   if (star.id === 'vdb-38' && band === 'visible') return 'Simulated hydrogen and blue dust whose broad light and colors follow real images. Threads and depth are illustrative.'
   if (star.id === 'vdb-38' && band === 'radio') return notes.radio
   if (star.id === 'vdb-38' && band === 'x-ray') return 'HD 34989 lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.'
-  if (ownColors.includes(star.id) && band === 'visible') return `Simulated ${star.type === 'reflection_nebula' ? 'dust' : 'gas'} whose broad light follows real images. Colors, threads and depth are illustrative.`
+  if ((ownColors.includes(star.id) || hasInventedColors(star.id)) && band === 'visible') return `Simulated ${star.type === 'reflection_nebula' ? 'dust' : 'gas'} whose broad light follows real images. Colors, threads and depth are illustrative.`
   if (band === 'visible') return `Simulated ${star.type === 'reflection_nebula' ? 'dust' : 'gas'} whose broad light and colors follow real images. Threads and depth are illustrative.`
   if (band === 'radio' && nebulaReferenceInBand(star, band)) return 'Reference shape only. No emission is modeled in this band.'
   if (star.type === 'reflection_nebula' && (band === 'radio' || band === 'x-ray')) return `This cool dust only reflects starlight. It hardly shines in ${band === 'radio' ? 'radio waves' : 'X-rays'}.`
@@ -863,6 +949,10 @@ const marchShader = `
       uniform bool lit, dusty, natural;
       uniform vec3 naturalColors[3];
       uniform vec3 gasShort, gasLong, warmColor, coreColor;
+      #ifdef CARD
+        uniform sampler2D inventedMap;
+        uniform float invented; // its largest factor, or 0 for natural colors
+      #endif
       varying vec3 eye, ray, viewAxis;
       #ifdef FOCUS
         uniform vec4 focus; // place in the box and radius
@@ -936,6 +1026,12 @@ const marchShader = `
             #ifdef FOCUS
               cell.rgb *= size / even;
             #endif
+            #ifdef CARD
+              if (invented > 0.) {
+                vec3 factor = textureLod(inventedMap, clamp(.5 + .5 * vec2(p.z, -p.y), 0., 1.), 0.).rgb;
+                cell.rgb *= invented * factor * factor;
+              }
+            #endif
             if (lit) light.rgb += through * cell.rgb;
             if (dusty) {
               float steer = textureLod(warmMap, warmArea.xy + clamp(.5 + .5 * vec2(p.z, -p.y), 0., 1.) * warmArea.zw, 0.).r;
@@ -971,7 +1067,11 @@ const marchShader = `
         float brightest = max(light.r, max(light.g, light.b));
         float shown = exposure * alphaScale;
         vec3 seen = shown * photo * light.rgb;
-        if (natural) seen = naturally(seen);
+        #ifdef CARD
+          if (natural && invented == 0.) seen = naturally(seen);
+        #else
+          if (natural) seen = naturally(seen);
+        #endif
         return seen + shown * (mix(gasLong, gasShort, smoothstep(.1, 1.2, brightest)) * brightest + warmColor * light.a + coreColor * star);
       }
 `
@@ -1069,6 +1169,8 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
     gasStart: { value: new Vector3() }, gasScale: { value: new Vector3() }, gasBox: { value: new Vector4(gas.north * arcmin, -gas.east * arcmin, half, gas.size / 2) },
   }
   const gasPeak = { value: new Vector2(gas.light, gas.dust) }
+  const inventedMap = { value: null as Texture | null }
+  const invented = { value: 0 }
   const bounds = (file: VolumeFile['gas']) => gasBounds(file, packed, (place) => 1 + widening * (depth + half * place))
   const { boxLow, boxHigh } = bounds(gas)
   const mostSteps = hasHdVolume(star.id) ? gasFile(star.id, true).steps : gas.steps
@@ -1100,7 +1202,7 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
   }
   const mesh = new Mesh(new BoxGeometry(extent, extent, extent), new ShaderMaterial({
     uniforms: {
-      ...extra, ...colors, ...cells, naturalColors: { value: naturalColors(star) }, exposure, absorption, steps, core: { value: core }, widening: { value: widening },
+      ...extra, ...colors, ...cells, ...(card && { inventedMap, invented }), naturalColors: { value: naturalColors(star) }, exposure, absorption, steps, core: { value: core }, widening: { value: widening },
       gasDepth: { value: depth }, gasPeak, ...packed, boxLow, boxHigh,
     },
     defines: { ...marchDefines(1, !!packed, mostSteps), FINEST: '1.', ...(card && { CARD: '' }) },
@@ -1176,6 +1278,11 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
     setExposure(value: number) {
       brightness = value * gain
       exposure.value = brightness * fade
+    },
+    /** Shows visible light in the invented colors of this picture (card only), or in natural ones without it. */
+    setInvented(picture: Texture | null) {
+      inventedMap.value = picture
+      invented.value = picture ? gas.invented! : 0
     },
     /** `telescope` colors a band as its telescope's images do; the default follows the app's setting. */
     setBand(view: WavelengthBandId | 'composite', telescope?: boolean) {

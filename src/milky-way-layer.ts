@@ -298,6 +298,7 @@ export function createMilkyWayLayer(
     const pending = band === 'visible' ? undefined : loadBandTexture(band)
     bandRequested = pending
     uniforms.bandMap.value = null
+    if (band === 'visible') releaseBandTextures()
     updateMeshVisibility()
     pending?.then((texture) => {
       if (disposed || pending !== bandRequested) return

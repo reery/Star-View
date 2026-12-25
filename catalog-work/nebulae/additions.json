@@ -1,14 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewed": "2026-12-12",
-  "policy": "Batches 1-3 of the 2000-ly nebula census. Reflection nebulae, H II regions and planetary nebulae at least 5 arcmin across whose adopted distance minus its error is within 613.2 pc (2000 ly). Distances prefer the SIMBAD-adopted parallax of the illuminating or central star; cluster parallaxes or VLBA parallaxes replace stars whose own parallax is unreliable or embedded. Positions and identifiers come from SIMBAD (CfA mirror, retrieved 2026-11-03). Sizes come from Sharpless (1959) for H II regions, Lynds (1965) for NGC/IC nebulae, twice the van den Bergh (1966) maximum radius otherwise, the SIMBAD-adopted angular diameter or HASH radius for planetary nebulae, and ESO/Uppsala or van den Bergh & Herbst (1975) south of the Lynds limit. Batch 4 adds the supernova remnants within 2000 ly whose distances are established: the Vela Supernova Remnant, the Monogem Ring and Hoinga. Their shells are modeled from published centers, sizes and distances, because the H-alpha map cannot trace them. Batch 5 adds the Crab Nebula beyond the cutoff as a showcase, at the VLBI parallax distance of its pulsar, with its filaments from the published 3D map of Martin, Milisavljevic & Drissen (2021). Batch 6 (2026-11-15) adds the remnants of the supernovae with recorded dates beyond the 2000-ly cutoff, for the light-front topics: RCW 86 (SN 185, probable), RX J1713.7-3946 (SN 393, probable), SN 1006, Pa 30 (SN 1181), Tycho’s and Kepler’s remnants, Cassiopeia A (date from its expansion; no certain sighting) and SN 1987A in the Large Magellanic Cloud. 3C 58 and G11.2-0.3 are left out: 3C 58 is too old for SN 1181, and the SN 386 match of G11.2-0.3 is doubtful. The shells are modeled from published centers, sizes and distances. Batch 7 (2026-11-16) adds Barnard’s Loop (Sh 2-276) at 440 pc, the distance of the Orion molecular clouds (Wilson et al. 2005), chosen over the closer published estimates of about 160–170 pc. Batch 8 (2026-11-17) adds the nine most important far nebulae beyond the cutoff: the Lagoon, Trifid, Eagle, Omega, Rosette, Carina, North America and Pelican, Veil (Cygnus Loop) and Tarantula nebulae, at Gaia or eclipsing-binary distances, kept out of the surface-brightness zero points. The Eagle's sky shape is traced from the ESO wide-field image eso0926a, and its Pillars of Creation are 3D columns measured on Hubble's heic1501a and ordered in depth after McLeod et al. (2015). Batch 9 (2026-11-18) adds seven landmark remnants beyond the cutoff: Simeis 147 and the Jellyfish Nebula (IC 443) at the distances of their runaway companion stars, Puppis A at its revised H I distance, W44, G1.9+0.3 (the youngest known remnant in the Milky Way), the Manatee Nebula (W50) around SS 433, and the pulsar wind nebula 3C 58, added for itself rather than as the remnant of SN 1181. Simeis 147 and the Jellyfish take where their filaments lie from the H-alpha map; the others are modeled from published centers, sizes and distances. All are kept out of the surface-brightness zero points. Batch 10 (2026-11-18) adds seven landmark H II regions and star-forming complexes beyond the cutoff: W49A and W51 at the VLBA parallaxes of their masers, Cygnus X at the common maser distance of its star-forming regions, RCW 49 and the Heart Nebula at the Gaia distances of their clusters Westerlund 2 and IC 1805, the Soul Nebula at the Gaia distance of IC 1848, and Sh 2-106 at the Gaia distance of its young cluster. Cygnus X, RCW 49 and the Heart and Soul take their sky shape from the H-alpha map. Dust hides W49A and W51 in visible light; they are marked obscured, so their faint hand estimates are not replaced by foreground H-alpha. All are kept out of the surface-brightness zero points. Batch 11 adds compact planetary nebulae, reflection nebulae, light echoes and ionized wind bubbles beyond the census cuts. Positions are from SIMBAD via the CfA mirror (2026-12-12) or the named host. Axes and sky angles are approximate for illustrative models, estimated from the linked images where dimensions are unpublished. The sizes refer to the modeled region. Stellar ejecta are grouped by how they shine. These estimates are excluded from the calibration. Batch 12 (2026-12-24) adds ten famous nebulae beyond the census cuts: the Cone, Elephant’s Trunk, Bubble, Cat’s Paw, Lobster and NGC 3603 nebulae, and the Southern Ring, Owl, Little Dumbbell and Saturn nebulae. Distances are Gaia distances of their clusters, bias-corrected Gaia DR4 parallaxes of their stars, and for the Little Dumbbell, whose parallax is unreliable, the gravity distance of its central star. All are kept out of the surface-brightness zero points.",
+  "policy": "Batches 1-3 of the 2000-ly nebula census. Reflection nebulae, H II regions and planetary nebulae at least 5 arcmin across whose adopted distance minus its error is within 613.2 pc (2000 ly). Distances prefer the SIMBAD-adopted parallax of the illuminating or central star; cluster parallaxes or VLBA parallaxes replace stars whose own parallax is unreliable or embedded. Positions and identifiers come from SIMBAD (CfA mirror, retrieved 2026-11-03). Sizes come from Sharpless (1959) for H II regions, Lynds (1965) for NGC/IC nebulae, twice the van den Bergh (1966) maximum radius otherwise, the SIMBAD-adopted angular diameter or HASH radius for planetary nebulae, and ESO/Uppsala or van den Bergh & Herbst (1975) south of the Lynds limit. Batch 4 adds the supernova remnants within 2000 ly whose distances are established: the Vela Supernova Remnant, the Monogem Ring and Hoinga. Their shells are modeled from published centers, sizes and distances, because the H-alpha map cannot trace them. Batch 5 adds the Crab Nebula beyond the cutoff as a showcase, at the VLBI parallax distance of its pulsar, with its filaments from the published 3D map of Martin, Milisavljevic & Drissen (2021). Batch 6 (2026-11-15) adds the remnants of the supernovae with recorded dates beyond the 2000-ly cutoff, for the light-front topics: RCW 86 (SN 185, probable), RX J1713.7-3946 (SN 393, probable), SN 1006, Pa 30 (SN 1181), Tycho’s and Kepler’s remnants, Cassiopeia A (date from its expansion; no certain sighting) and SN 1987A in the Large Magellanic Cloud. 3C 58 and G11.2-0.3 are left out: 3C 58 is too old for SN 1181, and the SN 386 match of G11.2-0.3 is doubtful. The shells are modeled from published centers, sizes and distances. Batch 7 (2026-11-16) adds Barnard’s Loop (Sh 2-276) at 440 pc, the distance of the Orion molecular clouds (Wilson et al. 2005), chosen over the closer published estimates of about 160–170 pc. Batch 8 (2026-11-17) adds the nine most important far nebulae beyond the cutoff: the Lagoon, Trifid, Eagle, Omega, Rosette, Carina, North America and Pelican, Veil (Cygnus Loop) and Tarantula nebulae, at Gaia or eclipsing-binary distances, kept out of the surface-brightness zero points. The Eagle's sky shape is traced from the ESO wide-field image eso0926a, and its Pillars of Creation are 3D columns measured on Hubble's heic1501a and ordered in depth after McLeod et al. (2015). Batch 9 (2026-11-18) adds seven landmark remnants beyond the cutoff: Simeis 147 and the Jellyfish Nebula (IC 443) at the distances of their runaway companion stars, Puppis A at its revised H I distance, W44, G1.9+0.3 (the youngest known remnant in the Milky Way), the Manatee Nebula (W50) around SS 433, and the pulsar wind nebula 3C 58, added for itself rather than as the remnant of SN 1181. Simeis 147 and the Jellyfish take where their filaments lie from the H-alpha map; the others are modeled from published centers, sizes and distances. All are kept out of the surface-brightness zero points. Batch 10 (2026-11-18) adds seven landmark H II regions and star-forming complexes beyond the cutoff: W49A and W51 at the VLBA parallaxes of their masers, Cygnus X at the common maser distance of its star-forming regions, RCW 49 and the Heart Nebula at the Gaia distances of their clusters Westerlund 2 and IC 1805, the Soul Nebula at the Gaia distance of IC 1848, and Sh 2-106 at the Gaia distance of its young cluster. Cygnus X, RCW 49 and the Heart and Soul take their sky shape from the H-alpha map. Dust hides W49A and W51 in visible light; they are marked obscured, so their faint hand estimates are not replaced by foreground H-alpha. All are kept out of the surface-brightness zero points. Batch 11 adds compact planetary nebulae, reflection nebulae, light echoes and ionized wind bubbles beyond the census cuts. Positions are from SIMBAD via the CfA mirror (2026-12-12) or the named host. Axes and sky angles are approximate for illustrative models, estimated from the linked images where dimensions are unpublished. The sizes refer to the modeled region. Stellar ejecta are grouped by how they shine. These estimates are excluded from the calibration. Batch 12 (2026-12-24) adds ten famous nebulae beyond the census cuts: the Cone, Elephant’s Trunk, Bubble, Cat’s Paw, Lobster and NGC 3603 nebulae, and the Southern Ring, Owl, Little Dumbbell and Saturn nebulae. Distances are Gaia distances of their clusters, bias-corrected Gaia DR4 parallaxes of their stars, and for the Little Dumbbell, whose parallax is unreliable, the gravity distance of its central star. All are kept out of the surface-brightness zero points. Batch 13 adds nine famous nebulae beyond the census limits as the user asked, among them the Skull Nebula (NGC 246), which is smaller than 5 arcmin.",
   "deferred": {
     "ngc-1788": "Lynds (1965) lists 2 x 2 arcmin, below the 5-arcmin census limit.",
-    "ngc-246": "3.7 arcmin SIMBAD-adopted diameter, below the 5-arcmin census limit.",
     "m43": "Inside the 65 x 60 arcmin footprint already drawn for the Orion Nebula.",
     "vdb-5-vdb-34-vdb-36-vdb-99-vdb-104": "Reflection light of nebulae already drawn: IC 59/IC 63 around gamma Cas, IC 405, the Witch Head around Rigel, Sh 2-1 and Sh 2-9.",
     "vdb-88-vdb-95-vdb-154": "Parallax errors comparable to the parallax (Hipparcos or Gaia); the nebulae cannot be placed.",
-    "vdb-93": "Gaia EDR3 puts HD 53367 at 129 pc, but it is a member of CMa R1 at about 1 kpc; the parallax is not adopted.",
+    "vdb-93": "Gaia EDR3 puts HD 53367 at 129 pc, but it is a member of CMa R1 at about 1 kpc; the parallax is not adopted. Drawn in batch 13 as the head of the Seagull Nebula, at the distance of its young group.",
     "vdb-48": "716 +/- 112 pc from a poor parallax of HD 37370; inside 2000 ly only at the 1-sigma edge.",
     "abell-24-aro-121": "Central-star parallaxes place them at about 720 and 940 pc.",
     "fp-j1824-0319": "Possible planetary nebula only, like FP J1912-0331.",
@@ -1389,7 +1388,7 @@
       },
       "notes": "The H II region around the young cluster NGC 6611 in Serpens, home of the Pillars of Creation: columns of cold gas and dust that the cluster’s ultraviolet light is slowly eroding.",
       "source_label": "ESO eso0926a; ESA/Hubble heic1501a; Karim et al. (2025); McLeod et al. (2015)", "source_url": "https://www.eso.org/public/images/eso0926a/",
-      "model_note": "Sky shape and relative brightness traced from the ESO wide-field image eso0926a (CC BY 4.0) on a 96 x 96 grid across 28 arcminutes, the brightest part of the Sharpless (1959) extent. The 3D layout follows the model of Karim et al. (2025): NGC 6611 has blown a single cavity about as deep along the line of sight as it is wide, so the glowing gas fills a volume as deep as it is wide; the dark lanes, mostly the Northern Cloud, lie in front of it; and the Pillars of Creation and the Spire belong to the natal cloud around the cluster. The pillars, measured on the 2015 Hubble image heic1501a, rise from a broad, unlit dust base that narrows into the dusty ridge traced from eso0926a (registered on the pillars and two cluster stars, 3.3 arcminutes from its published centre); the Spire is measured on eso0926a. The pillars' order and tilt along the line of sight follow McLeod et al. (2015): Pillar 3 nearest, then Pillar 2, both in front of the cluster, and Pillar 1 with its lower part in front of the cluster and its upper part behind it. Exact depths are illustrative. The skin of the pillars and the Spire glows where it faces the cluster; dust fills them. The Spire's thinner dust is drawn reddish and rises out of the glow from its base. Up close, the gas is simulated: turbulent gas around the cavity, lit by HD 168076, the brightest star of NGC 6611. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector and B.A. Wolpa (NRAO/AUI/NSF, NOIRLab/NSF/AURA; noao-04086, CC BY 4.0), whose green hydrogen light is shown in gold; its warm dust follows WISE 12 μm maps. The pillars, the ridge below them and the Spire are eroded columns of dust placed where the photograph shows them, in the same order along the line of sight. The roughness of their surfaces, all exact depths, the other hollows, threads and clumps and the young stars are illustrative."
+      "model_note": "Sky shape and relative brightness traced from the ESO wide-field image eso0926a (CC BY 4.0) on a 96 x 96 grid across 28 arcminutes, the brightest part of the Sharpless (1959) extent. The 3D layout follows the model of Karim et al. (2025): NGC 6611 has blown a single cavity about as deep along the line of sight as it is wide, so the glowing gas fills a volume as deep as it is wide; the dark lanes, mostly the Northern Cloud, lie in front of it; and the Pillars of Creation and the Spire belong to the natal cloud around the cluster. The pillars, measured on the 2015 Hubble image heic1501a, rise from a broad, unlit dust base that narrows into the dusty ridge traced from eso0926a (registered on the pillars and two cluster stars, 3.3 arcminutes from its published centre); the Spire is measured on eso0926a. The pillars' order and tilt along the line of sight follow McLeod et al. (2015): Pillar 3 nearest, then Pillar 2, both in front of the cluster, and Pillar 1 with its lower part in front of the cluster and its upper part behind it. Exact depths are illustrative. The skin of the pillars and the Spire glows where it faces the cluster; dust fills them. The Spire's thinner dust is drawn reddish and rises out of the glow from its base. Up close, the gas is simulated: turbulent gas around the cavity, lit by HD 168076, the brightest star of NGC 6611. Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by T.A. Rector and B.A. Wolpa (NRAO/AUI/NSF, NOIRLab/NSF/AURA; noao-04086, CC BY 4.0); its warm dust follows WISE 12 μm maps. The pillars, the ridge below them and the Spire are eroded columns of dust placed where the photograph shows them, in the same order along the line of sight. The roughness of their surfaces, all exact depths, the other hollows, threads and clumps and the young stars are illustrative."
     },
     {
       "id": "omega-nebula", "name": "Omega Nebula", "type": "hii_region",
@@ -1415,7 +1414,7 @@
       "shape": "shell", "mask": {"box_arcmin": 125}, "palette": "ionized_gas",
       "notes": "A round H II region in Monoceros whose central cluster NGC 2244 has blown a hole in its middle, so the glowing gas forms a ring like a rose.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 125-arcmin field; the listed extent is the Sharpless (1959) diameter. Up close, the gas is simulated: turbulent gas in the measured shell from 7 to 19 pc (Celnik 1985; Planck Collaboration 2016, A&A 586, A137), lit by the central stars. Its broad light and colors as seen from the Sun follow a photograph by the Dark Energy Camera (noirlab2424a; CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector, D. de Martin and M. Zamani, CC BY 4.0), and its warm dust WISE 12 μm maps. All threads, clumps, dust lanes and the shape of the opening toward the Sun and the young stars are illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 125-arcmin field; the listed extent is the Sharpless (1959) diameter. Up close, the gas is simulated: turbulent gas in the measured shell from 7 to 19 pc (Celnik 1985; Planck Collaboration 2016, A&A 586, A137), lit by the central stars. Its broad light as seen from the Sun follows a photograph by the Dark Energy Camera, whose invented colors for single lines of light are turned into the natural red of hydrogen and faint blue-green of oxygen (noirlab2424a; CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector, D. de Martin and M. Zamani, CC BY 4.0), and its warm dust WISE 12 μm maps. All threads, clumps, dust lanes and the shape of the opening toward the Sun and the young stars are illustrative."
     },
     {
       "id": "carina-nebula", "name": "Carina Nebula", "type": "hii_region",
@@ -1699,7 +1698,7 @@
       "shape": "ellipsoid", "mask": {"box_arcmin": 150, "depth_fraction": 0.5, "exclude": [[38.175, 61.45, 75]]}, "palette": "ionized_gas",
       "notes": "The eastern half of the Heart and Soul in Cassiopeia. Its massive stars have carved cavities into the gas, and successive generations of younger stars line their edges.",
       "source_label": "Finkbeiner (2003), full-sky H-alpha map", "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
-      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 150-arcmin field, with the Heart Nebula left out; the listed extent is the Sharpless (1959) diameter. Up close, the gas is simulated: two bubbles side by side, the western one of two merged hollows, lit by HD 18326 and by the stars of IC 1848, in a flattened cloud, as the little neutral gas around them suggests (Deharveng et al. 2012, A&A 546, A74). Its broad light and colors as seen from the Sun follow a photograph by castro.pic (Wikimedia Commons, CC BY 2.0), and its warm dust WISE 12 μm maps. All threads, clumps, dust lanes and openings, the depth and the young stars are illustrative."
+      "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map at 6 arcmin resolution within a 150-arcmin field, with the Heart Nebula left out; the listed extent is the Sharpless (1959) diameter. Up close, the gas is simulated: two bubbles side by side, the western one of two merged hollows, lit by HD 18326 and by the stars of IC 1848, in a flattened cloud, as the little neutral gas around them suggests (Deharveng et al. 2012, A&A 546, A74). Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by castro.pic (Wikimedia Commons, CC BY 2.0), and its warm dust WISE 12 μm maps. All threads, clumps, dust lanes and openings, the depth and the young stars are illustrative."
     },
     {
       "id": "sh-2-106", "name": "Sh 2-106", "type": "hii_region",
@@ -1712,7 +1711,7 @@
       "shape": "ellipsoid", "palette": "ionized_gas", "brightness": 0.75,
       "notes": "A bipolar nebula in Cygnus, shaped like a snow angel by the hot gas that a young massive star blows out from its poles, while a dusty disk pinches its waist.",
       "source_label": "Sharpless (1959), Catalogue of H II Regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
-      "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere from afar. Up close, the gas is simulated: two lobes that S106 IR blows into its cloud, the southern one toward us (Solf & Carsenty 1982), pinched by a dusty waist. Its broad light and colors as seen from the Sun follow a photograph by NASA & ESA (CC BY 4.0), which shows hydrogen in blue, continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust Herschel 70 μm images. The tilt, all depths, threads, clumps and dust lanes and the young stars are illustrative."
+      "model_note": "Sky extent from the Sharpless (1959) diameter, drawn as a filled sphere from afar. Up close, the gas is simulated: two lobes that S106 IR blows into its cloud, the southern one toward us (Solf & Carsenty 1982), pinched by a dusty waist. Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by NASA & ESA (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS), and its warm dust Herschel 70 μm images. The tilt, all depths, threads, clumps and dust lanes and the young stars are illustrative."
     },
     {
       "id": "ring-nebula",
@@ -1767,7 +1766,7 @@
       "notes": "The two bright inner lobes span about 46″. The distant knots extend beyond this model.",
       "source_label": "ESA/Hubble, heic1518a",
       "source_url": "https://esahubble.org/images/heic1518a/",
-      "model_note": "The two bright inner lobes span about 46″. The distant knots extend beyond this model. Depth, texture and brightness are illustrative. Up close, the gas is simulated: closed lobes inside longer open ones, whose southern half leans toward us by 18 degrees (Corradi et al. 2011). Its broad light and colors as seen from the Sun follow a photograph by Bruce Balick, Vincent Icke, Garrelt Mellema and NASA/ESA (CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative."
+      "model_note": "The two bright inner lobes span about 46″. The distant knots extend beyond this model. Depth, texture and brightness are illustrative. Up close, the gas is simulated: closed lobes inside longer open ones, whose southern half leans toward us by 18 degrees (Corradi et al. 2011). Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by Bruce Balick, Vincent Icke, Garrelt Mellema and NASA/ESA (CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative."
     },
     {
       "id": "red-rectangle-nebula",
@@ -1911,7 +1910,7 @@
       "notes": "Rounded inner lobes and a fainter pair of long, narrow columns.",
       "source_label": "ESA/Hubble, heic0101a",
       "source_url": "https://esahubble.org/images/heic0101a/",
-      "model_note": "Rounded inner lobes and a fainter pair of long, narrow columns. Depth, texture and brightness are illustrative. Up close, the gas is simulated: three nested pairs of lobes on one axis whose southern half leans toward us, by 17 degrees here (Guerrero et al. 2004; Clyne et al. 2015). Its broad light and colors as seen from the Sun follow a photograph by NASA, ESA and the Hubble Heritage Team (STScI/AURA, CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative; the faint ellipse of gas around the waist is left out."
+      "model_note": "Rounded inner lobes and a fainter pair of long, narrow columns. Depth, texture and brightness are illustrative. Up close, the gas is simulated: three nested pairs of lobes on one axis whose southern half leans toward us, by 17 degrees here (Guerrero et al. 2004; Clyne et al. 2015). Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by NASA, ESA and the Hubble Heritage Team (STScI/AURA, CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative; the faint ellipse of gas around the waist is left out."
     },
     {
       "id": "crescent-nebula",
@@ -2024,7 +2023,7 @@
       "notes": "A narrow, asymmetric outflow from a pair of stars including a pulsating giant.",
       "source_label": "Calabash Nebula, optical extent",
       "source_url": "https://en.wikipedia.org/wiki/Calabash_Nebula",
-      "model_note": "A narrow, asymmetric outflow from a pair of stars including a pulsating giant. Depth, texture and brightness are illustrative. Up close, the gas and dust are simulated: a short closed lobe toward us and a longer one away from us, 36 degrees out of the plane of the sky (Kastner et al. 1992), inside the wider bubble of a shock. Its broad light and colors as seen from the Sun follow a photograph by ESA/Hubble & NASA, Judy Schmidt (CC BY 4.0). The thickness of the walls and all threads and clumps are illustrative."
+      "model_note": "A narrow, asymmetric outflow from a pair of stars including a pulsating giant. Depth, texture and brightness are illustrative. Up close, the gas and dust are simulated: a short closed lobe toward us and a longer one away from us, 36 degrees out of the plane of the sky (Kastner et al. 1992), inside the wider bubble of a shock. Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by ESA/Hubble & NASA, Judy Schmidt (CC BY 4.0). The thickness of the walls and all threads and clumps are illustrative."
     },
     {
       "id": "southern-crab-nebula",
@@ -2050,7 +2049,7 @@
       "notes": "Two nested hourglasses around a symbiotic binary. A pair of jets reaches farther out along the same axis.",
       "source_label": "Santander-García et al. (2008), Hen 2-104",
       "source_url": "https://arxiv.org/abs/0803.0448",
-      "model_note": "Two nested hourglasses around a symbiotic binary. Depth, texture and brightness are illustrative. Up close, the gas is simulated: two nested hourglasses with the shape and tilt that Santander-García et al. (2008) measured, their southeastern half toward us, and the jets on the same axis. Its broad light and colors as seen from the Sun follow a photograph by NASA, ESA and STScI (CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative."
+      "model_note": "Two nested hourglasses around a symbiotic binary. Depth, texture and brightness are illustrative. Up close, the gas is simulated: two nested hourglasses with the shape and tilt that Santander-García et al. (2008) measured, their southeastern half toward us, and the jets on the same axis. Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by NASA, ESA and STScI (CC BY 4.0). The dust, the thickness of the walls and all threads and clumps are illustrative."
     },
     {
       "id": "homunculus-nebula",
@@ -2116,7 +2115,7 @@
       "notes": "Two widening cups of gas meet at a bright, narrow ring.",
       "source_label": "ESA/Hubble, opo9607a",
       "source_url": "https://esahubble.org/images/opo9607a/",
-      "model_note": "Two widening cups of gas meet at a bright, narrow ring. Depth, texture and brightness are illustrative. Up close, the gas is simulated: two open cups with the length, widths and tilt that Clyne et al. (2014) measured, the southeastern one toward us, with rings etched into their walls. Its broad light and colors as seen from the Sun follow a photograph by Raghvendra Sahai and John Trauger (JPL), the WFPC2 science team and NASA/ESA (CC BY 4.0). The places of the rings, the dust and all threads are illustrative."
+      "model_note": "Two widening cups of gas meet at a bright, narrow ring. Depth, texture and brightness are illustrative. Up close, the gas is simulated: two open cups with the length, widths and tilt that Clyne et al. (2014) measured, the southeastern one toward us, with rings etched into their walls. Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by Raghvendra Sahai and John Trauger (JPL), the WFPC2 science team and NASA/ESA (CC BY 4.0). The places of the rings, the dust and all threads are illustrative."
     },
     {
       "id": "thors-helmet",
@@ -2434,7 +2433,7 @@
       "shape": "ellipsoid", "palette": "ionized_gas",
       "notes": "A bubble about 8 light-years across, blown by the fierce wind of the massive star BD+60 2522 inside a larger glowing cloud in Cassiopeia.",
       "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
-      "model_note": "Sky extent of the whole nebula from Lynds (1965), LBN 549; the bubble itself is about 3 arcmin wide. Up close, the gas is simulated: a thin round shell with its star off center, toward the side it moves to (Green et al. 2019), in front of a larger cloud. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector, H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+      "model_note": "Sky extent of the whole nebula from Lynds (1965), LBN 549; the bubble itself is about 3 arcmin wide. Up close, the gas is simulated: a thin round shell with its star off center, toward the side it moves to (Green et al. 2019), in front of a larger cloud. Its broad light as seen from the Sun follows a photograph in invented colors, turned into natural ones here, by T.A. Rector, H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
     },
     {
       "id": "cats-paw-nebula", "name": "Cat’s Paw Nebula", "type": "hii_region",
@@ -2526,6 +2525,123 @@
       "notes": "A small, bright planetary nebula in Aquarius. Thin handles of gas on both sides end in knots and make it look like Saturn with its rings seen from the edge.",
       "source_label": "ESO, eso1731a", "source_url": "https://www.eso.org/public/images/eso1731a/",
       "model_note": "Sky extent with the handles, estimated from the linked image. Up close, the gas is simulated: a bright inner shell inside a rounder one, with a handle and knots on either side (Walsh et al. 2018). Its broad light and colors as seen from the Sun follow a photograph by ESO/J. Walsh (CC BY 4.0). Its warm dust is estimated from the gas. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "pacman-nebula", "name": "Pacman Nebula", "type": "hii_region",
+      "designations": ["NGC 281", "Sh 2-184"],
+      "ra_deg": 13.104583, "dec_deg": 56.565, "position_source": "SIMBAD NGC 281",
+      "distance": {"pc": 2707, "error_pc": 17, "source": "Gaia DR3 median distance of 189 members of the cluster IC 1590, 2707 ± 17 pc (statistical); Hunt & Reffert 2023, A&A 673, A114"},
+      "angular_size_arcmin": [35, 30],
+      "illuminating_stars": "HD 5005, a tight group of O stars at the heart of the cluster IC 1590",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A round cloud of glowing gas in Cassiopeia with a dark wedge of dust for a mouth. The young star cluster IC 1590 lights it from inside.",
+      "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+      "model_note": "Sky extent from Lynds (1965), LBN 616. Up close, the gas is simulated: a hollow around the star cluster in one side of a cloud, with the dark dust of the mouth in front of it. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage) and WIYN/AURA/NSF (CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "wizard-nebula", "name": "Wizard Nebula", "type": "hii_region",
+      "designations": ["Sh 2-142"],
+      "ra_deg": 341.883333, "dec_deg": 58.048333, "position_source": "SIMBAD Sh 2-142",
+      "distance": {"pc": 2657, "error_pc": 14, "source": "Gaia DR3 median distance of 148 members of the cluster NGC 7380, 2657 ± 14 pc (statistical); Hunt & Reffert 2023, A&A 673, A114"},
+      "angular_size_arcmin": [25, 20],
+      "illuminating_stars": "DH Cephei (HD 215835), a pair of O stars in the cluster NGC 7380",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "Glowing gas around the young star cluster NGC 7380 in Cepheus, whose ridges and dark dust draw a figure in a pointed hat.",
+      "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+      "model_note": "Sky extent of the bright part from Lynds (1965), LBN 511. Up close, the gas is simulated: a hollow open to one side, lit by DH Cephei, with ridges of cold dust along its bright wall. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "monkey-head-nebula", "name": "Monkey Head Nebula", "type": "hii_region",
+      "designations": ["NGC 2174", "NGC 2175", "Sh 2-252"],
+      "ra_deg": 92.425, "dec_deg": 20.5, "position_source": "SIMBAD NGC 2174",
+      "distance": {"pc": 1769, "error_pc": 19, "source": "Gaia DR3 median distance of 32 members of the cluster NGC 2175, 1769 ± 19 pc (statistical); Hunt & Reffert 2023, A&A 673, A114"},
+      "angular_size_arcmin": [40, 40],
+      "illuminating_stars": "HD 42088 (O6 V)",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A round cloud of glowing hydrogen in Orion that looks like the head of a monkey in profile. Its one hot star, HD 42088, wears away pillars of dust on the rim.",
+      "source_label": "Sharpless (1959), Catalogue of H II Regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
+      "model_note": "Sky extent from the Sharpless (1959) diameter. Up close, the gas is simulated: a round shell around HD 42088 with a dense, dusty rim on one side. Its broad light and colors as seen from the Sun follow the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "tadpole-nebula", "name": "Tadpole Nebula", "type": "hii_region",
+      "designations": ["IC 410", "Sh 2-236"],
+      "ra_deg": 80.65, "dec_deg": 33.366667, "position_source": "SIMBAD Sh 2-236",
+      "distance": {"pc": 2854, "error_pc": 22, "source": "Gaia DR3 median distance of 207 members of the cluster NGC 1893, 2854 ± 22 pc (statistical); Hunt & Reffert 2023, A&A 673, A114"},
+      "angular_size_arcmin": [40, 30],
+      "illuminating_stars": "The O stars of the cluster NGC 1893, led by HD 242908",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "Glowing gas around the young star cluster NGC 1893 in Auriga. Two long knots of gas inside it, Sim 129 and Sim 130, look like tadpoles swimming away from the cluster.",
+      "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+      "model_note": "Sky extent of the bright part from Lynds (1965), LBN 807. Up close, the gas is simulated: a hollow shell around the cluster NGC 1893, with the two tadpoles as small dense clouds whose tails point away from its stars. Its broad light and colors as seen from the Sun follow the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "running-chicken-nebula", "name": "Running Chicken Nebula", "type": "hii_region",
+      "designations": ["IC 2944", "IC 2948", "RCW 62", "Gum 42", "Lambda Centauri Nebula"],
+      "ra_deg": 174.33375, "dec_deg": -63.176944, "position_source": "Rodgers et al. (1960), RCW 62, precessed to J2000",
+      "distance": {"pc": 2331, "error_pc": 30, "source": "Gaia DR3 parallaxes of 11 massive stars of Collinder 249, 2331 ± 30 pc; Fernández-López et al. 2025, arXiv:2508.15115"},
+      "angular_size_arcmin": [80, 80],
+      "illuminating_stars": "The O stars of Collinder 249, led by HD 101205",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A large star-forming cloud in Centaurus. In front of its brightest part float Thackeray’s Globules, small dark clouds that the light of the young stars wears away.",
+      "source_label": "Rodgers, Campbell & Whiteoak (1960), Catalogue of H-alpha emission regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1960MNRAS.121..103R",
+      "model_note": "Sky extent from Rodgers et al. (1960), RCW 62. Up close, the gas is simulated: a bright hollow around the young stars, a long wall beside it, and Thackeray’s Globules as small dark clouds before the hollow. Its broad light and colors as seen from the Sun follow a photograph by ESO/VPHAS+ team, CASU (CC BY 4.0). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "seagull-nebula", "name": "Seagull Nebula", "type": "hii_region",
+      "designations": ["Sh 2-296", "IC 2177", "Gum 1", "Sh 2-292"],
+      "ra_deg": 106.475, "dec_deg": -11.216667, "position_source": "SIMBAD Sh 2-296",
+      "distance": {"pc": 1147, "error_pc": 133, "source": "Gaia DR2 distance of the young group CMa06 in Canis Major R1, 1147 +77/−133 pc; Santos-Silva et al. 2021, arXiv:2108.06234"},
+      "angular_size_arcmin": [150, 20],
+      "illuminating_stars": "Several O and B stars of Canis Major OB1; HD 53367 lights the head",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A long arc of glowing gas on the border of Monoceros and Canis Major forms the wings of a seagull. The small round nebula IC 2177 (Sh 2-292) beside it is the head.",
+      "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+      "model_note": "Sky extent of the wings from Lynds (1965), LBN 1033. Up close, the gas is simulated: a curved wall of gas for the wings, the near edge of a much larger shell (Fernandes et al. 2019), and a separate bubble for the head. Its broad light and colors as seen from the Sun follow the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "cocoon-nebula", "name": "Cocoon Nebula", "type": "hii_region",
+      "designations": ["IC 5146", "Sh 2-125", "Caldwell 19"],
+      "ra_deg": 328.372, "dec_deg": 47.246, "position_source": "SIMBAD IC 5146",
+      "distance": {"pc": 749.3, "error_pc": 1.6, "source": "Gaia DR3 median distance of 146 members of the cluster IC 5146, 749.3 ± 1.6 pc (statistical); Hunt & Reffert 2023, A&A 673, A114"},
+      "angular_size_arcmin": [10, 10],
+      "illuminating_stars": "BD+46 3474 (B1 V)",
+      "unresolved": true, "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A small round nebula in Cygnus at the end of a long dark cloud, Barnard 168. The star BD+46 3474 lights it from inside, hydrogen in red and dust in blue.",
+      "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+      "model_note": "Sky extent from Lynds (1965), LBN 424. Up close, the gas is simulated: a ragged hollow around BD+46 3474 that opens toward us, crossed by dark lanes. Its broad light and colors as seen from the Sun follow a photograph by Adam Block (KPNO/NOIRLab/NSF/AURA, CC BY 4.0). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "cave-nebula", "name": "Cave Nebula", "type": "hii_region",
+      "designations": ["Sh 2-155", "Caldwell 9"],
+      "ra_deg": 344.274616, "dec_deg": 62.635916, "position_source": "SIMBAD Sh 2-155",
+      "distance": {"pc": 819, "error_pc": 16, "source": "Gaia DR2 distance of the young cluster Cepheus OB3b, 819 ± 16 pc; Karnath et al. 2019, arXiv:1811.04505"},
+      "angular_size_arcmin": [50, 30],
+      "illuminating_stars": "HD 217086 (O7 V)",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A bright rim of glowing gas around a dark hollow in Cepheus, like the mouth of a cave. The hot star HD 217086 lights the edge of the cold cloud Cepheus B.",
+      "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+      "model_note": "Sky extent from Lynds (1965), LBN 529. Up close, the gas is simulated: the edge of a dark cloud that HD 217086 lights from outside, with thin gas streaming off it. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "skull-nebula", "name": "Skull Nebula", "type": "planetary_nebula",
+      "designations": ["NGC 246", "Caldwell 56", "PN G118.8-74.7"],
+      "ra_deg": 11.763925, "dec_deg": -11.871936, "position_source": "SIMBAD NGC 246 (central star)",
+      "distance": {"parallax_mas": 1.7993, "error_mas": 0.0786, "star": "the central star of NGC 246", "reference": "gaia"},
+      "angular_size_arcmin": [4.083, 4.083],
+      "illuminating_stars": "Central star, a very hot star on its way to becoming a white dwarf",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "shell", "palette": "planetary_shell",
+      "notes": "A round planetary nebula in Cetus whose dark patches look like the eyes of a skull. Its hot star belongs to a system of three stars.",
+      "source_label": "Acker et al. (1992), Strasbourg-ESO Catalogue of Galactic Planetary Nebulae", "source_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/84",
+      "model_note": "Sky extent from Acker et al. (1992). Up close, the gas is simulated: a thin, uneven shell with holes, brighter on the side it moves toward. Its broad light and colors as seen from the Sun follow a photograph by ESO (CC BY 4.0). Its warm dust is estimated from the gas. Depth, dust lanes and all threads and clumps are illustrative."
     }
   ]
 }

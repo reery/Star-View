@@ -1618,6 +1618,90 @@
         "log_hbeta_flux": -9.78,
         "diameter_arcsec": 28.5
       }
+    },
+    "pacman-nebula": {
+      "mag_arcsec2": 23.87,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 172.4 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 172.36
+      }
+    },
+    "wizard-nebula": {
+      "mag_arcsec2": 24.19,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 127.5 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 127.53
+      }
+    },
+    "monkey-head-nebula": {
+      "mag_arcsec2": 24.19,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 128.6 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 128.58
+      }
+    },
+    "tadpole-nebula": {
+      "mag_arcsec2": 24.52,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 94.2 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 94.25
+      }
+    },
+    "running-chicken-nebula": {
+      "mag_arcsec2": 21.05,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 2315.5 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 2315.54
+      }
+    },
+    "seagull-nebula": {
+      "mag_arcsec2": 22.92,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 413.2 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 413.21
+      }
+    },
+    "cocoon-nebula": {
+      "mag_arcsec2": 22.13,
+      "estimated": true,
+      "source": "Lynds (1965) bright nebulae: brightness class 1 of 6 (LBN 424), one magnitude per class calibrated against the measurements",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=VII/9",
+      "basis": {
+        "lbn": 424,
+        "lynds_class": 1
+      }
+    },
+    "cave-nebula": {
+      "mag_arcsec2": 25.41,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 41.6 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 41.59
+      }
+    },
+    "skull-nebula": {
+      "mag_arcsec2": 23.21,
+      "estimated": false,
+      "source": "Acker et al. (1992) Strasbourg-ESO catalogue: mean over the 245-arcsec disk of the observed H-beta flux 10^-10.53 erg/s/cm^2 (PN G118.8-74.7), as H-alpha at the case-B ratio 2.86",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/84",
+      "basis": {
+        "png": "118.8-74.7",
+        "log_hbeta_flux": -10.53,
+        "diameter_arcsec": 245.0
+      }
     }
   }
 }

@@ -189,6 +189,15 @@ Acknowledgement: The Digitized Sky Surveys were produced at the Space Telescope 
 | `ced-184.avif` | 600 × 600 | 43,656 | 20 |
 | `ic-4591.avif` | 600 × 600 | 44,031 | none |
 | `wede-1.avif` | 600 × 600 | 41,827 | 40 |
+| `pacman-nebula.avif` | T.A | 3143 × 4000 → 600 × 626 (cropped) | 41,217 | [NOIRLab: NGC 281](https://noirlab.edu/public/images/noao-ngc281/) | CC BY 4.0 |
+| `wizard-nebula.avif` | T.A | 8740 × 8310 → 600 × 476 (cropped) | 44,554 | [NOIRLab: Wizard Nebula, NGC 7380](https://noirlab.edu/public/images/noao-ngc7380/) | CC BY 4.0 |
+| `monkey-head-nebula.avif` | NASA, ESA, and the Hubble Heritage Team (STScI/AURA) | 1858 × 1858 → 600 × 600 | 42,215 | [ESA/Hubble: New Hubble image of NGC 2174](https://esahubble.org/images/heic1406a/) | CC BY 4.0 |
+| `tadpole-nebula.avif` | NASA/JPL-Caltech/WISE Team | 1920 × 2380 → 600 × 580 (cropped) | 43,042 | [Wikimedia Commons: Tadpole Nebula with Asteroid](https://commons.wikimedia.org/wiki/File:Tadpole_Nebula_with_Asteroid.jpg) | Public domain |
+| `running-chicken-nebula.avif` | ESO/VPHAS+ team | 4000 × 3520 → 600 × 581 (cropped) | 43,584 | [ESO: The Running Chicken Nebula](https://www.eso.org/public/images/eso2320a/) | CC BY 4.0 |
+| `seagull-nebula.avif` | ESO/Digitized Sky Survey 2 | 3992 × 4000 → 600 × 601 (cropped) | 41,127 | [ESO: Wide-field view of the entire Seagull Nebula](https://www.eso.org/public/images/eso1237c/) | CC BY 4.0 |
+| `cocoon-nebula.avif` | KPNO/NOIRLab/NSF/AURA/Adam Block | 2184 × 1472 → 600 × 597 (cropped) | 43,931 | [NOIRLab: IC 5146: The Cocoon Nebula](https://noirlab.edu/public/images/noao-ic5146wideblock/) | CC BY 4.0 |
+| `cave-nebula.avif` | T.A | 8408 × 8190 → 600 × 526 (cropped) | 44,620 | [NOIRLab: Sh2-155, Cave Nebula](https://noirlab.edu/public/images/noao-sh2-155/) | CC BY 4.0 |
+| `skull-nebula.avif` | ESO | 1665 × 1686 → 600 × 528 (cropped) | 15,332 | [ESO: New ESO’s VLT image of the Skull Nebula](https://www.eso.org/public/images/eso2019a/) | CC BY 4.0 |
 
 ## No image (10)
 

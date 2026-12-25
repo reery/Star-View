@@ -368,3 +368,7 @@ SELECT basic.main_id,basic.otype,otypes.otype AS subtype FROM basic LEFT OUTER J
 SELECT basic.main_id,basic.otype,otypes.otype AS subtype FROM basic LEFT OUTER JOIN otypes ON basic.oid=otypes.oidref WHERE basic.main_id IN ('WISE J190005.75-310811.2','WISE J192636.25-342954.6','WISE J193054.64-205949.1','WISE J201748.72-342102.5','WISE J201833.63-141720.7','WISE J211456.82-180519.3','WISE J221140.52-475826.5','WISE J230228.68-713441.6','WISEA J153429.75-104303.3','WISENF J193656.08+040801.2','WISEU J050305.68-564834.0','WT 1827','WT 460','Wolf  230','Wolf  414','Wolf  922','Wolf 1062') ORDER BY main_id
 
 SELECT basic.main_id,basic.otype,otypes.otype AS subtype FROM basic LEFT OUTER JOIN otypes ON basic.oid=otypes.oidref WHERE basic.main_id IN ('IC 1396','M  76','M  97','NGC  2264','NGC  3132','NGC  6334','NGC  6357','NGC  7009','NGC  7635') ORDER BY main_id
+
+SELECT ident.id,basic.main_id,basic.otype FROM ident JOIN basic ON ident.oidref=basic.oid WHERE ident.id IN ('IC 2944','IC 410','IC 5146','NGC 2174','NGC 246','NGC 281','SH 2-142','SH 2-155','SH 2-296')
+
+SELECT oidref,otype FROM otypes WHERE oidref IN (34175,107865,124436,160556,777958,857185,959829,1315663,3268730)

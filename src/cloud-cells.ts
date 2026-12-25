@@ -15,14 +15,28 @@ export interface CloudToFill {
   low: Triple
 }
 
-export interface FilledCloud {
-  /** Per cell: the square root of its dust, relative to the peak, and its share of blue light. */
-  cells: Uint8Array<ArrayBuffer>
+interface Baked {
+  /** Per cell: the square root of its dust, relative to the peak. */
+  dust: Uint8Array
+  /** Per cell: its share of blue light, if any has some. */
+  blue: Uint8Array | null
   peak: number
   /** First and last cells that hold dust. */
   first: Triple
   last: Triple
 }
+
+export interface FilledClouds {
+  /** All clouds side by side, `ATLAS` cells wide and high. */
+  cells: Uint8Array<ArrayBuffer>
+  depth: number
+  /** `start` is where the first cell of a cloud's box would lie, and `blue` how much deeper its blue light starts, or 0. */
+  clouds: (Pick<Baked, 'peak' | 'first' | 'last'> & { start: Triple; blue: number })[]
+}
+
+export const ATLAS = 256
+/** Width of a cell on the coarsest level used. Clouds are placed in whole ones, so that all levels stay the same wherever they lie. */
+export const ALIGN = 4
 
 /** How far the wisps push the dust aside, in cells. */
 export const SWAY = 2.1
@@ -52,7 +66,7 @@ function noise(x: number, y: number, z: number): number {
 }
 
 /** Fills one cloud's cells: the samples as soft balls, then pushed aside and thinned out into wisps. */
-export function bake({ count, centers, shapes, blueness, size, cell, low }: CloudToFill): FilledCloud {
+function bake({ count, centers, shapes, blueness, size, cell, low }: CloudToFill): Baked {
   const [columns, rows, slices] = size, total = columns * rows * slices
   const dust = new Float32Array(total), blue = new Float32Array(total)
   for (let i = 0; i < count; i++) {
@@ -96,11 +110,66 @@ export function bake({ count, centers, shapes, blueness, size, cell, low }: Clou
     first[0] = Math.min(first[0], h); first[1] = Math.min(first[1], j); first[2] = Math.min(first[2], k)
     last[0] = Math.max(last[0], h); last[1] = Math.max(last[1], j); last[2] = Math.max(last[2], k)
   }
-  const cells = new Uint8Array(2 * total)
+  const dusty = new Uint8Array(total), bluish = blueness.some((share) => share > 0) ? new Uint8Array(total) : null
   for (let at = 0; at < total; at++) {
+    if (held[at] === 0) continue
     // Square roots keep thin dust smooth in 8 bits.
-    cells[2 * at] = peak > 0 ? Math.round(255 * Math.sqrt(held[at]! / peak)) : 0
-    cells[2 * at + 1] = held[at]! > 0 ? Math.round(255 * blue[at]!) : 0
+    dusty[at] = Math.round(255 * Math.sqrt(held[at]! / peak))
+    if (bluish) bluish[at] = Math.round(255 * blue[at]!)
   }
-  return { cells, peak, first, last }
+  return { dust: dusty, blue: bluish, peak, first, last }
+}
+
+/** Fills all clouds and packs them closely: only the part that holds dust, and only one empty coarse cell between two clouds. */
+export function fillClouds(clouds: readonly CloudToFill[]): FilledClouds {
+  const wide = ATLAS / ALIGN
+  const boxes = clouds.map((cloud) => {
+    const { dust, blue, peak, first, last } = bake(cloud)
+    // In coarse cells. Filtering also reads the empty one behind the dust; the one before it belongs to the neighbor.
+    const from = first.map((cell) => Math.floor(cell / ALIGN)) as Triple
+    const size = peak > 0 ? last.map((cell, axis) => Math.floor(cell / ALIGN) - from[axis]! + 2) as Triple : [0, 0, 0] as Triple
+    const [columns, rows, slices] = size.map((cells) => cells * ALIGN) as Triple
+    const parts = (blue ? [dust, blue] : [dust]).map((source) => {
+      const part = new Uint8Array(columns * rows * slices)
+      const [left, below, front] = from.map((cells) => cells * ALIGN) as Triple
+      for (let k = 0; k < Math.min(slices, cloud.size[2] - front); k++) for (let j = 0; j < Math.min(rows, cloud.size[1] - below); j++) {
+        const start = ((front + k) * cloud.size[1] + below + j) * cloud.size[0] + left
+        part.set(source.subarray(start, start + Math.min(columns, cloud.size[0] - left)), (k * rows + j) * columns)
+      }
+      return part
+    })
+    return { peak, first, last, from, size, parts, at: [0, 0, 0] as Triple }
+  })
+  // The largest first, each where it can lie lowest on those before.
+  const heights = new Uint16Array(wide * wide)
+  const highest = ([columns, rows]: Triple, x: number, y: number, limit: number) => {
+    let height = 0
+    for (let j = y; j < y + rows && height < limit; j++) for (let i = x; i < x + columns; i++) height = Math.max(height, heights[j * wide + i]!)
+    return height
+  }
+  const deep = ({ size, parts }: typeof boxes[number]) => size[2] * parts.length
+  const volume = (box: typeof boxes[number]) => box.size[0] * box.size[1] * deep(box)
+  for (const box of [...boxes].sort((a, b) => volume(b) - volume(a))) {
+    const { size } = box
+    let lowest = Infinity
+    for (let y = 0; y + size[1] <= wide; y++) for (let x = 0; x + size[0] <= wide; x++) {
+      const height = highest(size, x, y, lowest)
+      if (height < lowest) box.at = [x, y, lowest = height]
+    }
+    for (let j = 0; j < size[1]; j++) heights.fill(lowest + deep(box), (box.at[1] + j) * wide + box.at[0], (box.at[1] + j) * wide + box.at[0] + size[0])
+  }
+  const depth = ALIGN * Math.max(1, ...heights)
+  const cells = new Uint8Array(ATLAS * ATLAS * depth)
+  for (const { at, size, parts } of boxes) {
+    const [columns, rows, slices] = size.map((count) => count * ALIGN) as Triple, [x, y, z] = at.map((count) => count * ALIGN) as Triple
+    parts.forEach((part, index) => {
+      for (let k = 0; k < slices; k++) for (let j = 0; j < rows; j++) {
+        const start = (k * rows + j) * columns
+        cells.set(part.subarray(start, start + columns), ((z + index * slices + k) * ATLAS + y + j) * ATLAS + x)
+      }
+    })
+  }
+  return { cells, depth, clouds: boxes.map(({ peak, first, last, from, at, size, parts }) => ({
+    peak, first, last, start: at.map((count, axis) => ALIGN * (count - from[axis]!)) as Triple, blue: parts.length > 1 ? ALIGN * size[2] : 0,
+  })) }
 }

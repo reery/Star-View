@@ -1033,6 +1033,7 @@ export function createPuffLayer(
       repack()
     },
     renderOffscreen(renderer, camera) {
+      if (!mesh.visible) keeper?.update(renderer, [], false, null)
       if (!target || !offscreen || !mesh.visible) return
       const previousTarget = renderer.getRenderTarget()
       if (previousTarget) drawingSize.set(previousTarget.width, previousTarget.height)

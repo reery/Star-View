@@ -2,7 +2,7 @@ import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -5700,7 +5700,8 @@ for (const band of WAVELENGTH_BANDS) {
   button.addEventListener('click', () => setWavelengthBand(band.id), { signal: events.signal })
   element('wavelength-bands').append(button)
 }
-element('nebula-bands').append(wavelengthButton('composite', 'All wavelengths', 'All wavelengths · False-color composite', Sparkles))
+element('nebula-bands').append(wavelengthButton('composite', 'All wavelengths', 'All wavelengths · False-color composite', Sparkles),
+  wavelengthButton('invented', 'Invented colors', 'Invented colors · As in the photograph', Palette))
 icon('nebula-objects', [
   ['path', { d: 'M8 3Q9 10 15 11Q9 12 8 19Q7 12 1 11Q7 10 8 3Z' }],
   ['path', { d: 'M18 1L19.2 4.8L23 6L19.2 7.2L18 11L16.8 7.2L13 6L16.8 4.8Z M18 14L19 17L22 18L19 19L18 22L17 19L14 18L17 17Z', fill: 'currentColor', stroke: 'none' }],
@@ -6231,6 +6232,7 @@ element('power-saving-mode').addEventListener('change', () => {
   nebulaCard?.setPowerSaving(powerSavingMode)
 }, { signal: events.signal })
 const frameTime = (ms: number | null) => ms === null ? '–' : `${ms.toFixed(ms < 10 ? 2 : 1)} ms`
+const megabytes = (bytes: number) => `${formatNumber(bytes / 1e6, 0)} MB`
 function showRenderStats(stats: RenderStats & RenderSetup): void {
   text('render-stats-gpu', stats.gpuTimer ? frameTime(stats.gpuMs) : 'n/a')
   text('render-stats-main-thread', frameTime(stats.mainThreadMs))
@@ -6248,6 +6250,8 @@ function showRenderStats(stats: RenderStats & RenderSetup): void {
   text('render-stats-programs', formatNumber(stats.programs, 0))
   text('render-stats-geometries', formatNumber(stats.geometries, 0))
   text('render-stats-textures', formatNumber(stats.textures, 0))
+  text('render-stats-gpu-memory', megabytes(stats.gpuBytes))
+  text('render-stats-page-memory', stats.pageBytes === null ? 'n/a' : megabytes(stats.pageBytes))
 }
 element('render-stats-visible').addEventListener('change', () => {
   renderStatsVisible = element<HTMLInputElement>('render-stats-visible').checked
