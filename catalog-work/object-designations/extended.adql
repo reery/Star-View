@@ -32,3 +32,5 @@ SELECT ident.id AS query_id,basic.main_id,ids.ids FROM ident JOIN basic ON ident
 SELECT ident.id AS query_id,basic.main_id,ids.ids FROM ident JOIN basic ON ident.oidref=basic.oid JOIN ids ON basic.oid=ids.oidref WHERE ident.id IN ('Cl* NGC 2682 YBP 1194','HD 117939','HD 129357','HD 133600','HD 138573','HD 143436','HD 150248','HD 186302','HD 195034','HD 98649','HIP 102152','HIP 11915','HIP 56948','KIC 8311864') ORDER BY query_id
 
 SELECT ident.id AS query_id,basic.main_id,ids.ids FROM ident JOIN basic ON ident.oidref=basic.oid JOIN ids ON basic.oid=ids.oidref WHERE ident.id IN ('IC 1396','M 76','M 97','NGC 2264','NGC 3132','NGC 6334','NGC 6357','NGC 7009','NGC 7635') ORDER BY query_id
+
+SELECT ident.id AS query_id,basic.main_id,ids.ids FROM ident JOIN basic ON ident.oidref=basic.oid JOIN ids ON basic.oid=ids.oidref WHERE ident.id IN ('IC 2944','IC 410','IC 5146','NGC 2174','NGC 246','NGC 281','SH 2-142','SH 2-155','SH 2-296') ORDER BY query_id

@@ -6,8 +6,8 @@
     "gcvs": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B/gcvs/gcvs_cat&-out=GCVS,VarType&-out.max=unlimited"
   },
   "checksumsSha256": {
-    "simbad.csv": "f6a1e01735acf1000fca7d37a6b217166e2f1f50c5eb89bf4be9c57173bb3f69",
-    "simbad.adql": "5c4cbc0f2fe708269ae0ad21d4b8708fb70e2e9d12897930e7564e97f980d9e0",
+    "simbad.csv": "959a31629c84106779fa2e6c664240396e26f7f3ff98e3657ac436ba87b06b52",
+    "simbad.adql": "de2521557af00a9c56b88a8c0006b15108d2089ef65d98ae698d68fddb936a5c",
     "types.csv": "78f2745a265e2ec34115ef02072a13ad3b007d8028beeff3b64eef54042372bc",
     "types.adql": "70661c7e93361cd294a039794f4739d98c8d172aa97668bab0a38833a5685ead",
     "planet-hosts.csv": "4e0b982a1c38b8bfae606608ed6c003c1ed3872b5a460f215d4f6965bbe21323",
@@ -76,6 +76,15 @@
         "simbad.csv"
       ],
       "note": "Classifications of the nine nebulae of nebula batch 12 with a SIMBAD identity. Earlier rows are unchanged."
+    },
+    {
+      "retrieved": "2026-12-25",
+      "source": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "files": [
+        "simbad.adql",
+        "simbad.csv"
+      ],
+      "note": "Classifications of the nine nebulae of nebula batch 13 with a SIMBAD identity, from two queries joined by object, as the single one timed out. Earlier rows are unchanged."
     }
   ],
   "compactExpansion": {

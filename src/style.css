@@ -1809,6 +1809,8 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .nebula-dimensions dt, #nebula-band-note { font-size: 12px; color: var(--muted); }
 .nebula-dimensions dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 #nebula-bands { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-inline: -6px; }
+#nebula-bands:has(> [data-band="invented"]:not([hidden])) { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+#nebula-bands > [hidden] { display: none; }
 #nebula-spectrum { grid-column: 1 / 8; height: 8px; margin: 1px 2px 6px; }
 #nebula-spectrum > [data-band] { box-shadow: 0 0 7px color-mix(in srgb, var(--band-glow) 65%, transparent); }
 #nebula-spectrum > [data-band] + [data-band]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #0006; }
@@ -1818,8 +1820,11 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 #nebula-spectrum[data-composite] > [data-band] { opacity: 1; filter: none; box-shadow: none; }
 #nebula-bands > button:first-of-type { grid-column: 1; }
 #nebula-bands .wavelength-band { grid-template-columns: minmax(0, 1fr); }
-#nebula-bands [data-band="composite"] .wavelength-band-icon { color: white; border-color: transparent; background: var(--composite-fill, linear-gradient(#212230, #272435)) padding-box, linear-gradient(130deg, #aa70ff, #4be7ff, #ffbf64, #ff5199) border-box; }
-#nebula-bands [data-band="composite"]:is(:hover, [aria-pressed="true"]) .wavelength-band-icon { --composite-fill: linear-gradient(130deg, #7d3de5, #217fad, #cf4888); }
+#nebula-bands [data-band="composite"] { --band-border: #aa70ff, #4be7ff, #ffbf64, #ff5199; --band-fill: #7d3de5, #217fad, #cf4888; }
+/* Red, gold, teal and blue, as photographs through narrow filters often look. */
+#nebula-bands [data-band="invented"] { --band-border: #ff5a3c, #ffc845, #3fd9b4, #4a90ff; --band-fill: #c23a1e, #a87a12, #17806f, #2560b8; }
+#nebula-bands :is([data-band="composite"], [data-band="invented"]) .wavelength-band-icon { max-width: calc(100% - 4px); color: white; border-color: transparent; background: var(--icon-fill, linear-gradient(#212230, #272435)) padding-box, linear-gradient(130deg, var(--band-border)) border-box; }
+#nebula-bands :is([data-band="composite"], [data-band="invented"]):is(:hover, [aria-pressed="true"]) .wavelength-band-icon { --icon-fill: linear-gradient(130deg, var(--band-fill)); }
 #nebula-card .range-heading { flex-wrap: wrap; gap: 0 8px; }
 #nebula-band-note { margin: 4px 0 0; }
 .planet-globe-frame { position: relative; margin: 0 -16px; background: #000; }

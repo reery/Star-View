@@ -1,6 +1,6 @@
 import {
   Color, CustomBlending, Mesh, OneFactor, OneMinusSrcAlphaFactor, OneMinusSrcColorFactor, OrthographicCamera,
-  Scene, ShaderMaterial, Vector3, WebGLRenderer, ZeroFactor,
+  Scene, ShaderMaterial, type Texture, Vector3, WebGLRenderer, ZeroFactor,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { LIGHT_YEARS_PER_PARSEC, type DistanceUnit, type StarColorMode } from './astronomy'
@@ -11,7 +11,7 @@ import { renderMagnifyButton, setGlobeEnlarged } from './globe-controls'
 import { HOMUNCULUS_ID, homunculusRoll } from './homunculus-nebula'
 import { ORION_ID, orionNotes, orionRoll } from './orion-nebula'
 import { nebulaObjects, objectLabels } from './nebula-objects'
-import { createCardVolume, HD, hasHdVolume, hasNebulaVolume, loadGas, nebulaFrame, VIEW_DISTANCE, volumeNote, type Gas, type VolumeMesh } from './nebula-volume'
+import { createCardVolume, HD, hasHdVolume, hasInventedColors, hasNebulaVolume, inventedNote, loadGas, loadInventedColors, nebulaFrame, VIEW_DISTANCE, volumeNote, type Gas, type VolumeMesh } from './nebula-volume'
 import { acquireVolumeNoise, CLUSTER_BANDS, FILAMENT_EXTENT, nebulaVolumeShader, puffInstances, type PuffInstances } from './nebula-layer'
 import { nebulaPuffSource } from './nebula-map'
 import {
@@ -19,7 +19,8 @@ import {
   wavelengthBandColor, type WavelengthBandId,
 } from './wavelength-vision'
 
-type View = WavelengthBandId | 'composite'
+/** `invented`: visible light in the colors of the photograph that the gas follows. */
+type View = WavelengthBandId | 'composite' | 'invented'
 
 /** Young stars in X-rays among the composite's colors. */
 const CLUSTER_COLOR = 0x9a85ff
@@ -170,6 +171,10 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   let loading = new AbortController()
   const hdButton = card.querySelector<HTMLButtonElement>('#nebula-hd')!
   let hd = false
+  const inventedButton = card.querySelector<HTMLButtonElement>('#nebula-bands [data-band="invented"]')!
+  let invented: Texture | null = null
+  /** Ends the load of colors that are no longer wanted. */
+  let coloring = new AbortController()
   let current: Star
   let unit: DistanceUnit
   let selected: View = 'composite'
@@ -329,7 +334,31 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     }
   }
 
-  function selectCloud(view: View) {
+  async function loadInvented(): Promise<void> {
+    coloring.abort()
+    coloring = new AbortController()
+    const { signal } = coloring
+    try {
+      const picture = await loadInventedColors(current.id, signal)
+      if (signal.aborted) return picture.dispose()
+      invented = picture
+      if (selected === 'invented') select(selected)
+    } catch {
+      if (signal.aborted || selected !== 'invented') return
+      select('visible')
+      const note = card.querySelector<HTMLElement>('#nebula-band-note')!
+      note.hidden = false
+      note.textContent = 'The invented colors could not be loaded. Press the button to retry.'
+    }
+  }
+
+  function dropInvented(): void {
+    coloring.abort()
+    invented?.dispose()
+    invented = null
+  }
+
+  function selectCloud(view: Exclude<View, 'invented'>) {
     const { mesh, hot, cool, visible } = layers[0]!
     const absorption = view === 'composite' ? 0 : MOLECULAR_CLOUD_BANDS[view].absorption
     const eos = current.id === EOS_ID
@@ -363,14 +392,16 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       : 'Modeled absorption against a uniform background, scaled from the visible dust pattern.'
   }
 
-  function selectNebula(view: View) {
+  function selectNebula(shown: View) {
+    const view = shown === 'invented' ? 'visible' : shown
     const composite = view === 'composite'
     const exposure = composite ? 1 : nebulaPuffSource(current, new Vector3()).exposure!(1, view)
-    let note = composite ? '' : current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)
+    let note = composite ? '' : shown === 'invented' ? inventedNote(current.id) : current.id === ORION_ID ? orionNotes[view] : volumeNote(current, view)
     if (natural.value) note = note?.replace('light and colors follow', 'light follows')
     // Without a note that says why a band is dark, the gas still shows its shape there.
     const reference = !composite && note === undefined && (!exposure || nebulaReferenceInBand(current, view))
     volume?.setBand(view, false)
+    volume?.setInvented(shown === 'invented' ? invented : null)
     volume?.setExposure(reference ? exposure || 1 : exposure)
     for (const { mesh, hot, cool } of layers) {
       mesh.visible = composite || CLUSTER_BANDS.includes(view)
@@ -382,16 +413,18 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   }
 
   function select(view: View) {
+    if (view === 'invented' && !hasInventedColors(current.id)) view = 'visible'
+    if (view === 'invented' && selected !== view && !invented) void loadInvented()
     selected = view
     const composite = view === 'composite'
-    const description = current.nebula ? selectNebula(view) : selectCloud(view)
+    const description = current.nebula || view === 'invented' ? selectNebula(view) : selectCloud(view)
     spectrum.toggleAttribute('data-composite', composite)
     for (const segment of segments) segment.toggleAttribute('data-current', segment.dataset.band === view)
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.band === view))
-    const band = composite ? null : wavelengthBand(view)
-    const label = band?.label ?? 'All wavelengths'
+    const band = view === 'composite' || view === 'invented' ? null : wavelengthBand(view)
+    const label = band?.label ?? (composite ? 'All wavelengths' : 'Invented colors')
     card.querySelector('#nebula-band-name')!.textContent = label
-    card.querySelector('#nebula-band-range')!.textContent = band?.range ?? 'False-color composite'
+    card.querySelector('#nebula-band-range')!.textContent = band?.range ?? (composite ? 'False-color composite' : 'Visible light')
     const note = card.querySelector<HTMLElement>('#nebula-band-note')!
     note.hidden = !description
     note.textContent = description
@@ -401,7 +434,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
 
   for (const control of [...buttons, ...segments]) control.addEventListener('click', () => {
     const id = control.dataset.band
-    if (id !== selected && (id === 'composite' || isWavelengthBandId(id))) select(id)
+    if (id !== selected && (id === 'composite' || id === 'invented' || isWavelengthBandId(id))) select(id)
   }, { signal: events.signal })
   const frameElement = card.querySelector<HTMLElement>('.planet-globe-frame')!
   frameElement.addEventListener('click', ({ target }) => {
@@ -478,6 +511,8 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       if (current === star) return draw()
       clear()
       loading.abort()
+      dropInvented()
+      inventedButton.hidden = !hasInventedColors(star.id)
       current = star
       // Its cells take much memory, so every nebula starts without them.
       hd = false
@@ -528,6 +563,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       void showObjects(false)
       events.abort()
       loading.abort()
+      dropInvented()
       resize.disconnect()
       controls.dispose()
       clear()

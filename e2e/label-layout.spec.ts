@@ -76,12 +76,12 @@ test('shows selected Dschubba component names from the Sun without individual vi
     }), `${name} is clear of control panels`).toBe(true)
     await expect(page.locator('#visibility-base')).toHaveText('Sun')
   }
-  // Turn the view until the selected star is out of sight.
+  // Pull the sky down until the selected star is out of sight.
   const selectedAnchor = page.locator('[data-star-id="orb6-16003-2237-a-b-b"].is-selected')
   await expect(async () => {
-    await page.mouse.move(700, 600)
+    await page.mouse.move(700, 200)
     await page.mouse.down()
-    await page.mouse.move(700, 200, { steps: 4 })
+    await page.mouse.move(700, 600, { steps: 4 })
     await page.mouse.up()
     await expect(selectedAnchor).toHaveClass(/is-clipped/, { timeout: 500 })
   }).toPass({ timeout: 10_000 })

@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-24",
+  "reviewedAt": "2026-12-25",
   "articles": {
     "pleiades-nebula": {
       "name": "Pleiades Nebula",
@@ -5384,6 +5384,420 @@
             "title": "ESO: The Strange Structures of the Saturn Nebula",
             "url": "https://www.eso.org/public/news/eso1731/"
           }
+        }
+      ]
+    },
+    "pacman-nebula": {
+      "name": "Pacman Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_281",
+      "introduction": "is a cloud of glowing gas in Cassiopeia, about 8,830 light-years away, that looks like the hungry hero of the video game Pac-Man. It is some 90 light-years wide, and a star cluster at its heart, IC 1590, lights it.",
+      "image": {
+        "file": "pacman-nebula.avif",
+        "width": 600,
+        "height": 626,
+        "alt": "A round cloud of red and orange gas with a wedge of black dust cut into its lower right side.",
+        "caption": "T.A. Rector / WIYN/AURA/NSF · WIYN 0.9-meter Telescope, visible light",
+        "credit": "T.A. Rector (University of Alaska Anchorage) and WIYN/AURA/NSF. WIYN 0.9-meter Telescope at Kitt Peak. Cropped, resized to 600 × 626 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: NGC 281",
+          "url": "https://noirlab.edu/public/images/noao-ngc281/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A mouth full of dust",
+          "text": "The mouth looks empty only to our eyes. Cold dust hangs in front of the glowing gas there and hides it. In infrared light the picture turns around, and the mouth is one of the brightest parts of the nebula.",
+          "source": {
+            "title": "Chandra X-ray Observatory: NGC 281",
+            "url": "https://chandra.harvard.edu/photo/2011/ngc281/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "One star that became five",
+          "text": "The light comes mostly from HD 5005, a star of the 8th magnitude. The keen-eyed observer S. W. Burnham saw that it is not alone: it has four companions packed closely around it. Edward Emerson Barnard had found the nebula itself in August 1883 and called it large, faint and very diffuse."
+        },
+        {
+          "id": "3",
+          "title": "Thrown out of the Milky Way’s disk",
+          "text": "The nebula floats about 1,000 light-years above the plane of the Milky Way. Radio telescopes in Japan followed a natural microwave laser, a maser, in one of its clouds and saw it move even farther away, at 20 to 30 kilometers per second. The gas seems to have been blown out of the disk, along a giant loop of hydrogen that rises from it.",
+          "source": {
+            "title": "Sato et al. (2007) · Absolute Proper Motions of H2O Masers Away from the Galactic Plane",
+            "url": "https://arxiv.org/abs/0704.3315"
+          }
+        }
+      ]
+    },
+    "wizard-nebula": {
+      "name": "Wizard Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_7380",
+      "introduction": "is glowing gas around the young star cluster NGC 7380, about 8,670 light-years away in Cepheus. Its ridges and dark dust draw a wizard in a pointed hat, with an arm stretched out to cast a spell. The hottest stars of the cluster make the gas glow and drive it away.",
+      "image": {
+        "file": "wizard-nebula.avif",
+        "width": 600,
+        "height": 476,
+        "alt": "Orange ridges of gas around a pale blue hollow, with dark dust and many stars.",
+        "caption": "T.A. Rector and H. Schweiker / NOIRLab · Mayall 4-meter Telescope, narrowband filters",
+        "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA). Mayall 4-meter Telescope, hydrogen, oxygen and sulfur filters. Cropped, resized to 600 × 476 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: Wizard Nebula, NGC 7380",
+          "url": "https://noirlab.edu/public/images/noao-ngc7380/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Caroline Herschel’s cluster",
+          "text": "Caroline Herschel discovered the star cluster in 1787. Her brother William added it to his famous catalog, but the gas around it is so faint that it takes a very dark sky and a special filter to see it by eye."
+        },
+        {
+          "id": "2",
+          "title": "Two giants in a two-day dance",
+          "text": "The light behind the wizard is DH Cephei, a pair of massive, hot stars that circle each other about every two days. The two blow so much gas into space that they lose the weight of the Earth about every nine years.",
+          "source": {
+            "title": "Qadir et al. (2023) · Binary system of DH Cephei in the open cluster NGC 7380",
+            "url": "https://arxiv.org/abs/2305.17259"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A spell that will not last",
+          "text": "The cluster is only about four million years old and still sits in the cloud that formed it. The bright ridges are the places where that cloud holds out against its own stars.",
+          "source": {
+            "title": "NOIRLab: Wizard Nebula, NGC 7380",
+            "url": "https://noirlab.edu/public/images/noao-ngc7380/"
+          }
+        }
+      ]
+    },
+    "monkey-head-nebula": {
+      "name": "Monkey Head Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_2174",
+      "introduction": "is a round cloud of glowing hydrogen about 5,770 light-years away in Orion, whose outline looks like the head of a monkey in profile. It is far behind the famous Orion Nebula, more than four times as far away.",
+      "image": {
+        "file": "monkey-head-nebula.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "Brown pillars of dust with bright, ragged edges before pale blue gas and stars.",
+        "caption": "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · Hubble WFC3, infrared light · 2014",
+        "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Hubble Wide Field Camera 3, infrared light in false color, released in 2014. Resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESA/Hubble: New Hubble image of NGC 2174",
+          "url": "https://esahubble.org/images/heic1406a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hubble’s birthday picture",
+          "text": "For its 24th birthday in 2014, the Hubble Space Telescope looked at a small part of the monkey’s head in infrared light. The picture shows pillars and knots of gas and dust, carved by the ultraviolet light of the massive young stars in the middle.",
+          "source": {
+            "title": "NASA: NGC 2174",
+            "url": "https://science.nasa.gov/asset/hubble/ngc-2174/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Stars along the shoreline",
+          "text": "The growing bubble of hot gas has swept up a shell of cold gas, and new stars form along its edge. A survey counted 577 very young stars here. The youngest group, at the western rim, is only about half a million years old.",
+          "source": {
+            "title": "Jose et al. (2013) · Young stellar population in the H II complex Sh2-252",
+            "url": "https://arxiv.org/abs/1304.5327"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Which number is the monkey?",
+          "text": "The French astronomer Édouard Stephan found the nebula on February 6, 1877. Ever since, catalogs have disagreed about its two numbers, NGC 2174 and NGC 2175: they can mean the whole cloud, its brightest knot or the star cluster inside it."
+        }
+      ]
+    },
+    "tadpole-nebula": {
+      "name": "Tadpole Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_410",
+      "introduction": "is a glowing cloud about 9,310 light-years away in Auriga, named for two long clouds that seem to swim through it like tadpoles. The stars of the young cluster NGC 1893 at its heart light it.",
+      "image": {
+        "file": "tadpole-nebula.avif",
+        "width": 600,
+        "height": 580,
+        "alt": "A green and orange ring of glowing dust with two small yellow, tadpole-shaped clouds near its center.",
+        "caption": "NASA/JPL-Caltech/WISE Team · WISE, infrared light · 2010",
+        "credit": "NASA/JPL-Caltech/WISE Team. Infrared light at 3.4, 4.6, 12 and 22 micrometers in false color, released in 2010. Cropped, resized to 600 × 580 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: Tadpole Nebula with Asteroid",
+          "url": "https://commons.wikimedia.org/wiki/File:Tadpole_Nebula_with_Asteroid.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two tadpoles, ten light-years long",
+          "text": "The tadpoles are called Simeis 129 and Simeis 130. Each is about 10 light-years long, with a dense head that faces the cluster and a tail that points away from it. The light and winds of the hot stars wear the gas away, and only what lies in the shelter of the heads is left."
+        },
+        {
+          "id": "2",
+          "title": "They really do swim",
+          "text": "The tadpoles are on the move. Measurements show that Simeis 130, and newborn stars around it, are moving away from the two hottest stars of the cluster. It seems the cluster pushes the gas outward and makes its own next generation of stars on the way, at least 18 percent of all it has.",
+          "source": {
+            "title": "Lim et al. (2018) · Kinematic evidence for feedback-driven star formation in NGC 1893",
+            "url": "https://arxiv.org/abs/1803.05978"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Caught by an asteroid",
+          "text": "When the WISE space telescope photographed the nebula in infrared light, the asteroid 1719 Jens crossed the view. It appears in 11 pictures in a row, as a line of dots near the tadpoles. A second asteroid and two satellites got into the same picture.",
+          "source": {
+            "title": "Wikimedia Commons: Tadpole Nebula with Asteroid (NASA/JPL-Caltech)",
+            "url": "https://commons.wikimedia.org/wiki/File:Tadpole_Nebula_with_Asteroid.jpg"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A fiery neighbor",
+          "text": "In the sky it stands beside the Flaming Star Nebula, and photographs often show both. They are not neighbors in space: the Tadpole Nebula is far behind.",
+          "source": {
+            "title": "NOIRLab: IC 405 and IC 410",
+            "url": "https://noirlab.edu/public/images/noao-ic405block/"
+          }
+        }
+      ]
+    },
+    "running-chicken-nebula": {
+      "name": "Running Chicken Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_2944",
+      "introduction": "is a vast star nursery about 7,600 light-years away in Centaurus. In front of its glow drift Thackeray’s Globules, small dark clouds that the light of its young stars is slowly destroying.",
+      "image": {
+        "file": "running-chicken-nebula.avif",
+        "width": 600,
+        "height": 581,
+        "alt": "Pink and orange clouds of gas beside a bright blue star, on a field of many stars.",
+        "caption": "ESO/VPHAS+ team · VLT Survey Telescope, visible light · 2023",
+        "credit": "ESO/VPHAS+ team. Acknowledgement: CASU. VLT Survey Telescope, released in 2023. Cropped, resized to 600 × 581 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: The Running Chicken Nebula",
+          "url": "https://www.eso.org/public/images/eso2320a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Ink drops in a cocktail",
+          "text": "David Thackeray found the dark clouds in 1950. ESO compared them to drops of ink floating in a strawberry cocktail. Clouds like these, called Bok globules, often collapse into new stars, but these are under fire from the hot young stars around them, which wear them away and break them up.",
+          "source": {
+            "title": "ESO’s Very Large Telescope Celebrates 15 Years of Success",
+            "url": "https://www.eso.org/public/news/eso1322/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Clouds with rocket engines",
+          "text": "The globules fly. Gas boils off the side that faces the hot stars and pushes the rest the other way, like the exhaust of a rocket. The ALMA telescope counted 46 globules and measured how they speed up. Only the heaviest can make a star before they are gone, and that star would leave at tens of kilometers per second.",
+          "source": {
+            "title": "Fernández-López et al. (2025) · Thackeray’s globules in IC 2944: the rocket effect revisited by ALMA",
+            "url": "https://arxiv.org/abs/2508.15115"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Where is the chicken?",
+          "text": "No one quite agrees. In the brightest part, IC 2948, some see the head of the bird and others its rear end. The bright star in its middle, Lambda Centauri, is much closer to us and only happens to stand in front.",
+          "source": {
+            "title": "ESO: New 1.5-billion-pixel image shows Running Chicken Nebula in unprecedented detail",
+            "url": "https://www.eso.org/public/news/eso2320/"
+          }
+        }
+      ]
+    },
+    "seagull-nebula": {
+      "name": "Seagull Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_2177",
+      "introduction": "is a bird of glowing gas about 3,740 light-years away, on the border between Monoceros and Canis Major. Its wings span some 160 light-years, about five times the width of the full Moon in our sky.",
+      "image": {
+        "file": "seagull-nebula.avif",
+        "width": 600,
+        "height": 601,
+        "alt": "A long arc of red gas like a pair of wings, with a small round nebula beside it as the head.",
+        "caption": "ESO/Digitized Sky Survey 2 · visible light",
+        "credit": "ESO/Digitized Sky Survey 2. Acknowledgement: Davide De Martin. Cropped, resized to 600 × 601 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: Wide-field view of the entire Seagull Nebula (IC 2177)",
+          "url": "https://www.eso.org/public/images/eso1237c/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Built from three clouds",
+          "text": "The gull has a head, wings and a wingtip, and each has its own number. The round cloud Sharpless 2-292 is the head, the long arc Sharpless 2-296 forms the wings, and the small Sharpless 2-297 sits at the tip of one of them.",
+          "source": {
+            "title": "ESO: The Wings of the Seagull Nebula",
+            "url": "https://www.eso.org/public/news/eso1306/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Three explosions, three fugitives",
+          "text": "The wings are part of a much larger shell, about 200 light-years across, around the site of old supernovas. Three stars are racing away from its middle. Traced backward, their paths suggest that each was set free when a companion exploded, about 6, 2 and 1 million years ago.",
+          "source": {
+            "title": "Fernandes et al. (2019) · Runaways and shells around the CMa OB1 association",
+            "url": "https://arxiv.org/abs/1906.00113"
+          }
+        },
+        {
+          "id": "3",
+          "title": "The gull’s bright eye",
+          "text": "The head glows around the hot star HD 53367. Isaac Roberts, a Welsh pioneer of astrophotography, discovered it and called it “pretty bright, extremely large, irregularly round, very diffuse.”"
+        }
+      ]
+    },
+    "cocoon-nebula": {
+      "name": "Cocoon Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/IC_5146",
+      "introduction": "is a small, round nebula about 2,440 light-years away in Cygnus, at the end of a long, dark trail. The trail is the dark nebula Barnard 168, and the Cocoon looks like the spot where something is about to hatch from it.",
+      "image": {
+        "file": "cocoon-nebula.avif",
+        "width": 600,
+        "height": 597,
+        "alt": "A round red nebula crossed by dark lanes, in a crowded field of stars.",
+        "caption": "Adam Block / KPNO/NOIRLab/NSF/AURA · visible light · 2014",
+        "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block. Kitt Peak Visitor Center, 2014. Cropped, resized to 600 × 597 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: IC 5146: The Cocoon Nebula",
+          "url": "https://noirlab.edu/public/images/noao-ic5146wideblock/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Lit by a newcomer",
+          "text": "A single star, BD+46 3474, makes the Cocoon shine. It has about 14 times the mass of the Sun, and it lit up only some 100,000 years ago, when people already walked the Earth. Around it, telescopes have found hundreds of even younger stars."
+        },
+        {
+          "id": "2",
+          "title": "Threads all of one width",
+          "text": "In infrared light the dark trail behind the Cocoon turns into a web of threads, where new stars form like beads on a string. The Herschel telescope measured 27 of them and found a surprise: thin or dense, they are all about a third of a light-year wide. That hints at how such threads form, where the turbulence of the gas calms down.",
+          "source": {
+            "title": "Arzoumanian et al. (2011) · Characterizing interstellar filaments with Herschel in IC 5146",
+            "url": "https://arxiv.org/abs/1103.0201"
+          }
+        }
+      ]
+    },
+    "cave-nebula": {
+      "name": "Cave Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sh2-155",
+      "introduction": "is a bright arch of glowing gas over a dark hollow, about 2,670 light-years away in Cepheus. The dark cave is no hole at all but the thick, cold cloud Cepheus B, and its bright mouth is the edge where a hot star is eating into it.",
+      "image": {
+        "file": "cave-nebula.avif",
+        "width": 600,
+        "height": 526,
+        "alt": "A bright, curved rim of orange gas over a dark hollow, like the mouth of a cave.",
+        "caption": "T.A. Rector and H. Schweiker / NOIRLab · Mayall 4-meter Telescope, hydrogen and sulfur filters",
+        "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA). Mayall 4-meter Telescope. Cropped, resized to 600 × 526 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: Sh2-155, Cave Nebula",
+          "url": "https://noirlab.edu/public/images/noao-sh2-155/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star that makes stars",
+          "text": "That star is HD 217086, just outside the cloud. Its radiation sends a wave of pressure into Cepheus B, which squeezes the gas until it collapses into stars. Their ages give it away: about one million years inside the cloud, two to three million at its edge, and up to five million farther out.",
+          "source": {
+            "title": "Chandra X-ray Observatory: Cepheus B",
+            "url": "https://chandra.harvard.edu/photo/2009/cepb/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Three thousand stars moving out",
+          "text": "The cluster beside the cave, Cepheus OB3b, has about 3,000 young stars and is one of the nearest of its size. It has blown away most of the gas that it was born in. Without that gas to hold it together, its richer half has already begun to spread out.",
+          "source": {
+            "title": "Karnath et al. (2019) · The Dynamics, Structure, and Fate of a Young Cluster During Gas Dispersal",
+            "url": "https://arxiv.org/abs/1811.04505"
+          }
+        },
+        {
+          "id": "3",
+          "title": "The other cave",
+          "text": "Patrick Moore gave the nebula its name and put it in his Caldwell catalog as number 9. An unrelated nebula in Cepheus, vdB 152, had been called the Cave before."
+        }
+      ]
+    },
+    "skull-nebula": {
+      "name": "Skull Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_246",
+      "introduction": "is the glowing shell of a dying star about 1,810 light-years away in Cetus, with dark hollows like the eyes of a skull. It was the first planetary nebula found to have a system of three stars at its center.",
+      "image": {
+        "file": "skull-nebula.avif",
+        "width": 600,
+        "height": 528,
+        "alt": "A round, pink and pale blue shell of gas with dark hollows that look like the eyes of a skull.",
+        "caption": "ESO · Very Large Telescope, FORS 2, narrowband filters · 2020",
+        "credit": "ESO. FORS 2 on the Very Large Telescope, hydrogen in red and oxygen in blue, released in 2020. Cropped, resized to 600 × 528 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: New ESO’s VLT image of the Skull Nebula",
+          "url": "https://www.eso.org/public/images/eso2019a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three stars in the skull",
+          "text": "The star that shed the gas is now a very hot white dwarf. An orange star, somewhat less massive than the Sun, was already known to travel with it. In 2014 astronomers found a third, a faint red dwarf with a tenth of the Sun’s mass, some 500 times as far from the white dwarf as Earth is from the Sun.",
+          "source": {
+            "title": "Adam & Mugrauer (2014) · HIP 3678: a hierarchical triple stellar system",
+            "url": "https://arxiv.org/abs/1409.5339"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Bloodshot colors",
+          "text": "In the portrait by ESO’s Very Large Telescope, red shows hydrogen and light blue shows oxygen. The shell is a Sun-like star’s former outer layers, which it threw off in old age.",
+          "source": {
+            "title": "ESO: Stars and Skulls: new ESO image reveals eerie nebula",
+            "url": "https://www.eso.org/public/news/eso2019/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A nebula with borrowed names",
+          "text": "William Herschel discovered it in 1785. It shares its nickname with the Rosette Nebula, in which some also see a skull. And because of the stars around its center, some amateur astronomers call it the Pac-Man Nebula, a name that usually belongs to the Pacman Nebula in Cassiopeia."
         }
       ]
     }

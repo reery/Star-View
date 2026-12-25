@@ -334,6 +334,31 @@ ESO["noao-sh2-68"] = {"ra": 276.28263, "dec": 0.8176, "width": 21.5585, "credit"
                     "fit": [[0.599925, 159.455476, 0.340539], [-159.466255, 0.588522, 0.293644]],
                     "url": "https://storage.noirlab.edu/media/archives/images/large/noao-sh2-68.jpg", "page": "https://noirlab.edu/public/images/noao-sh2-68/",
                     "sha256": "19e8b0a01fcd22424c05f33fe8efdd99c43ee9d6f8f66f68cc4d2a5d61592599"}
+# Fitted to 136, 68 and 275 stars of Gaia DR3, to 0.4, 0.4 and 1 arcsec. The full-size Running Chicken has 1.5 billion pixels; this copy has 4000 across.
+ESO["noao-ngc281"] = {"ra": 13.271195, "dec": 56.52557, "width": 38.91, "credit": "T.A. Rector (University of Alaska Anchorage) and WIYN/AURA/NSF",
+                      "fit": [[-88.335697, 1.252339, 0.415879], [-1.368015, -88.20345, 0.785062]],
+                      "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ngc281.jpg", "page": "https://noirlab.edu/public/images/noao-ngc281/",
+                      "sha256": "fa03fdbd1d1a82a231b93f5112bebd9ec37cdcc36407dc666851157a7d5399e7"}
+ESO["noao-sh2-155"] = {"ra": 344.403701, "dec": 62.410333, "width": 36.48, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                       "fit": [[0.153167, -94.245633, 0.6831], [94.597185, 0.594991, 0.430381]],
+                       "url": "https://storage.noirlab.edu/media/archives/images/large/noao-sh2-155.jpg", "page": "https://noirlab.edu/public/images/noao-sh2-155/",
+                       "sha256": "d04581ae78ca3a22cf72b6a83bb6c95bdda8cb97325c43af4ab32c2ba29cd595"}
+ESO["eso2320a"] = {"ra": 173.800094, "dec": -63.175168, "width": 150.0, "credit": "ESO/VPHAS+ team. Acknowledgement: CASU",
+                   "fit": [[-22.917903, -0.000279, 0.499976], [0.00054, -22.918336, 0.439979]],
+                   "url": "https://cdn.eso.org/images/publicationjpg/eso2320a.jpg", "page": "https://www.eso.org/public/images/eso2320a/",
+                   "sha256": "1f4ce7be6841a3c73a0b4940f9952a0636ab0c85b4b3958daa997665d71bf371"}
+# The publisher's astrometry, checked against DSS2 in 16 tiles: 2.5, 4.5 and 1 arcsec, about a pixel.
+ESO["noao-ngc7380"] = {"ra": 342.098892, "dec": 58.226075, "width": 38.07, "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+                       "fit": [[-0.088695, -90.297218, 0.218226], [90.297218, -0.088695, 0.650682]],
+                       "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ngc7380.jpg", "page": "https://noirlab.edu/public/images/noao-ngc7380/",
+                       "sha256": "d1cc6d1101801e8825b93c3b8984fed35a882505d88f253b223fba7d931003cf"}
+ESO["noao-ic5146wideblock"] = {"ra": 328.285349, "dec": 47.231135, "width": 96.44, "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+                               "fit": [[-35.39954, 4.176087, 0.296825], [-4.176087, -35.39954, 0.38206]],
+                               "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ic5146wideblock.jpg", "page": "https://noirlab.edu/public/images/noao-ic5146wideblock/",
+                               "sha256": "652f0542a95ed1a41911b08b6b36efd398eb90cc76f8a0fa83125ef252566cab"}
+ESO["eso2019a"] = {"ra": 11.766237, "dec": -11.871898, "width": 7.0, "credit": "ESO",
+                   "fit": [[492.454199, -0.391171, 0.501109], [0.065638, 491.764338, 0.504585]],
+                   "sha256": "70c48858fcbc06ec2fa340306e0ae0c3541a945765fec92740902b104914ae70"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -357,18 +382,18 @@ NEBULAE = {
     "lagoon-nebula": {"field": 100, "image": "eso0936a", "photo_black": 40, "filaments": True, "stars": []},
     "trifid-nebula": {"field": 27, "image": "eso0930a", "photo_black": 5, "filaments": True, "surroundings": True, "stars": []},
     "omega-nebula": {"field": 46, "image": "eso1537a", "photo_black": 12, "filaments": True, "surroundings": True, "stars": []},
-    "eagle-nebula": {"field": 46, "image": "noao-04086", "pixels": 1536, "photo_black": 3, "golden": 1.45, "filaments": True, "surroundings": True,
+    "eagle-nebula": {"field": 46, "image": "noao-04086", "pixels": 1536, "photo_black": 3, "lines": [[0.35, 0.8, 0.06], [0.02, 0.15, 0.42], [0.02, 0.24, 0.5]], "filaments": True, "surroundings": True,
                      "stars": [[274.7295, -13.5404, 2.6], [274.6146, -13.9887, 0.7], [274.6564, -13.9782, 0.7], [274.6113, -14.0737, 0.7], [274.7443, -13.9917, 0.8], [274.7964, -13.9449, 0.5],
                                [274.7763, -13.9625, 0.5], [274.7342, -13.8089, 0.25], [274.8328, -13.9044, 0.8]]},
     "carina-nebula": {"field": 140, "image": "eso1250a", "photo_black": 3, "filaments": True, "surroundings": True, "stars": []},
     "rosette-nebula": {"field": 130, "image": "noirlab2424a", "pixels": 1536, "photo_black": 2, "filaments": True,
-                       "surroundings": True, "stars": []},
+                       "lines": [[0.68, 0.04, 0], [0.08, 0.14, 0.14], [0.16, 0.10, 0.30]], "surroundings": True, "stars": []},
     "north-america-nebula": {"field": 270, "black": 30, "stretch": 1.6,
                              "stars": [[316.242, 43.927, 9], [313.315, 44.38, 8], [312.523, 44.061, 4], [313.347, 45.187, 4], [315.287, 46.154, 7], [315.696, 45.859, 7]]},
     "california-nebula": {"field": 240, "black": 50, "gain": 2.6, "stretch": 1.4, "stars": [[59.7413, 35.7910, 14]]},
     "heart-nebula": {"field": 188, "image": "ic1805-baumelle", "pixels": 1536, "photo_black": 25, "grain": 1.1, "warm_black": 5, "gain": 1.7, "filaments": True,
                      "surroundings": True, "stars": []},
-    "soul-nebula": {"field": 190, "image": "ic1848-castro", "photo_black": 25, "warm_black": 8, "filaments": True,
+    "soul-nebula": {"field": 190, "lines": [[0.65, 0.35, 0.08], [0.05, 0.12, 0.2], [0.1, 0.14, 0.3]], "image": "ic1848-castro", "photo_black": 25, "warm_black": 8, "filaments": True,
                     "surroundings": True, "stars": []},
     "tarantula-nebula": {"field": 36, "image": "eso0650a", "gain": 1.4, "photo_black": 20, "filaments": True, "stars": []},
     # grain: blur in pixels that hides the photograph's noise. gain: lifts a photograph published darker than the others. surroundings: continue the light past the photograph's edge. filaments: threads that star removal must keep.
@@ -437,8 +462,8 @@ NEBULAE = {
     "sh-2-64": {"field": 70, "map": WISE, "black": 45, "power": 0.75, "tint": [2.6, 0.7, 0.9], "around_only": [[-3, 0], 17, 27]},
     "w51": {"field": 110, "map": WISE, "black": 45, "power": 0.7, "tint": [2.9, 0.78, 0.98], "around_only": [[1, -3], 30, 44], "stars": []},
     "rcw-49": {"field": 44, "warm": "herschel-70", "image": "eso0837a", "photo_black": 20, "gain": 1.7, "filaments": True, "surroundings": True, "glare": [0.72, 0.58], "around_only": [[2, 0], 11, 18], "stars": [[155.9664, -57.956, 6.5]]},
-    "sh-2-106": {"field": 4.6, "warm": "herschel-70", "image": "heic1118a", "photo_black": 8, "filaments": True, "surroundings": True, "around_only": [[0, 0], 1.5, 2.1], "stars": []},
-    "southern-crab-nebula": {"field": 2, "warm": "light", "image": "heic1907a", "photo_black": 45, "power": 0.7, "gain": 2, "filaments": True, "stars": []},
+    "sh-2-106": {"field": 4.6, "lines": [[0.35, 0.15, 0.6], [0.14, 0.1, 0.1], [0.05, 0.07, 0.22]], "warm": "herschel-70", "image": "heic1118a", "photo_black": 8, "filaments": True, "surroundings": True, "around_only": [[0, 0], 1.5, 2.1], "stars": []},
+    "southern-crab-nebula": {"field": 2, "lines": [[0.6, 0.5, 0.05], [0.05, 0.1, 0.5], [0.07, 0.18, 0.5]], "warm": "light", "image": "heic1907a", "photo_black": 45, "power": 0.7, "gain": 2, "filaments": True, "stars": []},
     "sher-25-nebula": {"field": 1.3, "warm": "light", "image": "opo9920a", "photo_black": 45, "power": 0.42, "gain": 1.7, "filaments": True, "around_only": [[0.02, 0], 0.33, 0.42], "stars": [[168.7819, -61.2549, 0.035], [168.78, -61.2606, 0.12], [168.7853, -61.2607, 0.05], [168.7911, -61.2584, 0.05]]},
     "ring-nebula": {"field": 2.8, "image": "heic1310a", "photo_black": 8, "filaments": True, "stars": []},
     "cats-eye-nebula": {"field": 1.3, "image": "heic0414a", "photo_black": 8, "filaments": True, "stars": []},
@@ -471,7 +496,7 @@ NEBULAE = {
     "vdb-127": {"field": 180, "dusty": [1.5, 0.95, 0.5], "warm_black": 42, "around_only": [[-4, 2], 26, 46]},
     "medusa-nebula": {"field": 24, "image": "noaoann09008a", "photo_black": 45, "gain": 1.4, "filaments": True, "around_only": [[0, -1.2], 7.2, 10], "stars": []},
     "butterfly-nebula": {"field": 9, "warm": "light", "image": "noirlab2530a", "photo_black": 74, "power": 1.2, "gain": 1.3, "filaments": True, "stars": []},
-    "ant-nebula": {"field": 2.2, "warm": "light", "image": "heic0101a", "photo_black": 45, "gain": 1.3, "filaments": True,
+    "ant-nebula": {"field": 2.2, "lines": [[0.36, 0.4, 0.3], [0.07, 0.11, 0.2], [0.08, 0.13, 0.3]], "warm": "light", "image": "heic0101a", "photo_black": 45, "gain": 1.3, "filaments": True,
                    "stars": [[244.3119, -51.9984, 0.13], [244.2945, -52.0008, 0.09], [244.2851, -51.9962, 0.09], [244.3094, -51.9821, 0.05], [244.3170, -51.9781, 0.07], [244.2956, -51.9742, 0.05], [244.2903, -51.9768, 0.05], [244.2963, -51.9795, 0.06]]},
     "ngc-2392": {"field": 1.3, "warm": "light", "image": "heic9910a", "photo_black": 8, "filaments": True, "stars": []},
     "crab-nebula": {"field": 9, "image": "heic0515a", "pixels": 512, "photo_black": 10, "filaments": True, "warm": "light", "stars": []},
@@ -481,11 +506,11 @@ NEBULAE = {
                  "stars": [[52.3324, 31.4158, 0.35], [52.2384, 31.2386, 1.5], [52.4614, 31.3033, 1.2], [52.5028, 31.4912, 1], [52.4265, 31.4875, 0.7], [52.5233, 31.3726, 0.8], [52.2317, 31.5089, 0.8]]},
     "ngc-2023": {"field": 18, "image": "noao-n2023block", "photo_black": 55, "gain": 1.2, "filaments": True, "surroundings": True, "around_only": [[0.2, 0], 2.8, 6], "stars": []},
     "ngc-2071": {"field": 24, "image": "eso1105a", "photo_black": 40, "gain": 0.85, "filaments": True, "surroundings": True, "around_only": [[0.4, -0.6], 4, 7.6], "stars": []},
-    "twin-jet-nebula": {"field": 1.35, "warm": "light", "image": "opo9738a", "photo_black": 40, "gain": 1.3, "filaments": True, "stars": []},
-    "hourglass-nebula": {"field": 0.44, "warm": "light", "image": "opo9607a", "photo_black": 30, "gain": 1.3, "filaments": True, "stars": []},
+    "twin-jet-nebula": {"field": 1.35, "lines": [[0.35, 0.65, 0.1], [0.08, 0.08, 0.45], [0.03, 0.1, 0.5]], "warm": "light", "image": "opo9738a", "photo_black": 40, "gain": 1.3, "filaments": True, "stars": []},
+    "hourglass-nebula": {"field": 0.44, "lines": [[0.7, 0.4, 0.04], [0.07, 0.08, 0.5], [0.06, 0.16, 0.5]], "warm": "light", "image": "opo9607a", "photo_black": 30, "gain": 1.3, "filaments": True, "stars": []},
     "egg-nebula": {"field": 1.5, "warm": "light", "image": "opo0309a", "photo_black": 40, "gain": 1.7, "filaments": True, "stars": [[315.56967, 36.69158, 0.05], [315.57015, 36.69712, 0.03]]},
     "red-rectangle-nebula": {"field": 0.56, "warm": "light", "image": "heic0408a", "photo_black": 35, "gain": 1.3, "filaments": True, "stars": []},
-    "calabash-nebula": {"field": 1.6, "warm": "light", "image": "potw1705a", "photo_black": 45, "gain": 1.2, "filaments": True, "stars": [[115.57637, -14.71449, 0.06], [115.56008, -14.71421, 0.06], [115.56628, -14.71702, 0.05], [115.57211, -14.71973, 0.05]]},
+    "calabash-nebula": {"field": 1.6, "lines": [[0.5, 0.3, 0.5], [0.3, 0.27, 0.08], [0.13, 0.12, 0.18]], "warm": "light", "image": "potw1705a", "photo_black": 45, "gain": 1.2, "filaments": True, "stars": [[115.57637, -14.71449, 0.06], [115.56008, -14.71421, 0.06], [115.56628, -14.71702, 0.05], [115.57211, -14.71973, 0.05]]},
     "stingray-nebula": {"field": 0.1, "warm": "light", "image": "opo9815a", "photo_black": 25, "filaments": True, "stars": []},
     "toby-jug-nebula": {"field": 9, "warm": "light", "image": "eso1343a", "photo_black": 40, "gain": 1.2, "filaments": True, "around_only": [[0, 0], 2.4, 3.3], "stars": [[119.1712, -59.09195, 0.6], [119.10166, -59.115, 0.5], [119.15078, -59.17311, 0.3], [119.27507, -59.1396, 0.25]]},
     "ic-348": {"field": 50, "black": 60, "scattered": True, "stretch": 2.4, "gain": 1.3, "around_only": [[-1, 1.5], 3, 12], "stars": [[56.0798, 32.2882, 6.2]]},
@@ -528,7 +553,7 @@ NEBULAE = {
     "lotr-5": {"field": 24, "plates": [0, 1.3], "warm": "light", "around_only": [[0, 0], 4.7, 6], "grain": 8, "stars": [[193.8905, 25.8918, 1], [193.8262, 25.8468, 0.5], [193.8972, 25.8286, 0.7], [193.9124, 25.927, 0.4]]},
     "cone-nebula": {"field": 64, "image": "noao-04493", "photo_black": 30, "filaments": True, "surroundings": True, "around_only": [[0, 0], 22, 31], "stars": [[100.2477, 9.8942, 3], [100.3661, 9.8526, 1], [99.8967, 9.7534, 1], [100.5715, 9.5415, 1], [100.297, 9.458, 0.7], [100.1744, 9.7834, 1]]},
     "elephants-trunk-nebula": {"field": 230, "black": 40, "stretch": 2, "glare": [0.26, 0.24], "around_only": [[0, 14], 72, 90], "stars": [[325.878, 58.7854, 9], [324.737, 57.5025, 6]]},
-    "bubble-nebula": {"field": 18, "image": "noao0702a", "photo_black": 50, "power": 1.5, "gain": 2, "filaments": True, "around_only": [[-0.5, -0.5], 4.4, 6.6], "stars": [[350.0032, 61.1515, 1.8], [350.3759, 61.112, 1.2], [350.1443, 61.0713, 1], [350.145, 61.0281, 0.9], [350.1034, 61.0408, 0.9], [349.958, 61.3448, 1.2], [350.5236, 61.3431, 1.4]]},
+    "bubble-nebula": {"field": 18, "lines": [[0.55, 0.15, 0.5], [0.06, 0.12, 0.1], [0.12, 0.1, 0.22]], "image": "noao0702a", "photo_black": 50, "power": 1.5, "gain": 2, "filaments": True, "around_only": [[-0.5, -0.5], 4.4, 6.6], "stars": [[350.0032, 61.1515, 1.8], [350.3759, 61.112, 1.2], [350.1443, 61.0713, 1], [350.145, 61.0281, 0.9], [350.1034, 61.0408, 0.9], [349.958, 61.3448, 1.2], [350.5236, 61.3431, 1.4]]},
     "cats-paw-nebula": {"field": 50, "image": "eso1003a", "photo_black": 35, "filaments": True, "glare": [0.6, 0.45], "warm": "herschel-70", "around_only": [[-2, -4], 14, 20], "stars": []},
     "lobster-nebula": {"field": 100, "image": "noirlab2221a", "photo_black": 35, "filaments": True, "glare": [0.8, 0.6], "warm": "herschel-70", "around_only": [[0, 0], 34, 46], "stars": [[261.2533, -34.6906, 7], [261.2863, -34.5593, 4], [261.0302, -34.7778, 5], [261.6714, -34.0882, 4.5], [261.3236, -34.2549, 4], [261.6969, -33.8193, 4], [260.867, -34.4895, 3], [261.5338, -34.563, 2.5]]},
     "ngc-3603-nebula": {"field": 44, "image": "eso1425a", "photo_black": 45, "filaments": True, "warm": "herschel-70", "around_only": [[1.5, 1.5], 8, 11], "stars": [[168.7555, -61.0693, 1.6], [168.5992, -61.1589, 0.8], [169.0047, -61.1906, 0.7], [168.3747, -61.2638, 0.9], [168.7417, -61.4482, 1]]},
@@ -536,6 +561,15 @@ NEBULAE = {
     "owl-nebula": {"field": 8, "plates": [0.9, 1], "power": 2.8, "warm": "light", "around_only": [[0, 0], 1.6, 1.9], "stars": [[168.698802, 55.019029, 0.08]]},
     "little-dumbbell-nebula": {"field": 9, "gain": 1.4, "image": "noao-m76block", "pixels": 512, "photo_black": 40, "filaments": True, "warm": "light", "around_only": [[0, 0], 2.4, 3.6], "stars": [[25.5602, 51.6095, 0.42], [25.5301, 51.5753, 0.42]]},
     "saturn-nebula": {"field": 1.3, "image": "eso1731a", "pixels": 512, "photo_black": 12, "filaments": True, "warm": "light", "around_only": [[0, 0], 0.5, 0.62], "stars": []},
+    "pacman-nebula": {"field": 62, "image": "noao-ngc281", "photo_black": 25, "filaments": True, "surroundings": True, "around_only": [[0, 0], 20, 29], "stars": [[13.6349, 56.3211, 1.6], [13.0725, 56.2651, 1.4], [12.7293, 56.6269, 1.2], [12.8686, 56.5019, 0.9]]},
+    "wizard-nebula": {"field": 52, "image": "noao-ngc7380", "photo_black": 25, "filaments": True, "surroundings": True, "around_only": [[2, -3], 14, 20], "stars": []},
+    "monkey-head-nebula": {"field": 72, "black": 40, "stretch": 1.8, "around_only": [[0, 0], 22, 32], "stars": [[92.1361, 20.6513, 1], [92.8111, 20.5622, 1.1], [92.3445, 20.8773, 2.4, 20]]},
+    "tadpole-nebula": {"field": 70, "black": 40, "stretch": 1.8, "around_only": [[0, 0], 20, 30], "stars": [[80.2059, 33.4754, 1.2], [80.3408, 33.3831, 0.9], [80.5846, 33.7903, 1.4], [80.5173, 33.6952, 0.8]]},
+    "running-chicken-nebula": {"field": 130, "image": "eso2320a", "photo_black": 25, "filaments": True, "gain": 1.2, "glare": [0.58, 0.74], "around_only": [[-3, 4], 36, 53], "stars": [[173.9556, -63.0216, 7], [175.1797, -62.5595, 5], [175.9571, -62.8991, 5], [174.8364, -62.9307, 3], [175.607, -63.167, 3]]},
+    "seagull-nebula": {"field": 250, "black": 45, "stretch": 2, "gain": 1.7, "glare": [0.3, 0.36], "around_only": [[0, 0], 80, 115], "stars": [[106.7006, -11.3182, 5, 30], [107.3659, -10.3695, 4, 30], [106.0069, -10.1413, 4, 20], [105.4689, -10.8995, 3], [106.3446, -12.3513, 8], [106.666, -12.4144, 4, 20]]},
+    "cocoon-nebula": {"field": 24, "image": "noao-ic5146wideblock", "pixels": 512, "photo_black": 45, "filaments": True, "around_only": [[0.8, 0.8], 5.2, 7.6], "stars": [[328.3712, 47.268, 0.5], [328.3771, 47.2018, 0.5], [328.395, 47.2318, 0.3], [328.4325, 47.2747, 0.3], [328.3618, 47.3025, 0.25], [328.4291, 47.259, 0.3], [328.2899, 47.2568, 0.3], [328.4445, 47.2406, 0.25], [328.3529, 47.2356, 0.25], [328.3511, 47.2849, 0.2], [328.3767, 47.2208, 0.2], [328.4197, 47.3148, 0.2], [328.3734, 47.2329, 0.2], [328.4218, 47.2678, 0.2]]},
+    "cave-nebula": {"field": 66, "image": "noao-sh2-155", "photo_black": 15, "filaments": True, "surroundings": True, "around_only": [[0, 0], 18, 30], "stars": [[343.9954, 62.4329, 2.2], [344.1751, 62.6235, 0.8], [344.2029, 62.7291, 0.9], [344.9699, 62.7804, 1.3], [344.7423, 62.6682, 0.9], [343.9341, 62.3067, 0.9]]},
+    "skull-nebula": {"field": 7, "image": "eso2019a", "pixels": 512, "photo_black": 15, "feather": 0.02, "filaments": True, "warm": "light", "around_only": [[0, 0], 2.5, 3.2], "stars": [[11.7416, -11.8433, 0.17], [11.7504, -11.8798, 0.14], [11.7639, -11.8719, 0.12]]},
     "sh-2-68": {"field": 22, "image": "noao-sh2-68", "pixels": 512, "photo_black": 45, "filaments": True, "warm": "light", "around_only": [[0, 1], 5.5, 9], "stars": []},
     "ic-432": {"field": 30, "black": 60, "scattered": True, "stretch": 1.8, "around_only": [[0, 0], 4, 7], "stars": [[85.2375, -1.50833, 0.7]]},
     "ic-435": {"field": 20, "black": 60, "scattered": True, "stretch": 1.6, "around_only": [[0, 0], 3, 6], "stars": [[85.75208, -2.3125, 0.6]]},
@@ -809,7 +843,7 @@ def continued(directory, name, nebula, field, image, coverage):
     level, held = np.zeros_like(image), np.zeros((size, size))
     # Near the edge the nearest light counts most; farther out only the widest blur reaches.
     for sigma, share in ((size / 60, 1), (size / 25, 0.03), (size / 11, 0.001)):
-        level += share * np.stack([wide_blur(image[..., c] * weight, sigma) for c in range(3)], axis=-1)
+        level += share * np.stack([wide_blur(image[..., c] * weight, sigma) for c in range(image.shape[2])], axis=-1)
         held += share * wide_blur(weight, sigma)
     level = np.maximum(level, 0) / np.maximum(held, 1e-7)[..., None]
     plates = cells(survey(directory, name, DSS, nebula, field), FINE, 35).mean(axis=2)
@@ -944,11 +978,12 @@ def prepare(directory, name, nebula):
         steps = ((np.arange(size) + 0.5) / size - 0.5) * field
         x, y = np.meshgrid(steps, steps)
         image = image * smoothstep(outer, inner, np.hypot(y - north, x - east))[..., None]
-    if "golden" in settings:
-        # The picture shows hydrogen in green; here it is gold, as in the other nebulae.
-        image[..., 0] = np.maximum(image[..., 0], settings["golden"] * (image[..., 1] - 0.6 * image[..., 2]))
+    if "lines" in settings:
+        # A picture through narrow filters in invented colors: red, green and blue as shares of its own, for hydrogen's red and faint blue-green oxygen.
+        # The picture itself follows as three more channels, for the card's invented colors.
+        image = np.concatenate([image @ np.array(settings["lines"]).T, image], axis=2)
     if "grain" in settings:
-        image = np.stack([wide_blur(image[..., c], settings["grain"]) for c in range(3)], axis=-1).clip(0, 1)
+        image = np.stack([wide_blur(image[..., c], settings["grain"]) for c in range(image.shape[2])], axis=-1).clip(0, 1)
     if settings.get("surroundings"):
         image, coverage = continued(directory, name, nebula, field, image, coverage[..., 0]), 1
     steps = (np.arange(size) + 0.5) / size * 2 - 1
@@ -956,7 +991,7 @@ def prepare(directory, name, nebula):
     instrument = {"herschel": HERSCHEL, "herschel-70": HERSCHEL_70, "planck": DUST, "light": None}.get(settings.get("warm"), WISE)
     steps = (np.arange(FINE) + 0.5) / FINE * 2 - 1
     # Too small for any dust map: the dust follows the light.
-    warm = (warm_dust(directory, name, nebula, field, instrument) if instrument else resized(image.max(axis=2, keepdims=True), FINE)[..., 0]) * smoothstep(1, 0.8, np.hypot(*np.meshgrid(steps, steps)))
+    warm = (warm_dust(directory, name, nebula, field, instrument) if instrument else resized(image[..., -3:].max(axis=2, keepdims=True), FINE)[..., 0]) * smoothstep(1, 0.8, np.hypot(*np.meshgrid(steps, steps)))
     if "around_only" in settings and "tint" not in settings and "image" not in settings:
         # The clouds around these small nebulae would end in a hard edge.
         (north, east), inner, outer = settings["around_only"]
@@ -964,7 +999,9 @@ def prepare(directory, name, nebula):
         warm = warm * smoothstep(outer, 0.5 * inner, np.hypot(y - north, x - east))
     # Square roots spend the picture's levels on the faint dust.
     Image.fromarray(np.round(np.sqrt(np.repeat(warm[..., None], 3, 2)) * 255).astype(np.uint8)[::-1, ::-1]).save(directory / f"{name}.warm.png")
-    Image.fromarray((image * 255).astype(np.uint8)[::-1, ::-1]).save(directory / f"{name}.trace.png")
+    for kind, channels in (("trace", image[..., :3]), ("invented", image[..., 3:])):
+        if channels.size:
+            Image.fromarray((channels * 255).astype(np.uint8)[::-1, ::-1]).save(directory / f"{name}.{kind}.png")
     if "image" not in settings:
         credit = (settings.get("map", HALPHA) if "tint" in settings else WISE if "dusty" in settings else PLATES if "plates" in settings else settings.get("picture", DSS))["label"] + (f"; {DSS['label']}" if "reflected" in settings else "")
     else:

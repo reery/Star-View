@@ -1,7 +1,7 @@
 import {
   Box3, BufferGeometry, CanvasTexture, Color, DynamicDrawUsage, Float32BufferAttribute,
   Group, Line, LineBasicMaterial, LineDashedMaterial,
-  LineSegments, Matrix4, Object3D, PerspectiveCamera, Points, PointsMaterial, Scene,
+  LineSegments, Matrix4, Object3D, PerspectiveCamera, Points, PointsMaterial, Scene, type Spherical,
   Quaternion, Ray, Sphere, SRGBColorSpace, TOUCH, Vector3, Vector4, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -13,7 +13,7 @@ import type { ScenePass } from './scene-shader'
 import { createSceneCrossfade } from './scene-crossfade'
 import { updateCameraNearPlane } from './camera-depth'
 import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GALAXY_LABEL_PRIORITY_PC } from './milky-way-layer'
-import { createRenderStats, type RenderSetup, type RenderStats } from './render-stats'
+import { createRenderStats, trackGpuMemory, type RenderSetup, type RenderStats } from './render-stats'
 import { createEarthOrbitLayer } from './earth-orbit-layer'
 import { createOortCloudLayer, OORT_CLOUD_RADIUS_PC } from './oort-cloud-layer'
 import { createVisibilityConeLayer } from './visibility-cone-layer'
@@ -405,6 +405,7 @@ function sameIndexSet(first: ReadonlySet<number>, second: ReadonlySet<number>): 
 
 // Catalog and overlay refreshes recreate the viewer; keep one GL context instead of leaking one per refresh.
 let sharedRenderer: WebGLRenderer | null = null
+let gpuMemory: (() => number) | null = null
 
 export function createStarViewer(container: HTMLElement, stars: readonly Star[], options: ViewerOptions): StarViewer {
   const sun = stars.find((star) => star.id === 'sun')
@@ -413,6 +414,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const renderer = sharedRenderer ??= new WebGLRenderer({
     antialias: renderMultisampling(window.devicePixelRatio, false), alpha: true, powerPreference: 'low-power',
   })
+  gpuMemory ??= trackGpuMemory(renderer.getContext() as WebGL2RenderingContext)
   renderer.outputColorSpace = SRGBColorSpace
   renderer.setClearColor(0x000000, 0)
   renderer.setPixelRatio(renderPixelRatio(window.devicePixelRatio, false))
@@ -431,7 +433,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const controls = new OrbitControls(camera, canvas)
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   controls.enableDamping = !reducedMotion.matches
-  controls.dampingFactor = 0.2
+  const DRAG_DAMPING = 0.2
+  controls.dampingFactor = DRAG_DAMPING
   controls.minPolarAngle = 0
   controls.maxPolarAngle = Math.PI - 0.08
   const ROTATE_SPEED = 0.65
@@ -440,7 +443,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
 
   // OrbitControls captures camera.up only once. Observer view sets its spherical frame on the observer's up,
   // so drags turn the sky around that axis and the pole clamp prevents flips.
-  const orbitFrame = controls as unknown as { _quat: Quaternion; _quatInverse: Quaternion }
+  const orbitFrame = controls as unknown as { _quat: Quaternion; _quatInverse: Quaternion; _sphericalDelta: Spherical }
   const worldUp = new Vector3(0, 1, 0)
   function setOrbitUp(up: Vector3): void {
     camera.up.copy(up).normalize()
@@ -1030,6 +1033,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const OBSERVER_ROLL_STEP = Math.PI / 12
   const OBSERVER_POLE_MARGIN = 0.05
   const OBSERVER_ZOOM_DURATION_MS = 360
+  /** Per frame at 60 fps: a flick coasts for about a third of a second's worth of its speed. */
+  const SKY_GLIDE_DAMPING = 0.05
+  /** Slower releases, about 50 px/s, stay put. A tap that stops a glide with more than this left does nothing else. */
+  const SKY_GLIDE_MIN_PX = 16
   /** A 100 px wheel notch zooms by about 10%. */
   const OBSERVER_ZOOM_PER_PIXEL = 0.001
   /** The magnification observer view holds or is easing to. */
@@ -1192,6 +1199,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let renderStats: ReturnType<typeof createRenderStats> | null = null
   let controlsInteracting = false
   let controlsSettling = false
+  /** The observer's sky coasts on after a finger flicked it. */
+  let skyGliding = false
   const focusTarget = new Vector3()
   let labelSizesDirty = true
   let ordinaryLayoutDirty = true
@@ -2611,8 +2620,33 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return layoutOrdinaryLabels
   }
 
+  /** How many pixels the damped rotation still turns the center of the observer's sky. */
+  function skyGlidePixels(): number {
+    const { theta, phi } = orbitFrame._sphericalDelta
+    return Math.hypot(theta, phi) * renderHeight * camera.zoom / (2 * Math.tan(camera.fov * Math.PI / 360))
+  }
+
+  /** Lets the sky coast from the speed the finger left it at, slowing down like a map on a phone. */
+  function startSkyGlide(): void {
+    // Each frame turns by the remaining rotation times the damping, so this keeps the speed under the weaker damping.
+    const stretch = DRAG_DAMPING / SKY_GLIDE_DAMPING
+    if (skyGlidePixels() * stretch < SKY_GLIDE_MIN_PX) return
+    orbitFrame._sphericalDelta.theta *= stretch
+    orbitFrame._sphericalDelta.phi *= stretch
+    controls.dampingFactor = SKY_GLIDE_DAMPING
+    skyGliding = true
+  }
+
+  function stopSkyGlide(): void {
+    if (!skyGliding) return
+    skyGliding = false
+    orbitFrame._sphericalDelta.set(0, 0, 0)
+    controls.dampingFactor = DRAG_DAMPING
+  }
+
   /** Ends any focus animation and orbit damping before the camera is placed directly. */
   function stopCameraMotion(): void {
+    stopSkyGlide()
     focusTransition = null
     controlsInteracting = false
     controlsSettling = false
@@ -2860,9 +2894,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
 
   function updateRotateSpeed(): void {
-    // In observer view a finger pulls the sky along with it, so the point it touched stays under it. OrbitControls
-    // turns a full circle per canvas height at speed 1. A mouse drag turns the view.
-    const speed = observerViewEnabled && touches.size > 0 ? -Math.tan(camera.fov * Math.PI / 360) / Math.PI : ROTATE_SPEED
+    // In observer view a drag pulls the sky along with it, so the point it grabbed stays under it. OrbitControls
+    // turns a full circle per canvas height at speed 1.
+    const speed = observerViewEnabled ? -Math.tan(camera.fov * Math.PI / 360) / Math.PI : ROTATE_SPEED
     // Drags turn by a fixed angle per pixel; magnifying would sweep the sky past faster by the same factor.
     controls.rotateSpeed = speed / camera.zoom
   }
@@ -3263,6 +3297,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   canvas.addEventListener('pointerdown', (event) => {
     if (touches.size === 0) options.onInteraction()
     gesture.begin(event)
+    if (skyGliding) {
+      if (skyGlidePixels() > SKY_GLIDE_MIN_PX) gesture.cancel(event.pointerId)
+      stopSkyGlide()
+    }
     if (event.pointerType === 'touch') touches.set(event.pointerId, event)
     updateRotateSpeed()
     pressEvent = event
@@ -3328,6 +3366,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function onControlsEnd(): void {
     controlsInteracting = false
     controlsSettling = true
+    if (observerViewEnabled && controls.enableDamping && pressEvent?.pointerType === 'touch') startSkyGlide()
     captureFollowTarget()
     requestRender()
   }
@@ -3355,6 +3394,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     }
     controls.enableDamping = !reducedMotion.matches
     if (reducedMotion.matches) {
+      stopSkyGlide()
       controlsInteracting = false
       controlsSettling = false
     }
@@ -3470,13 +3510,22 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
       // Slow auto-rotation moves the camera by less than OrbitControls reports as a change.
       if (controls.autoRotate) invalidateProjection()
+      // So does turning the observer's sky: magnified 10 times, the names would trail it by 10 px and then jump.
+      if (observerViewEnabled && (controlsInteracting || controlsSettling)) {
+        applyObserverRollFrame()
+        invalidateProjection()
+      }
+      const skyCoasting = observerViewEnabled && controlsSettling && skyGlidePixels() >= 1
+      if (!skyCoasting) stopSkyGlide()
       // Damping leaves a residue that later frames (close light, fades) apply. Elapsed-time damping lifts it above
       // OrbitControls' change threshold on longer frames, so it must not restart settling and blink label shadows.
-      if (controlsInteracting || (changed && controlsSettling) || controls.autoRotate) {
+      if (controlsInteracting || skyCoasting || (changed && controlsSettling) || controls.autoRotate) {
         controlsSettling = true
         continueRendering = true
       } else if (controlsSettling) {
         controlsSettling = false
+        // Later frames would turn the sky by the rest without moving the names.
+        if (observerViewEnabled) orbitFrame._sphericalDelta.set(0, 0, 0)
         resize()
       }
       spaceshipFlying = spaceshipCockpit && flySpaceship(elapsedMs)
@@ -3634,6 +3683,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     programsCompiling = false
     options.onStatus(null)
     milkyWay.reload()
+    molecularCloudLayer?.reload()
     resetCadenceSamples()
     resize()
     requestRender()
@@ -3982,6 +4032,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
           programs: programs?.length ?? 0,
           geometries: memory.geometries,
           textures: memory.textures,
+          gpuBytes: gpuMemory!(),
+          pageBytes: (performance as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null,
         })
       }) : null
     },

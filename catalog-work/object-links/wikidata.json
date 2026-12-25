@@ -14169,6 +14169,11 @@
   "article": "IC 2220"
  },
  {
+  "item": "Q79642350",
+  "article": "IC 2944",
+  "sim": "IC 2944"
+ },
+ {
   "item": "Q645964",
   "article": "IC 348",
   "sim": "IC 348"
@@ -14179,6 +14184,11 @@
   "sim": "IC 405"
  },
  {
+  "item": "Q3146561",
+  "article": "IC 410",
+  "sim": "IC 410"
+ },
+ {
   "item": "Q2355688",
   "article": "IC 443",
   "sim": "IC 443"
@@ -14187,6 +14197,11 @@
   "item": "Q2554542",
   "sim": "IC 4592",
   "article": "IC 4592"
+ },
+ {
+  "item": "Q261879",
+  "article": "IC 5146",
+  "sim": "IC 5146"
  },
  {
   "item": "Q640325",
@@ -16136,9 +16151,35 @@
   "sim": "NGC 2071"
  },
  {
+  "item": "Q696249",
+  "article": "NGC 2174",
+  "sim": "NGC 2174"
+ },
+ {
   "item": "Q226134",
   "article": "NGC 2264",
   "sim": "NGC 2264"
+ },
+ {
+  "item": "Q536591",
+  "article": "NGC 246",
+  "sim": "NGC 246"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q641074",
+  "parentClass": "Q1519541",
+  "article": "NGC 281",
+  "sim": "NGC 281"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q641074",
+  "parentClass": "Q2490",
+  "article": "NGC 281",
+  "sim": "NGC 281"
  },
  {
   "item": "Q725489",
@@ -19000,6 +19041,14 @@
   "item": "Q3958766",
   "sim": "LBN 094.98-16.95",
   "article": "Sh 2-126"
+ },
+ {
+  "parent": "Q33187",
+  "parentArticle": "Orion Arm",
+  "item": "Q859146",
+  "parentClass": "Q2311038",
+  "article": "Sh 2-155",
+  "sim": "LBN 110.11+02.44"
  },
  {
   "item": "Q3958783",
@@ -36927,6 +36976,10 @@
   "item": "Q16571814",
   "parentClass": "Q50053",
   "sim": "HD 13445B"
+ },
+ {
+  "sim": "SH 2-142",
+  "item": "Q16605497"
  },
  {
   "item": "Q16801338",
@@ -68240,6 +68293,10 @@
  {
   "item": "Q87865434",
   "sim": "SSSPM J1444-2019"
+ },
+ {
+  "item": "Q87867697",
+  "sim": "LBN 1033"
  },
  {
   "item": "Q87878062",

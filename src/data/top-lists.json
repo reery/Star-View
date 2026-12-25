@@ -6956,6 +6956,17 @@
        }
       },
       {
+       "name": "Cocoon Nebula",
+       "value": 2.18,
+       "distance_pc": 749.3,
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "cocoon-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "North America and Pelican Nebulae",
        "value": 55.52,
        "distance_pc": 795.0,
@@ -6967,6 +6978,17 @@
        }
       },
       {
+       "name": "Cave Nebula",
+       "value": 11.91,
+       "distance_pc": 819.0,
+       "constellation": "Cepheus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "cave-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Elephant’s Trunk Nebula",
        "value": 44.81,
        "distance_pc": 906.0,
@@ -6974,6 +6996,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "elephants-trunk-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "Seagull Nebula",
+       "value": 50.06,
+       "distance_pc": 1147.0,
+       "constellation": "Canis Major",
+       "object": {
+        "catalog": "nebulae",
+        "id": "seagull-nebula",
         "designation": null
        }
       },
@@ -7088,6 +7121,17 @@
        }
       },
       {
+       "name": "Monkey Head Nebula",
+       "value": 20.58,
+       "distance_pc": 1769.0,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "monkey-head-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Soul Nebula",
        "value": 71.85,
        "distance_pc": 2058.0,
@@ -7110,6 +7154,17 @@
        }
       },
       {
+       "name": "Running Chicken Nebula",
+       "value": 54.25,
+       "distance_pc": 2331.0,
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "running-chicken-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Carina Nebula",
        "value": 143.6,
        "distance_pc": 2350.0,
@@ -7128,6 +7183,39 @@
        "object": {
         "catalog": "nebulae",
         "id": "bubble-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "Wizard Nebula",
+       "value": 19.32,
+       "distance_pc": 2657.0,
+       "constellation": "Cepheus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "wizard-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "Pacman Nebula",
+       "value": 27.56,
+       "distance_pc": 2707.0,
+       "constellation": "Cassiopeia",
+       "object": {
+        "catalog": "nebulae",
+        "id": "pacman-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "Tadpole Nebula",
+       "value": 33.21,
+       "distance_pc": 2854.0,
+       "constellation": "Auriga",
+       "object": {
+        "catalog": "nebulae",
+        "id": "tadpole-nebula",
         "designation": null
        }
       },
@@ -8123,6 +8211,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "tk-1",
+        "designation": null
+       }
+      },
+      {
+       "name": "Skull Nebula",
+       "value": 0.6601,
+       "distance_pc": 555.8,
+       "constellation": "Cetus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "skull-nebula",
         "designation": null
        }
       },

@@ -33,6 +33,8 @@ export interface MolecularCloudLayer {
   setSelected(id: string | null): void
   /** Absorbs light as in visible light, more or less, or glows in the band's false colors where clouds emit. */
   setBand(band: WavelengthBandId): void
+  /** Fills all clouds again, as the graphics context was lost. */
+  reload(): void
   render(renderer: WebGLRenderer, scene: Scene, camera: Camera): void
   dispose(): void
 }
@@ -93,7 +95,7 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
   const sources = clouds.map(sampleCloud)
   const samplePoint = new Vector3()
   const gas = createCloudGas(sources, (source, index) => source.surveyed ? reflectionWeight(samplePoint.fromArray(source.centers, 3 * index)) : 0, onReady)
-  gas.fill(sources.keys())
+  gas.fill()
   const edgeTone = (palette: 'real' | 'exaggerated') => (index: number) => {
     const { body, rim } = dustGeometry(clouds[index]!)!.palette[palette]
     return new Color(body).lerp(new Color(rim), 0.6)
@@ -398,17 +400,16 @@ export function createMolecularCloudLayer(clouds: readonly Star[], mode: StarCol
       const next = band === 'radio' ? 2 : band === 'far-infrared' ? 1 : infrared ? 3 : 0
       if (next === tracer) return
       tracer = next
-      const changed: number[] = []
       sources.forEach(({ shapes, count, surveyed }, index) => {
         if (!surveyed) return
         const { near_ir: walls, survey_weights: weights } = dustGeometry(clouds[index]!)!
         for (let i = 0; i < count; i++) {
           shapes[2 * i + 1] = infrared && walls ? parseInt(walls[i]!, 16) / 15 : surveyOpacity(clouds[index]!.id, weights!, i, infrared ? 0 : tracer)
         }
-        changed.push(index)
       })
-      gas.fill(changed)
+      gas.fill()
     },
+    reload: () => gas.fill(),
     render(renderer, scene, camera) {
       dimByDust(scene)
       shade.dustDims.value = root.visible && bandWeights.absorption > 0

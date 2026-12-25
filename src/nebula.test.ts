@@ -12,7 +12,7 @@ import { parseNebulaOverlayManifest, parseNebulaOverlayPayload } from './nebula-
 import { createPuffLayer, detailPuffCount, nebulaBasis, packNebulaInstances, puffSource, seededRandom } from './nebula-layer'
 import { createNebulaLayer, nebulaExposure, nebulaPuffSource } from './nebula-map'
 import far from './data/nebula-far/far.json'
-import { hasNebulaVolume, nebulaFrame } from './nebula-volume'
+import { hasInventedColors, hasNebulaVolume, nebulaFrame } from './nebula-volume'
 import { nebulaObjects } from './nebula-objects'
 import { nebulaReferenceInBand, shownInBand, WAVELENGTH_BANDS } from './wavelength-vision'
 
@@ -52,8 +52,8 @@ describe('nebula overlay data', () => {
       ['pleiades-nebula', 'reflection_nebula'],
       ['orion-nebula', 'hii_region'],
     ])
-    expect(nebulae).toHaveLength(156)
-    expect(manifest.counts).toEqual({ reflection_nebula: 65, hii_region: 43, planetary_nebula: 28, supernova_remnant: 20 })
+    expect(nebulae).toHaveLength(165)
+    expect(manifest.counts).toEqual({ reflection_nebula: 65, hii_region: 51, planetary_nebula: 29, supernova_remnant: 20 })
     expect(byId('sh-2-216').type).toBe('planetary_nebula')
   })
 
@@ -79,6 +79,7 @@ describe('nebula overlay data', () => {
     const cutoffPc = 2000 / LIGHT_YEARS_PER_PARSEC
     // Showcases, the remnants of supernovae with recorded dates, the most important far nebulae and landmark H II regions lie beyond the census.
     const showcases = [...stellarOutflows, 'cone-nebula', 'elephants-trunk-nebula', 'bubble-nebula', 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula',
+      'pacman-nebula', 'wizard-nebula', 'monkey-head-nebula', 'tadpole-nebula', 'running-chicken-nebula', 'seagull-nebula', 'cocoon-nebula', 'cave-nebula', 'skull-nebula',
       'southern-crab-nebula', 'sher-25-nebula', 'orion-nebula', 'crab-nebula', 'rcw-86', 'rx-j1713-3946', 'sn-1006', 'pa-30', 'tychos-supernova-remnant',
       'keplers-supernova-remnant', 'cassiopeia-a', 'sn-1987a', 'lagoon-nebula', 'trifid-nebula', 'eagle-nebula', 'omega-nebula',
       'rosette-nebula', 'carina-nebula', 'north-america-nebula', 'veil-nebula', 'tarantula-nebula', 'simeis-147', 'ic-443', 'puppis-a', 'w44',
@@ -201,14 +202,24 @@ describe('simulated nebulae', () => {
     }
   })
 
+  it('ships a small picture for exactly the nebulae with invented colors', () => {
+    const files = import.meta.glob<{ gas: { invented?: number } }>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
+    const pictures = import.meta.glob('./data/nebula-volumes/*.invented.webp', { query: '?url&no-inline' })
+    for (const [file, { gas }] of Object.entries(files)) {
+      const id = file.slice(file.lastIndexOf('/') + 1, -'.json'.length)
+      expect(hasInventedColors(id), id).toBe(gas.invented !== undefined)
+      expect(file.replace('.json', '.invented.webp') in pictures, id).toBe(gas.invented !== undefined)
+    }
+  })
+
   it('gives H II regions of simulated gas young stars, but not those that lone or scattered stars light, or the Helix', () => {
-    for (const id of ['orion-nebula', 'lambda-orionis-nebula', 'carina-nebula', 'lagoon-nebula', 'trifid-nebula', 'omega-nebula', 'tarantula-nebula', 'north-america-nebula', 'rosette-nebula', 'heart-nebula', 'soul-nebula', 'cygnus-x', 'sh-2-277', 'eagle-nebula', 'sh-2-64', 'w51', 'rcw-49', 'sh-2-106', 'w49a', 'cone-nebula', 'elephants-trunk-nebula', 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula']) {
+    for (const id of ['orion-nebula', 'lambda-orionis-nebula', 'carina-nebula', 'lagoon-nebula', 'trifid-nebula', 'omega-nebula', 'tarantula-nebula', 'north-america-nebula', 'rosette-nebula', 'heart-nebula', 'soul-nebula', 'cygnus-x', 'sh-2-277', 'eagle-nebula', 'sh-2-64', 'w51', 'rcw-49', 'sh-2-106', 'w49a', 'cone-nebula', 'elephants-trunk-nebula', 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula', 'pacman-nebula', 'wizard-nebula', 'monkey-head-nebula', 'tadpole-nebula', 'running-chicken-nebula', 'seagull-nebula', 'cocoon-nebula', 'cave-nebula']) {
       const star = byId(id)
       expect(hasNebulaVolume(id), id).toBe(true)
       expect(nebulaPuffSource(star, sun).cluster!.centers.every(Number.isFinite), id).toBe(true)
     }
     // Xi Persei lights the California Nebula from outside, the scattered stars of Orion Barnard’s Loop, and single stars, pairs or a cluster drawn on its own the others.
-    for (const id of ['monogem-ring', 'hoinga', 'g1-9p0-3', 'helix-nebula', 'dumbbell-nebula', 'ring-nebula', 'cats-eye-nebula', 'pleiades-nebula', 'ic-4604', 'ic-4606', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'ic-443', 'simeis-147', 'california-nebula', 'barnards-loop', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35', 'ic-59', 'ic-63', 'sh-2-9', 'sh-2-174', 'flaming-star-nebula', 'crescent-nebula', 'thors-helmet', 'sh-2-126', 'southern-crab-nebula', 'sher-25-nebula', 'homunculus-nebula', 'm1-67', 'pistol-nebula', 'hinds-variable-nebula', 'ic-4592', 'ic-4591', 'ic-4812', 'ngc-6726', 'ic-4605', 'ic-4601', 'ic-4603', 'vdb-27', 'vdb-111', 'vdb-127', 'ic-1287', 'medusa-nebula', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'cassiopeia-a', 'ngc-1333', 'ngc-2023', 'ngc-2071', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula', 'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'ic-348', 'tychos-supernova-remnant', 'keplers-supernova-remnant', 'sn-1006', 'sn-1987a', 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58', 'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'ngc-1360', 'vdb-152', 'vdb-141', 'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'ic-432', 'ic-435', 'ic-426', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150', 'lbn-472', 'vdb-50', 'vdb-38', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184', 'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-129', 'vdb-134', 'vdb-138', 'vdb-151', 'vdb-156', 'vdbh-7', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'bubble-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
+    for (const id of ['monogem-ring', 'hoinga', 'g1-9p0-3', 'helix-nebula', 'dumbbell-nebula', 'ring-nebula', 'cats-eye-nebula', 'pleiades-nebula', 'ic-4604', 'ic-4606', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'ic-443', 'simeis-147', 'california-nebula', 'barnards-loop', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35', 'ic-59', 'ic-63', 'sh-2-9', 'sh-2-174', 'flaming-star-nebula', 'crescent-nebula', 'thors-helmet', 'sh-2-126', 'southern-crab-nebula', 'sher-25-nebula', 'homunculus-nebula', 'm1-67', 'pistol-nebula', 'hinds-variable-nebula', 'ic-4592', 'ic-4591', 'ic-4812', 'ngc-6726', 'ic-4605', 'ic-4601', 'ic-4603', 'vdb-27', 'vdb-111', 'vdb-127', 'ic-1287', 'medusa-nebula', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'cassiopeia-a', 'ngc-1333', 'ngc-2023', 'ngc-2071', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula', 'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'ic-348', 'tychos-supernova-remnant', 'keplers-supernova-remnant', 'sn-1006', 'sn-1987a', 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58', 'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'ngc-1360', 'vdb-152', 'vdb-141', 'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'ic-432', 'ic-435', 'ic-426', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150', 'lbn-472', 'vdb-50', 'vdb-38', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184', 'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-129', 'vdb-134', 'vdb-138', 'vdb-151', 'vdb-156', 'vdbh-7', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'bubble-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
   })
 })
 

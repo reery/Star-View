@@ -15,7 +15,8 @@ interface Landmark {
 }
 
 // SIMBAD 2MASS designations from catalog-work/object-designations/extended.csv
-// (vdB illuminators) and the Bajamar Star's designation in the nebula catalog.
+// (vdB illuminators), the Bajamar Star's designation in the nebula catalog, and SIMBAD
+// for the last eight (HD 5005 has only a WISE designation there).
 const skySources: Record<string, [string, string]> = {
   'ic-4603': ['HD 147889', '16252430-2427565'],
   'iris-nebula': ['HD 200775', '21013691+6809476'],
@@ -23,6 +24,14 @@ const skySources: Record<string, [string, string]> = {
   'ic-348': ['HD 281159', '03443419+3209462'],
   'ngc-2071': ['HD 290861', '05470791+0017559'],
   'north-america-nebula': ['Bajamar Star', '20555125+4352246'],
+  'pacman-nebula': ['HD 5005', '00524928+5637386'],
+  'wizard-nebula': ['DH Cephei', '22465410+5805033'],
+  'monkey-head-nebula': ['HD 42088', '06093957+2029153'],
+  'tadpole-nebula': ['HD 242908', '05222930+3330503'],
+  'running-chicken-nebula': ['HD 101205', '11382038-6322219'],
+  'seagull-nebula': ['HD 53367', '07042551-1027156'],
+  'cocoon-nebula': ['BD+46 3474', '21532885+4715595'],
+  'cave-nebula': ['HD 217086', '22564717+6243376'],
 }
 
 // The source of a central cavity or outflow is placed at the model origin.

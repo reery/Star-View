@@ -704,7 +704,8 @@ def build_surface_brightness(directory):
     # A peak on a vast faint arc and a plate class for the whole region measure different things.
     uncalibrated = {entry["id"] for entry in additions if entry.get("calibrate") is False}
     # Dust hides some H II regions in visible light; the H-alpha in their field is foreground gas, so it only caps them.
-    obscured = {entry["id"] for entry in additions if entry.get("obscured")}
+    # So it does where the map does not resolve a small nebula, such as the Cocoon.
+    obscured = {entry["id"] for entry in additions if entry.get("obscured") or entry.get("unresolved")}
     rows = authored_rows()
 
     def field_peak(row):

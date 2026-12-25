@@ -1,32 +1,30 @@
 import {
   BackSide, BoxGeometry, Color, CustomBlending, Data3DTexture, DataTexture, FloatType, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry,
-  LinearFilter, LinearMipmapNearestFilter, Mesh, OneFactor, OneMinusSrcAlphaFactor, RGFormat, Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderTarget,
+  LinearFilter, LinearMipmapNearestFilter, Mesh, OneFactor, OneMinusSrcAlphaFactor, RedFormat, RepeatWrapping, Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderTarget,
   type Camera, type WebGLRenderer,
 } from 'three'
-import { SWAY, type CloudToFill, type FilledCloud } from './cloud-cells'
+import { ALIGN, ATLAS, SWAY, type CloudToFill, type FilledClouds } from './cloud-cells'
 import type { CloudSamples } from './cloud-extent'
 import { startWorker } from './worker-scripts'
 
 // Clouds and dark nebulae as one coarse volume of simulated dust. Its broad shapes are the catalog's measured samples; the
-// wisps are simulated and fixed in space. Each cloud is a box of cells within one shared 3D texture, and one draw call looks
-// through all boxes in view, at a third of the frame's size. Nothing is random between pixels or frames, so nothing flickers.
+// wisps are simulated and fixed in space. Each cloud is a box of cells within one shared 3D texture, which a worker fills and
+// packs closely. One draw call looks through all boxes in view, at a third of the frame's size. Nothing is random between
+// pixels or frames, so nothing flickers.
 
-/** Cells keep this many empty neighbors, so that neither filtering nor the coarser levels read another cloud. */
+/** Boxes reach this many cells beyond the dust and its wisps. Packing trims what stays empty. */
 const MARGIN = 4
-/** Boxes start and end on whole cells of the coarsest level used. */
-const ALIGN = 4
-const ATLAS = 256
 /** Of the frame's width and height. The dust is soft. */
 const SHARE = 1 / 3
 
-interface Box { cell: number; low: Vector3; size: [number, number, number]; at: [number, number, number] }
+interface Box { cell: number; low: Vector3; size: [number, number, number] }
 
-/** The boxes, side by side in rows and layers of the shared texture, the tallest first. */
-function arrange(sources: readonly CloudSamples[]): { boxes: Box[]; depth: number } {
-  const boxes = sources.map(({ centers, shapes, count }): Box => {
+/** The box of cells around each cloud. */
+function boxesAround(sources: readonly CloudSamples[]): Box[] {
+  return sources.map(({ centers, shapes, count }): Box => {
     const low = new Vector3(Infinity, Infinity, Infinity), high = low.clone().negate(), point = new Vector3()
     let radius = Infinity, widest = 0
-    if (count === 0) return { cell: 1, low: new Vector3(), size: [ALIGN, ALIGN, ALIGN], at: [0, 0, 0] }
+    if (count === 0) return { cell: 1, low: new Vector3(), size: [ALIGN, ALIGN, ALIGN] }
     for (let i = 0; i < count; i++) {
       point.fromArray(centers, 3 * i)
       low.min(point)
@@ -41,18 +39,8 @@ function arrange(sources: readonly CloudSamples[]): { boxes: Box[]; depth: numbe
     low.subScalar(reach)
     high.addScalar(reach)
     const size = [high.x - low.x, high.y - low.y, high.z - low.z].map((length) => Math.ceil(length / cell / ALIGN) * ALIGN) as Box['size']
-    return { cell, low, size, at: [0, 0, 0] }
+    return { cell, low, size }
   })
-  let x = 0, y = 0, z = 0, row = 0, layer = 0
-  for (const box of [...boxes].sort((a, b) => b.size[2] - a.size[2] || b.size[1] - a.size[1])) {
-    if (x + box.size[0] > ATLAS) { x = 0; y += row; row = 0 }
-    if (y + box.size[1] > ATLAS) { x = 0; y = 0; row = 0; z += layer; layer = 0 }
-    box.at = [x, y, z]
-    x += box.size[0]
-    row = Math.max(row, box.size[1])
-    layer = Math.max(layer, box.size[2])
-  }
-  return { boxes, depth: z + layer }
 }
 
 const TEXELS = 7
@@ -66,13 +54,19 @@ export const columnBefore = `
 
 /** `reflects` gives each sample's share of blue starlight that it scatters. `filled` runs once clouds are filled in. */
 export function createCloudGas(sources: readonly CloudSamples[], reflects: (source: CloudSamples, index: number) => number, filled: () => void) {
-  const { boxes, depth } = arrange(sources)
-  const cells = new Uint8Array(2 * ATLAS * ATLAS * depth)
-  const map = new Data3DTexture(cells, ATLAS, ATLAS, depth)
-  map.format = RGFormat
+  const boxes = boxesAround(sources)
+  const map = new Data3DTexture()
+  map.format = RedFormat
+  // The empty cells behind a cloud on the far side also lie before those on the near side.
+  map.wrapS = map.wrapT = map.wrapR = RepeatWrapping
   map.minFilter = LinearMipmapNearestFilter
   map.magFilter = LinearFilter
   map.generateMipmaps = true
+  // The page's copy is as large as the texture. At version 0, a restored graphics context waits for the clouds to be filled again.
+  map.onUpdate = () => {
+    map.image.data = null
+    map.version = 0
+  }
   const table = new Float32Array(4 * TEXELS * boxes.length)
   const tableMap = new DataTexture(table, TEXELS, boxes.length)
   tableMap.type = FloatType
@@ -82,21 +76,21 @@ export function createCloudGas(sources: readonly CloudSamples[], reflects: (sour
   const radii = half.map((extent) => extent.length())
 
   let worker: Worker | undefined
-  /** Clouds the worker still has to fill, in its order. */
-  const waiting: number[] = []
-  /** Takes over one filled cloud, and shows them once all are done. */
-  function take({ data }: MessageEvent<FilledCloud>): void {
-    const index = waiting.shift()!, { cell, size: [columns, rows, slices], at: [x, y, z] } = boxes[index]!, size = boxes[index]!.size
-    for (let k = 0, from = 0; k < slices; k++) for (let j = 0; j < rows; j++, from += 2 * columns) {
-      cells.set(data.cells.subarray(from, from + 2 * columns), 2 * (((z + k) * ATLAS + y + j) * ATLAS + x))
-    }
-    table.set([...centers[index]!.toArray(), cell, ...size, data.peak, x, y, z, sources[index]!.surveyed ? 1 : 0], 4 * TEXELS * index)
-    // From the middle, half a cell beyond the outermost dust.
-    table.set(data.first.map((first, axis) => first - 0.5 - size[axis]! / 2), 4 * (TEXELS * index + 5))
-    table.set(data.last.map((last, axis) => last + 1.5 - size[axis]! / 2), 4 * (TEXELS * index + 6))
-    if (waiting.length > 0) return
+  /** Takes over the filled clouds and shows them. */
+  function take({ data: { cells, depth, clouds } }: MessageEvent<FilledClouds>): void {
     worker!.terminate()
     worker = undefined
+    clouds.forEach(({ start, blue, peak, first, last }, index) => {
+      const { cell, size } = boxes[index]!
+      table.set([...centers[index]!.toArray(), cell, ...size, peak, ...start, sources[index]!.surveyed ? 1 : 0], 4 * TEXELS * index)
+      // From the middle, half a cell beyond the outermost dust.
+      table.set([...first.map((first, axis) => first - 0.5 - size[axis]! / 2), blue], 4 * (TEXELS * index + 5))
+      table.set(last.map((last, axis) => last + 1.5 - size[axis]! / 2), 4 * (TEXELS * index + 6))
+    })
+    // The size may change with the band, and only a new texture can take that.
+    if (map.image.depth !== depth) map.dispose()
+    map.image = { data: cells, width: ATLAS, height: ATLAS, depth }
+    uniforms.atlas.value.z = depth
     tableMap.needsUpdate = map.needsUpdate = true
     filled()
   }
@@ -110,7 +104,7 @@ export function createCloudGas(sources: readonly CloudSamples[], reflects: (sour
   geometry.instanceCount = 0
   const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false, count: 2 })
   const uniforms = {
-    cells: { value: map }, table: { value: tableMap }, atlas: { value: new Vector3(ATLAS, ATLAS, depth) },
+    cells: { value: map }, table: { value: tableMap }, atlas: { value: new Vector3(ATLAS, ATLAS, 1) },
     eye: { value: new Vector3() }, forward: { value: new Vector3() }, pixel: { value: 0 }, dustRange: { value: new Vector2(0, 1) },
     scatter: { value: 1 }, colorMix: { value: 0 }, visibleLight: { value: true }, strength: { value: 1 }, coarser: { value: 1 },
     selectedCloud: { value: -1 }, selectedCone: { value: new Vector4(0, 0, 0, -2) }, selectedDepth: { value: new Vector2() },
@@ -129,7 +123,7 @@ export function createCloudGas(sources: readonly CloudSamples[], reflects: (sour
       flat varying vec4 place, extent;
       flat varying vec4 start;
       flat varying vec3 tone, low, high;
-      flat varying float cloud;
+      flat varying float cloud, blueStart;
       void main() {
         int row = int(order);
         place = texelFetch(table, ivec2(0, row), 0);
@@ -137,7 +131,9 @@ export function createCloudGas(sources: readonly CloudSamples[], reflects: (sour
         start = texelFetch(table, ivec2(2, row), 0);
         tone = mix(texelFetch(table, ivec2(3, row), 0).rgb, texelFetch(table, ivec2(4, row), 0).rgb, colorMix);
         cloud = order;
-        low = texelFetch(table, ivec2(5, row), 0).xyz;
+        vec4 nearest = texelFetch(table, ivec2(5, row), 0);
+        low = nearest.xyz;
+        blueStart = nearest.w;
         high = texelFetch(table, ivec2(6, row), 0).xyz;
         vec3 world = place.xyz + mix(low, high, position + .5) * place.w;
         ray = world - eye;
@@ -158,7 +154,7 @@ export function createCloudGas(sources: readonly CloudSamples[], reflects: (sour
       flat varying vec4 place, extent;
       flat varying vec4 start;
       flat varying vec3 tone, low, high;
-      flat varying float cloud;
+      flat varying float cloud, blueStart;
       void main() {
         vec3 dir = normalize(ray), e = (eye - place.xyz) / place.w;
         // In cells from here on.
@@ -177,9 +173,10 @@ export function createCloudGas(sources: readonly CloudSamples[], reflects: (sour
           vec3 at = (start.xyz + p + .5 * extent.xyz) / atlas;
           // Where even the coarsest cells around are empty, go on by whole steps, so that later ones stay where they were.
           if (textureLod(cells, at, 2.).r == 0.) { along += size * max(1., floor(3. / size)); continue; }
-          vec2 cell = textureLod(cells, at, log2(width)).rg;
+          vec2 cell = vec2(textureLod(cells, at, log2(width)).r, 0.);
           along += size;
           if (cell.r < .004) continue;
+          if (blueStart > 0.) cell.g = textureLod(cells, at + vec3(0., 0., blueStart / atlas.z), log2(width)).r;
           // Dust gives way right before the camera.
           float dust = cell.r * cell.r * extent.w * size * place.w * strength * smoothstep(1., 9., s * place.w);
           float layer = clamp((log(s * axial) - dustRange.x) * dustRange.y, 0., 3.999);
@@ -211,18 +208,16 @@ export function createCloudGas(sources: readonly CloudSamples[], reflects: (sour
   const distances = new Float32Array(boxes.length), size = new Vector2(), clearColor = new Color(), toCenter = new Vector3()
   return {
     uniforms, target,
-    /** Fills the cells of these clouds in the background. */
-    fill(indices: Iterable<number>): void {
-      for (const index of indices) {
-        if (!worker) {
-          worker = startWorker('clouds')
-          worker.onmessage = take
-        }
-        const source = sources[index]!, { size, cell, low } = boxes[index]!
+    /** Fills the cells of all clouds in the background. */
+    fill(): void {
+      worker?.terminate()
+      worker = startWorker('clouds')
+      worker.onmessage = take
+      worker.postMessage(sources.map((source, index): CloudToFill => {
+        const { size, cell, low } = boxes[index]!
         const blueness = Float32Array.from({ length: source.count }, (_, i) => reflects(source, i))
-        waiting.push(index)
-        worker.postMessage({ count: source.count, centers: source.centers, shapes: source.shapes, blueness, size, cell, low: low.toArray() } satisfies CloudToFill)
-      }
+        return { count: source.count, centers: source.centers, shapes: source.shapes, blueness, size, cell, low: low.toArray() }
+      }))
     },
     /** Colors as displayed, natural and exaggerated, of each cloud's edges. */
     setTones(real: (index: number) => Color, vivid: (index: number) => Color): void {

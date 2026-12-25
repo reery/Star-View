@@ -8,8 +8,8 @@
     "gcvs": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B/gcvs/gcvs_cat&-out=GCVS,VarType&-out.max=unlimited"
   },
   "sourceChecksumsSha256": {
-    "simbad.csv": "f6a1e01735acf1000fca7d37a6b217166e2f1f50c5eb89bf4be9c57173bb3f69",
-    "simbad.adql": "5c4cbc0f2fe708269ae0ad21d4b8708fb70e2e9d12897930e7564e97f980d9e0",
+    "simbad.csv": "959a31629c84106779fa2e6c664240396e26f7f3ff98e3657ac436ba87b06b52",
+    "simbad.adql": "de2521557af00a9c56b88a8c0006b15108d2089ef65d98ae698d68fddb936a5c",
     "types.csv": "78f2745a265e2ec34115ef02072a13ad3b007d8028beeff3b64eef54042372bc",
     "types.adql": "70661c7e93361cd294a039794f4739d98c8d172aa97668bab0a38833a5685ead",
     "planet-hosts.csv": "4e0b982a1c38b8bfae606608ed6c003c1ed3872b5a460f215d4f6965bbe21323",
@@ -7903,6 +7903,16 @@
         "OpC",
         "Rad",
         "SNR"
+      ],
+      "planetHosts": []
+    },
+    "cave-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "LBN 110.11+02.44",
+      "sourceTypes": [
+        "HII",
+        "Rad"
       ],
       "planetHosts": []
     },
@@ -82337,6 +82347,20 @@
         "MIR",
         "NIR",
         "PM*"
+      ],
+      "planetHosts": []
+    },
+    "cocoon-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "IC 5146",
+      "sourceTypes": [
+        "*",
+        "As*",
+        "Cl*",
+        "HII",
+        "ISM",
+        "OpC"
       ],
       "planetHosts": []
     },
@@ -219997,6 +220021,15 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "monkey-head-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "NGC  2174",
+      "sourceTypes": [
+        "HII"
+      ],
+      "planetHosts": []
+    },
     "monogem-ring": {
       "subtypes": [],
       "known_planets": null,
@@ -220400,6 +220433,22 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "pacman-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "NGC   281",
+      "sourceTypes": [
+        "*",
+        "Cl*",
+        "HII",
+        "IR",
+        "ISM",
+        "OpC",
+        "Rad",
+        "smm"
+      ],
       "planetHosts": []
     },
     "pegasus-dwarf": {
@@ -225269,6 +225318,20 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "running-chicken-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "IC 2944",
+      "sourceTypes": [
+        "*",
+        "Cl*",
+        "HII",
+        "ISM",
+        "OpC",
+        "Rad"
+      ],
+      "planetHosts": []
+    },
     "running-man-nebula": {
       "subtypes": [],
       "known_planets": null,
@@ -225477,6 +225540,15 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "seagull-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "LBN  1033",
+      "sourceTypes": [
+        "HII"
+      ],
       "planetHosts": []
     },
     "segue-1": {
@@ -225731,6 +225803,27 @@
       ],
       "planetHosts": []
     },
+    "skull-nebula": {
+      "subtypes": [
+        "Hot subdwarf candidate"
+      ],
+      "known_planets": null,
+      "simbadId": "NGC   246",
+      "sourceTypes": [
+        "*",
+        "**",
+        "HS?",
+        "IR",
+        "NIR",
+        "PN",
+        "Rad",
+        "UV",
+        "WD*",
+        "X",
+        "blu"
+      ],
+      "planetHosts": []
+    },
     "small-magellanic-cloud": {
       "subtypes": [],
       "known_planets": null,
@@ -225853,6 +225946,18 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "tadpole-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "IC  410",
+      "sourceTypes": [
+        "Cl*",
+        "HII",
+        "ISM",
+        "Rad"
+      ],
       "planetHosts": []
     },
     "tarantula-nebula": {
@@ -226712,6 +226817,15 @@
         "PN",
         "RNe",
         "X"
+      ],
+      "planetHosts": []
+    },
+    "wizard-nebula": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": "SH  2-142",
+      "sourceTypes": [
+        "HII"
       ],
       "planetHosts": []
     },
