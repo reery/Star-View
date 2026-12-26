@@ -181,7 +181,7 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
   set('proper-motion-dec', raw ? measurement(raw.pm_dec_masyr, raw.pm_dec_error_masyr, 'mas/yr', 6) : MISSING_VALUE)
   if (observedRv) {
     set('radial-velocity', measurement(observedRv.value_kms, observedRv.error_kms, 'km/s', 6),
-      `${observedRv.reference}; ${observedRv.observed_from} to ${observedRv.observed_to}. ${observedRv.uncertainty_kind} ${observedRv.scope}`)
+      observedRv.observed_from ? `${observedRv.reference}; ${observedRv.observed_from} to ${observedRv.observed_to}. ${observedRv.uncertainty_kind} ${observedRv.scope}` : observedRv.reference)
   } else {
     const rv = rvSource?.record.raw_astrometry ?? raw
     set('radial-velocity', rv ? measurement(rv.radial_velocity_kms, rv.radial_velocity_error_kms, 'km/s', 6) : MISSING_VALUE,

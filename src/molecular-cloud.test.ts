@@ -29,8 +29,10 @@ describe('molecular-cloud overlay data', () => {
   })
 
   it('places every dark nebula within 1000 light-years, inside a drawn cloud or with dust of its own', () => {
-    const nebulae = clouds.filter((object) => object.type === 'dark_nebula')
-    expect(nebulae).toHaveLength(manifest.counts.dark_nebula)
+    const all = clouds.filter((object) => object.type === 'dark_nebula')
+    expect(all).toHaveLength(manifest.counts.dark_nebula)
+    const nebulae = all.filter((object) => !object.dark_nebula!.host_nebula)
+    expect(all.length - nebulae.length).toBe(2)
     expect(nebulae.length).toBeGreaterThan(500)
     for (const nebula of nebulae) {
       const details = nebula.dark_nebula!
@@ -45,6 +47,18 @@ describe('molecular-cloud overlay data', () => {
     expect(byId('ldn-1688').dark_nebula!.parent_cloud_id).toBe('cahlon-cloud-34')
     // Edenhofer places Corona Australis about 70 pc too far; its nebulae follow the measured cloud.
     expect(byId('fest-1-445').dark_nebula).toMatchObject({ parent_cloud_id: 'corona-australis-molecular-cloud', distance_pc: 147 })
+  })
+
+  it('places the Horsehead and the Pillars of Creation inside the nebulae that draw them', () => {
+    for (const [id, host, distance] of [['horsehead-nebula', 'sh-2-277', 403], ['pillars-of-creation', 'eagle-nebula', 1697]] as const) {
+      const details = byId(id).dark_nebula!
+      expect(details).toMatchObject({ host_nebula: { id: host }, parent_cloud_id: null, geometry: null })
+      expect(Math.abs(details.distance_pc - distance)).toBeLessThan(3)
+      expect(cloudExtent(byId(id), byId)).toBeUndefined()
+    }
+    const payload = JSON.parse(payloadRaw)
+    payload.objects.find((object: Record<string, any>) => object.id === 'horsehead-nebula').dark_nebula.host_nebula = undefined
+    expect(() => parseMolecularCloudOverlayPayload(payload, manifest)).toThrow(/Invalid/)
   })
 
   it('names unnamed clouds from measured sightlines and their dark nebulae', () => {

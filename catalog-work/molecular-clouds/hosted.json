@@ -1,0 +1,29 @@
+{
+  "note": "Dark clouds that stand inside a nebula of the nebulae overlay, whose simulated gas draws them. They have no dust samples and no parent cloud here. Reviewed 2026-12-26.",
+  "objects": [
+    {
+      "key": "horsehead-nebula",
+      "designations": ["Horsehead Nebula", "Barnard 33", "B33"],
+      "constellation": "Orion",
+      "host_nebula": { "id": "sh-2-277", "name": "Flame Nebula and IC 434" },
+      "l": 206.955, "b": -16.7656, "angular_diameter_arcmin": 4,
+      "distance_pc": 401.2, "distance_range_pc": [396.2, 406.2],
+      "distance_source": "Dzib et al. (2026)", "distance_url": "https://doi.org/10.1051/0004-6361/202558169",
+      "distance_note": "VLBA distance of its cloud Orion B (NGC 2024), 403 ± 5 pc. The model places the Horsehead 1.8 pc nearer, before the glow of IC 434.",
+      "position_source": "ESA/Hubble heic1307a, center of the head at the wide end of the pillar",
+      "source_label": "Barnard (1927)", "source_url": "https://ui.adsabs.harvard.edu/abs/1927cpsm.book.....B"
+    },
+    {
+      "key": "pillars-of-creation",
+      "designations": ["Pillars of Creation"],
+      "constellation": "Serpens",
+      "host_nebula": { "id": "eagle-nebula", "name": "Eagle Nebula" },
+      "l": 16.9322, "b": 0.753634, "angular_diameter_arcmin": 4,
+      "distance_pc": 1697, "distance_range_pc": [1667, 1728],
+      "distance_source": "Maíz Apellániz et al. (2022)", "distance_url": "https://doi.org/10.1051/0004-6361/202142364",
+      "distance_note": "Gaia EDR3 distance of NGC 6611, the cluster that lights them, 1697 +31/−30 pc.",
+      "position_source": "Center of the three pillars and their base as measured on ESA/Hubble heic1501a",
+      "source_label": "McLeod et al. (2015)", "source_url": "https://doi.org/10.1093/mnras/stv680"
+    }
+  ]
+}

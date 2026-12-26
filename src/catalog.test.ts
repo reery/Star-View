@@ -25,6 +25,16 @@ describe('object catalog', () => {
     expect(PHYSICAL_CATALOG_HEADERS).toEqual(['radius_solar', 'metallicity_dex', 'metallicity_kind', 'age_gyr'])
   })
 
+  it('keeps a measured radial velocity without a parallax', () => {
+    const astrometry = Object.fromEntries(RAW_ASTROMETRY_HEADERS.map((field) => [field, '']))
+    const parse = (fields: Record<string, string>) => parseStarCatalog(Papa.unparse([{ ...rawRows[0], ...astrometry }, { ...siriusRow, ...astrometry, ...fields }]))[1]!
+    const star = parse({ radial_velocity_kms: '19.2', radial_velocity_error_kms: '0.02', radial_velocity_ref: 'Nguyen et al. 2012' })
+    expect(star.raw_astrometry).toBeNull()
+    expect(star.radial_velocity_observation).toEqual({ value_kms: 19.2, error_kms: 0.02, reference: 'Nguyen et al. 2012' })
+    expect(() => parse({ radial_velocity_kms: '19.2' })).toThrow('radial_velocity_ref')
+    expect(() => parse({ radial_velocity_kms: '19.2', radial_velocity_ref: 'Test', ra_deg: '1' })).toThrow('dec_deg')
+  })
+
   it('retains raw proper motion without inventing a radial velocity', () => {
     const astrometry = Object.fromEntries(RAW_ASTROMETRY_HEADERS.map((field) => [field, '']))
     const rows = [

@@ -161,10 +161,11 @@ def standalone_row(source, header):
         # The app derives apparent V from absolute V and the plotted distance.
         "absolute_mag": number(round(source["magnitude_v"] - 5 * math.log10(source["distance_pc"] / 10), 3)) if "magnitude_v" in source else "",
         "epoch": "2000.0", "notes": " ".join(notes), "constellation": source["constellation"],
-        # Catalog astrometry needs a parallax; without one, the position and radial velocity stay in the notes.
+        # Catalog astrometry needs a parallax; without one, only the radial velocity ships and the position stays in the notes.
         **({"astrometry_epoch": number(astrometry["epoch"]), "astrometry_ref": astrometry["astrometry_ref"], "radial_velocity_ref": astrometry["radial_velocity_ref"] or "",
             **{key: number(astrometry[key]) for key in ("ra_deg", "dec_deg", "parallax_mas", "parallax_error_mas", "pm_ra_cosdec_masyr", "pm_ra_error_masyr",
-                                                         "pm_dec_masyr", "pm_dec_error_masyr", "radial_velocity_kms", "radial_velocity_error_kms")}} if measured else {}),
+                                                         "pm_dec_masyr", "pm_dec_error_masyr", "radial_velocity_kms", "radial_velocity_error_kms")}} if measured else
+           {"radial_velocity_ref": astrometry["radial_velocity_ref"], **{key: number(astrometry[key]) for key in ("radial_velocity_kms", "radial_velocity_error_kms")}} if astrometry["radial_velocity_kms"] is not None else {}),
     }
     return [values.get(field, "") for field in header]
 

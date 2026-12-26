@@ -734,7 +734,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const molecularCloudIndices = dustIndices.filter((index) => dustGeometry(stars[index]!))
   const molecularCloudLayer = molecularCloudIndices.length > 0
     ? createMolecularCloudLayer(molecularCloudIndices.map((index) => stars[index]!), starColorMode,
-      dustIndices.flatMap((index) => stars[index]!.dark_nebula?.parent_cloud_id ? [stars[index]!] : []), () => {
+      dustIndices.flatMap((index) => stars[index]!.dark_nebula?.parent_cloud_id || stars[index]!.dark_nebula?.host_nebula ? [stars[index]!] : []), () => {
         labelLayer.dataset.cloudGas = 'ready'
         requestRender()
       })
@@ -2799,9 +2799,13 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     homeBounds.getBoundingSphere(homeSphere)
     const distance = Math.max(HOME_DISTANCE_PC, fitDistance(homeSphere.radius))
     if (stars[index]!.galaxy) extendReach(distance)
-    if (nebulaMap?.hasNebulaVolume(stars[index]!.id)) {
+    const direction = pickable[sunIndex]!.position.clone().sub(homeSphere.center).normalize()
+    const cloud = stars[index]!.dark_nebula
+    if (cloud?.host_nebula) {
+      // Dark clouds inside simulated gas open as seen from the Sun, like the gas, with some of the glow around them.
+      placeHomeCamera(fitDistance(cloud.distance_pc * Math.tan(cloud.angular_diameter_arcmin / 60 * Math.PI / 180), 0), direction)
+    } else if (nebulaMap?.hasNebulaVolume(stars[index]!.id)) {
       // Simulated nebulae open as seen from the Sun.
-      const direction = pickable[sunIndex]!.position.clone().sub(homeSphere.center).normalize()
       const { radius, center } = nebulaMap.nebulaFrame(stars[index]!)
       const { major, minor } = nebulaBasis(homeSphere.center, pickable[sunIndex]!.position, 0)
       homeSphere.center.addScaledVector(major, center.y).addScaledVector(minor, -center.z)

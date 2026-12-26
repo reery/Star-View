@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-17",
+  "reviewedAt": "2026-12-26",
   "articles": {
     "ldn-57": {
       "name": "Barnard 68",
@@ -499,6 +499,80 @@
           "source": {
             "title": "Rector et al. (2026) · Mapping active star formation in Serpens and the Aquila Rift",
             "url": "https://doi.org/10.3847/1538-3881/ae76cb"
+          }
+        }
+      ]
+    },
+    "horsehead-nebula": {
+      "name": "Horsehead Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Horsehead_Nebula",
+      "introduction": "is a dark cloud of gas and dust about 1,310 light-years away in Orion, shaped so much like a horse’s head that it is one of the best-known nebulae in the sky. It shows only because the hydrogen of IC 434 glows red behind it. It is also known as Barnard 33.",
+      "image": {
+        "file": "horsehead-nebula.avif",
+        "width": 600,
+        "height": 617,
+        "alt": "A dark cloud in the shape of a horse’s head stands before a glowing pink background dotted with stars.",
+        "caption": "ESO · VLT, visible light · 2002",
+        "credit": "ESO. Composite of three exposures in visible light with FORS2 at the VLT, released in 2002. Resized to 600 pixels wide and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: The Horsehead Nebula",
+          "url": "https://www.eso.org/public/images/eso0202a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Found on a glass plate",
+          "text": "Williamina Fleming discovered the Horsehead in 1888 on a photographic plate taken at Harvard College Observatory. E. E. Barnard later listed it as number 33 of his dark objects and described a “dark mass, diam. 4′, on nebulous strip extending south from ζ Orionis”, the star Alnitak in Orion’s Belt."
+        },
+        {
+          "id": "2",
+          "title": "Five million years to go",
+          "text": "The gas around the Horsehead has already blown away. What remains is a pillar of thick clumps that is harder to erode, lit at its edge by a hot star nearby. Astronomers estimate that it will last about five million more years. In 2024, the James Webb Space Telescope took the sharpest infrared pictures yet of the top of its mane.",
+          "source": {
+            "title": "ESA/Webb: Webb captures iconic Horsehead Nebula in unprecedented detail (weic2411)",
+            "url": "https://esawebb.org/news/weic2411/"
+          }
+        }
+      ]
+    },
+    "pillars-of-creation": {
+      "name": "Pillars of Creation",
+      "wikipedia": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+      "introduction": "are three towering columns of cold gas and dust in the Eagle Nebula, about 5,500 light-years away in Serpens, where new stars are forming. A photograph by the Hubble Space Telescope made them famous in 1995. The longest is about four light-years tall, almost the distance from the Sun to Proxima Centauri.",
+      "image": {
+        "file": "pillars-of-creation.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "Rust-colored columns of gas and dust rise like fingers through a blue sky full of stars.",
+        "caption": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI) · Webb NIRCam, near-infrared · 2022",
+        "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI). James Webb Space Telescope NIRCam image in near-infrared light, released in 2022. Cropped to a square around the pillars, resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESA/Webb: Pillars of Creation, NIRCam (weic2216b)",
+          "url": "https://esawebb.org/images/weic2216b/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A name from a sermon",
+          "text": "The name goes back to 1857, when the London preacher Charles Spurgeon spoke of the one who “bears up the pillars of creation”. NASA borrowed the phrase for Hubble’s picture. The columns themselves had been known since 1920, when John Charles Duncan found them on a plate from Mount Wilson Observatory."
+        },
+        {
+          "id": "2",
+          "title": "Evaporating in starlight",
+          "text": "In 2015, astronomers mapped the pillars in 3D with the MUSE instrument on the Very Large Telescope. Fierce light from the stars of NGC 6611 strips about 70 times the mass of the Sun from them every million years. At that rate they will be gone in about three million years.",
+          "source": {
+            "title": "ESO: The Pillars of Creation revealed in 3D (eso1518)",
+            "url": "https://www.eso.org/public/news/eso1518/"
           }
         }
       ]

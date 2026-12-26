@@ -158,6 +158,57 @@ function geometry(seed, voxels, mean, peak, densityScale = 1) {
   }
 }
 
+/** Dark clouds that the simulated gas of a nebula draws: positions without dust samples of their own. */
+function hostedObjects() {
+  const radians = Math.PI / 180
+  return JSON.parse(readFileSync(join(root, 'catalog-work/molecular-clouds/hosted.json'), 'utf8')).objects.map((row) => ({
+    type: 'dark_nebula',
+    id: row.key,
+    name: row.designations[0],
+    designations: row.designations,
+    spectral_type: null,
+    constellation: row.constellation,
+    x_pc: Number((row.distance_pc * Math.cos(row.b * radians) * Math.cos(row.l * radians)).toFixed(4)),
+    y_pc: Number((row.distance_pc * Math.cos(row.b * radians) * Math.sin(row.l * radians)).toFixed(4)),
+    z_pc: Number((row.distance_pc * Math.sin(row.b * radians)).toFixed(4)),
+    vx_kms: null, vy_kms: null, vz_kms: null,
+    temperature_k: null, mass_solar: null, luminosity_solar: null, radius_solar: null, metallicity_dex: null, age_gyr: null, absolute_mag: null,
+    epoch: 2000,
+    notes: `Part of the ${row.host_nebula.name}, whose simulated gas draws it. ${row.distance_note}`,
+    raw_astrometry: null,
+    dark_nebula: {
+      catalog: row.source_label,
+      galactic_longitude_deg: row.l,
+      galactic_latitude_deg: row.b,
+      angular_diameter_arcmin: row.angular_diameter_arcmin,
+      opacity_class: null,
+      distance_pc: row.distance_pc,
+      distance_range_pc: row.distance_range_pc,
+      distance_source: row.distance_source,
+      distance_url: row.distance_url,
+      parent_cloud_id: null,
+      host_nebula: row.host_nebula,
+      geometry: null,
+      position_source: row.position_source,
+      source_label: row.source_label,
+      source_url: row.source_url,
+    },
+  }))
+}
+
+/** Replaces the nebula-hosted rows of the shipped overlay, without the source tables of the others. */
+function withHosted(manifest, payload) {
+  const hosted = hostedObjects()
+  const objects = [...payload.objects.filter((object) => !object.dark_nebula?.host_nebula), ...hosted]
+  const counts = { molecular_cloud: 0, dark_nebula: 0 }
+  for (const object of objects) counts[object.type] += 1
+  const sentence = ` ${hosted.length} more dark clouds, the Horsehead Nebula and the Pillars of Creation, lie farther out and are drawn by the simulated gas of the nebula they stand in.`
+  return {
+    manifest: `${JSON.stringify({ ...manifest, description: manifest.description.replace(sentence, '') + sentence, objectCount: objects.length, counts }, null, 2)}\n`,
+    payload: `${JSON.stringify({ ...payload, objects }, null, 2)}\n`,
+  }
+}
+
 function additionalObjects(cahlon) {
   const additions = JSON.parse(readFileSync(ADDITIONS, 'utf8'))
   const nebulae = additions.darkNebulae
@@ -472,15 +523,18 @@ function build(metadataBuffer, positionsBuffer) {
     cutoffPolicy: 'All 65 filtered 3D cloud features in Cahlon et al. (2024) are retained; their centers span 116-440 pc (about 378-1435 ly), and the underlying Leike et al. map is effectively limited to about 400 pc. Within 1000 ly (306.6 pc) the census adds every connected Edenhofer et al. (2024) structure above Cahlon\'s n_H = 25 cm^-3 boundary with at least Cahlon\'s 150 one-parsec voxels, without Cahlon\'s 500-solar-mass floor, unless a Cahlon cloud already holds it: voxels within 6 pc of a Cahlon cloud, and structures covering the same sky at a similar distance, are that cloud displaced between the two maps. Corona Australis comes from the Leike et al. cutout of Zucker et al. (2021), because Edenhofer places most of its dust about 70 pc behind the Gaia distance of its young stars. The three Chamaeleon regions use equal-area CO outlines and independent distances within the wider Musca and Chamaeleon feature. Other dark nebulae are those of Lynds (1962), Feitzinger & Stüwe (1984) and Barnard (1927) whose dust lies within 1000 ly: the nearest dust layer, in the Edenhofer map, where the nebula holds more dust than a ring around it, with at least half the column of the strongest such layer and an A_V above about 0.14 mag; a small nebula unresolved inside a larger cloud is placed by a single dominant dust layer at |b| >= 3 deg. A Zucker et al. (2020) distance measured inside a nebula replaces the map distance when it agrees within 25%; nebulae whose measured distance contradicts the map are left out. Each nebula is drawn with the cloud whose voxels fill it at its distance, or with its own map voxels where no cloud does.',
     snapshot: 'Cahlon et al. (2024) Harvard Dataverse tables, reviewed and transformed 2026-10-04. Edenhofer et al. (2024) mean map v1.0, Zucker et al. (2021) Corona Australis cutout and the dark-nebula catalogues measured 2026-11-16 (catalog-work/molecular-clouds/additions.json).',
   }
-  return {
-    manifest: `${JSON.stringify(manifest, null, 2)}\n`,
-    payload: `${JSON.stringify({ schemaVersion: 1, overlayId: manifest.id, objects }, null, 2)}\n`,
-  }
+  return withHosted(manifest, { schemaVersion: 1, overlayId: manifest.id, objects })
 }
 
 const [command, metadataPath, positionsPath, outputPath = join(root, 'src/data/overlays/molecular-clouds')] = process.argv.slice(2)
-if (!['build', 'check'].includes(command) || !metadataPath || !positionsPath) {
-  console.error('Usage: author-molecular-clouds.mjs <build|check> <Table1.fits> <positions.fits> [output-directory]')
+if (command === 'hosted') {
+  const output = join(root, 'src/data/overlays/molecular-clouds')
+  const [manifest, payload] = ['manifest.json', 'objects.json'].map((file) => JSON.parse(readFileSync(join(output, file), 'utf8')))
+  const generated = withHosted(manifest, payload)
+  writeFileSync(join(output, 'manifest.json'), generated.manifest)
+  writeFileSync(join(output, 'objects.json'), generated.payload)
+} else if (!['build', 'check'].includes(command) || !metadataPath || !positionsPath) {
+  console.error('Usage: author-molecular-clouds.mjs <build|check> <Table1.fits> <positions.fits> [output-directory], or author-molecular-clouds.mjs hosted')
   process.exitCode = 1
 } else {
   const generated = build(readFileSync(resolve(metadataPath)), readFileSync(resolve(positionsPath)))

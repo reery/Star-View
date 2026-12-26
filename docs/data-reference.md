@@ -42,7 +42,7 @@ Every bundled catalog carries the same adopted Sun record: radius 1 R☉ (695,70
 radius_solar,metallicity_dex,metallicity_kind,age_gyr
 ```
 
-Raw astrometry is source-epoch ICRS data. `pm_ra_cosdec_masyr` includes `cos(dec)`. Parallax must be positive; uncertainties are nonnegative. Radial velocity and its source may be blank, but are never replaced by zero. The common Cartesian `epoch` remains the static J2000 map snapshot and is distinct from `astrometry_epoch`.
+Raw astrometry is source-epoch ICRS data. `pm_ra_cosdec_masyr` includes `cos(dec)`. Parallax must be positive; uncertainties are nonnegative. Radial velocity and its source may be blank, but are never replaced by zero. A star without a usable parallax may fill only the three radial-velocity columns; the value is then shown on its own and gives no space motion. The common Cartesian `epoch` remains the static J2000 map snapshot and is distinct from `astrometry_epoch`.
 
 | Field | Meaning |
 | --- | --- |

@@ -126082,6 +126082,106 @@
         "source_label": "SIMBAD LDN 483",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=LDN+483"
       }
+    },
+    {
+      "type": "dark_nebula",
+      "id": "horsehead-nebula",
+      "name": "Horsehead Nebula",
+      "designations": [
+        "Horsehead Nebula",
+        "Barnard 33",
+        "B33"
+      ],
+      "spectral_type": null,
+      "constellation": "Orion",
+      "x_pc": -342.4136,
+      "y_pc": -174.1298,
+      "z_pc": -115.7289,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Part of the Flame Nebula and IC 434, whose simulated gas draws it. VLBA distance of its cloud Orion B (NGC 2024), 403 ± 5 pc. The model places the Horsehead 1.8 pc nearer, before the glow of IC 434.",
+      "raw_astrometry": null,
+      "dark_nebula": {
+        "catalog": "Barnard (1927)",
+        "galactic_longitude_deg": 206.955,
+        "galactic_latitude_deg": -16.7656,
+        "angular_diameter_arcmin": 4,
+        "opacity_class": null,
+        "distance_pc": 401.2,
+        "distance_range_pc": [
+          396.2,
+          406.2
+        ],
+        "distance_source": "Dzib et al. (2026)",
+        "distance_url": "https://doi.org/10.1051/0004-6361/202558169",
+        "parent_cloud_id": null,
+        "host_nebula": {
+          "id": "sh-2-277",
+          "name": "Flame Nebula and IC 434"
+        },
+        "geometry": null,
+        "position_source": "ESA/Hubble heic1307a, center of the head at the wide end of the pillar",
+        "source_label": "Barnard (1927)",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/1927cpsm.book.....B"
+      }
+    },
+    {
+      "type": "dark_nebula",
+      "id": "pillars-of-creation",
+      "name": "Pillars of Creation",
+      "designations": [
+        "Pillars of Creation"
+      ],
+      "spectral_type": null,
+      "constellation": "Serpens",
+      "x_pc": 1623.2947,
+      "y_pc": 494.1913,
+      "z_pc": 22.3207,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Part of the Eagle Nebula, whose simulated gas draws it. Gaia EDR3 distance of NGC 6611, the cluster that lights them, 1697 +31/−30 pc.",
+      "raw_astrometry": null,
+      "dark_nebula": {
+        "catalog": "McLeod et al. (2015)",
+        "galactic_longitude_deg": 16.9322,
+        "galactic_latitude_deg": 0.753634,
+        "angular_diameter_arcmin": 4,
+        "opacity_class": null,
+        "distance_pc": 1697,
+        "distance_range_pc": [
+          1667,
+          1728
+        ],
+        "distance_source": "Maíz Apellániz et al. (2022)",
+        "distance_url": "https://doi.org/10.1051/0004-6361/202142364",
+        "parent_cloud_id": null,
+        "host_nebula": {
+          "id": "eagle-nebula",
+          "name": "Eagle Nebula"
+        },
+        "geometry": null,
+        "position_source": "Center of the three pillars and their base as measured on ESA/Hubble heic1501a",
+        "source_label": "McLeod et al. (2015)",
+        "source_url": "https://doi.org/10.1093/mnras/stv680"
+      }
     }
   ]
 }

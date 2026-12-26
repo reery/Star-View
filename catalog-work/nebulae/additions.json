@@ -1217,9 +1217,9 @@
         "3C 358",
         "SNR G004.5+06.8"
       ],
-      "ra_deg": 262.675,
-      "dec_deg": -21.483333,
-      "position_source": "Green (2024), A catalogue of Galactic supernova remnants: G4.5+6.8",
+      "ra_deg": 262.66878,
+      "dec_deg": -21.48732,
+      "position_source": "SIMBAD SN 1604, 2017A&A...598A..78I", "model_origin_deg": [262.675, -21.483333],
       "distance": {"pc": 5100, "error_pc": 750, "source": "Hubble proper motions of its hydrogen filaments combined with their shock speed, 5.1 +0.8/−0.7 kpc; Sankrit et al. 2016, ApJ 817, 36"},
       "angular_size_arcmin": [
         3,
@@ -1232,7 +1232,7 @@
       "notes": "The remnant of the supernova Johannes Kepler followed in 1604, the last one seen with the naked eye in the Milky Way. At its peak it outshone every star in the night sky.",
       "source_label": "Sankrit et al. (2016)",
       "source_url": "https://doi.org/10.3847/0004-637X/817/1/36",
-      "model_note": "A shell 3 arcminutes across (radius about 2.2 pc at 5.1 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves. The gas is simulated: clumps of the exploded star inside a thin blast wave, denser in the north, with an ear on either side. Its broad light and colors as seen from the Sun follow the Chandra Data Archive’s color map (NASA/CXC/SAO), and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative.",
+      "model_note": "A shell 3 arcminutes across (radius about 2.2 pc at 5.1 kpc) centered on the SIMBAD position, drawn in false color because the remnant is seen mainly in X-rays and radio waves. The gas is simulated: clumps of the exploded star inside a thin blast wave, denser in the north, with an ear on either side. Its broad light and colors as seen from the Sun follow the Chandra Data Archive’s color map (NASA/CXC/SAO), and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative.",
       "remnant": {
         "age_yr": [
           422,
@@ -1253,9 +1253,9 @@
         "3C 461",
         "SNR G111.7-02.1"
       ],
-      "ra_deg": 350.858333,
-      "dec_deg": 58.8,
-      "position_source": "Green (2024), A catalogue of Galactic supernova remnants: G111.7−2.1",
+      "ra_deg": 350.8584,
+      "dec_deg": 58.8113,
+      "position_source": "SIMBAD Cassiopeia A, 2022A&A...661A..38P", "model_origin_deg": [350.858333, 58.8],
       "distance": {"pc": 3600, "error_pc": 100, "source": "Light echoes placed in 3D dust maps, 3.6 ± 0.1 kpc; Neumann et al. 2024, arXiv:2407.14584"},
       "angular_size_arcmin": [
         5,
@@ -1268,7 +1268,7 @@
       "notes": "One of the youngest supernova remnants in the Milky Way and one of the brightest radio sources in the sky. Light from the explosion reached Earth in the late 1600s, but dust dimmed it, and no certain record of the supernova exists.",
       "source_label": "Neumann et al. (2024)",
       "source_url": "https://arxiv.org/abs/2407.14584",
-      "model_note": "A shell 5 arcminutes across (radius about 2.6 pc at 3.6 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves; in visible light only fast-moving knots of ejecta glow. Up close, the gas is simulated: crumpled sheets on a shell of ejecta 1.75 arcminutes in radius around the center of the explosion, where the reverse shock lights them (Milisavljevic & Fesen 2013). Where they are bright as seen from the Sun follows a photograph by NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration (CC BY 4.0), and its warm dust WISE 12 μm maps. The larger blast wave is not drawn; the folds, colors and all threads are illustrative.",
+      "model_note": "A shell 5 arcminutes across (radius about 2.6 pc at 3.6 kpc) centered on the SIMBAD position, drawn in false color because the remnant is seen mainly in X-rays and radio waves; in visible light only fast-moving knots of ejecta glow. Up close, the gas is simulated: crumpled sheets on a shell of ejecta 1.75 arcminutes in radius around the center of the explosion, where the reverse shock lights them (Milisavljevic & Fesen 2013). Where they are bright as seen from the Sun follows a photograph by NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration (CC BY 4.0), and its warm dust WISE 12 μm maps. The larger blast wave is not drawn; the folds, colors and all threads are illustrative.",
       "remnant": {
         "age_yr": [
           326,
@@ -1392,7 +1392,7 @@
     {
       "id": "omega-nebula", "name": "Omega Nebula", "type": "hii_region",
       "designations": ["M17", "NGC 6618", "Sh 2-45", "W 38"],
-      "ra_deg": 275.088333, "dec_deg": -16.226944, "position_source": "SIMBAD Sh 2-45",
+      "ra_deg": 275.195833, "dec_deg": -16.171667, "position_source": "SIMBAD M 17 (NGC 6618), 2009MNRAS.399.2146W", "model_origin_deg": [275.088333, -16.226944],
       "distance": {"pc": 1696, "error_pc": 41, "source": "Gaia EDR3 distance of the Villafranca O-009 group (NGC 6618), 1696 +41/−39 pc; Maíz Apellániz et al. 2022, A&A 657, A131"},
       "angular_size_arcmin": [60, 60],
       "illuminating_stars": "The embedded O stars of the young cluster NGC 6618, led by the double star CEN 1a and CEN 1b",
@@ -2586,6 +2586,27 @@
       "source_label": "Purcell et al. (2015)",
       "source_url": "https://arxiv.org/abs/1502.06296",
       "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map within a 2400-arcmin field, without the smaller H II regions along the Milky Way behind it; the listed extent is that of Chanot & Sivan (1983). The faint light of the Vela Supernova Remnant remains in the map. Up close, the gas is simulated in large, soft structures: a thin outer shell some 115 pc in radius and, inside its lower half, the smaller and brighter shell around Regor (IRAS Vela Shell, some 70 pc in radius; Gao et al. 2025), lit by Naos and Regor. Its broad light as seen from the Sun follows the same map in hydrogen's natural red, and its dust is estimated from the gas. Its depth is taken as equal to its width; the depth and all threads and clumps are illustrative."
+    },
+    {
+      "id": "msh-15-52", "name": "Cosmic Hand", "type": "supernova_remnant",
+      "designations": ["MSH 15-52", "Hand of God", "SNR G320.4-01.2"],
+      "ra_deg": 228.482546, "dec_deg": -59.136, "position_source": "Its pulsar PSR B1509-58 (PSR J1513-5908), ATNF Pulsar Catalogue v2.9.0",
+      "distance": {"pc": 4400, "error_pc": 1050, "source": "Distance of its pulsar, 4.4 +1.3/−0.8 kpc: H I absorption corrected for statistical bias; Verbiest et al. 2012, ApJ 755, 39. Without the correction the same measurement gives 5.2 ± 1.4 kpc (Gaensler et al. 1999)"},
+      "angular_size_arcmin": [16, 9],
+      "illuminating_stars": "The wind of PSR B1509-58",
+      "calibrate": false,
+      "shape": "ellipsoid", "palette": "soft_xray", "brightness": 0.1,
+      "notes": "A cloud of fast particles in the shape of a hand, blown by the young pulsar PSR B1509-58 in its palm. The fingertips reach into RCW 89, hot debris of the star that exploded here. It shines in X-rays, not in visible light.",
+      "source_label": "Romani et al. (2023)", "source_url": "https://doi.org/10.3847/1538-4357/acfa02",
+      "model_note": "The hand is 16 × 9 arcminutes as measured on the Chandra image, about 20 × 12 pc at 4.4 kpc, and centered on its pulsar; the whole remnant's shell, some 35 arcminutes wide in radio waves, is not drawn. Its gas is simulated: wisps along the jet, wrist, palm, thumb and fingers and the knots of RCW 89, placed by hand from the image. Their broad light and colors as seen from the Sun follow Chandra's X-rays in false color (NASA/CXC/SAO), with low energies in red and high ones in blue. That the jet leans toward us and the fingers away is assumed; all depths and threads are illustrative.",
+      "remnant": {
+        "age_yr": [1570, 1710],
+        "age_source": "Spin-down age of PSR B1509-58: 1,570 years (ATNF) and about 1,700 years (Borkowski et al. 2020, ApJ 895, L32)",
+        "neutron_star": {"id": "psr-j1513m5908", "name": "PSR B1509-58"},
+        "hot_gas_kev": null,
+        "hot_gas_source": null,
+        "drawn_as": "Synchrotron glow and hot debris in X-ray false color"
+      }
     }
   ]
 }

@@ -27,18 +27,18 @@
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/provenance.json": "8332a86f6a9f691256d12ae512e2c11cdf2482583e19ac4138f93f9cc472bedb",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "abadd1dce0a1274035d96c8bc07089c1f4836d0e05cb86a67b7d7fbe5a9f26b6",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "1252a3a2cc9ac3d52e5e9ccb39e7ef10df3a29b98d183ca7aee63b171e6defff",
     "src/data/catalogs/western-constellation-stars/provenance.json": "c9663b198860e2d9be3299ec4fdf4529cd4955eba2d525ba676be2228c35972b",
     "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
     "src/data/overlays/compact-remnants/objects.json": "0600d9283606907c21689e21cc4095839a7539ca5557d1602fb320bc258e157f",
     "src/data/overlays/galaxies/objects.json": "e5ed7bf4a519d7141e2cf2aea5c0288d22f5d0a51f235f4705ef700ac56b0396",
-    "src/data/overlays/molecular-clouds/objects.json": "75ce67f68192655fa1949b8ba001cb3f367d0e808f486ef41f540e3e15d9de79",
-    "src/data/overlays/nebulae/objects.json": "8e4cb4daf970b92431cc80036c2a056cce298de6be8d94e6b787ddc9f01cdb13",
+    "src/data/overlays/molecular-clouds/objects.json": "f69f6ceaf929d414792a42518a29d427cf6dbd91ba7c4d03157e3ad5638f44e9",
+    "src/data/overlays/nebulae/objects.json": "26973fd52363321789b410ecab7a89e37546bd837444df19dd95a06cf433ee3c",
     "src/data/overlays/star-clusters/objects.json": "1590bdbab5ff62f7dbc780a1ba72c17708b1696142b4b220d56aa4f816c8eb69",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
-    "src/data/stellar-companions.json": "2a445e42318bfde4a0bd6d0d9d5daae137b79336e3aa435c4f6eb4326d90a61b"
+    "src/data/stellar-companions.json": "3c33a1969a2dfd4b60c54dca98b05c319c396b3a3dbdab9de7d4e1b9fd806375"
   },
   "objects": {
     "10pc-0029": {
@@ -483775,6 +483775,16 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "horsehead-nebula": {
+      "name": "Horsehead Nebula",
+      "designations": [
+        "B33",
+        "Barnard 33"
+      ],
+      "sources": [
+        "src/data/overlays/molecular-clouds/objects.json"
+      ]
+    },
     "hourglass-nebula": {
       "name": "Engraved Hourglass Nebula",
       "designations": [
@@ -491522,6 +491532,17 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "msh-15-52": {
+      "name": "Cosmic Hand",
+      "designations": [
+        "Hand of God",
+        "MSH 15-52",
+        "SNR G320.4-01.2"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "mu-cassiopeiae-b": {
       "name": "Mu Cassiopeiae B",
       "designations": [],
@@ -492487,6 +492508,13 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "* pi. Cep A"
+    },
+    "pillars-of-creation": {
+      "name": "Pillars of Creation",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/molecular-clouds/objects.json"
+      ]
     },
     "pinwheel-galaxy": {
       "name": "Pinwheel Galaxy",

@@ -159,6 +159,8 @@ export interface DarkNebulaDetails {
   // Host envelope. A resolved ridge can also have its own finer geometry.
   members?: string[]
   parent_cloud_id: string | null
+  /** The nebula whose simulated gas draws this dark cloud, which then has neither a parent cloud nor dust samples. */
+  host_nebula?: { id: string; name: string }
   geometry: DustGeometry | null
   position_source: string
   source_label: string
@@ -544,12 +546,12 @@ export interface Star {
   radial_velocity_observation?: {
     value_kms: number
     error_kms: number | null
-    uncertainty_kind: string
-    observed_from: string
-    observed_to: string
+    uncertainty_kind?: string
+    observed_from?: string
+    observed_to?: string
     reference: string
-    source_url: string
-    scope: string
+    source_url?: string
+    scope?: string
   }
   // Observed parent-source flux, kept separate from individual component V.
   // Never use for stellar luminosity, absolute magnitude or observer rendering.

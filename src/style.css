@@ -903,6 +903,8 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .wavelength-bands { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 4px; }
 .wavelength-band { display: grid; justify-items: center; min-width: 0; padding: 0; color: var(--ink); background: transparent; border: 0; cursor: pointer; }
 .wavelength-band-icon { display: grid; place-items: center; width: 40px; max-width: 100%; height: 40px; border: 1px solid transparent; border-radius: 6px; transition: color 120ms ease, background 120ms ease, border-color 120ms ease; }
+/* A faint rim marks visible light, the default band. */
+:where(#wavelength-bands) [data-band="visible"] > .wavelength-band-icon { border-color: var(--line); }
 .wavelength-band[aria-pressed="true"] > .wavelength-band-icon { color: var(--accent-vibrant); background: var(--surface-vibrant-pressed); border-color: var(--border-vibrant-pressed); }
 .wavelength-band:focus-visible { outline: none; }
 .wavelength-band:focus-visible > .wavelength-band-icon { outline: 2px solid var(--accent-vibrant); outline-offset: 1px; }
@@ -2520,6 +2522,9 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .top-list-groups.has-metrics:has(.top-list[data-list="star-clusters"]) { grid-template-columns: minmax(640px, 1fr); }
 .top-list-groups.has-metrics .top-list-group .top-list[data-list="star-clusters"] { min-width: 640px; }
 .top-list[data-list="star-clusters"] .top-list-field-1 { width: 104px; }
+/* As in the ranked lists below, the last column takes the spare width. */
+.top-list[data-list="star-clusters"] col:nth-child(2) { width: 112px; }
+.top-list[data-list="star-clusters"] .top-list-constellation { width: auto; }
 .top-list[data-list="star-clusters"] :is(th, td):nth-child(5) { padding-left: 18px; }
 .top-list .top-list-hd { width: 44px; }
 /* The last column takes the spare width, so the values stay beside the name. */

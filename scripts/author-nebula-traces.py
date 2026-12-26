@@ -25,6 +25,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJECTS = ROOT / "src/data/overlays/nebulae/objects.json"
+ADDITIONS = ROOT / "catalog-work/nebulae/additions.json"
 VOLUMES = ROOT / "src/data/nebula-volumes"
 FIELD_PIXELS = 1024
 FINE = 256
@@ -537,6 +538,8 @@ NEBULAE = {
     "monogem-ring": {"field": 2160, "map": EROSITA_SOFT, "counts": 8, "black": 63, "power": 1.1, "gain": 1.5, "grain": 3, "tint": [1.6, 1.7, 2.2], "around_only": [[-140, 60], 740, 900], "warm": "light", "fill": 50,
                      "stars": [[114.821, 5.221, 45], [104.976, 14.266, 45], [117.831, 14.744, 42], [102.715, 25.029, 40], [99.445, 16.372, 40], [116.2, 3.545, 40], [100.248, 9.907, 40], [119.711, 16.294, 35], [105.59, 25.882, 35]]},
     "g1-9p0-3": {"field": 3, "warm": "light", "picture": CHANDRA, "black": 40, "power": 1.2, "around_only": [[-0.12, -0.03], 1.08, 1.3], "stars": []},
+    # The circle leaves out the gaps between Chandra's fields, which are white.
+    "msh-15-52": {"field": 24, "warm": "light", "picture": CHANDRA, "black": 45, "power": 0.8, "gain": 1.6, "grain": 2.2, "around_only": [[1.6, 0.4], 8.4, 9.8], "stars": []},
     "pa-30": {"field": 4.6, "gain": 1.4, "warm": "light", "image": "noirlab2624a", "pixels": 512, "photo_black": 45, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.55, 1.9], "glare": [0.5, 0.3], "stars": [[13.28076, 67.50018, 0.2], [13.30967, 67.51498, 0.12]]},
     "v838-monocerotis-light-echo": {"field": 3, "warm": "light", "image": "heic0405a", "pixels": 512, "photo_black": 40, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.05, 1.25],
                                     "stars": [[106.02009, -3.8474, 0.24], [106.02527, -3.85112, 0.08], [106.02733, -3.83932, 0.08], [106.02426, -3.84404, 0.09], [106.03114, -3.85168, 0.09], [106.02284, -3.84703, 0.06], [106.00701, -3.85667, 0.05]]},
@@ -1021,6 +1024,10 @@ def main():
     args = parser.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
     nebulae = {row["id"]: row["nebula"] for row in json.loads(OBJECTS.read_text())["objects"]}
+    # Offsets of a nebula whose catalogued position was corrected later still count from the old one.
+    for entry in json.loads(ADDITIONS.read_text())["objects"]:
+        if origin := entry.get("model_origin_deg"):
+            nebulae[entry["id"]] = {**nebulae[entry["id"]], "ra_deg": origin[0], "dec_deg": origin[1]}
     names = args.only.split(",") if args.only else list(NEBULAE)
     if unknown := set(names) - set(NEBULAE):
         sys.exit(f"No settings for {', '.join(sorted(unknown))}")

@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "molecular-clouds",
   "label": "Molecular clouds and dark nebulae",
-  "description": "115 molecular clouds in true 3D: the 65 features Cahlon et al. (2024) segmented from the Leike et al. (2020) dust map, plus the smaller clouds within 1000 ly that their 500-solar-mass floor leaves out, from the Edenhofer et al. (2024) map. 614 catalogued dark nebulae within 1000 ly, placed by 3D dust maps and measured cloud distances, with projected survey structure where the 3D maps lack detail.",
+  "description": "115 molecular clouds in true 3D: the 65 features Cahlon et al. (2024) segmented from the Leike et al. (2020) dust map, plus the smaller clouds within 1000 ly that their 500-solar-mass floor leaves out, from the Edenhofer et al. (2024) map. 614 catalogued dark nebulae within 1000 ly, placed by 3D dust maps and measured cloud distances, with projected survey structure where the 3D maps lack detail. 2 more dark clouds, the Horsehead Nebula and the Pillars of Creation, lie farther out and are drawn by the simulated gas of the nebula they stand in.",
   "epoch": 2000,
-  "objectCount": 729,
+  "objectCount": 731,
   "counts": {
     "molecular_cloud": 115,
-    "dark_nebula": 614
+    "dark_nebula": 616
   },
   "sourceVoxelCount": 108143,
   "displaySampleCount": 28243,

@@ -1149,12 +1149,12 @@
       }
     },
     "omega-nebula": {
-      "mag_arcsec2": 21.0,
+      "mag_arcsec2": 21.11,
       "estimated": false,
-      "source": "Finkbeiner (2003) H-alpha map: peak 2408.2 R above the diffuse background at 6 arcmin resolution",
+      "source": "Finkbeiner (2003) H-alpha map: peak 2195.1 R above the diffuse background at 6 arcmin resolution",
       "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
       "basis": {
-        "halpha_peak_excess_rayleigh": 2408.19
+        "halpha_peak_excess_rayleigh": 2195.1
       }
     },
     "rosette-nebula": {
@@ -1710,6 +1710,15 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
       "basis": {
         "halpha_peak_excess_rayleigh": 298.83
+      }
+    },
+    "msh-15-52": {
+      "mag_arcsec2": 30.2,
+      "estimated": true,
+      "source": "Hand-authored visual estimate, calibrated against the measurements",
+      "url": null,
+      "basis": {
+        "retired_brightness": 0.1
       }
     }
   }

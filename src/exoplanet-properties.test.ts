@@ -17,9 +17,9 @@ afterAll(() => vi.unstubAllGlobals())
 
 describe('nearby exoplanet coverage and scientific qualifications', () => {
   it('covers every frozen host count and connects all rows to a detail card', () => {
-    // 256 nearest-5000 and western constellation stellar hosts plus the pulsars Lich, PSR J1719-1438, PSR B0329+54 and PSR J2322-2650.
-    expect(nearby.systems).toHaveLength(260)
-    expect(extrasolarPlanets).toHaveLength(435)
+    // 362 nearest-5000, western constellation and naked-eye stellar hosts plus the pulsars Lich, PSR J1719-1438, PSR B0329+54 and PSR J2322-2650.
+    expect(nearby.systems).toHaveLength(366)
+    expect(extrasolarPlanets).toHaveLength(572)
     for (const system of nearby.systems) {
       const hostStats = stats[system.hostStarId]!
       expect(system.planets).toHaveLength(hostStats.known_planets!)

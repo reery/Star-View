@@ -5854,6 +5854,52 @@
           }
         }
       ]
+    },
+    "msh-15-52": {
+      "name": "Cosmic Hand",
+      "wikipedia": "https://en.wikipedia.org/wiki/PSR_B1509%E2%88%9258",
+      "introduction": "is a ghostly hand of X-ray light about 14,000 light-years away in Circinus, blown by a dead star only some 20 kilometers wide. That star, the pulsar PSR B1509-58, sits at the base of the palm and spins almost seven times a second. The nebula is also known as MSH 15-52 and the Hand of God.",
+      "image": {
+        "file": "msh-15-52.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A blue, glowing hand with a bright spot in its palm reaches toward a cluster of red and orange knots.",
+        "caption": "NASA/CXC/SAO/P. Slane et al. · Chandra X-ray · 2009",
+        "credit": "NASA/CXC/SAO/P. Slane et al. Chandra X-rays in false color (low energies red, medium green, high blue), released in 2009. Resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Chandra X-ray Observatory: PSR B1509-58 (2009)",
+          "url": "https://chandra.harvard.edu/photo/2009/b1509/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A hand hitting a wall",
+          "text": "The fingertips reach toward RCW 89, a cloud of gas in the way of the exploded star’s debris. Chandra pictures from 2004 to 2018 show the crash as it happens: near one fingertip, the blast wave moves at almost 14 million kilometers per hour, and some clumps of debris are faster still. Light from the explosion reached Earth about 1,700 years ago.",
+          "source": {
+            "title": "Chandra X-ray Observatory: Cosmic Hand Hitting a Wall (2021)",
+            "url": "https://chandra.harvard.edu/photo/2021/msh1552/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "X-raying the bones",
+          "text": "NASA’s IXPE telescope stared at the hand for 17 days, longer than at any other target in its first two years. It measured how the X-rays are polarized, which reveals the direction of the magnetic field: the “bones” of the hand. The scientists compared it with the first medical X-ray, which Wilhelm Röntgen took of his wife’s hand.",
+          "source": {
+            "title": "Chandra X-ray Observatory: MSH 15-52 (2023)",
+            "url": "https://chandra.harvard.edu/photo/2023/msh1552/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Invisible fingers",
+          "text": "In 2025, radio telescopes in Australia mapped the nebula in fine detail and found it woven from filaments. But the fingers and the bright jet that runs down the wrist are missing: they shine in X-rays and leave no trace in radio waves.",
+          "source": {
+            "title": "Zhang et al. 2025, High-resolution radio study of MSH 15-52",
+            "url": "https://arxiv.org/abs/2508.14476"
+          }
+        }
+      ]
     }
   }
 }
