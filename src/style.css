@@ -995,7 +995,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .object-database-table td[data-column="name"], .object-database-table th[data-column="name"] { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); }
 .object-database-table th[data-column="name"] { z-index: 3; }
 .object-database-table td[data-column="planets"], .object-database-table td[data-column="distance"], .object-database-table td[data-column="temperature"], .object-database-table td[data-column="luminosity"], .object-database-table td[data-column="mass"], .object-database-table td[data-column="radius"], .object-database-table td[data-column="metallicity"], .object-database-table td[data-column="age"], .object-database-table td[data-column="absolute"], .object-database-table td[data-column="apparent"] { text-align: right; }
-.object-database-table :is(td.is-unavailable, td.unresolved-measurement) { color: var(--muted); }
+:is(.object-database-table td.is-unavailable, .object-database-table td.unresolved-measurement, .top-list td.unresolved-measurement) { color: var(--muted); }
 .object-database-table td[data-column="info"] { text-align: center; }
 .object-info-dot { display: inline-block; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .is-unavailable > .object-info-dot { background: transparent; }
@@ -1463,7 +1463,7 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .mass-scale-help .mass-metric-tooltip { top: calc(100% + 8px); bottom: auto; left: var(--mass-tooltip-offset, 0px); width: var(--mass-tooltip-width, 220px); max-width: none; }
 .mass-scale-help .mass-metric-tooltip::before { left: var(--mass-tooltip-arrow, 14px); }
 .mass-metric-copy:focus-within .mass-metric-tooltip { display: block; }
-:is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
+:is(.distance-row, .luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
 @media (hover: hover) and (pointer: fine) {
   .mass-metric-copy:has(.mass-metric-help:hover) .mass-metric-tooltip { display: block; }
 }
@@ -2484,6 +2484,11 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-1 { width: 104px; }
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-3 { width: 88px; }
 .top-list[data-list="pioneer-plaque"] .top-list-field-0 { width: 126px; }
+.top-list[data-list="pulsars"] { min-width: 850px; }
+.top-list[data-list="pulsars"] .top-list-field-0 { width: 84px; }
+.top-list[data-list="pulsars"] .top-list-field-1 { width: 92px; }
+.top-list[data-list="pulsars"] .top-list-field-2 { width: 132px; }
+.top-list[data-list="pulsars"] .top-list-field-3 { width: 136px; }
 .top-list[data-list="encounters"] { min-width: 620px; }
 .top-list[data-list="encounters"] .top-list-field-0 { width: 144px; }
 .top-list[data-list="largest-in-sky"] { min-width: 540px; }

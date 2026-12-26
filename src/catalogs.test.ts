@@ -654,19 +654,21 @@ describe('catalog packages and display settings', () => {
   it('validates the source-defined compact-remnant overlay and its nullable measurements', () => {
     const compactManifest = parseCompactOverlayManifest(compactManifestRaw)
     const compact = parseCompactOverlayPayload(JSON.parse(compactPayloadRaw), compactManifest)
-    expect(compact).toHaveLength(485)
-    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 21, black_hole: 39 })
-    // Only reviewed landmarks lie beyond the radius: the fastest-spinning pulsar, neutron stars of historical remnants, microquasars, gamma-ray binaries, magnetars and Sagittarius A*.
-    expect(compact.filter((object) => Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j1748m2446ad', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', '1fgl-j1018m5856', 'cygnus-x-3', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
+    expect(compact).toHaveLength(509)
+    expect(compactManifest.counts).toEqual({ pulsar: 445, neutron_star: 25, black_hole: 39 })
+    // Only reviewed landmarks lie beyond the radius: famous pulsars, neutron stars of historical remnants, microquasars, gamma-ray binaries, magnetars and Sagittarius A*. PSR J0955-3947 moved out with its Gaia DR4 parallax.
+    expect(compact.filter((object) => object.compact?.distance_method !== 'Dispersion measure model' && Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j0955m3947', 'psr-j0045m7319', 'psr-j0514m4002e', 'psr-j0537m6910', 'psr-j0540m6919', 'psr-j0952m0607', 'psr-j1119m6127', 'psr-j1124m5916', 'psr-j1141m6545', 'psr-j1513m5908', 'psr-j1550m5418', 'psr-j1745m2900', 'psr-j1748m2446ad', 'psr-j1824m2452a', 'psr-j1824m2452i', 'psr-j1833m1034', 'psr-j1841m0456', 'psr-j1846m0258', 'psr-j1903p0327', 'psr-j1906p0746', 'psr-j1915p1606', 'psr-j2129p1210c', 'psr-j1915p1606-b', 'psr-j2129p1210c-b', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', '1fgl-j1018m5856', 'cygnus-x-3', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
     // The landmark pulsar renders from its verbatim ATNF record like the pulsars inside the radius.
     expect(compact.find((object) => object.id === 'psr-j1748m2446ad')?.compact).toMatchObject({
       rotation_period_s: 0.00139595482, orbital_period_days: 1.09443034, companion: 'Main-sequence star', companion_min_mass_solar: 0.1386,
       associations: ['Globular cluster: Terzan5'], pulsar_classes: ['Millisecond', 'Radio'],
     })
-    // Beyond 3000 light-years, dispersion-measure model distances do not qualify.
-    expect(compact.filter((object) => object.compact?.distance_method === 'Dispersion measure model'
-      && Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 3000)).toEqual([])
-    expect(compact.filter((object) => object.type === 'pulsar' && object.compact?.rotation_period_s !== null)).toHaveLength(422)
+    // Model distances come from NE2025; only the pulsar it has no solution for keeps ATNF's YMW16 value.
+    const modelled = compact.filter((object) => object.compact?.distance_method === 'Dispersion measure model')
+    expect(modelled).toHaveLength(208)
+    expect(modelled.filter((object) => object.compact!.distance_source !== 'NE2025 (Ocker & Cordes 2026)').map((object) => object.id)).toEqual(['psr-j0657m4657'])
+    expect(compact.filter((object) => object.name.endsWith('_P'))).toEqual([])
+    expect(compact.filter((object) => object.type === 'pulsar' && object.compact?.rotation_period_s !== null)).toHaveLength(442)
     // astropy spellings (Ophiucus, Boötes, Chamaleon) would break constellation links.
     expect(compact.filter((object) => !CONSTELLATIONS.includes(object.constellation as never))).toEqual([])
     // ATNF writes 0 for a missing uncertainty; the overlay stores null instead.
@@ -695,10 +697,13 @@ describe('catalog packages and display settings', () => {
     expect(compact.find((object) => object.id === 'sgr-1806m20')?.compact).toMatchObject({
       rotation_period_s: 7.55592, period_derivative: 5.49e-10, characteristic_age_yr: 218, surface_magnetic_field_gauss: 2.06e15, pulsar_classes: ['Magnetar'],
     })
-    // Only reviewed timing masses are adopted; ATNF companion limits never become pulsar masses.
+    // Only reviewed dynamical masses are adopted; ATNF companion limits never become pulsar masses.
     expect(compact.filter((object) => object.type === 'pulsar' && object.mass_solar !== null).map((object) => object.id).sort()).toEqual([
-      'psr-j0337p1715', 'psr-j0348p0432', 'psr-j0437m4715', 'psr-j0453p1559', 'psr-j0737m3039a', 'psr-j0737m3039b', 'psr-j0740p6620',
-      'psr-j1012p5307', 'psr-j1537p1155', 'psr-j1614m2230', 'psr-j1756m2251', 'psr-j1829p2456', 'psr-j2222m0137',
+      'psr-j0337p1715', 'psr-j0348p0432', 'psr-j0437m4715', 'psr-j0453p1559', 'psr-j0621p1002', 'psr-j0653p0443_p', 'psr-j0737m3039a', 'psr-j0737m3039b',
+      'psr-j0740p6620', 'psr-j0751p1807', 'psr-j0952m0607', 'psr-j1012m4235', 'psr-j1012p5307', 'psr-j1141m6545', 'psr-j1302m6350', 'psr-j1518p4904',
+      'psr-j1528m3146', 'psr-j1537p1155', 'psr-j1614m2230', 'psr-j1713p0747', 'psr-j1738p0333', 'psr-j1756m2251', 'psr-j1802m2124', 'psr-j1829p2456',
+      'psr-j1857p0943', 'psr-j1903p0327', 'psr-j1906p0746', 'psr-j1909m3744', 'psr-j1915p1606', 'psr-j1918m0642', 'psr-j1933m6211', 'psr-j2032p4127',
+      'psr-j2043p1711', 'psr-j2129p1210c', 'psr-j2222m0137', 'psr-j2234p0611',
     ])
     expect(compact.find((object) => object.id === 'psr-j1856m3754')).toMatchObject({
       mass_solar: null,

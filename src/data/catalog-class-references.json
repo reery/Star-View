@@ -9,7 +9,7 @@
     "naked-eye-stars",
     "notable-distant-stars"
   ],
-  "uniqueObjects": 15842,
+  "uniqueObjects": 15847,
   "classes": [
     {
       "spectral": "A0.5V",
@@ -4730,15 +4730,15 @@
       "letter": "B",
       "subtype": 1,
       "stage": "V",
-      "count": 31,
+      "count": 32,
       "metrics": {
         "mass": {
-          "value": 11.6492,
+          "value": 11.43,
           "range": [
             7.2,
             19.2
           ],
-          "count": 12
+          "count": 13
         },
         "gravity": {
           "value": 141.065,

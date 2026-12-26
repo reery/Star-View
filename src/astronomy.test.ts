@@ -132,6 +132,9 @@ describe('Galactic rest-frame motion', () => {
     // The Galactic frame adds the Sun's orbit, leaving only the measured motion relative to the Sun.
     const galactic = displayMotionForStar({ id: 'denis', vx_kms: null, vy_kms: null, vz_kms: null, raw_astrometry: raw }, 'galactic')!
     expect(galactic.velocity.clone().sub(galacticVelocityToWorld(SOLAR_GALACTIC_VELOCITY_KMS)!).distanceTo(velocity)).toBeCloseTo(0, 9)
+    // A plotted distance adopted from better data replaces the parallax: twice as far is twice as fast.
+    const farther = displayMotionForStar({ id: 'denis', x_pc: 2000 / raw.parallax_mas, y_pc: 0, z_pc: 0, vx_kms: null, vy_kms: null, vz_kms: null, raw_astrometry: raw }, 'solar')!
+    expect(farther.velocity.length()).toBeCloseTo(2 * expectedSpeed, 8)
   })
 
   it('prefers stored full velocity and derives full motion from raw radial velocity as a fallback', () => {

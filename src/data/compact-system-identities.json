@@ -575,6 +575,20 @@
       ]
     },
     {
+      "id": "psr-j0045m7319-system",
+      "name": "PSR J0045-7319",
+      "components": [
+        {
+          "starId": "psr-j0045m7319",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j0045m7319-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "psr-j0212p5321-system",
       "name": "PSR J0212+5321",
       "components": [
@@ -659,6 +673,20 @@
       ]
     },
     {
+      "id": "psr-j0653p0443_p-system",
+      "name": "PSR J0653+0443",
+      "components": [
+        {
+          "starId": "psr-j0653p0443_p",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j0653p0443_p-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "psr-j0838m2827-system",
       "name": "PSR J0838-2827",
       "components": [
@@ -668,6 +696,20 @@
         },
         {
           "starId": "psr-j0838m2827-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "psr-j0952m0607-system",
+      "name": "PSR J0952-0607",
+      "components": [
+        {
+          "starId": "psr-j0952m0607",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j0952m0607-b",
           "label": "B"
         }
       ]
@@ -729,6 +771,20 @@
       ]
     },
     {
+      "id": "psr-j1141m6545-system",
+      "name": "PSR J1141-6545",
+      "components": [
+        {
+          "starId": "psr-j1141m6545",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j1141m6545-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "psr-j1227m4853-system",
       "name": "PSR J1227-4853",
       "components": [
@@ -780,6 +836,20 @@
         },
         {
           "starId": "psr-j1431m4715-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "psr-j1518p4904-system",
+      "name": "PSR J1518+4904",
+      "components": [
+        {
+          "starId": "psr-j1518p4904",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j1518p4904-b",
           "label": "B"
         }
       ]
@@ -897,6 +967,20 @@
       ]
     },
     {
+      "id": "psr-j1824m2452i-system",
+      "name": "PSR J1824-2452I",
+      "components": [
+        {
+          "starId": "psr-j1824m2452i",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j1824m2452i-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "psr-j1829p2456-system",
       "name": "PSR J1829+2456",
       "components": [
@@ -906,6 +990,34 @@
         },
         {
           "starId": "psr-j1829p2456-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "psr-j1903p0327-system",
+      "name": "PSR J1903+0327",
+      "components": [
+        {
+          "starId": "psr-j1903p0327",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j1903p0327-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "psr-j1915p1606-system",
+      "name": "Hulse\u2013Taylor Pulsar",
+      "components": [
+        {
+          "starId": "psr-j1915p1606",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j1915p1606-b",
           "label": "B"
         }
       ]
@@ -962,6 +1074,20 @@
         },
         {
           "starId": "psr-j2129m0429-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "psr-j2129p1210c-system",
+      "name": "PSR J2129+1210C",
+      "components": [
+        {
+          "starId": "psr-j2129p1210c",
+          "label": "A"
+        },
+        {
+          "starId": "psr-j2129p1210c-b",
           "label": "B"
         }
       ]

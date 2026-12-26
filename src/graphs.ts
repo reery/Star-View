@@ -1,4 +1,4 @@
-import { ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleDot, CircleX, ChevronsDownUp, ChevronsUpDown, Cloud, Galaxy, Gauge, Globe, Layers, Moon, Rotate3d, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
+import { Activity, ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleDot, CircleX, ChevronsDownUp, ChevronsUpDown, Cloud, Galaxy, Gauge, Globe, Layers, Moon, Rotate3d, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
 import { Quaternion, Vector3 } from 'three'
 import { LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, galacticVelocityToWorld, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
 import { COMPACT_OBJECT_TYPES, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
@@ -1256,18 +1256,21 @@ export const topics: GraphTopic[] = [
     { id: 'white-dwarf-classes', title: 'White dwarf classes', icon: ChartBar, render: whiteDwarfClassBars },
     { id: 'luminosity-classes', glossaryTerm: 'luminosity-class', title: 'Luminosity classes', icon: ChartBar, render: luminosityClassBars },
   ] },
-  { id: 'compact-objects', title: 'Pulsars and black holes', icon: CircleDot, sections: [
+  { id: 'compact-objects', title: 'Compact objects', icon: CircleDot, sections: [
     { id: 'compact-types', title: 'Object types', short: 'Compact object types', icon: ChartBar, render: graphOf(isCompact, typeBars(COMPACT_OBJECT_TYPES)) },
     { id: 'compact-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Compact object distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isCompact, (context) => distanceHistogram(context, isCompact)) },
     { id: 'compact-mass', glossaryTerm: 'mass', title: 'Mass (M☉)', short: 'Compact object mass', icon: ChartColumn, binned: true, render: compactMassGraph },
+    { id: 'compact-companions', glossaryTerm: 'binary', title: 'Companions', icon: ChartBar, render: graphOf(isCompact, companionBars) },
+    { id: 'compact-orbit', glossaryTerm: 'orbital-period', title: 'Orbital period (days)', icon: ChartColumn, binned: true, render: logHistogram(isCompact, (star) => star.compact?.orbital_period_days, 'days', 'an orbital period') },
+  ] },
+  { id: 'pulsars', title: 'Pulsars', icon: Activity, sections: [
     { id: 'pulsar-classes', glossaryTerm: 'pulsar', title: 'Pulsar classes', icon: ChartBar, render: graphOf(isPulsar, pulsarClassBars) },
     { id: 'pulsar-spin', glossaryTerm: 'pulsar', title: 'Pulsar spin and slowdown', icon: ChartScatter, boxed: true, render: graphOf(isPulsar, pulsarSpinScatter) },
     { id: 'pulsar-period', glossaryTerm: 'rotation', title: 'Pulsar rotation period (s)', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.rotation_period_s, 's', 'a rotation period') },
     { id: 'pulsar-age', glossaryTerm: 'characteristic-age', title: 'Characteristic age (years)', short: 'Pulsar characteristic age', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.characteristic_age_yr, 'years', 'a characteristic age') },
     { id: 'pulsar-field', glossaryTerm: 'magnetic-field', title: 'Pulsar magnetic field (G)', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.surface_magnetic_field_gauss, 'G', 'a magnetic field') },
     { id: 'pulsar-speed', glossaryTerm: 'transverse-velocity', title: 'Speed across the sky (km/s)', short: 'Pulsar speed across the sky', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.transverse_velocity_kms, 'km/s', 'a measured speed') },
-    { id: 'compact-companions', glossaryTerm: 'binary', title: 'Companions', icon: ChartBar, render: graphOf(isCompact, companionBars) },
-    { id: 'compact-orbit', glossaryTerm: 'orbital-period', title: 'Orbital period (days)', icon: ChartColumn, binned: true, render: logHistogram(isCompact, (star) => star.compact?.orbital_period_days, 'days', 'an orbital period') },
+    { id: 'pulsar-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Pulsar distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isPulsar, (context) => distanceHistogram(context, isPulsar)) },
   ] },
   { id: 'nebulae', title: 'Nebulae and clouds', icon: Cloud, sections: [
     { id: 'nebula-types', title: 'Nebula and cloud types', icon: ChartBar, render: graphOf(isNebulous, typeBars(nebulaTypes)) },

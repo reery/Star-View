@@ -27,7 +27,7 @@ export interface ObjectPageAlias {
 }
 
 // Catalog IDs use lowercase letters, digits, hyphens, dots and plus signs.
-const OBJECT_PATH = /^\/objects\/([a-z0-9][a-z0-9.+-]*)\/?$/
+const OBJECT_PATH = /^\/objects\/([a-z0-9][a-z0-9._+-]*)\/?$/
 export const SITEMAP_OBJECT_URL = new RegExp(`<loc>${SITE_ORIGIN.replaceAll('.', '\\.')}/objects/([^<]+)</loc>`, 'g')
 
 export function objectPath(id: string): string {

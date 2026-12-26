@@ -1503,5 +1503,59 @@
       "https://www.wikidata.org/wiki/Property:P3083"
     ],
     "note": "The cluster record; its member stars keep their own SIMBAD records."
+  },
+  "psr-j1915p1606": {
+    "name": "Hulse–Taylor Pulsar",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hulse%E2%80%93Taylor_pulsar"
+    ]
+  },
+  "psr-j1841m0456": {
+    "name": "1E 1841-045",
+    "sources": [
+      "https://arxiv.org/abs/astro-ph/0112019"
+    ],
+    "identifiers": [
+      "1E 1841-045"
+    ]
+  },
+  "psr-j1550m5418": {
+    "name": "1E 1547.0-5408",
+    "sources": [
+      "https://arxiv.org/abs/0708.0002"
+    ],
+    "identifiers": [
+      "1E 1547.0-5408"
+    ]
+  },
+  "psr-j1745m2900": {
+    "name": "PSR J1745-2900",
+    "sources": [
+      "https://en.wikipedia.org/wiki/SGR_J1745%E2%88%922900"
+    ],
+    "identifiers": [
+      "SGR J1745-2900"
+    ]
+  },
+  "psr-j1824m2452i": {
+    "name": "PSR J1824-2452I",
+    "sources": [
+      "https://arxiv.org/abs/1305.3884"
+    ],
+    "identifiers": [
+      "IGR J18245-2452"
+    ]
+  },
+  "psr-j1915p1606-b": {
+    "name": "Hulse–Taylor Pulsar B",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hulse%E2%80%93Taylor_pulsar"
+    ]
+  },
+  "psr-j2129p1210c-b": {
+    "name": "PSR B2127+11C B",
+    "sources": [
+      "https://arxiv.org/abs/astro-ph/0605375"
+    ]
   }
 }

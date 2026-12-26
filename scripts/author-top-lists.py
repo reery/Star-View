@@ -489,6 +489,37 @@ def fastest_pulsars(remnants):
     return [remnant_entry(remnant, round(1 / remnant["compact"]["rotation_period_s"], 1)) for remnant in spinning[:20]]
 
 
+def short_number(value):
+    """Two significant digits in words from a million, such as 5.2 million."""
+    if value is None:
+        return ""
+    for size, word in ((1e9, "billion"), (1e6, "million")):
+        if value >= size:
+            return f"{value / size:.2g} {word}" if value / size < 100 else f"{value / size:,.0f} {word}"
+    return f"{float(f'{value:.2g}'):,.0f}"
+
+
+def power_of_ten(value):
+    if value is None:
+        return ""
+    mantissa, exponent = f"{value:.1e}".split("e")
+    return f"{mantissa} × 10{str(int(exponent)).translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹'))}"
+
+
+def all_pulsars(remnants):
+    entries = []
+    for remnant in sorted((remnant for remnant in remnants if remnant["type"] == "pulsar"), key=distance):
+        compact = remnant["compact"]
+        period = compact["rotation_period_s"]
+        entry = computed(remnant_entry(remnant)["object"], remnant, fields=[
+            f"{period:.4g}" if period else "", short_number(compact["characteristic_age_yr"]),
+            power_of_ten(compact["surface_magnetic_field_gauss"]), " · ".join(compact["pulsar_classes"])])
+        if compact["distance_method"] == "Dispersion measure model":
+            entry["distance_modelled"] = True
+        entries.append(entry)
+    return entries
+
+
 def black_holes(remnants):
     # Candidates stay out, as in the nearest-of-each-kind list.
     confirmed = sorted((remnant for remnant in remnants if remnant["type"] == "black_hole" and remnant["compact"]["confidence"] == "confirmed"), key=distance)
@@ -581,8 +612,9 @@ def nearest_kinds(objects, root, remnants):
                best([(distance(star), identifier) for identifier, (_, star) in objects.items() if test(star)], root, 5)]}
               for kind, title, test in STAR_KINDS]
     for key_, title, kind in REMNANT_KINDS:
-        # Candidates stay out of a list of confirmed nearest objects.
-        nearest = sorted((remnant for remnant in remnants if remnant["type"] == kind and remnant["compact"]["confidence"] == "confirmed"), key=distance)
+        # Candidates and model distances stay out of a list of confirmed nearest objects.
+        nearest = sorted((remnant for remnant in remnants if remnant["type"] == kind and remnant["compact"]["confidence"] == "confirmed"
+                          and remnant["compact"]["distance_method"] != "Dispersion measure model"), key=distance)
         groups.append({"kind": key_, "title": title, "entries": [remnant_entry(remnant) for remnant in nearest[:5]]})
     return groups
 
@@ -823,6 +855,13 @@ def build():
          "description": "Every nebula in Star View, nearest first: H II regions and reflection nebulae around young stars, planetary nebulae and supernova remnants left by dying ones.",
          "method": "From Star View’s nebula overlay, nearest first. Size is the largest angular extent at the nebula’s distance.",
          "groups": nebula_groups()},
+        {"id": "pulsars", "title": "Pulsars",
+         "description": "Every pulsar in Star View, nearest first, with its rotation period, age, magnetic field and type.",
+         "order": "distance", "columns": ["Period (s)", "Age (years)", "Magnetic field (G)", "Type"],
+         "method": "From Star View’s compact-object overlay, nearest first. Grey distances are modelled from the delay of the radio pulses, not measured. "
+                   "Ages and magnetic fields are estimates from each pulsar’s spin and slowdown.",
+         "source": {"label": "ATNF Pulsar Catalogue v2.9.0", "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/"},
+         "entries": all_pulsars(overlay)},
         {"id": "fastest-pulsars", "title": "Fastest pulsars",
          "description": "The fastest-spinning pulsars known, ranked by rotations per second, with each pulsar’s distance and constellation.",
          "metric": "Spin rate", "unit": "rotations/s",

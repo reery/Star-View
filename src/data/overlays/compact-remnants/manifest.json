@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "id": "compact-remnants",
   "label": "Compact remnants",
-  "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, gamma-ray binaries, the fastest-spinning pulsar and the Galactic Center black hole.",
+  "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, gamma-ray binaries, famous pulsars and the Galactic Center black hole.",
   "epoch": 2000,
-  "objectCount": 485,
+  "objectCount": 509,
   "radiusLy": 10000,
   "counts": {
-    "pulsar": 425,
-    "neutron_star": 21,
+    "pulsar": 445,
+    "neutron_star": 25,
     "black_hole": 39
   },
   "sources": [
@@ -17,8 +17,32 @@
       "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html"
     },
     {
+      "name": "Antoniadis et al. 2012",
+      "url": "https://arxiv.org/abs/1204.3948"
+    },
+    {
       "name": "Archibald et al. 2018",
       "url": "https://arxiv.org/abs/1807.02059"
+    },
+    {
+      "name": "Arzoumanian et al. 2018",
+      "url": "https://arxiv.org/abs/1801.01837"
+    },
+    {
+      "name": "Berthereau et al. 2023",
+      "url": "https://arxiv.org/abs/2304.06578"
+    },
+    {
+      "name": "Bhat et al. 2008",
+      "url": "https://arxiv.org/abs/0804.0956"
+    },
+    {
+      "name": "Desvignes et al. 2016",
+      "url": "https://arxiv.org/abs/1602.08511"
+    },
+    {
+      "name": "Ferdman et al. 2010",
+      "url": "https://arxiv.org/abs/1002.0514"
     },
     {
       "name": "Ferdman et al. 2014",
@@ -33,6 +57,18 @@
       "url": "https://arxiv.org/abs/2104.00880"
     },
     {
+      "name": "Freire et al. 2011",
+      "url": "https://arxiv.org/abs/1011.5809"
+    },
+    {
+      "name": "Gautam et al. 2024",
+      "url": "https://arxiv.org/abs/2311.13563"
+    },
+    {
+      "name": "Geyer et al. 2023",
+      "url": "https://arxiv.org/abs/2304.09060"
+    },
+    {
       "name": "Guo et al. 2021",
       "url": "https://arxiv.org/abs/2107.09474"
     },
@@ -41,8 +77,24 @@
       "url": "https://arxiv.org/abs/2007.07565"
     },
     {
+      "name": "Jacoby et al. 2006",
+      "url": "https://arxiv.org/abs/astro-ph/0605375"
+    },
+    {
+      "name": "Kaiser et al. 2026",
+      "url": "https://arxiv.org/abs/2608.18047"
+    },
+    {
+      "name": "Kasian 2012",
+      "url": "https://ui.adsabs.harvard.edu/abs/2012PhDT.........4K"
+    },
+    {
       "name": "Kramer et al. 2021",
       "url": "https://arxiv.org/abs/2112.06795"
+    },
+    {
+      "name": "Liu et al. 2020",
+      "url": "https://arxiv.org/abs/2009.12544"
     },
     {
       "name": "Martinez et al. 2015",
@@ -57,12 +109,40 @@
       "url": "https://arxiv.org/abs/2609.00172"
     },
     {
+      "name": "M\u00fcller-Horn et al. 2026",
+      "url": "https://arxiv.org/abs/2612.35671"
+    },
+    {
       "name": "Reardon et al. 2024",
       "url": "https://arxiv.org/abs/2407.07132"
     },
     {
+      "name": "Romani et al. 2025",
+      "url": "https://arxiv.org/abs/2512.05099"
+    },
+    {
       "name": "Saffer et al. 2024",
       "url": "https://arxiv.org/abs/2412.02850"
+    },
+    {
+      "name": "Stovall et al. 2019",
+      "url": "https://arxiv.org/abs/1809.05064"
+    },
+    {
+      "name": "Tan et al. 2024",
+      "url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...966...26T"
+    },
+    {
+      "name": "Vleeschower et al. 2026",
+      "url": "https://arxiv.org/abs/2602.05947"
+    },
+    {
+      "name": "Weisberg & Huang 2016",
+      "url": "https://arxiv.org/abs/1606.02744"
+    },
+    {
+      "name": "Yang et al. 2026",
+      "url": "https://arxiv.org/abs/2610.29838"
     },
     {
       "name": "Bibby et al. 2008",
@@ -209,8 +289,16 @@
       "url": "https://arxiv.org/abs/2306.16217"
     },
     {
+      "name": "Chatterjee et al. 2004",
+      "url": "https://arxiv.org/abs/astro-ph/0312044"
+    },
+    {
       "name": "Deller et al. 2012",
       "url": "https://arxiv.org/abs/1207.5670"
+    },
+    {
+      "name": "Deller et al. 2018",
+      "url": "https://arxiv.org/abs/1806.10265"
     },
     {
       "name": "Ding et al. 2020",
@@ -225,6 +313,22 @@
       "url": "https://arxiv.org/abs/1108.3340"
     },
     {
+      "name": "Faherty et al. 2007",
+      "url": "https://ui.adsabs.harvard.edu/abs/2007Ap%26SS.308..225F"
+    },
+    {
+      "name": "GRAVITY Collaboration 2022",
+      "url": "https://arxiv.org/abs/2112.07478"
+    },
+    {
+      "name": "Geyer et al. 2023",
+      "url": "https://arxiv.org/abs/2304.09060"
+    },
+    {
+      "name": "Graczyk et al. 2020",
+      "url": "https://doi.org/10.3847/1538-4357/abbb2b"
+    },
+    {
       "name": "Harrus et al. 1997",
       "url": "https://doi.org/10.1086/304717"
     },
@@ -237,8 +341,16 @@
       "url": "https://arxiv.org/abs/2306.01617"
     },
     {
-      "name": "Perez et al. 2023",
-      "url": "https://arxiv.org/abs/2306.04951"
+      "name": "Long et al. 2022",
+      "url": "https://arxiv.org/abs/2205.07951"
+    },
+    {
+      "name": "Moran et al. 2026",
+      "url": "https://arxiv.org/abs/2612.31509"
+    },
+    {
+      "name": "Pietrzy\u0144ski et al. 2019",
+      "url": "https://doi.org/10.1038/s41586-019-0999-4"
     },
     {
       "name": "Posselt et al. 2007",
@@ -249,12 +361,24 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2017MNRAS.464.3029R"
     },
     {
+      "name": "Romani et al. 2025",
+      "url": "https://arxiv.org/abs/2512.05099"
+    },
+    {
       "name": "Shamohammadi et al. 2024",
       "url": "https://arxiv.org/abs/2401.06963"
     },
     {
+      "name": "Vahdat et al. 2024",
+      "url": "https://arxiv.org/abs/2401.12373"
+    },
+    {
       "name": "Walter et al. 2010",
       "url": "https://arxiv.org/abs/1008.1709"
+    },
+    {
+      "name": "Ocker & Cordes 2026; NE2025 electron density model",
+      "url": "https://arxiv.org/abs/2602.11838"
     },
     {
       "name": "Ho et al. 2007",
@@ -265,6 +389,6 @@
       "url": "https://arxiv.org/abs/1510.08869"
     }
   ],
-  "cutoffPolicy": "ATNF v2.9.0 non-candidate, non-interim pulsars within 10000 light-years; beyond 3000 light-years (0.9198041814 kpc) only those with a distance independent of the dispersion-measure model. Reviewed distances replace superseded ATNF values. Their reviewed neutron-star companions with measured masses, plus reviewed black-hole and non-pulsar neutron-star systems within 10000 light-years. Beyond the radius, only reviewed landmarks, each with its reason: CXOU J232327.9+584842; NS 1987A; SS 433; GRS 1915+105; 1FGL J1018.6-5856; Cygnus X-3; SGR 1806-20; SGR 1900+14; Sagittarius A*; PSR J1748-2446ad. Candidate status is explicit.",
-  "snapshot": "J2000 map positions; ATNF package downloaded 2026-10-26; binary masses reviewed 2026-11-18; curated literature reviewed 2026-11-18."
+  "cutoffPolicy": "ATNF v2.9.0 non-candidate, non-interim pulsars within 10000 light-years; beyond 3000 light-years (0.9198041814 kpc) only those with a distance independent of the dispersion-measure model. That selection uses ATNF's YMW16 model distances; the plotted model distances come from NE2025, which places some of the selected pulsars farther out. Reviewed distances replace superseded ATNF values. Their reviewed neutron-star companions with measured masses, plus reviewed black-hole and non-pulsar neutron-star systems within 10000 light-years. Beyond the radius, only reviewed landmarks, each with its reason: CXOU J232327.9+584842; NS 1987A; SS 433; GRS 1915+105; 1FGL J1018.6-5856; Cygnus X-3; SGR 1806-20; SGR 1900+14; Sagittarius A*; PSR J1748-2446ad, the fastest-spinning pulsar known, in Terzan 5; PSR J1915+1606, the Hulse-Taylor pulsar, whose shrinking orbit gave the first evidence of gravitational waves; PSR J1745-2900, the magnetar beside Sagittarius A*; PSR J0540-6919, the Crab-like pulsar of SNR 0540-69.3 in the Large Magellanic Cloud; PSR J0537-6910, the fastest-spinning young pulsar and most prolific glitcher, in the Large Magellanic Cloud; PSR J0045-7319, orbits a B star in the Small Magellanic Cloud; PSR J1513-5908, powers the hand-shaped nebula MSH 15-52; PSR J1833-1034, the young pulsar of G21.5-0.9; PSR J1124-5916, the pulsar of the oxygen-rich remnant G292.0+1.8; PSR J1846-0258, the young pulsar of Kes 75 with magnetar-like outbursts; PSR J1119-6127, the radio pulsar that behaved like a magnetar in 2016; PSR J1841-0456, the magnetar of Kes 73; PSR J1550-5418, a radio-emitting magnetar with X-ray rings; PSR J1903+0327, a millisecond pulsar with a Sun-like companion; PSR J1141-6545, its white dwarf companion drags spacetime around; PSR J1906+0746, a young pulsar in a tight relativistic orbit; PSR J0514-4002E, its companion lies between the heaviest neutron stars and lightest black holes; PSR J2129+1210C, a double neutron star in the globular cluster M15; PSR J1824-2452A, the first millisecond pulsar found in a globular cluster; PSR J1824-2452I, switches between X-ray and radio pulsar; PSR J0952-0607, among the fastest-spinning and heaviest neutron stars known; PSR J0955-3947; PSR J1915+1606 B; PSR J2129+1210C B; PSR J0750-6846; PSR J0839-66; PSR J0849-6322; PSR J0856-6137; PSR J0905-6019; PSR J0941-5244; PSR J0942-5657; PSR J0943-5305; PSR J0948-5549; PSR J0952-3839; PSR J0954-5430; PSR J0955-5304; PSR J0957-5432; PSR J0959-4809; PSR J1001-5559; PSR J1001-5603; PSR J1003-4747; PSR J1012-4235; PSR J1014-48. Candidate status is explicit.",
+  "snapshot": "J2000 map positions; ATNF package downloaded 2026-10-26; binary masses reviewed 2026-12-26; curated literature reviewed 2026-11-18."
 }

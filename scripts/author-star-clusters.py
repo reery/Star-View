@@ -412,7 +412,7 @@ GLOBULARS = [
         'id': 'messier-15', 'name': 'Messier 15', 'row': 'NGC 7078', 'metallicity_row': 'NGC7078', 'age_row': '7078',
         'designations': ['M15', 'NGC 7078', 'Great Pegasus Cluster'], 'constellation': 'Pegasus',
         'notes': 'One of the densest globular clusters: its core has collapsed. It holds Pease 1, the first planetary nebula found in a globular cluster, too small to draw here.',
-        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+        'notable_members': [(COMPACT, 'psr-j2129p1210c', 'PSR B2127+11C')], 'palette': GLOBULAR_PALETTE,
     },
     {
         'id': 'terzan-5', 'name': 'Terzan 5', 'row': 'Ter 5',

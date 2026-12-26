@@ -5,7 +5,7 @@
     "catalog-work/bright-stars/retired-catalog/provenance.json": "9c846215a78203e53a35872b356cbb441697ec4b52869f88e89034639d25a668",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/bright-stars/simbad.csv": "8d1e328df0d1601b94f9d1cc6e051f6e78ebea3cd65b4ce5a1cfd8dad2f0eede",
-    "catalog-work/compact-remnants/atnf-landmarks.db": "9a98c8edbc46e10325bf53b7246bd4ffe7d488c07ca7ca6ef28667db295228d9",
+    "catalog-work/compact-remnants/atnf-landmarks.db": "f02fec628e4005f06ebdcfc34ce2f63688d65d609da98f8759b0dc4b75dd0a7e",
     "catalog-work/compact-remnants/atnf-subset.db": "7a7909687789dcd7bb33289bd6eedff4240f628c03bbdc784cede2e7636ea06f",
     "catalog-work/famous-cluster-stars/simbad.csv": "31f7d87d2f684fca025388ed409856ab5fbe0038de62d9a214c77b1f5a3c1c01",
     "catalog-work/naked-eye-stars/simbad.csv": "deec1fb922b1e9afc3ed20ea0c24f7905d6840af0b6df71a82f617948054b85c",
@@ -15,9 +15,9 @@
     "catalog-work/object-designations/components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
     "catalog-work/object-designations/extended.csv": "c4057ed5c60357a6245e293189cf4b1a8e736f06b1964bdde841d7644b7b732c",
     "catalog-work/object-designations/iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9",
-    "catalog-work/object-designations/preferred-names.json": "5d49de811563e2047838d5f8cdf789d66fb8fdc702cbe9aaeec2fb55f567f8bc",
+    "catalog-work/object-designations/preferred-names.json": "4602f067af7feb108d49e533124819e8163fcca8075e874d1ec2f0faca8108ed",
     "catalog-work/object-designations/simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
-    "catalog-work/object-designations/source-manifest.json": "a6918f903ee535543cad915ad6b3461a70597a449def0189270b1e7a4698503f",
+    "catalog-work/object-designations/source-manifest.json": "3ab69058ddad70a2126f4e2ae83af5a2434aa3a6eaf812bd9bdf610d6aed44b3",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "src/data/catalogs/naked-eye-stars/provenance.json": "c4683f04ab36dfbf7a9fccebb5cb9c0578f954f828d1baf4469eb9777b271e34",
     "src/data/catalogs/naked-eye-stars/stars.csv": "1ecdebc8b4bc5bf9d5544cac2df56e2cd5ecd959ee3808d89183d8b42a28bffb",
@@ -27,16 +27,16 @@
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/provenance.json": "8332a86f6a9f691256d12ae512e2c11cdf2482583e19ac4138f93f9cc472bedb",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "b362cc7b70d74dc206aebe88652c265367a2632dc2a116729039e433ee9c670e",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "abadd1dce0a1274035d96c8bc07089c1f4836d0e05cb86a67b7d7fbe5a9f26b6",
     "src/data/catalogs/western-constellation-stars/provenance.json": "c9663b198860e2d9be3299ec4fdf4529cd4955eba2d525ba676be2228c35972b",
     "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
-    "src/data/overlays/compact-remnants/objects.json": "cdeefbdf7b249eede00c75f82743aac726c6f9114d391fce87511a2cc6c6c4b4",
-    "src/data/overlays/galaxies/objects.json": "53be190051e887f642a8933e53c836a2a4844ff7e85e4603ad93d2a958748a5c",
+    "src/data/overlays/compact-remnants/objects.json": "0600d9283606907c21689e21cc4095839a7539ca5557d1602fb320bc258e157f",
+    "src/data/overlays/galaxies/objects.json": "e5ed7bf4a519d7141e2cf2aea5c0288d22f5d0a51f235f4705ef700ac56b0396",
     "src/data/overlays/molecular-clouds/objects.json": "75ce67f68192655fa1949b8ba001cb3f367d0e808f486ef41f540e3e15d9de79",
     "src/data/overlays/nebulae/objects.json": "8e4cb4daf970b92431cc80036c2a056cce298de6be8d94e6b787ddc9f01cdb13",
-    "src/data/overlays/star-clusters/objects.json": "44c518bea38457e135aed0a9f235566a35a3c2f751ddc1abb87cc3544e551a46",
+    "src/data/overlays/star-clusters/objects.json": "1590bdbab5ff62f7dbc780a1ba72c17708b1696142b4b220d56aa4f816c8eb69",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "src/data/stellar-companions.json": "2a445e42318bfde4a0bd6d0d9d5daae137b79336e3aa435c4f6eb4326d90a61b"
   },
@@ -492900,6 +492900,20 @@
       ],
       "simbadId": "PSR J0038-2501"
     },
+    "psr-j0045m7319": {
+      "name": "PSR J0045-7319",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j0045m7319-b": {
+      "name": "PSR J0045-7319 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "psr-j0054p66": {
       "name": "PSR J0054+66",
       "designations": [],
@@ -493482,6 +493496,13 @@
       ],
       "simbadId": "PSR J0511-6508"
     },
+    "psr-j0514m4002e": {
+      "name": "PSR J0514-4002E",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j0517p2212": {
       "name": "PSR J0517+2212",
       "designations": [
@@ -493560,6 +493581,13 @@
       ],
       "simbadId": "PSR B0538-75"
     },
+    "psr-j0537m6910": {
+      "name": "PSR J0537-6910",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j0538p2817": {
       "name": "PSR J0538+2817",
       "designations": [
@@ -493573,6 +493601,15 @@
         "src/data/overlays/compact-remnants/objects.json"
       ],
       "simbadId": "PSR J0538+2813"
+    },
+    "psr-j0540m6919": {
+      "name": "PSR B0540-69",
+      "designations": [
+        "PSR J0540-6919"
+      ],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
     },
     "psr-j0540m7125": {
       "name": "PSR J0540-7125",
@@ -493778,8 +493815,10 @@
       "simbadId": "PSR J0621+2514"
     },
     "psr-j0623p0220_p": {
-      "name": "PSR J0623+0220_P",
-      "designations": [],
+      "name": "PSR J0623+0220",
+      "designations": [
+        "PSR J0623+0220_P"
+      ],
       "sources": [
         "src/data/overlays/compact-remnants/objects.json"
       ]
@@ -493956,7 +493995,16 @@
       "simbadId": "PSR J0646-54"
     },
     "psr-j0653p0443_p": {
-      "name": "PSR J0653+0443_P",
+      "name": "PSR J0653+0443",
+      "designations": [
+        "PSR J0653+0443_P"
+      ],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j0653p0443_p-b": {
+      "name": "PSR J0653+0443 B",
       "designations": [],
       "sources": [
         "src/data/overlays/compact-remnants/objects.json"
@@ -495022,6 +495070,20 @@
       ],
       "simbadId": "PSR J0948-5549"
     },
+    "psr-j0952m0607": {
+      "name": "PSR J0952-0607",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j0952m0607-b": {
+      "name": "PSR J0952-0607 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "psr-j0952m3839": {
       "name": "PSR B0950-38",
       "designations": [
@@ -495551,6 +495613,13 @@
       ],
       "simbadId": "PSR B1114-41"
     },
+    "psr-j1119m6127": {
+      "name": "PSR J1119-6127",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j1119m7936": {
       "name": "PSR B1118-79",
       "designations": [
@@ -495578,6 +495647,13 @@
         "src/data/overlays/compact-remnants/objects.json"
       ],
       "simbadId": "PSR J1122-3546"
+    },
+    "psr-j1124m5916": {
+      "name": "PSR J1124-5916",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
     },
     "psr-j1125p7819": {
       "name": "PSR J1125+7819",
@@ -495621,6 +495697,20 @@
         "src/data/overlays/compact-remnants/objects.json"
       ],
       "simbadId": "PSR J1140-3107"
+    },
+    "psr-j1141m6545": {
+      "name": "PSR J1141-6545",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j1141m6545-b": {
+      "name": "PSR J1141-6545 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "psr-j1154m19": {
       "name": "PSR J1154-19",
@@ -496190,6 +496280,15 @@
       ],
       "simbadId": "PSR J1513-2550"
     },
+    "psr-j1513m5908": {
+      "name": "PSR B1509-58",
+      "designations": [
+        "PSR J1513-5908"
+      ],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j1514m4946": {
       "name": "PSR J1514-4946",
       "designations": [
@@ -496231,6 +496330,13 @@
         "src/data/overlays/compact-remnants/objects.json"
       ],
       "simbadId": "PSR J1518+4904"
+    },
+    "psr-j1518p4904-b": {
+      "name": "PSR J1518+4904 B",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
     },
     "psr-j1528m3146": {
       "name": "PSR J1528-3146",
@@ -496334,6 +496440,16 @@
         "src/data/overlays/compact-remnants/objects.json"
       ],
       "simbadId": "PSR J1549-57"
+    },
+    "psr-j1550m5418": {
+      "name": "1E 1547.0-5408",
+      "designations": [
+        "PSR J1550-5418"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/0708.0002",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
     },
     "psr-j1559m4438": {
       "name": "PSR B1556-44",
@@ -496840,8 +496956,10 @@
       "simbadId": "PSR J1732-31"
     },
     "psr-j1736m0245_p": {
-      "name": "PSR J1736-0245_P",
-      "designations": [],
+      "name": "PSR J1736-0245",
+      "designations": [
+        "PSR J1736-0245_P"
+      ],
       "sources": [
         "src/data/overlays/compact-remnants/objects.json"
       ]
@@ -497034,6 +497152,16 @@
       ],
       "simbadId": "PSR J1745-0952"
     },
+    "psr-j1745m2900": {
+      "name": "PSR J1745-2900",
+      "designations": [
+        "SGR J1745-2900"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/SGR_J1745%E2%88%922900",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j1745m3040": {
       "name": "PSR B1742-30",
       "designations": [
@@ -497102,8 +497230,10 @@
       "simbadId": "PSR B1749-28"
     },
     "psr-j1752m2849_p": {
-      "name": "PSR J1752-2849_P",
-      "designations": [],
+      "name": "PSR J1752-2849",
+      "designations": [
+        "PSR J1752-2849_P"
+      ],
       "sources": [
         "src/data/overlays/compact-remnants/objects.json"
       ]
@@ -497359,6 +497489,32 @@
       ],
       "simbadId": "PSR B1821+05"
     },
+    "psr-j1824m2452a": {
+      "name": "PSR B1821-24A",
+      "designations": [
+        "PSR J1824-2452A"
+      ],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j1824m2452i": {
+      "name": "PSR J1824-2452I",
+      "designations": [
+        "IGR J18245-2452"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/1305.3884",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j1824m2452i-b": {
+      "name": "PSR J1824-2452I B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "psr-j1825m0935": {
       "name": "PSR B1822-09",
       "designations": [
@@ -497434,6 +497590,13 @@
       ],
       "simbadId": "PSR B1831-03"
     },
+    "psr-j1833m1034": {
+      "name": "PSR J1833-1034",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j1836p5925": {
       "name": "PSR J1836+5925",
       "designations": [
@@ -497492,6 +497655,16 @@
       ],
       "simbadId": "PSR B1839+56"
     },
+    "psr-j1841m0456": {
+      "name": "1E 1841-045",
+      "designations": [
+        "PSR J1841-0456"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/astro-ph/0112019",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j1843m1113": {
       "name": "PSR J1843-1113",
       "designations": [
@@ -497504,6 +497677,13 @@
         "src/data/overlays/compact-remnants/objects.json"
       ],
       "simbadId": "PSR J1843-1113"
+    },
+    "psr-j1846m0258": {
+      "name": "PSR J1846-0258",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
     },
     "psr-j1846p0919": {
       "name": "PSR J1846+0919",
@@ -497552,8 +497732,10 @@
       "simbadId": "PSR J1853+1303"
     },
     "psr-j1854p0704_p": {
-      "name": "PSR J1854+0704_P",
-      "designations": [],
+      "name": "PSR J1854+0704",
+      "designations": [
+        "PSR J1854+0704_P"
+      ],
       "sources": [
         "src/data/overlays/compact-remnants/objects.json"
       ]
@@ -497645,6 +497827,27 @@
       ],
       "simbadId": "PSR J1901-1740"
     },
+    "psr-j1903p0327": {
+      "name": "PSR J1903+0327",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j1903p0327-b": {
+      "name": "PSR J1903+0327 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "psr-j1906p0746": {
+      "name": "PSR J1906+0746",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "psr-j1907p0602": {
       "name": "PSR J1907+0602",
       "designations": [
@@ -497680,8 +497883,10 @@
       "simbadId": "PSR J1908+0734"
     },
     "psr-j1908p1035_p": {
-      "name": "PSR J1908+1035_P",
-      "designations": [],
+      "name": "PSR J1908+1035",
+      "designations": [
+        "PSR J1908+1035_P"
+      ],
       "sources": [
         "src/data/overlays/compact-remnants/objects.json"
       ]
@@ -497721,6 +497926,27 @@
         "src/data/overlays/compact-remnants/objects.json"
       ],
       "simbadId": "PSR J1911+1347"
+    },
+    "psr-j1915p1606": {
+      "name": "Hulse–Taylor Pulsar",
+      "designations": [
+        "PSR B1913+16",
+        "PSR J1915+1606"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hulse%E2%80%93Taylor_pulsar",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j1915p1606-b": {
+      "name": "Hulse–Taylor Pulsar B",
+      "designations": [
+        "PSR J1915+1606 B"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hulse%E2%80%93Taylor_pulsar",
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
     },
     "psr-j1918m0642": {
       "name": "PSR J1918-0642",
@@ -497985,8 +498211,10 @@
       "simbadId": "PSR B2003-08"
     },
     "psr-j2011p3006_p": {
-      "name": "PSR J2011+3006_P",
-      "designations": [],
+      "name": "PSR J2011+3006",
+      "designations": [
+        "PSR J2011+3006_P"
+      ],
       "sources": [
         "src/data/overlays/compact-remnants/objects.json"
       ]
@@ -498369,6 +498597,25 @@
       "designations": [],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "psr-j2129p1210c": {
+      "name": "PSR B2127+11C",
+      "designations": [
+        "PSR J2129+1210C"
+      ],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
+    "psr-j2129p1210c-b": {
+      "name": "PSR B2127+11C B",
+      "designations": [
+        "PSR J2129+1210C B"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/astro-ph/0605375",
+        "src/data/overlays/compact-remnants/objects.json"
       ]
     },
     "psr-j2144m3933": {

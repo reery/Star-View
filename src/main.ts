@@ -140,7 +140,7 @@ function showSpec(id: string, value: SpecValue): void {
   if (value.label !== undefined) target.closest('.properties > div')!.querySelector('dt')!.textContent = value.label
 }
 
-const TOOLTIP_METRICS = ['luminosity', 'mass', 'metallicity', 'radius', 'temperature'] as const
+const TOOLTIP_METRICS = ['distance', 'luminosity', 'mass', 'metallicity', 'radius', 'temperature'] as const
 
 /** Values with a source scope, a model or a range explain themselves in a row tooltip instead of a native title. */
 function specTooltip(metric: typeof TOOLTIP_METRICS[number], value: SpecValue, propertiesHidden = false, summary = value.title): void {
@@ -339,13 +339,6 @@ initializeTouchTooltips(events.signal)
 const closeToolbarFlyout = initializeToolbarTouch(document.querySelector<HTMLElement>('.scene-toolbar')!, events.signal)
 /** Whether the selected object card was open when the detail cards were last placed. */
 let detailLayoutOpen = element<HTMLDetailsElement>('object-card-details').open
-// Hidden UI shrinks the selected object card to its name and distance until it is opened.
-initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden') === 'true', closeToolbarFlyout, (hidden) => {
-  storeLayout('ui-hidden', String(hidden))
-  icon('hide-ui-icon', hidden ? PanelRightOpen : PanelRightClose)
-  if (hidden) element<HTMLDetailsElement>('object-card-details').open = false
-  syncObjectTypeLayout()
-}, events.signal)
 for (const help of document.querySelectorAll<HTMLButtonElement>('#object-specs .mass-metric-copy > .mass-metric-help')) attachPopoverTooltip(help, help.nextElementSibling as HTMLElement)
 for (const metric of TOOLTIP_METRICS) {
   const row = element(`${metric}-row`)
@@ -742,6 +735,14 @@ const selectionHistory = new SelectionHistory(selectedId)
 // The Spaceship card opens in the dock like other cards, but scene clicks leave it open for flying.
 const panelNames = ['views', 'motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'insights', 'neighborhood', 'preferences', 'info', 'tools', 'spaceship', 'rotation', 'observer', 'demo'] as const
 const lockablePanelNames = ['motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'neighborhood', 'preferences', 'tools', 'rotation', 'observer', 'demo'] as const
+// Hidden UI shrinks the selected object card to its name and distance until it is opened.
+// A restored hidden UI lays out the cards at once, which reads panelNames above.
+initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden') === 'true', closeToolbarFlyout, (hidden) => {
+  storeLayout('ui-hidden', String(hidden))
+  icon('hide-ui-icon', hidden ? PanelRightOpen : PanelRightClose)
+  if (hidden) element<HTMLDetailsElement>('object-card-details').open = false
+  syncObjectTypeLayout()
+}, events.signal)
 // Explore panels and Demo mode open from a flyout, so focus returns to its toggle.
 // The observer card opens with observer view and has no toggle of its own; closed, its indicator reopens it.
 const panelToggleId = (name: typeof panelNames[number]) => name === 'observer' ? 'observer-active' : name === 'demo' ? 'info-toggle' : name === 'constellations' || name === 'top-lists' || name === 'graphs' || name === 'paint' || name === 'wavelength' || name === 'insights' || name === 'neighborhood' || name === 'motion' || name === 'tools' || name === 'spaceship' ? 'discover-toggle' : `${name}-toggle`
@@ -3225,6 +3226,8 @@ function renderSelection(): void {
   for (const [id, value] of Object.entries(specs)) if (!SPECS_OWNED_BY_SELECTION.has(id)) showSpec(id, value)
   text('distance-value', specs['distance-toggle']!.text.split(' ')[0]!)
   text('distance-unit', ` ${distanceUnit}`)
+  element('distance').classList.toggle('unresolved-measurement', Boolean(specs['distance-toggle']!.unresolved))
+  specTooltip('distance', specs['distance-toggle']!)
   element('distance-toggle').setAttribute('aria-label', `Visualize distance and direction of ${star.name}`)
   refreshDistanceCard()
   element('object-type-toggle').setAttribute('aria-label', `Learn about ${describeObject(star).toLowerCase()}`)

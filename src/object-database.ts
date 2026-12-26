@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowLeftRight, ArrowUp, ArrowUpDown, Filter, createElement, type IconNode } from 'lucide'
 import { OBJECT_TYPES, objectTypeLabel, type Star } from './catalog-model'
-import { formatDistance, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
+import { distanceModelNote, formatDistance, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
 import { companionIcon } from './companion-icon'
 import { OriginIcon } from './origin-icon'
 import { spaceMotionForStar } from './space-motion'
@@ -475,9 +475,10 @@ export class ObjectDatabase {
         if (key === 'metallicity') cell.textContent = `${Number(value) > 0 ? '+' : ''}${cell.textContent} ${item.star.metallicity_kind ?? ''}`.trim()
         cell.title = cell.textContent
         const model = key === 'mass' ? massModel(item.star) : undefined
-        if (model) {
+        const modelNote = model ? `Modelled, not measured. ${model.scope}` : key === 'distance' ? distanceModelNote(item.star) : undefined
+        if (modelNote) {
           cell.classList.add('unresolved-measurement')
-          cell.title = `Modelled, not measured. ${model.scope}`
+          cell.title = modelNote
         }
       }
     }

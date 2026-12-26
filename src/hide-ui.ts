@@ -1,5 +1,5 @@
 const REVEAL_MS = 3000
-const MOUSE_EDGE_PX = 96
+const MOUSE_EDGE_PX = 32
 const TOUCH_EDGE_PX = 24
 const SWIPE_PX = 24
 // Matches the rail CSS: the slower slide that hides the rails.
@@ -13,7 +13,6 @@ const HIDING_MS = 520
 export function initializeHideUi(button: HTMLButtonElement, initiallyHidden: boolean, closeFlyout: () => void, onChange: (hidden: boolean) => void, signal: AbortSignal): void {
   const root = document.documentElement
   const rails = [...document.querySelectorAll<HTMLElement>('.scene-toolbar, .dock-rail')]
-  const dockRail = document.querySelector<HTMLElement>('.dock-rail')!
   const indicators = document.querySelector<HTMLElement>('.dock-indicators')!
   const tooltip = button.querySelector('.tooltip')!
   let timer: number | undefined
@@ -22,14 +21,8 @@ export function initializeHideUi(button: HTMLButtonElement, initiallyHidden: boo
 
   const hidden = () => root.hasAttribute('data-ui-hidden')
   const inRails = (target: EventTarget | null) => target instanceof Node && rails.some((rail) => rail.contains(target))
+  // The active-change buttons stay in view, so pointing at them leaves the rails hidden.
   const inIndicators = (target: EventTarget | null) => target instanceof Node && indicators.contains(target)
-  // The active-change buttons stay in view, so pointing at them, or approaching them along their row or from above,
-  // leaves the rails hidden; only the rails' own strip at the screen edge brings them back.
-  const nearIndicators = (event: PointerEvent) => {
-    if (inIndicators(event.target)) return true
-    const bounds = indicators.getBoundingClientRect()
-    return bounds.width > 0 && event.clientX < dockRail.getBoundingClientRect().left && (event.clientX >= bounds.left || event.clientY >= bounds.top)
-  }
   const conceal = () => {
     if (rails.some((rail) => rail.matches(':hover') || rail.querySelector('[data-touch-open], :focus-visible'))) {
       timer = window.setTimeout(conceal, REVEAL_MS)
@@ -80,7 +73,7 @@ export function initializeHideUi(button: HTMLButtonElement, initiallyHidden: boo
       }
       return
     }
-    if (event.pointerType !== 'touch' && event.buttons === 0 && (event.clientX >= window.innerWidth - MOUSE_EDGE_PX || inRails(event.target)) && !nearIndicators(event)) reveal()
+    if (event.pointerType !== 'touch' && event.buttons === 0 && (event.clientX >= window.innerWidth - MOUSE_EDGE_PX || inRails(event.target)) && !inIndicators(event.target)) reveal()
   }, { capture: true, passive: true, signal })
 
   document.addEventListener('pointerdown', (event) => {

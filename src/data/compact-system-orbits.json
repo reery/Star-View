@@ -1355,6 +1355,39 @@
       ]
     },
     {
+      "systemId": "psr-j0045m7319-system",
+      "name": "PSR J0045-7319",
+      "orbits": [
+        {
+          "id": "psr-j0045m7319-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j0045m7319"
+          ],
+          "secondaryIds": [
+            "psr-j0045m7319-b"
+          ],
+          "periodYears": 0.1400943216974675,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.8079,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "psr-j0212p5321-system",
       "name": "PSR J0212+5321",
       "orbits": [
@@ -1553,6 +1586,39 @@
       ]
     },
     {
+      "systemId": "psr-j0653p0443_p-system",
+      "name": "PSR J0653+0443",
+      "orbits": [
+        {
+          "id": "psr-j0653p0443_p-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j0653p0443_p"
+          ],
+          "secondaryIds": [
+            "psr-j0653p0443_p-b"
+          ],
+          "periodYears": 0.21652046543463382,
+          "semiMajorAxisAu": 0.5094,
+          "eccentricity": 0.99238692,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "psr-j0838m2827-system",
       "name": "PSR J0838-2827",
       "orbits": [
@@ -1581,6 +1647,39 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "psr-j0952m0607-system",
+      "name": "PSR J0952-0607",
+      "orbits": [
+        {
+          "id": "psr-j0952m0607-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j0952m0607"
+          ],
+          "secondaryIds": [
+            "psr-j0952m0607-b"
+          ],
+          "periodYears": 0.0007322684043805613,
+          "semiMajorAxisAu": 0.01085,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -1718,6 +1817,39 @@
       ]
     },
     {
+      "systemId": "psr-j1141m6545-system",
+      "name": "PSR J1141-6545",
+      "orbits": [
+        {
+          "id": "psr-j1141m6545-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j1141m6545"
+          ],
+          "secondaryIds": [
+            "psr-j1141m6545-b"
+          ],
+          "periodYears": 0.00054113883449692,
+          "semiMajorAxisAu": 0.008753,
+          "eccentricity": 0.1719,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "psr-j1227m4853-system",
       "name": "PSR J1227-4853",
       "orbits": [
@@ -1765,7 +1897,7 @@
             "psr-j1302m6350-b"
           ],
           "periodYears": 3.3859672169746746,
-          "semiMajorAxisAu": null,
+          "semiMajorAxisAu": 5.665,
           "eccentricity": 0.8699,
           "inclinationDeg": null,
           "nodeDeg": null,
@@ -1778,7 +1910,7 @@
           "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
           "nodeAmbiguous": true,
           "argumentComponent": null,
-          "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -1845,6 +1977,39 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "psr-j1518p4904-system",
+      "name": "PSR J1518+4904",
+      "orbits": [
+        {
+          "id": "psr-j1518p4904-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j1518p4904"
+          ],
+          "secondaryIds": [
+            "psr-j1518p4904-b"
+          ],
+          "periodYears": 0.023638617649281313,
+          "semiMajorAxisAu": 0.1149,
+          "eccentricity": 0.2495,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -1963,7 +2128,7 @@
             "psr-j1738p0333-b"
           ],
           "periodYears": 0.000971364106426831,
-          "semiMajorAxisAu": null,
+          "semiMajorAxisAu": 0.01159,
           "eccentricity": 3.401e-07,
           "inclinationDeg": null,
           "nodeDeg": null,
@@ -1976,7 +2141,7 @@
           "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
           "nodeAmbiguous": true,
           "argumentComponent": null,
-          "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -2114,6 +2279,39 @@
       ]
     },
     {
+      "systemId": "psr-j1824m2452i-system",
+      "name": "PSR J1824-2452I",
+      "orbits": [
+        {
+          "id": "psr-j1824m2452i-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j1824m2452i"
+          ],
+          "secondaryIds": [
+            "psr-j1824m2452i-b"
+          ],
+          "periodYears": 0.0012577892950034223,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "psr-j1829p2456-system",
       "name": "PSR J1829+2456",
       "orbits": [
@@ -2130,6 +2328,72 @@
           "periodYears": 0.0032197890239561945,
           "semiMajorAxisAu": 0.03,
           "eccentricity": 0.1391,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "psr-j1903p0327-system",
+      "name": "PSR J1903+0327",
+      "orbits": [
+        {
+          "id": "psr-j1903p0327-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j1903p0327"
+          ],
+          "secondaryIds": [
+            "psr-j1903p0327-b"
+          ],
+          "periodYears": 0.2605725359425051,
+          "semiMajorAxisAu": 0.5678,
+          "eccentricity": 0.4367,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "psr-j1915p1606-system",
+      "name": "PSR J1915+1606",
+      "orbits": [
+        {
+          "id": "psr-j1915p1606-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j1915p1606"
+          ],
+          "secondaryIds": [
+            "psr-j1915p1606-b"
+          ],
+          "periodYears": 0.0008843188197618069,
+          "semiMajorAxisAu": 0.01303,
+          "eccentricity": 0.6171,
           "inclinationDeg": null,
           "nodeDeg": null,
           "argumentDeg": null,
@@ -2194,7 +2458,7 @@
             "psr-j2032p4127-b"
           ],
           "periodYears": 45.9958932238193,
-          "semiMajorAxisAu": null,
+          "semiMajorAxisAu": 33.98,
           "eccentricity": 0.96,
           "inclinationDeg": null,
           "nodeDeg": null,
@@ -2207,7 +2471,7 @@
           "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
           "nodeAmbiguous": true,
           "argumentComponent": null,
-          "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -2274,6 +2538,39 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from pulsar timing; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "psr-j2129p1210c-system",
+      "name": "PSR J2129+1210C",
+      "orbits": [
+        {
+          "id": "psr-j2129p1210c-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "psr-j2129p1210c"
+          ],
+          "secondaryIds": [
+            "psr-j2129p1210c-b"
+          ],
+          "periodYears": 0.0009179522197946613,
+          "semiMajorAxisAu": 0.01317,
+          "eccentricity": 0.6814,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "ATNF Pulsar Catalogue v2.9.0",
+          "reference": "Pulsar timing orbit",
+          "sourceUrl": "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from pulsar timing; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]

@@ -1456,7 +1456,13 @@
           "label": "Apparent magnitude at the adopted distance, less 0.31 mag of dust: Harris (1996, 2010 edition)",
           "url": "https://doi.org/10.1086/118116"
         },
-        "notable_members": [],
+        "notable_members": [
+          {
+            "catalog": "compact-remnants",
+            "id": "psr-j2129p1210c",
+            "name": "PSR B2127+11C"
+          }
+        ],
         "palette": {
           "real": "#fff0d8",
           "exaggerated": "#ffd69a"
