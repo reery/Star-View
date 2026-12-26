@@ -74,7 +74,7 @@ import { choiceButtons } from './choice-buttons'
 import { attachPopoverTooltip } from './popover-tooltips'
 import startupIndex from './data/generated/startup-index.json'
 import { objectSubtypeDescription } from './object-subtype-info'
-import { formatNumber, measurement, MISSING_VALUE, preciseMeasurement, quantity, scientificQuantity } from './format'
+import { formatNumber, measurement, MISSING_VALUE, measuredValue, preciseMeasurement, quantity, scientificQuantity } from './format'
 import { scientificPlanetValue } from './planet-value'
 import { decodeSavedViewLink, encodeSavedViewLink, OBJECT_DISTANCE_STEPS_LY, readSavedViews, SAVED_VIEWS_STORAGE_KEY, type SavedView, type SavedViewSettings } from './saved-views'
 import { skyGridDirection, type SkyGridMode } from './sky-grid'
@@ -118,7 +118,7 @@ function text(id: string, value: string): void {
 
 /** Timing values are long, so the uncertainty sits on its own quieter line below the measurement. */
 function timingText(id: string, value: number | null, error: number | null, unit: string, suffix = ''): void {
-  text(id, `${preciseMeasurement(value, unit)}${suffix}`)
+  text(id, `${measuredValue(value, error, unit)}${suffix}`)
   if (value === null || error === null) return
   const uncertainty = document.createElement('small')
   uncertainty.textContent = ` ± ${preciseMeasurement(error, unit)}`
