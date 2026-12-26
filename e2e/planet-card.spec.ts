@@ -115,7 +115,7 @@ test('Jupiter has a photographic globe, gas-giant specs and eight selected moons
   await expect(card).toHaveAttribute('data-planet-id', 'jupiter')
   await expect(canvas).toHaveAttribute('aria-label', /Great Red Spot/)
   await expect(card.locator('[data-planet-spec="surface-temperature"]')).toContainText('Temperature at 1 bar')
-  await expect(card.locator('[data-planet-spec="surface-temperature"]')).toContainText('165 K')
+  await expect(card.locator('[data-planet-spec="surface-temperature"]')).toContainText('−108 °C')
   await expect(card.locator('[data-planet-spec="surface-pressure"]')).toContainText('No solid surface')
   await expect(card).not.toContainText('NaN')
   await card.screenshot({ path: testInfo.outputPath('jupiter-specs.png') })
@@ -158,7 +158,7 @@ test('Saturn has rotating rings, gas-giant specs and eight selected moons', { ta
   await expect(canvas).toHaveAttribute('data-rings-ready', 'true')
   await expect(canvas).toHaveAttribute('data-rings-visible', 'true')
   await expect(canvas).toHaveAttribute('aria-label', /Cassini Division/)
-  await expect(card.locator('[data-planet-spec="surface-temperature"]')).toContainText('134 K')
+  await expect(card.locator('[data-planet-spec="surface-temperature"]')).toContainText('−139 °C')
   await expect(card.locator('[data-planet-spec="surface-pressure"]')).toContainText('No solid surface')
   await expect(card).not.toContainText('NaN')
   await card.screenshot({ path: testInfo.outputPath('saturn-specs.png') })
@@ -467,7 +467,7 @@ test('moon tab keeps orbit selection, globe and specs together', { tag: '@mobile
     if (planetId === 'saturn') {
       await moons.getByRole('button', { name: /^Titan, orbital distance/ }).click()
       await expect(moonGlobe).toHaveAttribute('data-texture-ready', 'true')
-      await expect(moonGlobe).toHaveAttribute('title', /fictional haze map/)
+      await expect(moons.locator('.media-credit')).toHaveAttribute('title', /fictional haze map/)
     }
     if (planetId === 'neptune') {
       await moons.getByRole('button', { name: /^Triton, orbital distance/ }).click()
@@ -534,12 +534,12 @@ test('pins the globe and header and compares planets with Earth at one scale', {
   await page.locator('#planet-card .card-scroll-content').evaluate((element) => { element.scrollTop = 400 })
   expect(await canvas.boundingBox()).toEqual(globeBefore)
   expect(await header.boundingBox()).toEqual(headerBefore)
-  await expect(page.locator('#planet-atmosphere-heading')).toBeVisible()
+  await expect(page.locator('#exoplanet-atmosphere-heading')).toBeVisible()
   await page.locator('#planet-card').screenshot({ path: testInfo.outputPath('mars-earth-scrolled.png') })
 
   // Measure the rendered globe silhouettes, independent of the scale calculation.
-  // The magnifier and wavelength buttons overlap the canvas corners, so they are hidden for the measurement.
-  const image = PNG.sync.read(await canvas.screenshot({ style: ':is(.globe-band-buttons, .globe-magnify) { visibility: hidden }' }))
+  // The magnifier, wavelength and comparison buttons overlap the canvas corners, so they are hidden for the measurement.
+  const image = PNG.sync.read(await canvas.screenshot({ style: ':is(.globe-band-buttons, .globe-magnify, .planet-compare-buttons) { visibility: hidden }' }))
   const diameters = [0, 1].map((half) => {
     let first = image.height
     let last = -1
@@ -571,43 +571,43 @@ test('pins the globe and header and compares planets with Earth at one scale', {
       await expect(canvas).toHaveAttribute('data-comparing-earth', 'true')
     }
   }
-  // Both fact pages stay available without disturbing the independent globe comparison.
   await page.keyboard.press('Escape')
   await page.locator('.planet-row[data-planet-id="mercury"] button').click()
-  const facts = page.locator('#planet-physical-specs')
-  const stats = page.locator('#planet-stats-toggle')
-  const ids = () => facts.locator('[data-planet-spec]').evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.planetSpec!))
-  const primaryIds = await ids()
-  expect(primaryIds).toEqual(['mean-diameter', 'mean-radius', 'mass', 'volume', 'mean-density', 'surface-gravity', 'escape-velocity', 'synodic-rotation-period', 'surface-temperature', 'temperature'])
-  await page.locator('#planet-card').screenshot({ path: testInfo.outputPath('mercury-key-facts.png') })
-  await page.locator('#planet-add-earth').click()
-  await stats.focus()
-  await page.keyboard.press('Enter')
-  await expect(facts).toHaveAttribute('data-stats-page', '2')
-  expect(await ids()).toEqual(['flattening', 'surface-area', 'orbit-inclination', 'axial-inclination', 'albedo', 'absolute-magnitude', 'apparent-magnitude'])
-  await expect(canvas).toHaveAttribute('data-comparing-earth', 'true')
-  await page.locator('#planet-card').screenshot({ path: testInfo.outputPath('mercury-more-facts.png') })
-  await stats.click()
-  expect(await ids()).toEqual(primaryIds)
-  const atmosphere = page.locator('#planet-atmosphere-section')
-  await atmosphere.scrollIntoViewIfNeeded()
-  const pressure = await atmosphere.locator('[data-planet-spec="surface-pressure"]').boundingBox()
-  const composition = await atmosphere.locator('[data-planet-spec="composition"]').boundingBox()
-  expect(pressure!.x + pressure!.width).toBeLessThanOrEqual(composition!.x)
-  expect(pressure!.y).toBeCloseTo(composition!.y, 0)
-  await expect(atmosphere.locator('li')).toHaveText(['Sodium (Na)', 'Magnesium (Mg)', 'Oxygen (O)', 'Hydrogen (H)', 'Helium (He)', 'Potassium (K)', 'Calcium (Ca)'])
-  await atmosphere.locator('summary').click()
-  await expect(atmosphere.locator('dl')).toBeHidden()
-  await atmosphere.locator('summary').click()
-  await expect(atmosphere.locator('dl')).toBeVisible()
-  expect(await facts.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
-  await stats.click()
-  await page.keyboard.press('Escape')
-  await page.locator('.planet-row[data-planet-id="jupiter"] button').click()
-  await expect(facts).toHaveAttribute('data-stats-page', '1')
-  await expect(page.locator('[data-planet-spec="surface-temperature"]')).toContainText('Temperature at 1 bar')
-  await expect(page.locator('[data-planet-spec="surface-pressure"]')).toContainText('No solid surface')
-  await expect(stats).toHaveAttribute('aria-pressed', 'false')
+  const sections = page.locator('#planet-sections')
+  await expect(page.locator('#planet-stats-toggle')).toBeHidden()
+  await expect(sections.locator('h3')).toHaveText(['Gravity', 'Rotation and orbit', 'Sunlight and temperature', 'Atmosphere'])
+  const ids = await sections.locator('[data-planet-spec]').evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.planetSpec!))
+  expect(new Set(ids).size).toBe(ids.length)
+  expect(ids).toEqual(expect.arrayContaining(['mean-diameter', 'mean-radius', 'mass', 'volume', 'mean-density', 'surface-gravity', 'escape-velocity', 'synodic-rotation-period',
+    'surface-temperature', 'temperature', 'flattening', 'surface-area', 'orbit-inclination', 'axial-inclination', 'albedo', 'absolute-magnitude', 'apparent-magnitude', 'surface-pressure', 'composition']))
+  await expect(sections.locator('[data-planet-spec="surface-temperature"] dd > button')).toHaveText('−180 to 430 °C')
+  // Source notes stay out of the way of the pointer, in the last section.
+  await expect(sections.locator('[title]')).toHaveCount(0)
+  await expect(page.locator('#planet-globe')).not.toHaveAttribute('title')
+  await expect(sections.locator('.planet-source-notes')).toContainText('approximate upper limit')
+  for (const gas of ['Sodium (Na)', 'Magnesium (Mg)', 'Oxygen (O)', 'Hydrogen (H)', 'Helium (He)', 'Potassium (K)', 'Calcium (Ca)']) await expect(sections).toContainText(gas)
+  expect(await page.locator('#planet-card .card-scroll-content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
+  await page.locator('#planet-card').screenshot({ path: testInfo.outputPath('mercury-specs.png') })
+})
+
+test('names planets on the comparison scales and plays the gravity jump only on request', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Mouse hover')
+  await openPlanet(page)
+  const scales = page.locator('#planet-sections .planet-comparison')
+  await expect(scales).toHaveCount(5)
+  await scales.first().locator('[data-planet-id="jupiter"]').hover()
+  await expect(page.locator('.tooltip:popover-open')).toHaveText('Jupiter 318× Earth’s')
+  await scales.last().locator('[data-planet-id="venus"]').hover()
+  await expect(page.locator('.tooltip:popover-open')).toContainText('900 m deep')
+  const jump = page.locator('.planet-jump')
+  const jumper = page.locator('.planet-jumper').first()
+  const resting = (await jumper.getAttribute('transform'))!
+  await page.waitForTimeout(300)
+  await expect(jumper).toHaveAttribute('transform', resting)
+  await jump.click()
+  await expect(jumper).not.toHaveAttribute('transform', resting)
+  await expect(jump).not.toHaveClass(/is-playing/, { timeout: 15000 })
+  await expect(jumper).toHaveAttribute('transform', resting)
 })
 
 test('a dragged globe coasts, a second click stops it, and momentum settles', async ({ page }) => {
@@ -635,7 +635,8 @@ test('a dragged globe coasts, a second click stops it, and momentum settles', as
 })
 
 async function globePixels(canvas: Locator) {
-  const image = PNG.sync.read(await canvas.screenshot())
+  // The comparison buttons overlap the canvas corner.
+  const image = PNG.sync.read(await canvas.screenshot({ style: '.planet-compare-buttons { visibility: hidden }' }))
   let count = 0
   let totalX = 0
   let totalY = 0
@@ -829,7 +830,7 @@ test('the magnifier opens a larger globe with an Earth button and returns to the
   await openPlanet(page, 'saturn')
   const card = page.locator('#planet-card')
   const globe = page.locator('#planet-globe')
-  const facts = page.locator('#planet-physical-specs')
+  const facts = page.locator('#planet-sections')
   const small = (await globe.boundingBox())!
   await page.locator('.planet-specs-pinned').getByLabel('Larger view').click()
   await expect(facts).toBeHidden()

@@ -3016,6 +3016,1239 @@
           "axisDerivation": null
         }
       ]
+    },
+    {
+      "systemId": "t-tauri-system",
+      "name": "T Tauri",
+      "orbits": [
+        {
+          "id": "t-tauri-system-0",
+          "primary": "Sa",
+          "secondary": "Sb",
+          "primaryIds": [
+            "t-tauri-sa"
+          ],
+          "secondaryIds": [
+            "t-tauri-sb"
+          ],
+          "periodYears": 27.18,
+          "semiMajorAxisAu": 12.35,
+          "eccentricity": 0.551,
+          "inclinationDeg": 21.1,
+          "nodeDeg": 94.4,
+          "argumentDeg": 45.8,
+          "periastronEpoch": 1996.1,
+          "epochKind": "Decimal year",
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Schaefer et al. 2020",
+          "sourceUrl": "https://arxiv.org/abs/2006.03183",
+          "nodeAmbiguous": false,
+          "argumentComponent": "Sb",
+          "uncertainties": {
+            "eccentricity": 0.032,
+            "inclinationDeg": 2.1,
+            "nodeDeg": 16.9,
+            "argumentDeg": 16.9,
+            "periastronEpochYears": 0.38
+          },
+          "axisSource": {
+            "angularAxisMas": 85.12,
+            "angularAxisErrorMas": 0.62,
+            "adoptedDistancePc": 145.14,
+            "scope": "Converted from the published angular axis at the adopted distance."
+          },
+          "scope": "Relative orbit from adaptive-optics images. The orbit of this pair around T Tauri N takes hundreds to thousands of years and is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-281159-system",
+      "name": "HD 281159",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-200775-system",
+      "name": "HD 200775",
+      "orbits": [
+        {
+          "id": "hd-200775-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-200775-a"
+          ],
+          "secondaryIds": [
+            "hd-200775-b"
+          ],
+          "periodYears": 3.77002,
+          "semiMajorAxisAu": 5.22,
+          "eccentricity": 0.3,
+          "inclinationDeg": 65,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Monnier et al. 2006 and Alecian et al. 2008",
+          "sourceUrl": "https://arxiv.org/abs/0712.1746",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "axisSource": {
+            "angularAxisMas": 15.14,
+            "angularAxisErrorMas": 0.7,
+            "adoptedDistancePc": 344.8,
+            "scope": "Converted from the published angular axis at the adopted distance."
+          },
+          "scope": "Interferometric orbit: period 1377 \u00b1 25 d, eccentricity 0.30 \u00b1 0.06, inclination 65 \u00b1 8\u00b0. Gaia DR4 finds 1362 d and an eccentricity of 0.25. The orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "xy-persei-system",
+      "name": "XY Persei",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-36412-system",
+      "name": "HD 36412",
+      "orbits": [
+        {
+          "id": "hd-36412-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-36412-a"
+          ],
+          "secondaryIds": [
+            "hd-36412-b"
+          ],
+          "periodYears": 0.0459632,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.055,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia DR4 non-single-star solution",
+          "sourceUrl": "https://arxiv.org/abs/2612.06191",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit from Gaia DR4. Component masses are not published, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-176386-system",
+      "name": "HD 176386",
+      "orbits": []
+    },
+    {
+      "systemId": "ty-coronae-australis-system",
+      "name": "TY Coronae Australis",
+      "orbits": [
+        {
+          "id": "ty-coronae-australis-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "ty-coronae-australis-a"
+          ],
+          "secondaryIds": [
+            "ty-coronae-australis-b"
+          ],
+          "periodYears": 0.00790905,
+          "semiMajorAxisAu": 0.06645,
+          "eccentricity": 0,
+          "inclinationDeg": 85.1,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Vanko et al. 2013",
+          "sourceUrl": "https://arxiv.org/abs/1302.4890",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing orbit with a circular shape assumed; inclination 85.1 \u00b1 1.0\u00b0, axis 14.29 \u00b1 0.09 solar radii. The orientation on the sky is not adopted.",
+          "axisDerivation": null
+        },
+        {
+          "id": "ty-coronae-australis-system-1",
+          "primary": "A",
+          "secondary": "C",
+          "primaryIds": [
+            "ty-coronae-australis-a",
+            "ty-coronae-australis-b"
+          ],
+          "secondaryIds": [
+            "ty-coronae-australis-c"
+          ],
+          "periodYears": 0.661465,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.101,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia DR4 non-single-star solution",
+          "sourceUrl": "https://arxiv.org/abs/2612.06191",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Astrometric orbit of the eclipsing pair caused by the third star. Earlier spectroscopy gave 270 days. The third star has no measured mass, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-44179-system",
+      "name": "HD 44179",
+      "orbits": [
+        {
+          "id": "hd-44179-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-44179-a"
+          ],
+          "secondaryIds": [
+            "hd-44179-b"
+          ],
+          "periodYears": 0.870637,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Witt et al. 2009",
+          "sourceUrl": "https://arxiv.org/abs/0812.2893",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Spectroscopic period. Published eccentricities disagree and the companion has no measured mass, so neither eccentricity nor axis is adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "qx-puppis-system",
+      "name": "QX Puppis",
+      "orbits": []
+    },
+    {
+      "systemId": "hen-2-104-system",
+      "name": "Hen 2-104",
+      "orbits": []
+    },
+    {
+      "systemId": "herschel-36-system",
+      "name": "Herschel 36",
+      "orbits": [
+        {
+          "id": "herschel-36-system-0",
+          "primary": "Aa",
+          "secondary": "Ab1",
+          "primaryIds": [
+            "herschel-36-aa"
+          ],
+          "secondaryIds": [
+            "herschel-36-ab1",
+            "herschel-36-ab2"
+          ],
+          "periodYears": 1.36022,
+          "semiMajorAxisAu": 4.677,
+          "eccentricity": 0.219,
+          "inclinationDeg": 75.3,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Sanchez-Bermudez et al. 2022",
+          "sourceUrl": "https://arxiv.org/abs/2204.13075",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Outer orbit of the close pair around Aa from interferometry and spectroscopy; the axis follows from Kepler\u2019s third law with the three measured masses.",
+          "axisDerivation": null
+        },
+        {
+          "id": "herschel-36-system-1",
+          "primary": "Ab1",
+          "secondary": "Ab2",
+          "primaryIds": [
+            "herschel-36-ab1"
+          ],
+          "secondaryIds": [
+            "herschel-36-ab2"
+          ],
+          "periodYears": 0.0042204,
+          "semiMajorAxisAu": 0.08377,
+          "eccentricity": 0,
+          "inclinationDeg": 53.7,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Sanchez-Bermudez et al. 2022",
+          "sourceUrl": "https://arxiv.org/abs/2204.13075",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Spectroscopic orbit of the close pair, assumed circular; the axis follows from Kepler\u2019s third law with both measured masses.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-168076-system",
+      "name": "HD 168076",
+      "orbits": []
+    },
+    {
+      "systemId": "cen-1a-system",
+      "name": "CEN 1a",
+      "orbits": []
+    },
+    {
+      "systemId": "cen-1b-system",
+      "name": "CEN 1b",
+      "orbits": []
+    },
+    {
+      "systemId": "bajamar-star-system",
+      "name": "Bajamar Star",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-15558-system",
+      "name": "HD 15558",
+      "orbits": [
+        {
+          "id": "hd-15558-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-15558-a"
+          ],
+          "secondaryIds": [
+            "hd-15558-b"
+          ],
+          "periodYears": 1.20367,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.58,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Stickland & Lloyd 2001 (SB9 1946)",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2001Obs...121....1S",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Spectroscopic orbit: period 439.64 \u00b1 0.26 d, eccentricity 0.58 \u00b1 0.05. Component masses are not adopted, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-17505-system",
+      "name": "HD 17505",
+      "orbits": []
+    },
+    {
+      "systemId": "wr-20a-system",
+      "name": "WR 20a",
+      "orbits": [
+        {
+          "id": "wr-20a-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "wr-20a-a"
+          ],
+          "secondaryIds": [
+            "wr-20a-b"
+          ],
+          "periodYears": 0.0100917,
+          "semiMajorAxisAu": 0.2561,
+          "eccentricity": 0,
+          "inclinationDeg": 74.5,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Bonanos et al. 2004",
+          "sourceUrl": "https://arxiv.org/abs/astro-ph/0405338",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing orbit, circular; inclination 74.5 \u00b1 2\u00b0. The axis follows from Kepler\u2019s third law with both measured masses.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "pismis-24-1-system",
+      "name": "Pismis 24-1",
+      "orbits": []
+    },
+    {
+      "systemId": "ngc-3603-a1-system",
+      "name": "NGC 3603-A1",
+      "orbits": [
+        {
+          "id": "ngc-3603-a1-system-0",
+          "primary": "a",
+          "secondary": "b",
+          "primaryIds": [
+            "ngc-3603-a1-a"
+          ],
+          "secondaryIds": [
+            "ngc-3603-a1-b"
+          ],
+          "periodYears": 0.0103299,
+          "semiMajorAxisAu": 0.2595,
+          "eccentricity": 0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Massey et al. 2025",
+          "sourceUrl": "https://arxiv.org/abs/2506.13522",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing spectroscopic orbit, circular. The axis follows from Kepler\u2019s third law with both measured masses.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-5005-system",
+      "name": "HD 5005",
+      "orbits": []
+    },
+    {
+      "systemId": "dh-cephei-system",
+      "name": "DH Cephei",
+      "orbits": [
+        {
+          "id": "dh-cephei-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "dh-cephei-a"
+          ],
+          "secondaryIds": [
+            "dh-cephei-b"
+          ],
+          "periodYears": 0.00577933,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Penny et al. 1997 (SB9 1399)",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1997ApJ...490..328B",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit, circular. The inclination and so the masses are uncertain, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-101205-system",
+      "name": "HD 101205",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-53367-system",
+      "name": "HD 53367",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-165052-system",
+      "name": "HD 165052",
+      "orbits": [
+        {
+          "id": "hd-165052-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-165052-a"
+          ],
+          "secondaryIds": [
+            "hd-165052-b"
+          ],
+          "periodYears": 0.00809062,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.09,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Arias et al. 2002 (SB9 1021)",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2002MNRAS.333..202A",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit. The inclination is not measured, so no masses or semi-major axis are given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-164816-system",
+      "name": "HD 164816",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-165246-system",
+      "name": "HD 165246",
+      "orbits": [
+        {
+          "id": "hd-165246-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-165246-a"
+          ],
+          "secondaryIds": [
+            "hd-165246-b"
+          ],
+          "periodYears": 0.0125741,
+          "semiMajorAxisAu": 0.1642,
+          "eccentricity": 0.027,
+          "inclinationDeg": 84.0,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Johnston et al. 2021",
+          "sourceUrl": "https://arxiv.org/abs/2102.08391",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing orbit from K2 photometry and spectroscopy; axis 35.3 +0.6/\u22120.7 solar radii.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-164492-system",
+      "name": "HD 164492",
+      "orbits": [
+        {
+          "id": "hd-164492-system-0",
+          "primary": "Ca1",
+          "secondary": "Ca2",
+          "primaryIds": [
+            "hd-164492-c-ca1"
+          ],
+          "secondaryIds": [
+            "hd-164492-c-ca2"
+          ],
+          "periodYears": 0.0343187,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.532,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gonz\u00e1lez et al. 2017",
+          "sourceUrl": "https://arxiv.org/abs/1701.03514",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: eccentricity 0.532 \u00b1 0.004, mass ratio 0.444. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-168075-system",
+      "name": "HD 168075",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-168137-system",
+      "name": "HD 168137",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-168183-system",
+      "name": "HD 168183",
+      "orbits": [
+        {
+          "id": "hd-168183-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-168183-a"
+          ],
+          "secondaryIds": [
+            "hd-168183-b"
+          ],
+          "periodYears": 0.010994,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.054,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia DR4 non-single-star solution",
+          "sourceUrl": "https://arxiv.org/abs/2612.06191",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing orbit from Gaia DR4 photometry. Component masses are not published, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "bd-13-4923-system",
+      "name": "BD-13 4923",
+      "orbits": [
+        {
+          "id": "bd-13-4923-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "bd-13-4923-a"
+          ],
+          "secondaryIds": [
+            "bd-13-4923-b"
+          ],
+          "periodYears": 0.036325,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.302,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Sana et al. 2009",
+          "sourceUrl": "https://arxiv.org/abs/0909.0486",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: mass ratio 0.578 \u00b1 0.043. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-46149-system",
+      "name": "HD 46149",
+      "orbits": [
+        {
+          "id": "hd-46149-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-46149-a"
+          ],
+          "secondaryIds": [
+            "hd-46149-b"
+          ],
+          "periodYears": 2.19297,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.591,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia DR4 non-single-star solution",
+          "sourceUrl": "https://arxiv.org/abs/2612.06191",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Astrometric orbit from Gaia DR4. Component masses are not published, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-93129-system",
+      "name": "HD 93129",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-93250-system",
+      "name": "HD 93250",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-93205-system",
+      "name": "HD 93205",
+      "orbits": [
+        {
+          "id": "hd-93205-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-93205-a"
+          ],
+          "secondaryIds": [
+            "hd-93205-b"
+          ],
+          "periodYears": 0.016647,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.37,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Morrell et al. 2001",
+          "sourceUrl": "https://arxiv.org/abs/astro-ph/0105014",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit. Its ellipse turns once in 185 \u00b1 16 years. The inclination is only estimated, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-93403-system",
+      "name": "HD 93403",
+      "orbits": [
+        {
+          "id": "hd-93403-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-93403-a"
+          ],
+          "secondaryIds": [
+            "hd-93403-b"
+          ],
+          "periodYears": 0.0413224,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.234,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Rauw et al. 2000 (SB9 636)",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2000A%26A...360.1003R",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: eccentricity 0.234 \u00b1 0.021. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "wr-25-system",
+      "name": "WR 25",
+      "orbits": [
+        {
+          "id": "wr-25-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "wr-25-a"
+          ],
+          "secondaryIds": [
+            "wr-25-b"
+          ],
+          "periodYears": 0.569473,
+          "semiMajorAxisAu": 3.11,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Deshmukh et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2607.12836",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period of 208 days with the axis of 3.11 \u00b1 0.20 au from interferometry. The eccentricity is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "melnick-34-system",
+      "name": "Melnick 34",
+      "orbits": [
+        {
+          "id": "melnick-34-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "melnick-34-a"
+          ],
+          "secondaryIds": [
+            "melnick-34-b"
+          ],
+          "periodYears": 0.424641,
+          "semiMajorAxisAu": 3.633,
+          "eccentricity": 0.68,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Tehrani et al. 2019",
+          "sourceUrl": "https://arxiv.org/abs/1901.04769",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: eccentricity 0.68 \u00b1 0.02. The axis follows from Kepler\u2019s third law with the model masses.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "r145-system",
+      "name": "R145",
+      "orbits": [
+        {
+          "id": "r145-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "r145-a"
+          ],
+          "secondaryIds": [
+            "r145-b"
+          ],
+          "periodYears": 0.435318,
+          "semiMajorAxisAu": 2.727,
+          "eccentricity": 0.78,
+          "inclinationDeg": 39,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Shenar et al. 2017",
+          "sourceUrl": "https://arxiv.org/abs/1610.07614",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit; inclination 39 \u00b1 6\u00b0 from polarimetry. The axis follows from Kepler\u2019s third law with both measured masses.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "vfts-352-system",
+      "name": "VFTS 352",
+      "orbits": [
+        {
+          "id": "vfts-352-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "vfts-352-a"
+          ],
+          "secondaryIds": [
+            "vfts-352-b"
+          ],
+          "periodYears": 0.00307774,
+          "semiMajorAxisAu": 0.08166,
+          "eccentricity": 0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Almeida et al. 2015",
+          "sourceUrl": "https://arxiv.org/abs/1509.08940",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing contact orbit, circular. The axis follows from Kepler\u2019s third law with both measured masses.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "cyg-ob2-8a-system",
+      "name": "Cyg OB2-8A",
+      "orbits": [
+        {
+          "id": "cyg-ob2-8a-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "cyg-ob2-8a-a"
+          ],
+          "secondaryIds": [
+            "cyg-ob2-8a-b"
+          ],
+          "periodYears": 0.059977,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.18,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Mossoux et al. 2020",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/2020A%26A...636A.109M",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: eccentricity 0.18 \u00b1 0.03, mass ratio 1.26 \u00b1 0.06. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "cyg-ob2-9-system",
+      "name": "Cyg OB2-9",
+      "orbits": [
+        {
+          "id": "cyg-ob2-9-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "cyg-ob2-9-a"
+          ],
+          "secondaryIds": [
+            "cyg-ob2-9-b"
+          ],
+          "periodYears": 2.35455,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.71,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Blomme et al. 2013",
+          "sourceUrl": "https://arxiv.org/abs/1212.2381",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Orbit from radio monitoring and spectroscopy: period 860.0 \u00b1 3.7 d, eccentricity 0.710 \u00b1 0.016, mass ratio 1.13. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "cyg-ob2-5-system",
+      "name": "Cyg OB2-5",
+      "orbits": [
+        {
+          "id": "cyg-ob2-5-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "cyg-ob2-5-a"
+          ],
+          "secondaryIds": [
+            "cyg-ob2-5-b"
+          ],
+          "periodYears": 0.0180638,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Bohannan & Conti 1976 (SB9 1243)",
+          "sourceUrl": "https://ui.adsabs.harvard.edu/abs/1976ApJ...204..797B",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Spectroscopic orbit of the contact pair, circular. Masses are disputed, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "cyg-ob2-22-system",
+      "name": "Cyg OB2-22",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-17520-system",
+      "name": "HD 17520",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-101190-system",
+      "name": "HD 101190",
+      "orbits": [
+        {
+          "id": "hd-101190-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-101190-a"
+          ],
+          "secondaryIds": [
+            "hd-101190-b"
+          ],
+          "periodYears": 0.0165547,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.29,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Sana et al. 2011",
+          "sourceUrl": "https://arxiv.org/abs/1109.2899",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Spectroscopic orbit of the fainter star: period 6.0466 \u00b1 0.0026 d, eccentricity 0.29 \u00b1 0.04. The masses are not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-101131-system",
+      "name": "HD 101131",
+      "orbits": [
+        {
+          "id": "hd-101131-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-101131-a"
+          ],
+          "secondaryIds": [
+            "hd-101131-b"
+          ],
+          "periodYears": 0.0264203,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.16,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gies et al. 2002, as listed by Sana et al. 2011",
+          "sourceUrl": "https://arxiv.org/abs/1109.2899",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: mass ratio 0.56. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-101413-system",
+      "name": "HD 101413",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-101436-system",
+      "name": "HD 101436",
+      "orbits": [
+        {
+          "id": "hd-101436-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-101436-a"
+          ],
+          "secondaryIds": [
+            "hd-101436-b"
+          ],
+          "periodYears": 0.102313,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.11,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Sana et al. 2011",
+          "sourceUrl": "https://arxiv.org/abs/1109.2899",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: period 37.37 \u00b1 0.14 d, eccentricity 0.11 \u00b1 0.01. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "ngc-1360-central-star-system",
+      "name": "NGC 1360 central star",
+      "orbits": [
+        {
+          "id": "ngc-1360-central-star-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "ngc-1360-central-star-a"
+          ],
+          "secondaryIds": [
+            "ngc-1360-central-star-b"
+          ],
+          "periodYears": 0.38768,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Miszalski et al. 2018",
+          "sourceUrl": "https://arxiv.org/abs/1703.10891",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Single-lined spectroscopic orbit, circular shape assumed; period 141.6 \u00b1 0.8 d. The companion\u2019s mass depends on the inclination, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "in-comae-berenices-system",
+      "name": "IN Comae Berenices",
+      "orbits": [
+        {
+          "id": "in-comae-berenices-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "in-comae-berenices-a"
+          ],
+          "secondaryIds": [
+            "in-comae-berenices-b"
+          ],
+          "periodYears": 7.56448,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.277,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia DR4 non-single-star solution",
+          "sourceUrl": "https://arxiv.org/abs/2612.06191",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Astrometric orbit from Gaia DR4; spectroscopy gives a period of about 2,700 days. Component masses are not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "twin-jet-nebula-central-star-system",
+      "name": "Twin Jet Nebula central star",
+      "orbits": []
+    },
+    {
+      "systemId": "ngc-2392-central-star-system",
+      "name": "Eskimo Nebula central star",
+      "orbits": []
+    },
+    {
+      "systemId": "lw-hydrae-system",
+      "name": "LW Hydrae",
+      "orbits": [
+        {
+          "id": "lw-hydrae-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "lw-hydrae-a"
+          ],
+          "secondaryIds": [
+            "lw-hydrae-b"
+          ],
+          "periodYears": 2.14848,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.044,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia DR4 non-single-star solution",
+          "sourceUrl": "https://arxiv.org/abs/2612.06191",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Astrometric orbit from Gaia DR4. Component masses are not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "ngc-3132-central-star-system",
+      "name": "Southern Ring Nebula central star",
+      "orbits": []
+    },
+    {
+      "systemId": "skull-nebula-central-star-system",
+      "name": "Skull Nebula central star",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-38563-system",
+      "name": "HD 38563",
+      "orbits": []
     }
   ]
 }

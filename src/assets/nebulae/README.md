@@ -198,6 +198,7 @@ Acknowledgement: The Digitized Sky Surveys were produced at the Space Telescope 
 | `cocoon-nebula.avif` | KPNO/NOIRLab/NSF/AURA/Adam Block | 2184 × 1472 → 600 × 597 (cropped) | 43,931 | [NOIRLab: IC 5146: The Cocoon Nebula](https://noirlab.edu/public/images/noao-ic5146wideblock/) | CC BY 4.0 |
 | `cave-nebula.avif` | T.A | 8408 × 8190 → 600 × 526 (cropped) | 44,620 | [NOIRLab: Sh2-155, Cave Nebula](https://noirlab.edu/public/images/noao-sh2-155/) | CC BY 4.0 |
 | `skull-nebula.avif` | ESO | 1665 × 1686 → 600 × 528 (cropped) | 15,332 | [ESO: New ESO’s VLT image of the Skull Nebula](https://www.eso.org/public/images/eso2019a/) | CC BY 4.0 |
+| `gum-nebula.avif` | D. Finkbeiner (2003), via NASA LAMBDA | 44-degree projection, 600 × 600, false colour | 16,697 | [NASA LAMBDA: Finkbeiner H-alpha map](https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_get.html) | none stated |
 
 ## No image (10)
 

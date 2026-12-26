@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-12",
+  "reviewedOn": "2026-12-26",
   "policy": "A mass read from stellar-evolution tracks, isochrones or brown-dwarf cooling models is a model value: it ships as stellar_observations.mass_model and leaves mass_solar empty. Masses from orbits, eclipses, lensing, asteroseismic or granulation scaling, surface gravity with radius, and empirical mass-luminosity relations stay in mass_solar. White-dwarf masses stay there too: they follow from a measured radius or gravity and the mass-radius relation, not from an evolutionary track.",
   "measuredStatuses": [
     "dynamical",
@@ -411,6 +411,54 @@
       "source_url": "https://ui.adsabs.harvard.edu/abs/2015AJ....150...56J/abstract",
       "scope": "Read from stellar-evolution models that match the star's spectrum.",
       "matches": []
+    },
+    "alecian-2008": {
+      "reference": "Alecian et al. 2008, MNRAS 385, 391",
+      "source_url": "https://arxiv.org/abs/0712.1746",
+      "scope": "Read from pre-main-sequence models that match the star's temperature and brightness.",
+      "matches": [
+        "Alecian et al. 2008, MNRAS 385, 391"
+      ]
+    },
+    "guzman-diaz-2021": {
+      "reference": "Guzmán-Díaz et al. 2021, A&A 650, A182",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...650A.182G",
+      "scope": "Read from pre-main-sequence models that match the star's temperature and brightness.",
+      "matches": [
+        "Guzmán-Díaz et al. 2021, A&A 650, A182"
+      ]
+    },
+    "tehrani-2019": {
+      "reference": "Tehrani et al. 2019, MNRAS 484, 2692",
+      "source_url": "https://arxiv.org/abs/1901.04769",
+      "scope": "Read from evolution models of massive stars that match the star's temperature and brightness.",
+      "matches": [
+        "Tehrani et al. 2019, MNRAS 484, 2692"
+      ]
+    },
+    "miszalski-2018": {
+      "reference": "Miszalski et al. 2018",
+      "source_url": "https://arxiv.org/abs/1703.10891",
+      "scope": "Read from models of stars that turn into white dwarfs, matched to the star's temperature and surface gravity.",
+      "matches": [
+        "Miszalski et al. 2018"
+      ]
+    },
+    "de-marco-2022": {
+      "reference": "De Marco et al. 2022",
+      "source_url": "https://arxiv.org/abs/2301.02775",
+      "scope": "Read from stellar-evolution models that match the star's temperature and brightness.",
+      "matches": [
+        "De Marco et al. 2022"
+      ]
+    },
+    "loebling-2018": {
+      "reference": "Löbling et al. 2018",
+      "source_url": "https://arxiv.org/abs/1806.07279",
+      "scope": "Read from models of stars that turn into white dwarfs, matched to the star's temperature and surface gravity.",
+      "matches": [
+        "Löbling et al. 2018"
+      ]
     }
   },
   "reviewed": {
@@ -581,6 +629,102 @@
     },
     "kepler-452": {
       "source": "jenkins-2015"
+    },
+    "t-tauri-sa": {
+      "basis": "Orbit at the Gaia distance, Schaefer et al. 2020"
+    },
+    "t-tauri-sb": {
+      "basis": "Orbit at the Gaia distance, Schaefer et al. 2020"
+    },
+    "bd-p30-549": {
+      "source": "guzman-diaz-2021"
+    },
+    "hd-200775-a": {
+      "source": "alecian-2008"
+    },
+    "hd-200775-b": {
+      "source": "alecian-2008"
+    },
+    "bd-p61-154": {
+      "source": "guzman-diaz-2021"
+    },
+    "xy-persei-a": {
+      "source": "guzman-diaz-2021"
+    },
+    "ab-aurigae": {
+      "source": "guzman-diaz-2021"
+    },
+    "hd-38087": {
+      "source": "guzman-diaz-2021"
+    },
+    "hd-176386-a": {
+      "source": "guzman-diaz-2021"
+    },
+    "ty-coronae-australis-a": {
+      "basis": "Eclipses and spectroscopic orbit, Vanko et al. 2013"
+    },
+    "ty-coronae-australis-b": {
+      "basis": "Eclipses and spectroscopic orbit, Vanko et al. 2013"
+    },
+    "herschel-36-aa": {
+      "basis": "Interferometric and spectroscopic orbits, Sanchez-Bermudez et al. 2022"
+    },
+    "herschel-36-ab1": {
+      "basis": "Interferometric and spectroscopic orbits, Sanchez-Bermudez et al. 2022"
+    },
+    "herschel-36-ab2": {
+      "basis": "Interferometric and spectroscopic orbits, Sanchez-Bermudez et al. 2022"
+    },
+    "wr-20a-a": {
+      "basis": "Eclipses and spectroscopic orbit, Bonanos et al. 2004"
+    },
+    "wr-20a-b": {
+      "basis": "Eclipses and spectroscopic orbit, Bonanos et al. 2004"
+    },
+    "ngc-3603-a1-a": {
+      "basis": "Eclipses and spectroscopic orbit, Massey et al. 2025"
+    },
+    "ngc-3603-a1-b": {
+      "basis": "Eclipses and spectroscopic orbit, Massey et al. 2025"
+    },
+    "hd-165246-a": {
+      "basis": "Eclipses and spectroscopic orbit, Johnston et al. 2021"
+    },
+    "hd-165246-b": {
+      "basis": "Eclipses and spectroscopic orbit, Johnston et al. 2021"
+    },
+    "wr-25-a": {
+      "basis": "Interferometric and spectroscopic orbit, Deshmukh et al. 2026"
+    },
+    "wr-25-b": {
+      "basis": "Interferometric and spectroscopic orbit, Deshmukh et al. 2026"
+    },
+    "melnick-34-a": {
+      "source": "tehrani-2019"
+    },
+    "melnick-34-b": {
+      "source": "tehrani-2019"
+    },
+    "r145-a": {
+      "basis": "Spectroscopic and polarimetric orbit, Shenar et al. 2017"
+    },
+    "r145-b": {
+      "basis": "Spectroscopic and polarimetric orbit, Shenar et al. 2017"
+    },
+    "vfts-352-a": {
+      "basis": "Eclipses and spectroscopic orbit, Almeida et al. 2015"
+    },
+    "vfts-352-b": {
+      "basis": "Eclipses and spectroscopic orbit, Almeida et al. 2015"
+    },
+    "ngc-1360-central-star-a": {
+      "source": "miszalski-2018"
+    },
+    "ngc-3132-central-star-a": {
+      "source": "de-marco-2022"
+    },
+    "skull-nebula-central-star-a": {
+      "source": "loebling-2018"
     }
   },
   "measuredSources": {

@@ -58,7 +58,7 @@ export function parseCatalogPayload(value: unknown, manifest: CatalogManifest, b
   return stars
 }
 
-/** Fetch and parse a JSON payload once; a failed load is forgotten so it can be retried. */
+/** Fetch and parse a JSON payload once; a failed load names its payload and is forgotten so it can be retried. */
 export function memoizedPayloadLoader<T>(
   label: string,
   loadUrl: () => Promise<string>,
@@ -68,11 +68,11 @@ export function memoizedPayloadLoader<T>(
   let cached: Promise<T> | undefined
   return () => cached ??= (async () => {
     const response = await fetcher(await loadUrl())
-    if (!response.ok) throw new Error(`Could not load ${label} (${response.status}).`)
+    if (!response.ok) throw new Error(`HTTP status ${response.status}`)
     return parse(await response.json())
   })().catch((error: unknown) => {
     cached = undefined
-    throw error
+    throw new Error(`${label}: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
   })
 }
 

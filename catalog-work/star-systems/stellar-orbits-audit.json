@@ -20,9 +20,9 @@
     },
     {
       "url": "https://arxiv.org/html/2603.17011",
-      "sha256": "670b791e651a83052d7aa1f5a44c0ac57092cca3d7169c07fb29fc298bd05654",
+      "sha256": "a16eb535f3425974f4c6e933c089e6b035e5f86228eda558ffe6881c376bb030",
       "frozenInput": "catalog-work/star-systems/reviewed-constellation-orbits.json",
-      "retrievedOn": "2026-10-19"
+      "retrievedOn": "2026-12-26"
     }
   ],
   "policy": "Exact reviewed WDS/HIP identities only; explicit pair scopes; no positional matches, estimated wide periods or photocenter axes. Angular relative axes converted to AU with the identified catalog parallax. Reviewed published physical axes retain their source distance; component conventions are checked against measured offsets. Unknown MSC zeros stay null.",
@@ -33,11 +33,11 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "01175c8abb0975f6ccf25bfb48de99d51f1f9f578a113e845b63bab696f3d13e"
+      "sha256": "2a445e42318bfde4a0bd6d0d9d5daae137b79336e3aa435c4f6eb4326d90a61b"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "c6892818461a27709c4a2f2d72c9e542f2303b9cfe1202bdc5e3a0efe15d3f47"
+      "sha256": "bd113de65579ebc91efc6a4c4bc064b7817dfa3a9fd1398f12cea0d71d273bb8"
     }
   ],
   "systemsReviewed": 1929,
@@ -2663,6 +2663,99 @@
         ],
         "primary": "Aa",
         "secondary": "Ab",
+        "semiMajorAxisAu": null,
+        "axisDerivation": null
+      }
+    },
+    {
+      "systemId": "msc-10444-6000",
+      "adoptedReference": "Bro\u017e et al. 2022, Tables 2 and 3",
+      "retainedSolution": {
+        "periodYears": 40.323066392881586,
+        "eccentricity": 0.539,
+        "inclinationDeg": 92.1,
+        "nodeDeg": 326.7,
+        "argumentDeg": 295.7,
+        "periastronEpoch": 53738.8191,
+        "epochKind": "JD \u2212 2400000",
+        "grade": 5.0,
+        "reference": "Boz2022",
+        "catalog": "ORB6",
+        "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
+        "nodeAmbiguous": true,
+        "argumentComponent": "Ac",
+        "primaryIds": [
+          "hip-52526",
+          "msc-10444-6000-aa2"
+        ],
+        "secondaryIds": [
+          "msc-10444-6000-ac1",
+          "msc-10444-6000-ac2"
+        ],
+        "primary": "Aa",
+        "secondary": "Ac",
+        "semiMajorAxisAu": 50.29377203,
+        "axisDerivation": {
+          "angularAxisArcsec": 0.0214,
+          "parallaxMas": 0.4255,
+          "parallaxStarId": "hip-52526"
+        }
+      }
+    },
+    {
+      "systemId": "msc-10444-6000",
+      "adoptedReference": "Bro\u017e et al. 2022, Tables 2 and 3",
+      "retainedSolution": {
+        "periodYears": 0.016422724161533196,
+        "eccentricity": 0.1,
+        "inclinationDeg": null,
+        "nodeDeg": null,
+        "argumentDeg": 24.7,
+        "periastronEpoch": 43512.25,
+        "epochKind": "JD \u2212 2400000",
+        "grade": null,
+        "reference": "SB9_635 2001Obs...121....1S",
+        "catalog": "MSC",
+        "sourceUrl": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz",
+        "nodeAmbiguous": true,
+        "argumentComponent": "Ac2",
+        "primaryIds": [
+          "msc-10444-6000-ac1"
+        ],
+        "secondaryIds": [
+          "msc-10444-6000-ac2"
+        ],
+        "primary": "Ac1",
+        "secondary": "Ac2",
+        "semiMajorAxisAu": null,
+        "axisDerivation": null
+      }
+    },
+    {
+      "systemId": "msc-10444-6000",
+      "adoptedReference": "Bro\u017e et al. 2022, Tables 2 and 3",
+      "retainedSolution": {
+        "periodYears": 0.05677590691307324,
+        "eccentricity": 0.398,
+        "inclinationDeg": null,
+        "nodeDeg": null,
+        "argumentDeg": 131.9,
+        "periastronEpoch": 42530.1719,
+        "epochKind": "JD \u2212 2400000",
+        "grade": null,
+        "reference": "SB9_1948 2001Obs...121....1S",
+        "catalog": "MSC",
+        "sourceUrl": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz",
+        "nodeAmbiguous": true,
+        "argumentComponent": "Aa2",
+        "primaryIds": [
+          "hip-52526"
+        ],
+        "secondaryIds": [
+          "msc-10444-6000-aa2"
+        ],
+        "primary": "Aa1",
+        "secondary": "Aa2",
         "semiMajorAxisAu": null,
         "axisDerivation": null
       }

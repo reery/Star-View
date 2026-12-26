@@ -8,20 +8,21 @@ import type { PlanetSpec } from './planet-properties'
 
 // Starlight relative to Earth's, hottest first like the temperature scales of the star cards.
 const LIGHT_ENDS = [3000, 0.001] as const
+export const YEAR_DAYS = 365.256
 
-function duration(days: number): string {
+export function duration(days: number): string {
   if (days < 1) return `${significant(days * 24)} hours`
-  return days < 730 ? `${significant(days)} days` : `${significant(days / 365.256)} years`
+  return days < 730 ? `${significant(days)} days` : `${significant(days / YEAR_DAYS)} years`
 }
 
-function propertyList(rows: readonly HTMLElement[]): HTMLDListElement {
+export function propertyList(rows: readonly HTMLElement[]): HTMLDListElement {
   const list = document.createElement('dl')
   list.className = 'properties'
   list.append(...rows)
   return list
 }
 
-function section(id: string, title: string, ...content: (Node | null)[]): HTMLElement {
+export function section(id: string, title: string, ...content: (Node | null)[]): HTMLElement {
   const container = document.createElement('section')
   const heading = document.createElement('h3')
   heading.id = `exoplanet-${id}-heading`
@@ -32,7 +33,7 @@ function section(id: string, title: string, ...content: (Node | null)[]): HTMLEl
   return container
 }
 
-function collapsible(title: string, open: boolean, ...content: Node[]): HTMLDetailsElement {
+export function collapsible(title: string, open: boolean, ...content: Node[]): HTMLDetailsElement {
   const details = document.createElement('details')
   details.className = 'planet-atmosphere exoplanet-details'
   details.open = open
@@ -46,7 +47,7 @@ function collapsible(title: string, open: boolean, ...content: Node[]): HTMLDeta
   return details
 }
 
-function note(text: string, className = ''): HTMLParagraphElement {
+export function note(text: string, className = ''): HTMLParagraphElement {
   const paragraph = document.createElement('p')
   paragraph.className = `exoplanet-note ${className}`
   paragraph.textContent = text
@@ -115,7 +116,7 @@ export function renderExoplanetSpecs(container: HTMLElement, planet: ExtrasolarP
   const facts = document.createElement('div')
   const imaging = planet.discoveryMethod === 'Imaging'
   if (period) {
-    const orbits = 365.256 / period.value
+    const orbits = YEAR_DAYS / period.value
     facts.append(...row(take('orbital-period', { value: `${period.limit === 1 ? '< ' : period.limit === -1 ? '> ' : ''}${duration(period.value)}`,
       comparison: '' })).map((element) => {
       element.classList.add('exoplanet-period')

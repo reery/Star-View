@@ -1,16 +1,18 @@
-<img src="starview_v28.webp" alt="Star View v0.10.10 screenshot: Orion Nebula in HD" width="800">
+<img src="starview_v29.webp" alt="Star View v0.10.17 screenshot: Running Man Nebula and Orion Nebula" width="800">
 
-<img src="starview_v23.webp" alt="Star View v0.10.9 screenshot: Helix Nebula" width="800">
+<img src="starview_v30.webp" alt="Star View v0.10.17 screenshot: Carina Nebula" width="800">
+
+<img src="starview_v31.webp" alt="Star View v0.10.17 screenshot: Gum Nebula" width="800">
+
+<img src="starview_v32.webp" alt="Star View v0.10.17 screenshot: Twin Jet Nebula with modeled extent and top lists" width="800">
+
+<img src="starview_v33.webp" alt="Star View v0.10.17 screenshot: Whirlpool Galaxy with galaxy graphs" width="800">
 
 <img src="starview_v24.webp" alt="Star View v0.10.9 screenshot: Engraved Hourglass Nebula" width="800">
 
 <img src="starview_v25.webp" alt="Star View v0.10.9 screenshot: Homunculus Nebula" width="800">
 
-<img src="starview_v26.webp" alt="Star View v0.10.9 screenshot: Flame Nebula and IC 434" width="800">
-
 <img src="starview_v27.webp" alt="Star View v0.10.9 screenshot: Messier 81 and Messier 82" width="800">
-
-<img src="starview_v20.webp" alt="Star View v0.10.0 screenshot" width="800">
 
 <img src="starview_v21.webp" alt="Star View v0.10.0 screenshot" width="800">
 
@@ -31,16 +33,15 @@ This project is still in active development and there are a lot of features to c
 
 ## Features
 
-- Five bundled stellar catalogs: **Nearest neighbors** (21 objects plus the Sun, default), **Nearest 100**, **Nearest 1000**, **Nearest 5000** plus the optional **Western constellation stars** overlay with all constellation figure stars, cluster landmarks and the former bright-star landmarks and **Naked-eye stars**. Optional, separately loaded compact-remnant overlay within 10,000 light-years: 420 ATNF pulsars, 14 neutron stars and 11 black holes; all three type filters start off
-- Optional extended-object overlays for 65 voxel-mapped nearby molecular clouds, nearby nebulae and a translucent Local Bubble shell downsampled from a published 3D dust surface
-- Orbit, zoom and pan with mouse or touch; selecting an object centers it
-- Type-aware inspector with stellar, compact-object, molecular-cloud, nebula or interstellar-bubble properties and source notes
-- Searchable origin-relative list of objects matching the active distance and object-type filters
-- Map filters for brightness as seen from the selected star, distance from the active origin (to 3000 light-years), object type, and an optional deduplicated bright-star overlay
-- Real or exaggerated temperature colors, magnitude-based glow, motion arrows, a seasonal Earth-orbit reference and an optional Galactic-aligned 360° Milky Way backdrop that gives way to the whole Galaxy when zoomed far out
-- Distance and height guides relative to the active origin
-- Rotation-only **Observer view** from any selected object, with the observing object hidden and other stars still selectable
-- Desktop and mobile layouts
+- **Stars:** the nearest 20 to 5000 objects, plus all naked-eye and constellation stars
+- **Deep sky:** nebulae and molecular clouds as simulated 3D gas, star clusters, pulsars, black holes and galaxies
+- **Planets:** the Solar System with its moons and small bodies, plus known exoplanets around mapped stars
+- **Object cards:** sourced measurements, comparisons and background articles
+- **Explore:** search, filters, top lists, graphs, all 88 constellations and a glossary
+- **Perspectives:** view the sky from any object, fly a spaceship, or see X-ray to radio wavelengths
+- **Tools:** binary orbits, telescope views, a star builder and supernova light fronts
+- **Motion:** stellar motion through time, parallax and Earth's orbit
+- Works on desktop and mobile
 
 ## Getting Started
 

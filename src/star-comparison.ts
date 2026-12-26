@@ -308,7 +308,6 @@ export function initializeStarComparison(options: {
       }
       if (id === 'object-designations' && items.length) {
         get('designations-row').hidden = false
-        get('designations-empty-row').hidden = true
       }
     }
     const values = specValues(other, options.star('sun')!, unit, band)

@@ -157,6 +157,8 @@ const titanLimbFragment = `
 `
 
 function createPlanetGlobe(canvas: HTMLCanvasElement) {
+  // The full credit belongs to the credit line: on the globe it would cover the view at every pause of the pointer.
+  const setCredit = (credit: string) => { canvas.parentElement?.querySelector<HTMLElement>('.media-credit')?.setAttribute('title', credit) }
   const renderer = new WebGLRenderer({ canvas, powerPreference: 'low-power' })
   renderer.setClearColor(0x000000, 1)
   renderer.outputColorSpace = SRGBColorSpace
@@ -536,8 +538,6 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     resetRotation()
     canvas.dataset.planetId = id
     canvas.dataset.textureReady = 'false'
-    canvas.title = appearance.credit
-    canvas.setAttribute('aria-label', `${appearance.name} ${appearance.model ? '3D view' : 'globe'}. ${appearance.description} Drag or use arrow keys to rotate.`)
     texture = new TextureLoader().load(appearance.map, (map) => {
       if (disposed || version !== textureVersion) { map.dispose(); return }
       configureMap(map, !appearance.model)
@@ -568,7 +568,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
         rings.visible = false
         canvas.dataset.ringsVisible = 'false'
         if (planetId === 'saturn') {
-          canvas.title += ' Ring texture unavailable.'
+          setCredit(`${appearance.credit} Ring texture unavailable.`)
           canvas.setAttribute('aria-label', 'Saturn globe. Ring texture unavailable. Drag or use arrow keys to rotate.')
         }
         requestRender()
@@ -620,7 +620,7 @@ function createPlanetGlobe(canvas: HTMLCanvasElement) {
     canvas.dataset.comparingMoon = String(companion?.name === 'Moon')
     if (appearance) {
       const { credit, description } = band ?? appearance
-      canvas.title = `${credit}${companion ? ` ${companion.name}: ${companion.credit} Both globes use the same diameter scale.` : ''}`
+      setCredit(`${credit}${companion ? ` ${companion.name}: ${companion.credit} Both globes use the same diameter scale.` : ''}`)
       canvas.setAttribute('aria-label', `${appearance.name}${companion ? ` and ${companion.name} globes at the same diameter scale` : appearance.model ? ' 3D view' : ' globe'}${band ? ` in ${band.label.toLowerCase()} light, false color` : ''}. ${description} Drag or use arrow keys to rotate${companion ? ' both globes' : ''}. Release to coast; click to stop.${companion ? '' : ' Scroll or pinch to zoom; Command/Ctrl-drag or drag with two fingers to pan.'}`)
     }
     if (companion) showCompanionTexture(companion, appearance?.name)

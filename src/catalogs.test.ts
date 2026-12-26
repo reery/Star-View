@@ -654,8 +654,8 @@ describe('catalog packages and display settings', () => {
   it('validates the source-defined compact-remnant overlay and its nullable measurements', () => {
     const compactManifest = parseCompactOverlayManifest(compactManifestRaw)
     const compact = parseCompactOverlayPayload(JSON.parse(compactPayloadRaw), compactManifest)
-    expect(compact).toHaveLength(484)
-    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 20, black_hole: 39 })
+    expect(compact).toHaveLength(485)
+    expect(compactManifest.counts).toEqual({ pulsar: 425, neutron_star: 21, black_hole: 39 })
     // Only reviewed landmarks lie beyond the radius: the fastest-spinning pulsar, neutron stars of historical remnants, microquasars, gamma-ray binaries, magnetars and Sagittarius A*.
     expect(compact.filter((object) => Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j1748m2446ad', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', '1fgl-j1018m5856', 'cygnus-x-3', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star'])
     // The landmark pulsar renders from its verbatim ATNF record like the pulsars inside the radius.

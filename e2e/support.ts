@@ -27,12 +27,15 @@ export function landmarkStarId(id: string): string {
 
 export type { MotionArrowSnapshot }
 
-/** On a first visit the welcome appears 10 seconds after the visitor's first input. */
+/** On a first visit the welcome appears 30 seconds after the page opens. Needs `page.clock.install()` before the page loads. */
 export async function awaitWelcome(page: Page): Promise<void> {
   await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
   await expect(page.locator('#welcome-tile')).toBeHidden()
-  await page.keyboard.press('Shift')
-  await expect(page.locator('#welcome-tile')).toBeVisible({ timeout: 15_000 })
+  // The tile pointing at Filter comes first, unless tips are off.
+  const tipsOff = await page.evaluate(() => { try { return localStorage.getItem('star-view-tips') === 'off' } catch { return false } })
+  if (!tipsOff) await page.locator('.tutorial-tile').getByRole('button', { name: 'Okay' }).click()
+  await page.clock.fastForward(30_000)
+  await expect(page.locator('#welcome-tile')).toBeVisible()
 }
 
 type Point = { x: number; y: number }

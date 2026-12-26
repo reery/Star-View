@@ -1,12 +1,12 @@
 import { Cloud, Galaxy, Sparkles, createElement, type IconNode } from 'lucide'
 import { GALAXY_OBJECT_TYPES, isMolecularCloudObject, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES, type ObjectType, type Star } from './catalog-model'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
-import { constellationContains, constellationStarObjects, objectSkyPosition, projectConstellationPosition, type ConstellationChart } from './constellations'
+import { constellationContains, constellationStarObjects, objectSkyPosition, projectConstellationPosition, projectedBoundaries, type ConstellationChart, type Point } from './constellations'
 import { constellationStarDiameter, disposeConstellationStars, renderConstellationStars, type ConstellationMarker, type StarLook } from './constellation-star-appearance'
 import { renderConstellationVisibility } from './constellation-visibility-card'
 import { constellationGrid } from './constellation-grid'
 import { constellationInfoAvailable, loadConstellationInfo } from './constellation-info'
-import { placeNeighborNames, projectDirection, skyBasis, type ConstellationRegions, type NeighborSpots } from './constellation-regions'
+import { intersects, placeNeighborNames, projectDirection, skyBasis, type Box, type ConstellationRegions, type NeighborSpots } from './constellation-regions'
 import { createLoadError, loadWithRecovery } from './load-recovery'
 import { streamWhenLoaded } from './content-stream'
 import { infoSeeAlso, renderObjectInfoContent, type InfoInline, type ObjectInfo } from './object-info-content'
@@ -17,9 +17,6 @@ import { starComponentIdentity } from './star-systems'
 import { svgNode as svg } from './spectral-chart'
 import { hideTouchTooltip, registerTouchTooltip, showTouchTooltip, touchTooltipOpen, usingTouchTooltips } from './touch-tooltips'
 
-type Point = { x: number; y: number }
-type Box = { left: number; top: number; right: number; bottom: number }
-const intersects = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
 interface CardOptions { objects: readonly Star[]; colorMode: StarColorMode; starLook: StarLook; distanceUnit: DistanceUnit; magnified: boolean; equatorialGrid: boolean; onSelect: (object: Star) => void; loadObjects: () => Promise<readonly Star[]>; onSelectListed: (object: Star) => void; infoLinks: InfoInline
   /** Explore draws the constellations around the shown one and opens them by name. */
   neighbors?: { regions: ConstellationRegions; onOpen: (name: string) => void }
@@ -40,6 +37,8 @@ interface CardState {
   // How far a drag moved the magnified view from its center, in projected units, and the drawn pixels per unit.
   pan: Point; scale: number
   neighborSpots?: NeighborSpots
+  // The borders between other constellations in the shown one's projection.
+  neighborBorders?: { chart: ConstellationChart; lines: readonly (Point | null)[][] }
 }
 // From the bottom up, so clouds never cover the nebulae in them. Stars and compact objects draw as stars below.
 const OBJECT_ICONS: readonly { types: readonly ObjectType[]; icon: IconNode }[] = [
@@ -67,14 +66,15 @@ function placeLabels(diagram: SVGSVGElement, width: number, height: number): voi
   }
   // Reserve the selected name first, then fit the Greek designations around it.
   markers.sort((a, b) => Number(b.classList.contains('is-selected')) - Number(a.classList.contains('is-selected')))
-  for (const marker of markers) {
-    const labels = [...marker.querySelectorAll<SVGTextElement>('.constellation-star-name, .constellation-bayer')]
-      .sort((a, b) => Number(b.classList.contains('constellation-star-name')) - Number(a.classList.contains('constellation-star-name')))
-    for (const label of labels) {
+  // Measured together: moving a label between two measurements would lay the chart out again for each.
+  const measuredMarkers = markers.map((marker) => ({ marker, labels: [...marker.querySelectorAll<SVGTextElement>('.constellation-star-name, .constellation-bayer')]
+    .sort((a, b) => Number(b.classList.contains('constellation-star-name')) - Number(a.classList.contains('constellation-star-name')))
+    .map((label) => ({ label, measured: label.getBBox() })) }))
+  for (const { marker, labels } of measuredMarkers) {
+    for (const { label, measured } of labels) {
       const x = Number(marker.dataset.x), y = Number(marker.dataset.y)
       const selected = marker.classList.contains('is-selected')
       const gap = selected ? 18 : 12
-      const measured = label.getBBox()
       const labelWidth = measured.width, baselineOffset = measured.y - Number(label.getAttribute('y'))
       const candidates = [
         { x: x + gap, y: y + 4, anchor: 'start' }, { x: x - gap, y: y + 4, anchor: 'end' },
@@ -90,15 +90,19 @@ function placeLabels(diagram: SVGSVGElement, width: number, height: number): voi
         }
         candidates.push({ x, y: y - offset, anchor: 'middle' }, { x, y: y + offset, anchor: 'middle' })
       }
-      const ranked = candidates.map((candidate, index) => {
+      let best: typeof candidates[number] & { box: Box; index: number; score: number } | undefined
+      for (const [index, candidate] of candidates.entries()) {
         const left = candidate.x - (candidate.anchor === 'end' ? labelWidth : candidate.anchor === 'middle' ? labelWidth / 2 : 0)
         const box = { left: left - 3, right: left + labelWidth + 3,
           top: candidate.y + baselineOffset - 3, bottom: candidate.y + baselineOffset + measured.height + 3 }
         const outside = box.left < 12 || box.right > width - 12 || box.top < 14 || box.bottom > height - 14
         const collisions = obstacles.filter((obstacle) => intersects(box, obstacle)).length
-        return { ...candidate, box, index, score: (outside ? 1000000 : 0) + collisions * 10000 + index }
-      })
-      const best = ranked.reduce((a, b) => a.score <= b.score ? a : b)
+        const score = (outside ? 1000000 : 0) + collisions * 10000 + index
+        if (!best || score < best.score) best = { ...candidate, box, index, score }
+        // The first free place wins.
+        if (score === index) break
+      }
+      if (!best) continue
       label.setAttribute('x', String(best.x))
       label.setAttribute('y', String(best.y))
       label.setAttribute('text-anchor', best.anchor)
@@ -209,7 +213,8 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
   gridButton.setAttribute('aria-pressed', String(options.equatorialGrid))
   gridButton.title = options.equatorialGrid ? 'Hide equatorial grid' : 'Show equatorial grid'
   const points = chart.stars.map((star) => ({ star, point: projectConstellationPosition(star, chart.center)! }))
-  const borders = chart.boundaries.map((boundary) => ({ ...boundary, projected: boundary.points.map((point) => projectConstellationPosition(point, chart.center)!) }))
+  const outlines = projectedBoundaries(chart)
+  const borders = chart.boundaries.map(({ neighbor }, index) => ({ neighbor, projected: outlines[index]! }))
   // Favor a large figure, with just enough room to keep the IAU outline visible, or for the names around it.
   const neighbors = options.neighbors, margin = neighbors ? 48 : 14
   const all = [...points.map(({ point }) => point), ...(selectedPoint ? [selectedPoint] : [])]
@@ -273,9 +278,12 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
   if (neighbors) {
     const basis = skyBasis(chart.center)
     // Borders are drawn as one path; the shown constellation's own come from its chart.
-    const path = neighbors.regions.borders.flatMap(({ sides, points: border }) => {
-      if (sides.includes(chart.name)) return []
-      const line = border.map((direction) => { const point = projectDirection(direction, basis); return point && screen(point) })
+    if (state.neighborBorders?.chart !== chart) {
+      state.neighborBorders = { chart, lines: neighbors.regions.borders.filter(({ sides }) => !sides.includes(chart.name))
+        .map((border) => border.points.map((direction) => projectDirection(direction, basis))) }
+    }
+    const path = state.neighborBorders.lines.flatMap((border) => {
+      const line = border.map((point) => point && screen(point))
       if (!line.some((p) => p && p.x > 0 && p.x < width && p.y > 0 && p.y < height)) return []
       return line.map((p, i) => p ? `${i && line[i - 1] ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}` : '')
     }).join(' ')
@@ -326,19 +334,19 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
   const canonicalId = object ? starComponentIdentity(object.id)?.canonicalStarId ?? object.id : null
   const figureObjects = constellationStarObjects(chart, options.objects)
   const marks: ConstellationMarker[] = []
-  const tooltips: HTMLElement[] = []
-  const targets: ChartTarget[] = []
-  const attachTooltip = (marker: SVGGElement, physical: Star, p: Point, id: string, apparentMagnitude = physical.apparent_mag ?? null, select = options.onSelect, reach = 8, icon?: IconNode) => {
+  // One tooltip serves every marker; it is filled when shown, so a chart with hundreds of objects stays light.
+  const tooltip = document.createElement('span')
+  tooltip.id = id('tooltip')
+  tooltip.className = 'tooltip mass-metric-tooltip constellation-tooltip'
+  tooltip.setAttribute('role', 'tooltip')
+  let described: SVGGElement | undefined
+  const targets = new Map<string, ChartTarget>()
+  const attachTooltip = (marker: SVGGElement, physical: Star, p: Point, apparentMagnitude = physical.apparent_mag ?? null, select = options.onSelect, reach = 8, icon?: IconNode) => {
     // The selected object's own marker can repeat a plotted one.
-    if (!targets.some((target) => target.object.id === physical.id)) targets.push({ object: physical, x: p.x, y: p.y, reach, icon, select })
-    const tooltip = document.createElement('span')
-    tooltip.id = id
-    tooltip.className = 'tooltip mass-metric-tooltip constellation-tooltip'
-    tooltip.setAttribute('role', 'tooltip')
-    marker.setAttribute('aria-describedby', id)
-    const clusterHere = () => plotted.length ? clusterAround(physical.id, targets) : []
-    // Filled when shown: with all objects on, a chart has hundreds. A click opens the whole cluster, so
-    // the pointer's tooltip counts it; the keyboard selects the one focused object, which it names.
+    if (!targets.has(physical.id)) targets.set(physical.id, { object: physical, x: p.x, y: p.y, reach, icon, select })
+    const clusterHere = () => plotted.length ? clusterAround(physical.id, [...targets.values()]) : []
+    // A click opens the whole cluster, so the pointer's tooltip counts it; the keyboard
+    // selects the one focused object, which it names.
     const fill = (count: number) => {
       tooltip.replaceChildren()
       if (count > 1) {
@@ -368,7 +376,9 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
     }
     const showTooltip = (count = 1) => {
       fill(count)
-      for (const current of tooltips) current.classList.remove('is-visible')
+      described?.removeAttribute('aria-describedby')
+      described = marker
+      marker.setAttribute('aria-describedby', tooltip.id)
       const tipWidth = Math.min(count > 1 ? 90 : 190, width - 24)
       const x = Math.max(12, Math.min(width - tipWidth - 12, p.x - tipWidth / 2))
       tooltip.style.left = `${x}px`
@@ -377,7 +387,13 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
       tooltip.classList.add('is-visible')
       tooltip.style.top = `${Math.max(tooltip.offsetHeight + 12, p.y - 20)}px`
     }
-    const hideTooltip = () => tooltip.classList.remove('is-visible')
+    // Another marker may have taken the tooltip over.
+    const hideTooltip = () => {
+      if (described !== marker) return
+      described = undefined
+      marker.removeAttribute('aria-describedby')
+      tooltip.classList.remove('is-visible')
+    }
     // Revealing content on touch makes mobile Safari swallow the click, so touch previews open on click.
     marker.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') showTooltip(clusterHere().length) })
     marker.addEventListener('pointerleave', (event) => { if (event.pointerType !== 'touch' && document.activeElement !== marker) hideTooltip() })
@@ -405,7 +421,6 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
     marker.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); hideTooltip(); select(physical) }
     })
-    tooltips.push(tooltip)
   }
   const plotted = state.showObjects && state.plotted?.chart === chart ? state.plotted.objects : []
   for (const { object: other, point, icon } of plotted) {
@@ -420,10 +435,12 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
     if (icon) {
       marker.append(createElement(icon, { x: p.x - 7, y: p.y - 7, width: 14, height: 14, color, 'stroke-width': 2, class: 'constellation-object-icon' }))
     }
-    attachTooltip(marker, other, p, id(`tooltip-${other.id}`), other.apparent_mag ?? null, options.onSelectListed, icon ? 8 : 4, icon)
+    attachTooltip(marker, other, p, other.apparent_mag ?? null, options.onSelectListed, icon ? 8 : 4, icon)
     diagram.append(marker)
   }
   const plottedMarks = marks.length
+  const selectedMark = (p: Point, name: string) => [svg('circle', { cx: p.x, cy: p.y, r: 11, class: 'constellation-selected-ring' }),
+    svg('text', { x: p.x, y: p.y, class: 'constellation-star-name' }, name)]
   for (const { star, point } of points) {
     // Identity, not proximity: Sirius B must retain its own name and marker.
     const figureId = starComponentIdentity(`hip-${star.hip}`)?.canonicalStarId ?? `hip-${star.hip}`
@@ -441,9 +458,8 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
     const color = starDisplayColor(physical, options.colorMode).getStyle()
     marker.style.setProperty('--constellation-star-color', color)
     if (star.bayer) marker.append(svg('text', { x: p.x - 16, y: p.y + 4, 'text-anchor': 'end', class: 'constellation-bayer' }, star.bayer))
-    if (selected) marker.append(svg('circle', { cx: p.x, cy: p.y, r: 11, class: 'constellation-selected-ring' }))
-    if (selected) marker.append(svg('text', { x: p.x, y: p.y, class: 'constellation-star-name' }, physical.name))
-    attachTooltip(marker, physical, p, id(`tooltip-${star.hip}`), magnitude)
+    if (selected) marker.append(...selectedMark(p, physical.name))
+    attachTooltip(marker, physical, p, magnitude)
     diagram.append(marker)
   }
   if (object && selectedPoint && !diagram.querySelector('.is-selected')) {
@@ -451,19 +467,19 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
     if (!plotted.some((other) => other.object.id === object.id)) marks.push({ object, x: p.x, y: p.y, magnitude: object.apparent_mag ?? null })
     const marker = svg('g', { class: 'constellation-star is-selected', 'data-object-id': object.id, 'data-object-type': object.type, 'data-x': p.x, 'data-y': p.y,
       role: 'button', tabindex: 0, 'aria-label': `Select ${object.name}`, 'aria-pressed': 'true' })
-    marker.append(svg('circle', { cx: p.x, cy: p.y, r: 12, class: 'constellation-star-hit' }), svg('circle', { cx: p.x, cy: p.y, r: 11, class: 'constellation-selected-ring' }),
-      svg('text', { x: p.x, y: p.y, class: 'constellation-star-name' }, object.name))
-    attachTooltip(marker, object, p, id(`tooltip-${object.id}`))
+    marker.append(svg('circle', { cx: p.x, cy: p.y, r: 12, class: 'constellation-star-hit' }), ...selectedMark(p, object.name))
+    attachTooltip(marker, object, p)
     diagram.append(marker)
   }
-  const canvas = document.createElement('canvas')
+  // Redraws keep the canvas and its pixel buffer.
+  const canvas = container.querySelector('canvas') ?? document.createElement('canvas')
   canvas.className = 'constellation-star-canvas'
   canvas.setAttribute('aria-hidden', 'true')
   // Hide strokes only beneath the figure's stars themselves; lines remain visible through their glow.
   for (const { x, y, magnitude } of marks.slice(plottedMarks)) {
     lineMask.append(svg('circle', { cx: x, cy: y, r: constellationStarDiameter(magnitude) / 2, fill: 'black' }))
   }
-  container.replaceChildren(canvas, diagram, ...tooltips)
+  container.replaceChildren(canvas, diagram, tooltip)
   renderConstellationStars(canvas, marks, width, height, options.colorMode, false, options.starLook)
   placeLabels(diagram, width, height)
   if (focused) diagram.querySelector<SVGGElement>(`[data-hip="${focused}"]`)?.focus({ preventScroll: true })
@@ -494,9 +510,7 @@ export function renderConstellationCard(root: HTMLElement, object: Star | null, 
   if (state.chart !== chart || state.object?.id !== object?.id) state.pan = { x: 0, y: 0 }
   Object.assign(state, { object, chart, options })
   part(root, 'heading').textContent = chart.name
-  root.dataset.constellation = chart.abbreviation
-  const links = part(root, 'source-links')
-  links.replaceChildren(...chart.sources.map((source) => {
+  if (root.dataset.constellation !== chart.abbreviation) part(root, 'source-links').replaceChildren(...chart.sources.map((source) => {
     const link = document.createElement('a')
     link.href = source.url
     link.target = '_blank'
@@ -504,6 +518,7 @@ export function renderConstellationCard(root: HTMLElement, object: Star | null, 
     link.textContent = source.label
     return link
   }))
+  root.dataset.constellation = chart.abbreviation
   syncView(root)
 }
 

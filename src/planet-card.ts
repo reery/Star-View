@@ -2,10 +2,10 @@ import type { InfoInline } from './object-info-content'
 import { createLoadError } from './load-recovery'
 import { streamWhenLoaded } from './content-stream'
 import { attachPopoverTooltip } from './popover-tooltips'
-import { isExtrasolarPlanet, isSmallBody, planetApparentMagnitudeRange, planetAtmosphereSpecs, planetPhysicalSpecs, specDefinitions, type PlanetDescription, type PlanetSpec } from './planet-properties'
+import { isExtrasolarPlanet, isSmallBody, planetPhysicalSpecs, specDefinitions, type PlanetDescription, type PlanetSpec } from './planet-properties'
 import { smallBodyMedia } from './small-body-media'
-import { magnitudeNumber, NAKED_EYE_MAGNITUDE } from './magnitude-card'
 import { renderExoplanetSpecs } from './exoplanet-card'
+import { renderSolarPlanetSpecs } from './solar-planet-card'
 import type { Star } from './catalog-model'
 import index from './data/generated/startup-index.json'
 import { disposePlanetGlobe, earthGlobeAppearance, moonGlobeAppearance, planetGlobeCreditLine, planetHasGlobe, renderPlanetGlobe, resetPlanetGlobe, setPlanetGlobeBand, type GlobeAppearance } from './planet-globe'
@@ -60,19 +60,10 @@ const specIcons: Readonly<Record<string, IconNode>> = {
 
 function specTooltipLines(spec: PlanetSpec): readonly string[] | undefined {
   if (spec.conversions) return spec.conversions
-  if (spec.temperatureK) {
-    const digits = spec.temperatureK.length > 1 ? 0 : 1
-    const format = (temperature: number) => temperature.toLocaleString('en-US', { maximumFractionDigits: digits })
-    const celsius = spec.temperatureK.map((kelvin) => kelvin - 273.15)
-    const fahrenheit = celsius.map((temperature) => temperature * 9 / 5 + 32)
-    return [`${celsius.map(format).join(' / ')} °C`, `${fahrenheit.map(format).join(' / ')} °F`]
-  }
-  if (spec.pressurePa !== undefined) {
-    const prefix = spec.pressureUpperLimit ? '≲ ' : ''
-    const format = (value: number) => value.toLocaleString('en-US', { maximumSignificantDigits: spec.pressureSignificantDigits ?? 3 })
-    const bar = spec.pressurePa / 100_000
-    const psi = spec.pressurePa / 6_894.757293168
-    return [`${prefix}${format(bar)} bar`, `${prefix}${format(psi)} psi`]
+  if (spec.temperatureK !== undefined) {
+    const format = (temperature: number) => temperature.toLocaleString('en-US', { maximumFractionDigits: 1 })
+    const celsius = spec.temperatureK - 273.15
+    return [`${format(celsius)} °C`, `${format(celsius * 9 / 5 + 32)} °F`]
   }
   return undefined
 }
@@ -85,7 +76,7 @@ function sourceLink(url: string): HTMLAnchorElement {
   return link
 }
 
-function specRow(spec: PlanetSpec, showComparison = true): HTMLDivElement {
+function specRow(spec: PlanetSpec, showComparison = true, showDetail = true): HTMLDivElement {
   const row = document.createElement('div')
   row.dataset.planetSpec = spec.id
   const label = document.createElement('dt')
@@ -117,7 +108,7 @@ function specRow(spec: PlanetSpec, showComparison = true): HTMLDivElement {
       value.append(link)
     } else value.append(spec.value)
     // Provenance and caveats stay available on the value.
-    value.title = spec.detail
+    if (showDetail) value.title = spec.detail
   }
   if (showComparison && spec.comparison) {
     const comparison = document.createElement('span')
@@ -142,88 +133,27 @@ function specRow(spec: PlanetSpec, showComparison = true): HTMLDivElement {
 }
 
 function earthComparison(spec: PlanetSpec): HTMLSpanElement | undefined {
-  if (!spec.earthRatios?.length) return undefined
+  if (spec.earthRatio === undefined) return undefined
   const comparison = document.createElement('span')
   comparison.className = 'planet-ratio-row'
   comparison.setAttribute('role', 'img')
   const earthIcon = createElement(Earth, { width: 14, height: 14, 'stroke-width': 1.7, 'aria-hidden': 'true' })
   const text = document.createElement('span')
   text.className = 'planet-ratio-value'
-  const ratios = spec.earthRatios
-  text.textContent = spec.comparison ? spec.comparison.replaceAll('×Earth', '×')
-    : `${ratios.map((ratio) => ratio.toLocaleString('en-US', { maximumSignificantDigits: 3 })).join(' – ')}×`
-  // A shared bounded scale keeps both tiny exospheres and large gas giants in range.
-  // Equal values sit at the midpoint; no positive ratio is clipped.
-  const position = (ratio: number) => 100 * ratio / (1 + ratio)
+  text.textContent = `${spec.earthRatio.toLocaleString('en-US', { maximumSignificantDigits: 3 })}×`
   const track = document.createElement('span')
   track.className = 'planet-ratio-track mass-ratio-track'
   track.setAttribute('aria-hidden', 'true')
-  if (ratios.length === 1) {
-    const fill = document.createElement('span')
-    fill.className = 'planet-ratio-fill'
-    fill.style.width = `${position(ratios[0]!)}%`
-    track.append(fill)
-  } else {
-    const low = position(Math.min(...ratios)), high = position(Math.max(...ratios))
-    track.classList.add('is-range')
-    const range = document.createElement('span')
-    range.className = 'planet-ratio-range'
-    range.style.left = `${low}%`
-    range.style.width = `${high - low}%`
-    for (const [index, value] of [low, high].entries()) {
-      const marker = document.createElement('span')
-      marker.className = `planet-ratio-endpoint${index === 1 ? ' is-high' : ''}`
-      marker.style.left = `${value}%`
-      track.append(marker)
-    }
-    track.prepend(range)
-  }
+  const fill = document.createElement('span')
+  fill.className = 'planet-ratio-fill'
+  // A shared bounded scale keeps every ratio in range; equal values sit at the midpoint.
+  fill.style.width = `${100 * spec.earthRatio / (1 + spec.earthRatio)}%`
   const reference = document.createElement('span')
   reference.className = 'planet-ratio-earth'
-  track.append(reference)
-  comparison.title = `${text.textContent} Earth. Earth equality is the midpoint. Bar position = ratio / (1 + ratio).${spec.pressureUpperLimit ? ' Pressure is an upper limit.' : ''}`
-  comparison.setAttribute('aria-label', `${text.textContent} Earth${spec.pressureUpperLimit ? ', upper limit' : ''}`)
+  track.append(fill, reference)
+  comparison.title = `${text.textContent} Earth. Earth equality is the midpoint. Bar position = ratio / (1 + ratio).`
+  comparison.setAttribute('aria-label', `${text.textContent} Earth`)
   comparison.append(earthIcon, text, track)
-  return comparison
-}
-
-function apparentMagnitudeComparison(spec: PlanetSpec): HTMLSpanElement | undefined {
-  if (spec.apparentMagnitudeV === undefined) return undefined
-  const { brightest, faintest } = planetApparentMagnitudeRange()
-  // Equal magnitude steps, with increasing brightness toward the right.
-  const position = (magnitude: number) => 100 * (faintest.magnitude - magnitude) / (faintest.magnitude - brightest.magnitude)
-  const comparison = document.createElement('span')
-  comparison.className = 'planet-magnitude-comparison'
-  comparison.setAttribute('role', 'img')
-  const description = `Brightest apparent V magnitudes from Earth: ${faintest.name} ${magnitudeNumber(faintest.magnitude)} to ${brightest.name} ${magnitudeNumber(brightest.magnitude)}. Selected: ${magnitudeNumber(spec.apparentMagnitudeV)}. Naked-eye limit approximately +6 under dark skies; visibility fades between +4 and +6. These are peak brightness values, not current measurements.`
-  comparison.setAttribute('aria-label', description)
-  comparison.title = description
-  const track = document.createElement('span')
-  track.className = 'planet-ratio-track mass-ratio-track planet-magnitude-track'
-  const limitPosition = position(NAKED_EYE_MAGNITUDE)
-  const band = document.createElement('span')
-  band.className = 'magnitude-visible-band'
-  band.style.left = `${limitPosition}%`
-  band.style.setProperty('--magnitude-visibility-fade-end', `${(position(4) - limitPosition) / (100 - limitPosition) * 100}%`)
-  const limit = document.createElement('span')
-  limit.className = 'magnitude-eye-limit planet-magnitude-limit'
-  limit.style.left = `${limitPosition}%`
-  const limitLabel = document.createElement('span')
-  limitLabel.textContent = '+6'
-  limit.append(limitLabel)
-  const selected = document.createElement('span')
-  selected.className = 'planet-magnitude-selected'
-  selected.style.left = `${position(spec.apparentMagnitudeV)}%`
-  track.append(band, limit, selected)
-  const labels = document.createElement('span')
-  labels.className = 'planet-magnitude-labels'
-  for (const planet of [faintest, brightest]) {
-    const label = document.createElement('span')
-    label.textContent = planet.name
-    labels.append(label)
-  }
-  comparison.append(track, labels)
-  for (const child of [track, labels]) child.setAttribute('aria-hidden', 'true')
   return comparison
 }
 
@@ -247,7 +177,7 @@ function factTile(spec: PlanetSpec): HTMLDivElement {
   primaryValue.className = 'planet-fact-value'
   primaryValue.append(...value.childNodes)
   value.append(primaryValue)
-  const comparison = apparentMagnitudeComparison(spec) ?? earthComparison(spec)
+  const comparison = earthComparison(spec)
   if (comparison) value.append(comparison)
   else if (spec.comparison) {
     const note = document.createElement('span')
@@ -291,7 +221,7 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription, h
   if (photo) {
     photograph.src = photo.image
     photograph.alt = photo.description
-    photograph.title = photo.credit
+    photograph.title = mediaCredit.title = photo.credit
   } else photograph.removeAttribute('src')
   const addEarth = card.querySelector<HTMLButtonElement>('#planet-add-earth')!
   let addMoon = card.querySelector<HTMLButtonElement>('#planet-add-moon')
@@ -340,20 +270,26 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription, h
   info.replaceChildren()
   infoToggle.disabled = extrasolar || !infoIds.has(planet.id)
   card.querySelector<HTMLElement>('.planet-specs-pinned')!.hidden = extrasolar
-  card.querySelector<HTMLElement>('#planet-physical-section')!.hidden = extrasolar
-  const exoplanetSpecs = card.querySelector<HTMLElement>('#exoplanet-specs')!
-  exoplanetSpecs.hidden = !extrasolar
-  exoplanetSpecs.replaceChildren()
-  const atmosphereSection = card.querySelector<HTMLDetailsElement>('#planet-atmosphere-section')!
-  atmosphereSection.hidden = extrasolar || isSmallBody(planet)
+  const smallBody = isSmallBody(planet)
+  card.querySelector<HTMLElement>('#planet-physical-section')!.hidden = !smallBody
+  const planetSections = card.querySelector<HTMLElement>('#planet-sections')!
+  planetSections.hidden = smallBody
+  planetSections.replaceChildren()
   if (extrasolar) {
-    renderExoplanetSpecs(exoplanetSpecs, planet, hostStar, specRow)
+    renderExoplanetSpecs(planetSections, planet, hostStar, specRow)
+    return
+  }
+  const statsToggle = card.querySelector<HTMLButtonElement>('#planet-stats-toggle')!
+  const physicalHeading = card.querySelector<HTMLElement>('#planet-physical-heading')!
+  statsToggle.hidden = !smallBody
+  if (!smallBody) {
+    physicalHeading.textContent = 'Key facts'
+    // Hovering across the card should not cover it with source notes; they are listed under More measurements.
+    renderSolarPlanetSpecs(planetSections, planet, (spec) => specRow(spec, true, false))
     return
   }
   const physical = card.querySelector<HTMLElement>('#planet-physical-specs')!
   const physicalSpecs = planetPhysicalSpecs(planet)
-  const statsToggle = card.querySelector<HTMLButtonElement>('#planet-stats-toggle')!
-  const physicalHeading = card.querySelector<HTMLElement>('#planet-physical-heading')!
   const primarySpecs = primarySpecIds.flatMap((id) => physicalSpecs.filter((spec) => spec.id === id))
   const secondarySpecs = physicalSpecs.filter((spec) => !primarySpecIds.includes(spec.id))
   const showStats = (secondary: boolean) => {
@@ -370,28 +306,4 @@ export function renderPlanetCard(card: HTMLElement, planet: PlanetDescription, h
     card.querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
   }
   showStats(false)
-  const atmosphere = card.querySelector<HTMLElement>('#planet-atmosphere-specs')!
-  atmosphereSection.open = true
-  atmosphere.replaceChildren()
-  if (isSmallBody(planet)) return
-  atmosphere.replaceChildren(...planetAtmosphereSpecs(planet).map((spec) => {
-    const row = specRow(spec, false)
-    const comparison = earthComparison(spec)
-    if (comparison) row.querySelector('dd')!.append(comparison)
-    return row
-  }))
-  const composition = specRow({ id: 'composition', label: 'Composition', value: '', comparison: '',
-    detail: `The main gases or atoms in the atmosphere or exosphere. ${planet.notes.atmosphere}` }, false)
-  composition.className = 'planet-composition-row'
-  const value = composition.querySelector('dd')!
-  const list = document.createElement('ul')
-  list.className = 'planet-composition'
-  list.title = planet.notes.atmosphere
-  for (const atom of planet.composition) {
-    const item = document.createElement('li')
-    item.textContent = `${atom.name} (${atom.symbol})${'abundance' in atom ? ` · ${atom.abundance}` : ''}`
-    list.append(item)
-  }
-  value.append(list)
-  atmosphere.append(composition)
 }

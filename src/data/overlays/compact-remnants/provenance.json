@@ -1963,6 +1963,29 @@
         "astrometry_ref": "SIMBAD ICRS position (Petrov et al. 2011); apparent proper motion, Reid & Brunthaler 2020, https://arxiv.org/abs/2001.04386",
         "radial_velocity_ref": null
       }
+    },
+    {
+      "type": "neutron_star",
+      "id": "gv2003-n",
+      "name": "[GV2003] N",
+      "ra_deg": 220.129625,
+      "dec_deg": -62.637972,
+      "distance_pc": 2500,
+      "constellation": "Centaurus",
+      "mass_solar": null,
+      "mass_error_solar": null,
+      "orbital_period_days": null,
+      "orbital_period_error_days": null,
+      "companion": "Solar-type G star",
+      "confidence": "candidate",
+      "detection_method": "X-ray source in RCW 86 beside a G star whose velocity shifts and whose surface is rich in calcium",
+      "distance_method": "Distance of the supernova remnant RCW 86",
+      "distance_source": "Proper motions and shock speeds of its hydrogen filaments, 2.5 ± 0.5 kpc; Helder et al. 2013, MNRAS 435, 910, as adopted by Broersen et al. 2014, MNRAS 441, 3040",
+      "source_label": "Gvaramadze et al. 2017",
+      "source_url": "https://arxiv.org/abs/1702.00936",
+      "notes": "The star’s changing velocity suggests an unseen companion with a period of about a month or less, and its calcium could have come from the supernova. Many studies see RCW 86 as the remnant of a Type Ia supernova, which would leave no neutron star, so the link is unproven. The G star has about 0.9 M_sun and 5,100 ± 200 K (Gvaramadze et al. 2017). Plotted at the 2500 pc distance of RCW 86.",
+      "position_source": "Chandra, https://arxiv.org/abs/1206.6614",
+      "subtypes": []
     }
   ],
   "reviewedBinaries": {

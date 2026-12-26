@@ -4,10 +4,10 @@
   "label": "Nebulae",
   "description": "A separately loaded overlay of the catalogued nebulae and supernova remnants within about 2000 ly, plus compact nebulae, stellar outflows, light echoes and the remnants of the supernovae with recorded dates, rendered as approximate 3D volumes. Large H II regions take their sky shape from an all-sky H-alpha map; supernova remnants are modeled shells, except the Crab Nebula, whose filaments come from a measured 3D map.",
   "epoch": 2000,
-  "objectCount": 165,
+  "objectCount": 166,
   "counts": {
     "reflection_nebula": 65,
-    "hii_region": 51,
+    "hii_region": 52,
     "planetary_nebula": 29,
     "supernova_remnant": 20
   },

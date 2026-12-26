@@ -398650,12 +398650,13 @@
         "bibcode": "2013ApJ...764..114H"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 355.6048,
-        "lowerPc": 338.4569,
-        "upperPc": 370.43875,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3017187866581306368"
+        "method": "common-motion companion parallax (HD 36960)",
+        "distancePc": 390.4,
+        "lowerPc": 383.8,
+        "upperPc": 397.4,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 3017187866581304832",
+        "note": "HD 36960 lies 36 arcsec away in the same cluster, NGC 1980; its Gaia DR4 parallax 2.506 +/- 0.045 mas (RUWE 0.97) is corrected by its tentative bias of -0.056 mas. The star's own fits are unreliable and disagree: Gaia DR3 2.79 +/- 0.11 mas (356 pc), Gaia DR4 2.27 +/- 0.09 mas (RUWE 4.95)"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -506135,12 +506136,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 1399.0153,
-        "lowerPc": 1218.4861,
-        "upperPc": 1575.7676,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5350346970905044480"
+        "method": "associated-cluster distance (Carina Nebula)",
+        "distancePc": 2350.0,
+        "lowerPc": 2300.0,
+        "upperPc": 2400.0,
+        "source": "Göppl & Preibisch 2022",
+        "sourceId": "2022A&A...660A..11G",
+        "note": "QZ Carinae is the brightest star of Collinder 228 in the Carina Nebula and takes the nebula's distance. Its own parallaxes are unusable: Gaia DR3 0.736 +/- 0.109 mas, which placed it at 1399 pc, almost 1000 pc in front of the nebula, and Gaia DR4 0.747 +/- 0.054 mas (RUWE 5.3). Brož et al. 2022 find 2800 +/- 100 pc from their nominal model of the four stars and 2450 pc from an alternative one"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -521763,11 +521765,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "inverse Hipparcos 2007 parallax",
-        "distancePc": 714.2857142857143,
-        "parallaxSignalToNoise": 6.363636363636363,
-        "source": "2007A&A...474..653V",
-        "sourceId": "* iot Ori",
+        "method": "bound-companion parallax (Iota Ori B)",
+        "distancePc": 377.4,
+        "lowerPc": 375.5,
+        "upperPc": 379.2,
+        "source": "Gaia DR4",
+        "sourceId": "Gaia DR4 3017190477921606400",
+        "note": "Companion B (11 arcsec) moves with A within about 2 km/s; its Gaia DR4 parallax 2.594 +/- 0.013 mas (RUWE 0.99) is corrected by its tentative bias of -0.056 mas and agrees with the surrounding cluster NGC 1980 (2.586 +/- 0.061 mas). A is an eccentric 29-day binary whose own fits are perturbed: Gaia DR3 2.00 +/- 0.73 mas (RUWE 8.2), Gaia DR4 2.24 +/- 0.28 mas (RUWE 1.62); Hipparcos 2007 1.40 +/- 0.22 mas placed it at 714 pc, far behind the Orion Nebula",
         "parallaxReview": {
           "replaced": {
             "parallaxMas": 1.9969,
@@ -572009,12 +572013,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 333.8191,
-        "lowerPc": 315.0591,
-        "upperPc": 360.6565,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3017360936587007616"
+        "method": "star-cluster distance (Orion Nebula Cluster)",
+        "distancePc": 388.0,
+        "lowerPc": 383.0,
+        "upperPc": 393.0,
+        "source": "Kounkel et al. 2017",
+        "sourceId": "2017ApJ...834..142K",
+        "note": "VLBA parallaxes of Orion Nebula Cluster members, 388 +/- 5 pc, the distance the Orion Nebula uses. The star's own parallaxes are unusable: Gaia DR3 2.973 +/- 0.214 mas placed it at 334 pc, 54 pc in front of the nebula whose Orion Bar it lights, and Gaia DR4 gives 0.093 +/- 0.027 mas. It is a multiple system; its neighbour Theta2 Ori B has a clean Gaia DR4 parallax of 2.539 +/- 0.012 mas (394 pc)"
       },
       "radialVelocity": {
         "status": "simbad-compiled",

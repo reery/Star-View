@@ -413,6 +413,9 @@ NEBULAE = {
     # Without the Orion Nebula, IC 434 with the Flame, and Lambda Orionis.
     "barnards-loop": {"field": 1500, "black": 30, "gain": 1.5, "tint": [2.2, 0.38, 0.76], "around_only": [[60, 0], 560, 700],
                       "stars": [[83.82, -5.388, 100], [82.9, -6.6, 75], [85.3, -2.1, 125], [83.8, 9.9, 330]]},
+    # Without the H II regions behind it along the Milky Way. Planck's dust there lies mostly behind it too, so its own follows the light.
+    "gum-nebula": {"field": 2700, "pixels": 512, "black": 35, "gain": 0.85, "tint": [2.2, 0.38, 0.76], "power": 1.15, "around_only": [[0, 0], 1020, 1220], "warm": "light", "fill": 40,
+                   "stars": [[118.146, -26.449, 40], [124.256, -35.81, 60], [129.836, -40.289, 80], [133.043, -42.268, 80], [132.79, -43.848, 50], [133.992, -48.039, 130], [107.955, -25.103, 230]]},
     "sh-2-27": {"field": 900, "black": 45, "tint": [2.6, 0.54, 0.78], "power": 1.6, "around_only": [[5, 5], 330, 420]},
     "spica-nebula": {"field": 1400, "pixels": 256, "median": 3, "black": 55, "tint": [2.0, 0.42, 0.72], "power": 1.8, "warm": "planck", "around_only": [[-10, 0], 430, 560],
                      "stars": [[201.298, -11.161, 40]]},

@@ -2,7 +2,7 @@ import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Shapes, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Shapes, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -322,8 +322,6 @@ icon('planet-earth-icon', Earth)
 icon('planet-earth-plus-icon', Plus)
 icon('planet-earth-minus-icon', Minus)
 icon('planet-stats-icon', Ellipsis)
-icon('planet-atmosphere-icon', Cloud)
-icon('planet-atmosphere-chevron', ChevronUp)
 icon('time-play-icon', Play)
 icon('time-now-icon', RotateCcw)
 icon('distance-time-reset-icon', RotateCcw)
@@ -3514,8 +3512,6 @@ function renderSelection(): void {
   else if (!element('magnitude-card').hidden) renderMagnitudeCard(star)
   const designations = objectDesignations(star).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
   element('designations-row').hidden = designations.length === 0
-  element('designations-empty-row').hidden = designations.length > 0
-  text('designations-empty', MISSING_VALUE)
   if (designations.length === 0 && !starComparison.other) element<HTMLDetailsElement>('designations-row').open = false
   element('object-designations').replaceChildren(...designations.map((name) => {
     const item = document.createElement('li')
@@ -4244,12 +4240,19 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     nebulaMap = loadedNebulaMap ?? (nextStars.some(({ nebula }) => nebula) ? await import('./nebula-map') : undefined)
   } catch (error) {
     if (request !== catalogRequest) return
+    console.error('Could not load the map data.', error)
     catalogError(error)
     renderCatalogRange(activeCatalogId)
-    sceneStatus(viewer ? null : 'The nearby-object catalog could not be loaded.')
+    sceneStatus(viewer ? null : '')
+    if (!viewer) {
+      element('scene-status').replaceChildren(createLoadError('the map data', () => {
+        void switchCatalog(id, true).then(openRoutedObject)
+      }, error))
+    }
     return
   }
   if (request !== catalogRequest) return
+  element('catalog-error').hidden = !catalogErrors.length
   const retainedView: ViewerViewState | undefined = viewer?.getViewState()
   const retained = catalogSelection(nextStars, selectedId, observerId)
   viewer?.dispose()
@@ -6562,8 +6565,10 @@ for (const name of ['views', 'motion', 'filter', 'objects', 'glossary', 'constel
     focusToolbarButton(panelToggleId(name))
   }, { signal: events.signal })
 }
-/** The welcome appears 10 seconds after the visitor's first input, and leaves for good after a minute unless they are reading it. */
-const WELCOME_DELAY_MS = 10_000
+/** The welcome appears 30 seconds after the page opens, and leaves for good after a minute unless they are reading it. */
+const WELCOME_DELAY_MS = 30_000
+/** How long the welcome waits when it cannot appear or leave yet. */
+const WELCOME_RETRY_MS = 10_000
 const WELCOME_SHOWN_MS = 60_000
 const welcomeTile = element('welcome-tile')
 let welcomeTimer = 0
@@ -6575,7 +6580,7 @@ function showWelcome(focus = false): void {
   welcomeTimer = window.setTimeout(leaveWelcome, WELCOME_SHOWN_MS)
 }
 function leaveWelcome(): void {
-  if (welcomeTile.matches(':hover, :focus-within')) welcomeTimer = window.setTimeout(leaveWelcome, WELCOME_DELAY_MS)
+  if (welcomeTile.matches(':hover, :focus-within')) welcomeTimer = window.setTimeout(leaveWelcome, WELCOME_RETRY_MS)
   else answerWelcome()
 }
 function answerWelcome(): void {
@@ -6604,12 +6609,13 @@ element('tutorial-toggle').addEventListener('click', () => showWelcome(true), { 
 element('welcome-no').addEventListener('click', answerWelcome, { signal: events.signal })
 element('welcome-yes').addEventListener('click', () => { void startTutorial() }, { signal: events.signal })
 if (storedLayout('welcome-answered') === null) {
-  const welcomeInputs = ['pointerdown', 'keydown', 'wheel'] as const
-  const awaitInput = () => {
-    for (const type of welcomeInputs) removeEventListener(type, awaitInput, true)
-    welcomeTimer = window.setTimeout(() => { if (welcomeTile.hidden && storedLayout('welcome-answered') === null) showWelcome() }, WELCOME_DELAY_MS)
+  const offerWelcome = () => {
+    if (!welcomeTile.hidden || storedLayout('welcome-answered') !== null) return
+    // The tile pointing at Filter comes first, as soon as the scene has loaded, and a background tab would miss the welcome.
+    if (document.hidden || sceneBusy || document.querySelector('.tutorial-tile')) welcomeTimer = window.setTimeout(offerWelcome, WELCOME_RETRY_MS)
+    else showWelcome()
   }
-  for (const type of welcomeInputs) addEventListener(type, awaitInput, { capture: true, passive: true, signal: events.signal })
+  welcomeTimer = window.setTimeout(offerWelcome, WELCOME_DELAY_MS)
 }
 initializeTips({
   tutorial: tutorialHost,

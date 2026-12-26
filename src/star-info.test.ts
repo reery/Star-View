@@ -122,7 +122,7 @@ describe('nebula articles', () => {
 
   it('resolve every local image with its dimensions and credit', () => {
     const illustrated = Object.keys(nebulaDefinitions.articles).filter((id) => 'image' in nebulaDefinitions.articles[id as keyof typeof nebulaDefinitions.articles])
-    expect(illustrated).toHaveLength(155)
+    expect(illustrated).toHaveLength(156)
     for (const id of illustrated) {
       const image = starInfoForId(id)?.image
       expect(image?.src, id).toContain(`${id}`)
@@ -201,12 +201,12 @@ describe('bright-star articles', () => {
 
   it('adds sourced articles without duplicating or replacing existing content', () => {
     const existingKeys = new Set([...Object.keys(definitions.articles), ...Object.keys(nearest100Definitions.articles)])
-    expect(Object.keys(constellationDefinitions.articles)).toHaveLength(786)
+    expect(Object.keys(constellationDefinitions.articles)).toHaveLength(787)
     for (const [id, definition] of Object.entries(constellationDefinitions.articles)) {
       expect(existingKeys.has(id), id).toBe(false)
       const article = starInfoForId(surviving(id))!
       expect(article.introduction.label, id).toBe(definition.name)
-      expect(article.introduction.source?.title, id).toMatch(/reviewed 2026-11-06$/)
+      expect(article.introduction.source?.title, id).toMatch(id === 'msc-10444-6000' ? /reviewed 2026-12-26$/ : /reviewed 2026-11-06$/)
       expect(article.introduction.source?.url, id).toMatch(/^https:\/\//)
       expect(article.sections.length, id).toBeGreaterThan(0)
       expect(new Set(article.sections.map(({ id }) => id)).size, id).toBe(article.sections.length)

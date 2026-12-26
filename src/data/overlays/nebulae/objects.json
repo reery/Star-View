@@ -167,6 +167,13 @@
         "position_source": "SIMBAD IC 4592",
         "angular_size_arcmin": [60, 40],
         "illuminating_stars": "nu Scorpii (B2 IV-V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "naked-eye-stars",
+            "id": "hd-145502a",
+            "name": "nu Scorpii"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.837942, 1.256931, 0.837942],
@@ -219,6 +226,18 @@
         "position_source": "SIMBAD IC 4601",
         "angular_size_arcmin": [20, 10],
         "illuminating_stars": "HD 147009 (B9.5 V) and HD 147103 (A0)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-147009",
+            "name": "HD 147009"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-147103",
+            "name": "HD 147103"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.189368, 0.378738, 0.189368],
@@ -271,6 +290,13 @@
         "position_source": "SIMBAD IC 4603",
         "angular_size_arcmin": [20, 5],
         "illuminating_stars": "HD 147889 (B2 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-147889",
+            "name": "HD 147889"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.099164, 0.396656, 0.099164],
@@ -618,6 +644,13 @@
         "position_source": "SIMBAD V2112 Oph (illuminating star)",
         "angular_size_arcmin": [12.4, 12.4],
         "illuminating_stars": "V2112 Ophiuchi (HD 156697, F0n)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "v2112-ophiuchi",
+            "name": "V2112 Ophiuchi"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.258371, 0.258371, 0.258371],
@@ -670,6 +703,13 @@
         "position_source": "SIMBAD HD 26514 (illuminating star)",
         "angular_size_arcmin": [8.6, 8.6],
         "illuminating_stars": "HD 26514 (G5)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-26514",
+            "name": "HD 26514"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.176253, 0.176253, 0.176253],
@@ -781,6 +821,13 @@
         "position_source": "SIMBAD RY Tau (illuminating star)",
         "angular_size_arcmin": [8.6, 8.6],
         "illuminating_stars": "RY Tauri (F8-G2e T Tauri star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ry-tauri",
+            "name": "RY Tauri"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.172888, 0.172888, 0.172888],
@@ -833,6 +880,13 @@
         "position_source": "SIMBAD T Tau (illuminating star)",
         "angular_size_arcmin": [12.4, 12.4],
         "illuminating_stars": "T Tauri (G5e young star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "t-tauri-n",
+            "name": "T Tauri"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.261761, 0.261761, 0.261761],
@@ -1062,6 +1116,13 @@
         "position_source": "SIMBAD Sh 2-216 (central star)",
         "angular_size_arcmin": [100, 100],
         "illuminating_stars": "Central white dwarf LS V +46 21 (DAO)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ls-v-p46-21",
+            "name": "Central white dwarf LS V +46 21"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [1.855416, 1.855416, 1.855416],
@@ -1182,6 +1243,11 @@
             "catalog": "naked-eye-stars",
             "id": "hip-26549",
             "name": "Sigma Orionis"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ngc-2024-irs-2b",
+            "name": "NGC 2024 IRS 2b"
           }
         ],
         "shape": {
@@ -1609,7 +1675,19 @@
         "distance_source": "Bias-corrected Gaia DR4 parallaxes of HD 38563 A and B (2.473 ± 0.011 and 2.457 ± 0.016 mas); Gaia Collaboration 2026, arXiv:2612.06191. VLBA parallaxes of NGC 2068 members give the same, 405 ± 16 pc (Dzib et al. 2026, A&A 708, A299)",
         "position_source": "SIMBAD M78",
         "angular_size_arcmin": [13.6, 13.6],
-        "illuminating_stars": "HD 38563 A and B (B-type)",
+        "illuminating_stars": "HD 38563 A and HD 38563 B (B-type)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-38563-a",
+            "name": "HD 38563 A"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-38563-b",
+            "name": "HD 38563 B"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.801503, 0.801503, 0.801503],
@@ -1661,7 +1739,14 @@
         "distance_source": "Dzib et al. (2026), A&A 708, A299; VLBA parallaxes of NGC 2068 members, adopted for neighbouring NGC 2071",
         "position_source": "SIMBAD NGC 2071",
         "angular_size_arcmin": [7, 5],
-        "illuminating_stars": "HD 290861 (F8)",
+        "illuminating_stars": "HD 290861 (B2–3)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-290861",
+            "name": "HD 290861"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.348486, 0.348486, 0.348486],
@@ -1688,9 +1773,9 @@
       "name": "NGC 2023",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -341.542915,
-      "y_pc": -172.939836,
-      "z_pc": -113.704265,
+      "x_pc": -344.236876,
+      "y_pc": -174.30392,
+      "z_pc": -114.601121,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -1708,15 +1793,22 @@
         "designations": ["NGC 2023", "LBN 954", "vdB 52"],
         "ra_deg": 85.407884,
         "dec_deg": -2.264511,
-        "distance_pc": 399.36,
-        "distance_error_pc": 4.32,
-        "distance_source": "Gaia EDR3 parallax of HD 37903 (2.504 ± 0.0271 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 402.51,
+        "distance_error_pc": 2.24,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 37903 (2.4844 ± 0.0138 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 2023",
         "angular_size_arcmin": [10, 8],
         "illuminating_stars": "HD 37903 (B1.5 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-37903",
+            "name": "HD 37903"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.519524, 0.519524, 0.519524],
+          "semi_axes_pc": [0.523622, 0.523622, 0.523622],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -1825,6 +1917,13 @@
         "position_source": "SIMBAD NGC 1333",
         "angular_size_arcmin": [8, 8],
         "illuminating_stars": "BD+30 549 (B8)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p30-549",
+            "name": "BD+30 549"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.334335, 0.334335, 0.334335],
@@ -1877,6 +1976,13 @@
         "position_source": "SIMBAD IC 348",
         "angular_size_arcmin": [10, 10],
         "illuminating_stars": "HD 281159 (B5 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-281159-a",
+            "name": "HD 281159"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.472374, 0.472374, 0.472374],
@@ -1988,6 +2094,13 @@
         "position_source": "SIMBAD NGC 7023",
         "angular_size_arcmin": [10, 8],
         "illuminating_stars": "HD 200775 (B2 Ve, Herbig Be star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-200775-a",
+            "name": "HD 200775"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.448548, 0.448548, 0.448548],
@@ -2014,9 +2127,9 @@
       "name": "Helix Nebula",
       "spectral_type": null,
       "constellation": "Aquarius",
-      "x_pc": 87.449079,
-      "y_pc": 63.91245,
-      "z_pc": -167.547299,
+      "x_pc": 87.50606,
+      "y_pc": 63.954095,
+      "z_pc": -167.656472,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2034,15 +2147,22 @@
         "designations": ["NGC 7293", "PN G036.1-57.1"],
         "ra_deg": 337.410606,
         "dec_deg": -20.837152,
-        "distance_pc": 199.51,
-        "distance_error_pc": 1.74,
-        "distance_source": "Gaia EDR3 parallax of the central star of NGC 7293 (5.0124 ± 0.0437 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 199.64,
+        "distance_error_pc": 0.55,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of NGC 7293 (5.0091 ± 0.0139 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 7293 (central star)",
         "angular_size_arcmin": [13.4, 13.4],
         "illuminating_stars": "Central white dwarf (DAO)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "helix-nebula-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "ring",
-          "semi_axes_pc": [0.203123, 0.388836, 0.388836],
+          "semi_axes_pc": [0.203255, 0.389089, 0.389089],
           "position_angle_deg": 71.945,
           "layer_offsets_pc": []
         },
@@ -2092,6 +2212,13 @@
         "position_source": "SIMBAD M27 (central star)",
         "angular_size_arcmin": [6.7, 6.7],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "dumbbell-nebula-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [0.371032, 0.371032, 0.371032],
@@ -2118,9 +2245,9 @@
       "name": "NGC 1360",
       "spectral_type": null,
       "constellation": "Fornax",
-      "x_pc": -178.027246,
-      "y_pc": -151.317307,
-      "z_pc": -320.803942,
+      "x_pc": -184.289398,
+      "y_pc": -156.63993,
+      "z_pc": -332.0883,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2138,15 +2265,22 @@
         "designations": ["NGC 1360", "PN G220.3-53.9"],
         "ra_deg": 53.311029,
         "dec_deg": -25.87166,
-        "distance_pc": 396.87,
-        "distance_error_pc": 10.27,
-        "distance_source": "Gaia EDR3 parallax of the central star of NGC 1360 (2.5197 ± 0.0652 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 410.83,
+        "distance_error_pc": 5.96,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of NGC 1360 (2.4341 ± 0.0353 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 1360 (central star)",
         "angular_size_arcmin": [6.4, 6.4],
         "illuminating_stars": "Central hot subdwarf (sdO)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ngc-1360-central-star-a",
+            "name": "Central hot subdwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.369423, 0.369423, 0.369423],
+          "semi_axes_pc": [0.382418, 0.382418, 0.382418],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2170,9 +2304,9 @@
       "name": "Medusa Nebula",
       "spectral_type": null,
       "constellation": "Gemini",
-      "x_pc": -519.518724,
-      "y_pc": -243.788223,
-      "z_pc": 145.651922,
+      "x_pc": -546.430473,
+      "y_pc": -256.416771,
+      "z_pc": 153.196882,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2190,15 +2324,22 @@
         "designations": ["Abell 21", "Sh 2-274", "PN G205.1+14.2"],
         "ra_deg": 112.26129,
         "dec_deg": 13.24683,
-        "distance_pc": 592.07,
-        "distance_error_pc": 24.12,
-        "distance_source": "Gaia EDR3 parallax of the central star of Abell 21 (1.689 ± 0.0688 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 622.74,
+        "distance_error_pc": 14.58,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of Abell 21 (1.6058 ± 0.0376 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD PN A66 21 (central star)",
         "angular_size_arcmin": [10.25, 10.25],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "medusa-nebula-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.88266, 0.88266, 0.88266],
+          "semi_axes_pc": [0.928383, 0.928383, 0.928383],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2222,9 +2363,9 @@
       "name": "Abell 31",
       "spectral_type": null,
       "constellation": "Cancer",
-      "x_pc": -359.838077,
-      "y_pc": -292.776524,
-      "z_pc": 281.949366,
+      "x_pc": -390.329459,
+      "y_pc": -317.585351,
+      "z_pc": 305.840739,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2242,15 +2383,22 @@
         "designations": ["Abell 31", "Sh 2-290", "PN G219.1+31.2"],
         "ra_deg": 133.55485,
         "dec_deg": 8.89804,
-        "distance_pc": 542.86,
-        "distance_error_pc": 16.21,
-        "distance_source": "Gaia EDR3 parallax of the central star of Abell 31 (1.8421 ± 0.055 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 588.86,
+        "distance_error_pc": 9.74,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of Abell 31 (1.6982 ± 0.0281 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD PN A66 31 (central star)",
         "angular_size_arcmin": [16.2, 16.2],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "abell-31-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [1.279086, 1.279086, 1.279086],
+          "semi_axes_pc": [1.387471, 1.387471, 1.387471],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2274,9 +2422,9 @@
       "name": "Abell 7",
       "spectral_type": null,
       "constellation": "Lepus",
-      "x_pc": -361.319485,
-      "y_pc": -258.39556,
-      "z_pc": -265.375428,
+      "x_pc": -358.735839,
+      "y_pc": -256.54788,
+      "z_pc": -263.477837,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2294,15 +2442,22 @@
         "designations": ["Abell 7", "PN G215.5-30.8"],
         "ra_deg": 75.781386,
         "dec_deg": -15.606311,
-        "distance_pc": 517.44,
-        "distance_error_pc": 12.16,
-        "distance_source": "Gaia EDR3 parallax of the central star of Abell 7 (1.9326 ± 0.0454 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 513.74,
+        "distance_error_pc": 5.78,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of Abell 7 (1.9465 ± 0.0219 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD PN A66 7 (central star)",
         "angular_size_arcmin": [12.733, 12.733],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "abell-7-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.958269, 0.958269, 0.958269],
+          "semi_axes_pc": [0.951417, 0.951417, 0.951417],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2326,9 +2481,9 @@
       "name": "Abell 36",
       "spectral_type": null,
       "constellation": "Virgo",
-      "x_pc": 234.487979,
-      "y_pc": -207.730084,
-      "z_pc": 277.152292,
+      "x_pc": 238.569248,
+      "y_pc": -211.345632,
+      "z_pc": 281.976135,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2346,15 +2501,22 @@
         "designations": ["Abell 36", "PN G318.4+41.4"],
         "ra_deg": 205.172273,
         "dec_deg": -19.882035,
-        "distance_pc": 418.27,
-        "distance_error_pc": 10.65,
-        "distance_source": "Gaia EDR3 parallax of the central star of Abell 36 (2.3908 ± 0.0609 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 425.55,
+        "distance_error_pc": 2.46,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of Abell 36 (2.3499 ± 0.0136 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD PN A66 36 (central star)",
         "angular_size_arcmin": [6.117, 6.117],
         "illuminating_stars": "Central hot subdwarf (sdO7)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "abell-36-central-star",
+            "name": "Central hot subdwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.372127, 0.372127, 0.372127],
+          "semi_axes_pc": [0.378604, 0.378604, 0.378604],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2378,9 +2540,9 @@
       "name": "PuWe 1",
       "spectral_type": null,
       "constellation": "Lynx",
-      "x_pc": -350.427422,
-      "y_pc": 135.065156,
-      "z_pc": 120.977762,
+      "x_pc": -384.132614,
+      "y_pc": 148.056141,
+      "z_pc": 132.613777,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2398,15 +2560,22 @@
         "designations": ["PuWe 1", "PN G158.9+17.8"],
         "ra_deg": 94.891429,
         "dec_deg": 55.612197,
-        "distance_pc": 394.56,
-        "distance_error_pc": 9.18,
-        "distance_source": "Gaia EDR3 parallax of the central star of PuWe 1 (2.5345 ± 0.059 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 432.51,
+        "distance_error_pc": 5.2,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of PuWe 1 (2.3121 ± 0.0278 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD PN PuWe 1 (central star)",
         "angular_size_arcmin": [20.667, 20.667],
         "illuminating_stars": "Central white dwarf (DAO)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "puwe-1-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [1.186009, 1.186009, 1.186009],
+          "semi_axes_pc": [1.300083, 1.300083, 1.300083],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2456,6 +2625,13 @@
         "position_source": "SIMBAD HD 627 (illuminating star)",
         "angular_size_arcmin": [8.6, 8.6],
         "illuminating_stars": "HD 627 (B7 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-627",
+            "name": "HD 627"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.502542, 0.502542, 0.502542],
@@ -2482,9 +2658,9 @@
       "name": "vdB 4",
       "spectral_type": null,
       "constellation": "Cassiopeia",
-      "x_pc": -295.444367,
-      "y_pc": 473.277769,
-      "z_pc": -9.207546,
+      "x_pc": -289.18603,
+      "y_pc": 463.252423,
+      "z_pc": -9.012505,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2502,15 +2678,22 @@
         "designations": ["vdB 4"],
         "ra_deg": 10.826069,
         "dec_deg": 61.91115,
-        "distance_pc": 558.0,
-        "distance_error_pc": 4.27,
-        "distance_source": "Gaia EDR3 parallax of BD+61 154 (1.7921 ± 0.0137 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 546.18,
+        "distance_error_pc": 2.27,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of BD+61 154 (1.8309 ± 0.0076 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD BD+61 154 (illuminating star)",
         "angular_size_arcmin": [8.4, 8.4],
         "illuminating_stars": "BD+61 154 (B8e, young emission-line star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p61-154",
+            "name": "BD+61 154"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.681726, 0.681726, 0.681726],
+          "semi_axes_pc": [0.667285, 0.667285, 0.667285],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2593,9 +2776,9 @@
       "name": "vdB 16",
       "spectral_type": null,
       "constellation": "Aries",
-      "x_pc": -251.854253,
-      "y_pc": 95.828409,
-      "z_pc": -107.875941,
+      "x_pc": -248.843386,
+      "y_pc": 94.682799,
+      "z_pc": -106.586306,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2613,15 +2796,22 @@
         "designations": ["vdB 16", "GN 03.25.3"],
         "ra_deg": 52.087079,
         "dec_deg": 29.799246,
-        "distance_pc": 290.26,
-        "distance_error_pc": 1.92,
-        "distance_source": "Gaia EDR3 parallax of BD+29 565 (3.4452 ± 0.0228 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 286.79,
+        "distance_error_pc": 0.76,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of BD+29 565 (3.4869 ± 0.0092 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD BD+29 565 (illuminating star)",
         "angular_size_arcmin": [9.0, 9.0],
         "illuminating_stars": "BD+29 565 (F0 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p29-565",
+            "name": "BD+29 565"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.37995, 0.37995, 0.37995],
+          "semi_axes_pc": [0.375407, 0.375407, 0.375407],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2645,9 +2835,9 @@
       "name": "vdB 18",
       "spectral_type": null,
       "constellation": "Perseus",
-      "x_pc": -275.550276,
-      "y_pc": 127.663704,
-      "z_pc": -78.023244,
+      "x_pc": -270.839864,
+      "y_pc": 125.481349,
+      "z_pc": -76.689471,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2665,15 +2855,22 @@
         "designations": ["vdB 18", "LBN 155.19-14.40", "GN 03.31.9"],
         "ra_deg": 53.799475,
         "dec_deg": 38.015168,
-        "distance_pc": 313.55,
-        "distance_error_pc": 3.21,
-        "distance_source": "Gaia EDR3 parallax of V496 Per (3.1893 ± 0.0327 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 308.19,
+        "distance_error_pc": 1.45,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of V496 Per (3.2447 ± 0.0153 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD V496 Per (illuminating star)",
         "angular_size_arcmin": [14.2, 14.2],
         "illuminating_stars": "V496 Persei (B8 Vp)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "v496-persei",
+            "name": "V496 Persei"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.647578, 0.647578, 0.647578],
+          "semi_axes_pc": [0.636508, 0.636508, 0.636508],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2723,6 +2920,13 @@
         "position_source": "SIMBAD XY Per (illuminating star)",
         "angular_size_arcmin": [9.0, 9.0],
         "illuminating_stars": "XY Persei (A2 II + B6 young binary)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "xy-persei-a",
+            "name": "XY Persei"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.556141, 0.556141, 0.556141],
@@ -2749,9 +2953,9 @@
       "name": "vdB 29",
       "spectral_type": null,
       "constellation": "Taurus",
-      "x_pc": -153.585372,
-      "y_pc": 21.295476,
-      "z_pc": -26.541897,
+      "x_pc": -153.360818,
+      "y_pc": 21.26434,
+      "z_pc": -26.50309,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2769,15 +2973,22 @@
         "designations": ["vdB 29", "GN 04.45.2", "DG 46"],
         "ra_deg": 72.094764,
         "dec_deg": 29.773005,
-        "distance_pc": 157.31,
-        "distance_error_pc": 0.73,
-        "distance_source": "Gaia EDR3 parallax of HD 30378 (6.3569 ± 0.0296 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 157.08,
+        "distance_error_pc": 0.3,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 30378 (6.3662 ± 0.0122 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD HD 30378 (illuminating star)",
         "angular_size_arcmin": [13.6, 13.6],
         "illuminating_stars": "HD 30378 (B9.5)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-30378",
+            "name": "HD 30378"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.311166, 0.311166, 0.311166],
+          "semi_axes_pc": [0.310711, 0.310711, 0.310711],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2801,9 +3012,9 @@
       "name": "vdB 31",
       "spectral_type": null,
       "constellation": "Auriga",
-      "x_pc": -153.108178,
-      "y_pc": 20.159626,
-      "z_pc": -21.650838,
+      "x_pc": -155.00313,
+      "y_pc": 20.409133,
+      "z_pc": -21.918801,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2821,15 +3032,22 @@
         "designations": ["vdB 31", "GN 04.52.5.02"],
         "ra_deg": 73.941025,
         "dec_deg": 30.551192,
-        "distance_pc": 155.94,
-        "distance_error_pc": 0.9,
-        "distance_source": "Gaia EDR3 parallax of AB Aur (6.4127 ± 0.0372 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 157.87,
+        "distance_error_pc": 0.38,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of AB Aur (6.3343 ± 0.0154 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD AB Aur (illuminating star)",
         "angular_size_arcmin": [9.0, 9.0],
         "illuminating_stars": "AB Aurigae (A0 Ve, Herbig Ae star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ab-aurigae",
+            "name": "AB Aurigae"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.204125, 0.204125, 0.204125],
+          "semi_axes_pc": [0.206651, 0.206651, 0.206651],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2853,9 +3071,9 @@
       "name": "vdB 37",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -346.397032,
-      "y_pc": -59.583921,
-      "z_pc": -85.821494,
+      "x_pc": -341.696196,
+      "y_pc": -58.775328,
+      "z_pc": -84.65684,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2873,15 +3091,22 @@
         "designations": ["vdB 37", "LBN 851"],
         "ra_deg": 79.517009,
         "dec_deg": 13.417739,
-        "distance_pc": 361.81,
-        "distance_error_pc": 7.63,
-        "distance_source": "Gaia EDR3 parallax of V1057 Ori (2.7639 ± 0.0583 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 356.9,
+        "distance_error_pc": 1.86,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of V1057 Ori (2.8019 ± 0.0146 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD V1057 Ori (illuminating star)",
         "angular_size_arcmin": [15.4, 15.4],
         "illuminating_stars": "HD 34454 (V1057 Ori, M2 II-III)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-34454",
+            "name": "HD 34454"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.810398, 0.810398, 0.810398],
+          "semi_axes_pc": [0.7994, 0.7994, 0.7994],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -2964,9 +3189,9 @@
       "name": "vdB 42",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -336.988737,
-      "y_pc": -185.521865,
-      "z_pc": -143.11262,
+      "x_pc": -332.193848,
+      "y_pc": -182.882143,
+      "z_pc": -141.076323,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -2984,15 +3209,22 @@
         "designations": ["vdB 42", "GN 05.28.9"],
         "ra_deg": 82.826692,
         "dec_deg": -5.703763,
-        "distance_pc": 410.44,
-        "distance_error_pc": 2.49,
-        "distance_source": "Gaia EDR3 parallax of HD 36412 (2.4364 ± 0.0148 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 404.6,
+        "distance_error_pc": 2.08,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 36412 (2.4716 ± 0.0127 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD HD 36412 (illuminating star)",
         "angular_size_arcmin": [5.6, 5.6],
         "illuminating_stars": "HD 36412 (A7, metallic-line star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-36412-a",
+            "name": "HD 36412"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.334298, 0.334298, 0.334298],
+          "semi_axes_pc": [0.329542, 0.329542, 0.329542],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3016,9 +3248,9 @@
       "name": "IC 420",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -344.470971,
-      "y_pc": -181.79895,
-      "z_pc": -139.177571,
+      "x_pc": -336.700761,
+      "y_pc": -177.698123,
+      "z_pc": -136.038152,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3036,15 +3268,22 @@
         "designations": ["IC 420", "vdB 44", "LBN 207.80-19.58", "GN 05.29.8"],
         "ra_deg": 83.058333,
         "dec_deg": -4.52,
-        "distance_pc": 413.62,
-        "distance_error_pc": 4.53,
-        "distance_source": "Gaia EDR3 parallax of HD 36540 (2.4177 ± 0.0265 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 404.29,
+        "distance_error_pc": 3.45,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 36540 (2.4735 ± 0.0211 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD IC 420",
         "angular_size_arcmin": [8.6, 8.6],
         "illuminating_stars": "HD 36540 (B7 IVp)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-36540",
+            "name": "HD 36540"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.517364, 0.517364, 0.517364],
+          "semi_axes_pc": [0.505694, 0.505694, 0.505694],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3127,9 +3366,9 @@
       "name": "vdB 50",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -354.837848,
-      "y_pc": -172.640979,
-      "z_pc": -116.729063,
+      "x_pc": -352.03543,
+      "y_pc": -171.277505,
+      "z_pc": -115.807167,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3147,15 +3386,22 @@
         "designations": ["vdB 50", "GN 05.37.7.01"],
         "ra_deg": 85.056415,
         "dec_deg": -1.462569,
-        "distance_pc": 411.51,
-        "distance_error_pc": 7.21,
-        "distance_source": "Gaia EDR3 parallax of HD 37674 (2.4301 ± 0.0426 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 408.26,
+        "distance_error_pc": 2.35,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 37674 (2.4494 ± 0.0141 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD HD 37674 (illuminating star)",
         "angular_size_arcmin": [6.2, 6.2],
         "illuminating_stars": "HD 37674 (B5 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-37674",
+            "name": "HD 37674"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.371081, 0.371081, 0.371081],
+          "semi_axes_pc": [0.36815, 0.36815, 0.36815],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3179,9 +3425,9 @@
       "name": "IC 432",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -338.509189,
-      "y_pc": -165.650768,
-      "z_pc": -110.490745,
+      "x_pc": -346.275257,
+      "y_pc": -169.451123,
+      "z_pc": -113.025621,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3199,15 +3445,22 @@
         "designations": ["IC 432", "vdB 51"],
         "ra_deg": 85.2375,
         "dec_deg": -1.508333,
-        "distance_pc": 392.73,
-        "distance_error_pc": 8.08,
-        "distance_source": "Gaia EDR3 parallax of V901 Ori (2.5463 ± 0.0524 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 401.74,
+        "distance_error_pc": 1.97,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of V901 Ori (2.4892 ± 0.0122 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD IC 432",
         "angular_size_arcmin": [10.2, 10.2],
         "illuminating_stars": "V901 Orionis (B2 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "v901-orionis",
+            "name": "V901 Orionis"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.582627, 0.582627, 0.582627],
+          "semi_axes_pc": [0.595994, 0.595994, 0.595994],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3231,9 +3484,9 @@
       "name": "IC 435",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -322.310543,
-      "y_pc": -164.693094,
-      "z_pc": -105.563816,
+      "x_pc": -348.38399,
+      "y_pc": -178.016011,
+      "z_pc": -114.103446,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3251,15 +3504,22 @@
         "designations": ["IC 435", "vdB 57"],
         "ra_deg": 85.752083,
         "dec_deg": -2.3125,
-        "distance_pc": 377.03,
-        "distance_error_pc": 5.36,
-        "distance_source": "Gaia EDR3 parallax of HD 38087 (2.6523 ± 0.0377 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 407.53,
+        "distance_error_pc": 2.77,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 38087 (2.4538 ± 0.0167 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD IC 435",
         "angular_size_arcmin": [5.2, 5.2],
         "illuminating_stars": "HD 38087 (B3)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-38087",
+            "name": "HD 38087"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.285151, 0.285151, 0.285151],
+          "semi_axes_pc": [0.308219, 0.308219, 0.308219],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3460,9 +3720,9 @@
       "name": "vdB 141",
       "spectral_type": null,
       "constellation": "Cepheus",
-      "x_pc": -86.314626,
-      "y_pc": 320.701778,
-      "z_pc": 77.996651,
+      "x_pc": -85.163427,
+      "y_pc": 316.424501,
+      "z_pc": 76.956391,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3480,15 +3740,22 @@
         "designations": ["vdB 141", "GN 21.15.8"],
         "ra_deg": 319.109703,
         "dec_deg": 68.260155,
-        "distance_pc": 341.15,
-        "distance_error_pc": 1.37,
-        "distance_source": "Gaia EDR3 parallax of BD+67 1300 (2.9313 ± 0.0118 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 336.6,
+        "distance_error_pc": 0.7,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of BD+67 1300 (2.9709 ± 0.0062 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD BD+67 1300 (illuminating star)",
         "angular_size_arcmin": [8.4, 8.4],
         "illuminating_stars": "BD+67 1300 (G8)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p67-1300",
+            "name": "BD+67 1300"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.416794, 0.416794, 0.416794],
+          "semi_axes_pc": [0.411235, 0.411235, 0.411235],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3512,9 +3779,9 @@
       "name": "vdB 149",
       "spectral_type": null,
       "constellation": "Cepheus",
-      "x_pc": -122.952336,
-      "y_pc": 311.03533,
-      "z_pc": 81.5341,
+      "x_pc": -121.598699,
+      "y_pc": 307.611005,
+      "z_pc": 80.636455,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3532,15 +3799,22 @@
         "designations": ["vdB 149"],
         "ra_deg": 332.285365,
         "dec_deg": 72.884721,
-        "distance_pc": 344.25,
-        "distance_error_pc": 1.62,
-        "distance_source": "Gaia EDR3 parallax of BD+72 1018 (2.9049 ± 0.0137 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 340.46,
+        "distance_error_pc": 0.72,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of BD+72 1018 (2.9372 ± 0.0062 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD BD+72 1018 (illuminating star)",
         "angular_size_arcmin": [5.2, 5.2],
         "illuminating_stars": "BD+72 1018 (B8 V, young star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p72-1018",
+            "name": "BD+72 1018"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.26036, 0.26036, 0.26036],
+          "semi_axes_pc": [0.257493, 0.257493, 0.257493],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3564,9 +3838,9 @@
       "name": "vdB 150",
       "spectral_type": null,
       "constellation": "Cepheus",
-      "x_pc": -122.997534,
-      "y_pc": 305.795336,
-      "z_pc": 82.694932,
+      "x_pc": -123.178508,
+      "y_pc": 306.245273,
+      "z_pc": 82.816607,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3584,15 +3858,22 @@
         "designations": ["vdB 150", "GN 22.08.8"],
         "ra_deg": 332.417195,
         "dec_deg": 73.390896,
-        "distance_pc": 339.82,
-        "distance_error_pc": 2.14,
-        "distance_source": "Gaia EDR3 parallax of HD 210806 (2.9427 ± 0.0185 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 340.32,
+        "distance_error_pc": 0.89,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 210806 (2.9384 ± 0.0077 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD HD 210806 (illuminating star)",
         "angular_size_arcmin": [11.4, 11.4],
         "illuminating_stars": "HD 210806 (B8 IV, young star)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-210806",
+            "name": "HD 210806"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.563443, 0.563443, 0.563443],
+          "semi_axes_pc": [0.564272, 0.564272, 0.564272],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3616,9 +3897,9 @@
       "name": "vdB 152",
       "spectral_type": null,
       "constellation": "Cepheus",
-      "x_pc": -125.78185,
-      "y_pc": 340.650536,
-      "z_pc": 73.022586,
+      "x_pc": -126.192747,
+      "y_pc": 341.763353,
+      "z_pc": 73.261132,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3636,15 +3917,22 @@
         "designations": ["vdB 152", "Ced 201", "GN 22.12.2"],
         "ra_deg": 333.352202,
         "dec_deg": 70.251412,
-        "distance_pc": 370.4,
-        "distance_error_pc": 1.91,
-        "distance_source": "Gaia EDR3 parallax of BD+69 1231 (2.6998 ± 0.0139 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 371.61,
+        "distance_error_pc": 0.91,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of BD+69 1231 (2.691 ± 0.0066 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD BD+69 1231 (illuminating star)",
         "angular_size_arcmin": [13.6, 13.6],
         "illuminating_stars": "BD+69 1231 (B9.5 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p69-1231",
+            "name": "BD+69 1231"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.732667, 0.732667, 0.732667],
+          "semi_axes_pc": [0.73506, 0.73506, 0.73506],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3668,9 +3956,9 @@
       "name": "Sh 2-68",
       "spectral_type": null,
       "constellation": "Serpens",
-      "x_pc": 349.5379,
-      "y_pc": 207.320951,
-      "z_pc": 44.716916,
+      "x_pc": 350.709153,
+      "y_pc": 208.015654,
+      "z_pc": 44.866756,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3688,15 +3976,22 @@
         "designations": ["Sh 2-68"],
         "ra_deg": 276.243456,
         "dec_deg": 0.860006,
-        "distance_pc": 408.85,
-        "distance_error_pc": 9.91,
-        "distance_source": "Gaia EDR3 parallax of the central star of Sh 2-68 (2.4459 ± 0.0593 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 410.22,
+        "distance_error_pc": 6.85,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of Sh 2-68 (2.4377 ± 0.0407 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD Sh 2-68 (central star)",
         "angular_size_arcmin": [8, 8],
         "illuminating_stars": "Central white dwarf (DAO)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "sh-2-68-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.475719, 0.475719, 0.475719],
+          "semi_axes_pc": [0.477313, 0.477313, 0.477313],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3720,9 +4015,9 @@
       "name": "PFP 1",
       "spectral_type": null,
       "constellation": "Monoceros",
-      "x_pc": -395.251162,
-      "y_pc": -357.502942,
-      "z_pc": 36.429673,
+      "x_pc": -406.897306,
+      "y_pc": -368.036828,
+      "z_pc": 37.50308,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3740,15 +4035,22 @@
         "designations": ["PFP 1"],
         "ra_deg": 110.573738,
         "dec_deg": -6.362773,
-        "distance_pc": 534.19,
-        "distance_error_pc": 21.12,
-        "distance_source": "Gaia EDR3 parallax of the central star of PFP 1 (1.872 ± 0.074 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 549.93,
+        "distance_error_pc": 10.4,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of PFP 1 (1.8184 ± 0.0344 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD PFP 1 (central star)",
         "angular_size_arcmin": [19.17, 18.33],
         "illuminating_stars": "Central hot white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "pfp-1-central-star",
+            "name": "Central hot white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [1.456415, 1.456415, 1.456415],
+          "semi_axes_pc": [1.499329, 1.499329, 1.499329],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3772,9 +4074,9 @@
       "name": "vdB 138",
       "spectral_type": null,
       "constellation": "Cygnus",
-      "x_pc": 17.454301,
-      "y_pc": 601.099607,
-      "z_pc": 18.903231,
+      "x_pc": 18.834341,
+      "y_pc": 648.62609,
+      "z_pc": 20.397832,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3786,21 +4088,28 @@
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000,
-      "notes": "Faint blue reflection nebula around HD 199714 in Cygnus. The star's parallax is uncertain, so this distance is approximate.",
+      "notes": "Faint blue reflection nebula around HD 199714 in Cygnus.",
       "raw_astrometry": null,
       "nebula": {
         "designations": ["vdB 138"],
         "ra_deg": 314.319098,
         "dec_deg": 48.295768,
-        "distance_pc": 601.65,
-        "distance_error_pc": 74.24,
-        "distance_source": "Gaia EDR3 parallax of HD 199714 (1.6621 ± 0.2051 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 649.22,
+        "distance_error_pc": 5.61,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 199714 (1.5403 ± 0.0133 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD HD 199714 (illuminating star)",
         "angular_size_arcmin": [7.4, 7.4],
         "illuminating_stars": "HD 199714 (B8 Ib)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-199714",
+            "name": "HD 199714"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.647548, 0.647548, 0.647548],
+          "semi_axes_pc": [0.698747, 0.698747, 0.698747],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3883,9 +4192,9 @@
       "name": "Ced 184",
       "spectral_type": null,
       "constellation": "Cepheus",
-      "x_pc": -27.545469,
-      "y_pc": 372.698352,
-      "z_pc": 52.826041,
+      "x_pc": -24.349602,
+      "y_pc": 329.457325,
+      "z_pc": 46.697083,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -3903,15 +4212,22 @@
         "designations": ["Ced 184", "LBN 422", "DG 164"],
         "ra_deg": 312.576043,
         "dec_deg": 56.798441,
-        "distance_pc": 377.43,
-        "distance_error_pc": 9.47,
-        "distance_source": "Gaia EDR3 parallax of HD 198793 (2.6495 ± 0.0665 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 333.64,
+        "distance_error_pc": 1.42,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 198793 (2.9972 ± 0.0128 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD HD 198793 (illuminating star); the SIMBAD nebula position is rounded to 0.1 degree",
         "angular_size_arcmin": [15, 13],
         "illuminating_stars": "HD 198793 (B8)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-198793",
+            "name": "HD 198793"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.766568, 0.766568, 0.766568],
+          "semi_axes_pc": [0.677629, 0.677629, 0.677629],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -3994,9 +4310,9 @@
       "name": "IC 426",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -365.99171,
-      "y_pc": -165.95085,
-      "z_pc": -120.933451,
+      "x_pc": -351.889613,
+      "y_pc": -159.556566,
+      "z_pc": -116.273741,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4014,15 +4330,22 @@
         "designations": ["IC 426", "Ced 55j", "LBN 921", "DG 61"],
         "ra_deg": 84.116667,
         "dec_deg": -0.276667,
-        "distance_pc": 419.66,
-        "distance_error_pc": 8.54,
-        "distance_source": "Gaia EDR3 parallax of HD 37140 (2.3829 ± 0.0485 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 403.49,
+        "distance_error_pc": 6.37,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 37140 (2.4784 ± 0.0391 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD IC 426",
         "angular_size_arcmin": [10, 3],
         "illuminating_stars": "HD 37140 (B8 II)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-37140",
+            "name": "HD 37140"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.334314, 0.334314, 0.334314],
+          "semi_axes_pc": [0.321432, 0.321432, 0.321432],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4105,9 +4428,9 @@
       "name": "NGC 6726/6727",
       "spectral_type": null,
       "constellation": "Corona Australis",
-      "x_pc": 147.738413,
-      "y_pc": -0.069015,
-      "z_pc": -47.380156,
+      "x_pc": 145.491151,
+      "y_pc": -0.067965,
+      "z_pc": -46.659453,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4125,15 +4448,27 @@
         "designations": ["NGC 6726", "NGC 6727", "Ced 165b"],
         "ra_deg": 285.408333,
         "dec_deg": -36.891667,
-        "distance_pc": 155.15,
-        "distance_error_pc": 0.72,
-        "distance_source": "Gaia EDR3 parallax of HD 176386 (6.4455 ± 0.0301 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 152.79,
+        "distance_error_pc": 0.32,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 176386 (6.5448 ± 0.0135 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 6726",
         "angular_size_arcmin": [8, 8],
-        "illuminating_stars": "HD 176386 (B9 V) and TY CrA (B9e)",
+        "illuminating_stars": "HD 176386 (B9 V) and TY Coronae Australis (B9e)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-176386-a",
+            "name": "HD 176386"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ty-coronae-australis-a",
+            "name": "TY Coronae Australis"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.180525, 0.180525, 0.180525],
+          "semi_axes_pc": [0.177779, 0.177779, 0.177779],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4275,9 +4610,9 @@
       "name": "vdBH 7",
       "spectral_type": null,
       "constellation": "Puppis",
-      "x_pc": -143.042256,
-      "y_pc": -560.420476,
-      "z_pc": -22.881181,
+      "x_pc": -145.320691,
+      "y_pc": -569.347083,
+      "z_pc": -23.245642,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4295,15 +4630,22 @@
         "designations": ["vdBH 7"],
         "ra_deg": 123.342881,
         "dec_deg": -38.438351,
-        "distance_pc": 578.84,
-        "distance_error_pc": 11.99,
-        "distance_source": "Gaia EDR3 parallax of HD 68982 (1.7276 ± 0.0358 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 588.06,
+        "distance_error_pc": 4.15,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of HD 68982 (1.7005 ± 0.012 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD HD 68982 (illuminating star)",
         "angular_size_arcmin": [7.2, 7.2],
         "illuminating_stars": "HD 68982 (B3 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-68982",
+            "name": "HD 68982"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [0.60616, 0.60616, 0.60616],
+          "semi_axes_pc": [0.615815, 0.615815, 0.615815],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4353,6 +4695,13 @@
         "position_source": "SIMBAD Sh 2-64",
         "angular_size_arcmin": [25, 25],
         "illuminating_stars": "Massive young stars of the embedded W40 cluster, chiefly IRS 1A South",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "w40-irs-1a-south",
+            "name": "IRS 1A South"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [1.825332, 1.825332, 1.825332],
@@ -4468,6 +4817,13 @@
         "position_source": "SIMBAD Sh 2-174",
         "angular_size_arcmin": [10, 10],
         "illuminating_stars": "GD 561 (hot white dwarf, DAO)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "gd-561",
+            "name": "GD 561"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.42125, 0.42125, 0.42125],
@@ -4494,9 +4850,9 @@
       "name": "IsWe 1",
       "spectral_type": null,
       "constellation": "Perseus",
-      "x_pc": -366.749609,
-      "y_pc": 214.184844,
-      "z_pc": -25.214843,
+      "x_pc": -359.66391,
+      "y_pc": 210.046736,
+      "z_pc": -24.727685,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4514,15 +4870,22 @@
         "designations": ["IsWe 1", "PN IsWe 1"],
         "ra_deg": 57.274606,
         "dec_deg": 50.004138,
-        "distance_pc": 425.46,
-        "distance_error_pc": 10.32,
-        "distance_source": "Gaia EDR3 parallax of the central star of IsWe 1 (2.3504 ± 0.057 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 417.24,
+        "distance_error_pc": 6.77,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of IsWe 1 (2.3967 ± 0.0389 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD IsWe 1 (central star)",
         "angular_size_arcmin": [12.5, 12.5],
         "illuminating_stars": "Central hot white dwarf (DOZ)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "iswe-1-central-star",
+            "name": "Central hot white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.773509, 0.773509, 0.773509],
+          "semi_axes_pc": [0.758565, 0.758565, 0.758565],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4546,9 +4909,9 @@
       "name": "LoTr 5",
       "spectral_type": null,
       "constellation": "Coma Berenices",
-      "x_pc": 11.502057,
-      "y_pc": -4.209972,
-      "z_pc": 454.77509,
+      "x_pc": 11.286902,
+      "y_pc": -4.131221,
+      "z_pc": 446.268175,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4566,15 +4929,22 @@
         "designations": ["LoTr 5", "PN LoTr 5"],
         "ra_deg": 193.890613,
         "dec_deg": 25.891822,
-        "distance_pc": 454.94,
-        "distance_error_pc": 9.75,
-        "distance_source": "Gaia EDR3 parallax of the central star of LoTr 5 (2.1981 ± 0.0471 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 446.43,
+        "distance_error_pc": 3.05,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of LoTr 5 (2.24 ± 0.0153 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD LoTr 5 (central star)",
         "angular_size_arcmin": [8.75, 8.75],
         "illuminating_stars": "IN Comae Berenices (G5 III giant + hot subdwarf)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "in-comae-berenices-a",
+            "name": "IN Comae Berenices"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.578973, 0.578973, 0.578973],
+          "semi_axes_pc": [0.568143, 0.568143, 0.568143],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4598,9 +4968,9 @@
       "name": "MWP 1",
       "spectral_type": null,
       "constellation": "Cygnus",
-      "x_pc": 82.782056,
-      "y_pc": 487.137974,
-      "z_pc": -90.771347,
+      "x_pc": 81.584131,
+      "y_pc": 480.088684,
+      "z_pc": -89.457811,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4618,15 +4988,22 @@
         "designations": ["MWP 1"],
         "ra_deg": 319.284507,
         "dec_deg": 34.207616,
-        "distance_pc": 502.39,
-        "distance_error_pc": 8.91,
-        "distance_source": "Gaia EDR3 parallax of the central star of MWP 1 (1.9905 ± 0.0353 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 495.12,
+        "distance_error_pc": 2.75,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of MWP 1 (2.0197 ± 0.0112 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD MWP 1 (central star)",
         "angular_size_arcmin": [14, 14],
         "illuminating_stars": "Central PG 1159 star",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "mwp-1-central-star",
+            "name": "Central PG 1159 star"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [1.022977, 1.022977, 1.022977],
+          "semi_axes_pc": [1.008173, 1.008173, 1.008173],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4650,9 +5027,9 @@
       "name": "TK 1",
       "spectral_type": null,
       "constellation": "Cancer",
-      "x_pc": -452.701772,
-      "y_pc": -91.31941,
-      "z_pc": 300.867518,
+      "x_pc": -437.811022,
+      "y_pc": -88.315635,
+      "z_pc": 290.971063,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4670,15 +5047,22 @@
         "designations": ["TK 1", "Ton 320"],
         "ra_deg": 126.773051,
         "dec_deg": 31.502309,
-        "distance_pc": 551.18,
-        "distance_error_pc": 17.71,
-        "distance_source": "Gaia EDR3 parallax of Ton 320 (1.8143 ± 0.0583 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 533.05,
+        "distance_error_pc": 8.1,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of Ton 320 (1.876 ± 0.0285 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD TK 1 (central star)",
         "angular_size_arcmin": [39.33, 39.33],
         "illuminating_stars": "Ton 320 (hot white dwarf, DAO)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ton-320",
+            "name": "Ton 320"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [3.152959, 3.152959, 3.152959],
+          "semi_axes_pc": [3.049248, 3.049248, 3.049248],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -4702,9 +5086,9 @@
       "name": "WeDe 1",
       "spectral_type": null,
       "constellation": "Orion",
-      "x_pc": -549.835076,
-      "y_pc": -172.364252,
-      "z_pc": -65.059728,
+      "x_pc": -525.400279,
+      "y_pc": -164.704345,
+      "z_pc": -62.168459,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -4722,15 +5106,22 @@
         "designations": ["WeDe 1", "PN G197.4-06.4"],
         "ra_deg": 89.853612,
         "dec_deg": 10.694559,
-        "distance_pc": 579.88,
-        "distance_error_pc": 33.83,
-        "distance_source": "Gaia EDR3 parallax of the central star of WeDe 1 (1.7245 ± 0.1006 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 554.11,
+        "distance_error_pc": 19.5,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of WeDe 1 (1.8047 ± 0.0635 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD PN G197.4-06.4 (central star)",
         "angular_size_arcmin": [17, 17],
         "illuminating_stars": "Central hot white dwarf (DA)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "wede-1-central-star",
+            "name": "Central hot white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [1.433785, 1.433785, 1.433785],
+          "semi_axes_pc": [1.370067, 1.370067, 1.370067],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -5054,7 +5445,10 @@
         "remnant": {
           "age_yr": [1841, 1841],
           "age_source": "SN 185, recorded by Chinese astronomers on 7 December 185 (Book of Later Han); the identification with RCW 86 is probable but not certain",
-          "neutron_star": null,
+          "neutron_star": {
+            "id": "gv2003-n",
+            "name": "[GV2003] N"
+          },
           "hot_gas_kev": null,
           "hot_gas_source": null,
           "drawn_as": "Simulated shock sheets in false color"
@@ -5526,7 +5920,34 @@
         "distance_source": "Center of the bubble in 3D dust maps, at (−312, −130, −105) pc from the Sun; Foley et al. 2023, ApJ 947, 66",
         "position_source": "SIMBAD Sh 2-276",
         "angular_size_arcmin": [1200, 1200],
-        "illuminating_stars": "The O and B stars of the Orion OB1 association",
+        "illuminating_stars": "The O and B stars of the Orion OB1 association, such as Alnitak, Alnilam, Mintaka, Hatysa and Saiph",
+        "illuminating_star_links": [
+          {
+            "catalog": "western-constellation-stars",
+            "id": "hip-26727",
+            "name": "Alnitak"
+          },
+          {
+            "catalog": "western-constellation-stars",
+            "id": "hip-26311",
+            "name": "Alnilam"
+          },
+          {
+            "catalog": "western-constellation-stars",
+            "id": "hip-25930",
+            "name": "Mintaka"
+          },
+          {
+            "catalog": "naked-eye-stars",
+            "id": "hip-26241",
+            "name": "Hatysa"
+          },
+          {
+            "catalog": "western-constellation-stars",
+            "id": "hip-27366",
+            "name": "Saiph"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [73.09512, 73.09512, 73.09512],
@@ -5582,12 +6003,32 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-018 group (NGC 6530 and NGC 6523), 1234 ± 16 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD M 8",
         "angular_size_arcmin": [90, 90],
-        "illuminating_stars": "9 Sagittarii (O3.5 V + O5 V binary), Herschel 36 and the O stars of NGC 6530",
+        "illuminating_stars": "9 Sagittarii (O3.5 V + O5 V binary), Herschel 36 and the O stars of NGC 6530. Others in its cluster: HD 165052, HD 164816 and HD 165246",
         "illuminating_star_links": [
           {
             "catalog": "naked-eye-stars",
             "id": "hip-88469",
             "name": "9 Sagittarii"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "herschel-36-aa",
+            "name": "Herschel 36"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-165052-a",
+            "name": "HD 165052"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-164816-a",
+            "name": "HD 164816"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-165246-a",
+            "name": "HD 165246"
           }
         ],
         "shape": {
@@ -5645,7 +6086,24 @@
         "distance_source": "Gaia EDR3 parallaxes of its young stars, about 1250 pc; Kalari et al. 2021, ApJ, doi:10.3847/1538-4357/ac178f",
         "position_source": "SIMBAD M 20",
         "angular_size_arcmin": [20, 20],
-        "illuminating_stars": "HD 164492 A, the O star at the centre of the nebula",
+        "illuminating_stars": "HD 164492 A, the O star at the centre of the nebula. Others in its cluster: HD 164492 B and HD 164492 C",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-164492-a",
+            "name": "HD 164492 A"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-164492-b",
+            "name": "HD 164492 B"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-164492-c-cb",
+            "name": "HD 164492 C"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [2.727089, 4.545148, 4.545148],
@@ -5701,7 +6159,39 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-019 group (NGC 6611), 1697 +31/−30 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD M 16",
         "angular_size_arcmin": [90, 90],
-        "illuminating_stars": "The O stars of NGC 6611, led by HD 168076 (O4)",
+        "illuminating_stars": "The O stars of NGC 6611, led by HD 168076 (O4). Others in its cluster: HD 168075, HD 168137, HD 168183, BD-13 4923 and BD-13 4927",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-168076-a",
+            "name": "HD 168076"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-168075-a",
+            "name": "HD 168075"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-168137-a",
+            "name": "HD 168137"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-168183-a",
+            "name": "HD 168183"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-13-4923-a",
+            "name": "BD-13 4923"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-13-4927",
+            "name": "BD-13 4927"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [6.91096, 6.91096, 6.91096],
@@ -5838,7 +6328,19 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-009 group (NGC 6618), 1696 +41/−39 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD Sh 2-45",
         "angular_size_arcmin": [60, 60],
-        "illuminating_stars": "The embedded O stars of the young cluster NGC 6618",
+        "illuminating_stars": "The embedded O stars of the young cluster NGC 6618, led by the double star CEN 1a and CEN 1b",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cen-1a-a",
+            "name": "CEN 1a"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cen-1b-a",
+            "name": "CEN 1b"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [9.250612, 18.501224, 18.501224],
@@ -5894,7 +6396,39 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-020 group (NGC 2244), 1421 +21/−20 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD Rosette Nebula",
         "angular_size_arcmin": [100, 100],
-        "illuminating_stars": "The O stars of NGC 2244, led by HD 46223 (O4 V)",
+        "illuminating_stars": "The O stars of NGC 2244, led by HD 46223 (O4 V). Others in its cluster: HD 46150, HD 46202, HD 46149, HD 46056 and HD 46485",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-46223",
+            "name": "HD 46223"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-46150",
+            "name": "HD 46150"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-46202",
+            "name": "HD 46202"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-46149-a",
+            "name": "HD 46149"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-46056",
+            "name": "HD 46056"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-46485",
+            "name": "HD 46485"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [25.837356, 25.837356, 25.837356],
@@ -5950,12 +6484,57 @@
         "distance_source": "Gaia EDR3 distances of the young clusters of the Carina Nebula complex, 2.35 ± 0.05 kpc; Göppl & Preibisch 2022, A&A 660, A11",
         "position_source": "SIMBAD NGC 3372",
         "angular_size_arcmin": [210, 210],
-        "illuminating_stars": "Eta Carinae and the O stars of Trumpler 14, Trumpler 16 and Collinder 228",
+        "illuminating_stars": "Eta Carinae and the O stars of Trumpler 14, Trumpler 16 and Collinder 228. Others in its cluster: HD 93129, HD 93250, HD 93128, HD 93205, HD 93204, HD 93403, HD 303308, WR 25 and QZ Carinae",
         "illuminating_star_links": [
           {
             "catalog": "notable-distant-stars",
             "id": "eta-carinae-a",
             "name": "Eta Carinae"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-93129-aa",
+            "name": "HD 93129"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-93250-a",
+            "name": "HD 93250"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-93128",
+            "name": "HD 93128"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-93205-a",
+            "name": "HD 93205"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-93204",
+            "name": "HD 93204"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-93403-a",
+            "name": "HD 93403"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-303308",
+            "name": "HD 303308"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "wr-25-a",
+            "name": "WR 25"
+          },
+          {
+            "catalog": "naked-eye-stars",
+            "id": "hip-52526",
+            "name": "QZ Carinae"
           }
         ],
         "shape": {
@@ -6014,6 +6593,13 @@
         "position_source": "Sharpless (1959) centre of Sh 2-117, Galactic 85.5, −1.0",
         "angular_size_arcmin": [240, 240],
         "illuminating_stars": "The Bajamar Star (2MASS J20555125+4352246, O3.5), hidden behind the dark cloud LDN 935",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bajamar-star-a",
+            "name": "Bajamar Star"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [13.88418, 34.71045, 34.71045],
@@ -6133,7 +6719,54 @@
         "distance_source": "Distance of the Large Magellanic Cloud from 20 eclipsing binaries, 49.59 ± 0.09 (statistical) ± 0.54 (systematic) kpc; Pietrzyński et al. 2019, Nature 567, 200",
         "position_source": "SIMBAD 30 Dor Nebula",
         "angular_size_arcmin": [40, 25],
-        "illuminating_stars": "R136, the cluster that holds the most massive stars known, such as R136a1",
+        "illuminating_stars": "R136, the cluster that holds the most massive stars known, such as R136a1. Others in its cluster: R136a2, R136a3, R136b, R136c, Melnick 34, R145, VFTS 352 and VFTS 102",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "r136a1",
+            "name": "R136a1"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "r136a2",
+            "name": "R136a2"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "r136a3",
+            "name": "R136a3"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "r136b",
+            "name": "R136b"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "r136c",
+            "name": "R136c"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "melnick-34-a",
+            "name": "Melnick 34"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "r145-a",
+            "name": "R145"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "vfts-352-a",
+            "name": "VFTS 352"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "vfts-102",
+            "name": "VFTS 102"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [216.381008, 360.635014, 360.635014],
@@ -6637,6 +7270,13 @@
         "position_source": "SIMBAD W 49a",
         "angular_size_arcmin": [3.4, 3.4],
         "illuminating_stars": "The O stars of its embedded young clusters, among them W49nr1, one of the most massive stars known",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "w49nr1",
+            "name": "W49nr1"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [5.494006, 5.494006, 5.494006],
@@ -6715,9 +7355,9 @@
       "name": "Cygnus X",
       "spectral_type": null,
       "constellation": "Cygnus",
-      "x_pc": 254.985469,
-      "y_pc": 1376.366493,
-      "z_pc": 24.44763,
+      "x_pc": 302.339913,
+      "y_pc": 1631.977414,
+      "z_pc": 28.987904,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -6735,15 +7375,52 @@
         "designations": ["Cygnus X", "Cyg X"],
         "ra_deg": 307.52,
         "dec_deg": 40.86,
-        "distance_pc": 1400,
-        "distance_error_pc": 80,
-        "distance_source": "Common distance of the VLBI maser parallaxes of W75N, DR20, DR21 and IRAS 20290+4052, 1.40 ± 0.08 kpc; Rygl et al. 2012, A&A 539, A79",
+        "distance_pc": 1660,
+        "distance_error_pc": 40,
+        "distance_source": "Mean bias-corrected Gaia DR4 parallax of five O stars of Cygnus OB2 (Cyg OB2-7, 8A, 9, 11 and 22), 0.603 ± 0.013 mas; Gaia Collaboration 2026, arXiv:2612.06191. VLBI masers put the star-forming clouds W75N, DR20, DR21 and IRAS 20290+4052 nearer, at 1.40 ± 0.08 kpc (Rygl et al. 2012, A&A 539, A79)",
         "position_source": "SIMBAD Cygnus X",
         "angular_size_arcmin": [420, 420],
-        "illuminating_stars": "Cygnus OB2, one of the most massive young associations in the Milky Way, and Cygnus OB9",
+        "illuminating_stars": "Cygnus OB2, one of the most massive young associations in the Milky Way, and Cygnus OB9. Others in its cluster: Cyg OB2-12, Cyg OB2-7, Cyg OB2-8A, Cyg OB2-9, Cyg OB2-5, Cyg OB2-22 and Cyg OB2-11",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cyg-ob2-12",
+            "name": "Cyg OB2-12"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cyg-ob2-7",
+            "name": "Cyg OB2-7"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cyg-ob2-8a-a",
+            "name": "Cyg OB2-8A"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cyg-ob2-9-a",
+            "name": "Cyg OB2-9"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cyg-ob2-5-a",
+            "name": "Cyg OB2-5"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cyg-ob2-22-a",
+            "name": "Cyg OB2-22"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cyg-ob2-11",
+            "name": "Cyg OB2-11"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
-          "semi_axes_pc": [44.858038, 89.716076, 89.716076],
+          "semi_axes_pc": [53.188817, 106.377634, 106.377634],
           "position_angle_deg": 0,
           "layer_offsets_pc": [],
           "mask": {
@@ -6796,7 +7473,19 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-004 group (Westerlund 2), 4440 +230/−210 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD Gum 29",
         "angular_size_arcmin": [90, 35],
-        "illuminating_stars": "Westerlund 2, a young cluster with a dozen early O stars and the Wolf–Rayet binary WR 20a",
+        "illuminating_stars": "Westerlund 2, a young cluster with a dozen early O stars and the Wolf–Rayet binary WR 20a. Also WR 20b",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "wr-20a-a",
+            "name": "WR 20a"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "wr-20b",
+            "name": "WR 20b"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [36.166421, 72.332842, 72.332842],
@@ -6852,7 +7541,24 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-017 group (IC 1805), 2075 +44/−42 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD Heart Nebula",
         "angular_size_arcmin": [150, 150],
-        "illuminating_stars": "The O stars of the cluster IC 1805, led by HD 15570 (O4 If) and HD 15558 (O4.5 III)",
+        "illuminating_stars": "The O stars of the cluster IC 1805, led by HD 15570 (O4 If) and HD 15558 (O4.5 III). Also HD 15629",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-15570",
+            "name": "HD 15570"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-15558-a",
+            "name": "HD 15558"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-15629",
+            "name": "HD 15629"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [56.75189, 56.75189, 56.75189],
@@ -6908,7 +7614,24 @@
         "distance_source": "Gaia DR3 median distance of 261 members of the cluster IC 1848, 2058 ± 8 pc (statistical); Hunt & Reffert 2023, A&A 673, A114",
         "position_source": "SIMBAD IC 1848",
         "angular_size_arcmin": [120, 120],
-        "illuminating_stars": "The O stars of the cluster IC 1848",
+        "illuminating_stars": "The O stars of the cluster IC 1848, led by HD 17505. Others in its cluster: HD 17520 and HD 18326",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-17505-aa",
+            "name": "HD 17505"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-17520-a",
+            "name": "HD 17520"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-18326",
+            "name": "HD 18326"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [22.45286, 44.90572, 44.90572],
@@ -6965,6 +7688,13 @@
         "position_source": "SIMBAD Sh 2-106",
         "angular_size_arcmin": [3, 3],
         "illuminating_stars": "S106 IR, an O8 star still wrapped in its birth cloud",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "s106-ir",
+            "name": "S106 IR"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.719948, 0.719948, 0.719948],
@@ -6991,9 +7721,9 @@
       "name": "Ring Nebula",
       "spectral_type": null,
       "constellation": "Lyra",
-      "x_pc": 344.973731,
-      "y_pc": 682.046696,
-      "z_pc": 190.257594,
+      "x_pc": 344.890515,
+      "y_pc": 681.88217,
+      "z_pc": 190.211699,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -7011,15 +7741,22 @@
         "designations": ["M 57", "Messier 57", "NGC 6720"],
         "ra_deg": 283.39623652463,
         "dec_deg": 33.029134246539996,
-        "distance_pc": 787.65,
-        "distance_error_pc": 27.17,
-        "distance_source": "Gaia EDR3 parallax of NGC 6720 (1.2696 ± 0.0438 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 787.46,
+        "distance_error_pc": 11.97,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of NGC 6720 (1.2699 ± 0.0193 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 6720 (ICRS J2000), 2020yCat.1350....0G",
         "angular_size_arcmin": [1.4, 0.98],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ring-nebula-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "ring",
-          "semi_axes_pc": [0.099285, 0.160383, 0.112268],
+          "semi_axes_pc": [0.099261, 0.160344, 0.112241],
           "position_angle_deg": 126.507,
           "layer_offsets_pc": []
         },
@@ -7069,6 +7806,13 @@
         "position_source": "SIMBAD PN M 2-9 (ICRS J2000), 2003yCat.2246....0C",
         "angular_size_arcmin": [0.766667, 0.2],
         "illuminating_stars": "Central binary",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "twin-jet-nebula-central-star-a",
+            "name": "Central binary"
+          }
+        ],
         "shape": {
           "kind": "bipolar",
           "semi_axes_pc": [0.037815, 0.144959, 0.037815],
@@ -7121,6 +7865,13 @@
         "position_source": "SIMBAD HD 44179 (ICRS J2000), 2007A&A...474..653V",
         "angular_size_arcmin": [0.4, 0.3],
         "illuminating_stars": "HD 44179 (binary)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-44179-a",
+            "name": "HD 44179"
+          }
+        ],
         "shape": {
           "kind": "cones",
           "semi_axes_pc": [0.03098, 0.041306, 0.03098],
@@ -7147,9 +7898,9 @@
       "name": "Cat’s Eye Nebula",
       "spectral_type": null,
       "constellation": "Draco",
-      "x_pc": -133.314825,
-      "y_pc": 1175.939457,
-      "z_pc": 682.025158,
+      "x_pc": -131.963065,
+      "y_pc": 1164.015887,
+      "z_pc": 675.109688,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -7167,15 +7918,22 @@
         "designations": ["NGC 6543", "Caldwell 6", "Cat's Eye Nebula"],
         "ra_deg": 269.63918316137,
         "dec_deg": 66.632986315,
-        "distance_pc": 1365.93,
-        "distance_error_pc": 53.55,
-        "distance_source": "Gaia EDR3 parallax of NGC 6543 (0.7321 ± 0.0287 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 1352.08,
+        "distance_error_pc": 14.81,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of NGC 6543 (0.7396 ± 0.0081 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 6543 (ICRS J2000), 2020yCat.1350....0G",
         "angular_size_arcmin": [0.623, 0.536],
         "illuminating_stars": "Central star of NGC 6543",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cats-eye-nebula-central-star",
+            "name": "Central star of NGC 6543"
+          }
+        ],
         "shape": {
           "kind": "double-shell",
-          "semi_axes_pc": [0.106485, 0.123769, 0.106485],
+          "semi_axes_pc": [0.105406, 0.122514, 0.105406],
           "position_angle_deg": 100.396,
           "layer_offsets_pc": []
         },
@@ -7225,6 +7983,13 @@
         "position_source": "SIMBAD V* V1610 Cyg (ICRS J2000), 1998ApJ...492L.163S",
         "angular_size_arcmin": [0.5, 0.25],
         "illuminating_stars": "V1610 Cygni",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "v1610-cygni",
+            "name": "V1610 Cygni"
+          }
+        ],
         "shape": {
           "kind": "cones",
           "semi_axes_pc": [0.033452, 0.066904, 0.033452],
@@ -7341,6 +8106,13 @@
         "position_source": "SIMBAD PN Mz 3 (ICRS J2000), 2020yCat.1350....0G",
         "angular_size_arcmin": [0.866667, 0.25],
         "illuminating_stars": "Central source of Menzel 3",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ant-nebula-central-star",
+            "name": "Central source of Menzel 3"
+          }
+        ],
         "shape": {
           "kind": "bipolar",
           "semi_axes_pc": [0.089085, 0.308826, 0.089085],
@@ -7426,9 +8198,9 @@
       "name": "NGC 2392",
       "spectral_type": null,
       "constellation": "Gemini",
-      "x_pc": -1666.045016,
-      "y_pc": -537.425014,
-      "z_pc": 548.606126,
+      "x_pc": -1811.250565,
+      "y_pc": -584.264741,
+      "z_pc": 596.420353,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -7446,15 +8218,22 @@
         "designations": ["Clown Face Nebula", "Eskimo Nebula", "Lion Nebula", "Caldwell 39"],
         "ra_deg": 112.29486308254002,
         "dec_deg": 20.91179858002,
-        "distance_pc": 1834.53,
-        "distance_error_pc": 157.17,
-        "distance_source": "Gaia EDR3 parallax of NGC 2392 (0.5451 ± 0.0467 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 1994.42,
+        "distance_error_pc": 44.55,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of NGC 2392 (0.5014 ± 0.0112 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 2392 (ICRS J2000), 2020yCat.1350....0G",
         "angular_size_arcmin": [0.8, 0.8],
         "illuminating_stars": "Central star of NGC 2392",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ngc-2392-central-star-a",
+            "name": "Central star of NGC 2392"
+          }
+        ],
         "shape": {
           "kind": "double-shell",
-          "semi_axes_pc": [0.213457, 0.213457, 0.213457],
+          "semi_axes_pc": [0.232061, 0.232061, 0.232061],
           "position_angle_deg": 293.067,
           "layer_offsets_pc": []
         },
@@ -7504,6 +8283,13 @@
         "position_source": "SIMBAD NGC 6302 (ICRS J2000), 2005AJ....130..586W",
         "angular_size_arcmin": [3.0, 1.333333],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "butterfly-nebula-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "hourglass",
           "semi_axes_pc": [0.201682, 0.453786, 0.201682],
@@ -7556,6 +8342,13 @@
         "position_source": "SIMBAD V* QX Pup (ICRS J2000), 2012yCat.2311....0C",
         "angular_size_arcmin": [1.0, 0.166667],
         "illuminating_stars": "QX Puppis (binary)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "qx-puppis-a",
+            "name": "QX Puppis"
+          }
+        ],
         "shape": {
           "kind": "bipolar",
           "semi_axes_pc": [0.031513, 0.189077, 0.031513],
@@ -7608,6 +8401,13 @@
         "position_source": "SIMBAD Hen 2-104 (ICRS J2000), 2020yCat.1350....0G",
         "angular_size_arcmin": [1.066667, 0.7],
         "illuminating_stars": "A Mira variable and a white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hen-2-104-a",
+            "name": "A Mira variable"
+          }
+        ],
         "shape": {
           "kind": "nested-hourglass",
           "semi_axes_pc": [0.335976, 0.511963, 0.335976],
@@ -7724,6 +8524,13 @@
         "position_source": "SIMBAD PN MyCn 18 (ICRS J2000), 2020yCat.1350....0G",
         "angular_size_arcmin": [0.3, 0.183333],
         "illuminating_stars": "Central system of MyCn 18",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hourglass-nebula-central-star",
+            "name": "Central system of MyCn 18"
+          }
+        ],
         "shape": {
           "kind": "hourglass",
           "semi_axes_pc": [0.065329, 0.106901, 0.065329],
@@ -7894,6 +8701,13 @@
         "position_source": "SIMBAD Hen 3-1357 (ICRS J2000), 2020yCat.1350....0G",
         "angular_size_arcmin": [0.026667, 0.021667],
         "illuminating_stars": "SAO 244567",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "sao-244567",
+            "name": "SAO 244567"
+          }
+        ],
         "shape": {
           "kind": "ring",
           "semi_axes_pc": [0.013575, 0.02172, 0.017647],
@@ -8249,6 +9063,13 @@
         "position_source": "SIMBAD PN A66 35",
         "angular_size_arcmin": [17, 14],
         "illuminating_stars": "Hot DAO white dwarf in the binary LW Hydrae (BD-22 3467)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "lw-hydrae-b",
+            "name": "Hot DAO white dwarf"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [0.369196, 0.369196, 0.369196],
@@ -8482,6 +9303,13 @@
         "position_source": "SIMBAD BD+60 2522, the star that blows the bubble",
         "angular_size_arcmin": [30, 25],
         "illuminating_stars": "BD+60 2522 (O6.5 f)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p60-2522",
+            "name": "BD+60 2522"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [10.362062, 10.362062, 10.362062],
@@ -8533,7 +9361,24 @@
         "distance_source": "Gaia DR3 median parallax of 756 young stars of NGC 6334, 1690 +140/−110 pc; Povich et al. 2026, arXiv:2604.15050",
         "position_source": "Rodgers et al. (1960), RCW 127, precessed to J2000",
         "angular_size_arcmin": [50, 25],
-        "illuminating_stars": "Several young O and B stars, most of them deep inside the dust",
+        "illuminating_stars": "Several young O and B stars, most of them deep inside the dust. Others in its cluster: HD 319703 A, HD 319702 and HD 319699",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-319703-a",
+            "name": "HD 319703 A"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-319702",
+            "name": "HD 319702"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-319699",
+            "name": "HD 319699"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [8.690438, 8.690438, 8.690438],
@@ -8585,7 +9430,24 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-005 group (Pismis 24), 1642 +30/−29 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD NGC 6357",
         "angular_size_arcmin": [90, 90],
-        "illuminating_stars": "The O stars of the cluster Pismis 24, led by Pismis 24-1",
+        "illuminating_stars": "The O stars of the cluster Pismis 24, led by Pismis 24-1. Others in its cluster: Pismis 24-17 and WR 93",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "pismis-24-1-ne1",
+            "name": "Pismis 24-1"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "pismis-24-17",
+            "name": "Pismis 24-17"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "wr-93",
+            "name": "WR 93"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [21.494957, 21.494957, 21.494957],
@@ -8638,6 +9500,13 @@
         "position_source": "SIMBAD NGC 3603",
         "angular_size_arcmin": [22, 18],
         "illuminating_stars": "The star cluster NGC 3603 (HD 97950), rich in O and Wolf–Rayet stars",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ngc-3603-a1-a",
+            "name": "HD 97950"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [20.636425, 20.636425, 20.636425],
@@ -8690,6 +9559,13 @@
         "position_source": "Gaia DR4 position of the bright star at its center",
         "angular_size_arcmin": [1.433, 1.0],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ngc-3132-central-star-b",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [0.141562, 0.141562, 0.141562],
@@ -8742,6 +9618,13 @@
         "position_source": "Gaia DR4 position of the central star",
         "angular_size_arcmin": [3.467, 3.367],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "owl-nebula-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [0.382109, 0.382109, 0.382109],
@@ -8794,6 +9677,13 @@
         "position_source": "Gaia DR4 position of the central star",
         "angular_size_arcmin": [2.8, 1.85],
         "illuminating_stars": "Central white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "little-dumbbell-nebula-central-star",
+            "name": "Central white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [0.456815, 0.456815, 0.456815],
@@ -8846,6 +9736,13 @@
         "position_source": "Gaia DR4 position of the central star",
         "angular_size_arcmin": [0.75, 0.45],
         "illuminating_stars": "Central star, a hot star on its way to becoming a white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "saturn-nebula-central-star",
+            "name": "Central star, a hot star on its way to becoming a white dwarf"
+          }
+        ],
         "shape": {
           "kind": "shell",
           "semi_axes_pc": [0.112004, 0.112004, 0.112004],
@@ -8898,6 +9795,13 @@
         "position_source": "SIMBAD NGC 281",
         "angular_size_arcmin": [35, 30],
         "illuminating_stars": "HD 5005, a tight group of O stars at the heart of the cluster IC 1590",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-5005-a",
+            "name": "HD 5005"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [12.75799, 12.75799, 12.75799],
@@ -8950,6 +9854,13 @@
         "position_source": "SIMBAD Sh 2-142",
         "angular_size_arcmin": [25, 20],
         "illuminating_stars": "DH Cephei (HD 215835), a pair of O stars in the cluster NGC 7380",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "dh-cephei-a",
+            "name": "DH Cephei"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [8.641203, 8.641203, 8.641203],
@@ -9002,6 +9913,13 @@
         "position_source": "SIMBAD NGC 2174",
         "angular_size_arcmin": [40, 40],
         "illuminating_stars": "HD 42088 (O6 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-42088",
+            "name": "HD 42088"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [10.291741, 10.291741, 10.291741],
@@ -9053,7 +9971,29 @@
         "distance_source": "Gaia DR3 median distance of 207 members of the cluster NGC 1893, 2854 ± 22 pc (statistical); Hunt & Reffert 2023, A&A 673, A114",
         "position_source": "SIMBAD Sh 2-236",
         "angular_size_arcmin": [40, 30],
-        "illuminating_stars": "The O stars of the cluster NGC 1893, led by HD 242908",
+        "illuminating_stars": "The O stars of the cluster NGC 1893, led by HD 242908. Others in its cluster: HD 242926, HD 242935 A and BD+33 1025 A",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-242908",
+            "name": "HD 242908"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-242926",
+            "name": "HD 242926"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-242935-a",
+            "name": "HD 242935 A"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p33-1025-a",
+            "name": "BD+33 1025 A"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [14.37952, 14.37952, 14.37952],
@@ -9105,7 +10045,49 @@
         "distance_source": "Gaia DR3 parallaxes of 11 massive stars of Collinder 249, 2331 ± 30 pc; Fernández-López et al. 2025, arXiv:2508.15115",
         "position_source": "Rodgers et al. (1960), RCW 62, precessed to J2000",
         "angular_size_arcmin": [80, 80],
-        "illuminating_stars": "The O stars of Collinder 249, led by HD 101205",
+        "illuminating_stars": "The O stars of Collinder 249, led by HD 101205. Others in its cluster: HD 101190, HD 101131, HD 101191, HD 101223, HD 101298, HD 101413 and HD 101436",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101205-a",
+            "name": "HD 101205"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101190-a",
+            "name": "HD 101190"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101131-a",
+            "name": "HD 101131"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101191",
+            "name": "HD 101191"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101223",
+            "name": "HD 101223"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101298",
+            "name": "HD 101298"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101413-a",
+            "name": "HD 101413"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-101436-a",
+            "name": "HD 101436"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [27.123641, 27.123641, 27.123641],
@@ -9158,6 +10140,13 @@
         "position_source": "SIMBAD Sh 2-296",
         "angular_size_arcmin": [150, 20],
         "illuminating_stars": "Several O and B stars of Canis Major OB1; HD 53367 lights the head",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-53367-a",
+            "name": "HD 53367"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [9.137541, 9.137541, 9.137541],
@@ -9210,6 +10199,13 @@
         "position_source": "SIMBAD IC 5146",
         "angular_size_arcmin": [10, 10],
         "illuminating_stars": "BD+46 3474 (B1 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p46-3474",
+            "name": "BD+46 3474"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [1.089813, 1.089813, 1.089813],
@@ -9262,6 +10258,13 @@
         "position_source": "SIMBAD Sh 2-155",
         "angular_size_arcmin": [50, 30],
         "illuminating_stars": "HD 217086 (O7 V)",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-217086",
+            "name": "HD 217086"
+          }
+        ],
         "shape": {
           "kind": "ellipsoid",
           "semi_axes_pc": [4.613497, 4.613497, 4.613497],
@@ -9288,9 +10291,9 @@
       "name": "Skull Nebula",
       "spectral_type": null,
       "constellation": "Cetus",
-      "x_pc": -70.751701,
-      "y_pc": 128.36031,
-      "z_pc": -536.095253,
+      "x_pc": -65.401117,
+      "y_pc": 118.653086,
+      "z_pc": -495.553152,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -9308,15 +10311,22 @@
         "designations": ["NGC 246", "Caldwell 56", "PN G118.8-74.7"],
         "ra_deg": 11.763925,
         "dec_deg": -11.871936,
-        "distance_pc": 555.77,
-        "distance_error_pc": 24.28,
-        "distance_source": "Gaia EDR3 parallax of the central star of NGC 246 (1.7993 ± 0.0786 mas); Gaia Collaboration 2021, A&A 649, A1",
+        "distance_pc": 513.74,
+        "distance_error_pc": 4.83,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of the central star of NGC 246 (1.9465 ± 0.0183 mas); Gaia Collaboration 2026, arXiv:2612.06191",
         "position_source": "SIMBAD NGC 246 (central star)",
         "angular_size_arcmin": [4.083, 4.083],
         "illuminating_stars": "Central star, a very hot star on its way to becoming a white dwarf",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "skull-nebula-central-star-a",
+            "name": "Central star"
+          }
+        ],
         "shape": {
           "kind": "shell",
-          "semi_axes_pc": [0.330043, 0.330043, 0.330043],
+          "semi_axes_pc": [0.305084, 0.305084, 0.305084],
           "position_angle_deg": 0,
           "layer_offsets_pc": []
         },
@@ -9332,6 +10342,74 @@
         "source_label": "Acker et al. (1992), Strasbourg-ESO Catalogue of Galactic Planetary Nebulae",
         "source_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/84",
         "model_note": "Sky extent from Acker et al. (1992). Up close, the gas is simulated: a thin, uneven shell with holes, brighter on the side it moves toward. Its broad light and colors as seen from the Sun follow a photograph by ESO (CC BY 4.0). Its warm dust is estimated from the gas. Depth, dust lanes and all threads and clumps are illustrative."
+      }
+    },
+    {
+      "type": "hii_region",
+      "id": "gum-nebula",
+      "name": "Gum Nebula",
+      "spectral_type": null,
+      "constellation": "Puppis",
+      "x_pc": -73.349746,
+      "y_pc": -345.075411,
+      "z_pc": -12.319711,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "One of the largest nebulae in the sky: a faint shell of glowing hydrogen 36 degrees across in Puppis and Vela, 72 full Moons side by side. The hot stars Naos and Regor inside it keep it glowing. Whether an old supernova shaped it is disputed.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["Gum 12"],
+        "ra_deg": 125.303,
+        "dec_deg": -40.21,
+        "distance_pc": 353,
+        "distance_error_pc": 77,
+        "distance_source": "Shell around Gamma Velorum in 3D dust maps, 353 ± 77 pc; its match with the H-alpha light puts the nebula nearer than the traditional 450 pc; Gao et al. 2025, ApJ (arXiv:2504.12381)",
+        "position_source": "Center l = 258°, b = −2° of the 36-degree shell (Chanot & Sivan 1983, A&A 121, 19)",
+        "angular_size_arcmin": [2160, 2160],
+        "illuminating_stars": "Naos (Zeta Puppis) and Regor (Gamma Velorum)",
+        "illuminating_star_links": [
+          {
+            "catalog": "western-constellation-stars",
+            "id": "hip-39429",
+            "name": "Naos"
+          },
+          {
+            "catalog": "western-constellation-stars",
+            "id": "hip-39953",
+            "name": "Regor"
+          }
+        ],
+        "shape": {
+          "kind": "shell",
+          "semi_axes_pc": [128.481493, 128.481493, 128.481493],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": [],
+          "mask": {
+            "size": [64, 64],
+            "values": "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"
+          }
+        },
+        "palette": {
+          "real": ["#f2d4da", "#d98898", "#9c3a52"],
+          "exaggerated": ["#ff8fb8", "#ff4f7a", "#d1203c"]
+        },
+        "surface_brightness_mag_arcsec2": 23.27,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 298.8 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_estimated": false,
+        "puff_count": 3066,
+        "seed": 3394,
+        "source_label": "Purcell et al. (2015)",
+        "source_url": "https://arxiv.org/abs/1502.06296",
+        "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map within a 2400-arcmin field, without the smaller H II regions along the Milky Way behind it; the listed extent is that of Chanot & Sivan (1983). The faint light of the Vela Supernova Remnant remains in the map. Up close, the gas is simulated in large, soft structures: a thin outer shell some 115 pc in radius and, inside its lower half, the smaller and brighter shell around Regor (IRAS Vela Shell, some 70 pc in radius; Gao et al. 2025), lit by Naos and Regor. Its broad light as seen from the Sun follows the same map in hydrogen's natural red, and its dust is estimated from the gas. Its depth is taken as equal to its width; the depth and all threads and clumps are illustrative."
       }
     }
   ]

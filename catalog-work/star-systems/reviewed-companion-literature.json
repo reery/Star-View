@@ -4440,6 +4440,207 @@
         }
       },
       "note": "The companion Ab is about 6 magnitudes fainter in the near-infrared, so the spectrum and the angular diameter describe Aa."
+    },
+    "hip-52526": {
+      "expectedName": "QZ Carinae Aa1",
+      "systemId": "msc-10444-6000",
+      "component": "Aa1",
+      "fields": {
+        "temperature_k": {
+          "value": 29564,
+          "uncertainty": 1000,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+        },
+        "radius_solar": {
+          "value": 28.3,
+          "uncertainty": 1,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+        },
+        "luminosity_solar": {
+          "value": 551000.0,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "method": "From the published radius and temperature"
+        },
+        "apparent_mag": {
+          "value": 6.73,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "caveat": "Combined V 6.24 split by the published share of the V light, 0.635"
+        }
+      },
+      "note": "Temperature, radius and share of the visible light from Brož et al. 2022, whose model puts the system at 2,800 ± 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model gives this star 55 instead of 70 M_sun at 2,450 pc."
+    },
+    "msc-10444-6000-aa2": {
+      "expectedName": "QZ Carinae Aa2",
+      "systemId": "msc-10444-6000",
+      "component": "Aa2",
+      "fields": {
+        "temperature_k": {
+          "value": 23446,
+          "uncertainty": 1000,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "replaces": {
+            "value": 20600.0
+          }
+        },
+        "radius_solar": {
+          "value": 4.34,
+          "uncertainty": 1,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+        },
+        "luminosity_solar": {
+          "value": 5130.0,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "method": "From the published radius and temperature"
+        },
+        "apparent_mag": {
+          "value": 11.24,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "caveat": "Combined V 6.24 split by the published share of the V light, 0.010"
+        }
+      },
+      "note": "Temperature, radius and share of the visible light from Brož et al. 2022, whose model puts the system at 2,800 ± 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model puts the system at 2,450 pc."
+    },
+    "msc-10444-6000-ac1": {
+      "expectedName": "QZ Carinae Ac1",
+      "systemId": "msc-10444-6000",
+      "component": "Ac1",
+      "fields": {
+        "temperature_k": {
+          "value": 29687,
+          "uncertainty": 1000,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+        },
+        "radius_solar": {
+          "value": 16.6,
+          "uncertainty": 1,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+        },
+        "luminosity_solar": {
+          "value": 193000.0,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "method": "From the published radius and temperature"
+        },
+        "absolute_mag": {
+          "value": -3.975502178,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "method": "Component V 7.88 at the adopted 2,350 pc; no extinction correction",
+          "replaces": {
+            "value": -4.535502178
+          }
+        },
+        "apparent_mag": {
+          "value": 7.88,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "caveat": "Combined V 6.24 split by the published share of the V light, 0.220",
+          "replaces": {
+            "value": 7.32
+          }
+        }
+      },
+      "note": "Temperature, radius and share of the visible light from Brož et al. 2022, whose model puts the system at 2,800 ± 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model puts the system at 2,450 pc."
+    },
+    "msc-10444-6000-ac2": {
+      "expectedName": "QZ Carinae Ac2",
+      "systemId": "msc-10444-6000",
+      "component": "Ac2",
+      "fields": {
+        "temperature_k": {
+          "value": 32979,
+          "uncertainty": 1000,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+        },
+        "radius_solar": {
+          "value": 12.0,
+          "uncertainty": 1,
+          "status": "binary-dynamical-model",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+        },
+        "luminosity_solar": {
+          "value": 153000.0,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "method": "From the published radius and temperature"
+        },
+        "absolute_mag": {
+          "value": -3.425502178,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "method": "Component V 8.43 at the adopted 2,350 pc; no extinction correction",
+          "replaces": {
+            "value": -3.245502178
+          }
+        },
+        "apparent_mag": {
+          "value": 8.43,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+          "caveat": "Combined V 6.24 split by the published share of the V light, 0.133",
+          "replaces": {
+            "value": 8.61
+          }
+        }
+      },
+      "note": "Temperature, radius and share of the visible light from Brož et al. 2022, whose model puts the system at 2,800 ± 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model puts the system at 2,450 pc."
     }
   },
   "sourceReviews": {

@@ -1702,6 +1702,15 @@
         "log_hbeta_flux": -10.53,
         "diameter_arcsec": 245.0
       }
+    },
+    "gum-nebula": {
+      "mag_arcsec2": 23.27,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 298.8 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 298.83
+      }
     }
   }
 }

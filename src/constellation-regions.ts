@@ -1,9 +1,9 @@
 import type { ConstellationFigures } from './constellation-figures-layer'
-import type { SkyPosition } from './constellations'
+import { rayCrosses, type Point, type SkyPosition } from './constellations'
 
 type Vector = readonly [number, number, number]
-type Point = { x: number; y: number }
-type Box = { left: number; top: number; right: number; bottom: number }
+export type Box = { left: number; top: number; right: number; bottom: number }
+export const intersects = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
 /** A gnomonic view's axes: its center and the directions east and north of it. */
 interface Basis { center: Vector; east: Vector; north: Vector }
 interface Region extends Basis {
@@ -34,7 +34,7 @@ export function skyBasis({ ra_deg, dec_deg }: SkyPosition): Basis {
 /** projectConstellationPosition for a direction of any length; null near and beyond the horizon. */
 export function projectDirection(direction: Vector, { center, east, north }: Basis): Point | null {
   const depth = dot(direction, center)
-  return depth > 0.1 * Math.hypot(...direction) ? { x: -dot(direction, east) / depth, y: -dot(direction, north) / depth } : null
+  return depth > 0.1 * Math.sqrt(dot(direction, direction)) ? { x: -dot(direction, east) / depth, y: -dot(direction, north) / depth } : null
 }
 
 function directionAt({ x, y }: Point, { center, east, north }: Basis): Vector {
@@ -68,23 +68,20 @@ export function constellationRegions({ constellations, boundaries, boundarySides
   }
 }
 
-/** The constellation whose IAU region holds a direction, counting the borders a ray from it crosses. */
-export function regionAt({ regions }: ConstellationRegions, direction: Vector): string | null {
-  for (const region of regions) {
-    const point = projectDirection(direction, region)
-    const { bounds, segments } = region
-    if (!point || point.x < bounds.left || point.x > bounds.right || point.y < bounds.top || point.y > bounds.bottom) continue
-    let inside = false
-    for (let index = 0; index < segments.length; index += 4) {
-      const ay = segments[index + 1]!, by = segments[index + 3]!
-      if (ay > point.y !== by > point.y) {
-        const ax = segments[index]!
-        if (point.x < ax + (point.y - ay) * (segments[index + 2]! - ax) / (by - ay)) inside = !inside
-      }
-    }
-    if (inside) return region.name
+function holds(region: Region, direction: Vector): boolean {
+  const point = projectDirection(direction, region)
+  const { bounds, segments } = region
+  if (!point || point.x < bounds.left || point.x > bounds.right || point.y < bounds.top || point.y > bounds.bottom) return false
+  let inside = false
+  for (let index = 0; index < segments.length; index += 4) {
+    if (rayCrosses(point, segments[index]!, segments[index + 1]!, segments[index + 2]!, segments[index + 3]!)) inside = !inside
   }
-  return null
+  return inside
+}
+
+/** The constellation whose IAU region holds a direction. `nearby`, the region beside it, is tried first. */
+export function regionAt({ regions }: ConstellationRegions, direction: Vector, nearby?: Region): Region | undefined {
+  return nearby && holds(nearby, direction) ? nearby : regions.find((region) => region !== nearby && holds(region, direction))
 }
 
 const CELL = 12, EDGE = 5, LETTER_WIDTH = 6.2, LINE_HEIGHT = 13
@@ -101,10 +98,12 @@ export function placeNeighborNames(data: ConstellationRegions, view: {
   const columns = Math.ceil(width / CELL), rows = Math.ceil(height / CELL)
   const owners: (string | null)[] = []
   const cells = new Map<string, Point[]>()
+  let region: Region | undefined
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       const cell = { x: (column + 0.5) * CELL, y: (row + 0.5) * CELL }
-      const owner = regionAt(data, directionAt(view.unscreen(cell), basis))
+      region = regionAt(data, directionAt(view.unscreen(cell), basis), region)
+      const owner = region?.name ?? null
       owners.push(owner)
       if (!owner || owner === view.name) continue
       const owned = cells.get(owner)
@@ -112,7 +111,7 @@ export function placeNeighborNames(data: ConstellationRegions, view: {
       else cells.set(owner, [cell])
     }
   }
-  const placed: NeighborName[] = []
+  const placed: NeighborName[] = [], taken = [...obstacles]
   // The least room chooses first.
   for (const [name, owned] of [...cells].sort((a, b) => a[1].length - b[1].length)) {
     const layouts = [[name], ...name.includes(' ') ? [name.split(' ')] : []].map((lines) => ({
@@ -129,7 +128,7 @@ export function placeNeighborNames(data: ConstellationRegions, view: {
           if (owners[row * columns + column] === name) own++
         }
       }
-      const free = ![...obstacles, ...placed.map((other) => other.box)].some((other) => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)
+      const free = !taken.some((other) => intersects(box, other))
       return { name, lines: layout.lines, x, y, box, fits: own === all && free, misfit: (1 - own / all) * 2000 + (free ? 0 : 1500) }
     }
     const previous = spots.get(name)
@@ -146,6 +145,7 @@ export function placeNeighborNames(data: ConstellationRegions, view: {
     if (!best || !best.fits && !view.required.has(name)) { spots.delete(name); continue }
     spots.set(name, view.unscreen(best))
     placed.push(best)
+    taken.push(best.box)
   }
   return placed
 }

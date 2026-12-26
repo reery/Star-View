@@ -633,6 +633,28 @@
      }
     },
     {
+     "name": "R136a2",
+     "value": 5130000.0,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "r136a2",
+      "designation": null
+     }
+    },
+    {
+     "name": "R136a3",
+     "value": 5010000.0,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "r136a3",
+      "designation": null
+     }
+    },
+    {
      "name": "Eta Carinae A",
      "value": 5000000.0,
      "distance_pc": 2300.0,
@@ -644,6 +666,39 @@
      }
     },
     {
+     "name": "Melnick 34 A",
+     "value": 2690000.0,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "melnick-34-a",
+      "designation": null
+     }
+    },
+    {
+     "name": "Melnick 34 B",
+     "value": 2340000.0,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "melnick-34-b",
+      "designation": null
+     }
+    },
+    {
+     "name": "R136b",
+     "value": 2240000.0,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "r136b",
+      "designation": null
+     }
+    },
+    {
      "name": "Pistol Star",
      "value": 1710000.0,
      "distance_pc": 8277.0,
@@ -651,6 +706,39 @@
      "object": {
       "catalog": "notable-distant-stars",
       "id": "pistol-star",
+      "designation": null
+     }
+    },
+    {
+     "name": "Cyg OB2-7",
+     "value": 1220000.0,
+     "distance_pc": 1660.0,
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "cyg-ob2-7",
+      "designation": null
+     }
+    },
+    {
+     "name": "HD 15570",
+     "value": 1210000.0,
+     "distance_pc": 2075.0,
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "hd-15570",
+      "designation": "HIP 11837"
+     }
+    },
+    {
+     "name": "Cyg OB2-11",
+     "value": 957000.0,
+     "distance_pc": 1660.0,
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "cyg-ob2-11",
       "designation": null
      }
     },
@@ -677,6 +765,39 @@
      }
     },
     {
+     "name": "HD 93128",
+     "value": 573000.0,
+     "distance_pc": 2350.0,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "hd-93128",
+      "designation": null
+     }
+    },
+    {
+     "name": "QZ Carinae Aa1",
+     "value": 551000.0,
+     "distance_pc": 2350.0,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "naked-eye-stars",
+      "id": "hip-52526",
+      "designation": "HIP 52526"
+     }
+    },
+    {
+     "name": "HD 15629",
+     "value": 452000.0,
+     "distance_pc": 2075.0,
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "hd-15629",
+      "designation": "HIP 11891"
+     }
+    },
+    {
      "name": "Naos",
      "value": 447000.0,
      "distance_pc": 332.2,
@@ -688,157 +809,36 @@
      }
     },
     {
-     "name": "Alnitak Aa",
-     "value": 333000.0,
-     "distance_pc": 387.0,
-     "constellation": "Orion",
-     "object": {
-      "catalog": "western-constellation-stars",
-      "id": "hip-26727",
-      "designation": "HIP 26727"
-     }
-    },
-    {
-     "name": "Stephenson 2-18",
-     "value": 321000.0,
-     "distance_pc": 5800.0,
-     "constellation": "Scutum",
-     "object": {
-      "catalog": "notable-distant-stars",
-      "id": "stephenson-2-18",
-      "designation": null
-     }
-    },
-    {
-     "name": "Rho Cas",
-     "value": 306000.0,
-     "distance_pc": 2279.0,
+     "name": "BD+60 2522",
+     "value": 436000.0,
+     "distance_pc": 2601.0,
      "constellation": "Cassiopeia",
      "object": {
-      "catalog": "naked-eye-stars",
-      "id": "hip-117863",
-      "designation": "HIP 117863"
-     }
-    },
-    {
-     "name": "Westerlund 1 W26",
-     "value": 290000.0,
-     "distance_pc": 4230.0,
-     "constellation": "Ara",
-     "object": {
       "catalog": "notable-distant-stars",
-      "id": "westerlund-1-w26",
+      "id": "bd-p60-2522",
       "designation": null
      }
     },
     {
-     "name": "WOH G64",
-     "value": 286000.0,
-     "distance_pc": 49590.0,
-     "constellation": "Dorado",
+     "name": "BD-13 4927",
+     "value": 400000.0,
+     "distance_pc": 1697.0,
+     "constellation": "Serpens",
      "object": {
       "catalog": "notable-distant-stars",
-      "id": "woh-g64",
+      "id": "bd-13-4927",
       "designation": null
      }
     },
     {
-     "name": "Alnilam",
-     "value": 271000.0,
-     "distance_pc": 384.0,
-     "constellation": "Orion",
-     "object": {
-      "catalog": "western-constellation-stars",
-      "id": "hip-26311",
-      "designation": "HIP 26311"
-     }
-    },
-    {
-     "name": "VY Canis Majoris",
-     "value": 270000.0,
-     "distance_pc": 1170.0,
-     "constellation": "Canis Major",
+     "name": "HD 46150",
+     "value": 386000.0,
+     "distance_pc": 1421.0,
+     "constellation": "Monoceros",
      "object": {
       "catalog": "notable-distant-stars",
-      "id": "vy-canis-majoris",
-      "designation": "HIP 35793"
-     }
-    },
-    {
-     "name": "Regor Ab",
-     "value": 250000.0,
-     "distance_pc": 339.8,
-     "constellation": "Vela",
-     "object": {
-      "catalog": "western-constellation-stars",
-      "id": "msc-08095-4720-ab",
-      "designation": null
-     }
-    },
-    {
-     "name": "Erakis",
-     "value": 227000.0,
-     "distance_pc": 940.0,
-     "constellation": "Cepheus",
-     "object": {
-      "catalog": "naked-eye-stars",
-      "id": "hip-107259",
-      "designation": "HIP 107259"
-     }
-    },
-    {
-     "name": "x Car",
-     "value": 210000.0,
-     "distance_pc": 2623.0,
-     "constellation": "Carina",
-     "object": {
-      "catalog": "western-constellation-stars",
-      "id": "hip-54463",
-      "designation": "HIP 54463"
-     }
-    },
-    {
-     "name": "GCIRS 7",
-     "value": 187000.0,
-     "distance_pc": 8277.0,
-     "constellation": "Sagittarius",
-     "object": {
-      "catalog": "notable-distant-stars",
-      "id": "gcirs-7",
-      "designation": null
-     }
-    },
-    {
-     "name": "Theta1 Orionis Ca",
-     "value": 178000.0,
-     "distance_pc": 393.4,
-     "constellation": "Orion",
-     "object": {
-      "catalog": "western-constellation-stars",
-      "id": "trapezium-theta1-orionis-c",
-      "designation": "HIP 26221"
-     }
-    },
-    {
-     "name": "Mintaka Aa1",
-     "value": 150000.0,
-     "distance_pc": 381.0,
-     "constellation": "Orion",
-     "object": {
-      "catalog": "western-constellation-stars",
-      "id": "hip-25930",
-      "designation": "HIP 25930"
-     }
-    },
-    {
-     "name": "V509 Cas",
-     "value": 149000.0,
-     "distance_pc": 3370.0,
-     "constellation": "Cassiopeia",
-     "object": {
-      "catalog": "naked-eye-stars",
-      "id": "hip-113561",
-      "designation": "HIP 113561"
+      "id": "hd-46150",
+      "designation": "HIP 31130"
      }
     }
    ]
@@ -2142,7 +2142,7 @@
       },
       {
        "name": "Theta1 Orionis B",
-       "distance_pc": 374.7,
+       "distance_pc": 388.0,
        "fields": [
         "B1V"
        ],
@@ -4641,16 +4641,6 @@
        }
       },
       {
-       "name": "Theta2 Ori Aa1",
-       "distance_pc": 333.8,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-26235",
-        "designation": "HIP 26235"
-       }
-      },
-      {
        "name": "Regor Ab",
        "distance_pc": 339.8,
        "constellation": "Vela",
@@ -4658,6 +4648,16 @@
         "catalog": "western-constellation-stars",
         "id": "msc-08095-4720-ab",
         "designation": null
+       }
+      },
+      {
+       "name": "Hatysa Aa",
+       "distance_pc": 377.4,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-26241",
+        "designation": "HIP 26241"
        }
       },
       {
@@ -4921,6 +4921,16 @@
        }
       },
       {
+       "name": "WR 93",
+       "distance_pc": 1642.0,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "notable-distant-stars",
+        "id": "wr-93",
+        "designation": null
+       }
+      },
+      {
        "name": "HD 152408",
        "distance_pc": 1654.0,
        "constellation": "Scorpius",
@@ -4938,16 +4948,6 @@
         "catalog": "notable-distant-stars",
         "id": "wr-136",
         "designation": null
-       }
-      },
-      {
-       "name": "HD 92740 A",
-       "distance_pc": 2345.0,
-       "constellation": "Carina",
-       "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-52308",
-        "designation": "HIP 52308"
        }
       }
      ]
@@ -6857,6 +6857,17 @@
        }
       },
       {
+       "name": "Gum Nebula",
+       "value": 229.4,
+       "distance_pc": 353.0,
+       "constellation": "Puppis",
+       "object": {
+        "catalog": "nebulae",
+        "id": "gum-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Barnard’s Loop",
        "value": 124.8,
        "distance_pc": 354.0,
@@ -7033,17 +7044,6 @@
        }
       },
       {
-       "name": "Cygnus X",
-       "value": 171.3,
-       "distance_pc": 1400.0,
-       "constellation": "Cygnus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "cygnus-x",
-        "designation": null
-       }
-      },
-      {
        "name": "Rosette Nebula",
        "value": 41.34,
        "distance_pc": 1421.0,
@@ -7073,6 +7073,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "sh-2-106",
+        "designation": null
+       }
+      },
+      {
+       "name": "Cygnus X",
+       "value": 203.1,
+       "distance_pc": 1660.0,
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "cygnus-x",
         "designation": null
        }
       },
@@ -7514,6 +7525,17 @@
        }
       },
       {
+       "name": "NGC 6726/6727",
+       "value": 0.3556,
+       "distance_pc": 152.8,
+       "constellation": "Corona Australis",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-6726",
+        "designation": null
+       }
+      },
+      {
        "name": "IC 4812",
        "value": 0.9025,
        "distance_pc": 155.1,
@@ -7521,17 +7543,6 @@
        "object": {
         "catalog": "nebulae",
         "id": "ic-4812",
-        "designation": null
-       }
-      },
-      {
-       "name": "NGC 6726/6727",
-       "value": 0.3611,
-       "distance_pc": 155.2,
-       "constellation": "Corona Australis",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ngc-6726",
         "designation": null
        }
       },
@@ -7547,24 +7558,24 @@
        }
       },
       {
-       "name": "vdB 31",
-       "value": 0.4083,
-       "distance_pc": 155.9,
-       "constellation": "Auriga",
-       "object": {
-        "catalog": "nebulae",
-        "id": "vdb-31",
-        "designation": null
-       }
-      },
-      {
        "name": "vdB 29",
-       "value": 0.6223,
-       "distance_pc": 157.3,
+       "value": 0.6214,
+       "distance_pc": 157.1,
        "constellation": "Taurus",
        "object": {
         "catalog": "nebulae",
         "id": "vdb-29",
+        "designation": null
+       }
+      },
+      {
+       "name": "vdB 31",
+       "value": 0.4133,
+       "distance_pc": 157.9,
+       "constellation": "Auriga",
+       "object": {
+        "catalog": "nebulae",
+        "id": "vdb-31",
         "designation": null
        }
       },
@@ -7624,6 +7635,17 @@
        }
       },
       {
+       "name": "vdB 16",
+       "value": 0.7508,
+       "distance_pc": 286.8,
+       "constellation": "Aries",
+       "object": {
+        "catalog": "nebulae",
+        "id": "vdb-16",
+        "designation": null
+       }
+      },
+      {
        "name": "NGC 1333",
        "value": 0.6687,
        "distance_pc": 287.3,
@@ -7631,17 +7653,6 @@
        "object": {
         "catalog": "nebulae",
         "id": "ngc-1333",
-        "designation": null
-       }
-      },
-      {
-       "name": "vdB 16",
-       "value": 0.7599,
-       "distance_pc": 290.3,
-       "constellation": "Aries",
-       "object": {
-        "catalog": "nebulae",
-        "id": "vdb-16",
         "designation": null
        }
       },
@@ -7658,8 +7669,8 @@
       },
       {
        "name": "vdB 18",
-       "value": 1.295,
-       "distance_pc": 313.6,
+       "value": 1.273,
+       "distance_pc": 308.2,
        "constellation": "Perseus",
        "object": {
         "catalog": "nebulae",
@@ -7679,20 +7690,20 @@
        }
       },
       {
-       "name": "vdB 150",
-       "value": 1.127,
-       "distance_pc": 339.8,
+       "name": "Ced 184",
+       "value": 1.456,
+       "distance_pc": 333.6,
        "constellation": "Cepheus",
        "object": {
         "catalog": "nebulae",
-        "id": "vdb-150",
+        "id": "ced-184",
         "designation": null
        }
       },
       {
        "name": "vdB 141",
-       "value": 0.8336,
-       "distance_pc": 341.2,
+       "value": 0.8225,
+       "distance_pc": 336.6,
        "constellation": "Cepheus",
        "object": {
         "catalog": "nebulae",
@@ -7701,9 +7712,20 @@
        }
       },
       {
+       "name": "vdB 150",
+       "value": 1.129,
+       "distance_pc": 340.3,
+       "constellation": "Cepheus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "vdb-150",
+        "designation": null
+       }
+      },
+      {
        "name": "vdB 149",
-       "value": 0.5207,
-       "distance_pc": 344.3,
+       "value": 0.515,
+       "distance_pc": 340.5,
        "constellation": "Cepheus",
        "object": {
         "catalog": "nebulae",
@@ -7724,8 +7746,8 @@
       },
       {
        "name": "vdB 37",
-       "value": 1.621,
-       "distance_pc": 361.8,
+       "value": 1.599,
+       "distance_pc": 356.9,
        "constellation": "Orion",
        "object": {
         "catalog": "nebulae",
@@ -7735,34 +7757,12 @@
       },
       {
        "name": "vdB 152",
-       "value": 1.465,
-       "distance_pc": 370.4,
+       "value": 1.47,
+       "distance_pc": 371.6,
        "constellation": "Cepheus",
        "object": {
         "catalog": "nebulae",
         "id": "vdb-152",
-        "designation": null
-       }
-      },
-      {
-       "name": "IC 435",
-       "value": 0.5703,
-       "distance_pc": 377.0,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ic-435",
-        "designation": null
-       }
-      },
-      {
-       "name": "Ced 184",
-       "value": 1.647,
-       "distance_pc": 377.4,
-       "constellation": "Cepheus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ced-184",
         "designation": null
        }
       },
@@ -7801,23 +7801,12 @@
       },
       {
        "name": "IC 432",
-       "value": 1.165,
-       "distance_pc": 392.7,
+       "value": 1.192,
+       "distance_pc": 401.7,
        "constellation": "Orion",
        "object": {
         "catalog": "nebulae",
         "id": "ic-432",
-        "designation": null
-       }
-      },
-      {
-       "name": "NGC 2023",
-       "value": 1.162,
-       "distance_pc": 399.4,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ngc-2023",
         "designation": null
        }
       },
@@ -7833,6 +7822,17 @@
        }
       },
       {
+       "name": "NGC 2023",
+       "value": 1.171,
+       "distance_pc": 402.5,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-2023",
+        "designation": null
+       }
+      },
+      {
        "name": "LBN 472",
        "value": 3.52,
        "distance_pc": 403.4,
@@ -7840,6 +7840,39 @@
        "object": {
         "catalog": "nebulae",
         "id": "lbn-472",
+        "designation": null
+       }
+      },
+      {
+       "name": "IC 426",
+       "value": 1.174,
+       "distance_pc": 403.5,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ic-426",
+        "designation": null
+       }
+      },
+      {
+       "name": "IC 420",
+       "value": 1.011,
+       "distance_pc": 404.3,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ic-420",
+        "designation": null
+       }
+      },
+      {
+       "name": "vdB 42",
+       "value": 0.6591,
+       "distance_pc": 404.6,
+       "constellation": "Orion",
+       "object": {
+        "catalog": "nebulae",
+        "id": "vdb-42",
         "designation": null
        }
       },
@@ -7866,35 +7899,24 @@
        }
       },
       {
-       "name": "vdB 42",
-       "value": 0.6686,
-       "distance_pc": 410.4,
+       "name": "IC 435",
+       "value": 0.6164,
+       "distance_pc": 407.5,
        "constellation": "Orion",
        "object": {
         "catalog": "nebulae",
-        "id": "vdb-42",
+        "id": "ic-435",
         "designation": null
        }
       },
       {
        "name": "vdB 50",
-       "value": 0.7422,
-       "distance_pc": 411.5,
+       "value": 0.7363,
+       "distance_pc": 408.3,
        "constellation": "Orion",
        "object": {
         "catalog": "nebulae",
         "id": "vdb-50",
-        "designation": null
-       }
-      },
-      {
-       "name": "IC 420",
-       "value": 1.035,
-       "distance_pc": 413.6,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ic-420",
         "designation": null
        }
       },
@@ -7906,17 +7928,6 @@
        "object": {
         "catalog": "nebulae",
         "id": "toby-jug-nebula",
-        "designation": null
-       }
-      },
-      {
-       "name": "IC 426",
-       "value": 1.221,
-       "distance_pc": 419.7,
-       "constellation": "Orion",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ic-426",
         "designation": null
        }
       },
@@ -7955,8 +7966,8 @@
       },
       {
        "name": "vdB 4",
-       "value": 1.363,
-       "distance_pc": 558.0,
+       "value": 1.335,
+       "distance_pc": 546.2,
        "constellation": "Cassiopeia",
        "object": {
         "catalog": "nebulae",
@@ -7966,8 +7977,8 @@
       },
       {
        "name": "vdBH 7",
-       "value": 1.212,
-       "distance_pc": 578.8,
+       "value": 1.232,
+       "distance_pc": 588.1,
        "constellation": "Puppis",
        "object": {
         "catalog": "nebulae",
@@ -7977,8 +7988,8 @@
       },
       {
        "name": "vdB 138",
-       "value": 1.295,
-       "distance_pc": 601.6,
+       "value": 1.397,
+       "distance_pc": 649.2,
        "constellation": "Cygnus",
        "object": {
         "catalog": "nebulae",
@@ -8073,8 +8084,8 @@
       },
       {
        "name": "Helix Nebula",
-       "value": 0.7777,
-       "distance_pc": 199.5,
+       "value": 0.7782,
+       "distance_pc": 199.6,
        "constellation": "Aquarius",
        "object": {
         "catalog": "nebulae",
@@ -8094,31 +8105,9 @@
        }
       },
       {
-       "name": "PuWe 1",
-       "value": 2.372,
-       "distance_pc": 394.6,
-       "constellation": "Lynx",
-       "object": {
-        "catalog": "nebulae",
-        "id": "puwe-1",
-        "designation": null
-       }
-      },
-      {
-       "name": "NGC 1360",
-       "value": 0.7388,
-       "distance_pc": 396.9,
-       "constellation": "Fornax",
-       "object": {
-        "catalog": "nebulae",
-        "id": "ngc-1360",
-        "designation": null
-       }
-      },
-      {
        "name": "Sh 2-68",
-       "value": 0.9514,
-       "distance_pc": 408.9,
+       "value": 0.9546,
+       "distance_pc": 410.2,
        "constellation": "Serpens",
        "object": {
         "catalog": "nebulae",
@@ -8127,20 +8116,20 @@
        }
       },
       {
-       "name": "Abell 36",
-       "value": 0.7443,
-       "distance_pc": 418.3,
-       "constellation": "Virgo",
+       "name": "NGC 1360",
+       "value": 0.7648,
+       "distance_pc": 410.8,
+       "constellation": "Fornax",
        "object": {
         "catalog": "nebulae",
-        "id": "abell-36",
+        "id": "ngc-1360",
         "designation": null
        }
       },
       {
        "name": "IsWe 1",
-       "value": 1.547,
-       "distance_pc": 425.5,
+       "value": 1.517,
+       "distance_pc": 417.2,
        "constellation": "Perseus",
        "object": {
         "catalog": "nebulae",
@@ -8149,9 +8138,31 @@
        }
       },
       {
+       "name": "Abell 36",
+       "value": 0.7572,
+       "distance_pc": 425.6,
+       "constellation": "Virgo",
+       "object": {
+        "catalog": "nebulae",
+        "id": "abell-36",
+        "designation": null
+       }
+      },
+      {
+       "name": "PuWe 1",
+       "value": 2.6,
+       "distance_pc": 432.5,
+       "constellation": "Lynx",
+       "object": {
+        "catalog": "nebulae",
+        "id": "puwe-1",
+        "designation": null
+       }
+      },
+      {
        "name": "LoTr 5",
-       "value": 1.158,
-       "distance_pc": 454.9,
+       "value": 1.136,
+       "distance_pc": 446.4,
        "constellation": "Coma Berenices",
        "object": {
         "catalog": "nebulae",
@@ -8161,8 +8172,8 @@
       },
       {
        "name": "MWP 1",
-       "value": 2.046,
-       "distance_pc": 502.4,
+       "value": 2.016,
+       "distance_pc": 495.1,
        "constellation": "Cygnus",
        "object": {
         "catalog": "nebulae",
@@ -8171,53 +8182,9 @@
        }
       },
       {
-       "name": "Abell 7",
-       "value": 1.917,
-       "distance_pc": 517.4,
-       "constellation": "Lepus",
-       "object": {
-        "catalog": "nebulae",
-        "id": "abell-7",
-        "designation": null
-       }
-      },
-      {
-       "name": "PFP 1",
-       "value": 2.979,
-       "distance_pc": 534.2,
-       "constellation": "Monoceros",
-       "object": {
-        "catalog": "nebulae",
-        "id": "pfp-1",
-        "designation": null
-       }
-      },
-      {
-       "name": "Abell 31",
-       "value": 2.558,
-       "distance_pc": 542.9,
-       "constellation": "Cancer",
-       "object": {
-        "catalog": "nebulae",
-        "id": "abell-31",
-        "designation": null
-       }
-      },
-      {
-       "name": "TK 1",
-       "value": 6.306,
-       "distance_pc": 551.2,
-       "constellation": "Cancer",
-       "object": {
-        "catalog": "nebulae",
-        "id": "tk-1",
-        "designation": null
-       }
-      },
-      {
        "name": "Skull Nebula",
-       "value": 0.6601,
-       "distance_pc": 555.8,
+       "value": 0.6102,
+       "distance_pc": 513.7,
        "constellation": "Cetus",
        "object": {
         "catalog": "nebulae",
@@ -8226,9 +8193,42 @@
        }
       },
       {
+       "name": "Abell 7",
+       "value": 1.903,
+       "distance_pc": 513.7,
+       "constellation": "Lepus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "abell-7",
+        "designation": null
+       }
+      },
+      {
+       "name": "TK 1",
+       "value": 6.098,
+       "distance_pc": 533.0,
+       "constellation": "Cancer",
+       "object": {
+        "catalog": "nebulae",
+        "id": "tk-1",
+        "designation": null
+       }
+      },
+      {
+       "name": "PFP 1",
+       "value": 3.067,
+       "distance_pc": 549.9,
+       "constellation": "Monoceros",
+       "object": {
+        "catalog": "nebulae",
+        "id": "pfp-1",
+        "designation": null
+       }
+      },
+      {
        "name": "WeDe 1",
-       "value": 2.868,
-       "distance_pc": 579.9,
+       "value": 2.74,
+       "distance_pc": 554.1,
        "constellation": "Orion",
        "object": {
         "catalog": "nebulae",
@@ -8237,9 +8237,20 @@
        }
       },
       {
+       "name": "Abell 31",
+       "value": 2.775,
+       "distance_pc": 588.9,
+       "constellation": "Cancer",
+       "object": {
+        "catalog": "nebulae",
+        "id": "abell-31",
+        "designation": null
+       }
+      },
+      {
        "name": "Medusa Nebula",
-       "value": 1.765,
-       "distance_pc": 592.1,
+       "value": 1.857,
+       "distance_pc": 622.7,
        "constellation": "Gemini",
        "object": {
         "catalog": "nebulae",
@@ -8260,8 +8271,8 @@
       },
       {
        "name": "Ring Nebula",
-       "value": 0.3208,
-       "distance_pc": 787.7,
+       "value": 0.3207,
+       "distance_pc": 787.5,
        "constellation": "Lyra",
        "object": {
         "catalog": "nebulae",
@@ -8315,8 +8326,8 @@
       },
       {
        "name": "Cat’s Eye Nebula",
-       "value": 0.2475,
-       "distance_pc": 1366.0,
+       "value": 0.245,
+       "distance_pc": 1352.0,
        "constellation": "Draco",
        "object": {
         "catalog": "nebulae",
@@ -8337,8 +8348,8 @@
       },
       {
        "name": "NGC 2392",
-       "value": 0.4269,
-       "distance_pc": 1835.0,
+       "value": 0.4641,
+       "distance_pc": 1994.0,
        "constellation": "Gemini",
        "object": {
         "catalog": "nebulae",

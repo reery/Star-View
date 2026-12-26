@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, OrthographicCamera, Points, Scene, WebGLRenderer } from 'three'
+import { BufferGeometry, Float32BufferAttribute, OrthographicCamera, Points, Scene, Vector2, WebGLRenderer } from 'three'
 import { starDisplayColor, type StarColorMode } from './astronomy'
 import type { Star } from './catalog-model'
 import { createStarAppearance, displayMagnitude, type StarBrightness, type StarStyle } from './star-appearance'
@@ -33,13 +33,16 @@ function createRenderer() {
   scene.add(cores, halos)
   return { renderer, appearance, scene, camera, geometry, halos }
 }
+const rendererSize = new Vector2()
 let points: ReturnType<typeof createRenderer> | undefined
 
 export function renderConstellationStars(canvas: HTMLCanvasElement, marks: readonly ConstellationMarker[], width: number, height: number, colorMode: StarColorMode, transparentBackground = false, look = ICON_LOOK): void {
   const state = points ??= createRenderer()
   const ratio = Math.min(3, window.devicePixelRatio || 1)
   if (state.renderer.getPixelRatio() !== ratio) state.renderer.setPixelRatio(ratio)
-  state.renderer.setSize(width, height, false)
+  // Setting a size reallocates the drawing buffer, also when it stays the same.
+  state.renderer.getSize(rendererSize)
+  if (rendererSize.x !== width || rendererSize.y !== height) state.renderer.setSize(width, height, false)
   state.camera.right = width
   state.camera.bottom = -height
   state.camera.updateProjectionMatrix()
@@ -82,9 +85,10 @@ export function renderConstellationStars(canvas: HTMLCanvasElement, marks: reado
   state.renderer.render(state.scene, state.camera)
   // Screen compositing matches the Distance card's shared-material preview,
   // avoiding premultiplied-alpha artifacts in additive halos.
-  canvas.width = Math.round(width * ratio)
-  canvas.height = Math.round(height * ratio)
+  const pixelWidth = Math.round(width * ratio), pixelHeight = Math.round(height * ratio)
   const context = canvas.getContext('2d')!
+  if (canvas.width === pixelWidth && canvas.height === pixelHeight) context.clearRect(0, 0, pixelWidth, pixelHeight)
+  else { canvas.width = pixelWidth; canvas.height = pixelHeight }
   context.globalCompositeOperation = 'screen'
   context.drawImage(state.renderer.domElement, 0, 0)
   if (transparentBackground) {

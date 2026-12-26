@@ -371,7 +371,7 @@ test('selects figure stars with tooltips while the constellation overlay is off'
   const card = page.locator('#constellation-card')
   const mirzam = card.getByRole('button', { name: 'Select Mirzam', exact: true })
   await mirzam.focus()
-  const tooltip = page.locator('#constellation-chart-tooltip-30324')
+  const tooltip = page.locator('#constellation-chart-tooltip')
   await expect(tooltip).toBeVisible()
   await expect(tooltip.locator('.constellation-tooltip-object')).toHaveText('Mirzam')
   await expect(tooltip.locator('.star-swatch')).toBeVisible()

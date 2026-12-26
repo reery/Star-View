@@ -409,7 +409,10 @@ def main():
         for orbit in source_review['orbits']:
             sid = orbit.get('systemId', source_review.get('systemId'))
             first, second = orbit['primary'], orbit['secondary']
-            if identities.get(sid, {}).get(first) != orbit['primaryIds'][0] or identities.get(sid, {}).get(second) != orbit['secondaryIds'][0]:
+            labels = identities.get(sid, {})
+            # A side is one component, or every component of an inner pair (Aa for Aa1 and Aa2).
+            if any(labels.get(side) != ids[0] and (len(ids) < 2 or set(ids) != {i for label, i in labels.items() if label.startswith(side)})
+                   for side, ids in ((first, orbit['primaryIds']), (second, orbit['secondaryIds']))):
                 raise ValueError(f'Reviewed orbit component identity drifted: {sid}')
             for _, old in results[sid].values():
                 if old['primaryIds'] == orbit['primaryIds'] and old['secondaryIds'] == orbit['secondaryIds']:
