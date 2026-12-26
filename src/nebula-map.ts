@@ -15,6 +15,8 @@ export { hasNebulaVolume, nebulaFrame }
 const MASK_HIT_PIXELS = 2
 /** The mask value (of 255) from which a shell picks: its bright arcs, not the faint glow across its inside. */
 const SHELL_HIT_VALUE = 64
+/** The Gum Nebula glows brighter across its inside, so only its brightest patches pick. */
+const GUM_HIT_VALUE = 128
 
 // Every nebula shares one slightly long exposure: puff opacity follows surface brightness, the Orion
 // Nebula's 6-arcmin peak (20.3 R mag/arcsec²) at full weight, with a gentle stretch like a processed
@@ -66,6 +68,7 @@ function nebulaPuffWriter(star: Star, observer: Vector3, count: number, position
 export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vector3, direction: Vector3) => boolean) | null {
   const { kind, mask, semi_axes_pc: axes, position_angle_deg } = star.nebula!.shape
   if (!mask || kind === 'filaments') return null
+  const hitValue = kind !== 'shell' ? 1 : star.id === 'gum-nebula' ? GUM_HIT_VALUE : SHELL_HIT_VALUE
   const [columns, rows] = mask.size
   const center = galacticToWorld(star)
   const { lineOfSight, major, minor } = nebulaBasis(center, observer, position_angle_deg)
@@ -105,7 +108,7 @@ export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vect
       if (Math.abs(u) > 1 || Math.abs(v) > 1) continue
       const row = Math.min(rows - 1, Math.max(0, Math.floor((u + 1) / 2 * rows)))
       const column = Math.min(columns - 1, Math.max(0, Math.floor((v + 1) / 2 * columns)))
-      if (values[row * columns + column]! < (kind === 'shell' ? SHELL_HIT_VALUE : 1)) continue
+      if (values[row * columns + column]! < hitValue) continue
       const cap = Math.sqrt(Math.max(0, 1 - u * u - v * v))
       if (kind === 'shell' ? Math.abs(Math.abs(d) - cap) <= depthTolerance : Math.abs(d) <= Math.max(0.2, cap) + depthTolerance) return true
     }

@@ -426,7 +426,7 @@ describe('catalog packages and display settings', () => {
   it('keeps the Mu Cas primary bright when its shared-position companion remains the visibility reference', () => {
     const primary = nearest1000.find((star) => star.id === 'cns5-0317')!
     const secondary = nearest1000.find((star) => star.id === 'mu-cassiopeiae-b')!
-    // Deselecting leaves the last chosen component as the visibility reference.
+    // A lock keeps the chosen component as the visibility reference after deselection.
     // Neither direction may demote a co-located primary/companion to background.
     expect(isMapVisibilityBase(primary, secondary)).toBe(true)
     expect(isMapVisibilityBase(secondary, primary)).toBe(true)
@@ -726,7 +726,7 @@ describe('catalog packages and display settings', () => {
     expect(() => parseCatalogManifest('{}')).toThrow('schemaVersion')
     expect(() => loadCatalog({ manifest: parseCatalogManifest(manifest), csv })).toThrow('objectCount')
     expect(catalogSelection(small, null, 'sirius-a')).toEqual({ selectedId: null, observerId: 'sirius-a' })
-    expect(catalogSelection(small, 'absent', 'absent')).toEqual({ selectedId: null, observerId: 'sun' })
+    expect(catalogSelection(small, 'absent', 'absent')).toEqual({ selectedId: null, observerId: 'nothing' })
   })
 
   it('validates the completed browser records for every catalog without further enrichment', () => {

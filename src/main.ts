@@ -26,7 +26,7 @@ import type { RenderSetup, RenderStats } from './render-stats'
 import { CAMERA_FOV_DEG, LABEL_STYLES, MOTION_YEAR_OPTIONS, OBSERVER_ZOOMS, observerZoomOf, SHADERS, SIMULATION_YEAR_LIMIT, createStarViewer, type LabelStyle, type MotionYears, type ObserverZoom, type Shader, type ObserverFrame, type StarViewer, type ViewerViewState } from './viewer'
 import { PRECESSION_YEAR_LIMIT } from './precession'
 import { STAR_STYLES, type FaintStars, type StarBrightness, type StarStyle } from './star-appearance'
-import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, setText, yearlyMotionPc } from './viewer-primitives'
+import { CONTEXT_MENU_HOLD_MS, isObjectMapVisible, mapVisibilityTier, NOWHERE, setText, yearlyMotionPc } from './viewer-primitives'
 import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
 import { COMPARISON_DETAIL_TOGGLES, initializeStarComparison } from './star-comparison'
@@ -480,7 +480,7 @@ let explorePage: { panel: ExplorePanel; path: string; title: string } | null = r
 let routeFollowsSelection = routedObjectId !== null
 let selectedId: string | null = routedObjectId ?? 'sirius-a'
 let observerId = routedObjectId ?? 'sirius-a'
-// A locked visibility base ignores selection changes; unlocking returns to the last selected object.
+// A locked visibility base ignores selection changes; unlocking returns to the selection.
 let visibilityLockId: string | null = null
 let lastSelectedId = observerId
 let referenceId = 'sun'
@@ -2768,6 +2768,7 @@ function setDemoShipView(shipView: boolean): void {
 function visibilityBaseName(): string {
   if (demoShipView) return 'Demo ship'
   if (spaceship?.piloting && spaceshipVisibility) return 'Spaceship'
+  if (observerId === NOWHERE.id) return '-'
   return stars.find((candidate) => candidate.id === observerId)?.name ?? 'Sun'
 }
 
@@ -3152,6 +3153,7 @@ function renderSelection(): void {
   text('reference-base', reference.name)
   text('visibility-base', visibilityBaseName())
   const visibilityLock = element('visibility-lock')
+  visibilityLock.hidden = observerId === NOWHERE.id
   visibilityLock.setAttribute('aria-pressed', String(visibilityLockId !== null))
   visibilityLock.title = visibilityLockId === null ? 'Lock visibility to this object' : 'Unlock visibility'
   visibilityLock.setAttribute('aria-label', visibilityLock.title)
@@ -3690,6 +3692,7 @@ function baseObjectListFilter(selected = selectedId): ObjectListFilter {
 /** The objects the Filter card leaves on the map: the listed ones, less any it hides as too faint unless Paint is active. */
 function baseMapFilter(selected = selectedId): ObjectListFilter {
   const base = baseObjectListFilter(selected), observer = hideFainterObjects && !paintSettings.size ? starById(observerId) : undefined
+  // Without a visibility base, brightness follows the camera, so it narrows nothing here.
   if (!observer) return base
   // Brightness is seen from the observer, while list distances are from the reference. Compact objects stay, as on the map.
   return (star, distancePc) => base(star, distancePc) && (isCompactObject(star) || mapVisibilityTier(star, observer, selected, referenceId, apparentVisualMagnitude(mapVisualMagnitude(star), Math.hypot(
@@ -3976,7 +3979,7 @@ function selectStar(id: string | null, recordHistory = true): void {
   }
   // Nobody observes from a cluster's empty center, where its catalog members would dazzle: the visibility base stays.
   const selectedStar = id === null ? undefined : starById(id)
-  if (id !== null && !observerView && visibilityLockId === null && !(selectedStar?.cluster && clusterHasCatalogMembers(selectedStar, stars))) observerId = id
+  if (!observerView && visibilityLockId === null && !(selectedStar?.cluster && clusterHasCatalogMembers(selectedStar, stars))) observerId = id ?? NOWHERE.id
   updateObjectListFilter()
   // Moving with selected compares with the selection, so it repaints while it paints or shows its legend.
   if (paintStars && (paintSettings.has('co-moving') || !element('paint-co-moving-body').hidden)) paintVisible()
@@ -4154,7 +4157,7 @@ function toggleVisibilityLock(): void {
   if (visibilityLockId === null) visibilityLockId = observerId
   else {
     visibilityLockId = null
-    if (!observerView && starIndex.has(lastSelectedId)) observerId = lastSelectedId
+    if (!observerView) observerId = selectedId ?? NOWHERE.id
     viewer?.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
     updateObjectListFilter()
   }

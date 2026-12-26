@@ -338,11 +338,11 @@ test('switches project catalogs while preserving settings and compatible selecti
   await page.screenshot({ path: testInfo.outputPath('nearest-100.png'), fullPage: true })
   await selectCatalog(page, 'nearest-neighbors')
   await expect(page.locator('#star-details')).toBeHidden()
-  await expect(page.locator('#visibility-base')).toHaveText('Sun')
-  await expect(page.locator('.map-anchor[data-star-id=\"sun\"]')).toHaveAttribute('data-visibility', 'base')
+  await expect(page.locator('#visibility-base')).toHaveText('-')
+  await expect(page.locator('.map-anchor[data-star-id=\"sun\"]')).toHaveAttribute('data-visibility', 'eligible')
   await selectCatalog(page, 'nearest-100')
   await expect(page.locator('#star-details')).toBeHidden()
-  await expect(page.locator('#visibility-base')).toHaveText('Sun')
+  await expect(page.locator('#visibility-base')).toHaveText('-')
   await sceneFits(page)
 })
 
@@ -423,7 +423,7 @@ test('defaults to light-years, converts every distance without moving the camera
   await expect(page.locator('#distance-value')).toHaveText('8.57')
 })
 
-test('keeps faint dots pickable and retains the last visibility base', async ({ page }) => {
+test('keeps faint dots pickable and clears the visibility base on deselection', async ({ page }) => {
   await openViewer(page)
   await showMotionArrows(page)
   await openFilter(page)
@@ -446,13 +446,15 @@ test('keeps faint dots pickable and retains the last visibility base', async ({ 
   const position = await starPoint(page, 'barnards-star')
   await page.mouse.click(canvas.x + canvas.width * 0.1, canvas.y + canvas.height * 0.8)
   await expect(page.locator('#star-details')).toBeHidden()
-  await expect(page.locator('#visibility-base')).toHaveText("Barnard's Star")
-  await expect(faint).toHaveAttribute('data-visibility', 'base')
+  await expect(page.locator('#visibility-base')).toHaveText('-')
+  // Barnard's Star is intrinsically fainter than the limit of 7.
+  await expect(faint).toHaveCount(0)
+  await page.getByLabel('V magnitude limit', { exact: true }).fill('15')
   // The locked Filter card centers the view beside it, so deselecting may shift the view sideways only.
   expect((await starPoint(page, 'barnards-star')).y).toEqual(position.y)
   await selectCatalog(page, 'nearest-100')
   await expect(page.locator('#star-details')).toBeHidden()
-  await expect(page.locator('#visibility-base')).toHaveText("Barnard's Star")
+  await expect(page.locator('#visibility-base')).toHaveText('-')
   await page.getByRole('button', { name: 'Objects', exact: true }).click()
   await page.getByRole('button', { name: 'Select Sun', exact: true }).click()
   await expect(page.locator('#constellation-row')).toBeHidden()
